@@ -3,7 +3,7 @@
 
 Money is set aside for each step, and you release it when that step is done.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Work of more than a week that can be handed over in parts.

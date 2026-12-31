@@ -3,7 +3,7 @@
 
 Pick a label or write your own. It stands beside your name on every post in this group.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Groups where a trade, a team or experience gives an answer its weight
@@ -88,3 +88,4 @@ The choice first, the group under it. In the group’s menu it opens as a page, 
 - [Topic label on a post](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/label-from-the-group.md) in Post and broadcast composers: Pick one of the board’s own labels before you post. It stands on the post, and a press on it filters.
 - [Badges, ranks and streaks](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md): Let people see what they have earned, and what comes next if they keep going.
 - [Searchable staff directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/search-by-what-they-do.md) in Staff directories and org charts: One search over all staff by name, job or topic, with who is working today in each row.
+- Alternative to [Choose topics, get matching rooms (self-assign roles)](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups/pick-topics-get-rooms.md): Answer three questions, and only the rooms that fit open. Change your topics later at any time.

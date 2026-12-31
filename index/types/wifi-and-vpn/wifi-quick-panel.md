@@ -3,7 +3,7 @@
 
 A small panel under the Wi-Fi icon: on or off, the networks you know, VPN, all without leaving.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wifi-and-vpn.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wifi-and-vpn.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Laptops, tablets, kiosk systems and web desktops, where people switch networks in the middle of work.

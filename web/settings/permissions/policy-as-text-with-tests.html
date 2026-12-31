@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access policy as form and text</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; }
+.ui-page { max-width: 1240px; margin-inline: auto; gap: 20px; padding-bottom: 0; }
+/* ---- this option ---- */
+.ui-page { max-width: 1200px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; } .two > section { min-width: 0; display: grid; gap: 12px; } .hd { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .spread { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 32px; }
+.r { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px 12px; align-items: center; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .r.is-hit { border-color: var(--bad); } .r + .r { margin-top: 10px; } .r__l { color: var(--text-muted); font-size: var(--fs-13); } .r__v { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; } .r .ui-btn { min-width: 0; max-width: 100%; } .r .ui-btn > span { overflow: hidden; text-overflow: ellipsis; } .r .ui-select { width: auto; } .r__top > :last-child { margin-left: auto; } .cond { display: flex; gap: 6px; align-items: center; min-width: 0; flex-wrap: wrap; } .cond .ui-input { width: 92px; } .never { color: var(--bad); font-weight: var(--fw-strong); }
+.ed { display: grid; grid-template-columns: 40px minmax(0, 1fr); border: 1px solid var(--line-field); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; } .ed:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; } .ed.is-bad { border-color: var(--bad); } .ed pre, .ed textarea { margin: 0; padding: 14px 0; font: 14px/24px var(--font-mono); } .ed pre { text-align: right; padding-right: 10px; color: var(--text-muted); background: var(--surface-2); user-select: none; } .ed pre b { display: block; font-weight: 400; margin-right: -10px; padding-right: 10px; } .ed pre .is-bad { background: var(--bad); color: var(--surface); } .ed textarea { width: 100%; min-width: 0; padding-left: 14px; border: 0; outline: 0; resize: none; background: none; color: var(--text); white-space: pre; overflow-x: auto; tab-size: 2; } .old { padding: 12px 16px; border-radius: var(--r-md); background: var(--surface-2); }
+.tests { border-top: 1px solid var(--line-press); margin: 0; padding: 0; list-style: none; } .tests li { display: grid; grid-template-columns: 20px minmax(0, 1fr) 210px 40px; gap: 2px 12px; align-items: center; min-height: 48px; padding: 6px 0; border-bottom: 1px solid var(--line); } .tests .ui-icon { color: var(--good); } .tests .is-off > .ui-icon { color: var(--bad); } .tests .is-off .got { color: var(--bad); font-weight: var(--fw-strong); } .tests small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .tests .ui-btn .ui-icon { color: inherit; } .tests .is-wait > .ui-icon { color: var(--text-muted); }
+.try { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface-2); } .try .ui-select { width: auto; max-width: 100%; } .try p { flex: 1 1 100%; } .try b.no { color: var(--bad); } .try b.yes { color: var(--good); } .part { display: grid; gap: 12px; } .gap { height: 8px; }
+@media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } } @media (max-width: 640px) { .tests li { grid-template-columns: 20px minmax(0, 1fr) 44px; } .tests .got { grid-column: 2; grid-row: 2; } .tests li > .ui-btn { grid-column: 3; grid-row: 1 / span 2; } .try .ui-select { width: 100%; } .r { grid-template-columns: 46px minmax(0, 1fr); gap: 10px 8px; padding: 12px; align-items: start; position: relative; } .r > .r__l { line-height: 40px; } .r__top > :last-child { position: absolute; top: 12px; right: 8px; } .r__top > [data-pick] { order: 2; } .ui-savebar { flex-wrap: wrap; } .ui-savebar > p { flex-basis: 100%; } .ui-savebar .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">Who may refund, change and cancel</h1></div><p class="ui-pagehead__lead">What no rule allows is not allowed. “Never” wins over “Allow”.</p></header>
+  <div class="two"><section aria-labelledby="fh"><div class="spread"><h2 class="hd" id="fh">Rules</h2><button class="ui-btn ui-btn--sm" id="add"><i data-ui-icon="plus sm"></i>Add a rule</button></div><p class="old" id="old" hidden>The text on the other side cannot be read yet. These are the last rules that could.</p><div id="form"></div></section>
+    <section aria-labelledby="th"><div class="spread"><h2 class="hd" id="th">The same as text</h2><button class="ui-btn ui-btn--sm" data-ui-copy="#text"><i data-ui-icon="copy sm"></i>Copy</button></div><div><div class="ed" id="ed"><pre id="gut" aria-hidden="true"></pre><textarea id="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-labelledby="th" aria-describedby="terr"></textarea></div><p class="ui-error" id="terr" role="status" hidden></p></div></section></div>
+  <section class="part" aria-labelledby="sh"><div class="spread"><h2 class="hd" id="sh"></h2><button class="ui-btn ui-btn--sm" id="tryb" aria-expanded="false" aria-controls="try"><i data-ui-icon="user sm"></i>Try with a person</button></div><div class="try" id="try" hidden></div><ul class="tests" id="tests"></ul></section>
+  <div class="gap"></div><div class="ui-savebar" id="sb" hidden><p id="sb-t"></p><button class="ui-btn" id="drop">Discard</button><button class="ui-btn ui-btn--primary" id="save">Save rules</button></div>
+</main>
+<div class="ui-menu" id="pick" popover aria-label="Choose"></div>
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier with 24 people, 7 roles and 44 permissions. */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+const small = matchMedia('(max-width: 860px)');
+const ROLES = [
+  ['owner', 'Owner', 'Can do everything, including billing and closing the account.'],
+  ['manager', 'Manager', 'Runs the business day to day. Everything except bank details and billing.'],
+  ['sales', 'Sales', 'Creates orders and quotes, and looks after their own customers.'],
+  ['service', 'Customer service', 'Answers customers, changes orders and gives refunds up to $200.'],
+  ['warehouse', 'Warehouse', 'Packs orders, receives deliveries and counts stock.'],
+  ['accounts', 'Accounts', 'Handles invoices, payments, refunds and reports.'],
+  ['viewer', 'Viewer', 'Looks at orders, stock and sales. Changes nothing.'],
+].map(([id, name, does]) => ({ id, name, does }));
+/* area, then: id, words, who has it (M S C W A V, small letter = only their own), needs, ! = sensitive */
+const AREAS = [
+  ['orders', 'Orders', [
+    ['o.view', 'See orders', 'MSCWAV'], ['o.create', 'Create orders', 'MSC', 'o.view c.view'], ['o.edit', 'Change orders before they ship', 'MsC', 'o.view'],
+    ['o.pack', 'Pack and dispatch orders', 'MW', 'o.view s.view'], ['o.cancel', 'Cancel orders', 'MsC', 'o.edit'], ['o.refund', 'Refund up to $200', 'MSCA', 'o.view'],
+    ['o.refundany', 'Refund any amount', 'MA', 'o.refund', 1], ['o.export', 'Export orders', 'MA', 'o.view']]],
+  ['customers', 'Customers', [
+    ['c.view', 'See customers', 'MSCWAV'], ['c.edit', 'Add and edit customers', 'MsC', 'c.view'], ['c.notes', 'Write notes on customers', 'MSCA', 'c.view'],
+    ['c.credit', 'Change credit limits', 'MA', 'c.edit m.view', 1], ['c.export', 'Export customer lists', 'M', 'c.view', 1], ['c.delete', 'Delete customers', 'M', 'c.edit', 1]]],
+  ['products', 'Products', [
+    ['p.view', 'See products', 'MSCWAV'], ['p.edit', 'Add and edit products', 'MW', 'p.view'], ['p.price', 'Change selling prices', 'M', 'p.edit'],
+    ['p.cost', 'See cost prices and margins', 'MA', 'p.view', 1], ['p.discount', 'Create discount codes', 'MS', 'p.view']]],
+  ['stock', 'Stock', [
+    ['s.view', 'See stock levels', 'MSCWAV', 'p.view'], ['s.count', 'Correct stock counts', 'MW', 's.view'], ['s.move', 'Move stock between locations', 'MW', 's.view'],
+    ['s.receive', 'Receive deliveries', 'MW', 's.view'], ['s.buy', 'Order from suppliers', 'M', 's.view p.cost']]],
+  ['money', 'Invoices and payments', [
+    ['m.view', 'See invoices', 'MSCA', 'c.view'], ['m.send', 'Create and send invoices', 'MSA', 'm.view'], ['m.pay', 'Record payments', 'MA', 'm.view'], ['m.credit', 'Issue credit notes', 'MA', 'm.send'],
+    ['m.payout', 'See payouts and bank balance', 'MA', '', 1], ['m.bank', 'Change bank details', '', 'm.payout', 1]]],
+  ['reports', 'Reports', [
+    ['r.sales', 'See sales reports', 'MSAV', 'o.view'], ['r.profit', 'See profit reports', 'MA', 'r.sales p.cost', 1], ['r.staff', 'See figures for each person', 'M', 'r.sales'], ['r.export', 'Export reports', 'MA', 'r.sales']]],
+  ['team', 'Team', [
+    ['t.view', 'See the team list', 'MSCWAV'], ['t.invite', 'Invite and remove people', 'M', 't.view', 1], ['t.roles', 'Change roles and permissions', 'M', 't.view', 1], ['t.log', 'See the activity log', 'M', 't.view']]],
+  ['settings', 'Settings', [
+    ['g.shop', 'Change store details', 'M'], ['g.ship', 'Change delivery and tax', 'M'], ['g.apps', 'Connect other apps', 'M', '', 1], ['g.brand', 'Change logo and emails', 'M'], ['g.bill', 'Change the plan and pay for it', '', '', 1], ['g.close', 'Close the account', '', '', 1]]],
+].map(([id, name, rows]) => ({ id, name, rights: rows.map(([r, words, who, needs = '', hot = 0]) => ({ id: r, area: id, words, who, needs: needs.split(' ').filter(Boolean), hot: !!hot })) }));
+const RIGHTS = AREAS.flatMap((a) => a.rights), right = (id) => RIGHTS.find((r) => r.id === id), role = (id) => ROLES.find((r) => r.id === id);
+const LETTER = { manager: 'M', sales: 'S', service: 'C', warehouse: 'W', accounts: 'A', viewer: 'V' };
+/* 'all', 'own' or '' */
+const has = (roleId, r) => { r = typeof r === 'string' ? right(r) : r; const l = LETTER[roleId]; return !l || r.who.includes(l) ? 'all' : r.who.includes(l.toLowerCase()) ? 'own' : ''; };
+const PEOPLE = [
+  ['Isobel Tan', 'owner', 'General manager'], ['Marcus Webb', 'owner', 'Director'], ['Priya Raghunathan', 'manager', 'Sales lead'], ['Dylan Foster', 'manager', 'Warehouse manager'],
+  ['Alexandra Konstantinopoulos-Whitfield', 'service', 'Customer service'], ['Fatima Siddiqui', 'service', 'Customer service'], ['Hannah Brooks', 'service', 'Customer service'],
+  ['Grace Whitlock', 'sales', 'Sales'], ['Luca Moretti', 'sales', 'Sales'], ['Oscar Reyes', 'sales', 'Sales'], ['Tom Abara', 'sales', 'Sales'], ['Chloe Nguyen', 'sales', 'Marketing'], ['Daniel Kim', 'sales', 'Marketing'],
+  ['Ben Carter', 'warehouse', 'Warehouse'], ['Jack Sullivan', 'warehouse', 'Warehouse'], ['Noah Lindqvist', 'warehouse', 'Warehouse'], ['Suresh', 'warehouse', 'Warehouse'], ['Elena Petrova', 'warehouse', 'Purchasing'], ['Mei Nakamura', 'warehouse', 'Purchasing'],
+  ['Amira Haddad', 'accounts', 'Accounts'], ['Henry Doyle', 'viewer', 'Board'], ['Ruth Okonkwo', 'viewer', 'Board'], ['Sam Whitaker', 'viewer', 'Outside accountant'], ['Zoe Campbell', 'viewer', 'Trainee'],
+].map(([name, role, job], i) => ({ id: i + 1, name, role, job, first: name.split(' ')[0] }));
+const person = (id) => PEOPLE.find((p) => p.id === +id), byName = (n) => PEOPLE.find((p) => p.name === n), inRole = (id) => PEOPLE.filter((p) => p.role === id);
+const initials = (n) => n.split(/[\s-]+/).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+const tint = (n) => ([...n].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % 6) + 1;
+const avatar = (n, size = '') => `<span class="ui-avatar${size ? ` ui-avatar--${size}` : ''} ui-avatar--${tint(n)}" aria-hidden="true">${esc(initials(n))}</span>`;
+const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+/* ---- this option ---- */
+const S = ui.state;
+/* A rule: allow or never, roles, actions, one kind of thing, conditions that must all be true */
+const ACTS = ['see', 'change', 'cancel', 'refund'], THINGS = ['orders', 'quotes', 'invoices'], RID = ROLES.map((x) => x.id), FIELDS = { total: ['Total', ['<=', '>'], 'num'], status: ['Status', ['is', 'is not'], ['to-pack', 'sent']], customer: ['Customer', ['is', 'is not'], ['own', 'house']] }, OPW = { '<=': 'up to', '>': 'above', is: 'is', 'is not': 'is not' }, VAL = { 'to-pack': 'To pack', sent: 'Sent', own: 'their own', house: 'nobody’s' }, cap = (t) => t[0].toUpperCase() + t.slice(1), rname = (id) => id === 'everyone' ? 'Everyone' : role(id).name;
+const toText = (l) => l.map((x) => `${x.never ? 'never' : 'allow'} ${x.who.join(', ')}\n  to ${x.may.join(', ')}\n  on ${x.on}${x.when.map((c) => `\n  if ${c.join(' ')}`).join('')}`).join('\n\n');
+/* Reads the text. Throws { line, say } at the first thing it cannot read */
+function parse(t) {
+  const out = []; let x = null; const bad = (line, say) => { throw { line, say }; }, near = (w, l) => { const c = l.find((o) => o[0] === w[0] && Math.abs(o.length - w.length) < 3); return c ? `. Did you mean “${c}”?` : `. It can be ${list(l).replace(' and ', ' or ')}.`; };
+  const words = (s, l, i, what) => { const w = s.split(',').map((q) => q.trim()).filter(Boolean); if (!w.length) bad(i, `Say ${what} here`); w.forEach((q) => { if (!l.includes(q)) bad(i, `“${q}” is not known${near(q, l)}`); }); return [...new Set(w)]; };
+  const end = (i) => { if (x && (!x.may || !x.on)) bad(i, `The rule in line ${x.line} needs a line with “${x.may ? 'on' : 'to'}”`); };
+  t.split('\n').forEach((raw, k) => { const i = k + 1, s = raw.trim(); if (!s || s[0] === '#') return; const [, h, rest = ''] = s.match(/^(\S+)\s*(.*)$/);
+    if (h === 'allow' || h === 'never') { end(i); x = { never: h === 'never', who: words(rest, [...RID, 'everyone'], i, 'who'), may: null, on: '', when: [], line: i }; out.push(x); return; } if (!x) bad(i, 'A rule starts with “allow” or “never”');
+    if (h === 'to') x.may = words(rest, ACTS, i, 'what they may do'); else if (h === 'on') x.on = words(rest, THINGS, i, 'which things')[0]; else if (h === 'if') { const m = rest.match(/^(\S+)\s+(<=|>|is not|is)\s+(\S+)$/); if (!m) bad(i, 'Write it like “if total <= 200”'); const f = FIELDS[m[1]]; if (!f) bad(i, `“${m[1]}” is not known${near(m[1], Object.keys(FIELDS))}`); if (!f[1].includes(m[2])) bad(i, `${f[0]} goes with ${list(f[1].map((o) => `“${o}”`)).replace(' and ', ' or ')}`); if (f[2] === 'num' ? !/^\d+(\.\d+)?$/.test(m[3]) : !f[2].includes(m[3])) bad(i, f[2] === 'num' ? `“${m[3]}” is not a number. Write 200, without a sign` : `“${m[3]}” is not known${near(m[3], f[2])}`); x.when.push(m.slice(1, 4)); }
+    else bad(i, `A line starts with allow, never, to, on or if, not “${h}”`); }); end(t.split('\n').length); if (!out.length) bad(1, 'No rule yet: nobody may do anything'); return out;
+}
+const O4 = [[4182, 'Okafor and Daughters', 86.4, 'to-pack', 'Luca Moretti'], [4181, 'Bellbird Primary School', 1290, 'to-pack', 'Grace Whitlock'], [4178, 'Harbour Café', 148.9, 'sent', 'Grace Whitlock'], [4175, 'Ashgrove Nursery', 275, 'to-pack', '']].map(([no, cust, total, status, owner]) => ({ no, cust, total, status, owner }));
+function decide(rules, p, act, o) { let yes = 0; for (const [i, x] of rules.entries()) { if (x.on !== 'orders' || !x.may.includes(act) || !(x.who.includes(p.role) || x.who.includes('everyone'))) continue; const ok = x.when.every(([f, op, v]) => f === 'total' ? (op === '<=' ? o.total <= +v : o.total > +v) : ((f === 'status' ? o.status === v : v === 'own' ? o.owner === p.name : !o.owner) === (op === 'is'))); if (!ok) continue; if (x.never) return { yes: false, by: i + 1 }; yes ||= i + 1; } return { yes: !!yes, by: yes }; }
+const START = `allow owner, manager, accounts\n  to see, change, cancel, refund\n  on orders\n\nallow service\n  to see, change, refund\n  on orders\n  if total <= 200\n\nallow sales\n  to see, change, refund\n  on orders\n  if customer is own\n  if total <= 200`;
+let saved = { text: START, tests: [['Fatima Siddiqui', 'refund', 4182, true], ['Fatima Siddiqui', 'refund', 4181, false], ['Grace Whitlock', 'refund', 4178, true], ['Grace Whitlock', 'refund', 4182, false], ['Henry Doyle', 'cancel', 4182, false]] };
+let rules = parse(START), tests = structuredClone(saved.tests), err = null, tr = { who: 'Ben Carter', act: 'refund', no: 4182 }, trying = false;
+const ta = $('text'), ord = (no) => O4.find((o) => o.no === no), right2 = (t) => decide(rules, byName(t[0]), t[1], ord(t[2])).yes === t[3];
+const btn = (k, i, words, label) => `<button class="ui-btn ui-btn--sm" data-ui-menu="pick" data-pick="${k}" data-i="${i}" aria-label="${label}: ${esc(words)}"><span>${esc(words)}</span>${ui.icon('chevron-down', 'sm')}</button>`;
+const sel = (at, l, v, label) => `<span class="ui-select ui-select--sm"><select ${at} aria-label="${label}">${l.map(([a, b]) => `<option value="${esc(String(a))}"${String(a) === String(v) ? ' selected' : ''}>${esc(b)}</option>`).join('')}</select></span>`;
+function drawForm() { const blame = new Set(err ? [] : tests.filter((t) => !right2(t)).map((t) => decide(rules, byName(t[0]), t[1], ord(t[2])).by));
+  $('old').hidden = !err; $('form').inert = !!err; $('add').disabled = !!err;
+  $('form').innerHTML = rules.map((x, i) => `<div class="r${blame.has(i + 1) ? ' is-hit' : ''}" role="group" aria-label="Rule ${i + 1}"><span class="r__l">Rule ${i + 1}</span><div class="r__v r__top">${sel(`data-never="${i}"`, [[0, 'Allow'], [1, 'Never']], +x.never, 'Allow or never')}${btn('who', i, list(x.who.map(rname)), 'Who')}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-del="${i}" aria-label="Delete rule ${i + 1}">${ui.icon('trash', 'sm')}</button></div>
+    <span class="r__l">May</span><div class="r__v">${btn('may', i, cap(list(x.may)), 'May')}${sel(`data-on="${i}"`, THINGS.map((t) => [t, t]), x.on, 'Things')}</div>
+    <span class="r__l">Only if</span><div class="r__v">${x.when.map(([f, op, v], k) => `<span class="cond">${sel(`data-c="${i}.${k}.0"`, Object.entries(FIELDS).map(([a, b]) => [a, b[0]]), f, 'Field')}${sel(`data-c="${i}.${k}.1"`, FIELDS[f][1].map((o) => [o, OPW[o]]), op, 'Compare')}${FIELDS[f][2] === 'num' ? `<input class="ui-input ui-input--sm ui-input--num" data-c="${i}.${k}.2" value="${v}" inputmode="decimal" aria-label="Amount in dollars">` : sel(`data-c="${i}.${k}.2"`, FIELDS[f][2].map((o) => [o, VAL[o]]), v, 'Value')}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-nocond="${i}.${k}" aria-label="Remove this condition">${ui.icon('x', 'sm')}</button></span>`).join('')}<button class="ui-btn ui-btn--ghost ui-btn--sm" data-cond="${i}">${ui.icon('plus', 'sm')}Condition</button></div></div>`).join('') || '<p class="ui-muted">No rules. Nobody may do anything.</p>'; }
+function drawText() { const n = ta.value.split('\n').length; ta.rows = Math.max(12, n); $('gut').innerHTML = Array.from({ length: Math.max(12, n) }, (_, i) => `<b class="${err?.line === i + 1 ? 'is-bad' : ''}">${i + 1}</b>`).join(''); $('ed').classList.toggle('is-bad', !!err); ta.setAttribute('aria-invalid', !!err); $('terr').hidden = !err; if (err) $('terr').innerHTML = `${ui.icon('alert', 'sm')}<span>Line ${err.line}: ${esc(err.say)}</span>`; }
+const line = (t) => `${t[0]} ${{ see: 'sees', change: 'changes', cancel: 'cancels', refund: 'refunds' }[t[1]]} order ${t[2]}`, about = (t) => { const p = byName(t[0]), o = ord(t[2]); return `${role(p.role).name}. ${o.cust}, ${ui.money(o.total)}, ${o.owner === p.name ? 'own customer' : o.owner ? `${o.owner.split(' ')[0]}’s customer` : 'nobody’s customer'}`; };
+function drawTests() { const off = err ? 0 : tests.filter((t) => !right2(t)).length; $('sh').textContent = err ? 'Tests wait for the text' : off ? `${off} of ${tests.length} tests ${off === 1 ? 'fails' : 'fail'}` : tests.length ? `All ${tests.length} tests pass` : 'No tests yet';
+  $('tests').innerHTML = tests.map((t, i) => { const r = decide(rules, byName(t[0]), t[1], ord(t[2])), ok = r.yes === t[3]; return `<li class="${err ? 'is-wait' : ok ? '' : 'is-off'}">${ui.icon(err ? 'clock' : ok ? 'check' : 'x-circle')}<span>${esc(line(t))}<small>${esc(about(t))}</small></span><span class="got">${err || ok ? `Should be ${t[3] ? 'yes' : 'no'}` : `Should be ${t[3] ? 'yes' : 'no'}, is ${r.yes ? 'yes' : 'no'}`}<small>${err ? '' : r.by ? `${rules[r.by - 1].never ? 'Forbidden' : 'Allowed'} by rule ${r.by}` : 'No rule allows it'}</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-deltest="${i}" aria-label="Delete this test: ${esc(line(t))}">${ui.icon('x', 'sm')}</button></li>`; }).join('');
+  if (trying) drawTry(); const ch = ta.value !== saved.text || JSON.stringify(tests) !== JSON.stringify(saved.tests); $('sb').hidden = !ch; $('sb-t').textContent = err ? `Line ${err.line} cannot be read` : off ? `${off === 1 ? '1 test fails' : `${off} tests fail`}. Change the rule or the test, then save` : 'Not saved. All tests pass'; }
+function drawTry() { const p = byName(tr.who), r = decide(rules, p, tr.act, ord(tr.no)), has = tests.some((t) => t[0] === tr.who && t[1] === tr.act && t[2] === tr.no); $('try').innerHTML = `<span>May</span>${sel('data-t="who"', PEOPLE.map((q) => [q.name, `${q.name}, ${role(q.role).name}`]), tr.who, 'Person')}${sel('data-t="act"', ACTS.map((a) => [a, a]), tr.act, 'Action')}${sel('data-t="no"', O4.map((o) => [o.no, `order ${o.no}, ${ui.money(o.total)}, ${o.cust}`]), tr.no, 'Order')}<p role="status">${err ? 'Waits for the text' : `<b class="${r.yes ? 'yes' : 'no'}">${r.yes ? 'Yes' : 'No'}.</b> ${r.by ? `${rules[r.by - 1].never ? 'Forbidden' : 'Allowed'} by rule ${r.by}.` : 'No rule allows it.'}`}</p>${err ? '' : has ? '<span class="ui-muted">Kept as a test</span>' : `<button class="ui-btn ui-btn--sm" data-keep="1">Right, keep as a test</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-keep="0">It should be ${r.yes ? 'no' : 'yes'}</button>`}`; }
+const rest = () => { drawText(); drawTests(); };
+/* The form changed: write the text new, with undo. The text changed: draw the form new */
+function fromForm(back) { ui.write(ta, toText(rules)); err = null; try { parse(ta.value); } catch (e) { if (!e.line) throw e; err = e; } drawForm(); rest(); if (back) $('form').querySelector(back)?.focus({ preventScroll: true }); }
+let own = false; ta.addEventListener('input', () => { if (own) return; err = null; try { rules = parse(ta.value); } catch (e) { if (!e.line) throw e; err = e; } drawForm(); rest(); });
+const formChange = (back) => { own = true; try { fromForm(back); } finally { own = false; } };
+ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); const a = ta.selectionStart, l = ta.value.slice(0, a).split('\n').pop(); document.execCommand('insertText', false, `\n${l.trim() ? '  ' : ''}`); } });
+$('form').addEventListener('change', (e) => { const t = e.target, d = t.dataset;
+  if (d.never) { rules[d.never].never = t.value === '1'; formChange(`[data-never="${d.never}"]`); } if (d.on) { rules[d.on].on = t.value; formChange(`[data-on="${d.on}"]`); }
+  if (d.c) { const [i, k, j] = d.c.split('.').map(Number), c = rules[i].when[k]; if (j === 0) rules[i].when[k] = [t.value, FIELDS[t.value][1][0], t.value === 'total' ? '200' : FIELDS[t.value][2][0]]; else c[j] = j === 2 && c[0] === 'total' ? String(parseFloat(t.value.replace(/[^\d.]/g, '')) || 0) : t.value; const f = document.activeElement?.dataset?.c; setTimeout(() => formChange(f ? `[data-c="${f}"]` : ''), 0); } });
+$('form').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.cond) { rules[d.cond].when.push(['total', '<=', '200']); formChange(`[data-c="${d.cond}.${rules[d.cond].when.length - 1}.0"]`); } if (d.nocond) { const [i, k] = d.nocond.split('.'); rules[i].when.splice(k, 1); formChange(`[data-cond="${i}"]`); }
+  if (d.del) { const was = structuredClone(rules); rules.splice(d.del, 1); if (!rules.length) { rules = was; ui.toast('Keep at least one rule', { kind: 'warn' }); return; } formChange(); $('add').focus(); ui.toast(`Rule ${+d.del + 1} deleted`, { action: 'Undo', onAction() { rules = was; formChange(); } }); } });
+$('add').onclick = () => { rules.push({ never: false, who: ['viewer'], may: ['see'], on: 'orders', when: [] }); formChange(`[data-pick="who"][data-i="${rules.length - 1}"]`); };
+/* one menu for who and may: it is filled just before it opens, ticks stay open */
+let at = null; document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-pick]'); if (!b) return; at = [b.dataset.pick, +b.dataset.i]; const [k, i] = at, l = k === 'who' ? [...RID, 'everyone'] : ACTS; $('pick').innerHTML = l.map((v) => `<button class="ui-menu__item" role="menuitemcheckbox" data-v="${v}" aria-checked="${rules[i][k].includes(v)}">${ui.icon('check')}<span>${k === 'who' ? rname(v) : cap(v)}</span></button>`).join(''); }, true);
+$('pick').addEventListener('click', (e) => { const v = e.target.closest('[data-v]')?.dataset.v; if (!v) return; const [k, i] = at, l = k === 'who' ? [...RID, 'everyone'] : ACTS, now = rules[i][k], next = v === 'everyone' ? ['everyone'] : l.filter((q) => (q === v) !== now.includes(q) && q !== 'everyone'); if (!next.length) return; rules[i][k] = next; formChange(); [...$('pick').children].forEach((m) => m.setAttribute('aria-checked', next.includes(m.dataset.v))); });
+$('pick').addEventListener('toggle', (e) => { if (e.newState === 'closed' && at) $('form').querySelector(`[data-pick="${at[0]}"][data-i="${at[1]}"]`)?.focus({ preventScroll: true }); });
+$('tryb').onclick = () => { trying = !trying; $('try').hidden = !trying; $('tryb').setAttribute('aria-expanded', trying); if (trying) { drawTry(); $('try').querySelector('select').focus(); } };
+$('try').addEventListener('change', (e) => { const k = e.target.dataset.t; tr[k] = k === 'no' ? +e.target.value : e.target.value; drawTry(); $('try').querySelector(`[data-t="${k}"]`).focus(); });
+$('try').addEventListener('click', (e) => { const k = e.target.closest('[data-keep]')?.dataset.keep; if (!k) return; const y = decide(rules, byName(tr.who), tr.act, ord(tr.no)).yes; tests.push([tr.who, tr.act, tr.no, k === '1' ? y : !y]); drawTests(); $('try').querySelector('select').focus(); });
+$('tests').addEventListener('click', (e) => { const i = e.target.closest('[data-deltest]')?.dataset.deltest; if (!i) return; const was = [...tests]; tests.splice(i, 1); drawTests(); ($('tests').querySelectorAll('button')[Math.min(i, tests.length - 1)] || $('tryb')).focus(); ui.toast('Test deleted', { action: 'Undo', onAction() { tests = was; drawTests(); } }); });
+$('drop').onclick = () => { const was = [ta.value, tests]; const put = (t, l) => { own = true; ui.write(ta, t); own = false; tests = l; err = null; try { rules = parse(t); } catch (e) { err = e; } drawForm(); rest(); }; put(saved.text, structuredClone(saved.tests)); $('h').focus({ preventScroll: true }); ui.toast('Changes discarded', { action: 'Undo', onAction() { put(...was); } }); };
+$('save').onclick = () => { if (err) { ta.focus(); const p = ta.value.split('\n').slice(0, err.line - 1).join('\n').length + (err.line > 1 ? 1 : 0); ta.setSelectionRange(p, p + ta.value.split('\n')[err.line - 1]?.length); return; } if (tests.some((t) => !right2(t))) { $('tests').querySelector('.is-off').scrollIntoView({ block: 'center' }); $('tests').querySelector('.is-off button').focus({ preventScroll: true }); ui.say($('sb-t').textContent); return; } const was = saved; saved = { text: ta.value, tests: structuredClone(tests) }; drawTests(); $('h').focus({ preventScroll: true }); ui.toast('Rules saved. They count from the next page people open.', { kind: 'good', action: 'Undo', onAction() { saved = was; tests = structuredClone(was.tests); own = true; ui.write(ta, was.text); own = false; rules = parse(was.text); drawForm(); rest(); } }); };
+let first = START; if (S === 'test-fails') first = START.replace('on orders\n  if total <= 200\n\nallow sales', 'on orders\n  if total <= 2000\n\nallow sales'); if (S === 'text-error') first = START.replace('allow service', 'allow servise'); if (S === 'never') first = `${START}\n\nnever everyone\n  to refund, cancel\n  on orders\n  if status is sent`; if (S === 'try-somebody') { trying = true; $('try').hidden = false; $('tryb').setAttribute('aria-expanded', true); }
+ta.value = first; try { rules = parse(first); } catch (e) { err = e; } drawForm(); rest();
+</script>
+</body>
+</html>

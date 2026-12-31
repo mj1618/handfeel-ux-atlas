@@ -3,7 +3,7 @@
 
 Describe the person in a sentence. Check the draft, swap exercises, then send it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Coaches who write many plans and know what a good one looks like
@@ -77,3 +77,4 @@ Days under each other. The change field and its button take the full width.
 - [Workout builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/workout-builder.md): Drag exercises into blocks, then type sets, reps and rest. The length adds up on top.
 - [Ready-made workout plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/ready-made-plans.md): Pick a plan by days a week, choose your training days and a start date.
 - [AI product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen.md): Get work done with an AI, and stay sure of the result.
+- Alternative to [Swap an exercise](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/swap-an-exercise.md): Say why you cannot do it, pick a similar one, and swap it for today or for good.

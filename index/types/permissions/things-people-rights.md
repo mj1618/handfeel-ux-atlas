@@ -3,7 +3,7 @@
 
 Tick the things, the people and the rights. One sentence says what will change before you give it.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Many things for many people at once: a new project, a new team, files for an audit.

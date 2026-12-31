@@ -4,7 +4,7 @@
 Note what you did for your body today and see whether you are getting closer to your goal.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-15 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: fitness tracker, health tracker, daily habits, streaks, hydration tracker, weight tracker, workout log, home exercise plan, sleep summary, sleep report, sleep stages, sleep tracker, hypnogram, breathing exercise, breathing guide, paced breathing, box breathing, breathing circle, meditation timer, readiness score, recovery score, training readiness, body battery, health metric detail, heart rate history, health measure page, screen time report, digital wellbeing report, app usage list, app time limit, body measurements log, body measurements tracker, body measures tracking, waist and hip tracker, tape measure log, progress check.
+20 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: fitness tracker, health tracker, daily habits, streaks, hydration tracker, weight tracker, workout log, home exercise plan, sleep summary, sleep report, sleep stages, sleep tracker, hypnogram, breathing exercise, breathing guide, paced breathing, box breathing, breathing circle, meditation timer, readiness score, recovery score, training readiness, body battery, health metric detail, heart rate history, health measure page, screen time report, digital wellbeing report, app usage list, app time limit, body measurements log, body measurements tracker, body measures tracking, waist and hip tracker, tape measure log, progress check, custom measure, custom metric, custom biometric, own unit, custom habit, new habit, create a habit, goal setup, habit stacking, after I, I will, tiny habit, routine builder, morning and evening routine, skin care routine, beauty routine, routine timer, health age, biological age, body age, fitness age, cardiovascular age, daily score card, baseline calibration, learning period, calibration days, not enough data yet.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -24,6 +24,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody wants to follow one measure, from a single hour to a whole year: **One measure, from day to year** (`one-measure-day-to-year`). The same page zooms from day to year, with the usual band behind the figures.
 - If people want to know where their phone time goes, and to cap one app: **Screen time, with a limit per app** (`screen-time-report`). The limit is set on the bar of the app, and it says how often it would have stopped them.
 - If the scale stands still, but people want to see whether their body changes: **Body measurements on a figure** (`body-measurements`). A figure shows the change part by part, and the weight stands in the same sentence. Not tested yet.
+- If people want to follow something the app does not know, such as cups of coffee: **Track something of your own** (`track-your-own-measure`). They choose the kind, unit and goal, and see the entry and the chart before saving.
+- If somebody starts a new habit and has dropped others before: **New habit tied to an old one** (`new-habit-after-an-old-one`). It hangs on something they do anyway, and starts small enough for a bad day.
+- If things must be done in an order, with waiting in between: **Routine in steps (morning and evening)** (`steps-in-order-with-waiting-times`). It knows which steps are for today, and counts the minutes to the next.
+- If a new watch cannot give a fair score yet: **First days while the tracker learns** (`first-days-of-learning`). It says how many nights are missing and what can be read today, instead of guessing.
+- If people ask what their habits do to them over months, not today: **Health age against real age** (`body-age`). One figure beside the real age, and each habit shows its share of it.
 
 ## Compare
 
@@ -44,6 +49,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Ready to train, or rest today | Nothing, or how you feel | 1 press | Hard, easy or rest today | Good | High: device data, a model |
 | Screen time, with a limit per app | Nothing, or a limit | 2 presses | Which apps take the time | Not needed | High: needs system access |
 | Body measurements on a figure | Six figures from a tape | About 3 minutes | Which part changed | Fair, tape in hand | Medium: drawn figure |
+| Track something of your own | Kind, unit, goal, once | 1 press, set-up 1 minute | How often within your goal | Good | Medium: entry follows kind |
+| New habit tied to an old one | Two halves of a sentence | 30 seconds, once | When to do what | Not needed | Low |
+| Routine in steps (morning and evening) | Steps, days, waiting minutes | 1 press per step | What now, how long yet | Good: large buttons | Medium: order, timer |
+| First days while the tracker learns | Nothing, wear the watch | None | When scores can be trusted | Not needed | Low, limits must be honest |
+| Health age against real age | Nothing, or a trial value | None | Which habit costs years | Not needed | High: research, months of data |
 
 ## Options
 
@@ -122,6 +132,31 @@ Time on the phone per day and app, with a limit you set on the bar itself. Best 
 Press waist, arm or hips on a figure, type what the tape says, and see what changed. Best for: People who train or change how they eat, and measure every week or two. Trainers with clients. Avoid when: One figure is enough, or people have an eating disorder.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/body-measurements.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/body-measurements.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/body-measurements-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/body-measurements.html)
 
+### 16. Track something of your own (`track-your-own-measure`)
+
+Name it, say number, yes or no, or 0 to 10, and see at once how you enter it and its chart. Best for: Apps where people want to follow something nobody planned for: coffee, back pain, money spent on lunch. Avoid when: The measure is one of the usual ones, such as weight or water. A page made for it is quicker.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/track-your-own-measure.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/track-your-own-measure.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/track-your-own-measure-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/track-your-own-measure.html)
+
+### 17. New habit tied to an old one (`new-habit-after-an-old-one`)
+
+Build one sentence: after something I already do, I will do something small. Best for: The first minute with a habit app, and coaches who set up a habit with somebody. Avoid when: The habit has a fixed time or place anyway, such as a class or a tablet at 8 am. Use a reminder.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/new-habit-after-an-old-one.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/new-habit-after-an-old-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/new-habit-after-an-old-one-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/new-habit-after-an-old-one.html)
+
+### 18. Routine in steps (morning and evening) (`steps-in-order-with-waiting-times`)
+
+Steps in a line with the days they are used and minutes to wait, then one at a time on screen. Best for: Skin care, hair care, physiotherapy at home, opening and closing a shop: things with an order. Avoid when: The order does not matter. Ticks in a habit tracker are enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/steps-in-order-with-waiting-times.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/steps-in-order-with-waiting-times.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/steps-in-order-with-waiting-times-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/steps-in-order-with-waiting-times.html)
+
+### 19. First days while the tracker learns (`first-days-of-learning`)
+
+Shows how many nights are still missing, what each one unlocks, and what you can read today. Best for: Watches, rings and any product whose scores compare you with yourself. Avoid when: Scores compare with other people and work from the first day.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/first-days-of-learning.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/first-days-of-learning.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/first-days-of-learning-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/first-days-of-learning.html)
+
+### 20. Health age against real age (`body-age`)
+
+The age of your body beside your real age, and which habits add or take away years. Best for: Watches and health plans that look at months, for people who want one reason to change something. Avoid when: People are ill or easily worried, or there are only a few weeks of data.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/body-age.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/body-age.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/body-age-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/body-age.html)
+
 ## Pitfalls
 
 - A streak that falls to zero after one missed day. Show days out of the last 30, and let people skip on purpose.
@@ -137,6 +172,8 @@ Press waist, arm or hips on a figure, type what the tape says, and see what chan
 - A low score in red for a short night. Say what was different and leave it there.
 - A readiness score without its reasons. People follow it blindly or stop believing it.
 - Green for less and red for more. A thicker arm may be the goal: write "0.5 more" and leave the verdict out.
+- An age of the body with one decimal and no word on how it was worked out.
+- A greyed or rough score in the first days. People remember it as their score.
 
 ## Often used with it
 

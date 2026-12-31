@@ -3,7 +3,7 @@
 
 Who decides, who is on duty, and who else treats or helps this patient, each with a way to call.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Patients with several doctors, nurses and helpers, and anybody who must reach the right one quickly.
@@ -81,3 +81,4 @@ The two people stand above each other with full-width buttons. Rows keep Call; M
 - [Who is on call now](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-call-schedules/who-is-on-call-now.md) in On-call schedules and escalation: Every team with the person on duty now, until when, who is next, and a call button.
 - [Patient banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/patient-banner.md): A strip that stays on top with name, birth date, number and allergies.
 - [Share your record with a doctor or family](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/share-with-doctor-or-family.md) in Health record and test result pages: Choose who, which parts and until when; beside it you see exactly what they will see.
+- Alternative to [Wishes about care (advance directive)](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/wishes-about-care.md): What to do if her heart stops, who decides for her, the signed paper, and a question at each stay.

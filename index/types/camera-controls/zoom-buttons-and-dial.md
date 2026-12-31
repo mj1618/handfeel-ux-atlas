@@ -3,7 +3,7 @@
 
 Press .5, 1 or 3 to jump closer. Drag over them and a dial sets it exactly.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any camera on a phone, and small print such as labels and serial numbers.
@@ -79,3 +79,4 @@ The same, with pinching as well. The overview is smaller.
 
 - [Camera mode carousel](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls/camera-mode-carousel.md): Photo, video and other modes in a strip under the picture. Swipe or press to change.
 - [Meter reading scanner](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture/meter-reading-scanner.md) in Camera scanners: Point at the meter; it reads the numbers and compares them with last time.
+- Alternative to [Panorama with a guiding arrow](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls/panorama-with-arrow.md): Turn slowly and keep the arrow on the line, while one wide picture grows behind it.

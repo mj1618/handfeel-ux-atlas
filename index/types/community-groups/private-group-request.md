@@ -3,7 +3,7 @@
 
 Outsiders see what the group is and a short form. Organisers read the answers and let people in.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Groups for trade customers, parents of a class, members of a plan, or people with the same illness
@@ -77,5 +77,5 @@ Picture, name, text and organisers, then the form without a box, one column.
 - [Group page with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups/group-page-with-tabs.md): The group’s name and Join on top; posts, events, members and rules each in a tab.
 - [Groups directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups/groups-directory.md): Cards with the faces of members, size and activity. Press Join on the card.
 - Alternative to [Who can see and reply picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/feed-controls/post-audience-picker.md) in Feed controls: A button beside Post says who will see it. Press it to change that, and who may reply.
+- Alternative to [Small group finder: groups that meet near me](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups/meets-near-me-on-this-day.md): Choose evening, distance and who with, then ask the leader whether you may visit once.
 - Alternative to [Community rules with a tick](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/rules-before-joining.md) in Product support and safety pages: Read five short rules, tick once and you are in.
-- Alternative to [Membership questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/join-questions.md) in Product support and safety pages: Answer three questions, and an admin reads them before letting you in.

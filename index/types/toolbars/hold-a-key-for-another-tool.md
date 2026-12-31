@@ -3,7 +3,7 @@
 
 Hold E and the pen is an eraser. Let go and it is a pen again.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Drawing, markup, design and map tools, used for hours with one hand on the keyboard.

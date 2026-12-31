@@ -3,7 +3,7 @@
 
 The current set fills the screen; one big button, then the rest counts down.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Beginners, coached plans, and phones that lie on the floor or stand on a machine.

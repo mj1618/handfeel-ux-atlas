@@ -3,7 +3,7 @@
 
 You mark first. Then you see only where the AI came to another level, and why.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marking-with-rubrics.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marking-with-rubrics.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. AI marking tools show their mark first, so teachers check it instead of judging the work, and small mistakes slip through. Universities solve this between people with double-blind marking. This brings it to one teacher: judge first, then see only the differences. Closest: double-blind marking, and AI used for quality assurance in exams. It fails if teachers set marks without care because "the AI will tell", or when the AI is wrong so often that people press Keep without reading.

@@ -3,7 +3,7 @@
 
 How many reviews are done, and who holds up the rest, with one button to remind them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: HR, or an owner, in the weeks when all reviews are due. From about fifteen people on.

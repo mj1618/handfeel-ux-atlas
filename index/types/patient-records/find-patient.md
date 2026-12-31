@@ -3,7 +3,7 @@
 
 One box takes a name, birth date, phone or number and warns about namesakes.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reception, phone calls and any staff who open many records a day

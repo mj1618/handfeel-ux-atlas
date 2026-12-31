@@ -4,7 +4,7 @@
 Play a board or card game on the screen: see which moves are allowed, make one, and know whose turn it is.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: chess board, online chess, chess or board game screen, promotion picker, choose piece, board editor, set up position, go board, territory view, card table, card game, solitaire, patience, klondike, poker, crazy eights, card table layout, play field, game board, board game table, digital board, noughts and crosses, tic-tac-toe, four in a row, baduk, turn-based game.
+8 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: chess board, online chess, chess or board game screen, promotion picker, choose piece, board editor, set up position, go board, territory view, card table, card game, solitaire, patience, klondike, poker, crazy eights, card table layout, play field, game board, board game table, digital board, noughts and crosses, tic-tac-toe, four in a row, baduk, turn-based game, chess clock, game clock, two timers, chess timer, blitz timer.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -13,6 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one person plays alone with a pack of cards: **Solitaire card table** (`solitaire-table`). One tap sends a card to its place, so a game goes fast even on a phone.
 - If pieces are only added, never moved, and everybody should understand it at once: **Tic-tac-toe and four in a row board** (`tic-tac-toe-board`). One press makes a move. There is nothing to pick up.
 - If several people play and each holds cards the others must not see: **Card table with your hand** (`hand-of-cards`). Your cards are large at the bottom, the others show only a count and whose turn it is.
+- If people play on a real board and each has only so much time to think: **Two clocks for a game (chess clock)** (`two-clocks`). One press ends your time and starts the other, and nobody has to watch the clock.
 - If players know the names of the squares, or play without a mouse or without seeing the board: **Chess played by typing** (`chess-by-typing`). A typed move is exact, fast, and works with a screen reader.
 - If the winner is the one who holds more of the board, so both must agree on the count: **Go board with scoring** (`go-board-with-scoring`). It proposes the count and lets both correct it before it stands.
 - If people set up a puzzle, a lesson or a position from a book: **Chess board editor** (`chess-board-editor`). Any piece goes anywhere, and it says what still makes the position impossible.
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Solitaire card table | One tap, or drag | Hint on request | None | One tap | Good, needs large corners | High: rules, hints, layout |
 | Tic-tac-toe and four in a row board | One press | Pale mark on hover | One, in turns | One press | Very good | Low |
 | Card table with your hand | Press a card, or drag up | Fitting cards stand higher | Two to five, seats around | One press | Good up to 10 cards | Medium, high with real players |
+| Two clocks for a game (chess clock) | On your own board | Nothing, it only counts | One, across the table | One press on half the screen | Very good, lies between you | Low |
 | Chess played by typing | Type Nf3 | List while you type | One, in turns | Fast if you know it | Needs its own keys | Medium on top of chess |
 | Go board with scoring | One press on a crossing | Says why when refused | One, in turns | One press | Good at 9 by 9 only | High: captures and counting |
 | Chess board editor | Choose a piece, press squares | Everything is, then checked | None | One press each | Good | Medium |
@@ -51,17 +53,22 @@ Press a cell and your mark is there. In four in a row, press a column and the di
 Your cards lie open at the bottom. The ones you may play stand higher. The others sit around. Best for: Card games for two to five with hidden hands: rummy, hearts, crazy eights, poker. Avoid when: Playing alone, or games without hidden cards.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games/hand-of-cards.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/board-and-card-games/previews/hand-of-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/board-and-card-games/previews/hand-of-cards-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/board-and-card-games/hand-of-cards.html)
 
-### 5. Chess played by typing (`chess-by-typing`)
+### 5. Two clocks for a game (chess clock) (`two-clocks`)
+
+Each player has a clock. Press yours when you have moved, and the other one starts. Best for: Chess, Go, draughts and word games on a real board, with one phone or tablet between two people. Avoid when: The game is on the screen already. Then the move itself changes the clock.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games/two-clocks.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/board-and-card-games/previews/two-clocks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/board-and-card-games/previews/two-clocks-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/board-and-card-games/two-clocks.html)
+
+### 6. Chess played by typing (`chess-by-typing`)
 
 Type a move such as Nf3. While you type, the moves that fit are listed and shown on the board. Best for: Club players, fast games on a keyboard, and people who cannot see or point. Avoid when: Beginners who do not know the names of the squares.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games/chess-by-typing.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/board-and-card-games/previews/chess-by-typing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/board-and-card-games/previews/chess-by-typing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/board-and-card-games/chess-by-typing.html)
 
-### 6. Go board with scoring (`go-board-with-scoring`)
+### 7. Go board with scoring (`go-board-with-scoring`)
 
 Place stones on the crossings. After both pass, each point shows whose it is and the sum stands beside. Best for: Go, and other games where the held area decides. Avoid when: The score is plain from the start.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games/go-board-with-scoring.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/board-and-card-games/previews/go-board-with-scoring.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/board-and-card-games/previews/go-board-with-scoring-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/board-and-card-games/go-board-with-scoring.html)
 
-### 7. Chess board editor (`chess-board-editor`)
+### 8. Chess board editor (`chess-board-editor`)
 
 Choose a piece and press squares to place it. It says at once if the position cannot be played. Best for: Teachers, puzzle makers, and going on with a game from a book or a real board. Avoid when: People only want to play.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games/chess-board-editor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/board-and-card-games/previews/chess-board-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/board-and-card-games/previews/chess-board-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/board-and-card-games/chess-board-editor.html)
@@ -78,9 +85,10 @@ Choose a piece and press squares to place it. It says at once if the position ca
 - Letting the page scroll away under a drag. Only own pieces and cards may stop the scroll.
 - Turning a pawn into a queen without asking. Sometimes a knight wins.
 - A dead end without a word. Say when no helpful move is left.
+- A clock that answers when the finger is lifted, or that takes a press on the wrong side. It must react on touch, and only the running side counts.
 
 ## Often used with it
 
-[Game screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md), [Band, video game and esports websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md), [Game scores and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md), [Game setup and controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md), [Puzzles and mini games](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md)
+[Game screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md), [Band, video game and esports websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md), [Game scores and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md), [Game setup and controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md), [Puzzles and mini games](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=board-and-card-games. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games.json

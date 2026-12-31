@@ -3,7 +3,7 @@
 
 Good people you could not take, with the reason and a date to write. A new job names who fits.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies that hire for the same jobs again and again.

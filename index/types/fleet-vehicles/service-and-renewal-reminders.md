@@ -3,7 +3,7 @@
 
 Everything due for all vehicles in one list, by date, with Book or Renew in each row.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Whoever keeps several vehicles legal and running.
@@ -76,3 +76,4 @@ Cards: job, when, and the button at the right. The booking window is a sheet.
 - [List of service visits owed](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-service-plans/visits-owed.md) in Customer equipment and service agreements: Every visit that is agreed but not booked, by area. Choose some and book them for one day.
 - [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md): Tell someone about a thing again when they can act on it.
 - Alternative to [Drivers and their papers](https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles/drivers-and-papers.md): A row per driver: what they may drive, and when licence and health check end. Not allowed today is on top.
+- Alternative to [Tyre pressure on a drawing of the vehicle](https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles/tyres-on-a-drawing.md): The vehicle from above with the pressure at each wheel. The one that needs air is red.

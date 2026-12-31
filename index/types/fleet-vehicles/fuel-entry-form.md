@@ -3,7 +3,7 @@
 
 The driver types kilometres, litres and money at the pump, and is told at once if a number looks wrong.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Drivers who pay with their own money or a normal bank card, on a phone.

@@ -3,7 +3,7 @@
 
 A slim strip at the bottom says whether it is saved, how much there is, and how large you see it.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors, tables, maps and other windows where people work for a long time.
@@ -80,3 +80,4 @@ Saved, words, zoom and “…”. The rest is behind “…”. The bar gives wa
 - [Basic toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/basic-toolbar.md): One row of grouped tools above the content. All of them are always in sight.
 - [Offline banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/offline-banner.md) in Offline, sync and live presence: A line at the top says you are offline, what still works, and when it tries again.
 - [Overflow toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/folds-into-more.md): When the row gets narrow, the least used tools move into a More menu.
+- Alternative to [Global status bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/state-of-all-systems-on-top.md): A dark bar above every page: a mark for each system, open alarms, the clock and who is on duty.

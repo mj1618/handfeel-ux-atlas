@@ -3,7 +3,7 @@
 
 Managers down, ratings across, names in the squares. See who rates higher than the rest.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A meeting of managers before any rating is told, when ratings touch pay or promotion.
@@ -76,6 +76,6 @@ A menu chooses the manager. The four ratings stand under each other with their n
 
 - [Performance review form](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/performance-review-form.md): Goal by goal: the result, what the employee said, and the manager's rating beside it.
 - [Review progress tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/review-progress-tracker.md): How many reviews are done, and who holds up the rest, with one button to remind them.
+- Alternative to [Review template: measures, levels and weights](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/what-is-judged-and-how.md): For each role: what is judged, how much it counts, and what each level means. Then try it.
 - Alternative to [Skills matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/skills-and-gaps.md): People down, skills across, the level in each square, and beside it the gaps that need closing.
 - Alternative to [Promotion or change of role](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/new-role-and-pay.md): The new role, manager and pay stand beside the old ones, start on a day, and go out for approval.
-- Alternative to [Pay review grid with live budget](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/pay-review-grid.md) in Job levels, salary parts and raises: A row for each person: type the raise in percent or dollars and see what is left of the budget.

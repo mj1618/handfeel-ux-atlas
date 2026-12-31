@@ -3,7 +3,7 @@
 
 A slider in each row, and the sound runs along inside its track.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Video and sound editors, screen recorders and call settings where each track is a row.
@@ -76,3 +76,4 @@ Speaker, name and number stand in the first line, the slider runs over the full 
 - [Channel fader with level meter](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels/channel-fader.md): An upright fader for each sound, with its meter beside it. Double-click goes back to 0.
 - [Fill slider](https://mj1618.github.io/handfeel-ux-atlas/index/types/sliders-and-pads/fill-slider.md) in Sliders and pads that show the effect: A tall bar you fill up or down with your finger, for light or sound.
 - [Lower the music under the voice](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-voice-for-videos/lower-music-under-voice.md) in Music and voice-over for videos: One switch turns the music down whenever someone speaks, and says if it is enough.
+- Alternative to [Mixing desk](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels/mixing-desk.md): A strip for each sound with treble, bass, left or right, mute, solo and level, sorted into groups.

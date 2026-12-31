@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permit to work for one risky job</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 200px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.name { border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; padding: 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; min-height: 24px; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-good { color: var(--good); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; }
+.ui-dialog .ui-dl { margin: 0; }
+h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+.mid { max-width: 1000px; margin-inline: auto; width: 100%; }
+.ui-segment { overflow-wrap: normal; } .ui-segment button { white-space: nowrap; } .ui-dialog__body { padding-top: 6px; }
+.t-high { background: color-mix(in oklab, var(--bad) 20%, var(--surface)); } .t-mid { background: color-mix(in oklab, var(--warn) 15%, var(--surface)); } .t-low { background: var(--surface-2); }
+/* this option */
+.pg { max-width: 760px; margin-inline: auto; width: 100%; }
+.now { display: grid; gap: 4px; padding: 20px 24px; border-radius: var(--r-lg); background: var(--surface-2); } .now b { font: var(--fw-strong) 40px/48px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .now.open { background: color-mix(in oklab, var(--good) 14%, var(--surface)); } .now.soon { background: color-mix(in oklab, var(--warn) 18%, var(--surface)); } .now.stop { background: color-mix(in oklab, var(--bad) 16%, var(--surface)); } .now .acts { padding-top: 12px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.cond { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-press); } .cond li { border-bottom: 1px solid var(--line); } .cond label { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 56px; padding: 8px 4px; cursor: pointer; } .cond small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .cond input { width: 22px; height: 22px; } .cond .t { font-size: var(--fs-13); color: var(--text-muted); text-align: right; } .cond .ro { cursor: default; }
+.sig { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .sig > div { display: grid; gap: 6px; align-content: end; min-height: 104px; border-bottom: 1.5px solid var(--text-muted); padding-bottom: 8px; } .sig .nm { font: italic 400 24px/32px Georgia, serif; } .sig .ui-btn { justify-self: start; }
+.tick { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; border-top: 1px dashed var(--line-press); padding-top: 16px; } .facts { margin: 0; }
+@media (max-width: 640px) { .cond label { grid-template-columns: 24px minmax(0, 1fr); } .cond .t { grid-column: 2; text-align: left; } .now .acts .ui-btn { flex: 1 1 100%; min-height: 48px; } .sig { grid-template-columns: minmax(0, 1fr); gap: 8px; } .sig > div { min-height: 84px; } .sig .ui-btn { min-height: 48px; } .now { padding: 16px; } .now b { font-size: 32px; line-height: 40px; } }
+</style>
+</head>
+<body>
+<main class="ui-page pg">
+  <header class="head"><div><p>Hot work permit 118</p><h1>Weld the rail at the loading ramp</h1></div></header>
+  <section class="now" id="now" tabindex="-1" aria-label="State of the permit"></section>
+  <dl class="ui-dl ui-dl--start facts"><dt>Where</dt><dd>Warehouse, ramp 2. Nowhere else</dd><dt>Who works</dt><dd>Jonah Weiss, with Weston Metalwork</dd><dt>When</dt><dd id="when"></dd></dl>
+  <section class="ui-stack ui-stack--sm"><h2 class="h" id="ch"></h2><ul class="cond" id="cond"></ul></section>
+  <section class="ui-stack ui-stack--sm"><h2 class="h" id="sh"></h2><div class="sig" id="sig"></div></section>
+  <section class="ui-stack ui-stack--sm" id="hs" hidden><h2 class="h">What happened</h2><ol class="ui-timeline" id="hist"></ol></section>
+  <div class="tick"><span class="ui-small ui-muted">To try it out, <span id="clk" class="num"></span>:</span><button class="ui-btn ui-btn--sm" data-min="15">15 minutes later</button><button class="ui-btn ui-btn--sm" data-min="60">1 hour later</button></div>
+  <p class="ui-small ui-muted">Example conditions and times, not safety advice. Your own rules decide.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sign" data-ui-strict><button class="ui-sheet__grip" type="button"></button><form id="sf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="st"></h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p id="sw"></p><div class="ui-field"><label class="ui-label" for="sn">Type your full name to sign</label><input class="ui-input ui-input--xl" id="sn" autocomplete="off" autofocus aria-describedby="se"><p class="ui-error" id="se" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="sb">Sign</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="halt"><button class="ui-sheet__grip" type="button"></button><form id="hf2" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Stop the work?</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><fieldset class="ui-choices"><legend>What is wrong?</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="A condition is no longer met" checked><span>A condition is no longer met</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="There is an alarm or an accident"><span>There is an alarm or an accident</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="The job is different from the permit"><span>The job is different from the permit</span></label></fieldset></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Go on</button><button class="ui-btn ui-btn--danger">Stop the work</button></div></form></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = s => ui.date.fromIso(s), TODAY = ui.date.iso(ui.date.today());
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const add = (s, n) => ui.date.iso(ui.date.addDays(D(s), n)), day = s => `${D(s).getDate()} ${ui.date.MONTHS[D(s).getMonth()].slice(0, 3)}`;
+const gap = (a, b) => Math.round((D(b) - D(a)) / 864e5), n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6] };
+const first = p => PEOPLE[p][0].split(' ')[0], face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const options = pick => Object.entries(PEOPLE).map(([k, v]) => `<option value="${k}" ${k === pick ? 'selected' : ''}>${v[0]}</option>`).join('');
+
+const clock = m => { const x = Math.floor(m / 60); return `${x % 12 || 12}:${String(m % 60).padStart(2, '0')} ${x < 12 ? 'am' : 'pm'}`; }, dur = m => { const x = Math.floor(m / 60), r = m % 60; return x ? r ? `${x} h ${r} min` : `${x} h` : `${r} min`; };
+const BOSS = 'Malik Osei', MAN = 'Jonah Weiss', HOURS = 180, WATCH = 30;
+const C = [['Nothing that burns within 10 metres', 'Pallets and cardboard moved away'], ['Extinguisher stands ready', 'Within reach, seal unbroken'], ['Smoke alarm at ramp 2 is off', 'Only this one. It goes on again at the end'], ['Gas measured: none', 'Under the ramp and in the drain'], ['Somebody watches for fire', 'Rosa Lindqvist, until 30 minutes after the end'], ['Painting next door has stopped', 'Permit 117, ramp 3']];
+let S = { step: 'prep', now: 8 * 60 + 40, ok: [522, 523, 0, 0, 0, 0], boss: 0, man: 0, end: 0, watch: 0, closed: 0, safe: [], hist: [] }, role = null;
+const all = [522, 523, 524, 527, 528, 529]; if (state === 'ready-to-sign') { S.ok = all; S.now = 530; }
+if (['open', 'ending-soon', 'run-out', 'stopped', 'fire-watch', 'closed'].includes(state)) { Object.assign(S, { ok: all, boss: 531, man: 533, end: 713, step: 'open', hist: [['Permit opened by Malik Osei and Jonah Weiss', 533]] }); S.now = { open: 575, 'ending-soon': 695, 'run-out': 721, stopped: 602, 'fire-watch': 683, closed: 712 }[state]; if (state === 'stopped') { S.step = 'stopped'; S.why = 'A condition is no longer met'; S.hist.push(['Work stopped: a condition is no longer met', 602]); } if (state === 'fire-watch' || state === 'closed') { S.step = 'watch'; S.watch = 700; S.hist.push(['Work finished', 670]); } if (state === 'closed') { S.step = 'closed'; S.safe = [[MAN, 704], [BOSS, 710]]; S.hist.push(['Permit closed, all is safe', 710]); } }
+const done = () => S.ok.filter(Boolean).length;
+function draw() { const left = S.end - S.now, n = done(), btn = (id, t, k = '') => `<button class="ui-btn ui-btn--lg ${k}" data-do="${id}" data-k="${id}">${t}</button>`, N = $('#now'); let cls = '', big, say, acts = '';
+  if (S.step === 'prep') { big = 'Do not start yet'; say = n < C.length ? `${C.length - n} of ${C.length} conditions still have to be checked at the ramp.` : S.boss ? `${first2(MAN)} still has to sign.` : 'All conditions are met. Now both sign.'; }
+  if (S.step === 'open') { if (left > 0) { cls = left <= 30 ? 'soon' : 'open'; big = `${dur(left)} left`; say = left <= 30 ? `The permit ends at ${clock(S.end)}. Finish, or ask for more time now.` : `Work is allowed until ${clock(S.end)}.`; acts = btn('finish', 'Work is finished', 'ui-btn--primary') + (left <= 30 ? btn('more', 'Ask for 1 more hour') : '') + btn('stop', 'Stop the work', 'ui-btn--danger-quiet'); } else { cls = 'stop'; big = 'Time is up. Stop'; say = `The permit ended at ${clock(S.end)}, ${dur(-left)} ago.`; acts = btn('finish', 'Work is finished', 'ui-btn--primary') + btn('again', 'Check everything again'); } }
+  if (S.step === 'stopped') { cls = 'stop'; big = 'Work is stopped'; say = `${S.why}. Nobody may go on until everything is checked and signed again.`; acts = btn('again', 'Check everything again', 'ui-btn--primary'); }
+  if (S.step === 'watch') { const w = S.watch - S.now; cls = w > 0 ? 'soon' : 'open'; big = w > 0 ? `Watch for fire, ${dur(w)}` : 'Look once more, then sign off'; say = w > 0 ? `Rosa Lindqvist stays at the ramp until ${clock(S.watch)}. Then both sign that it is safe.` : 'The place is cold, the tools are away, the smoke alarm is on again.'; }
+  if (S.step === 'closed') { big = 'Closed. All is safe'; say = `Signed off at ${clock(S.safe[1][1])}. The permit is kept with this job.`; }
+  N.className = 'now ' + cls; N.innerHTML = `<b>${big}</b><p role="status">${say}</p>${acts ? `<div class="acts">${acts}</div>` : ''}`;
+  $('#when').textContent = S.end ? `Today, ${clock(S.man)} to ${clock(S.end)}` : `Today, ${dur(HOURS)} from the second signature`; const prep = S.step === 'prep', locked = !prep || S.boss;
+  $('#ch').textContent = prep ? `Checked at the ramp: ${n} of ${C.length}` : 'Checked at the ramp'; $('#cond').innerHTML = C.map(([a, b], i) => `<li><label class="${locked ? 'ro' : ''}">${locked ? `<span class="is-good">${S.ok[i] ? icon('check') : ''}</span>` : `<input class="ui-check" type="checkbox" data-c="${i}" data-k="c${i}" ${S.ok[i] ? 'checked' : ''}>`}<span>${a}<small>${b}</small></span><span class="t">${S.ok[i] ? `Malik, ${clock(S.ok[i])}` : ''}</span></label></li>`).join('');
+  const off = S.step === 'watch' || S.step === 'closed', cell = (r, w, name, at, on) => `<div>${at ? `<span class="nm">${name}</span><span class="ui-small ui-muted">${w}, ${clock(at)}</span>` : `<span class="ui-small ui-muted">${name}, ${w.toLowerCase()}</span><button class="ui-btn ${on ? 'ui-btn--primary' : ''}" data-sign="${r}" data-k="s${r}" ${on ? '' : 'disabled'}>Sign as ${name.split(' ')[0]}</button>`}</div>`, cold = off && S.now >= S.watch;
+  $('#sh').textContent = off ? 'Both sign that it is safe' : 'Both sign before the work'; $('#sig').innerHTML = off ? cell('man', 'Did the work', MAN, S.safe[0]?.[1], cold) + cell('boss', 'Has looked at the place', BOSS, S.safe[1]?.[1], cold && S.safe[0]) : cell('boss', 'Allows the work', BOSS, S.boss, n === C.length) + cell('man', 'Does the work', MAN, S.man, S.boss);
+  $('#hs').hidden = !S.hist.length; $('#hist').innerHTML = [...S.hist].reverse().map(([t, a]) => `<li class="is-done"><span>${h(t)}</span><time>${clock(a)}</time></li>`).join(''); $('#clk').textContent = clock(S.now); $('.tick').hidden = S.step === 'closed'; }
+const first2 = n => n.split(' ')[0], undo = () => { const o = JSON.stringify(S); return { action: 'Undo', onAction() { S = JSON.parse(o); draw(); } }; };
+$('#cond').addEventListener('change', e => { const i = +e.target.dataset.c; S.ok[i] = e.target.checked ? S.now : 0; keep(draw); if (done() === C.length) ui.say('All conditions are met. Now both sign.'); });
+$('#sig').addEventListener('click', e => { const b = e.target.closest('[data-sign]'); if (!b) return; role = b.dataset.sign; const off = S.step === 'watch', nm = role === 'boss' ? BOSS : MAN; $('#st').textContent = `Sign as ${nm}`; $('#sw').textContent = off ? role === 'boss' ? 'I have looked at the place. Nothing smoulders, and the smoke alarm is on again.' : 'The work is finished, the tools are away and the place is clean.' : role === 'boss' ? `I have seen all ${C.length} conditions at the ramp with my own eyes. I allow this work for ${dur(HOURS)}.` : 'I know the conditions. I stop at once when one of them is no longer met.'; $('#sn').value = ''; $('#se').hidden = true; $('#sn').removeAttribute('aria-invalid'); ui.open('sign', b); });
+$('#sf').addEventListener('submit', e => { e.preventDefault(); const nm = role === 'boss' ? BOSS : MAN, oth = role === 'boss' ? MAN : BOSS, v = $('#sn').value.trim().replace(/\s+/g, ' ').toLowerCase(), bad = v === nm.toLowerCase() ? '' : v === oth.toLowerCase() ? `${oth} signs the other line. One person cannot sign both` : `Write the full name: ${nm}`; $('#se').hidden = !bad; $('#se span').textContent = bad; if (bad) { $('#sn').setAttribute('aria-invalid', 'true'); return $('#sn').focus(); }
+  if (S.step === 'watch') { S.safe.push([nm, S.now]); if (S.safe.length === 2) { S.step = 'closed'; S.hist.push(['Permit closed, all is safe', S.now]); } } else { S[role] = S.now; if (role === 'man') { S.step = 'open'; S.end = S.now + HOURS; S.hist.push([`Permit opened by ${BOSS} and ${MAN}`, S.now]); } }
+  ui.close('sign'); draw(); ui.settle($('#now')); setTimeout(() => ($('#sig [data-sign]:not(:disabled)') || $('#now')).focus({ preventScroll: true }), 50); if (S.step === 'open' || S.step === 'closed') scrollTo({ top: 0 }); ui.toast(S.step === 'open' ? `Permit is open until ${clock(S.end)}` : S.step === 'closed' ? 'Permit closed' : `Signed by ${nm}`); });
+$('#now').addEventListener('click', e => { const b = e.target.closest('[data-do]'), d = b?.dataset.do; if (!d) return; const u = undo(); if (d === 'stop') return ui.open('halt', b);
+  if (d === 'finish') { S.step = 'watch'; S.watch = S.now + WATCH; S.hist.push(['Work finished', S.now]); draw(); ui.settle($('#now')); return ui.toast(`Fire watch until ${clock(S.watch)}`, u); } if (d === 'more') { S.end += 60; S.hist.push([`1 more hour, agreed by ${BOSS}`, S.now]); draw(); $('#now button').focus(); return ui.toast(`${first2(BOSS)} agreed. The permit ends at ${clock(S.end)}`, u); } if (d === 'again') { Object.assign(S, { step: 'prep', ok: C.map(() => 0), boss: 0, man: 0, end: 0 }); S.hist.push(['Everything is checked again', S.now]); draw(); $('#cond input').focus(); } });
+$('#hf2').addEventListener('submit', e => { e.preventDefault(); S.step = 'stopped'; S.why = $('[name=r]:checked').value; S.hist.push([`Work stopped: ${S.why[0].toLowerCase()}${S.why.slice(1)}`, S.now]); ui.close('halt'); draw(); $('#now button').focus(); });
+$('.tick').addEventListener('click', e => { const b = e.target.closest('[data-min]'); if (b && S.now + +b.dataset.min < 1440) { S.now += +b.dataset.min; draw(); } });
+draw();
+</script>
+</body>
+</html>

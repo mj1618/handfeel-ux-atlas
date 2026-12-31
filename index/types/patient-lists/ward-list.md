@@ -3,7 +3,7 @@
 
 Everybody on the ward with one score. The sickest is on top, late checks are red.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hospital wards, emergency departments and care homes that measure vital signs.

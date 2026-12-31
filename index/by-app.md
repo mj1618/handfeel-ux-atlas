@@ -30,7 +30,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Booking: appointments, reservations, calendars
 
-- Screens: baskets, page-builders, point-of-sale, rewards-referrals, availability-results-pages, booking-reports, phone-keys, travel-agency-admin
+- Screens: local-business-pages, page-builders, point-of-sale, rewards-referrals, availability-results-pages, booking-reports, phone-keys, travel-agency-admin
 - Parts: travel-search-forms, ticket-pickers, seat-maps, traveller-details, court-and-equipment-booking, guest-check-in, place-facts-and-photos, treatment-bookings
 
 ## Banking: accounts, payments, cards
@@ -55,8 +55,8 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Health: patients, records, appointments
 
-- Screens: patient-forms, health-topic-pages, prescriptions, habit-and-fitness-trackers, medicines-and-interactions, health-record-pages, home-health-readings, workout-tracking
-- Parts: patient-records, health-diaries, vaccinations-allergies, patient-lists, vital-signs, medical-calculators, admission-and-discharge, urgent-results-and-consults
+- Screens: patient-records, patient-forms, prescriptions, habit-and-fitness-trackers, medicines-and-interactions, health-record-pages, home-health-readings, workout-tracking
+- Parts: health-diaries, vaccinations-allergies, patient-lists, vital-signs, diagnosis-lists, medical-calculators, admission-and-discharge, urgent-results-and-consults
 
 ## Education: courses, lessons, students
 

@@ -463,7 +463,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Two-way slider `two-way-slider` | component | 22 | built | `number-fields` | 1 of 1 | A slider that starts in the middle |
 | Visited places map `visited-places-map` | page | 22 | built | `saved-and-visited-places` | 5 of 5 | Colours where you have been |
 | Camera lens switch `camera-lens-switch` | component | 21 | built | `camera-controls` | 1 of 4 | Jumps between wide, normal and long lenses while shooting, with free zoom between |
-| Photo booth `photo-booth` | screen | 21 | mapped |  | 0 of 2 | Counts down, takes several, puts a frame round |
+| Photo booth `photo-booth` | screen | 21 | built | `camera-controls` | 1 of 2 | Counts down, takes several, puts a frame round |
 | Account linking for cross-save `account-linking-for-cross-save` | component | 20 | built | `sync-setup` | 1 of 1 | Join progress from several devices |
 | Age gate and parental consent `age-gate-and-parental-consent` | component | 20 | built | `parental-controls` | 1 of 1 | Ask the age before play or chat |
 | Ammo counter `ammo-counter` | component | 20 | mapped |  | 0 of 0 | Shots loaded and spare |
@@ -490,7 +490,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Corner radius handle `corner-radius-handle` | component | 20 | mapped |  | 0 of 0 | Drag inside a corner to round it |
 | Couch co-op join `couch-co-op-join` | component | 20 | mapped |  | 0 of 0 | Players take a place with their own pad |
 | Crafting screen `crafting-screen` | screen | 20 | mapped |  | 0 of 3 | Turn materials into things |
-| Crossfader `crossfader` | component | 20 | mapped |  | 0 of 0 | Slide from one sound to another |
+| Crossfader `crossfader` | component | 20 | built | `sound-levels` | 1 of 1 | Slide from one sound to another |
 | Crosshair `crosshair` | component | 20 | mapped |  | 0 of 3 | Where the shot goes |
 | Daily missions list `daily-missions-list` | component | 20 | built | `badges-and-streaks` | 1 of 3 | Small goals with a reward |
 | Daily puzzle hub `daily-puzzle-hub` | screen | 20 | mapped |  | 0 of 0 | Today's puzzles with state and streak |
@@ -533,20 +533,20 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Medal table `medal-table` | component | 20 | built | `sports-fixtures` | 1 of 1 | Countries by gold, silver and bronze |
 | Media import screen `media-import-screen` | screen | 20 | built | `photo-libraries` | 1 of 1 | Pick clips from a card, look, copy in |
 | Memory card game `memory-card-game` | component | 20 | built | `puzzles-and-mini-games` | 1 of 1 | Turn two cards to find a pair |
-| Mixing desk `mixing-desk` | component | 20 | mapped |  | 0 of 0 | Rows of level, tone and pan for each sound |
+| Mixing desk `mixing-desk` | component | 20 | built | `sound-levels` | 1 of 1 | Rows of level, tone and pan for each sound |
 | Odds board `odds-board` | screen | 20 | mapped |  | 0 of 0 | Matches with prices to press |
 | Off-route alert `off-route-alert` | component | 20 | mapped |  | 0 of 0 | Warns when you leave the way |
 | Onion skin `onion-skin` | component | 20 | built | `animation-editors` | 1 of 1 | Faint pictures of the frames before and after |
 | Orbit, pan and zoom buttons `orbit-pan-and-zoom-buttons` | component | 20 | built | `3d-editors` | 1 of 1 | Grips on screen for turning and moving a view |
 | Overhead health bar `overhead-health-bar` | component | 20 | mapped |  | 0 of 3 | Name and life floating over a figure |
-| Panorama capture guide `panorama-capture-guide` | component | 20 | mapped |  | 0 of 0 | Arrow to follow while turning |
+| Panorama capture guide `panorama-capture-guide` | component | 20 | built | `camera-controls` | 1 of 1 | Arrow to follow while turning |
 | Offset path `path-offset` | component | 20 | mapped |  | 0 of 3 | Grow or shrink an outline by an even distance, with round or sharp corners |
 | Performance and memory readout `performance-and-memory-readout` | component | 20 | mapped |  | 0 of 0 | How hard the editor works the computer |
 | Perspective guides `perspective-guides` | component | 20 | mapped |  | 0 of 0 | Vanishing lines that steer the hand |
 | Photo quality sorter `photo-quality-sorter` | flow | 20 | mapped |  | 0 of 0 | Rate many photos by sharpness, noise and light and mark the poor ones |
 | Photosensitivity warning `photosensitivity-warning` | component | 20 | built | `entry-gates` | 1 of 1 | A notice about flashes before play |
 | Compare pictures in step `pictures-in-step` | component | 20 | built | `photo-sorting` | 1 of 3 | Two or more large pictures side by side that zoom and move together |
-| Player clock pair `player-clock-pair` | component | 20 | mapped |  | 0 of 0 | Two clocks, one runs |
+| Player clock pair `player-clock-pair` | component | 20 | built | `board-and-card-games` | 1 of 1 | Two clocks, one runs |
 | Gamer profile page `player-profile-page` | page | 20 | built | `public-profile-pages` | 1 of 1 | Rank, games and badges of a player |
 | Plug-in window `plug-in-window` | component | 20 | mapped |  | 0 of 0 | One effect's own controls with presets |
 | Practice looper `practice-looper` | component | 20 | built | `sheet-music-and-practice` | 1 of 1 | Repeat a hard part at lower speed |
@@ -570,8 +570,8 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Small multiple maps `small-multiple-maps` | component | 20 | mapped |  | 0 of 0 | One small map per year or group |
 | Snow plough tracker `snow-plough-tracker` | page | 20 | built | `emergency-and-public-works-pages` | 1 of 1 | Which roads are done |
 | Soft proof view `soft-proof-view` | component | 20 | mapped |  | 0 of 0 | Show how it will look in print and what cannot be printed |
-| Sound mixer for video `sound-mixer-for-video` | component | 20 | mapped |  | 0 of 0 | Levels of voice, music and effects |
-| Sound navigation cue `sound-navigation-cue` | component | 20 | mapped |  | 0 of 0 | Sounds that lead to a goal without looking |
+| Sound mixer for video `sound-mixer-for-video` | component | 20 | built | `sound-levels` | 1 of 1 | Levels of voice, music and effects |
+| Sound navigation cue `sound-navigation-cue` | component | 20 | built | `route-makers` | 1 of 1 | Sounds that lead to a goal without looking |
 | Star map `star-map` | page | 20 | built | `planisphere-star-wheel` | 0 of 3 | The sky at a place and time |
 | Step-by-step 3D instructions `step-by-step-3d-instructions` | component | 20 | built | `model-and-plan-viewers` | 1 of 1 | Goes through assembly steps in a model |
 | Stream health readout `stream-health-readout` | component | 20 | built | `video-publishing` | 1 of 1 | Signs that the stream holds up |

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenshot beside the text to translate</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+body { margin: 0; background: var(--surface); } h1, h2, h3, p, ul, ol { margin: 0; } p { text-wrap: pretty; }
+.wrap { width: min(var(--w, 1080px), 100% - 64px); margin-inline: auto; } main { padding-block: 32px 56px; }
+.bar { border-bottom: 1px solid var(--line); } .bar .wrap { display: flex; align-items: center; gap: 4px 12px; min-height: 56px; } .bar h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .bar p { color: var(--text-muted); } .bar .pos { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.lg { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); margin-bottom: 6px; }
+.ph { font-family: var(--font-mono); font-size: .86em; padding: 1px 5px; border-radius: 4px; background: var(--wash-2); white-space: nowrap; }
+@media (max-width: 860px) { .wrap { width: calc(100% - 32px); } main { padding-block: 20px 40px; } .bar .lang { display: none; } }
+.src { font-size: 22px; line-height: 32px; letter-spacing: -.005em; margin-bottom: 24px; overflow-wrap: anywhere; } textarea.big { font-size: 18px; line-height: 28px; padding: 12px 14px; min-height: 86px; resize: vertical; }
+.act { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+@media (max-width: 860px) { .src { font-size: 20px; line-height: 28px; margin-bottom: 16px; } }
+/* this option */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 0 56px; align-items: start; } .len { float: right; font-variant-numeric: tabular-nums; } .over { color: var(--bad); font-weight: 600; }
+.where { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; margin: -16px 0 24px; }
+.pich { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; min-height: 36px; } .pich h2 { font-size: var(--fs-16); line-height: 24px; margin-right: auto; }
+.pic { position: relative; background: var(--surface-2); border-radius: var(--r-lg); padding: 24px; overflow: hidden; display: grid; justify-content: center; }
+/* the picture itself: a phone screen of the shop app. In a real tool this is an image, and the marks are boxes over it */
+.scr { position: relative; width: 340px; height: 520px; box-sizing: border-box; background: var(--surface); border: 1px solid var(--line-press); border-radius: 24px; padding: 18px 16px; font-size: 14px; line-height: 20px; display: flex; flex-direction: column; transform-origin: 0 0; user-select: none; -webkit-user-select: none; }
+.scr .hd { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px; margin-bottom: 18px; } .scr .ln { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); } .scr .ln > span:first-child { color: var(--text-muted); } .scr .big { font-size: 28px; line-height: 36px; font-weight: 600; margin-bottom: 14px; font-variant-numeric: tabular-nums; }
+.scr .tag { padding: 1px 8px; border-radius: 99px; background: var(--wash-2); font-size: 12px; line-height: 18px; font-weight: 500; color: var(--text); } .scr .btn { height: 44px; border-radius: 8px; display: grid; place-items: center; font-weight: 500; border: 1px solid var(--line-press); white-space: nowrap; padding: 0 12px; } .scr .btn.f { background: var(--text); color: var(--surface); border: 0; } .scr .btn.w { width: 158px; box-sizing: border-box; } .scr .note { margin-top: auto; background: var(--strong); color: var(--on-strong); border-radius: 8px; padding: 10px 12px; font-size: 13px; }
+.scr .shade { position: absolute; inset: 0; border-radius: 23px; background: var(--scrim); } .scr .dlg { position: absolute; left: 20px; right: 20px; top: 170px; background: var(--surface); border-radius: 14px; padding: 18px; } .scr .dlg p { margin: 6px 0 16px; color: var(--text-muted); } .scr .dlg h3 { font-size: 17px; line-height: 24px; } .scr .rw { display: flex; gap: 8px; }
+.tx { display: inline-block; overflow: hidden; text-overflow: clip; max-width: 100%; vertical-align: bottom; } .btn .tx { white-space: nowrap; }
+.marks { position: absolute; inset: 0; } .marks button { position: absolute; padding: 0; border: 1.5px dashed var(--line-field); border-radius: 6px; background: none; cursor: pointer; } .marks button:hover { border-style: solid; background: var(--wash-accent); } .marks button[aria-current] { border: 3px solid var(--accent); box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--line-field); } .marks button[aria-current].is-cut { border-color: var(--bad); } .marks button:focus-visible { outline: 3px solid var(--text); outline-offset: 5px; }
+.none { display: grid; justify-items: start; gap: 8px; padding: 24px; border: 1px dashed var(--line-press); border-radius: var(--r-lg); } .none p { color: var(--text-muted); } .none .ui-btn { margin-top: 8px; }
+.cap { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); margin-top: 10px; }
+#big .pic { padding: 16px; }
+.bigb { display: none; }
+@media (max-width: 860px) { .two { display: flex; flex-direction: column; align-items: stretch; } .side { margin-bottom: 20px; order: -1; } main { padding-top: 12px; } .side .pic { padding: 0; height: 190px; display: block; } .side .scr { position: absolute; left: 50%; top: 0; margin-left: -170px; } .bigb { display: inline-flex; position: absolute; right: 8px; bottom: 8px; z-index: 3; } .side .cap { display: none; } .pich h2 { flex: 1 1 100%; font-size: var(--fs-14); } .pich { gap: 4px 8px; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><h1>Harrow shop app</h1><p class="lang">English to Polish</p><div class="pos"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Text before"><i data-ui-icon="chevron-left"></i></button><span class="ui-num" id="pos"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="Next text"><i data-ui-icon="chevron-right"></i></button></div></div></header>
+<main class="wrap"><div class="two"><section><span class="lg">English</span><p class="src" id="src" tabindex="-1"></p><p class="where" id="kind"></p><label class="lg" for="f">Polish <span class="len" id="len"></span></label><textarea class="ui-textarea big" id="f" lang="pl" spellcheck="false" aria-describedby="kind"></textarea><div class="act"><button class="ui-btn ui-btn--primary ui-btn--lg" id="save" data-ui-tip="Save and go to the next text" data-ui-tip-key="mod+enter">Save and next</button><span class="ui-small ui-muted" id="note" role="status"></span></div></section>
+<section class="side" id="side" aria-label="Where this text stands"></section></div></main>
+<dialog class="ui-dialog ui-dialog--full" id="big" aria-labelledby="bigt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bigt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="bigb"></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const show = (t) => esc(t).replace(/\{\w+\}/g, '<span class="ph">$&</span>');
+/* the texts. on: the pictures a text was found on. kind: what the thing is, read from the app */
+const TEXTS = [
+  { e: 'Open', p: '', kind: 'A label for the state of an invoice', on: ['invoice'] },
+  { e: 'Send invoice', p: 'Wyślij fakturę do klienta', max: 18, kind: 'A button', on: ['invoice'] },
+  { e: 'Invoice {number} was sent to {email}.', p: 'Faktura {number} została wysłana na adres {email}.', kind: 'A message that shows for 6 seconds', on: ['invoice'] },
+  { e: 'Status', p: 'Status', kind: 'The name of a line', on: ['invoice', 'order'] },
+  { e: 'Delete this order?', p: 'Usunąć to zamówienie?', kind: 'The title of a question', on: ['order'] },
+  { e: 'Refund {amount} to the customer', p: '', kind: 'A tick box', on: ['order'] },
+  { e: 'Your changes are saved.', p: '', kind: 'A message', on: [] },
+  { e: 'Download as PDF', p: 'Pobierz jako PDF', kind: 'A button', on: ['invoice'] }];
+const REAL = { '{number}': 'INV-2046', '{email}': 'office@bellbird.example', '{amount}': '$412.50' }, filled = (t) => t.replace(/\{\w+\}/g, (k) => REAL[k] || k);
+const SCREENS = { invoice: 'Invoice, phone', order: 'Delete an order, phone' }, NAMES = { invoice: 'Invoice', order: 'Order' };
+let at = ({ 'too-long': 1, 'no-picture': 6, 'on-two-screens': 3 })[ui.state] || 0, pic = 0, pl = ui.state === 'too-long' || ui.state === 'in-polish', asked = false;
+if (ui.state === 'in-polish') TEXTS[0].p = 'Otwarta';
+const T = () => TEXTS[at], put = (e, t) => { if (e.textContent !== t) e.textContent = t; };
+/* one text on the picture. In Polish the translation is laid over the same place; a text without one stays English */
+const tx = (i) => `<span class="tx" data-t="${i}">${esc(filled(pl && TEXTS[i].p.trim() ? TEXTS[i].p : TEXTS[i].e))}</span>`;
+const draw = { invoice: () => `<div class="hd">${ui.icon('chevron-left', 'sm')}INV-2046</div><div class="big">$4,290.00</div><div class="ln"><span>Bellbird Primary School</span></div><div class="ln">${tx(3)}<span class="tag">${tx(0)}</span></div><div class="ln"><span>27 January 2027</span></div><div class="rw" style="margin-top:20px"><span class="btn f w">${tx(1)}</span><span class="btn" style="flex:1;min-width:0">${tx(7)}</span></div><div class="note">${tx(2)}</div>`,
+  order: () => `<div class="hd">${ui.icon('chevron-left', 'sm')}#4182</div><div class="big">$412.50</div><div class="ln">${tx(3)}<span class="tag">Paid</span></div><div class="ln"><span>Margaux Oyelaran</span></div><span class="shade"></span><div class="dlg"><h3>${tx(4)}</h3><p>#4182, Margaux Oyelaran</p><div class="rw" style="margin-bottom:18px;align-items:start"><span style="flex:none;width:16px;height:16px;border:1.5px solid var(--line-field);border-radius:4px;margin-top:1px"></span>${tx(5)}</div><div class="rw"><span class="btn" style="flex:1">Keep</span><span class="btn f" style="flex:1">Delete</span></div></div>` };
+const cut = (s) => s.scrollWidth > s.clientWidth + 1;
+function paint(box, crop) { /* the picture, then a box round every text on it */
+  const id = T().on[pic]; box.innerHTML = `<div class="scr" aria-hidden="true">${draw[id]()}</div>`; const scr = $('.scr', box), m = document.createElement('div'); m.className = 'marks'; const o = scr.getBoundingClientRect();
+  m.innerHTML = $$('.tx', scr).map((s) => { const i = +s.dataset.t, btn = s.closest('.btn'), r = (btn || s).getBoundingClientRect(), g = btn ? 3 : 5, now = i === at; return `<button type="button" data-t="${i}"${now ? ' aria-current="true"' : ''}${now && cut(s) ? ' class="is-cut"' : ''} aria-label="${esc(TEXTS[i].e)}, ${TEXTS[i].kind.toLowerCase()}" style="left:${r.left - o.left - g - 1}px;top:${r.top - o.top - g - 1}px;width:${r.width + 2 * g}px;height:${r.height + 2 * g}px"></button>`; }).join('');
+  scr.after(m); scr.append(m); scr.removeAttribute('aria-hidden'); [...scr.children].forEach((c) => { if (c !== m) c.setAttribute('aria-hidden', 'true'); });
+  if (crop) { const b = $('[aria-current]', m), y = b.offsetTop + b.offsetHeight / 2; scr.style.top = `${Math.max(190 - 520 - 12, Math.min(12, 95 - y))}px`; }
+}
+const phone = matchMedia('(max-width: 860px)');
+function side() {
+  const t = T(), box = $('#side');
+  if (!t.on.length) { box.innerHTML = `<div class="none">${ui.icon('image')}<h3>No picture for this text yet</h3><p>It was added on 21 December in “Settings, Team”. Ask, and whoever built that page gets a message.</p><button class="ui-btn${asked ? ' ui-btn--done' : ''}" id="ask" type="button"${asked ? ' aria-disabled="true"' : ''}>${asked ? 'Asked today' : 'Ask for a picture'}</button></div>`; return; }
+  const n = t.on.length; box.innerHTML = `<div class="pich"><h2>${SCREENS[t.on[pic]]}</h2>${n > 1 ? `<span class="ui-segment" role="group" aria-label="Pictures" id="which">${t.on.map((s, i) => `<button type="button" aria-pressed="${i === pic}" data-value="${i}">${NAMES[s]}</button>`).join('')}</span>` : ''}<span class="ui-segment" role="group" aria-label="Language of the picture" id="lang"><button type="button" aria-pressed="${!pl}" data-value="en">English</button><button type="button" aria-pressed="${pl}" data-value="pl">Polish</button></span></div><div class="pic" id="pic"></div><button class="ui-btn ui-btn--sm bigb" type="button" id="bigger"><i data-ui-icon="maximize"></i>Whole picture</button><p class="cap">Press another marked text to translate it.</p>`;
+  if (phone.matches) $('#pic').after($('#bigger')); $('#side').style.position = 'relative'; paint($('#pic'), phone.matches);
+}
+function redraw() { const p = $('#pic'); if (p) paint(p, phone.matches); if ($('#big').open) paint($('#bigb .pic')); }
+function length() { const t = T(), n = $('#f').value.trim().length, s = $('#pic [data-t="' + at + '"].tx'), c = pl && s && cut(s); $('#len').innerHTML = t.max ? `<span class="${n > t.max ? 'over' : ''}">${n} of ${t.max} letters${n > t.max ? ', does not fit' : ''}</span>` : ''; if (c && !t.max) $('#len').innerHTML = '<span class="over">Does not fit in the picture</span>'; $('#save').disabled = !n; }
+const open = (i, focus) => { const keep = T().on[pic]; at = i; pic = Math.max(0, T().on.indexOf(keep)); $('#src').innerHTML = show(T().e); put($('#kind'), T().kind); $('#f').value = T().p; $('#pos').textContent = `${i + 1} of ${TEXTS.length}`; $('#prev').disabled = !i; $('#next').disabled = i === TEXTS.length - 1; put($('#note'), ''); side(); length(); if (focus) $('#f').focus({ preventScroll: phone.matches }); };
+$('#f').oninput = () => { T().p = $('#f').value; put($('#note'), ''); if (pl) redraw(); length(); };
+const save = () => { if ($('#save').disabled) return; if (at < TEXTS.length - 1) { open(at + 1, true); put($('#note'), 'Saved.'); } else put($('#note'), 'Saved. That was the last text.'); };
+$('#save').onclick = save; $('#prev').onclick = () => open(at - 1); $('#next').onclick = () => open(at + 1); document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); save(); } });
+document.addEventListener('click', (e) => { const m = e.target.closest('.marks button'); if (m) { const big = $('#big').open; if (big) ui.close('big'); open(+m.dataset.t, !big); if (big) setTimeout(() => $('#f').focus(), 60); }
+  if (e.target.closest('#ask') && !asked) { asked = true; side(); $('#ask').focus(); ui.say('Asked for a picture'); }
+  if (e.target.closest('#bigger')) { $('#bigt').textContent = SCREENS[T().on[pic]]; $('#bigb').innerHTML = '<div class="pic"></div>'; ui.open('big', $('#bigger')); paint($('#bigb .pic')); } });
+$('#side').addEventListener('ui:change', (e) => { if (e.target.closest('#lang')) { pl = e.detail.value === 'pl'; redraw(); length(); } if (e.target.closest('#which')) { pic = +e.detail.value; $('.pich h2').textContent = SCREENS[T().on[pic]]; redraw(); length(); } });
+phone.addEventListener('change', () => { side(); length(); });
+open(at); document.fonts?.ready.then(() => { redraw(); length(); });
+</script>
+</body>
+</html>

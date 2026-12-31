@@ -3,7 +3,7 @@
 
 Choose the day you collect, see what is made then, and reserve it with your name.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bakeries, cake shops, butchers, florists and farm shops with things made fresh for a day

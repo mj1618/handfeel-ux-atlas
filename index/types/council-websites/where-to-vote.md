@@ -3,7 +3,7 @@
 
 Your voting place in large letters, with the wait now, the way there and what to bring.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The weeks before an election and the day itself

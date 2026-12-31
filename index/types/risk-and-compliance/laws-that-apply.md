@@ -3,7 +3,7 @@
 
 Every law that applies to you: why it does, who looks after it, the proof, and what changes next.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies that must show they know their duties, and anybody who hears of a new law by chance.
@@ -81,3 +81,5 @@ Each law is a card: name, reason, person, proof and date. The drawer fills the s
 - [Compliance checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/compliance-checklist.md): Every rule with pass, fail or needs proof; open one to add the proof or say what is wrong.
 - [Controls mapped to standards](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/controls-to-standards.md): What you do down the side, standards across; one proof counts for every standard in its row.
 - [Evidence renewals](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/proof-by-expiry.md): All proof in the order it runs out; add the new file and it moves to its next date.
+- Alternative to [Record of personal data: what, why, how long](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/what-personal-data-and-why.md): A row for each purpose: whose data, where kept, who gets it, until when. What is missing is red.
+- Alternative to [Register of AI in use](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/ai-use-register.md): Each AI with its purpose, whom it affects, risk, last test and owner, and a plain page for the public.

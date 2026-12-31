@@ -3,7 +3,7 @@
 
 A table of risks, the biggest first, with a small chance and harm matrix that filters it.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any team that has to keep a list of risks: projects, small companies, safety, IT.
@@ -84,3 +84,4 @@ List and Matrix become two views with a switch on top. Each risk is a card: name
 - [Project health table](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-portfolios/project-health-table.md) in Project portfolios: One row per project with health, finish, money and lead; the ones in trouble come first.
 - Alternative to [Risk matrix with drag to move](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/risk-matrix.md) in Heat maps, scatter plots, histograms and risk matrix: Named risks stand on a grid of how likely and how bad; drag one and see where it stood before.
 - Alternative to [RAID log with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-responsibilities/raid-log-tabs.md) in Who does what in a project: Risks, issues and decisions each in a tab, with the columns that kind needs.
+- Alternative to [Register of AI in use](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/ai-use-register.md): Each AI with its purpose, whom it affects, risk, last test and owner, and a plain page for the public.

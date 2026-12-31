@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market pay lookup</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, p, ul { margin: 0; } [hidden] { display: none !important; } h2 { outline: 0; }
+.ui-page { max-width: 1040px; margin-inline: auto; }
+.ask { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.big { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.01em; text-wrap: balance; } .rest { color: var(--text-muted); margin-top: 4px; text-wrap: pretty; }
+/* one money scale for the market, the band and the people */
+.fig { display: grid; gap: 0; } .rw { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0 24px; align-items: center; min-height: 64px; border-top: 1px solid var(--line); } .rw b { font-weight: var(--fw-medium); line-height: 20px; } .rw small { display: block; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+.tr { position: relative; height: 64px; } .tr > * { position: absolute; } .tr .grid { top: 0; bottom: 0; width: 1px; background: var(--line); } .tr .thin { top: 31px; height: 2px; background: var(--line-field); } .tr .bar { top: 18px; height: 28px; border-radius: 6px; } .m .bar { background: color-mix(in oklab, var(--accent) 26%, var(--surface)); } .b .bar { background: none; border: 2px solid var(--text-muted); } .tr .mid { top: 12px; height: 40px; width: 3px; margin-left: -1.5px; background: var(--primary); } .tr .run { top: 0; bottom: 0; width: 0; border-left: 1.5px dashed var(--primary); }
+.dot { width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid var(--text); background: var(--text); padding: 0; box-shadow: 0 0 0 2px var(--bg); } .dot.o { background: var(--bg); }
+.ax { position: relative; height: 24px; margin-left: 174px; font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--line); } .ax span { position: absolute; top: 4px; transform: translateX(-50%); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; } .two > * { min-width: 0; } .two h2 { font-size: 16px; line-height: 24px; } .ls { list-style: none; padding: 0; margin-top: 8px; } .ls li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; padding: 8px 0; border-top: 1px solid var(--line); line-height: 20px; } .ls .n { text-align: right; font-variant-numeric: tabular-nums; } .ls small { font-size: 13px; line-height: 18px; color: var(--text-muted); } .ls span { overflow-wrap: anywhere; } .ls li.is-here { font-weight: var(--fw-medium); }
+.few { max-width: 620px; padding: 8px 0; } .few .ui-row { margin-top: 16px; flex-wrap: wrap; }
+.try { font-size: 13px; color: var(--text-muted); }
+@media (max-width: 760px) { .ui-page { padding: 16px 16px 40px; } .ask, .two { grid-template-columns: minmax(0, 1fr); } .big { font-size: 24px; line-height: 31px; } .rw { grid-template-columns: minmax(0, 1fr); padding-top: 10px; } .rw small { display: inline; margin-left: 6px; } .ax { margin-left: 0; } .tr { height: 56px; } .few .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>What others pay</h1></div><p class="ui-pagehead__lead">Pay in other companies, beside your own band and people.</p></header>
+  <div class="ask"><div class="ui-field"><label class="ui-label" for="role">Role</label><span class="ui-select"><select id="role"></select></span></div><div class="ui-field"><label class="ui-label" for="place">Place</label><span class="ui-select"><select id="place"></select></span></div><div class="ui-field"><label class="ui-label" for="exp">Experience</label><span class="ui-select"><select id="exp"></select></span></div></div>
+  <section id="yes" class="ui-stack ui-stack--lg" aria-labelledby="big"><div><h2 class="big" id="big" tabindex="-1"></h2><p class="rest" id="rest"></p></div><div><div class="fig" id="fig"></div><div class="ax" id="ax" aria-hidden="true"></div></div>
+    <div class="two"><section aria-labelledby="ph"><h2 id="ph"></h2><ul class="ls" id="ppl"></ul></section><section aria-labelledby="eh"><h2 id="eh">Same role in other places</h2><ul class="ls" id="else"></ul></section></div>
+    <div><button class="ui-btn" id="copy"><i data-ui-icon="copy"></i>Copy with source</button></div></section>
+  <section id="no" class="few" aria-labelledby="nh" hidden><h2 class="ui-title" id="nh" tabindex="-1"></h2><p class="rest" id="nt"></p><div class="ui-row" id="nb"></div></section>
+  <p class="try">Example data. The market figures are invented.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, usd = (n) => (n < 0 ? '\u2212$' : '$') + Math.abs(Math.round(n / 100) * 100).toLocaleString('en-AU');
+/* role: level, band, middle of the market, companies and people behind it. The same bands and people as in the other options */
+const ROLE = { 'Support agent': [2, 64000, 82000, 75400, 38, 214], 'Senior support agent': [3, 74000, 98000, 86800, 31, 126], 'Warehouse assistant': [1, 58000, 74000, 63200, 52, 640], 'Accountant': [4, 90000, 122000, 104500, 44, 188], 'Developer': [4, 90000, 122000, 121800, 57, 402] };
+const PLACE = { Melbourne: [1, 1], Sydney: [1.06, 1.3], Brisbane: [.97, .7], Adelaide: [.94, .35], Hobart: [.91, .1], 'All of Australia': [1, 3.6] }, EXP = { 'Any experience': [1, 1, 0, 99], 'Up to 2 years': [.91, .3, 0, 2], '3 to 5 years': [.99, .38, 3, 5], '6 years or more': [1.09, .32, 6, 99] };
+/* name, pay, years in this kind of work */
+const PPL = { 'Support agent': [['Aiko Tanaka', 66200, 3], ['Ben Marsh', 71500, 5], ['Chloe Dunne', 63100, 1], ['Farid Haddad', 74800, 6], ['Isla Petrov', 69400, 4], ['Jonas Weber', 80600, 9], ['Mei-Ling Alvarado-Konstantinidis', 72300, 5]], 'Senior support agent': [['Ravi Menon', 88400, 8], ['Sofia Brandt', 79200, 6], ['Tara Quinlan', 96900, 12]], 'Warehouse assistant': [['Adam Nowak', 60400, 2], ['Bianca Rossi', 63800, 4], ['Callum Reid', 57200, 1], ['Dina Yusuf', 66100, 5], ['Ewan Clarke', 71900, 11], ['Hugo Santos', 59000, 2], ['Kira Bell', 68300, 7], ['Leo Fontaine', 72600, 9], ['Nadia Aziz', 61700, 3]], 'Accountant': [['Yara Haddad', 104200, 7]], 'Developer': [['Arlo Jensen', 98700, 4], ['Dev Kapoor', 116900, 9], ['Eliza Moore', 88600, 2]] };
+const look = (r, p, x) => { const [, , , m, c, n] = ROLE[r], mid = m * PLACE[p][0] * EXP[x][0], k = PLACE[p][1] * EXP[x][1], w = x === 'Any experience' ? 1 : .75; return { mid, lo: mid * (1 - .085 * w), hi: mid * (1 + .095 * w), min: mid * (1 - .17 * w), max: mid * (1 + .21 * w), co: Math.max(1, Math.round(c * Math.sqrt(k))), pe: Math.round(n * k) }; };
+/* fewer than 5 companies: no figure, or people could work out who pays what */
+const few = (m) => m.co < 5 || m.pe < 15;
+const fill = (id, o) => { $(id).innerHTML = Object.keys(o).map((k) => `<option>${k}</option>`).join(''); }; fill('role', ROLE); fill('place', PLACE); fill('exp', EXP);
+function draw() { const r = $('role').value, p = $('place').value, x = $('exp').value, m = look(r, p, x), [lv, a, z] = ROLE[r], here = p === 'All of Australia' ? 'in Australia' : `in ${p}`; $('yes').hidden = few(m); $('no').hidden = !few(m);
+  if (few(m)) { $('nh').textContent = 'Too few for a figure'; $('nt').textContent = `Only ${m.co === 1 ? '1 company' : `${m.co} companies`} with ${m.pe} ${m.pe === 1 ? 'person' : 'people'} match ${r}, ${x.toLowerCase()}, ${here}. From 5 companies and 15 people on you see a range.`; $('nb').innerHTML = [x !== 'Any experience' && !few(look(r, p, 'Any experience')) && ['exp', 'Any experience'], !few(look(r, 'All of Australia', x)) && ['place', 'All of Australia']].filter(Boolean).map(([k, v]) => `<button class="ui-btn" data-k="${k}" data-v="${v}">${v}: ${look(r, k === 'place' ? v : p, k === 'exp' ? v : x).pe} people</button>`).join(''); return ui.say($('nh').textContent); }
+  $('big').textContent = `Usually ${usd(m.lo)} to ${usd(m.hi)}`; const d = (a + z) / 2 - m.mid; $('rest').textContent = `The middle is ${usd(m.mid)} a year. ${m.pe.toLocaleString('en-AU')} people in ${m.co} companies, October 2026. ${Math.abs(d) < m.mid * .02 ? 'The middle of your band is about the same.' : `The middle of your band is ${usd(Math.abs(d))} ${d < 0 ? 'lower' : 'higher'}.`}`;
+  const [f, t] = [EXP[x][2], EXP[x][3]], P = [...PPL[r]].sort((u, v) => u[1] - v[1]), all = [m.min, m.max, a, z, ...P.map((q) => q[1])], LO = Math.floor((Math.min(...all) - 1500) / 5000) * 5000, HI = Math.ceil((Math.max(...all) + 1500) / 5000) * 5000, at = (v) => (v - LO) / (HI - LO) * 100, st = HI - LO > 45000 ? 20000 : 10000, tick = []; for (let v = Math.ceil(LO / st) * st; v <= HI; v += st) if (at(v) > 3 && at(v) < 97) tick.push(v);
+  const g = tick.map((v) => `<i class="grid" style="left:${at(v)}%"></i>`).join('') + `<i class="run" style="left:${at(m.mid)}%"></i>`; let last = -99, n = 0;
+  $('fig').innerHTML = `<div class="rw m"><div><b>Other companies</b><small>Half of all people in the bar</small></div><div class="tr" role="img" aria-label="Other companies: usually ${usd(m.lo)} to ${usd(m.hi)}, nearly all ${usd(m.min)} to ${usd(m.max)}, middle ${usd(m.mid)}">${g}<i class="thin" style="left:${at(m.min)}%;width:${at(m.max) - at(m.min)}%"></i><i class="bar" style="left:${at(m.lo)}%;width:${at(m.hi) - at(m.lo)}%"></i><i class="mid" style="left:${at(m.mid)}%"></i></div></div>
+  <div class="rw b"><div><b>Your band, level ${lv}</b><small>${usd(a)} to ${usd(z)}</small></div><div class="tr" role="img" aria-label="Your band ${usd(a)} to ${usd(z)}">${g}<i class="bar" style="left:${at(a)}%;width:${at(z) - at(a)}%"></i></div></div>
+  <div class="rw p"><div><b>Your people</b><small>${P.length === 1 ? '1 person' : `${P.length} people`}</small></div><div class="tr" aria-hidden="true">${g}${P.map((q) => { const s = at(q[1]); n = s - last < 2.6 ? n + 1 : 0; last = s; return `<i class="dot${q[2] >= f && q[2] <= t ? '' : ' o'}" style="left:${s}%;top:${32 + [0, 15, -15][n % 3]}px" title="${esc(q[0])}, ${usd(q[1])}"></i>`; }).join('')}</div></div>`;
+  $('ax').innerHTML = tick.map((v) => `<span style="left:${at(v)}%">$${v / 1000}k</span>`).join('');
+  const Q = P.filter((q) => q[2] >= f && q[2] <= t), un = Q.filter((q) => q[1] < m.lo).length; $('ph').textContent = !Q.length ? 'Nobody of yours has this experience' : un ? `${un} of your ${Q.length} below the usual range` : Q.length === 1 ? 'Your one person is in or above the usual range' : 'Nobody of yours below the usual range';
+  $('ppl').innerHTML = Q.map((q) => { const o = q[1] - m.mid; return `<li><span>${esc(q[0])}</span><span class="n">${usd(q[1])}</span><small>${q[2] === 1 ? '1 year' : `${q[2]} years`}${q[1] < m.lo ? ', below the range' : ''}</small><small class="n">${Math.abs(o) < 100 ? 'At the middle' : `${usd(Math.abs(o))} ${o < 0 ? 'under' : 'over'} the middle`}</small></li>`; }).join('') || '<li><span class="ui-muted">Choose “Any experience” to see everybody.</span></li>';
+  $('else').innerHTML = Object.keys(PLACE).map((k) => [k, look(r, k, x)]).sort((u, v) => few(u[1]) - few(v[1]) || v[1].mid - u[1].mid).map(([k, q]) => `<li class="${k === p ? 'is-here' : ''}"><span>${k}</span><span class="n">${few(q) ? '' : usd(q.mid)}</span><small>${few(q) ? 'Too few for a figure' : `${q.pe.toLocaleString('en-AU')} people`}</small></li>`).join('');
+  $('copy').dataset.uiCopy = `${r}, ${p}, ${x.toLowerCase()}: usually ${usd(m.lo)} to ${usd(m.hi)} a year, middle ${usd(m.mid)}. ${m.pe} people in ${m.co} companies, October 2026.`; ui.say($('big').textContent); }
+['role', 'place', 'exp'].forEach((k) => { $(k).onchange = draw; });
+$('nb').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; $(b.dataset.k).value = b.dataset.v; draw(); $('big').focus({ preventScroll: true }); });
+document.addEventListener('ui:state', () => { const s = ui.state; $('role').value = s === 'band-too-low' ? 'Developer' : 'Support agent'; $('place').value = s === 'too-few-companies' ? 'Hobart' : s === 'other-place' ? 'Sydney' : 'Melbourne'; $('exp').value = s === 'too-few-companies' ? '6 years or more' : s === 'by-experience' ? '3 to 5 years' : 'Any experience'; draw(); });
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Marks on the bar show where matches, changes or comments are. Drag it, and a bubble names the date.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long lists, documents, logs and conversations that people search, check or come back to.
@@ -86,3 +86,4 @@ The bar stays, 44 px wide, so a thumb can hold it. The bubble stands left of the
 - [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
 - [Sticky table of contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
 - [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
+- Alternative to [Minimap (the whole page in small)](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/page-in-small.md): A tiny copy of the whole page stands at the side. Press it, or drag the frame that shows where you are.

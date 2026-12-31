@@ -4,7 +4,7 @@
 Judge one applicant, meet them, make the offer, and keep the good ones
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: applicant profile, candidate page, resume listing, resume viewer, CV viewer, CV database, talent pool, interview scheduling, interview panel scheduler, panel booking, self-scheduling link, job offer, offer letter, employment offer, offer acceptance, candidate comparison, compare candidates, debrief grid, background check, background check status, background check request, screening report, public records, interview guide, interview kit, interview questions, structured interview, interview script, reference check, reference check form, referee questionnaire, employment reference, silver medallists, silver medalists, candidate pool, talent community, keep in touch list.
+13 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: applicant profile, candidate page, resume listing, resume viewer, CV viewer, CV database, talent pool, interview scheduling, interview panel scheduler, panel booking, self-scheduling link, job offer, offer letter, employment offer, offer acceptance, candidate comparison, compare candidates, debrief grid, background check, background check status, background check request, screening report, public records, interview guide, interview kit, interview questions, structured interview, interview script, reference check, reference check form, referee questionnaire, employment reference, silver medallists, silver medalists, candidate pool, talent community, keep in touch list, one-way video interview, recorded answers, asynchronous interview, on-demand interview, video screening, pre-recorded interview, right to work check, work eligibility, I-9, identity papers, visa expiry, employment eligibility.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If references, papers or records have to be checked before the first day: **Background checks of a candidate** (`background-checks`). It shows each check on its own and lets the candidate explain before you decide.
 - If you want to hear from people the candidate worked for: **Reference check form** (`reference-from-a-former-boss`). They answer the same questions by link, and what differs is marked.
 - If good people went home only because there was one job: **Talent pool** (`keep-for-a-later-job`). They stay with the reason and a date, and the next job that fits names them.
+- If there are many applicants, or no time suits everybody: **One-way video interview** (`recorded-answers`). Each records the same questions when it suits, and the team watches one question at a time.
+- If you must prove that somebody may work before the first day: **Right to work check** (`right-to-work-check`). It knows which papers are enough, keeps who saw them, and reminds you when a visa ends.
 
 ## Compare
 
@@ -36,6 +38,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Interview guide with questions | Meet | Each interviewer | The next question | Your scores | Questions and good answers | Good, one at a time |
 | Talent pool | Between two jobs | Recruiters, HR | 3 people fit the new job | An early invitation | A reason and a yes | Good, cards |
 | Reference check form | Before the offer | A former boss, then HR | Is he right about the dates? | Two answers side by side | Names from the candidate | Best place to answer |
+| One-way video interview | First look | The candidate, then the team | The question and time left | Sent videos, then scores | Camera, or sound or text | Best place for it |
+| Right to work check | Before the first day | HR | What is still missing | A record and a date | Original papers, the person | Good, camera for copies |
 
 ## Options
 
@@ -94,6 +98,16 @@ Good people you could not take, with the reason and a date to write. A new job n
 A former boss opens a link and answers set questions. Two references stand side by side. Best for: Jobs where references are usual, before the offer goes out. Avoid when: One call tells you more, as for a senior job. Call, and write the answers into the same questions.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/reference-from-a-former-boss.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/candidate-pages/previews/reference-from-a-former-boss.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/candidate-pages/previews/reference-from-a-former-boss-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/candidate-pages/reference-from-a-former-boss.html)
 
+### 12. One-way video interview (`recorded-answers`)
+
+The candidate reads a question, records an answer, and sends. The team watches later. Best for: Many applicants for one job, people in other time zones or on shifts, a first look before the real talk. Avoid when: Few candidates, or the last round. People want to meet somebody and ask back.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/recorded-answers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/candidate-pages/previews/recorded-answers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/candidate-pages/previews/recorded-answers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/candidate-pages/recorded-answers.html)
+
+### 13. Right to work check (`right-to-work-check`)
+
+Tick the papers you saw. It says if they are enough, and when to look again. Best for: Every employer that must check papers before the first day, and must prove it later. Avoid when: Somebody else checks for you. Then its result is one row in the background checks.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/right-to-work-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/candidate-pages/previews/right-to-work-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/candidate-pages/previews/right-to-work-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/candidate-pages/right-to-work-check.html)
+
 ## Pitfalls
 
 - One average score. It hides that somebody said no.
@@ -115,9 +129,12 @@ A former boss opens a link and answers set questions. Two references stand side 
 - Other questions for each candidate. Then nothing can be compared.
 - A reference form without “I can’t say”: people guess or give up.
 - Keeping a CV for later without asking, or without a day on which it is deleted.
+- A recorded interview without another way to answer. Offer sound only and writing.
+- A clock that starts to record while the candidate still looks for the camera switch. Ask for the camera before the first question.
+- Asking some people for more papers than others. The same list for everybody.
 
 ## Often used with it
 
-[HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Hiring and performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md), [Job board and careers pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md)
+[HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Hiring and performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md), [Job board and careers pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [Video recording](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=candidate-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.json

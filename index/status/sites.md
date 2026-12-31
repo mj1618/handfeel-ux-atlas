@@ -491,7 +491,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Boat hire and marina website `boat-hire-website` | page | 21 | mapped |  | 0 of 2 | Whole site: boats, dates, berths |
 | Golf club website `golf-club-website` | page | 21 | mapped |  | 0 of 2 | Whole site: course, tee times, rates, events |
 | Hand-drawn arrow note `hand-drawn-note` | element | 21 | built | `empty-states` | 1 of 3 | A drawn arrow with a few words points at a thing |
-| Police and fire service website `military-police-fire-website` | page | 21 | mapped |  | 0 of 2 | Report, news, advice, jobs |
+| Police and fire service website `military-police-fire-website` | page | 21 | built | `council-websites` | 1 of 3 | Report, news, advice, jobs |
 | Notary website `notary-website` | page | 21 | built | `adviser-websites` | 1 of 2 | Whole site: acts, papers to bring, costs, date |
 | Tree and pool service website `tree-pool-service-website` | page | 21 | built | `trades-websites` | 2 of 2 | Whole site: visits, plans, quote |
 | Report wrongdoing page `whistleblower-page` | page | 21 | built | `claims-and-incidents` | 1 of 2 | A safe way to report without a name and follow it up |
@@ -511,9 +511,9 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Riding school and stable website `equestrian-website` | page | 19 | mapped |  | 0 of 2 | Whole site: lessons, stables, horses, events |
 | Esports team website `esports-website` | page | 19 | built | `music-and-game-websites` | 1 of 2 | Whole site: teams, matches, streams, merch |
 | Heating and cooking instructions finder `heating-instructions-finder` | page | 19 | mapped |  | 0 of 3 | Find how long and how hot to heat a ready product |
-| Office holder page `minister-page` | page | 19 | mapped |  | 0 of 2 | Role, person, duties and who held it before |
+| Office holder page `minister-page` | page | 19 | built | `council-websites` | 1 of 3 | Role, person, duties and who held it before |
 | Model and talent agency website `model-agency-website` | page | 19 | built | `portfolio-pages` | 1 of 2 | Whole site: people with sizes, casting, apply |
-| Recording studio website `music-studio-website` | page | 19 | mapped |  | 1 of 2 | Rooms, gear, people, free hours |
+| Recording studio website `music-studio-website` | page | 19 | reviewed | `local-business-pages` | 2 of 2 | Rooms, gear, people, free hours |
 | Accessibility conformance report `accessibility-conformance-report` | page | 18 | mapped |  | 0 of 3 | For buyers: how far a product meets each accessibility rule, with remarks |
 | List of official apps or accounts `app-catalogue-page` | page | 18 | mapped |  | 0 of 2 | Which apps and social accounts really belong to a body |
 | App clip card `app-clip-card` | component | 18 | mapped |  | 0 of 3 | Small part of an app opened from a code |

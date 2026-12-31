@@ -3,7 +3,7 @@
 
 Choose warning, lost, help or give away, then pull a circle on the map to say how far it goes.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Neighbourhood apps, housing blocks, towns, campuses

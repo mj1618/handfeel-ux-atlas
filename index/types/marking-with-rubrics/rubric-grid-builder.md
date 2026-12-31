@@ -3,7 +3,7 @@
 
 Criteria down, levels across. Type in every box, and the points add up by themselves.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marking-with-rubrics.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marking-with-rubrics.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every teacher or trainer who marks the same task for more than a few people
@@ -78,3 +78,4 @@ Levels stand in two columns on top. Each criterion is a block with its levels be
 - [Single-point rubric](https://mj1618.github.io/handfeel-ux-atlas/index/types/marking-with-rubrics/single-point-rubric.md): Only good work is described. Left you write what to work on, right what goes further.
 - [Surveys](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md): Ask people a set of questions, and get them to the end.
 - [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md): Let someone make a form, or add fields to records, without help and without losing answers.
+- Alternative to [Review template: measures, levels and weights](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/what-is-judged-and-how.md) in Performance reviews: For each role: what is judged, how much it counts, and what each level means. Then try it.

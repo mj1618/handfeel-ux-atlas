@@ -3,7 +3,7 @@
 
 Today’s place and hours on top with a map, then the next days, and a line when sold out.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Food trucks, market stalls, mobile libraries, groomers and clinics

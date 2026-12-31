@@ -3,7 +3,7 @@
 
 Copy an address into your AI assistant; choose here what it may look up and change.
 
-One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products whose customers already use an AI assistant and want to ask it about their orders, projects or books
@@ -88,3 +88,4 @@ One column: tabs scroll, the copy button stands under the address, the rights fo
 - [Connected apps list](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access/connected-apps-list.md) in Apps and people with access: Every app that can use my account: what it sees and changes, its last use, and Remove access.
 - [Granular consent: choose the rights](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/choose-the-rights.md) in Allow an app to use your account (OAuth consent): Needed rights are fixed; each extra is a switch that says what stops without it.
 - [Action preview and approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/this-act-this-effect.md) in AI approvals and permissions: You see the finished email or change, edit it in place, then send it or not.
+- Alternative to [Voice phrases for actions (phone shortcuts)](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/start-it-with-a-phrase.md): After you do something, the page offers a phrase that starts it by voice next time, beside a list of your phrases.

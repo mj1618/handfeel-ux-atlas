@@ -3,7 +3,7 @@
 
 Shows the next turn, warns when you leave the route, and leads you back the way you came.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Walks, runs and rides outdoors, on the planned route.
@@ -73,6 +73,7 @@ Made for the phone: banner on top, figures and one wide button at the thumb. No 
 - watch: Arrow, distance and a vibration. The trail as a line on a dark screen.
 - phone: The same screen with pace for runners. See [Live run screen with a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking/live-run-map.md) in Start, follow and finish a workout: The map follows you and shows the next turn. Pace, distance and time sit in a sheet below.
 - voice: “In 100 metres turn left”.
+- Equivalent to [Follow a way by sound](https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers/follow-by-sound.md): A sound comes from the side you have to turn to and gets faster when you are near.
 
 ## Also consider
 

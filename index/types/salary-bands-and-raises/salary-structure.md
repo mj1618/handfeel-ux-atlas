@@ -3,7 +3,7 @@
 
 A list of the parts of a salary and how each is worked out, tried on one example salary.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Payroll set-up, and countries where a salary has allowances and contributions.

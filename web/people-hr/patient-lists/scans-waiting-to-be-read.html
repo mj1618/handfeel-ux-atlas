@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radiology worklist</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+.stack { display: grid; gap: var(--sp-6); min-width: 0; } .stack > * { min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 1120px; gap: var(--sp-5); } .foot0 { padding: 0 16px 32px; text-align: center; } .ui-table td { vertical-align: middle; } .t b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .t .late { color: var(--bad); } .mine td { background: var(--wash-accent); } .ui-table .ui-btn { margin: -4px 0; }
+.lock { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; text-align: right; } .lock .ui-icon { flex: none; }
+.read { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--sp-8); align-items: start; } .pic { position: relative; background: oklch(.09 0 0); border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 1; max-height: 600px; width: 100%; } .pic svg { display: block; width: 100%; height: 100%; } .pic p { position: absolute; left: 14px; top: 12px; margin: 0; color: oklch(.85 0 0); font-size: var(--fs-13); line-height: 18px; } .pic p:last-child { left: auto; right: 14px; }
+.side { display: grid; gap: var(--sp-4); } .side .ui-textarea { min-height: 150px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; } .why { margin: 0; font-size: var(--fs-16); line-height: 24px; } .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; } .bar .ui-btn { margin-left: -12px; }
+@media (max-width: 860px) { .read { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .pic { aspect-ratio: 4 / 3; } } @media (max-width: 640px) { .head .ui-btn { width: 100%; } .lock { display: grid; justify-items: end; gap: 2px; max-width: 120px; } }
+.ph { display: none; } @media (max-width: 700px) { .ph { display: inline; } .ui-table--reflow [data-m="meta"] .ui-two { display: grid; gap: 0; } .ui-table--reflow [data-m="acts"] { grid-column: 3; grid-row: 2 / span 2; align-self: center; text-align: right; } .ui-table--reflow [data-m="end"] { align-self: start; text-align: right; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="main"><section class="stack" id="list" style="gap:20px"><header class="head"><div><h1 class="h1" id="h" tabindex="-1">Scans to read</h1><p class="quiet" id="sum" aria-live="polite"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="next" type="button">Read the next one</button></header>
+  <div class="ui-tabs" role="tablist" aria-label="Body part" id="parts"></div>
+  <div id="panel" role="tabpanel" aria-label="Scans"><div class="ui-tablewrap" id="tab"><table class="ui-table ui-table--reflow ui-table--roomy"><thead><tr><th aria-sort="ascending">Time left</th><th>Scan</th><th>Patient</th><th>From</th><th><span class="ui-sr">Read</span></th></tr></thead><tbody id="rows"></tbody></table></div><div id="none" hidden></div></div></section>
+  <section class="stack" id="reading" style="gap:16px" hidden></section></main>
+<footer class="p ui-muted foot0">Example data, not medical advice. The times are invented.</footer>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+const short = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ' ' + d.getFullYear()}`; };
+const NOW = '2026-12-28', age = (iso) => { const b = D.fromIso(iso), t = D.today(); return t.getFullYear() - b.getFullYear() - (t < new Date(t.getFullYear(), b.getMonth(), b.getDate()) ? 1 : 0); };
+const days = (iso) => Math.round((D.fromIso(iso) - D.today()) / 864e5), S = ui.state;
+/* ---- this option ---- */
+/* left: minutes until it should be read. pr: 0 emergency, 1 urgent, 2 routine. by: who reads it now */
+const PR = ['Emergency', 'Urgent', 'Routine'], PART = [['all', 'All'], ['chest', 'Chest'], ['head', 'Head'], ['belly', 'Abdomen'], ['bones', 'Bones']], ME = 'You';
+let L = [
+  ['Ioannis Papadimitriou', 87, 'Chest X-ray', 'chest', 'Ward 4 East, bed 7', 0, -8, 2, 'Short of breath since noon. Fluid on the lungs?'],
+  ['Dmitri Sorokin', 59, 'Head CT', 'head', 'Emergency', 0, 14, 212, 'Fell on the stairs, takes blood thinners. Bleeding?', 'Dr Nadia Rahman', '2:31 pm'],
+  ['Fatima El-Amin', 25, 'Head MRI', 'head', 'Emergency', 0, 26, 184, 'Worst headache of her life, since this morning. Bleeding?'],
+  ['Walter Okonkwo-Hale', 78, 'Chest CT', 'chest', 'Ward 4 East, bed 2', 1, 55, 340, 'Pneumonia, no better after two days. Abscess?'],
+  ['Ruth Castellano', 68, 'Hip X-ray', 'bones', 'Ward 4 East, bed 11', 1, 130, 3, 'New hip yesterday. Does it sit well?'],
+  ['Leilani Kealoha', 36, 'Kidney ultrasound', 'belly', 'Ward 4 East, bed 5', 1, 185, 24, 'Kidney infection, day 3. Is the flow blocked?'],
+  ['Christopher Vandenberg-Oyelowo', 50, 'Abdomen CT', 'belly', 'Ward 4 East, bed 1', 2, 640, 410, 'One week after the appendix came out. Fluid left?'],
+  ['Margaret Wu', 75, 'Chest X-ray', 'chest', 'Elmfield Clinic', 2, 1190, 2, 'Cough for five weeks.'],
+  ['Harriet Osei-Lindqvist', 62, 'Knee X-ray', 'bones', 'Elmfield Clinic', 2, 1320, 3, 'Pain on stairs for months. Wear?'],
+].map(([name, age, scan, part, from, pr, left, n, why, by = '', since = ''], id) => ({ id, name, age, scan, part, from, pr, left, n, why, by, since, text: '', done: false }));
+let part = 'all', cur = null, note = '', raced = false;
+if (S === 'one-part') part = 'chest'; if (S === 'all-read') L = []; if (S === 'nothing-in-this-part') { part = 'bones'; L = L.filter((x) => x.part !== 'bones'); }
+const wait = (m) => m < 0 ? `${-m} min late` : m < 60 ? `${m} min` : m < 1440 ? `${Math.floor(m / 60)} h${m < 600 && m % 60 ? ` ${m % 60} min` : ''}` : `${Math.floor(m / 1440)} days`;
+/* emergencies first, then whoever has the least time left */
+const order = (a, b) => (a.pr > 0) - (b.pr > 0) || a.left - b.left, todo = () => L.filter((x) => !x.done), inPart = (p) => todo().filter((x) => p === 'all' || x.part === p).sort(order), free = (p) => inPart(p).filter((x) => !x.by || x.by === ME), pname = (p) => PART.find((x) => x[0] === p)[1];
+function draw() {
+  $('list').hidden = !!cur; $('reading').hidden = !cur; if (cur) return;
+  const l = inPart(part), late = todo().filter((x) => x.left < 0).length, f = free(part)[0]; $('sum').textContent = `${free('all').length || 'Nothing'} waiting${late ? `, ${late} late` : ''}. 2:40 pm`;
+  $('next').hidden = !f; $('next').textContent = f?.by ? 'Go on with yours' : 'Read the next one';
+  if (!$('parts').children.length) $('parts').innerHTML = PART.map(([v, t]) => `<button class="ui-tab" role="tab" data-value="${v}" aria-controls="panel" aria-selected="${v === part}">${t} <span class="ui-tab__n"></span></button>`).join(''); [...$('parts').children].forEach((b) => { b.lastElementChild.textContent = inPart(b.dataset.value).length; });
+  $('rows').innerHTML = l.map((x) => `<tr class="${x.by === ME ? 'mine' : ''}"><td data-m="end"><span class="ui-two ui-two--wrap t"><b class="${x.left < 0 ? 'late' : ''}">${wait(x.left)}</b><small>${PR[x.pr]}</small></span></td><td data-m="title"><span class="ui-two ui-two--wrap"><span><b>${x.scan}</b></span><small>${esc(x.why)}</small></span></td><td data-m="meta"><span class="ui-two ui-two--wrap"><span>${esc(x.name)}</span><small>${x.age} years<span class="ph">. ${x.from}</span></small></span></td><td>${x.from}</td>
+    <td class="is-num" data-m="acts">${x.by && x.by !== ME ? `<span class="lock">${ui.icon('lock', 'sm')}<span>${x.by}<br>since ${x.since}</span></span>` : `<button class="ui-btn ui-btn--sm" data-read="${x.id}" aria-label="${x.by ? 'Go on with' : 'Read'} ${x.scan}, ${esc(x.name)}">${x.by ? 'Go on' : 'Read'}</button>`}</td></tr>`).join('');
+  $('tab').hidden = !l.length; $('none').hidden = !!l.length; if (!l.length) { const o = free('all').length; $('none').innerHTML = `<div class="ui-empty">${o ? '' : ui.art('done')}<h2 class="h2">${o ? `Nothing left in ${pname(part).toLowerCase()}` : 'All scans are read'}</h2><p>${o ? `${o} are waiting in other parts of the body.` : 'New ones turn up here by themselves.'}</p>${o ? '<div class="ui-empty__actions"><button class="ui-btn" data-all>Show all</button></div>' : ''}</div>`; }
+}
+/* Drawn stand-ins, not real scans */
+const G = (l) => `oklch(${l} .004 250)`, E = (x, y, a, b, l, m = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${G(l)}" ${m}/>`;
+const IMG = {
+  chest: () => `<path d="M90 400V200Q96 110 160 84L188 40H212L240 84Q304 110 310 200V400Z" fill="${G(.42)}"/>${E(146, 214, 48, 104, .16)}${E(254, 214, 48, 104, .16)}<path d="M200 170Q262 190 262 266Q250 306 196 300Q172 260 184 200Z" fill="${G(.68)}"/>${E(146, 330, 58, 30, .56)}${E(256, 336, 58, 28, .56)}<rect x="191" y="40" width="18" height="360" rx="6" fill="${G(.72)}"/>${[0, 1, 2, 3, 4, 5, 6].map((i) => `<path d="M192 ${112 + i * 30}Q140 ${88 + i * 30} 100 ${144 + i * 32}M208 ${112 + i * 30}Q260 ${88 + i * 30} 300 ${144 + i * 32}" fill="none" stroke="${G(.6)}" stroke-width="7" opacity=".7"/>`).join('')}<path d="M190 92Q140 70 96 104M210 92Q260 70 304 104" fill="none" stroke="${G(.78)}" stroke-width="9" stroke-linecap="round"/>`,
+  head: () => `${E(200, 200, 132, 164, .9)}${E(200, 200, 119, 151, .38)}<path d="M200 52V348" stroke="${G(.55)}" stroke-width="3"/>${[0, 1, 2, 3, 4, 5].map((i) => `<path d="M${100 + (i % 2) * 14} ${110 + i * 34}q22-16 40 2t38-4M${300 - (i % 2) * 14} ${110 + i * 34}q-22-16-40 2t-38-4" fill="none" stroke="${G(.5)}" stroke-width="7" stroke-linecap="round"/>`).join('')}<path d="M194 152Q168 160 172 200Q176 226 194 214Z M206 152Q232 160 228 200Q224 226 206 214Z" fill="${G(.14)}"/>${E(200, 250, 9, 14, .16)}`,
+  belly: () => `${E(200, 206, 176, 130, .34)}${E(200, 206, 162, 116, .46)}<path d="M52 176Q70 104 176 106Q200 150 160 196Q100 250 58 224Z" fill="${G(.6)}"/>${E(296, 158, 38, 50, .56)}${E(128, 262, 30, 38, .66, 'transform="rotate(18 128 262)"')}${E(272, 262, 30, 38, .66, 'transform="rotate(-18 272 262)"')}${E(200, 268, 30, 26, .88)}${E(200, 268, 10, 8, .5)}${E(200, 224, 12, 12, .74)}${[0, 1, 2, 3].map((i) => E(196 + i * 24, 150 + (i % 2) * 22, 15, 12, .24)).join('')}`,
+  bones: () => `<path d="M112 0H288Q276 130 292 196Q276 270 286 400H118Q126 270 108 196Q124 130 112 0Z" fill="${G(.32)}"/><path d="M168 0H232Q230 110 268 158Q276 196 240 194Q212 180 200 190Q180 180 158 194Q124 196 132 158Q170 110 168 0Z" fill="${G(.8)}"/><path d="M130 212Q200 202 270 212Q272 244 240 262Q228 330 230 400H172Q174 330 160 262Q128 244 130 212Z" fill="${G(.76)}"/>${E(200, 126, 30, 34, .9)}<path d="M262 236Q284 240 276 268Q268 330 270 400H254Q256 320 252 262Z" fill="${G(.66)}"/>`,
+};
+function read(x, msg = '') { x.by = ME; x.since = '2:40 pm'; cur = x; note = msg; draw(); const more = free(part).filter((y) => y !== x).length;
+  $('reading').innerHTML = `<div class="bar"><button class="ui-btn ui-btn--ghost" data-back>${ui.icon('chevron-left')}List</button><span class="quiet">${part === 'all' ? '' : `${pname(part)} only. `}${more ? `${more} more after this` : 'The last one here'}</span></div>${msg ? `<div class="ui-alert ui-alert--info" role="status">${ui.icon('info')}<div class="ui-alert__body"><p>${msg}</p></div></div>` : ''}
+  <div class="read"><div class="pic"><svg viewBox="0 0 400 400" role="img" aria-label="Drawing in place of the ${x.scan}">${IMG[x.part]()}</svg><p>${esc(x.name)}<br>${x.scan}</p><p>1 of ${x.n}</p></div><div class="side"><div><h1 class="h1" id="rh" tabindex="-1">${x.scan}, ${esc(x.name)}</h1><p class="quiet">${x.age} years, ${x.from}. ${PR[x.pr]}, <span class="${x.left < 0 ? 'bad' : ''}">${wait(x.left)}${x.left < 0 ? '' : ' left'}</span></p></div><p class="why">${esc(x.why)}</p>
+  <div class="ui-field"><label class="ui-label" for="rep">Report</label><textarea class="ui-textarea" id="rep" aria-describedby="rep-e">${esc(x.text)}</textarea><p class="ui-error" id="rep-e" hidden>${ui.icon('alert', 'sm')}<span>Write the report before you sign it</span></p></div><div><button class="ui-btn ui-btn--sm" data-normal>Insert “Nothing unusual”</button></div>
+  <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-sign>${more ? 'Sign, open the next' : 'Sign'}</button><button class="ui-btn ui-btn--lg" data-give>Give back</button></div><p class="quiet">Nobody else can take it while you have it.</p></div></div>`;
+  ui.settle($('reading').querySelector('.acts')); $('rh').focus({ preventScroll: true }); scrollTo(0, 0); }
+/* Somebody was quicker: say who, and open the next free one */
+function take(x) { if (x.gone && !raced && !x.by) { raced = true; x.by = 'Dr Nadia Rahman'; x.since = '2:40 pm'; L.filter((y) => y !== x && y.by === x.by).forEach((y) => { y.by = ''; }); const n = free(part)[0]; const msg = `Dr Rahman took “${x.scan}, ${x.name}” a moment before you.`; if (n) read(n, `${msg} This is the next one.`); else { draw(); ui.toast(msg); } return; } read(x); }
+L.forEach((x) => { x.gone = x.name === 'Fatima El-Amin'; });
+function leave(f) { cur = null; draw(); (f && document.querySelector(`[data-read="${f}"]`) || $('h')).focus({ preventScroll: true }); }
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'next') { const f = free(part)[0]; if (f) take(f); } if (b.dataset.read) take(L[L.findIndex((x) => x.id === +b.dataset.read)]); if ('all' in b.dataset) { document.querySelector('#parts [data-value="all"]').click(); }
+  if (!cur) return; const x = cur;
+  if ('normal' in b.dataset) { const t = $('rep'); ui.write(t, `${t.value ? `${t.value.trimEnd()}\n` : ''}Nothing unusual.`); t.focus(); $('rep-e').hidden = true; }
+  if ('back' in b.dataset) { x.text = $('rep').value; if (!x.text.trim()) { x.by = ''; } leave(String(x.id)); if (x.by) ui.toast('Kept as yours, with what you wrote'); }
+  if ('give' in b.dataset) { x.text = $('rep').value; x.by = ''; leave(String(x.id)); ui.toast('Given back. Others can take it', { action: 'Undo', onAction() { read(x); } }); }
+  if ('sign' in b.dataset) { const v = $('rep').value.trim(); $('rep-e').hidden = !!v; $('rep').setAttribute('aria-invalid', !v); if (!v) return $('rep').focus(); x.text = v; x.done = true; x.by = ''; const n = free(part)[0]; if (n) read(n); else leave(); ui.toast(`Signed: ${x.scan}, ${x.name}`, { kind: 'good', ms: 10000, action: 'Undo', onAction() { x.done = false; if (cur && cur !== x) { cur.text = $('rep').value; if (!cur.text.trim()) cur.by = ''; } read(x); } }); }
+});
+$('parts').addEventListener('ui:change', (e) => { part = e.detail.value; draw(); });
+draw(); if (S === 'reading' || S === 'just-taken') { if (S === 'reading') read(L[0]); else { part = 'head'; L[1].by = 'Dr Tomas Iversen'; [...$('parts').children].forEach((b) => b.setAttribute('aria-selected', b.dataset.value === 'head')); L[1].by = ''; L[1].left = 34; take(L[2]); } }
+</script>
+</body>
+</html>

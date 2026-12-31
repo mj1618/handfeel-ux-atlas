@@ -3,7 +3,7 @@
 
 Filter people by who follows them, send one brief to several, and approve each post first.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and brands that pay people to post about a product, a few at a time.

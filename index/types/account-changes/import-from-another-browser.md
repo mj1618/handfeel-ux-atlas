@@ -3,7 +3,7 @@
 
 Pick the browser you used before, tick what to bring, and start with everything in place.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: First start of a browser, mail app, password manager or notes app that replaces another

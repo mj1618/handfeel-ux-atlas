@@ -99,6 +99,7 @@ The player with its faces stays at the top, the list scrolls below, and the comm
 - [Webinar registration page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/webinar-registration-page.md) in Event pages: Sign up with name and email; the same page later plays the stream and the recording.
 - Alternative to [Watch together in sync](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/watch-together.md): Friends join by a link. One pause stops it for all, with faces, chat and a vote on what is next.
 - Alternative to [Questions at the minute](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-notes-and-questions/questions-at-the-minute.md) in Lesson notes and questions: Ask at the moment you get lost; others see your question when the video gets there.
+- Alternative to [Driving event video review](https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles/driving-clip-review.md) in Company vehicles and fuel: One event at a time: the clip, the speed line and the map run together, then coach the driver or dismiss it.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Photo, video and other modes in a strip under the picture. Swipe or press to change.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any camera that does more than take a photo.

@@ -4,7 +4,7 @@
 Move through more than fits on the screen without losing your place.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: scroll area, scrollable container, scroll container, overflow, custom scrollbar, scrollbar, scroll shadow, scroll fade, horizontal scroll, sideways scroll, scroll arrows, auto-scroll, stick to bottom, follow log, jump to latest, new messages button, sticky, sticky sidebar, sticky header, sticky element, affix, pinned, fixed on scroll, sticky footer, back to top, scroll to top, jump to top, reading progress, scroll indicator, scroll progress bar, reading time left, virtual scrolling, virtual list, virtualized list, virtualised table, windowing, windowed list, big data table, virtual grid, very long list, scroll hint, scroll cue, scroll down arrow, scroll down button, scroll indicator arrow, mouse scroll icon, more below, false bottom, illusion of completeness, above the fold, peek, scrollbar markers, annotated scrollbar, overview ruler, minimap, minimap scrollbar, page map, date scrubber, fast scroller, scroll thumb label, topic timeline, jump to post, find in page marks, search hits on scrollbar, scroll snapping, scroll snap, full-page scroll, fullpage scroll, one page scroll, scroll-snap sections, panel scroll, snap page, horizontal scroll page, horizontal scrolling, fullscreen sections, scrolljacking.
+11 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: scroll area, scrollable container, scroll container, overflow, custom scrollbar, scrollbar, scroll shadow, scroll fade, horizontal scroll, sideways scroll, scroll arrows, auto-scroll, stick to bottom, follow log, jump to latest, new messages button, sticky, sticky sidebar, sticky header, sticky element, affix, pinned, fixed on scroll, sticky footer, back to top, scroll to top, jump to top, reading progress, scroll indicator, scroll progress bar, reading time left, virtual scrolling, virtual list, virtualized list, virtualised table, windowing, windowed list, big data table, virtual grid, very long list, scroll hint, scroll cue, scroll down arrow, scroll down button, scroll indicator arrow, mouse scroll icon, more below, false bottom, illusion of completeness, above the fold, peek, scrollbar markers, annotated scrollbar, overview ruler, minimap, minimap scrollbar, page map, date scrubber, fast scroller, scroll thumb label, topic timeline, jump to post, find in page marks, search hits on scrollbar, scroll snapping, scroll snap, full-page scroll, fullpage scroll, one page scroll, scroll-snap sections, panel scroll, snap page, horizontal scroll page, horizontal scrolling, fullscreen sections, scrolljacking, page minimap, code minimap, document map, scroll minimap, hover minimap, page overview, page thumbnail, code outline strip.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the first screen looks finished, but more waits below it: **Scroll hint (more below)** (`more-below-hint`). One arrow with words, or a next part that peeks in, tells people before they leave.
 - If people look for certain places in something long: matches, changes, comments, a date: **Scroll bar with marks** (`marks-along-the-bar`). The marks show where they are before anybody scrolls, and one press goes there.
 - If you tell a short story of three to seven screens, each with one thing to say: **One screen at a time (scroll snapping)** (`one-screen-at-a-time`). Every screen gets the whole window, and the dots say how many are left.
+- If people go back and forth in a long report or file with tables, charts and pictures: **Minimap (the whole page in small)** (`page-in-small`). They know a part by its shape, and the frame shows how much is left.
 
 ## Compare
 
@@ -34,6 +35,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Reading progress bar | The page | How full the line is | Time left, sections | Good, as a thin line | Counts footer as text |
 | One screen at a time (scroll snapping) | The page, a screen at once | Dots, and the next one’s name | Dots and Next | Good: made for swiping | People feel held back |
 | Scroll bar with marks | Content, by pressing marks | Marks, map or post number | Matches, changes, first unread | Fair: 44 px wide bar | Too many kinds of marks |
+| Minimap (the whole page in small) | The page, by dragging a frame | The whole page in small | Picture of the page, your place | A sheet with headings instead | Useless when all looks alike |
 
 ## Options
 
@@ -87,6 +89,11 @@ Each scroll goes to the next full screen, down or sideways, with dots that show 
 Marks on the bar show where matches, changes or comments are. Drag it, and a bubble names the date. Best for: Long lists, documents, logs and conversations that people search, check or come back to. Avoid when: Everything fits in three or four screens, or there is nothing to mark. Then the plain bar is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/marks-along-the-bar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/previews/marks-along-the-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/previews/marks-along-the-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/marks-along-the-bar.html)
 
+### 11. Minimap (the whole page in small) (`page-in-small`)
+
+A tiny copy of the whole page stands at the side. Press it, or drag the frame that shows where you are. Best for: Long reports, documents and code with tables, charts and pictures that people know by their shape. Avoid when: The page is only text, shorter than two screens, or full of rows that all look alike.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/page-in-small.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/previews/page-in-small.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/previews/page-in-small-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/page-in-small.html)
+
 ## Pitfalls
 
 - A box that catches the wheel while people scroll the page. Keep such boxes few and well apart, and never as wide as a phone
@@ -101,6 +108,7 @@ Marks on the bar show where matches, changes or comments are. Drag it, and a bub
 - Smooth scrolling for people who asked for less motion
 - A list that draws only what is in view and has no search of its own: the browser's search finds nothing in it
 - A first screen that looks finished: a full-height picture, or space that ends exactly at the window edge. People leave without the rest
+- A minimap that is drawn once and no longer fits the page after a part has been opened.
 
 ## Often used with it
 

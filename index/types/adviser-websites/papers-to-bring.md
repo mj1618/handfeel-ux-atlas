@@ -77,4 +77,5 @@ Acts as two columns of buttons. A press scrolls to the heading of the act; the b
 ## Also consider
 
 - [Law firm website](https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites/law-firm-website.md): Six areas in plain words, each with its fee; lawyers, costs and the first talk follow.
+- [Order a birth, death or marriage certificate](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/order-a-certificate.md) in Council and government websites: Four short steps, and the certificate itself fills in beside them as you type.
 - [Service, staff, then time](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/what-who-when.md) in Booking pages and time slots: Choose the service, then the person, then a time that fits both.

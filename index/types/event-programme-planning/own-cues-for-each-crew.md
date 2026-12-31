@@ -3,7 +3,7 @@
 
 Sound sees only sound: the next task in large letters, a countdown, stand by, now, done.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sound, light, screens and stage crew during the show, on a phone or a small screen at their place.

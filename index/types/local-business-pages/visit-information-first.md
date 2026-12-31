@@ -3,7 +3,7 @@
 
 The headline says open or closed. Address, directions and phone are right under it.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, cafés, salons, clinics and garages that people walk or drive to

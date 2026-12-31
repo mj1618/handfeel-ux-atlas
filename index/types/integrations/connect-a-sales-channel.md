@@ -3,7 +3,7 @@
 
 Four steps on one page: sign in there, choose the page, choose the products, publish.
 
-One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops that also sell on a social network or a marketplace, and tools that post to pages.

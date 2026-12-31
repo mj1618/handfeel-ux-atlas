@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track something of your own</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } h1 { font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; } h2 { font-size: 18px; font-weight: 600; line-height: 1.3; }
+  .foot { margin-top: var(--sp-10); color: var(--text-muted); font-size: 13px; line-height: 18px; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); } h1 { font-size: 24px; } }
+  .two { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: var(--sp-12); margin-top: var(--sp-6); align-items: start; } .form { display: grid; gap: var(--sp-6); } fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } legend { padding: 0; margin-bottom: 8px; font-size: 14px; font-weight: 500; }
+  .kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .kinds label { display: grid; gap: 2px; align-content: start; min-height: 84px; padding: 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); font-size: 14px; line-height: 20px; cursor: pointer; } .kinds label:hover { background: var(--wash-1); } .kinds input { position: absolute; opacity: 0; } .kinds label:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .kinds label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .kinds b { font-weight: 600; } .kinds small { color: var(--text-muted); font-size: 13px; line-height: 18px; }
+  .goal { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 15px; } .goal .ui-input { width: 84px; } .form .ui-segment { display: flex; } .form .ui-segment button { flex: 1; min-width: 0; }
+  .card { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-6) var(--sp-8) var(--sp-8); min-width: 0; } .card .eye { color: var(--text-muted); font-size: 13px; line-height: 18px; } .card h2 { margin-top: 4px; font-size: 22px; overflow-wrap: anywhere; } .card .aim { margin-top: 2px; color: var(--text-muted); font-size: 15px; line-height: 22px; }
+  .enter { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; min-height: 76px; margin-top: var(--sp-5); } .round { display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 1px solid var(--line-press); border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; } .round:hover { background: var(--wash-1); } .round.main { border-color: transparent; background: var(--primary); color: var(--on-primary); } .fig { min-width: 96px; text-align: center; font-size: 52px; line-height: 56px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .enter .u { color: var(--text-muted); font-size: 16px; overflow-wrap: anywhere; min-width: 0; }
+  .yn { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(360px, 100%); } .yn button, .sc button { min-height: 52px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: 17px; font-weight: 500; cursor: pointer; } .yn button:hover, .sc button:hover { background: var(--wash-1); } .yn [aria-pressed="true"], .sc [aria-pressed="true"] { border-color: transparent; background: var(--primary); color: var(--on-primary); } .sc { width: 100%; } .sc div { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 6px; } .sc button { min-width: 0; padding: 0; } .sc p { display: flex; justify-content: space-between; margin-top: 6px; color: var(--text-muted); font-size: 13px; } .enter .ui-control { width: 180px; } .enter .ui-input { font-size: 20px; }
+  .res { margin-top: var(--sp-5); font-size: 16px; line-height: 24px; font-weight: 600; } .plot { margin-top: 10px; } .plot svg { display: block; width: 100%; height: auto; overflow: visible; } .plot text { font: 400 13px var(--font-ui); fill: var(--text-muted); } .plot .b { fill: var(--line-press); } .plot .ok { fill: color-mix(in oklab, var(--accent) 45%, var(--surface)); } .plot .now { fill: var(--accent); } .plot .g { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 5 4; } .plot .gt { fill: var(--text); font-weight: 500; } .plot .base { stroke: var(--line); } .plot .no { fill: none; stroke: var(--line-field); stroke-width: 1.5; } .plot .ln { fill: none; stroke: var(--line-press); stroke-width: 2; }
+  .go { display: flex; gap: 8px; } 
+  .is-saved .two { grid-template-columns: minmax(0, 720px); } .is-saved .form { display: none; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .card { padding: var(--sp-5) var(--sp-4); } .go .ui-btn { flex: 1; } .kinds label { padding: 10px; } .sc div { grid-template-columns: repeat(6, minmax(0, 1fr)); } .plot text { font-size: 19px; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="wrap">
+  <h1 id="h">Track something of your own</h1>
+  <div class="two">
+    <form class="form" id="form" novalidate>
+      <div class="ui-field"><label class="ui-label" for="nm">What do you want to track?</label><input class="ui-input" id="nm" autocomplete="off" maxlength="60" placeholder="Cups of coffee" aria-describedby="nm-e"><p class="ui-error" id="nm-e" hidden><i data-ui-icon="alert sm"></i><span>Give it a name, such as “Cups of coffee”</span></p></div>
+      <fieldset><legend>How do you note it?</legend><div class="kinds"><label><input type="radio" name="k" value="num"><b>A number</b><small>3 cups, 20 pages</small></label><label><input type="radio" name="k" value="yes"><b>Yes or no</b><small>Did it, or not</small></label><label><input type="radio" name="k" value="scale"><b>0 to 10</b><small>Pain, mood, energy</small></label></div></fieldset>
+      <div class="ui-field" id="u-f"><label class="ui-label" for="un">Unit</label><input class="ui-input" id="un" autocomplete="off" maxlength="20" placeholder="cups"></div>
+      <fieldset id="d-f"><legend id="d-t">What is better for you?</legend><span class="ui-segment" role="group" aria-labelledby="d-t" id="dir"><button type="button" data-value="more" aria-pressed="false">More</button><button type="button" data-value="less" aria-pressed="false">Less</button><button type="button" data-value="none" aria-pressed="false">Just watch</button></span></fieldset>
+      <fieldset id="g-f"><legend id="g-t">Goal</legend><div class="goal"><span id="g-a"></span><input class="ui-input ui-input--num" id="gl" inputmode="decimal" aria-labelledby="g-t g-a g-b"><span id="g-b"></span></div></fieldset>
+      <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" type="submit">Start tracking</button></div>
+    </form>
+    <section class="card" aria-labelledby="c-t"><p class="eye" id="eye"></p><h2 id="c-t"></h2><p class="aim" id="aim"></p><div class="enter" id="enter"></div><p class="res" id="res" aria-live="polite"></p><div class="plot" id="plot"></div></section>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, D = ui.date, T = D.today(), esc = ui.escape;
+const PRE = { default: ['Cups of coffee', 'num', 'cups', 'less', 2], 'yes-or-no': ['Lunch away from the desk', 'yes', '', 'more', 4], scale: ['Back pain', 'scale', '', 'less', 3], 'typed-number': ['Money spent on lunch', 'num', 'dollars', 'less', 15], 'no-name': ['', 'num', '', 'more', 5], saved: ['Cups of coffee', 'num', 'cups', 'less', 2] };
+let [name, kind, unit, dir, goal] = PRE[S] || PRE.default, now = S === 'default' ? 1 : null, saved = S === 'saved', hist = null, start = 0;
+/* example days follow the goal, so the picture looks right for 2 cups and for 8000 steps. 13 days, today is the 14th */
+const SHAPE = [1.5, 1, 1.5, .5, 1, 2, 1, .5, 1, 1.5, 1, .5, 1], YES = [1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 1, 0, 0], SC = [6, 5, 5, 4, 6, 3, 4, 3, 2, 4, 3, 3, 2];
+const days = () => hist || (kind === 'yes' ? YES : kind === 'scale' ? SC : SHAPE.map(x => { const v = x * (goal || 5) * (dir === 'more' ? .9 : 1); return goal > 12 || goal % 1 ? Math.round(v) : Math.max(0, Math.round(v)); }));
+const nice = v => (+v).toLocaleString('en-AU', { maximumFractionDigits: 2 }), one = u => u, count = () => kind === 'num' && goal <= 12 && goal % 1 === 0, has = () => dir !== 'none' && goal != null && goal > 0, hit = v => !has() ? true : dir === 'more' ? v >= goal : v <= goal;
+const wk = d => D.DAYS[D.addDays(T, d).getDay()][0];
+function texts() { const u = unit.trim(); $('c-t').textContent = name.trim() || 'Your measure'; $('eye').textContent = saved ? 'Today, Monday 28 December' : 'This is how it will look. Try it.';
+  $('aim').textContent = kind === 'yes' ? (goal ? `Goal: ${nice(goal)} ${goal === 1 ? 'day' : 'days'} a week` : 'No goal') : !has() ? 'No goal, just watching' : `Goal: ${dir === 'more' ? 'at least' : 'at most'} ${nice(goal)}${kind === 'num' && u ? ' ' + u : ''}${kind === 'num' ? ' a day' : ''}`; }
+function enter() { const u = unit.trim(), box = $('enter'), v = now;
+  if (kind === 'yes') box.innerHTML = `<div class="yn" role="group" aria-label="${esc(name || 'Today')}"><button type="button" data-v="1" aria-pressed="${v === 1}">Yes</button><button type="button" data-v="0" aria-pressed="${v === 0}">No</button></div>`;
+  else if (kind === 'scale') box.innerHTML = `<div class="sc"><div role="group" aria-label="${esc(name || 'Today')}, 0 to 10">${Array.from({ length: 11 }, (_, i) => `<button type="button" data-v="${i}" aria-pressed="${v === i}">${i}</button>`).join('')}</div><p><span>None</span><span>As much as can be</span></p></div>`;
+  else if (count()) box.innerHTML = `<button class="round" type="button" data-s="-1" aria-label="One fewer">${ui.icon('minus')}</button><span class="fig" id="fig">${v ?? 0}</span><button class="round main" type="button" data-s="1" aria-label="One more">${ui.icon('plus')}</button><span class="u">${esc(u)} today</span>`;
+  else { box.innerHTML = `<div class="ui-field"><label class="ui-label" for="tv">Today</label><div class="ui-control"><input class="ui-input ui-input--num" id="tv" inputmode="decimal" autocomplete="off" value="${v ?? ''}">${u ? `<span class="ui-control__affix">${esc(u)}</span>` : ''}</div></div>`; $('tv').oninput = e => { const n = parseFloat(e.target.value.replace(',', '.')); now = isNaN(n) || n < 0 ? null : n; chart(); }; } }
+function chart() { const past = days(), all = [...past, now], N = all.length, W = 640, H = 190, B = 160, L = has() && kind !== 'yes' ? 96 : 0, step = (W - L) / N, noted = all.filter(x => x != null), u = unit.trim(); let s = '';
+  const lab = all.map((_, i) => { const d = i - (N - 1); return `<text x="${L + (i + .5) * step}" y="${B + 22}" text-anchor="middle">${wk(d)}</text>`; }).join('');
+  if (kind === 'yes') s = all.map((v, i) => v ? `<circle class="${i === N - 1 ? 'now' : 'ok'}" cx="${L + (i + .5) * step}" cy="${B - 34}" r="14"/>` : v === 0 || i === N - 1 || !hist ? `<circle class="no" cx="${L + (i + .5) * step}" cy="${B - 34}" r="${v === 0 ? 14 : 6}"/>` : '').join('');
+  else { const top = kind === 'scale' ? 10 : Math.max(goal && has() ? goal * 1.35 : 0, ...noted, 1) * 1.08, y = v => B - v / top * (B - 16);
+    if (kind === 'scale') { const p = all.map((v, i) => v == null ? null : [L + (i + .5) * step, y(v)]).filter(Boolean); s = `<path class="ln" d="M${p.map(q => q.map(n => n.toFixed(1)).join(' ')).join('L')}"/>` + p.map((q, i) => `<circle class="${now != null && i === p.length - 1 ? 'now' : 'ok'}" cx="${q[0]}" cy="${q[1]}" r="6"/>`).join(''); }
+    else s = all.map((v, i) => v == null ? '' : `<rect class="${i === N - 1 ? 'now' : hit(v) && has() ? 'ok' : 'b'}" x="${L + i * step + step * .16}" width="${step * .68}" y="${Math.min(y(v), B - 2)}" height="${Math.max(2, B - y(v))}" rx="3"/>`).join('');
+    if (has()) s += `<path class="g" d="M${L} ${y(goal)}H${W}"/><text class="gt" x="0" y="${y(goal) + 5}">${dir === 'more' ? 'At least' : 'At most'} ${nice(goal)}</text>`; }
+  const good = noted.filter(hit).length, yes = all.slice(-7).filter(x => x === 1).length;
+  const r = kind === 'yes' ? `${yes} ${yes === 1 ? 'day' : 'days'} in the last 7${goal ? `, goal ${nice(goal)}` : ''}` : !noted.length ? 'Nothing noted yet' : has() ? `${good} of ${noted.length} ${noted.length === 1 ? 'day' : 'days'} within your goal` : `${nice(noted.reduce((p, c) => p + c, 0) / noted.length * 1).replace(/(\.\d)\d+$/, '$1')}${kind === 'num' && u ? ' ' + u : ''} a day on average`;
+  $('res').textContent = r; $('plot').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Last 14 days. ${esc(r)}"><path class="base" d="M0 ${B}H${W}"/>${s}${lab}</svg>`; if ($('fig')) $('fig').textContent = now ?? 0; }
+function form() { $('u-f').hidden = kind !== 'num'; $('d-f').hidden = kind === 'yes'; $('g-f').hidden = kind !== 'yes' && dir === 'none'; $('g-a').textContent = kind === 'yes' ? 'On' : dir === 'more' ? 'At least' : 'At most'; $('g-b').textContent = kind === 'yes' ? 'days a week' : kind === 'num' ? `${unit.trim()} a day`.trim() : ''; [...$('dir').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.value === dir)); }
+function all() { form(); texts(); enter(); chart(); }
+$('enter').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.s) { now = Math.max(0, (now ?? 0) + +b.dataset.s); chart(); ui.say(`${now} ${unit}`); } else { const v = +b.dataset.v; now = now === v ? null : v; [...$('enter').querySelectorAll('[data-v]')].forEach(x => x.setAttribute('aria-pressed', now === +x.dataset.v)); chart(); } };
+$('nm').oninput = e => { name = e.target.value; if (name.trim()) bad(false); texts(); }; $('un').oninput = e => { unit = e.target.value; form(); texts(); enter(); chart(); };
+$('gl').oninput = e => { const v = parseFloat(e.target.value.replace(',', '.')); goal = isNaN(v) || v <= 0 ? null : kind === 'scale' ? Math.min(10, v) : kind === 'yes' ? Math.min(7, Math.round(v)) : v; now = null; texts(); enter(); chart(); };
+$('dir').addEventListener('ui:change', e => { dir = e.detail.value; all(); });
+document.querySelectorAll('[name=k]').forEach(r => { r.checked = r.value === kind; r.onchange = () => { kind = r.value; now = null; goal = kind === 'yes' ? 4 : kind === 'scale' ? 3 : 2; $('gl').value = goal; all(); }; });
+const bad = on => { $('nm-e').hidden = !on; $('nm').setAttribute('aria-invalid', on); };
+$('form').onsubmit = e => { e.preventDefault(); if (!name.trim()) { bad(true); return $('nm').focus(); } save(); };
+function save(quiet) { saved = true; hist = Array(13).fill(null); if (!quiet) now = null; $('wrap').classList.add('is-saved'); $('h').textContent = 'Your measures'; $('h').tabIndex = -1; $('h').style.outline = 'none'; all(); if (!quiet) { $('h').focus(); ui.settle($('enter')); ui.toast(`${name.trim()} is ready. Note today’s first one.`, { action: 'Change it', onAction() { saved = false; hist = null; now = null; $('wrap').classList.remove('is-saved'); $('h').textContent = 'Track something of your own'; all(); $('nm').focus(); } }); } }
+$('nm').value = name; $('un').value = unit; $('gl').value = goal; if (S === 'saved') { now = 1; save(true); } else all(); if (S === 'no-name') bad(true);
+</script>
+</body>
+</html>

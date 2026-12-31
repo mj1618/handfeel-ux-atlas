@@ -3,7 +3,7 @@
 
 Username and password instead of a shared one, then one check that the network is really your company’s.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wifi-and-vpn.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wifi-and-vpn.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies, universities and hospitals where each person has an own login (802.1X).

@@ -3,7 +3,7 @@
 
 Take four guided photos; the marks are found and a price range appears.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things whose worth lies in their condition: cameras, watches, furniture, cards, clothes, cars

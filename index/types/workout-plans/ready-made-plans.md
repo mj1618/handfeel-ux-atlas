@@ -3,7 +3,7 @@
 
 Pick a plan by days a week, choose your training days and a start date.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Members without a coach, and people new to training

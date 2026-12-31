@@ -4,7 +4,7 @@
 Find the right person for a one-off job, agree on price and work, and pay when it is done.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 29 of 100, which is how likely a normal product needs this. Also called: freelance marketplace, proposals, bids on a project, send a proposal, escrow, milestone payments, safe pay, deposit funds, hire a freelancer, inspection period, job feed for providers, leads near me, find local jobs, tradesperson leads, credits to answer, influencer platform, influencer finder, influencer marketplace, creator marketplace, creator search, influencer campaign brief, content approval.
+8 options, most useful first. Usefulness 29 of 100, which is how likely a normal product needs this. Also called: freelance marketplace, proposals, bids on a project, send a proposal, escrow, milestone payments, safe pay, deposit funds, hire a freelancer, inspection period, job feed for providers, leads near me, find local jobs, tradesperson leads, credits to answer, influencer platform, influencer finder, influencer marketplace, creator marketplace, creator search, influencer campaign brief, content approval, pet sitter booking, house sitting, pet sitting, dog sitter, cat sitter, find a sitter, babysitter request, sitter application, meet and greet.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one finished thing is shipped, and it cannot be judged before it arrives: **Escrow with an inspection period** (`escrow-with-inspection-period`). The buyer gets a few days to check it, and the seller knows the day the money comes.
 - If people with a trade look for work around them: **Jobs near me** (`jobs-near-me`). Distance, pay and how many have answered say at once which job is worth the credits.
 - If you look for people yourself, because of who follows them: **Find creators by their audience** (`find-creators-by-audience`). Filters on the followers find the few who fit, and one brief goes to all of them.
+- If somebody comes into the home on fixed dates, and trust counts more than price: **Sitters apply to your dates (pet sitting)** (`sitters-apply-to-your-dates`). Dates and needs are clear from the start, and both say yes only after they have met.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Proposal form | Freelancer | What do I ask, and what do I get? | Not yet, shows what is left | Proposal waits, can be changed | Good, a long form |
 | Compare proposals side by side | Client | Which finalist gives more for the price? | First step set aside on hiring | Nothing happens | Medium: two at a time |
 | Find creators by their audience | Client | Who reaches my customers? | Fee when the post is out | Brief stays open, others chosen | Good: cards, filters in sheet |
+| Sitters apply to your dates (pet sitting) | Client, then the sitter | Whom do I trust with them? | None, or per night | Dates stay online, ask one yourself | Good: one card per sitter |
 | Escrow with an inspection period | Buyer, then seller | Is it what we agreed? | All at once | Paid when the days are over | Good: one action on top |
 
 ## Options
@@ -61,7 +63,12 @@ Finalists in columns. What a bid leaves out is added to its price at the bottom.
 Filter people by who follows them, send one brief to several, and approve each post first. Best for: Shops and brands that pay people to post about a product, a few at a time. Avoid when: The work is not a post. For design, building or writing, let people bid on the job.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring/find-creators-by-audience.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/freelance-hiring/previews/find-creators-by-audience.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/freelance-hiring/previews/find-creators-by-audience-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/freelance-hiring/find-creators-by-audience.html)
 
-### 7. Escrow with an inspection period (`escrow-with-inspection-period`)
+### 7. Sitters apply to your dates (pet sitting) (`sitters-apply-to-your-dates`)
+
+Post your dates and what your animals need. Sitters ask to come, you meet once, and both say yes. Best for: Pet and house sitting, nannies, carers and exchanges of homes: trust and the right days count more than the price. Avoid when: The job is an hour’s walk with the dog, or it has to start today. Then show who is free and let people book.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring/sitters-apply-to-your-dates.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/freelance-hiring/previews/sitters-apply-to-your-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/freelance-hiring/previews/sitters-apply-to-your-dates-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/freelance-hiring/sitters-apply-to-your-dates.html)
+
+### 8. Escrow with an inspection period (`escrow-with-inspection-period`)
 
 One thing arrives, you have a few days to check it, then the seller is paid. Best for: One-off things made or sold by somebody you do not know: signs, furniture, equipment. Avoid when: Work that is handed over in parts, or cheap goods where a normal return is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring/escrow-with-inspection-period.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/freelance-hiring/previews/escrow-with-inspection-period.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/freelance-hiring/previews/escrow-with-inspection-period-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/freelance-hiring/escrow-with-inspection-period.html)
@@ -77,9 +84,10 @@ One thing arrives, you have a few days to check it, then the seller is paid. Bes
 - Showing the fee only after the proposal is sent.
 - Hiring with one press from a list. Name the person, the price and what is charged today first.
 - Showing only the number of followers. Say where they live, how old they are and how many react.
+- Showing the home address or the dates of absence to everybody. Suburb only, until both have said yes.
 
 ## Often used with it
 
-[Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Payouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Payment disputes and chargebacks](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Social media dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards.md), [Other sellers and brands](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-offers.md)
+[Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Payouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Payment disputes and chargebacks](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Social media dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards.md), [Pet profiles and vet records](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Other sellers and brands](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-offers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=freelance-hiring. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring.json

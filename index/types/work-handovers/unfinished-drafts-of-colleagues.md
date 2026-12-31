@@ -3,7 +3,7 @@
 
 Find what a colleague left half written, finish it and send it. They stay the author, your name stands beside it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Customer service, care, schools and clinics, where texts must go out even when the writer is away.
@@ -88,3 +88,4 @@ First the list, then the draft over the whole screen with “Drafts” to go bac
 - [Pass on running jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers/pass-on-running-jobs.md): Your started jobs in a list. Choose who goes on with each one, and see how much they have.
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
+- Alternative to [Ask for a record to be handed to you](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers/ask-for-it.md): Find a case a colleague has, see its short view, ask with a reason, and they hand it over or say no.

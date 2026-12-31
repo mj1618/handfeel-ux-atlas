@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose topics, get matching rooms</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; } :is(h1, h2):focus { outline: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); } h2 { font-size: var(--fs-16); line-height: 24px; }
+  body { background: var(--surface); }
+  .pg { max-width: 1080px; margin: 0 auto; padding: 40px 32px; } .pg > header p { margin-top: 4px; color: var(--text-muted); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 56px; margin-top: 28px; align-items: start; }
+  fieldset { border: 0; margin: 0 0 28px; padding: 0; min-width: 0; } legend { padding: 0; margin-bottom: 10px; font-weight: var(--fw-strong); font-size: var(--fs-16); } legend small { margin-left: 6px; font-weight: 400; font-size: var(--fs-13); color: var(--text-muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; } .chips .ui-btn[aria-pressed="true"] { font-weight: var(--fw-medium); }
+  .mine { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; } .mine > div:first-child { padding: 16px 20px 12px; }
+  .rooms li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 12px 8px 20px; border-top: 1px solid var(--line); min-height: 52px; } .rooms li > .ui-icon { color: var(--text-muted); } .rooms li.new { animation: in 320ms var(--ease-out); } @keyframes in { from { background: var(--wash-accent); } }
+  .rooms small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .gone { padding: 10px 20px; border-top: 1px solid var(--line); background: var(--surface-2); font-size: var(--fs-13); }
+  .go { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 16px 20px; border-top: 1px solid var(--line); background: var(--surface); }
+  /* inside */
+  .in { display: grid; grid-template-columns: 280px minmax(0, 1fr); min-height: 100vh; } .side { border-right: 1px solid var(--line); background: var(--bg); padding: 20px 12px; min-width: 0; } .side h1 { font-size: var(--fs-16); line-height: 24px; padding: 0 8px 12px; } .side h2 { font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-weight: var(--fw-medium); padding: 18px 8px 6px; }
+  .rm { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding: 4px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .rm:hover { background: var(--wash-1); } .rm[aria-current] { background: var(--wash-2); font-weight: var(--fw-medium); } .rm span:nth-of-type(1) { flex: 1; min-width: 0; } .rm .ui-icon { color: var(--text-muted); flex: none; }
+  .feed { padding: 24px 32px; max-width: 760px; min-width: 0; } .feed > header { display: flex; gap: 12px; align-items: flex-start; padding-bottom: 16px; border-bottom: 1px solid var(--line); } .feed > header div { flex: 1; min-width: 0; }
+  .post { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 12px; padding: 18px 0; border-bottom: 1px solid var(--line); } .post > .ui-avatar { grid-row: 1 / span 3; } .post .by { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  .syms { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin-top: 12px; } .syms .ui-btn { justify-content: flex-start; } .syms .ui-btn span:last-child { margin-left: auto; font-weight: 400; color: var(--text-muted); }
+  #back { display: none; }
+  @media (max-width: 859px) { .pg { padding: 20px 16px 0; } .two { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 20px; } .mine { margin: 0 -16px; border-width: 1px 0 0; border-radius: 0; } .mine > div:first-child { padding-inline: 16px; } .rooms li { padding-left: 16px; } .go { position: sticky; bottom: 0; padding: 12px 16px; } .go .ui-btn--primary { flex: 1; } .in { grid-template-columns: minmax(0, 1fr); } .side { border: 0; min-height: 100vh; background: var(--surface); } .in.is-room .side, .in:not(.is-room) .feed { display: none; } .feed { padding: 12px 16px; } #back { display: inline-flex; } .rm { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), esc = ui.escape, ic = ui.icon;
+  /* answer: [name, icon, rooms it opens] */
+  const ASK = [
+    { id: 'sell', q: 'What do you sell?', hint: 'Up to two', max: 2, a: [['Homewares', 'home', ['homewares', 'displays']], ['Café or food', 'store', ['food']], ['Clothes', 'tag', ['clothes', 'displays']], ['Hair and beauty', 'scissors', ['hair']], ['Online only', 'globe', ['online', 'shipping']], ['Just starting', 'bulb', ['starting']]] },
+    { id: 'talk', q: 'What do you want to hear about?', hint: 'As many as you like', max: 9, a: [['Suppliers', 'truck', ['suppliers']], ['Rent and leases', 'key', ['rent']], ['Hiring', 'user-plus', ['hiring']], ['Shipping', 'box', ['shipping']], ['Tax and books', 'receipt', ['tax']]] },
+    { id: 'town', q: 'Where is your shop?', hint: '', max: 1, a: [['Brunswick', 'map-pin', ['brunswick']], ['Northcote', 'map-pin', ['northcote']], ['Fitzroy', 'map-pin', ['fitzroy']], ['Somewhere else', 'globe', []]] }];
+  const R = { news: ['News from the organisers', 2, 'bell'], start: ['Start here', 4, 'info'], homewares: ['Homewares', 14], displays: ['Window displays', 9], food: ['Cafés and food', 29], clothes: ['Clothes', 21], hair: ['Hair and beauty', 18], online: ['Online only', 33], starting: ['Just starting', 26], suppliers: ['Suppliers', 22], rent: ['Rent and leases', 16], hiring: ['Hiring', 12], shipping: ['Shipping and packing', 61], tax: ['Tax and books', 33], brunswick: ['Brunswick', 8], northcote: ['Northcote', 7], fitzroy: ['Fitzroy', 11] };
+  const POSTS = { news: [['Samira Haddad', 'Organiser', 'The meeting on 5 January is at the library, 7 pm. Tea is on us.', '9:02 am']], homewares: [['Elena Petrova', 'Homewares', 'Which box do you use for bowls? Mine arrive in two halves.', '10:20 am'], ['Hannah Cole', 'me', 'Double wall, and paper instead of foam. Two broken in a year.', '10:34 am']], displays: [['Aroha Ngata', 'Books', 'Our January window is up. What would you take out?', '8:41 am']], suppliers: [['Wei Tan', 'Stationery', 'Does anybody share a pallet from Dandenong? I need half.', '11:05 am']], brunswick: [['Jun Park', 'Café or food', 'Water is off in Sydney Road on Wednesday until noon.', '7:50 am']], shipping: [['Tom Whitlock', 'Cycles', 'The courier now comes at 4 instead of 5.', '9:30 am']] };
+  let pick, bell, view, room, saved, seen, asked = false;
+  const set = (o) => ({ sell: [...o.sell], talk: [...o.talk], town: [...o.town] });
+  const why = (p = pick) => { const m = new Map(); ASK.forEach((q) => q.a.forEach(([n, , rs]) => p[q.id].includes(n) && rs.forEach((r) => m.set(r, [...(m.get(r) || []), n])))); return m; };
+  const week = (l) => l.reduce((a, r) => a + R[r][1], 0), chosen = () => Object.values(pick).flat().length;
+  const list = (l) => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`;
+  const bellBtn = (r) => `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-bell="${r}" aria-pressed="${bell.has(r)}" aria-label="Tell me about new posts in ${R[r][0]}" data-ui-tip="${bell.has(r) ? 'Tells you about new posts' : 'Quiet: you look when you like'}">${ic(bell.has(r) ? 'bell' : 'bell-off')}</button>`;
+  function side() { const w = why(), all = ['news', 'start', ...w.keys()], was = saved ? [...why(saved).keys()] : [], out = was.filter((r) => !w.has(r)), n = week(all);
+    const html = `<div><h2 id="rh">${saved ? 'Your rooms after saving' : 'Your rooms'}: ${all.length}</h2><p class="ui-small ui-muted">About ${n} posts a week${n > 120 ? '. That is a lot: leave the bell off where you only look' : ''}</p></div><ul class="rooms">${all.map((r) => `<li class="${seen && !seen.has(r) ? 'new' : ''}">${ic(R[r][2] || 'hash')}<span>${R[r][0]}<small>${w.has(r) ? `Because of ${list(w.get(r))}` : 'Everybody has it'}</small></span>${bellBtn(r)}</li>`).join('')}</ul>${out.length ? `<p class="gone">You leave ${list(out.map((r) => R[r][0]))}. What you wrote there stays.</p>` : ''}
+      <div class="go" data-ui-foot>${saved ? '<button class="ui-btn ui-btn--primary" type="button" id="save">Save topics</button><button class="ui-btn ui-btn--ghost" type="button" id="cancel">Cancel</button>' : `<button class="ui-btn ui-btn--primary" type="button" id="enter">Go in with ${all.length} rooms</button>${chosen() ? '' : '<span class="ui-small ui-muted">You can choose topics later</span>'}`}</div>`;
+    seen = new Set(all); return html; }
+  function drawAsk() { seen = null; $('#app').innerHTML = `<div class="pg"><header><h1 tabindex="-1">${saved ? 'Change your topics' : 'Choose your topics'}</h1><p>${saved ? 'Rooms come and go with your answers.' : 'Melbourne shop owners has 17 rooms. Your answers open the ones for you.'}</p></header><div class="two"><div>${ASK.map((q) => `<fieldset><legend>${q.q}${q.hint ? `<small>${q.hint}</small>` : ''}</legend><div class="chips">${q.a.map(([n, i]) => `<button class="ui-btn ui-btn--toggle" type="button" data-q="${q.id}" data-a="${n}" aria-pressed="${pick[q.id].includes(n)}">${ic(i)}${n}</button>`).join('')}</div></fieldset>`).join('')}</div><section class="mine" id="mine" aria-labelledby="rh">${side()}</section></div></div>`; }
+  const label = () => pick.sell[0] || '';
+  const post = ([who, tag, t, at]) => `<article class="post"><span class="ui-avatar ui-avatar--${who.length % 6 + 1}">${who.split(' ').map((x) => x[0]).join('')}</span><div class="by"><b>${who}</b>${tag === 'me' ? (label() ? `<span class="ui-badge ui-badge--outline">${label()}</span>` : '') : `<span class="ui-badge ${tag === 'Organiser' ? 'ui-badge--accent' : 'ui-badge--outline'}">${tag}</span>`}<span class="ui-small ui-muted">${at}</span></div><p>${t}</p></article>`;
+  const symbols = () => `<article class="post"><span class="ui-avatar ui-avatar--2">SH</span><div class="by"><b>Samira Haddad</b><span class="ui-badge ui-badge--accent">Organiser</span><span class="ui-small ui-muted">Pinned</span></div><p>Press what fits you. The room opens at the side, and press again to leave it.</p><div class="syms" role="group" aria-label="Topics">${ASK.slice(0, 2).flatMap((q) => q.a.map(([n, i], k) => { const on = pick[q.id].includes(n); return `<button class="ui-btn ui-btn--toggle" type="button" data-sym="${q.id}" data-a="${n}" aria-pressed="${on}">${ic(i)}<span>${n}</span><span class="ui-num">${40 + (k * 37 + n.length * 11) % 170 + (on ? 1 : 0)}</span></button>`; })).join('')}</div></article>`;
+  function drawIn() { const w = why(), town = [...w.keys()].filter((r) => ['brunswick', 'northcote', 'fitzroy'].includes(r)), topic = [...w.keys()].filter((r) => !town.includes(r)); if (!['news', 'start'].includes(room) && !w.has(room) && !asked) room = 'news';
+    const row = (r) => `<li><button class="rm" type="button" data-room="${r}" ${r === room ? 'aria-current="true"' : ''}>${ic(R[r][2] || 'hash')}<span>${R[r][0]}</span>${bell.has(r) && r !== room && POSTS[r] ? '<span class="ui-count ui-count--accent"><span class="ui-sr">New posts: </span>1</span>' : ''}</button></li>`, rest = Object.keys(R).filter((r) => !w.has(r) && !['news', 'start'].includes(r));
+    $('#app').innerHTML = `<div class="in ${view === 'room' ? 'is-room' : ''}"><nav class="side" aria-label="Rooms"><h1>Melbourne shop owners</h1><button class="ui-btn ui-btn--block" type="button" id="change">${ic('list-check')}Change your topics</button><h2>For everybody</h2><ul>${['news', 'start'].map(row).join('')}</ul>${topic.length ? `<h2>Your topics</h2><ul>${topic.map(row).join('')}</ul>` : ''}${town.length ? `<h2>Your street</h2><ul>${town.map(row).join('')}</ul>` : ''}<h2>Not yours</h2><p class="ui-small ui-muted" style="padding:0 8px">${rest.length} more rooms. Change your topics to see them.</p></nav>
+      <section class="feed" aria-label="${R[room][0]}"><header><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="back" aria-label="All rooms">${ic('arrow-left')}</button><div><h2 tabindex="-1" id="rn">${R[room][0]}</h2><p class="ui-small ui-muted">About ${R[room][1]} posts a week</p></div>${bellBtn(room)}</header>${room === 'start' ? symbols() : (POSTS[room] || [['Samira Haddad', 'Organiser', 'Welcome. Say what you are busy with, and somebody answers.', 'Monday']]).map(post).join('')}</section></div>`; }
+  const draw = () => (view === 'ask' ? drawAsk() : drawIn());
+  function toggle(q, n) { const l = pick[q], m = ASK.find((x) => x.id === q).max; if (l.includes(n)) pick[q] = l.filter((x) => x !== n); else { pick[q] = [...l, n]; if (pick[q].length > m) pick[q].shift(); } }
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.q) { toggle(d.q, d.a); document.querySelectorAll(`[data-q="${d.q}"]`).forEach((x) => x.setAttribute('aria-pressed', pick[d.q].includes(x.dataset.a))); const before = seen.size; $('#mine').innerHTML = side(); ui.say(`${seen.size} rooms${seen.size === before ? '' : seen.size > before ? ', one more' : ', fewer'}`); }
+    if (d.bell) { const on = bell.has(d.bell); on ? bell.delete(d.bell) : bell.add(d.bell); if (view === 'ask') $('#mine').innerHTML = side(); else drawIn(); $(`[data-bell="${d.bell}"]`)?.focus(); }
+    if (d.sym) { const old = set(pick), had = why(), x = d.a; toggle(d.sym, x); const got = [...why().keys()].filter((r) => !had.has(r)), left = [...had.keys()].filter((r) => !why().has(r)); drawIn(); $(`[data-sym][data-a="${x}"]`).focus(); ui.toast(got.length ? `You have ${list(got.map((r) => R[r][0]))} now` : left.length ? `You left ${list(left.map((r) => R[r][0]))}` : 'Saved', { action: 'Undo', onAction() { pick = old; drawIn(); } }); }
+    if (d.room) { room = d.room; view = 'room'; drawIn(); $('#rn').focus(); }
+    if (b.id === 'enter') { view = matchMedia('(max-width: 859px)').matches ? 'rooms' : 'room'; room = why().keys().next().value || 'news'; drawIn(); scrollTo(0, 0); (view === 'room' ? $('#rn') : $('#change')).focus(); ui.settle($('#app')); }
+    if (b.id === 'change') { saved = set(pick); view = 'ask'; drawAsk(); scrollTo(0, 0); $('h1').focus(); }
+    if (b.id === 'cancel' || b.id === 'save') { const old = saved, now = b.id === 'save'; if (!now) pick = saved; saved = null; view = matchMedia('(max-width: 859px)').matches ? 'rooms' : 'room'; drawIn(); scrollTo(0, 0); $('#change').focus(); if (now) ui.toast('Topics saved', { action: 'Undo', onAction() { pick = old; drawIn(); } }); }
+    if (b.id === 'back') { view = 'rooms'; drawIn(); $(`[data-room="${room}"]`).focus(); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; saved = null; bell = new Set(['news', 'homewares']); room = 'homewares'; view = 'ask'; pick = { sell: ['Homewares'], talk: ['Suppliers'], town: ['Brunswick'] };
+    if (s === 'nothing-chosen') pick = { sell: [], talk: [], town: [] }; if (s === 'many-rooms') pick = { sell: ['Clothes', 'Online only'], talk: ['Suppliers', 'Rent and leases', 'Hiring', 'Tax and books'], town: ['Fitzroy'] };
+    if (s === 'inside') view = 'room'; if (s === 'change-later') { saved = set(pick); pick = { sell: ['Homewares'], talk: ['Hiring', 'Shipping'], town: ['Brunswick'] }; } if (s === 'under-a-post') { view = 'room'; room = 'start'; } draw(); });
+}
+</script>
+</body>
+</html>

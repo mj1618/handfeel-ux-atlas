@@ -3,7 +3,7 @@
 
 An upright fader for each sound, with its meter beside it. Double-click goes back to 0.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Podcasts, video sound, live streams and events: three or more sounds balanced while they play.
@@ -81,3 +81,5 @@ Four strips fit side by side, 88 px each. Mute and Solo stand above each other. 
 - [Track volume slider with meter inside](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels/volume-slider-with-meter.md): A slider in each row, and the sound runs along inside its track.
 - [Fill slider](https://mj1618.github.io/handfeel-ux-atlas/index/types/sliders-and-pads/fill-slider.md) in Sliders and pads that show the effect: A tall bar you fill up or down with your finger, for light or sound.
 - [Equaliser curve with points](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing/equaliser-curve.md) in Sound editing: Pull points on a curve: left and right for the tone, up and down for how loud it is.
+- Alternative to [Mixing desk](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels/mixing-desk.md): A strip for each sound with treble, bass, left or right, mute, solo and level, sorted into groups.
+- Alternative to [Crossfader](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels/crossfader.md): One handle slides from the first sound to the second: one gets quieter while the other gets louder.

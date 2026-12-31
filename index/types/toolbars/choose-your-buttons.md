@@ -3,7 +3,7 @@
 
 Drag tools into the bar or out of it, or tick them in a list. One press brings the usual set back.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors, trading, design, medical and office software that people use for hours a day.

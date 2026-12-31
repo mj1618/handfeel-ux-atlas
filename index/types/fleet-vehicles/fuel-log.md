@@ -3,7 +3,7 @@
 
 A table of all fills. The odd ones stand on top with the reason, and open to be checked.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Fuel cards, or drivers who hand in receipts, for about 3 to 200 vehicles.

@@ -3,7 +3,7 @@
 
 A numbered draft is discussed and changed in the open. Then one person decides and writes why.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: New rules, ways of working and technical choices that touch many people and should be understood in two years.
@@ -89,3 +89,4 @@ One column: text, then who decides, then the comments. When you have to decide, 
 - [Review with pinned comments](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/review-with-pinned-comments.md): Press a place on the drawing to comment there, then approve that version or request changes.
 - [Default on no response](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/silence-means.md): The question says what happens, and when, if nobody answers in time.
 - [Set up the rounds of review](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/set-up-the-rounds.md): Build the rounds yourself: each has its own people, and a yes or no, a score form, or no review at all.
+- Alternative to [Written resolution: vote and sign](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/written-vote-without-a-meeting.md): The exact words on paper. Vote for, against or abstain, sign with your name, and see the shares add up.

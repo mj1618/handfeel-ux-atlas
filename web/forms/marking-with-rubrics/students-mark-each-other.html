@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Students mark each other's work</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+body { background: var(--surface); }
+h1, h2, h3, p { margin: 0; }
+.quiet { color: var(--text-muted); }
+.letter { display: grid; gap: 12px; font-size: 15px; line-height: 1.65; }
+
+/* This option */
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+.top { display: flex; align-items: center; gap: 4px 32px; padding: 0 24px; border-bottom: 1px solid var(--line); min-height: 56px; } .top h1 { font-size: var(--fs-16); font-weight: var(--fw-strong); } .top .ui-tabs { border: 0; align-self: end; min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(300px, 460px) minmax(0, 1fr); min-height: calc(100dvh - 57px); }
+.txt { padding: 20px 32px 40px 24px; border-right: 1px solid var(--line); } .mk { padding: 20px 24px 40px 32px; max-width: 680px; }
+.pick { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.head { margin-bottom: 16px; } .head h2 { font-size: var(--fs-20); line-height: var(--lh-20); } .hid { padding: 0 6px; border-radius: var(--r-sm); background: var(--wash-2); color: var(--text-muted); }
+.goal { border-top: 1px solid var(--line); } .goal:first-child { border: 0; }
+.goal > button { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; width: 100%; padding: 12px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .goal > button:hover .go { text-decoration: underline; } .goal > button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-sm); } .goal b { font-weight: var(--fw-strong); } .go { color: var(--accent); }
+.now.is-bad { color: var(--bad); } .goal.is-open > button .go { visibility: hidden; } .goal .ui-choices { margin-bottom: 16px; } .goal .ui-choice .n { font-weight: var(--fw-medium); }
+.fb { display: grid; gap: 16px; padding-top: 20px; border-top: 1px solid var(--line); } .fb textarea { min-height: 64px; } .end { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; }
+.sum { width: 100%; border-collapse: collapse; margin-bottom: 28px; } .sum th { text-align: left; font-weight: var(--fw-medium); color: var(--text-muted); font-size: var(--fs-13); padding: 0 12px 8px 0; } .sum td, .sum tbody th { padding: 8px 12px 8px 0; border-top: 1px solid var(--line); font-size: var(--fs-14); color: var(--text); }
+.ans { padding: 20px 0; border-top: 1px solid var(--line-press); } .ans h3 { font-size: var(--fs-16); line-height: var(--lh-16); margin-bottom: 8px; } .ans dl { margin: 0; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 16px; } .ans dt { color: var(--text-muted); } .ans dd { margin: 0; }
+.rate { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 14px; } .rate > span:first-child { font-weight: var(--fw-medium); } .why { margin-top: 12px; }
+.wait li { padding: 12px 0; } .rated { list-style: none; margin: 16px 0 24px; padding: 0; } .rated li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+.mk.is-wide { max-width: 720px; }
+@media (max-width: 860px) { .top { display: block; padding: 12px 16px 0; } .top h1 { margin-bottom: 4px; } .two { display: block; } .txt { border: 0; border-bottom: 1px solid var(--line); padding: 16px; } .mk { padding: 16px 16px 40px; } .goal > button { grid-template-columns: minmax(0, 1fr) auto; } .goal > button .now { grid-column: 1 / -1; grid-row: 2; } .end .ui-btn--primary { flex: 1 0 100%; } .ans dl { grid-template-columns: minmax(0, 1fr); gap: 2px; } .ans dd + dt { margin-top: 8px; } .rate .ui-segment { width: 100%; } .rate .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<header class="top"><h1>Letter to the council, 9B</h1><div class="ui-tabs" role="tablist" aria-label="Marking each other"><button class="ui-tab" role="tab" id="ta" data-value="give" aria-controls="v">Letters to mark <span class="ui-tab__n" id="na"></span></button><button class="ui-tab" role="tab" id="tb" data-value="get" aria-controls="v">My letter <span class="ui-tab__n" id="nb"></span></button></div></header>
+<main class="two" id="v"><section class="txt" id="txt"></section><section class="mk" id="mk"></section></main>
+<script>
+/* ---- The same data in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+/* One piece of work in one class: Year 9 English, 22 students */
+const LEVELS = ['Not yet', 'Partly', 'Good', 'Excellent'];
+/* x: how much it counts; say: what each level looks like, lowest first */
+const CRIT = [
+  { id: 'o', name: 'Opinion', x: 1, say: ['No opinion, or it is hard to find', 'There is an opinion, but it changes on the way', 'One clear opinion from start to end', 'A clear opinion and a request the council can act on'] },
+  { id: 'r', name: 'Reasons', x: 2, say: ['No reasons, or only “because I think so”', 'One or two reasons without an example', 'Three reasons, most with an example', 'Three reasons with facts, and an answer to the other side'] },
+  { id: 's', name: 'Order', x: 1, say: ['Ideas come as they come', 'Paragraphs, but some hold several ideas', 'One idea in each paragraph', 'Each paragraph leads to the next'] },
+  { id: 'l', name: 'Language', x: 1, say: ['Mistakes make it hard to understand', 'Many mistakes, or not the tone of a letter', 'Few mistakes, polite tone', 'Almost no mistakes, and words that persuade'] },
+];
+/* In the letters, [r1|words] marks a place that shows something about a criterion */
+const LETTERS = {
+  leila: { name: 'Leila Haddad-Moreau', text: ['Dear Councillors,', '[o1|High Street should be closed to cars between ten and four.] I walk there every day after school, and I think it would be better for everybody.', 'First, [r1|my uncle’s bakery sells more on market days, when no cars are allowed]. People stop, look and buy. [r2|We counted in class: 212 people walked past in one hour, and only 31 cars stopped.]', 'Some shop owners say that customers need to park close by. That is true for heavy things, [r3|but the car park in Mill Lane is three minutes away and half empty].', '[s1|Also buses are good.] [l1|Their are] more of them now than before.', '[o2|So please try it for one summer] and ask the shops again in September.', 'Yours faithfully,\nLeila'], },
+  jonas: { name: 'Jonas Petrov', text: ['Dear Council,', '[o1|Cars should stay in High Street, but maybe not all the time.] My grandmother has a bad knee and [r1|she can not walk from the car park to the chemist]. If you close the street she has to ask somebody to go for her.', '[r2|Everybody knows that shops need cars.] If people can not park they will go to the big shopping centre, [s1|and then the shops close and nobody is happy].', '[o2|Maybe you could close it on Sundays.] [l1|I dont think that would hurt anyone.]', 'Thank you for reading,\nJonas'], },
+  aisha: { name: 'Aisha Ramanathan', text: ['Dear Councillors,', '[o1|I am writing to ask you to keep High Street open for buses and bicycles only.]', '[r1|My mother drives bus 14 and is late every afternoon because of parked cars.] [r2|The timetable says six minutes for High Street; last week it took eleven.] For people who need a car, [r3|the eight parking places for disabled drivers could stay in Church Lane].', '[s1|If the bus is on time, more people take it, and then even fewer cars come.]', '[o2|Please test it from March to May.]', 'Yours faithfully,\nAisha'], },
+};
+const words = (s) => s.text.join(' ').replace(/\[\w+\|/g, '').split(/\s+/).length;
+/* a letter as text. The name at the end is taken out: the writer stays hidden */
+const letter = (s, hide) => `<div class="letter">${s.text.map((p) => `<p>${esc(p.replace(/\[\w+\|(.*?)\]/g, '$1')).replace(/\n(.*)$/, (_, n) => `<br>${hide ? '<span class="hid">Name hidden</span>' : n}`)}</p>`).join('')}</div>`;
+
+/* ---- This option ---- */
+const GIVE = ['jonas', 'aisha', 'leila'].map((k) => ({ s: LETTERS[k], m: {}, good: '', next: '', sent: false, open: 'o', flag: false })), UNTIL = 'Friday 8 January';
+const MINE = { text: ['Dear Councillors,', 'Please do not close High Street. Make it 30 km/h instead. My brother rides to school there, and cars pass him very fast.', 'In Mill Lane they put up a 30 sign last year and now people really drive slower. It is also cheaper than closing a street, because you only need signs.', 'I hope you will think about it.', 'Yours faithfully,\nMateo'] };
+const GET = [
+  { m: { o: 4, r: 3, s: 3, l: 4 }, good: 'Mill Lane is a great example, because the council can go there and look.', next: 'Say how fast the cars are now. Then everybody sees why 30 matters.', rate: '', why: '' },
+  { m: { o: 4, r: 2, s: 3, l: 3 }, good: 'I knew what you want after the second sentence.', next: 'Somebody will say that nobody keeps to signs. You could answer that.', rate: '', why: '' },
+  { m: { o: 3, r: 4, s: 4, l: 4 }, good: 'Good letter.', next: 'Write more.', rate: '', why: '' }];
+const RATES = [['no', 'Not useful'], ['some', 'Partly'], ['yes', 'Very useful']];
+const fill = (i, m, good, next) => Object.assign(GIVE[i], { m, good, next, sent: true });
+const allSent = () => { fill(0, { o: 2, r: 2, s: 3, l: 3 }, 'Your grandmother makes me see the problem.', 'Say in one line what the council should do.'); fill(1, { o: 4, r: 4, s: 4, l: 4 }, 'You checked the bus times yourself.', 'Say who would pay for the test.'); fill(2, { o: 4, r: 4, s: 2, l: 3 }, 'Counting the people was clever.', 'Finish the part about the buses.'); };
+let at = 0, view = 'give', got = 3;
+if (!ui.state || ui.state === 'default') Object.assign(GIVE[0], { m: { o: 2, r: 2 }, open: 's' });
+if (ui.state === 'missing') Object.assign(GIVE[0], { m: { o: 2, r: 2, s: 3 }, open: 'l', good: 'Good' });
+if (['all-sent', 'answers', 'one-answer-so-far'].includes(ui.state)) allSent(); if (ui.state === 'one-answer-so-far') got = 1;
+if (['answers', 'one-answer-so-far', 'locked'].includes(ui.state)) view = 'get';
+const sent = () => GIVE.filter((g) => g.sent).length, lv = (n) => LEVELS[n - 1], done = (g) => CRIT.every((c) => g.m[c.id]);
+const short = (t) => t.trim().split(/\s+/).filter(Boolean).length < 4;
+function counts() { $('#na').textContent = `${sent()} of 3 sent`; $('#nb').textContent = sent() === 3 ? `${got} ${got === 1 ? 'answer' : 'answers'}` : ''; $('#nb').hidden = sent() < 3; }
+const goals = (g) => CRIT.map((c) => { const v = g.m[c.id], o = g.open === c.id; return `<div class="goal${o ? ' is-open' : ''}" data-g="${c.id}"><button type="button" aria-expanded="${o}"><b>${c.name}</b><span class="now${v ? '' : ' quiet'}">${v ? `${lv(v)}: ${esc(c.say[v - 1])}` : o ? 'Which sentence fits this letter?' : 'Not chosen yet'}</span><span class="go">${v ? 'Change' : 'Choose'}</span></button>${o ? `<div class="ui-choices ui-choices--list" role="radiogroup" aria-label="${c.name}">${c.say.map((s, n) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="g-${c.id}" value="${n + 1}"${v === n + 1 ? ' checked' : ''}><span class="ui-choice__text"><span>${esc(s)}</span><span class="ui-small ui-muted">${LEVELS[n]}</span></span></label>`).join('')}</div>` : ''}</div>`; }).join('');
+function give() {
+  const g = GIVE[at];
+  $('#txt').innerHTML = `<div class="pick" role="group" aria-label="Letters">${GIVE.map((x, i) => `<button class="ui-btn ui-btn--sm ui-btn--toggle" type="button" data-i="${i}" aria-pressed="${i === at}">${x.sent ? icon('check', 'sm') : ''}Letter ${i + 1}${x.sent ? '<span class="ui-sr">, sent</span>' : ''}</button>`).join('')}</div><div class="head"><h2 tabindex="-1" id="lt">Letter ${at + 1} of 3</h2><p class="quiet ui-small">${words(g.s)} words. You do not see who wrote it, and the writer does not see your name.</p></div>${letter(g.s, true)}`;
+  $('#mk').className = 'mk'; $('#mk').innerHTML = `<div id="goals">${goals(g)}</div><form class="fb" id="fb" novalidate><div class="ui-field"><label class="ui-label" for="good">What works well in this letter?</label><textarea class="ui-textarea" id="good" rows="2" aria-describedby="e-good"></textarea><p class="ui-error" id="e-good" hidden></p></div><div class="ui-field"><label class="ui-label" for="next">One thing to try next</label><textarea class="ui-textarea" id="next" rows="2" aria-describedby="e-next"></textarea><p class="ui-error" id="e-next" hidden></p></div><div class="end"><button class="ui-btn ui-btn--primary">${g.sent ? 'Send again' : 'Send to the writer'}</button><button class="ui-btn ui-btn--ghost" type="button" id="flag"></button><span class="quiet ui-small">You can change it until ${UNTIL}.</span></div></form>`;
+  $('#good').value = g.good; $('#next').value = g.next; flag(); counts();
+}
+function flag() { const g = GIVE[at], b = $('#flag'); b.textContent = g.flag ? 'Your teacher has been told' : 'Tell the teacher about this letter'; b.setAttribute('aria-disabled', String(g.flag)); }
+function err(id, t) { const p = $(`#e-${id}`), f = $(`#${id}`); p.hidden = !t; f.setAttribute('aria-invalid', String(!!t)); if (t) p.innerHTML = `${icon('alert', 'sm')}<span>${t}</span>`; }
+const ASK = 'Write a whole sentence, so the writer can do something with it';
+function redrawGoals(focus) { $('#goals').innerHTML = goals(GIVE[at]); if (focus) $(focus)?.focus(); }
+function get() {
+  const open = sent() === 3;
+  $('#txt').innerHTML = `<div class="head"><h2 tabindex="-1" id="lt">My letter</h2><p class="quiet ui-small">${words(MINE)} words. Readers do not see your name.</p></div>${letter(MINE)}`;
+  $('#mk').className = 'mk is-wide'; const n = 3 - sent();
+  $('#mk').innerHTML = !open ? `<div class="ui-empty"><i data-ui-icon="lock"></i><h3>Answers open when you have sent yours</h3><p>${n} ${n === 1 ? 'letter is' : 'letters are'} still waiting for you. So nobody only reads and does not write.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="on">Go to letter ${GIVE.findIndex((g) => !g.sent) + 1}</button></div></div>`
+    : `<table class="sum"><thead><tr><th scope="col">Goal</th>${GET.slice(0, got).map((_, i) => `<th scope="col">Reader ${i + 1}</th>`).join('')}</tr></thead><tbody>${CRIT.map((c) => `<tr><th scope="row">${c.name}</th>${GET.slice(0, got).map((g) => `<td>${lv(g.m[c.id])}</td>`).join('')}</tr>`).join('')}</tbody></table>${GET.slice(0, got).map((g, i) => `<article class="ans" data-a="${i}"><h3>Reader ${i + 1}</h3><dl><dt>Works well</dt><dd>${esc(g.good)}</dd><dt>Try next</dt><dd>${esc(g.next)}</dd></dl><div class="rate"><span id="q${i}">Was this useful?</span><span class="ui-segment" role="group" aria-labelledby="q${i}">${RATES.map(([v, t]) => `<button type="button" aria-pressed="${g.rate === v}" data-value="${v}">${t}</button>`).join('')}</span><span class="quiet ui-small" role="status"></span></div><div class="ui-field why" hidden><label class="ui-label" for="w${i}">What would have helped more? <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="w${i}" maxlength="140"></div></article>`).join('')}${got < 3 ? `<p class="quiet" style="padding-top:16px;border-top:1px solid var(--line)">${3 - got} more to come, until ${UNTIL}.</p>` : ''}`;
+  counts();
+}
+function after() { /* all three sent: what the writers thought of my answers */
+  $('#txt').innerHTML = `<div class="head"><h2 tabindex="-1" id="lt">All three are sent</h2><p class="quiet">You can still change them until ${UNTIL}.</p></div><div class="pick" role="group" aria-label="Letters">${GIVE.map((_, i) => `<button class="ui-btn" type="button" data-i="${i}">Open letter ${i + 1}</button>`).join('')}</div>`;
+  $('#mk').className = 'mk'; $('#mk').innerHTML = `<h2 style="font-size:var(--fs-16)">What the writers said about your answers</h2><ul class="rated">${ui.state === 'all-sent' ? '<li><span>Letter 1</span><b>Very useful</b></li><li><span>Letter 2<br><span class="quiet">“I did not think about who pays.”</span></span><b>Very useful</b></li>' : [1, 2].map((n) => `<li><span>Letter ${n}</span><span class="quiet">No answer yet</span></li>`).join('')}<li><span>Letter 3</span><span class="quiet">No answer yet</span></li></ul><button class="ui-btn ui-btn--primary" id="mine">Read the ${got} answers to my letter</button>`; counts();
+}
+const draw = () => (view === 'get' ? get() : sent() === 3 && at < 0 ? after() : give());
+if (ui.state === 'all-sent') at = -1;
+const show = (focus) => { draw(); scrollTo(0, 0); if (focus) $('#lt').focus({ preventScroll: true }); ui.settle($('#mk')); };
+const tab = (v) => { view = v; $$('.ui-tab').forEach((t) => { t.setAttribute('aria-selected', String(t.dataset.value === v)); t.tabIndex = t.dataset.value === v ? 0 : -1; }); };
+$('.ui-tabs').addEventListener('ui:change', (e) => { if (e.detail.value === view) return; view = e.detail.value; if (view === 'give' && at < 0 && sent() < 3) at = 0; draw(); });
+$('#txt').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { at = +b.dataset.i; show(); $(`[data-i="${at}"]`).focus(); } });
+$('#mk').addEventListener('click', (e) => {
+  const g = GIVE[at], head = e.target.closest('.goal > button'), b = e.target.closest('button');
+  if (head) { const id = head.parentElement.dataset.g; g.open = g.open === id ? '' : id; redrawGoals(`[data-g="${id}"] > button`); }
+  else if (b?.id === 'on') { tab('give'); at = GIVE.findIndex((x) => !x.sent); show(true); } else if (b?.id === 'mine') { tab('get'); show(true); }
+  else if (b?.id === 'flag' && !g.flag) { g.flag = true; flag(); ui.toast('Your teacher reads this letter first. You can leave it out.', { action: 'Undo', onAction() { g.flag = false; if ($('#flag')) flag(); } }); } });
+/* a mouse or finger press goes on to the next goal; with the arrow keys the goal stays open, because every step is a choice */
+let keyed = false; $('#mk').addEventListener('keydown', (e) => { if (e.target.matches('.ui-radio')) { keyed = e.key.startsWith('Arrow') || e.key === ' '; if (e.key === 'Enter') { e.preventDefault(); next(e.target.closest('.goal').dataset.g, true); } } }); $('#mk').addEventListener('pointerdown', () => { keyed = false; });
+function next(id, focus) { const g = GIVE[at], n = CRIT.find((c) => !g.m[c.id]); g.open = g.m[id] ? (n ? n.id : '') : id; redrawGoals(focus && (n ? `[data-g="${n.id}"] input` : null)); if (focus && !n) $('#good').focus(); }
+$('#mk').addEventListener('change', (e) => { const r = e.target; if (r.matches('.ui-radio')) { const id = r.closest('.goal').dataset.g; GIVE[at].m[id] = +r.value; if (keyed) { const c = CRIT.find((x) => x.id === id), s = $(`[data-g="${id}"] .now`); s.className = 'now'; s.textContent = `${lv(+r.value)}: ${c.say[r.value - 1]}`; } else setTimeout(() => next(id, true), 180); }
+  if (r.matches('.why input')) { GET[+r.closest('.ans').dataset.a].why = r.value; ui.toast('Sent to the reader, without your name'); } });
+$('#mk').addEventListener('input', (e) => { if (e.target.matches('#good, #next')) { GIVE[at][e.target.id] = e.target.value; if (!short(e.target.value)) err(e.target.id, ''); } });
+$('#mk').addEventListener('ui:change', (e) => { const a = e.target.closest('.ans'); if (!a) return; e.stopPropagation(); GET[+a.dataset.a].rate = e.detail.value; $('.rate [role="status"]', a).textContent = 'Sent, without your name'; $('.why', a).hidden = e.detail.value === 'yes'; });
+$('#mk').addEventListener('submit', (e) => { e.preventDefault(); const g = GIVE[at], miss = CRIT.find((c) => !g.m[c.id]); err('good', short(g.good) ? ASK : ''); err('next', short(g.next) ? ASK : '');
+  if (miss) { g.open = miss.id; redrawGoals(`[data-g="${miss.id}"] input`); $(`[data-g="${miss.id}"]`).scrollIntoView({ block: 'center' }); const w = $(`[data-g="${miss.id}"] .now`); w.className = 'now is-bad'; w.textContent = 'Choose the sentence that fits before you send'; ui.say(`${miss.name}: choose a sentence`); return; }
+  const bad = ['good', 'next'].find((k) => short(g[k])); if (bad) { $(`#${bad}`).focus(); return; }
+  g.sent = true; g.open = ''; const n = at, m = GIVE.findIndex((x) => !x.sent); at = m; show(true); ui.toast(`Letter ${n + 1} is on its way to the writer`); });
+draw(); tab(view); if (ui.state === 'missing') addEventListener('load', () => $('#fb').requestSubmit());
+</script>
+</body>
+</html>

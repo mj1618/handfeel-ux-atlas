@@ -89,6 +89,7 @@ A block per fact: kind, value, reason with since when, “Seen by: …”, then 
 - [Health summary by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/record-by-topic.md) in Health record and test result pages: Allergies on top, then a block each for medicines, conditions, results and more.
 - Alternative to [What leaves your device](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/what-leaves-your-device.md): Each kind of data has a row: it stays on this device, or it goes to someone, and when.
 - Alternative to [Field sensitivity labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-protection-rules/field-sensitivity-labels.md) in Personal data rules for a company: Every field gets a mark: not personal, personal or sensitive. The mark decides who sees it.
+- Alternative to [Record of personal data: what, why, how long](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/what-personal-data-and-why.md) in Risk registers and compliance checks: A row for each purpose: whose data, where kept, who gets it, until when. What is missing is red.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 One letter from A to E, what counts for and against it, and products that score better.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and apps with hundreds of similar foods and complete figures for all of them.
@@ -73,3 +73,4 @@ Letter, reasons, then what scores better.
 
 - [Traffic light label](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition/traffic-light-label.md): Five tiles for energy, fat, sugar and salt, in red, amber or green, with the word.
 - [Ingredient list with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition/ingredient-list-with-reasons.md): Every ingredient with its share, what it is there for and where it comes from.
+- Alternative to [Ethical and sustainability score](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition/people-and-nature-score.md): Four bars say how it was made: workers, climate, animals and packing, with the source and better choices.

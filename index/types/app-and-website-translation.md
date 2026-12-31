@@ -4,11 +4,12 @@
 Translate the texts of an app or website, find what is missing or wrong, and mark what is ready to use.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 24 of 100, which is how likely a normal product needs this. Also called: localisation, localization, l10n, i18n editor, string editor, translation management, localisation QA, failing checks, translation QA, needs editing, fuzzy, segment status, translation progress, plural editor, plural forms, ICU plural input, ICU message format.
+8 options, most useful first. Usefulness 24 of 100, which is how likely a normal product needs this. Also called: localisation, localization, l10n, i18n editor, string editor, translation management, localisation QA, failing checks, translation QA, needs editing, fuzzy, segment status, translation progress, plural editor, plural forms, ICU plural input, ICU message format, screenshot context, visual context, in-context translation, string context, tagged screenshots.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
+- If short texts such as “Open” or “Order” can mean two things: **Screenshot beside the text to translate** (`screenshot-beside-the-text`). The picture shows if it is a button or a state, and how much room there is.
 - If translators should catch a fault while they write: **Checks beside the text** (`checks-beside-the-text`). The check stands beside the field and most faults go with one press.
 - If many texts came in at once, or a release is close: **List of failing checks** (`list-of-failing-checks`). Only what is wrong is listed, grouped by fault, with one fix for all.
 - If one person translates and wants to mark doubts: **“Needs editing” tick box** (`needs-editing-tick-box`). One tick is all there is to learn.
@@ -21,6 +22,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 | Option | Answers | Works on | Who uses it | To learn | On a phone |
 |---|---|---|---|---|---|
+| Screenshot beside the text to translate | Where does this text stand? | One text and its screen | Translators | Nothing | Good, picture cut to the place |
 | Checks beside the text | Is this text right? | One text | Translators | Nothing | Good, checks below |
 | State as a coloured edge | Who has to act on what? | A list of texts | Translators and a checker | Four states | Good, two lines each |
 | One box per plural form | Is every number covered? | One text with a number | Translators | Nothing | Very good |
@@ -31,37 +33,42 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Options
 
-### 1. Checks beside the text (`checks-beside-the-text`)
+### 1. Screenshot beside the text to translate (`screenshot-beside-the-text`)
+
+The real screen stands beside the field, with this text outlined on it. Best for: Short texts, buttons and labels, and translators who have never used the app. Avoid when: Long texts that explain themselves, such as help pages and emails.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-and-website-translation/screenshot-beside-the-text.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/app-and-website-translation/previews/screenshot-beside-the-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/app-and-website-translation/previews/screenshot-beside-the-text-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/app-and-website-translation/screenshot-beside-the-text.html)
+
+### 2. Checks beside the text (`checks-beside-the-text`)
 
 Faults such as a lost placeholder stand beside the field, each with a fix or Dismiss. Best for: Everyday translating, one text after the other. Avoid when: You only want to see what is wrong in 400 finished texts. Use the list.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-and-website-translation/checks-beside-the-text.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/app-and-website-translation/previews/checks-beside-the-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/app-and-website-translation/previews/checks-beside-the-text-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/app-and-website-translation/checks-beside-the-text.html)
 
-### 2. State as a coloured edge (`state-on-every-row`)
+### 3. State as a coloured edge (`state-on-every-row`)
 
 Each text has a coloured edge and a word: empty, needs editing, translated, approved. Best for: Teams where one translates and another approves. Avoid when: You translate alone. A tick box is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-and-website-translation/state-on-every-row.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/app-and-website-translation/previews/state-on-every-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/app-and-website-translation/previews/state-on-every-row-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/app-and-website-translation/state-on-every-row.html)
 
-### 3. One box per plural form (`one-box-per-plural-form`)
+### 4. One box per plural form (`one-box-per-plural-form`)
 
 A box for every form the language has, labelled with the numbers it is used for. Best for: Translators who write words, not code. Avoid when: One text has two numbers in it. Then boxes multiply, and code is clearer.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-and-website-translation/one-box-per-plural-form.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/app-and-website-translation/previews/one-box-per-plural-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/app-and-website-translation/previews/one-box-per-plural-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/app-and-website-translation/one-box-per-plural-form.html)
 
-### 4. Progress bar by state (`progress-bar-by-state`)
+### 5. Progress bar by state (`progress-bar-by-state`)
 
 One bar per language, divided by state. Press a part to get exactly those texts. Best for: The page that answers whether a language can go out. Avoid when: There is one language and a dozen texts.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-and-website-translation/progress-bar-by-state.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/app-and-website-translation/previews/progress-bar-by-state.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/app-and-website-translation/previews/progress-bar-by-state-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/app-and-website-translation/progress-bar-by-state.html)
 
-### 5. List of failing checks (`list-of-failing-checks`)
+### 6. List of failing checks (`list-of-failing-checks`)
 
 Only the texts with a fault, grouped by what is wrong, each to fix or dismiss. Best for: Checking before a release, and after texts were brought in from a file. Avoid when: You are writing. Checks beside the field come sooner.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-and-website-translation/list-of-failing-checks.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/app-and-website-translation/previews/list-of-failing-checks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/app-and-website-translation/previews/list-of-failing-checks-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/app-and-website-translation/list-of-failing-checks.html)
 
-### 6. “Needs editing” tick box (`needs-editing-tick-box`)
+### 7. “Needs editing” tick box (`needs-editing-tick-box`)
 
 One tick under the text says it is not right yet, and brings it back later. Best for: One or two people who translate and know each other. Avoid when: Every text must be approved by somebody else.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-and-website-translation/needs-editing-tick-box.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/app-and-website-translation/previews/needs-editing-tick-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/app-and-website-translation/previews/needs-editing-tick-box-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/app-and-website-translation/needs-editing-tick-box.html)
 
-### 7. Plural written as code (ICU) (`plural-as-code`)
+### 8. Plural written as code (ICU) (`plural-as-code`)
 
 The whole message in one field with all its forms, and a table of what people see. Best for: Developers and trained translators, and messages with more than one rule. Avoid when: Translators who have never seen a curly bracket.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-and-website-translation/plural-as-code.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/app-and-website-translation/previews/plural-as-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/app-and-website-translation/previews/plural-as-code-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/app-and-website-translation/plural-as-code.html)
@@ -78,9 +85,10 @@ The whole message in one field with all its forms, and a table of what people se
 - One and many as the only two boxes. Polish has four forms, Arabic six, Japanese one.
 - Forms named few and many without numbers. Nobody knows that 22 is “few” in Polish.
 - A finished row that jumps away while the next press is on its way.
+- Pictures nobody renews. After a new design they show a page that no longer exists: make them by a test run with each release, and show their age.
 
 ## Often used with it
 
-[Translated pages and texts](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations.md), [Terms and earlier translations](https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory.md), [Glossary pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages.md), [Code hints and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md)
+[Translated pages and texts](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations.md), [Terms and earlier translations](https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory.md), [Glossary pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages.md), [Code hints and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Screenshots and drawing on the screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=app-and-website-translation. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-and-website-translation.json

@@ -76,6 +76,6 @@ The chart is 330 px high under the sentence, the list follows. Adding is a sheet
 ## Also consider
 
 - [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
-- [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md): See the right patient, what is dangerous for them, and write down the visit.
+- [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md): See the right patient, what is dangerous for them and what they want, and keep the record right.
 - [Weight log with a trend line](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/weight-log.md) in Habit and fitness trackers: Drag the ruler or type today’s weight; a smoothed line shows where it is going.
 - Alternative to [Milestones by age](https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers/skills-by-age.md): Skills for one age with a picture each: answer yes, not sure or not yet.

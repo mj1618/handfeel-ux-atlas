@@ -455,13 +455,13 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | What may be sent to a country `country-sending-rules` | page | 20 | mapped |  | 0 of 2 | Pick a country and see banned goods, size limits and papers for a parcel there |
 | Cruise and cabin choice `cruise-cabin` | flow | 20 | built | `seat-maps` | 1 of 3 | Pick ship, deck and cabin |
 | Font or asset licence chooser `font-or-asset-licence-chooser` | component | 20 | built | `digital-downloads` | 1 of 1 | Uses and sizes set the price |
-| Borrow or lend request `lend-or-share` | flow | 20 | mapped |  | 0 of 3 | Ask for a thing for some days, with deposit and handover |
+| Borrow or lend request `lend-or-share` | flow | 20 | built | `trade-in-and-rental` | 2 of 3 | Ask for a thing for some days, with deposit and handover |
 | Book with points `points-booking` | flow | 20 | mapped |  | 0 of 3 | Pay for travel or stays with points |
 | Prepaid dinner ticket `prepaid-dining` | flow | 20 | built | `ticket-pickers` | 1 of 2 | Buy a seat at a set menu, paid ahead |
 | Range and buying plan `range-planning` | screen | 20 | mapped |  | 0 of 3 | Decide what each shop sells and how much money is left to buy |
 | Ride code check `ride-code-check` | component | 20 | mapped |  | 0 of 2 | Prove it is the right car |
 | Sample order `sample-order` | flow | 20 | built | `buying-choices` | 1 of 3 | Order fabric, paint or paper samples first |
-| Sell own art on products `sell-art-on-products` | flow | 20 | mapped |  | 0 of 3 | Turns a picture into prints, shirts or mugs made on order: products, crop, share of the price |
+| Sell own art on products `sell-art-on-products` | flow | 20 | built | `selling-forms` | 1 of 3 | Turns a picture into prints, shirts or mugs made on order: products, crop, share of the price |
 | Shopping challenges `shopping-challenges` | section | 20 | mapped |  | 0 of 2 | Do a few things in a month for extra points |
 | Product sourcing finder `sourcing-finder` | page | 20 | mapped |  | 0 of 2 | Find goods to sell without holding stock |
 | Sponsor a child or animal `sponsor-someone` | flow | 20 | built | `ways-to-give` | 1 of 3 | Monthly support for one person, animal or place with letters back |
@@ -472,7 +472,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Wardrobe and outfit planner `wardrobe-planner` | screen | 20 | built | `home-inventory` | 1 of 3 | Keep pictures of your clothes and put outfits together |
 | Which stock leaves first `which-stock-leaves-first` | component | 20 | mapped |  | 0 of 4 | Choose per product the rule that picks outgoing stock: earliest expiry, oldest, newest or fewest stops |
 | Boarding and drop-off point choice `boarding-and-drop-off-point-choice` | component | 19 | built | `booking-extras` | 1 of 1 | Pick which of a coach's stops in each town you get on and off at, as part of booking a seat |
-| Ethical product rating `ethical-rating` | component | 19 | mapped |  | 0 of 3 | How a brand or product treats people and nature |
+| Ethical product rating `ethical-rating` | component | 19 | built | `ingredients-and-nutrition` | 1 of 3 | How a brand or product treats people and nature |
 | Travel with a baby request `travel-with-baby-request` | component | 19 | built | `traveller-details` | 1 of 2 | Adds a baby to a booking: on a lap or own seat, cot, pram and meals |
 | Wine or drinks list `wine-list` | page | 19 | mapped |  | 0 of 3 | Long list by region, grape and price |
 | Authenticity check status `authenticity-check` | component | 18 | mapped |  | 0 of 2 | Shows steps of proof that a costly item is real |

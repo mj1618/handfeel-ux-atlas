@@ -3,7 +3,7 @@
 
 Press a piece and dots show where it can go. Then press a square, or drag it there.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Chess, draughts and every game where a piece moves from one square to another
@@ -84,4 +84,5 @@ Status first, then the other player, the board at full width, you, and three but
 - [Chess played by typing](https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games/chess-by-typing.md): Type a move such as Nf3. While you type, the moves that fit are listed and shown on the board.
 - [Chess board editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games/chess-board-editor.md): Choose a piece and press squares to place it. It says at once if the position cannot be played.
 - [Tic-tac-toe and four in a row board](https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games/tic-tac-toe-board.md): Press a cell and your mark is there. In four in a row, press a column and the disc falls.
+- Alternative to [Two clocks for a game (chess clock)](https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games/two-clocks.md): Each player has a clock. Press yours when you have moved, and the other one starts.
 - Alternative to [Go board with scoring](https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games/go-board-with-scoring.md): Place stones on the crossings. After both pass, each point shows whose it is and the sum stands beside.

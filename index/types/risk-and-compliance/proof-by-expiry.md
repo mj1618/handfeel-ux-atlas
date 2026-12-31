@@ -3,7 +3,7 @@
 
 All proof in the order it runs out; add the new file and it moves to its next date.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Licences, certificates, insurance and regular checks that have to be renewed after you have passed once.

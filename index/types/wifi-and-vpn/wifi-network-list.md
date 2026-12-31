@@ -3,7 +3,7 @@
 
 The connected network on top, known ones next, then the rest. Press one and type its password.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wifi-and-vpn.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wifi-and-vpn.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The Wi-Fi page of a device, a router or an installer’s app. Start here.
@@ -86,4 +86,6 @@ The same order at full width, rows 56px high. The password form stays under the 
 - [Share Wi-Fi by QR code or nearby request](https://mj1618.github.io/handfeel-ux-atlas/index/types/wifi-and-vpn/share-wifi-by-code.md): A large code to scan, the password to show or copy, and a request from a friend’s phone to allow.
 - [Work Wi-Fi login](https://mj1618.github.io/handfeel-ux-atlas/index/types/wifi-and-vpn/work-wifi-login.md): Username and password instead of a shared one, then one check that the network is really your company’s.
 - [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
+- Alternative to [Connection test: which part fails](https://mj1618.github.io/handfeel-ux-atlas/index/types/wifi-and-vpn/connection-test.md): Tests laptop, router, provider and service in turn, stops at the fault and says what to do.
 - Alternative to [Mobile plans and SIM settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/wifi-and-vpn/add-a-mobile-plan.md): Scan a code to add a plan, say which one is for calls and data, and see the price abroad first.
+- Alternative to [Network address, DNS and proxy settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/wifi-and-vpn/address-set-by-hand.md): Automatic or by hand for address, DNS and proxy. A test comes before anything is saved.

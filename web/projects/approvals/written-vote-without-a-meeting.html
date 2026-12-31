@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Written resolution: vote and sign without a meeting</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p, ul, ol { margin: 0; } [hidden] { display: none !important; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); outline: 0; } .fine { font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  .page { max-width: 1080px; margin-inline: auto; width: 100%; gap: var(--sp-6); } .head { display: grid; gap: 4px; } .head > div { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-8); align-items: start; } .cols > * { min-width: 0; }
+  /* the exact words, on paper */
+  .res { padding: 32px 40px 36px; line-height: 24px; } .res h2 { font-size: var(--fs-20); line-height: 28px; margin: 2px 0 14px; } .res ol { padding-left: 22px; display: grid; gap: 10px; font-size: var(--fs-16); line-height: 25px; text-wrap: pretty; } .res li::marker { color: var(--text-muted); } .res del { color: var(--bad); } .res ins { background: color-mix(in oklab, var(--good) 14%, var(--surface)); text-decoration-thickness: 1px; } .res .fine { margin-top: 16px; } .res .ui-link { color: inherit; }
+  .sig { width: 100%; margin-top: 24px; border-collapse: collapse; } .sig :is(th, td) { padding: 8px 12px 8px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; line-height: 20px; } .sig th { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); } .sig .n { text-align: right; font-variant-numeric: tabular-nums; } .sig td:last-child { padding-right: 0; } .hand { font-family: 'Snell Roundhand', 'Segoe Script', 'Bradley Hand', cursive; font-size: 18px; overflow-wrap: anywhere; }
+  .vote { margin-top: var(--sp-5); display: grid; gap: var(--sp-4); } .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .vote .ui-field { max-width: 400px; } .vote .ui-row { flex-wrap: wrap; gap: 8px 14px; }
+  /* shares, not heads */
+  .side { display: grid; gap: var(--sp-5); } .bar { position: relative; margin-top: 10px; padding-bottom: 24px; } .bar > div { display: flex; gap: 2px; height: 16px; border-radius: 4px; overflow: hidden; background: var(--surface-2); } .bar i { display: block; } .bar .for { background: var(--primary); } .bar .against { background: var(--text-muted); } .bar .abstain { background: var(--line-field); } .bar .left { flex: 1; } .bar .need { position: absolute; top: -5px; height: 26px; border-left: 2px solid var(--text); } .bar .need span { position: absolute; top: 27px; right: -18px; white-space: nowrap; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .ppl { list-style: none; padding: 0; } .ppl li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 9px 0; border-top: 1px solid var(--line); line-height: 20px; } .ppl b { font-weight: var(--fw-medium); } .ppl .n { text-align: right; font-variant-numeric: tabular-nums; } .ppl .is-me b { font-weight: var(--fw-strong); } .ppl p.fine { grid-column: 1 / -1; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } .res { padding: 20px 18px 24px; } }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .three { grid-template-columns: minmax(0, 1fr); } .vote .ui-btn { width: 100%; } .sig, .sig tbody { display: block; } .sig thead { display: none; } .sig tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 8px 0; border-top: 1px solid var(--line); } .sig td { border: 0; padding: 0; } .sig td:nth-child(4) { grid-column: 1 / -1; } .sig td:nth-child(3) { grid-row: 1; grid-column: 2; } .sig td:nth-child(2) { grid-row: 2; } }
+  @media print { .side, .try { display: none; } .cols { display: block; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="head"><div><h1>Vote in writing: office lease</h1><span id="badge"></span></div><p class="ui-muted" id="by"></p></header>
+  <div id="msg" hidden></div>
+  <div class="cols"><section aria-labelledby="rt"><article class="ui-paper res" id="res"></article><div id="vote"></div></section>
+    <aside class="side"><section aria-labelledby="ct"><h2 id="ct" tabindex="-1"></h2><p class="fine" id="rule"></p><div class="bar" aria-hidden="true"><div id="bar"></div><span class="need" id="need"><span>60% needed</span></span></div></section><ul class="ppl" id="ppl" aria-label="Owners and their shares"></ul><div class="try" id="try"></div></aside></div>
+  <p class="fine">Example data. The rules are those of an invented company, not legal advice.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), I = ui.icon, esc = ui.escape, NEED = 60, ME = 'helen', KIND = { for: 'For', against: 'Against', abstain: 'Abstain' };
+const P = { ruth: ['Ruth Adeyemi', 25], corin: ['Corin Walsh', 20], helen: ['Helen Marchetti', 30], dana: ['Dana Brooks', 15], aldgate: ['Aldgate Partners', 10, 'Omar Haddad signs for them'] };
+let V, pick, changed, over, copy, name;
+const sum = (k) => Object.keys(V).filter((p) => V[p].k === k).reduce((s, p) => s + P[p][1], 0), left = () => Object.keys(P).filter((p) => !V[p]), rest = () => left().reduce((s, p) => s + P[p][1], 0);
+/* it ends as soon as the outcome cannot change, or on the last day */
+const state = () => sum('for') >= NEED ? 'passed' : sum('for') + rest() < NEED ? 'lost' : over ? 'lapsed' : 'open';
+const both = (l) => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`;
+function paper(st) { const years = changed ? '<del>five</del> <ins>three</ins>' : 'three', end = changed ? '<del>2031</del> <ins>2029</ins>' : '2029';
+  $('res').innerHTML = `<p class="fine" style="margin:0">Resolution 2026-07, version ${changed ? 2 : 1}</p><h2 id="rt" tabindex="-1">Lease for the second floor, 14 Marlow Street</h2><p style="margin-bottom:10px">The owners resolve that:</p><ol><li>The company renews the lease for ${years} years, until 31 December ${end}, for $96,000 a year.</li><li>Helen Marchetti may sign the lease for the company.</li><li>The deposit of $24,000 is paid from the reserve.</li></ol>
+  ${copy ? `<table class="sig"><thead><tr><th>Owner</th><th>Vote</th><th class="n">Share</th><th>Signed</th></tr></thead><tbody>${Object.keys(P).map((p) => `<tr><td>${P[p][0]}</td><td>${V[p] ? KIND[V[p].k] : 'No vote'}</td><td class="n">${P[p][1]}%</td><td>${V[p] ? `<span class="hand">${esc(V[p].sig ?? P[p][0])}</span> <span class="fine" style="margin:0">${V[p].when}</span>` : ''}</td></tr>`).join('')}</tbody></table><p><b>${st === 'passed' ? `Passed with ${sum('for')}% of all shares, 28 December 2026.` : `Not passed. ${sum('for')}% of all shares were for it, ${NEED}% were needed.`}</b></p>` : `<p class="fine">With it: <a class="ui-link" href="#lease">Lease, 12 pages</a>, <a class="ui-link" href="#offer">offer from the landlord</a></p>`}`; }
+function form(st) { const mine = V[ME], v = $('vote');
+  if (st !== 'open') { v.className = 'vote'; v.innerHTML = copy ? `<div class="ui-row"><button class="ui-btn ui-btn--primary" data-do="print">Print or save as PDF</button><button class="ui-btn" data-do="close">Close the signed copy</button></div>` : `<div class="ui-row"><button class="ui-btn ui-btn--primary" data-do="copy">Open the signed copy</button><span class="fine">For the minutes, with the words, the votes and the signatures.</span></div>`; return; }
+  if (mine) { v.className = 'vote'; v.innerHTML = `<p>${I('check-circle')} You signed <b>${KIND[mine.k].toLowerCase()}</b>, ${mine.when}. A signed vote cannot be changed. If the words change, everybody votes again.</p>`; return; }
+  v.className = ''; v.innerHTML = `<form class="vote" id="f" novalidate><fieldset style="border:0;margin:0;padding:0"><legend class="ui-strong" style="padding:0;margin-bottom:10px">Your vote, with 30% of the shares</legend><div class="three" role="radiogroup" aria-label="Your vote">${[['for', 'As it is written'], ['against', 'Leave a reason if you like'], ['abstain', 'Does not count as for']].map(([k, t]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="v" value="${k}"${pick === k ? ' checked' : ''}><span class="ui-choice__text"><b>${KIND[k]}</b><span class="ui-small ui-muted">${t}</span></span></label>`).join('')}</div><p class="ui-error" id="ve" hidden>${I('alert', 'sm')}<span>Choose for, against or abstain</span></p></fieldset>
+  <div class="ui-field" id="wf"${pick === 'against' ? '' : ' hidden'}><label class="ui-label" for="why">Reason <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="why" autocomplete="off"></div>
+  <div class="ui-field"><label class="ui-label" for="sg">Sign with your full name</label><input class="ui-input" id="sg" autocomplete="off" spellcheck="false" placeholder="Helen Marchetti" aria-describedby="sh"><p class="ui-help" id="sh">Counts as your signature. You cannot change the vote afterwards.</p><p class="ui-error" id="se" hidden>${I('alert', 'sm')}<span>Write it as in the list of owners: Helen Marchetti</span></p></div>
+  <div class="ui-row"><button class="ui-btn ui-btn--primary" id="sb">${label()}</button></div></form>`; }
+const label = () => pick ? { for: 'Sign: I vote for it', against: 'Sign: I vote against it', abstain: 'Sign: I abstain' }[pick] : 'Sign my vote';
+function draw(focus) { const st = state(), f = sum('for'), L = left();
+  $('badge').innerHTML = { open: `<span class="ui-status ui-status--part">${V[ME] ? 'Waiting for others' : 'Waiting for your vote'}</span>`, passed: '<span class="ui-status ui-status--done ui-status--good">Passed</span>', lost: '<span class="ui-status ui-status--stopped ui-status--bad">Not passed</span>', lapsed: '<span class="ui-status ui-status--stopped ui-status--bad">Not passed in time</span>' }[st];
+  $('by').textContent = `Sent to all five owners by Marcus Bell. ${st === 'open' ? 'Last day: Friday 8 January, 5:00 pm' : st === 'lapsed' ? 'The last day was 8 January' : 'Closed on 28 December'}`;
+  $('msg').hidden = !(changed && st === 'open'); $('msg').innerHTML = changed ? `<div class="ui-alert ui-alert--warn">${I('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The words were changed on 27 December</p><p>Five years became three. The two votes for version 1 no longer count, so everybody votes again.</p></div></div>` : '';
+  paper(st); form(st);
+  $('ct').textContent = `${f}% of the shares are for it`; $('rule').textContent = st === 'passed' ? `${NEED}% were needed.` : st === 'lost' ? `It cannot reach ${NEED}% any more.` : st === 'lapsed' ? `${NEED}% were needed by 8 January.` : `${NEED - f}% more and it passes. Every share counts, not every person.`;
+  $('bar').innerHTML = ['for', 'against', 'abstain'].filter(sum).map((k) => `<i class="${k}" style="width:${sum(k)}%"></i>`).join('') + '<i class="left"></i>'; $('need').style.left = `${NEED}%`;
+  $('ppl').innerHTML = Object.keys(P).sort((a, b) => !!V[b] - !!V[a]).map((p) => `<li class="${p === ME ? 'is-me' : ''}"><b>${p === ME ? 'You' : P[p][0]}</b><span class="n">${P[p][1]}%</span><span class="${V[p] ? '' : 'ui-muted'}">${V[p] ? KIND[V[p].k] : 'Not voted yet'}</span><span class="n fine">${V[p]?.when ?? ''}</span>${V[p]?.why ? `<p class="fine">“${esc(V[p].why)}”</p>` : P[p][2] && !V[p] ? `<p class="fine">${P[p][2]}</p>` : ''}</li>`).join('');
+  const t = L.filter((p) => p !== ME)[0]; $('try').hidden = st !== 'open' || !t; if (t) $('try').innerHTML = `<span>Try it:</span><button class="ui-btn ui-btn--sm" data-p="${t}" data-k="for">${P[t][0]} votes for</button><button class="ui-btn ui-btn--sm" data-p="${t}" data-k="against">votes against</button>`;
+  if (focus) { $(focus).focus({ preventScroll: true }); ui.say(`${$('badge').textContent}. ${$('ct').textContent}. ${$('rule').textContent}`); } }
+$('vote').addEventListener('change', (e) => { if (e.target.name !== 'v') return; pick = e.target.value; $('ve').hidden = true; $('wf').hidden = pick !== 'against'; $('sb').textContent = label(); });
+$('vote').addEventListener('input', (e) => { if (e.target.id === 'sg') { $('se').hidden = true; e.target.removeAttribute('aria-invalid'); } });
+$('vote').addEventListener('submit', (e) => { e.preventDefault(); const s = $('sg').value.trim().replace(/\s+/g, ' '), ok = s.toLowerCase() === P[ME][0].toLowerCase(); $('ve').hidden = !!pick; $('se').hidden = ok; $('sg').toggleAttribute('aria-invalid', !ok); if (!ok) $('sg').setAttribute('aria-invalid', 'true'); if (!pick) return $('vote').querySelector('[name=v]').focus(); if (!ok) return $('sg').focus();
+  V[ME] = { k: pick, when: 'just now', sig: s, why: pick === 'against' ? $('why').value.trim() : '' }; draw('ct'); $('ct').scrollIntoView({ block: 'nearest' }); });
+$('vote').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (d === 'print') print(); if (d === 'copy' || d === 'close') { copy = d === 'copy'; draw(); $('rt').focus({ preventScroll: true }); $('res').scrollIntoView({ block: 'nearest' }); } });
+$('try').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) { V[b.dataset.p] = { k: b.dataset.k, when: 'just now' }; draw('ct'); } });
+document.addEventListener('ui:state', () => { const s = ui.state; pick = ''; changed = s === 'words-changed'; over = s === 'last-day-over'; copy = s === 'signed-copy'; V = { ruth: { k: 'for', when: '22 Dec' }, corin: { k: 'against', when: '23 Dec', why: 'We should look at the cheaper floor in Kerr Street first.' } };
+  if (changed) V = {}; if (['you-signed', 'passed', 'signed-copy', 'last-day-over'].includes(s)) V.helen = { k: 'for', when: 'today, 2:41 pm' }; if (['passed', 'signed-copy'].includes(s)) V.dana = { k: 'for', when: 'today, 3:05 pm' }; if (s === 'not-passed') V.helen = { k: 'against', when: 'today, 2:41 pm' }; draw(); });
+</script>
+</body>
+</html>

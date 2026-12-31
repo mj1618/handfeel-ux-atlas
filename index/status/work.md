@@ -334,24 +334,24 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Volunteer opportunity finder `volunteer-finder` | screen | 22 | built | `ways-to-give` | 1 of 3 | Find tasks by cause, place and time |
 | Lone worker check-in `lone-worker-check` | component | 21 | built | `visit-check-in` | 1 of 4 | Say you are safe, or an alarm goes |
 | Look-ahead and weekly work plan `lookahead-plan` | screen | 21 | built | `gantt` | 1 of 3 | The next weeks by crew, what is in the way, and how much was kept |
-| Public meeting page `public-meeting-page` | page | 21 | mapped |  | 0 of 3 | Agenda, papers, place and minutes of a council meeting |
+| Public meeting page `public-meeting-page` | page | 21 | built | `council-websites` | 1 of 4 | Agenda, papers, place and minutes of a council meeting |
 | Event and wedding planner `wedding-planner` | screen | 21 | mapped |  | 0 of 2 | Tasks by months left, with budget, guests and suppliers |
 | Embedded board or task `board-embed` | section | 20 | built | `standalone-web-apps` | 1 of 3 | Shows a board or one task inside another page |
 | Crew builder `crew-builder` | component | 20 | built | `team-schedulers` | 1 of 2 | Put people, vehicles, a phone number and an area together as one crew that jobs can be given to |
 | Parenting time schedule `parenting-schedule` | screen | 20 | mapped |  | 0 of 4 | Which parent has the child on which nights, with holidays, swaps and the share of time |
-| Pet sitter booking `pet-sitter-booking` | flow | 20 | mapped |  | 0 of 1 | Dates, pet facts and a first meeting |
+| Pet sitter booking `pet-sitter-booking` | flow | 20 | built | `freelance-hiring` | 1 of 1 | Dates, pet facts and a first meeting |
 | Kitchen prep list `prep-list` | screen | 20 | built | `production-orders` | 1 of 1 | What to prepare by station, from what is there and needed |
 | Booking inside a processing gap `processing-gap` | component | 20 | mapped |  | 0 of 2 | Uses the waiting time in one job to fit in another customer |
 | Research project and supervisor finder `research-project-finder` | page | 20 | mapped |  | 0 of 3 | Find an open research project by field, supervisor and funding |
 | Hotel activity booking `resort-activity-booking` | screen | 20 | mapped |  | 0 of 2 | Guests book spa, tours and tables and charge the room |
 | Volunteer rota `serving-rota` | screen | 20 | built | `rosters` | 1 of 2 | Teams by week that people accept or decline |
 | School timetable builder `timetable-builder` | screen | 20 | built | `rosters` | 2 of 2 | Place teachers, rooms and groups with clash marks |
-| Create a habit `create-habit` | flow | 19 | mapped |  | 0 of 2 | Name, how often, when and why |
+| Create a habit `create-habit` | flow | 19 | built | `habit-and-fitness-trackers` | 1 of 2 | Name, how often, when and why |
 | Earned value chart `earned-value` | component | 19 | mapped |  | 0 of 2 | Planned, earned and spent as three lines |
 | Earnings calendar `earnings-calendar` | component | 19 | built | `bank-overview-pages` | 1 of 5 | Company results by day, before or after trading |
 | Home maintenance planner `home-maintenance` | screen | 19 | mapped |  | 0 of 2 | House jobs by season with when they were last done |
 | Plant care plan `plant-care` | screen | 19 | mapped |  | 0 of 3 | Which plant or lawn needs what this week |
-| Questions and documents for approval on a build `rfi-log` | screen | 19 | mapped |  | 0 of 2 | Who must answer what by when, with drawings |
+| Questions and documents for approval on a build `rfi-log` | screen | 19 | built | `approvals` | 1 of 2 | Who must answer what by when, with drawings |
 | Support plan card `support-plan-card` | component | 19 | reviewed | `health-record-pages` | 1 of 2 | One goal of a plan with steps and who helps |
 | Who brings what `bring-list` | component | 18 | mapped |  | 0 of 2 | People claim things to bring |
 | Crew call sheet `crew-call-sheet` | screen | 18 | mapped |  | 0 of 2 | Who works where, from when, and who to call |

@@ -3,7 +3,7 @@
 
 Who is due for a check and has no visit: call, text or book in the row. Whoever books leaves the list.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Practices, dentists, clinics and vets, for the half hour a day when somebody calls people back.
@@ -81,3 +81,4 @@ Each patient is a block with the three buttons below. The number is a link that 
 - [Filling empty appointments](https://mj1618.github.io/handfeel-ux-atlas/index/types/filling-appointment-gaps.md): Get the next visit booked, and offer times that open up to people who want them.
 - [Call centre tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md): Take one call after another: say when you are ready, get help, pass a call on, and send calls somewhere when closed.
 - Alternative to [Patient list by rule](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/list-by-rule.md): Say who belongs on the list, such as diabetes and no test for a year. The people stand below at once.
+- Alternative to [Care manager caseload](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/caseload-by-next-call.md): Your own patients at home, by risk and next call. Log the call in the row.

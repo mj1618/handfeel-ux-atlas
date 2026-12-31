@@ -78,6 +78,6 @@ Photo and name in one row, the call button full width under them, then the two w
 
 - [Student record on one page](https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records/record-on-one-page.md): Four parts under each other. Each starts with its answer in one line; More opens the rest.
 - [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md): Show one customer, order or case, and what to do next.
-- [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md): See the right patient, what is dangerous for them, and write down the visit.
+- [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md): See the right patient, what is dangerous for them and what they want, and keep the record right.
 - [Employee profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/everything-about-one.md) in Staff directories and org charts: One page per person; every group of facts says who can see it.
 - Alternative to [Parent dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports/parent-dashboard.md) in School and class reports: First what the parent has to do, then how the child is doing, in words.

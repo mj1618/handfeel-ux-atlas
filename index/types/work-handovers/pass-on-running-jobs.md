@@ -3,7 +3,7 @@
 
 Your started jobs in a list. Choose who goes on with each one, and see how much they have.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Workshops, warehouses, support and field work, and anybody going on holiday or leaving.
@@ -80,3 +80,4 @@ Each job is a block with the choice in full width. The bars stand below, the but
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
 - Alternative to [Cover for a long leave](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers/cover-for-a-long-leave.md): Say who takes which part while somebody is away for months, how much contact they want, and what comes back.
 - Alternative to [Unfinished drafts of colleagues](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers/unfinished-drafts-of-colleagues.md): Find what a colleague left half written, finish it and send it. They stay the author, your name stands beside it.
+- Alternative to [Ask for a record to be handed to you](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers/ask-for-it.md): Find a case a colleague has, see its short view, ask with a reason, and they hand it over or say no.

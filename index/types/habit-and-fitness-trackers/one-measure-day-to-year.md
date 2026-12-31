@@ -3,7 +3,7 @@
 
 One measure fills the page. Day, week, month or year, with your usual band behind it.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Heart rate, weight or any other figure that a device measures all the time.
@@ -78,3 +78,4 @@ Chart across the full width, the menu shows only the name, and the span fills on
 - [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
 - [One measurement over time](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/single-value-over-time.md) in Health record and test result pages: A sentence and a line show where one value is heading, with what was done marked on it.
 - Alternative to [Body measurements on a figure](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/body-measurements.md): Press waist, arm or hips on a figure, type what the tape says, and see what changed.
+- Alternative to [First days while the tracker learns](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/first-days-of-learning.md): Shows how many nights are still missing, what each one unlocks, and what you can read today.

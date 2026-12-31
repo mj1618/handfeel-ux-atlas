@@ -3,7 +3,7 @@
 
 Large photos of the place and the work, with a booking bar that stays in view.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Restaurants, places to stay, salons, florists and makers with good photographs
@@ -87,6 +87,7 @@ The picture takes a little under half of the screen, the panel becomes plain tex
 - [Opening hours and address first](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/visit-information-first.md): The headline says open or closed. Address, directions and phone are right under it.
 - Alternative to [Full-screen slideshow portfolio](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/full-screen-slideshow-portfolio.md) in Portfolio pages: One project fills the window; go on with arrows, keys or a swipe.
 - Alternative to [Tattoo studio website, style first, then the artist](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/style-first-then-the-person.md): Press pictures you like. The page shows who works in that style, when they are free, and sends them your idea.
+- Alternative to [Recording studio website, hear the work first](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/hear-the-work-first.md): Press what you want to record, hear a piece made here, then see its room, engineer and free hours.
 
 ## Tested by agents, not by people
 

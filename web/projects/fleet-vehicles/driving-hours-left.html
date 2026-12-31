@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driver hours log: how long you may still drive</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared look */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+h2.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.plate { padding: 2px 8px; border: 1px solid var(--line-press); border-radius: var(--r-sm); font-weight: 600; font-size: 14px; white-space: nowrap; }
+.is-bad { color: var(--bad); } .is-warn { color: var(--warn); } .is-good { color: var(--good); }
+.num { font-variant-numeric: tabular-nums; } .ui-segment button { white-space: nowrap; }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; padding-top: 6px; }
+/* this option */
+.pg { max-width: 760px; margin-inline: auto; width: 100%; }
+.clock { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: var(--sp-8); align-items: center; }
+.ring { position: relative; display: grid; place-items: center; width: 208px; height: 208px; } .ring svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; } .ring circle { fill: none; stroke-width: 12; stroke: var(--surface-2); } .ring .v { stroke: var(--accent); stroke-linecap: round; } .ring .v.soon { stroke: var(--warn); } .ring .v.over { stroke: var(--bad); } .ring .v.rest { stroke: var(--good); }
+.ring b { position: relative; font: var(--fw-strong) 40px/44px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; text-align: center; display: grid; } .ring b small { font: var(--fw-regular) var(--fs-14)/20px var(--font-ui); letter-spacing: 0; color: var(--text-muted); }
+.say { display: grid; gap: 6px; } .say h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.sw { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .sw .ui-btn { height: auto; min-height: 72px; padding: 8px; display: grid; justify-items: center; align-content: center; gap: 4px; white-space: normal; font-size: var(--fs-16); }
+.sw .ui-btn[aria-pressed=true] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.lim { display: grid; } .lim > div { display: grid; grid-template-columns: 150px minmax(0, 1fr) 190px; gap: 4px var(--sp-4); align-items: center; min-height: 44px; border-bottom: 1px solid var(--line); padding: 8px 0; } .lim b { text-align: right; } .lim small { display: block; font-size: var(--fs-13); color: var(--text-muted); font-weight: 400; }
+.day { display: block; width: 100%; height: auto; } .day text { font-size: 12px; fill: var(--text-muted); font-family: var(--font-ui); } .day .g { stroke: var(--line); } .day .l { stroke: var(--text); stroke-width: 3; fill: none; } .day .n { stroke: var(--accent); stroke-width: 1.5; } .day.sm { display: none; }
+.log { list-style: none; margin: 0; padding: 0; } .log li { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; min-height: 44px; border-bottom: 1px solid var(--line); }
+.tick { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; border-top: 1px dashed var(--line-press); padding-top: 16px; } summary { cursor: pointer; padding: 8px 0; font-weight: 500; }
+@media (max-width: 640px) { .clock { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--sp-4); } .say { text-align: center; justify-items: center; } .lim > div { grid-template-columns: minmax(0, 1fr) auto; } .lim .ui-progress { grid-column: 1 / -1; grid-row: 2; } .day.lg { display: none; } .day.sm { display: block; } .log li { grid-template-columns: minmax(0, 1fr) auto; padding: 6px 0; } .log .when { grid-column: 1; } .log .ui-btn { grid-column: 2; grid-row: 1 / 3; } }
+</style>
+</head>
+<body>
+<main class="ui-page pg">
+  <p class="ui-muted ui-spread"><span>Tomasz Zielinski, Truck 2</span><span id="now" class="num"></span></p>
+  <section class="clock" aria-label="Time left"><div class="ring" id="ring"></div><div class="say" id="say" role="status"></div></section>
+  <div class="sw" role="group" aria-label="What are you doing now?" id="sw"></div>
+  <section><h2 class="h">Driving you have left</h2><div class="lim" id="lim"></div></section>
+  <section><div class="ui-heading"><h2>Today</h2><button class="ui-btn ui-btn--sm" id="end"></button></div><div id="day"></div>
+    <details id="det"><summary>All entries of today</summary><ul class="log" id="log"></ul></details></section>
+  <div class="tick"><span class="ui-small ui-muted">To try it out:</span><button class="ui-btn ui-btn--sm" data-min="15">15 minutes later</button><button class="ui-btn ui-btn--sm" data-min="60">1 hour later</button></div>
+  <p class="ui-small ui-muted">Follows the European rules for trucks: a 45-minute break after 4½ hours of driving, 9 hours a day, 56 a week and 90 in two weeks. Other countries have other limits. Not legal advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="fix"><button class="ui-sheet__grip" type="button"></button><form id="ff" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Change an entry</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p id="fw"></p><div class="ui-field"><label class="ui-label" for="fr">Why?</label><input class="ui-input" id="fr" autocomplete="off" autofocus placeholder="Forgot to switch at the ramp" aria-describedby="fe"><p class="ui-error" id="fe" hidden><i data-ui-icon="alert sm"></i><span>Write a few words. An inspector sees them beside the change</span></p></div></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="fg"></button></div></form></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, n0 = n => Math.round(n).toLocaleString('en-AU'), n1 = (n, one, many = one + 's') => `${n0(n)} ${n === 1 ? one : many}`;
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const COLOUR = { 'Dana Whitlock': 1, 'Ravi Menon': 2, 'Siobhan Keane': 3, 'Luca Ferraro': 4, 'Tomasz Zielinski': 5, 'Beatriz Lindgren-Okonjo': 6, 'Hugo Santos': 1 };
+const face = (n, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${COLOUR[n] || 2}" aria-hidden="true">${n.split(' ').map(x => x[0]).join('')}</span>`, first = n => n.split(' ')[0];
+
+const NAME = { drive: 'Driving', work: 'Other work', rest: 'Break' }, IC = { drive: 'truck', work: 'box', rest: 'pause' };
+const T = s => { const [a, b] = s.split(':'); return a * 60 + +b; }, clock = m => { m = ((m % 1440) + 1440) % 1440; const x = Math.floor(m / 60); return `${x % 12 || 12}:${String(m % 60).padStart(2, '0')} ${x < 12 ? 'am' : 'pm'}`; };
+const dur = m => { m = Math.max(0, Math.round(m)); const x = Math.floor(m / 60), r = m % 60; return x ? r ? `${x} h ${r} min` : `${x} h` : `${r} min`; };
+let S = [['work', '5:45'], ['drive', '6:05'], ['rest', '9:10'], ['drive', '9:55'], ['work', '12:05'], ['drive', '12:20']].map(([s, a]) => ({ s, a: T(a) })), now = T('13:30'), ended = false, long = false, act = null;
+const WEEK = 27 * 60 + 40, LAST = 33 * 60; // driven earlier this week, and the whole week before
+if (state === 'break-soon') now = T('14:22'); if (state === 'over') now = T('14:52');
+if (state === 'on-break') { S.push({ s: 'rest', a: T('14:10') }); now = T('14:31'); }
+if (state === 'day-over') { S.push({ s: 'rest', a: T('14:10') }, { s: 'drive', a: T('14:55') }, { s: 'work', a: T('16:50') }, { s: 'rest', a: T('17:05') }); now = T('17:10'); ended = true; }
+const parts = () => S.map((x, i) => ({ ...x, i, b: S[i + 1] ? S[i + 1].a : now }));
+// a break counts with 45 minutes in one go, or 15 minutes and later 30. Other work is not a break
+function count() { let since = 0, today = 0, half = false, on = 0; for (const p of parts()) { const l = p.b - p.a; if (p.s === 'drive') { since += l; today += l; } if (p.s === 'rest') { if (l >= 45 || (half && l >= 30)) { since = 0; half = false; } else if (l >= 15 && p.i < S.length - 1) half = true; } }
+  const lastp = parts().at(-1); on = lastp.b - lastp.a; const day = long ? 600 : 540, week = Math.min(56 * 60 - WEEK, 90 * 60 - LAST - WEEK) - today;
+  return { since, today, half, on, cur: lastp.s, brk: 270 - since, day: day - today, dayMax: day, week, need: half ? 30 : 45 }; }
+function draw() {
+  const c = count(), L = [['brk', c.brk, 270], ['day', c.day, c.dayMax], ['week', c.week, 56 * 60]].sort((a, b) => a[1] - b[1])[0], R = 98, C = 2 * Math.PI * R; let v, cls = '', big, small, title, sub;
+  const resting = c.cur === 'rest' && !ended, need = c.need;
+  if (ended) { const free = S.at(-1).a + 660; v = Math.min(1, c.on / 660); cls = 'rest'; big = clock(free); small = 'tomorrow'; title = 'Your day is over'; sub = `11 hours of rest until ${clock(free)}. 9 hours are allowed three times a week.`; }
+  else if (resting && c.brk < 270) { const left = need - c.on; v = c.on / need; cls = 'rest'; big = dur(left); small = 'of break to go'; title = `Rest until ${clock(now + left)}`; sub = `Then you may drive for ${dur(Math.min(270, c.day, c.week))}.${c.half ? ' Your 15 minutes from before are counted.' : ''}`; }
+  else { const left = L[1], what = { brk: `until your ${need}-minute break`, day: 'until driving ends today', week: 'until driving ends this week' }[L[0]]; v = Math.max(0, left / L[2]); cls = left <= 0 ? 'over' : left <= 30 ? 'soon' : ''; big = left < 0 ? dur(-left) : dur(left); small = left < 0 ? 'too long' : left ? 'left to drive' : 'left to drive';
+    title = left <= 0 ? L[0] === 'brk' ? 'Stop now and take your break' : 'No more driving today' : c.cur === 'drive' ? `Drive until ${clock(now + left)} at the latest` : `You may drive for ${dur(left)}`; sub = left <= 0 ? L[0] === 'brk' ? `You have driven ${dur(c.since)} without a ${need}-minute break.` : `You have driven ${dur(c.today)}.` : `${dur(left)} ${what}.`; if (left <= 0) v = 1; }
+  $('#now').textContent = `Mon 28 Dec, ${clock(now)}`;
+  const m = big.match(/^(\d+ h) (\d+ min)$/); $('#ring').innerHTML = `<svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="${R}"/><circle class="v ${cls}" cx="110" cy="110" r="${R}" stroke-dasharray="${C * v} ${C}"/></svg><b>${m ? `<span style="font-size:32px;line-height:38px">${m[1]}<br>${m[2]}</span>` : `<span>${big}</span>`}<small>${small}</small></b>`;
+  const html = `<h1 class="${cls === 'over' ? 'is-bad' : ''}">${title}</h1><p class="ui-muted">${sub}</p>`; if ($('#say').innerHTML !== html) $('#say').innerHTML = html;
+  $('#sw').innerHTML = ['drive', 'work', 'rest'].map(s => `<button class="ui-btn" data-s="${s}" data-k="${s}" aria-pressed="${!ended && c.cur === s}">${icon(IC[s])}<span>${NAME[s]}</span></button>`).join('');
+  const row = (n, note, left, max, x = '') => `<div><span>${n}<small>${note}</small></span><progress class="ui-progress ${left <= 0 ? 'ui-progress--bad' : left <= 30 ? 'ui-progress--warn' : ''}" max="${max}" value="${Math.min(max, max - left)}" aria-label="${n}, used"></progress><b class="num ${left <= 0 ? 'is-bad' : ''}">${left < 0 ? dur(-left) + ' too long' : dur(left)}<small>${x}</small></b></div>`;
+  $('#lim').innerHTML = row('Before a break', `Driven ${dur(c.since)}`, c.brk, 270, 'of 4 h 30 min') + row('Today', `Driven ${dur(c.today)}`, c.day, c.dayMax, `of ${c.dayMax / 60} h`) + row('This week', `Driven ${dur(WEEK + c.today)}`, c.week, WEEK + c.today + c.week, WEEK + c.today + c.week < 3360 ? `of ${dur(WEEK + c.today + c.week)}, last week was long` : 'of 56 h') + (long ? '' : `<p style="padding-top:8px"><button class="ui-btn ui-btn--link" id="ten" data-k="ten">Make today a 10-hour day</button> <span class="ui-small ui-muted">Allowed twice a week. You have one left.</span></p>`);
+  $('#end').textContent = ended ? 'Start working again' : 'End my day'; graph();
+  $('#log').innerHTML = parts().reverse().map(p => { const auto = p.s === 'drive', last = p.i === S.length - 1; return `<li><span class="when num">${clock(p.a)} to ${last ? 'now' : clock(p.b)}</span><span>${ended && last ? 'Rest' : NAME[p.s]}, ${dur(p.b - p.a)}${p.why ? `<br><small class="ui-small ui-muted">Changed: ${h(p.why)}</small>` : ''}</span>${auto ? `<span class="ui-small ui-muted">From the truck</span>` : `<button class="ui-btn ui-btn--sm ui-btn--ghost" data-fix="${p.i}" data-k="f${p.i}" aria-label="Change ${NAME[p.s]} at ${clock(p.a)}">Change</button>`}</li>`; }).join('');
+}
+// the classic log sheet: three lines, one for each kind of time
+function graph() { const P = parts(), Y = { drive: 24, work: 56, rest: 88 }, one = (W, X, step, cls) => { const x = m => X + (W - X - 8) * m / 1440, d = []; P.forEach((p, i) => { d.push(`${i ? 'L' : 'M'}${x(p.a).toFixed(1)} ${Y[p.s]}L${x(p.b).toFixed(1)} ${Y[p.s]}`); }); let g = ''; for (let k = 0; k <= 24; k += step) g += `<path class="g" d="M${x(k * 60)} 8V104"/><text x="${x(k * 60)}" y="122" text-anchor="${k === 24 ? 'end' : 'middle'}">${k === 0 || k === 24 ? '12 am' : k === 12 ? '12 pm' : k % 12}</text>`; return `<svg class="day ${cls}" viewBox="0 0 ${W} 128" role="img" aria-label="Today: ${P.map(p => `${NAME[p.s]} from ${clock(p.a)}`).join(', ')}">${g}${Object.entries(Y).map(([k, y]) => `<text x="0" y="${y + 4}">${NAME[k]}</text>`).join('')}<path class="l" d="${d.join('')}"/><path class="n" d="M${x(now)} 4V104"/></svg>`; };
+  $('#day').innerHTML = one(700, 88, 2, 'lg') + one(350, 78, 6, 'sm'); }
+const snap = () => { const o = JSON.stringify([S, now, ended, long]); return () => { [S, now, ended, long] = JSON.parse(o); draw(); }; };
+$('#sw').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b || (!ended && S.at(-1).s === b.dataset.s)) return; const back = snap(), s = b.dataset.s; ended = false; if (S.at(-1).a === now) S.at(-1).s = s; else S.push({ s, a: now }); if (S.length > 1 && S.at(-2).s === s) S.pop(); keep(draw); ui.toast(`${NAME[s]} since ${clock(now)}`, { action: 'Undo', onAction: back }); });
+$('#lim').addEventListener('click', e => { if (!e.target.closest('#ten')) return; const back = snap(); long = true; draw(); $('#sw [aria-pressed=true]')?.focus(); ui.toast('Today you may drive 10 hours', { action: 'Undo', onAction: back }); });
+$('#end').onclick = () => { const back = snap(); if (ended) ended = false; else { if (S.at(-1).s !== 'rest') S.push({ s: 'rest', a: now }); ended = true; } draw(); ui.toast(ended ? 'Day ended' : 'Working again', { action: 'Undo', onAction: back }); };
+$('.tick').addEventListener('click', e => { const b = e.target.closest('[data-min]'); if (!b) return; const n = now + +b.dataset.min; if (n >= 1440) return ui.toast('The next day starts a new sheet'); now = n; draw(); });
+$('#log').addEventListener('click', e => { const b = e.target.closest('[data-fix]'); if (!b) return; act = +b.dataset.fix; const p = parts()[act], to = p.s === 'rest' ? 'work' : 'rest'; $('#fw').textContent = `${clock(p.a)} to ${act === S.length - 1 ? 'now' : clock(p.b)}: ${NAME[p.s]} becomes ${NAME[to]}. The old entry stays visible to an inspector.`; $('#fg').textContent = `Change to ${NAME[to].toLowerCase()}`; $('#fr').value = ''; $('#fe').hidden = true; $('#fr').removeAttribute('aria-invalid'); ui.open('fix', b); });
+$('#ff').addEventListener('submit', e => { e.preventDefault(); const t = $('#fr').value.trim(); $('#fe').hidden = !!t; if (!t) { $('#fr').setAttribute('aria-invalid', 'true'); return $('#fr').focus(); } const back = snap(); S[act].s = S[act].s === 'rest' ? 'work' : 'rest'; S[act].why = t; ui.close('fix'); draw(); ui.toast('Entry changed', { action: 'Undo', onAction: back }); });
+if (state === 'entries') $('#det').open = true;
+draw();
+</script>
+</body>
+</html>

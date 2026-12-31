@@ -3,7 +3,7 @@
 
 Every rule with pass, fail or needs proof; open one to add the proof or say what is wrong.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Getting ready for an audit, licences, privacy, payment and safety rules in a small or medium company.

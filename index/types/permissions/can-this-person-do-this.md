@@ -3,7 +3,7 @@
 
 Choose a person, an action and a record. You get yes or no, and the path that leads there.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with several roles, groups and extras per person, where nobody can add up the rules in their head.
@@ -90,4 +90,4 @@ The three fields and the boxes of a way stand under each other, joined by a line
 - [No-access page: ask or switch account](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
 - Alternative to [Record visibility rules (own, team, all)](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/which-records-each-role-sees.md): Set None, Own, Team or All for each kind of record, and see the list one person is left with.
 - Alternative to [Settings by group, and what a device ends up with](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules/what-a-device-ends-up-with.md) in Company devices and access rules: Set screen lock or updates once per group. Open a device to see each final value and its group.
-- Alternative to [Locked cells that say who can](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-validation/locked-cells.md) in Rules for what goes into a table: Grey cells with a lock; press one to read why, who can change it, and ask for a change.
+- Alternative to [Access policy as form and text, with tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/policy-as-text-with-tests.md): One rule as a form and as text, side by side. Kept test cases must pass before it saves.

@@ -4,7 +4,7 @@
 Draw your own walk, run or ride on a map, take it along without internet, and follow or replay it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: route builder, route planner, route editor on a map, plan a run, custom route, way points, rubber band routing, round trip generator, loop generator, offline map download, map area selector, GPS track, activity replay, 3D flyover, backtrack, track back route, breadcrumb trail.
+8 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: route builder, route planner, route editor on a map, plan a run, custom route, way points, rubber band routing, round trip generator, loop generator, offline map download, map area selector, GPS track, activity replay, 3D flyover, backtrack, track back route, breadcrumb trail, audio beacon, sound navigation, sonar ping, walk by sound, spatial audio navigation.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a trip goes to a place without a signal: **Offline map: choose an area** (`offline-map-area`). The frame shows exactly what will be there, and what it costs in space.
 - If people travel through whole countries and keep many maps: **Offline maps: list of regions** (`offline-map-regions`). Names are found faster than areas, and updates are in one list.
 - If somebody walks and needs to know where to go now: **Follow a route and track back** (`follow-and-track-back`). The next turn is large, leaving the route is noticed, and the way back is one press.
+- If people cannot or do not want to look at a screen on the way: **Follow a way by sound** (`follow-by-sound`). The sound comes from the side to turn to, so eyes and hands stay free.
 - If the walk is over and people want to see it again or show it: **Activity replay** (`activity-replay`). It plays the way with pace and height, and jumps to the best parts.
 
 ## Compare
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Activity replay | Afterwards | Press play | The walk as a film | Yes | Shows where you live | Medium |
 | Round trip generator | Before | Choose length and direction | Three loops | Yes | Repeats a path | High: routing |
 | Offline maps: list of regions | Before | Pick a name | Many maps, kept fresh | Yes | Old maps, full phone | Low |
+| Follow a way by sound | On the way | Turn to the sound, walk | The direction, by ear | Yes, and without sight | Noise, no headphones | High: position and compass |
 
 ## Options
 
@@ -66,6 +68,11 @@ Choose a length and a direction and get three loops that end where they start. B
 Find a country or region by name, download it, and keep all maps up to date in one list. Best for: Travellers, delivery and field teams, and apps that work offline all the time. Avoid when: Somebody needs one valley. A whole region takes far more space.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers/offline-map-regions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/previews/offline-map-regions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/previews/offline-map-regions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/offline-map-regions.html)
 
+### 8. Follow a way by sound (`follow-by-sound`)
+
+A sound comes from the side you have to turn to and gets faster when you are near. Best for: Blind and partly sighted walkers, runners, and anybody who keeps the phone in the pocket. Avoid when: Loud streets, places with a turn every few metres, or people without stereo headphones.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers/follow-by-sound.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/previews/follow-by-sound.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/previews/follow-by-sound-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/route-makers/follow-by-sound.html)
+
 ## Pitfalls
 
 - A route that cannot leave the paths. Snow, beaches and new paths are not on the map: offer straight lines.
@@ -78,6 +85,7 @@ Find a country or region by name, download it, and keep all maps up to date in o
 - Showing raw GPS points as a zigzag. Hold the position to the route when it is near, and let go when it is not.
 - Holding the position to the route for too long. The person is then lost and the map says all is well.
 - Replays that start and end at the front door. Leave out the first and last 200 m when it is shared.
+- Sound that hides the traffic. Use short sounds with silence between them, and advise headphones that leave the ear open.
 
 ## Often used with it
 

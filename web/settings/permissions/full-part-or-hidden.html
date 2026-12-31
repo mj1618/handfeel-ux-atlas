@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full, part or hidden values</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; }
+.ui-page { max-width: 1240px; margin-inline: auto; gap: 20px; padding-bottom: 0; }
+/* ---- this option ---- */
+.ui-page { max-width: 1160px; } .lay { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 40px; align-items: start; } .cols { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; } .cols button { display: grid; width: 100%; padding: 8px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; line-height: 20px; } .cols button:hover { background: var(--wash-1); } .cols button[aria-current="true"] { background: var(--wash-accent); font-weight: var(--fw-strong); } .cols small { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); } .cols h2, .hd { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+.main { display: grid; gap: 28px; min-width: 0; } .main h2.t { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .topline { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; margin-bottom: 12px; } .topline label { display: flex; align-items: center; gap: 10px; } .topline .ui-select { width: auto; }
+.rl { border-top: 1px solid var(--line-press); margin: 0; padding: 0; list-style: none; } .rl li { display: grid; grid-template-columns: minmax(0, 1fr) 250px minmax(0, 1.2fr); gap: 4px 24px; align-items: center; min-height: 52px; padding: 6px 0; border-bottom: 1px solid var(--line); } .rl .ui-segment { display: flex; } .rl .ui-segment button { flex: 1; padding-inline: 4px; } .rl small { color: var(--text-muted); font-size: var(--fs-13); } .sees { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .sees.is-part, .is-part { color: var(--text); } .is-none { color: var(--text-muted); display: inline-flex; align-items: center; gap: 6px; } .sees b { font-weight: var(--fw-strong); }
+.as { background: var(--bg); border-radius: var(--r-lg); padding: 18px 20px 8px; min-width: 0; } .as .topline { justify-content: flex-start; gap: 10px; margin-bottom: 8px; } .as .topline .ui-select { max-width: 100%; } .as table { width: 100%; } .as .ui-tablewrap { background: none; } .as .ui-table :is(th, td) { background: none; white-space: nowrap; } .as .is-now { background: var(--wash-accent) !important; } .gone { margin: 8px 0 10px; } .gap { height: 8px; }
+@media (max-width: 900px) { .lay { grid-template-columns: minmax(0, 1fr); gap: 20px; } .cols { display: flex; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; } .side > h2 { display: none; } .cols li { flex: none; } .cols small { display: none; } .cols button { min-height: 44px; align-content: center; border: 1px solid var(--line-press); border-radius: 22px; padding-inline: 16px; } .cols li + li { margin-left: 6px; } }
+@media (max-width: 640px) { .rl li { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 0 14px; } .rl .ui-segment, .rl .own { grid-column: 1 / -1; grid-row: 2; } .rl .sees { text-align: right; } .as { margin-inline: -16px; border-radius: 0; padding: 18px 16px 8px; } .ui-savebar { flex-wrap: wrap; } .ui-savebar > p { flex-basis: 100%; } .ui-savebar .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">Customer data each role sees</h1></div><p class="ui-pagehead__lead">Also counts in exports, search and reports.</p></header>
+  <div class="lay"><nav class="side" aria-label="Columns"><h2 class="hd" style="padding:0 12px 6px">Column</h2><ul class="cols" id="cols"></ul></nav>
+    <div class="main"><section aria-labelledby="t"><div class="topline"><h2 class="t" id="t"></h2><label id="pl"><span class="ui-muted">Part means</span><span class="ui-select ui-select--sm"><select id="part"></select></span></label></div><ul class="rl" id="rl"></ul></section>
+      <section class="as" aria-label="Customers as a role sees them"><div class="topline"><label for="as">Customers as seen by</label><span class="ui-select ui-select--sm"><select id="as"></select></span></div><div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="Three real rows"><table class="ui-table ui-table--compact" id="tb"></table></div><p class="gone ui-small ui-muted" id="gone" role="status"></p></section></div></div>
+  <div class="gap"></div><div class="ui-savebar" id="sb" hidden><p id="sb-t"></p><button class="ui-btn" id="drop">Discard</button><button class="ui-btn ui-btn--primary" id="save">Save</button></div>
+</main>
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier with 24 people, 7 roles and 44 permissions. */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+const small = matchMedia('(max-width: 860px)');
+const ROLES = [
+  ['owner', 'Owner', 'Can do everything, including billing and closing the account.'],
+  ['manager', 'Manager', 'Runs the business day to day. Everything except bank details and billing.'],
+  ['sales', 'Sales', 'Creates orders and quotes, and looks after their own customers.'],
+  ['service', 'Customer service', 'Answers customers, changes orders and gives refunds up to $200.'],
+  ['warehouse', 'Warehouse', 'Packs orders, receives deliveries and counts stock.'],
+  ['accounts', 'Accounts', 'Handles invoices, payments, refunds and reports.'],
+  ['viewer', 'Viewer', 'Looks at orders, stock and sales. Changes nothing.'],
+].map(([id, name, does]) => ({ id, name, does }));
+/* area, then: id, words, who has it (M S C W A V, small letter = only their own), needs, ! = sensitive */
+const AREAS = [
+  ['orders', 'Orders', [
+    ['o.view', 'See orders', 'MSCWAV'], ['o.create', 'Create orders', 'MSC', 'o.view c.view'], ['o.edit', 'Change orders before they ship', 'MsC', 'o.view'],
+    ['o.pack', 'Pack and dispatch orders', 'MW', 'o.view s.view'], ['o.cancel', 'Cancel orders', 'MsC', 'o.edit'], ['o.refund', 'Refund up to $200', 'MSCA', 'o.view'],
+    ['o.refundany', 'Refund any amount', 'MA', 'o.refund', 1], ['o.export', 'Export orders', 'MA', 'o.view']]],
+  ['customers', 'Customers', [
+    ['c.view', 'See customers', 'MSCWAV'], ['c.edit', 'Add and edit customers', 'MsC', 'c.view'], ['c.notes', 'Write notes on customers', 'MSCA', 'c.view'],
+    ['c.credit', 'Change credit limits', 'MA', 'c.edit m.view', 1], ['c.export', 'Export customer lists', 'M', 'c.view', 1], ['c.delete', 'Delete customers', 'M', 'c.edit', 1]]],
+  ['products', 'Products', [
+    ['p.view', 'See products', 'MSCWAV'], ['p.edit', 'Add and edit products', 'MW', 'p.view'], ['p.price', 'Change selling prices', 'M', 'p.edit'],
+    ['p.cost', 'See cost prices and margins', 'MA', 'p.view', 1], ['p.discount', 'Create discount codes', 'MS', 'p.view']]],
+  ['stock', 'Stock', [
+    ['s.view', 'See stock levels', 'MSCWAV', 'p.view'], ['s.count', 'Correct stock counts', 'MW', 's.view'], ['s.move', 'Move stock between locations', 'MW', 's.view'],
+    ['s.receive', 'Receive deliveries', 'MW', 's.view'], ['s.buy', 'Order from suppliers', 'M', 's.view p.cost']]],
+  ['money', 'Invoices and payments', [
+    ['m.view', 'See invoices', 'MSCA', 'c.view'], ['m.send', 'Create and send invoices', 'MSA', 'm.view'], ['m.pay', 'Record payments', 'MA', 'm.view'], ['m.credit', 'Issue credit notes', 'MA', 'm.send'],
+    ['m.payout', 'See payouts and bank balance', 'MA', '', 1], ['m.bank', 'Change bank details', '', 'm.payout', 1]]],
+  ['reports', 'Reports', [
+    ['r.sales', 'See sales reports', 'MSAV', 'o.view'], ['r.profit', 'See profit reports', 'MA', 'r.sales p.cost', 1], ['r.staff', 'See figures for each person', 'M', 'r.sales'], ['r.export', 'Export reports', 'MA', 'r.sales']]],
+  ['team', 'Team', [
+    ['t.view', 'See the team list', 'MSCWAV'], ['t.invite', 'Invite and remove people', 'M', 't.view', 1], ['t.roles', 'Change roles and permissions', 'M', 't.view', 1], ['t.log', 'See the activity log', 'M', 't.view']]],
+  ['settings', 'Settings', [
+    ['g.shop', 'Change store details', 'M'], ['g.ship', 'Change delivery and tax', 'M'], ['g.apps', 'Connect other apps', 'M', '', 1], ['g.brand', 'Change logo and emails', 'M'], ['g.bill', 'Change the plan and pay for it', '', '', 1], ['g.close', 'Close the account', '', '', 1]]],
+].map(([id, name, rows]) => ({ id, name, rights: rows.map(([r, words, who, needs = '', hot = 0]) => ({ id: r, area: id, words, who, needs: needs.split(' ').filter(Boolean), hot: !!hot })) }));
+const RIGHTS = AREAS.flatMap((a) => a.rights), right = (id) => RIGHTS.find((r) => r.id === id), role = (id) => ROLES.find((r) => r.id === id);
+const LETTER = { manager: 'M', sales: 'S', service: 'C', warehouse: 'W', accounts: 'A', viewer: 'V' };
+/* 'all', 'own' or '' */
+const has = (roleId, r) => { r = typeof r === 'string' ? right(r) : r; const l = LETTER[roleId]; return !l || r.who.includes(l) ? 'all' : r.who.includes(l.toLowerCase()) ? 'own' : ''; };
+const PEOPLE = [
+  ['Isobel Tan', 'owner', 'General manager'], ['Marcus Webb', 'owner', 'Director'], ['Priya Raghunathan', 'manager', 'Sales lead'], ['Dylan Foster', 'manager', 'Warehouse manager'],
+  ['Alexandra Konstantinopoulos-Whitfield', 'service', 'Customer service'], ['Fatima Siddiqui', 'service', 'Customer service'], ['Hannah Brooks', 'service', 'Customer service'],
+  ['Grace Whitlock', 'sales', 'Sales'], ['Luca Moretti', 'sales', 'Sales'], ['Oscar Reyes', 'sales', 'Sales'], ['Tom Abara', 'sales', 'Sales'], ['Chloe Nguyen', 'sales', 'Marketing'], ['Daniel Kim', 'sales', 'Marketing'],
+  ['Ben Carter', 'warehouse', 'Warehouse'], ['Jack Sullivan', 'warehouse', 'Warehouse'], ['Noah Lindqvist', 'warehouse', 'Warehouse'], ['Suresh', 'warehouse', 'Warehouse'], ['Elena Petrova', 'warehouse', 'Purchasing'], ['Mei Nakamura', 'warehouse', 'Purchasing'],
+  ['Amira Haddad', 'accounts', 'Accounts'], ['Henry Doyle', 'viewer', 'Board'], ['Ruth Okonkwo', 'viewer', 'Board'], ['Sam Whitaker', 'viewer', 'Outside accountant'], ['Zoe Campbell', 'viewer', 'Trainee'],
+].map(([name, role, job], i) => ({ id: i + 1, name, role, job, first: name.split(' ')[0] }));
+const person = (id) => PEOPLE.find((p) => p.id === +id), byName = (n) => PEOPLE.find((p) => p.name === n), inRole = (id) => PEOPLE.filter((p) => p.role === id);
+const initials = (n) => n.split(/[\s-]+/).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+const tint = (n) => ([...n].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % 6) + 1;
+const avatar = (n, size = '') => `<span class="ui-avatar${size ? ` ui-avatar--${size}` : ''} ui-avatar--${tint(n)}" aria-hidden="true">${esc(initials(n))}</span>`;
+const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+/* ---- this option ---- */
+const S = ui.state;
+/* column: name, ways to show a part (first is the usual one), what each role gets (S C W A V M: f, p or n) */
+const tail = (n) => (v) => { const d = v.replace(/\s/g, ''); return d.length <= n + 2 ? '' : `•••• ${d.slice(-n)}`; };
+const COLS = [
+  ['email', 'Email', [['first', 'First letter and the ending', (v) => { const [a, b] = v.split('@'); return a.length < 3 ? '' : `${a[0]}•••@${b}`; }], ['ending', 'Only the ending', (v) => `•••@${v.split('@')[1]}`]], 'ffnfpf'],
+  ['phone', 'Phone', [['last3', 'Last 3 digits', tail(3)], ['last4', 'Last 4 digits', tail(4)]], 'ffpfnf'],
+  ['born', 'Birth date', [['year', 'Only the year', (v) => v.split(' ').pop()], ['day', 'Day and month, no year', (v) => v.split(' ').slice(0, 2).join(' ')]], 'npnnnf'],
+  ['bank', 'Bank account', [['last4', 'Last 4 digits', tail(4)], ['last3', 'Last 3 digits', tail(3)]], 'npnfnf'],
+  ['credit', 'Credit limit', [['round', 'Rounded to thousands', (v) => { const n = +v.replace(/[^\d.]/g, ''); return n < 1000 ? 'Under $1,000' : `About $${Math.round(n / 1000)},000`; }], ['yes', 'Only if there is one', () => 'Has one']], 'pnnfnf'],
+].map(([id, name, ways, who]) => ({ id, name, ways, who }));
+const ROWS = [['Margaux Oyelaran', 'margaux@harbourcafe.example', '0491 570 156', '14 Mar 1984', '062 004 1187 4471', '$2,500'], ['Bellbird Primary School', 'office@bellbird.example', '0491 570 157', '', '083 211 4402 9018', '$12,000'], ['Jo Li', 'jo@li.example', '0491 570 158', '2 Nov 1997', '4096', '$800']], NOW = { f: 'Full', p: 'Part', n: 'Hidden' };
+const ORDER = ['owner', 'manager', 'sales', 'service', 'warehouse', 'accounts', 'viewer'], LET = 'SCWAVM', idx = { sales: 0, service: 1, warehouse: 2, accounts: 3, viewer: 4, manager: 5 };
+let saved = Object.fromEntries(COLS.map((c) => [c.id, { way: c.ways[0][0], ...Object.fromEntries(ORDER.map((o) => [o, o === 'owner' ? 'f' : c.who[idx[o]]])) }])), d = structuredClone(saved), col = 'bank', as = 'service';
+if (S === 'only-the-year') { col = 'born'; } if (S === 'hidden-column') { as = 'warehouse'; } if (S === 'changed') { d.bank.sales = 'p'; as = 'sales'; }
+const C = (id) => COLS.find((c) => c.id === id), way = (c) => c.ways.find((w) => w[0] === d[c.id].way);
+/* What one role gets of one value. A part that would show nearly everything becomes hidden */
+const shown = (c, r, v) => { const l = d[c.id][r]; if (!v) return ''; if (l === 'f') return esc(v); if (l === 'n') return null; const p = way(c)[2](v); return p ? esc(p) : null; };
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b), hid = (t = 'Hidden') => `<span class="is-none">${ui.icon('eye-off', 'sm')}${t}</span>`;
+function drawCols() { $('cols').innerHTML = COLS.map((c) => { const n = ORDER.filter((r) => d[c.id][r] === 'f').length; return `<li><button type="button" data-col="${c.id}" aria-current="${c.id === col}">${c.name}<small>Full for ${n} of 7</small></button></li>`; }).join(''); const l = $('cols'), b = l.querySelector('[aria-current="true"]'); l.scrollLeft = b.offsetLeft - l.offsetLeft - (l.clientWidth - b.offsetWidth) / 2; }
+function drawRoles() { const c = C(col), ex = ROWS[0][COLS.indexOf(c) + 1]; $('t').textContent = c.name; $('part').innerHTML = c.ways.map(([v, t]) => `<option value="${v}"${v === d[col].way ? ' selected' : ''}>${t}</option>`).join('');
+  $('rl').innerHTML = ORDER.map((r) => { const l = d[col][r], s = shown(c, r, ex), n = inRole(r).length; return `<li data-r="${r}"><span>${role(r).name} <small>${many(n, 'person', 'people')}</small></span>${r === 'owner' ? '<small class="own">Owners always see it all</small>' : `<span class="ui-segment" role="group" aria-label="${role(r).name}">${Object.entries(NOW).map(([v, t]) => `<button type="button" data-value="${v}" aria-pressed="${l === v}">${t}</button>`).join('')}</span>`}<span class="sees">${s === null ? hid('Not there') : s}</span></li>`; }).join(''); }
+/* On a phone the column you are changing stands first */
+function drawAs() { const vis = COLS.filter((c) => d[c.id][as] !== 'n').sort((a, b) => (small.matches ? (b.id === col) - (a.id === col) : 0)), gone = COLS.filter((c) => d[c.id][as] === 'n'); $('as').innerHTML = ORDER.map((r) => `<option value="${r}"${r === as ? ' selected' : ''}>${role(r).name}</option>`).join('');
+  $('tb').innerHTML = `<thead><tr><th>Customer</th>${vis.map((c) => `<th class="${c.id === col ? 'is-now' : ''}">${c.name}</th>`).join('')}</tr></thead><tbody>${ROWS.map((x) => `<tr><td>${esc(x[0])}</td>${vis.map((c) => { const s = shown(c, as, x[COLS.indexOf(c) + 1]); return `<td class="ui-num ${c.id === col ? 'is-now' : ''}">${s === null ? hid('Too short') : s || '<span class="ui-muted">Empty</span>'}</td>`; }).join('')}</tr>`).join('')}</tbody>`;
+  const short = vis.some((c) => ROWS.some((x) => x[COLS.indexOf(c) + 1] && shown(c, as, x[COLS.indexOf(c) + 1]) === null)); $('gone').textContent = [gone.length ? `Not in their table: ${list(gone.map((c) => c.name.toLowerCase()))}.` : 'They see every column.', short ? 'Too short: a part would show nearly all of it, so nothing is shown.' : ''].filter(Boolean).join(' '); }
+function bar() { const c = COLS.filter((x) => !same(d[x.id], saved[x.id])), who = new Set(); c.forEach((x) => ORDER.forEach((r) => { if (d[x.id][r] !== saved[x.id][r] || (d[x.id].way !== saved[x.id].way && d[x.id][r] === 'p')) who.add(r); })); $('sb').hidden = !c.length; $('sb-t').textContent = c.length ? `Not saved: ${list(c.map((x) => x.name.toLowerCase()))}. Changes what ${many([...who].reduce((s, r) => s + inRole(r).length, 0), 'person sees', 'people see')}.` : ''; }
+const all = () => { drawCols(); drawRoles(); drawAs(); bar(); };
+$('cols').addEventListener('click', (e) => { const b = e.target.closest('[data-col]'); if (!b) return; col = b.dataset.col; all(); $('cols').querySelector(`[data-col="${col}"]`).focus({ preventScroll: true }); });
+$('rl').addEventListener('ui:change', (e) => { const r = e.target.closest('[data-r]').dataset.r, v = e.detail.value; d[col][r] = v; as = r; all(); $('rl').querySelector(`[data-r="${r}"] [data-value="${v}"]`).focus({ preventScroll: true }); });
+$('part').onchange = () => { d[col].way = $('part').value; all(); $('part').focus({ preventScroll: true }); }; $('as').onchange = () => { as = $('as').value; drawAs(); };
+$('drop').onclick = () => { const was = d; d = structuredClone(saved); all(); $('h').focus({ preventScroll: true }); ui.toast('Changes discarded', { action: 'Undo', onAction() { d = was; all(); } }); };
+$('save').onclick = () => { const was = saved; saved = structuredClone(d); all(); $('h').focus({ preventScroll: true }); ui.toast('Saved. It counts from the next page people open.', { kind: 'good', action: 'Undo', onAction() { saved = was; d = structuredClone(was); all(); } }); };
+all();
+</script>
+</body>
+</html>

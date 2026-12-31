@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connection test</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); color: var(--text); }
+h1, h2, h3, p, ol, ul { margin: 0; } [hidden] { display: none !important; }
+main { width: min(760px, 100% - 48px); margin-inline: auto; padding-block: 32px 56px; display: grid; gap: 28px; } main > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 24px; } .top > div { flex: 1 1 320px; min-width: 0; } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; outline: 0; text-wrap: balance; } .top p { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+/* the way from this laptop to the service: four parts and the lines between them */
+.way { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0; list-style: none; } .way li { position: relative; display: grid; justify-items: center; align-content: start; gap: 2px; padding: 0 6px; text-align: center; }
+.way .dot { position: relative; z-index: 1; display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 8px; border: 2px solid var(--line-press); border-radius: 50%; background: var(--surface); color: var(--text-muted); } .way .dot > .ui-icon { width: 26px; height: 26px; }
+.way li + li::before { content: ''; position: absolute; top: 32px; right: 50%; width: 100%; border-top: 2px solid var(--line-press); } .way .is-ok .dot { border-color: var(--good); color: var(--text); } .way .is-ok + li:is(.is-ok, .is-run)::before, .way .is-ok::before { border-color: var(--good) !important; } .way .is-bad .dot { border-color: var(--bad); color: var(--bad); } .way li.is-bad::before { border-top: 2px dashed var(--bad) !important; }
+.way .mk { position: absolute; right: -6px; bottom: -4px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--surface); } .way .is-ok .mk { color: var(--good); } .way .is-bad .mk { color: var(--bad); }
+.way b { font-weight: var(--fw-strong); line-height: 20px; } .way small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); overflow-wrap: anywhere; text-wrap: balance; } .way .is-bad small { color: var(--bad); font-weight: var(--fw-medium); }
+.todo { padding: 20px 24px 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .todo ol { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 6px; line-height: 21px; text-wrap: pretty; } .todo li::marker { color: var(--text-muted); font-variant-numeric: tabular-nums; } .todo .ui-row { margin-top: 16px; flex-wrap: wrap; } .todo .wait { display: flex; align-items: center; gap: 10px; }
+.for summary { cursor: pointer; font-weight: var(--fw-medium); width: fit-content; min-height: 28px; } .for .ui-code { margin-top: 10px; } .for pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* speed, only when every part works */
+.speed { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 12px 40px; align-items: center; } .dial { position: relative; } .dial svg { display: block; width: 100%; } .dial path { fill: none; stroke-width: 14; stroke-linecap: round; } .dial .t { stroke: var(--surface-2); } .dial .v { stroke: var(--primary); } .dial text { font-size: 11px; fill: var(--text-muted); font-family: var(--font-ui); } .dial .fig { position: absolute; inset: auto 0 4px; text-align: center; } .dial .fig b { display: block; font-size: 40px; line-height: 44px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.02em; } .dial .fig span { font-size: var(--fs-13); color: var(--text-muted); }
+.speed .ui-dl { margin-bottom: 12px; }
+.try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 640px) { main { width: calc(100% - 32px); padding-block: 20px 40px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } .top .ui-btn { width: 100%; }
+  .way { grid-template-columns: minmax(0, 1fr); gap: 16px; } .way li { grid-template-columns: 48px minmax(0, 1fr); justify-items: start; text-align: left; gap: 0 14px; padding: 0; } .way .dot { width: 48px; height: 48px; margin: 0; grid-row: 1 / 3; } .way .dot > .ui-icon { width: 20px; height: 20px; } .way b { align-self: end; } .way li + li::before { top: -40px; left: 23px; right: auto; width: 0; height: 64px; border-top: 0 !important; border-left: 2px solid var(--line-press); } .way .is-ok::before, .way .is-ok + li.is-run::before { border-left-color: var(--good) !important; } .way li.is-bad::before { border-top: 0 !important; border-left: 2px dashed var(--bad) !important; }
+  .todo { padding: 16px; } .todo .ui-btn { flex: 1 1 100%; } .speed { grid-template-columns: minmax(0, 1fr); } .dial { width: min(280px, 100%); margin-inline: auto; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="top"><div><h1 id="h" tabindex="-1"></h1><p id="sub"></p></div><button class="ui-btn" id="again">Test again</button></header>
+  <ol class="way" id="way" aria-label="From this laptop to the internet"></ol>
+  <section class="todo" id="todo" aria-labelledby="th" hidden></section>
+  <section class="speed" id="speed" aria-labelledby="sh" hidden><div class="dial"><svg viewBox="0 0 280 160" aria-hidden="true"><path class="t" d="M30 145a110 110 0 0 1 220 0"/><path class="v" id="arc" pathLength="100" stroke-dasharray="0 200" d="M30 145a110 110 0 0 1 220 0"/></svg><div class="fig"><b id="num">0</b><span id="unit">Mbit/s</span></div></div><div><h2 id="sh">Speed</h2><p class="ui-muted" id="means" style="margin:4px 0 14px" role="status"></p><dl class="ui-dl ui-dl--start" id="figs"></dl><button class="ui-btn" id="measure">Measure speed</button></div></section>
+  <details class="for" id="for"><summary>Result for support</summary><div class="ui-code"><div class="ui-code__head">Without your password or the pages you opened<button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="#rep">Copy</button></div><pre id="rep" tabindex="0"></pre></div></details>
+  <div class="try" id="try"><span id="tl">Try it. What is broken:</span><span class="ui-select ui-select--sm"><select id="br" aria-labelledby="tl"><option value="">Nothing</option><option value="0">The Wi-Fi of this laptop</option><option value="1">The router</option><option value="2" selected>The provider</option><option value="3">One service</option></select></span></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), I = ui.icon;
+/* the parts in the order in which each needs the one before; ok and bad are the words under it */
+const P = [{ n: 'This laptop', i: 'laptop', ok: 'On Pellrowe-Office, strong signal', bad: 'Not on Wi-Fi', log: ['Wi-Fi', 'Pellrowe-Office, signal 3 of 3', 'not connected'] }, { n: 'Router', i: 'wifi', ok: 'Answers in 3 ms', bad: 'No answer', log: ['Router 10.0.4.1', 'answers in 3 ms', 'no answer, 5 tries'] },
+  { n: 'Provider', i: 'cloud', ok: 'Northline, 14 ms', bad: 'No answer', log: ['Provider Northline', 'answers in 14 ms', 'no answer, 5 tries'] }, { n: 'Pellrowe Mail', i: 'mail', ok: 'Open, 41 ms', bad: 'Does not open', log: ['mail.pellrowe.example', 'opens, 41 ms', 'error 503'] }];
+const WIFI = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="11" width="15" height="5.5" rx="1.5"/><path d="M5.5 13.8h.01M8.5 13.8h.01M14 11V7.5M11 5.6a4.3 4.3 0 0 1 6 0"/></svg>';
+const W = { 0: { h: 'This laptop is not on Wi-Fi', s: 'The router and the internet have not been tested. They need the Wi-Fi first.', d: ['Turn Wi-Fi on and choose Pellrowe-Office.', 'If it is not in the list, move closer to the router.'], b: '<button class="ui-btn ui-btn--primary" data-do="fix">Join Pellrowe-Office</button>' },
+  1: { h: 'The router does not answer', s: 'This laptop is fine. Everybody on this Wi-Fi has the same trouble.', d: ['Pull the plug of the router and wait 30 seconds.', 'Plug it in again. It needs about two minutes.', 'If its lights stay off or red, the router is broken.'], b: '<button class="ui-btn ui-btn--primary" data-do="wait">It is plugged in again</button>' },
+  2: { h: 'Your provider does not answer', s: 'This laptop and the router work. Restarting them will not help.', d: ['Use the mobile data of your phone for what cannot wait.', 'Call Northline on 1800 975 711. Give them the result below.'], b: '<button class="ui-btn ui-btn--primary" data-do="wait">Tell me when it is back</button><button class="ui-btn" data-ui-copy="#rep">Copy result for support</button>' },
+  3: { h: 'Only Pellrowe Mail does not open', s: 'Your internet works. The fault is at the service, not here.', d: ['Wait a few minutes. The other pages and apps work.', 'If it is urgent, call the office. Do not send the same mail twice.'], b: '<button class="ui-btn ui-btn--primary" data-do="wait">Tell me when it is back</button><button class="ui-btn" data-ui-copy="#rep">Copy result for support</button>' } };
+let bad = 2, at = 9, run = 0, when = 'today, 2:41 pm', waiting = false, fast = 0;
+const stat = (i) => i === at ? 'run' : i > at || (bad >= 0 && i > bad) ? 'no' : i === bad ? 'bad' : 'ok';
+function draw(focus) { const going = at < 4;
+  $('h').textContent = going ? `Testing: ${P[at].n}` : bad < 0 ? 'Everything works' : W[bad].h; $('sub').textContent = going ? 'It stops at the first part that fails.' : bad < 0 ? `All four parts answered, ${when}. If something is slow, measure the speed.` : W[bad].s;
+  $('way').innerHTML = P.map((p, i) => { const s = stat(i); return `<li class="is-${s}"><span class="dot">${p.i === 'wifi' ? WIFI : I(p.i)}${s === 'no' ? '' : `<span class="mk">${s === 'run' ? '<span class="ui-spinner ui-spinner--sm"></span>' : I(s === 'ok' ? 'check-circle' : 'x-circle')}</span>`}</span><b>${p.n}</b><small>${s === 'run' ? 'Testing...' : s === 'no' ? (going ? 'Waiting' : 'Not tested') : p[s]}</small></li>`; }).join('');
+  $('todo').hidden = going || bad < 0; if (!$('todo').hidden) $('todo').innerHTML = `<h2 id="th">What to do</h2><ol>${W[bad].d.map((t) => `<li>${t}</li>`).join('')}</ol><div class="ui-row">${waiting ? '<p class="wait" role="status"><span class="ui-spinner ui-spinner--sm"></span>Looking again every 30 seconds. You can close this window.</p><button class="ui-btn ui-btn--sm" data-do="stop">Stop</button>' : W[bad].b}</div>`;
+  $('speed').hidden = going || bad >= 0; $('for').hidden = going; $('again').disabled = going; $('try').hidden = going; $('br').value = bad < 0 ? '' : bad;
+  $('rep').textContent = [`Connection test, 28 December 2026, 2:41 pm`, ...P.map((p, i) => `${stat(i) === 'ok' ? 'OK    ' : stat(i) === 'bad' ? 'FAILED' : '-     '} ${p.log[0]}: ${stat(i) === 'ok' ? p.log[1] : stat(i) === 'bad' ? p.log[2] : 'not tested'}`), ...(fast === 2 ? ['Speed  62 Mbit/s down, 18 Mbit/s up'] : []), 'Reference CT-7K42'].join('\n');
+  if (focus) { $('h').focus({ preventScroll: true }); ui.say(`${$('h').textContent}. ${$('sub').textContent}`); } }
+function test() { const id = ++run; waiting = false; when = 'just now'; at = 0; fast = 0; gauge(0); figs(); draw(); scrollTo(0, 0);
+  const next = () => { if (id !== run) return; if (at === bad || at === 3) { at = 9; return draw(true); } at++; draw(); setTimeout(next, 700); }; setTimeout(next, 700); }
+/* the dial goes to 100 Mbit/s */
+const gauge = (v, u) => { $('num').textContent = Math.round(v); $('arc').setAttribute('stroke-dasharray', `${Math.min(v, 100)} 200`); $('arc').style.visibility = v ? '' : 'hidden'; if (u) $('unit').textContent = u; };
+function figs() { $('figs').hidden = fast !== 2; $('figs').innerHTML = '<dt>Down</dt><dd class="ui-num">62 Mbit/s</dd><dt>Up</dt><dd class="ui-num">18 Mbit/s</dd><dt>Answer</dt><dd class="ui-num">41 ms</dd>'; $('measure').textContent = fast === 2 ? 'Measure again' : 'Measure speed'; $('means').textContent = fast === 2 ? 'Fine for video calls. A film of 1 GB takes about 2 minutes.' : 'Takes 5 seconds and about 40 MB.'; if (fast !== 2) $('unit').textContent = 'Mbit/s'; }
+function measure() { const id = ++run; fast = 1; $('measure').setAttribute('aria-busy', 'true'); $('means').textContent = 'Measuring down, then up.'; $('figs').hidden = true; const t0 = performance.now(), one = 2000;
+  const tick = (t) => { if (id !== run) return $('measure').removeAttribute('aria-busy'); const k = t - t0, up = k > one, q = Math.min(1, (up ? k - one : k) / 1500), top = up ? 18 : 62; gauge(top * (1 - (1 - q) ** 3) + (q < 1 ? Math.sin(k / 90) * 2 * q : 0), up ? 'Mbit/s up' : 'Mbit/s down'); if (k < one * 2) return requestAnimationFrame(tick); fast = 2; $('measure').removeAttribute('aria-busy'); gauge(62, 'Mbit/s down'); figs(); draw(); }; requestAnimationFrame(tick); }
+let timer; $('again').onclick = test; $('measure').onclick = () => { if (fast !== 1) measure(); };
+$('br').onchange = () => { bad = $('br').value === '' ? -1 : +$('br').value; test(); };
+$('todo').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; clearTimeout(timer); if (d === 'fix') { bad = -1; test(); } if (d === 'stop') { waiting = false; draw(); $('todo').querySelector('button').focus(); }
+  if (d === 'wait') { waiting = true; draw(); $('todo').querySelector('button').focus(); timer = setTimeout(() => { if (!waiting) return; const was = bad; bad = -1; at = 9; waiting = false; when = 'just now'; draw(true); ui.toast(was === 3 ? 'Pellrowe Mail opens again' : 'You are online again', { kind: 'good' }); }, 5000); } });
+document.addEventListener('ui:state', () => { const s = ui.state; run++; clearTimeout(timer); waiting = false; at = 9; fast = 0; bad = { 'wifi-off': 0, 'router-silent': 1, 'one-service-down': 3, 'everything-works': -1, 'speed': -1 }[s] ?? 2; if (s === 'speed') fast = 2; if (s === 'testing') at = 2; if (s === 'waiting-for-it') waiting = true; gauge(fast === 2 ? 62 : 0, fast === 2 ? 'Mbit/s down' : 'Mbit/s'); figs(); draw(); });
+</script>
+</body>
+</html>

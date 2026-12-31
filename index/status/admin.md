@@ -333,10 +333,10 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Trial switch on a paywall `trial-switch-on-a-paywall` | component | 22 | built | `paywalls` | 1 of 1 | Turns the trial on and shows the price after |
 | Update history `update-history` | page | 22 | built | `releases` | 1 of 2 | Past updates, with a way back |
 | Ask for more time `ask-for-more-time` | flow | 21 | built | `parental-controls` | 1 of 2 | Child asks, parent answers |
-| Add to voice assistant `assistant-shortcut-setup` | flow | 21 | mapped |  | 0 of 2 | Turn an action of the app into a phrase or phone shortcut |
-| Change the country of an account `change-account-country` | flow | 21 | mapped |  | 0 of 3 | Move to the shop of another country: clear what blocks it, save purchases, new address and card |
+| Add to voice assistant `assistant-shortcut-setup` | flow | 21 | built | `integrations` | 1 of 2 | Turn an action of the app into a phrase or phone shortcut |
+| Change the country of an account `change-account-country` | flow | 21 | built | `account-changes` | 1 of 3 | Move to the shop of another country: clear what blocks it, save purchases, new address and card |
 | Hardware diagnostics `hardware-diagnostics` | page | 21 | mapped |  | 0 of 2 | Test the parts of a device one by one |
-| Network details and proxy `network-details` | screen | 21 | mapped |  | 0 of 2 | Address, name servers and proxy by hand |
+| Network details and proxy `network-details` | screen | 21 | built | `wifi-and-vpn` | 1 of 2 | Address, name servers and proxy by hand |
 | Night light schedule `night-light` | component | 21 | built | `light-dark-switches` | 1 of 3 | Warmer or red screen at night |
 | Privacy usage timeline `privacy-timeline` | page | 21 | built | `visibility-settings` | 1 of 1 | Which apps used camera, place or microphone, and when |
 | Security investigation `security-investigation` | screen | 21 | mapped |  | 0 of 0 | Linked signals with who, where and when |
@@ -346,7 +346,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Cookie scan results `cookie-scanner` | screen | 20 | built | `site-settings` | 1 of 2 | Which cookies my site sets, by purpose |
 | Default template for new files `default-template-for-new` | element | 20 | mapped |  | 0 of 3 | Choose the file that every new document starts from |
 | Device policy editor `device-policy` | page | 20 | built | `device-access-rules` | 1 of 2 | Settings pushed to groups of devices |
-| Record of data processing `processing-register` | page | 20 | mapped |  | 0 of 2 | What personal data we hold, why and how long |
+| Record of data processing `processing-register` | page | 20 | built | `risk-and-compliance` | 1 of 3 | What personal data we hold, why and how long |
 | Remote desktop view `remote-desktop-view` | screen | 20 | built | `remote-device-management` | 2 of 4 | Another computer's screen in a page |
 | Screen magnifier `screen-magnifier` | component | 20 | built | `reading-settings` | 1 of 3 | Enlarge a part of the screen |
 | App details in the system `app-details-page` | page | 19 | mapped |  | 0 of 1 | Storage, rights, notices and stop for one app |

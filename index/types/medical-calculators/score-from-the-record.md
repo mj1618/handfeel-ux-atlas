@@ -71,5 +71,5 @@ The range, advice and button stay at the bottom, the questions come first.
 ## Also consider
 
 - [Clinical risk score calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-calculators/risk-score-calculator.md): Answer yes or no; points, yearly risk and advice change with every answer.
-- [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md): See the right patient, what is dangerous for them, and write down the visit.
+- [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md): See the right patient, what is dangerous for them and what they want, and keep the record right.
 - [Prescriptions and treatment](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md): Prescribe safely, agree on a treatment, and note how it goes.

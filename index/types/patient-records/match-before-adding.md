@@ -3,7 +3,7 @@
 
 As you type a new patient, records of the same person show side by side.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reception that registers people by phone or at the desk, and imports from other clinics
@@ -78,3 +78,4 @@ The form first, then the cards. The line under the button says “below”.
 - [Patient search box](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/find-patient.md): One box takes a name, birth date, phone or number and warns about namesakes.
 - [Duplicate check while creating](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/duplicate-check.md) in Validation and errors: Existing records that match appear beside the form as you type. Pick one instead.
 - [New patient form at the front desk](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/front-desk-registration.md) in Patient registration and requests: One page with everything, and a list of what is needed now and what can follow.
+- Alternative to [Match incoming results to a patient](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/match-papers-to-the-patient.md): A result or scan arrives, the likely patient stands beside it with the facts that agree, and you file it.

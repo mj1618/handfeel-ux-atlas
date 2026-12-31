@@ -3,7 +3,7 @@
 
 Hand it over, ask somebody first, or add one more approver, and see who acts next.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any approval where the person asked may lack the time, the knowledge or the right to decide.
@@ -85,3 +85,4 @@ The three choices stand below each other, and the way runs from top to bottom.
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md): One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 - [Approvals inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/approvals-inbox.md): All requests in a list, the open one beside it. Answer, and the next one opens.
 - [Approvals one after another](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/in-a-set-order.md): Numbered steps, one person each. The next one can answer only when the one before has said yes.
+- Alternative to [Drawings, RFIs and submittals by who has them](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/drawings-by-who-has-them-now.md): Every paper of a building job under the person who holds it now, and a stamp on each drawing.

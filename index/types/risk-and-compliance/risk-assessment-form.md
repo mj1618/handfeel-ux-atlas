@@ -3,7 +3,7 @@
 
 One risk on one page: how big it is now, what you do about it, how big it is then.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Writing down a new risk, safety assessments, and people who do this twice a year.
@@ -80,3 +80,4 @@ One column. The five choices keep their explanations. The two questions at the e
 - [Risk register with a matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/risk-register.md): A table of risks, the biggest first, with a small chance and harm matrix that filters it.
 - [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, does it fit, how much, what if.
 - [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- Alternative to [Permit to work for risky jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/permit-to-work.md): One risky job: tick the conditions on the spot, two people sign, a clock runs, then sign off that all is safe.

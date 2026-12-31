@@ -3,7 +3,7 @@
 
 Type a skill; matching people are listed on the left, with the words marked in the CV beside it.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Filling a new job from earlier applicants, and any list of CVs somebody has to skim.

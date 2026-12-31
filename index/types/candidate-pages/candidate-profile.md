@@ -3,7 +3,7 @@
 
 The CV on one side, scores and notes on the other. Who disagrees is seen at once.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The page behind every name in a hiring product, opened before and after interviews.

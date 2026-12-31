@@ -3,7 +3,7 @@
 
 Choose whose access to copy. See what differs, untick what is not needed, then give it.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: New people and job changes, when a manager says “the same as Tom”.

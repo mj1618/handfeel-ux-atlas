@@ -3,7 +3,7 @@
 
 One thing arrives, you have a few days to check it, then the seller is paid.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One-off things made or sold by somebody you do not know: signs, furniture, equipment.

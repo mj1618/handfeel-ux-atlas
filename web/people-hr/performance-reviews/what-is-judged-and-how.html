@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review template: measures, weights and level descriptions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; background: var(--surface); color: var(--text); } h1, h2, h3, p, ul { margin: 0; } [hidden] { display: none !important; }
+  .wrap { max-width: 1120px; margin-inline: auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--sp-3) var(--sp-6); } .top > div:first-child { flex: 1 1 340px; min-width: 0; } .top__end { display: flex; flex-wrap: wrap; gap: var(--sp-2); } h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); outline: 0; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .lead { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-10); align-items: start; margin-top: var(--sp-6); } .cols > * { min-width: 0; }
+  /* one measure: name, weight, and the words for each level when it is open */
+  .ms { list-style: none; padding: 0; margin-top: var(--sp-2); border-top: 1px solid var(--line-press); } .ms > li { border-bottom: 1px solid var(--line); }
+  .hd { display: grid; grid-template-columns: minmax(0, 1fr) auto 40px; gap: var(--sp-3); align-items: center; padding: 10px 0; } .hd .nm { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 8px; align-items: center; padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); } .hd .nm b { font-weight: var(--fw-medium); line-height: 20px; overflow-wrap: anywhere; } .hd .nm small { grid-column: 2; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .hd .nm:hover b { text-decoration: underline; text-underline-offset: 3px; } .hd .nm .ui-icon { transition: rotate var(--dur-1); } .hd .nm[aria-expanded="true"] .ui-icon { rotate: 90deg; } .hd .nm .miss { color: var(--bad); }
+  .wt { display: flex; align-items: center; gap: 8px; } .wt .ui-stepper { flex: none; width: 124px; }
+  .bd { padding: 0 0 var(--sp-5) 28px; display: grid; gap: var(--sp-4); } .lv { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); } .lv .ui-textarea { min-height: 104px; font-size: var(--fs-13); line-height: 19px; } .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+  .sum { display: grid; gap: 8px; margin-top: var(--sp-5); } .parts { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; background: var(--surface-2); } .parts i { background: var(--primary); } .parts i:nth-child(even) { background: color-mix(in oklab, var(--primary) 62%, var(--surface)); } .sum p { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; min-height: 28px; } .sum.is-off b { color: var(--bad); }
+  .foot { margin-top: var(--sp-3); }
+  /* the trial */
+  .trial { padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); display: grid; gap: var(--sp-4); } .trial .q { display: grid; gap: 6px; } .trial .q label { font-weight: var(--fw-medium); line-height: 20px; } .trial .q p { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; } .res { border-top: 1px solid var(--line); padding-top: var(--sp-4); } .res b { display: block; font-size: var(--fs-20); line-height: 28px; }
+  .none { padding: var(--sp-8) 0; }
+  @media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .lv { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); } h1 { font-size: 22px; line-height: 29px; } .hd { grid-template-columns: minmax(0, 1fr) 44px; gap: 4px 8px; } .hd .wt { grid-row: 2; grid-column: 1 / -1; padding-left: 28px; } .hd > .ui-btn { grid-column: 2; grid-row: 1; } .bd { padding-left: 0; } .lv, .two { grid-template-columns: minmax(0, 1fr); } .lv .ui-textarea { min-height: 72px; font-size: 16px; line-height: 22px; } .top__end, .top__end > * { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 id="h" tabindex="-1">What we judge</h1><p class="lead" id="lead"></p></div><div class="top__end"><span class="ui-select"><select id="role" aria-label="Role"></select></span><button class="ui-btn ui-btn--primary" id="use">Use from January</button></div></header>
+  <div id="say" role="status" style="margin-top:var(--sp-4)" hidden></div>
+  <div class="cols">
+    <section aria-labelledby="mh"><h2 id="mh">Measures and how much each counts</h2>
+      <ul class="ms" id="ms"></ul>
+      <div class="sum" id="sum"><div class="parts" id="parts" aria-hidden="true"></div><p><span id="tot" role="status"></span><button class="ui-btn ui-btn--sm" id="even"></button></p></div>
+      <div class="foot"><button class="ui-btn" data-ui-menu="lib"><i data-ui-icon="plus sm"></i>Add a measure</button></div>
+    </section>
+    <aside class="trial" aria-labelledby="ph"><div><h2 id="ph">Try it on one person</h2><p class="ui-small ui-muted">Nothing is kept.</p></div><span class="ui-select"><select id="who" aria-label="Person"></select></span><div id="qs" style="display:grid;gap:var(--sp-4)"></div><div class="res" aria-live="polite"><b id="res"></b><p class="ui-small ui-muted" id="res2"></p></div></aside>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="lib" popover aria-label="Add a measure"></div>
+<script>
+const $ = (id) => document.getElementById(id), e = ui.escape, I = ui.icon, LV = ['Not met', 'Partly met', 'Met', 'Exceeded'];
+/* measures that other roles use already: name, how it is measured, words for the four levels */
+const M = { time: ['Answers customers in time', 'First answer within 4 hours', ['Under 70% in time', '70 to 84% in time', '85 to 95% in time', 'Over 95%, also in the busy weeks']], solve: ['Solves it the first time', 'Customer does not write again', ['Most customers write again', 'About half write again', '3 of 4 do not write again', '9 of 10 do not write again']],
+  calm: ['Calms upset customers', 'Manager reads 5 cases', ['Cases go to the manager', 'Needs help with most', 'Handles them alone', 'Others ask how it is done']], team: ['Teaches the team', 'What colleagues say', ['Keeps it to themselves', 'Helps when asked', 'Trained one new person', 'Trained two or more, wrote it down']],
+  shift: ['Turns up for the shift', 'Shift plan', ['Often late, nobody told', 'Late once or twice a month', 'On time, swaps are arranged', 'Steps in when somebody is ill']], help: ['Keeps help articles right', 'Articles changed', ['None', 'One in the half-year', 'One a month', 'One a week, others checked']], refund: ['Keeps refunds low', 'Refunds a week', ['Over 40', '26 to 40', '15 to 25', 'Under 15, customers still happy']] };
+const mk = (k, w) => ({ k, n: M[k][0], how: M[k][1], l: [...M[k][2]], w, r: 2 });
+const ROLE = { 'Senior support agent': { p: ['Priya Raghunathan', 'Mei-Lin Zhou'], m: [['time', 30], ['solve', 30], ['calm', 20], ['team', 20]] }, 'Support agent': { p: ['Luca Ferrante', 'Samuel Adeyemi', 'Ines Carvalho'], m: [['time', 50], ['solve', 30], ['shift', 20]] }, 'Support team lead': { p: ['Grace Nakamura'], m: [] } };
+let S, role, open, id = 0, live;
+const all = () => S[role], sum = () => all().reduce((s, m) => s + m.w, 0), empty = (m) => m.l.findIndex((t) => !t.trim()), li = (m) => document.querySelector(`[data-m="${m.id}"]`);
+const words = (m) => { const k = empty(m); return !m.n.trim() ? '<span class="miss">Has no name yet</span>' : k >= 0 ? `<span class="miss">“${LV[k]}” is not described</span>` : e(m.how); };
+const row = (m) => `<li data-m="${m.id}"><div class="hd"><button class="nm" aria-expanded="${open === m.id}" aria-controls="b${m.id}">${I('chevron-right', 'sm')}<b>${e(m.n) || 'New measure'}</b><small>${words(m)}</small></button><div class="wt"><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Less">${I('minus', 'sm')}</button><input class="ui-input" type="number" min="0" max="100" step="5" value="${m.w}" aria-label="${e(m.n)}, percent"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="More">${I('plus', 'sm')}</button></div><span>%</span></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-del aria-label="Remove ${e(m.n)}">${I('trash', 'sm')}</button></div>
+  <div class="bd" id="b${m.id}"${open === m.id ? '' : ' hidden'}><div class="two"><div class="ui-field"><label class="ui-label" for="n${m.id}">Name</label><input class="ui-input" id="n${m.id}" data-f="n" value="${e(m.n)}"></div><div class="ui-field"><label class="ui-label" for="h${m.id}">Seen from</label><input class="ui-input" id="h${m.id}" data-f="how" value="${e(m.how)}"></div></div><div class="lv">${LV.map((l, i) => `<div class="ui-field"><label class="ui-label" for="l${m.id}${i}">${l}</label><textarea class="ui-textarea" id="l${m.id}${i}" data-l="${i}">${e(m.l[i])}</textarea></div>`).join('')}</div></div></li>`;
+/* everything that follows from the figures: the bar, the sum, the trial */
+function follow() { const t = sum(), l = all(), n = l.length;
+  $('sum').hidden = !n; $('sum').classList.toggle('is-off', t !== 100); $('parts').innerHTML = l.map((m) => `<i style="width:${m.w / Math.max(100, t) * 100}%"></i>`).join('');
+  $('tot').innerHTML = `<b class="ui-num">${t}%</b> ${t === 100 ? 'in all' : t < 100 ? `given, ${100 - t}% left` : `given, ${t - 100}% too much`}`; $('even').hidden = t === 100; $('even').textContent = t < 100 ? `Give the ${100 - t}% to the last one` : 'Bring down to 100%';
+  const ok = l.filter((m) => m.w > 0), w = ok.reduce((s, m) => s + m.w, 0), v = ok.reduce((s, m) => s + m.w * (m.r + 1), 0) / (w || 1), r = Math.min(3, Math.round(v + 1e-9) - 1);
+  $('res').textContent = !n ? 'No measures yet' : t !== 100 ? 'No result yet' : `${LV[r]}, ${v.toFixed(1)} of 4`; $('res2').textContent = !n ? 'Add one, and try it here.' : t !== 100 ? 'The measures must come to 100% first.' : (() => { const top = [...ok].sort((a, b) => b.w - a.w)[0]; return `“${top.n}” moves it most: one level is ${(top.w / 100).toFixed(2)}.`; })(); }
+function trial() { $('qs').innerHTML = all().map((m) => `<div class="q"><label for="t${m.id}">${e(m.n) || 'New measure'}</label><span class="ui-select"><select id="t${m.id}" data-t="${m.id}" aria-describedby="d${m.id}">${LV.map((l, i) => `<option value="${i}"${i === m.r ? ' selected' : ''}>${l}</option>`).join('')}</select></span><p id="d${m.id}">${e(m.l[m.r]) || 'Not described'}</p></div>`).join(''); }
+function draw() { const p = ROLE[role].p; $('lead').textContent = live === role ? `Used for ${p.length === 1 ? '1 person' : `${p.length} people`} from 1 January. The review now running keeps the old measures.` : `Everybody in the role is judged by the same words. ${p.length === 1 ? '1 person has' : `${p.length} people have`} this one.`;
+  $('ms').innerHTML = all().map(row).join('') || '<li class="none"><b>Nothing is judged in this role yet</b><p class="ui-muted">Three to five measures are enough. Start with one below, or <button class="ui-link" id="copy">copy those of Senior support agent</button>.</p></li>';
+  $('who').innerHTML = p.map((n) => `<option>${n}</option>`).join(''); $('use').textContent = live === role ? 'In use' : 'Use from January'; $('use').toggleAttribute('hidden', live === role); trial(); follow();
+  const has = all().map((m) => m.k); $('lib').innerHTML = `<div class="ui-menu__label">Used in other roles</div>${Object.keys(M).filter((k) => !has.includes(k)).map((k) => `<button class="ui-menu__item" data-k="${k}"><span>${M[k][0]}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-k="own">${I('edit')}<span>Write your own</span></button>`; }
+const note = (kind, icon, t, s) => { $('say').hidden = !t; $('say').innerHTML = t ? `<div class="ui-alert ui-alert--${kind}">${I(icon)}<div class="ui-alert__body"><p class="ui-alert__title">${e(t)}</p><p>${e(s)}</p></div></div>` : ''; };
+const add = (k) => { const m = k === 'own' ? { k: 'own' + id, n: '', how: '', l: ['', '', '', ''], w: Math.max(0, 100 - sum()), r: 2 } : mk(k, Math.max(0, 100 - sum())); m.id = ++id; all().push(m); open = m.id; draw(); changed(); $(`n${m.id}`).focus(); };
+const changed = () => { note(); if (live === role) { live = ''; $('use').hidden = false; $('use').textContent = 'Use from January'; } };
+$('role').innerHTML = Object.keys(ROLE).map((r) => `<option>${r}</option>`).join('');
+$('role').onchange = () => { role = $('role').value; open = all()[0]?.id; note(); draw(); };
+$('ms').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; if (b.id === 'copy') { S[role] = ROLE['Senior support agent'].m.map(([k, w]) => ({ ...mk(k, w), id: ++id })); open = all()[0].id; draw(); return $('ms').querySelector('.nm').focus(); } const l = b.closest('li'), m = all().find((x) => x.id === +l.dataset.m);
+  if (b.classList.contains('nm')) { const was = open; open = open === m.id ? 0 : m.id; for (const x of [was, m.id]) { const y = document.querySelector(`[data-m="${x}"]`); if (y) { y.querySelector('.nm').setAttribute('aria-expanded', open === x); y.querySelector('.bd').hidden = open !== x; } } }
+  if ('del' in b.dataset) { const i = all().indexOf(m), r = role; all().splice(i, 1); changed(); draw(); ($('ms').querySelectorAll('.nm')[Math.max(0, i - 1)] ?? $('h')).focus(); ui.toast(`${m.n || 'New measure'} removed`, { action: 'Undo', onAction() { S[r].splice(i, 0, m); if (role === r) draw(); } }); } });
+$('ms').addEventListener('input', (ev) => { const t = ev.target, l = t.closest('li'), m = all().find((x) => x.id === +l?.dataset.m); if (!m) return; changed();
+  if (t.type === 'number') { m.w = Math.max(0, Math.min(100, Math.round(+t.value || 0))); return follow(); } if (t.dataset.f) m[t.dataset.f] = t.value; if (t.dataset.l) m.l[t.dataset.l] = t.value;
+  l.querySelector('.nm b').textContent = m.n || 'New measure'; l.querySelector('.nm small').innerHTML = words(m); if (t.value.trim()) t.removeAttribute('aria-invalid'); trial(); follow(); });
+$('qs').addEventListener('change', (ev) => { const m = all().find((x) => x.id === +ev.target.dataset.t); m.r = +ev.target.value; $(`d${m.id}`).textContent = m.l[m.r] || 'Not described'; follow(); });
+$('who').onchange = () => { all().forEach((m, i) => { m.r = (i + $('who').selectedIndex) % 2 ? 2 : 3 - $('who').selectedIndex % 2; }); trial(); follow(); };
+$('lib').addEventListener('click', (ev) => { const b = ev.target.closest('[data-k]'); if (b) { ui.hide($('lib')); add(b.dataset.k); } });
+$('even').onclick = () => { const l = all(); let d = 100 - sum(); if (d > 0) l.at(-1).w += d; else { while (d < 0) { const m = l.reduce((x, y) => (y.w > x.w ? y : x)), x = Math.min(5, -d); m.w -= x; d += x; } } changed(); draw(); $('h').focus({ preventScroll: true }); ui.say('Now 100 percent'); };
+function use() { const l = all(), miss = l.find((m) => !m.n.trim() || empty(m) >= 0); if (!l.length) return note('bad', 'x-circle', 'Add a measure first', 'Three to five are enough.');
+  if (sum() !== 100) { note('bad', 'x-circle', sum() < 100 ? `${100 - sum()}% is still left to give` : `${sum() - 100}% too much is given`, 'The weights must come to 100%.'); return $('ms').querySelector('input[type=number]').focus(); }
+  if (miss) { open = miss.id; draw(); const k = empty(miss), f = miss.n.trim() ? $(`l${miss.id}${k}`) : $(`n${miss.id}`); note('bad', 'x-circle', miss.n.trim() ? `Say what “${LV[k]}” means for ${miss.n}` : 'Give the new measure a name', 'Without the words, each manager means something else.'); f.setAttribute('aria-invalid', 'true'); return f.focus(); }
+  live = role; open = 0; draw(); note('good', 'check-circle', `In use from 1 January for ${ROLE[role].p.length} ${ROLE[role].p.length === 1 ? 'person' : 'people'}`, 'They and their manager can read the measures today.'); $('h').focus(); }
+$('use').onclick = use;
+document.addEventListener('ui:state', () => { const s = ui.state; id = 0; live = ''; S = Object.fromEntries(Object.entries(ROLE).map(([r, x]) => [r, x.m.map(([k, w]) => ({ ...mk(k, w), id: ++id }))])); role = s === 'nothing-yet' ? 'Support team lead' : 'Senior support agent'; $('role').value = role; note();
+  all().forEach((m, i) => { m.r = i === 0 ? 3 : 2; }); open = all()[0]?.id; if (s === 'over-100') { all().push({ ...mk('help', 15), id: ++id }); open = 0; } if (s === 'level-not-described') all()[2].l[1] = ''; draw(); if (s === 'level-not-described') { open = all()[2].id; use(); } if (s === 'in-use') use(); });
+</script>
+</body>
+</html>

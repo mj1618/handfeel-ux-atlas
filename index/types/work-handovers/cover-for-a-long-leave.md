@@ -3,7 +3,7 @@
 
 Say who takes which part while somebody is away for months, how much contact they want, and what comes back.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Parental leave, sabbaticals, long illness: teams where one person holds many parts.

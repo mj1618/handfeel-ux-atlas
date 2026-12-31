@@ -3,7 +3,7 @@
 
 Keys that programs read. Each changes on a date, and people see one only for a set time.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that run software: keys, tokens and database passwords that servers and jobs read.
@@ -84,3 +84,4 @@ The list first. A secret opens as its own screen with a way back. The question c
 - [Password list with details](https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults/password-list-and-detail.md): Search the list on the left, copy the user name or password on the right.
 - [API key manager](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/keys-shown-once.md) in Integrations, API keys and webhooks: Create a named key with limits, copy it once, and replace it without a gap.
 - [Temporary access](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/temporary-access.md) in Roles and permissions: Give extra access until a set day or hour. It ends by itself.
+- Alternative to [Mail keys and certificates (keyring)](https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults/keys-for-signed-and-secret-mail.md): Your keys and other people’s public keys in one list, each with whether you checked it and until when it is valid.

@@ -81,3 +81,4 @@ Both decks stay side by side, records about 170 px. Play is as wide as its deck.
 - [Beat matching waves](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-instruments/beat-matching-waves.md): The waves of two songs lie on each other. Push one until the beats meet.
 - [Play queue: what plays next](https://mj1618.github.io/handfeel-ux-atlas/index/types/play-queue.md): Decide what plays after this: the order, what to add, and what comes when the list ends.
 - [Loop launcher](https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers/loop-launch-grid.md) in Beat and song makers: Loops in a grid. Press one and it joins in on the next bar; press a row to start a whole part.
+- Alternative to [Crossfader](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels/crossfader.md) in Sound levels and mixers: One handle slides from the first sound to the second: one gets quieter while the other gets louder.

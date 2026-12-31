@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tyre pressures on a drawing of the vehicle</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared look */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+h2.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.plate { padding: 2px 8px; border: 1px solid var(--line-press); border-radius: var(--r-sm); font-weight: 600; font-size: 14px; white-space: nowrap; }
+.is-bad { color: var(--bad); } .is-warn { color: var(--warn); } .is-good { color: var(--good); }
+.num { font-variant-numeric: tabular-nums; } .ui-segment button { white-space: nowrap; }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; padding-top: 6px; }
+/* this option */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-10); align-items: start; }
+.rig { display: grid; justify-items: center; gap: 0; }
+.end { color: var(--text-muted); font-size: var(--fs-13); padding: 4px; }
+.veh { position: relative; display: grid; gap: 18px; padding: 72px 0 40px; width: 100%; max-width: 460px; }
+.veh.van { padding: 56px 0 44px; gap: 132px; } .veh.trailer { padding: 190px 0 44px; }
+.shell { position: absolute; inset: 0; margin-inline: auto; width: 132px; border: 1.5px solid var(--text-muted); border-radius: 26px 26px 10px 10px; background: var(--surface-2); }
+.trailer .shell { border-radius: 8px; } .shell i { position: absolute; left: 14px; right: 14px; top: 20px; height: 22px; border-radius: 10px 10px 4px 4px; background: color-mix(in oklab, var(--text) 22%, var(--surface-2)); }
+.shell u { position: absolute; left: 0; right: 0; top: 112px; border-top: 1.5px solid var(--text-muted); } .van .shell u, .trailer .shell u, .trailer .shell i { display: none; }
+.gapx { margin-top: 44px; }
+.axle { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr); align-items: center; }
+.axle::before { content: ""; position: absolute; left: 22%; right: 22%; top: 50%; height: 6px; margin-top: -3px; background: var(--text-muted); }
+.sidex { position: relative; display: flex; gap: 6px; justify-content: flex-end; } .sidex + .an + .sidex { justify-content: flex-start; }
+.an { position: relative; text-align: center; font-size: var(--fs-13); padding: 2px 4px; justify-self: center; background: var(--surface-2); max-width: 124px; }
+.ty { width: 64px; height: 88px; padding: 0; border: 1.5px solid var(--text-muted); border-radius: 14px; background: var(--surface); color: var(--text); font: var(--fw-strong) var(--fs-20)/24px var(--font-ui); font-variant-numeric: tabular-nums; display: grid; align-content: center; justify-items: center; gap: 2px; cursor: pointer; overflow-wrap: normal; }
+.ty small { font: var(--fw-regular) var(--fs-12)/16px var(--font-ui); color: var(--text-muted); } .ty:hover { background: var(--surface-2); }
+.ty.low { background: var(--bad); border-color: var(--bad); color: var(--surface); } .ty.low small { color: inherit; font-weight: 600; }
+.ty.soon { background: color-mix(in oklab, var(--warn) 18%, var(--surface)); border-color: var(--warn); } .ty.soon small { color: inherit; }
+.ty.none { border-style: dashed; } .ty[aria-pressed=true] { outline: 3px solid var(--accent); outline-offset: 2px; }
+.side { display: grid; gap: var(--sp-5); position: sticky; top: 24px; } .big { font: var(--fw-strong) 40px/48px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .big small { font-size: var(--fs-16); font-weight: 400; letter-spacing: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; } .key { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: center; margin-top: 12px !important; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .side { position: static; } .acts .ui-btn { flex: 1; } }
+@media (max-width: 480px) { .axle { grid-template-columns: minmax(0, 1fr) 82px minmax(0, 1fr); } .shell { width: 78px; } .ty { width: 58px; height: 74px; font-size: 18px; border-radius: 12px; } .an { max-width: 76px; } .sidex { gap: 5px; } .veh.van { gap: 96px; } .veh.trailer { padding-top: 110px; } }
+</style>
+</head>
+<body>
+<main class="ui-page pg" style="max-width:1040px;margin:0 auto">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="t"></h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <span class="ui-segment" role="group" aria-label="Vehicle" id="pick" style="justify-self:start"></span>
+  <div class="two"><section class="rig" aria-label="The vehicle from above"><span class="end">Front</span><div id="rig" style="width:100%;display:grid;justify-items:center"></div><span class="end">Back</span><p class="ui-small ui-muted key" id="key"></p></section>
+    <section class="side" id="side" aria-labelledby="w"></section></div>
+  <p class="ui-small ui-muted">Example pressures. The right ones are on the plate of the vehicle.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="book"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Book a tyre repair</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p id="bw"></p><div class="ui-field"><label class="ui-label" for="bs">Workshop</label><span class="ui-select"><select id="bs"><option>Northgate Motors, today 3 pm</option><option>Preston Truck Service, tomorrow 8 am</option></select></span></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Book repair</button></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, n0 = n => Math.round(n).toLocaleString('en-AU'), n1 = (n, one, many = one + 's') => `${n0(n)} ${n === 1 ? one : many}`;
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const COLOUR = { 'Dana Whitlock': 1, 'Ravi Menon': 2, 'Siobhan Keane': 3, 'Luca Ferraro': 4, 'Tomasz Zielinski': 5, 'Beatriz Lindgren-Okonjo': 6, 'Hugo Santos': 1 };
+const face = (n, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${COLOUR[n] || 2}" aria-hidden="true">${n.split(' ').map(x => x[0]).join('')}</span>`, first = n => n.split(' ')[0];
+
+// one line per axle, from the front: name, the pressure it needs, the tyres from left to right
+const ax = (n, need, ...v) => ({ n, need, w: v.map(x => ({ v: x, at: '2 minutes ago' })) });
+let V = {
+  truck: { name: 'Truck 2', kind: '', plate: 'FLT 410', a: [ax('Front axle', 800, 795, 804), ax('Drive axle 1', 760, 590, 752, 758, 749), ax('Drive axle 2', 760, 763, 755, 672, 751)] },
+  trailer: { name: 'Trailer 1', kind: 'trailer', plate: 'FLT 9T1', a: [ax('Axle 1', 780, 776, 781, 779, 784), ax('Axle 2', 780, 772, 779, 783, 777), ax('Axle 3', 780, 781, 774, 690, 778)] },
+  van: { name: 'Van 4', kind: 'van', plate: 'FLT 204', a: [ax('Front', 300, 298, 303), ax('Rear', 340, 338, 341)] }
+};
+let cur = 'truck', at = [1, 0], hand = false;
+if (state === 'trailer') cur = 'trailer'; if (state === 'van') cur = 'van';
+if (state === 'all-right') { V.truck.a[1].w[0].v = 757; V.truck.a[2].w[2].v = 754; V.trailer.a[2].w[2].v = 779; }
+if (state === 'no-signal') { V.truck.a[1].w[0].v = 757; V.truck.a[2].w[2].v = 754; Object.assign(V.truck.a[2].w[3], { v: null, last: 751 }); }
+if (state === 'by-hand') { cur = 'van'; hand = true; V.van.a.forEach(a => a.w.forEach(w => { w.v = null; })); }
+// too low: a fifth or more under what it needs. Low: a tenth. Too much air counts from a fifth over, because a warm tyre reads higher
+const judge = (w, a) => w.v == null ? 'none' : w.v <= a.need * .8 || w.v >= a.need * 1.3 ? 'low' : w.v <= a.need * .9 || w.v >= a.need * 1.2 ? 'soon' : 'ok';
+const all = k => V[k].a.flatMap((a, r) => a.w.map((w, c) => ({ w, a, r, c, j: judge(w, a) })));
+const place = (a, c) => { const n = a.w.length; return n === 2 ? ['left', 'right'][c] : ['left outside', 'left inside', 'right inside', 'right outside'][c]; };
+const diff = (w, a) => { const d = w.v - a.need; return (d < 0 ? '−' : '+') + Math.abs(d); }, rank = { low: 0, soon: 1, none: 2, ok: 3 };
+// round the vehicle on foot: down the left side, back up the right side
+const walk = k => { const L = all(k), half = x => x.c < x.a.w.length / 2; return [...L.filter(half), ...L.filter(x => !half(x)).sort((p, q) => q.r - p.r || p.c - q.c)]; };
+const worst = () => { const x = hand ? walk(cur).find(y => y.w.v == null) : [...all(cur)].sort((p, q) => rank[p.j] - rank[q.j] || p.w.v / p.a.need - q.w.v / q.a.need)[0]; if (x) at = [x.r, x.c]; };
+function draw() {
+  const v = V[cur], L = all(cur), low = L.filter(x => x.j === 'low'), soon = L.filter(x => x.j === 'soon'), none = L.filter(x => x.j === 'none'), done = L.length - none.length;
+  $('#t').textContent = hand && none.length ? `${done} of ${L.length} tyres measured` : low.length ? `${n1(low.length, 'tyre')} on ${v.name} ${low.length === 1 ? 'needs' : 'need'} air now` : soon.length ? `${n1(soon.length, 'tyre')} on ${v.name} ${soon.length === 1 ? 'is' : 'are'} a little low` : none.length ? `${n1(none.length, 'tyre')} on ${v.name} ${none.length === 1 ? 'does' : 'do'} not report` : `All ${L.length} tyres on ${v.name} are fine`;
+  const x = low[0] || soon[0]; $('#lead').textContent = hand && none.length ? `${v.name} has no sensors. Start at the front left and walk round it.` : x ? `${x.a.n}, ${place(x.a, x.c)}: ${x.w.v} kPa instead of ${x.a.need}.` : none.length ? `${none[0].a.n}, ${place(none[0].a, none[0].c)}. The other ${done} are fine.` : hand ? 'Measured today by hand.' : 'Measured 2 minutes ago.';
+  $('#pick').innerHTML = Object.keys(V).map(k => { const n = all(k).filter(y => y.j === 'low' || y.j === 'soon').length; return `<button aria-pressed="${k === cur}" data-value="${k}">${V[k].name}${n ? `, ${n} low` : ''}</button>`; }).join('');
+  $('#rig').innerHTML = `<div class="veh ${v.kind}" role="group" aria-label="${v.name}, ${L.length} tyres"><span class="shell"><i></i><u></u></span>${v.a.map((a, r) => { const b = c => { const w = a.w[c], j = judge(w, a), on = at[0] === r && at[1] === c; return `<button class="ty ${j}" data-k="${r}-${c}" data-w="${r},${c}" tabindex="${on ? 0 : -1}" aria-pressed="${on}" aria-label="${a.n}, ${place(a, c)}: ${w.v == null ? hand ? 'not measured' : 'no signal' : `${w.v} kPa, ${j === 'low' || j === 'soon' ? `${diff(w, a)} from ${a.need}` : 'fine'}`}">${w.v ?? '?'}<small>${w.v == null ? hand ? 'measure' : 'no signal' : j === 'ok' ? 'fine' : diff(w, a)}</small></button>`; }, n = a.w.length; return `<div class="axle ${!v.kind && r === 1 ? 'gapx' : ''}"><span class="sidex">${a.w.slice(0, n / 2).map((_, c) => b(c)).join('')}</span><span class="an">${a.n}<br><span class="ui-muted">${a.need} kPa</span></span><span class="sidex">${a.w.slice(n / 2).map((_, c) => b(c + n / 2)).join('')}</span></div>`; }).join('')}</div>`;
+  $('#key').innerHTML = `<span>Pressure in kPa</span>${hand ? '' : '<span>Under it: how much is missing</span>'}`;
+  side();
+}
+function side() {
+  const a = V[cur].a[at[0]], w = a.w[at[1]], j = judge(w, a), tw = a.w.length === 4 ? a.w[at[1] ^ 1] : null, miss = a.need - w.v;
+  const why = j === 'none' ? hand ? `It needs ${a.need} kPa. Measure it cold.` : `The sensor has been silent since 7:40 am. It was ${w.last} kPa then.` : j === 'ok' ? `Fine. It needs ${a.need} kPa.` : miss > 0 ? `<b class="${j === 'low' ? 'is-bad' : ''}">${miss} too little.</b> It needs ${a.need} kPa.${tw && tw.v && judge(tw, a) === 'ok' ? ` The tyre beside it has ${tw.v}, so only this one is losing air.` : ''}` : `<b>${-miss} too much.</b> It needs ${a.need} kPa. Measure it again when it is cold.`;
+  const days = ['Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Today'], drop = j === 'low' ? [0, 2, 1, 14, 52, 110] : [0, 2, 8, 22, 41, 66];
+  $('#side').innerHTML = `<div><h2 class="h" id="w">${a.n}, ${place(a, at[1])}</h2>${w.v == null ? '' : `<p class="big">${w.v} <small>kPa</small></p>`}<p>${why}</p>${w.v == null ? '' : `<p class="ui-small ui-muted">${w.at}</p>`}</div>
+  ${w.booked ? `<p><span class="ui-status ui-status--part">Repair booked, ${w.booked}</span></p>` : ''}
+  ${(j === 'low' || j === 'soon') && miss > 0 && !w.typed ? '<figure class="ui-chart" id="ch"><figcaption>The last 7 days</figcaption></figure>' : ''}
+  <form id="rf" ${hand && w.v == null || j === 'none' || w.open ? '' : 'hidden'} novalidate><div class="ui-field"><label class="ui-label" for="rv">What the gauge shows</label><div class="ui-row"><div class="ui-control" style="flex:1"><input class="ui-input ui-input--num" id="rv" inputmode="numeric" autocomplete="off" aria-describedby="re"><span class="ui-control__affix">kPa</span></div><button class="ui-btn ui-btn--lg ${hand || j === 'none' ? 'ui-btn--primary' : ''}">${hand ? 'Save, next tyre' : 'Save'}</button></div><p class="ui-error" id="re" hidden>${icon('alert', 'sm')}<span></span></p></div></form>
+  <div class="acts">${(j === 'low' || j === 'soon') && !w.booked ? `<button class="ui-btn ui-btn--primary" data-k="book" id="bk">Book a tyre repair</button>` : ''}${j !== 'none' && !w.open ? `<button class="ui-btn" data-k="read" id="rd">${j === 'ok' ? 'Type a reading' : 'I have pumped it up'}</button>` : ''}</div>`;
+  if ($('#ch')) ui.chart($('#ch'), { type: 'line', labels: days, zero: false, height: 130, series: [{ name: 'kPa', values: [...drop.map(d => a.need - 2 - d), w.v] }] });
+}
+const go = (r, c, focus) => { at = [r, c]; $$('.ty').forEach(b => { const on = b.dataset.w === `${r},${c}`; b.setAttribute('aria-pressed', on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); }); side(); };
+$('#rig').addEventListener('click', e => { const b = e.target.closest('.ty'); if (b) go(...b.dataset.w.split(',').map(Number)); });
+$('#rig').addEventListener('keydown', e => { const m = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key]; if (!m || !e.target.closest('.ty')) return; e.preventDefault(); const A = V[cur].a, [r, c] = at, r2 = Math.max(0, Math.min(A.length - 1, r + m[0])), n = A[r].w.length, n2 = A[r2].w.length; let c2 = c + m[1]; if (r2 !== r && n !== n2) c2 = n < n2 ? (c ? 3 : 0) : (c > 1 ? 1 : 0); go(r2, Math.max(0, Math.min(n2 - 1, c2)), true); });
+$('#pick').addEventListener('ui:change', e => { cur = e.detail.value; hand = state === 'by-hand' && cur === 'van'; worst(); draw(); $(`#pick [data-value=${cur}]`).focus(); });
+$('#side').addEventListener('click', e => { const w = V[cur].a[at[0]].w[at[1]]; if (e.target.closest('#bk')) { const a = V[cur].a[at[0]]; $('#bw').textContent = `${V[cur].name}: ${a.n.toLowerCase()}, ${place(a, at[1])}, ${w.v} instead of ${a.need} kPa.`; ui.open('book', $('#bk')); } if (e.target.closest('#rd')) { w.open = true; side(); $('#rv').focus(); } });
+$('#side').addEventListener('submit', e => { e.preventDefault(); const i = $('#rv'), a = V[cur].a[at[0]], w = a.w[at[1]], n = Number(i.value.replace(',', '.')), bad = !i.value.trim() ? 'Type the number on the gauge' : !(n > 0) ? 'Only the number, such as 760' : n < 20 ? `${n} looks like bar. In kPa that is ${Math.round(n * 100)}` : n < 150 ? `${n} looks like psi. In kPa that is ${Math.round(n * 6.895)}` : n > 1200 ? 'More than a tyre can hold. Look again' : '';
+  $('#re').hidden = !bad; $('#re span').textContent = bad; if (bad) { i.setAttribute('aria-invalid', 'true'); return i.focus(); }
+  const old = { ...w, open: false }; Object.assign(w, { v: Math.round(n), at: 'By hand, just now', typed: true, open: false }); const was = [...at], j = judge(w, a);
+  if (hand && j === 'ok') { const nx = walk(cur).find(y => y.w.v == null); if (nx) at = [nx.r, nx.c]; } draw(); ($('#rv')?.offsetParent ? $('#rv') : $('.ty[aria-pressed=true]')).focus();
+  ui.toast(`${a.n}, ${place(a, was[1])}: ${w.v} kPa saved`, { action: 'Undo', onAction() { a.w[was[1]] = old; at = was; draw(); } }); });
+$('#book').addEventListener('close', () => { if ($('#book').returnValue !== 'yes') return; const w = V[cur].a[at[0]].w[at[1]]; w.booked = $('#bs').value.split(', ')[1]; side(); $('#rd')?.focus(); ui.toast('Repair booked', { action: 'Undo', onAction() { w.booked = ''; side(); } }); });
+worst(); draw();
+</script>
+</body>
+</html>

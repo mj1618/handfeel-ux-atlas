@@ -80,3 +80,4 @@ The normal case. On a desktop or tablet the sheet is a panel of 440 px at the lo
 - [Journey and trip planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md): Find the way from A to B, or put places into days and add up what they cost.
 - [Route planner with stops](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/stops-in-order.md) in Maps and locations: Stops are a numbered list. Move one, and the line on the map and every time follow.
 - Alternative to [Start screen with one big button](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking/big-start-button.md): A map shows you are found, a row of sports swipes sideways, and one round button starts.
+- Alternative to [Follow a way by sound](https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers/follow-by-sound.md) in Route makers and recorded tracks: A sound comes from the side you have to turn to and gets faster when you are near.

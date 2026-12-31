@@ -3,7 +3,7 @@
  "name": "Translating the texts of an app or website",
  "section": "files-content",
  "job": "Translate the texts of an app or website, find what is missing or wrong, and mark what is ready to use.",
- "summary": "Checks for lost placeholders and marks, the state of each text, and a box for every plural form.",
+ "summary": "A screenshot beside the text, checks for lost placeholders, the state of each text, and plural forms.",
  "usefulness": 24,
  "aka": [
   "localisation",
@@ -22,16 +22,27 @@
   "plural editor",
   "plural forms",
   "ICU plural input",
-  "ICU message format"
+  "ICU message format",
+  "screenshot context",
+  "visual context",
+  "in-context translation",
+  "string context",
+  "tagged screenshots"
  ],
  "tags": [
   "translation",
   "localisation",
   "quality",
   "plural",
-  "status"
+  "status",
+  "screenshot"
  ],
  "decide": [
+  {
+   "if": "Short texts such as “Open” or “Order” can mean two things",
+   "use": "screenshot-beside-the-text",
+   "because": "The picture shows if it is a button or a state, and how much room there is."
+  },
   {
    "if": "Translators should catch a fault while they write",
    "use": "checks-beside-the-text",
@@ -125,6 +136,13 @@
     "Developers",
     "The ICU way of writing",
     "Poor: brackets on a phone"
+   ],
+   "screenshot-beside-the-text": [
+    "Where does this text stand?",
+    "One text and its screen",
+    "Translators",
+    "Nothing",
+    "Good, picture cut to the place"
    ]
   }
  },
@@ -147,7 +165,8 @@
   "Percent finished that counts unchecked texts as ready.",
   "One and many as the only two boxes. Polish has four forms, Arabic six, Japanese one.",
   "Forms named few and many without numbers. Nobody knows that 22 is “few” in Polish.",
-  "A finished row that jumps away while the next press is on its way."
+  "A finished row that jumps away while the next press is on its way.",
+  "Pictures nobody renews. After a new design they show a page that no longer exists: make them by a test run with each release, and show their age."
  ],
  "usedIn": [
   "translations"
@@ -157,7 +176,8 @@
   "translations",
   "glossary-pages",
   "code-hints-and-errors",
-  "versions-suggestions"
+  "versions-suggestions",
+  "screenshot-tools"
  ],
  "sources": [
   {
@@ -231,9 +251,135 @@
    "howUsed": "Which numbers belong to which form in Polish, German, Japanese and Arabic.",
    "accessed": "2026-12-31",
    "verified": true
+  },
+  {
+   "title": "Screenshots",
+   "url": "https://support.crowdin.com/screenshots/",
+   "publisher": "Crowdin",
+   "howUsed": "Texts are marked on a picture by hand, by reading the text in it, or all at once; translators see the picture under the source text; a new picture keeps its marks. Basis for screenshot-beside-the-text.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Translating: screenshots as visual context",
+   "url": "https://docs.weblate.org/en/latest/admin/translating.html",
+   "publisher": "Weblate",
+   "howUsed": "A picture beside the text shows where it is used, can be linked by reading the text in it, and can be renewed from the code folder.",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
+  {
+   "id": "screenshot-beside-the-text",
+   "name": "Screenshot beside the text to translate",
+   "usefulness": 37,
+   "idea": "The real screen stands beside the field, with this text outlined on it.",
+   "bestFor": "Short texts, buttons and labels, and translators who have never used the app.",
+   "avoidWhen": "Long texts that explain themselves, such as help pages and emails.",
+   "tradeoffs": {
+    "gains": [
+     "The right word from the start: a button or a state?",
+     "Too long shows before anybody ships it",
+     "All texts of one screen are done together"
+    ],
+    "costs": [
+     "Somebody has to make the pictures and renew them",
+     "Texts that show rarely, such as errors, have none"
+    ]
+   },
+   "seenIn": [
+    "Crowdin",
+    "Weblate",
+    "Lokalise"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Left: the English text, a line that says what it is (“A button”), and the field for the translation",
+     "Right: the name of the screen, a switch between English and the translation, and the picture",
+     "On the picture a thick outline round this text and a thin dashed one round every other text that can be translated",
+     "When a text stands on several screens, a switch with their names",
+     "On top: which text this is, one back, one on"
+    ],
+    "flow": [
+     "Open a text. The picture opens at its screen with the text outlined",
+     "See what it is and how much room it has, and write",
+     "Switch the picture to Polish: your words stand in the same place, while you type",
+     "Press another outlined text to go on with that one",
+     "Save goes to the next text"
+    ],
+    "behaviour": [
+     "The outline sits outside the text, so that it covers nothing",
+     "A translation that does not fit is cut in the picture as it would be in the app, the outline turns red and the field says so in words",
+     "Texts without a translation stay English in the Polish picture",
+     "{number} and others show with an example value in the picture, and as they are in the English text",
+     "The chosen language of the picture stays for the next texts, and so does the screen when the next text is on it too",
+     "Marks are found by reading the text in the picture; a person confirms them when a word appears twice",
+     "A new picture with the same name replaces the old one and keeps its marks",
+     "No picture: it says when and where the text was added, and one press asks the person who built the page"
+    ],
+    "states": [
+     "With a picture in English",
+     "In the translation",
+     "Too long, cut in the picture",
+     "On two screens",
+     "No picture yet, asked for a picture"
+    ],
+    "keyboard": [
+     "Ctrl or Command and Enter: save and next",
+     "Tab reaches every outlined text, Enter opens it"
+    ],
+    "phone": "The picture is on top and cut to a strip round the outlined text, so that it stays in sight above the keyboard. “Whole picture” opens it large, and other texts are pressed there.",
+    "a11y": [
+     "Every outline is a button named with the text and what it is, such as “Send invoice, a button”",
+     "The line under the English text says the same as the picture, for those who cannot see it",
+     "Too long is written in words, not only in red"
+    ],
+    "copy": [
+     "Say what the thing is, not where it lies in the code: “A label for the state of an invoice”, not “invoice.status.open”",
+     "“25 of 18 letters, does not fit”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A strip of the picture above the field, the whole one on a press"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "The running app itself: press a text in it and translate it there"
+    }
+   ],
+   "alternatives": [
+    "app-and-website-translation/checks-beside-the-text",
+    "screenshot-tools/screenshot-markup-editor",
+    "translations"
+   ],
+   "states": [
+    "default",
+    "in-polish",
+    "too-long",
+    "on-two-screens",
+    "no-picture"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "content",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/app-and-website-translation/screenshot-beside-the-text.html",
+   "preview": "web/files-content/app-and-website-translation/previews/screenshot-beside-the-text.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/files-content/app-and-website-translation/previews/screenshot-beside-the-text-phone.jpg"
+  },
   {
    "id": "checks-beside-the-text",
    "name": "Checks beside the text",
@@ -335,6 +481,10 @@
     "any"
    ],
    "linkedFrom": [
+    {
+     "ref": "app-and-website-translation/screenshot-beside-the-text",
+     "as": "alternative"
+    },
     {
      "ref": "app-and-website-translation/one-box-per-plural-form",
      "as": "alternative"

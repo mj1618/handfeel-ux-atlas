@@ -4,7 +4,7 @@
 Get money for the old one, or hire instead of buying.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: trade in, part exchange, buyback, sell your old device, sell your car, trade-in estimator, instant quote, instant estimate, item value by scan, rental product page, equipment rental, hire shop, rent a product, rent to own, product as a service, security deposit, condition photos, before and after photos, vehicle handover, rental car damage check, pick-up and return inspection, check-in check-out photos, damage comparison, walk-around photos.
+9 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: trade in, part exchange, buyback, sell your old device, sell your car, trade-in estimator, instant quote, instant estimate, item value by scan, rental product page, equipment rental, hire shop, rent a product, rent to own, product as a service, security deposit, condition photos, before and after photos, vehicle handover, rental car damage check, pick-up and return inspection, check-in check-out photos, damage comparison, walk-around photos, borrow request, lend and borrow, ask to borrow, peer-to-peer rental, peer rental, borrow from neighbours, library of things, lending request, share with neighbours, give away.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people rent for an event, on fixed days: **Rental calendar on the product page** (`rental-calendar`). They see which days are free and what those days cost.
 - If the length matters more than the day: **Rental length buttons** (`rental-length-buttons`). Four prices side by side show how a longer rental gets cheaper. The return day is worked out.
 - If the same thing can be rented by the month or bought: **Rent or buy** (`rent-or-buy`). Both prices stand side by side, with the month from which buying is cheaper.
+- If the thing belongs to another person, who decides who gets it: **Ask to borrow from a person** (`ask-to-borrow`). They see who asks and why, and can offer other days instead of a no.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Condition photos at pick-up and return | Rental handover | Take 5 photos, twice | Only for a new mark | Fixed, from a price list | High: guided camera and comparison |
 | Trade-in by serial number | Trade-in | Type or scan a number | After 2 more answers | Until it is checked | Medium: a list of numbers |
 | Trade-in from photos | Trade-in | Take 4 photos | Range at once, offer next day | High: marks are agreed | High: photos, a person checks |
+| Ask to borrow from a person | Borrowing | Choose days, write why | Free, deposit shown first | The owner may say no | Medium: requests, talk, deposit |
 
 ## Options
 
@@ -73,6 +75,11 @@ Type or scan the serial number, and the exact model is filled in for you. Best f
 Take four guided photos; the marks are found and a price range appears. Best for: Things whose worth lies in their condition: cameras, watches, furniture, cards, clothes, cars. Avoid when: The model alone sets the price, or people sit at a computer without a camera.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/photo-trade-in.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/trade-in-and-rental/previews/photo-trade-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/trade-in-and-rental/previews/photo-trade-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/trade-in-and-rental/photo-trade-in.html)
 
+### 9. Ask to borrow from a person (`ask-to-borrow`)
+
+Choose days and write why. The owner says yes, no or other days, then deposit, handover and return are clear. Best for: Neighbours, clubs, schools and companies that lend things to each other: tools, cameras, cars, toys, rooms. Avoid when: You own what is lent and know when it is free. A calendar with a price is quicker.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/ask-to-borrow.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/trade-in-and-rental/previews/ask-to-borrow.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/trade-in-and-rental/previews/ask-to-borrow-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/trade-in-and-rental/ask-to-borrow.html)
+
 ## Pitfalls
 
 - A high "up to" price that nobody gets. Show the price for the answers given, and say what can change it.
@@ -87,9 +94,10 @@ Take four guided photos; the marks are found and a price range appears. Best for
 - A monthly price without the sum of all months.
 - Asking about every mark at the return. Leave the old ones out, and ask one question about the new one.
 - A bill for damage weeks later. Agree at the return, or say who decides and by when.
+- A request that stays open for ever. Say when it ends, and show others who lend the same.
 
 ## Often used with it
 
-[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Selling something](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md), [Pick-up points and drop-off](https://mj1618.github.io/handfeel-ux-atlas/index/types/pickup-dropoff.md), [Order detail pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md), [Claims, disputes and incident reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md), [Size, colour and option pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md), [Price history and price advice](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md), [Auction houses and live auctions](https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses.md), [Damage diagrams](https://mj1618.github.io/handfeel-ux-atlas/index/types/damage-diagrams.md)
+[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Selling something](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md), [Pick-up points and drop-off](https://mj1618.github.io/handfeel-ux-atlas/index/types/pickup-dropoff.md), [Order detail pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md), [Claims, disputes and incident reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Size, colour and option pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md), [Price history and price advice](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md), [Auction houses and live auctions](https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses.md), [Damage diagrams](https://mj1618.github.io/handfeel-ux-atlas/index/types/damage-diagrams.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=trade-in-and-rental. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.json

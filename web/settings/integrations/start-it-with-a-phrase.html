@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start it with a spoken phrase</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); } p, h1, h2, h3, ul { margin: 0; } ul { padding: 0; list-style: none; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-10); align-items: start; }
+.wrap > header { grid-column: 1 / -1; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); } header p { margin-top: 4px; color: var(--text-muted); }
+.done { display: flex; gap: var(--sp-3); align-items: flex-start; } .done > svg { color: var(--good); flex: none; }
+.offer { margin-top: var(--sp-4); padding: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.offer h2, .list h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+.say { margin: var(--sp-4) 0 var(--sp-3); font-size: var(--fs-32); line-height: 1.2; font-weight: var(--fw-strong); letter-spacing: -.01em; overflow-wrap: anywhere; text-wrap: balance; }
+.offer .ui-row { margin-top: var(--sp-5); }
+.list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 var(--sp-1); align-items: center; padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .list ul { margin-top: var(--sp-3); }
+.list b { display: block; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .list small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; display: block; }
+.more-h { margin-top: var(--sp-6); font-size: var(--fs-14); line-height: 20px; } .more-h + ul { margin-top: var(--sp-2); }
+.mic { display: flex; gap: var(--sp-3); align-items: center; min-height: 40px; }
+.wave { display: inline-flex; gap: 3px; align-items: center; height: 24px; } .wave i { width: 3px; height: 8px; border-radius: 2px; background: var(--accent); animation: wv .8s ease-in-out infinite alternate; } .wave i:nth-child(2n) { animation-delay: .25s; height: 14px; } .wave i:nth-child(3n) { animation-delay: .5s; height: 20px; }
+@keyframes wv { to { transform: scaleY(.4); } } @media (prefers-reduced-motion: reduce) { .wave i { animation: none; } }
+.talk { display: grid; gap: var(--sp-3); } .talk .ui-bubble { max-width: 85%; } .talk .ui-bubble--me { justify-self: end; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: var(--sp-5) var(--sp-4) var(--sp-8); } .say { font-size: var(--fs-24); } .offer { padding: var(--sp-4); } .offer .ui-row .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1>Voice phrases</h1><p>Say a phrase to your phone’s voice assistant, and Harrow Street does the job.</p></header>
+  <div id="left"></div>
+  <section class="list" id="list" aria-label="Your phrases"></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ed" data-ui-strict aria-labelledby="ed-h"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ed-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form class="ui-dialog__body ui-stack ui-stack--lg" id="f" novalidate>
+    <div class="ui-field"><label class="ui-label" for="ph">What you will say</label><input class="ui-input ui-input--xl" id="ph" autocomplete="off" autofocus aria-describedby="ph-h ph-e"><p class="ui-help" id="ph-h">Two to six words that you would really say.</p><p class="ui-error" id="ph-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="mic" id="mic"></div>
+    <fieldset class="ui-choices" id="how"><legend>When you say it</legend>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="ask"><span class="ui-choice__text"><span>Ask me first</span><span class="ui-small ui-muted" id="ask-t"></span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="now"><span class="ui-choice__text"><span>Do it straight away</span><span class="ui-small ui-muted">Tells you when it is done</span></span></label></fieldset>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="lock"><span class="ui-choice__text"><span>Also while the phone is locked</span><span class="ui-small ui-muted">Anybody near your phone could then say it</span></span></label>
+  </form>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" id="rm" type="button">Remove</button><button class="ui-btn" data-ui-close type="button">Cancel</button><button class="ui-btn ui-btn--primary" form="f" id="ok"></button></div>
+</dialog>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="tr" aria-label="Try the phrase"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Try it</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="talk" id="talk" role="log"></div></div>
+  <div class="ui-dialog__foot"><span class="ui-small ui-muted is-start">Only a trial. Nothing is booked or changed.</span><button class="ui-btn" id="again">Again</button></div></dialog>
+<script>
+const $ = (i) => document.getElementById(i), E = ui.escape, I = ui.icon, S = ui.state;
+/* action: name, first phrase, question before doing it, answer */
+const ACT = { courier: ['Book the courier', 'Book the courier', '12 parcels are packed. Book Swift Parcel for 3 pm?', 'Booked. Swift Parcel comes at 3 pm.'],
+  sales: ['Hear today’s sales', 'How much did we sell today', '', '38 orders so far, 3,214 dollars. Last Monday it was 31.'],
+  receipt: ['Add a receipt', 'Add a receipt', '', 'Hold the receipt in front of the camera.'],
+  close: ['Start the closing list', 'Close the shop', 'Start the closing list for Fitzroy?', 'Started. First: count the till.'],
+  late: ['Remind customers who are late', 'Chase the late ones', '2 invoices are late. Send both a reminder?', 'Sent to Lakeside Motel and Okafor Freight.'],
+  stock: ['Check the stock of a product', 'What is left of', '', 'Which product?'] };
+let list = S === 'no-phrases' ? [] : [{ a: 'sales', p: 'How much did we sell today', how: 'now', lock: false, n: 'Used yesterday' }, { a: 'receipt', p: 'Add a receipt', how: 'now', lock: true, n: 'Used 9 times in December' }, { a: 'close', p: 'Close the shop', how: 'ask', lock: false, n: 'Not used since October' }];
+let offer = true, cur, act, off = S === 'assistant-off', T;
+const has = (a) => list.some((x) => x.a === a), norm = (t) => t.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\b(the|a|an|please)\b/g, '').replace(/\s+/g, ' ').trim();
+function draw() {
+  $('left').innerHTML = `<div class="done">${I('check-circle')}<div><b>The courier is booked for 3 pm</b><p class="ui-muted">Swift Parcel, 12 parcels, Fitzroy</p></div></div>` + (off
+    ? `<div class="offer"><h2>The voice assistant may not use Harrow Street</h2><p class="ui-muted" style="margin-top:8px">On your phone, open Settings, then Voice assistant, then Harrow Street, and switch on “Allow phrases”. Your ${list.length} phrases are kept.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="on">I have switched it on</button></div></div>`
+    : has('courier') ? `<div class="offer"><h2>From tomorrow, just say</h2><p class="say">“${E(list.find((x) => x.a === 'courier').p)}”</p><p class="ui-muted">After the words that wake your assistant.</p><div class="ui-row ui-row--wrap"><button class="ui-btn" data-try="courier">${I('mic')}Try it</button></div></div>`
+    : offer ? `<div class="offer"><h2>Next time, just say</h2><p class="say">“Book the courier”</p><p class="ui-muted">You book one nearly every working day.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-add="courier">Add this phrase</button><button class="ui-btn" id="no">Not now</button></div></div>` : '');
+  const rest = Object.keys(ACT).filter((a) => !has(a) && (a !== 'courier' || !offer)).slice(0, 3);
+  $('list').innerHTML = `<h2>Your phrases</h2>` + (list.length ? `<ul>${list.map((x) => `<li><div><b>“${E(x.p)}”</b><small>${ACT[x.a][0] === x.p ? '' : ACT[x.a][0] + '. '}${x.how === 'ask' ? 'Asks first' : 'At once'}${x.lock ? ', also when locked' : ''}. ${x.n}</small></div><button class="ui-btn ui-btn--sm" data-try="${x.a}" ${off ? 'disabled' : ''} aria-label="Try “${E(x.p)}”">Try</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ed="${x.a}" aria-label="Change “${E(x.p)}”">Change</button></li>`).join('')}</ul>` : '<p class="ui-muted" style="margin-top:8px">None yet. Add one for something you do often.</p>')
+    + (rest.length ? `<h3 class="more-h">Others you could add</h3><ul>${rest.map((a) => `<li><div><b style="font-weight:400">“${E(ACT[a][1])}${a === 'stock' ? ' …' : ''}”</b><small>${ACT[a][0]}</small></div><span></span><button class="ui-btn ui-btn--sm" data-add="${a}" ${off ? 'disabled' : ''} aria-label="Add “${E(ACT[a][1])}”">Add</button></li>`).join('')}</ul>` : '');
+}
+function err(t) { $('ph-e').hidden = !t; $('ph-e').querySelector('span').textContent = t || ''; $('ph').toggleAttribute('aria-invalid', !!t); if (t) $('ph').setAttribute('aria-invalid', 'true'); }
+/* What stops a phrase from working, said before it is saved */
+function wrong(p) { const n = norm(p), w = p.trim().split(/\s+/).filter(Boolean).length;
+  if (w < 2) return 'One word is easily misheard. Use at least two.'; if (w > 8) return 'That is long to remember. Try six words or fewer.';
+  if (/^(set|start) (timer|alarm)|^call |^play /.test(n)) return 'Your phone does this itself. Add a word of your own, such as “Harrow”.';
+  const t = list.find((x) => x !== cur && (norm(x.p) === n || norm(x.p).startsWith(n) || n.startsWith(norm(x.p)))); if (t) return `Too close to “${t.p}”. The assistant could mix them up.`; return ''; }
+function mic(st, t) { clearTimeout(T); $('mic').innerHTML = st === 'on' ? '<span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span role="status">Listening. Say it now.</span>' : `<button class="ui-btn" type="button" id="rec">${I('mic')}Say it once</button><span class="ui-small ui-muted" role="status">${t || 'Checks that it is understood'}</span>`; }
+function edit(a, x) { act = a; cur = x; const d = ACT[a]; $('ed-h').textContent = x ? 'Change the phrase' : d[0]; $('ph').value = x ? x.p : d[1]; $('ask-t').textContent = d[2] ? `“${d[2]}”` : 'Waits for your yes'; $('how').hidden = !d[2]; $('f').how.value = x ? x.how : d[2] ? 'ask' : 'now'; $('lock').checked = !!x?.lock; $('rm').hidden = !x; $('ok').textContent = x ? 'Save' : 'Add phrase'; err(''); mic(); ui.open('ed'); }
+function talk(a) { const x = list.find((y) => y.a === a), d = ACT[a]; act = a; ui.open('tr'); $('talk').innerHTML = `<div class="ui-bubble ui-bubble--me">${E(x.p)}</div>`; clearTimeout(T); T = setTimeout(() => { const ask = x.how === 'ask' && d[2]; $('talk').insertAdjacentHTML('beforeend', `<div class="ui-bubble">${E(ask ? d[2] : d[3])}</div>${ask ? '<div class="ui-row"><button class="ui-btn ui-btn--sm" data-yes>“Yes”</button><button class="ui-btn ui-btn--sm" data-no>“No”</button></div>' : ''}`); }, 500); }
+$('talk').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const y = 'yes' in b.dataset; b.parentElement.remove(); $('talk').insertAdjacentHTML('beforeend', `<div class="ui-bubble ui-bubble--me">${y ? 'Yes' : 'No'}</div><div class="ui-bubble">${y ? E(ACT[act][3]) : 'All right. Nothing was done.'}</div>`); $('again').focus(); };
+$('again').onclick = () => talk(act);
+$('mic').onclick = (e) => { if (!e.target.closest('#rec')) return; const typed = $('ph').value.trim() || ACT[act][1]; mic('on'); T = setTimeout(() => { $('ph').value = typed; const w = wrong(typed); mic('', w ? 'Understood, but see above' : `Understood: “${E(typed)}”`); err(w); $('rec').focus(); }, 1400); };
+$('ph').oninput = () => err('');
+$('f').onsubmit = (e) => { e.preventDefault(); const p = $('ph').value.trim(), w = wrong(p); if (w) { err(w); $('ph').focus(); return; } const v = { a: act, p, how: ACT[act][2] ? $('f').how.value : 'now', lock: $('lock').checked, n: cur ? cur.n : 'New' }; if (cur) list[list.indexOf(cur)] = v; else list.unshift(v); ui.close('ed'); draw(); ui.toast(`“${p}” ${cur ? 'saved' : 'added'}`, { kind: 'good' }); document.querySelector(`[data-ed="${act}"]`)?.focus(); };
+$('rm').onclick = () => { const i = list.indexOf(cur), x = cur; list.splice(i, 1); ui.close('ed'); draw(); $('list').querySelector('button')?.focus(); ui.toast(`“${x.p}” removed`, { action: 'Undo', onAction() { list.splice(i, 0, x); draw(); } }); };
+$('ed').addEventListener('close', () => clearTimeout(T));
+document.querySelector('main').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.add) edit(d.add); if (d.ed) edit(d.ed, list.find((x) => x.a === d.ed)); if (d.try) talk(d.try); if (b.id === 'no') { offer = false; draw(); $('list').querySelector('[data-add=courier]')?.focus(); } if (b.id === 'on') { off = false; draw(); ui.toast('Phrases work again', { kind: 'good' }); } };
+draw();
+addEventListener('load', () => { if (S === 'adding') edit('courier'); if (S === 'too-close') { edit('courier'); $('ph').value = 'Close shop'; err(wrong('Close shop')); } if (S === 'trying') { list.unshift({ a: 'courier', p: 'Book the courier', how: 'ask', lock: false, n: 'New' }); draw(); talk('courier'); } });
+</script>
+</body>
+</html>

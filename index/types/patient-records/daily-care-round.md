@@ -3,7 +3,7 @@
 
 Large pictures for night, washing, meals, drinks and mood: one press each, and gaps are marked.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Care homes, home care and hospital wards, where carers stand, wear gloves or read little of the language.

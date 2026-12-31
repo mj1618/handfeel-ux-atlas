@@ -3,7 +3,7 @@
 
 Choose a piece and press squares to place it. It says at once if the position cannot be played.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teachers, puzzle makers, and going on with a game from a book or a real board

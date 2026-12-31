@@ -3,7 +3,7 @@
 
 Each check in a list: agreed, running, clear or to look at. The candidate can answer first.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Jobs with money, children, driving or licences, between the yes and the first day.
@@ -83,3 +83,4 @@ One column: status and date under the name of the check, the two statements belo
 - [Job offer page to accept and sign](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/job-offer-to-sign.md): Pay and first day in large type, then Accept and sign. The whole letter is one press away.
 - [Work history with gaps shown](https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions/work-history-with-gaps.md) in Household and work questions: A list of jobs under a time bar. Months that nothing covers are marked, with a button to fill them.
 - Alternative to [Reference check form](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/reference-from-a-former-boss.md): A former boss opens a link and answers set questions. Two references stand side by side.
+- Alternative to [Right to work check](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/right-to-work-check.md): Tick the papers you saw. It says if they are enough, and when to look again.

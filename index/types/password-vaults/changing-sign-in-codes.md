@@ -3,7 +3,7 @@
 
 One row per account with a code that lives 30 seconds. Press the row to copy it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People with two-step sign-in at five to fifty places, and password managers that keep the codes too.

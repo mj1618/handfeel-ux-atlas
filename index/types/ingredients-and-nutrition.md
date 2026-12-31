@@ -4,7 +4,7 @@
 See what is in a product, where it comes from and whether it is good for you.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: nutrition facts, nutrition label, nutrition table, nutrient table, nutrition information, nutrition facts block, traffic light label, health score, product health score, ingredients list, materials section, materials and ingredients, sourcing, supply chain map, what it is made of, allergens, composition, ingredient checker, ingredients scanner, ingredient scanner, cosmetic checker, food scanner, allergy checker, allergen scanner.
+9 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: nutrition facts, nutrition label, nutrition table, nutrient table, nutrition information, nutrition facts block, traffic light label, health score, product health score, ingredients list, materials section, materials and ingredients, sourcing, supply chain map, what it is made of, allergens, composition, ingredient checker, ingredients scanner, ingredient scanner, cosmetic checker, food scanner, allergy checker, allergen scanner, ethical rating, sustainability score, eco score, green score, carbon label, environmental label, fair trade rating, brand ethics rating, animal welfare rating, ethical shopping.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If packs hold more than one meal, or people count what they eat: **Nutrition that changes with the portion** (`nutrition-by-portion`). The figures are for what is eaten, not for a serving nobody keeps to.
 - If where it comes from is a reason to buy: **Ingredient origin map** (`ingredient-origin-map`). Places on a map can be checked. “Local” cannot.
 - If the product is built from parts or layers: **Exploded view of the parts** (`exploded-view-of-the-parts`). A shoe, a mattress or a lasagne is understood by seeing what lies on what.
+- If people want to buy what is better for workers, climate and animals: **Ethical and sustainability score** (`people-and-nature-score`). Each theme has its own bar and source, so one good point cannot cover a bad one.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Nutrition that changes with the portion | What do I eat | The portion on the picture | Seconds, after one drag | Figures per 100 g | No |
 | Ingredient origin map | Where is it from | Share from one country | A minute | A place per ingredient | Yes: clothes, wood, coffee |
 | Exploded view of the parts | What is it built from | Layers floating apart | A minute | A drawing per product | Yes: shoes, mattresses, devices |
+| Ethical and sustainability score | How was it made | A score and four bars | Seconds, more on demand | Makers’ reports and audits | Yes: clothes, cosmetics, wood |
 
 ## Options
 
@@ -73,6 +75,11 @@ A map with a pin for each ingredient, beside a list with shares and places. Best
 The product taken apart into floating layers. Press one to read what it is made of. Best for: Shoes, mattresses, jackets, devices, packaging and layered food. Avoid when: The product is mixed, not built: a soup, a cream, a plain T-shirt.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition/exploded-view-of-the-parts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/ingredients-and-nutrition/previews/exploded-view-of-the-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/ingredients-and-nutrition/previews/exploded-view-of-the-parts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/ingredients-and-nutrition/exploded-view-of-the-parts.html)
 
+### 9. Ethical and sustainability score (`people-and-nature-score`)
+
+Four bars say how it was made: workers, climate, animals and packing, with the source and better choices. Best for: Shops with many makers of the same thing: food, clothes, cosmetics, cleaners. Also apps that scan a pack. Avoid when: You sell only your own products. A score you give yourself convinces nobody: show the facts and who checked them.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition/people-and-nature-score.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/ingredients-and-nutrition/previews/people-and-nature-score.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/ingredients-and-nutrition/previews/people-and-nature-score-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/ingredients-and-nutrition/people-and-nature-score.html)
+
 ## Pitfalls
 
 - Figures only for a serving that nobody eats. Always give 100 g as well.
@@ -85,9 +92,10 @@ The product taken apart into floating layers. Press one to read what it is made 
 - Hiding the full list as printed on the pack behind the friendly version.
 - Saying yes when a word could not be read or can mean two things. That is a not sure.
 - Marking cocoa butter as milk and buckwheat as wheat. People stop believing the check.
+- One green leaf for everything. Show each theme, and who says so.
 
 ## Often used with it
 
-[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Recipe pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages.md), [Restaurant menus and dish options](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md), [Product picture galleries](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md), [Add to cart, buy now and pay buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons.md), [Related products and add-ons](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md)
+[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Recipe pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages.md), [Restaurant menus and dish options](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md), [Product picture galleries](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Add to cart, buy now and pay buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons.md), [Related products and add-ons](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=ingredients-and-nutrition. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.json

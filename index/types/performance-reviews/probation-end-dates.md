@@ -3,7 +3,7 @@
 
 New people by the last day you can still decide, each with a line from start to end and one button.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any company with a trial time in its contracts, and HR who must not miss a date.

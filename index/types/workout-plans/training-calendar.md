@@ -3,7 +3,7 @@
 
 Four weeks of workout cards. Drag one to another day, or copy a whole week.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Coaches who plan the month of one member
@@ -75,4 +75,5 @@ One week at a time, chosen on top. Days stand under each other, and the menu is 
 - [Weekly roster grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/weekly-roster-grid.md) in Shift rosters: A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
 - [Meal planners and recipe sites](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners.md): Decide what to cook, today or for the whole week, and know what to buy for it.
 - Alternative to [Season plan with phases](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/season-plan.md): A bar for each week up to the race, coloured by phase. Drag a border to make a phase longer.
+- Alternative to [Coach's client list: who trained, who slipped](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/who-trained-who-slipped.md): Clients who wrote or missed sessions stand on top, with a week of ticks and two buttons.
 - Alternative to [Rate the effort, then the summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking/rate-effort-first.md) in Start, follow and finish a workout: “How hard was it?” with five answers comes first. Then what went well and what is next.

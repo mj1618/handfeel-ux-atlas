@@ -4,7 +4,7 @@
 Keep passwords, codes and keys safe, and get the right one to a person or a program in seconds.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: password manager, password vault, team vault, saved passwords, saved logins, secrets vault, secrets list, shared passwords, credential manager, autofill passwords, weak password warnings, password health, security audit, secrets manager, secrets management, API secrets, secret rotation, key rotation, environment secrets, leased secrets, time-limited secret, credentials for servers, authenticator, authenticator app, authenticator codes, one-time codes, one-time password list, OTP, TOTP, 2FA codes, two-factor app, verification codes.
+9 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: password manager, password vault, team vault, saved passwords, saved logins, secrets vault, secrets list, shared passwords, credential manager, autofill passwords, weak password warnings, password health, security audit, secrets manager, secrets management, API secrets, secret rotation, key rotation, environment secrets, leased secrets, time-limited secret, credentials for servers, authenticator, authenticator app, authenticator codes, one-time codes, one-time password list, OTP, TOTP, 2FA codes, two-factor app, verification codes, PGP keys, OpenPGP key manager, S/MIME certificates, certificate manager, keyring, public keys, email encryption keys, key fingerprint, digital certificates.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people know that some passwords are bad and never get round to it: **Weak password warnings first** (`weak-password-warnings`). It is a short to-do list with the steps built in, not a report.
 - If servers, scripts and jobs read the secret, and people only in an emergency: **Secrets for programs (secrets manager)** (`keys-for-programs`). It changes by itself without stopping a program, and says who read it.
 - If sites ask for a second code after the password: **Authenticator: list of changing sign-in codes** (`changing-sign-in-codes`). All codes are in one list with the time left, and one press copies.
+- If people send signed or encrypted mail to others outside your product: **Mail keys and certificates (keyring)** (`keys-for-signed-and-secret-mail`). It keeps other people’s public keys beside your own and says which were really checked.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Weak password warnings first | The most urgent problem | Change a password | Each person alone | Not meant for it | Gets passwords changed | Very good, one card at a time |
 | Logins grouped by site | The site address | Copy, choose the account | People with several accounts | Fast, by address | Shows logins saved twice | Good, one column |
 | Password health score | A score for all logins | Ask a colleague | Owner or administrator | Not meant for it | Shows the whole picture | Good, long list |
+| Mail keys and certificates (keyring) | A person and their key | Compare a key | People who write secret mail | Not meant for it | Stops a swapped key | Good, list then key |
 
 ## Options
 
@@ -73,6 +75,11 @@ One row per site. Open it to choose between the accounts saved there. Best for: 
 One score for all passwords of the team, and what lifts it most. Best for: Owners and administrators who answer for the logins of a team. Avoid when: A person with twenty logins. They need the next step, not a figure.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults/password-health-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/password-vaults/previews/password-health-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/password-vaults/previews/password-health-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/password-vaults/password-health-check.html)
 
+### 9. Mail keys and certificates (keyring) (`keys-for-signed-and-secret-mail`)
+
+Your keys and other people’s public keys in one list, each with whether you checked it and until when it is valid. Best for: Mail programs and offices that send signed or encrypted mail: law, health, journalism, government, security teams. Avoid when: Everybody writes inside one product. It can exchange and check keys by itself.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults/keys-for-signed-and-secret-mail.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/password-vaults/previews/keys-for-signed-and-secret-mail.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/password-vaults/previews/keys-for-signed-and-secret-mail-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/password-vaults/keys-for-signed-and-secret-mail.html)
+
 ## Pitfalls
 
 - Showing passwords as soon as a login is opened. Dots first, and dots again after 30 seconds: somebody is looking over the shoulder.
@@ -87,9 +94,10 @@ One score for all passwords of the team, and what lifts it most. Best for: Owner
 - Losing the old password at the moment of change. Keep it for 30 days: the site may not have taken the new one.
 - Changing a key in one go. The program that has not fetched the new one stops at once.
 - A code copied two seconds before it ends. Say so and offer the next one.
+- Showing somebody else’s key as trusted only because it arrived by email.
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Company security settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Offboarding](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding.md), [Key and value editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/key-value-editors.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Leak alerts and safety checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-leak-alerts.md), [Belongings and important papers](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Company security settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Offboarding](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding.md), [Key and value editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/key-value-editors.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Private messages, calls and addresses](https://mj1618.github.io/handfeel-ux-atlas/index/types/private-messaging.md), [Leak alerts and safety checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-leak-alerts.md), [Belongings and important papers](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=password-vaults. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults.json

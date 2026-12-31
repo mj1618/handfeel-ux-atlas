@@ -3,7 +3,7 @@
 
 The next person sees one point at a time and takes it over, or asks a question first.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Work where a misunderstanding is expensive, new colleagues, and people who never meet.

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Branches by compliance score, worst first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 200px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.name { border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; padding: 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; min-height: 24px; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-good { color: var(--good); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; }
+.ui-dialog .ui-dl { margin: 0; }
+h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+.mid { max-width: 1000px; margin-inline: auto; width: 100%; }
+.ui-segment { overflow-wrap: normal; } .ui-segment button { white-space: nowrap; } .ui-dialog__body { padding-top: 6px; }
+.t-high { background: color-mix(in oklab, var(--bad) 20%, var(--surface)); } .t-mid { background: color-mix(in oklab, var(--warn) 15%, var(--surface)); } .t-low { background: var(--surface-2); }
+/* this option */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: var(--sp-8); align-items: start; }
+.ui-table td { vertical-align: middle; } .ui-table tbody tr { cursor: pointer; } .ui-table tbody tr.on { background: var(--wash-accent); }
+.sc { display: grid; grid-template-columns: 34px minmax(40px, 120px); gap: 10px; align-items: center; } .sc b { font-size: var(--fs-16); text-align: right; font-variant-numeric: tabular-nums; } .sc i { position: relative; display: block; height: 8px; border-radius: 4px; background: var(--surface-2); } .sc i::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 1%); border-radius: 4px; background: var(--text-muted); } .sc.bad b { color: var(--bad); } .sc.bad i::before { background: var(--bad); } .sc i::after { content: ""; position: absolute; left: 80%; top: -4px; bottom: -4px; width: 2px; background: var(--text); }
+.det { display: grid; gap: var(--sp-5); border-left: 1px solid var(--line); padding-left: var(--sp-8); } .det h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .open { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-press); } .open li { padding: 12px 0; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+.bar { display: flex; flex-wrap: wrap; gap: 12px; } #back { justify-self: start; display: none; } .pts { max-width: 860px; } .pts details { border-bottom: 1px solid var(--line); } .pts summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 14px 8px; cursor: pointer; align-items: center; } .pts summary:hover { background: var(--wash-1); } .pts details[open] summary .ui-icon { rotate: 180deg; } .pts summary::-webkit-details-marker { display: none; } .pts ul { margin: 0; padding: 0 8px 12px; list-style: none; } .pts li { display: flex; justify-content: space-between; gap: 12px; align-items: center; min-height: 36px; }
+@media (max-width: 1080px) { .two { grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-6); } .det { padding-left: var(--sp-6); } }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .det { border: 0; padding: 0; } .two:not([data-one]) .det, .two[data-one] .list { display: none; } .one .head, .one .bar { display: none; } #back { display: inline-flex; } .bar .ui-segment { width: 100%; } .bar .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg">
+  <header class="head"><div><h1 id="t"></h1><p id="s"></p></div></header>
+  <div class="bar"><span class="ui-segment" role="group" aria-label="View" id="sw"><button aria-pressed="true" data-value="shops">By shop</button><button aria-pressed="false" data-value="points">By open point</button></span></div>
+  <div class="two" id="two"><section class="list" aria-label="Shops"><div class="ui-tablewrap"><table class="ui-table ui-table--roomy ui-table--reflow"><thead><tr id="hd"></tr></thead><tbody id="rows"></tbody></table></div></section><section class="det" id="det" aria-label="Chosen shop"></section></div>
+  <div class="pts" id="pts" hidden></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="fix"><button class="ui-sheet__grip" type="button"></button><form id="ff" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ft"></h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><label class="ui-drop"><i data-ui-icon="image"></i><b>Add a photo as proof</b><span id="fp">or choose a file</span><input type="file" accept="image/*" aria-label="Choose a photo"></label><div class="ui-field"><label class="ui-label" for="fn">What was done?</label><input class="ui-input" id="fn" autocomplete="off" autofocus><p class="ui-error" id="fe" hidden><i data-ui-icon="alert sm"></i><span>Add a photo or write what was done</span></p></div></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Mark as repaired</button></div></form></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = s => ui.date.fromIso(s), TODAY = ui.date.iso(ui.date.today());
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const add = (s, n) => ui.date.iso(ui.date.addDays(D(s), n)), day = s => `${D(s).getDate()} ${ui.date.MONTHS[D(s).getMonth()].slice(0, 3)}`;
+const gap = (a, b) => Math.round((D(b) - D(a)) / 864e5), n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6] };
+const first = p => PEOPLE[p][0].split(' ')[0], face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const options = pick => Object.entries(PEOPLE).map(([k, v]) => `<option value="${k}" ${k === pick ? 'selected' : ''}>${v[0]}</option>`).join('');
+
+const PASS = 80, POINT = { exit: ['Fire exit is blocked', 12], fridge: ['Fridge is too warm', 10], date: ['Food without a date', 8], sign: ['Old price signs in the window', 4], wash: ['No soap at the hand basin', 7], cert: ['Hygiene training is out of date', 6], till: ['Till is not counted every day', 5], floor: ['Broken tile in the kitchen', 3], alarm: ['Alarm test is not written down', 6] };
+const mk = (id, n, who, was, on, pts, extra = 0) => ({ id, n, who, was, on, extra, open: pts.map(([k, due]) => ({ k, due })) });
+let L = [
+  mk('cob', 'Coburg', 'Farid Nasser', 81, '2026-12-09', [['exit', '2026-12-16'], ['fridge', '2026-12-11'], ['date', '2027-01-06'], ['cert', '2027-01-20']]),
+  mk('pre', 'Preston', 'Grace Oduya', 70, '2026-12-02', [['wash', '2026-12-30'], ['date', '2027-01-04'], ['alarm', '2027-01-15'], ['sign', '2027-01-15']]),
+  mk('rin', 'Ringwood', 'Pete Halloran', 90, '2026-11-18', [['exit', '2026-12-20'], ['till', '2027-01-08'], ['sign', '2027-01-08']], 2),
+  mk('fit', 'Fitzroy', 'Imogen Kerr', 84, '2026-12-14', [['date', '2027-01-11'], ['cert', '2027-01-25']]),
+  mk('bru', 'Brunswick', 'Lena Castellano', 79, '2026-11-26', [['exit', '2027-01-03']]),
+  mk('stk', 'St Kilda', 'Tom Birch', 91, '2026-10-30', [['floor', '2027-01-29'], ['sign', '2027-01-05']], 1),
+  mk('car', 'Carlton', 'Aiko Tanabe', 95, '2026-12-17', [['floor', '2027-02-01']], 1),
+  mk('gee', 'Geelong West and Newtown', 'Samuel Okonkwo-Reid', 93, '2026-12-11', [], 3), mk('foo', 'Footscray', 'Mai Nguyen', null, '', [])];
+if (state === 'all-pass') L.forEach(x => { x.open = x.open.filter(o => POINT[o.k][1] < 7).slice(0, 2); });
+// 100 minus the weight of every open point; a repaired point gives its weight back
+const score = x => x.on ? 100 - x.extra - x.open.reduce((s, o) => s + POINT[o.k][1], 0) : null, late = x => x.open.filter(o => o.due < TODAY).length, ch = x => x.was === null || !x.on ? null : score(x) - x.was;
+let view = state === 'by-point' ? 'points' : 'shops', cur = 'cob', one = state === 'opened', by = 'score', dir = 1, act = null;
+if (state === 'opened') cur = 'rin'; if (state === 'not-audited') { cur = 'foo'; one = true; }
+const KEY = { n: x => x.n, score: x => score(x), ch: x => ch(x), open: x => -x.open.length * 100 - late(x) }, sorted = () => { const k = KEY[by]; return [...L].sort((a, b) => { const p = k(a), q = k(b); return !a.on - !b.on || (p < q ? -1 : p > q ? 1 : 0) * dir; }); };
+const delta = x => { const c = ch(x); return c === null ? '' : c ? `<span class="num ${c <= -10 ? 'is-bad' : ''}">${c > 0 ? '+' : '−'}${Math.abs(c)}</span>` : '<span class="ui-muted">same</span>'; }, when = o => o.due < TODAY ? `<span class="is-bad">${n1(gap(o.due, TODAY), 'day')} late</span>` : `by ${day(o.due)}`;
+function draw() { const A = L.filter(x => x.on), low = A.filter(x => score(x) < PASS), n = A.reduce((s, x) => s + x.open.length, 0), lt = A.reduce((s, x) => s + late(x), 0); $('#t').textContent = low.length ? `${low.length} of ${L.length} shops ${low.length === 1 ? 'is' : 'are'} below ${PASS}` : `Every shop has ${PASS} or more`; $('#s').innerHTML = `${n1(n, 'open point')}${lt ? `, <span class="is-bad">${lt} late</span>` : ', none late'}. Average ${Math.round(A.reduce((s, x) => s + score(x), 0) / A.length)}.`;
+  $$('#sw button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === view)); $('#two').hidden = view !== 'shops'; $('#pts').hidden = view !== 'points'; $('#two').toggleAttribute('data-one', one); document.body.classList.toggle('one', one && view === 'shops');
+  $('#hd').innerHTML = [['n', 'Shop'], ['score', 'Score'], ['ch', 'Since last audit'], ['open', 'Open points']].map(([k, t]) => `<th aria-sort="${by === k ? dir > 0 ? 'ascending' : 'descending' : 'none'}"><button class="ui-sort" data-by="${k}" data-k="h${k}">${t}${icon('arrow-down')}</button></th>`).join('');
+  $('#rows').innerHTML = sorted().map(x => { const s = score(x); return `<tr data-x="${x.id}" class="${x.id === cur ? 'on' : ''}"><td data-m="title"><span class="ui-two ui-two--wrap"><button class="name" data-x="${x.id}" data-k="n${x.id}" aria-current="${x.id === cur}">${h(x.n)}</button><small>${h(x.who)}</small></span></td><td data-m="meta">${s === null ? '<span class="ui-muted">No audit yet</span>' : `<span class="sc ${s < PASS ? 'bad' : ''}"><b>${s}</b><i style="--v:${s}"></i></span>`}</td><td data-m="end">${delta(x)}</td><td data-m="status">${x.on ? x.open.length ? `${x.open.length} open${late(x) ? `, <span class="is-bad">${late(x)} late</span>` : ''}` : '<span class="ui-muted">Nothing open</span>' : ''}</td></tr>`; }).join(''); detail(); points(); }
+function detail() { const x = L.find(y => y.id === cur), s = score(x), c = ch(x); $('#det').innerHTML = `<button class="ui-btn ui-btn--ghost" id="back">${icon('arrow-left')}All shops</button><div><h2>${h(x.n)}${s === null ? '' : `: <span class="${s < PASS ? 'is-bad' : ''}">${s}</span>`}</h2><p class="ui-muted">${s === null ? `${h(x.who)} opened on 14 December. The first audit is on 12 January.` : `${h(x.who)}. Audit on ${day(x.on)}, ${c ? `${Math.abs(c)} ${c > 0 ? 'more' : 'less'} than the one before` : 'same as the one before'}.`}</p></div>
+  ${s === null ? '' : x.open.length ? `<section><h3 class="h" style="padding-bottom:8px">Still to repair</h3><ul class="open">${[...x.open].sort((a, b) => a.due < b.due ? -1 : 1).map(o => `<li><div class="ui-spread"><span class="ui-two ui-two--wrap"><span>${POINT[o.k][0]}</span><small>${when(o)}. Gives ${POINT[o.k][1]} points back</small></span><button class="ui-btn ui-btn--sm" data-fix="${o.k}" data-k="f${o.k}" aria-label="${POINT[o.k][0]}: repaired">Repaired</button></div></li>`).join('')}</ul></section><div class="ui-row ui-row--wrap">${x.told ? '<span class="ui-status ui-status--part">Reminded today</span>' : `<button class="ui-btn ui-btn--primary" id="rem" data-k="rem">Remind ${h(x.who.split(' ')[0])}</button>`}</div>` : '<p>Nothing is open.</p>'}`; }
+function points() { const M = {}; L.forEach(x => x.open.forEach(o => (M[o.k] ||= []).push({ x, o }))); const op = $$('#pts details[open]').map(d => d.dataset.p), K = Object.entries(M).sort((a, b) => b[1].length - a[1].length || POINT[b[0]][1] - POINT[a[0]][1]); if (state === 'by-point' && !$('#pts details')) op.push(K[0]?.[0]); $('#pts').innerHTML = K.length ? K.map(([k, l]) => `<details data-p="${k}" ${op.includes(k) ? 'open' : ''}><summary><b>${POINT[k][0]}</b><span class="ui-row">${n1(l.length, 'shop')}${icon('chevron-down', 'sm')}</span></summary><ul>${l.sort((a, b) => a.o.due < b.o.due ? -1 : 1).map(({ x, o }) => `<li><button class="ui-link" data-x="${x.id}">${h(x.n)}</button><span>${when(o)}</span></li>`).join('')}</ul></details>`).join('') : '<p>No point is open in any shop.</p>'; }
+const pick = (id, go) => { cur = id; one = true; view = 'shops'; draw(); if (innerWidth <= 860) { scrollTo(0, 0); $('#back').focus({ preventScroll: true }); } else $(`button[data-x="${id}"]`).focus({ preventScroll: !go }); };
+$('#rows').addEventListener('click', e => { const r = e.target.closest('[data-x]'); if (r) pick(r.dataset.x); }); $('#pts').addEventListener('click', e => { const r = e.target.closest('[data-x]'); if (r) pick(r.dataset.x, 1); });
+$('#hd').addEventListener('click', e => { const b = e.target.closest('[data-by]'); if (!b) return; if (by === b.dataset.by) dir = -dir; else { by = b.dataset.by; dir = 1; } keep(draw); }); $('#sw').addEventListener('ui:change', e => { view = e.detail.value; one = false; draw(); });
+const undo = () => { const o = JSON.stringify(L); return { action: 'Undo', onAction() { L = JSON.parse(o); draw(); } }; };
+$('#det').addEventListener('click', e => { const x = L.find(y => y.id === cur); if (e.target.closest('#back')) { one = false; draw(); return $(`button[data-x="${cur}"]`).focus(); } if (e.target.closest('#rem')) { const u = undo(); x.told = true; draw(); $('#det [data-fix]').focus(); return ui.toast(`${x.who} gets the list with ${n1(x.open.length, 'open point')}`, u); } const b = e.target.closest('[data-fix]'); if (!b) return; act = b.dataset.fix; $('#ft').textContent = POINT[act][0]; $('#fn').value = ''; $('#fe').hidden = true; $('#fp').textContent = 'or choose a file'; $('#fp').dataset.f = ''; ui.open('fix', b); });
+$('#fix').addEventListener('ui:files', e => { const f = e.detail.files[0]; if (f) { $('#fp').textContent = $('#fp').dataset.f = f.name; $('#fe').hidden = true; } });
+$('#ff').addEventListener('submit', e => { e.preventDefault(); const ok = $('#fn').value.trim() || $('#fp').dataset.f; $('#fe').hidden = !!ok; if (!ok) return $('#fn').focus(); const u = undo(), x = L.find(y => y.id === cur); x.open = x.open.filter(o => o.k !== act); ui.close('fix'); draw(); setTimeout(() => ($('#det [data-fix]') || $(`button[data-x="${cur}"]`)).focus(), 50); ui.toast(`Repaired. ${x.n} is at ${score(x)} until the next audit checks it`, u); });
+draw();
+</script>
+</body>
+</html>

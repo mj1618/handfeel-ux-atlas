@@ -4,7 +4,7 @@
 Mark the work of many students by the same rules, and show each of them why.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 22 of 100, which is how likely a normal product needs this. Also called: rubric builder, marking criteria, grading rubric, assessment grid, scoring guide, AI marking, AI grading, automated essay scoring, single-point rubric, moderation.
+7 options, most useful first. Usefulness 22 of 100, which is how likely a normal product needs this. Also called: rubric builder, marking criteria, grading rubric, assessment grid, scoring guide, AI marking, AI grading, automated essay scoring, single-point rubric, moderation, peer review, peer assessment, peer marking, peer feedback, comments on a submission, rate the feedback.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -12,6 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If there is no rubric yet: **Rubric grid builder** (`rubric-grid-builder`). Criteria down, levels across is what teachers and students know, and all else builds on it.
 - If a person marks each piece, and the rubric gives the points: **Rubric grid to mark in** (`mark-on-the-rubric-grid`). One press on the words that fit is the mark and the reason at the same time.
 - If the answer matters more than the points: **Single-point rubric** (`single-point-rubric`). Only good work is described, so every note is written for this student.
+- If students should learn by reading and judging the work of others: **Students mark each other’s work (peer review)** (`students-mark-each-other`). Each gets three pieces without names, uses the same goals, and hears whether the answer helped.
 - If AI may help, and every mark must be checked: **AI marks beside the work** (`ai-suggested-marks`). Each suggestion shows the words it rests on and counts only when you agree.
 - If many pieces, low stakes, little time: **AI marking of a class to check** (`ai-class-review`). Your time goes to the few pieces where the AI is unsure or something is odd.
 - If marks count for a certificate, or teachers fear being led by the AI: **AI as second marker** (`ai-second-marker`). You judge first. The AI speaks up only where it sees something else.
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | AI marks beside the work | AI, you confirm | 1 to 2 minutes | Level, reason, note | Agreeing without reading | Good | High |
 | Rubric grid to mark in | You | 2 to 4 minutes | Level, words, next level | Words fit nobody exactly | Good | Low |
 | AI marking of a class to check | AI, you check some | Seconds for most | Level and reason | Errors in unopened work | Good | High |
+| Students mark each other’s work (peer review) | Students, no teacher mark | 10 minutes for each piece | Three levels and answers | Kind or careless answers | Good, one goal open | Medium |
 | Single-point rubric | You | 4 to 6 minutes | Notes written for them | Slow for big classes | Good | Low |
 | AI as second marker | You, AI after | 3 to 5 minutes | Your mark, checked | Extra step each time | Good | High |
 
@@ -49,12 +51,17 @@ The whole rubric beside the work. Press the box that fits, and it is mark and re
 All students in one table: the unsure ones first, the rest confirmed together after 3 samples. Best for: Large classes, practice work, short texts. Avoid when: Marks that decide about a certificate, or groups small enough to read everything.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/marking-with-rubrics/ai-class-review.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/marking-with-rubrics/previews/ai-class-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/marking-with-rubrics/previews/ai-class-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/marking-with-rubrics/ai-class-review.html)
 
-### 5. Single-point rubric (`single-point-rubric`)
+### 5. Students mark each other’s work (peer review) (`students-mark-each-other`)
+
+Each student marks three pieces without names, and the writer says if the answer was useful. Best for: Drafts, essays and projects that are written again afterwards, in classes and courses of any size. Avoid when: The mark counts for a certificate, or the class is so small that everybody knows who wrote what.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/marking-with-rubrics/students-mark-each-other.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/marking-with-rubrics/previews/students-mark-each-other.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/marking-with-rubrics/previews/students-mark-each-other-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/marking-with-rubrics/students-mark-each-other.html)
+
+### 6. Single-point rubric (`single-point-rubric`)
 
 Only good work is described. Left you write what to work on, right what goes further. Best for: Essays, projects and talks where the answer helps more than the points. Avoid when: Large classes under time pressure, or when points must be explained line by line.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/marking-with-rubrics/single-point-rubric.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/marking-with-rubrics/previews/single-point-rubric.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/marking-with-rubrics/previews/single-point-rubric-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/marking-with-rubrics/single-point-rubric.html)
 
-### 6. AI as second marker (`ai-second-marker`)
+### 7. AI as second marker (`ai-second-marker`)
 
 New idea, not seen in a product yet. You mark first. Then you see only where the AI came to another level, and why. Best for: Work that counts, new teachers, teams who mark the same task. Avoid when: Practice work in large classes. It saves no time there.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/marking-with-rubrics/ai-second-marker.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/marking-with-rubrics/previews/ai-second-marker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/marking-with-rubrics/previews/ai-second-marker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/marking-with-rubrics/ai-second-marker.html)
@@ -69,9 +76,11 @@ New idea, not seen in a product yet. You mark first. Then you see only where the
 - Making "accept all" the first and largest button.
 - Sending each mark at once. Hold them back until the class is done.
 - Giving the student only the sum. Show the level reached and what the next one asks for.
+- Hiding the names but not what is in the text. “My mother drives bus 14” tells the class who wrote it. Say so before people write.
+- Letting students read what others wrote about them before they have marked anybody.
 
 ## Often used with it
 
-[Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Practice exercises](https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises.md), [School forms for parents](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md)
+[Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Practice exercises](https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises.md), [School forms for parents](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=marking-with-rubrics. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/marking-with-rubrics.json

@@ -86,5 +86,5 @@ Each machine is a block with the two hours side by side and everything else belo
 - [Asset register](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/asset-register.md): A list of everything you own with who has it and where. Press one to hand it over.
 - [Equipment check-out and return](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/equipment-check-out.md): Scan a thing: if it is here it goes out, if it is out it comes back. Late ones are on top.
 - [Machine state timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/machine-state-timeline.md) in Equipment and machine status: A bar per machine across the shift shows when it ran, waited or stopped. Press a stop to say why.
-- [Company vehicles and fuel](https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles.md): Know where each company vehicle is, who drives it, what it uses and what it needs next.
+- [Company vehicles and fuel](https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles.md): Know where each company vehicle is, who drives it and how, what it uses and what it needs next.
 - [Running a hire shop](https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin.md): Rent things out and know what is out, with whom, until when, and what is ready to go again.

@@ -3,7 +3,7 @@
 
 Drag exercises into blocks, then type sets, reps and rest. The length adds up on top.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Coaches and members who write their own workouts
@@ -81,3 +81,4 @@ Name on the first line, three fields with labels below. Add opens the exercises 
 - [AI draft of a workout plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/ai-draft-plan.md): Describe the person in a sentence. Check the draft, swap exercises, then send it.
 - Alternative to [Exercise finder with a body map](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/exercises-by-muscle.md): Press a muscle on the body, say what equipment you have, and watch the movements that fit.
 - Alternative to [Exercise page with film and history](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/how-to-do-an-exercise.md): One exercise on one page: a film that repeats, the usual mistakes, and your own last and best sets.
+- Alternative to [Swap an exercise](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/swap-an-exercise.md): Say why you cannot do it, pick a similar one, and swap it for today or for good.

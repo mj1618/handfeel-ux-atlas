@@ -3,7 +3,7 @@
 
 One score for all passwords of the team, and what lifts it most.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners and administrators who answer for the logins of a team.

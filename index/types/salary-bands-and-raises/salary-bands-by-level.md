@@ -3,7 +3,7 @@
 
 A bar for each job level from lowest to highest pay, with a dot for every person.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Checking fair pay, making or moving bands, and the talk with the owner about what it costs.
@@ -81,3 +81,4 @@ Name and range stand above the bar, which takes the full width. The two fields s
 - [Merit matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/merit-matrix.md): A table of rating against place in the pay band: one raise in each cell, with its cost.
 - Alternative to [Job and pay history](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/pay-and-jobs-over-time.md): One person’s pay as a line of steps, and below it each job, raise and move with date and reason.
 - Alternative to [Salary structure](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/salary-structure.md): A list of the parts of a salary and how each is worked out, tried on one example salary.
+- Alternative to [Market pay lookup](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/what-others-pay.md): Choose role, place and experience. See what others pay, with your band and people on the same scale.

@@ -3,7 +3,7 @@
 
 A map with a pin for each ingredient, beside a list with shares and places.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Food, coffee, chocolate, clothes and furniture sold with their origin.
@@ -69,3 +69,4 @@ The map stands on top, the list under it. A pressed pin scrolls the page only wh
 
 - [Ingredient list with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition/ingredient-list-with-reasons.md): Every ingredient with its share, what it is there for and where it comes from.
 - [Exploded view of the parts](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition/exploded-view-of-the-parts.md): The product taken apart into floating layers. Press one to read what it is made of.
+- Alternative to [Ethical and sustainability score](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition/people-and-nature-score.md): Four bars say how it was made: workers, climate, animals and packing, with the source and better choices.

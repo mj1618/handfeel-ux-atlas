@@ -3,7 +3,7 @@
 
 One exercise on one page: a film that repeats, the usual mistakes, and your own last and best sets.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Training apps and gyms, opened from a plan, a library or in the middle of a workout.
@@ -85,3 +85,5 @@ The film stays on top at 210 px height. Tabs under it: How to (mistakes, steps, 
 - [Exercise finder with a body map](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/exercises-by-muscle.md): Press a muscle on the body, say what equipment you have, and watch the movements that fit.
 - [Workout builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/workout-builder.md): Drag exercises into blocks, then type sets, reps and rest. The length adds up on top.
 - [Workout log with a table per exercise](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/workout-log.md) in Habit and fitness trackers: Each set has weight and repeats from last time filled in; tick it when done.
+- Alternative to [Swap an exercise](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/swap-an-exercise.md): Say why you cannot do it, pick a similar one, and swap it for today or for good.
+- Alternative to [One-rep max calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/one-rep-max-calculator.md): Weight and repeats of one set give your strongest single lift and a weight for every number of repeats.

@@ -3,7 +3,7 @@
 
 The group’s name and Join on top; posts, events, members and rules each in a tab.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any group that has posts and members, whether people come from a link or the directory

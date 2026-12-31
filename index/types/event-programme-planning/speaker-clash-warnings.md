@@ -3,7 +3,7 @@
 
 A list of what cannot work, such as a speaker in two rooms. Each comes with moves that solve it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The last check before publishing, and late changes: somebody arrives later, a room is lost.
@@ -75,3 +75,4 @@ List first. A clash opens as its own page with a way back.
 
 - [Schedule grid with a tray of sessions](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning/schedule-grid-with-tray.md): Rooms across, time down. Drag sessions from the list into a free place and see clashes at once.
 - [Overbooking warnings with a list to solve](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/warns-when-too-much.md) in Team and resource planners: Take a job and days turn red where it is too much, green where it fits best. A list keeps the conflicts.
+- Alternative to [Speaker’s own to-do page (speaker portal)](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning/speaker-to-do-page.md): A speaker opens a link and sees short jobs with dates. The organiser sees who is late with what.

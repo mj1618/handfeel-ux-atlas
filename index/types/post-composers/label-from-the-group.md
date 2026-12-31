@@ -3,7 +3,7 @@
 
 Pick one of the board’s own labels before you post. It stands on the post, and a press on it filters.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Communities and staff boards where three to ten kinds of posts share one page.

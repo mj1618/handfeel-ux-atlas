@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register of AI in use, with a public version</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 200px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.name { border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; padding: 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; min-height: 24px; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-good { color: var(--good); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; }
+.ui-dialog .ui-dl { margin: 0; }
+h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+.mid { max-width: 1000px; margin-inline: auto; width: 100%; }
+.ui-segment { overflow-wrap: normal; } .ui-segment button { white-space: nowrap; } .ui-dialog__body { padding-top: 6px; }
+.t-high { background: color-mix(in oklab, var(--bad) 20%, var(--surface)); } .t-mid { background: color-mix(in oklab, var(--warn) 15%, var(--surface)); } .t-low { background: var(--surface-2); }
+/* this option */
+.ui-table td { vertical-align: middle; } .ui-table tbody tr { cursor: pointer; } .who { display: inline-flex; gap: 6px; align-items: center; }
+.bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.pub { display: grid; gap: 0; max-width: 760px; } .pub article { padding: 24px 0; border-top: 1px solid var(--line-press); display: grid; gap: 12px; } .pub h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .pub dl { margin: 0; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 8px 24px; } .pub dt { color: var(--text-muted); } .pub dd { margin: 0; }
+.why { padding: 12px 16px; border-radius: var(--r-md); background: var(--surface-2); display: grid; gap: 4px; }
+.tests { list-style: none; margin: 0; padding: 0; } .tests li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.sec { display: grid; gap: var(--sp-2); } #ob .ui-dl dd { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .pub dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .pub dd { margin-bottom: 8px; } .bar .ui-segment { width: 100%; } .bar .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg">
+  <header class="head"><div><h1 id="t"></h1><p id="s"></p></div><button class="ui-btn ui-btn--primary" id="add">Add an AI</button></header>
+  <div class="bar" id="bar"><span class="ui-segment" role="group" aria-label="Version" id="sw"><button aria-pressed="true" data-value="in">Inside</button><button aria-pressed="false" data-value="out">Public page</button></span></div>
+  <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--roomy ui-table--reflow"><thead><tr><th>AI and what it is for</th><th>Who it affects</th><th>Risk</th><th>Last test</th><th>Owner</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="pub" id="pub" hidden></div>
+  <div class="ui-empty" id="none" hidden><h3>No AI is listed</h3><p>Start with the ones that talk to customers or judge people.</p><div class="ui-empty__actions"><button class="ui-btn" id="add2">Add an AI</button></div></div>
+  <p class="ui-small ui-muted">The three risk classes and the time between tests are this shop’s own rule. Example data, not legal advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="ot"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ot"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="ob"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="new" aria-labelledby="nt" data-ui-strict><form id="nf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="nt">Add an AI</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="fn">Name</label><input class="ui-input" id="fn" autofocus maxlength="60" autocomplete="off" placeholder="Meeting notes"><p class="ui-error" id="fe" hidden><i data-ui-icon="alert sm"></i><span>Write the name people here use for it</span></p></div>
+  <div class="ui-field"><label class="ui-label" for="fu">What do we use it for?</label><input class="ui-input" id="fu" maxlength="110" autocomplete="off"><p class="ui-error" id="fue" hidden><i data-ui-icon="alert sm"></i><span>One sentence, such as “Writes a summary of each meeting”</span></p></div>
+  <fieldset class="ui-choices" id="fq"><legend>What does it do?</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="q" value="judge"><span class="ui-choice__text"><span>Helps to decide about a person</span><span class="ui-small ui-muted">Hiring, pay, credit, dismissal</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="q" value="talk"><span class="ui-choice__text"><span>Talks to people, or makes text and pictures they see</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="q" value="other" checked><span class="ui-choice__text"><span>Neither</span><span class="ui-small ui-muted">Sorting, forecasts, spam</span></span></label></fieldset>
+  <p class="why" id="fr" role="status"></p><div class="ui-field"><label class="ui-label" for="fw">Owner</label><span class="ui-select"><select id="fw"></select></span></div></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add AI</button></div></form></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = s => ui.date.fromIso(s), TODAY = ui.date.iso(ui.date.today());
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const add = (s, n) => ui.date.iso(ui.date.addDays(D(s), n)), day = s => `${D(s).getDate()} ${ui.date.MONTHS[D(s).getMonth()].slice(0, 3)}`;
+const gap = (a, b) => Math.round((D(b) - D(a)) / 864e5), n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6] };
+const first = p => PEOPLE[p][0].split(' ')[0], face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const options = pick => Object.entries(PEOPLE).map(([k, v]) => `<option value="${k}" ${k === pick ? 'selected' : ''}>${v[0]}</option>`).join('');
+
+const yr = s => `${day(s)} ${s.slice(0, 4)}`;
+// the class follows from what it does; how often it is tested follows from the class
+const RISK = { judge: { w: 'High', every: 90, why: 'It helps to decide about a person.', must: 'A person decides. Test it every 3 months.' }, talk: { w: 'Limited', every: 180, why: 'People talk to it or see what it makes.', must: 'Say that it is AI. Test it every 6 months.' }, other: { w: 'Minimal', every: 365, why: 'It decides nothing about people.', must: 'Look at it once a year.' } };
+let L = [
+  { id: 'cv', n: 'Applicant sorter', use: 'Puts job applications in an order for the first reading', by: 'HireSort', aff: 'Applicants, about 600 a year', k: 'judge', w: 'rl', data: 'CVs and answers in the form. No photo, no date of birth', dec: 'Rosa reads every application, also the last ones', tests: [['2026-08-14', 'Women and men are put forward equally often. People over 50 a little less.']], pub: true, say: 'It suggests which applications we read first. We read all of them.' },
+  { id: 'chat', n: 'Shop chat', use: 'Answers questions about orders, sizes and returns', by: 'Parlo', aff: 'Customers, about 4,000 a month', k: 'talk', w: 'mo', data: 'What the customer writes, and the order number', dec: 'Refunds are made by a person', tests: [['2026-11-20', '188 of 200 test questions were answered right.'], ['2026-05-22', '171 of 200 test questions were answered right.']], pub: true, say: 'It answers simple questions. Write “person” and somebody takes over.' },
+  { id: 'fraud', n: 'Payment check', use: 'Stops orders that look like stolen cards', by: 'PayGuard', aff: 'Customers, about 30 stopped orders a month', k: 'judge', w: 'jw', data: 'Amount, address, card country, time of day', dec: 'Jonah looks at every stopped order within one day', tests: [['2026-12-04', '3 of 100 stopped orders were good ones.']], pub: true, say: 'It can hold an order for up to one day. A person looks at it before anything is cancelled.' },
+  { id: 'text', n: 'Product texts', use: 'Writes a first version of product descriptions', by: 'Wordmill', aff: 'Customers who read them', k: 'talk', w: 'ik', data: 'Our product list. No personal data', dec: 'Imogen reads each text before it goes online', tests: [['2026-10-06', '9 of 120 texts had a wrong size or material.']], pub: false, say: '' },
+  { id: 'stock', n: 'Stock forecast', use: 'Says how much to order for the next six weeks', by: 'Built by us', aff: 'Nobody directly', k: 'other', w: 'am', data: 'Sales of the last three years. No personal data', dec: 'Ailsa places the orders', tests: [['2026-09-01', 'Right within 10 percent for 8 of 10 products.']], pub: false, say: '' },
+  { id: 'mail', n: 'Spam filter', use: 'Keeps junk out of the shared mailbox', by: 'Mail provider', aff: 'People who write to us', k: 'other', w: 'jw', data: 'Incoming email', dec: 'Junk is kept for 30 days and can be fetched back', tests: [['2026-02-10', '1 real message in 500 was held back.']], pub: false, say: '' }];
+if (state === 'empty') L = []; if (state === 'all-tested') L[0].tests.unshift(['2026-12-10', 'All groups are put forward equally often.']);
+let view = state === 'public' ? 'out' : 'in', cur = null, form = false;
+const last = x => x.tests[0]?.[0], due = x => last(x) ? add(last(x), RISK[x.k].every) : TODAY, late = x => due(x) <= TODAY, RK = { judge: 0, talk: 1, other: 2 };
+const badge = x => `<span class="ui-badge ${x.k === 'judge' ? '' : 'ui-badge--plain'}">${RISK[x.k].w}</span>`;
+function draw() { const S = [...L].sort((a, b) => late(b) - late(a) || RK[a.k] - RK[b.k] || (due(a) < due(b) ? -1 : 1)), T = S.filter(late), out = view === 'out';
+  $('#t').textContent = out ? 'How we use AI' : L.length ? T.length ? `${T[0].n} has to be tested${T.length > 1 ? `, and ${T.length - 1} more` : ''}` : `All ${L.length} AI systems are tested` : 'AI in use'; $('#s').textContent = out ? 'What customers and applicants can read. Changes here come from the inside version.' : L.length ? `${L.length} in use, ${L.filter(x => x.k === 'judge').length} of them high risk. ${n1(L.filter(x => x.pub).length, 'is', 'are')} on the public page.` : '';
+  $('#wrap').hidden = out || !L.length; $('#pub').hidden = !out || !L.length; $('#none').hidden = !!L.length; $('#bar').hidden = !L.length; $('#add').hidden = out || !L.length; $$('#sw button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === view));
+  $('#rows').innerHTML = S.map(x => `<tr data-x="${x.id}"><td data-m="title"><span class="ui-two ui-two--wrap"><button class="name" data-x="${x.id}" data-k="n${x.id}">${h(x.n)}</button><small>${h(x.use)}</small></span></td><td data-m="meta">${h(x.aff)}</td><td data-m="end">${badge(x)}</td><td data-m="status">${last(x) ? late(x) ? `<span class="ui-two"><span class="is-bad">Test is due</span><small>Last on ${day(last(x))}</small></span>` : `<span class="ui-two"><span>${day(last(x))}</span><small>Next by ${day(due(x))}</small></span>` : '<span class="is-bad">Never tested</span>'}</td><td data-m="meta-end"><span class="who">${face(x.w)}${first(x.w)}</span></td></tr>`).join('');
+  const P = S.filter(x => x.pub).sort((a, b) => RK[a.k] - RK[b.k]); $('#pub').innerHTML = P.map(x => `<article><h2>${h(x.n)}</h2><p>${h(x.use)}. ${h(x.say)}</p><dl><dt>Who it affects</dt><dd>${h(x.aff)}</dd><dt>What it looks at</dt><dd>${h(x.data)}</dd><dt>Who decides</dt><dd>${h(x.dec)}</dd><dt>Last test</dt><dd>${last(x) ? `${yr(last(x))}. ${h(x.tests[0][1])}` : 'Not tested yet'}</dd><dt>If you do not agree</dt><dd>Write to ai@harrow.example. A person answers within 5 days.</dd></dl></article>`).join('') || '<p>Nothing is on the public page yet. Open an AI and put it there.</p>'; if (cur) panel(); }
+function panel() { const x = L.find(y => y.id === cur), r = RISK[x.k]; $('#ot').textContent = x.n;
+  $('#ob').innerHTML = `<p>${h(x.use)}.</p><div class="why"><b>${r.w} risk</b><span>${r.why} ${r.must}</span></div><dl class="ui-dl ui-dl--start"><dt>Affects</dt><dd>${h(x.aff)}</dd><dt>Looks at</dt><dd>${h(x.data)}</dd><dt>Who decides</dt><dd>${h(x.dec)}</dd><dt>Made by</dt><dd>${h(x.by)}</dd><dt>Owner</dt><dd>${PEOPLE[x.w][0]}</dd></dl>
+  <section class="sec"><div class="ui-spread"><h3 class="h">Tests</h3>${form ? '' : `<button class="ui-btn ui-btn--sm ${late(x) ? 'ui-btn--primary' : ''}" data-do="test">Write down a test</button>`}</div>${late(x) ? `<p class="is-bad">${last(x) ? `Was due on ${day(due(x))}, ${n1(gap(due(x), TODAY), 'day')} ago` : 'Not tested yet'}</p>` : ''}${form ? `<form id="tf" class="ui-stack ui-stack--sm" novalidate><div class="ui-field"><label class="ui-label" for="tx">What did you test, and what came out?</label><textarea class="ui-textarea" id="tx" rows="3" placeholder="100 old applications: who was put forward, by sex and age"></textarea><p class="ui-error" id="te" hidden>${icon('alert', 'sm')}<span>Write the result, with a number if there is one</span></p></div><div class="ui-row"><button class="ui-btn ui-btn--primary">Save test</button><button type="button" class="ui-btn" data-do="no">Cancel</button></div></form>` : ''}<ul class="tests">${x.tests.map(([d, t]) => `<li><span class="ui-muted num">${day(d)}</span><span>${h(t)}</span></li>`).join('')}</ul></section>
+  <section class="sec"><h3 class="h">Public page</h3><div class="ui-field"><label class="ui-label" for="ps">In plain words, for the people it affects</label><textarea class="ui-textarea" id="ps" rows="3">${h(x.say)}</textarea><p class="ui-error" id="pe" hidden>${icon('alert', 'sm')}<span>Say what it does to people before you publish it</span></p></div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="pp" ${x.pub ? 'checked' : ''}><span>Show it on the public page</span></label></section>`; }
+const undo = () => { const o = JSON.stringify(L); return { action: 'Undo', onAction() { L = JSON.parse(o); draw(); } }; };
+$('#rows').addEventListener('click', e => { const r = e.target.closest('[data-x]'); if (!r) return; cur = r.dataset.x; form = false; panel(); ui.open('one', $(`button[data-x="${cur}"]`)); });
+$('#one').addEventListener('close', () => { const k = cur; cur = null; draw(); $(`button[data-x="${k}"]`)?.focus(); });
+$('#ob').addEventListener('click', e => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; form = d === 'test'; panel(); (form ? $('#tx') : $('[data-do=test]')).focus(); });
+$('#ob').addEventListener('submit', e => { e.preventDefault(); const v = $('#tx').value.trim(); $('#te').hidden = !!v; if (!v) return $('#tx').focus(); const back = undo(), x = L.find(y => y.id === cur); x.tests.unshift([TODAY, v]); form = false; draw(); $('[data-do=test]').focus(); ui.toast(`Test saved. The next one by ${yr(due(x))}`, back); });
+$('#ob').addEventListener('change', e => { const x = L.find(y => y.id === cur); if (e.target.id === 'ps') { x.say = e.target.value.trim(); if (!x.say && x.pub) { x.pub = false; $('#pp').checked = false; $('#pe').hidden = false; } } if (e.target.id === 'pp') { if (e.target.checked && !x.say) { e.target.checked = false; $('#pe').hidden = false; return $('#ps').focus(); } x.pub = e.target.checked; ui.toast(x.pub ? 'On the public page' : 'Taken off the public page'); } });
+// the message goes while typing, so that nothing moves under the pointer on the way to the switch
+$('#ob').addEventListener('input', e => { if (e.target.id === 'ps' && e.target.value.trim()) $('#pe').hidden = true; });
+$('#sw').addEventListener('ui:change', e => { view = e.detail.value; draw(); });
+const cls = () => $('[name=q]:checked').value, hint = () => { const r = RISK[cls()]; $('#fr').innerHTML = `<b>${r.w} risk</b><span>${r.must}</span>`; }; $('#fq').addEventListener('change', hint); $('#fw').innerHTML = options('ik');
+$('#add').onclick = $('#add2').onclick = e => { $('#nf').reset(); hint(); $('#fe').hidden = $('#fue').hidden = true; ui.open('new', e.currentTarget); };
+$('#nf').addEventListener('submit', e => { e.preventDefault(); const a = $('#fn').value.trim(), b = $('#fu').value.trim(); $('#fe').hidden = !!a; $('#fue').hidden = !!b; if (!a) return $('#fn').focus(); if (!b) return $('#fu').focus(); const back = undo(), id = 'x' + Date.now(); L.push({ id, n: a, use: b.replace(/\.$/, ''), by: 'Not written down yet', aff: 'Not written down yet', k: cls(), w: $('#fw').value, data: 'Not written down yet', dec: 'Not written down yet', tests: [], pub: false, say: '' }); ui.close('new'); draw(); setTimeout(() => $(`button[data-x="${id}"]`)?.focus(), 50); ui.toast(`${a} added. Test it before people use it`, back); });
+draw(); if (state === 'opened') { cur = 'cv'; panel(); ui.open('one', $('button[data-x=cv]')); } if (state === 'add') $('#add').click();
+</script>
+</body>
+</html>

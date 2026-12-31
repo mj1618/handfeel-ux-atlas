@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A new habit, tied to an old one</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } h1 { font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; } h2 { font-size: 18px; font-weight: 600; line-height: 1.3; }
+  .foot { margin-top: var(--sp-10); color: var(--text-muted); font-size: 13px; line-height: 18px; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); } h1 { font-size: 24px; } }
+  .say { margin-top: var(--sp-5); padding: var(--sp-8); border-radius: var(--r-lg); background: var(--surface-2); font-size: 32px; line-height: 1.35; font-weight: 600; letter-spacing: -.015em; text-wrap: balance; overflow-wrap: anywhere; }
+  .say span { color: var(--text-muted); font-weight: 400; } .say b { font-weight: 600; border-bottom: 3px solid var(--accent); } .say b.no { display: inline-block; min-width: 5em; border-bottom: 3px dashed var(--line-field); color: var(--text-muted); font-weight: 400; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-12); margin-top: var(--sp-8); } .two > section > p { margin: 4px 0 14px; color: var(--text-muted); font-size: 14px; line-height: 20px; }
+  .picks { display: grid; gap: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .picks li { border-bottom: 1px solid var(--line); }
+  .picks button { display: grid; grid-template-columns: 76px minmax(0, 1fr) 20px; gap: 12px; align-items: center; width: 100%; min-height: 48px; padding: 6px 10px; border: 0; background: none; color: var(--text); font: inherit; font-size: 15px; line-height: 20px; text-align: left; cursor: pointer; } .picks button:hover { background: var(--wash-1); } .picks small { color: var(--text-muted); font-size: 13px; } .picks [aria-pressed="true"] { background: var(--wash-accent); font-weight: 600; } .picks svg { visibility: hidden; color: var(--accent); } .picks [aria-pressed="true"] svg { visibility: visible; }
+  .own { margin-top: 14px; } .hint { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); font-size: 14px; line-height: 20px; } .hint p { flex: 1 1 200px; min-width: 0; }
+  .size { margin-top: var(--sp-5); } .size .ui-segment { display: flex; margin-top: 8px; } .size .ui-segment button { flex: 1; min-width: 0; }
+  .end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: var(--sp-8); padding-top: var(--sp-5); border-top: 1px solid var(--line); } .end p { flex: 1 1 260px; color: var(--text-muted); font-size: 14px; line-height: 20px; }
+  .rows { margin-top: var(--sp-6); padding: 0; list-style: none; border-bottom: 1px solid var(--line); } .rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; min-height: 72px; padding: 10px 12px; border-top: 1px solid var(--line); } .rows b { display: block; font-size: 17px; line-height: 24px; font-weight: 600; } .rows small { color: var(--text-muted); font-size: 14px; line-height: 20px; } .rows .new { background: var(--wash-accent); }
+  @media (max-width: 860px) { .say { position: sticky; top: 0; z-index: 1; margin: var(--sp-4) calc(var(--sp-4) * -1) 0; padding: var(--sp-4); border-radius: 0; font-size: 22px; } .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); margin-top: var(--sp-6); } .end .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 id="h">New habit</h1>
+  <div id="make">
+    <p class="say" id="say" aria-live="polite"></p>
+    <div class="two">
+      <section aria-labelledby="a-t"><h2 id="a-t">After something you already do</h2><p>It reminds you, so no alarm is needed.</p><ul class="picks" id="old"></ul>
+        <div class="ui-field own"><label class="ui-label" for="a-own">Or something else you do every day</label><input class="ui-input" id="a-own" placeholder="I feed the cat" autocomplete="off"></div><div class="hint" id="a-hint" role="status" hidden></div></section>
+      <section aria-labelledby="b-t"><h2 id="b-t">The new habit</h2><p>Small enough for your worst day.</p><ul class="picks" id="new"></ul>
+        <div class="ui-field own"><label class="ui-label" for="b-own">Or your own idea</label><input class="ui-input" id="b-own" placeholder="Water the plants" autocomplete="off"></div><div class="hint" id="b-hint" role="status" hidden></div>
+        <div class="size" id="size"><span class="ui-label" id="s-t">How much to start with</span><span class="ui-segment" role="group" aria-labelledby="s-t" id="seg"><button type="button" data-value="0" aria-pressed="true">Tiny</button><button type="button" data-value="1" aria-pressed="false">Small</button><button type="button" data-value="2" aria-pressed="false">Full</button></span></div></section>
+    </div>
+    <div class="end"><p id="when"></p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="add">Add this habit</button></div>
+  </div>
+  <div id="list" hidden></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, esc = ui.escape;
+const OLD = [['Morning', 'I get out of bed'], ['Morning', 'I make my coffee'], ['Morning', 'I brush my teeth'], ['Midday', 'I finish lunch'], ['Evening', 'I close my laptop'], ['Evening', 'I put my phone on the charger']];
+const NEW = [['Move', ['stretch for 2 minutes', 'stretch for 5 minutes', 'stretch for 15 minutes']], ['Move', ['put on my walking shoes', 'walk around the block', 'walk for 30 minutes']], ['Read', ['read one page', 'read 5 pages', 'read 20 pages']], ['Sleep', ['turn the lights down', 'read in bed for 5 minutes', 'be in bed by 11']], ['Calm', ['take three slow breaths', 'breathe slowly for 2 minutes', 'meditate for 10 minutes']], ['Tidy', ['put one thing away', 'clear the table', 'tidy one room']]];
+let a = S === 'blank' ? '' : S === 'too-big' ? 'I close my laptop' : 'I make my coffee', idea = S === 'blank' || S === 'too-big' ? -1 : 0, size = 0, own = S === 'too-big' ? 'run 10 km' : '', vague = false;
+const LEAD = /^(after|when|once|as soon as)\s+/i, low = t => /^I\b/.test(t) ? t : t[0].toLowerCase() + t.slice(1), clean = t => t.trim().replace(/[.!]+$/, '').replace(LEAD, '');
+const what = () => idea >= 0 ? NEW[idea][1][size] : own;
+/* an own idea that is a lot: more than 5 minutes, 10 pages, 1 km or 15 repeats */
+const LIMIT = [[/(\d+)\s*(min(ute)?s?)\b/i, 5, '2 minutes'], [/(\d+)\s*(hours?|h)\b/i, 0, '2 minutes'], [/(\d+)\s*pages?\b/i, 5, 'one page'], [/(\d+(?:\.\d+)?)\s*(km|kilomet\w+)\b/i, 1, '']];
+function tooBig(t) { for (const [re, max, to] of LIMIT) { const m = t.match(re); if (m && +m[1] > max) return to ? t.replace(re, to) : /run|jog/i.test(t) ? 'put on my running shoes' : 'put on my walking shoes'; } const n = t.match(/\b(\d+)\b/); return n && +n[1] > 15 ? t.replace(/\b\d+\b/, '5') : ''; }
+/* a time of the day is no moment: nothing happens that could remind you */
+const isVague = t => /^(in the |every |the )?(morning|afternoon|evening|night|day|work|dinner|lunch|breakfast|midday|weekend)s?$/i.test(t) || /\b(sometime|later|when i have time)\b/i.test(t);
+function sentence() { const w = what(); $('say').innerHTML = `<span>After</span> ${a ? `<b>${esc(low(a))}</b>` : '<b class="no">something I do</b>'}<span>, I will</span> ${w ? `<b>${esc(low(w))}</b>` : '<b class="no">do something small</b>'}<span>.</span>`;
+  $('when').textContent = a && w ? /bed|charger|laptop|dinner|evening/i.test(a) && !/out of bed/.test(a) ? 'First time this evening. One day missed changes nothing.' : 'First time tomorrow, Tuesday 29 December. One day missed changes nothing.' : 'Choose one on each side, and the sentence is done.'; }
+function draw() {
+  $('old').innerHTML = OLD.map(([t, x], i) => `<li><button type="button" data-a="${i}" aria-pressed="${a === x}"><small>${t}</small><span>${x}</span>${ui.icon('check', 'sm')}</button></li>`).join('');
+  $('new').innerHTML = NEW.map(([t, x], i) => `<li><button type="button" data-b="${i}" aria-pressed="${idea === i}"><small>${t}</small><span>${x[idea === i ? size : 0][0].toUpperCase() + x[idea === i ? size : 0].slice(1)}</span>${ui.icon('check', 'sm')}</button></li>`).join('');
+  $('size').hidden = idea < 0; hints(); sentence(); }
+function hints() { const v = vague && a, big = idea < 0 && own ? tooBig(own) : '';
+  $('a-hint').hidden = !v; if (v) $('a-hint').innerHTML = `<p>“${esc(a)}” is a time, not a moment. What do you do then? For example “I wash the dishes”.</p>`;
+  $('b-hint').hidden = !big; if (big) $('b-hint').innerHTML = `<p>A lot for a bad day. You can always do more.</p><button class="ui-btn ui-btn--sm ui-btn--wrap" type="button" id="less">Start with “${esc(big)}”</button>`; }
+$('old').onclick = e => { const b = e.target.closest('[data-a]'); if (!b) return; a = OLD[b.dataset.a][1]; vague = false; $('a-own').value = ''; draw(); $('old').querySelector(`[data-a="${b.dataset.a}"]`).focus(); };
+$('new').onclick = e => { const b = e.target.closest('[data-b]'); if (!b) return; if (idea !== +b.dataset.b) setSize(0); idea = +b.dataset.b; own = ''; $('b-own').value = ''; draw(); $('new').querySelector(`[data-b="${b.dataset.b}"]`).focus(); };
+const setSize = n => { size = n; [...$('seg').children].forEach((x, i) => x.setAttribute('aria-pressed', i === n)); };
+$('seg').addEventListener('ui:change', e => { size = +e.detail.value; draw(); });
+$('a-own').oninput = e => { a = clean(e.target.value); vague = false; draw(); }; $('a-own').onchange = () => { vague = isVague(a); hints(); };
+$('b-own').oninput = e => { own = clean(e.target.value).replace(/^(I will|to)\s+/i, ''); idea = -1; $('b-hint').hidden = true; draw0(); }; $('b-own').onchange = hints;
+function draw0() { document.querySelectorAll('#new [aria-pressed="true"]').forEach(x => x.setAttribute('aria-pressed', 'false')); $('size').hidden = true; sentence(); }
+$('b-hint').onclick = e => { if (!e.target.closest('#less')) return; own = tooBig(own); ui.write($('b-own'), own); idea = -1; draw(); $('b-own').focus(); };
+$('add').onclick = () => { const w = what(); if (!a || !w) { ui.say('One half is still missing'); const box = !a ? $('old') : $('new'); box.querySelector('button').focus(); $('when').textContent = !a ? 'Still missing: what you already do.' : 'Still missing: the new habit.'; return; } done(); };
+function done(quiet) { const w = low(what()); $('make').hidden = true; $('list').hidden = false; $('h').textContent = 'Your habits'; $('h').tabIndex = -1; $('h').style.outline = 'none';
+  $('list').innerHTML = `<ul class="rows"><li class="new"><div><b>${esc(w[0].toUpperCase() + w.slice(1))}</b><small>After ${esc(low(a))}. ${$('when').textContent.split('.')[0]}</small></div><button class="ui-btn" type="button" id="edit">Change</button></li>${[['Walk for 30 minutes', '5 days a week, 24 of the last 30 days'], ['Read 10 pages', 'Every day, 29 of the last 30 days']].map(([n, t]) => `<li><div><b>${n}</b><small>${t}</small></div><span></span></li>`).join('')}</ul><div class="end"><p>Give it two weeks before you add another one or make it bigger.</p></div>`;
+  $('edit').onclick = back; if (!quiet) { $('h').focus(); ui.settle($('list')); ui.toast('Habit added', { action: 'Undo', onAction: back }); } }
+function back() { $('make').hidden = false; $('list').hidden = true; $('h').textContent = 'New habit'; draw(); $('add').focus(); }
+if (S === 'too-big') $('b-own').value = own; if (S === 'vague') { a = 'in the evening'; vague = true; $('a-own').value = a; }
+draw(); if (S === 'added') done(true);
+</script>
+</body>
+</html>

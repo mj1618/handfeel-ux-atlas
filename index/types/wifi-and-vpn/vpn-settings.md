@@ -3,7 +3,7 @@
 
 Your VPNs with a switch each, and beside them the rules: kill switch, protocol, apps that go around.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wifi-and-vpn.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wifi-and-vpn.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: System settings and clients for work, with VPNs from IT and rules people set once.
@@ -80,3 +80,4 @@ Profiles first, then the rules of the chosen one under them. The editor comes up
 - [VPN connect button](https://mj1618.github.io/handfeel-ux-atlas/index/types/wifi-and-vpn/vpn-connect-button.md): One large round button turns protection on. The words above it say whether you are protected.
 - [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
 - [Company security settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings.md): Set how everyone signs in, see who did, and fix the weakest point first.
+- Alternative to [Network address, DNS and proxy settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/wifi-and-vpn/address-set-by-hand.md): Automatic or by hand for address, DNS and proxy. A test comes before anything is saved.

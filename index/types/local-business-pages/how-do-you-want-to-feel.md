@@ -3,7 +3,7 @@
 
 Press rested, less sore, fresh or time for two, and see fitting treatments with time and price.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Spas, massage and beauty houses with many treatments, and places people give as a present

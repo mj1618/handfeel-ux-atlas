@@ -3,7 +3,7 @@
 
 The new role, manager and pay stand beside the old ones, start on a day, and go out for approval.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Promotions, moves to another team, new managers, other hours and raises in companies from about 20 people.
@@ -82,5 +82,6 @@ One change below another: the old value as Now, the new field under it. Approver
 - [Approvals one after another](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/in-a-set-order.md) in Approvals: Numbered steps, one person each. The next one can answer only when the one before has said yes.
 - [Performance review form](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/performance-review-form.md): Goal by goal: the result, what the employee said, and the manager's rating beside it.
 - [Rating calibration grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/rating-calibration-grid.md): Managers down, ratings across, names in the squares. See who rates higher than the rest.
+- Alternative to [Career path map](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/roles-you-can-move-to.md): One person’s role in the middle of a map: roles above and beside it, with the skills still missing.
 - Alternative to [Job and pay history](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/pay-and-jobs-over-time.md) in Job levels, salary parts and raises: One person’s pay as a line of steps, and below it each job, raise and move with date and reason.
 - Alternative to [Pay review grid with live budget](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/pay-review-grid.md) in Job levels, salary parts and raises: A row for each person: type the raise in percent or dollars and see what is left of the budget.

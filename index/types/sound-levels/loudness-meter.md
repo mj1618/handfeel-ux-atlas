@@ -3,7 +3,7 @@
 
 One figure for the whole piece, how far it is from the goal, and a button that corrects it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Podcasts, adverts, videos and broadcasts, checked before they go out.

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Care manager caseload</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+.stack { display: grid; gap: var(--sp-6); min-width: 0; } .stack > * { min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 1080px; gap: var(--sp-5); } .foot0 { padding: 0 16px 32px; text-align: center; } .nm { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .ui-table td { vertical-align: middle; } .ui-table td .ui-btn { margin: -4px 0; }
+.risk { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; } .risk i { display: inline-flex; gap: 2px; align-items: end; } .risk i::before, .risk i::after, .risk i b { content: ""; width: 4px; border-radius: 1px; background: var(--line-press); } .risk i::before { height: 6px; background: currentColor; } .risk i b { height: 10px; } .risk i::after { height: 14px; } .risk.r2 { font-weight: var(--fw-strong); } .risk.r1 i b, .risk.r2 i b, .risk.r2 i::after { background: currentColor; }
+.ui-two small.late, .late { color: var(--bad); } .ev { color: var(--text); font-weight: var(--fw-medium); }
+.log { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--sp-4) var(--sp-8); padding: var(--sp-4) 0 var(--sp-5); white-space: normal; } .tel { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .tel a { color: inherit; text-decoration: none; } .tel a:hover { text-decoration: underline; } .f { display: grid; gap: var(--sp-4); max-width: 560px; } .f .ui-textarea { min-height: 64px; } .f .row { display: grid; gap: 6px; justify-items: start; } .f .ui-label { margin: 0; } .f .on { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .f .on .ui-control { width: 170px; } .f .ui-btn, .ui-table .f .ui-btn { margin: 0; } .last { margin: 8px 0 0; }
+@media (max-width: 700px) { .ui-table--reflow tbody tr.ui-table__expand { display: block; padding-top: 0; } .ui-table--reflow tbody .ui-table__expand[hidden] { display: none; } .ui-table--reflow tbody .ui-table__expand td { display: block; } .log { grid-template-columns: minmax(0, 1fr); } .ui-table--reflow [data-m="meta"] .ui-two { display: grid; gap: 0; } .ui-table--reflow [data-m="acts"] { grid-column: 3; grid-row: 2 / span 2; align-self: center; text-align: right; } .ui-table--reflow [data-m="end"] { align-self: start; text-align: right; } .f .ui-segment { width: 100%; display: flex; } .f .ui-segment button { flex: 1; } .f .row { justify-items: stretch; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="head"><div><h1 class="h1" id="h" tabindex="-1"></h1><p class="quiet" id="lead">Your <span id="n"></span> patients at home. High risk is called every week, medium every two weeks, low every month.</p></div><span class="ui-segment" role="group" aria-label="Show" id="show"><button type="button" data-value="all" aria-pressed="true">Everybody</button><button type="button" data-value="high" aria-pressed="false">High risk</button></span></header>
+  <div class="ui-tablewrap" id="tab"><table class="ui-table ui-table--reflow ui-table--roomy"><thead><tr><th>Patient</th><th>Risk</th><th>Last contact</th><th>Next call</th><th><span class="ui-sr">Call</span></th></tr></thead><tbody id="rows"></tbody></table></div><div id="none" hidden></div></main>
+<footer class="p ui-muted foot0">Example data, not medical advice.</footer>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+const short = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ' ' + d.getFullYear()}`; };
+const NOW = '2026-12-28', age = (iso) => { const b = D.fromIso(iso), t = D.today(); return t.getFullYear() - b.getFullYear() - (t < new Date(t.getFullYear(), b.getMonth(), b.getDate()) ? 1 : 0); };
+const days = (iso) => Math.round((D.fromIso(iso) - D.today()) / 864e5), S = ui.state;
+/* ---- this option ---- */
+/* risk 2 high, 1 medium, 0 low. last: day, how, what was said. miss: calls without an answer since then */
+const RISK = ['Low', 'Medium', 'High'], EVERY = [28, 14, 7], WAS = ['Every month', 'Every two weeks', 'Every week'];
+let L = [
+  ['Ellen Fairweather', '1945-12-30', '0491 570 169', 2, 'Heart failure', ['2026-12-21', 'Call', 'Ankles swollen, saw the doctor the same day'], '2026-12-28', 0, 'Home from hospital since Saturday'],
+  ['Walter Okonkwo-Hale', '1948-05-03', '0491 570 156', 2, 'High blood pressure, diabetes', ['2026-12-09', 'Visit', 'New pills. Wants a call before lunch'], '2026-12-23', 2],
+  ['Margaret Wu', '1951-02-19', '0491 570 157', 1, 'Diabetes', ['2026-12-14', 'Call', 'Sugar still high in the morning'], '2026-12-28', 0],
+  ['Jamal Whitcombe', '1981-07-02', '0491 570 170', 0, 'Asthma', ['2026-11-30', 'Text', 'Uses the inhaler twice a day'], '2026-12-28', 0],
+  ['Ruth Castellano', '1958-01-13', '0491 570 171', 2, 'Weak heart, lives alone', ['2026-12-23', 'Call', 'Daughter is there until New Year'], '2026-12-30', 0],
+  ['Nikolai Brandvold', '1972-10-08', '0491 570 166', 1, 'Asthma, low mood', ['2026-12-18', 'Visit', 'Sleeps badly. Walks every day now'], '2027-01-02', 0],
+  ['Harriet Osei-Lindqvist', '1964-06-25', '0491 570 167', 1, 'High blood pressure', ['2026-12-21', 'Call', 'Forgets the evening pill'], '2027-01-04', 0],
+  ['Tobias Marchetti', '1959-09-14', '0491 570 168', 0, 'Diabetes', ['2026-12-15', 'Call', 'All well'], '2027-01-12', 0],
+  ['Leilani Kealoha', '1990-12-05', '0491 570 172', 0, 'Kidney infections', ['2026-12-22', 'Text', 'Better, drinks enough'], '2027-01-19', 0],
+].map(([name, born, tel, risk, cond, last, next, miss, ev = ''], id) => ({ id, name, born, tel, risk, cond, last, next, miss, ev }));
+let show = 'all', open = null, form = null; if (S === 'high-only') show = 'high'; if (S === 'new-caseload') L = [];
+if (S === 'all-called') L.filter((p) => p.next <= NOW).forEach((p) => { p.last = [NOW, 'Call', 'All well']; p.next = D.iso(D.addDays(D.today(), EVERY[p.risk])); p.miss = 0; p.ev = ''; });
+const plus = (n) => D.iso(D.addDays(D.today(), n)), ago = (iso) => { const n = -days(iso); return n === 0 ? 'Today' : n === 1 ? 'Yesterday' : `${n} days ago`; }, wd = (iso) => `${D.DAYS[D.fromIso(iso).getDay()].slice(0, 3)} ${short(iso)}`;
+const group = (p) => p.next <= NOW ? 0 : days(p.next) <= 7 ? 1 : 2, G = ['Call today', 'In the next 7 days', 'Later'], order = (a, b) => group(a) - group(b) || (group(a) ? 0 : !!b.ev - !!a.ev) || (group(a) === 2 ? 0 : b.risk - a.risk) || (a.next < b.next ? -1 : a.next > b.next ? 1 : 0);
+const risk = (r) => `<span class="risk r${r}"><i aria-hidden="true"><b></b></i>${RISK[r]}</span>`;
+function draw() {
+  const l = L.filter((p) => show === 'all' || p.risk === 2).sort(order), today = L.filter((p) => p.next <= NOW).length; $('h').textContent = !L.length ? 'Your patients' : today ? `${today} to call today` : 'Everybody is called for today'; $('n').textContent = L.length || ''; $('show').hidden = $('lead').hidden = !L.length; $('tab').hidden = !l.length; $('none').hidden = !!L.length;
+  if (!L.length) $('none').innerHTML = `<div class="ui-empty">${ui.art('people')}<h2 class="h2">Nobody is yours yet</h2><p>Patients your team gives you stand here, with the day of the next call.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="takeon">See who has no care manager</button></div></div>`;
+  let g = -1; $('rows').innerHTML = l.map((p) => { const is = open === p.id, late = days(p.next) < 0, gone = -days(p.last[0]), hd = group(p) !== g ? `<tr class="ui-table__group"><td colspan="5"><b>${G[g = group(p)]}</b> ${l.filter((q) => group(q) === g).length}</td></tr>` : '';
+    return `${hd}<tr data-id="${p.id}"><td data-m="title"><span class="ui-two ui-two--wrap"><span class="nm">${esc(p.name)}</span><small>${p.ev ? `<span class="ev">${p.ev}</span>` : `${age(p.born)}, ${p.cond.charAt(0).toLowerCase() + p.cond.slice(1)}`}</small></span></td><td data-m="end">${risk(p.risk)}</td><td data-m="meta"><span class="ui-two ui-two--wrap"><span>${ago(p.last[0])}${gone > EVERY[p.risk] + 3 ? ', <span class="late">too long</span>' : ''}</span><small>${p.last[1]}. ${esc(p.last[2])}</small></span></td><td data-m="status"><span class="ui-two ui-two--wrap"><span>${p.next === NOW ? 'Today' : wd(p.next)}</span>${late ? `<small class="late">${-days(p.next)} days late${p.miss ? `, tried ${p.miss} times` : ''}</small>` : p.miss ? `<small>Tried ${p.miss === 1 ? 'once' : `${p.miss} times`}</small>` : ''}</span></td>
+    <td class="is-num" data-m="acts"><button class="ui-btn ui-btn--sm" data-call="${p.id}" aria-expanded="${is}" aria-controls="x${p.id}" aria-label="Call ${esc(p.name)}">${ui.icon('phone', 'sm')}Call</button></td></tr><tr class="ui-table__expand" id="x${p.id}"${is ? '' : ' hidden'}><td colspan="5">${is ? log(p) : ''}</td></tr>`; }).join('');
+}
+const seg = (k, l, v, label) => `<span class="ui-segment" role="group" aria-label="${label}" data-k="${k}">${l.map(([a, b]) => `<button type="button" data-value="${a}" aria-pressed="${String(v) === String(a)}">${b}</button>`).join('')}</span>`;
+function log(p) { const r = form.how === 'worse' ? Math.min(2, p.risk + 1) : p.risk;
+  return `<div class="log"><div><p class="tel"><a href="tel:${p.tel.replace(/ /g, '')}">${p.tel}</a></p><p class="quiet">${esc(p.name)}, born ${short(p.born)}. ${p.cond}.</p><p class="quiet last"><b>${p.last[1]} on ${short(p.last[0])}:</b> ${esc(p.last[2])}</p></div>
+  <form class="f" data-f="${p.id}"><div class="row"><span class="ui-label">Reached?</span>${seg('got', [['yes', 'Yes'], ['no', 'No answer']], form.got, 'Reached?')}</div>${form.got === 'yes' ? `<div class="row"><span class="ui-label">Since last time</span>${seg('how', [['better', 'Better'], ['same', 'The same'], ['worse', 'Worse']], form.how, 'Since last time')}</div>
+  ${form.how === 'worse' ? `<label class="ui-choice"><input class="ui-check" type="checkbox" data-doc${form.doc ? ' checked' : ''}><span class="ui-choice__text"><span>Ask Dr Iversen to call today</span><span class="ui-small ui-muted">${r > p.risk ? `Risk goes up to ${RISK[r].toLowerCase()}` : 'Risk stays high'}</span></span></label>` : ''}<div class="ui-field"><label class="ui-label" for="note">What to remember</label><textarea class="ui-textarea" id="note" rows="2" placeholder="Took the new pills, no dizziness">${esc(form.note)}</textarea></div>` : ''}
+  <div class="row"><label class="ui-label" for="when">Next call</label><div class="on"><div class="ui-control" data-ui-date id="whenbox"><input class="ui-input" id="when" data-value="${form.next}" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div><span class="quiet">${form.own ? '' : form.got === 'no' ? 'Try again tomorrow' : form.how === 'worse' ? 'Sooner, because it got worse' : `${WAS[r]}, for ${RISK[r].toLowerCase()} risk`}</span></div></div>
+  <div class="on"><button class="ui-btn ui-btn--primary">Save call</button><button class="ui-btn" type="button" data-shut>Cancel</button></div></form></div>`; }
+const plan = (p) => { form.next = form.got === 'no' ? plus(1) : form.how === 'worse' ? plus(2) : plus(EVERY[p.risk]); form.own = false; }, by = (id) => L.find((p) => p.id === +id);
+function start(id) { open = id; form = { got: 'yes', how: 'same', note: '', doc: true }; plan(by(id)); }
+document.addEventListener('click', (e) => { const c = e.target.closest('[data-call]'); if (c) { const id = +c.dataset.call; if (open === id) open = null; else start(id); draw(); (open === null ? document.querySelector(`[data-call="${id}"]`) : document.querySelector(`#x${id} [data-value="yes"]`)).focus({ preventScroll: open === null }); if (open !== null) document.querySelector(`tr[data-id="${id}"]`).scrollIntoView({ block: 'nearest' }); }
+  if (e.target.closest('[data-shut]')) { const id = open; open = null; draw(); document.querySelector(`[data-call="${id}"]`).focus(); } if (e.target.closest('#takeon')) ui.toast('4 patients in your team have no care manager'); });
+document.addEventListener('ui:change', (e) => { if (e.target.id === 'whenbox') { form.next = e.detail.value || ''; form.own = true; return; } if (e.target.closest('#show')) { show = e.detail.value; open = null; draw(); return; } const k = e.target.closest('[data-k]')?.dataset.k; if (k) { form.note = $('note')?.value ?? form.note; form[k] = e.detail.value; plan(by(open)); const v = e.detail.value, id = open; draw(); document.querySelector(`#x${id} [data-k="${k}"] [data-value="${v}"]`).focus(); } });
+document.addEventListener('change', (e) => { if ('doc' in e.target.dataset) form.doc = e.target.checked; });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open !== null && !document.querySelector('.ui-popover:popover-open') && e.target.closest('[data-f]')) { const id = open; open = null; draw(); document.querySelector(`[data-call="${id}"]`).focus(); } });
+document.addEventListener('submit', (e) => { e.preventDefault(); const p = by(open), was = structuredClone(p), l = L.filter((q) => show === 'all' || q.risk === 2).sort(order), i = l.indexOf(p); if (!form.next) return $('when').focus();
+  if (form.got === 'no') { p.miss++; p.next = form.next; } else { const note = $('note').value.trim(); p.last = [NOW, 'Call', note || { better: 'Better', same: 'No change', worse: 'Worse' }[form.how]]; p.miss = 0; p.ev = ''; p.next = form.next; if (form.how === 'worse') p.risk = Math.min(2, p.risk + 1); }
+  const doc = form.got === 'yes' && form.how === 'worse' && form.doc; open = null; draw(); const nx = l[i + 1]; (nx && document.querySelector(`[data-call="${nx.id}"]`) || $('h')).focus(); ui.settle($('rows')); ui.toast(`${p.name}: next call ${wd(p.next)}${doc ? '. Dr Iversen is asked to call today' : ''}`, { kind: 'good', action: 'Undo', onAction() { Object.assign(p, was); draw(); } }); });
+if (S === 'high-only') document.querySelectorAll('#show button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'high'));
+if (S === 'logging') start(0); if (S === 'worse') { start(2); form.how = 'worse'; form.note = 'Sugar was 16 this morning. Thirsty, tired since Friday'; plan(by(2)); }
+draw();
+</script>
+</body>
+</html>

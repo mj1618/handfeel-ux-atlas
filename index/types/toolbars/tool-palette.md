@@ -3,7 +3,7 @@
 
 Pick a tool from a strip at the side, then press or drag on the page to use it.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Marking up PDFs, plans and photos, whiteboards, floor plans, page and image design.

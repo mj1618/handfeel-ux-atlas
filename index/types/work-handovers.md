@@ -4,7 +4,7 @@
 Pass open work to the next shift or a new contact person, so that nothing is forgotten.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 29 of 100, which is how likely a normal product needs this. Also called: shift handover, handover note, shift report, pass-down log, shift log book, manager log, X report, customer handover, account handover, account handoff, sales to delivery handover, book of business transfer, new account manager introduction, pass-down note, read back, accepted with questions, shift log, control room logbook, logbook, reassign work, batch reassign, account handoff checklist, handover template, leave handover plan, parental leave cover, sabbatical handover, stand-in plan, return from leave, maternity cover, colleagues' drafts, finish someone's draft, drafts of the team, take over a draft.
+9 options, most useful first. Usefulness 29 of 100, which is how likely a normal product needs this. Also called: shift handover, handover note, shift report, pass-down log, shift log book, manager log, X report, customer handover, account handover, account handoff, sales to delivery handover, book of business transfer, new account manager introduction, pass-down note, read back, accepted with questions, shift log, control room logbook, logbook, reassign work, batch reassign, account handoff checklist, handover template, leave handover plan, parental leave cover, sabbatical handover, stand-in plan, return from leave, maternity cover, colleagues' drafts, finish someone's draft, drafts of the team, take over a draft, transfer request, take over a case, ask for a lead, request transfer, request ownership, request access to a record.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If many customers change hands, or the old and the new person work side by side for weeks: **Shared handover checklist** (`handover-checklist`). Both see what is their turn, and all dates hang on one day.
 - If somebody is away for months and comes back: **Cover for a long leave** (`cover-for-a-long-leave`). Each part has a stand-in and says whether it comes back afterwards.
 - If a colleague is away and something half written has to go out: **Unfinished drafts of colleagues** (`unfinished-drafts-of-colleagues`). Nobody has to hand it over, and the first writer stays the author.
+- If somebody needs a record that belongs to a colleague and cannot open it: **Ask for a record to be handed to you** (`ask-for-it`). They ask with a reason, and the owner decides on the record itself.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Shared handover checklist | One customer or a whole role | Tasks ticked by both | Weeks | The list stays | Medium: ten tasks at once |
 | Cover for a long leave | All work, for some months | Everybody agrees to one plan | Weeks before, weeks after | A list of what changed | High: before, away, back |
 | Unfinished drafts of colleagues | One half-written text | Nobody hands over, you take | A minute | What you added is marked | High: a list and a text |
+| Ask for a record to be handed to you | One record, or reading it | The owner says yes or no | A minute, plus the wait | Every question stays on record | High: one button, one sentence |
 
 ## Options
 
@@ -73,6 +75,11 @@ Say who takes which part while somebody is away for months, how much contact the
 Find what a colleague left half written, finish it and send it. They stay the author, your name stands beside it. Best for: Customer service, care, schools and clinics, where texts must go out even when the writer is away. Avoid when: Drafts are private thoughts. Then only show that one exists.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers/unfinished-drafts-of-colleagues.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/work-handovers/previews/unfinished-drafts-of-colleagues.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/work-handovers/previews/unfinished-drafts-of-colleagues-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/work-handovers/unfinished-drafts-of-colleagues.html)
 
+### 9. Ask for a record to be handed to you (`ask-for-it`)
+
+Find a case a colleague has, see its short view, ask with a reason, and they hand it over or say no. Best for: CRM, help desks, case work and clinics, where each record belongs to one person. Avoid when: Everybody in the team may open and take everything: then a plain “Assign to me” is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers/ask-for-it.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/work-handovers/previews/ask-for-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/work-handovers/previews/ask-for-it-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/work-handovers/ask-for-it.html)
+
 ## Pitfalls
 
 - "Handed over" shown as "taken over". Until the other person has pressed, it is still yours, and the screen must say so.
@@ -86,6 +93,7 @@ Find what a colleague left half written, finish it and send it. They stay the au
 - Changing or deleting what was written in a log. Cross it out and keep the old text.
 - A leave plan that ends on the last day before the leave. Plan the way back in the same place.
 - Finishing a colleague’s text under your own name, or under theirs without telling them.
+- “You have no access” and nothing else. Say who has the record, and offer to ask.
 
 ## Often used with it
 

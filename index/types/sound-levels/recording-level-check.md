@@ -3,7 +3,7 @@
 
 Speak, and it says whether you are too quiet or too loud. One button sets the level for you.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Before a recording, a webinar or a call, for people who do not know what a decibel is.

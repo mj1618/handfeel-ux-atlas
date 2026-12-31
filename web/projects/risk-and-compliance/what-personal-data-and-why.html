@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record of personal data: what, why, where and how long</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 200px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.name { border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; padding: 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; min-height: 24px; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-good { color: var(--good); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; }
+.ui-dialog .ui-dl { margin: 0; }
+h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+.mid { max-width: 1000px; margin-inline: auto; width: 100%; }
+.ui-segment { overflow-wrap: normal; } .ui-segment button { white-space: nowrap; } .ui-dialog__body { padding-top: 6px; }
+.t-high { background: color-mix(in oklab, var(--bad) 20%, var(--surface)); } .t-mid { background: color-mix(in oklab, var(--warn) 15%, var(--surface)); } .t-low { background: var(--surface-2); }
+/* this option */
+.ui-table td { vertical-align: top; padding-block: 12px; } .ui-table tbody tr { cursor: pointer; } .gapm { color: var(--bad); font-weight: 600; } .bar { display: flex; flex-wrap: wrap; gap: 12px; }
+.mapx { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 88px; align-items: start; } .mapx svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .mapx path { fill: none; stroke: var(--line-press); stroke-width: 1.5; } .mapx path.on { stroke: var(--accent); stroke-width: 3; } .mapx.sel path:not(.on) { stroke: var(--line); }
+.col { position: relative; display: grid; gap: 8px; } .col h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: 600; } .col button { min-height: 44px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; } .col button:hover { background: var(--surface-2); } .col button.on { border-color: var(--accent); background: color-mix(in oklab, var(--accent) 10%, var(--surface)); } .col button[aria-pressed=true] { box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600; } .col small { font-weight: 400; font-size: var(--fs-13); color: var(--text-muted); }
+.tells { padding-top: 4px; } .rec { display: grid; gap: 20px; } .rec h3 { margin: 0; font-size: var(--fs-16); } .rec section { display: grid; gap: 6px; break-inside: avoid; } .rec dl { margin: 0; display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 4px 16px; } .rec dt { color: var(--text-muted); } .rec dd { margin: 0; }
+.ui-paper { max-width: none; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .mapx { gap: 0 22px; } .col button { padding: 6px 7px; font-size: var(--fs-13); line-height: 18px; min-height: 56px; } .col small { display: none; } .rec dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .rec dd { margin-bottom: 6px; } .ui-paper { padding: 16px; } .bar .ui-segment { width: 100%; } .bar .ui-segment button { flex: 1; } [data-m=meta] .ui-two small, [data-m=title] .ui-two small, [data-m=title] .name, [data-m=meta] .ui-two > span { display: block; } .ui-table--reflow td[data-m] .ui-two { display: block; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg">
+  <header class="head"><div><h1 id="t"></h1><p id="s"></p></div><button class="ui-btn" id="copy"><i data-ui-icon="file"></i>Copy for the authority</button><button class="ui-btn ui-btn--primary" id="add">Add a purpose</button></header>
+  <div class="bar" id="bar"><span class="ui-segment" role="group" aria-label="View" id="sw"><button aria-pressed="true" data-value="why">By purpose</button><button aria-pressed="false" data-value="map">Map of systems</button></span></div>
+  <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Why we have it</th><th>Whose data, and what</th><th>Kept in</th><th>Who gets it</th><th>How long</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div id="map" hidden></div>
+  <div class="ui-empty" id="none" hidden><h3>Nothing is written down yet</h3><p>Start with one thing you do, such as sending orders.</p><div class="ui-empty__actions"><button class="ui-btn" id="add2">Add a purpose</button></div></div>
+  <p class="ui-small ui-muted">Example data and times, not legal advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="ot"><form id="of" novalidate style="display:contents"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ot"></h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="ob"></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="doc" aria-labelledby="dt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt">Copy for the authority</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="db"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Close</button><button class="ui-btn ui-btn--primary" id="dl"><i data-ui-icon="download"></i>Download</button></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = s => ui.date.fromIso(s), TODAY = ui.date.iso(ui.date.today());
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const add = (s, n) => ui.date.iso(ui.date.addDays(D(s), n)), day = s => `${D(s).getDate()} ${ui.date.MONTHS[D(s).getMonth()].slice(0, 3)}`;
+const gap = (a, b) => Math.round((D(b) - D(a)) / 864e5), n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6] };
+const first = p => PEOPLE[p][0].split(' ')[0], face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const options = pick => Object.entries(PEOPLE).map(([k, v]) => `<option value="${k}" ${k === pick ? 'selected' : ''}>${v[0]}</option>`).join('');
+
+let L = [
+  { id: 'order', n: 'Send orders and take payment', who: ['Customers'], what: 'Name, address, email, phone, what they bought', basis: 'Contract', sys: ['Shop', 'Accounting'], to: ['Courier', 'Payment provider'], keep: '7 years after the order, for the tax office' },
+  { id: 'news', n: 'Send the newsletter', who: ['Customers'], what: 'Email, first name, what they opened', basis: 'They said yes', sys: ['Mailing tool'], to: ['Mailing provider'], keep: '' },
+  { id: 'jobs', n: 'Choose new staff', who: ['Applicants'], what: 'CV, letter, notes from the talk', basis: 'Steps before a contract', sys: ['Shared drive', 'Applicant sorter'], to: [], keep: '6 months after the answer' },
+  { id: 'pay', n: 'Pay wages', who: ['Staff'], what: 'Bank account, hours, tax number, sick days', basis: 'Contract and law', sys: ['Payroll', 'Accounting'], to: ['Tax office', 'Payroll office'], keep: '7 years after the last pay' },
+  { id: 'cam', n: 'Keep the warehouse safe', who: ['Staff', 'Visitors'], what: 'Pictures from 4 cameras', basis: '', sys: ['Camera recorder'], to: [], keep: '14 days, then overwritten' },
+  { id: 'help', n: 'Answer questions', who: ['Customers'], what: 'Name, email, what they write', basis: 'Contract', sys: ['Help desk', 'Shop'], to: [], keep: '2 years after the last message' }];
+if (state === 'empty') L = []; if (state === 'complete') { L[1].keep = 'Until they unsubscribe, then 30 days'; L[4].basis = 'Our interest in safety'; }
+const F = [['n', 'Why do we have it?', 'One purpose, such as “Send orders”'], ['who', 'Whose data?', 'Customers, staff, applicants', 1], ['what', 'What do we keep?', 'Name, email, order'], ['basis', 'Why are we allowed to?', '', 2], ['sys', 'Kept in', 'Shop, accounting', 1], ['to', 'Who gets it outside?', 'Leave empty if nobody', 1], ['keep', 'How long?', 'With a start: “2 years after the last order”']], BASIS = ['Contract', 'They said yes', 'The law asks for it', 'Our interest in safety', 'Steps before a contract', 'Contract and law'], NEED = ['who', 'what', 'basis', 'sys', 'keep'], MISS = { who: 'whose data', what: 'what is kept', basis: 'why we are allowed to', sys: 'where it is kept', keep: 'how long' };
+const gaps = x => NEED.filter(k => !x[k].length); let view = state === 'by-system' ? 'map' : 'why', sel = null, cur = null; const miss = t => `<span class="gapm">Missing: ${t}</span>`;
+function draw() { const G = L.filter(x => gaps(x).length), S = [...L].sort((a, b) => !!gaps(b).length - !!gaps(a).length); $('#t').textContent = !L.length ? 'Personal data' : G.length ? `${n1(G.reduce((s, x) => s + gaps(x).length, 0), 'thing')} missing in the record` : 'The record is complete'; $('#s').textContent = L.length ? `${n1(L.length, 'purpose')} for which we keep personal data.` : '';
+  const none = !L.length; $('#none').hidden = !none; $('#bar').hidden = $('#copy').hidden = $('#add').hidden = none; $('#wrap').hidden = none || view !== 'why'; $('#map').hidden = none || view !== 'map'; $$('#sw button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === view));
+  $('#rows').innerHTML = S.map(x => `<tr data-x="${x.id}"><td data-m="title"><span class="ui-two ui-two--wrap"><button class="name" data-x="${x.id}" data-k="n${x.id}">${h(x.n)}</button><small>${x.basis ? h(x.basis) : miss(MISS.basis)}</small></span></td><td data-m="meta"><span class="ui-two ui-two--wrap"><span>${h(x.who.join(', ')) || miss(MISS.who)}</span><small>${h(x.what) || miss(MISS.what)}</small></span></td><td>${h(x.sys.join(', ')) || miss(MISS.sys)}</td><td>${h(x.to.join(', ')) || '<span class="ui-muted">Nobody outside</span>'}</td><td data-m="status">${h(x.keep) || miss(MISS.keep)}</td></tr>`).join(''); if (view === 'map' && !none) map(); }
+// the map: whose data, in which system, and who gets it. A press lights up everything it touches
+function map() { const C = [['who', 'Whose data'], ['sys', 'Kept in'], ['to', 'Goes to']], uniq = k => [...new Set(L.flatMap(x => x[k]))], hit = sel ? L.filter(x => x[sel[0]].includes(sel[1])) : [], on = (k, v) => sel && (sel[0] === k ? sel[1] === v : hit.some(x => x[k].includes(v)));
+  $('#map').innerHTML = `<div class="mapx ${sel ? 'sel' : ''}" id="mx"><svg aria-hidden="true"></svg>${C.map(([k, t]) => `<div class="col"><h2>${t}</h2>${uniq(k).map(v => `<button data-n="${k}|${h(v)}" data-k="${k}${h(v)}" class="${on(k, v) ? 'on' : ''}" aria-pressed="${!!(sel && sel[0] === k && sel[1] === v)}">${h(v)}<small>${n1(L.filter(x => x[k].includes(v)).length, 'purpose')}</small></button>`).join('')}</div>`).join('')}</div><div class="tells ui-stack ui-stack--sm" role="status"><h2 class="h" style="padding-top:20px">${sel ? `${h(sel[1])}: ${n1(hit.length, 'purpose')}` : 'Press a box to see what is connected to it'}</h2>${sel ? `<ul class="ui-list ui-list--flush">${hit.map(x => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><button class="name" data-x="${x.id}" data-k="m${x.id}">${h(x.n)}</button><small>${h(x.what)}. ${x.keep ? h(x.keep) : miss(MISS.keep)}</small></span></li>`).join('')}</ul>` : ''}</div>`; lines(); }
+function lines() { const m = $('#mx'); if (!m || !m.offsetWidth) return; const r = m.getBoundingClientRect(), at = (k, v) => { const b = $$('[data-n]', m).find(x => x.dataset.n === `${k}|${v}`).getBoundingClientRect(); return { l: b.left - r.left, r: b.right - r.left, y: b.top - r.top + b.height / 2 }; }, seen = new Map(); for (const x of L) { const lit = sel && x[sel[0]].includes(sel[1]); for (const [A, B] of [['who', 'sys'], ['sys', 'to']]) for (const a of x[A]) for (const b of x[B]) { const id = `${A}|${a}|${b}`, own = lit && (![A, B].includes(sel[0]) || (sel[0] === A ? a : b) === sel[1]); seen.set(id, { p: at(A, a), q: at(B, b), on: own || seen.get(id)?.on }); } } $('svg', m).innerHTML = [...seen.values()].sort((a, b) => !!a.on - !!b.on).map(({ p, q, on }) => { const c = (q.l - p.r) / 2; return `<path class="${on ? 'on' : ''}" d="M${p.r} ${p.y}C${p.r + c} ${p.y} ${q.l - c} ${q.y} ${q.l} ${q.y}"/>`; }).join(''); }
+new ResizeObserver(() => view === 'map' && lines()).observe($('#map'));
+function openOne(x, by) { cur = x || null; const v = x || { n: '', who: [], what: '', basis: '', sys: [], to: [], keep: '' }; $('#ot').textContent = x ? x.n : 'Add a purpose'; $('#ob').innerHTML = F.map(([k, l, p, m]) => { const val = m === 1 ? v[k].join(', ') : v[k], g = x && NEED.includes(k) && !v[k].length; return `<div class="ui-field"><label class="ui-label" for="f-${k}">${l}${k === 'to' ? ' <span class="ui-label__hint">Optional</span>' : ''}</label>${m === 2 ? `<span class="ui-select"><select id="f-${k}" ${g ? 'aria-invalid="true"' : ''}><option value="">Choose</option>${BASIS.map(b => `<option ${b === val ? 'selected' : ''}>${b}</option>`).join('')}</select></span>` : `<input class="ui-input" id="f-${k}" value="${h(val)}" placeholder="${h(p)}" autocomplete="off" ${g ? 'aria-invalid="true"' : ''}>`}<p class="ui-error" id="e-${k}" ${g ? '' : 'hidden'}>${icon('alert', 'sm')}<span>${k === 'keep' ? 'Say when the time starts and how long it is' : k === 'n' ? 'Give it a name' : 'Still missing'}</span></p></div>`; }).join(''); const f = x && gaps(x)[0]; ui.open('one', by); $(`#f-${f || 'n'}`).focus(); }
+document.querySelector('main').addEventListener('click', e => { const n = e.target.closest('[data-n]'), r = e.target.closest('[data-x]'); if (n) { const [k, ...v] = n.dataset.n.split('|'), s = v.join('|'); sel = sel && sel[0] === k && sel[1] === s ? null : [k, s]; return keep(draw); } if (r) openOne(L.find(x => x.id === r.dataset.x), $('button', r) || r); });
+$('#sw').addEventListener('ui:change', e => { view = e.detail.value; draw(); }); $('#add').onclick = $('#add2').onclick = e => openOne(null, e.currentTarget);
+$('#of').addEventListener('submit', e => { e.preventDefault(); const v = {}; F.forEach(([k, , , m]) => { const t = $(`#f-${k}`).value.trim(); v[k] = m === 1 ? t.split(',').map(s => s.trim()).filter(Boolean).map(s => s[0].toUpperCase() + s.slice(1)) : t; }); if (!v.n) { $('#e-n').hidden = false; return $('#f-n').focus(); } const o = JSON.stringify(L), id = cur ? cur.id : 'x' + Date.now(); if (cur) Object.assign(cur, v); else L.push({ id, ...v }); ui.close('one'); draw(); setTimeout(() => ($(`#rows button[data-x="${id}"]`) || $('#sw button')).focus(), 50); const g = gaps(v); ui.toast(g.length ? `Saved. Still missing: ${g.map(k => MISS[k]).join(', ')}` : 'Saved, nothing missing', { action: 'Undo', onAction() { L = JSON.parse(o); draw(); } }); });
+function doc(by) { const G = L.filter(x => gaps(x).length); $('#db').innerHTML = `${G.length ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${n1(G.reduce((s, x) => s + gaps(x).length, 0), 'thing is', 'things are')} still missing</p><p>${G.map(x => `${h(x.n)}: ${gaps(x).map(k => MISS[k]).join(', ')}`).join('. ')}.</p></div></div>` : ''}<article class="ui-paper rec" tabindex="0" aria-label="The record"><div><h2 class="ui-title">Record of processing activities</h2><p>Harrow Street, 12 Harrow Street. Contact for privacy: Imogen Kerr, privacy@harrow.example</p><p>As of ${day(TODAY)} ${TODAY.slice(0, 4)}</p></div>${L.map((x, i) => `<section><h3>${i + 1}. ${h(x.n)}</h3><dl><dt>People</dt><dd>${h(x.who.join(', '))}</dd><dt>Data</dt><dd>${h(x.what)}</dd><dt>Allowed because</dt><dd>${h(x.basis) || '<b>Missing</b>'}</dd><dt>Kept in</dt><dd>${h(x.sys.join(', '))}</dd><dt>Goes to</dt><dd>${h(x.to.join(', ')) || 'Nobody outside'}</dd><dt>How long</dt><dd>${h(x.keep) || '<b>Missing</b>'}</dd></dl></section>`).join('')}</article>`; ui.open('doc', by); }
+$('#copy').onclick = e => doc(e.currentTarget); $('#dl').onclick = () => { ui.close('doc'); ui.toast(`Downloaded: record-of-processing-${TODAY}.pdf`); };
+if (state === 'by-system') sel = ['sys', 'Shop']; draw(); if (state === 'gap-open') openOne(L[1], $('button[data-x=news]')); if (state === 'copy') doc($('#copy'));
+</script>
+</body>
+</html>

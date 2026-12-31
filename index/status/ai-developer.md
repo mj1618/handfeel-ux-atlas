@@ -356,7 +356,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Prompt block in a document `prompt-block-in-a-document` | component | 22 | built | `prompt-libraries` | 1 of 1 | A ready request placed in a page; a reader presses it to start an AI chat about that page |
 | Release health `release-health` | screen | 22 | built | `releases` | 1 of 5 | Is the new version better or worse than the last |
 | Semantic model editor `semantic-model-editor` | screen | 22 | built | `report-builders` | 1 of 1 | Named measures and links for reports |
-| Access policy editor `access-policy-editor` | screen | 21 | mapped |  | 0 of 4 | Who may do what to which thing |
+| Access policy editor `access-policy-editor` | screen | 21 | built | `permissions` | 1 of 4 | Who may do what to which thing |
 | Zoom from summary to detail `answer-zoom` | component | 21 | reviewed | `pinch-to-fold-summary` | 0 of 3 | Slide between one line and the full story |
 | Branches and tags list `branch-list` | screen | 21 | built | `code-history-and-branches` | 1 of 3 | Which branches live, which can go |
 | Cloud workspace launcher `cloud-workspace-launcher` | screen | 21 | mapped |  | 0 of 2 | Start, stop and size a ready work machine |
@@ -396,7 +396,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Cache purge and rules `cdn-cache` | screen | 20 | built | `storage-and-backups` | 1 of 1 | Clear by path and see the hit rate |
 | Code minimap `code-minimap` | component | 20 | built | `code-navigation` | 1 of 2 | Tiny picture of the file with marks to jump to |
 | Code owners and reviewers `code-owners` | component | 20 | mapped |  | 0 of 2 | Who must look at which files |
-| Column masking rules `column-masking-rules` | component | 20 | mapped |  | 0 of 0 | Who sees full, part or none |
+| Column masking rules `column-masking-rules` | component | 20 | built | `permissions` | 1 of 1 | Who sees full, part or none |
 | Commit page `commit-page` | page | 20 | built | `code-history-and-branches` | 1 of 2 | One change with its message and files |
 | Connection colour label `connection-colour-label` | element | 20 | mapped |  | 0 of 0 | Colour that says live or test |
 | Containers and pods `container-list` | screen | 20 | mapped |  | 0 of 5 | What runs, how loaded and how often it restarted |
@@ -419,7 +419,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Tuning widgets for makers `tuning-widgets-for-makers` | component | 20 | built | `design-value-fields` | 1 of 1 | Small controls for fine work with snap and reset |
 | Rules file for coding agents `agent-rules-file` | component | 19 | mapped |  | 0 of 3 | Edit the notes an agent reads before it starts |
 | Agent team map `agent-team-map` | component | 19 | built | `agent-controls` | 1 of 4 | Which agent hands work to which |
-| Register of AI in use `ai-use-register` | screen | 19 | mapped |  | 0 of 2 | Which AI is used where, its risk, tests and owner |
+| Register of AI in use `ai-use-register` | screen | 19 | built | `risk-and-compliance` | 1 of 3 | Which AI is used where, its risk, tests and owner |
 | API collections `api-collections` | component | 19 | built | `api-explorers` | 2 of 2 | Requests kept in folders, run one after another |
 | Breakpoint `breakpoint` | element | 19 | built | `browser-dev-tools` | 1 of 4 | Mark where a program should stop, and when |
 | Build files list `build-files` | component | 19 | mapped |  | 0 of 1 | Things a build made, to fetch before they expire |

@@ -70,5 +70,5 @@ Switch on top, requests below. Delete and Accept fill the width under the name, 
 ## Also consider
 
 - [Profile visibility levels](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/profile-visibility-levels.md): Choose who sees your profile, from everyone to only you, and look at it as a stranger.
-- [Groups and followers](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md): Find a group, join it, meet who is in it, and arrange its page. See who follows whom.
+- [Groups and followers](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md): Find a group, join it, get the right rooms, meet who is in it, and see who follows whom.
 - [Block list](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/block-list.md): Everyone you blocked in one list with Unblock, and Block right at the message.

@@ -3,7 +3,7 @@
 
 The same sides are photographed at pick-up and return, and only what is new is asked about.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cars, vans, bikes, boats, tools and holiday homes: anything that comes back and can be scratched.
@@ -93,3 +93,4 @@ Its home. The two photos stand under each other, the five drawings in one row ab
 - [Car condition report](https://mj1618.github.io/handfeel-ux-atlas/index/types/vehicle-listings/car-condition-report.md) in Vehicle listings: Every scratch is a number on the car. Press one to see it close, with a ruler beside it.
 - [Trade-in from photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/photo-trade-in.md): Take four guided photos; the marks are found and a price range appears.
 - [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md): Go through the same checks on the spot, record what is wrong with proof, and get it put right.
+- Alternative to [Ask to borrow from a person](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/ask-to-borrow.md): Choose days and write why. The owner says yes, no or other days, then deposit, handover and return are clear.

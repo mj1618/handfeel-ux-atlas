@@ -3,7 +3,7 @@
 
 Each gap goes from cause and plan to proof, and only the auditor can close it.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The weeks after an audit, inspection or customer visit, with several people who put things right.
@@ -79,3 +79,4 @@ The list first; a finding opens as its own page with “All findings” on top.
 - [Corrective action from a failed check](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/corrective-action.md) in Inspections and safety checklists: Beside the failed check: who repairs it and by when; it closes only after a photo and your yes.
 - [Compliance checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/compliance-checklist.md): Every rule with pass, fail or needs proof; open one to add the proof or say what is wrong.
 - [Audit readiness overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/ready-for-the-audit.md): How far each set of rules is met, what falls due before the audit, and who holds the open points.
+- Alternative to [Branches by compliance score](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/branches-by-score.md): All shops with score, change and open points, the worst first. Press one to see what it has to repair.

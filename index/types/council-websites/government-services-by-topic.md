@@ -3,7 +3,7 @@
 
 Nine topics, then what it is about, then the services. No office names on the way.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: States and countries with hundreds of services
@@ -76,3 +76,5 @@ One level at a time, with a button back to the level above.
 - [Service start page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/service-start-page.md) in Landing pages: Plain text says what it does, time, cost and what you need, then one Start button.
 - [Section landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/section-landing-pages.md): Open an area and find the right page in it, or do the usual thing at once.
 - Alternative to [Ministry or department website](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/ministry-website.md): The latest decision first, then news, the minister, open plans and contacts.
+- Alternative to [Find my local council by postcode](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/find-my-council.md): Type a postcode and see your council, its number, and which of two councils does what.
+- Alternative to [Order a birth, death or marriage certificate](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/order-a-certificate.md): Four short steps, and the certificate itself fills in beside them as you type.

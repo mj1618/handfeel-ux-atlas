@@ -81,4 +81,4 @@ One day at a time, days as tabs, today first. Each kind of care is a heading wit
 
 - [Discharge planning checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/discharge-checklist.md): Tasks before a patient can leave, open ones first, each with its owner. The heading counts them.
 - [Stay timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/stay-timeline.md): The stay as one line: each ward and bed with its time. Move, discharge or correct it there.
-- [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md): See the right patient, what is dangerous for them, and write down the visit.
+- [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md): See the right patient, what is dangerous for them and what they want, and keep the record right.

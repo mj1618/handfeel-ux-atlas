@@ -3,7 +3,7 @@
 
 Scan a code to add a plan, say which one is for calls and data, and see the price abroad first.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wifi-and-vpn.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wifi-and-vpn.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones, tablets and laptops with a SIM, and the app of a mobile operator.

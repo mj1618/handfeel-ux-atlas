@@ -3,7 +3,7 @@
 
 Press a place on the drawing to comment there, then approve that version or request changes.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. 
 
 - Best for: Designs, plans, web pages, adverts, contracts and reports that go through two or more versions.

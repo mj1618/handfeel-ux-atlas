@@ -3,7 +3,7 @@
 
 Warnings stand as badges beside the name: red to act on, amber for care, plain to know.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The head of every patient record, and rows in lists. Start here.

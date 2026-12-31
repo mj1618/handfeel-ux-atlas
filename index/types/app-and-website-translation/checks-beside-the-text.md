@@ -3,7 +3,7 @@
 
 Faults such as a lost placeholder stand beside the field, each with a fix or Dismiss.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-and-website-translation.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-and-website-translation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Everyday translating, one text after the other.
@@ -78,5 +78,6 @@ Checks stand under the field and the button.
 - [List of failing checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-and-website-translation/list-of-failing-checks.md): Only the texts with a fault, grouped by what is wrong, each to fix or dismiss.
 - [Terms panel beside the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory/terms-panel-beside-the-text.md) in Terms and earlier translations: The agreed words for this sentence stand beside the field; press one to put it in.
 - [Code hints and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors.md): See what is wrong in your code, and what could come next, while you type.
+- Alternative to [Screenshot beside the text to translate](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-and-website-translation/screenshot-beside-the-text.md): The real screen stands beside the field, with this text outlined on it.
 - Alternative to [One box per plural form](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-and-website-translation/one-box-per-plural-form.md): A box for every form the language has, labelled with the numbers it is used for.
 - Alternative to [“Needs editing” tick box](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-and-website-translation/needs-editing-tick-box.md): One tick under the text says it is not right yet, and brings it back later.

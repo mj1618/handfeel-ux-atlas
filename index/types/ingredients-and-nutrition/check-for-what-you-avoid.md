@@ -3,7 +3,7 @@
 
 Say once what you avoid, then scan or paste any list and get yes, no or not sure, with the reason.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Allergies, diets and skin care: shopping apps, food shops with many brands, recipe apps.

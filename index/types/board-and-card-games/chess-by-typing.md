@@ -3,7 +3,7 @@
 
 Type a move such as Nf3. While you type, the moves that fit are listed and shown on the board.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Club players, fast games on a keyboard, and people who cannot see or point

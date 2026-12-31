@@ -3,7 +3,7 @@
 
 Stage, sound, light and screens as lanes over time. A red line for now runs through all of them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Planning and rehearsing: what must be ready before a cue, and what gets tight in a changeover.

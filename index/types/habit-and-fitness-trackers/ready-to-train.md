@@ -3,7 +3,7 @@
 
 One piece of advice for today, a score on a dial, and the reasons for it below.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Training apps with a watch or ring that is worn at night.
@@ -79,3 +79,5 @@ Advice and dial on top, then the session. Reasons are full-width rows.
 - [Last night's sleep in stages](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/last-night-in-stages.md): One sentence says what was unusual; a graph shows when you were awake, in REM, light or deep sleep.
 - [Health summary with cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/health-summary.md): One sentence says what is unusual today; below are the figures you picked.
 - [Activity rings](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/activity-rings.md): Three goals are three rings that close during the day; press one to see its hours.
+- Alternative to [First days while the tracker learns](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/first-days-of-learning.md): Shows how many nights are still missing, what each one unlocks, and what you can read today.
+- Alternative to [Health age against real age](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/body-age.md): The age of your body beside your real age, and which habits add or take away years.

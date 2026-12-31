@@ -3,7 +3,7 @@
 
 A bar that fills with the sound and turns red when it is too loud, from full width to one light.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Beside any recording, call or player: to see that sound comes in and is not too loud.

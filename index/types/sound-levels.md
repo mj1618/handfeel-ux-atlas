@@ -4,7 +4,7 @@
 Set how loud each sound is, so that everything is heard and nothing is distorted.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: fader, channel fader, volume slider, mixer, mixing desk, level meter, peak meter, audio level meter, VU meter, LED meter, meter bridge, loudness meter, LUFS meter, input gain, mic check, recording level.
+8 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: fader, channel fader, volume slider, mixer, mixing desk, level meter, peak meter, audio level meter, VU meter, LED meter, meter bridge, loudness meter, LUFS meter, input gain, mic check, recording level, mixing console, console view, audio faders, audio mixer strip, mixer channel strip, channel strip, multitrack mixer, sound mixer for video, roles and levels, submix, pan, A to B slider, cross fade, auto mix, fade between songs, auto mix queue.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a finished piece has to meet a loudness rule before it goes out: **Loudness meter (LUFS)** (`loudness-meter`). One figure for the whole piece, compared with the goal.
 - If somebody who is no sound expert is about to record or join a call: **Recording level check** (`recording-level-check`). It says in words whether the level is right, and can set it.
 - If many inputs must be watched at once: **Level meter** (`level-meter`). Its meter bridge puts 24 bars in one row and names the bad ones.
+- If five or more sounds hide each other, and loudness alone does not solve it: **Mixing desk** (`mixing-desk`). Tone, place and level of all sounds stand in rows, and one fader moves a whole group.
+- If one sound takes over from another, such as music and then a voice: **Crossfader** (`crossfader`). One movement does both, and neither a gap nor a jump is heard.
 
 ## Compare
 
@@ -26,6 +28,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Level meter | Is sound coming, too loud? | Nothing | This moment, highest peak | Little | Tiny to wide | Medium |
 | Track volume slider with meter inside | Which track is too loud? | Volume and mute | This moment | Little | One row per track | Medium |
 | Loudness meter (LUFS) | Does the piece meet the rule? | The whole piece at once | From start to end | Little: goal is named | A panel with a graph | High: must be calculated |
+| Mixing desk | Do all sounds fit together? | Tone, left or right, volume, solo | This moment | Some: takes a little practice | Wide: 100 px per sound | Highest |
+| Crossfader | How do I get across smoothly? | The balance of two sounds | This moment | None | One wide slider | Medium |
 | VU meter | Is it loud enough? | One level | Average of 0.3 seconds | Some: 0 is the goal | Large dial | Medium |
 
 ## Options
@@ -55,7 +59,17 @@ A slider in each row, and the sound runs along inside its track. Best for: Video
 One figure for the whole piece, how far it is from the goal, and a button that corrects it. Best for: Podcasts, adverts, videos and broadcasts, checked before they go out. Avoid when: People set levels while recording. This needs the finished piece.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels/loudness-meter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sound-levels/previews/loudness-meter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sound-levels/previews/loudness-meter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sound-levels/loudness-meter.html)
 
-### 6. VU meter (`vu-meter`)
+### 6. Mixing desk (`mixing-desk`)
+
+A strip for each sound with treble, bass, left or right, mute, solo and level, sorted into groups. Best for: Podcasts, video sound and songs with about five to thirty sounds that must fit together. Avoid when: There are two or three sounds and only their loudness matters: use a fader or a slider in the row.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels/mixing-desk.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sound-levels/previews/mixing-desk.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sound-levels/previews/mixing-desk-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sound-levels/mixing-desk.html)
+
+### 7. Crossfader (`crossfader`)
+
+One handle slides from the first sound to the second: one gets quieter while the other gets louder. Best for: From opening music to a voice, from one song to the next, from one camera’s sound to another. Avoid when: More than two sounds, or both must be set by themselves: use a fader for each.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels/crossfader.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sound-levels/previews/crossfader.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sound-levels/previews/crossfader-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sound-levels/crossfader.html)
+
+### 8. VU meter (`vu-meter`)
 
 A needle that swings slowly and shows the average loudness. Aim for 0. Best for: Recording speech at an even loudness, radio, and tools with the feel of studio gear. Avoid when: Short loud peaks matter, as in live recording. Add a peak light or use a bar.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels/vu-meter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sound-levels/previews/vu-meter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sound-levels/previews/vu-meter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sound-levels/vu-meter.html)
@@ -71,9 +85,11 @@ A needle that swings slowly and shows the average loudness. Aim for 0. Best for:
 - Showing the level before the fader without saying so. The meter then does not move with the fader.
 - A silent microphone that looks like a quiet one. After three seconds of nothing, say so and name the likely reason.
 - Reading every change out to a screen reader. Announce only a change of verdict.
+- A crossfader with straight lines for two different sounds. It gets quieter in the middle.
+- Solo that somebody forgot. Say in words that only one sound is heard.
 
 ## Often used with it
 
-[Sound editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing.md), [Video editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md), [Video recording](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md), [Beat and song makers](https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers.md), [Music and voice-over for videos](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-voice-for-videos.md), [Live stream pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-stream-pages.md), [Sliders and pads that show the effect](https://mj1618.github.io/handfeel-ux-atlas/index/types/sliders-and-pads.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [Music and podcast players](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.md), [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md)
+[Sound editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing.md), [Video editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md), [Video recording](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md), [Beat and song makers](https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers.md), [Music and voice-over for videos](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-voice-for-videos.md), [Live stream pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-stream-pages.md), [Sliders and pads that show the effect](https://mj1618.github.io/handfeel-ux-atlas/index/types/sliders-and-pads.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [Music and podcast players](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.md), [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md), [Playable piano, drums and DJ decks](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-instruments.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=sound-levels. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels.json

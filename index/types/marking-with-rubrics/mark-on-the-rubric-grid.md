@@ -3,7 +3,7 @@
 
 The whole rubric beside the work. Press the box that fits, and it is mark and reason in one.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marking-with-rubrics.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marking-with-rubrics.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marking by one or more people, from a class test to a training course
@@ -74,4 +74,5 @@ The work first, then each criterion with its levels as a list. Sum and Save stay
 - [Grading workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen/grading-workspace.md) in Education screens: One student's work beside the criteria. Give points, comment on the words, go to the next.
 - [Grade by question](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen/grade-by-question.md) in Education screens: One question, all answers. Those that say the same are in one group and get points together.
 - [Single-point rubric](https://mj1618.github.io/handfeel-ux-atlas/index/types/marking-with-rubrics/single-point-rubric.md): Only good work is described. Left you write what to work on, right what goes further.
+- Alternative to [Students mark each other’s work (peer review)](https://mj1618.github.io/handfeel-ux-atlas/index/types/marking-with-rubrics/students-mark-each-other.md): Each student marks three pieces without names, and the writer says if the answer was useful.
 - Alternative to [AI as second marker](https://mj1618.github.io/handfeel-ux-atlas/index/types/marking-with-rubrics/ai-second-marker.md): You mark first. Then you see only where the AI came to another level, and why.

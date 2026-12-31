@@ -3,7 +3,7 @@
 
 Cards with the faces of members, size and activity. Press Join on the card.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Communities, schools and customer forums with six to several hundred groups
@@ -85,4 +85,6 @@ One card per row. The order menu goes, the topics scroll sideways, the preview f
 
 - [Group page with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups/group-page-with-tabs.md): The group’s name and Join on top; posts, events, members and rules each in a tab.
 - [Community spaces with chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/forum-home-pages/community-spaces-with-chat.md) in Forum and community home pages: A list of rooms at the left; each opens as a running chat, with threads and kept answers.
+- Alternative to [Choose topics, get matching rooms (self-assign roles)](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups/pick-topics-get-rooms.md): Answer three questions, and only the rooms that fit open. Change your topics later at any time.
 - Alternative to [Private group with request to join](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups/private-group-request.md): Outsiders see what the group is and a short form. Organisers read the answers and let people in.
+- Alternative to [Small group finder: groups that meet near me](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups/meets-near-me-on-this-day.md): Choose evening, distance and who with, then ask the leader whether you may visit once.

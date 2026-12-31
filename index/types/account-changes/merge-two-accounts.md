@@ -3,7 +3,7 @@
 
 Both accounts side by side: pick which detail stays, and see what adds up and what ends.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People or firms who really used both accounts, and support staff who clean up
@@ -82,3 +82,4 @@ Each detail is a block with the two choices below each other, and the email of t
 - [Merge duplicate contacts](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/merge-duplicate-contacts.md) in Customer profiles and duplicates: Two contacts side by side: choose between what differs and see the result.
 - Alternative to [Move to a new phone number](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes/move-to-a-new-number.md): Old and new number, who is told, and a code; chats, groups and profile stay.
 - Alternative to [Change the kind of account](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes/change-the-kind-of-account.md): Pick business, shared or organisation; read what you get, lose and keep, then fill in only what is missing.
+- Alternative to [Change the country of an account](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes/move-to-another-country.md): Say why, clear what blocks the move, see what stays behind, then enter a new address and card.

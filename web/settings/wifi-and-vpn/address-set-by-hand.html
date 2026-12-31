@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network address, DNS and proxy by hand</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); color: var(--text); }
+h1, h2, h3, p, ol, dl, dd { margin: 0; } [hidden] { display: none !important; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; outline: 0; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+main { width: min(680px, 100% - 48px); margin-inline: auto; padding-block: 24px 56px; }
+.back { margin-left: -10px; margin-bottom: 4px; } .lead { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; }
+/* one part: its name, automatic or by hand, and what it is now */
+.part { padding: 20px 0; border-bottom: 1px solid var(--line); } .part:first-of-type { margin-top: 12px; }
+.part > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; } .part > header p { font-size: var(--fs-13); color: var(--text-muted); } .part > header > div:first-child { flex: 1 1 220px; min-width: 0; }
+.now { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 20px; margin-top: 14px; } .now dt { font-size: var(--fs-13); color: var(--text-muted); } .now dd { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.flds { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-top: 16px; } .flds > * { grid-column: span 2; min-width: 0; } .flds > .w3 { grid-column: span 3; } .flds > .w4 { grid-column: span 4; } .flds > .w6 { grid-column: 1 / -1; }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 24px; } .go p { flex: 1 1 260px; font-size: var(--fs-13); color: var(--text-muted); }
+/* the test: one line for each part, in the order in which they depend on each other */
+.test { margin-top: 20px; padding: 16px 20px 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .test ol { list-style: none; padding: 0; margin-top: 8px; } .test li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 7px 0; color: var(--text-muted); } .test li .st { font-size: var(--fs-13); text-align: right; } .test .is-ok, .test .is-bad, .test .is-run { color: var(--text); } .test .is-ok .ui-icon { color: var(--good); } .test .is-bad .ui-icon, .test .is-bad .st { color: var(--bad); } .test .is-bad { font-weight: var(--fw-medium); }
+.o { width: 10px; height: 10px; margin: 5px; border: 1.5px solid var(--line-field); border-radius: 50%; }
+.end { margin-top: 12px; } .end .ui-row { margin-top: 12px; flex-wrap: wrap; } .end .ui-alert { align-items: flex-start; }
+.try { margin-top: 28px; font-size: var(--fs-13); color: var(--text-muted); text-wrap: pretty; }
+@media (max-width: 640px) { main { width: calc(100% - 32px); padding-block: 12px 40px; } h1 { font-size: 22px; } .flds > *, .flds > .w3, .flds > .w4 { grid-column: 1 / -1; } .now { grid-template-columns: minmax(0, 1fr); gap: 4px; } .now > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; } .part > header .ui-segment { width: 100%; } .part > header .ui-segment button { flex: 1; } .go .ui-btn { flex: 1 1 100%; } .test { padding: 14px 16px 16px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="ui-btn ui-btn--ghost back" href="#wifi"><i data-ui-icon="chevron-left sm"></i>Pellrowe-Office</a>
+  <h1 id="h" tabindex="-1">Address, DNS and proxy</h1>
+  <p class="lead" id="lead"></p>
+  <form id="f" novalidate>
+  <section class="part" aria-labelledby="ha"><header><div><h2 id="ha">IP address</h2><p id="ta"></p></div><span class="ui-segment" role="group" aria-label="IP address" id="a"><button type="button" aria-pressed="false" data-value="auto">Automatic</button><button type="button" aria-pressed="true" data-value="hand">By hand</button></span></header>
+    <dl class="now" id="a-auto" hidden><div><dt>This laptop</dt><dd>10.0.4.27</dd></div><div><dt>Subnet mask</dt><dd>255.255.255.0</dd></div><div><dt>Router</dt><dd>10.0.4.1</dd></div></dl>
+    <div class="flds" id="a-hand"><div class="ui-field"><label class="ui-label" for="ip">This laptop</label><input class="ui-input" id="ip" inputmode="decimal" autocomplete="off" spellcheck="false"></div><div class="ui-field"><label class="ui-label" for="mask">Subnet mask</label><input class="ui-input" id="mask" inputmode="decimal" autocomplete="off" spellcheck="false"></div><div class="ui-field"><label class="ui-label" for="gw">Router</label><input class="ui-input" id="gw" inputmode="decimal" autocomplete="off" spellcheck="false"></div></div></section>
+  <section class="part" aria-labelledby="hd"><header><div><h2 id="hd">Name servers (DNS)</h2><p id="td"></p></div><span class="ui-segment" role="group" aria-label="Name servers" id="d"><button type="button" aria-pressed="true" data-value="auto">Automatic</button><button type="button" aria-pressed="false" data-value="hand">By hand</button></span></header>
+    <dl class="now" id="d-auto"><div><dt>First</dt><dd>10.0.4.1</dd></div><div><dt>Second</dt><dd>None</dd></div></dl>
+    <div class="flds" id="d-hand" hidden><div class="ui-field w3"><label class="ui-label" for="d1">First</label><input class="ui-input" id="d1" inputmode="decimal" autocomplete="off" spellcheck="false"></div><div class="ui-field w3"><label class="ui-label" for="d2">Second <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="d2" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="d2-h"><p class="ui-help" id="d2-h">Asked when the first does not answer.</p></div></div></section>
+  <section class="part" aria-labelledby="hp"><header><div><h2 id="hp">Proxy</h2><p id="tp"></p></div><span class="ui-segment" role="group" aria-label="Proxy" id="p"><button type="button" aria-pressed="true" data-value="off">Off</button><button type="button" aria-pressed="false" data-value="script">Set-up script</button><button type="button" aria-pressed="false" data-value="hand">By hand</button></span></header>
+    <div class="flds" id="p-script" hidden><div class="ui-field w6"><label class="ui-label" for="sc">Script address</label><input class="ui-input" id="sc" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://proxy.pellrowe.example/office.pac"></div></div>
+    <div class="flds" id="p-hand" hidden><div class="ui-field w4"><label class="ui-label" for="px">Proxy address</label><input class="ui-input" id="px" autocomplete="off" spellcheck="false" placeholder="proxy.pellrowe.example"></div><div class="ui-field"><label class="ui-label" for="port">Port</label><input class="ui-input" id="port" inputmode="numeric" autocomplete="off" placeholder="8080"></div><div class="ui-field w6"><label class="ui-label" for="ex">Go straight to <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="ex" autocomplete="off" spellcheck="false" aria-describedby="ex-h"><p class="ui-help" id="ex-h">Addresses that do not use the proxy, with commas between them.</p></div></div></section>
+  <div class="go"><button class="ui-btn ui-btn--primary" id="go">Test and save</button><button class="ui-btn" type="button" id="auto">Make everything automatic</button><p id="say">Your old settings stay in use until the test has passed.</p></div>
+  </form>
+  <section class="test" id="test" aria-labelledby="th" hidden><h2 id="th" tabindex="-1" style="outline:0"></h2><ol id="steps"></ol><div class="end" id="end"></div></section>
+  <p class="try">Example data. To see a test fail: router 10.0.4.9, address 10.0.4.30, name server 10.0.4.7, or any proxy port except 8080.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), I = ui.icon, esc = ui.escape;
+const AUTO = { a: 'auto', d: 'auto', p: 'off', ip: '10.0.4.27', mask: '255.255.255.0', gw: '10.0.4.1', d1: '10.0.4.1', d2: '', sc: '', px: '', port: '', ex: '*.pellrowe.example, 10.0.4.0' };
+const KEYS = Object.keys(AUTO), SEG = ['a', 'd', 'p'], IN = KEYS.slice(3), USE = { a: { hand: ['ip', 'mask', 'gw'] }, d: { hand: ['d1', 'd2'] }, p: { script: ['sc'], hand: ['px', 'port', 'ex'] } };
+let saved, before, way, run = 0, busy = false;
+const read = () => ({ ...way, ...Object.fromEntries(IN.map((k) => [k, $(k).value.trim()])) });
+const live = (v) => SEG.flatMap((s) => [s, ...(USE[s][v[s]] ?? [])]), same = (x, y) => live(x).join() === live(y).join() && live(x).every((k) => x[k] === y[k]);
+/* the texts beside the headings, and the name of the button */
+function look() { const v = read(), dirty = !same(v, saved);
+  SEG.forEach((s) => { $(s).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v[s])); ['auto', 'hand', 'script'].forEach((k) => { const e = $(`${s}-${k}`); if (e) e.hidden = v[s] !== k; }); });
+  $('ta').textContent = v.a === 'auto' ? 'The router gives this laptop an address' : 'This laptop always keeps the same address'; $('td').textContent = v.d === 'auto' ? 'Turn names into addresses. The router chooses them' : 'Turn names into addresses. You choose them';
+  $('tp').textContent = v.p === 'off' ? 'Straight to the internet, without a computer in between' : v.p === 'script' ? 'A script from your company says what goes where' : 'Everything goes through one computer first';
+  const byhand = [saved.a !== 'auto' && 'the address', saved.d !== 'auto' && 'DNS', saved.p !== 'off' && 'the proxy'].filter(Boolean);
+  $('lead').textContent = byhand.length ? `In use now: ${byhand.join(' and ')} set by hand.` : 'In use now: everything comes from the router.';
+  if (!busy) { $('go').textContent = dirty ? 'Test and save' : 'Test'; $('say').textContent = dirty ? 'Your old settings stay in use until the test has passed.' : 'Nothing has been changed.'; }
+  $('auto').hidden = v.a === 'auto' && v.d === 'auto' && v.p === 'off' && !dirty; }
+const put = (v) => { way = { a: v.a, d: v.d, p: v.p }; IN.forEach((k) => { $(k).value = v[k]; err(k, ''); }); look(); };
+function err(k, t) { const i = $(k), f = i.closest('.ui-field'); let e = f.querySelector('.ui-error'); if (!t) { e?.remove(); i.removeAttribute('aria-invalid'); i.setAttribute('aria-describedby', f.querySelector('.ui-help')?.id ?? ''); return; }
+  if (!e) { e = document.createElement('p'); e.className = 'ui-error'; e.id = `${k}-e`; f.append(e); } e.innerHTML = `${I('alert', 'sm')}<span>${esc(t)}</span>`; i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', `${k}-e`); }
+const n4 = (t) => { const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(t); return m && m.slice(1).every((x) => +x < 256) ? m.slice(1).reduce((s, x) => s * 256 + +x, 0) : null; };
+/* what is wrong with a field, in words that say how to write it */
+function wrong(k, v) { const t = v[k];
+  if (['ip', 'gw', 'd1', 'd2'].includes(k)) { if (!t) return k === 'd2' ? '' : 'Write the address, such as 10.0.4.1'; if (n4(t) === null) return 'Four numbers up to 255, with dots between them'; }
+  if (k === 'mask' && !/^1+0+$/.test((n4(t) ?? 0).toString(2).padStart(32, '0'))) return 'Usually 255.255.255.0';
+  if (k === 'gw' && n4(v.ip) !== null && !wrong('mask', v) && ((n4(v.ip) & n4(v.mask)) >>> 0) !== ((n4(t) & n4(v.mask)) >>> 0)) return `Must be in the same network as ${v.ip}`;
+  if (k === 'gw' && t === v.ip) return 'The router needs its own address';
+  if (k === 'sc' && !/^https?:\/\/\S+\.\S+/.test(t)) return 'Write the whole address, starting with https://';
+  if (k === 'px' && !/^[\w-]+(\.[\w-]+)+$/.test(t)) return 'Write a name or a number, without https://';
+  if (k === 'port' && !(+t > 0 && +t < 65536)) return 'A number up to 65535'; return ''; }
+const fields = (v) => SEG.flatMap((s) => USE[s][v[s]] ?? []);
+/* the parts depend on each other, so the test stops at the first that fails */
+const plan = (v) => [
+  v.a === 'hand' && { t: 'No other device has this address', ok: 'Free', bad: v.ip === '10.0.4.30' && ['Taken', `PRINTER-4F21 already uses ${v.ip}. Choose another last number.`, 'ip'] },
+  { t: 'The router answers', ok: '3 ms', bad: v.a === 'hand' && v.gw !== '10.0.4.1' && ['No answer', `Nothing answers at ${v.gw}. Look at the label under the router, or ask who gave you the number.`, 'gw'] },
+  { t: 'Name servers find addresses', ok: '18 ms', bad: v.d === 'hand' && v.d1 === '10.0.4.7' && !v.d2 && ['No answer', `${v.d1} does not answer. Without it no website opens by its name.`, 'd1'] },
+  v.p !== 'off' && { t: 'The proxy lets you through', ok: 'Yes', bad: v.p === 'hand' && v.port !== '8080' && ['Refused', `${v.px} does not listen on port ${v.port}. Your company’s IT knows the right one.`, 'port'] },
+  { t: 'The internet can be reached', ok: '24 ms' }].filter(Boolean);
+const line = (s, st, r) => `<li class="is-${st}">${st === 'ok' ? I('check-circle') : st === 'bad' ? I('x-circle') : st === 'run' ? '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Testing"></span>' : '<span class="o"></span>'}<span>${s.t}</span><span class="st ui-num">${r ?? ''}</span></li>`;
+const paint = (P, at, bad) => { $('steps').innerHTML = P.map((s, i) => i < at ? line(s, 'ok', s.ok) : i > at ? line(s, 'no', bad ? 'Not tested' : '') : bad ? line(s, 'bad', s.bad[0]) : line(s, 'run')).join(''); };
+const box = (kind, icon, title, text, btns) => `<div class="ui-alert ui-alert--${kind}">${I(icon)}<div class="ui-alert__body"><p class="ui-alert__title">${title}</p><p>${esc(text)}</p></div></div><div class="ui-row">${btns}</div>`;
+function finish(P, v, bad) { busy = false; $('go').removeAttribute('aria-busy'); const old = saved, ch = !same(v, old);
+  if (bad) { const [, why, k] = bad; err(k, why.split('. ')[0]); $('th').textContent = `Stopped at step ${P.findIndex((s) => s.bad) + 1} of ${P.length}`; $('end').innerHTML = box('bad', 'x-circle', ch ? 'Not saved. You are still online with your old settings' : 'These settings do not work', why, `<button class="ui-btn" data-do="fix" data-k="${k}">Correct it</button><button class="ui-btn ui-btn--ghost" data-do="${ch ? 'anyway' : 'auto'}">${ch ? 'Save anyway' : 'Make everything automatic'}</button>`); }
+  else { $('th').textContent = 'Everything works'; if (ch) { before = old; saved = v; } $('end').innerHTML = ch ? box('good', 'check-circle', 'Saved and in use', 'This laptop uses the new settings on Pellrowe-Office. Other networks are not touched.', '<button class="ui-btn" data-do="back">Go back to the old settings</button>') : ''; }
+  look(); ui.say(`${$('th').textContent}. ${$('end').querySelector('.ui-alert__title')?.textContent ?? ''}`); }
+function start(now) { const v = read(), P = plan(v), id = ++run, stop = P.findIndex((s) => s.bad); $('test').hidden = false; $('end').innerHTML = '';
+  if (now) { paint(P, stop < 0 ? P.length : stop, stop >= 0); return finish(P, v, P[stop]?.bad); }
+  busy = true; $('go').setAttribute('aria-busy', 'true'); $('th').textContent = 'Testing'; let i = 0; paint(P, 0); $('test').scrollIntoView({ block: 'nearest' });
+  const next = () => { if (id !== run) return; if (i === stop) { paint(P, i, true); finish(P, v, P[i].bad); } else if (++i === P.length) { paint(P, i); finish(P, v); } else { paint(P, i); return setTimeout(next, 550); } $('th').focus({ preventScroll: true }); $('test').scrollIntoView({ block: 'nearest' }); }; setTimeout(next, 550); }
+const halt = () => { run++; busy = false; $('go').removeAttribute('aria-busy'); $('test').hidden = true; };
+$('f').addEventListener('ui:change', (e) => { if (!SEG.includes(e.target.closest('.ui-segment')?.id)) return; const s = e.target.closest('.ui-segment').id; way[s] = e.detail.value; halt(); if (s === 'd' && way.d === 'hand' && !$('d1').value) $('d1').value = '10.0.4.1'; look(); });
+$('f').addEventListener('input', (e) => { err(e.target.id, ''); halt(); look(); });
+$('f').addEventListener('focusout', (e) => { const k = e.target.id; if (!IN.includes(k) || !e.target.value.trim()) return; setTimeout(() => { if (!busy && $('test').hidden && document.activeElement !== e.target) err(k, wrong(k, read())); }, 250); });
+$('f').addEventListener('submit', (e) => { e.preventDefault(); if (busy) return; const v = read(); let first; fields(v).forEach((k) => { const t = wrong(k, v); err(k, t); if (t) first ??= k; }); if (first) { $('test').hidden = true; $(first).focus(); return ui.say($(`${first}-e`).textContent); } start(); });
+const automatic = () => { halt(); before = saved; const old = read(); saved = { ...AUTO }; put(saved); $('h').focus({ preventScroll: true }); ui.toast('Everything comes from the router again', { action: 'Undo', onAction() { saved = before; put(old); } }); };
+$('auto').onclick = automatic;
+$('end').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'), d = b?.dataset.do; if (!d) return; if (d === 'fix') { $(b.dataset.k).focus(); $(b.dataset.k).select(); } if (d === 'auto') automatic();
+  if (d === 'back') { saved = before; put(saved); halt(); $('go').focus(); ui.toast('The old settings are in use again'); }
+  if (d === 'anyway') { before = saved; saved = read(); look(); $('th').textContent = 'Saved, but not working'; $('end').innerHTML = box('warn', 'alert', 'This laptop is offline', 'It stays offline until the settings fit the network.', '<button class="ui-btn" data-do="back">Go back to the old settings</button>'); $('end').querySelector('button').focus(); } });
+document.addEventListener('ui:state', () => { const s = ui.state, hand = { ...AUTO, a: 'hand', ip: '10.0.4.40' }; halt(); saved = s === 'everything-automatic' ? { ...AUTO } : hand; put(saved); queueMicrotask(() => { const set = (o) => { put({ ...saved, ...o }); };
+  if (s === 'router-does-not-answer') { set({ gw: '10.0.4.9' }); start(true); } if (s === 'address-taken') { set({ ip: '10.0.4.30' }); start(true); } if (s === 'proxy-by-hand') set({ p: 'hand', px: 'proxy.pellrowe.example', port: '8080' });
+  if (s === 'saved') { set({ d: 'hand', d1: '10.0.4.1', d2: '10.0.4.2' }); start(true); } if (s === 'wrong-number') { set({ ip: '10.0.4.400', gw: '10.0.5.1' }); fields(read()).forEach((k) => err(k, wrong(k, read()))); } if (s === 'offline') { set({ gw: '10.0.4.9' }); start(true); $('end').querySelector('[data-do="anyway"]').click(); } }); });
+</script>
+</body>
+</html>

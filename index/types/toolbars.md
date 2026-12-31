@@ -3,8 +3,8 @@
 
 Reach the tools for what is on screen, with the most used closest.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: toolbars/status-bar-at-the-bottom, toolbars/choose-your-buttons, toolbars/hold-a-key-for-another-tool, toolbars/tools-that-share-a-button, toolbars/keys-for-the-other-hand.
-12 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: toolbar, command bar, action bar, menu bar, menubar, ribbon, floating toolbar, bubble menu, formatting bar, contextual toolbar, tool palette, toolbox, overflow menu, responsive toolbar, selection toolbar, tabbed toolbar, icon bar, app menu, status bar, bottom status strip, info bar, footer bar, app status footer, phone status bar, editor status bar, bottom strip, status bar message, hint line, tool group flyout, nested tools, long-press tool menu, customise toolbar, customize toolbar, quick access toolbar, toolbar editor, toolbar customiser, edit toolbar, pin tools, temporary tool switch, spring-loaded tool, hold key for tool, quasimode, hold space to pan, touch key column, on-screen modifier keys, touch docker, edge keyboard, modifier keys for tablets, left-handed toolbar.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: toolbars/status-bar-at-the-bottom, toolbars/choose-your-buttons, toolbars/hold-a-key-for-another-tool, toolbars/tools-that-share-a-button, toolbars/state-of-all-systems-on-top, toolbars/keys-for-the-other-hand.
+13 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: toolbar, command bar, action bar, menu bar, menubar, ribbon, floating toolbar, bubble menu, formatting bar, contextual toolbar, tool palette, toolbox, overflow menu, responsive toolbar, selection toolbar, tabbed toolbar, icon bar, app menu, status bar, bottom status strip, info bar, footer bar, app status footer, phone status bar, editor status bar, bottom strip, status bar message, hint line, tool group flyout, nested tools, long-press tool menu, customise toolbar, customize toolbar, quick access toolbar, toolbar editor, toolbar customiser, edit toolbar, pin tools, temporary tool switch, spring-loaded tool, hold key for tool, quasimode, hold space to pan, touch key column, on-screen modifier keys, touch docker, edge keyboard, modifier keys for tablets, left-handed toolbar, global status bar, mission header, system status bar, monitoring icons, operations header, system health bar.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people use it for hours every day, and each of them needs other tools: **Customisable toolbar** (`choose-your-buttons`). Everybody puts their own five in reach. Start with a good usual set: most people never change it.
 - If people draw for hours and change the tool for a second, again and again: **Hold a key for another tool** (`hold-a-key-for-another-tool`). They hold a key and let go. Nobody has to go back to the pen.
 - If people draw with a pen on a tablet and miss Shift and Undo: **Key column for the other hand (tablet)** (`keys-for-the-other-hand`). The other hand holds a key while the pen stays on the page.
+- If a failure anywhere must be seen on every page, by people who can act on it: **Global status bar** (`state-of-all-systems-on-top`). It stays above all pages, says what is not fine in words, and shows who looks at it.
 
 ## Compare
 
@@ -37,6 +38,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Customisable toolbar | 5 to 20, chosen by each | 1, once it is set up | Yes: you put it there | One row, a panel while choosing | Tick a list, no dragging |
 | Hold a key for another tool | 5 to 12, and 3 to borrow | 0: a key, no way there | No, keys need a hint | The palette and a small bar | Keys to hold or tap |
 | Tool group flyout | 10 to 40, in groups | 2, or 3 inside a group | Only the last one used | Narrow column at the side | Row at the bottom, opens upwards |
+| Global status bar | 5 to 7 systems, few tools | 1, for a state or alarm | Yes, always on top | One dark row above | Worst system, alarms and clock |
 | Key column for the other hand (tablet) | 5 keys beside the tools | 0: hold with the other hand | Yes, large with words | Column of 90 px | Narrow column, tools below |
 
 ## Options
@@ -96,7 +98,12 @@ Hold E and the pen is an eraser. Let go and it is a pen again. Best for: Drawing
 Similar tools share one button. It shows the last one used; hold it to see the others. Best for: Drawing, marking and design tools with 10 to 40 tools and little room. Avoid when: There is room for every tool, or people come once a month: use a plain tool palette.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/tools-that-share-a-button.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/tools-that-share-a-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/tools-that-share-a-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/tools-that-share-a-button.html)
 
-### 12. Key column for the other hand (tablet) (`keys-for-the-other-hand`)
+### 12. Global status bar (`state-of-all-systems-on-top`)
+
+A dark bar above every page: a mark for each system, open alarms, the clock and who is on duty. Best for: Control rooms, shop operations, hospitals and warehouses, where people work on many pages and something can fail. Avoid when: Products for customers, or teams that never act on a failure. A status page is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/state-of-all-systems-on-top.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/state-of-all-systems-on-top.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/state-of-all-systems-on-top-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/state-of-all-systems-on-top.html)
+
+### 13. Key column for the other hand (tablet) (`keys-for-the-other-hand`)
 
 Large Shift, Erase, Move and Undo keys at the side: one hand holds them, the other draws. Best for: Drawing, plans and photo work on a tablet with a pen, where no keyboard is near. Avoid when: A keyboard is always there, or people only tap and type. The column takes 90 px of width.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/keys-for-the-other-hand.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/keys-for-the-other-hand.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/keys-for-the-other-hand-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/keys-for-the-other-hand.html)
@@ -122,6 +129,7 @@ Large Shift, Erase, Move and Undo keys at the side: one hand holds them, the oth
 - Choosing tools as a cure for a bad usual set. Few people ever open it.
 - A held key that gives the tool back too early. Judge by time held, not by whether something was drawn.
 - A tool that can only be reached by holding a key. Some people cannot hold one: offer a press as well.
+- A system that stopped answering and is still shown as fine. Show it as unknown, with the time you last knew.
 
 ## Test results
 

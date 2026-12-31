@@ -3,7 +3,7 @@
 
 Press pictures you like. The page shows who works in that style, when they are free, and sends them your idea.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Work where the hand matters: tattoos, piercing, hair colour, portrait photographers, make-up artists, illustrators
@@ -92,3 +92,4 @@ Two pictures across, styles in a row that slides. After the first press a bar at
 - [Music school website by instrument and teacher](https://mj1618.github.io/handfeel-ux-atlas/index/types/class-and-studio-websites/music-school-teachers.md) in Yoga studio, music, language and driving school websites: Press an instrument: its teachers appear, each with the times they have free every week.
 - [Profile with next free times](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages/profile-with-free-times.md) in Staff profile pages: Who she is on the left, her next free times on the right; book without leaving the page.
 - [Portfolio by room, for interior designers](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/room-by-room.md) in Portfolio pages: Choose kitchen or bedroom, compare it across all homes, and send the ones you like.
+- Alternative to [Recording studio website, hear the work first](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/hear-the-work-first.md): Press what you want to record, hear a piece made here, then see its room, engineer and free hours.

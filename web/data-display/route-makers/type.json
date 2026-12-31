@@ -3,7 +3,7 @@
   "name": "Route makers and recorded tracks",
   "section": "data-display",
   "job": "Draw your own walk, run or ride on a map, take it along without internet, and follow or replay it.",
-  "summary": "Route builder, freehand drawing, round trips, offline maps by area or region, following and replay.",
+  "summary": "Route builder, freehand drawing, round trips, offline maps, following by map or by sound, and replay.",
   "usefulness": 23,
   "aka": [
     "route builder",
@@ -22,7 +22,12 @@
     "3D flyover",
     "backtrack",
     "track back route",
-    "breadcrumb trail"
+    "breadcrumb trail",
+    "audio beacon",
+    "sound navigation",
+    "sonar ping",
+    "walk by sound",
+    "spatial audio navigation"
   ],
   "tags": [
     "map",
@@ -31,7 +36,8 @@
     "running",
     "walking",
     "cycling",
-    "offline"
+    "offline",
+    "sound"
   ],
   "decide": [
     {
@@ -63,6 +69,11 @@
       "if": "Somebody walks and needs to know where to go now",
       "use": "follow-and-track-back",
       "because": "The next turn is large, leaving the route is noticed, and the way back is one press."
+    },
+    {
+      "if": "People cannot or do not want to look at a screen on the way",
+      "use": "follow-by-sound",
+      "because": "The sound comes from the side to turn to, so eyes and hands stay free."
     },
     {
       "if": "The walk is over and people want to see it again or show it",
@@ -135,6 +146,14 @@
         "Yes",
         "Shows where you live",
         "Medium"
+      ],
+      "follow-by-sound": [
+        "On the way",
+        "Turn to the sound, walk",
+        "The direction, by ear",
+        "Yes, and without sight",
+        "Noise, no headphones",
+        "High: position and compass"
       ]
     }
   },
@@ -157,7 +176,8 @@
     "An offline map whose edge cuts the route. Compare the two and offer to fit the frame.",
     "Showing raw GPS points as a zigzag. Hold the position to the route when it is near, and let go when it is not.",
     "Holding the position to the route for too long. The person is then lost and the map says all is well.",
-    "Replays that start and end at the front door. Leave out the first and last 200 m when it is shared."
+    "Replays that start and end at the front door. Leave out the first and last 200 m when it is shared.",
+    "Sound that hides the traffic. Use short sounds with silence between them, and advise headphones that leave the ear open."
   ],
   "usedIn": [
     "workout-tracking",
@@ -234,6 +254,22 @@
       "url": "https://support.apple.com/en-gw/guide/watch/apd25bfcec3f/watchos",
       "publisher": "Apple",
       "howUsed": "Record the path, then retrace it to the start. Basis for the way back in follow-and-track-back.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Microsoft Soundscape: features",
+      "url": "https://microsoft.com/en-us/research/product/soundscape/features",
+      "publisher": "Microsoft Research",
+      "howUsed": "An audio beacon in 3D sound that is heard from where the place is, with the movement of the head followed by some headphones. Basis for follow-by-sound.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Game accessibility guidelines: full list",
+      "url": "https://gameaccessibilityguidelines.com/full-list/",
+      "publisher": "Game accessibility guidelines",
+      "howUsed": "Sonar-style sound map, voiced directions and surround sound as ways to find a place without seeing it.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -953,6 +989,122 @@
       ],
       "height": 760,
       "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "follow-by-sound",
+      "name": "Follow a way by sound",
+      "usefulness": 18,
+      "idea": "A sound comes from the side you have to turn to and gets faster when you are near.",
+      "bestFor": "Blind and partly sighted walkers, runners, and anybody who keeps the phone in the pocket.",
+      "avoidWhen": "Loud streets, places with a turn every few metres, or people without stereo headphones.",
+      "tradeoffs": {
+        "gains": [
+          "Eyes and hands stay free",
+          "The direction is felt at once, without words such as “north-east”",
+          "Works with the screen off"
+        ],
+        "costs": [
+          "Needs headphones and a good compass",
+          "Says nothing about steps, holes or traffic",
+          "In front and behind sound alike without help"
+        ]
+      },
+      "seenIn": [
+        "Microsoft Soundscape",
+        "Games with a sonar-style sound map"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Large words: the direction, such as “To your right”",
+          "Under them the distance to the next bend",
+          "A circle with you in the middle, seen from above. The top is where you look; a grey wedge there is the right direction, and a loudspeaker stands on the side the sound comes from",
+          "Three buttons: Start walking, Where am I?, Mute",
+          "The last spoken sentence as text",
+          "A map at the side for somebody who walks along. It has no controls"
+        ],
+        "flow": [
+          "Put on headphones and press Start walking. The voice says the direction and the distance",
+          "The sound comes from the right: turn right until it is in front of you. A second, higher note then joins it",
+          "Walk. The sound gets faster the nearer you are",
+          "At the bend two rising notes play, the voice says where it goes on, and the sound moves to the next bend",
+          "At the end three rising notes play and the sound stops"
+        ],
+        "behaviour": [
+          "The sound stands at the next bend, never at the far end, so that walking to it keeps you within about 15 m of the path",
+          "One short note at a time: every 1.4 s from about 200 m, every 0.3 s right beside it",
+          "Within 15 degrees to either side counts as straight ahead: a second note an octave higher follows",
+          "Behind you the note is lower and duller, because ears alone cannot tell front from back",
+          "Direction words: up to 15 degrees “Straight ahead”, up to 50 “A little to the right”, up to 130 “To your right”, up to 165 “Behind you, to the right”, then “Behind you”",
+          "A bend counts as reached within 12 m. When you cut a corner and the next bend is nearer, that one takes over",
+          "More than 40 m from the path: the voice says so and the sound moves to the nearest place on the path until you are back",
+          "Walking towards water stops with two falling notes and “The lake is in front of you”",
+          "While the voice speaks the notes go on quietly under it",
+          "Nothing sounds before the first press. Mute stops notes and voice, and the words stay on the screen"
+        ],
+        "states": [
+          "At the side: words, distance, loudspeaker in the circle",
+          "Straight ahead: the wedge at the top is coloured",
+          "Behind you",
+          "Off the path: “70 m back to the path”",
+          "Near: fast notes",
+          "There: no loudspeaker, “Walk it again”"
+        ],
+        "keyboard": [
+          "Left and right arrow on the circle: turn 10 degrees. Page up and down: 45 degrees (in the demo, in place of turning yourself)",
+          "Tab and Enter for the three buttons"
+        ],
+        "phone": "Made for the pocket. The three buttons are large and at the thumb, the map lies below. A press on the headphones mutes, two presses say where you are.",
+        "a11y": [
+          "Every sound has the same thing in words on the screen, for people who hear on one side only",
+          "The circle is a slider whose value is read as “The sound is to your right”",
+          "The voice reads the sentence; when there is none, the screen reader gets it",
+          "The map is left out for screen readers, because it adds nothing"
+        ],
+        "copy": [
+          "Direction first, then distance: “To your right, 130 m.”",
+          "“You are 50 m off the path. The sound leads you back.” Never “wrong”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same in the pocket, with the compass of the phone or of the headphones"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Taps on the wrist: two for left, three for right, faster when near"
+        },
+        {
+          "formFactor": "headphones",
+          "ref": "",
+          "how": "Headphones that follow the head give the direction even while you stand still"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "route-makers/follow-and-track-back",
+          "how": "For people who can look: the next turn in large words on the map"
+        }
+      ],
+      "alternatives": [
+        "route-makers/follow-and-track-back",
+        "workout-tracking/live-run-map"
+      ],
+      "states": [
+        "default",
+        "straight-ahead",
+        "behind-you",
+        "off-the-path",
+        "near",
+        "arrived"
+      ],
+      "height": 760,
+      "width": "full",
       "apps": [
         "any"
       ]

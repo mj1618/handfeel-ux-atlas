@@ -3,7 +3,7 @@
 
 See the product with somebody else’s access, and ask why something is hidden.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
 Rebuild it with the product's own components. 
 
 - Best for: Checking a new role before giving it out, and answering “I cannot find Reports”.

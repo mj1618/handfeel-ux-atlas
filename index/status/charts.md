@@ -275,7 +275,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Cash runway chart `cash-runway-chart` | component | 20 | mapped |  | 0 of 2 | How many months the money lasts at this pace |
 | Change point marker `change-point-marker` | element | 20 | built | `chart-tools` | 1 of 1 | Marks where a trend became another one |
 | Draggable chart point `draggable-chart-point` | element | 20 | built | `chart-controls` | 1 of 3 | Change a plan by moving the marks |
-| Driver scorecard `driver-scorecard` | component | 20 | mapped |  | 0 of 3 | A driver's score with braking, speed and phone use |
+| Driver scorecard `driver-scorecard` | component | 20 | built | `fleet-vehicles` | 1 of 4 | A driver's score with braking, speed and phone use |
 | Endpoint performance table `endpoint-performance-table` | screen | 20 | mapped |  | 0 of 2 | Speed, errors and calls per page or endpoint |
 | Error budget `error-budget` | component | 20 | mapped |  | 0 of 4 | Trouble still allowed before the promise is broken |
 | Exchange rate chart `exchange-rate-chart` | component | 20 | built | `send-money` | 1 of 3 | Rate over time with high, low and today |

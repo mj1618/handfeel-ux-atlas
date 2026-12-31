@@ -3,7 +3,7 @@
 
 A card lists what is due for this patient and why. Order it, put it off, or say why not.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Family doctors and clinics that must not miss screening, vaccines and yearly checks.

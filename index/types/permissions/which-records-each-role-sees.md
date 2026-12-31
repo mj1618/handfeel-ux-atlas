@@ -3,7 +3,7 @@
 
 Set None, Own, Team or All for each kind of record, and see the list one person is left with.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: CRM, sales, help desk and clinic software where everybody uses the same pages but not the same records.
@@ -88,3 +88,4 @@ Each kind is a block: name, the four levels across the full width, may change un
 - [Access level per area](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/access-levels-by-area.md): Set None, View, Edit or Full for each area of the product.
 - [Access checker (can this person do this?)](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/can-this-person-do-this.md): Choose a person, an action and a record. You get yes or no, and the path that leads there.
 - [Access by source](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/where-access-comes-from.md) in Sharing and access: Shows how each person gets in: added, through the project, or by working here.
+- Alternative to [Full, part or hidden values per role (column masking)](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/full-part-or-hidden.md): For one column, each role gets the full value, a part like the last 4 digits, or nothing.

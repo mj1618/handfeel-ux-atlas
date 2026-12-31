@@ -503,7 +503,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Sliding panel set `sliding-panel-set` | layout | 21 | built | `list-and-detail` | 1 of 1 | Lists slide left as you go deeper, parent stays visible |
 | Surround view camera `surround-view-camera` | screen | 21 | mapped |  | 0 of 0 | Car seen from above with camera switches |
 | Time text on a watch `time-text-on-a-watch` | element | 21 | mapped |  | 0 of 3 | Clock kept at the top edge of every watch screen |
-| Truck driver hours log `truck-driver-hours-log` | screen | 21 | mapped |  | 0 of 3 | Drive, on duty, rest with time left |
+| Truck driver hours log `truck-driver-hours-log` | screen | 21 | built | `fleet-vehicles` | 1 of 4 | Drive, on duty, rest with time left |
 | TV form page `tv-form-page` | screen | 21 | reviewed | `text-fields-on-tv` | 0 of 0 | One field at a time with a large keyboard |
 | TV key guide `tv-key-guide` | component | 21 | mapped |  | 0 of 3 | Tells which remote keys do what here |
 | Unexpected item prompt `unexpected-item-prompt` | component | 21 | mapped |  | 0 of 0 | Asks to place, remove or wait for help |
@@ -587,7 +587,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Spoken bulletin `spoken-bulletin` | flow | 19 | built | `digests` | 1 of 1 | News, weather and the day in one go, with skip and stop |
 | Terminal gauge `terminal-gauge` | element | 19 | mapped |  | 0 of 0 | Fill with percent in text |
 | Tractor guidance screen `tractor-guidance-screen` | screen | 19 | mapped |  | 0 of 0 | Field from behind the tractor with line and offset |
-| Tyre pressure view `tyre-pressure-view` | screen | 19 | mapped |  | 0 of 0 | Car from above with a value at each wheel |
+| Tyre pressure view `tyre-pressure-view` | screen | 19 | built | `fleet-vehicles` | 1 of 1 | Car from above with a value at each wheel |
 | Voice permission and account link `voice-permission-and-account-link` | flow | 19 | mapped |  | 0 of 0 | Send to phone or ask aloud for consent |
 | Watch page indicator `watch-page-indicator` | element | 19 | mapped |  | 0 of 3 | Dots at the edge telling which page you are on |
 | Watch torch `watch-torch` | screen | 19 | mapped |  | 0 of 0 | Screen or lamp as a light, with brightness and red or flashing modes |

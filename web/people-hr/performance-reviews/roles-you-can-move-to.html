@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career paths</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; background: var(--surface); color: var(--text); } h1, h2, h3, p, ul, ol { margin: 0; } [hidden] { display: none !important; }
+  .wrap { max-width: 1160px; margin-inline: auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--sp-3) var(--sp-6); } .top > div { flex: 1 1 340px; min-width: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); outline: 0; } h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); outline: 0; } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .lead { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-8); align-items: start; margin-top: var(--sp-6); } .cols > * { min-width: 0; }
+  /* the map: departments across, levels up. A line goes to each role that can come next */
+  .map { position: relative; display: grid; grid-template-columns: 56px repeat(4, minmax(0, 1fr)); gap: 40px 14px; align-items: center; } .map > .role { align-self: stretch; } .map > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; } .map path { fill: none; stroke: var(--line-field); stroke-width: 1.5; } .map path.is-on { stroke: var(--primary); stroke-width: 3; }
+  .map .dep { font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); color: var(--text-muted); align-self: end; margin-bottom: -26px; } .map .lvl { font-size: var(--fs-13); color: var(--text-muted); }
+  .role { position: relative; z-index: 1; display: grid; gap: 6px; align-content: center; min-height: 84px; width: 100%; padding: 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; line-height: 19px; text-align: left; cursor: pointer; } .role:hover { border-color: var(--text-muted); } .role b { font-weight: var(--fw-medium); overflow-wrap: anywhere; hyphens: auto; } .role small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .role[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--primary); border-color: transparent; }
+  .role.is-me { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .role.is-me small { color: inherit; } .role.is-me[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary); } .role.is-far { border-style: dashed; }
+  .pips { display: flex; gap: 3px; } .pips i { flex: 1; max-width: 18px; height: 6px; border-radius: 2px; background: var(--surface); border: 1px solid var(--line-field); } .pips .y { background: var(--primary); border-color: var(--primary); }
+  /* the ladder: one department, one step above the other */
+  .lad { list-style: none; padding: 0; display: grid; gap: 0; max-width: 620px; } .lad li + li::before { content: ''; display: block; width: 2px; height: 24px; margin-left: 28px; background: var(--line-press); } .lad .role { grid-template-columns: minmax(0, 1fr) auto; min-height: 68px; gap: 2px 16px; } .lad .role small { grid-column: 1; } .lad .role .pips { grid-column: 2; grid-row: 1 / 3; width: 120px; align-self: center; }
+  .side { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-5); } .sk { list-style: none; padding: 0; margin-top: 4px; } .sk li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; padding: 7px 0; line-height: 20px; } .sk .ui-icon { margin-top: 2px; } .sk small { grid-column: 2; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; } .sk .o { width: 14px; height: 14px; margin: 3px; border: 1.5px dashed var(--text-muted); border-radius: 50%; } .side .ui-btn { justify-self: start; } .have { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; margin-top: 4px; text-wrap: pretty; }
+  @media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 700px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); } h1 { font-size: 22px; line-height: 29px; } .top .ui-segment { width: 100%; } .top .ui-segment button { flex: 1; } .map { grid-template-columns: minmax(0, 1fr); gap: 8px; } .map > svg, .map .dep, .map .lvl { display: none; } .map .role { min-height: 64px; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; } .map .role small { grid-column: 1; } .map .role .pips { grid-column: 2; grid-row: 1 / 3; width: 84px; align-self: center; } .map .grp { display: block; margin-top: 12px; } .lad .role .pips { width: 84px; } }
+  .grp { display: none; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1>Where Priya can go next</h1><p class="lead">Priya Raghunathan, Senior support agent since March 2024. Skills as agreed on 14 December.</p></div><span class="ui-segment" role="group" aria-label="Show" id="view"><button aria-pressed="true" data-value="map">All directions</button><button aria-pressed="false" data-value="ladder">Only up in Support</button></span></header>
+  <div class="cols"><section aria-label="Roles" id="roles"></section><aside class="side" id="side" aria-labelledby="sh"></aside></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), e = ui.escape, I = ui.icon, D = ['Support', 'Customer success', 'Product', 'Operations'], NOW = ['Not started', 'Learning now', 'Does it alone'];
+/* what Priya can do, 0 to 3, the same levels as in the skills matrix */
+const HAS = { 'Email replies': 3, 'Phone calls': 2, 'Refunds': 3, 'Upset customers': 2, 'Bulk orders': 1, 'Help articles': 2, 'Plan shifts': 1, 'Lead people': 0, 'Give feedback': 1, 'Read contracts': 0, 'Present to customers': 1, 'Test new features': 1, 'Hire people': 0, 'Budget': 0 };
+const HOW = { 'Lead people': 'Look after Jonas from February', 'Give feedback': 'Short course, 2 mornings', 'Plan shifts': 'Plan March with Grace', 'Read contracts': 'Two renewals with Omar', 'Bulk orders': 'Mei-Lin can teach it', 'Present to customers': 'Take one call a week with Omar', 'Test new features': 'Join the test round in April', 'Phone calls': 'Ines can teach it', 'Help articles': 'Write one a week', 'Upset customers': 'Mei-Lin can teach it', 'Hire people': 'Sit in on two interviews', 'Budget': 'Course for new managers' };
+/* id: name, department, level, skills with the level the role asks for, how many people have it and whether a place is open */
+const R = { agent: ['Support agent', 0, 2, { 'Email replies': 2, 'Phone calls': 2, 'Refunds': 1, 'Upset customers': 1 }, 'Priya did this until March 2024'], me: ['Senior support agent', 0, 3, { 'Email replies': 3, 'Phone calls': 2, 'Refunds': 2, 'Upset customers': 2, 'Bulk orders': 2, 'Help articles': 1 }, 'Priya’s role now'], lead: ['Support team lead', 0, 4, { 'Upset customers': 2, 'Refunds': 2, 'Help articles': 2, 'Plan shifts': 2, 'Give feedback': 2, 'Lead people': 2 }, 'One place opens in February'], head: ['Head of support', 0, 5, { 'Upset customers': 2, 'Plan shifts': 2, 'Give feedback': 2, 'Lead people': 3, 'Hire people': 2, 'Budget': 2 }, 'No place open'],
+  onb: ['Onboarding specialist', 1, 3, { 'Email replies': 2, 'Phone calls': 2, 'Help articles': 2, 'Upset customers': 2, 'Present to customers': 2 }, 'One place open now'], csm: ['Customer success manager', 1, 4, { 'Upset customers': 2, 'Phone calls': 2, 'Bulk orders': 2, 'Present to customers': 2, 'Read contracts': 2 }, 'No place open'],
+  wri: ['Help content writer', 2, 3, { 'Email replies': 2, 'Refunds': 2, 'Help articles': 3, 'Test new features': 2 }, 'No place open'], pro: ['Product specialist', 2, 4, { 'Help articles': 3, 'Test new features': 3, 'Present to customers': 2, 'Upset customers': 2 }, 'No place open'], shi: ['Shift planner', 3, 3, { 'Email replies': 2, 'Phone calls': 2, 'Plan shifts': 2, 'Bulk orders': 2 }, 'No place open'] };
+/* which role can follow which */
+const NEXT = { agent: ['me'], me: ['lead', 'onb', 'wri', 'shi'], lead: ['head'], onb: ['csm'], wri: ['pro'] };
+let sel = 'lead', view = 'map', goal = '';
+const sk = (id) => Object.entries(R[id][3]).map(([n, need]) => ({ n, need, has: HAS[n] ?? 0 })), miss = (id) => sk(id).filter((s) => s.has < s.need), have = (id) => sk(id).filter((s) => s.has >= s.need);
+const via = (id) => { const f = (a, p) => { for (const n of NEXT[a] ?? []) { if (n === id) return [...p, n]; const r = f(n, [...p, n]); if (r) return r; } }; return f('me', []) ?? []; };
+const card = (id, st = '') => { const [n, , l] = R[id], h = have(id).length, all = sk(id).length, far = via(id).length > 1, me = id === 'me'; return `<button class="role${me ? ' is-me' : ''}${far ? ' is-far' : ''}" data-r="${id}" aria-pressed="${sel === id}"${st}><b>${n}</b><small>${me ? 'Now' : id === 'agent' ? 'Before' : `${h} of ${all} skills${goal === id ? ', goal' : ''}`}</small>${me || id === 'agent' ? '' : `<span class="pips" aria-hidden="true">${sk(id).sort((a, b) => (b.has >= b.need) - (a.has >= a.need)).map((s) => `<i class="${s.has >= s.need ? 'y' : ''}"></i>`).join('')}</span>`}</button>`; };
+const phone = matchMedia('(max-width: 700px)');
+function draw() { const r = $('roles');
+  if (view === 'ladder') r.innerHTML = `<ol class="lad">${['head', 'lead', 'me', 'agent'].map((id) => `<li>${card(id)}</li>`).join('')}</ol>`;
+  else if (phone.matches) { const g = (t, l) => `<h3 class="grp">${t}</h3>${l.map((x) => card(x)).join('')}`; r.innerHTML = `<div class="map">${card('me')}${g('One level up', ['lead'])}${g('To another team, same level', ['onb', 'wri', 'shi'])}${g('After that', ['csm', 'pro', 'head'])}</div>`; }
+  else { r.innerHTML = `<div class="map"><svg aria-hidden="true"></svg><span></span>${D.map((d) => `<span class="dep">${d}</span>`).join('')}${[5, 4, 3, 2].map((l, i) => `<span class="lvl" style="grid-row:${i + 2};grid-column:1">Level ${l}</span>`).join('')}${Object.keys(R).sort((a, b) => R[b][2] - R[a][2] || R[a][1] - R[b][1]).map((id) => card(id, ` style="grid-row:${7 - R[id][2]};grid-column:${R[id][1] + 2}"`)).join('')}</div>`; lines(); }
+  side(); }
+/* upwards from top to bottom edge; sideways in a bow below the row, so that it passes other roles */
+function lines() { const m = $('roles').querySelector('.map'), s = m?.querySelector('svg'); if (!s || phone.matches) return; const o = m.getBoundingClientRect(), b = (id) => { const q = m.querySelector(`[data-r="${id}"]`).getBoundingClientRect(); return { l: q.left - o.left, r: q.right - o.left, t: q.top - o.top, b: q.bottom - o.top, x: (q.left + q.right) / 2 - o.left }; }, on = ['me', ...via(sel)]; let k = 0;
+  s.innerHTML = Object.entries(NEXT).flatMap(([a, l]) => l.map((c) => { const p = b(a), q = b(c), hit = on.includes(a) && on.includes(c); let d; if (R[a][2] === R[c][2]) { const n = ++k, y = p.b + 4 + n * 9, x = p.x + n * 14; d = `M${x} ${p.b}V${y}H${q.x}V${q.b}`; } else d = `M${p.x} ${p.t}V${q.b}`; return { hit, t: `<path d="${d}"${hit ? ' class="is-on"' : ''}/>` }; })).sort((x, y) => x.hit - y.hit).map((x) => x.t).join(''); }
+function side() { const [n, d, l, , open] = R[sel], g = miss(sel), h = have(sel), way = via(sel), me = sel === 'me', old = sel === 'agent', up = l > 3 ? 'Up' : 'Sideways';
+  $('side').innerHTML = `<div><h2 id="sh" tabindex="-1">${n}</h2><p class="ui-muted">${me || old ? open : `${up}${d ? `, to ${D[d]}` : ''}. ${open}`}</p>${way.length > 1 ? `<p style="margin-top:8px">First ${R[way[0]][0]}, then this.</p>` : ''}</div>
+  ${old ? '' : g.length ? `<div><h3>${me ? 'Still open in this role' : `${g.length} ${g.length === 1 ? 'skill' : 'skills'} missing`}</h3><ul class="sk">${g.map((s) => `<li><span class="o"></span><span>${s.n}</span><small>${NOW[s.has]}, ${s.need > 2 ? 'must teach it' : 'must do it alone'}. ${HOW[s.n]}</small></li>`).join('')}</ul></div>` : `<p>${I('check-circle')} Nothing is missing.</p>`}
+  <div><h3>${old ? 'What it asked for' : `Already there: ${h.length}`}</h3><p class="have">${h.map((s) => s.n).join(', ')}</p></div>
+  ${me || old ? '' : goal === sel ? `<div><p>${I('check')} Priya’s goal. The missing skills are on the list for the next check-in.</p><button class="ui-btn ui-btn--sm" id="un" style="margin-top:10px">Take it back</button></div>` : `<button class="ui-btn ui-btn--primary" id="goal">Make this her goal</button>`}`; }
+$('roles').addEventListener('click', (ev) => { const b = ev.target.closest('[data-r]'); if (!b) return; sel = b.dataset.r; $('roles').querySelectorAll('[data-r]').forEach((x) => x.setAttribute('aria-pressed', x === b)); lines(); side(); if (innerWidth <= 960) { $('sh').focus({ preventScroll: true }); $('side').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } else ui.say(`${R[sel][0]}: ${miss(sel).length} skills missing`); });
+$('side').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; const was = goal; goal = b.id === 'goal' ? sel : ''; draw(); $('sh').focus({ preventScroll: true }); ui.toast(goal ? `${R[goal][0]} is Priya’s goal` : 'The goal is taken back', { action: 'Undo', onAction() { goal = was; draw(); } }); });
+$('view').addEventListener('ui:change', (ev) => { view = ev.detail.value; if (view === 'ladder' && R[sel][1]) sel = 'lead'; draw(); });
+new ResizeObserver(() => lines()).observe($('roles')); phone.addEventListener('change', draw);
+document.addEventListener('ui:state', () => { const s = ui.state; sel = { sideways: 'onb', 'two-steps': 'head' }[s] ?? 'lead'; goal = s === 'goal-chosen' ? 'lead' : ''; view = s === 'ladder' ? 'ladder' : 'map'; $('view').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === view)); draw(); });
+</script>
+</body>
+</html>

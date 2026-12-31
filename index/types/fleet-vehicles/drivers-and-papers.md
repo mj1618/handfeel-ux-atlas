@@ -3,7 +3,7 @@
 
 A row per driver: what they may drive, and when licence and health check end. Not allowed today is on top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Whoever hands out vehicles in the morning: trades, deliveries, care, school buses.
@@ -82,3 +82,5 @@ Each driver is a block: name and vehicle on top, both dates below, buttons in fu
 - [Service and renewal reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles/service-and-renewal-reminders.md): Everything due for all vehicles in one list, by date, with Book or Renew in each row.
 - [HR deadline list](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen/hr-deadline-list.md) in HR screens: Every certificate, contract and probation that ends, by date, with what happens if nobody acts.
 - [Vehicle page](https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles/vehicle-page.md): One vehicle: what needs doing on top, then service, papers and history, with place and driver beside.
+- Alternative to [Driver hours log with time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles/driving-hours-left.md): Three big buttons for driving, other work and break, and a clock that says how long you may still drive.
+- Alternative to [Driver score with braking, speed and phone use](https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles/driver-score.md): Drivers ranked by one score, the lowest first, with what costs points and where on the trip it happened.

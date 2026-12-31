@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two clocks for a game</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; } body { margin: 0; background: var(--surface); }
+  .ck { display: grid; grid-template: "bar bar" auto "a b" minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); gap: 12px; height: 100dvh; min-height: 520px; padding: 12px; box-sizing: border-box; }
+  .bar { grid-area: bar; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; min-height: 44px; }
+  .side { position: relative; display: grid; border-radius: 16px; background: var(--surface-2); color: var(--text); min-width: 0; min-height: 0; } #a { grid-area: a; } #b { grid-area: b; }
+  .side button.hit { display: grid; align-content: center; justify-items: center; gap: 4px; padding: 16px 16px 72px; width: 100%; border: 0; border-radius: inherit; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+  .side button.hit[aria-disabled="true"] { cursor: default; } .side button.hit:focus-visible { outline: 3px solid var(--text); outline-offset: -8px; } .side.is-run button.hit:focus-visible, .side.is-low button.hit:focus-visible, .side.is-out button.hit:focus-visible { outline-color: var(--on-primary); }
+  .side.is-run { background: var(--primary); color: var(--on-primary); } .side.is-run.is-low, .side.is-out { background: var(--bad); color: var(--surface); }
+  .who { display: flex; align-items: center; gap: 8px; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-medium); } .who i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid currentColor; box-sizing: border-box; } .who .is-blk { background: light-dark(var(--text), var(--surface)); border-color: light-dark(var(--surface), var(--text)); outline: 1.5px solid currentColor; } .who .is-wht { background: light-dark(var(--surface), var(--text)); }
+  .t { font-size: clamp(72px, min(15vw, 30vh), 200px); line-height: 1.05; font-weight: var(--fw-strong); letter-spacing: -.045em; font-variant-numeric: tabular-nums; white-space: nowrap; } .t.is-long { font-size: clamp(56px, min(10.5vw, 26vh), 150px); }
+  .say { font-size: var(--fs-16); line-height: var(--lh-16); min-height: 24px; text-wrap: balance; }
+  .fix { position: absolute; left: 0; right: 0; bottom: 20px; display: flex; justify-content: center; gap: 8px; pointer-events: none; } .fix > * { pointer-events: auto; }
+  .own { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+  @media (max-width: 859px) and (orientation: portrait) {
+    .ck { grid-template: "a" minmax(0, 1fr) "bar" auto "b" minmax(0, 1fr) / minmax(0, 1fr); gap: 8px; padding: 8px; } #a { rotate: 180deg; } .t { font-size: min(30vw, 20vh); } .t.is-long { font-size: min(21vw, 18vh); } .bar { flex-wrap: nowrap; } .bar .ui-btn { flex: 1 1 auto; padding-inline: 8px; } .bar .ui-btn--icon { flex: none; } #undo .ui-icon, #set .ui-icon { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="ck">
+  <h1 class="ui-sr">Clock for two players</h1>
+  <section class="side" id="a" aria-label="Marcus, black"><button class="hit" type="button"><span class="who"><i class="is-blk"></i>Marcus</span><span class="t"></span><span class="say"></span></button><div class="fix" hidden><button class="ui-btn" type="button" data-add="-1">1 min less</button><button class="ui-btn" type="button" data-add="1">1 min more</button></div></section>
+  <div class="bar"><button class="ui-btn ui-btn--lg" type="button" id="stop" data-ui-key="p"><i data-ui-icon="pause"></i><span>Pause</span></button><button class="ui-btn ui-btn--lg" type="button" id="undo" hidden><i data-ui-icon="undo"></i>Undo press</button><button class="ui-btn ui-btn--lg" type="button" id="set" data-ui-dialog="time"><i data-ui-icon="clock"></i><span id="kind"></span></button><button class="ui-btn ui-btn--lg ui-btn--icon" type="button" id="snd" aria-pressed="false" aria-label="Click and warning sounds"><i data-ui-icon="bell-off"></i></button></div>
+  <section class="side" id="b" aria-label="You, white"><button class="hit" type="button"><span class="who"><i class="is-wht"></i>You</span><span class="t"></span><span class="say"></span></button><div class="fix" hidden><button class="ui-btn" type="button" data-add="-1">1 min less</button><button class="ui-btn" type="button" data-add="1">1 min more</button></div></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="time"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Time for each player</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Time for each player" id="kinds"></div>
+    <div class="own" id="own" hidden><div class="ui-field"><label class="ui-label" for="min">Minutes each</label><input class="ui-input ui-input--num" id="min" inputmode="numeric" maxlength="3" value="20"></div><div class="ui-field"><label class="ui-label" for="sec">Seconds added per move</label><input class="ui-input ui-input--num" id="sec" inputmode="numeric" maxlength="2" value="5"></div></div><p class="ui-error" id="err" hidden style="margin-top:8px"><i data-ui-icon="alert sm"></i><span>Give each player 1 to 180 minutes, and 0 to 60 seconds per move</span></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="use" type="button">Set both clocks</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const KINDS = [[3, 2, 'Blitz'], [5, 3, 'Blitz'], [10, 0, 'Rapid'], [15, 10, 'Rapid'], [90, 30, 'Long game']], WARN = 20000;
+const label = (m, s) => `${m} min${s ? ` + ${s} s` : ''}`;
+const sides = ['a', 'b'].map((id) => $(`#${id}`)), NAME = ['Marcus', 'You'];
+/* left: thousandths left for each. run: whose clock runs. Before the first press run is -1; phase says ready, play, pause or out */
+let kind = [5, 3], left = [0, 0], moves = [0, 0], run = -1, phase = 'ready', since = 0, past = [], sound = false, ctx;
+const now = () => performance.now(), live = (i) => Math.max(0, left[i] - (phase === 'play' && run === i ? now() - since : 0));
+const show = (ms) => { if (ms < WARN) { const t = Math.ceil(ms / 100); return `${Math.floor(t / 10)}.${t % 10}`; } const s = Math.ceil(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, z = (n) => String(n).padStart(2, '0'); return h ? `${h}:${z(m)}:${z(s % 60)}` : `${m}:${z(s % 60)}`; };
+const put = (e, t) => { if (e.textContent !== t) e.textContent = t; };
+const plural = (n) => (n === 1 ? '1 move' : `${n} moves`);
+function tick() {
+  sides.forEach((el, i) => { const ms = live(i), t = $('.t', el); put(t, show(ms)); t.classList.toggle('is-long', ms >= 3600000); el.classList.toggle('is-low', ms < WARN); });
+  if (phase !== 'play') return; const ms = live(run);
+  if (ms <= 0) { left[run] = 0; phase = 'out'; beep(220, .5); ui.say(run ? 'Your time is up' : 'Marcus has no time left'); draw(); return; }
+  if (ms < WARN && !warned[run]) { warned[run] = true; beep(880, .12); ui.say(run ? 'You have 20 seconds left' : 'Marcus has 20 seconds left'); } if (ms >= WARN) warned[run] = false;
+}
+let warned = [false, false];
+function draw() {
+  sides.forEach((el, i) => { const mine = run === i, out = phase === 'out' && mine; el.classList.toggle('is-run', phase === 'play' && mine); el.classList.toggle('is-out', out);
+    put($('.say', el), phase === 'ready' ? `Press to start ${i ? 'Marcus’s' : 'your'} clock` : out ? 'Time is up' : phase === 'out' ? 'Has time left' : phase === 'pause' ? (mine ? 'Paused, to move' : 'Paused') : mine ? 'Press when you have moved' : plural(moves[i]));
+    if (phase === 'ready' && i === 0) put($('.say', el), 'Press to start White’s clock'); if (phase === 'ready' && i === 1) put($('.say', el), 'Press to start Black’s clock');
+    $('.hit', el).setAttribute('aria-disabled', String(!(phase === 'ready' || (phase === 'play' && mine)))); $('.fix', el).hidden = phase !== 'pause'; });
+  const s = $('#stop'), w = phase === 'pause' ? 'Go on' : phase === 'out' ? 'New game' : 'Pause'; put($('span', s), w); $('svg, i', s).outerHTML = ui.icon(phase === 'pause' ? 'play' : phase === 'out' ? 'refresh' : 'pause'); s.disabled = phase === 'ready'; s.classList.toggle('ui-btn--primary', phase === 'pause' || phase === 'out');
+  $('#undo').hidden = phase !== 'pause' || !past.length; $('#set').hidden = phase === 'play'; put($('#kind'), label(...kind)); tick();
+}
+function reset() { left = [kind[0] * 60000, kind[0] * 60000]; moves = [0, 0]; run = -1; phase = 'ready'; past = []; warned = [false, false]; draw(); }
+/* the one rule: only the running clock can be pressed. So a second press, or a hand on the wrong side, does nothing */
+function press(i) {
+  if (phase === 'ready') { run = 1 - i; phase = 'play'; since = now(); beep(520, .04); awake(); ui.say(run ? 'Your clock runs' : 'Marcus’s clock runs'); draw(); return; }
+  if (phase !== 'play' || run !== i) return; const t = live(i); if (!t) return;
+  past.push({ left: [...left].map((v, k) => (k === i ? t : v)), moves: [...moves], run: i }); left[i] = t + kind[1] * 1000; moves[i]++; run = 1 - i; since = now(); beep(i ? 520 : 440, .04); draw();
+}
+function stop() { if (phase === 'out') { reset(); return; } if (phase === 'play') { left[run] = live(run); phase = 'pause'; } else if (phase === 'pause') { phase = 'play'; since = now(); awake(); } draw(); }
+function beep(f, len) { if (!sound) return; const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ctx ||= new A(); const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime; o.frequency.value = f; g.gain.setValueAtTime(.25, t); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + len); }
+/* the screen stays on while a clock runs, where the browser allows it */
+async function awake() { try { await navigator.wakeLock?.request('screen'); } catch { /* not allowed here */ } }
+sides.forEach((el, i) => { const b = $('.hit', el); let down = false;
+  /* a clock is hit, not clicked: it answers when the finger comes down */
+  b.addEventListener('pointerdown', (e) => { if (e.button) return; down = true; press(i); }); b.addEventListener('click', (e) => { if (e.detail === 0 && !down) press(i); down = false; }); b.addEventListener('pointercancel', () => { down = false; });
+  $('.fix', el).onclick = (e) => { const d = +e.target.closest('button')?.dataset.add; if (!d) return; left[i] = Math.max(1000, Math.min(180 * 60000, left[i] + d * 60000)); warned[i] = left[i] < WARN; tick(); ui.say(`${NAME[i]}: ${show(left[i])}`); }; });
+document.addEventListener('keydown', (e) => { if (e.key !== ' ' || $('dialog[open]') || (e.target.closest('button') && !e.target.matches('.hit'))) return; e.preventDefault(); if (e.repeat) return; if (phase === 'play') press(run); else if (phase === 'ready') press(e.target.closest('#b') ? 1 : 0); });
+document.addEventListener('keyup', (e) => { if (e.key === ' ' && e.target.matches?.('.hit')) e.preventDefault(); });
+$('#stop').onclick = stop;
+$('#undo').onclick = () => { const p = past.pop(); if (!p) return; ({ left, moves, run } = p); left = [...left]; warned = left.map((v) => v < WARN); draw(); ui.say(`${run ? 'Your' : 'Marcus’s'} clock is on again`); if ($('#undo').hidden) $('#stop').focus(); };
+$('#snd').onclick = (e) => { sound = !sound; const b = e.currentTarget; b.setAttribute('aria-pressed', String(sound)); $('svg', b).outerHTML = ui.icon(sound ? 'bell' : 'bell-off'); beep(520, .04); };
+$('#kinds').innerHTML = [...KINDS, null].map((k, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="k" value="${i}"><span class="ui-choice__text"><span>${k ? label(k[0], k[1]) : 'Another time'}</span>${k ? `<span class="ui-small ui-muted">${k[2]}${k[1] ? `, ${k[1]} seconds added after each move` : ', nothing added'}</span>` : ''}</span></label>`).join('');
+$('#kinds').onchange = () => { $('#own').hidden = $('#kinds input:checked').value !== '5'; $('#err').hidden = true; };
+$('#time').addEventListener('ui:open', () => { let i = KINDS.findIndex((k) => k[0] === kind[0] && k[1] === kind[1]); if (i < 0) { i = 5; $('#min').value = kind[0]; $('#sec').value = kind[1]; } $$('#kinds input')[i].checked = true; $$('#kinds input')[i].focus(); $('#kinds').onchange(); $('#use').textContent = phase === 'ready' ? 'Set both clocks' : 'Start a new game'; });
+$('#use').onclick = () => { const i = +$('#kinds input:checked').value; let k = KINDS[i]?.slice(0, 2); if (!k) { k = [$('#min').value.trim(), $('#sec').value.trim() || '0'].map((v) => (/^\d+$/.test(v) ? +v : -1)); const bad = k[0] < 1 || k[0] > 180 || k[1] < 0 || k[1] > 60; $('#err').hidden = !bad; $('#min').setAttribute('aria-invalid', String(k[0] < 1 || k[0] > 180)); $('#sec').setAttribute('aria-invalid', String(k[1] < 0 || k[1] > 60)); if (bad) { $('[aria-invalid="true"]').focus(); return; } } kind = k; reset(); ui.close('time'); };
+const mid = (l, m, r, p) => { left = l; moves = m; run = r; phase = p; since = now(); past = [{ left: [l[0], l[1]], moves: [m[0], m[1]], run: 1 - r }]; past[0].left[1 - r] = Math.max(1000, l[1 - r] - kind[1] * 1000); past[0].moves[1 - r]--; };
+({ start: reset, 'time-nearly-up': () => mid([68400, 18700], [31, 30], 1, 'play'), paused: () => mid([161000, 192000], [14, 14], 1, 'pause'), 'time-up': () => mid([0, 41300], [38, 39], 0, 'out'), 'long-game': () => { kind = [90, 30]; mid([5025000, 4871000], [6, 6], 1, 'play'); }, 'choose-time': () => { reset(); addEventListener('load', () => ui.open('time')); } }[ui.state] || (() => mid([161000, 192600], [14, 14], 1, 'play')))();
+draw(); setInterval(tick, 50);
+</script>
+</body>
+</html>

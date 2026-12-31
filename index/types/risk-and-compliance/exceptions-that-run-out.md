@@ -3,7 +3,7 @@
 
 Allow a breach for one thing or a group, with a reason and protection. It ends by itself.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Security rules, buying limits and safety rules that cannot be kept everywhere at once.

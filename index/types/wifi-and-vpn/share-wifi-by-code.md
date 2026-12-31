@@ -3,7 +3,7 @@
 
 A large code to scan, the password to show or copy, and a request from a friend’s phone to allow.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wifi-and-vpn.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wifi-and-vpn.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Guests at home, in a cafe, a holiday flat, a meeting room or at reception.

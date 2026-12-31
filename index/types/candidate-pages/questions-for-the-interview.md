@@ -3,7 +3,7 @@
 
 Open during the talk: one question in large type, what a good answer has, and room for notes.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Everybody who interviews, most of all people who do it twice a year.
@@ -83,3 +83,4 @@ One question at a time. The list folds under a button: Question 3 of 5, 3 not as
 - [Candidate profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/candidate-profile.md): The CV on one side, scores and notes on the other. Who disagrees is seen at once.
 - [Blind interview scorecards](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/blind-interview-scorecards.md) in Hiring and performance reviews: Each interviewer scores alone; the others’ scores show only after yours is in.
 - [Candidates side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/candidates-side-by-side.md): The last few candidates in columns, the same points in rows, with proof under each score.
+- Alternative to [One-way video interview](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/recorded-answers.md): The candidate reads a question, records an answer, and sends. The team watches later.

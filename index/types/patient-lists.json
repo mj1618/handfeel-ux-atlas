@@ -3,7 +3,7 @@
  "name": "Patient lists",
  "section": "people-hr",
  "job": "See who is here, who is worst and what is due",
- "summary": "Patient list, ward list, recall list, list by your own rule, flags as badges, pop-up or strip, results with range bar.",
+ "summary": "Patients, ward, recall, caseload, scans to read, your own rule, flags, pop-up or strip, results with range bar.",
  "usefulness": 37,
  "aka": [
   "patient list",
@@ -36,7 +36,18 @@
   "patient group",
   "patient registry",
   "smart patient list",
-  "saved patient search"
+  "saved patient search",
+  "radiology worklist",
+  "imaging worklist",
+  "study list",
+  "reading list",
+  "reading worklist",
+  "PACS worklist",
+  "caseload",
+  "care manager caseload",
+  "case management",
+  "caseload tracker",
+  "care coordination list"
  ],
  "tags": [
   "health",
@@ -51,7 +62,12 @@
   "reminders",
   "phone calls",
   "cohort",
-  "rules"
+  "rules",
+  "radiology",
+  "scans",
+  "care manager",
+  "risk",
+  "community nurse"
  ],
  "decide": [
   {
@@ -98,6 +114,16 @@
    "if": "You need a group no ready list has, such as diabetes and no test for a year",
    "use": "list-by-rule",
    "because": "You set the rule yourself, see the number change, and it keeps itself up to date."
+  },
+  {
+   "if": "Several people report on scans, slides or tests against the clock",
+   "use": "scans-waiting-to-be-read",
+   "because": "The one with the least time left comes first, is locked for others, and the next opens after it."
+  },
+  {
+   "if": "One person looks after the same patients at home for months",
+   "use": "caseload-by-next-call",
+   "because": "Risk and next call set the order, and the call is logged where you stand."
   }
  ],
  "compare": {
@@ -171,6 +197,20 @@
     "How many people fit",
     "People with gaps in the record",
     "A whole page"
+   ],
+   "scans-waiting-to-be-read": [
+    "Which scan is next?",
+    "Radiologists, others who report",
+    "The one that is late",
+    "No, it rises with time",
+    "A page, then a large picture"
+   ],
+   "caseload-by-next-call": [
+    "Whom do I call today?",
+    "Care managers, community nurses",
+    "High risk, call today",
+    "Hardly, too long is marked",
+    "A whole page"
    ]
   }
  },
@@ -181,7 +221,9 @@
   "Another scoring system, such as one for children",
   "Flags with an icon only where space is short, with the word on press",
   "Range bar standing up, for a bedside screen",
-  "L and H instead of the words, for staff who know them"
+  "L and H instead of the words, for staff who know them",
+  "Kind of scan (X-ray, CT, MRI) as a second filter",
+  "Days between calls for each risk, set by the team"
  ],
  "pitfalls": [
   "Two people with the same name. Always show the birth date, and say it when a name is there twice.",
@@ -195,7 +237,10 @@
   "Bars whose scale starts at zero: the normal range becomes a thin line.",
   "All medical limits here are examples. Take yours from your laboratory and clinicians.",
   "Calling somebody who was called yesterday by a colleague. Write down each try, and hide the person for some days.",
-  "A rule that finds nobody and does not say why. Show after each rule how many people are left."
+  "A rule that finds nobody and does not say why. Show after each rule how many people are left.",
+  "Two people reading the same scan. Lock it when somebody opens it, and free it again when nothing happens.",
+  "A routine scan that never comes up because urgent ones keep arriving. Sort by time left, not by urgency alone.",
+  "A risk that nobody ever changes. Ask at each call whether it got worse."
  ],
  "usedIn": [
   "health-screen",
@@ -213,7 +258,9 @@
   "call-centre",
   "filling-appointment-gaps",
   "reminders",
-  "rule-builders"
+  "rule-builders",
+  "urgent-results-and-consults",
+  "file-viewers"
  ],
  "sources": [
   {
@@ -349,6 +396,46 @@
    "url": "https://guide.openmrs.org/using-data/cohort-builder/",
    "publisher": "OpenMRS",
    "howUsed": "Searches are combined; a saved definition runs again, a saved cohort never changes. Basis for the two ways to save.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "InteleOrchestrator",
+   "url": "https://www.intelerad.com/en/all-products/inteleorchestrator/",
+   "publisher": "Intelerad",
+   "howUsed": "A worklist by urgency and agreed times, with alerts for late emergencies and reading by field.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Workflow best practices guide",
+   "url": "https://www.intelerad.com/en/resource-library/white-papers/workflow/work-wp/",
+   "publisher": "Intelerad",
+   "howUsed": "Lists by priority and by field, the next scan by itself, and why scans near their limit are given back.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "WorkList",
+   "url": "https://docs.ohif.org/platform/services/customization-service/WorkList",
+   "publisher": "OHIF",
+   "howUsed": "Columns of a study list: patient, number, date, kind of scan, description, pictures.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "AIMS Caseload Tracker user guide",
+   "url": "https://aims.uw.edu/wordpress/wp-content/uploads/2024/03/ACT-User-Guide.pdf",
+   "publisher": "AIMS Center, University of Washington",
+   "howUsed": "One row per patient, sorted by who is due or not improving, flags, and a new contact started from the list. Basis for caseload-by-next-call.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "What a real care coordinator dashboard needs",
+   "url": "https://www.mindbowser.com/ccm-care-coordinator-dashboard/",
+   "publisher": "Mindbowser",
+   "howUsed": "Risk and due today before the rest, and logging the call on the same screen.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1168,6 +1255,10 @@
     {
      "ref": "patient-lists/list-by-rule",
      "as": "alternative"
+    },
+    {
+     "ref": "patient-lists/caseload-by-next-call",
+     "as": "alternative"
     }
    ],
    "path": "web/people-hr/patient-lists/due-but-not-booked.html",
@@ -1387,6 +1478,252 @@
     697
    ],
    "previewPhone": "web/people-hr/patient-lists/previews/list-by-rule-phone.jpg"
+  },
+  {
+   "id": "caseload-by-next-call",
+   "name": "Care manager caseload",
+   "usefulness": 29,
+   "idea": "Your own patients at home, by risk and next call. Log the call in the row.",
+   "bestFor": "Care managers, community nurses and social workers who look after the same people for months.",
+   "avoidWhen": "People come once, or somebody different calls each time. Use the recall list.",
+   "tradeoffs": {
+    "gains": [
+     "The day starts with who to call, not with a search",
+     "A high risk with no contact for too long is seen",
+     "The call, the next date and a higher risk are one small form"
+    ],
+    "costs": [
+     "Somebody has to keep the risk up to date",
+     "Works for some dozens of people, not for thousands"
+    ]
+   },
+   "seenIn": [
+    "AIMS Caseload Tracker"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Head: 4 to call today, and how often each risk is called",
+     "Everybody or High risk",
+     "Groups: Call today, In the next 7 days, Later",
+     "A row per person: name with illness or what just happened, risk as bars and a word, last contact with what was said, next call, Call",
+     "Opened row: the number, the last note, and the form"
+    ],
+    "flow": [
+     "Press Call: the row opens with the number in large type and what was said last time",
+     "Reached? Yes or No answer",
+     "Better, the same or worse since last time; a note; the next call is already filled in",
+     "Worse: the risk goes up a step, the next call comes sooner, and a tick asks the doctor to call today",
+     "Save call. The person moves to the new day, the next one has the focus"
+    ],
+    "behaviour": [
+     "Order in Call today: something just happened (home from hospital), then risk, then who waits longest. In the next 7 days: risk, then day. Later: day",
+     "The next call follows the risk: high 1 week, medium 2 weeks, low 4 weeks. Worse: 2 days. No answer: tomorrow. It can always be changed (these times are invented)",
+     "Too long: the last contact is more than 3 days beyond that",
+     "No answer counts the tries and does not change the last contact",
+     "A text or a visit counts as contact too, and says which it was",
+     "Undo after each save brings back day, risk and note",
+     "Only the own people are shown. During leave somebody else gets the list, with an end date"
+    ],
+    "states": [
+     "default: 4 to call today, one is late",
+     "logging: the open form",
+     "worse: risk goes up, doctor is asked",
+     "high-only: the three with high risk",
+     "all-called: nobody is left for today",
+     "new-caseload: nobody yet"
+    ],
+    "keyboard": [
+     "Enter on Call: open or close, focus on Reached?",
+     "Left and Right: between the answers",
+     "Escape: close the form, back to Call",
+     "Enter on Save call: save and go to the next person"
+    ],
+    "phone": "A card per person with risk at the right and Call beside the last contact. The form opens under it in one column, and the number is a link that calls.",
+    "a11y": [
+     "Risk is a word beside the bars",
+     "The groups are rows with a number",
+     "After saving, the new day is read out and the focus goes to the next person"
+    ],
+    "copy": [
+     "“4 to call today”",
+     "“Home from hospital since Saturday” in place of the illness, as long as it is news",
+     "What was said, in a few plain words"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "On home visits: who is next, call, log"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same as on a desktop, used at the kitchen table"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "The next call of today, and Reached or No answer"
+    },
+    {
+     "formFactor": "car",
+     "ref": "",
+     "how": "Reads out who is next and calls; the note is spoken"
+    }
+   ],
+   "alternatives": [
+    "patient-lists/due-but-not-booked",
+    "patient-lists/patient-table",
+    "patient-records"
+   ],
+   "states": [
+    "default",
+    "logging",
+    "worse",
+    "high-only",
+    "all-called",
+    "new-caseload"
+   ],
+   "height": 880,
+   "width": "full",
+   "apps": [
+    "health"
+   ],
+   "linkedFrom": [],
+   "path": "web/people-hr/patient-lists/caseload-by-next-call.html",
+   "preview": "web/people-hr/patient-lists/previews/caseload-by-next-call.jpg",
+   "previewSize": [
+    1020,
+    748
+   ],
+   "previewPhone": "web/people-hr/patient-lists/previews/caseload-by-next-call-phone.jpg"
+  },
+  {
+   "id": "scans-waiting-to-be-read",
+   "name": "Radiology worklist",
+   "usefulness": 28,
+   "idea": "Scans by time left, narrowed to a body part. Take one, sign it, and the next opens.",
+   "bestFor": "Radiologists and others who report on scans, slides or heart traces all day, several at the same time.",
+   "avoidWhen": "One person reads a few a day. A plain list by date is enough.",
+   "tradeoffs": {
+    "gains": [
+     "The most urgent comes first without anybody choosing",
+     "Two people never read the same scan",
+     "No way back to the list between two scans"
+    ],
+    "costs": [
+     "Hard scans cannot be left for others without being seen: look at what is given back",
+     "The time limits must be agreed with the wards first"
+    ]
+   },
+   "seenIn": [
+    "InteleOrchestrator",
+    "OHIF Viewer"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "How many wait, how many are late, and the time of the list",
+     "Read the next one",
+     "Body parts as tabs with a number each",
+     "A row per scan: time left and urgency, scan and question, patient with age, where from, Read",
+     "A scan somebody else has: a lock, the name and since when, in place of the button",
+     "Reading: the pictures, the question from the ward, the report, Sign, open the next, Give back"
+    ],
+    "flow": [
+     "Choose your body part, or stay on All",
+     "Press Read the next one, or Read in a row. From now on it is yours and locked for everybody else",
+     "Look, write the report, or insert Nothing unusual",
+     "Sign, open the next: the report goes out and the next scan of the same body part opens",
+     "Give back frees it. List goes back and keeps it as yours only if you wrote something"
+    ],
+    "behaviour": [
+     "Order: emergencies first, then whoever has the least time left. A routine scan therefore rises as its time runs out",
+     "Time left counts from when the scan was asked for. Under an hour in minutes, late ones in red with the word late",
+     "Read the next one skips what others have. If you have one open, it says Go on with yours",
+     "Somebody was quicker: say who, and open the next free one at once, not an error",
+     "A lock without any work ends after some time (set it, for example 30 minutes), and the reader is told",
+     "Signing can be undone for 10 seconds, before the report leaves",
+     "An empty report cannot be signed",
+     "The tabs show all scans of that part, also locked ones. The head counts only free ones",
+     "New scans come into their place without moving what is being pressed",
+     "The time limits in the demo are invented"
+    ],
+    "states": [
+     "default: 8 wait, 1 is late, 1 is locked",
+     "one-part: only chest",
+     "reading: picture and report",
+     "just-taken: a colleague was quicker",
+     "nothing-in-this-part: how many wait elsewhere",
+     "all-read: done"
+    ],
+    "keyboard": [
+     "Tab and Enter: Read the next one, tabs, rows",
+     "Left and Right: body part",
+     "In the report: Tab to Sign, then Enter"
+    ],
+    "phone": "A card per scan: scan and question left, time left at the right, Read under it. For looking who waits and for giving back; reports are written at a large screen.",
+    "a11y": [
+     "Time left is text with late, not only red",
+     "The lock is read as Dr Nadia Rahman since 2:31 pm",
+     "The focus goes to the title of the next scan, and it is read out"
+    ],
+    "copy": [
+     "Time left, not SLA",
+     "The question of the ward in its own words",
+     "“Dr Rahman took it a moment before you”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Who waits and what is late; read only at a proper screen"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The list and the question; pictures for a first look"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "List on a normal screen, pictures on one or two special ones beside it"
+    },
+    {
+     "formFactor": "wall screen",
+     "ref": "hospital-boards",
+     "how": "Only the numbers: waiting, late, by body part"
+    }
+   ],
+   "alternatives": [
+    "patient-lists/ward-list",
+    "urgent-results-and-consults",
+    "triage-queues"
+   ],
+   "states": [
+    "default",
+    "one-part",
+    "reading",
+    "just-taken",
+    "nothing-in-this-part",
+    "all-read"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "health"
+   ],
+   "linkedFrom": [],
+   "path": "web/people-hr/patient-lists/scans-waiting-to-be-read.html",
+   "preview": "web/people-hr/patient-lists/previews/scans-waiting-to-be-read.jpg",
+   "previewSize": [
+    1020,
+    697
+   ],
+   "previewPhone": "web/people-hr/patient-lists/previews/scans-waiting-to-be-read-phone.jpg"
   }
  ],
  "created": "2026-12-31",

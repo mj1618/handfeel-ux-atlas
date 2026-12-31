@@ -982,7 +982,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Warehouse map `warehouse-map` | screen | 22 | built | `stock-control` | 1 of 3 | Racks and bins coloured by fill or speed |
 | Activate a card `activate-a-card` | flow | 21 | built | `bank-card-help` | 1 of 5 | Makes a new card work |
 | Ad slot inventory `ad-slot-inventory` | screen | 21 | mapped |  | 0 of 0 | Sold, free by day |
-| Advance directive `advance-directive` | component | 21 | mapped |  | 0 of 0 | Wishes about resuscitation and care, shown at the top |
+| Advance directive `advance-directive` | component | 21 | built | `patient-records` | 1 of 1 | Wishes about resuscitation and care, shown at the top |
 | Alarm acknowledge `alarm-acknowledge` | component | 21 | built | `alert-watch` | 1 of 4 | Says that someone has seen an alarm |
 | Animal profile page `animal-profile-page` | page | 21 | built | `listing-detail-pages` | 1 of 1 | One animal with age, needs and photos |
 | Appeal a decision `appeal-a-decision` | flow | 21 | mapped |  | 0 of 1 | Decision, why, papers, hearing |
@@ -1006,12 +1006,12 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Child's day feed `childs-day-feed` | screen | 21 | built | `parent-portals` | 1 of 1 | Meals, naps, nappies, photos |
 | Citation manager `citation-manager` | screen | 21 | mapped |  | 0 of 0 | Papers, folders, cite style |
 | Clinical coding worklist `clinical-coding-worklist` | screen | 21 | built | `medical-billing` | 1 of 1 | Turn a visit into billing codes |
-| Coach client list `coach-client-list` | screen | 21 | mapped |  | 0 of 0 | Who trained, who slipped |
+| Coach client list `coach-client-list` | screen | 21 | built | `workout-plans` | 1 of 1 | Who trained, who slipped |
 | Configuration item map `configuration-item-map` | screen | 21 | built | `software-catalogues` | 1 of 4 | What depends on what in IT |
 | Container tracking `container-tracking` | screen | 21 | mapped |  | 0 of 2 | Gate in, load, sail, change, arrive |
 | Contractor induction and sign-in `contractor-induction-and-sign-in` | screen | 21 | mapped |  | 0 of 0 | Learn, quiz, sign in |
 | Crypto wallet home `crypto-wallet-home` | screen | 21 | built | `bank-overview-pages` | 1 of 1 | Tokens, value, send, receive |
-| Custom measure to track `custom-measure-to-track` | flow | 21 | mapped |  | 0 of 0 | Own unit, name and goal |
+| Custom measure to track `custom-measure-to-track` | flow | 21 | built | `habit-and-fitness-trackers` | 1 of 1 | Own unit, name and goal |
 | Damage deposit hold `damage-deposit-hold` | component | 21 | built | `hire-shop-admin` | 1 of 1 | Held, released, claim |
 | Deal split between sellers `deal-split-between-sellers` | component | 21 | built | `number-fields` | 1 of 1 | Shares credit for one sale by percent |
 | Departure planner `departure-planner` | component | 21 | reviewed | `availability-results-pages` | 1 of 1 | Same trip on several days compared |
@@ -1035,7 +1035,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Hardship plan `hardship-plan` | flow | 21 | mapped |  | 0 of 0 | Tell trouble, choices, effect |
 | Holiday entitlement calculator `holiday-entitlement-calculator` | flow | 21 | reviewed | `checkers-calculators` | 1 of 1 | Works out days off due |
 | Express checkout `hotel-express-check-out` | flow | 21 | mapped |  | 0 of 0 | Bill, fix, pay, invoice |
-| Imaging worklist `imaging-worklist` | screen | 21 | mapped |  | 0 of 0 | Scans waiting to be read, by priority and body part |
+| Imaging worklist `imaging-worklist` | screen | 21 | built | `patient-lists` | 1 of 1 | Scans waiting to be read, by priority and body part |
 | Injection map `injection-map` | component | 21 | mapped |  | 0 of 0 | Points and units on a face |
 | Intake and output chart `intake-and-output-chart` | component | 21 | built | `vital-signs` | 1 of 1 | Fluids in and out per hour with a running total |
 | Job categories page `job-categories-page` | page | 21 | reviewed | `directory-pages` | 1 of 1 | Jobs by field |
@@ -1051,13 +1051,13 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | No-show and cancellation list `no-show-and-cancellation-list` | screen | 21 | built | `booking-reports` | 1 of 1 | Missed visits with reason, fee and a way to book again |
 | Nonconformance report `nonconformance-report` | flow | 21 | built | `expiring-and-blocked-stock` | 1 of 1 | Bad part, amount, photo and decision |
 | Nurse staffing grid `nurse-staffing-grid` | screen | 21 | built | `rosters` | 1 of 1 | Need by patient load |
-| One-way video interview `one-way-video-interview` | screen | 21 | mapped |  | 0 of 0 | Read a question, record, retake, send |
+| One-way video interview `one-way-video-interview` | screen | 21 | built | `candidate-pages` | 1 of 1 | Read a question, record, retake, send |
 | Parking garage occupancy `parking-garage-occupancy` | screen | 21 | mapped |  | 0 of 0 | Free bays by level |
 | Part record `part-record` | screen | 21 | built | `production-orders` | 1 of 1 | Stock, suppliers, files, builds and versions |
 | Partner directory `partner-directory` | page | 21 | reviewed | `directory-pages` | 1 of 1 | Firms that send or serve clients |
 | Parts lookup by vehicle `parts-lookup-by-vehicle` | screen | 21 | built | `product-listings` | 1 of 1 | Diagram and brands that fit |
 | Pause and hold to end `pause-and-hold-to-end` | component | 21 | built | `workout-tracking` | 1 of 4 | Stops a workout without ending it by accident |
-| Pay change letter `pay-change-letter` | screen | 21 | mapped |  | 0 of 0 | New pay, date and reason |
+| Pay change letter `pay-change-letter` | screen | 21 | built | `salary-bands-and-raises` | 1 of 1 | New pay, date and reason |
 | Permit finder `permit-finder` | flow | 21 | mapped |  | 0 of 0 | Project questions lead to list and cost |
 | Personal records list `personal-records-list` | screen | 21 | mapped |  | 0 of 3 | Best results by distance or lift with dates |
 | Pet portal `pet-portal` | page | 21 | built | `pet-records` | 1 of 1 | Vaccines, bookings and papers for owner |
@@ -1065,14 +1065,14 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Player registration `player-registration` | flow | 21 | built | `ways-to-give` | 1 of 1 | Child, team, waiver, pay in parts |
 | Practice money banner `practice-mode-banner` | component | 21 | reviewed | `switchers` | 1 of 1 | Plain sign that money is not real |
 | Progress claim `progress-claim` | flow | 21 | mapped |  | 0 of 0 | Claim this month's percent per line, less retention |
-| Release of records `release-of-records` | flow | 21 | mapped |  | 0 of 0 | Choose parts of a record to send and log it |
+| Release of records `release-of-records` | flow | 21 | built | `patient-records` | 1 of 1 | Choose parts of a record to send and log it |
 | Renewal offer `renewal-offer` | flow | 21 | built | `insurance-and-loans` | 1 of 1 | Last year against this, what changed |
 | Report a change of circumstances `report-a-change-of-circumstances` | flow | 21 | built | `household-and-work-questions` | 1 of 1 | What changed and when |
 | Respond to a claim or fine `respond-to-a-claim-or-fine` | flow | 21 | mapped |  | 0 of 0 | Accepts or contests a case against you |
-| Right to work check `right-to-work-check` | flow | 21 | mapped |  | 0 of 0 | Which papers were seen, when, by whom |
+| Right to work check `right-to-work-check` | flow | 21 | built | `candidate-pages` | 1 of 1 | Which papers were seen, when, by whom |
 | Risk badge `risk-badge` | element | 21 | built | `text-marks` | 1 of 1 | Fixed colours and words for level |
-| Routine builder `routine-builder` | screen | 21 | mapped |  | 0 of 2 | Steps in order with products |
-| Salary benchmark lookup `salary-benchmark-lookup` | screen | 21 | mapped |  | 0 of 0 | Role, place, range |
+| Routine builder `routine-builder` | screen | 21 | built | `habit-and-fitness-trackers` | 1 of 2 | Steps in order with products |
+| Salary benchmark lookup `salary-benchmark-lookup` | screen | 21 | built | `salary-bands-and-raises` | 1 of 1 | Role, place, range |
 | School finder and comparison `school-finder-and-comparison` | page | 21 | built | `school-pages` | 0 of 0 | Finds and compares schools |
 | Score contributors list `score-contributors-list` | component | 21 | built | `sales-targets` | 1 of 3 | The parts of a score, each with its own bar |
 | Secure clinical chat `secure-clinical-chat` | screen | 21 | built | `urgent-results-and-consults` | 1 of 1 | Patient tied, role, read |
@@ -1116,7 +1116,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Put right a mistake for many customers `bulk-customer-remediation` | flow | 20 | built | `returns-refunds` | 1 of 2 | Stop the fault, list who was hit, pay each back and tell only them |
 | Carbon footprint breakdown `carbon-footprint-breakdown` | screen | 20 | mapped |  | 0 of 3 | Emissions by scope and source |
 | Carbon footprint calculator `carbon-footprint-calculator` | screen | 20 | mapped |  | 0 of 0 | Answers that give your yearly impact |
-| Care manager caseload `care-manager-caseload` | screen | 20 | mapped |  | 0 of 0 | People by risk and next call |
+| Care manager caseload `care-manager-caseload` | screen | 20 | built | `patient-lists` | 1 of 1 | People by risk and next call |
 | Case launcher `case-launcher` | component | 20 | reviewed | `form-layouts` | 1 of 1 | Starts a new case of a chosen kind |
 | Certificate and ID card printing `certificate-and-id-card-printing` | page | 20 | reviewed | `printed-documents` | 1 of 1 | Fills a design and prints |
 | Certificate of analysis `certificate-of-analysis` | screen | 20 | mapped |  | 0 of 0 | Results against spec, signed |
@@ -1130,7 +1130,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Company figures over years `company-financials` | component | 20 | mapped |  | 0 of 3 | Income, balance and cash of a public firm in columns by year, with growth and ratios |
 | Comparative rater `comparative-rater` | screen | 20 | mapped |  | 0 of 0 | One form, prices from many |
 | Conflict of interest check `conflict-of-interest-check` | flow | 20 | built | `case-files` | 1 of 1 | Search all names for clashes and record the decision |
-| Connection test page `connection-test-page` | screen | 20 | mapped |  | 0 of 2 | Runs tests and shows which part of the link fails |
+| Connection test page `connection-test-page` | screen | 20 | built | `wifi-and-vpn` | 1 of 2 | Runs tests and shows which part of the link fails |
 | Consultation form `consultation-form` | flow | 20 | built | `treatment-bookings` | 1 of 1 | Health questions, test date |
 | Contract clause explainer `contract-clause-explainer` | component | 20 | reviewed | `policy-pages` | 1 of 1 | Each clause beside its meaning in plain words |
 | Copy meal from another day `copy-meal-from-another-day` | flow | 20 | built | `health-diaries` | 2 of 3 | Repeats earlier food |
@@ -1158,7 +1158,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Eye exam form `eye-exam-form` | screen | 20 | mapped |  | 0 of 0 | Right and left eye measures side by side |
 | Facility census `facility-census` | screen | 20 | built | `hospital-boards` | 1 of 1 | Rooms, residents, moves in and out |
 | Farm shop page `farm-shop-page` | page | 20 | built | `farm-and-winery-websites` | 1 of 1 | What grows now and where to buy |
-| Find my local council `find-my-local-council` | flow | 20 | mapped |  | 0 of 0 | Turns a postcode into the right local body |
+| Find my local council `find-my-local-council` | flow | 20 | built | `council-websites` | 1 of 1 | Turns a postcode into the right local body |
 | Fishing or driving licence card `fishing-or-driving-licence-card` | screen | 20 | built | `digital-id-cards` | 1 of 1 | Shows a permit with its dates |
 | Sick note from a doctor `fit-note` | screen | 20 | mapped |  | 0 of 3 | Doctor states not fit, or fit with changes, with dates; patient passes it to work |
 | Five whys `five-whys` | flow | 20 | built | `incident-response` | 1 of 1 | Ask why until the root |
@@ -1195,7 +1195,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Opening and closing checklist `opening-and-closing-checklist` | flow | 20 | built | `inspections` | 1 of 1 | Tasks with photo and time |
 | Order hold and allocation `order-hold-and-allocation` | screen | 20 | built | `stock-control` | 1 of 1 | Lines, stock, hold reason |
 | Pace and race calculator `pace-and-race-calculator` | component | 20 | mapped |  | 0 of 1 | Likely finish time by distance |
-| Performance measures setup `performance-measures-setup` | page | 20 | mapped |  | 0 of 0 | What is judged and how |
+| Performance measures setup `performance-measures-setup` | page | 20 | built | `performance-reviews` | 1 of 1 | What is judged and how |
 | Pest and disease identifier `pest-and-disease-identifier` | flow | 20 | mapped |  | 0 of 0 | Photo gives likely cause and cure |
 | Phone message for a colleague `phone-message-for-colleague` | component | 20 | mapped |  | 0 of 2 | Note who rang, for whom and why; the colleague gets it as a task and it stays on the case |
 | Plan comparison for cover `plan-comparison-for-cover` | component | 20 | built | `insurance-and-loans` | 1 of 1 | What is in and out by plan |
@@ -1228,7 +1228,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Set-aside for shared bills between flatmates `set-aside-for-shared-bills-between-flatmates` | component | 20 | mapped |  | 0 of 0 | A pot several people pay into for common costs |
 | Close the rest of an order `short-close-order` | component | 20 | built | `order-handling` | 1 of 3 | Not all came or went and no more will: close what is left, with a reason |
 | SIM and plan manager `sim-and-plan-manager` | screen | 20 | built | `remote-device-management` | 1 of 1 | Numbers, plans, use, suspend |
-| Small group finder `small-group-finder` | screen | 20 | mapped |  | 0 of 0 | Groups by day, place, life stage |
+| Small group finder `small-group-finder` | screen | 20 | built | `community-groups` | 1 of 1 | Groups by day, place, life stage |
 | Species observation `species-observation` | flow | 20 | mapped |  | 0 of 1 | Photo, name guess, place, agree |
 | Sponsor levels `sponsor-levels` | screen | 20 | built | `partner-pages` | 1 of 1 | Levels by benefits |
 | Standing order grid `standing-order-grid` | screen | 20 | built | `repeat-deliveries` | 1 of 1 | Usual amounts by weekday |
@@ -1243,7 +1243,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Therapy session record `therapy-session-record` | screen | 20 | mapped |  | 0 of 0 | Exercises done, sets, pain and progress |
 | Treatment plan presentation `treatment-plan-presentation` | screen | 20 | built | `medical-billing` | 1 of 1 | Patient-facing plan with pictures, price and signature |
 | Unit turn board `unit-turn-board` | screen | 20 | built | `letting-a-home` | 1 of 1 | Clean, paint and repair steps per empty unit |
-| Upload medical results `upload-medical-results` | flow | 20 | mapped |  | 0 of 0 | Adds files to a patient |
+| Upload medical results `upload-medical-results` | flow | 20 | built | `patient-records` | 1 of 1 | Adds files to a patient |
 | Utility and amenity meter billing to tenants `utility-and-amenity-meter-billing-to-tenants` | screen | 20 | mapped |  | 0 of 0 | Splits water, heat and power by reading or share |
 | Vaccination certificate `vaccination-certificate` | screen | 20 | mapped |  | 0 of 0 | Printable proof with batch and tag |
 | Vaccination reminder `vaccination-reminder` | component | 20 | built | `patient-lists` | 1 of 1 | Shots due per pet with message sent |
@@ -1261,14 +1261,14 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Background check report `background-check-report` | screen | 19 | built | `candidate-pages` | 1 of 1 | Facts found on a person, with source |
 | Barn, pool or facility readings log `barn-pool-or-facility-readings-log` | screen | 19 | mapped |  | 0 of 0 | Values by time with limits |
 | Beneficial owner chart `beneficial-owner-chart` | screen | 19 | mapped |  | 0 of 0 | Who really owns, with percent |
-| Birth, death or marriage certificate order `birth-death-or-marriage-certificate-order` | flow | 19 | mapped |  | 0 of 0 | Who, proof, copies, post |
+| Birth, death or marriage certificate order `birth-death-or-marriage-certificate-order` | flow | 19 | built | `council-websites` | 1 of 1 | Who, proof, copies, post |
 | Blanket order drawdown `blanket-order-drawdown` | screen | 19 | mapped |  | 0 of 0 | Agreed sum and used so far |
-| Board resolution vote `board-resolution-vote` | screen | 19 | mapped |  | 0 of 0 | Text, vote, sign |
+| Board resolution vote `board-resolution-vote` | screen | 19 | built | `approvals` | 1 of 1 | Text, vote, sign |
 | Box office sale `box-office-sale` | screen | 19 | built | `point-of-sale` | 1 of 1 | Show, seats, price type, print |
 | Caffeine or alcohol log with body level `caffeine-or-alcohol-log-with-body-level` | component | 19 | built | `health-diaries` | 1 of 2 | Adds drinks and shows what is still in the body |
 | Calibration record `calibration-record` | screen | 19 | mapped |  | 0 of 0 | Due dates, results and labels |
 | Cancel policy with refund sum `cancel-policy-with-refund-sum` | flow | 19 | mapped |  | 0 of 0 | Date, refund, proof elsewhere |
-| Career path map `career-path-map` | screen | 19 | mapped |  | 0 of 2 | Roles you can move to and gaps |
+| Career path map `career-path-map` | screen | 19 | built | `performance-reviews` | 1 of 2 | Roles you can move to and gaps |
 | Case chronology `case-chronology` | screen | 19 | built | `case-files` | 1 of 2 | Facts and papers in date order with sources |
 | Case reference link `case-reference-link` | component | 19 | built | `live-values-in-documents` | 1 of 1 | Shows a linked case and its state |
 | Case results `case-results` | section | 19 | built | `adviser-websites` | 1 of 1 | What a firm won for clients |
@@ -1298,9 +1298,9 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Direct mail piece designer `direct-mail-piece-designer` | screen | 19 | built | `campaigns` | 1 of 1 | Front, back, address, count |
 | Dog walk tracker `dog-walk-tracker` | screen | 19 | mapped |  | 0 of 1 | Path, wee and poo pins, time |
 | Driver earnings and go online `driver-earnings-and-go-online` | screen | 19 | mapped |  | 0 of 2 | On and off switch, zones and money |
-| Driving event video review `driving-event-video-review` | screen | 19 | mapped |  | 0 of 0 | Clip, map, speed graph, coach or dismiss |
+| Driving event video review `driving-event-video-review` | screen | 19 | built | `fleet-vehicles` | 1 of 1 | Clip, map, speed graph, coach or dismiss |
 | Earned wage advance `earned-wage-advance` | screen | 19 | mapped |  | 0 of 0 | Draw part of pay earned so far |
-| Employee share feed `employee-share-feed` | screen | 19 | mapped |  | 0 of 0 | Ready posts to share |
+| Employee share feed `employee-share-feed` | screen | 19 | built | `post-composers` | 1 of 1 | Ready posts to share |
 | Estimate with low and high `estimate-with-low-and-high` | screen | 19 | built | `quotes` | 1 of 1 | Range of cost the owner approves |
 | Eye test and prescription record `eye-test-and-prescription-record` | screen | 19 | built | `health-record-pages` | 1 of 2 | Vision values and past prescriptions |
 | Fasting plan picker `fasting-plan-picker` | screen | 19 | built | `time-since-counters` | 1 of 4 | Choose hours to eat and fast |
@@ -1309,13 +1309,13 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Final settlement `final-settlement` | screen | 19 | built | `offboarding` | 1 of 1 | All pay owed to a leaver less recoveries |
 | Fishbone diagram `fishbone-diagram` | component | 19 | built | `diagram-editors` | 1 of 2 | Causes on bones to one problem |
 | Food inventory count `food-inventory-count` | screen | 19 | mapped |  | 0 of 0 | Shelf order, units, value |
-| Franchise compliance score `franchise-compliance-score` | screen | 19 | mapped |  | 0 of 0 | Stores by score and open items |
+| Franchise compliance score `franchise-compliance-score` | screen | 19 | built | `risk-and-compliance` | 1 of 1 | Stores by score and open items |
 | Freezer map `freezer-map` | screen | 19 | mapped |  | 0 of 4 | Freezer, shelf, rack, box to place |
 | Gift in memory `gift-in-memory` | component | 19 | built | `ways-to-give` | 0 of 0 | For whom, card, message |
 | Grant application review `grant-application-review` | screen | 19 | mapped |  | 0 of 0 | Score by criteria, conflict, average |
 | Green, yellow and red action plan `green-yellow-red-plan` | component | 19 | mapped |  | 0 of 3 | What to do on good, worse and bad days of an illness, by sign or reading |
 | Group room block and rooming list `group-room-block-and-rooming-list` | screen | 19 | mapped |  | 0 of 0 | Rooms held, taken, release date |
-| Health age `health-age` | component | 19 | mapped |  | 0 of 2 | Age of the body against real age, and why |
+| Health age `health-age` | component | 19 | built | `habit-and-fitness-trackers` | 1 of 2 | Age of the body against real age, and why |
 | Heart rate reading by camera `heart-rate-reading-by-camera` | flow | 19 | built | `home-health-readings` | 1 of 1 | Finger on lens gives pulse |
 | Holiday home turnover board `holiday-home-turnover-board` | screen | 19 | built | `holiday-rental-hosting` | 1 of 1 | Out time, in time, cleaner, check |
 | HR case `hr-case` | screen | 19 | built | `case-files` | 1 of 1 | Private case with notes, evidence, outcome |
@@ -1335,14 +1335,14 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Material order list `material-order-list` | screen | 19 | mapped |  | 0 of 0 | Long-lead items and dates needed on site |
 | Medicine look builder `medicine-look-builder` | component | 19 | built | `medicines-and-interactions` | 1 of 2 | Choose shape and colour so it is easy to tell apart |
 | Mini profile `mini-profile` | component | 19 | built | `patient-records` | 1 of 1 | Photo and key facts of a person in care |
-| One-rep max calculator `one-rep-max-calculator` | component | 19 | mapped |  | 0 of 1 | From weight and reps |
+| One-rep max calculator `one-rep-max-calculator` | component | 19 | built | `workout-plans` | 1 of 1 | From weight and reps |
 | Online notary session `online-notary-session` | flow | 19 | mapped |  | 0 of 0 | Prove identity on video, sign and seal |
 | Owner and pets view `owner-and-pets-view` | screen | 19 | mapped |  | 0 of 0 | One owner, many animals, shared bill |
 | Parent sign-in and out `parent-sign-in-and-out` | flow | 19 | mapped |  | 0 of 0 | Who, time, sign, notes |
 | Passport renewal `passport-renewal` | flow | 19 | built | `document-makers` | 1 of 1 | Renews a passport with photo and old number |
 | Patient follow-up programme `patient-follow-up-programme` | page | 19 | mapped |  | 0 of 0 | Steps after a visit |
 | Pay slip and tax form archive `pay-slip-and-tax-form-archive` | page | 19 | built | `pay-runs` | 1 of 1 | Every yearly and monthly pay paper to download |
-| Permit to work `permit-to-work` | flow | 19 | mapped |  | 0 of 0 | Safety conditions, times and signatures before risky work |
+| Permit to work `permit-to-work` | flow | 19 | built | `risk-and-compliance` | 1 of 1 | Safety conditions, times and signatures before risky work |
 | Pick-up or absence report `pick-up-or-absence-report` | flow | 19 | built | `parent-portals` | 1 of 1 | Tells school who, when and why |
 | Planning application page `planning-application-page` | page | 19 | built | `public-consultations` | 1 of 1 | Plans, map, have your say, decision |
 | Pose guide with hold timer `pose-guide-with-hold-timer` | component | 19 | built | `habit-and-fitness-trackers` | 1 of 3 | Shows a pose, time to hold and the next |
@@ -1366,16 +1366,16 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Similar reports nearby `similar-reports-nearby` | component | 19 | built | `problem-reports` | 1 of 1 | Shows reports already made here |
 | Skill checklist for lessons `skill-checklist-for-lessons` | screen | 19 | mapped |  | 0 of 0 | Skills to pass each level |
 | Skills test `skills-test` | screen | 19 | mapped |  | 0 of 0 | Task, editor, timer, run |
-| Speaker tasks `speaker-tasks` | screen | 19 | mapped |  | 0 of 0 | Photo, bio, slides, travel |
+| Speaker tasks `speaker-tasks` | screen | 19 | built | `event-programme-planning` | 1 of 1 | Photo, bio, slides, travel |
 | Start a new school year `start-new-school-year` | flow | 19 | built | `student-records` | 1 of 1 | Archive the old year, copy classes and tasks without pupils, and set new dates and periods |
 | Storage unit size guide `storage-unit-size-guide` | component | 19 | built | `coworking-and-storage-websites` | 1 of 1 | Helps pick a storage size |
 | Supply network map `supply-network-map` | screen | 19 | mapped |  | 0 of 0 | Plants, suppliers, risk |
-| Swap an exercise `swap-an-exercise` | flow | 19 | mapped |  | 0 of 3 | Replaces a movement with a like one |
+| Swap an exercise `swap-an-exercise` | flow | 19 | built | `workout-plans` | 1 of 3 | Replaces a movement with a like one |
 | Team fundraising board `team-fundraising-board` | component | 19 | built | `fundraising-pages` | 1 of 1 | Teams and people by sum |
 | Team page for parents `team-page-for-parents` | screen | 19 | built | `sports-fixtures` | 1 of 1 | Next game, snacks, lifts |
 | Thought record `thought-record` | flow | 19 | built | `health-diaries` | 1 of 2 | Steps from event to thought to fairer thought |
 | Traceability lot card `traceability-lot-card` | page | 19 | mapped |  | 0 of 0 | Scan a code to see field, date and handler |
-| Getting-to-know-you period of a tracker `tracker-learning-period` | flow | 19 | mapped |  | 0 of 2 | The first days of wearing it: what is still being learned and when personal scores appear |
+| Getting-to-know-you period of a tracker `tracker-learning-period` | flow | 19 | built | `habit-and-fitness-trackers` | 1 of 2 | The first days of wearing it: what is still being learned and when personal scores appear |
 | Transaction signing prompt `transaction-signing-prompt` | component | 19 | built | `app-authorisation` | 1 of 1 | What it can take, in plain words |
 | Tutor session notes `tutor-session-notes` | screen | 19 | mapped |  | 0 of 0 | Covered, homework, hours left |
 | Vaccination session `vaccination-session` | flow | 19 | built | `vaccinations-allergies` | 1 of 1 | Check in, screen, record batch, wait and leave |

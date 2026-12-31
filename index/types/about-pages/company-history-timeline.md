@@ -86,6 +86,7 @@ The list turns into a strip of years that stays under the top bar and scrolls si
 - [Full-width visual story (scrollytelling)](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/full-width-visual-story.md) in Article and blog post pages: One large picture stays and changes while short texts scroll over it.
 - Alternative to [Horizontal timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/horizontal-timeline.md) in Activity and timelines: Events sit left to right on a date scale, so gaps between them are visible.
 - Alternative to [Implementation timeline case study](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages/implementation-timeline-case-study.md) in Case study and customer story pages: Shows the switch week by week: what was done, by whom, and what went wrong.
+- Alternative to [Office holder page: who holds it, now and before](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/who-holds-this-office.md) in Council and government websites: One office: who has it now, what it answers for, how to write, and everybody who had it before.
 
 ## Tested by agents, not by people
 

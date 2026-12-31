@@ -3,7 +3,7 @@
 
 People down, skills across, the level in each square, and beside it the gaps that need closing.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams of 4 to 30 where work must go on when somebody is away: support, workshops, labs, shops, care.
@@ -83,3 +83,4 @@ The gaps come first. The grid scrolls sideways with the names fixed at the left.
 - [Compulsory training list](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders/compulsory-training-list.md) in Quiz builders and training lists: Who must do which training until when, the late ones first, with a Remind button.
 - [360-degree feedback](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/360-degree-feedback.md): Colleagues answer the same questions. A line shows how far their view is from your own.
 - [Rating calibration grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/rating-calibration-grid.md): Managers down, ratings across, names in the squares. See who rates higher than the rest.
+- Alternative to [Career path map](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/roles-you-can-move-to.md): One person’s role in the middle of a map: roles above and beside it, with the skills still missing.

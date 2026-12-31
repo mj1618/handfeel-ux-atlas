@@ -3,7 +3,7 @@
 
 New jobs by distance, on a list and a map. See what fits, then answer for a few credits.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trades, cleaning, moving, lessons: work at the place of the customer.
