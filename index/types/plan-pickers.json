@@ -2,8 +2,8 @@
  "id": "plan-pickers",
  "name": "Pricing and plan pickers",
  "section": "billing",
- "job": "Let someone compare plans, see the full price and choose or change one.",
- "summary": "Pricing cards, comparison table, calculator, plan change with proration, add-ons, trial timeline, shared checkout.",
+ "job": "Let someone compare plans or lengths, see the full price and choose or change one.",
+ "summary": "Pricing cards, comparison table, calculator, plan change, add-ons, one price by length, trial, shared checkout.",
  "usefulness": 79,
  "aka": [
   "pricing table",
@@ -21,14 +21,21 @@
   "free trial timeline",
   "shared checkout",
   "payment link",
-  "someone else pays"
+  "someone else pays",
+  "one plan pricing",
+  "flat rate pricing",
+  "single plan",
+  "prepaid subscription",
+  "top up",
+  "buy months"
  ],
  "tags": [
   "subscription",
   "proration",
   "trial",
   "billing period",
-  "per seat"
+  "per seat",
+  "prepaid"
  ],
  "decide": [
   {
@@ -65,6 +72,11 @@
    "if": "The person who chooses often has no company card",
    "use": "share-checkout-with-payer",
    "because": "The payer gets a page with the plan, the price and who asks. Add it to the last step of any other option."
+  },
+  {
+   "if": "You have one plan and one price",
+   "use": "one-price-choose-the-length",
+   "because": "There is nothing to compare. People only say how long they want to pay for, and see the date."
   }
  ],
  "compare": {
@@ -132,11 +144,19 @@
     "No, plan and limits",
     "Good: one column for both",
     "High: payer page, links, invoices"
+   ],
+   "one-price-choose-the-length": [
+    "How long do I pay for?",
+    "No change, one team price",
+    "Yes, with the end date",
+    "No, one plan",
+    "Good: list, button stays visible",
+    "Low: one price, one date"
    ]
   }
  },
  "smallVariations": [
-  "Number of cards, from two to four. With one plan it is one card and no choice",
+  "Number of cards, from two to four",
   "Which card is marked and why. \"Fits you\" from known use is stronger than \"Most popular\"",
   "Monthly and yearly as a switch, two buttons, or both prices on each card",
   "Order of the plans: cheapest first or dearest first",
@@ -161,7 +181,8 @@
   "A checkout that only the holder of the card can finish. People send screenshots to finance, or borrow the card",
   "A pricing page that sells a second plan at full price to somebody who already pays. Send them to the change page, which counts what is paid",
   "Looking at another plan hides a change that is already planned, so people think it was taken back",
-  "The page for changing a plan falls back to the home currency or the full price for somebody who paid in another one or with a discount"
+  "The page for changing a plan falls back to the home currency or the full price for somebody who paid in another one or with a discount",
+  "Time bought early that starts today, so the days already paid are lost. Add it to the end"
  ],
  "usedIn": [
   "billing-pages",
@@ -272,6 +293,14 @@
    "publisher": "Stape",
    "howUsed": "A link in billing for the person who holds the card. It lasts up to 5 days, ends once used, and can be made again or revoked. No account needed.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Pricing",
+   "url": "https://mullvad.net/en/pricing",
+   "publisher": "Mullvad",
+   "howUsed": "One flat monthly rate for a month, a year or a decade, without a discount for longer. People top up an account as often as they like. Basis for one-price-choose-the-length.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -1259,6 +1288,124 @@
     766
    ],
    "previewPhone": "web/billing/plan-pickers/previews/share-checkout-with-payer-phone.jpg"
+  },
+  {
+   "id": "one-price-choose-the-length",
+   "name": "One price, choose the length",
+   "usefulness": 46,
+   "idea": "One plan at one monthly price. You only choose for how many months to pay.",
+   "bestFor": "Products with a single plan, and people who dislike subscriptions: private tools, small utilities, memberships, hosting.",
+   "avoidWhen": "Customers differ a lot in size or needs, or your business depends on yearly discounts and automatic renewal.",
+   "tradeoffs": {
+    "gains": [
+     "Nothing to compare, nothing to regret",
+     "A clear date, and no payment nobody expected",
+     "Trust: the price is the same for everybody"
+    ],
+    "costs": [
+     "People must come back and pay again, and some forget",
+     "No reason to pay for longer except calm",
+     "No higher price for larger customers"
+    ]
+   },
+   "seenIn": [
+    "Mullvad"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Heading “One price. Choose how long”, and one line: every month costs the same",
+     "The price, the largest thing on the page: “$48.00 a month”, with what it covers",
+     "A list with radio buttons: 1, 3, 6, 12 and 24 months, and Another length. Each row has the date it lasts until and the full sum",
+     "At the right: Paid until, with the date in large type. Then months × price, what is paid today, the card and the button with the sum",
+     "“One payment. It does not renew by itself: we email you 14 days and 3 days before the end.”"
+    ],
+    "flow": [
+     "1 month is chosen. Press another length: date, sum and button change at once",
+     "Another length opens a number field for 1 to 36 months",
+     "Press Pay. The page says “Paid until 28 June 2027” and offers Add more time",
+     "Coming back, a line on top says until when it is paid. The same list then counts from that day",
+     "In the last 14 days that line turns amber and says what stops"
+    ],
+    "behaviour": [
+     "No discount for longer and no crossed-out price. That is the point: say it in one line",
+     "New months always start when the paid ones end. If they have ended, they start today",
+     "A month is a calendar month: 31 January plus one month is the last day of February",
+     "The first time 1 month is chosen, later the length bought last",
+     "A number outside 1 to 36 shows the limits. The date and the sum wait. It is never changed in silence",
+     "A refused card changes nothing: the length stays, and the message stands above the card",
+     "After the end people can read and export for a stated time. Paying again opens everything",
+     "Offer renewal by itself only as a choice that is off"
+    ],
+    "states": [
+     "default: first payment, 1 month chosen",
+     "another-length: number field open with 4 months",
+     "add-time: paid until 28 February, new time counts from there",
+     "running-out: 3 days left, amber line",
+     "refused: the bank refused the card, nothing charged",
+     "paid: the new date"
+    ],
+    "keyboard": [
+     "Up and Down: change the length",
+     "Tab: list, number of months if open, card, button",
+     "Up and Down in the number field: one month more or less"
+    ],
+    "phone": "One column: price, list, sum. The Pay button with the sum stays in a bar at the bottom, so it is visible while choosing.",
+    "a11y": [
+     "A radio group named “How long to pay for”. Each row reads length, date and sum",
+     "“Paid until” is a polite live region",
+     "After paying the heading with the new date takes the focus"
+    ],
+    "copy": [
+     "Say the date, not only the length: “Until 28 June 2027”",
+     "“Does not renew by itself” beside the button",
+     "“Add time”, not “Renew”: nothing has to end first"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same list, with the button and the sum at the bottom"
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "Tiles with lengths and dates, such as a travel pass for 1, 3 or 12 months"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "The reminder before the end has one button for each of the usual lengths"
+    }
+   ],
+   "alternatives": [
+    "three-cards",
+    "trial-as-a-line",
+    "say-how-much-you-use",
+    "billing-pages"
+   ],
+   "states": [
+    "default",
+    "another-length",
+    "add-time",
+    "running-out",
+    "refused",
+    "paid"
+   ],
+   "height": 720,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/billing/plan-pickers/one-price-choose-the-length.html",
+   "preview": "web/billing/plan-pickers/previews/one-price-choose-the-length.jpg",
+   "previewSize": [
+    1200,
+    639
+   ],
+   "previewPhone": "web/billing/plan-pickers/previews/one-price-choose-the-length-phone.jpg"
   }
  ],
  "created": "2026-12-28",

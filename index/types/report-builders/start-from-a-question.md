@@ -3,7 +3,7 @@
 
 A gallery of ready questions, each with a picture of your own data; pick one and adjust it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Owners and staff who want an answer and do not think in fields. The front door for everybody else.

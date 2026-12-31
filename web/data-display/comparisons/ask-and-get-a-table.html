@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask and get a table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  p, li { text-wrap: pretty; } h1, h2 { text-wrap: balance; }
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  [tabindex="-1"]:focus { outline: 0; }
+  .desk { display: block; width: 100%; height: auto; border-radius: var(--r-md); }
+  .none { color: var(--text-muted); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  [hidden] { display: none !important; } .ask { display: grid; gap: var(--sp-2); max-width: 860px; } .ask form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2); align-items: end; } .ask .ui-textarea { min-height: 44px; height: 44px; padding-block: 11px; resize: none; line-height: 20px; field-sizing: content; height: auto; } .ask .ui-btn { min-height: 44px; }
+  .egs { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .answer { display: grid; gap: 4px; } .answer p { max-width: 72ch; }
+  .cmp { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-variant-numeric: tabular-nums; } .cmp col:first-child { width: 25%; }
+  .cmp :is(th, td) { padding: 12px var(--sp-4); text-align: left; vertical-align: top; font-weight: var(--fw-regular); border-bottom: 1px solid var(--line); line-height: 20px; } .cmp :is(th, td):first-child { padding-left: 0; }
+  .cmp .is-best { background: var(--wash-accent); } .cmp thead .is-best { border-radius: var(--r-lg) var(--r-lg) 0 0; } .cmp tbody:last-child tr:last-child .is-best { border-radius: 0 0 var(--r-lg) var(--r-lg); border-bottom-color: transparent; }
+  .cmp thead > tr > * { border-bottom-color: var(--line-press); } .head b { display: block; margin-top: var(--sp-2); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .head .ui-btn { margin-top: var(--sp-2); } .flag { display: block; min-height: 24px; margin-bottom: 4px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); color: var(--accent); } .flag.is-quiet { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .crit { display: flex; justify-content: space-between; gap: var(--sp-2); } .crit b { display: block; font-weight: var(--fw-strong); } .crit small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .crit .ui-btn { flex: none; margin: -4px 0; }
+  .fact { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 0 8px; } .fact .ui-icon { margin-top: 2px; } .fact.is-no { color: var(--text); } .fact.is-no .ui-icon { color: var(--bad); } .fact.is-ok .ui-icon { color: var(--good); } .fact small, .rev small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .cmp tr.is-new > * { animation: lit 1.6s var(--ease-out); } @keyframes lit { from { background: var(--wash-accent); } }
+  .rev p + p { margin-top: 6px; } .src { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .more { display: grid; gap: var(--sp-2); } .more .ui-btn .ui-icon { color: var(--text-muted); } .bones { display: grid; gap: var(--sp-3); }
+  @media (max-width: 760px) {
+    .ask form { grid-template-columns: minmax(0, 1fr); } .cmp, .cmp :is(thead, tbody) { display: block; } .cmp colgroup, .cmp thead td { display: none; } .cmp tr { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); } .cmp :is(th, td), .cmp :is(th, td):first-child { padding: 8px; border: 0; overflow-wrap: anywhere; } .cmp thead tr { border-bottom: 1px solid var(--line-press); } .cmp tbody tr { border-bottom: 1px solid var(--line); }
+    .cmp tbody th { grid-column: 1 / -1; padding: 12px 0 2px !important; } .crit { align-items: center; } .crit div { display: flex; flex-wrap: wrap; gap: 0 8px; } .crit .ui-btn { margin: -10px -8px -10px 0; } .fact { grid-template-columns: minmax(0, 1fr); } .cmp .is-best { border-radius: 0 !important; } .cmp thead .is-best { border-radius: var(--r-md) var(--r-md) 0 0 !important; } .cmp thead th { font-size: var(--fs-13); } .head b { font-size: var(--fs-14); line-height: 20px; } .head .ui-btn { width: 100%; padding-inline: 4px; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header><h1>Compare standing desks</h1></header>
+  <section class="ask" aria-label="Your question"><form id="form"><div class="ui-field"><label class="ui-label" for="q">What do you need it for?</label><textarea class="ui-textarea" id="q" rows="1" placeholder="Who is it for, where does it go, what matters?"></textarea></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Make a table</button></form></section>
+  <div id="out" class="ui-stack ui-stack--lg"></div>
+</main>
+<script>
+/* The same seven desks in every option of this type. */
+const DESKS = [
+  { id: 'halden', name: 'Halden 140', price: 749, w: 140, d: 70, low: 62, high: 128, load: 120, steady: 4, top: 'Oak veneer', motors: 2, noise: 44, presets: 4, build: 40, tray: 'Included', years: 10, score: 8.9 },
+  { id: 'tarn', name: 'Tarn Compact', price: 579, w: 100, d: 60, low: 64, high: 126, load: 80, steady: 4, top: 'Laminate', motors: 2, noise: 46, presets: 3, build: 25, tray: 'Included', years: 7, score: 8.6 },
+  { id: 'corrin', name: 'Corrin Pro', price: 1190, w: 160, d: 80, low: 60, high: 132, load: 160, steady: 5, top: 'Solid oak', motors: 2, noise: 41, presets: 4, build: 35, tray: 'Included', years: 15, score: 8.4 },
+  { id: 'merrow', name: 'Merrow Lite', price: 489, w: 120, d: 60, low: 72, high: 118, load: 70, steady: 2, top: 'Laminate', motors: 1, noise: null, presets: 0, build: 55, tray: '$35 extra', years: 5, score: 7.6 },
+  { id: 'sable', name: 'Sable 160', price: 899, w: 160, d: 80, low: 62, high: 127, load: 125, steady: 4, top: 'Bamboo', motors: 2, noise: 49, presets: 4, build: 45, tray: '$49 extra', years: 8, score: 7.9 },
+  { id: 'wexley', name: 'Wexley L-Shape', price: 1340, w: 180, d: 160, low: 63, high: 128, load: 150, steady: 4, top: 'Laminate', motors: 3, noise: 47, presets: 4, build: 90, tray: 'Included', years: 10, score: 8.1 },
+  { id: 'pell', name: 'Pell Crank', price: 329, w: 120, d: 60, low: 71, high: 117, load: 60, steady: 2, top: 'Laminate', motors: 0, noise: null, presets: 0, build: 50, tray: 'None', years: 5, score: 7.0 },
+];
+const desk = (id) => DESKS.find((d) => d.id === id);
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const dollars = (n) => `$${n.toLocaleString('en-AU')}`;
+const STEADY = ['', '', 'Sways a little', '', 'Steady', 'Very steady'];
+const crank = (d) => d.motors === 0;
+/* Pictures: one drawing for all, to one scale, so a small desk looks small. */
+const INK = { tile: 'oklch(.957 .006 230)', floor: 'oklch(.915 .008 230)', shade: 'oklch(.8 .01 230)', frame: 'oklch(.33 .015 240)', frameLit: 'oklch(.45 .015 240)', frameLow: 'oklch(.62 .012 240)', pale: 'oklch(.97 .004 230)', paleSide: 'oklch(.86 .008 230)', paleLow: 'oklch(.75 .01 230)' };
+const TOPS = { 'Oak veneer': ['oklch(.8 .07 72)', 'oklch(.69 .08 66)'], 'Solid oak': ['oklch(.68 .085 60)', 'oklch(.56 .085 54)'], Bamboo: ['oklch(.86 .075 88)', 'oklch(.75 .08 82)'], Laminate: ['oklch(.985 .003 230)', 'oklch(.87 .008 230)'] };
+function deskPic(d, { up = 1, alt = '', crop = '0 -16 240 166' } = {}) {
+  const L = d.id === 'wexley', s = L ? .86 : .98, W = d.w * s, D = (L ? 75 : d.d) * s, vx = D * .36, vy = -D * .27, th = 4;
+  const floor = 130, h = (d.low + (d.high - d.low) * (up ? .62 : 0)) * .72, x = 120 - (W + vx) / 2 + (L ? 12 : 0), y = floor + vy * .5 - h + D * .13;
+  const [lit, side] = TOPS[d.top], pale = d.id === 'tarn' || d.id === 'pell' || d.id === 'wexley';
+  const [a, b, c] = pale ? [INK.pale, INK.paleSide, INK.paleLow] : [INK.frameLit, INK.frame, INK.frameLow];
+  const p = (...pts) => pts.map((q) => q.map((n) => n.toFixed(1)).join()).join(' ');
+  const leg = (lx) => { const mx = lx + vx / 2, my = y + vy / 2, fl = floor + vy / 2 + D * .13; return `
+    <polygon fill="${b}" points="${p([lx + 2, floor + 1], [lx + 10, floor + 1], [lx + 10 + vx * .94, floor + vy * .94 + 1], [lx + 2 + vx * .94, floor + vy * .94 + 1])}"/><polygon fill="${a}" points="${p([lx + 2, floor - 2], [lx + 10, floor - 2], [lx + 10 + vx * .94, floor + vy * .94 - 2], [lx + 2 + vx * .94, floor + vy * .94 - 2])}"/><rect fill="${b}" x="${lx + 2}" y="${floor - 2}" width="8" height="3.500"/>
+    <rect fill="${c}" x="${mx + 3.4}" y="${my + h * .4}" width="5.200" height="${Math.max(4, floor + vy * .5 - my - h * .4 - 1)}"/><rect fill="${b}" x="${mx + 2}" y="${my}" width="8" height="${h * .55}"/><rect fill="${a}" x="${mx + 2}" y="${my}" width="3" height="${h * .55}"/>`; };
+  const wing = L ? `<polygon fill="${lit}" points="${p([x, y + .5], [x + 52, y + .5], [x + 52 - 27, y + 21], [x - 27, y + 21])}"/><rect fill="${side}" x="${x - 27}" y="${y + 21}" width="52" height="${th}"/><polygon fill="${side}" points="${p([x + 25, y + 21], [x + 52, y], [x + 52, y + th], [x + 25, y + 21 + th])}"/>` : '';
+  return `<svg class="desk" viewBox="${crop}" ${alt ? `role="img" aria-label="${ui.escape(alt)}"` : 'aria-hidden="true"'}><rect y="-20" width="240" height="170" fill="${INK.tile}"/><rect y="112" width="240" height="38" fill="${INK.floor}"/>
+    <ellipse cx="${120 + 4}" cy="${floor + vy * .4}" rx="${W * .5}" ry="${D * .14}" fill="${INK.shade}" opacity=".55"/>
+    ${leg(x + W * .1)}${leg(x + W * .9 - 12)}${L ? `<rect fill="${c}" x="${x - 10}" y="${y + 40}" width="5" height="${floor + 8 - y - 40}"/><rect fill="${b}" x="${x - 11.500}" y="${y + 22}" width="8" height="${h * .5}"/><rect fill="${b}" x="${x - 20}" y="${floor + 6}" width="26" height="3.500" rx="1"/>` : ''}
+    <polygon fill="${lit}" points="${p([x, y], [x + W, y], [x + W + vx, y + vy], [x + vx, y + vy])}"/><polygon fill="${side}" points="${p([x + W, y], [x + W + vx, y + vy], [x + W + vx, y + vy + th], [x + W, y + th])}"/><rect fill="${side}" x="${x}" y="${y}" width="${W}" height="${th}"/>${wing}
+    ${crank(d) ? `<path d="M${x + W - 12} ${y + 6}h9v7h5" fill="none" stroke="${INK.frame}" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>` : `<rect fill="${INK.frame}" x="${x + W - 26}" y="${y + th}" width="16" height="3.600" rx="1"/>`}</svg>`;
+}
+/* What people write, the row it becomes, and how a desk answers it. ok: true, false, or null when nobody has published it. */
+const num = (t, re, d) => { const m = t.match(re); return m ? +m[1] : d; };
+const NEEDS = {
+  tall: { re: /\b(1[4-9]\d|20\d)\s*cm\b(?! (?:wide|wall|deep))|\btall\b/i, make(t) { const h = num(t, /\b(1[4-9]\d|20\d)\s*cm\b(?! (?:wide|wall|deep))/, 188); return { name: `High enough at ${h} cm`, fact: (d) => [`Suits people up to ${Math.round(d.high / .63)} cm`, d.high / .63 >= h, `Top at ${d.high} cm`] }; } },
+  small: { re: /\b(?:small|tiny|narrow|little)\b(?: \w+)? ?(?:room|space|flat|office|corner|bedroom)?|\b\d{2,3}\s*cm (?:wide|wall)/i, make(t) { const w = num(t, /\b(\d{2,3})\s*cm (?:wide|wall)/, 140); return { name: w === 140 ? 'Fits a small room' : `Fits ${w} cm`, fact: (d) => [`${d.w} × ${d.d} cm`, d.w <= w && d.d <= 70, d.w <= w && d.d <= 70 ? 'Leaves room for a chair' : 'Too large'] }; } },
+  two: { re: /\b(?:two|2|dual|big|large) (?:screens?|monitors?|displays?)|\bmonitors\b/i, make: () => ({ name: 'Holds two monitors', fact: (d) => [`${d.w} cm wide, carries ${d.load} kg`, d.w >= 120, d.w >= 120 ? 'Two 24-inch side by side' : 'Room for one only'] }) },
+  quiet: { re: /\bquiet\b|\bnois\w*|\bsilent\b|\bcalls?\b|baby/i, make: () => ({ name: 'Quiet motor', fact: (d) => crank(d) ? ['No motor', true, 'Turned by hand'] : d.noise ? [`${d.noise} dB`, d.noise <= 45, d.noise <= 45 ? 'Like a quiet library' : 'Heard in the next room'] : ['Not published', null, 'Ask the shop'] }) },
+  price: { re: /(?:under|below|less than|up to|max(?:imum)?)\s*\$?\s*\d{3,4}|\bcheap\w*|\bbudget\b/i, make(t) { const m = num(t, /(?:under|below|less than|up to|max(?:imum)?)\s*\$?\s*(\d{3,4})/i, 600); return { name: `Under ${dollars(m)}`, fact: (d) => [dollars(d.price), d.price <= m, d.price <= m ? `${dollars(m - d.price)} to spare` : `${dollars(d.price - m)} over`] }; } },
+  steady: { re: /\bwobbl\w*|\bstead\w*|\bstable\b|\bshak\w*/i, make: () => ({ name: 'Does not wobble', fact: (d) => [STEADY[d.steady], d.steady >= 4, d.steady >= 4 ? 'Tested at 120 cm high' : 'Moves when you type'] }) },
+  easy: { re: /\beasy\b|\balone\b|\bassembl\w*|\bbuild\b|\bmyself\b/i, make: () => ({ name: 'Easy to build alone', fact: (d) => [`${d.build} minutes`, d.build <= 40, d.build <= 40 ? 'One person' : 'Better with two'] }) },
+  kids: { re: /\bkids?\b|\bchild\w*|\btoddlers?\b/i, make: () => ({ name: 'Safe with children', fact: (d) => crank(d) ? ['No motor', true, 'Nothing to start'] : ['Child lock', true, 'Stops when it hits something'] }) },
+};
+/* What buyers say, already counted: [liked, how many], [disliked, how many], reviews in all */
+const SAY = { halden: ['Steady at full height', 41, 'Cable tray rattles', 9, 118], tarn: ['Fits where nothing else did', 33, 'Top scratches easily', 12, 96], corrin: ['Does not move at all', 27, 'Two people to carry it', 15, 64], merrow: ['Good for the price', 38, 'Wobbles at full height', 29, 142], sable: ['Beautiful top', 22, 'Motor is loud', 17, 71], wexley: ['Room for everything', 18, 'Takes an evening to build', 14, 39], pell: ['Nothing to break', 21, 'Slow to turn up', 19, 83] };
+const EXAMPLES = ['I am 190 cm tall, have two monitors and a small room', 'Quiet, for video calls, under $700', 'Easy to build alone, must not wobble'];
+const OFFER = { quiet: ['Quiet motor', 'quiet'], price: ['Under $800', 'under $800'], easy: ['Easy to build alone', 'easy to build'], steady: ['Does not wobble', 'steady'], kids: ['Safe with children', 'children'], two: ['Holds two monitors', 'two monitors'] };
+let asked = '', needs = [], fresh = '', cart = new Set(), timer;
+const read = (t) => Object.entries(NEEDS).map(([id, n]) => { const m = t.match(n.re); return m && { id, said: m[0].trim(), at: m.index, ...n.make(t) }; }).filter(Boolean).sort((a, b) => a.at - b.at);
+const meets = (d) => needs.filter((n) => n.fact(d)[1]).length;
+const pickThree = () => [...DESKS].sort((a, b) => meets(b) - meets(a) || b.score - a.score).slice(0, 3);
+function draw() {
+  const ds = pickThree(), best = ds[0], all = meets(best) === needs.length, off = needs.filter((n) => !n.fact(best)[1]), tie = DESKS.filter((d) => meets(d) === needs.length).length;
+  const offers = Object.entries(OFFER).filter(([id]) => !needs.some((n) => n.id === id)).slice(0, 4);
+  $('#out').innerHTML = `<div class="answer"><h2 id="ans" tabindex="-1">${all ? `${best.name} ${tie > 1 ? `fits best. ${tie} desks meet everything.` : needs.length > 1 ? `is the only one that meets ${needs.length === 2 ? 'both points' : `all ${needs.length} points`}` : 'is the only one that meets this'}` : `No desk meets everything. ${best.name} comes closest.`}</h2><p class="ui-muted">${all ? `The three best of ${DESKS.length} desks for what you wrote.` : `It misses ${off.length === 1 ? 'one point' : `${off.length} points`}: ${off.map((n) => n.name.toLowerCase()).join(', ')}. Remove a row that matters less.`}</p></div>
+    <table class="cmp" style="--n:${ds.length}" aria-label="Three desks for your question"><colgroup><col>${'<col>'.repeat(ds.length)}</colgroup><thead><tr><td></td>${ds.map((d, i) => `<th scope="col" class="head${i ? '' : ' is-best'}"><span class="flag${i ? ' is-quiet' : ''}">${i ? `Meets ${meets(d)} of ${needs.length}` : 'Best match'}</span>${deskPic(d)}<b>${d.name}</b><span class="ui-num">${dollars(d.price)}</span><button class="ui-btn ui-btn--block" type="button" data-buy="${d.id}" aria-label="${cart.has(d.id) ? 'In cart' : 'Add to cart'}: ${d.name}">${cart.has(d.id) ? `${ui.icon('check', 'sm')}In cart` : 'Add to cart'}</button></th>`).join('')}</tr></thead><tbody>
+    ${needs.map((n) => `<tr${n.id === fresh ? ' class="is-new"' : ''}><th scope="row"><div class="crit"><div><b>${n.name}</b><small>You wrote “${ui.escape(n.said)}”</small></div>${needs.length > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-drop="${n.id}" aria-label="Remove row: ${n.name}">${ui.icon('x', 'sm')}</button>` : ''}</div></th>${ds.map((d, i) => { const [v, ok, why] = n.fact(d); return `<td${i ? '' : ' class="is-best"'}><div class="fact ${ok ? 'is-ok' : ok === false ? 'is-no' : ''}">${ui.icon(ok ? 'check' : ok === false ? 'x' : 'help', 'sm')}<div><span class="ui-sr">${ok ? 'Yes: ' : ok === false ? 'No: ' : 'Not known: '}</span>${v}<small>${why}</small></div></div></td>`; }).join('')}</tr>`).join('')}
+    <tr><th scope="row"><div class="crit"><div><b>What buyers say</b><small>Said most often</small></div></div></th>${ds.map((d, i) => { const [a, x, b, y, z] = SAY[d.id]; return `<td class="rev${i ? '' : ' is-best'}"><p>${a}<small>${x} of ${z} reviews</small></p><p>${b}<small>${y} of ${z} reviews</small></p></td>`; }).join('')}</tr></tbody></table>
+    <div class="more"><h3>Does anything else matter?</h3><div class="egs">${offers.map(([id, [n]]) => `<button class="ui-btn" type="button" data-add="${id}">${ui.icon('plus', 'sm')}${n}</button>`).join('')}</div></div>
+    <p class="src">Made by AI from the makers’ data and 613 reviews in this shop, checked 28 December 2026. <button class="ui-link" type="button" data-all>See every fact side by side</button></p>`;
+}
+const start = () => { $('#out').innerHTML = `<div class="ui-stack ui-stack--sm"><p class="ui-muted">For example</p><div class="egs">${EXAMPLES.map((e) => `<button class="ui-btn ui-btn--wrap" type="button" data-eg="${ui.escape(e)}">${e}</button>`).join('')}</div></div>`; };
+const lost = () => { $('#out').innerHTML = `<div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title" id="ans" tabindex="-1">We could not turn this into rows</p><p>Say who uses the desk, where it stands or what it carries. These always work:</p></div></div><div class="egs">${Object.entries(OFFER).map(([id, [n]]) => `<button class="ui-btn" type="button" data-add="${id}">${n}</button>`).join('')}</div>`; };
+const working = () => { $('#out').innerHTML = `<div class="bones" role="status"><p>${needs.length ? `Looking for: ${needs.map((n) => n.name.toLowerCase()).join(', ')}` : 'Reading your question'}</p><span class="ui-skel" style="height:150px"></span>${'<span class="ui-skel" style="height:44px"></span>'.repeat(4)}</div>`; };
+function ask(t) { asked = t.trim(); if (!asked) { $('#q').focus(); return; } $('#q').value = asked; needs = read(asked); fresh = ''; clearTimeout(timer); working(); $('#go').setAttribute('aria-busy', 'true'); timer = setTimeout(() => { $('#go').removeAttribute('aria-busy'); needs.length ? draw() : lost(); $('#ans').focus({ preventScroll: true }); ui.say($('#ans').textContent); }, 1100); }
+$('#form').addEventListener('submit', (e) => { e.preventDefault(); ask($('#q').value); });
+$('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(e.target.value); } });
+$('#out').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if ('all' in d) ui.toast('This would open the full table with every fact.', { kind: 'info' });
+  if (d.eg) ask(d.eg);
+  if (d.add) { const words = OFFER[d.add][1]; asked = asked && needs.length ? `${asked}, ${words}` : words; $('#q').value = asked; needs.push({ id: d.add, said: words, ...NEEDS[d.add].make(words) }); fresh = d.add; draw(); ($(`[data-drop="${d.add}"]`) || $('#ans')).focus({ preventScroll: true }); $('.is-new')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); ui.say(`Row added. ${$('#ans').textContent}`); }
+  if (d.drop) { const i = needs.findIndex((n) => n.id === d.drop), gone = needs[i]; needs.splice(i, 1); fresh = ''; draw(); ($$('[data-drop]')[Math.min(i, needs.length - 1)] || $('#ans')).focus({ preventScroll: true }); ui.toast(`Row “${gone.name}” removed`, { action: 'Undo', onAction() { needs.splice(i, 0, gone); draw(); } }); }
+  if (d.buy) { const k = desk(d.buy), had = cart.has(k.id); had ? cart.delete(k.id) : cart.add(k.id); draw(); $(`[data-buy="${k.id}"]`).focus({ preventScroll: true }); ui.toast(had ? `${k.name} is out of your cart` : `${k.name} is in your cart, ${dollars(k.price)}`); }
+});
+function begin(s) { clearTimeout(timer); $('#go').removeAttribute('aria-busy'); cart = new Set(); fresh = ''; const t = { start: '', 'none-fits-all': '195 cm tall, small room, quiet, under $600', 'not-understood': 'something nice for my sister' }[s] ?? EXAMPLES[0]; asked = t; $('#q').value = t; needs = read(t); if (s === 'start') start(); else if (s === 'working') working(); else needs.length ? draw() : lost(); }
+document.addEventListener('ui:state', () => begin(ui.state)); begin(ui.state);
+</script>
+</body>
+</html>

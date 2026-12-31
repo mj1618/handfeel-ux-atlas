@@ -3,7 +3,7 @@
 
 One row per file with its name, type and date. Set a value once for all, and see what is missing.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Files that have to be found again later: media libraries, project papers, product files, contracts, records. About 2 to 50 at once.

@@ -34,7 +34,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Feedback widget `feedback-widget` | component | 63 | built | `feedback-forms` | 3 of 4 | Opens a short form from any page to tell the makers what you think |
 | Progress with named stages `staged-progress` | component | 62 | reviewed | `long-jobs` | 2 of 3 | Names each step while a long job runs |
 | What's new announcement `whats-new` | component | 62 | reviewed | `product-tours` `changelog-pages` | 5 of 6 | Tells people about new features after a change |
-| Contact support page `contact-support` | page | 61 | reviewed | `contact-pages` | 3 of 4 | Leads to the right way to reach a person |
+| Contact support page `contact-support` | page | 61 | reviewed | `contact-pages` `help-centres` | 4 of 4 | Leads to the right way to reach a person |
 | Need help block `get-help-block` | component | 61 | built | `help-blocks` | 3 of 4 | Says who to ask, right where people get stuck |
 | Feature hint (coach mark) `contextual-hint` | component | 60 | built | `product-tours` | 5 of 10 | A small bubble or dot points at one control at the moment it is useful |
 | Maintenance page `maintenance-page` | page | 60 | reviewed | `error-pages` | 1 of 3 | The site is closed for now, with the time it comes back |
@@ -106,7 +106,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Checks before going on `preflight-checks` | component | 39 | mapped |  | 0 of 3 | Lists what must be right first and tests it again in place |
 | Warning text `warning-text` | element | 39 | reviewed | `inline-messages` | 0 of 2 | One strong line about a serious consequence |
 | Splash and loading screen `launch-screen` | screen | 38 | reviewed | `loading` | 1 of 8 | First moment while the app starts |
-| Rate the app prompt `rate-app` | component | 38 | reviewed | `ratings` | 0 of 3 | Asks for a public rating at a good moment |
+| Rate the app prompt `rate-app` | component | 38 | built | `ratings` | 0 of 3 | Asks for a public rating at a good moment |
 | Support hours and reply time `support-hours` | element | 38 | reviewed | `chat-widgets` | 2 of 3 | Says when somebody answers and how long it takes |
 | Timer `timer` | component | 38 | built | `countdowns` | 1 of 6 | Set a time, start it and be told when it ends |
 | Health board `health-board` | screen | 37 | built | `alert-watch` | 1 of 1 | A tile for every check, always in the same place |

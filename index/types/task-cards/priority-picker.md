@@ -3,7 +3,7 @@
 
 Press the mark in the row, or a key from 1 to 4, and choose Urgent, High, Medium or Low.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Issue lists, support queues and backlogs that somebody goes through from top to bottom.

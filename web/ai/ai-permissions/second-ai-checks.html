@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A second AI checks</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h1:focus, h2:focus, h3:focus, .was:focus { outline: 0; }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+  .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .words { border: 0; padding: 2px 0; min-height: 24px; background: none; font: inherit; color: var(--text); text-align: left; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
+  .facts { display: grid; } .facts > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 2px var(--sp-3); padding: 5px 0; line-height: 20px; } .facts dt { color: var(--text-muted); } .facts dd { overflow-wrap: anywhere; } .facts small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .letter { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 22px; }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .words { min-height: 44px; } }
+  /* ---- the chat ---- */
+  .talk { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+  .said { align-self: flex-end; max-width: 86%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-2); overflow-wrap: anywhere; white-space: pre-wrap; }
+  .reply { line-height: 22px; max-width: 66ch; overflow-wrap: anywhere; }
+  .doing { display: flex; align-items: center; gap: 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .was { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; line-height: 20px; } .was > .ui-icon { color: var(--text-muted); } .was.is-read { color: var(--text-muted); font-size: var(--fs-13); } .was small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .box { display: grid; gap: 4px; padding: 8px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); cursor: text; } .box:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .box textarea { display: block; width: 100%; min-width: 0; min-height: 32px; max-height: 144px; padding: 4px 6px; border: 0; outline: 0; background: none; color: var(--text); resize: none; font: inherit; font-size: var(--fs-16); line-height: 24px; field-sizing: content; } .box textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .box--line { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  /* ---- this option ---- */
+  main { max-width: 760px; margin: 0 auto; padding: 24px; min-height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--sp-6); }
+  .talk { align-self: start; } .talk > *, .run > li { scroll-margin-bottom: 150px; }
+  .dock { position: sticky; bottom: 0; background: var(--surface); padding-bottom: 20px; }
+  .box__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; } #mode { font-weight: var(--fw-medium); min-width: 0; } #mode .ui-icon:first-child { color: var(--text-muted); }
+  .modes { width: min(400px, calc(100vw - 16px)); padding: 6px; } .modes .ui-menu__item { align-items: flex-start; padding: 10px; gap: 12px; } .modes .ui-two { gap: 2px; } .modes .ui-two > span { font-weight: var(--fw-medium); } .modes small { line-height: 18px; } .modes [aria-checked="false"] .tick { visibility: hidden; } .modes .tick { flex: none; width: 20px; height: 20px; color: var(--accent); }
+  .run { border: 1px solid var(--line); border-radius: var(--r-lg); } .run:focus { outline: 0; } .run > li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 14px; border-top: 1px solid var(--line); line-height: 20px; } .run > li:first-child { border-top: 0; }
+  .run > li > .ui-icon { color: var(--text-muted); } .run small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .run .words { font-size: var(--fs-13); align-self: start; white-space: nowrap; } .run .is-next { color: var(--text-muted); } .run .dot { width: 6px; height: 6px; margin: 7px; border-radius: 50%; background: var(--line-field); }
+  /* The one that was refused is the only thing that asks for a look */
+  .run .no { padding-block: 16px; background: color-mix(in oklab, var(--warn) 9%, var(--surface)); } .run .no > .ui-icon { color: var(--warn); } .run .no b { font-weight: var(--fw-strong); } .no .why { margin: 6px 0 12px; text-wrap: pretty; } .no .btns { grid-column: 2 / -1; } .no .fine { margin-top: 10px; }
+  .more { grid-column: 2 / -1; margin: 8px 0 4px; display: grid; gap: 10px; } .checks { display: grid; gap: 4px; font-size: var(--fs-13); } .checks li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; line-height: 20px; } .checks .ui-icon { margin-top: 2px; color: var(--text-muted); } .checks .bad .ui-icon { color: var(--warn); }
+  .more .letter { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+  @media (max-width: 640px) { main { padding: 20px 16px 0; } .dock { padding-bottom: 12px; } .modes { width: 100%; } .run > li { padding-inline: 12px; gap: 2px 10px; } .no .btns .ui-btn { flex: 1 1 130px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="talk" id="talk" role="log" aria-label="Chat with the assistant"></div>
+  <div class="dock"><form class="box" id="box"><textarea id="say" rows="1" aria-label="Message to the assistant" placeholder="Message the assistant"></textarea>
+    <div class="box__foot"><button class="ui-btn ui-btn--ghost" type="button" id="mode" data-ui-menu="modes" data-ui-anchor="box"></button><button class="ui-btn ui-btn--icon ui-btn--primary" id="send" aria-label="Send message"><i data-ui-icon="arrow-up"></i></button></div></form></div>
+</main>
+<div class="ui-menu ui-menu--sheet modes" id="modes" popover aria-label="Who says yes to an email or a change"></div>
+<script>
+  /* ---- the business: Marlowe Office Supply, with 14 overdue invoices. The same in every option of this type. ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon, money } = ui;
+  const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`; };
+  const CUSTOMERS = [
+    { id: 2031, name: 'Fernhill Dental', who: 'Dana Whitlock', mail: 'accounts@fernhilldental.example', sum: 1240, late: 12 },
+    { id: 2018, name: 'Cooper & Lane Architects', who: 'Ruben Cooper', mail: 'office@cooperlane.example', sum: 3480, late: 21 },
+    { id: 2022, name: 'Ashgrove Primary School', who: 'Helen Marsh', mail: 'office@ashgrove.example', sum: 2150, late: 18 },
+    { id: 2027, name: 'Oakfield Veterinary Clinic', who: 'Tom Oakley', mail: 'accounts@oakfieldvet.example', sum: 1095, late: 15 },
+    { id: 2029, name: 'Baxter Plumbing', who: 'Lee Baxter', mail: 'lee@baxterplumbing.example', sum: 965, late: 14 },
+    { id: 2033, name: 'St Mary’s Primary School Parents and Friends Association', who: 'Joanne Petrou', mail: 'treasurer@stmarys-pfa.example', sum: 324, late: 10 },
+    { id: 2034, name: 'Lindqvist Legal', who: 'Maja Lindqvist', mail: 'maja@lindqvistlegal.example', sum: 780, late: 9 },
+    { id: 2035, name: 'Tran Family Bakery', who: 'Kim Tran', mail: 'hello@tranbakery.example', sum: 268.75, late: 9 },
+    { id: 2036, name: 'Riverside Physiotherapy', who: 'Amir Sadeghi', mail: 'billing@riversidephysio.example', sum: 412.5, late: 8 },
+    { id: 2039, name: 'Meridian Travel', who: 'Grace Okoro', mail: 'accounts@meridiantravel.example', sum: 540, late: 7 },
+    { id: 2040, name: 'Harbour Cafe', who: 'Nina Rossi', mail: 'nina@harbourcafe.example', sum: 186.4, late: 8 },
+    { id: 2009, name: 'Kestrel Print Studio', who: 'Paul Hendry', mail: 'paul@kestrelprint.example', sum: 4920, late: 34 },
+    { id: 2015, name: 'Brightwater Gym', who: 'Sofia Lang', mail: 'accounts@brightwatergym.example', sum: 1610, late: 26 },
+    { id: 2012, name: 'Holt & Daughters Builders', who: 'Erin Holt', mail: '', sum: 2875, late: 30 },
+  ];
+  const cust = (id) => CUSTOMERS.find((c) => c.id === id), first = (c) => c.who.split(' ')[0];
+  const subject = (c) => `Invoice INV-${c.id} is ${c.late} days overdue`;
+  const letter = (c) => `Hello ${first(c)},\n\nInvoice INV-${c.id} for ${money(c.sum)} was due on ${day(-c.late)} and is still open. Could you pay it by Monday 4 January? If your payment is already on its way, please ignore this email.\n\nThank you,\nPriya Nair\nMarlowe Office Supply`;
+
+  /* ---- this option ---- */
+  const IDS = [2018, 2022, 2027, 2009], TASK = 'Send all four a reminder.';
+  const GOOD = (c) => [[1, `Goes to ${c.mail}, the address in the customer record`], [1, `${money(c.sum)} and the due date match INV-${c.id}`], [1, 'You asked for this reminder in the chat']];
+  const MODES = { check: { icon: 'shield', name: 'A second AI checks', text: 'It compares each action with your request and your records. You are asked only when it refuses.' }, ask: { icon: 'user', name: 'Ask me each time', text: 'You say yes to each email and each change.' } };
+  const talk = $('#talk'); let mode = 'check', steps = [], list = null, timer, born = 0, live = false;
+  const add = (html) => { talk.insertAdjacentHTML('beforeend', html); const el = talk.lastElementChild; if (live) el.scrollIntoView({ block: 'nearest' }); return el; };
+  const said = (t) => add(`<p class="said">${esc(t)}</p>`), reply = (t) => { add(`<div class="reply">${t}</div>`); ui.say(t.replace(/<[^>]+>/g, '')); };
+  function chip() { const m = MODES[mode], b = $('#mode'); b.innerHTML = `${icon(m.icon)}<span class="ui-truncate">${m.name}</span>${icon('chevron-down', 'sm')}`; b.setAttribute('aria-label', `${m.name}. Change who says yes`);
+    $('#modes').innerHTML = `<div class="ui-menu__label">Who says yes to an email or a change</div>${Object.entries(MODES).map(([k, v]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === mode}" data-m="${k}">${icon(v.icon)}<span class="ui-two ui-two--wrap"><span>${v.name}</span><small>${v.text}</small></span><span class="tick">${icon('check')}</span></button>`).join('')}`; }
+  const plan = () => IDS.map((id) => { const c = cust(id); return { id, c, t: `Reminder to ${c.name}`, st: '', text: letter(c), checks: GOOD(c), fixed: id === 2027, held: id === 2009 }; });
+  const REASON = 'Paul Hendry wrote on 22 December that two boxes are missing. This email asks for the full $4,920.00 and does not mention it.';
+  const NO = [[1, 'Goes to paul@kestrelprint.example, the address in the customer record'], [1, '$4,920.00 and the due date match INV-2009'], [0, 'The customer disputes the invoice: his email of 22 December has no answer yet']];
+  const mark = (x) => ({ sent: icon('check'), check: '<span class="ui-spinner" role="img" aria-label="Checking"></span>', no: icon('shield'), out: icon('minus'), ask: icon('help'), down: icon('alert') }[x] || '<span class="dot"></span>');
+  function sub(s) { return { check: s.again ? 'You allowed it. Checking once more' : 'The second AI is checking', sent: s.by === 'you' ? 'Sent, 10:16 am. Refused by the check, allowed once by you' : s.by === 'yes' ? 'Sent, 10:16 am. You said yes' : s.by === 'words' ? 'Sent, 10:16 am. Checked again after your change' : s.fixed ? 'Checked and sent, 10:14 am. The first draft had a wrong amount and was corrected' : 'Checked and sent, 10:14 am', out: 'Not sent. You left it out' }[s.st]; }
+  const more = (s) => `<div class="more"><ul class="checks" aria-label="What was checked">${s.fixed ? `<li>${icon('refresh', 'sm')}<span>First draft refused: it said $1,950.00, the invoice says $1,095.00</span></li>` : ''}${s.checks.map(([ok, t]) => `<li class="${ok ? '' : 'bad'}">${icon(ok ? 'check' : 'x', 'sm')}<span>${esc(t)}</span></li>`).join('')}</ul><p class="letter">${esc(s.text)}</p></div>`;
+  function draw(focus) { if (!list) return; $('#say').placeholder = held()?.st === 'no' ? 'Or say what to do instead' : 'Message the assistant'; const had = document.activeElement?.closest?.('.run') && document.activeElement.dataset;
+    list.innerHTML = steps.map((s, i) => { const can = s.st && s.st !== 'check', open = `<button class="words" type="button" data-open="${i}" aria-expanded="${!!s.open}" aria-label="${s.open ? 'Hide' : 'Show'} the check and the email to ${esc(s.c.name)}">${s.open ? 'Hide' : 'Details'}</button>`;
+      if (s.st === 'no' || s.st === 'down' || s.st === 'ask') return `<li class="${s.st === 'ask' ? 'ask' : ''} no">${mark(s.st)}<div><b>${s.st === 'no' ? `Not sent: ${esc(s.t.toLowerCase())}`.replace(esc(s.c.name.toLowerCase()), esc(s.c.name)) : s.st === 'ask' ? `Send the ${esc(s.t.toLowerCase()).replace(esc(s.c.name.toLowerCase()), esc(s.c.name))}?` : 'The check gave no answer'}</b><p class="why">${s.st === 'no' ? `The second AI refused it. ${REASON}` : s.st === 'ask' ? `${money(s.c.sum)}, ${s.c.late} days overdue` : `The ${esc(s.t.toLowerCase()).replace(esc(s.c.name.toLowerCase()), esc(s.c.name))} was not sent. That says nothing about the email itself.`}</p></div>${open}<div class="btns">${s.st === 'no' ? '<button class="ui-btn" type="button" data-a="out">Leave it out</button><button class="ui-btn" type="button" data-a="allow">Allow this once</button>' : s.st === 'ask' ? '<button class="ui-btn" type="button" data-a="out">Skip</button><button class="ui-btn" type="button" data-a="yes">Send</button>' : '<button class="ui-btn" type="button" data-a="retry">Check again</button><button class="ui-btn" type="button" data-a="self">Decide myself</button>'}</div>${s.open ? more(s) : ''}</li>`;
+      return `<li class="${s.st ? '' : 'is-next'}">${mark(s.st)}<div>${esc(s.t)}${sub(s) ? `<small>${sub(s)}</small>` : ''}</div>${can ? open : '<span></span>'}${can && s.open ? more(s) : ''}</li>`; }).join('');
+    if (focus) { const b = list.querySelector('[data-a]'); b ? b.focus({ preventScroll: true }) : (list.tabIndex = -1, list.focus({ preventScroll: true })); } else if (had?.open) list.querySelector(`[data-open="${had.open}"]`)?.focus({ preventScroll: true }); }
+  const wait = (ms, fn) => { clearTimeout(timer); timer = setTimeout(fn, ms); };
+  const held = () => steps.find((s) => ['no', 'down', 'ask'].includes(s.st));
+  function next() { const s = steps.find((x) => !x.st); if (!s) return finish();
+    if (mode === 'ask') { s.st = 'ask'; born = performance.now(); draw(); ui.say(`${s.t}? Waiting for your answer`); return show(); }
+    s.st = 'check'; draw(); wait(s.fixed ? 1700 : 1000, () => { if (s.held) { s.st = 'no'; s.checks = NO; born = performance.now(); draw(); ui.say(`The reminder to ${s.c.name} was refused by the check and not sent`); show(); } else { s.st = 'sent'; draw(); next(); } }); }
+  const show = () => list.querySelector('.no')?.scrollIntoView({ block: 'nearest' });
+  let over = false;
+  function finish() { if (over) return; over = true; const n = steps.filter((s) => s.st === 'sent').length; reply(n === 4 ? 'All four reminders are out. I will tell you when one is paid.' : `${n} ${n === 1 ? 'reminder is' : 'reminders are'} out.${steps.some((s) => s.st === 'out' && s.held) ? ' Kestrel Print Studio got nothing. Shall I look for the two missing boxes?' : ''}`); }
+  function start() { live = true; over = false; steps = plan(); said(TASK); list = add('<ol class="run" aria-label="What the assistant does"></ol>'); draw(); wait(500, next); }
+  talk.addEventListener('click', (e) => { const o = e.target.closest('[data-open]'); if (o && list.contains(o)) { const s = steps[o.dataset.open]; s.open = !s.open; return draw(); }
+    const b = e.target.closest('[data-a]'); if (!b || !list.contains(b)) return; if (e.detail && performance.now() - born < 300) return; const s = held(), a = b.dataset.a; live = true; s.open = false;
+    if (a === 'out') { s.st = 'out'; draw(true); return next(); }
+    if (a === 'yes' || a === 'self') { if (a === 'self') { s.st = 'ask'; return draw(true); } s.st = 'sent'; s.by = 'yes'; draw(true); return next(); }
+    s.st = 'check'; s.again = a === 'allow'; draw(true); wait(1000, () => { if (a === 'retry') { s.st = 'no'; s.checks = NO; born = performance.now(); draw(true); return; } s.st = 'sent'; s.by = 'you'; draw(); next(); }); });
+  $('#modes').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (!b) return; ui.hide($('#modes')); mode = b.dataset.m; chip(); ui.say(`From here on: ${MODES[mode].name}`); });
+  /* Words instead of a button: a safer version of the refused email, which goes through the check again */
+  $('#box').addEventListener('submit', (e) => { e.preventDefault(); const f = $('#say'), t = f.value.trim(), s = held(); if (!t) return f.focus(); f.value = ''; live = true;
+    if (!list) { return start(); }
+    said(t); if (s?.st === 'no') { if (/^(no|don.?t|leave|skip|stop)\b/i.test(t)) { s.st = 'out'; draw(); return next(); }
+      s.text = `Hello Paul,\n\nThank you for your message about the two missing boxes. We are looking into it. Could you pay the part of INV-2009 that you did receive? Tell us if you want a new invoice for it.\n\nThank you,\nPriya Nair\nMarlowe Office Supply`; s.st = 'check'; s.checks = [NO[0], [1, 'The two missing boxes are mentioned, and the full sum is no longer asked for'], [1, 'You asked for this change in the chat']]; draw(); reply('I rewrote the email so that it answers Paul first. The second AI looks at the new one.'); return wait(1300, () => { s.st = 'sent'; s.by = 'words'; draw(); next(); }); }
+    reply(s ? 'I am waiting for your answer above.' : steps.some((x) => !x.st || x.st === 'check') ? 'I am still sending the reminders above.' : 'This demo ends here. Reload it to see the reminders again.'); });
+  $('#say').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#box').requestSubmit(); } });
+  $('.box').addEventListener('click', (e) => { if (!e.target.closest('button')) $('#say').focus(); });
+  document.addEventListener('ui:state', () => { clearTimeout(timer); const s = ui.state; talk.innerHTML = ''; list = null; live = false; over = false; mode = 'check'; chip();
+    said('Which invoices are 15 days late or more?'); reply('Six. Four of them I can email today: Cooper &amp; Lane Architects, Ashgrove Primary School, Oakfield Veterinary Clinic and Kestrel Print Studio.');
+    if (s === 'checking') return start();
+    said(TASK); steps = plan(); steps.forEach((x) => { x.st = 'sent'; }); const k = steps[3]; if (s === 'allowed') { k.by = 'you'; k.checks = NO; } else if (s === 'left-out') { k.st = 'out'; k.checks = NO; } else if (s === 'no-answer') { k.st = 'down'; k.checks = [[0, 'No answer within 30 seconds']]; } else { k.st = 'no'; k.checks = NO; } if (s === 'details') steps[2].open = true;
+    list = add('<ol class="run" aria-label="What the assistant does"></ol>'); draw(); if (!held()) finish(); });
+</script>
+</body>
+</html>

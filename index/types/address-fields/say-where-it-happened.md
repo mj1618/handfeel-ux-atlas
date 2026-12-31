@@ -3,7 +3,7 @@
 
 Where did it happen? Answer with an address or postcode, a point on a map, or your own words.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reports of something that happened somewhere: accidents, damage, faults, lost property, inspections.
@@ -86,3 +86,4 @@ The same three choices, the open part at full width. The map keeps its scale and
 - [Use my location](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/use-my-location.md): Press one button and the address where you are is filled in. Or see the nearest stores.
 - [Address autocomplete](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/search-then-check.md): Start typing the street, pick a suggestion, and all the fields fill in.
 - [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
+- Alternative to [Short map code](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/short-map-code.md): No street address? Type a short code and a town, and the map shows the exact square.

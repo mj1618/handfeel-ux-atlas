@@ -3,7 +3,7 @@
 
 A project’s tasks on a month: bars from start to due, overdue ones on top, drag to a new day.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One project or client job with about 10 to 60 tasks that have a due day, looked at by the people who do them.

@@ -3,7 +3,7 @@
 
 One column per status, one card per task. Drag a card to move it on.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md
 Rebuild it with the product's own components. 
 
 - Best for: Work that passes through three to six clear steps, where people ask what is in hand and what is stuck.

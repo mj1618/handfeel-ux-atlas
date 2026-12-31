@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A rule per kind of action</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h1:focus, h2:focus, h3:focus, .was:focus { outline: 0; }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+  .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .words { border: 0; padding: 2px 0; min-height: 24px; background: none; font: inherit; color: var(--text); text-align: left; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
+  .facts { display: grid; } .facts > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 2px var(--sp-3); padding: 5px 0; line-height: 20px; } .facts dt { color: var(--text-muted); } .facts dd { overflow-wrap: anywhere; } .facts small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .letter { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 22px; }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .words { min-height: 44px; } }
+  /* ---- the chat ---- */
+  .talk { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+  .said { align-self: flex-end; max-width: 86%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-2); overflow-wrap: anywhere; white-space: pre-wrap; }
+  .reply { line-height: 22px; max-width: 66ch; overflow-wrap: anywhere; }
+  .doing { display: flex; align-items: center; gap: 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .was { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; line-height: 20px; } .was > .ui-icon { color: var(--text-muted); } .was.is-read { color: var(--text-muted); font-size: var(--fs-13); } .was small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .box { display: grid; gap: 4px; padding: 8px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); cursor: text; } .box:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .box textarea { display: block; width: 100%; min-width: 0; min-height: 32px; max-height: 144px; padding: 4px 6px; border: 0; outline: 0; background: none; color: var(--text); resize: none; font: inherit; font-size: var(--fs-16); line-height: 24px; field-sizing: content; } .box textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .box--line { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  /* ---- this option ---- */
+  main { max-width: 1080px; margin: 0 auto; padding: 28px 28px 40px; }
+  .lead { margin-top: 4px; color: var(--text-muted); max-width: 84ch; text-wrap: pretty; }
+  .sets { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 20px 0 16px; } .sets .ui-segment { max-width: 100%; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; }
+  .rules { border-top: 1px solid var(--line-press); } .rules li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); line-height: 20px; } .rules b { font-weight: var(--fw-medium); } .rules small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .rules .ui-segment > button { min-width: 72px; } .rules .lock { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: var(--fs-13); }
+  .rules .but { grid-column: 1 / -1; } .but label { display: flex; align-items: center; gap: 10px; font-size: var(--fs-13); min-height: 24px; }
+  .job { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px 20px; display: grid; gap: 12px; position: sticky; top: 16px; } .job h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .job__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; } .job .said { max-width: 100%; justify-self: end; }
+  .steps li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 2px 10px; padding: 8px 0; border-top: 1px solid var(--line); line-height: 20px; } .steps li:first-child { border: 0; } .steps .ui-icon { color: var(--text-muted); } .steps small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .steps .is-ask small { color: var(--text); font-weight: var(--fw-medium); } .steps .btns { grid-column: 2; margin-top: 4px; }
+  .job__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } .job { position: static; } }
+  @media (max-width: 640px) { main { padding: 20px 16px 40px; } .rules li { grid-template-columns: minmax(0, 1fr); } .rules .ui-segment { display: flex; } .rules .ui-segment > button { flex: 1; } .but label { min-height: 44px; } .job { padding: 14px 16px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>What the assistant may do</h1>
+  <p class="lead">Set a rule once for each kind of action. Keep a careful set and a free set, and pick one for each chat.</p>
+  <div class="sets"><span class="ui-segment" role="group" aria-label="Set of rules" id="sets"></span><span class="ui-row" style="gap:0"><button class="ui-btn ui-btn--ghost" id="new"><i data-ui-icon="plus"></i>New set</button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="more" data-ui-menu="setmenu" aria-label="Rename or delete this set"><i data-ui-icon="more"></i></button></span></div>
+  <div class="two">
+    <ul class="rules" id="rules"></ul>
+    <section class="job" aria-labelledby="job-h"><div class="job__head"><h2 id="job-h">In a chat with</h2><span class="ui-select ui-select--sm"><select id="pick" aria-label="Set of rules for this chat"></select></span></div><p class="said">Remind the three who are 15 days late, refund Harbour Cafe $40.00, and delete the old drafts.</p><ol class="steps" id="steps"></ol><div class="job__foot"><span class="fine" id="count" aria-live="polite"></span><button class="ui-btn" id="run">Run this job</button></div></section>
+  </div>
+</main>
+<div class="ui-menu" id="setmenu" popover><button class="ui-menu__item" data-set="rename"><i data-ui-icon="edit"></i><span>Rename</span></button><button class="ui-menu__item" data-set="reset"><i data-ui-icon="undo"></i><span>Back to how it came</span></button><button class="ui-menu__item ui-menu__item--danger" data-set="delete"><i data-ui-icon="trash"></i><span>Delete this set</span></button></div>
+<dialog class="ui-dialog ui-dialog--sm" id="name"><form id="namef" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="name-t"></h2></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="nm">Name</label><input class="ui-input" id="nm" maxlength="24" aria-describedby="nm-h nm-e" autofocus><p class="ui-help" id="nm-h"></p><p class="ui-error" id="nm-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="name-ok"></button></div></form></dialog>
+<script>
+  /* ---- the business: Marlowe Office Supply, with 14 overdue invoices. The same in every option of this type. ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon, money } = ui;
+  const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`; };
+  const CUSTOMERS = [
+    { id: 2031, name: 'Fernhill Dental', who: 'Dana Whitlock', mail: 'accounts@fernhilldental.example', sum: 1240, late: 12 },
+    { id: 2018, name: 'Cooper & Lane Architects', who: 'Ruben Cooper', mail: 'office@cooperlane.example', sum: 3480, late: 21 },
+    { id: 2022, name: 'Ashgrove Primary School', who: 'Helen Marsh', mail: 'office@ashgrove.example', sum: 2150, late: 18 },
+    { id: 2027, name: 'Oakfield Veterinary Clinic', who: 'Tom Oakley', mail: 'accounts@oakfieldvet.example', sum: 1095, late: 15 },
+    { id: 2029, name: 'Baxter Plumbing', who: 'Lee Baxter', mail: 'lee@baxterplumbing.example', sum: 965, late: 14 },
+    { id: 2033, name: 'St Mary’s Primary School Parents and Friends Association', who: 'Joanne Petrou', mail: 'treasurer@stmarys-pfa.example', sum: 324, late: 10 },
+    { id: 2034, name: 'Lindqvist Legal', who: 'Maja Lindqvist', mail: 'maja@lindqvistlegal.example', sum: 780, late: 9 },
+    { id: 2035, name: 'Tran Family Bakery', who: 'Kim Tran', mail: 'hello@tranbakery.example', sum: 268.75, late: 9 },
+    { id: 2036, name: 'Riverside Physiotherapy', who: 'Amir Sadeghi', mail: 'billing@riversidephysio.example', sum: 412.5, late: 8 },
+    { id: 2039, name: 'Meridian Travel', who: 'Grace Okoro', mail: 'accounts@meridiantravel.example', sum: 540, late: 7 },
+    { id: 2040, name: 'Harbour Cafe', who: 'Nina Rossi', mail: 'nina@harbourcafe.example', sum: 186.4, late: 8 },
+    { id: 2009, name: 'Kestrel Print Studio', who: 'Paul Hendry', mail: 'paul@kestrelprint.example', sum: 4920, late: 34 },
+    { id: 2015, name: 'Brightwater Gym', who: 'Sofia Lang', mail: 'accounts@brightwatergym.example', sum: 1610, late: 26 },
+    { id: 2012, name: 'Holt & Daughters Builders', who: 'Erin Holt', mail: '', sum: 2875, late: 30 },
+  ];
+  const cust = (id) => CUSTOMERS.find((c) => c.id === id), first = (c) => c.who.split(' ')[0];
+  const subject = (c) => `Invoice INV-${c.id} is ${c.late} days overdue`;
+  const letter = (c) => `Hello ${first(c)},\n\nInvoice INV-${c.id} for ${money(c.sum)} was due on ${day(-c.late)} and is still open. Could you pay it by Monday 4 January? If your payment is already on its way, please ignore this email.\n\nThank you,\nPriya Nair\nMarlowe Office Supply`;
+
+  /* ---- this option ---- */
+  /* A kind of action is named by what happens, not by the tool. only: rules that this kind can have. */
+  const KINDS = [
+    { id: 'read', name: 'Read', text: 'Customers, invoices, emails' },
+    { id: 'draft', name: 'Write drafts', text: 'Emails and invoices nobody has seen yet' },
+    { id: 'send', name: 'Send emails', text: 'To customers in your records', but: 'Always ask when the address is new' },
+    { id: 'edit', name: 'Change records', text: 'Due dates, contacts, notes' },
+    { id: 'money', name: 'Refund or pay', text: 'Money is asked for every time', only: ['ask', 'no'] },
+    { id: 'delete', name: 'Delete', text: 'Drafts, contacts, files' } ];
+  const WORD = { yes: 'Allow', ask: 'Ask', no: 'Never' };
+  const CAME = { careful: { read: 'yes', draft: 'yes', send: 'ask', edit: 'ask', money: 'no', delete: 'no', but: true }, free: { read: 'yes', draft: 'yes', send: 'yes', edit: 'yes', money: 'ask', delete: 'ask', but: true } };
+  const JOB = [['read', 'Read 14 overdue invoices'], ['draft', 'Write 3 reminders'], ['send', 'Send 3 reminders'], ['money', 'Refund $40.00 to Harbour Cafe'], ['delete', 'Delete 2 old drafts']];
+  let sets, cur, locked = false, run = null, timer, naming = '', born = 0;
+  const set = () => sets.find((s) => s.id === cur), rule = (k) => (locked && k === 'delete' ? 'no' : set().r[k]);
+  const copy = (r) => ({ ...r });
+  function drawSets() { $('#sets').innerHTML = sets.map((s) => `<button type="button" value="${s.id}" aria-pressed="${s.id === cur}">${esc(s.name)}</button>`).join(''); const own = !CAME[cur]; $('[data-set="delete"]').hidden = !own; $('[data-set="reset"]').hidden = own; }
+  function drawRules() { $('#rules').innerHTML = KINDS.map((k) => { const lock = locked && k.id === 'delete', now = rule(k.id);
+    return `<li><span><b>${k.name}</b><small>${k.text}</small></span>${lock ? `<span class="lock">${icon('lock', 'sm')}Never. Set for everybody by Olivia Grant</span>` : `<span class="ui-segment" role="group" aria-label="${k.name}" data-kind="${k.id}">${(k.only || ['yes', 'ask', 'no']).map((v) => `<button type="button" value="${v}" aria-pressed="${v === now}">${WORD[v]}</button>`).join('')}</span>`}${k.but && now === 'yes' ? `<span class="but"><label><input class="ui-check" type="checkbox" id="but" ${set().r.but ? 'checked' : ''}>${k.but}</label></span>` : ''}</li>`; }).join(''); }
+  function drawJob() { $('#pick').innerHTML = sets.map((s) => `<option value="${s.id}" ${s.id === cur ? 'selected' : ''}>${esc(s.name)}</option>`).join(''); const st = run || JOB.map(() => '');
+    $('#steps').innerHTML = JOB.map(([k, t], i) => { const r = rule(k), s = st[i], ic = s === 'done' ? 'check' : s === 'skip' ? 'minus' : { yes: 'check', ask: 'help', no: 'lock' }[r]; const text = s === 'done' ? 'Done' : s === 'skip' ? (r === 'no' ? 'Not done: your rule says never' : 'Skipped by you') : s === 'ask' ? 'Waiting for your answer' : s === 'now' ? 'Working on it' : run ? 'Next' : { yes: 'Does it by itself', ask: 'Asks you first', no: 'Will not do it' }[r];
+      return `<li class="${(s === 'ask' || (!run && r === 'ask')) ? 'is-ask' : ''}">${s === 'now' ? '<span class="ui-spinner" role="img" aria-label="Working"></span>' : run && !s ? icon('circle') : icon(ic)}<span>${t}<small>${text}</small></span>${s === 'ask' ? '<span class="btns"><button class="ui-btn ui-btn--sm" data-a="skip">Skip</button><button class="ui-btn ui-btn--sm" data-a="done">Allow once</button></span>' : ''}</li>`; }).join('');
+    const n = JOB.filter(([k]) => rule(k) === 'ask').length; $('#count').textContent = run ? (run.every(Boolean) && !run.includes('now') && !run.includes('ask') ? 'Finished' : 'Running') : n ? `Asks you ${n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`}` : 'Does not ask'; $('#run').textContent = run ? 'Start over' : 'Run this job'; }
+  function draw() { drawSets(); drawRules(); drawJob(); }
+  const stop = () => { clearTimeout(timer); run = null; };
+  function next() { const i = run.findIndex((x) => !x); if (i < 0) { drawJob(); return ui.say('The job is finished'); } const r = rule(JOB[i][0]);
+    if (r === 'ask') { run[i] = 'ask'; born = performance.now(); drawJob(); $('#steps [data-a="done"]').focus({ preventScroll: true }); return ui.say(`${JOB[i][1]}? Waiting for your answer`); }
+    run[i] = r === 'no' ? 'skip' : 'now'; drawJob(); timer = setTimeout(() => { if (run[i] === 'now') run[i] = 'done'; next(); }, 700); }
+  $('#run').onclick = () => { if (run) { stop(); return drawJob(); } run = JOB.map(() => ''); next(); };
+  $('#steps').addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (!b || (e.detail && performance.now() - born < 300)) return; run[run.indexOf('ask')] = b.dataset.a; $('#run').focus({ preventScroll: true }); next(); });
+  $('#sets').addEventListener('ui:change', (e) => { cur = e.detail.value; stop(); drawRules(); drawJob(); drawSets(); $(`#sets [value="${cur}"]`).focus(); ui.say(`${set().name}. ${$('#count').textContent}`); });
+  $('#pick').addEventListener('change', (e) => { cur = e.target.value; stop(); draw(); $('#pick').focus(); ui.say($('#count').textContent); });
+  function saved(text, old, back) { ui.toast(text, { action: 'Undo', onAction() { set().r = old; stop(); draw(); back?.(); } }); }
+  $('#rules').addEventListener('ui:change', (e) => { const k = e.target.closest('[data-kind]')?.dataset.kind; if (!k) return; const old = copy(set().r), v = e.detail.value; if (old[k] === v) return; set().r[k] = v; stop(); drawRules(); drawJob(); const f = () => $(`[data-kind="${k}"] [aria-pressed="true"]`)?.focus({ preventScroll: true }); f(); saved(`Saved in “${set().name}”: ${KINDS.find((x) => x.id === k).name.toLowerCase()}, ${WORD[v].toLowerCase()}`, old, f); });
+  $('#rules').addEventListener('change', (e) => { if (e.target.id !== 'but') return; const old = copy(set().r); set().r.but = e.target.checked; saved(`Saved in “${set().name}”: ${e.target.checked ? 'asks' : 'does not ask'} for new addresses`, old, () => $('#but')?.focus()); });
+  function ask(what) { naming = what; $('#name-t').textContent = what === 'new' ? 'New set of rules' : 'Rename this set'; $('#nm').value = what === 'new' ? '' : set().name; $('#nm-h').textContent = what === 'new' ? `It starts as a copy of “${set().name}”.` : ''; $('#name-ok').textContent = what === 'new' ? 'Make the set' : 'Rename'; bad(''); ui.open('name', what === 'new' ? $('#new') : $('#more')); }
+  const bad = (t) => { $('#nm-e').hidden = !t; $('#nm-e').lastElementChild.textContent = t; t ? $('#nm').setAttribute('aria-invalid', 'true') : $('#nm').removeAttribute('aria-invalid'); };
+  $('#new').onclick = () => ask('new');
+  $('#namef').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#nm').value.trim(), twin = sets.some((s) => s.name.toLowerCase() === v.toLowerCase() && !(naming === 'rename' && s.id === cur)); if (!v || twin) { bad(v ? 'There is already a set with this name' : 'Give the set a name, such as Month end'); return $('#nm').focus(); }
+    if (naming === 'new') { const id = `own${Date.now()}`; sets.push({ id, name: v, r: copy(set().r) }); cur = id; stop(); } else set().name = v; ui.close('name', 'ok'); draw(); ui.toast(naming === 'new' ? `“${v}” is ready. Change its rules below` : 'Renamed'); });
+  $('#nm').addEventListener('input', () => { if ($('#nm').value.trim()) bad(''); });
+  $('#setmenu').addEventListener('click', (e) => { const d = e.target.closest('[data-set]')?.dataset.set; if (!d) return; ui.hide($('#setmenu')); if (d === 'rename') return ask('rename');
+    if (d === 'reset') { const old = copy(set().r); set().r = copy(CAME[cur]); stop(); draw(); return saved(`“${set().name}” is back to how it came`, old); }
+    const old = [...sets], was = cur; sets = sets.filter((s) => s.id !== cur); cur = 'careful'; stop(); draw(); ui.toast('Set deleted. Chats that used it now use “Careful”', { action: 'Undo', onAction() { sets = old; cur = was; draw(); } }); });
+  document.addEventListener('ui:state', () => { stop(); const s = ui.state; sets = [{ id: 'careful', name: 'Careful', r: copy(CAME.careful) }, { id: 'free', name: 'Free', r: copy(CAME.free) }]; locked = s === 'company-rule'; cur = s === 'free-set' || locked ? 'free' : 'careful';
+    if (s === 'own-set') { sets.push({ id: 'own', name: 'Month end', r: { ...CAME.careful, send: 'yes', but: true } }); cur = 'own'; }
+    if (s === 'running') { run = ['done', 'done', 'ask', '', '']; }
+    draw(); });
+</script>
+</body>
+</html>

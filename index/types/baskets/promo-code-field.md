@@ -3,7 +3,7 @@
 
 A quiet link opens the field, which says what the code took off or exactly why not.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The order summary of a cart or a checkout in a shop that gives out codes

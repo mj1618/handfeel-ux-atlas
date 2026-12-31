@@ -3,7 +3,7 @@
 
 Picture on top, then topic, title, one line and date; the whole card is one link.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Home pages, topic pages and blog fronts with three to nine articles
@@ -84,3 +84,4 @@ One column. For more than four articles use the small form: picture at the left,
 - [Uniform card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
 - [Article list](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards/article-list-rows.md): One article per row: title and first lines, with a small picture at the side.
 - [Text and content sections on marketing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections.md): Explain or point out one thing on a marketing page and keep it readable.
+- Alternative to [One story per card, swiped](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards/one-story-per-card.md): One article fills the screen. Swipe up for the next one, or change to the usual list.

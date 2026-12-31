@@ -3,7 +3,7 @@
 
 Type your mobile number, then the six digits we text you.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products used on phones by everybody: delivery, bookings, local services, and countries where few people read email.
@@ -94,3 +94,4 @@ The best place for it. The number field opens the telephone keyboard, the browse
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/passkey-first.md): One button, then your fingerprint, face or screen lock.
 - [Email code verification](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/email-code.md) in Connecting and verifying domains, banks and email: We email a 6-digit code to the address, and you type it here.
 - Alternative to [Find your user name](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/find-my-user-name.md) in Password reset and session timeout: Give your email or mobile number; the user names that belong to it are sent there.
+- Alternative to [Match the number in the email](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/match-the-number.md): The page shows a number. Press the same one in the mail, on any device, and you are signed in.

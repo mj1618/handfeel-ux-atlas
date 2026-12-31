@@ -3,8 +3,8 @@
 
 Reach the right person and know when they will answer.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-5 options, most useful first. Usefulness 69 of 100, which is how likely a normal product needs this. Also called: contact us, get in touch, contact form, support contact, find us, store locator, talk to sales, customer service page, contact page, branch finder, book a call.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: contact-pages/answer-first-then-contact.
+6 options, most useful first. Usefulness 69 of 100, which is how likely a normal product needs this. Also called: contact us, get in touch, contact form, support contact, find us, store locator, talk to sales, customer service page, contact page, branch finder, book a call, contact support page, help and support, get support, self-service first, contact deflection, ticket deflection.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people come to you: shops, branches, clinics: **Office locations page** (`office-locations-page`). A postcode gives the nearest place, the distance and when it opens, in 2 presses. The other layouts leave people to compare addresses.
 - If people need a call on a set day, or ten minutes of a named person: **Book a call page** (`book-a-call-page`). It was the only layout that could fix a call on a later day, in 5 presses. The others offer a call back on the next open day at the latest.
 - If you have several offices and also a lot of messages: **Contact form with details beside** (`contact-form-with-details-beside`). Keep it as the contact page with the places in short below, and link to a locations page of its own.
+- If most messages ask what is already written down, and the team is small: **Answer first, then contact** (`answer-first-then-contact`). The answer comes at once, and one No or one search is enough to reach a person.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Contact form with details beside | Phone number and form together | 4, form on the page | One shared inbox | Form stays, opening time shown | Low: hours and one inbox | Call button, then the form |
 | Contact channels grid | Six cards with waiting times | 4, in a window | One shared inbox | Open ways move first | High: live waits, staff everywhere | One row for each way |
 | Contact by topic | Eight topics | 5, topic first | The right team | Answers still help | Medium: topics, answers, routing | Topics, then one topic |
+| Answer first, then contact | A search field and answers | 5, after a search | One shared inbox | Answers still help | High: answers need an owner | Search, answer, then the ways |
 | Office locations page | Branches and a map | 4, far down the page | The head office, not the branch | Next opening for each branch | Medium: hours of every branch | List first, map on request |
 | Book a call page | A person and free times | 4, or 5 to book | One person, or the office | Later times can be booked | Medium: real, current diaries | Days, then times, then fields |
 
@@ -43,12 +45,17 @@ One card for each way to get in touch, with waiting time, hours and one button. 
 Pick what it is about first, then get the right team, a quick answer and a form. Best for: Firms with several teams and many messages. Avoid when: The same two people answer everything, or there are ten messages a week. Take calls-to-action/contact-that-sorts when you only need a form at the end of a page; this one when you need the whole contact page for several teams. In the test: A good receptionist: one question, then the name of the team, the wait and often the answer.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/contact-by-topic.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/contact-pages/previews/contact-by-topic.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/contact-pages/previews/contact-by-topic-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/contact-pages/contact-by-topic.html)
 
-### 4. Office locations page (`office-locations-page`)
+### 4. Answer first, then contact (`answer-first-then-contact`)
+
+Search or open an answer first. The ways to reach a person appear right after it. Best for: Products with many customers and a small team, where most messages ask the same twenty things. Avoid when: Most questions need a person anyway, or people are upset or in danger when they come.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/answer-first-then-contact.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/contact-pages/previews/answer-first-then-contact.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/contact-pages/previews/answer-first-then-contact-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/contact-pages/answer-first-then-contact.html)
+
+### 5. Office locations page (`office-locations-page`)
 
 A list of branches with hours, phone and distance, next to a map. Best for: Shops, branches and clinics that people visit. Avoid when: Everything happens online, or there is one address. Take maps/list-with-map when there are many places, or people filter them; this one when a few branches belong on the contact page. In the test: Quick and certain for a visit. Everything else waits at the end of a long page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/office-locations-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/contact-pages/previews/office-locations-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/contact-pages/previews/office-locations-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/contact-pages/office-locations-page.html)
 
-### 5. Book a call page (`book-a-call-page`)
+### 6. Book a call page (`book-a-call-page`)
 
 Pick a free time with a named person, and they call you. Best for: Sales, advice and anything that needs ten minutes of talking. Avoid when: The matter is urgent, or a one-line answer would do. Take calls-to-action/talk-to-someone when you only need a section at the end of a page; this one when booking a call is a page of its own. In the test: Calm and exact. The button carries the day and time, and a named person promises to call.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/book-a-call-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/contact-pages/previews/book-a-call-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/contact-pages/previews/book-a-call-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/contact-pages/book-a-call-page.html)
@@ -67,6 +74,7 @@ Pick a free time with a named person, and they call you. Best for: Sales, advice
 - Showing only "open until 4 pm". People also ask about the days ahead, so give the week and the coming holidays.
 - A sticky phone header that covers the confirmation after sending. Scroll the heading clear of it.
 - Emptying a choice in silence. If a new topic changes who answers or which times are free, keep what still fits and say what does not.
+- Hiding the way to a person behind answers and never opening it. One search or one No has to be enough, and an emergency number is never hidden.
 
 ## Test results
 

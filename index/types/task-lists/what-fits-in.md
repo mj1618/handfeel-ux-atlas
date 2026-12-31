@@ -3,7 +3,7 @@
 
 Move tasks from the backlog into the next two weeks until the days are full.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: A team that plans fixed periods and estimates its tasks.

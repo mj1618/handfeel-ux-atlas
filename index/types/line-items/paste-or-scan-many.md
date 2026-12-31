@@ -3,7 +3,7 @@
 
 Paste or scan many codes at once, then fix only the rows it could not match.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md
 Rebuild it with the product's own components. 
 
 - Best for: Reorders, stock deliveries, parts lists from a spreadsheet, and work with a barcode scanner

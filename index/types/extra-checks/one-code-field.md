@@ -3,7 +3,7 @@
 
 Type or paste the 6 digits we texted you, and you are signed in.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md
 Rebuild it with the product's own components. 
 
 - Best for: Codes from a text, an email or an authenticator app, at sign-in or to confirm a number

@@ -6,14 +6,14 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 |---|---|---|---|---|---|---|
 | Settings page `settings-page` | page | 91 | reviewed | `settings-pages` `settings-pages-on-phone` `settings-pages-on-tablet` `settings-pages-on-watch` `settings-pages-on-tv` `settings-pages-on-kiosk` `settings-pages-on-terminal` `settings-pages-on-console` `settings-pages-on-eink` `settings-pages-on-home` `settings-pages-on-car` `settings-pages-on-panel` `settings-pages-on-foldable` `settings-pages-on-spatial` | 6 of 8 | Find an option of the product, change it and trust that it is saved |
 | Team members page `members-page` | page | 84 | reviewed | `team-members` | 2 of 3 | See who has access, with their role and state, and change it |
-| Notification settings `notification-settings` | page | 81 | reviewed | `notification-preferences` | 6 of 7 | Choose which news reaches me, by which way and how often |
+| Notification settings `notification-settings` | page | 81 | reviewed | `notification-preferences` | 7 of 7 | Choose which news reaches me, by which way and how often |
 | Billing page `billing-page` | page | 79 | reviewed | `billing-pages` | 2 of 3 | Plan, next charge, payment method, use and invoices in one place |
-| Invite team members `invite-people` | flow | 79 | reviewed | `team-members` | 3 of 9 | Bring colleagues in with the right role |
+| Invite team members `invite-people` | flow | 79 | reviewed | `team-members` | 4 of 9 | Bring colleagues in with the right role |
 | Profile settings `profile-settings` | page | 77 | reviewed | `profile-security` `settings-pages` | 2 of 4 | Change my own name, picture, contact details and bio |
 | Security settings `security-settings` | page | 76 | reviewed | `profile-security` | 1 of 2 | Password, second proof, devices and recent sign-ins of my account |
 | Setting row `settings-row` | component | 75 | built | `action-panels` `settings-pages` | 4 of 5 | One setting: name, short note and its control |
 | Organisation settings `organisation-settings` | page | 73 | built | `organisation-settings` | 3 of 3 | Name, address, logo and basic rules of a company or workspace |
-| Plan picker `plan-picker` | section | 73 | reviewed | `plan-pickers` | 4 of 7 | Compare the plans and choose or switch to one |
+| Plan picker `plan-picker` | section | 73 | reviewed | `plan-pickers` | 5 of 7 | Compare the plans and choose or switch to one |
 | Invoice history `invoice-history` | component | 72 | reviewed | `billing-pages` | 1 of 3 | Find, view and download past bills and receipts |
 | Settings action panel `settings-panel` | component | 72 | built | `action-panels` | 4 of 4 | A box in settings for one action or value, with its explanation |
 | Upgrade prompt `upgrade-prompt` | component | 72 | reviewed | `usage-limits` | 1 of 5 | Offer a bigger plan at the moment a limit or paid feature is met |
@@ -35,7 +35,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Privacy settings `privacy-settings` | page | 64 | reviewed | `privacy-choices` | 3 of 3 | Decide who sees what about me and what the company may use |
 | Export dialog with preview `export-dialog-with-preview` | component | 63 | reviewed | `imports-exports` | 4 of 6 | Choose format, size and quality and see the result and file size |
 | Role editor `role-editor` | screen | 63 | reviewed | `permissions` | 2 of 4 | Make a role and choose its rights |
-| Trial status and trial end `trial-status` | component | 63 | built | `trial-status` | 5 of 6 | How long the trial lasts and what comes after |
+| Trial status and trial end `trial-status` | component | 63 | built | `trial-status` | 6 of 6 | How long the trial lasts and what comes after |
 | Admin panel `admin-panel` | page | 62 | built | `admin-panels` | 3 of 4 | The staff side of a product: find, check and correct records |
 | Sharing settings of an item `shared-item-access` | component | 62 | reviewed | `share-dialogs` | 4 of 5 | Who may open this thing and how |
 | Unsubscribe and email preferences page `unsubscribe-page` | page | 62 | reviewed | `notification-preferences` `marketing-emails` | 3 of 6 | Stop or reduce mails from a link, without signing in |
@@ -228,7 +228,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Start page setting `start-page-setting` | component | 33 | mapped |  | 0 of 3 | Choose what opens first |
 | Subscription refund request `subscription-refund` | flow | 33 | mapped |  | 0 of 2 | Ask for money back for a plan, and know the answer |
 | Text shortcuts `text-shortcuts` | page | 33 | mapped |  | 0 of 2 | Short typing that becomes a longer text |
-| Trial timeline `trial-timeline` | component | 33 | reviewed | `plan-pickers` | 0 of 2 | What happens on which day of a trial |
+| Trial timeline `trial-timeline` | component | 33 | built | `plan-pickers` | 0 of 2 | What happens on which day of a trial |
 | Wi-Fi settings `wifi-settings` | page | 33 | mapped |  | 0 of 7 | Nearby networks, join one and manage saved ones |
 | Colour filters and contrast `colour-vision-settings` | component | 32 | mapped |  | 0 of 2 | Change colours so they can be told apart |
 | Compliance checklist `compliance-checklist` | screen | 32 | mapped |  | 0 of 0 | Rules with pass, fail and proof |

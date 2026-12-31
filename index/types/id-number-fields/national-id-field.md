@@ -84,6 +84,7 @@ The same at full width. Number keyboard when the number has digits only, normal 
 - kiosk: Large keys on the screen, and the number hidden after each step because others stand behind. See [Typing at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/text-fields-on-kiosk/component.json): Large keys that are always there for a name and a receipt address, and a way on without typing. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/text-fields-on-kiosk/)
 - voice: Read back in groups: “one two three, four five six”. Ask for a yes before going on.
 - tablet: The number pad stays under the thumb. See [Counting with a number pad on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/number-fields-on-tablet/component.json): Tap a line, type what arrived on the pad beside it, and Next takes you to the next one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/number-fields-on-tablet/)
+- Equivalent to [Account number sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/account-number-only.md) in Sign-in: One long number is the whole sign-in. No name, email or password.
 
 ## Also consider
 

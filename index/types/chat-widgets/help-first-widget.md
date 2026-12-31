@@ -3,7 +3,7 @@
 
 Opens on a search and articles for this page. A person is one press below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md
 Rebuild it with the product's own components. 
 
 - Best for: Products and shops with thirty or more good articles and many repeated questions.
@@ -91,6 +91,7 @@ Almost full screen, like the chat window. The field is 16 px text so the page do
 - [Help widget](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/in-the-corner.md) in Help centres, articles and portals: A Help button in the corner opens answers for this page, and a person if they fail.
 - Alternative to [Help menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks/help-menu.md) in Need help blocks and help menus: A question mark in the bar opens guides, shortcuts, what is new and contact.
 - Alternative to [Contextual help on an order](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/contextual-help.md): Press Get help on the order itself, pick the problem and choose a solution there.
+- Alternative to [Chat that speaks first](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/speaks-first.md): After some time on a page, the shop asks one question that fits it, with ready answers.
 
 ## Tested by agents, not by people
 

@@ -94,8 +94,8 @@ Rows are blocks with two boxes, price and reorder level; a changed box has an ac
 - [Bulk edit form](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
 - [Inline cell editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/cell-by-cell.md): Looks like a normal table. Click a value to change it, and it saves itself.
 - Alternative to [Import preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
+- Alternative to [Edit chosen rows in their own table](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/chosen-rows-in-their-own-table.md) in Bulk actions: Tick rows, open just those in a small table, and edit each one. The full table changes too.
 - Alternative to [Paste and match by SKU or name](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/paste-and-match.md): Paste codes and new values in any order, and each value finds its own row.
-- Alternative to [Review changes by kind](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/changes-by-kind.md) in Imports and exports: Changes to records you already have are grouped by kind; tick the kinds to save.
 
 ## Tested by agents, not by people
 

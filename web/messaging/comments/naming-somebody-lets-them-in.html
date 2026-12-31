@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naming somebody lets them in</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every comments option ---- */
+  body { margin: 0; background: var(--surface); }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .grow { flex: 1; min-width: 0; }
+  .linky { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .linky:hover { text-decoration: underline; }
+  .cm { grid-template-columns: 28px minmax(0, 1fr); gap: 2px 10px; padding: 8px 0; border-radius: var(--r-md); } .cm > .ui-avatar { width: 28px; height: 28px; font-size: 11px; }
+  .cm .ui-comment__head { flex-wrap: wrap; gap: 0 8px; min-height: 28px; padding-right: 32px; align-items: center; position: relative; } .cm .ui-comment__head > b { overflow-wrap: anywhere; } .cm .ui-comment__head > time, .cm .ui-comment__head > small { font-size: var(--fs-13); color: var(--text-muted); }
+  .cm__more { position: absolute; right: -4px; top: 0; } .cm__more.ui-btn { --_h: 28px; color: var(--text-muted); }
+  .cm .ui-comment__body { margin: 0; line-height: 21px; overflow-wrap: anywhere; white-space: pre-line; text-wrap: pretty; } .cm .ui-mention { white-space: normal; }
+  .cm.is-gone .ui-comment__body { color: var(--text-muted); font-style: italic; } .cm.is-lit { animation: lit-cm 1.8s var(--ease-out); } @keyframes lit { 0%, 60% { background: var(--wash-accent); } } @keyframes lit-cm { 0%, 60% { background: var(--wash-accent); box-shadow: 0 0 0 6px var(--wash-accent); } }
+  .cm > .wr { grid-column: 2; }
+  .cm__bad { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; grid-column: 2; font-size: var(--fs-13); color: var(--bad); } .cm__bad > span { display: inline-flex; align-items: center; gap: 6px; font-weight: var(--fw-medium); }
+  .fold { margin-left: 38px; }
+  /* the box to write in: grows, names people, says who cannot see it */
+  .wr { min-width: 0; scroll-margin-bottom: 16px; } .wr__box { border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); } .wr__box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .wr textarea { display: block; box-sizing: border-box; width: 100%; min-height: 40px; max-height: 200px; padding: 9px 12px; border: 0; outline: 0; background: none; resize: none; color: var(--text); font: inherit; line-height: 21px; field-sizing: content; } .wr textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .wr__warn { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin: 6px 0 0; font-size: var(--fs-13); } .wr__warn > span { display: inline-flex; align-items: center; gap: 6px; } .wr__warn .ui-icon { color: var(--warn); } .wr__warn[hidden] { display: none; }
+  .wr__foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 8px; } .wr__foot > small { margin-right: auto; color: var(--text-muted); font-size: var(--fs-12); } .wr.is-idle .wr__foot { display: none; }
+  .who { width: 288px; max-width: calc(100vw - 16px); max-height: 264px; }
+  @media (pointer: coarse), (max-width: 640px) { .linky { min-height: 44px; } .wr textarea { font-size: 16px; min-height: 44px; } .wr__foot > small { display: none; } .cm__more.ui-btn { --_h: 44px; top: -8px; right: -12px; } .cm .ui-comment__head { padding-right: 36px; } }
+  @media (prefers-reduced-motion: reduce) { .cm.is-lit { animation: none; background: var(--wash-accent); } }
+  /* ---- this option ---- */
+  .page { max-width: 720px; margin: 0 auto; padding: 24px var(--sp-6) 32px; }
+  .rec { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--r-lg); background: var(--bg); } .rec > .ui-icon { color: var(--text-muted); } .rec b { font-weight: var(--fw-medium); } .rec .ui-two { flex: 1; } .rec .ui-two small, .rec .ui-two span { white-space: normal; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 40px; margin: 24px 0 8px; } .top h1 { flex: 1; margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .in { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 8px 4px 12px; border: 1px solid var(--line-press); border-radius: 20px; background: none; color: var(--text); font: inherit; font-size: var(--fs-13); cursor: pointer; } .in:hover { background: var(--wash-1); } .in > .ui-icon { color: var(--text-muted); }
+  .list { display: grid; gap: 4px; padding-top: 8px; border-top: 1px solid var(--line); } .list .cm { padding: 8px 0; }
+  .sys { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; min-height: 36px; margin: 2px 0; padding: 4px 0 4px 6px; color: var(--text-muted); font-size: var(--fs-13); } .sys > .ui-icon { flex: none; margin-right: 6px; } .sys > span { flex: 0 1 auto; min-width: 0; } .sys b { color: var(--text); font-weight: var(--fw-medium); }
+  .new { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line); } .new > .ui-avatar { width: 28px; height: 28px; font-size: 11px; margin-top: 7px; }
+  .lets { display: grid; gap: 8px; margin-top: 8px; } .lets[hidden] { display: none; } .let { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 2px 10px; padding: 10px 12px; border-radius: var(--r-md); background: var(--wash-accent); } .let > .ui-avatar { width: 28px; height: 28px; font-size: 11px; } .let p { margin: 0; line-height: 20px; } .let b { font-weight: var(--fw-strong); } .let .ui-row { flex-wrap: wrap; grid-column: 2; gap: 0 16px; } .let.is-stop { background: color-mix(in oklab, var(--warn) 12%, var(--surface)); } .let .ui-choice { min-height: 32px; font-size: var(--fs-13); }
+  .people { width: min(340px, calc(100vw - 16px)); } .people h2 { margin: 0 0 4px; font-size: var(--fs-14); } .people p { margin: 0 0 8px; color: var(--text-muted); font-size: var(--fs-13); } .people ul { margin: 0; padding: 0; list-style: none; } .people li { display: flex; align-items: center; gap: 10px; min-height: 48px; } .people li .ui-two { flex: 1; min-width: 0; }
+  @media (max-width: 640px) { .page { padding: 16px 16px 28px; } .in { min-height: 44px; border-radius: 22px; } .let .ui-choice { min-height: 44px; } .sys .linky { min-height: 40px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="rec"><i data-ui-icon="file"></i><span class="ui-two"><b>New year sale page</b><small>Goes live on Friday 1 January</small></span><span class="ui-status ui-status--part">In review</span></div>
+  <div class="top"><h1>Comments</h1><button type="button" class="in" id="in" data-ui-popover="people" data-ui-align="end"></button></div>
+  <section id="list" class="list" aria-label="Comments, oldest first"></section>
+  <div id="write"></div>
+</main>
+<div class="ui-popover people" id="people" popover aria-label="Who can read this"></div>
+<script>
+/* ---- Fairlane Furniture, Monday 28 December 2026, 2:45 pm. The new year sale page goes live on Friday. You are Imogen Kerr. The same page and people in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const started = Date.now(), now = () => new Date(new Date(2026, 11, 28, 14, 45).getTime() + Date.now() - started);
+const at = (d, h, m = 0) => new Date(2026, 11, d, h, m);
+const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const clock = (d) => `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${d.getHours() < 12 ? 'am' : 'pm'}`;
+const dayText = (d) => `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
+const when = (d) => (d.toDateString() === now().toDateString() ? (now() - d < 60000 ? 'Just now' : clock(d)) : dayText(d));
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const PEOPLE = {
+  me: ['Imogen Kerr', 'Marketing', 1], priya: ['Priya Raghunathan', 'Sales', 5], malik: ['Malik Osei', 'Warehouse', 2], yuki: ['Yuki Tanabe', 'Accounts', 6],
+  lena: ['Lena Fischer', 'Designer, from outside', 4], tom: ['Tom Halvorsen', 'Driver', 3], dele: ['Dele Ogunbanjo-Whitfield', 'Operations', 3],
+};
+const IN = new Map([['me', 0], ['priya', 0]]), OUTSIDE = new Set(['lena']), NO_ACCESS = new Set(); // IN: who can read this conversation, and from which comment on
+const full = (id) => PEOPLE[id][0], first = (id) => full(id).split(' ')[0], who = (id) => (id === 'me' ? 'You' : first(id));
+const face = (id, size = '') => `<span class="ui-avatar ${size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${full(id).split(/[ -]/).map((w) => w[0]).slice(0, 2).join('')}</span>`;
+const TEAMS = { warehouse: ['Warehouse', ['malik', 'tom', 'dele']] }; // naming a team names everybody in it
+const NAMED = new RegExp(`@(${[...Object.values(PEOPLE), ...Object.values(TEAMS)].map((p) => p[0]).join('|')})(?![\\p{L}])`, 'gu');
+const rich = (text) => esc(text).replace(NAMED, (m) => `<span class="ui-mention">${m}</span>`);
+const named = (text) => [...new Set([...text.matchAll(NAMED)].flatMap((m) => Object.values(TEAMS).find((t) => t[0] === m[1])?.[1] ?? Object.keys(PEOPLE).find((id) => full(id) === m[1])))];
+let serial = 100; const newId = () => `n${++serial}`;
+const light = (node) => { if (!node) return; node.classList.remove('is-lit'); void node.offsetWidth; node.classList.add('is-lit'); setTimeout(() => node.classList.remove('is-lit'), 1900); };
+
+/* The box to write in. The text box is never drawn again, so undo and the cursor stay right. */
+const DRAFTS = new Map();
+function writer({ label, placeholder = '', send = 'Comment', value = '', draft = '', idle = false, extra = null, onSend, onCancel, onType }) {
+  const id = newId(), form = el(`<form class="wr ${idle ? 'is-idle' : ''}" data-ui-foot><label class="ui-sr" for="${id}">${esc(label)}</label><div class="wr__box"><textarea id="${id}" rows="1" placeholder="${esc(placeholder)}" aria-haspopup="listbox"></textarea></div><p class="wr__warn" role="status" hidden></p><div class="wr__foot"><small>${ui.keyText('mod+enter')} to send</small>${onCancel || idle ? '<button type="button" class="ui-btn ui-btn--sm" data-cancel>Cancel</button>' : ''}<button class="ui-btn ui-btn--primary ui-btn--sm" disabled>${esc(send)}</button></div></form>`);
+  const input = $('textarea', form), warn = $('.wr__warn', form), go = $('.wr__foot .ui-btn--primary', form), list = el(`<div class="ui-listbox who" role="listbox" aria-label="People" popover="manual"></div>`);
+  if (extra) $('.wr__foot', form).before(extra);
+  form.append(list); form.input = input; let refused = false;
+  const typed = () => { const m = /(?:^|\s)@([\p{L}]{0,20})$/u.exec(input.value.slice(0, input.selectionStart)); return m ? m[1].toLowerCase() : null; };
+  const nav = ui.listbox(input, list, { pick(o) { const to = input.selectionStart, from = input.value.slice(0, to).lastIndexOf('@'); input.setRangeText(`@${TEAMS[o.dataset.id]?.[0] ?? full(o.dataset.id)} `, from, to, 'end'); ui.hide(list); input.focus(); input.dispatchEvent(new Event('input', { bubbles: true })); } });
+  const people = () => {
+    const q = typed(); if (q === null) refused = false;
+    const hits = q === null || refused ? [] : Object.keys(PEOPLE).filter((p) => p !== 'me' && full(p).toLowerCase().split(/[ -]/).some((w) => w.startsWith(q)));
+    const teams = q === null || refused ? [] : Object.keys(TEAMS).filter((t) => t.startsWith(q)); if (!hits.length && !teams.length) return ui.hide(list);
+    list.innerHTML = hits.map((p) => `<div class="ui-option" role="option" data-id="${p}">${face(p, 'ui-avatar--sm')}<span class="ui-two"><span>${esc(full(p))}</span><small>${esc(PEOPLE[p][1])}${IN.has(p) ? ', reads along' : ''}</small></span>${IN.has(p) ? '' : `<span class="ui-option__end">${icon('user-plus', 'sm')}<span class="ui-sr">Naming lets them in</span></span>`}</div>`).join('') + teams.map((t) => `<div class="ui-option" role="option" data-id="${t}"><span class="ui-avatar ui-avatar--sm ui-avatar--square" aria-hidden="true">${icon('users', 'sm')}</span><span class="ui-two"><span>${TEAMS[t][0]}</span><small>Team, ${TEAMS[t][1].length} people</small></span></div>`).join('');
+    ui.show(list, $('.wr__box', form), { manual: true }); ui.place(list, $('.wr__box', form)); nav.refresh();
+  };
+  const check = () => {
+    go.disabled = !input.value.trim(); if (draft) DRAFTS.set(draft, input.value);
+    const out = [...new Set(named(input.value).filter((p) => NO_ACCESS.has(p)))]; warn.hidden = !out.length;
+    if (out.length && warn.dataset.for !== out.join()) warn.innerHTML = `<span>${icon('alert', 'sm')}${out.map(first).join(' and ')} cannot open this page and will not be told.</span><button type="button" class="linky" data-let>Let ${out.length > 1 ? 'them' : first(out[0])} view and comment</button>`;
+    warn.dataset.for = out.join(); onType?.(input.value, form);
+  };
+  input.addEventListener('input', () => { form.classList.remove('is-idle'); check(); people(); /* long text must not push the buttons out of the window */ requestAnimationFrame(() => form.scrollIntoView({ block: 'nearest' })); });
+  input.addEventListener('focus', () => form.classList.remove('is-idle')); input.addEventListener('blur', () => ui.hide(list));
+  const stop = () => { if (idle) { input.value = ''; check(); form.classList.add('is-idle'); input.blur(); } onCancel?.(); };
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (list.matches(':popover-open')) { refused = true; ui.hide(list); } else if (input.value.trim() && input.value !== value && (idle || !draft || draft === 'new' || draft === 'pin')) input.blur(); else stop(); } // Escape never throws words away, Cancel does
+    else if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); form.requestSubmit(); }
+  });
+  form.addEventListener('click', (e) => {
+    if (e.target.closest('[data-cancel]')) stop();
+    if (e.target.closest('[data-let]')) { const out = named(input.value).filter((p) => NO_ACCESS.has(p)); out.forEach((p) => NO_ACCESS.delete(p)); check(); ui.toast(`${out.map(first).join(' and ')} can now view and comment`, { kind: 'good' }); input.focus(); }
+  });
+  form.addEventListener('submit', (e) => { e.preventDefault(); const text = input.value.trim(); if (!text) return; DRAFTS.delete(draft); input.value = ''; ui.hide(list); check(); if (idle) form.classList.add('is-idle'); onSend(text, form); });
+  input.value = DRAFTS.get(draft) || value; if (input.value) check();
+  return form;
+}
+
+/* One comment with its answers */
+const itemHtml = (c, menu = true) => (c.gone
+  ? `<div class="ui-comment cm is-gone" data-item="${c.id}">${face(c.by)}<div class="ui-comment__head"><b>${esc(full(c.by))}</b><time>${when(c.at)}</time></div><p class="ui-comment__body">Comment deleted</p></div>`
+  : `<div class="ui-comment cm" data-item="${c.id}">${face(c.by)}<div class="ui-comment__head"><b>${esc(full(c.by))}</b>${c.by === 'lena' ? '<span class="ui-badge">Guest</span>' : ''}<time title="${dayText(c.at)}, ${clock(c.at)}">${when(c.at)}${c.edited ? ', edited' : ''}</time>${menu ? `<button class="ui-btn ui-btn--ghost ui-btn--icon cm__more" type="button" data-ui-menu="more" data-ui-align="end" aria-label="More for the comment by ${esc(full(c.by))}">${icon('more', 'sm')}</button>` : ''}</div><p class="ui-comment__body">${rich(c.text)}</p>${c.failed ? `<div class="cm__bad"><span>${icon('alert', 'sm')}Not sent</span><button class="linky" type="button" data-again>Try again</button><button class="linky" type="button" data-drop>Delete</button></div>` : ''}</div>`);
+document.body.append(el('<div class="ui-menu" id="more" popover aria-label="Comment"></div>'));
+document.addEventListener('click', (e) => { // fill the shared menu just before it opens
+  const b = e.target.closest?.('[data-ui-menu="more"]'); if (!b) return;
+  const id = b.closest('[data-item]').dataset.item, mine = findItem(id)?.by === 'me', menu = document.getElementById('more'); menu.dataset.item = id;
+  menu.innerHTML = `${mine && findItem(id).text ? `<button class="ui-menu__item" data-act="edit">${icon('edit')}<span>Edit</span></button>` : ''}<button class="ui-menu__item" data-act="link">${icon('link')}<span>Copy link</span></button>${mine ? `<div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-act="delete">${icon('trash')}<span>Delete</span></button>` : ''}`;
+}, true);
+let THREADS = []; const findThread = (id) => THREADS.find((t) => t.items.some((c) => c.id === id)), findItem = (id) => findThread(id)?.items.find((c) => c.id === id);
+document.getElementById('more').addEventListener('click', (e) => {
+  const act = e.target.closest('[data-act]')?.dataset.act; if (!act) return;
+  const id = e.currentTarget.dataset.item, t = findThread(id), c = findItem(id), box = $(`[data-item="${id}"]`);
+  if (act === 'link') ui.toast('Link copied');
+  if (act === 'edit') {
+    const p = $('.ui-comment__body', box), close = () => { w.remove(); p.hidden = false; $('.cm__more', box)?.focus(); };
+    const w = writer({ label: 'Edit your comment', send: 'Save', value: c.text, onCancel: close, onSend(text) { if (text !== c.text) { c.text = text; c.edited = true; } close(); changed(t, 'edit'); $(`[data-item="${id}"] .cm__more`)?.focus(); } });
+    p.hidden = true; p.after(w); w.input.focus({ preventScroll: true }); w.input.setSelectionRange(9e3, 9e3);
+  }
+  if (act === 'delete') {
+    const i = THREADS.indexOf(t), alone = t.items.length === 1; if (alone) THREADS.splice(i, 1); else if (t.items[0] === c) c.gone = true; else c.hide = true;
+    changed(t, 'delete'); ui.toast('Comment deleted', { action: 'Undo', ms: 10000, onAction() { if (alone) THREADS.splice(i, 0, t); c.gone = c.hide = false; changed(t, 'undo'); } });
+  }
+});
+const itemsHtml = (t) => {
+  const l = t.items.filter((c) => !c.hide), cut = l.length > 5 && !t.all;
+  return cut ? `${itemHtml(l[0])}<button class="linky fold" type="button" data-all>Show ${l.length - 3} more replies</button>${l.slice(-2).map((c) => itemHtml(c)).join('')}` : l.map((c) => itemHtml(c)).join('');
+};
+
+/* ---- this option: a private conversation on the page. The mention itself is the invitation. ---- */
+const TALK = { id: 'talk', items: [
+  { id: 't1', by: 'priya', at: at(23, 10, 5), text: 'Two Hobart customers want free delivery, like on the sale page. The ferry costs us $180 per trip. Do we pay that?' },
+  { id: 't2', by: 'me', at: at(23, 10, 40), text: 'Not for one table. How many orders do we expect from Tasmania?' },
+  { id: 't3', by: 'priya', at: at(28, 9, 40), text: 'Eleven in last year’s sale. If they go on one truck, it is $16 for each.' },
+] };
+THREADS = [TALK]; let log = TALK.items.map((c) => ({ c })); // comments and "let in" lines, in order of time
+if (ui.state === 'alone') { TALK.items.splice(0); log = []; IN.delete('priya'); }
+const list = document.getElementById('list'), inB = document.getElementById('in'), pop = document.getElementById('people'), place = document.getElementById('write');
+const namesOf = (l) => l.map((p) => (p === 'me' ? 'you' : esc(first(p)))).join(', ').replace(/, ([^,]*)$/, ' and $1'), shown = () => log.filter((l) => l.c && !l.c.hide && !l.c.gone).length;
+function drawIn() {
+  const l = [...IN.keys()]; inB.innerHTML = `${icon(l.length > 1 ? 'users' : 'lock', 'sm')}<span>${l.length === 1 ? 'Only you' : l.length === 2 ? `Only ${namesOf([...l].reverse())}` : `${l.length} people`}</span><span class="ui-avatars" aria-hidden="true">${l.slice(0, 5).map((p) => face(p, 'ui-avatar--sm')).join('')}${l.length > 5 ? `<span class="ui-avatar ui-avatar--sm">+${l.length - 5}</span>` : ''}</span>`; inB.setAttribute('aria-label', `Who can read this: ${namesOf(l)}`);
+  pop.innerHTML = `<h2>Who can read this</h2><p>Name somebody in a comment and they are in.</p><ul>${l.map((p) => `<li>${face(p, 'ui-avatar--sm')}<span class="ui-two"><span>${p === 'me' ? 'You' : esc(full(p))}</span><small>${IN.get(p) ? 'Reads only from the comment that names them' : esc(PEOPLE[p][1])}</small></span>${p === 'me' ? '' : `<button type="button" class="ui-btn ui-btn--sm" data-out="${p}" aria-label="Take ${esc(full(p))} out">Take out</button>`}</li>`).join('')}</ul>`;
+}
+/* Every line has its own element. A half-written edit is not touched when others arrive. */
+const els = new Map();
+function draw(fresh) {
+  if (fresh) els.delete(fresh);
+  const rows = log.filter((l) => !(l.c?.hide || (l.c && !TALK.items.includes(l.c)))).map((l) => { if (!els.has(l)) els.set(l, l.c ? el(itemHtml(l.c)) : el(`<div class="sys">${icon(l.out ? 'minus' : 'user-plus', 'sm')}<span>${l.text}</span>${l.undo ? '<button type="button" class="linky" data-undo>Undo</button>' : ''}</div>`)); return els.get(l); });
+  if (!rows.length) rows.push(el('<p class="ui-muted" style="margin:12px 0">Nobody else can see this yet. Write for yourself, or type @ and a name to let somebody in.</p>'));
+  list.replaceChildren(...rows); drawIn();
+}
+function changed() { log.forEach((l) => l.c && els.delete(l)); draw(); }
+
+/* What the box says while a name is in the text: who comes in, and what they will be able to read */
+const lets = el('<div class="lets" role="status" hidden></div>'); let from = 'all', okOut = false, drawn = '';
+const newOnes = (text) => named(text).filter((p) => !IN.has(p));
+function notice(text) {
+  const l = newOnes(text), key = `${l.join()}|${shown()}`; if (key === drawn) return; drawn = key; if (!l.length) { from = 'all'; okOut = false; }
+  const inside = l.filter((p) => !OUTSIDE.has(p)), out = l.filter((p) => OUTSIDE.has(p)), n = shown(), them = inside.length > 1 ? 'They' : first(inside[0] ?? 'me'); lets.hidden = !l.length;
+  lets.innerHTML = `${inside.length ? `<div class="let">${inside.length > 1 ? `<span class="ui-avatar">${inside.length}</span>` : face(inside[0])}<p><b>${namesOf(inside)} ${inside.length > 1 ? 'come' : 'comes'} in when you send this.</b> ${n ? '' : `${them} can read what is written from here on.`}</p>${n ? `<div class="ui-row" role="radiogroup" aria-label="What ${namesOf(inside)} can read"><label class="ui-choice"><input class="ui-radio" type="radio" name="from" value="all" ${from === 'all' ? 'checked' : ''}><span>Reads all ${n} comments</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="from" value="now" ${from === 'now' ? 'checked' : ''}><span>Only from this one on</span></label></div>` : ''}</div>` : ''}${out.map((p) => `<div class="let is-stop">${face(p)}<p><b>${esc(first(p))} is not in your company.</b> The name alone does not let ${esc(first(p))} in.</p><div class="ui-row"><label class="ui-choice"><input class="ui-check" type="checkbox" data-ok ${okOut ? 'checked' : ''}><span>Let ${esc(first(p))} read this conversation</span></label></div></div>`).join('')}`;
+}
+lets.addEventListener('change', (e) => { if (e.target.name === 'from') from = e.target.value; if ('ok' in e.target.dataset) okOut = e.target.checked; });
+function sent(text) {
+  const l = newOnes(text).filter((p) => !OUTSIDE.has(p) || okOut), stay = newOnes(text).filter((p) => OUTSIDE.has(p) && !okOut), n = shown(), c = { id: newId(), by: 'me', at: now(), text }; TALK.items.push(c); log.push({ c });
+  if (l.length) { const start = from === 'all' ? 0 : c.at; l.forEach((p) => IN.set(p, start)); const line = { text: `You let <b>${namesOf(l)}</b> in${start ? ', from this comment on' : n ? `, with all ${n + 1} comments` : ''}`, undo: true, who: l }; log.push(line); later(line); }
+  if (stay.length) log.push({ out: true, text: `<b>${namesOf(stay)}</b> was not let in and has not been told` });
+  from = 'all'; okOut = false; drawn = ''; notice(''); draw(); light($(`[data-item="${c.id}"]`)); if (l.length) ui.say(`${namesOf(l)} can read this now`);
+}
+/* Undo stands until the person has opened it. After that they can still be taken out, but have read it. */
+function later(line) { setTimeout(() => { if (!line.undo) return; line.undo = false; line.text = line.text.replace(/$/, `. ${line.who.length > 1 ? 'They have' : `${esc(first(line.who[0]))} has`} seen it`); draw(line); }, 12000); }
+function takeOut(p) { const was = IN.get(p), line = { out: true, text: `You took <b>${esc(first(p))}</b> out. What ${esc(first(p))} has read cannot be taken back` }; IN.delete(p); log.push(line); draw(); w.onNames(); ui.toast(`${first(p)} can no longer read this`, { action: 'Undo', onAction() { IN.set(p, was); log.splice(log.indexOf(line), 1); draw(); w.onNames(); } }); }
+list.addEventListener('click', (e) => { if (!e.target.closest('[data-undo]')) return; const line = log.find((l) => els.get(l)?.contains(e.target)), at_ = log.indexOf(line); line.who.forEach((p) => IN.delete(p)); line.undo = false; line.out = true; line.text = `<b>${namesOf(line.who)}</b> ${line.who.length > 1 ? 'are' : 'is'} out again and ${line.who.length > 1 ? 'were' : 'was'} not told`; draw(line); w.onNames(); w.input.focus({ preventScroll: true }); ui.say('Undone'); });
+pop.addEventListener('click', (e) => { const p = e.target.closest('[data-out]')?.dataset.out; if (p) { ui.hide(pop); takeOut(p); } });
+
+let pick; place.addEventListener('submit', () => { pick = { from, okOut }; }, true); // the box empties itself before it sends
+const w = writer({ label: 'Write a comment', placeholder: 'Write a comment. Name somebody with @ to let them in', idle: true, draft: 'new', extra: lets, onType: notice, onSend(text) { ({ from, okOut } = pick); sent(text); w.input.focus({ preventScroll: true }); inView(); } });
+w.onNames = () => { drawn = ''; notice(w.input.value); };
+const inView = () => requestAnimationFrame(() => w.scrollIntoView({ block: 'nearest' })); w.input.addEventListener('focus', inView);
+const row = el(`<div class="new">${face('me')}</div>`); row.append(w); place.append(row);
+const typed = (t) => { w.input.value = t; w.classList.remove('is-idle'); w.input.dispatchEvent(new Event('input')); };
+draw();
+const START = { default: '@Malik Osei can all eleven go on one truck in the week of 11 January?', team: '@Warehouse who can drive to the ferry on Monday 11 January?', outsider: '@Lena Fischer please write “on the mainland” for now.' };
+if (START[ui.state]) typed(START[ui.state]);
+if (ui.state === 'choosing') { w.input.focus(); typed('Let us ask @'); }
+if (ui.state === 'let-in') { sent(START.default); const c = { id: newId(), by: 'malik', at: now(), text: 'Yes. All eleven fit, if nobody orders a wardrobe. I book the ferry for Tuesday 12 January.' }; const line = log.at(-1); line.undo = false; line.text += '. Malik has seen it'; TALK.items.push(c); log.push({ c }); changed(); draw(line); }
+</script>
+</body>
+</html>

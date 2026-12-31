@@ -3,7 +3,7 @@
 
 Press an answer, then see the bars. Press another answer to change your vote.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A quick question in a chat, post, page or meeting invitation, with two to eight answers.
@@ -87,4 +87,5 @@ The same card at full width. Rows are at least 44 px high, and long answers wrap
 - [Surveys](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md): Ask people a set of questions, and get them to the end.
 - [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
 - Alternative to [Up and down votes](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/up-and-down-votes.md) in Social posts and likes: Two arrows and one score. The score decides the order of the answers.
+- Alternative to [Poll where voters add answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/voters-add-answers.md): Bars as usual, and a voter can add the answer that is missing while the poll runs.
 - Alternative to [Live audience poll](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/live-on-a-big-screen.md): People enter a code on their phone and vote. The bars grow on the big screen.

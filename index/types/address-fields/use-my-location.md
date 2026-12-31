@@ -3,7 +3,7 @@
 
 Press one button and the address where you are is filled in. Or see the nearest stores.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones: food delivery, taxis, service calls, reports from site, and finding the nearest store or branch
@@ -90,6 +90,7 @@ The same order at full width, and the place where it is most useful. The button 
 - car: The car already knows. It offers near me as a list by driving time.
 - kiosk: Not needed: the kiosk knows where it stands and starts with You are here.
 - voice: To where you are now, 14 Mill Lane? Say yes, or say another address.
+- Equivalent to [Short map code](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/short-map-code.md): No street address? Type a short code and a town, and the map shows the exact square.
 
 ## Also consider
 

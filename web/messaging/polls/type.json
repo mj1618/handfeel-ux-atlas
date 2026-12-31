@@ -3,7 +3,7 @@
   "name": "Polls and date polls",
   "section": "messaging",
   "job": "Ask a group one question, or find a time, and see what most of them want.",
-  "summary": "Result bars, date poll, open vote with names, availability grid, ranking, live audience vote, dots.",
+  "summary": "Result bars, answers added by voters, date poll, open vote with names, availability grid, ranking, live vote, dots.",
   "usefulness": 57,
   "aka": [
     "poll",
@@ -21,7 +21,14 @@
     "live poll",
     "audience poll",
     "dot voting",
-    "team vote"
+    "team vote",
+    "open poll",
+    "suggest an option",
+    "add an option",
+    "user-added options",
+    "write-in answer",
+    "poll with suggestions",
+    "crowdsourced poll"
   ],
   "tags": [
     "vote",
@@ -29,7 +36,8 @@
     "scheduling",
     "results",
     "chat",
-    "meeting"
+    "meeting",
+    "suggestions"
   ],
   "decide": [
     {
@@ -66,6 +74,11 @@
       "if": "Ten or more ideas must become a short list",
       "use": "dot-voting",
       "because": "A few votes to spread show how much people want each thing."
+    },
+    {
+      "if": "You cannot know all answers yourself, and names of voters should stay hidden",
+      "use": "voters-add-answers",
+      "because": "The missing answer comes in while the poll runs. If everybody may see who wants what, names-beside-answers does it too."
     }
   ],
   "compare": {
@@ -133,6 +146,14 @@
         "8 to 30",
         "Good",
         "Medium"
+      ],
+      "voters-add-answers": [
+        "One press",
+        "Nobody, only who added",
+        "After your vote",
+        "2 to 10, voters add",
+        "Very good",
+        "Medium: doubles, checking"
       ]
     }
   },
@@ -145,7 +166,8 @@
     "Hidden names as a setting of the open poll",
     "Result by email or in the chat when it closes",
     "A QR code beside the code on the big screen",
-    "Bars in the order of the question while it runs, sorted when it has closed"
+    "Bars in the order of the question while it runs, sorted when it has closed",
+    "Added answers go on the list at once, or after the asker has looked"
   ],
   "pitfalls": [
     "Showing the result before people vote. They follow the crowd. Offer it as a separate press for those who do not want to vote.",
@@ -157,7 +179,9 @@
     "Shares above 100% without a word when people may choose several.",
     "Times without a time zone, or without what is already in a person’s calendar.",
     "Arrow keys on radio buttons that send a vote with every key. Use buttons, or ask for a last press.",
-    "Counting the people who did not answer as a no."
+    "Counting the people who did not answer as a no.",
+    "An added answer that is on the list in other words. Show the one that is there while people type, and let the asker put two together.",
+    "Late answers that nobody who voted ever sees. Tell those people, and let them move their vote."
   ],
   "usedIn": [
     "message-threads",
@@ -253,6 +277,14 @@
       "publisher": "Nielsen Norman Group",
       "howUsed": "Each person gets a few dots to place on ideas, which turns a long list into a short one. Basis for dot-voting.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "AI editor, mighty polls and more",
+      "url": "https://telegram.org/blog/ai-editor-mighty-polls-and-more",
+      "publisher": "Telegram",
+      "howUsed": "Lets users suggest new options in active polls. Basis for voters-add-answers.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -582,6 +614,114 @@
         "closed"
       ],
       "height": 720,
+      "width": "small",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "voters-add-answers",
+      "name": "Poll where voters add answers",
+      "usefulness": 49,
+      "idea": "Bars as usual, and a voter can add the answer that is missing while the poll runs.",
+      "bestFor": "Open questions where the asker cannot know all answers: ideas, topics, names, places.",
+      "avoidWhen": "The choices are fixed, such as a budget, or strangers could write anything.",
+      "tradeoffs": {
+        "gains": [
+          "The best answer may come from a voter",
+          "Votes stay anonymous"
+        ],
+        "costs": [
+          "Late answers get fewer votes",
+          "Similar answers split the vote"
+        ]
+      },
+      "seenIn": [
+        "Telegram"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The question, how to answer, and when it closes",
+          "Answers with bars; an added one says by whom",
+          "Add an answer, which opens a field",
+          "A line when answers came after your vote",
+          "For the asker: new answers to look at, a menu on each answer, and two switches"
+        ],
+        "flow": [
+          "Press an answer to vote",
+          "Press Add an answer and write it. If something like it is there, one press votes for that",
+          "Add and vote: it goes to the end of the list, with your vote",
+          "The asker can look at new ones first, put two together, or take one off"
+        ],
+        "behaviour": [
+          "One vote and one added answer for each person",
+          "The order never changes; new answers come last",
+          "Nobody’s vote moves by itself. A line says how many answers came later",
+          "Putting two answers together adds their votes; taking one off lets its voters vote again; both have Undo",
+          "At most 10 answers with 60 characters each",
+          "The name stands on who added it, not on who voted for it"
+        ],
+        "states": [
+          "Nobody has added one",
+          "Writing, with one that is there already",
+          "Waiting for the asker",
+          "The list is full",
+          "The asker’s view",
+          "Not added: offline, text kept",
+          "Closed: who won, and who added it"
+        ],
+        "keyboard": [
+          "Tab: from answer to answer, then Add an answer",
+          "Enter or Space: vote",
+          "Enter in the field: add",
+          "Escape in the field: close it, the text stays"
+        ],
+        "phone": "Unchanged. The field and its button stay side by side, and long answers wrap.",
+        "a11y": [
+          "Answers are buttons that say whether they are pressed",
+          "“On the list already: Faster search” is read out while typing",
+          "After adding, the focus is on the new answer"
+        ],
+        "copy": [
+          "“Choose one, or add what is missing”",
+          "“Do you mean Faster search? Vote for that”",
+          "“1 answer came after your vote. You can still move it.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same card in the chat"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "Answers appear on the wall while people write on phones"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Vote only, no adding"
+        }
+      ],
+      "alternatives": [
+        "vote-then-bars",
+        "names-beside-answers",
+        "dot-voting"
+      ],
+      "states": [
+        "default",
+        "writing",
+        "nobody-added",
+        "waiting",
+        "asker",
+        "full",
+        "error",
+        "closed"
+      ],
+      "height": 560,
       "width": "small",
       "apps": [
         "any"

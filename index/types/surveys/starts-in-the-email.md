@@ -3,7 +3,7 @@
 
 Press a number in the email. That answer is saved, and the page offers the rest.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Customers who seldom visit: after a purchase, a stay, a repair, or once a year

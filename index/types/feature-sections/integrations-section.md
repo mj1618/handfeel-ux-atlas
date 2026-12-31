@@ -3,7 +3,7 @@
 
 A grid of the other tools it works with, each with one line, and a search for your own.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that have to fit beside other software: accounting, CRM, shops, projects

@@ -3,7 +3,7 @@
   "name": "Sorting a list",
   "section": "tables",
   "job": "Put a list in the order that answers the question, and see which order it is in.",
-  "summary": "Six ways: sort menu, column headings, field plus direction, several levels, best match with reason, sort tabs.",
+  "summary": "Seven ways: sort menu, headings, field and direction, several levels, best match, tabs, sort once and rows stay.",
   "usefulness": 74,
   "aka": [
     "sort by",
@@ -18,7 +18,15 @@
     "ascending descending",
     "relevance sort",
     "best match",
-    "default sort order"
+    "default sort order",
+    "sort once",
+    "keep sorted",
+    "manual sort",
+    "static sort",
+    "turn off automatic sorting",
+    "save row positions",
+    "rows jump while editing",
+    "sort then reorder by hand"
   ],
   "tags": [
     "list",
@@ -56,6 +64,11 @@
       "if": "Two to four orders are used all the time, and there is room above the list",
       "use": "sort-tabs",
       "because": "Every order is in sight, and one press changes it."
+    },
+    {
+      "if": "People edit the rows while they are sorted, or want to move some by hand afterwards",
+      "use": "sort-once-rows-stay",
+      "because": "The row in hand stays where it is, and \"Sort again\" puts things right when they are done."
     }
   ],
   "compare": {
@@ -108,6 +121,13 @@
         "1",
         "The person, from few",
         "Two rows, or a strip"
+      ],
+      "sort-once-rows-stay": [
+        "2, then 1 to repeat",
+        "A sentence above the table",
+        "1, then by hand",
+        "The person, once",
+        "The same, with grips"
       ]
     }
   },
@@ -133,7 +153,8 @@
     "Equal rows that change places at every sort, because there is no second rule",
     "Statuses in the order of the alphabet instead of the order of the work",
     "Sort choices that look like filters: people think the other rows are hidden",
-    "Keeping the scroll position after a new sort, so people land in the middle"
+    "Keeping the scroll position after a new sort, so people land in the middle",
+    "A row that jumps away while somebody is still editing it, because the sort runs at every change"
   ],
   "usedIn": [
     "data-tables",
@@ -150,7 +171,8 @@
     "saved-views",
     "pagination",
     "data-tables",
-    "trees-reordering"
+    "trees-reordering",
+    "editable-grids"
   ],
   "sources": [
     {
@@ -239,6 +261,22 @@
       "publisher": "Discourse Meta",
       "howUsed": "Latest and Top as visible choices above a list of topics, Top with a time span.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Search, sort and filter",
+      "url": "https://support.getgrist.com/search-sort-filter/",
+      "publisher": "Grist",
+      "howUsed": "An active sort moves records as they change; \"Update data\" saves the positions and turns the sort off.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Sorting records in Airtable views",
+      "url": "https://support.airtable.com/docs/sorting-records-in-airtable-views",
+      "publisher": "Airtable",
+      "howUsed": "A switch for automatic sorting. When it is off, records are dragged by hand and the sort is applied again by a button.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -786,6 +824,121 @@
         "accounting",
         "projects",
         "crm"
+      ]
+    },
+    {
+      "id": "sort-once-rows-stay",
+      "name": "Sort once, rows stay",
+      "usefulness": 51,
+      "idea": "The sort runs once when you press it. After that rows stay put while you edit or drag them.",
+      "bestFor": "Tables people edit or put in order by hand: packing lists, task lists, price lists, stock counts",
+      "avoidWhen": "The table is only read, or new rows must appear in the right place by themselves",
+      "tradeoffs": {
+        "gains": [
+          "The row you are working on does not run away when you change its status",
+          "Sort roughly by a rule, then move single rows by hand",
+          "Rows that no longer fit are named, and one press puts them right"
+        ],
+        "costs": [
+          "The order gets old. The line above the table must say so",
+          "One more idea to explain: sorted once is not the same as sorted",
+          "The order has to be stored for each row, not worked out"
+        ]
+      },
+      "seenIn": [
+        "Grist (\"Update data\" saves the row positions and turns the sort off)",
+        "Airtable (\"Automatically sort records\" can be turned off, then rows move by hand and Sort applies it again)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title with the number of rows. At the right the switch \"Keep sorted\" (off) and the button \"Sort once\" with a menu of orders",
+          "A quiet line over the table: \"Sorted once: To pack first. Since then 2 rows have changed.\" and, only then, \"Sort again\"",
+          "The rows: a grip, order, customer, promised date, items, status (a select), total (a field)",
+          "Under the customer, only on rows that changed: \"Was To pack when sorted\" or \"Moved by hand\""
+        ],
+        "flow": [
+          "Press \"Sort once\" and choose \"To pack first\". The rows slide into place",
+          "Set the first order to Packed. It stays the first row, and a small line says what it was. The line above counts it",
+          "Drag the grip of an order to put it first. It says \"Moved by hand\"",
+          "Press \"Sort again\". All rows go where they belong, with Undo",
+          "Turn on \"Keep sorted\" and change a status: now the row jumps, and the grips are gone"
+        ],
+        "behaviour": [
+          "The order is stored as a list of rows. Changing a value never moves a row",
+          "A row is marked when a value it was sorted by has changed since. Other changes are not marked",
+          "\"Sort again\" is there only when it would move something",
+          "Sorting replaces the order made by hand. The message says so and offers Undo, which brings back every position",
+          "New rows go to the end, marked \"New since the last sort\"",
+          "The stored order is the same for everybody who opens the list, unlike a sort that each person sets",
+          "\"Keep sorted\" turns this into a normal live sort. If that changes the order, Undo brings the old one back and turns the switch off",
+          "Equal rows stay newest first, and missing totals come last",
+          "Rows slide for about 0.2 seconds, so the eye can follow. With reduced motion they change places at once"
+        ],
+        "states": [
+          "Edited: two rows have changed, \"Sort again\" is there",
+          "Just sorted: \"Rows stay where they are while you edit.\"",
+          "Moved by hand",
+          "New order at the end",
+          "Keep sorted: no grips, and the line says that rows jump"
+        ],
+        "keyboard": [
+          "On a grip: Up and Down move the row by one, Home and End to the first and last place",
+          "Tab: grip, status, total, then the next row",
+          "Enter in a total: the total of the next row, Shift+Enter the one before",
+          "Escape while dragging: the row goes back"
+        ],
+        "phone": "Rows become cards with the grip at the left, customer, promised date and status. The switch and \"Sort once\" stay beside the title, the menu is a sheet. Dragging starts at the grip, so the page still scrolls.",
+        "a11y": [
+          "The grip is a button named \"Move order 4182, Dunmore Council\", with the hint about the arrow keys",
+          "After a move: \"Row 3 of 9\"",
+          "The line above the table is plain text, and changes to it are not read out while somebody edits",
+          "\"Keep sorted\" is a switch with its state"
+        ],
+        "copy": [
+          "\"Sort once\" and \"Keep sorted\", never \"Static\" and \"Dynamic\"",
+          "Say what has changed since: \"2 rows have changed, 1 moved by hand\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "trees-reordering/drag-or-move",
+          "how": "Cards with a grip, the sort menu as a sheet"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same table, dragged with a finger at the grip"
+        },
+        {
+          "formFactor": "desktop app",
+          "ref": "",
+          "how": "The usual behaviour of a spreadsheet: sort is an action, not a state"
+        },
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "The stored order, with the date it was sorted"
+        }
+      ],
+      "alternatives": [
+        "click-the-column-heading",
+        "trees-reordering/pin-and-sort-the-rest",
+        "trees-reordering/drag-or-move",
+        "editable-grids/cell-by-cell"
+      ],
+      "states": [
+        "edited",
+        "just-sorted",
+        "moved-by-hand",
+        "new-order",
+        "keep-sorted"
+      ],
+      "height": 700,
+      "width": "container",
+      "apps": [
+        "any"
       ]
     },
     {

@@ -3,8 +3,8 @@
 
 Let a visitor ask for help from any page and get an answer, now or later.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: live chat, support chat, chat bubble, messenger widget, help widget, chatbot, customer service chat, web messenger, contact widget, support widget, in-app support, beacon, chat popup, contact us button, ask a question, talk to support.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: chat-widgets/speaks-first.
+7 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: live chat, support chat, chat bubble, messenger widget, help widget, chatbot, customer service chat, web messenger, contact widget, support widget, in-app support, beacon, chat popup, contact us button, ask a question, talk to support, proactive chat, proactive message, chat trigger, message trigger, chat nudge, chat greeting, automatic chat message, quick replies.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If most questions are about one order, booking or invoice: **Contextual help on an order** (`contextual-help`). The only one that settles it on the spot, with a date and Undo, and nobody has to be there.
 - If nobody answers at night or at weekends: **Leave a message when closed** (`offline-message`). A form with a promised time is better than a silent chat. Pair it with any of the others.
 - If help means steps to do on the page itself: **Docked support panel** (`side-panel-chat`). The instructions stay beside the page and never cover it.
+- If people leave one page with a doubt you know, such as size or price: **Chat that speaks first** (`speaks-first`). One question that fits the page, once in a visit, with the answers ready. Add it to a chat button you already have.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Chatbot with handover to a person | Pressing an answer | Only after the handover | A corner | Place kept, answer by email | Almost full screen | High: answers, lookups, handover |
 | Contextual help on an order | Choosing the problem | No, only for rare problems | Nothing, it opens inline | Settled already, or by email | Same, inside the page | High: rules for each problem |
 | Leave a message when closed | A short form | No | A corner | Made for it: email, receipt | Almost full screen | Low |
+| Chat that speaks first | Pressing a ready question | Only for the rest | A small card, once | Ready answers stay in the chat | One line beside the button | Medium: a question per page |
 | Docked support panel | Writing a message | Yes, within minutes | Nothing, the page narrows | Count on Support, and email | Half sheet, folds to bar | High: the page must adapt |
 
 ## Options
@@ -54,14 +56,19 @@ Press Get help on the order itself, pick the problem and choose a solution there
 Outside hours the chat becomes a short form that says when the answer comes. Best for: Small teams with opening hours, as the night side of any other chat. Avoid when: Somebody answers around the clock, or the problem cannot wait: then show a phone number first. In the test: Honest about being closed: one message, a time for the answer and a receipt. Nothing is decided tonight.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/offline-message.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/previews/offline-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/previews/offline-message-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/offline-message.html)
 
-### 6. Docked support panel (`side-panel-chat`)
+### 6. Chat that speaks first (`speaks-first`)
+
+After some time on a page, the shop asks one question that fits it, with ready answers. Best for: Pages where people stop and think: a dear product, prices, a late order. Avoid when: Checkout, forms and reading pages, or when all you have to say is “Hello, can I help?”.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/speaks-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/previews/speaks-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/previews/speaks-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/speaks-first.html)
+
+### 7. Docked support panel (`side-panel-chat`)
 
 Support opens as a column beside the page, so you follow steps while reading. Best for: Complex products where help means doing something on the page: accounting, admin, set-up. Avoid when: Simple public sites, short questions, or pages that cannot get narrower. In the test: Page and help side by side, and steps tick off as you do them. Much for a small question, good for a task.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/side-panel-chat.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/previews/side-panel-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/previews/side-panel-chat-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/side-panel-chat.html)
 
 ## Pitfalls
 
-- Opening by itself or greeting people who asked for nothing. Let them start it.
+- A window that opens by itself, or a greeting on every page. If the shop speaks first, then with one small card, once in a visit, with a question that fits the page.
 - A button over "Add to basket", a cookie notice or the last line of a page. Lift it by the height of whatever is at the bottom.
 - A bot with a human name and face. Say it is automated in the header and beside every message.
 - No way to a person, or one that appears only after three failed answers.

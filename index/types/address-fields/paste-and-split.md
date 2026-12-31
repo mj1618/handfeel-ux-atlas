@@ -3,7 +3,7 @@
 
 Paste a whole address from an email. It is split into the fields for you.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Staff who take orders by email, phone notes or chat and copy addresses all day

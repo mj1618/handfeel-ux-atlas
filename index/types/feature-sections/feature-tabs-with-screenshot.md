@@ -3,7 +3,7 @@
 
 Press a feature on the left and the large picture on the right changes.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: Three to five parts of one product with pictures of the same shape, on a page that is already long
@@ -84,7 +84,7 @@ Under 860 px an accordion with the same buttons: title, line and an arrow, and t
 - [Tabs that become an accordion](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs/becomes-a-list-on-phone.md) in Tabs: Tabs on a wide screen, an accordion of the same sections on a narrow one.
 - Alternative to [Product screenshot landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/product-screenshot-landing-page.md) in Landing pages: A large product picture fills the first screen, and each section shows another part.
 - Alternative to [Cropped close-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-mockups/cropped-close-up.md) in Product mockups: No device at all: one part of the screen, large, running out at the edge.
-- Alternative to [Testimonial tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/testimonial-tabs.md) in Testimonials and social proof: Press the customer most like you; one large quote and one figure change below.
+- Alternative to [Checklist of short demos](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/checklist-of-short-demos.md): Pick a task from a list and click through it in the product. Each finished one gets a tick.
 
 ## Tested by agents, not by people
 

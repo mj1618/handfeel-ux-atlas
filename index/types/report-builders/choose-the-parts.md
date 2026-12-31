@@ -3,7 +3,7 @@
 
 Pick a measure, a split and filters in a side panel; the chart follows at once.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: People who make their own reports every month and know the words of the business: shop owners, team leads, analysts.
@@ -91,8 +91,8 @@ Only the result is on the page. A bar at the bottom has "Change parts", which op
 - [Metric explorer](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/metric-explorer.md) in Analytics report pages: Pick a measure, a split and limits at the side. One large chart answers.
 - [Customisable widget dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/arrange-it-yourself.md) in Dashboards: Add, move, resize and remove widgets until the dashboard suits you.
 - Alternative to [Column and grouping report builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/column-report-builder.md): Tick the columns you want and group the rows; every record stays visible with subtotals.
+- Alternative to [Line of field and filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/line-of-chips.md): The report is one line of phrases. Type to add one, press one to swap it.
 - Alternative to [Single report explorer](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen/single-report-explorer.md) in Analytics screens: Fill in a sentence to ask a question, then save the chart with what you found.
-- Alternative to [Chart type menu with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/chart-type-menu.md) in Chart controls: type, time step, breakdown and records: A menu shows every type drawn with your figures, and says why some do not fit.
 
 ## Tested by agents, not by people
 

@@ -4,7 +4,7 @@
 Ask a group one question, or find a time, and see what most of them want.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: poll, vote, voting widget, quick poll, straw poll, group poll, date poll, meeting poll, scheduling poll, find a time, availability poll, ranked choice voting, live poll, audience poll, dot voting, team vote.
+8 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: poll, vote, voting widget, quick poll, straw poll, group poll, date poll, meeting poll, scheduling poll, find a time, availability poll, ranked choice voting, live poll, audience poll, dot voting, team vote, open poll, suggest an option, add an option, user-added options, write-in answer, poll with suggestions, crowdsourced poll.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If three to six choices, one winner, and the vote may split: **Ranked choice poll** (`put-in-order`). Second choices count, so two similar answers do not beat each other.
 - If people sit in one room or call and look at one screen: **Live audience poll** (`live-on-a-big-screen`). A short code gets everybody in, without an account.
 - If ten or more ideas must become a short list: **Dot voting** (`dot-voting`). A few votes to spread show how much people want each thing.
+- If you cannot know all answers yourself, and names of voters should stay hidden: **Poll where voters add answers** (`voters-add-answers`). The missing answer comes in while the poll runs. If everybody may see who wants what, names-beside-answers does it too.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Poll with result bars | One press, or several ticks | Nobody | After your vote | 2 to 8 | Very good | Low |
 | Date poll | Yes, if needed or no, each | Everybody in the poll | At once | 3 to 10 times | Good, one card per time | Medium |
 | Open poll with names | Ticks, as many as you like | Everybody | At once | 2 to 10, people add | Very good | Low |
+| Poll where voters add answers | One press | Nobody, only who added | After your vote | 2 to 10, voters add | Very good | Medium: doubles, checking |
 | Availability grid | Your free hours on a grid | Everybody | At once | A whole week | Works, small cells | High |
 | Ranked choice poll | An order, first to last | Nobody | After your vote | 3 to 6 | Good | Medium: counting rounds |
 | Live audience poll | One press on your phone | Nobody | Live, unless hidden | 2 to 5 | Made for it | High: live connection |
@@ -46,22 +48,27 @@ Each time is a row: say yes, if needed or no. The time that suits most is marked
 Tick your answers and see everybody’s names beside theirs. Anyone can add an answer. Best for: A team or club of up to about 30 people: lunch, a topic, who takes what. Avoid when: Votes about people, pay or anything where somebody may feel watched.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/names-beside-answers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/names-beside-answers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/names-beside-answers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/names-beside-answers.html)
 
-### 4. Availability grid (`paint-free-hours`)
+### 4. Poll where voters add answers (`voters-add-answers`)
+
+Bars as usual, and a voter can add the answer that is missing while the poll runs. Best for: Open questions where the asker cannot know all answers: ideas, topics, names, places. Avoid when: The choices are fixed, such as a budget, or strangers could write anything.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/voters-add-answers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/voters-add-answers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/voters-add-answers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/voters-add-answers.html)
+
+### 5. Availability grid (`paint-free-hours`)
 
 Drag over the hours you are free. The darkest hours suit the most people. Best for: Finding a time in a week that is still open: study groups, committees, volunteers, interviews. Avoid when: Only a few times are possible. A date poll is quicker to answer.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/paint-free-hours.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/paint-free-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/paint-free-hours-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/paint-free-hours.html)
 
-### 5. Ranked choice poll (`put-in-order`)
+### 6. Ranked choice poll (`put-in-order`)
 
 Press the choices in your order. If your first cannot win, your vote goes to your second. Best for: One winner out of three to six similar choices: a name, a place, a board seat, what to build first. Avoid when: A quick question, or more than about six choices.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/put-in-order.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/put-in-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/put-in-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/put-in-order.html)
 
-### 6. Live audience poll (`live-on-a-big-screen`)
+### 7. Live audience poll (`live-on-a-big-screen`)
 
 People enter a code on their phone and vote. The bars grow on the big screen. Best for: Talks, lessons, all-hands meetings and webinars: 10 people to several thousand looking at one screen. Avoid when: People answer at different times. Use an ordinary poll.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/live-on-a-big-screen.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/live-on-a-big-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/live-on-a-big-screen-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/live-on-a-big-screen.html)
 
-### 7. Dot voting (`dot-voting`)
+### 8. Dot voting (`dot-voting`)
 
 You get five votes to spread. Put more than one on what you want most. Best for: Workshops and planning: turning 8 to 30 ideas into the three to work on. Avoid when: Two or three choices, or a decision that needs one clear winner.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/dot-voting.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/dot-voting.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/previews/dot-voting-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/polls/dot-voting.html)
@@ -78,6 +85,8 @@ You get five votes to spread. Put more than one on what you want most. Best for:
 - Times without a time zone, or without what is already in a person’s calendar.
 - Arrow keys on radio buttons that send a vote with every key. Use buttons, or ask for a last press.
 - Counting the people who did not answer as a no.
+- An added answer that is on the list in other words. Show the one that is there while people type, and let the asker put two together.
+- Late answers that nobody who voted ever sees. Tell those people, and let them move their vote.
 
 ## Often used with it
 

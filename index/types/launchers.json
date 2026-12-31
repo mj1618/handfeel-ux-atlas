@@ -3,7 +3,7 @@
  "name": "Launchers and command menus",
  "section": "navigation",
  "job": "Let someone open any page or record, or start an action, without going through menus.",
- "summary": "Command palette, global search, slash menu, quick actions and app grid, side by side.",
+ "summary": "Command palette, global search, slash menu, answers as you type, quick actions and app grid, side by side.",
  "usefulness": 84,
  "aka": [
   "command palette",
@@ -24,7 +24,14 @@
   "app switcher",
   "waffle menu",
   "nine dots menu",
-  "universal search"
+  "universal search",
+  "calculator in search",
+  "inline calculator",
+  "unit converter",
+  "currency converter",
+  "instant answers",
+  "command box",
+  "run any command"
  ],
  "tags": [
   "search",
@@ -75,6 +82,11 @@
    "if": "The same short form is filled in many times a day",
    "use": "step-by-step-command",
    "because": "Each question offers only what is possible, and one typed line can answer them all."
+  },
+  {
+   "if": "People keep a calculator or a converter open next to your product",
+   "use": "answers-as-you-type",
+   "because": "The palette they already use gives the answer before Enter, ready to paste. Add it to the palette."
   }
  ],
  "compare": {
@@ -150,6 +162,14 @@
     "Medium: it asks each question",
     "Works, a form is as good",
     "Medium"
+   ],
+   "answers-as-you-type": [
+    "Cmd+K, then a sum",
+    "Get a result, not a page",
+    "Very fast: answer while typing",
+    "Low: needs a hint",
+    "Good, a tap copies",
+    "Medium: reading sums, fresh rates"
    ]
   }
  },
@@ -177,7 +197,8 @@
   "A double Enter that also confirms, or opens, whatever appears next. Ignore the second press for half a second.",
   "Taking a browser or screen reader shortcut, or acting on single letters while somebody types in a field.",
   "Deleting or sending on the first Enter with no undo, or proposing to send something when people only asked to see it.",
-  "A launcher with no visible button, which touch users and newcomers never find."
+  "A launcher with no visible button, which touch users and newcomers never find.",
+  "Answering a number that was meant as a record. 2041 is an invoice: only work something out when there is a sign, a unit or a place."
  ],
  "usedIn": [
   "app-shells",
@@ -197,7 +218,8 @@
   "toasts",
   "text-editors",
   "phone-navigation",
-  "switchers"
+  "switchers",
+  "number-fields"
  ],
  "sources": [
   {
@@ -359,6 +381,15 @@
    "publisher": "Salesforce",
    "howUsed": "Large tiles with a description, small tiles with a title only, both draggable. Informed the small variations of app-launcher.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Calculator",
+   "url": "https://manual.raycast.com/calculator",
+   "product": "Raycast",
+   "publisher": "Raycast",
+   "howUsed": "The search box of the launcher works out sums, percentages, units, currencies, time zones and dates and shows expression and answer as you type. Basis for answers-as-you-type.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -1079,6 +1110,132 @@
     800
    ],
    "previewPhone": "web/navigation/launchers/previews/phone-quick-actions-phone.jpg"
+  },
+  {
+   "id": "answers-as-you-type",
+   "name": "Command palette that answers sums and conversions",
+   "usefulness": 62,
+   "idea": "Type a sum, a unit, a currency, a time or a date. The answer is the first row, Enter copies it.",
+   "bestFor": "Products where people work with amounts, measures and dates all day: accounting, trade, clinics, travel.",
+   "avoidWhen": "The result has to be kept and explained. Then it belongs in a field or a calculator of its own.",
+   "tradeoffs": {
+    "gains": [
+     "No other window, and the hands stay on the keys",
+     "The answer is there before Enter",
+     "Costs nothing when nobody uses it: the palette stays the same"
+    ],
+    "costs": [
+     "Nobody finds it without a hint in the field",
+     "Numbers can also mean a record, so rules are needed",
+     "Rates have to be fresh, and dated"
+    ]
+   },
+   "seenIn": [
+    "Raycast"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The usual command palette. The field says \"Search, or type a sum\"",
+     "Answer row, first and higher than the others: what was understood in small type, the answer in 28 px, a note such as the date of the rate, and Copy at the right",
+     "Below it: records that fit the same words, or else the last three answers",
+     "Foot: Enter copies, Shift + Enter goes on with it"
+    ],
+    "flow": [
+     "Cmd or Ctrl + K, type 3 x 92 + 10%: 303.60 stands there after the last key",
+     "Enter copies it, closes the palette and says what was copied",
+     "Or Shift + Enter puts the answer into the field, to go on with it",
+     "Open the palette again: the last answers are listed. Pressing one brings its sum back to change"
+    ],
+    "behaviour": [
+     "Sums: + - x / ^ and brackets, also as words. 276 + 10% is a tenth more, 15% of 240, 20% off 80",
+     "Units: 180 lb, 5 ft 10 in cm, 37.5 c, 90 min in hours. Without a target it takes the usual other one",
+     "Money: 120 usd, with the date and time of the rate under it",
+     "Times: time in london, 3pm london (their clock, shown here), 3pm in tokyo (our clock, shown there). The day is always named",
+     "Dates: in 6 weeks, 28 dec + 45 days, days until 31 mar",
+     "Only something that can be worked out gets an answer. A number alone, a phone number or a date stays a search",
+     "An unfinished sum shows the answer so far. A sum that cannot be done says why, and Enter does nothing",
+     "Two decimals for money, at most four for the rest, and \"Rounded\" when digits were left out",
+     "Copied without separators and signs, so it can be pasted into any field: 1250.50. Times and dates as written"
+    ],
+    "states": [
+     "Default: a sum with its answer",
+     "Currency: with the date of the rate",
+     "Time: another city, with the day",
+     "Cannot: weight into length, with the reason",
+     "Words: no sum, the usual results",
+     "Empty field: suggestion, recent answers, recent records, actions"
+    ],
+    "keyboard": [
+     "Cmd or Ctrl + K: open and close",
+     "Enter: copy the answer",
+     "Shift + Enter: put the answer into the field and go on",
+     "Arrow keys: to the other rows",
+     "Escape: empty the field, then close"
+    ],
+    "phone": "Full screen with the same row. A tap on it copies. The foot with the keys is left out, and recent answers bring a sum back.",
+    "a11y": [
+     "The answer is the first option of the listbox and named in full: 3 × 92 + 10% is 303.60. Copy",
+     "It is read out half a second after typing stops",
+     "Copied is said in a toast that is read out"
+    ],
+    "copy": [
+     "Show how it was understood, in tidy signs: 3 × 92 + 10%",
+     "Note for money: Bank rate of today, 9:00 am",
+     "Reason: Weight cannot be turned into length"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The search of the app answers in its first row. A tap copies"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "Ask \"what is 15 percent of 240\" and hear one number"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Say the sum, the answer fills the screen"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "Type the sum after a sign such as =, the answer is the next line"
+    }
+   ],
+   "alternatives": [
+    "command-palette",
+    "jump-box",
+    "number-fields/number-input"
+   ],
+   "states": [
+    "default",
+    "currency",
+    "time",
+    "cannot",
+    "words",
+    "empty"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "any",
+    "accounting",
+    "commerce",
+    "health"
+   ],
+   "linkedFrom": [],
+   "path": "web/navigation/launchers/answers-as-you-type.html",
+   "preview": "web/navigation/launchers/previews/answers-as-you-type.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/navigation/launchers/previews/answers-as-you-type-phone.jpg"
   },
   {
    "id": "app-launcher",

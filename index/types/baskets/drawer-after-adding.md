@@ -3,7 +3,7 @@
 
 Adding slides the whole cart in from the side, over the page you were on.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops where people add two to ten things in one visit and like to see the sum grow.

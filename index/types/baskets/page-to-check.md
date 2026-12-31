@@ -3,7 +3,7 @@
 
 All lines on one page, with delivery, discount code and total beside them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md
 Rebuild it with the product's own components. 
 
 - Best for: Every shop needs one. Best where orders have several lines, or where people come back over days to finish.

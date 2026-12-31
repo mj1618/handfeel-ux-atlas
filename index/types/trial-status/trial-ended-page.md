@@ -3,7 +3,7 @@
 
 Everything stays readable; choose a plan, move to the free one or download your data.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trials without a card, where the account outlives the trial.

@@ -4,9 +4,9 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 
 | Piece | Kind | Usefulness | Status | Where | Ways built | What it is for |
 |---|---|---|---|---|---|---|
-| Inbox page `email-inbox` | page | 79 | reviewed | `mail-inbox` `mail-inbox-on-home` | 6 of 13 | Read, answer and clear incoming messages in one place |
+| Inbox page `email-inbox` | page | 79 | reviewed | `mail-inbox` `mail-inbox-on-home` | 10 of 13 | Read, answer and clear incoming messages in one place |
 | Transactional email `transactional-email` | page | 78 | reviewed | `transactional-emails` | 3 of 3 | Tell one person what happened and what to do next |
-| File upload `file-upload` | component | 74 | reviewed | `uploads` | 5 of 13 | Give files to a page and see that they arrived |
+| File upload `file-upload` | component | 74 | reviewed | `uploads` | 8 of 13 | Give files to a page and see that they arrived |
 | Chat message box `message-composer` | component | 74 | reviewed | `message-composers` | 2 of 4 | Write and send a short message, with extras close by |
 | Article page `article-page` | page | 72 | reviewed | `article-pages` | 4 of 4 | Read one text in comfort from title to end |
 | Password reset email `password-reset-email` | page | 71 | built | `transactional-emails` | 0 of 0 | Link to set a new password |
@@ -15,7 +15,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Verification email `verification-email` | page | 70 | reviewed | `transactional-emails` | 2 of 2 | Prove an address belongs to somebody |
 | FAQ page `faq-page` | page | 68 | reviewed | `faq-pages` | 5 of 5 | Answers the questions most people ask, before they write to you |
 | Blog front page `blog-index` | page | 66 | reviewed | `blog-index-pages` | 4 of 4 | Find something worth reading among all posts |
-| Documentation site `docs-site` | page | 66 | reviewed | `docs-pages` | 4 of 5 | Look up how a product works |
+| Documentation site `docs-site` | page | 66 | reviewed | `docs-pages` | 5 of 5 | Look up how a product works |
 | Email compose window `email-composer` | screen | 66 | reviewed | `message-composers` | 1 of 3 | Write a mail with recipients, subject, text and files |
 | Receipt and billing email `receipt-email` | page | 66 | reviewed | `transactional-emails` | 1 of 1 | Give proof of a payment inside the mail |
 | Conversation list `conversation-list` | component | 64 | reviewed | `mail-inbox` `chat-home-pages` | 2 of 4 | Pick a talk from people and groups, unread first |
@@ -27,22 +27,22 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Reactions `message-reactions` | component | 60 | reviewed | `comments` `emoji-icon-pickers` `message-actions` | 4 of 5 | Answer a message or post with one symbol |
 | Order and shipping emails `order-emails` | page | 60 | reviewed | `transactional-emails` | 2 of 2 | Tell the buyer where the order stands |
 | Public profile page `public-profile-page` | page | 60 | reviewed | `public-profile-pages` | 5 of 7 | What others see of a person or account |
-| Open email `email-reading-view` | screen | 59 | reviewed | `message-threads` | 1 of 5 | Read one mail with sender, attachments and actions |
+| Open email `email-reading-view` | screen | 59 | reviewed | `message-threads` | 2 of 5 | Read one mail with sender, attachments and actions |
 | Attachments on a record `file-attachments` | component | 59 | built | `uploads` `file-viewers` `file-lists` | 2 of 3 | See, add and open the files of a record or post |
 | File manager `file-manager` | screen | 59 | reviewed | `file-managers` | 4 of 6 | Keep files in folders and find them again |
 | Replies in a thread `reply-threads` | component | 59 | reviewed | `message-threads` | 2 of 3 | Answer one message without disturbing the main talk |
 | Version history `version-history` | component | 59 | reviewed | `change-history` `versions-suggestions` | 3 of 6 | Earlier states of a thing, to look at or bring back |
-| Team wiki `wiki` | page | 59 | reviewed | `team-wiki-pages` | 3 of 4 | Write down how things work, together |
+| Team wiki `wiki` | page | 59 | reviewed | `team-wiki-pages` | 4 of 4 | Write down how things work, together |
 | File preview `file-preview` | component | 58 | reviewed | `file-viewers` | 1 of 3 | Look into a file without opening its app |
 | Share sheet `share-sheet` | component | 58 | reviewed | `share-dialogs` | 3 of 6 | Pick a person, app or link to pass something on |
-| Article list `article-list` | component | 57 | built | `article-cards` | 0 of 1 | Stories with title, picture and first lines |
+| Article list `article-list` | component | 57 | built | `article-cards` | 2 of 2 | Stories with title, picture and first lines |
 | Block editor `block-editor` | screen | 57 | reviewed | `text-editors` | 1 of 1 | Build a page from blocks you add and move |
 | File list `file-list` | component | 57 | built | `file-lists` | 2 of 3 | Files with name, size and actions |
 | Invitation email `invitation-email` | page | 57 | reviewed | `transactional-emails` | 1 of 1 | Ask someone to join, saying who asks and for what |
 | Media library `media-library` | screen | 57 | reviewed | `media-library-pages` | 3 of 4 | All pictures and films a team may use |
-| Mentions `mentions` | component | 57 | built | `comments` | 0 of 6 | Name a person so they are told and can answer |
+| Mentions `mentions` | component | 57 | built | `comments` | 1 of 6 | Name a person so they are told and can answer |
 | Newsletter email `newsletter-email` | page | 57 | built | `marketing-emails` | 0 of 0 | Regular news |
-| Poll `polls` | component | 57 | built | `polls` | 4 of 9 | Ask one question and show how people voted |
+| Poll `polls` | component | 57 | built | `polls` | 5 of 9 | Ask one question and show how people voted |
 | Upload progress list `upload-progress` | component | 57 | reviewed | `uploads` `long-jobs` | 2 of 2 | See each file's state, retry or cancel |
 | Files and pictures in a message `chat-attachments` | component | 56 | built | `message-composers` | 3 of 3 | Send and view a picture, file or video in the talk |
 | Email campaign setup `email-campaign` | flow | 56 | built | `campaigns` | 3 of 7 | Choose people, text and time, then send |
@@ -63,7 +63,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Content list for editors `content-list` | page | 54 | built | `content-screen` | 3 of 3 | All posts and pages with state, author and date |
 | Delivery and read receipts `delivery-read-receipts` | element | 54 | built | `message-actions` | 3 of 3 | Show whether a message was sent, arrived and was read |
 | Document list `document-list` | component | 54 | built | `file-lists` | 2 of 3 | List of files or pages with type and date |
-| Group chat `group-chat` | screen | 54 | reviewed | `message-threads` | 0 of 3 | Talk with several people, see who is in and what the group is for |
+| Group chat `group-chat` | screen | 54 | built | `message-threads` | 0 of 3 | Talk with several people, see who is in and what the group is for |
 | Comments on a passage `inline-comments` | component | 54 | reviewed | `comments` | 1 of 3 | Comment on marked words, with the talk beside them |
 | Promotion email `promotion-email` | page | 54 | built | `marketing-emails` | 0 of 0 | Offer with an end |
 | Publish and schedule `publish-panel` | component | 54 | built | `page-builders` | 1 of 3 | Put something live now or later, or take it down |
@@ -191,7 +191,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Video in a window over the page `video-popup` | component | 44 | built | `videos-in-pages` | 0 of 0 | Watch without leaving the page |
 | Course catalogue `course-catalogue` | page | 43 | built | `course-catalogues` | 4 of 4 | Find a course by subject, level and time |
 | Event email `event-email` | page | 43 | built | `marketing-emails` | 1 of 1 | Asks you to come |
-| Intranet home `intranet-home` | page | 43 | reviewed | `team-wiki-pages` | 0 of 3 | News, links and people of a company |
+| Intranet home `intranet-home` | page | 43 | built | `team-wiki-pages` | 0 of 3 | News, links and people of a company |
 | Campaign report `campaign-report` | screen | 42 | built | `analytics-report-pages` | 0 of 3 | Opened, clicked, sold and unsubscribed |
 | Shared files and media of a chat `chat-media-files` | screen | 42 | built | `conversation-tools` | 1 of 3 | All pictures, files and links of one conversation together |
 | System message in a chat `chat-system-message` | element | 42 | built | `message-kinds` | 1 of 1 | Record joins, renames and calls quietly inside the talk |

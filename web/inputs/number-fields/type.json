@@ -3,7 +3,7 @@
   "name": "Number, money and slider fields",
   "section": "inputs",
   "job": "Let someone enter a number, an amount of money or a range.",
-  "summary": "Number and money inputs, steppers, sliders with stops, preset amounts, percent splits, measurements, price ranges.",
+  "summary": "Number and money inputs, steppers, tally counters, sliders, preset amounts, percent splits, measures, price ranges.",
   "usefulness": 88,
   "aka": [
     "stepper",
@@ -47,7 +47,14 @@
     "allocation input",
     "must total 100",
     "split evenly",
-    "budget split"
+    "budget split",
+    "tally counter",
+    "tally",
+    "clicker counter",
+    "people counter",
+    "click counter",
+    "count up button",
+    "headcount"
   ],
   "tags": [
     "number",
@@ -120,6 +127,11 @@
       "if": "One whole is divided over several rows, such as a cost over departments",
       "use": "split-to-100",
       "because": "The line says what is left, and one press gives it to the last row."
+    },
+    {
+      "if": "People count things as they happen: visitors at a door, cartons, faults",
+      "use": "tally-counter",
+      "because": "One press for each, without looking down. Nobody keeps a number in their head and types it at the end."
     }
   ],
   "compare": {
@@ -227,6 +239,14 @@
         "Yes, money and what is left",
         "Money under the name",
         "Medium: rounding to the cent"
+      ],
+      "tally-counter": [
+        "Yes, press by press",
+        "No, starts at zero",
+        "Yes, all of it",
+        "Yes, against the limit",
+        "Best there: one big button",
+        "Low"
       ]
     }
   },
@@ -515,6 +535,22 @@
       "publisher": "GrowthBook",
       "howUsed": "A relative weight for each variation of a test.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Question types: counter",
+      "url": "https://docs.getodk.org/form-question-types/",
+      "publisher": "ODK",
+      "howUsed": "A whole number that goes up by one with each press, from zero, for tallies in the field.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Tally counter",
+      "url": "https://en.wikipedia.org/wiki/Tally_counter",
+      "publisher": "Wikipedia",
+      "howUsed": "What the hand-held device does: one press for each, a reset, used at doors and for counting stock.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1894,6 +1930,121 @@
       "height": 440,
       "width": "container",
       "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "tally-counter",
+      "name": "Tally counter",
+      "usefulness": 40,
+      "idea": "One big button that shows the count. Press it once for each thing you see.",
+      "bestFor": "Counting while watching: visitors, cartons, cars, faults, animals, votes by hand",
+      "avoidWhen": "The number is already known, or it goes up in tens",
+      "tradeoffs": {
+        "gains": [
+          "Eyes stay on what is being counted",
+          "The number is never lost, also when somebody interrupts",
+          "Several kinds can be counted at once"
+        ],
+        "costs": [
+          "Slow for a number people already know",
+          "A press too many goes unnoticed",
+          "Takes much more room than a field"
+        ]
+      },
+      "seenIn": [
+        "ODK (counter question)",
+        "Hand-held tally counters"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "One thing: a name, the room there is, and one large button that holds the number itself with “Press for each visitor” under it",
+          "A line below: time of the last press, or how much room is left",
+          "Take one off, Type it, Set to zero",
+          "Several kinds: one wide button per kind with its name and number, a separate minus beside it, and the total below against what is expected"
+        ],
+        "flow": [
+          "Press the button whenever one comes. The number goes up at once",
+          "Pressed once too often: Take one off",
+          "Counted for a while without it: Type it, enter the number, go on pressing",
+          "Set to zero for a new count"
+        ],
+        "behaviour": [
+          "Every press counts, also two in quick succession. Nothing waits for the server",
+          "The button flashes and the phone gives a short buzz, so nobody has to look",
+          "A key held down counts once",
+          "Double-tap zoom is off on the buttons",
+          "Saved after each press, so a closed page loses nothing",
+          "Never below zero",
+          "A limit warns five before it and says when it is passed, but counting goes on: the people are there",
+          "Minus stands apart from the large button and is smaller, so it is not pressed by mistake",
+          "Set to zero does not ask. It offers Undo for 10 seconds, and presses made since then are added",
+          "The number can be typed, whole numbers only"
+        ],
+        "states": [
+          "Default: 42 visitors, 21 of 24 cartons",
+          "Zero: “Nobody yet. The first press makes it 1.” Minus and Set to zero are off",
+          "Full: 50 of 50, and all cartons there",
+          "Over: the message says by how many",
+          "Typing the number"
+        ],
+        "keyboard": [
+          "Space or Enter: one more",
+          "Minus, Backspace or down: one less",
+          "Tab: to the other counters",
+          "Escape while typing: keep the old number"
+        ],
+        "phone": "The large button fills the width, so the thumb finds it without looking. Counters stand below each other.",
+        "a11y": [
+          "The button’s name holds the number and what is counted",
+          "After a run of presses only the last number is read out",
+          "Limits are said in words, not only in colour"
+        ],
+        "copy": [
+          "Name the thing: “Press for each visitor”, not “+1”",
+          "“2 over the limit of 50. Counting goes on.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The volume keys can count, so the screen can stay dark"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "The whole face is the button, with a buzz for each press"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Up to six kinds as large tiles on a stand at the door"
+        },
+        {
+          "formFactor": "hardware",
+          "ref": "",
+          "how": "A hand-held counter or a foot switch that sends one press"
+        }
+      ],
+      "alternatives": [
+        "number-fields/step-or-type",
+        "stock-control/count-with-a-scanner",
+        "number-fields/guest-picker"
+      ],
+      "states": [
+        "default",
+        "zero",
+        "full",
+        "over",
+        "typing"
+      ],
+      "height": 440,
+      "width": "container",
+      "apps": [
+        "logistics",
+        "booking",
         "any"
       ]
     }

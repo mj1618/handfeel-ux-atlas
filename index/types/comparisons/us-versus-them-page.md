@@ -3,7 +3,7 @@
 
 Your product against one named rival, also where the rival is better.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md
 Rebuild it with the product's own components. 
 
 - Best for: People who search for "you or them", and customers who want to leave the other product

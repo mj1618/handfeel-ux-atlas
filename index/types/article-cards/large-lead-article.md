@@ -3,7 +3,7 @@
 
 One article large, three small ones beside it; the size says which matters most.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The top of a news page, a magazine or a company home page

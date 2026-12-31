@@ -3,8 +3,8 @@
 
 See who has access, let people in, and take access away cleanly.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: team-members/pending-invites, team-members/user-groups, team-members/approve-new-members, team-members/family-group.
-10 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: user management, manage users, invite members, invite teammates, team settings, seats, members table, staff accounts, users and permissions, offboarding, SCIM, access management, add user, remove user, invite people, team management, pending invites, resend invitation, revoke invitation, invitation status, approve members, join requests, access requests, member approval, user groups, teams, group permissions, dynamic groups, family plan, family account, family sharing, household, shared subscription, family group.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: team-members/pending-invites, team-members/user-groups, team-members/approve-new-members, team-members/scan-the-code-beside-you, team-members/family-group.
+11 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: user management, manage users, invite members, invite teammates, team settings, seats, members table, staff accounts, users and permissions, offboarding, SCIM, access management, add user, remove user, invite people, team management, pending invites, resend invitation, revoke invitation, invitation status, approve members, join requests, access requests, member approval, user groups, teams, group permissions, dynamic groups, family plan, family account, family sharing, household, shared subscription, family group, QR code invite, scan to join, invite in person, join by QR code.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If members own customers, orders or connections, and one of them leaves: **Offboard a member** (`someone-is-leaving`). A plain remove button ends the access but leaves the work in the old name.
 - If your customers are companies with their own staff directory: **Directory groups mapped to roles** (`directory-groups`). Joining, changing role and leaving then follow the directory, with nothing to forget.
 - If one person pays for a household, and up to about ten people share the plan: **Family plan members** (`family-group`). Places, shared space and privacy are what a family asks about. Roles are not.
+- If the new person stands next to you, and has a phone: **Invite with a QR code on the screen** (`scan-the-code-beside-you`). No address is typed, and you both see at once that it worked.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Offboard a member | One person who leaves | Handing over work | One | Now or on a date | Too long for a guest | Good: one long page |
 | Approve new members | People who asked to join | Checking who comes in | One by one, colleagues together | On Accept, with undo | Requests wait, nobody looks | Good: made for a phone |
 | Invite link and domain join | A rule, not persons | Open or unknown groups | Any number | When they join | Link reaches the wrong people | Good: copy and share |
+| Invite with a QR code on the screen | A code on your screen | Somebody beside you | One, or several in turn | When they press Join | Somebody else scans it first | Best: phone to phone |
 | Family plan members | Places in a household | Sharing one plan at home | One by one, up to six | When they accept; removing has undo | Fear that the payer sees everything | Best: made for a phone |
 | Directory groups mapped to roles | Groups, not single persons | Large companies | Hundreds | After Apply, then by itself | One change reaches many | For checking, not set-up |
 
@@ -77,12 +79,17 @@ People who asked to join, each with who they are, a role to give, and Accept or 
 Share one link, or let anybody with your company email join, within limits you set. Best for: Classes, communities and whole companies, where you do not know every address. Avoid when: The data is sensitive, or each new person costs money without anybody checking. In the test: Very little work, and a slight worry about who else has the link.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/link-or-domain.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/link-or-domain.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/link-or-domain-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/link-or-domain.html)
 
-### 9. Family plan members (`family-group`)
+### 9. Invite with a QR code on the screen (`scan-the-code-beside-you`)
+
+Show a QR code. The person beside you scans it with their phone and is in the team. Best for: Shops, building sites, workshops, classes and first days at work: you stand next to the person and do not know their address. Avoid when: The person is somewhere else: send an invitation or a link. Take team-members/link-or-domain when many people join over days.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/scan-the-code-beside-you.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/scan-the-code-beside-you.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/scan-the-code-beside-you-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/scan-the-code-beside-you.html)
+
+### 10. Family plan members (`family-group`)
 
 The places of a shared plan as rows: who is in, who is invited, and which are still free. Best for: Consumer plans that one person pays for a household: storage, music, passwords, learning, fitness. Avoid when: People at work need roles and access. A household has one organiser and no roles.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/family-group.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/family-group.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/family-group-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/family-group.html)
 
-### 10. Directory groups mapped to roles (`directory-groups`)
+### 11. Directory groups mapped to roles (`directory-groups`)
 
 Give each company directory group a role. People come, change and go with the group. Best for: Products sold to companies with a few hundred staff and an IT team that runs a directory. Avoid when: Small teams, or customers without a staff directory. In the test: Sober and safe: nothing happens until you have read how many people it touches.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/directory-groups.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/directory-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/directory-groups-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/directory-groups.html)

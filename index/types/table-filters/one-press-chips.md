@@ -3,7 +3,7 @@
 
 Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
 Rebuild it with the product's own components. 
 
 - Best for: A handful of questions that come up every day, phones, and work done standing up

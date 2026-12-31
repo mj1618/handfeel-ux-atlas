@@ -3,7 +3,7 @@
  "name": "Payment fields",
  "section": "forms",
  "job": "Let someone pay by card or another way, without typing errors or doubt.",
- "summary": "Card number, expiry and code, saved cards, wallets and bank details as one part of a form.",
+ "summary": "Card number, expiry and code, instalments, saved cards, wallets, bank details and spending limits.",
  "usefulness": 72,
  "aka": [
   "credit card form",
@@ -21,7 +21,13 @@
   "sort code",
   "pay by bank",
   "cvv field",
-  "checkout payment fields"
+  "checkout payment fields",
+  "instalments",
+  "pay in installments",
+  "monthly payments",
+  "spending limit",
+  "variable recurring payment",
+  "pay as you go agreement"
  ],
  "tags": [
   "payment",
@@ -30,7 +36,9 @@
   "validation",
   "autofill",
   "direct debit",
-  "wallet"
+  "wallet",
+  "instalments",
+  "recurring"
  ],
  "decide": [
   {
@@ -67,6 +75,16 @@
    "if": "Your customers' banks support approval in the app",
    "use": "approve-in-bank-app",
    "because": "People type one thing they know by heart and approve at their own bank."
+  },
+  {
+   "if": "Buyers want to spread a larger sum over months on their own card",
+   "use": "instalments-with-the-card",
+   "because": "The choice stands in the card form, with the sum of every payment. No credit form, no second company."
+  },
+  {
+   "if": "The amount differs every time: energy, parking, charging, visits with extras",
+   "use": "agree-to-a-top-amount",
+   "because": "One yes covers all payments below a limit the person set. Above it they are asked."
   }
  ],
  "compare": {
@@ -134,6 +152,22 @@
     "Very good: app on same device",
     "About a minute after approval",
     "High: waiting, expiry, decline"
+   ],
+   "instalments-with-the-card": [
+    "Number, expiry, code, name",
+    "High: every payment has a date",
+    "High where banks offer it",
+    "Good, but long",
+    "In seconds, for all payments",
+    "Medium: plans depend on the card"
+   ],
+   "agree-to-a-top-amount": [
+    "One amount",
+    "High: an example month",
+    "Medium: a limit, not a price",
+    "Good, short form",
+    "At once, charged later",
+    "High: limits, asking, stopping"
    ]
   }
  },
@@ -146,7 +180,7 @@
   "A box to save the card for next time, unticked, when a one-off payment does not need it",
   "Bank details by country: BSB, sort code or routing number with an account number, or one IBAN field grouped in fours",
   "A camera button that reads the card, as an extra beside the number field",
-  "Instalments or a card fee shown under the number once the card is known"
+  "A card fee shown under the number once the card is known"
  ],
  "pitfalls": [
   "Emptying the card fields after an error. People have to find the card and type everything again.",
@@ -163,7 +197,9 @@
   "\"Paid\" right after a bank payment was sent. It is on its way. Say when it will be known, and tell people by email.",
   "A second press that charges twice. Lock the button and let the server accept each payment once.",
   "An error line that appears while somebody presses the button. The button moves and the press is lost. Show the error after the press.",
-  "Opening a wallet or bank request with the focus on Approve. A second Enter then pays unread. Put the focus on the heading or the list of cards."
+  "Opening a wallet or bank request with the focus on Approve. A second Enter then pays unread. Put the focus on the heading or the list of cards.",
+  "A plan in instalments that shows only the monthly sum. Say the total and the interest in the same row.",
+  "A spending limit that is raised without asking, or a payment that goes over it without a new yes."
  ],
  "usedIn": [
   "checkouts",
@@ -175,7 +211,8 @@
   "form-validation",
   "address-fields",
   "choice-lists",
-  "form-layouts"
+  "form-layouts",
+  "billing-pages"
  ],
  "sources": [
   {
@@ -298,6 +335,30 @@
    "publisher": "Stripe",
    "howUsed": "Published test card and bank account numbers for works, refused, wrong code, bank check and closed account. All numbers in the demos come from this list.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Credit card installments",
+   "url": "https://docs.adyen.com/payment-methods/cards/credit-card-installments",
+   "publisher": "Adyen",
+   "howUsed": "The buyer picks the number of payments with the card, the first is charged at once and the rest by themselves every month. Basis for instalments-with-the-card.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Mexico instalments (meses sin intereses)",
+   "url": "https://docs.stripe.com/payments/mx-installments.md",
+   "publisher": "Stripe",
+   "howUsed": "The choice of instalments shows only after a supported card number was typed. The seller gets the whole sum, the bank collects the rest.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Variable price payment agreement",
+   "url": "https://developer.vippsmobilepay.com/docs/APIs/recurring-api/how-it-works/payment-agreement/recurring-api-variable-price-payment-agreement-howitworks/",
+   "publisher": "Vipps MobilePay",
+   "howUsed": "The seller suggests a highest amount for each period and the person can change it before agreeing. Different sums are taken below it. Basis for agree-to-a-top-amount.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -426,6 +487,10 @@
    "linkedFrom": [
     {
      "ref": "payment-fields/saved-card-picker",
+     "as": "alternative"
+    },
+    {
+     "ref": "payment-fields/instalments-with-the-card",
      "as": "alternative"
     },
     {
@@ -559,11 +624,11 @@
      "as": "alternative"
     },
     {
-     "ref": "gift-vouchers/pay-part-with-gift-card",
+     "ref": "payment-fields/instalments-with-the-card",
      "as": "alternative"
     },
     {
-     "ref": "payment-fields/bank-account-mandate",
+     "ref": "gift-vouchers/pay-part-with-gift-card",
      "as": "alternative"
     }
    ],
@@ -698,6 +763,10 @@
     },
     {
      "ref": "payment-fields/wallet-buttons-first",
+     "as": "alternative"
+    },
+    {
+     "ref": "payment-fields/agree-to-a-top-amount",
      "as": "alternative"
     }
    ],
@@ -835,7 +904,7 @@
      "as": "alternative"
     },
     {
-     "ref": "payment-fields/approve-in-bank-app",
+     "ref": "checkouts/phone-number-pay-on-phone",
      "as": "alternative"
     }
    ],
@@ -846,6 +915,124 @@
     644
    ],
    "previewPhone": "web/forms/payment-fields/previews/wallet-buttons-first-phone.jpg"
+  },
+  {
+   "id": "instalments-with-the-card",
+   "name": "Card form with instalments",
+   "usefulness": 55,
+   "idea": "Type a credit card, then choose to pay it all now or in 3, 6 or 12 monthly payments.",
+   "bestFor": "Larger one-off sums in countries where banks split card payments, such as Brazil, Mexico and Japan: furniture, travel, courses, repairs.",
+   "avoidWhen": "Sums are small, buyers mostly pay by debit card, or your provider has no instalments in that country. Then offer a pay-later service in a payment-method-list.",
+   "tradeoffs": {
+    "gains": [
+     "No second company, no application, no new account",
+     "Every payment is seen with its date and the total before paying",
+     "The seller gets the whole sum at once, less a fee"
+    ],
+    "costs": [
+     "Only some cards and countries offer it, and that shows after the number is typed",
+     "The form gets about 200 px longer",
+     "Interest and refunds have to be explained"
+    ]
+   },
+   "seenIn": [
+    "Adyen card form with instalments",
+    "Stripe Checkout in Mexico"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Heading with what is paid, and one line with the full price including tax",
+     "The usual card form: number, expiry, security code, name on card",
+     "“How many payments”: a list with radio buttons. Pay it all now, 3, 6 and 12 monthly payments",
+     "Each row: left the number of payments and under it “No interest” or the interest as a sum. Right “3 × $320.00” and under it the total",
+     "Beside the form (below it on a phone): “What you pay”, a list with the date and sum of each payment, then interest and total",
+     "Button with the sum that is taken now: “Pay $960.00” or “Pay $320.00 now”"
+    ],
+    "flow": [
+     "Before a card number is there, the place of the list holds one line: “Enter a credit card number to see if you can pay in 3, 6 or 12 months.”",
+     "After 8 digits the kind of card is known and the list appears in that place. Pay it all now is chosen",
+     "Choose another row. The button and the list of dates change at once",
+     "Fill in the rest and press the button. The bank may ask to check the person",
+     "The form is replaced by “First payment of $320.00 is done”, what is still to come and the date of the last payment"
+    ],
+    "behaviour": [
+     "Never choose instalments for the person. Pay it all now is always first and chosen",
+     "The plans come from the bank behind the card: ask your provider with the first digits, and show only what that card can do",
+     "A debit card shows one line instead of the list: it pays the whole sum now",
+     "Changing to a card without plans sets the choice back to pay it all now",
+     "Cents that do not divide go into the first payment, so all others are equal: $100.00 in 3 is $33.34, $33.33, $33.33",
+     "The first payment is today, the others on the same day of the next months. If that day does not exist, the last day of the month",
+     "Interest is shown as a sum and in the total, not only as a rate. Add the yearly rate where the law asks for it",
+     "If the bank refuses the plan, nothing is charged, everything typed stays, and the message names the plan and what works",
+     "The card fields group digits, check and report errors exactly as in stacked-card-form"
+    ],
+    "states": [
+     "default: a credit card number is typed, the list is open, pay it all now is chosen",
+     "no-card-yet: the line that asks for a number instead of the list",
+     "twelve-months: 12 payments with interest, all 12 dates and the higher total",
+     "debit-card: one line says why there is no choice",
+     "refused: “Your bank does not allow 6 payments”, with the way out",
+     "paid: first payment done, the others listed"
+    ],
+    "keyboard": [
+     "Tab: through the four card fields, then into the list, then the button",
+     "Up and Down: choose the number of payments",
+     "Enter in any field: same as the button"
+    ],
+    "phone": "One column: card fields, list, button, then the dates. Rows are at least 52 px high, the sum stays on the right and does not wrap.",
+    "a11y": [
+     "The list is a fieldset with the legend “How many payments”",
+     "When the list appears it is read out once: “You can pay with this card in 1, 3, 6 or 12 payments”",
+     "The dates and total are a polite live region",
+     "The refusal is an alert and takes the focus"
+    ],
+    "copy": [
+     "“3 monthly payments”, not “3x” or “split it”",
+     "“No interest” only when the total equals the price",
+     "Always the total: “$1,017.60 in all”",
+     "Refusal: “Your bank does not allow 6 payments. Nothing was charged. Choose 3 payments, or pay it all now.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same list opens as a sheet from one row under the card: “Pay in: all now”"
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "The card reader asks after the card is inserted: 1, 3, 6 or 12 payments, each with its sum"
+    }
+   ],
+   "alternatives": [
+    "stacked-card-form",
+    "payment-method-list",
+    "checkouts/one-page-checkout"
+   ],
+   "states": [
+    "default",
+    "no-card-yet",
+    "twelve-months",
+    "debit-card",
+    "refused",
+    "paid"
+   ],
+   "height": 780,
+   "width": "container",
+   "apps": [
+    "commerce",
+    "booking"
+   ],
+   "linkedFrom": [],
+   "path": "web/forms/payment-fields/instalments-with-the-card.html",
+   "preview": "web/forms/payment-fields/previews/instalments-with-the-card.jpg",
+   "previewSize": [
+    880,
+    767
+   ],
+   "previewPhone": "web/forms/payment-fields/previews/instalments-with-the-card-phone.jpg"
   },
   {
    "id": "bank-account-mandate",
@@ -962,6 +1149,10 @@
     "property"
    ],
    "linkedFrom": [
+    {
+     "ref": "payment-fields/agree-to-a-top-amount",
+     "as": "alternative"
+    },
     {
      "ref": "connect-and-verify/small-deposit-proof",
      "as": "alternative"
@@ -1096,6 +1287,127 @@
    "previewPhone": "web/forms/payment-fields/previews/single-line-card-field-phone.jpg"
   },
   {
+   "id": "agree-to-a-top-amount",
+   "name": "Agree to a spending limit",
+   "usefulness": 45,
+   "idea": "Set the most that may be taken in a month. Payments below it go through by themselves.",
+   "bestFor": "Services whose sum changes every time: energy, parking, car charging, weekly groceries, cleaning with extras.",
+   "avoidWhen": "The price is fixed: then show the price. Or the payment happens once.",
+   "tradeoffs": {
+    "gains": [
+     "One yes instead of one for each payment",
+     "The person knows the worst month before it starts",
+     "A surprise bill stops and asks"
+    ],
+    "costs": [
+     "A limit can be mistaken for the price",
+     "Somebody must answer when a payment goes over it",
+     "Needs a provider that supports agreements with a highest amount"
+    ]
+   },
+   "seenIn": [
+    "Vipps MobilePay variable price agreements",
+    "PayTo agreements with an amount limit (Australia)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Heading “Agree to a monthly limit” and one line with the usual price",
+     "Amount field, larger than the others: “The most we may take in a month”, filled with a suggestion and the reason for it below",
+     "Pay with: the saved card or account",
+     "Three short rules: you pay only for what you had, we ask above the limit, change or stop at any time",
+     "Button that repeats the amount: “Agree to up to $400.00 a month”, and below “Nothing is taken today.”",
+     "Beside it (below on a phone): an example month with a bar. The whole bar is the limit, the filled part what is taken, and each payment is a row: paid by itself, or we ask first"
+    ],
+    "flow": [
+     "The suggested amount is there. Change it or leave it. The example month follows while typing",
+     "Press the button. The page says what was agreed, with Change the limit and Stop the agreement",
+     "Each payment below the limit is taken by itself, followed by a receipt",
+     "A payment that would go over the limit is not taken. The person gets a message with three answers: pay this once, raise the limit and pay, do not take it",
+     "Without an answer nothing is taken and an invoice is sent"
+    ],
+    "behaviour": [
+     "The suggestion is about one and a half times a usual month, rounded, and its reason is written below",
+     "The lowest limit is one usual payment, the highest is set by you or the provider. Both errors name the amount",
+     "The amount is checked on leaving the field and on the button. “400”, “$400” and “1,200.50” all work",
+     "The count starts again on the 1st of each month. Money that was not used does not carry over",
+     "“Pay this once” leaves the limit as it is. “Raise the limit” goes to the next $50 above what is needed",
+     "A higher limit always needs a new yes from the person. A lower one counts at once",
+     "Stopping ends all later payments at once and has Undo. What was already had is sent as an invoice"
+    ],
+    "states": [
+     "default: suggested limit with the example month",
+     "too-low: “One visit costs $128.00. Enter at least that.”, the example waits",
+     "agreed: limit, card and the two actions",
+     "over-limit: the payment, what is left, how much it is over, three answers",
+     "paid-once: paid, the limit stays",
+     "stopped: nothing more is taken, Agree again"
+    ],
+    "keyboard": [
+     "Type in the amount: the example month and the button follow at every key",
+     "Enter in the amount: same as the button",
+     "Tab: amount, card, button"
+    ],
+    "phone": "One column: form first, example month below. Number keypad with decimals. The question about a payment over the limit opens from a notification.",
+    "a11y": [
+     "The amount has its unit “a month” in the label and beside the field",
+     "The bar has a text: “$256.00 of $400.00 used”",
+     "After each step the new heading takes the focus"
+    ],
+    "copy": [
+     "“Up to $400.00 a month”, never “$400.00 a month”: that reads as a price",
+     "Say what happens above the limit before the person agrees",
+     "“Nothing is taken today.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The bank or wallet app shows the same agreement with the highest amount, which can be changed before approving"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "“$184.00 goes over your limit”: Pay once or Not now. Raising the limit is left to the phone"
+    },
+    {
+     "formFactor": "car",
+     "ref": "",
+     "how": "Parking and charging go through below the limit. Only a payment above it asks, when the car stands still"
+    }
+   ],
+   "alternatives": [
+    "bank-account-mandate",
+    "approve-in-bank-app",
+    "saved-card-picker",
+    "usage-limits/meters-with-a-date"
+   ],
+   "states": [
+    "default",
+    "too-low",
+    "agreed",
+    "over-limit",
+    "paid-once",
+    "stopped"
+   ],
+   "height": 560,
+   "width": "container",
+   "apps": [
+    "any",
+    "booking",
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/forms/payment-fields/agree-to-a-top-amount.html",
+   "preview": "web/forms/payment-fields/previews/agree-to-a-top-amount.jpg",
+   "previewSize": [
+    900,
+    506
+   ],
+   "previewPhone": "web/forms/payment-fields/previews/agree-to-a-top-amount-phone.jpg"
+  },
+  {
    "id": "approve-in-bank-app",
    "name": "Approve in bank app",
    "usefulness": 42,
@@ -1214,6 +1526,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "payment-fields/agree-to-a-top-amount",
+     "as": "alternative"
+    },
+    {
      "ref": "connect-and-verify/small-deposit-proof",
      "as": "alternative"
     }
@@ -1229,12 +1545,12 @@
  ],
  "created": "2026-12-28",
  "linkedFrom": [
+  "sign-up",
   "cart-pay-buttons",
   "integrations",
   "booking-screen",
   "shop-promises",
-  "booking-forms",
-  "point-of-sale"
+  "booking-forms"
  ],
  "path": "web/forms/payment-fields",
  "doc": "index/types/payment-fields.md",

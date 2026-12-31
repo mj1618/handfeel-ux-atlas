@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One field that finds or filters</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; }
+  main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 32px; display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+  .bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 440px); gap: 8px 24px; align-items: start; } .when { display: flex; align-items: center; gap: 4px; min-height: 36px; } .when h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); margin-right: 8px; }
+  .find { display: grid; gap: 6px; } .find .ui-control { min-width: 0; } .find .ui-segment { flex: none; } .line { display: flex; gap: 8px; } .line .ui-control { flex: 1; }
+  .state { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 8px 12px; border-radius: var(--r-md); background: var(--wash-accent); } .state[hidden] { display: none; } .state .ui-btn--link { padding: 0; }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; } .body.has-hits { grid-template-columns: minmax(0, 1fr) 300px; }
+  .cal { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; } .names { border-bottom: 1px solid var(--line); } .names span { padding: 6px 8px; font-size: var(--fs-12); color: var(--text-muted); }
+  .day { min-height: 104px; padding: 6px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; gap: 3px; align-content: start; min-width: 0; } .day:nth-child(5n) { border-right: 0; } .day > b { font-size: var(--fs-12); line-height: 18px; font-weight: var(--fw-medium); color: var(--text-muted); padding: 0 2px; } .day.is-out { background: var(--surface-2); } .day.is-today > b { color: var(--accent); font-weight: var(--fw-strong); }
+  .job { display: block; width: 100%; box-sizing: border-box; padding: 2px 6px; border: 1px solid transparent; border-radius: var(--r-sm); background: var(--wash-2); color: var(--text); font: inherit; font-size: var(--fs-12); line-height: 18px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; } .job:hover { border-color: var(--line-press); } .job.is-hit { border: 1px solid var(--accent); background: var(--wash-accent); font-weight: var(--fw-strong); } .job.is-on { background: var(--primary); color: var(--on-primary); border-color: var(--primary); } .job small { display: none; } .job mark { font-weight: inherit; }
+  .hits { min-width: 0; } .hits h2 { font-size: var(--fs-14); line-height: 20px; padding-bottom: 8px; border-bottom: 1px solid var(--line); } .hits .ui-listbox { max-height: 520px; overflow: auto; margin: 0 -8px; } .hits .ui-option { align-items: start; } .hits .ui-option small { white-space: normal; } .hits .ui-option__end { white-space: nowrap; }
+  .none { padding: 48px 24px; text-align: center; display: grid; justify-items: center; gap: 12px; } .none[hidden] { display: none; }
+  @media (max-width: 760px) {
+    main { padding: 16px 16px 32px; } .bar { grid-template-columns: minmax(0, 1fr); } .when h1 { flex: 1; margin: 0; } .line { flex-wrap: wrap; } .line .ui-control { flex: 1 0 100%; } .line .ui-segment { display: flex; flex: 1; } .line .ui-segment button { flex: 1; }
+    .body.has-hits { grid-template-columns: minmax(0, 1fr); } .hits { order: -1; } .hits .ui-listbox { max-height: 260px; border-bottom: 1px solid var(--line-press); } .hits .ui-option { min-height: 52px; }
+    .names { display: none; } .cal { border: 0; border-radius: 0; } .days { grid-template-columns: minmax(0, 1fr); } .day { min-height: 0; border-right: 0; position: relative; padding: 10px 0 10px 64px; gap: 4px; } .day > b { position: absolute; left: 0; top: 16px; font-size: var(--fs-13); line-height: 20px; } .day.is-out, .day.is-empty { display: none; } .job { font-size: var(--fs-14); line-height: 20px; padding: 6px 10px; min-height: 44px; } .job small { display: block; font-size: var(--fs-13); line-height: 18px; overflow: hidden; text-overflow: ellipsis; font-weight: var(--fw-regular); }
+  }
+  .rest { min-height: 24px; font-size: var(--fs-12); line-height: 18px; padding: 0 6px; border: 0; background: none; color: var(--text-muted); font-family: inherit; text-align: left; cursor: pointer; } .rest:hover { text-decoration: underline; } @media (max-width: 760px) { .rest { min-height: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+  <div class="bar"><div class="when"><h1 id="month"></h1><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="prev" aria-label="Month before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="next" aria-label="Next month"><i data-ui-icon="chevron-right"></i></button><button class="ui-btn" type="button" id="today">Today</button></div>
+    <div class="find" role="search"><div class="line"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Customer, order or item" aria-label="Search deliveries" aria-describedby="how" autocomplete="off" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><span class="ui-segment" id="mode" role="group" aria-label="What the field does"><button type="button" data-value="find" aria-pressed="true">Find</button><button type="button" data-value="filter" aria-pressed="false">Filter</button></span></div><p class="ui-help" id="how"></p></div></div>
+  <div class="state" id="state" hidden></div>
+  <div class="body" id="body"><div class="cal" id="cal"></div><section class="hits" id="hits" aria-labelledby="hits-h" hidden><h2 id="hits-h" aria-live="polite"></h2><div class="ui-listbox" id="list" role="listbox" aria-label="Deliveries found"></div><p class="ui-small ui-muted" id="tip" style="padding-top:8px" hidden>Check the spelling, or try part of the word.</p></section></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, q = $('q'), small = matchMedia('(max-width: 760px)');
+  /* ---- the deliveries of Harlow Supplies, October to February, Monday to Friday ---- */
+  const WHO = ['Brightside Dental', 'Bellbird Primary School', 'Okafor Plumbing', 'Hotel Marri', 'The Kettle Room Café', 'Saltbush Gifts', 'Little River Accounting', 'Quill Design Studio', 'Eastside Physio', 'Fernhill Medical Centre', 'Moss Architects', 'Paper Lantern Events', 'Wren Property Group', 'Nightjar Books'];
+  const WHAT = ['Copy paper, 10 boxes', 'Office chairs, 4', 'Ballpoint pens, 6 packs', 'Folders and labels', 'Toner, black', 'Notebooks, 40', 'Envelopes, 5 boxes', 'Desk lamps, 3', 'Staplers, 12', 'Whiteboard markers'];
+  const HARLOW = { '2026-10-14': 'Notebooks, 24', '2026-11-05': 'Copy paper, 4 boxes', '2026-11-26': 'Gift boxes, 200', '2026-12-09': 'Envelopes, 2 boxes', '2026-12-18': 'Copy paper, 6 boxes', '2027-01-07': 'Office chairs, 2', '2027-01-21': 'Notebooks, 24' };
+  const JOBS = []; let seed = 7, no = 3980; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  for (let d = D.fromIso('2026-10-01'); D.iso(d) <= '2027-02-26'; d = D.addDays(d, 1)) { const day = D.iso(d); if ([0, 6].includes(d.getDay()) || ['2026-12-25', '2026-12-28', '2027-01-01', '2027-01-26'].includes(day)) continue; const n = day > '2027-01-22' ? +(rnd() < .4) : day > '2026-12-28' ? 1 + +(rnd() < .4) : 1 + Math.floor(rnd() * 3.3); if (HARLOW[day]) JOBS.push({ id: no, no: no++, day, who: 'Harlow and Finch Homewares', what: HARLOW[day] }); for (let i = 0; i < n; i++) JOBS.push({ id: no, no: no++, day, who: WHO[Math.floor(rnd() * WHO.length)], what: WHAT[Math.floor(rnd() * WHAT.length)] }); }
+  JOBS.push({ id: no, no: no++, day: '2026-12-28', who: 'Hotel Marri', what: 'Desk lamps, 3' }, { id: no, no: no++, day: '2026-12-28', who: 'Moss Architects', what: 'Copy paper, 10 boxes' }); JOBS.sort((a, b) => a.day.localeCompare(b.day) || a.id - b.id);
+  const TODAY = D.iso(D.today()), FIRST = '2026-10', LAST = '2027-02';
+  let month = TODAY.slice(0, 7), mode = 'find', on = 0, all = new Set();
+  const title = (m) => `${D.MONTHS[+m.slice(5) - 1]} ${m.slice(0, 4)}`, date = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+  const words = () => q.value.trim(), hit = (j) => ui.matches(`#${j.no} ${j.who} ${j.what} ${date(j.day)}`, words()), found = () => words() ? JOBS.filter(hit) : [];
+  const n = (k, one = 'delivery', many = 'deliveries') => `${k} ${k === 1 ? one : many}`;
+
+  function draw() {
+    const w = words(), hits = found(), filter = mode === 'filter' && !!w, here = JOBS.filter((j) => j.day.startsWith(month)), mine = hits.filter((j) => j.day.startsWith(month));
+    $('month').textContent = title(month); $('prev').setAttribute('aria-disabled', month <= FIRST); $('next').setAttribute('aria-disabled', month >= LAST);
+    $('how').textContent = mode === 'find' ? 'Find lists every match, from any month. Nothing is hidden.' : 'Filter hides everything else. It stays on when you change the month.';
+    /* the calendar: working days only, matches first when a day is full */
+    const start = D.fromIso(`${month}-01`), mon = D.addDays(start, -((start.getDay() + 6) % 7)); let out = '<div class="days names" aria-hidden="true">' + ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((x) => `<span>${x}</span>`).join('') + '</div><ol class="days">';
+    for (let k = 0; k < 42; k++) { const d = D.addDays(mon, k), iso = D.iso(d); if (k % 7 > 4) continue; if (k % 7 === 0 && k && iso.slice(0, 7) > month) break; const inside = iso.startsWith(month); let jobs = inside ? JOBS.filter((j) => j.day === iso) : []; if (filter) jobs = jobs.filter(hit); const room = all.has(iso) || small.matches ? 99 : 3, order = jobs.length > room && w ? [...jobs].sort((a, b) => (b.id === on) - (a.id === on) || hit(b) - hit(a)) : jobs, show = order.slice(0, jobs.length > room ? room - 1 : room);
+      out += `<li class="day${inside ? '' : ' is-out'}${jobs.length ? '' : ' is-empty'}${iso === TODAY ? ' is-today' : ''}" data-day="${iso}"><b>${small.matches ? `${['Mon', 'Tue', 'Wed', 'Thu', 'Fri'][k % 7]} ${d.getDate()}` : iso === TODAY ? `${d.getDate()} Today` : d.getDate()}</b>${show.map((j) => { const h = w && hit(j); return `<button class="job${h && !filter ? ' is-hit' : ''}${j.id === on ? ' is-on' : ''}" type="button" data-id="${j.id}" title="${esc(`${j.who}, ${j.what}, order #${j.no}`)}"${j.id === on ? ' aria-current="true"' : ''}>${esc(j.who)}<small>${esc(j.what)}</small></button>`; }).join('')}${jobs.length > show.length ? `<button class="rest" type="button" data-more="${iso}">${jobs.length - show.length} more</button>` : ''}</li>`; }
+    $('cal').innerHTML = filter && !mine.length ? `<div class="none"><p><b>Nothing for “${esc(w)}” in ${title(month)}</b></p><button class="ui-btn" type="button" data-all>Show all deliveries</button></div>` : out + '</ol>';
+    /* beside it, or above it: what the search says */
+    const list = mode === 'find' && !!w; $('body').classList.toggle('has-hits', list); $('hits').hidden = !list; q.setAttribute('role', list ? 'combobox' : 'searchbox'); if (list) { q.setAttribute('aria-controls', 'list'); q.setAttribute('aria-expanded', !!hits.length); } else { q.removeAttribute('aria-expanded'); q.removeAttribute('aria-controls'); }
+    if (list) { const part = (name, a) => a.length ? `<div class="ui-listbox__label">${name}, ${a.length}</div>${a.map((j) => `<div class="ui-option" role="option" id="o${j.id}" data-id="${j.id}" aria-selected="${j.id === on}"><span class="ui-two ui-two--wrap"><span>${ui.mark(j.who, w)}</span><small>${ui.mark(j.what, w)}, ${ui.mark('#' + j.no, w)}</small></span><span class="ui-option__end">${date(j.day)}</span></div>`).join('')}` : '';
+      $('hits-h').textContent = hits.length ? `${hits.length} found` : `Nothing for “${w}” in any month`; $('list').innerHTML = hits.length ? part(title(month), mine) + part('Later', hits.filter((j) => j.day.slice(0, 7) > month)) + part('Earlier', hits.filter((j) => j.day.slice(0, 7) < month).reverse()) : ''; $('list').hidden = !hits.length; $('tip').hidden = !!hits.length; nav.refresh(); }
+    const s = $('state'); s.hidden = !filter; if (filter) { const after = hits.find((j) => j.day.slice(0, 7) > month), before = hits.findLast((j) => j.day.slice(0, 7) < month); s.innerHTML = `<b>Showing ${mine.length} of ${n(here.length)}</b><button class="ui-btn ui-btn--link" type="button" data-all>Show all</button>${before ? `<button class="ui-btn ui-btn--link" type="button" data-to="${before.day}">Match before: ${date(before.day)}</button>` : ''}${after ? `<button class="ui-btn ui-btn--link" type="button" data-to="${after.day}">Next match: ${date(after.day)}</button>` : ''}`; }
+  }
+  /* A press on a result moves the calendar to it. The words, the list and the place in the list stay */
+  function go(id, by) { const j = JOBS.find((x) => x.id === id); on = id; month = j.day.slice(0, 7); const top = $('list').scrollTop; draw(); $('list').scrollTop = top; document.querySelector(`#cal [data-id="${id}"]`)?.scrollIntoView({ block: small.matches ? 'center' : 'nearest' }); const o = document.getElementById('o' + id); if (o && by !== 'cal') nav.set(o); ui.say(`${j.who}, ${date(j.day)}, ${title(month)}`); }
+  const nav = ui.listbox(q, $('list'), { pick(o) { go(+o.dataset.id); } });
+  q.addEventListener('input', () => { on = 0; draw(); say(); }); let late; const say = () => { clearTimeout(late); late = setTimeout(() => { const h = found(); if (words() && mode === 'filter') ui.say(`Showing ${h.filter((j) => j.day.startsWith(month)).length} in ${title(month)}`); }, 600); };
+  q.addEventListener('keydown', (e) => { if (e.key === 'Escape' && q.value) { e.preventDefault(); clear(); } });
+  const clear = () => { q.value = ''; on = 0; draw(); q.focus({ preventScroll: true }); };
+  $('mode').addEventListener('ui:change', (e) => { mode = e.detail.value; draw(); say(); });
+  const turn = (k) => { const m = D.iso(D.addMonths(D.fromIso(`${month}-01`), k)).slice(0, 7); if (m < FIRST || m > LAST) return; month = m; draw(); ui.say(title(month)); };
+  $('prev').onclick = () => turn(-1); $('next').onclick = () => turn(1); $('today').onclick = () => { month = TODAY.slice(0, 7); draw(); };
+  document.querySelector('main').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.more) { all.add(b.dataset.more); draw(); document.querySelector(`[data-day="${b.dataset.more}"] .job`).focus({ preventScroll: true }); } else if ('all' in b.dataset) clear(); else if (b.dataset.to) { month = b.dataset.to.slice(0, 7); draw(); ($('state').querySelector('[data-to]') ?? q).focus({ preventScroll: true }); } else if (b.classList.contains('job')) { go(+b.dataset.id, 'cal'); document.querySelector(`#cal [data-id="${b.dataset.id}"]`)?.focus({ preventScroll: true }); } });
+  small.addEventListener('change', draw);
+
+  const S = ui.state; q.value = { empty: '', 'no-match': 'harlwo', 'only-elsewhere': 'gift boxes', 'filter-nothing-here': 'gift boxes' }[S] ?? 'harlow'; if (S.startsWith('filter')) { mode = 'filter'; $('mode').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === mode)); }
+  q.dispatchEvent(new Event('input', { bubbles: true })); if (S === 'result-opened') go(JOBS.find((j) => j.day === '2027-01-07' && j.who.startsWith('Harlow')).id);
+});
+</script>
+</body>
+</html>

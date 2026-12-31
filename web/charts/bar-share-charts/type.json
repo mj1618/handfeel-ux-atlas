@@ -3,7 +3,7 @@
   "name": "Bar and share charts",
   "section": "charts",
   "job": "Let someone compare a handful of things, or see what makes up a whole.",
-  "summary": "Ranked bars, top N with others, pie, stacks, targets, cash flow, NPS score, waterfall, drill-down and treemap.",
+  "summary": "Ranked bars, top N, pie, stacks, targets, cash flow, NPS, waterfall, drill-down, marked part against the rest.",
   "usefulness": 68,
   "aka": [
     "bar chart",
@@ -42,7 +42,12 @@
     "NPS chart",
     "net promoter score",
     "CSAT chart",
-    "satisfaction gauge"
+    "satisfaction gauge",
+    "compare selection to baseline",
+    "outlier analysis",
+    "explain the difference",
+    "selection vs rest",
+    "scatter plot selection"
   ],
   "tags": [
     "chart",
@@ -55,7 +60,10 @@
     "pie",
     "cash flow",
     "nps",
-    "survey"
+    "survey",
+    "selection",
+    "scatter plot",
+    "cause"
   ],
   "decide": [
     {
@@ -117,6 +125,11 @@
       "if": "There are hundreds of parts in levels, and you want to see all of them at once",
       "use": "blocks-you-enter",
       "because": "Blocks fit far more parts than bars, and one press goes a level in."
+    },
+    {
+      "if": "A group of points stands out and nobody knows what they have in common",
+      "use": "marked-part-against-the-rest",
+      "because": "It goes through every field for you and puts the largest difference first. A drill-down only opens what you already suspect."
     }
   ],
   "compare": {
@@ -224,6 +237,14 @@
         "Some: how it is counted",
         "Parts named under the bar",
         "Medium"
+      ],
+      "marked-part-against-the-rest": [
+        "What do these have in common?",
+        "Hundreds, in two groups",
+        "Good, all is written",
+        "Some: marked and rest",
+        "Fields one below another",
+        "High: needs single records"
       ]
     }
   },
@@ -479,6 +500,14 @@
       "publisher": "Gainsight",
       "howUsed": "Three groups in one stacked bar, answers per value, score and answers over time.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Identify Outliers",
+      "url": "https://docs.honeycomb.io/investigate/analyze/identify-outliers/",
+      "publisher": "Honeycomb",
+      "howUsed": "A box drawn in a heatmap sets the selection against the baseline, with a small chart per field and the fields that differ most first. Basis for marked-part-against-the-rest.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1749,6 +1778,130 @@
       "width": "container",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "marked-part-against-the-rest",
+      "name": "Selected points compared with the rest",
+      "usefulness": 40,
+      "idea": "Drag a frame around the odd points: bars show what they have in common and the others do not.",
+      "bestFor": "Finding the cause of late orders, slow pages or returns when each record has many fields.",
+      "avoidWhen": "There are only a few records, or only one or two facts are known about each.",
+      "tradeoffs": {
+        "gains": [
+          "Finds a cause nobody thought of asking about",
+          "The title says the finding in words",
+          "Fields without a difference are named, so nobody checks them again"
+        ],
+        "costs": [
+          "Has to be explained once: marked against the rest",
+          "A difference is a lead, not a proof",
+          "Small groups differ by chance, so it stays silent under 12"
+        ]
+      },
+      "seenIn": [
+        "Honeycomb (BubbleUp)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title with the largest difference: \"89% went with Swift Parcel\"",
+          "Menu with ready frames, such as \"Took 8 days or more\"",
+          "Chart with one dot per order, by date and by days to arrive, and the frame on it",
+          "Key with both groups: how many, and their usual days",
+          "What is different about them: one block per field, each value with two bars, marked above rest",
+          "About the same: the fields with no difference in one line, with Show them"
+        ],
+        "flow": [
+          "Drag a frame around the dots that look wrong, or pick a ready one",
+          "Read the title, then the first block",
+          "Press a value to see its dots in the chart, inside and outside the frame",
+          "See the orders opens the list of exactly those"
+        ],
+        "behaviour": [
+          "Fields are ordered by their largest gap between the two groups. Under 15 points of difference they count as about the same",
+          "Bars show shares inside each group, so 27 orders can be set against 459",
+          "The result follows when the frame is let go, not while it is drawn",
+          "A new frame takes the place of the old one. A press on empty space takes it away",
+          "Under 12 marked orders there are no bars, and it says why",
+          "The two groups have the same colours in the chart, the key and the bars"
+        ],
+        "states": [
+          "Nothing marked: the plain chart and what to do",
+          "Marked: differences, largest first",
+          "A value pressed: its dots stand out",
+          "No difference: said in words, with the fields that were looked at",
+          "Too few marked",
+          "List of orders open"
+        ],
+        "keyboard": [
+          "Tab to the chart, then arrow keys: move the frame. The first press makes one",
+          "Shift and arrow keys: larger or smaller",
+          "Escape: take the frame away",
+          "Tab to a value, Enter: show its dots",
+          "The menu of ready frames needs no drawing at all"
+        ],
+        "phone": "The menu of ready frames stands above the chart in full width, because drawing with a finger is rough. A sideways drag draws, an upward one scrolls. The fields come one below another.",
+        "a11y": [
+          "The result is announced when the frame is let go: how many, and the largest difference",
+          "Each value is a button that reads both shares",
+          "Both shares are written, so the colours are not needed"
+        ],
+        "copy": [
+          "\"The marked orders: 89% went with Swift Parcel\"",
+          "\"Marked\" and \"others\", not \"selection\" and \"baseline\"",
+          "\"61 points apart\", not \"+61%\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Ready frames instead of drawing, the largest difference as the title"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Draw the frame with a finger, the differences stand beside the chart"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The finding of the week as one sentence with two bars"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"What do the late orders have in common?\" Names the largest difference and offers the next"
+        },
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "The chart with its frame, and the first two fields below"
+        }
+      ],
+      "alternatives": [
+        "press-a-bar-to-go-deeper",
+        "how-it-got-here",
+        "chart-legends-tooltips/actions-for-marked-points",
+        "dashboards/press-to-narrow"
+      ],
+      "states": [
+        "default",
+        "value-pressed",
+        "sale-week",
+        "no-difference",
+        "too-few",
+        "nothing-marked"
+      ],
+      "height": 760,
+      "width": "container",
+      "apps": [
+        "analytics",
+        "commerce",
+        "logistics",
+        "support",
+        "health"
       ]
     },
     {

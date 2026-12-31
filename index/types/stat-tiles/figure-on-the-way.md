@@ -3,7 +3,7 @@
 
 A number with a progress bar to its goal, and a mark for where it should be today.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md
 Rebuild it with the product's own components. 
 
 - Best for: Goals with an end date: monthly sales, sign-ups, donations, hours, and limits such as returns or spending.

@@ -3,7 +3,7 @@
 
 A page of things to do and to know, each linked to its message.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md
 Rebuild it with the product's own components. 
 
 - Best for: People who get far more than they can read and open the inbox to find out what to do.
@@ -89,7 +89,7 @@ One column. The reply button sits under its line, the message opens as a full sc
 - [While you were away summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
 - Alternative to [Daily digest](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/daily-digest-feed.md) in Feed pages: Once a day, one finished page: open questions, the best posts, the rest as titles.
 - Alternative to [One-line summaries in a list](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/one-line-in-the-list.md) in AI summaries: Each row shows what the conversation wants, instead of its first words.
-- Alternative to [Morning brief](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/morning-brief.md) in AI summaries: What needs you today, gathered from mail, calendar and orders, and a short brief for each meeting.
+- Alternative to [AI tidy-up in groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/ai-sorts-in-groups.md): The AI proposes what to do with whole groups of mail. You say yes to each group.
 
 ## Tested by agents, not by people
 

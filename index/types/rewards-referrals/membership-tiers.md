@@ -73,7 +73,7 @@ The table becomes one level at a time: a switch with the levels on top, your own
 ## Also consider
 
 - [Points balance with rewards to claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/points-balance.md): Your points on top, the next reward and how far it is, then the rewards you can take today.
-- [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
+- [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans or lengths, see the full price and choose or change one.
 - [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
 - Alternative to [Member price](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays/member-and-guest-price.md) in Prices and sale badges: Two prices side by side: yours today, and what members pay.
 - Alternative to [Membership card that flips](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards/flip-card.md) in Loyalty and membership cards: Name, level and code are in front; press the card to see the facts on its back.

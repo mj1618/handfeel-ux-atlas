@@ -3,8 +3,8 @@
 
 Let someone get back into their account.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: sign-in/remember-this-device, sign-in/phone-number-and-code, sign-in/create-a-passkey, sign-in/one-tap-card.
-12 options, most useful first. Usefulness 97 of 100, which is how likely a normal product needs this. Also called: login, log in, signin form, login page, SSO, magic link, passkey login, social login, account chooser, QR code login, one-time code, log in with Google button, PIN login, switch user, phone number login, remember me, keep me signed in, stay signed in, trust this device, remember this browser, trusted device, don't ask again on this device, create a passkey, passkey setup, passkey enrolment, passkey prompt, add a passkey, mobile number login, SMS login, OTP login, text message code, passwordless phone sign-in, WhatsApp code login, one tap sign-in, Google One Tap, FedCM dialog, account prompt, one-tap sign-in prompt, automatic sign-in.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: sign-in/remember-this-device, sign-in/phone-number-and-code, sign-in/create-a-passkey, sign-in/one-tap-card, sign-in/match-the-number, sign-in/account-number-only.
+14 options, most useful first. Usefulness 97 of 100, which is how likely a normal product needs this. Also called: login, log in, signin form, login page, SSO, magic link, passkey login, social login, account chooser, QR code login, one-time code, log in with Google button, PIN login, switch user, phone number login, remember me, keep me signed in, stay signed in, trust this device, remember this browser, trusted device, don't ask again on this device, create a passkey, passkey setup, passkey enrolment, passkey prompt, add a passkey, mobile number login, SMS login, OTP login, text message code, passwordless phone sign-in, WhatsApp code login, one tap sign-in, Google One Tap, FedCM dialog, account prompt, one-tap sign-in prompt, automatic sign-in, number matching sign-in, enchanted link, cross-device email sign-in, account number login, anonymous login, login without email, numbered account.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you sell to companies with an IT department: **Single sign-on (SSO)** (`company-sign-in`). Staff use their work account, and leavers lose access automatically.
 - If several people share one device: **Account chooser** (`pick-your-account`). Pressing a name is faster than typing an email.
 - If people have your app on their phone, and sign in on a computer that is not theirs or a screen without a keyboard: **QR code sign-in** (`scan-with-your-phone`). Nothing is typed there and nothing stays on it. In the test it took two presses with the phone in hand.
+- If people sign in on a computer and read the mail on their phone: **Match the number in the email** (`match-the-number`). They press one number in the mail and the computer is signed in. A link would open on the wrong device.
+- If you promise people that you do not know who they are: **Account number sign-in** (`account-number-only`). The number is the account, so there is no name or address to store. A lost number is a lost account, so say that first.
 
 ## Compare
 
@@ -38,6 +40,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Account chooser | 1 press, then password or PIN | Good while remembered | No | Email link, 4 presses | Made for it | Account not on this device | Low |
 | One-tap sign-in card | 1 press, or none | Good, shows the account | No, the page stays | The sign-in page | Risky, shows who is signed in | Card closed, so it stays away | Low, but needs a provider |
 | QR code sign-in | Scan, then say yes | Good if phone is signed in | No | New code or email link | Best, nothing is typed | Code ran out | High, needs an app |
+| Match the number in the email | One press in the mail | Good, nothing to remember | Yes, to the inbox | New number by mail | Good, nothing stays on it | Wrong number pressed, or a stranger’s | Medium, needs a live page |
+| Account number sign-in | 1 press when filled in | Bad if the number is lost | No | None: look for the number | Good, nothing stays on it | Number lost or mistyped | Low |
 
 ## Options
 
@@ -101,6 +105,16 @@ A small card on any page offers the account your browser already has. One press.
 Scan a code with a phone that is already signed in, and confirm there. Best for: Products that live on the phone and are sometimes used on a computer, and any screen without a keyboard. Avoid when: There is no app, or people use the product only on the computer. In the test: Good with the phone in your hand, also for a colleague with his own. Without the phone it is a detour to an email link.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/scan-with-your-phone.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/previews/scan-with-your-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/previews/scan-with-your-phone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/scan-with-your-phone.html)
 
+### 13. Match the number in the email (`match-the-number`)
+
+The page shows a number. Press the same one in the mail, on any device, and you are signed in. Best for: People who sign in on a computer and read their mail on the phone, or on a screen where typing is a nuisance. Avoid when: Most people sign in on the phone that also holds their mail: they lose sight of the number when they switch. Take sign-in/link-by-email then. Not for money or health without a second proof.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/match-the-number.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/previews/match-the-number.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/previews/match-the-number-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/match-the-number.html)
+
+### 14. Account number sign-in (`account-number-only`)
+
+One long number is the whole sign-in. No name, email or password. Best for: Products that promise to know nothing about their customers: private networks, anonymous advice, storage for sources. Avoid when: Losing the account would hurt, people share it with a team, or the law wants a name. There is no way to send a lost number.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/account-number-only.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/previews/account-number-only.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/previews/account-number-only-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/sign-in/account-number-only.html)
+
 ## Pitfalls
 
 - Saying "no account with this address" on a product where that is private. Use the same words whether it exists or not.
@@ -119,6 +133,7 @@ Scan a code with a phone that is already signed in, and confirm there. Best for:
 - Asking about a passkey at every sign-in. A second "Not now" is an answer: after it, leave it under Security.
 - Taking a code by text as proof of an old account. Numbers get new owners: after months of silence, ask for a second proof.
 - Signing people in by themselves right after they signed out.
+- A mail with numbers to press that does not say who asked. Give the place, the device and the time, and a way to say “not me”.
 
 ## Test results
 

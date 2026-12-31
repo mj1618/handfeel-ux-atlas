@@ -81,3 +81,4 @@ The same frame at full width. The buy button may stick to the bottom and then na
 - [Switch to a subscription in the cart](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/subscribe-in-cart.md): A switch at the cart line, or one question after paying, turns this into a repeat.
 - [Member price](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays/member-and-guest-price.md) in Prices and sale badges: Two prices side by side: yours today, and what members pay.
 - [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.
+- Alternative to [Cart that fills itself](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/fills-itself.md) in Shopping carts: Set a rule once, by date or price. The cart fills by itself; you only check and pay.

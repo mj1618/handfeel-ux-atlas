@@ -5,7 +5,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Shop: products, orders, stock, checkout
 
-- Screens: product-pages, product-listings, order-detail-pages, baskets, shop-home-pages, storefront-screen, shop-category-pages, buying-choices
+- Screens: product-listings, product-pages, baskets, order-detail-pages, shop-home-pages, storefront-screen, shop-category-pages, buying-choices
 - Parts: price-displays, product-galleries, product-option-pickers, shop-home-designs, stock-delivery-messages, promotion-sections, basket-extras, selling-forms
 
 ## Accounting: invoices, bills, bank, reports
@@ -26,7 +26,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Projects: tasks, boards, plans
 
 - Screens: app-home-pages, task-lists, project-home-pages, approvals, quotes, projects-screen, template-gallery-pages, discussion-pages
-- Parts: text-editors, task-project-creation, gantt, project-settings, emoji-icon-pickers, hours-reports, inspections, job-sheets
+- Parts: kanban, task-project-creation, gantt, project-settings, emoji-icon-pickers, hours-reports, inspections, job-sheets
 
 ## Booking: appointments, reservations, calendars
 
@@ -46,7 +46,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Analytics: reports, charts, metrics
 
 - Screens: dashboards, dashboard-designs, docs-pages, ai-assistant-pages, analytics-report-pages, report-library-pages, analytics-screen, template-gallery-pages
-- Parts: data-tables, table-filters, trend-charts, share-dialogs, report-builders, tree-tables, code-editors, funnel-retention-charts
+- Parts: data-tables, table-filters, trend-charts, share-dialogs, bar-share-charts, report-builders, code-editors, funnel-retention-charts
 
 ## Content: articles, pages, media
 

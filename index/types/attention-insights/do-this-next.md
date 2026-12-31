@@ -3,7 +3,7 @@
 
 Each card names one thing to do, why, and a button that does it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md
 Rebuild it with the product's own components. 
 
 - Best for: Home pages of CRMs, accounting tools, shops and booking systems, where the product can see what is waiting

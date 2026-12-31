@@ -3,7 +3,7 @@
   "name": "Repeating rows and line items",
   "section": "forms",
   "job": "Let someone add several lines to a quote, invoice, order or bill, with correct totals.",
-  "summary": "Grid, expandable rows, repeating blocks, product picker, sections, bulk paste, and splitting a known total.",
+  "summary": "Grid, expandable rows, repeating blocks, names first, product picker, sections, bulk paste and split totals.",
   "usefulness": 78,
   "aka": [
     "line item editor",
@@ -27,7 +27,14 @@
     "split expense",
     "remaining amount",
     "allocate a total",
-    "control total"
+    "control total",
+    "names first",
+    "list then details",
+    "list and loop",
+    "household members",
+    "roster",
+    "add people then ask about each",
+    "loop over a list"
   ],
   "tags": [
     "invoice",
@@ -77,6 +84,11 @@
       "if": "The document has more than about 12 lines and somebody else has to understand it",
       "use": "sections-and-extras",
       "because": "Named sections with subtotals explain a large sum, and extras can be offered without adding to it."
+    },
+    {
+      "if": "The list is people or things somebody must recall, such as household members, travellers or what a customer asks for on the phone",
+      "use": "names-first",
+      "because": "They write down everybody first and answer about each one afterwards, so nobody is forgotten halfway."
     }
   ],
   "compare": {
@@ -136,6 +148,13 @@
         "Item and quantity",
         "200 rows at once",
         "Scan instead of paste"
+      ],
+      "names-first": [
+        "Slow, one item a screen",
+        "Very good, one at a time",
+        "3 to 8, all visible",
+        "15 items",
+        "Best: one item on screen"
       ]
     }
   },
@@ -180,7 +199,8 @@
     "editable-grids",
     "trees-reordering",
     "toasts",
-    "imports-exports"
+    "imports-exports",
+    "multi-step-forms"
   ],
   "sources": [
     {
@@ -285,6 +305,14 @@
       "publisher": "Quicken",
       "howUsed": "When parts and total stop agreeing, the person chooses between correcting the parts and spreading the remainder over them.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Repeat recipes and tips",
+      "url": "https://docs.getodk.org/form-repeats/",
+      "publisher": "ODK",
+      "howUsed": "Asking for all the names in a household or all crops first, then a second round of questions with each name in the text.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1143,6 +1171,127 @@
         "commerce",
         "logistics",
         "accounting"
+      ]
+    },
+    {
+      "id": "names-first",
+      "name": "Names first, then questions about each",
+      "usefulness": 52,
+      "idea": "List everything by name in one go, then answer the same few questions for each, with its name in them.",
+      "bestFor": "Lists from memory or from a conversation: people in a household, travellers, staff to insure, what a customer asks for on the phone",
+      "avoidWhen": "The same people enter lines all day, or there is only one thing to ask about each",
+      "tradeoffs": {
+        "gains": [
+          "Remembering who is on the list and giving details never mix",
+          "The length is known before the first detail",
+          "Every question names its item, so nobody answers for the wrong one",
+          "Works one item at a time on a phone"
+        ],
+        "costs": [
+          "One screen for each item, so ten items are ten presses of Next",
+          "Two items cannot be compared while typing",
+          "Needs a word for each item that fits in a sentence"
+        ]
+      },
+      "seenIn": [
+        "ODK (household and crop surveys)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Part 1: the question “What is on this quote?”, one field with suggestions from the price list, the names below it with a cross each, and “That is all 7. Next”",
+          "Part 2, left: the list of names. Done ones have a tick and their answers in one line, the current one is marked, and a field “Something forgotten?” stands at the end",
+          "Part 2, right: “Item 3 of 7”, the name as heading, then the questions: “How many monitors?”, “What does one cost?”, “Where do the monitors go?” and an optional note",
+          "Above the questions, a button that copies the item before: “Same as Office chair, black: 12, Level 1”",
+          "Buttons: Back, “Next: Monitor arm”, Not needed",
+          "Part 3: all items in a table with Change in each row, totals, Add items and Save quote"
+        ],
+        "flow": [
+          "Type a name and press Enter. It goes on the list, the field is empty again and keeps the focus",
+          "Press “That is all 7. Next”. The first item without answers opens",
+          "Answer, press Enter or Next. The next unfinished item opens, with the cursor in its first field",
+          "Press any name in the list to go to it. The order is free",
+          "After the last one comes the table. Change opens one item, and “Back to the quote” returns to the table"
+        ],
+        "behaviour": [
+          "Only the name is asked in part 1. Anything that is not in the price list is accepted as typed",
+          "The same name twice is refused with a message, not added",
+          "The name or its everyday plural stands in every question. A name typed by hand is put in quotation marks",
+          "What you already know is filled in, here the price",
+          "“Same as” copies number and place from the last finished item before this one. It is offered only while the number is empty",
+          "Next names the item that follows, and goes away from finished ones",
+          "Something added late joins the end of the list and does not move the person away from where they are",
+          "Not needed removes the item and offers Undo, which puts it back in its place",
+          "Unfinished items may be left. The table says how many are left, and Save opens the first of them with its message",
+          "Changing a name’s answers later never asks the other items again"
+        ],
+        "states": [
+          "Default: the third of seven, two done",
+          "Names: four on the list",
+          "Empty: “Nothing on the list yet.” Next asks for at least one",
+          "Error: “a dozen” is not a number",
+          "Not in the price list: no price filled in, and the hint says so",
+          "Check: all in one table with totals",
+          "Not finished: “2 of 7 still need a number”, with Finish in those rows"
+        ],
+        "keyboard": [
+          "Enter in the name field: add the marked suggestion, or what was typed",
+          "Up and down: move in the suggestions",
+          "Enter in a question: Next",
+          "Tab: list of names, field for a forgotten one, then the questions"
+        ],
+        "phone": "One item fills the screen. The list folds into one line on top, “Item 3 of 7, 2 done”, which opens it. In the table each item becomes a card with Change.",
+        "a11y": [
+          "The names are an ordered list of buttons, the current one has aria-current",
+          "Moving on announces “Item 4 of 7: Monitor arm” and puts the focus in its first field",
+          "Errors are tied to their field with aria-describedby",
+          "Added and removed names are read out"
+        ],
+        "copy": [
+          "Ask with the name: “How many monitors?”, never “Quantity”",
+          "Say the plan at the start: “List everything first. Then we ask how many, and where to, for each.”",
+          "For people: “Who lives with you?”, then “When was Rosa born?”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "multi-step-forms/one-question-at-a-time",
+          "how": "Names on one screen, then one screen for each name"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Tell me everybody first.” Then: “How old is Rosa?”"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "Names first, then one item per screen with large buttons"
+        }
+      ],
+      "alternatives": [
+        "line-items/add-another-block",
+        "line-items/line-opens-in-full",
+        "multi-step-forms/earlier-answers-used",
+        "line-items/keyboard-grid"
+      ],
+      "states": [
+        "default",
+        "names",
+        "empty",
+        "error",
+        "not-in-the-list",
+        "check",
+        "not-finished"
+      ],
+      "height": 720,
+      "width": "container",
+      "apps": [
+        "any",
+        "crm",
+        "health",
+        "hr"
       ]
     }
   ],

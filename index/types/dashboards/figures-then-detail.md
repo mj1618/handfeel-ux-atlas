@@ -3,7 +3,7 @@
 
 Four key figures on top, one chart under them, one table at the end.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md
 Rebuild it with the product's own components. 
 
 - Best for: Owners and managers who look once a day and want to know if things are normal

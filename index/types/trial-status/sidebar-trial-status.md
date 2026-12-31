@@ -3,7 +3,7 @@
 
 A small card in the menu shows the days left; press it to compare your use with the plans.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with a sidebar that people have open all day.

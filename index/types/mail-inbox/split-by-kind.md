@@ -3,7 +3,7 @@
 
 Tabs for People, Updates, Receipts and Reading, each shown its own way.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md
 Rebuild it with the product's own components. 
 
 - Best for: Inboxes where automatic mail outnumbers people, or where kinds need different handling.
@@ -90,7 +90,7 @@ The four tabs fit in one row; a fifth would scroll sideways. Receipts turn into 
 - [Grouped notifications](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
 - Alternative to [Three-pane inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/three-pane.md): Folders, message list and the open message sit side by side.
 - Alternative to [Folders and labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/folders-and-labels.md): Put a mail in one folder, give it any number of labels, and find it by either in the side menu.
-- Alternative to [Manage subscriptions by sender](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/manage-by-sender.md): One row per sender with how much they send. Unsubscribe or clear all their mail in one press.
+- Alternative to [Bundled senders](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/bundled-by-sender.md): One row per busy sender, however much it sends. Press it and its messages unfold in place.
 
 ## Tested by agents, not by people
 

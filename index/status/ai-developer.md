@@ -12,7 +12,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | AI side panel `assistant-side-panel` | component | 60 | reviewed | `ai-assistant-pages` | 1 of 3 | Ask an assistant beside the work, about the thing that is open |
 | Prompt suggestions `prompt-suggestions` | component | 59 | reviewed | `prompt-boxes` | 1 of 5 | Show what can be asked, so nobody faces an empty box |
 | AI agent progress `agent-work` | component | 58 | built | `agent-work` | 2 of 5 | Follow what an agent has done, is doing and will do next |
-| Approve an AI action `ai-permissions` | component | 58 | reviewed | `ai-permissions` | 5 of 8 | See what an AI wants to do and say yes or no before it happens |
+| Approve an AI action `ai-permissions` | component | 58 | reviewed | `ai-permissions` | 7 of 8 | See what an AI wants to do and say yes or no before it happens |
 | Files and context in a prompt `prompt-attachments` | component | 58 | reviewed | `prompt-boxes` | 2 of 4 | Give the AI files, pictures or pages, and see what it was given |
 | Streaming answer `streaming-answer` | component | 58 | reviewed | `ai-answers` | 1 of 3 | Show an answer while it is still being written |
 | Stop or redirect a running answer `stop-or-steer-answer` | element | 57 | reviewed | `prompt-boxes` | 2 of 2 | End or change an answer without losing what is there |

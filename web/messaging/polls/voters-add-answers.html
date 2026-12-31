@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poll where voters add answers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { margin-inline: auto; padding: var(--sp-10) var(--sp-6); font-size: var(--fs-14); }
+  @media (max-width: 640px) { .stage { padding: var(--sp-6) var(--sp-4); } }
+  .stage h2, .stage h3, .stage p { margin: 0; }
+  .stage { max-width: 608px; }
+  .poll { padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .poll h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); text-wrap: balance; }
+  .poll__sub { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .poll__list { display: grid; gap: var(--sp-2); margin: var(--sp-4) 0 var(--sp-3); }
+  .ans { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; overflow: hidden; cursor: pointer; }
+  .ans > * { position: relative; }
+  .ans::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--share, 0) * 1%); background: var(--surface-2); transition: width var(--dur-3) var(--ease-out); }
+  .ans.is-mine { border-color: var(--accent); }
+  .ans.is-mine::before { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); }
+  @media (hover: hover) { button.ans:hover { background: var(--wash-1); } }
+  .ans:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ans__mark { display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid var(--line-field); border-radius: 50%; background: var(--surface); color: transparent; }
+  .is-multi .ans__mark { border-radius: 5px; }
+  .is-mine .ans__mark { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+  .ans__mark .ui-icon { width: 14px; height: 14px; }
+  .ans__num { min-width: 76px; text-align: right; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+  .ans__num b { color: var(--text); font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  .is-top .ans__text { font-weight: var(--fw-strong); }
+  div.ans { cursor: default; border-color: var(--line); grid-template-columns: minmax(0, 1fr) auto; } div.ans .ans__mark { display: none; } div.is-top.ans::before { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); }
+  .poll__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); min-height: 36px; color: var(--text-muted); font-size: var(--fs-13); }
+  .poll__foot > span { flex: 1 1 160px; min-width: 0; }
+  .poll .ui-error { margin-bottom: var(--sp-2); }
+  .ans__text small { display: block; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); line-height: 18px; } .ans__text { overflow-wrap: anywhere; } .is-lit { animation: lit 1.8s var(--ease-out); } @keyframes lit { 0%, 60% { box-shadow: 0 0 0 2px var(--accent); } } @media (prefers-reduced-motion: reduce) { .is-lit { animation: none; } }
+  .li { display: flex; align-items: center; gap: 4px; } .li > .ans { flex: 1; min-width: 0; } .li > .ui-btn { flex: none; }
+  .add { display: grid; gap: 8px; margin-bottom: var(--sp-3); } .add__open { justify-content: flex-start; width: 100%; min-height: 44px; border-style: dashed; } .add__line { display: flex; gap: 8px; } .add__line .ui-input { flex: 1; min-width: 0; } .add__foot { display: flex; justify-content: space-between; gap: 12px; color: var(--text-muted); font-size: var(--fs-13); }
+  .same { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px 8px 8px 12px; border-radius: var(--r-md); background: var(--wash-accent); } .same p { flex: 1 1 200px; } .stage [hidden] { display: none; }
+  .came { display: flex; align-items: center; gap: 8px; margin-top: var(--sp-3) !important; color: var(--accent); font-size: var(--fs-13); font-weight: var(--fw-medium); } .came .ui-icon { flex: none; }
+  .wait { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: var(--sp-3); padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); } .wait .ui-two { flex: 1 1 200px; min-width: 0; }
+  .rules { display: grid; gap: 4px; margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: 1px solid var(--line); } .rules .ui-choice { min-height: 40px; }
+</style>
+</head>
+<body>
+<main class="stage"><h1 class="ui-sr">Poll</h1><section class="poll" id="poll" aria-labelledby="q"></section></main>
+<div class="ui-menu" id="m-ans" popover aria-label="Answer"></div>
+<script>
+/* The same question as in the other polls, in a team of 12. Everybody has one vote and may write an answer that is missing. */
+const $ = (x, r = document) => r.querySelector(x), $$ = (x, r = document) => [...r.querySelectorAll(x)], esc = ui.escape, st = ui.state, LIMIT = 10, MAX = 60;
+const box = $('#poll'), asker = st === 'asker', closed = st === 'closed';
+let made = 0; const A = (text, n, by = '', late = false) => ({ id: ++made, text, n, by, late });
+let list = [A('Automatic payment reminders', 2), A('Customer portal', 3), A('Faster search', 2), A('Export to Excel', 1)];
+if (st !== 'nobody-added') list.push(A('Dark colours for the evening', 1, 'Jonas'), A('Approve supplier bills by email', 1, 'Hannah', true));
+if (st === 'full') list.push(A('Sort and filter saved for each person', 0, 'Dev'), A('Two-step sign-in for the whole team', 0, 'Sofia'), A('Invoices in other currencies', 0, 'Priya'), A('A calendar for due dates', 0, 'Tom'));
+let mine = st === 'nobody-added' || asker || closed ? null : list[2].id, wait = asker ? [{ id: 'w1', text: 'Search that is faster', by: 'Tom' }, { id: 'w2', text: 'Send invoices at a set time', by: 'Sofia' }] : [], open = true, check = asker || st === 'waiting', last = '', broken = st === 'error';
+if (closed) { list[5].n = 4; list[2].n = 1; }
+const people = () => list.reduce((t, a) => t + a.n, 0) + (mine ? 1 : 0), votes = (a) => a.n + (a.id === mine ? 1 : 0), by = (id) => list.find((a) => a.id === id);
+
+box.innerHTML = `<h2 id="q">What should we build next?</h2><p class="poll__sub">${closed ? 'Closed Wednesday 23 December' : 'Choose one, or add what is missing · Closes Wednesday 6 pm'}</p><p class="came" hidden></p><div class="poll__list"></div><div id="queue"></div>
+  <form class="add" novalidate hidden><button type="button" class="ui-btn add__open">${ui.icon('plus')}Add an answer</button><div class="add__box" hidden><div class="ui-field"><label class="ui-label" for="new">Your answer</label><div class="add__line"><input class="ui-input" id="new" autocomplete="off" aria-describedby="new-h new-e"><button class="ui-btn ui-btn--primary ui-btn--lg">Add and vote</button></div></div><div class="same" id="same" hidden></div><p class="ui-error" id="new-e" role="alert" hidden></p><div class="add__foot"><span id="new-h"></span><span id="new-n" class="ui-num"></span></div></div></form>
+  <div class="poll__foot"><span role="status" id="say"></span><button class="ui-btn ui-btn--link" type="button" id="back" hidden>Take back my vote</button></div>${asker ? `<div class="rules"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="r-open" checked><span>Voters can add answers</span></label><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="r-check" checked><span>I look at new answers first</span></label></div>` : ''}`;
+const field = $('#new'), form = $('.add'), panel = $('.add__box'), opener = $('.add__open'), same = $('#same'), err = $('#new-e');
+
+/* Rows keep their element and their place: an answer never moves away from the finger, a new one comes at the end */
+const rows = new Map();
+function paint() {
+  const shown = mine || closed || asker, all = people(), top = Math.max(...list.map(votes)), tops = list.filter((a) => votes(a) === top), host = $('.poll__list');
+  [...rows].forEach(([id, li]) => { if (!by(id)) { li.remove(); rows.delete(id); } });
+  list.forEach((a, i) => {
+    if (!rows.has(a.id)) { const li = document.createElement('div'); li.className = 'li'; li.innerHTML = `<${closed || asker ? 'div' : 'button type="button"'} class="ans" data-id="${a.id}"><span class="ans__mark">${ui.icon('check', 'sm')}</span><span class="ans__text"></span><span class="ans__num"></span></${closed || asker ? 'div' : 'button'}>${asker ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="m-ans" data-ui-align="end" data-more="${a.id}">${ui.icon('more')}</button>` : ''}`; rows.set(a.id, li); }
+    const li = rows.get(a.id), r = $('.ans', li), n = votes(a), share = all ? Math.round(n / all * 100) : 0; if (host.children[i] !== li) host.insertBefore(li, host.children[i] ?? null);
+    $('.ans__text', r).innerHTML = `${esc(a.text)}${a.by ? `<small>Added by ${a.by === 'you' ? 'you' : esc(a.by)}${a.late && mine && a.by !== 'you' ? ', after your vote' : ''}</small>` : ''}`; if (asker) $('[data-more]', li).setAttribute('aria-label', `More for ${a.text}`);
+    r.classList.toggle('is-mine', a.id === mine); r.classList.toggle('is-top', !!(shown && top && n === top)); if (r.tagName === 'BUTTON') r.setAttribute('aria-pressed', a.id === mine); r.style.setProperty('--share', shown ? share : 0); $('.ans__num', r).innerHTML = shown ? `<b>${share}%</b> · ${n}` : '';
+  });
+  const late = list.filter((a) => a.late && a.by !== 'you' && a.id !== mine), came = $('.came'); came.hidden = !mine || !late.length || closed; came.innerHTML = `${ui.icon('info', 'sm')}<span>${late.length === 1 ? '1 answer' : `${late.length} answers`} came after your vote. You can still move it.</span>`;
+  $('#say').textContent = closed ? (tops.length > 1 ? `A tie at ${top} votes each. ${all} of 12 people voted.` : `${tops[0].text} won with ${top} of ${all} votes. ${tops[0].by ? `${tops[0].by} added it while the poll was running.` : ''}`) : `${all} of 12 people voted`;
+  $('#back').hidden = !mine || closed; const full = list.length >= LIMIT, used = list.some((a) => a.by === 'you') || wait.some((x) => x.by === 'you');
+  form.hidden = closed || asker || !open; opener.disabled = full || used; if (opener.disabled) shut(); opener.lastChild.textContent = full ? `${LIMIT} answers, the list is full` : used ? 'You have added your answer' : 'Add an answer';
+  queue();
+}
+function queue() { $('#queue').innerHTML = wait.map((x) => `<div class="wait"><span class="ui-two ui-two--wrap"><span>${esc(x.text)}</span><small>${x.by === 'you' ? 'Imogen looks at it before others can vote for it' : `Written by ${esc(x.by)}${like(x.text) ? `. Close to “${esc(like(x.text).text)}”` : ''}`}</small></span>${x.by === 'you' ? `<button type="button" class="ui-btn ui-btn--sm" data-w="drop" data-id="${x.id}">Take back</button>` : `<button type="button" class="ui-btn ui-btn--sm" data-w="yes" data-id="${x.id}">Put on the list</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-w="no" data-id="${x.id}">Leave out</button>`}</div>`).join(''); }
+const light = (id) => { const r = $('.ans', rows.get(id)); r.classList.remove('is-lit'); void r.offsetWidth; r.classList.add('is-lit'); };
+function vote(id) { if (mine === id) return; mine = id; paint(); ui.say(`Your vote is on ${by(id).text}`); }
+
+/* Is it on the list already? Words are compared by their beginning, so "searching" finds "search". */
+const SMALL = new Set(['with', 'that', 'this', 'from', 'more', 'have', 'would', 'should', 'like', 'make', 'each', 'person', 'their', 'whole', 'team']), stems = (t) => (t.toLowerCase().match(/[\p{L}\d]{4,}/gu) ?? []).filter((w) => !SMALL.has(w)).map((w) => w.slice(0, 5)), plain = (t) => t.toLowerCase().replace(/[^\p{L}\d]+/gu, ' ').trim();
+const like = (t) => list.find((a) => plain(a.text) === plain(t)) ?? list.map((a) => [a, stems(a.text).filter((w) => stems(t).includes(w)).length]).filter((x) => x[1]).sort((a, b) => b[1] - a[1])[0]?.[0];
+function look() {
+  const t = field.value.trim(), hit = t.length > 2 ? like(t) : null, key = hit ? `${hit.id}` : ''; err.hidden = true; field.removeAttribute('aria-invalid');
+  if (key !== last) { last = key; same.hidden = !hit; same.innerHTML = hit ? `<p>Do you mean <b>${esc(hit.text)}</b>?</p><button type="button" class="ui-btn ui-btn--sm" data-same="${hit.id}">Vote for that</button>` : ''; if (hit) ui.say(`On the list already: ${hit.text}`); }
+  $('#new-n').textContent = field.value.length > MAX - 20 ? `${MAX - field.value.length} left` : '';
+}
+function show() { opener.hidden = true; panel.hidden = false; $('#new-h').textContent = check ? 'Imogen looks at it first. One answer for each person.' : 'Everybody can vote for it at once. One answer for each person.'; $('.ui-btn--primary', form).textContent = check ? 'Send' : 'Add and vote'; look(); field.focus(); }
+function shut(focus) { panel.hidden = true; opener.hidden = false; if (focus) opener.focus(); }
+const bad = (t) => { err.innerHTML = `${ui.icon('alert', 'sm')}<span>${t}</span>`; err.hidden = false; field.setAttribute('aria-invalid', 'true'); field.focus(); };
+opener.onclick = show; field.oninput = look; field.onkeydown = (e) => { if (e.key === 'Escape') { e.preventDefault(); shut(true); } };
+same.onclick = (e) => { const id = +e.target.closest('[data-same]')?.dataset.same; if (!id) return; field.value = ''; last = ''; same.hidden = true; shut(); vote(id); light(id); $('.ans', rows.get(id)).focus({ focusVisible: false }); };
+form.onsubmit = (e) => { e.preventDefault(); const t = field.value.trim().replace(/\s+/g, ' '); if (!t) return bad('Write your answer first'); if (t.length > MAX) return bad(`Make it shorter: ${MAX} characters at most`);
+  const twin = list.find((a) => plain(a.text) === plain(t)); if (twin) { field.value = ''; last = ''; same.hidden = true; shut(); vote(twin.id); light(twin.id); $('.ans', rows.get(twin.id)).focus({ focusVisible: false }); return ui.toast('That was on the list already. Your vote is on it', { kind: 'info' }); }
+  if (broken) { broken = false; return bad('Not added. You seem to be offline. Your text is still here, try again'); }
+  const was = mine; field.value = ''; last = ''; same.hidden = true;
+  if (check) { const x = { id: `w${++made}`, text: t, by: 'you' }; wait.push(x); shut(); paint(); $('[data-w="drop"]').focus({ focusVisible: false }); return ui.say('Sent to Imogen'); }
+  const a = A(t, 0, 'you'); list.push(a); mine = a.id; shut(); paint(); light(a.id); $('.ans', rows.get(a.id)).focus({ focusVisible: false });
+  ui.toast('Added, with your vote', { kind: 'good', action: 'Undo', ms: 8000, onAction() { list = list.filter((x) => x !== a); mine = was; paint(); show(); field.value = t; look(); } }); };
+box.addEventListener('click', (e) => { const r = e.target.closest('button.ans'), b = e.target.closest('[data-w]'); if (r) vote(+r.dataset.id); if (!b) return;
+  const k = wait.findIndex((x) => String(x.id) === b.dataset.id), x = wait[k], how = b.dataset.w; wait.splice(k, 1); let a; if (how === 'yes') { a = A(x.text, 1, x.by, true); list.push(a); } paint(); if (a) light(a.id);
+  if (how === 'drop') { show(); field.value = x.text; look(); return; } ($('[data-w="yes"]') ?? $('#r-open')).focus({ focusVisible: false });
+  ui.toast(how === 'yes' ? `On the list, with the vote of ${x.by}` : `Left out. ${x.by} is told`, { action: 'Undo', onAction() { if (a) list = list.filter((y) => y !== a); wait.splice(k, 0, x); paint(); } }); });
+$('#back').onclick = () => { mine = null; paint(); $('.ans').focus({ focusVisible: false }); ui.say('Vote taken back'); };
+
+/* the asker: put two answers together, or take one off */
+if (asker) {
+  $('#r-open').onchange = (e) => { open = e.target.checked; $('#r-check').disabled = !open; ui.say(open ? 'Voters can add answers' : 'Nobody can add answers'); }; $('#r-check').onchange = (e) => { check = e.target.checked; };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-more]'); if (!b) return; const a = by(+b.dataset.more); $('#m-ans').dataset.id = a.id; $('#m-ans').innerHTML = `<div class="ui-menu__label">Put its ${a.n === 1 ? 'vote' : 'votes'} together with</div>${list.filter((x) => x !== a).map((x) => `<button class="ui-menu__item" data-into="${x.id}"><span>${esc(x.text)}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-off><i data-ui-icon="trash"></i><span>Take off the list</span></button>`; }, true);
+  $('#m-ans').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const a = by(+$('#m-ans').dataset.id), at = list.indexOf(a), into = by(+b.dataset.into); ui.hide($('#m-ans')); list.splice(at, 1); if (into) into.n += a.n; paint(); if (into) light(into.id); $('[data-more]', rows.get((into ?? list[Math.min(at, list.length - 1)]).id)).focus({ focusVisible: false });
+    ui.toast(into ? `“${a.text}” is now part of “${into.text}”` : `Taken off. ${a.n} ${a.n === 1 ? 'person' : 'people'} can vote again`, { action: 'Undo', ms: 10000, onAction() { list.splice(at, 0, a); if (into) into.n -= a.n; paint(); } }); });
+}
+if (st === 'waiting') wait.push({ id: 'w9', text: 'Send invoices at a set time', by: 'you' });
+paint();
+if (st === 'writing' || st === 'error') { show(); field.value = st === 'error' ? 'Send invoices at a set time' : 'Quicker searching'; look(); if (st === 'error') form.requestSubmit(); }
+</script>
+</body>
+</html>

@@ -99,6 +99,7 @@ Map on top, 320 px high, list below on the same page. A press on a pin filters t
 - [Results on a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/results-on-a-map.md) in Search results pages: List at the left, pins at the right; move the map and the list follows.
 - [Event list by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages/events-list-by-day.md): A row of days with counts, and under it every event of each day in order of time.
 - [Search by free time](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages/search-by-free-time.md): Say when you are free and see only the events you can reach and be back from in time.
+- Alternative to [Events on a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/events-on-a-map.md) in Calendars: Every event with an address is a pin that says its next date; press one to see what is on there.
 
 ## Tested by agents, not by people
 

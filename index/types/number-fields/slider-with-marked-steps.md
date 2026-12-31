@@ -3,7 +3,7 @@
 
 Drag along a line with marked values; the handle settles on a mark.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A few steps in a clear order, with a result to compare: plan sizes, storage, priority, zoom, text size.

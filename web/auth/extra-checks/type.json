@@ -3,7 +3,7 @@
   "name": "Second factor and extra checks",
   "section": "auth",
   "job": "Prove it is really you, with something besides a password.",
-  "summary": "Type a code, approve on your phone, fingerprint or face, recovery codes, risky actions, set-up.",
+  "summary": "A code, your phone, fingerprint or face, an ID card, recovery codes, risky actions, set-up.",
   "usefulness": 78,
   "aka": [
     "2FA",
@@ -33,7 +33,13 @@
     "passkey prompt",
     "device PIN",
     "printed codes",
-    "one-time backup codes"
+    "one-time backup codes",
+    "NFC ID check",
+    "read passport chip",
+    "eID",
+    "electronic ID card",
+    "ID card reader",
+    "tap your ID"
   ],
   "tags": [
     "security",
@@ -78,6 +84,11 @@
       "if": "Your own app is on most phones, and money or access is approved often",
       "use": "approve-on-your-phone",
       "because": "The phone shows what is being approved, which no typed code from an app can do. Match a number, or tired people press yes to a stranger."
+    },
+    {
+      "if": "You must know that it is the real person, and an official document is the proof",
+      "use": "id-card-on-the-phone",
+      "because": "The chip cannot be copied or photographed. Keep a second way for phones that cannot read it."
     }
   ],
   "compare": {
@@ -145,6 +156,14 @@
         "Very good, tied to the site",
         "Wet finger, dark room, new device",
         "Best, the sensor is under the thumb"
+      ],
+      "id-card-on-the-phone": [
+        "Rare sign-ins, new phone",
+        "Lay the card on the phone",
+        "ID with chip, phone, app",
+        "Very good, but add a PIN",
+        "Card moves, or no reader",
+        "Best, but only in an app"
       ]
     }
   },
@@ -177,7 +196,8 @@
     "A fingerprint without another way. The PIN of the device is always there; offer it at once, not after three failures.",
     "Red text when somebody closes the fingerprint window. It was a choice.",
     "Signing in with a recovery code and saying nothing about the phone. Next time costs another code.",
-    "Storing recovery codes readable on your side. Keep them like passwords; if you show them again, ask for proof first."
+    "Storing recovery codes readable on your side. Keep them like passwords; if you show them again, ask for proof first.",
+    "“Hold your card near the phone” without a picture of where. The reader is a small spot, and people give up after two tries."
   ],
   "usedIn": [
     "sign-in",
@@ -191,7 +211,8 @@
     "account-recovery",
     "profile-security",
     "sign-up",
-    "settings-pages"
+    "settings-pages",
+    "identity-checks"
   ],
   "sources": [
     {
@@ -280,6 +301,14 @@
       "publisher": "Google",
       "howUsed": "Ten codes, each works once, download or print, and a new set ends the old one.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "DigiD app and ID check",
+      "url": "https://www.digid.nl/en/login-methods/digid-app",
+      "publisher": "DigiD",
+      "howUsed": "Which phones and documents work, the check for more sensitive data, and the advice when reading fails: shift the card, take off the case, stay away from metal, borrow a phone.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1167,6 +1196,124 @@
         "hr",
         "health",
         "projects"
+      ]
+    },
+    {
+      "id": "id-card-on-the-phone",
+      "name": "Hold your ID card to the phone",
+      "usefulness": 40,
+      "idea": "Lay your ID card or passport on the back of your phone. The app reads the chip.",
+      "bestFor": "Government, health, banking and pensions: rare sign-ins that must prove the real person, or getting in again with a new phone.",
+      "avoidWhen": "People confirm often, many have no document with a chip, or you may not use it where you are. Take identity-checks/id-photo-capture when the document has no chip.",
+      "tradeoffs": {
+        "gains": [
+          "Proves the real person, not only the device",
+          "No photo to take, and a copy or a picture does not work",
+          "Nearly everybody owns the document already"
+        ],
+        "costs": [
+          "Needs your app and a phone that reads chips",
+          "People have to find the card, and the spot on the phone",
+          "A shared or stolen card needs a second secret beside it"
+        ]
+      },
+      "seenIn": [
+        "DigiD (ID check)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "On the computer: “Hold your ID card to your phone”, three steps, a line that follows the phone, two ways out",
+          "In the app: the same sentence, a drawing of the back of a phone with the card laid over its upper half, Use another way",
+          "While reading: “Keep still”, a bar, and what is being done",
+          "First time only: the 6-digit card access number, which unlocks the chip"
+        ],
+        "flow": [
+          "Open the app. It knows that a computer is waiting.",
+          "First time: type the 6 digits printed on the card. For a passport the camera reads the two lines at the foot of the photo page.",
+          "Lay the card flat on the back of the phone, near the top.",
+          "The phone buzzes and says Keep still. About 3 seconds.",
+          "It buzzes again: “It is you”, and the computer moves on by itself.",
+          "Moved away too soon: “The card moved away”, with what helps. Lay it on again; no button to press."
+        ],
+        "behaviour": [
+          "The phone looks for the card as long as the page is open. There is no Start button.",
+          "Reading starts again from the beginning after a break.",
+          "The app checks three things: that the chip is real, that the card is valid, and that the person is the one of this account.",
+          "The access number is kept on the phone, so next time the card alone is enough.",
+          "Another person’s card: say that it does not match. Do not show the name on it.",
+          "Keep the result, not the photo or a copy.",
+          "A phone without a reader says so before asking for the card, and leads to the other ways.",
+          "Not in the demo: ask for the app’s PIN as well, so that a found card and phone are not enough.",
+          "Not in the demo: after 5 wrong access numbers the chip answers slowly; say that it takes longer."
+        ],
+        "states": [
+          "hold: waiting for the card",
+          "reading: bar",
+          "moved: what to do",
+          "first-time: the 6 digits",
+          "passed: on both screens",
+          "other-card: not yours",
+          "expired: use another document",
+          "cannot-read: no reader, or switched off",
+          "other-ways: code by text, a borrowed phone, a branch"
+        ],
+        "keyboard": [
+          "On the computer nothing has to be pressed; Tab reaches the two ways out",
+          "Demo: Enter on the card holds it to the phone, Enter again takes it away",
+          "Every new step has the focus on its heading"
+        ],
+        "phone": "The app is the whole page, and there is no computer: after reading, it goes on where the check was asked for. The place of the reader differs: near the top on most phones, so draw the right one for this phone.",
+        "a11y": [
+          "Every step is told by buzz, sound and words, because the screen lies face down for many people",
+          "The line on the computer is a status and is read out",
+          "No time limit for finding the card",
+          "The other ways need neither steady hands nor a card"
+        ],
+        "copy": [
+          "“Hold your card to the back of this phone. Flat, near the top.”",
+          "“The card moved away”, not “NFC read error”",
+          "“We keep that it matched. No photo and no copy.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "identity-checks/digital-id-wallet",
+          "how": "A digital ID on the same phone gives the same proof with a fingerprint, without the card."
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "A card reader on the USB port and the PIN of the card. Offices have it, homes do not."
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "Lay the document on the marked glass; the machine reads the chip and compares the face with its camera."
+        }
+      ],
+      "alternatives": [
+        "extra-checks/approve-on-your-phone",
+        "identity-checks/id-photo-capture",
+        "identity-checks/digital-id-wallet",
+        "extra-checks/choose-another-way"
+      ],
+      "states": [
+        "hold",
+        "reading",
+        "moved",
+        "first-time",
+        "passed",
+        "other-card",
+        "expired",
+        "cannot-read",
+        "other-ways"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     }
   ],

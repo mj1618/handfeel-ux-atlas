@@ -3,7 +3,7 @@
 
 Press a star and it is saved. Then a short question appears that fits your score.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md
 Rebuild it with the product's own components. 
 
 - Best for: After a delivery, a stay, a repair or a support conversation, when a team will act on the answers

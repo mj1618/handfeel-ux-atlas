@@ -3,7 +3,7 @@
 
 Email, password and one button. Everything else is asked later.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md
 Rebuild it with the product's own components. 
 
 - Best for: Most products that anybody may join

@@ -3,7 +3,7 @@
 
 Press "Choose file"; the file and its actions take the button's place.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md
 Rebuild it with the product's own components. 
 
 - Best for: Forms that need one known file, or a few: a logo, a guide, a receipt, an attachment.
@@ -89,7 +89,7 @@ The same field. The system sheet offers photos, camera and files. Buttons are at
 - [Upload from phone by QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/upload-from-phone-by-qr-code.md): Scan a code with your phone, take a photo there, and it appears in the form on your computer.
 - Alternative to [Manual option alongside](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/manual-option-alongside.md) in Device permission prompts: The way without permission stands next to the button: type it, choose a file, get an email.
 - Alternative to [Drop a file, get a file](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/file-converter.md) in Free tool pages: Drop in one file, compare before and after, press Download.
-- Alternative to [Job application form](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/job-application-form.md) in Job board and careers pages: Add your CV, check the details read from it, and answer a few questions for this job.
+- Alternative to [Record the screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/record-the-screen.md): Press Record screen, show what happens, press Stop. The clip is attached, ready to watch and send.
 
 ## Tested by agents, not by people
 

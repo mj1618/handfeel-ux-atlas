@@ -3,7 +3,7 @@
 
 One large question fills the screen. Press an answer or its letter and the next one comes.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones, surveys with follow-up questions, and people who would leave a long page
@@ -86,4 +86,4 @@ The question starts at the top, answers are full-width rows, Back and Skip stay 
 - [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
 - [One page in sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/one-page-in-sections.md): All questions on one page in groups, with the time it takes and how many are left.
 - Alternative to [Questionnaire, one question per screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/questionnaire-one-by-one.md) in Patient records and visit notes: One question, four large answers, then the score and what it means.
-- Alternative to [Conversational survey (as a chat)](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/survey-as-a-chat.md): Questions come as chat messages with buttons to press. Every answer can be changed.
+- Alternative to [Answer by video or voice](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/answer-by-video-or-voice.md): Record yourself answering, watch or hear it, then send the clip. Writing is offered as well.

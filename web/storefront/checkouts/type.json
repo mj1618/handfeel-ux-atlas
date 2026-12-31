@@ -3,7 +3,7 @@
   "name": "Checkouts",
   "section": "storefront",
   "job": "Pay for an order with as few questions as possible, and be sure it worked.",
-  "summary": "One page, separate steps, folding steps, wallets, delivery choice, repeat orders and company orders.",
+  "summary": "One page, steps, folding steps, wallets, pay on the phone, delivery choice, repeat and company orders.",
   "usefulness": 72,
   "aka": [
     "checkout page",
@@ -21,7 +21,13 @@
     "buy on account",
     "B2B checkout",
     "net 30",
-    "order review"
+    "order review",
+    "pay by phone number",
+    "mobile payment request",
+    "push payment",
+    "approve in app",
+    "app-to-app payment",
+    "phone number checkout"
   ],
   "tags": [
     "checkout",
@@ -36,7 +42,9 @@
     "purchase order",
     "approval",
     "discount code",
-    "gift card"
+    "gift card",
+    "phone number",
+    "mobile payment"
   ],
   "decide": [
     {
@@ -73,6 +81,11 @@
       "if": "Companies buy and pay by invoice",
       "use": "on-account",
       "because": "The order number, the credit and the approval are what their purchase depends on."
+    },
+    {
+      "if": "People buy on a computer, and most have a payment app tied to their phone number",
+      "use": "phone-number-pay-on-phone",
+      "because": "Ten digits replace the address and the card, on any browser. Only where such an app is common, and with card payment beside it."
     }
   ],
   "compare": {
@@ -132,6 +145,13 @@
         "1: Send, then wait",
         "At the field, before sending",
         "Good, above all to approve"
+      ],
+      "phone-number-pay-on-phone": [
+        "A phone number",
+        "One field and a phone",
+        "2: send, approve",
+        "At the number or in-app",
+        "Opens the app, no number"
       ]
     }
   },
@@ -173,7 +193,8 @@
     "inline-messages",
     "multi-step-forms",
     "customer-account-pages",
-    "approvals"
+    "approvals",
+    "payment-fields"
   ],
   "sources": [
     {
@@ -294,6 +315,14 @@
       "publisher": "SparkLayer",
       "howUsed": "Available credit is the limit minus what is owed. Over the limit, paying on account is switched off with a message, or allowed with a warning.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Express: how it works",
+      "url": "https://developer.vippsmobilepay.com/docs/APIs/epayment-api/how-it-works/express/",
+      "publisher": "Vipps MobilePay",
+      "howUsed": "On a desktop the customer enters a phone number and gets the request in the app; on a phone the app opens by itself. Address and delivery are chosen there. Basis for phone-number-pay-on-phone.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1143,6 +1172,121 @@
         "commerce",
         "accounting"
       ]
+    },
+    {
+      "id": "phone-number-pay-on-phone",
+      "name": "Type a phone number, pay on the phone",
+      "usefulness": 46,
+      "idea": "Enter only your mobile number. The request appears on your phone; approve it there.",
+      "bestFor": "Countries where nearly everybody has the same payment app, and shops with many buyers at a computer.",
+      "avoidWhen": "No payment app is common among your customers. Then it is one more button nobody presses.",
+      "tradeoffs": {
+        "gains": [
+          "No card, address or password on the computer",
+          "Works in every browser, also on a borrowed computer",
+          "Approved with the face or finger the phone already knows"
+        ],
+        "costs": [
+          "The phone must be at hand",
+          "A mistyped number rings a stranger",
+          "The page has to wait and explain while it does"
+        ]
+      },
+      "seenIn": [
+        "Vipps and MobilePay in the Nordic countries"
+      ],
+      "spec": {
+        "anatomy": [
+          "\"Pay with your phone\" and why there is nothing else to fill in",
+          "Mobile number, one large field, with what it is used for",
+          "Send to my phone",
+          "Pay by card instead",
+          "Your order with the total beside it",
+          "After sending: the amount and the number, a two-digit number to compare, the time left, Send it again, Use another number, Pay by card instead",
+          "On the phone: shop, amount, the same two-digit number, address, delivery, card, Approve and Decline"
+        ],
+        "flow": [
+          "Type the number and press Send",
+          "The page changes to waiting. The phone shows a notification",
+          "Compare the two digits, check address and delivery, approve on the phone",
+          "The page on the computer changes to paid by itself, with day, address and amount"
+        ],
+        "behaviour": [
+          "Accepts 04.., +61 4.. and spaces, and sets it in groups when the field is left",
+          "The request lives 5 minutes. After that nothing can be approved",
+          "Send it again ends the first request, so nobody pays twice",
+          "Choosing another delivery on the phone changes the total on both",
+          "The page never asks for a press after paying",
+          "Declined and expired: say first that nothing was paid, keep the number and the basket",
+          "A number without the app: say so at once and offer the card. Limit the tries, so nobody can test numbers",
+          "The page asks the server for the result, so closing it loses nothing"
+        ],
+        "states": [
+          "Default: number",
+          "Waiting, with the time left",
+          "Declined on the phone",
+          "Expired after 5 minutes",
+          "No app for this number",
+          "Paid"
+        ],
+        "keyboard": [
+          "Enter in the field: send",
+          "After sending the focus is on the title of the waiting page",
+          "Tab: send again, another number, card"
+        ],
+        "phone": "On the phone itself no number is needed: Open the payment app is the main button and comes back to the shop. The number field stays below for another phone.",
+        "a11y": [
+          "Sending, one minute left and paid are read out. The seconds are not",
+          "The field has autocomplete=\"tel\"",
+          "Declined, expired and no app are alerts"
+        ],
+        "copy": [
+          "\"Approve it on your phone\", not \"Pending\"",
+          "\"Your phone must show the same number. If it does not, decline.\"",
+          "Say what the number is used for, below the field"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The app opens at once and returns to the shop; no number to type"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Amount and shop with Approve, when the phone is locked in the bag"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "Type the number at the till, or scan a code"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "Type the number with the remote, approve on the phone: far better than a card number"
+        }
+      ],
+      "alternatives": [
+        "checkouts/express-wallet-checkout",
+        "checkouts/one-page-checkout",
+        "payment-fields/wallet-buttons-first"
+      ],
+      "states": [
+        "default",
+        "waiting",
+        "declined",
+        "expired",
+        "no-app",
+        "paid"
+      ],
+      "height": 720,
+      "width": "full",
+      "apps": [
+        "commerce"
+      ],
+      "origin": "sourced"
     }
   ],
   "created": "2026-12-28"

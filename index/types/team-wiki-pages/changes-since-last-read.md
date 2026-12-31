@@ -3,7 +3,7 @@
 
 Only the lines that changed in pages you know, old crossed out and new marked.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. People read a rule once, then work from memory. When it changes they hear "Priya edited a page", or nothing. Here the changed lines are the front page, across every page you have read, measured from your own last visit. Closest: MediaWiki watchlists list changed pages, Smartsheet marks changes in one sheet since your last view, Confluence compares two versions you pick. It could fail when pages are rewritten whole, when small edits drown the real one, or when people press Got it unread.

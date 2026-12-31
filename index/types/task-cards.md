@@ -4,7 +4,7 @@
 See a task or project at a glance and change its date, priority or state on the spot.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 61 of 100, which is how likely a normal product needs this. Also called: task card, issue card, ticket card, kanban card, to-do card, project card, project tile, due date, due date badge, due date picker, overdue label, deadline chip, priority picker, priority selector, priority flag, priority icon, priority badge, P1 P2 P3, complete a task, mark as done, task checkbox, impact urgency matrix, priority matrix.
+8 options, most useful first. Usefulness 61 of 100, which is how likely a normal product needs this. Also called: task card, issue card, ticket card, kanban card, to-do card, project card, project tile, due date, due date badge, due date picker, overdue label, deadline chip, priority picker, priority selector, priority flag, priority icon, priority badge, P1 P2 P3, complete a task, mark as done, task checkbox, impact urgency matrix, priority matrix, this week, sometime this week, flexible due date, due this week, week without a day, fuzzy due date.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people sort out tasks one after the other: **Priority picker** (`priority-picker`). One press or one key sets it without opening the task.
 - If priority has to be seen in a list, a card or an export: **Priority mark** (`priority-mark`). The four levels differ in shape, so they work without colour.
 - If everybody marks their own request as urgent: **Priority from impact and urgency** (`impact-and-urgency`). Two plain questions replace an opinion, and the answer is the same for everyone.
+- If it has to happen this week, but any day will do: **Some time this week** (`some-time-this-week`). Nobody makes up a date, and it is late only when the week is over.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Project card | One project | Star, new update | Star one, update three | 300 px wide, seven lines | One column | Medium |
 | Priority picker | One of four levels | The priority | Two, or one key | A 32 px button | Sheet from the bottom | Low |
 | Priority mark | One of four levels | Nothing, display only | None | 16 to 60 px | The same | Low |
+| Some time this week | The week, and that no day is set | The day, or another week | Two, or one drag | A tray above the week | Tray, then a row per day | Medium: dragging, week changes |
 | Priority from impact and urgency | Two answers and the result | The priority, by rule | Two | A form, 300 px or more | Questions, then the grid | Medium: agree on the grid |
 
 ## Options
@@ -61,7 +63,12 @@ Press the mark in the row, or a key from 1 to 4, and choose Urgent, High, Medium
 Bars, a flag, a word or a code that shows the level, and stays clear without colour. Best for: Any place that shows tasks: rows, cards, search results, emails and exports. Avoid when: Nearly every task has the same priority. Then it is noise: show it only for Urgent and High.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards/priority-mark.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-cards/previews/priority-mark.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-cards/previews/priority-mark-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-cards/priority-mark.html)
 
-### 7. Priority from impact and urgency (`impact-and-urgency`)
+### 7. Some time this week (`some-time-this-week`)
+
+A task gets a week, not a day; it waits on top of the week until a day is settled. Best for: Things that matter this week but on no certain day: calls, thank-you notes, small jobs. People who give everything a Friday date and then move it. Avoid when: Somebody else waits for a certain day: give it a due date.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards/some-time-this-week.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-cards/previews/some-time-this-week.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-cards/previews/some-time-this-week-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-cards/some-time-this-week.html)
+
+### 8. Priority from impact and urgency (`impact-and-urgency`)
 
 Answer how many are affected and how long it can wait; the priority follows from a grid. Best for: Help desks, IT and bug reports, where many people file requests for one team. Avoid when: One small team plans its own work: two questions for each task are too many.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards/impact-and-urgency.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-cards/previews/impact-and-urgency.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-cards/previews/impact-and-urgency-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-cards/impact-and-urgency.html)
@@ -83,6 +90,6 @@ Answer how many are affected and how long it can wait; the priority follows from
 
 ## Often used with it
 
-[Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Create task and create project forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md)
+[Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Create task and create project forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=task-cards. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards.json

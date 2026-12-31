@@ -3,7 +3,7 @@
 
 Stars, headline, text and photos in one form, with a preview of what others will see.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md
 Rebuild it with the product's own components. 
 
 - Best for: Public reviews of products, places, courses and people, where the words help the next buyer

@@ -2,8 +2,8 @@
   "id": "trial-status",
   "name": "Trial status and trial end",
   "section": "billing",
-  "job": "Know how long the free trial lasts, what comes after it, and choose without surprises.",
-  "summary": "Start a trial, see the days left, be told before the end, get more time, and what happens after it.",
+  "job": "Know how much of the free trial is left, what comes after it, and choose without surprises.",
+  "summary": "Start a trial, see the days or uses left, be told before the end, get more time, and what happens after it.",
   "usefulness": 63,
   "aka": [
     "free trial",
@@ -22,7 +22,12 @@
     "trial reminder",
     "trial ending soon",
     "upgrade from trial",
-    "trial expiry"
+    "trial expiry",
+    "usage-based trial",
+    "trial credits",
+    "free uses left",
+    "limited number of tries",
+    "trial without end date"
   ],
   "tags": [
     "trial",
@@ -30,7 +35,9 @@
     "upgrade",
     "countdown",
     "plans",
-    "reminder"
+    "reminder",
+    "usage",
+    "credits"
   ],
   "decide": [
     {
@@ -62,6 +69,11 @@
       "if": "Teams often need longer than the trial to decide",
       "use": "extend-trial",
       "because": "One press keeps them. It also shows who is still interested."
+    },
+    {
+      "if": "People use the product now and then, or need weeks to get a real case",
+      "use": "counted-in-uses",
+      "because": "Nothing runs out while they are away. They decide when to spend a try."
     }
   ],
   "compare": {
@@ -114,11 +126,18 @@
         "Can I have more time?",
         "Add 14 days",
         "Low: one date, one rule"
+      ],
+      "counted-in-uses": [
+        "Every day, and on the button",
+        "Not until none is left",
+        "How many tries are left?",
+        "Send, or choose a plan",
+        "Medium: a count that is fair"
       ]
     }
   },
   "smallVariations": [
-    "7, 14 or 30 days, or a trial that counts projects or invoices",
+    "7, 14 or 30 days",
     "Bar at the top or the bottom",
     "The count as a number, a thin progress line or a ring",
     "A set-up checklist in the same card: what is still untried",
@@ -138,7 +157,8 @@
     "An email that names another date or sum than the page",
     "A plan chosen on day 11 that starts to cost on day 11, without saying so",
     "Moving to a free plan without naming what stops: people, limits, automatic jobs",
-    "Deleting data after the trial without a date and a last email"
+    "Deleting data after the trial without a date and a last email",
+    "Counting tries that failed, or the same thing twice. Then people stop trying to save them"
   ],
   "usedIn": [
     "billing-pages",
@@ -210,6 +230,22 @@
       "publisher": "Stripe",
       "howUsed": "An event 3 days before the end by default, and a choice of what happens when no payment method is there. Basis for the timing of the notice.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Plan Types",
+      "url": "https://help.kagi.com/kagi/plans/plan-types.html",
+      "publisher": "Kagi",
+      "howUsed": "A trial plan with 100 searches in all, and exact rules for what counts as one: suggestions and a quick reload do not. Basis for counted-in-uses.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "What are the free trial limits and duration?",
+      "url": "https://docs.juicebox.ai/help/faq/free-trial-limits",
+      "publisher": "Juicebox",
+      "howUsed": "A trial “with no time limit” that ends at a number of searches, views or lookups, whichever comes first.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -829,6 +865,116 @@
       ],
       "height": 560,
       "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "counted-in-uses",
+      "name": "Trial counted in uses",
+      "usefulness": 53,
+      "idea": "The trial counts what you do, not days: “4 of 10 free invoices left”, and no end date.",
+      "bestFor": "Tools used now and then, where one use shows the value: invoices, searches, exports, reports, signatures, AI answers.",
+      "avoidWhen": "People need the whole product every day for a while to judge it, or one use costs you a lot. Then count days.",
+      "tradeoffs": {
+        "gains": [
+          "A holiday or a busy week costs nothing",
+          "The person decides when to spend a try",
+          "People who reach the end have really used it"
+        ],
+        "costs": [
+          "No date brings anybody to a decision, so many stay in the trial",
+          "People may save their tries and not learn the product",
+          "What counts has to be fair and explained"
+        ]
+      },
+      "seenIn": [
+        "Kagi trial with 100 searches",
+        "Juicebox trial with 5 searches and 65 profiles"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Strip on top of the app: “Studio trial: 4 of 10 free invoices left”, large",
+          "One mark for each use below it: filled is left, outline is spent. Above 12 uses take one bar",
+          "“No end date. Only sending a new invoice counts.” and the link See what was counted",
+          "Button Choose a plan at the right",
+          "On each button that spends one: the price in uses, “Send, uses 1 of 4”",
+          "The list of what was counted: who and when, newest first, then what is never counted"
+        ],
+        "flow": [
+          "Press Send on a draft. The invoice goes out, one mark empties, and a message says “3 free invoices left” with Undo",
+          "Undo takes the invoice back and returns the use",
+          "With one left the strip turns amber. With none left it turns red and Choose a plan becomes the main button",
+          "With none left Send shows a lock. It opens the choice of a plan, not an error",
+          "After paying, the strip says the plan is on, the counts leave the buttons, and the draft is still there"
+        ],
+        "behaviour": [
+          "Count one thing only, the one that gives the value, and name it: invoices, not credits",
+          "A use is spent when the work is done, not when it is started. A failed send gives it back by itself",
+          "Never counted: drafts, changes, sending the same invoice again, reminders",
+          "The count is for the whole account, and everybody in it sees the same number",
+          "Writing, reading, downloading and exporting go on after the last use",
+          "The button names its cost while the trial runs. Nothing asks “are you sure?”: Undo for 10 seconds is enough",
+          "No email because of time. One email when 2 are left, one when none is",
+          "Tell people if an unused trial is ever closed, for example after 12 months, with an email 30 days before"
+        ],
+        "states": [
+          "default: 4 of 10 left",
+          "last-one: amber, 1 left",
+          "used-up: red, main button, Send with a lock",
+          "what-counted: the list open",
+          "plan-chosen: green line, no counts"
+        ],
+        "keyboard": [
+          "Tab: the link, Choose a plan, then each Send",
+          "Enter on Send: sends it, and the focus goes to the next Send",
+          "Escape: closes the list"
+        ],
+        "phone": "The strip stands on top with the button in full width. The marks share the width. The invoices become cards with Send below.",
+        "a11y": [
+          "The number is text. The marks are hidden from screen readers",
+          "A Send button is named “Send the invoice to Bellbird Primary School, uses 1 of 4”",
+          "The new count is read out with the message after sending"
+        ],
+        "copy": [
+          "“4 of 10 free invoices left”, not “60% used” or “4 credits”",
+          "“No end date” in the same line: people look for one",
+          "At the end: “All 10 free invoices are sent. Your invoices and drafts stay.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same strip, and the count again in the sheet that confirms the action"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "Says it after the answer: “That was the last but one of your free questions”"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "One grey line after the output: 4 of 10 free runs left"
+        }
+      ],
+      "alternatives": [
+        "trial-bar",
+        "extend-trial",
+        "usage-limits/meters-with-a-date",
+        "usage-limits/estimate-before-run"
+      ],
+      "states": [
+        "default",
+        "last-one",
+        "used-up",
+        "what-counted",
+        "plan-chosen"
+      ],
+      "height": 640,
+      "width": "full",
       "apps": [
         "any"
       ]

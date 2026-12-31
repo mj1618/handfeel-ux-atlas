@@ -3,7 +3,7 @@
 
 Press a column heading to sort or filter that column, as in a spreadsheet.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
 Rebuild it with the product's own components. 
 
 - Best for: Wide work tables used by people who live in spreadsheets: accounts, stock, logistics
@@ -84,6 +84,7 @@ The table becomes a list without heads. A button "Sort and filter: 3 on" opens a
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
 - [Filter dropdown bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/row-of-dropdowns.md): The usual filters sit in a row above the list; each button shows what is chosen.
+- Alternative to [Filter by pressing a value](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/press-a-value.md): Press a value in the table, and choose to show only that or leave it out.
 - Alternative to [Column header menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/from-the-column-itself.md) in Saved views and columns: Press a column heading to sort, move, pin, fit or hide it. Drag its edge to resize.
 
 ## Tested by agents, not by people

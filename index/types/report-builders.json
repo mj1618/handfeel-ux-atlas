@@ -3,7 +3,7 @@
  "name": "Report builders",
  "section": "dashboards",
  "job": "Get the figures you need from your data, trust them, and use them again next month.",
- "summary": "Templates, chosen fields, pivots, column lists, steps, plain questions, your own spreadsheet, and sending.",
+ "summary": "Templates, chosen fields, a line of chips, pivots, column lists, steps, questions, your spreadsheet, sending.",
  "usefulness": 58,
  "aka": [
   "custom reports",
@@ -18,7 +18,13 @@
   "ask your data",
   "self-service reporting",
   "report writer",
-  "cross tab"
+  "cross tab",
+  "search bar analytics",
+  "search-driven analytics",
+  "query chips",
+  "token search",
+  "filter chips report",
+  "report designer"
  ],
  "tags": [
   "reports",
@@ -69,6 +75,11 @@
    "if": "People already make this report by hand in a spreadsheet",
    "use": "rebuild-from-a-spreadsheet",
    "because": "Their own figures show which definition they use, and nothing has to be explained."
+  },
+  {
+   "if": "People know their field names and change the same report again and again",
+   "use": "line-of-chips",
+   "because": "Typing a word or swapping one chip is quicker than a panel, and the line says what is shown."
   }
  ],
  "compare": {
@@ -144,6 +155,14 @@
     "Your figures against live ones",
     "Poor: needs a copied table",
     "High: tries every definition"
+   ],
+   "line-of-chips": [
+    "A line to type in",
+    "Names of fields or values",
+    "Totals split one or two ways",
+    "Read the line, press a figure",
+    "Good: the line wraps",
+    "Medium"
    ]
   }
  },
@@ -305,6 +324,14 @@
    "howUsed": "Ready-made report types for one metric, several metrics, campaigns, flows and products.",
    "accessed": "2026-12-28",
    "verified": true
+  },
+  {
+   "title": "Search bar features",
+   "url": "https://docs.thoughtspot.com/cloud/latest/search-bar",
+   "publisher": "ThoughtSpot",
+   "howUsed": "Each phrase in the search bar has its own box, coloured by measure, attribute or filter; pressing one offers replacements, a cross removes it, Enter or Go runs the search. Basis for line-of-chips.",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
@@ -438,11 +465,11 @@
      "as": "alternative"
     },
     {
-     "ref": "analytics-screen/single-report-explorer",
+     "ref": "report-builders/line-of-chips",
      "as": "alternative"
     },
     {
-     "ref": "chart-controls/chart-type-menu",
+     "ref": "analytics-screen/single-report-explorer",
      "as": "alternative"
     }
    ],
@@ -863,6 +890,137 @@
    "previewPhone": "web/dashboards/report-builders/previews/sent-by-itself-phone.jpg"
   },
   {
+   "id": "line-of-chips",
+   "name": "Line of field and filter chips",
+   "usefulness": 50,
+   "idea": "The report is one line of phrases. Type to add one, press one to swap it.",
+   "bestFor": "People who build reports every week and know the names of their figures, and dashboards with little room for panels.",
+   "avoidWhen": "People do not know what the fields are called, or need conditions with and, or and brackets.",
+   "tradeoffs": {
+    "gains": [
+     "The whole report can be read as a sentence",
+     "Adding, swapping and removing take one or two presses, or none without the mouse",
+     "No panel: the result has the full width"
+    ],
+    "costs": [
+     "Fields that nobody types are never discovered",
+     "Long reports wrap to three lines and more",
+     "Order and nesting of conditions cannot be shown"
+    ]
+   },
+   "seenIn": [
+    "ThoughtSpot"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title, written from the line: Net sales by category",
+     "The line, one box over the full width: figures, \"by\" splits, \"only\" filters, the period, then the place to type",
+     "Each phrase is a chip with its name and a cross. Figures are tinted, filters grey, splits plain. The small words by, only and and stand between them",
+     "List under the text cursor while typing: name, and at the right whether it is a figure, a split or a value of which field",
+     "Chart, table and what the figures mean"
+    ],
+    "flow": [
+     "Press in the line: the most likely next phrases are listed",
+     "Type a few letters, Enter: the phrase goes to its place and the result follows",
+     "Or type it all at once, \"orders by month this year\", and Enter adds all of it",
+     "Press a chip: a list of what can stand there instead. Pick one and it is swapped",
+     "Press the cross, or Backspace twice at the end, to take one off"
+    ],
+    "behaviour": [
+     "Order does not matter when typing: figures come first, then splits, filters and the period",
+     "The longest name that fits wins. Small words such as by, for and in are skipped",
+     "A value alone is enough: \"carlton\" offers only Carlton shop, without choosing the field first. Values of the same field go into one chip",
+     "A word that fits nothing stays in the box, with a line that says so. What was understood is added",
+     "A split without a figure brings Net sales with it",
+     "Pressing a filter opens its values as a list with ticks, and the result follows each tick",
+     "The period has no cross. There is always one",
+     "Up to four figures and two splits. After that they are no longer offered",
+     "The result is drawn after each change. When a query is slow or costs money, wait for Enter or a Go button and keep the last result until then",
+     "Undo and redo for every change"
+    ],
+    "states": [
+     "Default: one figure, one split, one filter",
+     "Swap: the list under a pressed chip",
+     "Typing: matches for a few letters",
+     "Unknown: a word that is no field or value",
+     "Nothing: filters that no order matches, with a button to remove each",
+     "Long: three figures and three filters on several lines",
+     "Empty: three reports to begin with"
+    ],
+    "keyboard": [
+     "Type, arrow up and down, Enter: add a phrase",
+     "Backspace or arrow left in the empty box: to the last chip",
+     "On a chip: arrow left and right to the next, Enter to swap, Backspace or Delete to take it off",
+     "Escape: close the list",
+     "Cmd or Ctrl + Z: undo, when the box is empty"
+    ],
+    "phone": "The line wraps, chips are 44 px high and stay above the chart. The list to swap comes up as a sheet. Save is in a bar at the bottom.",
+    "a11y": [
+     "The box is a combobox with a listbox, the marked match is named by aria-activedescendant",
+     "Each chip is a button named with its kind: By category, change",
+     "After each change the new title is read out",
+     "The kinds differ by word and place, not only by tint"
+    ],
+    "copy": [
+     "by for splits, only for filters, and between two of a kind",
+     "Unknown word: Nothing in your data is called \"warehouse\". Try a figure, a split, a value such as Carlton shop, or a period."
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same line, wrapped, with swaps in a sheet"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same line over the full width. With a pencil or a finger the chips are pressed, not dragged"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "Say the whole line; the chips show what was understood and one is corrected at a time"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "One command with words in any order, completed with Tab"
+    }
+   ],
+   "alternatives": [
+    "choose-the-parts",
+    "ask-and-check",
+    "step-by-step-query-builder",
+    "table-filters"
+   ],
+   "states": [
+    "default",
+    "swap",
+    "typing",
+    "unknown",
+    "nothing",
+    "long",
+    "empty"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "analytics",
+    "commerce",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/dashboards/report-builders/line-of-chips.html",
+   "preview": "web/dashboards/report-builders/previews/line-of-chips.jpg",
+   "previewSize": [
+    1200,
+    820
+   ],
+   "previewPhone": "web/dashboards/report-builders/previews/line-of-chips-phone.jpg"
+  },
+  {
    "id": "pivot-table-builder",
    "name": "Pivot table builder",
    "usefulness": 48,
@@ -1124,15 +1282,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "report-builders/line-of-chips",
+     "as": "alternative"
+    },
+    {
      "ref": "code-editors/text-to-sql",
      "as": "equivalent"
     },
     {
      "ref": "code-editors/saved-query",
-     "as": "alternative"
-    },
-    {
-     "ref": "report-builders/rebuild-from-a-spreadsheet",
      "as": "alternative"
     }
    ],
@@ -1259,6 +1417,10 @@
     "logistics"
    ],
    "linkedFrom": [
+    {
+     "ref": "report-builders/line-of-chips",
+     "as": "alternative"
+    },
     {
      "ref": "code-editors/sql-editor",
      "as": "alternative"

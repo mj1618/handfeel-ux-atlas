@@ -3,7 +3,7 @@
 
 Five stars in a row. Press one to give your score, press another to change it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md
 Rebuild it with the product's own components. 
 
 - Best for: One score inside a form, and the average shown on products, people and places

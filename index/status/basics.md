@@ -10,7 +10,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Link `text-links` | element | 94 | built | `text-links` | 3 of 3 | Takes the reader to another page or place |
 | Card `cards` | component | 93 | built | `cards` | 7 of 18 | Groups what belongs to one thing inside a box |
 | Checkbox `checkbox` | element | 92 | reviewed | `checkboxes-switches` | 1 of 3 | Tick something, or several things, before saving |
-| Search field `search-boxes` | component | 92 | reviewed | `search-boxes` | 4 of 5 | Type words to find something |
+| Search field `search-boxes` | component | 92 | reviewed | `search-boxes` | 5 of 5 | Type words to find something |
 | Select `selects` | component | 92 | reviewed | `selects` | 3 of 5 | Pick one value from a closed list |
 | Icon `icon` | element | 91 | built | `icons-logos` | 3 of 3 | A small picture that stands for an action or thing |
 | Password field `password-fields` | component | 91 | built | `text-fields` | 1 of 5 | Type a secret and check it |
@@ -23,13 +23,13 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Field label, help and required mark `field-labels` | component | 89 | built | `field-labels` | 5 of 5 | Tells what a field wants and whether it can stay empty |
 | Image `image` | element | 89 | built | `images` | 3 of 4 | Shows a picture that loads well, fits its space and has a text version |
 | Date picker `date-time-fields` | component | 86 | reviewed | `date-time-fields` | 4 of 8 | Pick or type one day |
-| Number field `number-fields` | component | 86 | reviewed | `number-fields` | 3 of 7 | Type or step a number, with its unit |
+| Number field `number-fields` | component | 86 | reviewed | `number-fields` `cart-pay-buttons` | 4 of 7 | Type or step a number, with its unit |
 | Avatar `avatars` | element | 84 | reviewed | `avatars` | 1 of 5 | Stands for a person or team |
 | Choice cards `choice-cards` | component | 84 | reviewed | `choice-lists` | 1 of 3 | Pick from a few larger boxes that each carry facts or a price |
 | Email field `email-field` | component | 84 | built | `personal-details-fields` | 2 of 3 | Type an email address without a typo |
 | Money field `money-field` | component | 84 | reviewed | `number-fields` | 2 of 4 | Type an amount with its currency |
 | Accordion `accordion` | component | 82 | reviewed | `accordions` | 2 of 12 | Headings that open and close the text under them |
-| Address field `address-fields` | component | 82 | reviewed | `address-fields` | 6 of 10 | Give a postal address without mistakes |
+| Address field `address-fields` | component | 82 | reviewed | `address-fields` | 7 of 10 | Give a postal address without mistakes |
 | Clickable card `clickable-card` | component | 82 | built | `cards` | 1 of 1 | Makes a whole card or box one link, while buttons on it still work |
 | Phone number field `phone-number-field` | component | 82 | reviewed | `text-fields` | 1 of 3 | Type a phone number for any country |
 | Text styles `paragraph` | element | 81 | built | `text-styles` | 3 of 3 | Body, lead, small and caption text that reads as one system |
@@ -68,7 +68,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Copy button `copy-button` | element | 66 | reviewed | `description-lists` | 2 of 4 | Copies a value and says so |
 | Bulleted and numbered list `icon-list` | element | 66 | built | `text-styles` | 3 of 4 | Short points in a row, with dots, numbers or ticks |
 | Picture field `picture-fields` | component | 66 | reviewed | `uploads` `image-editors` `picture-fields` | 4 of 7 | Choose, crop and change one picture |
-| Star rating `ratings` | component | 66 | reviewed | `ratings` | 3 of 9 | Give or show a score in stars |
+| Star rating `ratings` | component | 66 | reviewed | `ratings` | 4 of 9 | Give or show a score in stars |
 | Select with pictures or details `rich-select` | component | 66 | reviewed | `selects` | 1 of 2 | A list whose rows explain or show each choice |
 | Select all box `select-all` | element | 66 | reviewed | `checkboxes-switches` | 1 of 1 | Ticks or clears a whole group and shows a partial state |
 | Show more `show-more` | component | 66 | reviewed | `accordions` | 1 of 2 | Opens the rest of a long text or list |

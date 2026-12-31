@@ -4,7 +4,7 @@
 Tell the lines or bars apart and read an exact value.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 76 of 100, which is how likely a normal product needs this. Also called: chart tooltip, chart legend, graph legend, crosshair, shared tooltip, direct labels, data labels, value labels, goal line, target line, reference line, threshold line, average line, hover values, interactive legend, toggle series.
+8 options, most useful first. Usefulness 76 of 100, which is how likely a normal product needs this. Also called: chart tooltip, chart legend, graph legend, crosshair, shared tooltip, direct labels, data labels, value labels, goal line, target line, reference line, threshold line, average line, hover values, interactive legend, toggle series, pinned tooltip, chart selection, select points in a chart, lasso selection, brush selection, exclude outliers, keep only.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If two to five lines end at different heights: **Direct labels on the lines** (`names-on-the-lines`). No looking back and forth between colours and names. It works in print and without colour vision.
 - If the question is "is that enough?" or "is that too much?": **Goal, limit or average line** (`goal-line`). A chart alone never says whether a number is good. The line and the count below it do.
 - If the chart is printed, shown on a slide, or has about 12 bars: **Value labels on the bars** (`value-labels`). Every number can be read without pointing, and the scale at the side can go.
+- If people find odd points and want to do something with them, such as leaving them out: **Pinned tooltip with actions for selected points** (`actions-for-marked-points`). The box stays where it is and holds the actions, so nobody has to rebuild the points as a filter.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Interactive legend | The latest | All that are shown | A box while pointing | Three to twelve lines | What was left on | Good, list below |
 | Value labels on the bars | All, or three | One exact value | A small box while pointing | Bars, up to about 12 | Complete | Good, in thousands |
 | Values above the chart | The latest | All, and the total | Nothing | Up to four lines | Latest values | Very good |
+| Pinned tooltip with actions for selected points | None, averages below | One or many, with total | A pinned box beside the points | Points, up to five lines | What was left in | Good, box under the chart |
 
 ## Options
 
@@ -65,6 +67,11 @@ The number stands on each bar, so nobody has to point or read a scale. Best for:
 
 The legend above the chart holds the numbers, and they change as you point. Best for: Phones, prices and balances, and people who read many values one after another. Avoid when: There are more than four lines, or the chart is only a small tile.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/values-in-a-fixed-place.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-legends-tooltips/previews/values-in-a-fixed-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-legends-tooltips/previews/values-in-a-fixed-place-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-legends-tooltips/values-in-a-fixed-place.html)
+
+### 8. Pinned tooltip with actions for selected points (`actions-for-marked-points`)
+
+Press a point or drag a frame: the box stays and offers keep only, leave out, group, see orders. Best for: People who explore their own figures and meet points that are odd, or belong together. Avoid when: The chart is only read, or others see it too: a point left out by one changes the picture for all.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/actions-for-marked-points.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-legends-tooltips/previews/actions-for-marked-points.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-legends-tooltips/previews/actions-for-marked-points-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-legends-tooltips/actions-for-marked-points.html)
 
 ## Pitfalls
 

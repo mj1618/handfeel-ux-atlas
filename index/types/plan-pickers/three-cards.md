@@ -3,7 +3,7 @@
 
 Two to four plans side by side, each with price, limits and a button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to four plans with a flat or nearly flat price: a public pricing page, the end of a trial, an upgrade page.

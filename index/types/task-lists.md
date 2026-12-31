@@ -3,8 +3,8 @@
 
 Write down what has to be done, know what is next, and get it done.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: task-lists/lists-and-projects-sidebar.
-11 options, most useful first. Usefulness 77 of 100, which is how likely a normal product needs this. Also called: to-do list, todo list, task list, my tasks, issue list, issue tracker, checklist, shared checklist, subtasks, outline, task detail, issue detail, backlog, sprint planning, capacity planning, task dependencies, blocked tasks, quick add, checklist grid, checklist matrix, client onboarding tracker, month-end checklist, completion grid, task detail panel, task side panel, task pane, split view tasks, task lists sidebar, list navigation, project sidebar, areas, smart lists, my lists, task folders, list of lists.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: task-lists/lists-and-projects-sidebar, task-lists/by-place.
+12 options, most useful first. Usefulness 77 of 100, which is how likely a normal product needs this. Also called: to-do list, todo list, task list, my tasks, issue list, issue tracker, checklist, shared checklist, subtasks, outline, task detail, issue detail, backlog, sprint planning, capacity planning, task dependencies, blocked tasks, quick add, checklist grid, checklist matrix, client onboarding tracker, month-end checklist, completion grid, task detail panel, task side panel, task pane, split view tasks, task lists sidebar, list navigation, project sidebar, areas, smart lists, my lists, task folders, list of lists, tasks by location, location-based tasks, nearby tasks, errands list, tasks near me, context list.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people hand work on, and one late task holds up the rest: **Task dependencies** (`what-waits-for-what`). It names the task and the person to ask before anything is pressed.
 - If a team decides how much fits into the next weeks: **Sprint planning from backlog** (`what-fits-in`). It shows too much work while there is still time to put something back.
 - If people ask when they will find the time to do it: **Day view with unscheduled tasks** (`calendars/day-and-unplanned`). Tasks are dragged from a list onto free hours. What does not fit stays in the list.
+- If tasks are errands or site work in different places: **By place** (`by-place`). The nearest place comes first with everything to do there, so one trip is enough.
 
 ## Compare
 
@@ -35,6 +36,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Nested tasks (outline) | What does this consist of? | One person, or a meeting | Enter, then Tab | Little | Possible, with a toolbar | High: levels, focus, dragging |
 | Checklist grid | Who is stuck on which step? | A team, many customers | A row brings all steps | A tick per step | Two lists, no grid | High: grid keys, fixed heads |
 | Live shared checklist | Which step is next? | A group, at the same time | At the end of a part | None, use it again | Very good | High: live and offline |
+| By place | What can I do near here? | One person on the move | A line under a place | A place per task | Made for it | High: map, distances, hours |
 | Task dependencies | Who holds the others up? | People who hand over work | No, only links between tasks | Links and dates | As a list, no map | High: layout of the map |
 | Sprint planning from backlog | How much can we take on? | A team, every two weeks | At the end of the backlog | Estimates and days off | Good, one list at once | Medium to high |
 
@@ -85,12 +87,17 @@ Customers down the side, the same steps across the top. Tick where they meet. Be
 Several people tick one list at once; rows never move, each tick shows who. Best for: A run-through done together: a server move, an opening, a handover, an event. Avoid when: One person works on it, or tasks take days and need dates. In the test: Calm while others work: names appear, nothing moves, and it is plain what is free.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/shared-list-that-holds-still.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/shared-list-that-holds-still.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/shared-list-that-holds-still-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/shared-list-that-holds-still.html)
 
-### 10. Task dependencies (`what-waits-for-what`)
+### 10. By place (`by-place`)
+
+Tasks grouped by where they can be done, nearest place first, as a list or on a map. Best for: Errands and field work: post office, shop, bank, sites. “I am in town anyway, what else can I do here?”. Avoid when: Nearly everything is done at a desk, or places have fixed appointments: use the calendar map.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/by-place.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/by-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/by-place-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/by-place.html)
+
+### 11. Task dependencies (`what-waits-for-what`)
 
 A map of which task waits for which, and the one that holds up the most. Best for: Work with a fixed end date, where people hand things on to each other. Avoid when: Tasks are independent, or nobody will keep the links up to date. In the test: The one screen that says whom to ask today, and why, before anything is pressed.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/what-waits-for-what.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/what-waits-for-what.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/what-waits-for-what-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/what-waits-for-what.html)
 
-### 11. Sprint planning from backlog (`what-fits-in`)
+### 12. Sprint planning from backlog (`what-fits-in`)
 
 Move tasks from the backlog into the next two weeks until the days are full. Best for: A team that plans fixed periods and estimates its tasks. Avoid when: Work arrives and is done the same day, or nobody estimates. In the test: The bar makes "too much" visible while there is still time, and it offers a way out.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/what-fits-in.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/what-fits-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/what-fits-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/what-fits-in.html)

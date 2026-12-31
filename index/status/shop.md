@@ -6,11 +6,11 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 |---|---|---|---|---|---|---|
 | Add to cart button `add-to-cart-button` | component | 72 | built | `cart-pay-buttons` | 4 of 5 | Put it in the cart and see that it worked |
 | Checkout page `checkouts` | page | 72 | reviewed | `checkouts` | 4 of 6 | From cart to paid order with address, delivery and payment |
-| Product list page `product-listings` | page | 72 | reviewed | `product-listings` | 4 of 6 | Browse many products and narrow them down |
+| Product list page `product-listings` | page | 72 | reviewed | `product-listings` | 5 of 6 | Browse many products and narrow them down |
 | Product page `product-pages` | page | 72 | reviewed | `product-pages` | 3 of 4 | Look at one product, judge it and choose what to buy |
 | Shop filters and sorting `shop-filters` | component | 72 | reviewed | `product-listings` `table-filters` | 4 of 6 | Narrow a product list by size, price, brand and sort it |
 | Product card `product-cards` | component | 71 | built | `card-grids` | 2 of 7 | One product in a grid or row: picture, name, price, action |
-| Shopping cart `baskets` | page | 70 | reviewed | `baskets` | 4 of 7 | Check what you are about to buy, change it and go on to pay |
+| Shopping cart `baskets` | page | 70 | reviewed | `baskets` | 6 of 7 | Check what you are about to buy, change it and go on to pay |
 | My account page `customer-account-pages` | page | 70 | reviewed | `customer-account-pages` | 4 of 6 | Orders, addresses, payment and settings of a shopper in one place |
 | Order page for the buyer `order-detail-pages` | page | 70 | built | `order-detail-pages` | 5 of 5 | Where one order is, what is in it and what you can do about it |
 | Price display `price-display` | element | 70 | built | `price-displays` | 8 of 8 | Show what it costs now, before and per unit |
@@ -28,9 +28,9 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Shop header `shop-header` | section | 66 | reviewed | `navbars` | 4 of 4 | Search, account, saved items and cart on top of every shop page |
 | Shop home page `shop-home-pages` | page | 66 | reviewed | `shop-home-pages` `shop-home-designs` | 5 of 5 | Bring shoppers from the front door to something they want |
 | Delivery method choice `delivery-method` | component | 65 | reviewed | `checkouts` | 1 of 3 | Choose how fast, how dear and where it comes |
-| Express wallet buttons `express-checkout` | component | 64 | reviewed | `checkouts` `payment-fields` | 2 of 6 | Pay with what the phone or browser already knows |
+| Express wallet buttons `express-checkout` | component | 64 | reviewed | `checkouts` `payment-fields` | 3 of 6 | Pay with what the phone or browser already knows |
 | Order tracking page `order-tracking` | page | 64 | reviewed | `status-trackers` `order-detail-pages` | 4 of 5 | Follow a parcel from shop to door |
-| Product reviews section `product-reviews` | section | 64 | reviewed | `ratings` | 2 of 7 | See the spread of scores and read what buyers say |
+| Product reviews section `product-reviews` | section | 64 | reviewed | `ratings` | 3 of 7 | See the spread of scores and read what buyers say |
 | Stock and availability message `stock-message` | element | 64 | built | `stock-delivery-messages` | 4 of 5 | In stock, low, sold out or when it comes back |
 | Returns and refunds `returns-refunds` | flow | 63 | reviewed | `returns-refunds` | 3 of 3 | Send something back or give money back, from both sides |
 | Shop search with pictures `product-search` | component | 62 | reviewed | `search-boxes` | 1 of 5 | Typing shows products with picture and price |
@@ -43,7 +43,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Product description and details `product-description` | section | 61 | built | `product-pages` | 2 of 4 | Tell what it is, in short and in full |
 | Category menu of a shop `category-menu` | component | 60 | built | `shop-category-pages` | 2 of 2 | All groups of a shop from one button or bar |
 | Shop category landing page `shop-category-page` | page | 60 | built | `shop-category-pages` | 4 of 4 | A department front page that leads to subcategories |
-| Cart line `cart-line` | component | 59 | reviewed | `line-items` | 0 of 4 | One product in the cart: options, number, price, remove |
+| Cart line `cart-line` | component | 59 | built | `line-items` | 0 of 4 | One product in the cart: options, number, price, remove |
 | Price range filter `price-range-filter` | component | 59 | reviewed | `number-fields` | 1 of 3 | Limit results to a price span, often with a bar picture of what is there |
 | Related products `related-products` | section | 59 | reviewed | `related-products` | 1 of 1 | Leads from one product to others worth seeing |
 | Wish list page `saved-items-pages` | page | 59 | reviewed | `saved-items-pages` | 4 of 4 | Return to what you kept and decide |
@@ -58,13 +58,13 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Product image zoom `product-zoom` | component | 57 | built | `product-zoom` | 2 of 2 | See the material and detail of a product up close |
 | Products list for staff `products-admin-list` | screen | 57 | reviewed | `index-pages` `bulk-actions` | 2 of 3 | Find, check and change many products |
 | Receipt `receipt` | component | 57 | reviewed | `order-confirmation-pages` `order-detail-pages` `transactional-emails` | 2 of 5 | Proof of what was bought and paid |
-| Size picker `size-picker` | component | 57 | built | `product-option-pickers` | 0 of 1 | Pick a size with help on fit |
+| Size picker `size-picker` | component | 57 | built | `product-option-pickers` | 1 of 2 | Pick a size with help on fit |
 | Sticky buy bar `sticky-buy-bar` | component | 57 | built | `phone-main-actions` `cart-pay-buttons` | 2 of 3 | Price and buy button that stay while you scroll |
 | Product specification table `product-specifications` | component | 56 | reviewed | `product-pages` `description-lists` | 2 of 8 | Exact facts and measures of a product |
 | Shop hero `shop-hero` | section | 56 | reviewed | `shop-home-pages` `heroes` | 1 of 4 | Opens a shop page with one offer or range |
 | Added to cart message `added-to-cart-notice` | component | 55 | reviewed | `baskets` | 2 of 3 | Says it is in and offers the cart or more shopping |
 | Restaurant menu `food-menu` | section | 55 | built | `food-menus` | 6 of 8 | Dishes, prices and allergy marks for guests to choose from |
-| Product comparison `product-comparison` | page | 55 | reviewed | `comparisons` `related-products` | 4 of 5 | Set a few products beside each other and see what differs |
+| Product comparison `product-comparison` | page | 55 | reviewed | `comparisons` `related-products` | 5 of 5 | Set a few products beside each other and see what differs |
 | Write a review `write-review` | flow | 55 | reviewed | `ratings` | 3 of 5 | Rate and describe something you bought |
 | Buy now button `buy-now` | component | 54 | built | `cart-pay-buttons` | 2 of 4 | Skip the cart and pay for one thing |
 | Order food online `food-ordering` | flow | 54 | reviewed | `product-listings` | 1 of 4 | Pick dishes, time and place, pay |

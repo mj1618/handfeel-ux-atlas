@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Plainbook account number</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  h1:focus { outline: 0; }
+  p { margin: 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); }
+  .mark { width: 32px; height: 32px; flex: none; border-radius: var(--r-md); background: var(--primary); color: var(--on-primary); }
+  .lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; overflow-wrap: anywhere; } .lead b { color: var(--text); font-weight: var(--fw-medium); }
+  .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .plainbtn { border: 0; background: none; padding: 2px 0; font: inherit; cursor: pointer; text-align: left; }
+  [hidden] { display: none !important; }
+  body { background: var(--bg); }
+  .door { min-height: 100dvh; padding: max(40px, calc(50dvh - 300px)) 20px 40px; }
+  .card { width: 100%; max-width: 440px; margin: 0 auto; padding: 40px; border: 1px solid var(--line); border-radius: calc(var(--r-lg) + 4px); background: var(--surface); display: grid; gap: var(--sp-8); }
+  .card section, .card form { display: grid; gap: var(--sp-5); min-width: 0; }
+  .part { padding-top: var(--sp-5); border-top: 1px solid var(--line); }
+
+  /* The number is the account, so it is the picture */
+  .card { max-width: 480px; }
+  .none { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; } .none li { display: flex; align-items: center; gap: 10px; } .none .ui-icon { color: var(--text-muted); }
+  .number { display: grid; gap: var(--sp-4); padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--bg); }
+  .number output { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 32px; line-height: 40px; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .keep { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .keep .ui-btn { padding-inline: 6px; }
+  .paper { display: none; }
+  @media (max-width: 480px) { .number { padding: var(--sp-4); } .number output { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 4px 32px; } }
+  @media print { body > :not(.paper) { display: none !important; } .paper { display: block; padding: 40px; font-size: 18px; } .paper b { display: block; margin: 16px 0; font-size: 32px; } }
+
+  /* Inside */
+  #inside { min-height: 100dvh; background: var(--surface); }
+  .top { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .next { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-3); padding: 10px 8px 10px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .next > .ui-icon { color: var(--text-muted); } .next > p { flex: 1 1 260px; min-width: 0; text-wrap: pretty; }
+  .tasks { border-top: 1px solid var(--line); }
+  .task { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-4); align-items: center; min-height: 72px; padding: 12px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  .task small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .task b { font-weight: var(--fw-medium); }
+  @media (max-width: 640px) {
+    body { background: var(--surface); } .door { padding: var(--sp-6) 20px var(--sp-8); } .card { padding: 0; border: 0; max-width: none; gap: var(--sp-6); }
+    .top { padding: 0 var(--sp-4); } .plainbtn { padding: 12px 0; margin: -10px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="door" id="door"><main class="card">
+  <div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 10h9M9 16h14M9 22h11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Plainbook</div>
+
+  <section id="v-start" hidden>
+    <header><h1 tabindex="-1">Create an account</h1><p class="lead">You get a number, and that number is your account. We ask you for nothing.</p></header>
+    <ul class="none"><li><i data-ui-icon="x sm"></i>No name</li><li><i data-ui-icon="x sm"></i>No email or phone</li><li><i data-ui-icon="x sm"></i>No password</li></ul>
+    <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" id="make"><span>Get my account number</span></button>
+    <p class="fine part">Already have a number? <button class="plainbtn ui-link" type="button" id="signin">Sign in</button></p>
+  </section>
+
+  <form id="v-number" novalidate>
+    <header><h1 tabindex="-1">Save your account number</h1><p class="lead">It is all you need to sign in. If you lose it, we cannot send it to you.</p></header>
+    <div class="number"><output id="num" aria-label="Your account number"></output>
+      <div class="keep"><button class="ui-btn" type="button" id="copy"><i data-ui-icon="copy"></i>Copy</button><button class="ui-btn" type="button" id="file"><i data-ui-icon="download"></i>Save file</button><button class="ui-btn" type="button" id="print"><i data-ui-icon="printer"></i>Print</button></div></div>
+    <div><label class="ui-choice"><input class="ui-check ui-check--lg" type="checkbox" id="saved" aria-describedby="saved-e"><span>I have saved my number</span></label><p class="ui-error" id="saved-e" hidden></p></div>
+    <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go"><span>Open Plainbook</span></button>
+    <p class="fine">Whoever has the number can open the account, so share it with nobody.</p>
+  </form>
+</main></div>
+
+<div id="inside" hidden>
+  <header class="top"><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 10h9M9 16h14M9 22h11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Plainbook</div><button class="ui-btn ui-btn--ghost" data-ui-menu="me" data-ui-align="end"><i data-ui-icon="user"></i><span id="who"></span></button></header>
+  <main class="ui-page ui-page--narrow">
+    <div class="next" id="next"><i data-ui-icon="key"></i><p>Your number is the only way back in. You can see it again while you are signed in.</p><span class="ui-row"><button class="ui-btn ui-btn--link ui-btn--sm" id="again">Show my number</button><button class="ui-btn ui-btn--link ui-btn--sm" id="next-no">Got it</button></span></div>
+    <div><h1 tabindex="-1">Welcome. Create your first invoice</h1><p class="lead" id="in-l"></p></div>
+    <div class="tasks" id="list"></div>
+  </main>
+</div>
+
+<div class="ui-menu" id="me" popover><div class="ui-menu__label">No name or email on file</div><button class="ui-menu__item" id="see"><i data-ui-icon="eye"></i><span>Show my number</span></button><button class="ui-menu__item" id="out"><i data-ui-icon="logout"></i><span>Sign out</span></button></div>
+
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="show" aria-labelledby="show-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="show-t">Your account number</h2></div>
+  <div class="ui-dialog__body"><div class="number"><output id="num2"></output></div><p class="ui-muted" id="show-p" style="margin-top: 16px"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" id="copy2">Copy</button><button class="ui-btn" type="button" id="leave">Sign out</button><button class="ui-btn ui-btn--primary" type="button" data-ui-close id="stay">Done</button></div></dialog>
+<div class="paper">Plainbook account number<b id="num3"></b>Sign in at plainbook.example with this number alone. Nobody can send it to you again.</div>
+
+<script>
+  const $ = (s, at = document) => at.querySelector(s), id = (s) => document.getElementById(s);
+  const busy = (b, ms, then) => { if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); then(); }, ms); };
+  const fail = (f, text) => { const e = id(`${f}-e`); id(f).setAttribute('aria-invalid', 'true'); e.innerHTML = `${ui.icon('alert', 'sm')}<span>${ui.escape(text)}</span>`; e.hidden = false; id(f).focus(); ui.say(text); };
+  const clear = (f) => { id(f).removeAttribute('aria-invalid'); id(`${f}-e`).hidden = true; };
+  const TASKS = [['Create an invoice', 'Takes about two minutes', 'Create', 'Invoice INV-0001 created'], ['Add a customer', 'Or import a list later', 'Add', 'Customer added'], ['Connect your bank', 'See payments as they arrive', 'Connect', 'Bank connected']];
+  let done = [];
+  const tasks = () => { const first = [0, 1, 2].find((i) => !done.includes(i)); id('list').innerHTML = TASKS.map(([n, s, a], i) => `<div class="task"><div><b>${n}</b><small>${s}</small></div>${done.includes(i) ? '<span class="ui-status ui-status--done ui-status--good">Done</span>' : `<button class="ui-btn${i === first ? ' ui-btn--primary' : ''}" data-t="${i}" aria-label="${a}: ${n}">${a}</button>`}</div>`).join(''); };
+  id('list').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (!b) return; const i = +b.dataset.t; done.push(i); tasks(); ($('[data-t]') ?? $('#inside h1')).focus(); ui.toast(TASKS[i][3], { action: 'Undo', onAction() { done = done.filter((x) => x !== i); tasks(); $(`[data-t="${i}"]`).focus(); } }); });
+
+  /* 15 digits and a check digit. A number is made once: going back and forward does not make a second account */
+  const NUMBER = '4821 0937 5526 1843', groups = NUMBER.split(' ').map((g) => `<span>${g}</span>`).join(' ');
+  for (const n of ['num', 'num2']) id(n).innerHTML = groups; id('num3').textContent = NUMBER; id('who').textContent = 'Account 1843';
+  let view = 'number';
+  function show(v, focus = true) { view = v; id('v-start').hidden = v !== 'start'; id('v-number').hidden = v !== 'number'; id('door').hidden = v === 'inside'; id('inside').hidden = v !== 'inside'; scrollTo(0, 0); if (focus) $('h1', v === 'inside' ? id('inside') : id(`v-${v}`)).focus(); }
+  addEventListener('popstate', () => { if (view === 'number') show('start'); });
+  id('make').addEventListener('click', (e) => busy(e.currentTarget, 600, () => { history.pushState({ v: 'number' }, ''); show('number'); }));
+  id('signin').addEventListener('click', () => ui.toast('Signing in with a number is its own page: see Account number sign-in in this index.', { kind: 'info' }));
+
+  /* Any way of saving counts, and says what happened. The tick stays the person's own */
+  async function copy() { try { await navigator.clipboard.writeText(NUMBER); ui.toast('Number copied. Paste it somewhere safe'); } catch { getSelection().selectAllChildren(id('show').open ? id('num2') : id('num')); ui.toast('Your browser did not allow copying. The number is selected'); } }
+  id('copy').addEventListener('click', copy); id('copy2').addEventListener('click', copy);
+  id('file').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([`Plainbook account number\n${NUMBER}\n\nSign in at plainbook.example with this number alone.\n`], { type: 'text/plain' })); a.download = 'plainbook-account.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); ui.toast('Saved as plainbook-account.txt'); });
+  id('print').addEventListener('click', () => print());
+  id('saved').addEventListener('change', () => clear('saved'));
+  id('v-number').addEventListener('submit', (e) => { e.preventDefault(); if (!id('saved').checked) return fail('saved', 'Save the number first, then tick this.'); busy(id('go'), 500, () => enter()); });
+  function enter(focus) { id('in-l').textContent = 'Your account is ready. Its name is the end of your number, 1843.'; tasks(); history.replaceState({ v: 'inside' }, ''); show('inside', focus); }
+
+  /* Signing out is where numbers get lost, so it shows the number once more */
+  function look(leaving, by) { id('show-t').textContent = leaving ? 'Do you have your number?' : 'Your account number'; id('show-p').textContent = leaving ? 'After you sign out, this number is the only way back in.' : 'Whoever has it can open the account.'; id('leave').hidden = !leaving; id('stay').textContent = leaving ? 'Stay signed in' : 'Done'; ui.open('show', by); }
+  const menu = () => $('[data-ui-menu="me"]');
+  id('again').addEventListener('click', (e) => look(false, e.currentTarget));
+  id('see').addEventListener('click', () => { ui.hide(id('me')); look(false, menu()); });
+  id('out').addEventListener('click', () => { ui.hide(id('me')); look(true, menu()); });
+  id('next-no').addEventListener('click', () => { id('next').hidden = true; $('#inside h1').focus(); });
+  id('leave').addEventListener('click', () => { ui.close('show'); done = []; id('saved').checked = false; id('next').hidden = false; history.replaceState({ v: 'start' }, ''); show('start'); ui.toast('You are signed out'); });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const s = ui.state; if (s === 'start') show('start', false); else if (s === 'inside' || s === 'signing-out') { enter(false); if (s === 'signing-out') look(true, menu()); }
+    else if (s === 'not-saved') id('go').click(); else show('number', false);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One line of time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all calendars ---- */
+  body { background: var(--surface); }
+  .is-job { --k: var(--c1); } .is-meet { --k: var(--c3); } .is-away { --k: var(--c6); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .bar h1 { margin: 0 0 0 var(--sp-2); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; white-space: nowrap; }
+  .bar > .ui-alert { flex: 0 0 100%; order: 9; }
+  .bar__nav { display: flex; gap: var(--sp-2); }
+  .bar__end { display: flex; align-items: center; gap: var(--sp-4); margin-left: auto; }
+  .cals { display: flex; gap: 2px; }
+  .cals button { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 8px; border: 0; border-radius: var(--r-md); background: none; font-size: var(--fs-13); cursor: pointer; white-space: nowrap; }
+  .cals button:hover { background: var(--wash-1); } .cals button[aria-pressed="false"] { color: var(--text-muted); }
+  .sw { display: inline-block; flex: none; width: 12px; height: 12px; border-radius: 3px; background: var(--k); box-shadow: inset 0 0 0 1.5px var(--k); }
+  [aria-pressed="false"] > .sw { background: none; }
+  .dot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--k); }
+  .what { display: grid; gap: var(--sp-3); width: 304px; }
+  .what h2 { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); overflow-wrap: anywhere; text-wrap: pretty; }
+  .what dl { display: grid; gap: 6px; margin: 0; } .what dl > div { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; align-items: start; } .what dt { display: grid; place-items: center; height: 20px; color: var(--text-muted); } .what dd { margin: 0; line-height: 20px; }
+  .what__foot { display: flex; gap: var(--sp-2); } .clash { color: var(--warn); }
+  .ui-dialog .what { width: auto; padding-top: var(--sp-2); } .ui-dialog .what__foot .ui-btn { flex: 1; }
+  .days-list { display: grid; margin: 0; padding: 0; list-style: none; }
+  .row { display: grid; grid-template-columns: 8px 136px minmax(0, 1fr); gap: 10px; align-items: baseline; width: 100%; min-height: 32px; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; }
+  .row:hover { background: var(--wash-1); } .row > .dot { translate: 0 -1px; } .row time { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: var(--fs-13); } .row b { font-weight: var(--fw-regular); overflow-wrap: anywhere; }
+  #ed #f-when-e { color: var(--bad); margin: 0; } .note { min-height: 20px; margin: -12px 0 -6px; } /* its line is kept free, so Save does not move under the pointer when a message appears */
+  .when { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); } .when > .ui-field { min-width: 0; }
+  @media (max-width: 860px) {
+    .bar h1 { order: -1; flex: 1; margin: 0; } .bar__end { flex: 0 0 100%; margin: 0; } .bar__end > .cals { flex: 1; }
+  }
+  @media (max-width: 640px) {
+    .cals { margin-left: -8px; } .cals button { height: 44px; } .row { min-height: 48px; align-items: center; padding: 8px; } .row > .dot { translate: 0; }
+    .ui-toasts { bottom: 80px; }
+    #new { position: fixed; z-index: 5; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); height: 52px; padding: 0 20px 0 16px; border-radius: 26px; box-shadow: var(--shadow); font-size: var(--fs-16); }
+  }
+  /* ---- this option ---- */
+  body { overflow-x: hidden; } .ln { display: flex; flex-direction: column; min-height: 100vh; } .ln > .bar { padding: var(--sp-4) var(--sp-6) var(--sp-3); }
+  .go { width: 148px; }
+  .strip { position: relative; flex: 1; min-height: 560px; overflow: auto hidden; overscroll-behavior-x: contain; border-top: 1px solid var(--line); display: flex; cursor: grab; scrollbar-width: thin; outline-offset: -3px; } .strip.is-held { cursor: grabbing; user-select: none; }
+  .film { position: relative; flex: none; align-self: stretch; min-height: 548px; } .film i { font-style: normal; }
+  .dy { position: absolute; top: 0; bottom: 0; border-left: 2px solid var(--line-press); } .dy > h2 { position: sticky; left: 0; display: inline-flex; align-items: baseline; gap: 6px; height: 44px; margin: 0; padding: 10px 12px 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); white-space: nowrap; } .dy.is-today > h2 span { color: var(--accent); } .dy h2 small { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  .hr { position: absolute; top: 122px; bottom: 0; border-left: 1px solid var(--line); } .hr span { position: absolute; top: -20px; left: 0; translate: -50% 0; color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ngt { position: absolute; top: 122px; bottom: 0; background: var(--surface-2); }
+  .band { position: absolute; z-index: 1; height: 24px; padding: 0; border: 0; border-radius: var(--r-sm); background: color-mix(in oklab, var(--k) 20%, var(--surface)); color: var(--text); font: var(--fw-medium) var(--fs-13)/24px var(--font-ui); text-align: left; cursor: pointer; } .band span { position: sticky; left: 0; display: inline-block; max-width: 100%; padding: 0 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: top; }
+  .e { position: absolute; z-index: 1; display: block; min-width: 0; padding: 0; border: 0; border-radius: 3px; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .e i { display: block; height: 10px; border-radius: 3px; background: var(--k); } .e b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 4px; padding-right: 10px; font-size: var(--fs-14); line-height: 18px; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .e time { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; } .e:hover b { text-decoration: underline; text-underline-offset: 2px; } .e.is-past b { color: var(--text-muted); } .e.is-past i { background: color-mix(in oklab, var(--k) 45%, var(--surface)); }
+  .now { position: absolute; z-index: 2; top: 118px; bottom: 0; width: 2px; background: var(--bad); pointer-events: none; } .now span { position: absolute; top: -20px; left: 1px; translate: -50% 0; padding: 0 6px; border-radius: 9px; background: var(--bad); color: var(--surface); font-size: var(--fs-12); line-height: 18px; font-weight: var(--fw-strong); white-space: nowrap; }
+  .hint { margin: 0; padding: var(--sp-2) var(--sp-6) var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); }
+  /* on a phone the same line runs downwards, with the thumb */
+  @media (max-width: 640px) { .film { overflow-x: clip; }
+    .ln > .bar { position: sticky; z-index: 4; top: 0; gap: var(--sp-1) var(--sp-3); padding: var(--sp-2) var(--sp-4); border-bottom: 1px solid var(--line); background: var(--surface); } .ln .bar h1 { flex: 1 1 auto; } .go { width: auto; min-width: 0; flex: 1 1 100px; } .ln .bar__nav { order: -1; } .ln .bar h1 { flex: 0 0 auto; } .bar__nav .ui-btn--icon { display: none; } .bar__end { flex: 0 0 100%; }
+    .strip { display: block; flex: none; min-height: 0; overflow: visible; border: 0; cursor: auto; } .film { min-height: 0; } .hint { display: none; }
+    .dy { left: 0; right: 0; bottom: auto; border-left: 0; border-top: 2px solid var(--line-press); } .dy > h2 { position: sticky; z-index: 3; top: var(--bar, 108px); left: auto; display: flex; height: 40px; padding: 8px 16px 0; background: var(--surface); }
+    .hr { top: auto; bottom: auto; left: 68px; right: 0; border-left: 0; border-top: 1px solid var(--line); } .hr span { top: 0; left: -8px; translate: -100% -50%; } .ngt { top: auto; bottom: auto; left: 68px; right: 0; }
+    .band { left: 92px !important; right: 16px; width: auto !important; height: 28px; line-height: 28px; } .e { display: flex; gap: 8px; } .e i { flex: none; width: 6px; height: auto; } .e > span { min-width: 0; } .e b { margin-top: 0; padding: 0; font-size: var(--fs-13); line-height: 17px; } .e time { font-size: var(--fs-12); line-height: 16px; } .now { top: auto; bottom: auto; left: 68px; right: 0; width: auto; height: 2px; } .now span { top: -8px; left: -2px; translate: -100% 0; }
+  }
+</style>
+</head>
+<body>
+<main class="ln">
+  <header class="bar">
+    <div class="bar__nav"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Day before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon" id="next" aria-label="Day after"><i data-ui-icon="chevron-right"></i></button><button class="ui-btn" id="today">Now</button></div>
+    <h1 id="title"></h1>
+    <div class="ui-control go" data-ui-date id="jump"><input class="ui-input" id="jump-in" aria-label="Go to a day" placeholder="Go to"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div>
+    <div class="bar__end"><div class="cals" id="cals" role="group" aria-label="Calendars shown"></div><button class="ui-btn ui-btn--primary" id="new"><i data-ui-icon="plus"></i>New event</button></div>
+  </header>
+  <div class="strip" id="strip" tabindex="0" role="region" aria-label="Time line. Arrow keys move along it"><div class="film" id="film"></div></div>
+  <p class="hint">Drag or scroll sideways to move along. Press a free place to add an event there.</p>
+</main>
+<script>
+/* ---- shared by all calendars: the entries, their details and the form ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { iso, fromIso, addDays, addMonths, MONTHS, DAYS } = ui.date, esc = ui.escape;
+const TODAY = ui.date.today(), T = iso(TODAY), NOW = 10 * 60 + 40; // the demo's clock stands at 10:40 am
+const CALS = { job: 'Jobs', meet: 'Meetings', away: 'Time off' }, shown = new Set(Object.keys(CALS));
+const small = () => innerWidth <= 640;
+
+let nextId = 1;
+const ev = (cal, title, from, to, start, end, where = '', who = '', repeat = '') => ({ id: nextId++, cal, title, from, to: to || from, start: start ? mins(start) : null, end: end ? mins(end) : null, where, who, repeat });
+function mins(t) { const [h, m] = t.split(':'); return h * 60 + +m; }
+const FORTNIGHT = 'Every second Monday';
+let E = [
+  // whole days
+  ev('job', 'Install, Curlew Media', '2026-12-01', '2026-12-03', '', '', 'Level 2, 88 Carrow Street', 'Rosa, Dele'),
+  ev('away', 'Tomasz on leave', '2026-12-07', '2026-12-11'),
+  ev('job', 'Install, Kestrel Dental', '2026-12-14', '2026-12-16', '', '', '14 Mill Lane', 'Tomasz, Rosa'),
+  ev('meet', 'Order deadline before the break', '2026-12-18'),
+  ev('away', 'Dele on leave', '2026-12-21', '2026-12-31'),
+  ev('away', 'Christmas Day, closed', '2026-12-25'),
+  ev('away', "New Year's Day, closed", '2027-01-01'),
+  ev('job', 'Install, North Quay Hotel', '2027-01-05', '2027-01-08', '', '', 'Lobby, 3 Quay Road', 'Rosa, Dele'),
+  ev('away', 'Rosa on leave', '2027-01-11', '2027-01-15'),
+  ev('job', 'Install, Dunlin Design Studio', '2027-01-19', '2027-01-22', '', '', '41 Foundry Street', 'Tomasz'),
+  // the long things of both years
+  ev('job', 'Install, Merganser Films', '2026-02-09', '2026-02-27'),
+  ev('job', 'Install, Second Street Bakery', '2026-03-23', '2026-04-02'),
+  ev('away', 'Easter, closed', '2026-04-03', '2026-04-06'),
+  ev('job', 'Install, Cormorant Logistics', '2026-05-11', '2026-05-29'),
+  ev('meet', 'Stocktake', '2026-06-29', '2026-06-30'),
+  ev('away', 'Rosa on leave', '2026-07-06', '2026-07-17'),
+  ev('job', 'Install, Saltbush Accounting', '2026-08-03', '2026-08-21'),
+  ev('meet', 'Showroom open days', '2026-09-16', '2026-09-18'),
+  ev('job', 'Install, Pelican Print', '2026-10-05', '2026-10-23'),
+  ev('job', 'Install, Bluebell Early Learning', '2027-02-01', '2027-02-12', '', '', '52 Orchard Road', 'Tomasz, Dele'),
+  ev('job', 'Install, Merganser Films', '2027-02-22', '2027-03-05'),
+  ev('meet', 'Furniture trade fair', '2027-03-16', '2027-03-18'),
+  ev('away', 'Easter, closed', '2027-03-26', '2027-03-29'),
+  ev('job', 'Install, Albion Street School', '2027-03-30', '2027-04-16', '', '', '180 Albion Street', 'Rosa, Dele'),
+  ev('away', 'Tomasz on leave', '2027-04-12', '2027-04-23'),
+  ev('job', 'Install, Cormorant Logistics', '2027-05-03', '2027-05-14'),
+  ev('job', 'Install, Petrel Insurance level 3', '2027-05-31', '2027-06-18', '', '', 'Level 3, 200 Dock Road', 'Everyone'),
+  ev('meet', 'Stocktake', '2027-06-29', '2027-06-30'),
+  ev('job', 'Install, Halcyon Physiotherapy', '2027-07-05', '2027-07-09'),
+  ev('away', 'Rosa on leave', '2027-07-12', '2027-07-23'),
+  ev('job', 'Install, Tern Travel', '2027-07-26', '2027-08-06'),
+  ev('away', 'Dele on leave', '2027-08-09', '2027-08-20'),
+  ev('job', 'Install, Avocet Theatre foyer', '2027-08-30', '2027-09-17', '', '', 'Avocet Theatre', 'Everyone'),
+  ev('job', 'Install, Kestrel Dental phase 2', '2027-10-04', '2027-10-15'),
+  ev('meet', 'Showroom open days', '2027-10-20', '2027-10-22'),
+  ev('job', 'Install, Curlew Media level 4', '2027-11-01', '2027-11-19', '', '', 'Level 4, 88 Carrow Street', 'Tomasz, Rosa'),
+  ev('away', 'Christmas and New Year, closed', '2027-12-24', '2027-12-31'),
+  // with a time
+  ...['2026-11-30', '2026-12-14', '2026-12-28', '2027-01-11', '2027-01-25'].map((d) => ev('meet', 'Team meeting', d, '', '9:00', '9:30', 'Meeting room', 'Everyone', FORTNIGHT)),
+  ev('meet', 'Quote review with Rosa', '2026-12-02', '', '15:00', '16:00', 'Meeting room', 'Rosa'),
+  ev('meet', 'Site visit, Marigold Cafe', '2026-12-04', '', '10:00', '11:30', '7 Station Street'),
+  ev('meet', 'Call with Petrel Insurance', '2026-12-08', '', '14:00', '14:30'),
+  ev('meet', 'Site visit, Petrel Insurance', '2026-12-09', '', '9:00', '11:30', 'Level 3, 200 Dock Road'),
+  ev('meet', 'Showroom planning', '2026-12-09', '', '13:00', '17:00', 'Showroom', 'Rosa'),
+  ev('meet', 'Lease meeting', '2026-12-11', '', '11:00', '12:00', 'Meeting room'),
+  ev('meet', 'Handover, Kestrel Dental', '2026-12-16', '', '16:00', '17:00', '14 Mill Lane'),
+  ...[['9:00', 'Heron Lane Veterinary'], ['9:40', 'Second Street Bakery'], ['10:20', 'Teal and Co Florists'], ['11:00', 'Bexley, Thornbury and Partners Architects'], ['11:40', 'Pelican Print'], ['12:20', 'Oddfellows Books'], ['13:20', 'Cormorant Logistics'], ['14:00', 'Saltbush Accounting'], ['14:40', 'Pipit Kindergarten'], ['15:20', 'Merganser Films'], ['16:00', 'Albion Street School'], ['16:40', 'Bittern Brewing']]
+    .map(([t, n]) => ({ ...ev('meet', `${n}, showroom visit`, '2026-12-17', '', t, t, 'Showroom'), end: mins(t) + 30 })),
+  ev('meet', 'Year-end lunch', '2026-12-18', '', '12:30', '15:00', 'Marigold Cafe', 'Everyone'),
+  ev('meet', 'Warehouse walk-through', '2026-12-22', '', '8:30', '12:30', 'Warehouse', 'Tomasz'),
+  ev('meet', 'Call with Avocet Theatre', '2026-12-22', '', '14:00', '15:00'),
+  ev('meet', 'Close early', '2026-12-24', '', '13:00', '13:30'),
+  ev('meet', 'Site visit, Shearwater Clinic', '2026-12-28', '', '11:00', '12:30', '9 Harbour Parade', 'Tomasz'),
+  ev('meet', 'Call with Petrel Insurance', '2026-12-28', '', '14:00', '14:30'),
+  ev('meet', 'Invoice review', '2026-12-28', '', '16:00', '16:30', 'Meeting room', 'Ngaire'),
+  ev('job', 'Measure up, Bluebell Early Learning', '2026-12-29', '', '9:30', '11:30', '52 Orchard Road', 'Tomasz'),
+  ev('meet', 'Supplier call, desk frames', '2026-12-29', '', '10:30', '11:00'),
+  ev('meet', 'Quote review with Rosa', '2026-12-29', '', '13:00', '14:00', 'Meeting room', 'Rosa'),
+  ev('job', 'Van service', '2026-12-29', '', '15:00', '16:30', 'Quay Motors'),
+  ev('job', 'Delivery, Halcyon Physiotherapy', '2026-12-30', '', '8:00', '9:00', '6 Elm Court', 'Tomasz'),
+  ev('meet', 'Design review, Avocet Theatre', '2026-12-30', '', '10:00', '11:30', 'Meeting room', 'Rosa'),
+  ev('meet', 'Phone interview, installer', '2026-12-30', '', '10:30', '11:15'),
+  ev('job', 'Safety check', '2026-12-30', '', '10:45', '12:00', 'Warehouse', 'Tomasz'),
+  ev('meet', 'Lunch with Tern Travel', '2026-12-30', '', '12:30', '13:30', 'Marigold Cafe'),
+  ev('job', 'Move the office, Petrel Insurance', '2026-12-29', '', '21:00', '26:00', 'Level 3, 200 Dock Road', 'Tomasz, Rosa'),
+  ev('job', 'Stocktake', '2026-12-31', '', '9:00', '12:00', 'Warehouse', 'Tomasz, Rosa'),
+  ev('meet', 'Site visit, Dunlin Design Studio', '2027-01-04', '', '13:00', '14:00', '41 Foundry Street'),
+  ev('meet', 'Handover, North Quay Hotel', '2027-01-08', '', '15:00', '16:00', 'Lobby, 3 Quay Road'),
+  ev('meet', 'Quote review with Rosa', '2027-01-20', '', '10:00', '11:00', 'Meeting room', 'Rosa'),
+  ev('meet', 'Site visit, Bluebell Early Learning', '2027-01-28', '', '9:30', '11:00', '52 Orchard Road'),
+];
+
+/* words */
+const hm = (m, half = true) => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? `:${String(m % 60).padStart(2, '0')}` : ''}${half ? (m % 1440 < 720 ? '\u00a0am' : '\u00a0pm') : ''}`;
+const span = (a, b) => `${hm(a, (a % 1440 < 720) !== (b % 1440 < 720))} – ${hm(b)}`;
+const dur = (m) => [Math.floor(m / 60) ? `${Math.floor(m / 60)} h` : '', m % 60 ? `${m % 60} min` : ''].filter(Boolean).join(' ') || '0 min';
+const shortDay = (d) => `${DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`;
+const longDay = (d, year) => `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}${year || d.getFullYear() !== TODAY.getFullYear() ? ` ${d.getFullYear()}` : ''}`;
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const diff = (a, b) => Math.round((fromIso(b) - fromIso(a)) / 864e5);
+const monday = (d) => addDays(d, -((d.getDay() + 6) % 7));
+const when = (e) => (e.start === null ? (e.from === e.to ? `${longDay(fromIso(e.from))}, all day` : `${shortDay(fromIso(e.from))} to ${shortDay(fromIso(e.to))}, ${many(diff(e.from, e.to) + 1, 'day')}`) : `${longDay(fromIso(e.from))}, ${span(e.start, e.end)}`);
+
+/* questions */
+const visible = () => E.filter((e) => shown.has(e.cal));
+const order = (a, b) => (a.start === null ? -1 : a.start) - (b.start === null ? -1 : b.start) || a.from.localeCompare(b.from) || diff(b.from, b.to) - diff(a.from, a.to) || a.end - b.end || a.id - b.id;
+const on = (day, list = visible()) => list.filter((e) => e.from <= day && e.to >= day).sort(order);
+const clashes = (e) => (e.start === null ? [] : E.filter((o) => o.id !== e.id && o.from === e.from && o.start !== null && o.start < e.end && o.end > e.start));
+const byId = (id) => E.find((e) => e.id === +id);
+const over = (e) => { const c = clashes(e); return c.length ? `Overlaps ${c[0].title}, ${span(c[0].start, c[0].end)}${c.length > 1 ? `, and ${c.length - 1} more` : ''}` : ''; };
+
+/* changes: do it, draw it, say it, offer the way back */
+const clearToasts = () => $('.ui-toasts')?.replaceChildren(); // only the last change can be taken back
+function change(text, fn) {
+  const before = JSON.stringify(E); fn(); redraw(); clearToasts(); ui.toast(text, { ms: small() ? 6000 : 10000, action: 'Undo', onAction() { E = JSON.parse(before); redraw(); ui.say('Undone'); } });
+}
+/* events that did not arrive: say so, or the calendar looks free */
+function notLoaded() {
+  const all = E; E = []; $('.bar').insertAdjacentHTML('beforeend', `<div class="ui-alert ui-alert--bad" id="lost" role="alert">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Events could not be loaded</p><p>These days may not be free.</p></div><button type="button" class="ui-btn ui-btn--sm" id="again">Try again</button></div>`);
+  $('#again').onclick = () => { $('#lost').hidden = true; E = all; render(); $('#today').focus(); ui.say('Events loaded'); };
+}
+function redraw() {
+  const f = document.activeElement?.dataset ?? {}; render();
+  const back = f.ev ? $(`[data-ev="${f.ev}"]:not([aria-hidden] *)`) : f.day ? $(`[data-day="${f.day}"]`) : null; back?.focus({ preventScroll: true });
+}
+
+/* which calendars are shown; doubles as the key to the colours */
+function drawCals() {
+  if (!$('#cals')) return;
+  $('#cals').innerHTML = Object.entries(CALS).map(([k, n]) => `<button type="button" class="is-${k}" data-cal="${k}" aria-pressed="${shown.has(k)}"><i class="sw"></i>${n}</button>`).join('');
+  $('#cals').onclick = (e) => { const b = e.target.closest('[data-cal]'); if (!b) return; const k = b.dataset.cal; shown.has(k) ? shown.delete(k) : shown.add(k); b.setAttribute('aria-pressed', shown.has(k)); render(); };
+}
+
+/* one entry: a panel beside it, or a sheet on a phone */
+document.body.insertAdjacentHTML('beforeend', `
+<div class="ui-popover" id="pop" popover role="dialog" aria-label="Event"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="Event"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__body" id="sheet-in"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="ed" aria-labelledby="ed-t" data-ui-strict><form method="dialog" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ed-t">New event</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body">
+    <div class="ui-field"><label class="ui-label" for="f-title">Title</label><input class="ui-input" id="f-title" autocomplete="off" autofocus><p class="ui-error" id="f-title-e" hidden><i data-ui-icon="alert sm"></i><span>Give it a title, such as Site visit</span></p></div>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="f-all"><span>All day</span></label>
+    <div class="when">
+      <div class="ui-field"><label class="ui-label" for="f-from" id="f-from-l">Date</label><div class="ui-control" data-ui-date id="f-from-d"><input class="ui-input" id="f-from"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+      <div class="ui-field" data-allday hidden><label class="ui-label" for="f-to">Last day</label><div class="ui-control" data-ui-date id="f-to-d"><input class="ui-input" id="f-to"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar for the last day"><i data-ui-icon="calendar"></i></button></div></div>
+      <div class="ui-field"><label class="ui-label" for="f-cal">Calendar</label><span class="ui-select"><select id="f-cal">${Object.entries(CALS).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></span></div>
+    </div>
+    <div class="when" data-timed>
+      <div class="ui-field"><label class="ui-label" for="f-a">Starts</label><div class="ui-combo" data-ui-time="15" data-min="6am" data-max="9pm" id="f-a-c"><div class="ui-control"><input class="ui-input" id="f-a"></div><div class="ui-listbox" role="listbox" aria-label="Start times"></div></div></div>
+      <div class="ui-field"><label class="ui-label" for="f-b">Ends</label><div class="ui-combo" data-ui-time="15" data-min="6am" data-max="10pm" id="f-b-c"><div class="ui-control"><input class="ui-input" id="f-b"></div><div class="ui-listbox" role="listbox" aria-label="End times"></div></div></div>
+    </div>
+    <div class="note"><p class="ui-error" id="f-when-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+    <div class="ui-small clash" id="f-clash" role="status" hidden></div></div>
+    <div class="ui-field"><label class="ui-label" for="f-where">Where <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="f-where" autocomplete="off"></div>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit" id="f-save">Save event</button></div>
+</form></dialog>`);
+
+function details(e) {
+  const line = (i, t, c = '') => (t ? `<div${c}><dt>${ui.icon(i, 'sm')}</dt><dd>${esc(t)}</dd></div>` : '');
+  return `<div class="what is-${e.cal}"><h2>${esc(e.title)}</h2><dl>${line('clock', when(e))}${line('refresh', e.repeat && `${e.repeat}. Changes here are for this one only.`)}${line('map-pin', e.where)}${line('users', e.who)}<div><dt><i class="sw"></i></dt><dd>${CALS[e.cal]}</dd></div>${line('alert', over(e), ' class="clash"')}</dl>
+    <div class="what__foot"><button class="ui-btn" data-act="edit" data-id="${e.id}">Edit</button><button class="ui-btn ui-btn--danger-quiet" data-act="del" data-id="${e.id}">Delete</button></div></div>`;
+}
+let home = null; // where the focus goes when a panel closes
+function panel(html, by, name, align) {
+  home = by; const p = small() ? $('#sheet') : $('#pop');
+  (small() ? $('#sheet-in') : p).innerHTML = html; p.setAttribute('aria-label', name);
+  if (small()) { if (!p.open) ui.open('sheet'); } else { ui.hide(p); ui.show(p, by, by?.offsetWidth > innerWidth / 3 ? { align: 'start' } : { side: 'right', align }); /* a wide row has no room beside it: under it */ }
+  ($('[data-first]', p) ?? $('button:not(.ui-sheet__grip)', p))?.focus({ focusVisible: false });
+}
+const closePanel = () => { ui.hide($('#pop')); if ($('#sheet').open) ui.close('sheet'); };
+const openEvent = (id, by) => { const e = byId(id); if (e) panel(details(e), by, e.title); };
+document.addEventListener('click', (x) => {
+  const b = x.target.closest('[data-act]'); if (!b) return; const e = byId(b.dataset.id);
+  if (b.dataset.act === 'edit') { closePanel(); edit(e); }
+  if (b.dataset.act === 'del') { closePanel(); change(`Deleted ${e.title}`, () => { E = E.filter((o) => o !== e); }); }
+});
+
+/* the form: what dragging does, in fields */
+let editing = null, onEditClose = null;
+function edit(e, closed) {
+  editing = e; onEditClose = closed ?? null; const isNew = !e.id;
+  $('#ed-t').textContent = isNew ? 'New event' : 'Edit event'; $('#f-save').textContent = isNew ? 'Save event' : 'Save changes';
+  $('#f-title').value = e.title ?? ''; $('#f-where').value = e.where ?? ''; $('#f-cal').value = e.cal ?? 'meet'; $('#f-all').checked = e.start === null;
+  ui.open('ed'); $('#f-from-d').uiSet(e.from); $('#f-to-d').uiSet(e.to ?? e.from);
+  $('#f-a-c').uiSet(clock(e.start ?? 540)); $('#f-b-c').uiSet(clock(e.end ?? 600)); /* set, so the list of times opens at this one */ $$('.ui-listbox__none', $('#ed')).forEach((n) => { n.textContent = 'Any time works, like 4 pm'; }); for (const i of ['title', 'when']) $(`#f-${i}-e`).hidden = true; for (const i of ['a', 'b']) $(`#f-${i}`).removeAttribute('aria-invalid'); $('#f-title').removeAttribute('aria-invalid');
+  shape(); $('#f-title').focus();
+}
+const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m % 1440 < 720 ? 'am' : 'pm'}`;
+const read = (t) => { const m = /^(\d{1,2})(?:[:. ]?(\d{2}))?\s*(a|p)?m?$/i.exec(t.trim()); if (!m) return null; let h = +m[1]; const p = m[3]?.toLowerCase(); if (h > 23 || (m[2] ?? 0) > 59) return null; if (p === 'p' && h < 12) h += 12; if (p === 'a' && h === 12) h = 0; if (!p && h && h < 7) h += 12; return h * 60 + +(m[2] ?? 0); };
+function draftOf() {
+  const all = $('#f-all').checked, from = $('#f-from-d').uiValue;
+  const a = all ? null : read($('#f-a').value); let b = all ? null : read($('#f-b').value); if (a !== null && b !== null && a >= 1080 && b <= 720) b += 1440; // from the evening into the next morning is one event
+  return { id: editing?.id, title: $('#f-title').value.trim(), cal: $('#f-cal').value, from, to: all ? $('#f-to-d').uiValue || from : from, start: a, end: b, where: $('#f-where').value.trim(), who: editing?.who ?? '', repeat: editing?.repeat ?? '' };
+}
+function shape() {
+  const all = $('#f-all').checked; $$('[data-allday]', $('#ed')).forEach((n) => { n.hidden = !all; }); $$('[data-timed]', $('#ed')).forEach((n) => { n.hidden = all; });
+  $('#f-from-l').textContent = all ? 'First day' : 'Date'; const d = draftOf(), t = !all && d.start !== null && d.end > d.start ? over(d) : ''; $('#f-clash').textContent = t && `${t}.`; $('#f-clash').hidden = !t;
+}
+let lastA = null;
+$('#ed').addEventListener('focusin', (x) => { if (x.target.id === 'f-a') lastA = read(x.target.value); });
+/* a date or a time is replaced, not added to: the first press selects what is there */
+const PICKS = '#f-from, #f-to, #f-a, #f-b'; let fresh = null;
+$('#ed').addEventListener('focusin', (x) => { const i = x.target; if (!i.matches(PICKS)) return; fresh = i; setTimeout(() => { if (document.activeElement === i) i.select(); }); });
+$('#ed').addEventListener('click', (x) => { if (x.target === fresh) x.target.select(); fresh = null; });
+/* a time nobody can read stays as it was typed and says so; the time box alone would put the old one back without a word */
+$('#ed').addEventListener('blur', (x) => { const i = x.target, v = i.value; if (!i.matches?.('#f-a, #f-b')) return; i.removeAttribute('aria-invalid'); if (read(v) !== null) return; setTimeout(() => { if (document.activeElement === i || !$('#ed').open) return; i.value = v; i.setAttribute('aria-invalid', 'true'); $('#f-when-e').hidden = false; $('#f-when-e span').textContent = 'Write the times like 9:30 am'; shape(); }); }, true);
+for (const t of ['change', 'ui:change', 'focusout']) $('#ed').addEventListener(t, (x) => {
+  if (t !== 'focusout') $('#f-when-e').hidden = true;
+  if (x.target.closest?.('#f-a-c')) { const a = read($('#f-a').value), b = read($('#f-b').value); if (a !== null && lastA !== null && a !== lastA && b !== null) { $('#f-b-c').uiSet(clock(Math.min(1320, b + a - lastA))); lastA = a; } } // the length stays
+  shape();
+});
+$('#ed form').addEventListener('submit', (x) => {
+  x.preventDefault(); const d = draftOf(), all = d.start === null && $('#f-all').checked;
+  $('#f-title-e').hidden = !!d.title; $('#f-title').toggleAttribute('aria-invalid', !d.title); if (!d.title) $('#f-title').setAttribute('aria-invalid', 'true');
+  const bad = !d.from ? 'Choose a day' : all ? (d.to < d.from ? 'The last day is before the first day' : '') : d.start === null || d.end === null ? 'Write the times like 9:30 am' : d.end <= d.start ? `It ends before it starts. Choose a time after ${hm(d.start)}` : '';
+  $('#f-when-e').hidden = !bad; $('#f-when-e span').textContent = bad; if (!d.title) return $('#f-title').focus(); const odd = $(all ? '#f-from[aria-invalid], #f-to[aria-invalid]' : '#f-from[aria-invalid]'); if (odd) return odd.focus(); /* its own message says how to write it */ if (bad) return $(all ? '#f-to' : d.start === null ? '#f-a' : '#f-b').focus();
+  const was = editing; savedAt = performance.now(); ui.close('ed'); shown.add(d.cal); drawCals();
+  if (was.id) change(`Saved. ${d.title}, ${when(d)}`, () => { Object.assign(byId(was.id), d); }); else change(`Added ${d.title}, ${when(d)}`, () => { E.push({ ...d, id: nextId++ }); });
+  after?.(d); requestAnimationFrame(() => { const n = $(`[data-ev="${was.id ?? nextId - 1}"]:not([aria-hidden] *)`) ?? $(`[data-day="${d.from}"]`), r = n?.getBoundingClientRect(); n?.focus({ focusVisible: false, preventScroll: true }); if (n?.matches('.e, .entry, .it, .b') && (r.top < 140 || r.bottom > innerHeight - 180)) n.scrollIntoView({ block: 'center' }); }); // where it landed is in view, clear of the message
+});
+$('#ed').addEventListener('close', () => { onEditClose?.(); onEditClose = null; });
+let after = null, savedAt = -1e4;
+/* the second press of a double press on Save must not reach the calendar behind the form */
+['pointerdown', 'click'].forEach((k) => addEventListener(k, (x) => { if (performance.now() - savedAt < 400 && x.isTrusted) { x.stopPropagation(); x.preventDefault(); } }, true));
+/* a new event is offered in the first free hour of its day, so it never starts on top of another */
+const freeHour = (day) => { const first = day === T ? Math.ceil(NOW / 30) * 30 : 540; for (let m = first; m <= 1020; m += 30) if (!E.some((e) => e.start !== null && e.from === day && e.start < m + 60 && e.end > m)) return m; return first; };
+const blank = (from = T, start = freeHour(from), end = start === null ? null : start + 60) => ({ title: '', cal: 'meet', from, to: from, start, end });
+const typing = (e) => e.target.closest('input, textarea, select, dialog, [popover]') || e.metaKey || e.ctrlKey || e.altKey;
+
+/* ---- this option ---- */
+/* The line: 7 am to 7 pm to scale, the night folded to a narrow band, unless something is on in it. */
+const strip = $('#strip'), film = $('#film'), DAY0 = 420, DAY1 = 1140, LABEL = 158, ROW = 76; let lo = -35, hi = 70, map = [], vert = small();
+const HOUR = () => (vert ? 66 : 64), dayAt = (n) => iso(addDays(TODAY, n));
+const night = (d, a, b) => visible().some((e) => e.start !== null && [0, 1440].some((s) => { const x = diff(e.from, d) * 1440 + s; return s === 0 && e.start < x + b && e.end > x + a; }));
+function measure() {
+  map = []; let p = 0;
+  for (let n = lo; n <= hi; n++) {
+    const d = dayAt(n), px = HOUR() / 60, whole = vert ? on(d).filter((e) => e.start === null).length : 0, top = vert ? 44 + whole * 32 + (whole ? 6 : 0) : 0;
+    const early = night(d, 0, DAY0) ? DAY0 * px : 28, late = night(d, DAY1, 1440) ? (1440 - DAY1) * px : 28;
+    map.push({ n, d, p, top, whole, early, late, open: [early > 28, late > 28], size: top + early + (DAY1 - DAY0) * px + late }); p += map.at(-1).size;
+  }
+}
+const at = (d, m) => { let n = diff(T, d); while (m > 1440) { m -= 1440; n++; } const x = map[n - lo]; if (!x) return 0; const px = HOUR() / 60; return x.p + x.top + (m <= DAY0 ? (m / DAY0) * x.early : m <= DAY1 ? x.early + (m - DAY0) * px : x.early + (DAY1 - DAY0) * px + ((m - DAY1) / (1440 - DAY1)) * x.late); };
+const timeAt = (p) => { const x = map.findLast((k) => k.p <= p) ?? map[0], px = HOUR() / 60, r = p - x.p - x.top, mid = (DAY1 - DAY0) * px; return [x.d, Math.max(0, r < x.early ? (r / x.early) * DAY0 : r < x.early + mid ? DAY0 + (r - x.early) / px : DAY1 + ((r - x.early - mid) / x.late) * (1440 - DAY1))]; };
+const side = (a, b, c, d) => (vert ? `top:${a}px;height:${b}px;${c}` : `left:${a}px;width:${b}px;${d ?? ''}`);
+function render() {
+  vert = small(); measure(); const end = map.at(-1), len = end.p + end.size, a = map[0].d, z = end.d, all = visible().filter((e) => e.from <= z && e.to >= a);
+  film.style.cssText = vert ? `height:${len}px` : `width:${len}px`; let html = '';
+  for (const x of map) {
+    const date = fromIso(x.d), px = HOUR(), day = side(x.p, x.size, ''), hours = []; for (let m = x.open[0] ? 0 : DAY0; m <= (x.open[1] ? 1380 : DAY1); m += 60) if (m) hours.push(m);
+    html += `<section class="dy${x.d === T ? ' is-today' : ''}" style="${day}"><h2><span>${x.d === T ? 'Today, ' : ''}${DAYS[date.getDay()]} ${date.getDate()} ${MONTHS[date.getMonth()]}</span>${vert || on(x.d).length ? '' : '<small>Nothing on</small>'}</h2></section>`;
+    if (!x.open[0]) html += `<i class="ngt" style="${side(x.p + x.top, x.early, '')}"></i>`; if (!x.open[1]) html += `<i class="ngt" style="${side(x.p + x.size - x.late, x.late, '')}"></i>`;
+    html += hours.map((m) => `<i class="hr" aria-hidden="true" style="${vert ? 'top' : 'left'}:${at(x.d, m)}px"><span>${hm(m)}</span></i>`).join('');
+    if (vert) on(x.d).filter((e) => e.start === null).forEach((e, i) => { html += `<button type="button" class="band is-${e.cal}" style="top:${x.p + 44 + i * 32}px" data-ev="${e.id}"><span>${esc(e.title)}${e.from !== e.to ? `, day ${diff(e.from, x.d) + 1} of ${diff(e.from, e.to) + 1}` : ''}</span></button>`; });
+  }
+  html += `<div class="now" style="${vert ? 'top' : 'left'}:${at(T, NOW)}px" role="img" aria-label="Now, ${hm(NOW)}"><span>${hm(NOW)}</span></div>`;
+  /* long entries are bands that run on above the days */
+  if (!vert) { const ends = []; for (const e of all.filter((x) => x.start === null).sort((x, y) => x.from.localeCompare(y.from))) { const f = e.from < a ? a : e.from, t = e.to > z ? z : e.to, l = at(f, 0) + 3, w = map[diff(T, t) - lo].p + map[diff(T, t) - lo].size - l - 3; let r = ends.findIndex((q) => q < l); if (r < 0) r = ends.length; ends[r] = l + w; html += `<button type="button" class="band is-${e.cal}" style="left:${l}px;width:${w}px;top:${44 + Math.min(r, 1) * 27}px" data-ev="${e.id}" aria-label="${esc(e.title)}, ${when(e)}"><span>${esc(e.title)}</span></button>`; } }
+  /* timed entries: a bar as long as the event, the words under it. The words need room too, so what would touch moves a row down */
+  const timed = all.filter((e) => e.start !== null).sort((x, y) => x.from.localeCompare(y.from) || x.start - y.start), put = timed.map((e) => { const s = at(e.from, e.start), w = Math.max(4, at(e.from, e.end) - s); return { e, s, w, need: vert ? Math.max(w, e.title.length > 26 ? 52 : 36) : Math.max(w, LABEL) }; });
+  let rowsEnd = [], group = [], until = -1; const flush = () => { const n = Math.max(1, rowsEnd.length); for (const g of group) { const past = g.e.from < T || (g.e.from === T && g.e.end <= NOW), words = `<b>${esc(g.e.title)}</b><time>${span(g.e.start, g.e.end)}</time>`;
+    html += vert ? `<button type="button" class="e is-${g.e.cal}${past ? ' is-past' : ''}" data-ev="${g.e.id}" style="top:${g.s}px;height:${g.need}px;left:calc(76px + (100% - 88px) * ${g.r / n});width:calc((100% - 88px) / ${n} - 6px)"><i style="height:${g.w}px"></i><span>${words}</span></button>` : `<button type="button" class="e is-${g.e.cal}${past ? ' is-past' : ''}" data-ev="${g.e.id}" style="left:${g.s}px;width:${g.need}px;top:${136 + g.r * ROW}px"><i style="width:${g.w}px"></i>${words}</button>`; } group = []; rowsEnd = []; };
+  for (const g of put) { if (g.s >= until) flush(); g.r = rowsEnd.findIndex((q) => q <= g.s - (vert ? 0 : 4)); if (g.r < 0) g.r = rowsEnd.length; rowsEnd[g.r] = g.s + g.need; until = Math.max(until, g.s + g.need); group.push(g); } flush();
+  film.innerHTML = html; heading();
+}
+const pos = () => (vert ? scrollY - strip.offsetTop + $('.bar').offsetHeight + 8 : strip.scrollLeft), slide = (p, smooth) => { if (Math.abs(p - pos()) > innerWidth * 2.5) smooth = false; /* a long way is a jump, not a ride */ const o = { behavior: smooth && !window.hf?.reducedMotion ? 'smooth' : 'instant' }; if (vert) scrollTo({ top: p + strip.offsetTop - $('.bar').offsetHeight, ...o }); else strip.scrollTo({ left: p, ...o }); };
+const heading = () => { const d = fromIso(timeAt(Math.max(0, pos() + 40))[0]), t = `${MONTHS[d.getMonth()]} ${d.getFullYear()}`; if ($('#title').textContent !== t) $('#title').textContent = t; };
+const reach = (d) => { const n = diff(T, d); if (n - 7 < lo || n + 14 > hi) { lo = Math.min(lo, n - 21); hi = Math.max(hi, n + 42); render(); } };
+const toNow = (s) => slide(at(T, NOW) - (vert ? 90 : Math.min(innerWidth * 0.22, 280)), s), toDay = (d, s) => { reach(d); const x = map[diff(T, d) - lo]; slide(vert ? x.p : x.p + (x.open[0] ? 0 : 0), s); };
+/* the line has no end: near either side more days are added, and what is being read stays where it is */
+let busy = false; const more = () => { heading(); if (busy) return; const p = pos(), view = vert ? innerHeight : strip.clientWidth, end = map.at(-1).p + map.at(-1).size; if (p + view * 2 > end && hi < 700) { busy = true; hi += 42; render(); } else if (p < view * 0.5 && lo > -330) { busy = true; const [d, m] = timeAt(p); lo -= 42; render(); slide(at(d, m)); } setTimeout(() => { busy = false; }, 80); };
+strip.addEventListener('scroll', more, { passive: true }); addEventListener('scroll', () => vert && more(), { passive: true });
+let hold = null, moved = 0;
+strip.addEventListener('pointerdown', (x) => { if (vert || x.button || x.pointerType !== 'mouse') return; hold = { x: x.clientX, left: strip.scrollLeft }; moved = 0; });
+addEventListener('pointermove', (x) => { if (!hold) return; moved = Math.max(moved, Math.abs(x.clientX - hold.x)); if (moved > 4) { strip.classList.add('is-held'); strip.scrollLeft = hold.left - (x.clientX - hold.x); } }); addEventListener('pointerup', () => { hold = null; strip.classList.remove('is-held'); });
+strip.addEventListener('wheel', (x) => { if (vert || window.parent !== window || Math.abs(x.deltaX) > Math.abs(x.deltaY) || document.documentElement.scrollHeight > innerHeight + 4) return; x.preventDefault(); strip.scrollLeft += x.deltaY; }, { passive: false });
+strip.addEventListener('click', (x) => {
+  if (moved > 4) { moved = 0; return; } const b = x.target.closest('[data-ev]'); if (b) return openEvent(b.dataset.ev, b); if (x.target.closest('h2')) return;
+  const r = film.getBoundingClientRect(), y = x.clientY - r.top, p = vert ? y : x.clientX - r.left; if (!vert && y < 122) return; const [d, m] = timeAt(p); edit(blank(d, Math.min(1380, Math.floor(m / 30) * 30)));
+});
+strip.addEventListener('keydown', (x) => { const n = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[x.key], b = x.target.closest('.e'); if (!n || x.metaKey || x.altKey || x.ctrlKey || (vert && !b)) return; if (b) { x.preventDefault(); const l = $$('.e'), k = l[l.indexOf(b) + n]; k?.focus({ preventScroll: true }); k?.scrollIntoView({ block: vert ? 'center' : 'nearest', inline: 'center' }); } else if (/Left|Right/.test(x.key)) { x.preventDefault(); slide(pos() + n * HOUR() * 2, true); } });
+const step = (n) => { const [d, m] = timeAt(pos() + 60), x = iso(addDays(fromIso(d), n < 0 && pos() > map[diff(T, d) - lo].p + 60 ? 0 : n)); toDay(x, true); ui.say(longDay(fromIso(x))); };
+$('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1); $('#today').onclick = () => { reach(T); toNow(true); };
+$('#jump').addEventListener('ui:change', (x) => { const d = x.detail.value; if (d) { toDay(d); ui.say(longDay(fromIso(d))); } });
+$('#new').onclick = () => edit(blank()); addEventListener('keydown', (x) => { if (typing(x)) return; if (x.key === 'n') { x.preventDefault(); $('#new').click(); } if (x.key === 't') $('#today').click(); });
+after = (d) => { reach(d.from); const p = d.start === null ? map[diff(T, d.from) - lo].p : at(d.from, d.start), w = vert ? innerHeight : strip.clientWidth; if (p < pos() + 20 || p > pos() + w - 200) slide(p - w / 3); };
+let was = innerWidth; addEventListener('resize', () => { if (innerWidth === was) return; was = innerWidth; const [d, m] = timeAt(Math.max(0, pos())); render(); slide(at(d, m)); });
+new ResizeObserver(() => document.documentElement.style.setProperty('--bar', `${$('.bar').offsetHeight}px`)).observe($('.bar'));
+drawCals(); if (ui.state === 'nothing-planned') { E = E.filter((e) => e.from < T); } render();
+if (ui.state === 'busy-day') toDay('2026-12-17'); else if (ui.state === 'through-the-night') { slide(at('2026-12-29', 1080)); } else toNow();
+if (ui.state === 'could-not-load') { notLoaded(); render(); toNow(); }
+</script>
+</body>
+</html>

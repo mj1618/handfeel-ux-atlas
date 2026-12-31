@@ -3,7 +3,7 @@
 
 Notes above the line mark what happened; press one to compare before and after.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Explaining jumps to people who were not there: launches, price changes, outages, campaigns.
@@ -82,6 +82,7 @@ Only numbers above the chart, as pins of 32 px. The notes follow as a list with 
 - tablet: As on the web; a long press on a week adds a note there.
 - print: The numbers on the line and the notes as a numbered list below it.
 - voice: Asked why sales dropped in June, it reads the note of that week.
+- Equivalent to [Pinned tooltip with actions for selected points](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/actions-for-marked-points.md) in Chart legends, tooltips and goal lines: Press a point or drag a frame: the box stays and offers keep only, leave out, group, see orders.
 
 ## Also consider
 
@@ -90,7 +91,6 @@ Only numbers above the chart, as pins of 32 px. The notes follow as a list with 
 - [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
 - Alternative to [Chart with a headline finding](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards/finding-as-title.md) in Chart cards: The title says what the chart shows, and the bar it talks about has the colour.
 - Alternative to [Shaded periods on a chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/shaded-periods.md) in Chart axes, gaps, limits and marked periods: Named bands behind the line mark sales, outages or weekends; drag to mark one yourself.
-- Alternative to [Cycle calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/cycle-calendar.md) in Food, mood and health diaries: A month with past, expected and fertile days as bands; press a day to note how you feel.
 
 ## Tested by agents, not by people
 

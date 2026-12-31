@@ -88,5 +88,5 @@ One column: plans, button, questions, then the sum on your own orders. The savin
 
 - [Membership tiers with a benefits table](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/membership-tiers.md): Your level and its last day, what is missing for the next one, and all levels side by side.
 - [Pay with points at the checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/points-at-checkout.md): On the payment page, choose how many points to use and see the total drop.
-- [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
+- [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans or lengths, see the full price and choose or change one.
 - [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md): See what you are buying and what it costs, change it, and go on to pay.

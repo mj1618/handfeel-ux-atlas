@@ -3,7 +3,7 @@
 
 Type status:unpaid and it turns into a filter chip inside the search field.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Staff who search the same records all day

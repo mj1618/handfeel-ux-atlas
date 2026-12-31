@@ -3,7 +3,7 @@
 
 Type “Lunch with Priya tomorrow 12:30” and watch it turn into an event below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: People who live on the keyboard, a quick-add shortcut, and phones with dictation.
@@ -95,6 +95,7 @@ The same page in one column. The box wraps to several lines, and the microphone 
 - [AI command bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
 - [Relative date](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/relative-date.md) in Date and time fields: Set 3 days before Launch, and the date moves when Launch moves.
 - [AI rule builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/describe-in-words.md) in Rule and condition builders: Type the rule in your own words and check how each phrase was understood.
+- Alternative to [From an earlier event](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/from-an-earlier-event.md): Type a few letters, choose an earlier event, and only the day is left to check.
 - Alternative to [Repeat typed in words](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/type-it-in-words.md) in Repeat and weekday pickers: Type “every last friday” and see what was understood, with the next dates.
 
 ## Tested by agents, not by people

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold your ID card to the phone - Pebblecroft Credit Union</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  h1:focus, h2:focus { outline: 0; }
+  p { margin: 0; text-wrap: pretty; }
+  [hidden] { display: none !important; }
+  body { background: var(--surface); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); }
+  .mark { width: 32px; height: 32px; flex: none; border-radius: var(--r-md); background: var(--primary); color: var(--on-primary); }
+  .lead { margin-top: 6px; color: var(--text-muted); }
+  .top { display: flex; align-items: center; height: 56px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); }
+  .split { display: grid; grid-template-columns: minmax(0, 400px) auto; justify-content: center; gap: clamp(32px, 6vw, 88px); padding: var(--sp-10) var(--sp-6) var(--sp-6); }
+  .view { display: grid; gap: var(--sp-6); align-content: start; }
+  .steps { display: grid; gap: var(--sp-4); margin: 0; padding: 0; list-style: none; counter-reset: s; } .steps li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; counter-increment: s; line-height: 24px; } .steps li::before { content: counter(s); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--surface-2); font-size: var(--fs-12); font-weight: var(--fw-medium); }
+  .wait { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); } .wait > i { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--accent); animation: wait 1.8s ease-in-out infinite; } @keyframes wait { 50% { opacity: .25; } }
+  .ways { display: grid; justify-items: start; } .ways .ui-btn--link { margin-left: -3px; }
+
+  /* The phone, and the card that lies beside it */
+  .hand { position: relative; display: grid; grid-template-columns: 184px 296px; gap: var(--sp-6); align-items: end; }
+  .phone { position: relative; z-index: 1; width: 296px; height: 560px; padding: 10px; border-radius: 46px; background: var(--strong); }
+  .screen { height: 100%; overflow: hidden auto; border-radius: 36px; background: var(--surface); }
+  .app { display: flex; flex-direction: column; gap: var(--sp-4); min-height: 100%; padding: 32px 18px 18px; }
+  .app h2 { margin: 0; font-size: 20px; line-height: 26px; font-weight: var(--fw-strong); text-wrap: balance; } .app h2 + p { margin-top: 6px; color: var(--text-muted); }
+  .app .brand { font-size: var(--fs-13); } .app .mark { width: 24px; height: 24px; border-radius: 6px; }
+  .app__end { margin-top: auto; display: grid; gap: var(--sp-2); }
+  .how { display: grid; place-items: center; padding: 12px 0; border-radius: var(--r-lg); background: var(--bg); } .how svg { width: 176px; height: 168px; }
+  .how .waves { animation: wait 1.6s ease-in-out infinite; }
+  .round { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--surface-2); margin-top: 40px; } .round .ui-icon { width: 28px; height: 28px; } .round--good { color: var(--good); }
+  .read { display: grid; gap: 8px; }
+
+  .cardspot { display: grid; gap: 10px; padding-bottom: 72px; justify-items: center; }
+  .idcard { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px 10px; width: 184px; height: 116px; padding: 12px; border: 1px solid var(--line-press); border-radius: 10px; background: var(--surface-float); box-shadow: var(--shadow); color: var(--text); font: inherit; font-size: 12px; line-height: 16px; text-align: left; cursor: pointer; transition: translate var(--dur-3) var(--ease-out); }
+  .idcard b { grid-column: 1 / -1; font-weight: var(--fw-medium); display: flex; justify-content: space-between; align-items: center; } .idcard .face { display: grid; place-items: center; height: 56px; border-radius: 4px; background: var(--surface-2); color: var(--text-muted); } .idcard > span:last-child { overflow-wrap: anywhere; } .idcard small { display: block; font-size: 12px; color: var(--text-muted); }
+  .idcard[aria-pressed="true"] { translate: 128px -300px; }
+  .chip { width: 18px; height: 14px; }
+  .cardspot p { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-align: center; max-width: 184px; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 0 var(--sp-4) var(--sp-8); color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 1020px) { .hand { grid-template-columns: 296px; } .phone { height: 480px; } .cardspot { order: 2; padding: 0; } .idcard[aria-pressed="true"] { translate: 0 -40px; } }
+
+  /* On the phone itself the app is the page: there is no other screen */
+  @media (max-width: 760px) {
+    .top, .split > main { display: none; }
+    .split { display: block; padding: 0; } .hand { display: flex; flex-direction: column; align-items: stretch; gap: 0; min-height: calc(100dvh - 72px); }
+    .phone { width: auto; height: auto; padding: 0; border-radius: 0; background: none; flex: 1; display: grid; } .screen { border-radius: 0; overflow: visible; } .app { padding: 20px 20px 16px; }
+    .cardspot { padding: 16px 20px; border-top: 1px solid var(--line); background: var(--bg); } .cardspot p { max-width: none; } .idcard[aria-pressed="true"] { translate: 0 -28px; }
+    .try { padding: 12px 16px 20px; background: var(--bg); } .app__end .ui-btn { min-height: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .wait > i, .how .waves { animation: none; } .idcard { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><ellipse cx="16" cy="22.500" rx="9" ry="3.700"/><ellipse cx="15.200" cy="15.200" rx="6.400" ry="3"/><ellipse cx="16.600" cy="9.300" rx="3.800" ry="2.300"/></g></svg>Pebblecroft</div></header>
+<div class="split">
+  <main>
+    <section class="view" id="v-waiting">
+      <div><h1 tabindex="-1">Hold your ID card to your phone</h1><p class="lead">You are signing in on a new computer. The chip in your card proves that it is you.</p></div>
+      <ol class="steps"><li>Open the Pebblecroft app on your phone.</li><li>Lay your card flat against the back of the phone, near the top.</li><li>Keep still until the phone buzzes. It takes a few seconds.</li></ol>
+      <p class="wait" role="status"><i></i><span id="wait-t"></span></p>
+      <div class="ways"><button class="ui-btn ui-btn--link" data-do="ways">My phone cannot read cards</button><button class="ui-btn ui-btn--link" data-do="ways">I do not have my card here</button></div>
+    </section>
+    <section class="view" id="v-passed" hidden>
+      <div><h1 tabindex="-1">You are signed in, Odile</h1><p class="lead">Your ID card proved that it is you.</p></div>
+      <dl class="ui-dl ui-dl--start"><dt>Card</dt><dd>Identity card, valid until 9 May 2031</dd><dt>Read</dt><dd>Today, 9:12 am</dd><dt>We keep</dt><dd>That it matched. No photo and no copy.</dd></dl>
+      <span class="ui-row"><button class="ui-btn" data-do="again">Sign in again</button></span>
+    </section>
+    <section class="view" id="v-ways" hidden>
+      <div><h1 tabindex="-1">Another way to show it is you</h1><p class="lead">Each of these opens the same account.</p></div>
+      <ul class="ui-list ui-list--flush" data-ways></ul>
+      <span class="ui-row"><button class="ui-btn" data-do="again"><i data-ui-icon="arrow-left"></i>Back to the card</button></span>
+    </section>
+  </main>
+  <aside class="hand" aria-label="Your phone and your card">
+    <div class="cardspot"><button class="idcard" id="card" type="button" aria-pressed="false"></button><p id="card-p"></p></div>
+    <div class="phone"><div class="screen" id="screen"></div></div>
+  </aside>
+</div>
+<div class="try" role="group" aria-label="Try another card"><span>Try:</span><span class="ui-segment" id="which"><button aria-pressed="true" data-value="mine">Your card</button><button aria-pressed="false" data-value="other">Another person’s</button><button aria-pressed="false" data-value="old">Expired</button></span></div>
+
+<script>
+  const $ = (s, at = document) => at.querySelector(s), id = (s) => document.getElementById(s), I = ui.icon;
+  const CARDS = { mine: ['Odile Fairweather', 'until 05/2031'], other: ['Malcolm Fairweather', 'until 11/2029'], old: ['Odile Fairweather', 'until 03/2025'] };
+  const CHIP = '<svg class="chip" viewBox="0 0 18 14" fill="none" stroke="currentColor" aria-hidden="true"><rect x=".5" y=".5" width="17" height="13" rx="3"/><path d="M0 7h5.500M12.500 7H18"/><circle cx="9" cy="7" r="3.500"/></svg>';
+  const MARK = $('.mark').outerHTML, brand = `<div class="brand">${MARK}Pebblecroft</div>`;
+  /* The back of a phone with a card laid over its upper half */
+  const HOW = '<div class="how"><svg viewBox="0 0 176 168" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="A card laid flat over the top half of the back of a phone"><rect x="50" y="6" width="76" height="156" rx="14" fill="var(--surface)"/><circle cx="66" cy="22" r="5"/><circle cx="66" cy="37" r="5"/><rect x="30" y="50" width="116" height="72" rx="8" fill="var(--wash-accent)" stroke="var(--accent)"/><rect x="30" y="50" width="116" height="72" rx="8" stroke="var(--accent)"/><path d="M42 66h22v26H42zM76 70h50M76 82h34" stroke="var(--accent)"/><g class="waves" stroke="var(--accent)" stroke-linecap="round"><path d="M112 100a8 8 0 0 1 0 12M119 96a14 14 0 0 1 0 20"/></g></svg></div>';
+  const WAYS = [['chat', 'Code by text', 'To the mobile ending in 26. Good for looking, not for payments over $200.'], ['mobile', 'Borrow a phone that can read cards', 'The app there reads your card once and keeps nothing.'], ['building', 'At a branch', 'Bring the card. It takes about 10 minutes.']];
+  document.querySelectorAll('[data-ways]').forEach(fillWays);
+  function fillWays(el) { el.innerHTML = WAYS.map(([i, a, b], n) => `<li><button class="ui-list__row ui-list__row--link" type="button" data-way="${n}" style="width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer">${I(i)}<span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span></button></li>`).join(''); }
+
+  let face = 'hold', which = 'mine', job, part = 0;
+  const end = (icon, h, p, more = '', kind = '') => `<div class="app">${brand}<div class="round ${kind}">${I(icon)}</div><div><h2 tabindex="-1">${h}</h2><p>${p}</p></div><div class="app__end">${more}</div></div>`;
+  const again = (t = 'Try again') => `<button class="ui-btn ui-btn--primary ui-btn--xl" data-do="again">${t}</button><button class="ui-btn ui-btn--ghost ui-btn--xl" data-do="ways">Use another way</button>`;
+  const FACES = {
+    first: () => `<div class="app">${brand}<div><h2 tabindex="-1">Type the 6 digits on your card</h2><p>They unlock the chip, so nobody can read it from your pocket. You do this once.</p></div><form id="can-f" class="ui-stack" novalidate><div class="ui-field"><label class="ui-label" for="can">Card access number</label><input class="ui-input ui-input--code" id="can" inputmode="numeric" autocomplete="off" maxlength="7" aria-describedby="can-h can-e"><p class="ui-help" id="can-h">On the front, at the bottom right. In this demo: 482 916</p><p class="ui-error" id="can-e" hidden></p></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block">Continue</button></form><div class="app__end"><button class="ui-btn ui-btn--ghost ui-btn--xl" data-do="passport">Use a passport instead</button></div></div>`,
+    hold: () => `<div class="app">${brand}<div><h2 tabindex="-1">Hold your card to the back of this phone</h2><p>Flat, near the top.</p></div>${HOW}<div class="app__end"><button class="ui-btn ui-btn--ghost ui-btn--xl" data-do="ways">Use another way</button></div></div>`,
+    reading: () => `<div class="app">${brand}<div><h2 tabindex="-1">Keep still</h2><p>The phone is reading the chip.</p></div>${HOW}<div class="read"><progress class="ui-progress ui-progress--thick" id="bar" max="100" value="0" aria-label="Reading the card"></progress><span class="ui-small ui-muted" id="bar-t">Card found</span></div></div>`,
+    moved: () => `<div class="app">${brand}<div><h2 tabindex="-1">The card moved away</h2><p>Lay it on again. Take off a thick or metal case, and hold the phone in your hand, not on a metal table.</p></div>${HOW}<div class="app__end"><button class="ui-btn ui-btn--ghost ui-btn--xl" data-do="ways">Use another way</button></div></div>`,
+    passed: () => end('check', 'It is you', 'You are signed in on the computer near Fitzroy.', '<button class="ui-btn ui-btn--xl" data-do="again">Done</button>', 'round--good'),
+    other: () => end('x', 'This card is not yours', 'The name in the chip does not match this account. Nobody was signed in.', again('Use your own card')),
+    old: () => end('calendar', 'This card has expired', 'It was valid until 3 March 2025. A passport with a chip works too.', again('Use another card')),
+    ways: () => `<div class="app">${brand}<div><h2 tabindex="-1">Another way</h2><p>Each of these opens the same account.</p></div><ul class="ui-list ui-list--flush" id="app-ways"></ul><div class="app__end"><button class="ui-btn ui-btn--xl" data-do="again">Back to the card</button></div></div>`,
+    none: () => end('info', 'This phone cannot read cards', 'It has no reader for chips, or the reader is switched off under Settings, Connections.', again('I switched it on')),
+  };
+  const SAYS = { first: 'Your phone asks for the number on the card', hold: 'Waiting for your card', reading: 'Your phone is reading the card', moved: 'The card moved away. Lay it on again', other: 'That card belongs to somebody else', old: 'That card has expired', none: 'Your phone cannot read cards' };
+  /* With one screen the app has the focus; with two, whatever the person pressed keeps it */
+  const alone = () => getComputedStyle($('main')).display === 'none';
+  function go(next, focus = true) {
+    face = next; clearInterval(job); id('screen').innerHTML = FACES[next](); if (id('app-ways')) fillWays(id('app-ways'));
+    const v = next === 'passed' ? 'passed' : next === 'ways' ? 'ways' : 'waiting'; for (const k of ['waiting', 'passed', 'ways']) id('v-' + k).hidden = k !== v; if (SAYS[next]) id('wait-t').textContent = SAYS[next];
+    const on = next === 'reading'; id('card').setAttribute('aria-pressed', on); drawCard();
+    if (!focus) return; if (next === 'reading' || next === 'moved') return ui.say(next === 'reading' ? 'Card found. Keep still.' : 'The card moved away. Lay it on again.');
+    (alone() ? $('h2', id('screen')) : v === 'waiting' ? $('h2', id('screen')) : $('h1', id('v-' + v)))?.focus({ preventScroll: !alone() });
+  }
+  function drawCard() {
+    const [n, u] = CARDS[which]; id('card').innerHTML = `<b>Identity card${CHIP}</b><span class="face">${I('user')}</span><span>${n}<small>${u}</small></span>`; id('card').setAttribute('aria-label', `Identity card of ${n}. Hold it to the phone`);
+    id('card-p').textContent = face === 'reading' ? 'Press again to take it away' : 'Press the card to hold it to the phone';
+  }
+  /* A chip is read in one go, about 3 seconds here. Taken away too soon, it starts again */
+  function read() {
+    go('reading'); part = 0; job = setInterval(() => {
+      part += 4; const b = id('bar'); if (!b) return clearInterval(job); b.value = part; id('bar-t').textContent = part < 30 ? 'Card found' : part < 80 ? 'Reading' : 'Checking that it is real';
+      if (part >= 100) { clearInterval(job); go({ mine: 'passed', other: 'other', old: 'old' }[which]); }
+    }, 120);
+  }
+  id('card').addEventListener('click', () => {
+    if (face === 'reading') return part < 100 ? go('moved') : null; if (face === 'hold' || face === 'moved') return read();
+    if (face === 'first') { ui.toast('Type the 6 digits first', { kind: 'info' }); return id('can').focus(); } if (face === 'none') return ui.toast('This phone does not notice the card', { kind: 'info' }); go('hold', false); read();
+  });
+  id('which').addEventListener('ui:change', (e) => { which = e.detail.value; go('hold', false); });
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-do]')?.dataset.do, w = e.target.closest('[data-way]')?.dataset.way;
+    if (a === 'again') go('hold'); if (a === 'ways') go('ways'); if (a === 'passport') ui.toast('For a passport the camera reads the two lines at the foot of the photo page instead', { kind: 'info' });
+    if (w) ui.toast(w === '0' ? 'Typing a code is its own page: see One-time code input in this index.' : w === '1' ? 'Open the app there and choose “Read a card for somebody”.' : 'Nearest: 214 Smith Street, open until 4:30 pm.', { kind: 'info' });
+  });
+  document.addEventListener('input', (e) => { if (e.target.id === 'can') { e.target.removeAttribute('aria-invalid'); id('can-e').hidden = true; } });
+  document.addEventListener('submit', (e) => {
+    e.preventDefault(); const i = id('can'), d = i.value.replace(/\D/g, ''); if (d === '482916') return go('hold');
+    i.setAttribute('aria-invalid', 'true'); id('can-e').innerHTML = I('alert', 'sm') + `<span>${d.length < 6 ? 'The number has 6 digits.' : 'The chip did not open with this. Check it on the card.'}</span>`; id('can-e').hidden = false; i.focus(); ui.say(id('can-e').textContent);
+  });
+  addEventListener('DOMContentLoaded', () => {
+    const s = ui.state; if (s === 'other-card') which = 'other'; if (s === 'expired') which = 'old';
+    if (which !== 'mine') id('which').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === which));
+    if (s === 'reading') { go('reading', false); clearInterval(job); part = 56; id('bar').value = 56; id('bar-t').textContent = 'Reading'; return; }
+    go({ 'first-time': 'first', moved: 'moved', passed: 'passed', 'other-card': 'other', expired: 'old', 'cannot-read': 'none', 'other-ways': 'ways' }[s] ?? 'hold', false);
+  });
+</script>
+</body>
+</html>

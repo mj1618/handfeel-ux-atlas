@@ -3,7 +3,7 @@
 
 Choose card, wallet, bank or invoice; only the chosen one opens.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to six ways to pay, where different customers prefer different ones.
@@ -86,8 +86,8 @@ The same list at full width. Fields lose their indent, and the button is full wi
 - [Radio with conditional fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
 - [Invoice with payment panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/invoice-with-pay-panel.md) in Pay an invoice online: The whole invoice on the left, the amount and the ways to pay on the right.
 - Alternative to [Card details form](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/stacked-card-form.md): Number, expiry, security code and name, each in its own labelled field.
+- Alternative to [Card form with instalments](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/instalments-with-the-card.md): Type a credit card, then choose to pay it all now or in 3, 6 or 12 monthly payments.
 - Alternative to [Pay part with a gift card](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers/pay-part-with-gift-card.md) in Gift cards and vouchers: Tick the gift card at checkout, and choose another way to pay for the rest.
-- Alternative to [Bank account and direct debit](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/bank-account-mandate.md): Enter bank details, have the name checked, then allow clearly written terms.
 
 ## Tested by agents, not by people
 

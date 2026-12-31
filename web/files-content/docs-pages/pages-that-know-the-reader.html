@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs that change with the reader</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option: header, text, code, lists of facts ---- */
+/* Room for the header is a margin on the targets, not padding on the page: with padding, focus or a letter typed in the header itself scrolls the page. */
+html { --under: 80px; overflow-anchor: none; } main :is([id], a, button, summary, pre, input, select) { scroll-margin-top: var(--under); } main .where, main :is(.tree, .toc, .calls, .parts, .pane, .others) :is([id], a, button, summary, pre) { scroll-margin-top: 0; } body { background: var(--surface); }
+.skip { position: absolute; left: 8px; top: 8px; z-index: 40; padding: 8px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); transform: translateY(-80px); } .skip:focus { transform: none; }
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--sp-3); height: 56px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); background: var(--surface); }
+.top__brand { display: flex; align-items: center; gap: 10px; min-height: 40px; color: var(--text); font-weight: var(--fw-strong); text-decoration: none; white-space: nowrap; } .top__brand small { color: var(--text-muted); font-size: inherit; font-weight: var(--fw-regular); }
+.top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+.find { display: flex; align-items: center; gap: 8px; width: 280px; min-height: var(--h-lg); padding: 0 8px 0 10px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); color: var(--text-muted); text-align: left; cursor: pointer; } .find:hover { background: var(--wash-1); } .find span { flex: 1; }
+.only-phone { display: none; }
+.prose { font-size: var(--fs-16); line-height: 26px; } .prose > :first-child { margin-top: 0; } .prose p { margin: 0 0 var(--sp-4); max-width: 68ch; text-wrap: pretty; } .prose :not(pre) > code { white-space: nowrap; }
+h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+.prose h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .prose h3 { margin: var(--sp-6) 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+:is(h1, h2, h3, details, .facts > div, .step)[tabindex="-1"]:focus { outline: 0; }
+.lead { text-wrap: pretty; margin: var(--sp-1) 0 0; max-width: 68ch; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; } .checked { display: flex; flex-wrap: wrap; gap: 0 var(--sp-3); margin: var(--sp-2) 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.addr { display: inline-grid; place-items: center; width: 28px; height: 28px; margin: 0 0 0 4px; padding: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text-muted); vertical-align: -6px; cursor: pointer; opacity: 0; } .addr:hover { background: var(--wash-2); color: var(--text); } :is(h1, h2, h3):hover > .addr, .addr:focus-visible { opacity: 1; }
+.prose .ui-code { margin: 0 0 var(--sp-4); font-size: var(--fs-14); line-height: 20px; } .ui-code__head { gap: 4px; } .ui-code__head > .is-end { margin-left: auto; } .ui-code__head > .ui-btn { margin-left: 0; } .ui-code__title { margin-right: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ui-code pre { max-height: 460px; overflow: auto; } .ui-code pre:focus-visible { outline-offset: -2px; }
+.ln { display: block; margin: 0 -14px; padding: 0 14px; width: max-content; min-width: calc(100% + 28px); } .ln.is-hot { background: var(--wash-accent); } .ln.is-cmd::before { content: "$ "; color: var(--text-muted); }
+.is-wrap .ln { width: auto; white-space: pre-wrap; overflow-wrap: anywhere; } /* a message has to be read to its end */
+.s { color: color-mix(in oklab, var(--accent) 72%, var(--text)); } .k { color: var(--text-muted); }
+.facts { margin: 0 0 var(--sp-4); border-top: 1px solid var(--line); font-size: var(--fs-14); line-height: 20px; } .facts > div { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 2px var(--sp-5); padding: 12px 0; border-bottom: 1px solid var(--line); } .facts dt { display: grid; gap: 2px; align-content: start; justify-items: start; } .facts dt a { display: inline-block; min-height: 24px; margin-bottom: -4px; color: var(--text); text-decoration: none; font-weight: var(--fw-medium); } .facts dt a:hover { text-decoration: underline; } .facts dt code { padding: 0; background: none; font-size: 13px; }
+.facts dt small, .facts dd small { color: var(--text-muted); font-size: var(--fs-13); } .facts dd { margin: 0; text-wrap: pretty; } .facts dd small { display: block; margin-top: 2px; } .facts > .is-here { background: var(--wash-accent); box-shadow: -8px 0 var(--wash-accent), 8px 0 var(--wash-accent); }
+[data-version][aria-label*="old"] { margin-left: 4px; background: color-mix(in oklab, var(--warn) 16%, var(--surface)); } .ui-code__head [data-ui-copy] { min-width: 86px; justify-content: flex-end; }
+.old { margin-bottom: var(--sp-6); } .old p { margin: 0 !important; } @media (max-width: 640px) { .old { flex-wrap: wrap; } .old .ui-alert__body { flex: 1 1 calc(100% - 48px); } .old > .ui-btn { margin-left: 30px; } }
+@media (max-width: 640px) { .prose .ui-code pre { font-size: var(--fs-12); } }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-5) 0; border-top: 1px solid var(--line); font-size: var(--fs-14); } .foot p { margin: 0 !important; } .foot form { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-2); width: 100%; } .foot .ui-field { flex: 1 1 260px; }
+@media (max-width: 860px) {
+  html { --under: 72px; } .top { gap: var(--sp-1); padding: 0 var(--sp-2) 0 var(--sp-4); } .top__brand small { display: none; } .find { width: 44px; min-height: 44px; padding: 0; justify-content: center; border-color: transparent; color: var(--text); } .find > :not(.ui-icon) { display: none; } .only-phone { display: revert; } .only-desk { display: none !important; }
+  h1 { font-size: 22px; line-height: 28px; }
+}
+@media (max-width: 640px) { .addr { opacity: 1; width: 44px; height: 44px; margin: -10px 0 -10px -4px; vertical-align: middle; } .facts > div { grid-template-columns: minmax(0, 1fr); } .facts dt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; } .facts dt a { display: inline-block; padding: 12px 0; margin: -12px 0; } }
+
+
+/* ---- this option ---- */
+.cols { display: grid; grid-template-columns: 256px minmax(0, 1fr) 256px; max-width: 1440px; margin: 0 auto; }
+.tree { position: sticky; top: 56px; align-self: start; height: calc(100dvh - 56px); overflow-y: auto; overscroll-behavior: contain; padding: var(--sp-5) var(--sp-3) var(--sp-8) var(--sp-4); border-right: 1px solid var(--line); }
+.tree summary { display: flex; align-items: center; gap: 6px; min-height: var(--h-md); padding: 0 8px; border-radius: var(--r-md); font-weight: var(--fw-strong); cursor: pointer; list-style: none; } .tree summary::-webkit-details-marker { display: none; } .tree summary:hover { background: var(--wash-1); } .tree summary .ui-icon { margin-left: auto; color: var(--text-muted); transition: rotate var(--dur-1); } .tree [open] > summary .ui-icon { rotate: 90deg; }
+.tree details + details { margin-top: var(--sp-2); } .tree ul { margin: 0; padding: 0 0 var(--sp-2); list-style: none; } .tree a { display: flex; align-items: center; min-height: var(--h-md); padding: 5px 8px 5px 16px; border-radius: var(--r-md); color: var(--text-muted); text-decoration: none; } .tree a:hover { background: var(--wash-1); color: var(--text); } .tree a[aria-current] { background: var(--wash-2); color: var(--text); font-weight: var(--fw-medium); }
+.mid { min-width: 0; padding: var(--sp-8) var(--sp-10) var(--sp-16); } .mid > * { max-width: 720px; margin-inline: auto; } .part { padding-top: var(--sp-10); } .mid .ui-crumbs { margin-bottom: var(--sp-2); }
+.cols__text { grid-column: 2; grid-row: 1; min-width: 0; } .cols > .toc { grid-column: 3; grid-row: 1; }
+.toc { position: sticky; top: 56px; align-self: start; max-height: calc(100dvh - 56px); overflow-y: auto; padding: var(--sp-8) var(--sp-5) var(--sp-8) 0; } .toc h2 { margin: 0 0 var(--sp-2); padding-left: 12px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); }
+.toc ul { margin: 0; padding: 0; list-style: none; } .toc a { display: block; padding: 5px 8px 5px 10px; border-left: 2px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-decoration: none; } .toc a:hover { color: var(--text); border-color: var(--line-press); } .toc a[aria-current] { color: var(--text); font-weight: var(--fw-strong); border-color: var(--text); } .toc a:focus-visible { outline-offset: -2px; }
+.where { display: none; }
+@media (max-width: 1120px) { .cols { grid-template-columns: 232px minmax(0, 1fr); } .cols > .toc { display: none; } .where { display: flex; position: sticky; top: 56px; z-index: 6; align-items: center; gap: var(--sp-2); width: 100%; max-width: none; min-height: 48px; margin: 0; padding: 0 var(--sp-6); border: 0; border-bottom: 1px solid var(--line); background: var(--surface); color: var(--text); text-align: left; cursor: pointer; } .where b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--fw-medium); } .where span { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; } .where:focus-visible { outline-offset: -3px; } .mid { padding-top: var(--sp-6); } html { --under: 124px; } }
+@media (max-width: 860px) { .top { padding-left: var(--sp-2); } .cols { display: block; } .cols > .tree { display: none; } .mid { padding: var(--sp-5) var(--sp-4) var(--sp-12); } .where { padding: 0 var(--sp-4); } .turn { grid-template-columns: 1fr; } .turn .is-next { grid-column: 1; } }
+#tree-drawer .tree { position: static; height: auto; padding: 0; border: 0; } #tree-drawer .tree :is(summary, a) { min-height: 44px; } #toc-sheet .toc { position: static; max-height: none; padding: 0; } #toc-sheet .toc h2 { display: none; } #toc-sheet .toc a { padding: 12px; font-size: var(--fs-14); }
+.for { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-3); margin-top: var(--sp-4); padding: 10px 14px; border-radius: var(--r-md); background: var(--wash-accent); font-size: var(--fs-14); line-height: 20px; } .for p { flex: 1 1 260px; margin: 0; } .for b { font-weight: var(--fw-strong); }
+.mine { border-radius: 3px; background: var(--wash-accent); box-shadow: 0 0 0 2px var(--wash-accent); }
+.left { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-3); margin-top: var(--sp-10); padding-top: var(--sp-4); border-top: 1px solid var(--line); font-size: var(--fs-14); line-height: 20px; color: var(--text-muted); } .left p { margin: 0; flex: 1 1 260px; }
+.tree__off .ui-link { min-height: 24px; padding-block: 2px; } .tree__off { margin: var(--sp-4) 8px 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .tree a .ui-badge, .toc a .ui-badge { margin-left: 6px; }
+.plans { width: 100%; max-width: 520px; margin: 0 0 var(--sp-4); border-collapse: collapse; font-size: var(--fs-14); line-height: 20px; } .plans :is(th, td) { padding: 9px 16px 9px 0; border-bottom: 1px solid var(--line); text-align: left; font-variant-numeric: tabular-nums; } .plans th { font-weight: var(--fw-medium); }
+#who { width: min(360px, calc(100vw - 32px)); } #who dl { margin: 0; } #who h2 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); }
+.me { max-width: 240px; } .me > span { overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 860px) { .me > span { display: none; } .me { width: 44px; min-height: 44px; padding: 0; justify-content: center; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top"><button class="ui-btn ui-btn--ghost ui-btn--icon only-phone" data-ui-dialog="tree-drawer" aria-label="All pages"><i data-ui-icon="menu"></i></button><a class="top__brand" href="#top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span><span>Harrow <small>API docs</small></span></a>
+  <div class="top__end"><button class="ui-btn me" id="me" data-ui-popover="who" data-ui-align="end"><i data-ui-icon="user sm"></i><span id="me-n"></span></button></div></header>
+<main id="main" tabindex="-1" style="outline:0"><div class="cols" id="cols"></div></main>
+<div class="ui-popover ui-popover--sheet" id="who" popover aria-label="Who these pages are for"><div class="ui-stack" id="who-in"></div></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="tree-drawer" aria-label="All pages"><div class="ui-dialog__head"><h2 class="ui-dialog__title">All pages</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="drawer-in"></div></dialog>
+<script>
+/* What the product already knows about the person who is signed in. Nobody fills this in for the docs. */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const READERS = {
+  starter: { name: 'Bellbird Homewares', plan: 'Starter', version: 'v2', shop: 'bellbird', key: 'test_bb_41f7', lang: 'Python', role: 'Developer', pick: 'Your account', note: 'Starter plan' },
+  plus: { name: 'Bellbird Homewares', plan: 'Plus', version: 'v2', shop: 'bellbird', key: 'test_bb_41f7', lang: 'Python', role: 'Developer', pick: 'The same shop on Plus', note: 'See what an upgrade would add' },
+  out: { plan: '', version: 'v2', shop: 'YOUR_SHOP', key: 'YOUR_KEY', lang: 'curl', pick: 'Someone not signed in', note: 'Every plan side by side' } };
+const PLANS = { Starter: ['60', '50'], Plus: ['600', '250'], Enterprise: ['3,000', '250'] }, NEEDS = 'Plus';
+let who = ui.state === 'plus' ? 'plus' : ui.state === 'signed-out' ? 'out' : 'starter', all = ui.state === 'everything', met = null;
+const R = () => READERS[who], out = () => who === 'out', has = (x) => !x.needs || out() || R().plan === x.needs;
+const mine = (t) => (out() ? esc(t) : `<span class="mine">${esc(t)}</span>`), badge = (x) => (x.needs && (out() || !has(x)) ? ` <span class="ui-badge">${x.needs} plan</span>` : '');
+const code = (title, lines, copy) => `<div class="ui-code"><div class="ui-code__head"><span class="ui-code__title">${title}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="${esc(copy)}">Copy</button></div><pre tabindex="0"><code>${lines.map((l) => `<span class="ln">${l}</span>`).join('')}</code></pre></div>`;
+function request(path, args) {
+  const r = R(), url = `https://${r.shop === 'YOUR_SHOP' ? 'YOUR_SHOP' : r.shop}.harrow.example/v2/${path}`, host = `https://${mine(r.shop)}.harrow.example/v2/${path}`;
+  if (r.lang === 'Python') return code('Request, Python', ['<span class="k">import</span> requests', '&nbsp;', 'r = requests.get(', `    <span class="s">"${host}"</span>,`, `    headers={<span class="s">"Authorization"</span>: <span class="s">"Bearer ${mine(r.key)}"</span>},`, `    params={<span class="s">"${args[0]}"</span>: <span class="s">"${args[1]}"</span>},`, ')', 'print(r.json())'], `import requests
+
+r = requests.get(
+    "${url}",
+    headers={"Authorization": "Bearer ${r.key}"},
+    params={"${args[0]}": "${args[1]}"},
+)
+print(r.json())`);
+  return code('Request, curl', [`curl -G ${host} \\`, `  -H <span class="s">"Authorization: Bearer ${mine(r.key)}"</span> \\`, `  -d ${args[0]}=${args[1]}`], `curl -G ${url} \\
+  -H "Authorization: Bearer ${r.key}" \\
+  -d ${args[0]}=${args[1]}`);
+}
+/* The page. A part with "needs" is left out for plans that do not have it. */
+const PARTS = [
+  { id: 'send', h: 'Send a request', html: () => `<p>One request gives you the newest orders of ${out() ? 'your shop' : `<b>${esc(R().name)}</b>`}. ${out() ? 'Put in your own shop name and key.' : 'Your shop and your test key are already in it.'}</p>${request('orders', ['status', 'open'])}` },
+  { id: 'limits', h: 'Limits', html: () => out() ? `<p>How many requests you can send depends on the plan.</p><table class="plans"><thead><tr><th>Plan</th><th>Requests a minute</th><th>Orders in one answer</th></tr></thead><tbody>${Object.entries(PLANS).map(([n, [a, b]]) => `<tr><th scope="row">${n}</th><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table>` : `<p>You can send <span class="mine"><b>${PLANS[R().plan][0]} requests a minute</b></span> and get up to <span class="mine"><b>${PLANS[R().plan][1]} orders</b></span> in one answer. After that the answer is <code>429</code> until the next minute begins.</p>` },
+  { id: 'webhooks', h: 'Get told about new orders', needs: NEEDS, html: () => `<p>With a webhook you do not have to ask. We call your address within five seconds of each new order.</p>${request('webhooks', ['event', 'order.created'])}` },
+  { id: 'export', h: 'Export a whole year', needs: NEEDS, html: () => '<p>One request makes a file with up to a million orders. The link to it comes by email and works for seven days.</p>' },
+  { id: 'errors', h: 'If it does not work', html: () => `<dl class="facts"><div><dt><code>401</code></dt><dd>The key is wrong or was switched off.${out() ? '' : ' Yours was last used today at 9:14 am, so it works.'}</dd></div><div><dt><code>429</code></dt><dd>Too many requests. Wait for the next minute.</dd></div></dl>` }];
+const TREE = [['Get started', [['Your first request'], ['Test and live keys']]], ['Orders', [['List orders', '', 1], ['Get one order'], ['Webhooks', NEEDS], ['Bulk export', NEEDS]]], ['Shops', [['Products and stock'], ['Several shops in one account', NEEDS]]]].map(([g, l]) => [g, l.map(([n, needs, now]) => ({ n, needs, now }))]);
+const seen = (x) => all || has(x) || met === x.id;
+const tree = () => { const gone = TREE.flatMap((g) => g[1]).filter((x) => !seen(x)).length; return `<nav class="tree" aria-label="All pages">${TREE.map(([g, l]) => `<details open><summary>${g}<i data-ui-icon="chevron-right sm"></i></summary><ul>${l.filter(seen).map((x) => `<li><a href="#top"${x.now ? ' aria-current="page"' : ''}>${x.n}${badge(x)}</a></li>`).join('')}</ul></details>`).join('')}${gone ? `<p class="tree__off">${gone} pages are not on your plan. <button class="ui-link" type="button" data-all>Show them</button></p>` : ''}</nav>`; };
+function draw() {
+  const r = R(), parts = PARTS.filter(seen), gone = PARTS.filter((x) => !seen(x)), extra = PARTS.filter((x) => !has(x));
+  $('me-n').textContent = out() ? 'Sign in' : r.name; $('me').setAttribute('aria-label', out() ? 'Not signed in. Who these pages are for' : `${r.name}, ${r.plan} plan. Who these pages are for`);
+  $('cols').innerHTML = `${tree()}<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul>${parts.map((x) => `<li><a href="#${x.id}">${x.h}${badge(x)}</a></li>`).join('')}</ul></nav><div class="cols__text"><article class="mid prose"><header id="top"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li>Orders</li><li aria-current="page">List orders</li></ol></nav><h1 tabindex="-1">List orders</h1><p class="lead">Get the orders of your shop, filtered by status, date or customer.</p>
+    <div class="for">${out() ? '<p><b>For every plan.</b> Sign in to see only what applies to your shop, with your own key in the examples.</p><button class="ui-btn ui-btn--sm" type="button" data-in>Sign in</button>' : all && extra.length ? `<p><b>Everything is shown</b>, also ${extra.length} parts that the ${r.plan} plan does not have</p><button class="ui-btn ui-btn--sm" type="button" data-mine>Only what I can use</button>` : `<p><b>Shown for ${esc(r.name)}</b>, ${r.plan} plan, ${r.version}, ${r.lang}${gone.length ? `. ${gone.length} ${gone.length === 1 ? 'part' : 'parts'} left out` : ''}</p><button class="ui-btn ui-btn--sm" type="button" data-ui-popover="who" data-ui-align="end" id="why">Change</button>`}</div></header>
+    ${parts.map((x) => `<section class="part" aria-labelledby="${x.id}"><h2 id="${x.id}" tabindex="-1">${x.h}${badge(x)}</h2>${!has(x) ? `<p class="ui-small ui-muted">${met === x.id && !all ? 'A link brought you to a part that your plan does not have.' : 'Not on your plan.'} <a class="ui-link" href="#plans">Compare the plans</a></p>` : ''}${x.html()}</section>`).join('')}
+    ${gone.length ? `<div class="left" id="left"><p>${gone.length} ${gone.length === 1 ? 'part is' : 'parts are'} left out because ${gone.length === 1 ? 'it needs' : 'they need'} the ${NEEDS} plan: ${gone.map((x) => x.h.toLowerCase()).join(', ')}.</p><button class="ui-btn ui-btn--sm" type="button" data-all>Show everything</button></div>` : ''}</article></div>`;
+  $('drawer-in').innerHTML = tree(); $('drawer-in').querySelectorAll('[id]').forEach((x) => x.removeAttribute('id'));
+  $('who-in').innerHTML = `<h2>${out() ? 'You are not signed in' : 'Taken from your account'}</h2>${out() ? '<p class="ui-small ui-muted">Nothing is known, so nothing is left out.</p>' : `<dl class="ui-dl ui-dl--start"><dt>Shop</dt><dd>${esc(r.name)}</dd><dt>Plan</dt><dd>${r.plan}</dd><dt>API version</dt><dd>${r.version}, from your last request</dd><dt>Language</dt><dd>${r.lang}, from your last copy</dd></dl>`}
+    <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="See the page as">${Object.entries(READERS).map(([k, x]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="as" value="${k}"${k === who ? ' checked' : ''}><span class="ui-choice__text"><span>${x.pick}</span><span class="ui-small ui-muted">${x.note}</span></span></label>`).join('')}</div>`;
+  ui.enhance($('cols')); ui.enhance($('drawer-in'));
+}
+/* What changes keeps its place: the heading that was at the top of the window stays there */
+function keepPlace(f) { const at = [...document.querySelectorAll('.part h2')].find((x) => x.getBoundingClientRect().top > 60), y = at?.getBoundingClientRect().top; f(); draw(); const now = at && $(at.id); if (now && scrollY) scrollBy({ top: now.getBoundingClientRect().top - y, behavior: 'instant' }); }
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-all]')) { const from = !!e.target.closest('.left'); keepPlace(() => { all = true; }); ui.close('tree-drawer'); if (from) { $('webhooks').focus({ preventScroll: true }); $('webhooks').scrollIntoView({ block: 'start' }); } ui.say('Everything is shown'); }
+  if (e.target.closest('[data-mine]')) { keepPlace(() => { all = false; met = null; }); $('why')?.focus({ preventScroll: true }); ui.say('Only what is on your plan'); }
+  if (e.target.closest('[data-in]')) { who = 'starter'; draw(); $('why').focus(); ui.toast('Signed in as Bellbird Homewares'); }
+  const a = e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute('href').slice(1); if (id === 'plans') { e.preventDefault(); ui.toast('The plans page opens here'); } else if (a.closest('.tree')) { e.preventDefault(); if (!a.hasAttribute('aria-current')) ui.toast(`“${a.firstChild.textContent}” opens here, for ${out() ? 'every plan' : `the ${R().plan} plan`}`); ui.close('tree-drawer'); }
+});
+$('who-in').addEventListener('change', (e) => { const v = e.target.value; keepPlace(() => { who = v; all = false; met = null; }); $('who-in').querySelector(`[value=${v}]`).focus({ preventScroll: true }); ui.say(`Shown for ${READERS[v].pick}`); });
+/* The page was drawn again while the box was open: the focus goes to the button that opened it, or to what stands in its place */
+$('who').addEventListener('toggle', (e) => { if (e.newState === 'closed') setTimeout(() => { if (document.activeElement === document.body) document.querySelector('.for .ui-btn').focus({ preventScroll: true }); }, 30); });
+/* A link to a part that is left out still works: the part is shown, with the reason why it was not there */
+const arrive = () => { const x = PARTS.find((p) => p.id === location.hash.slice(1)); if (x && !seen(x)) { met = x.id; draw(); } if (x) { $(x.id).scrollIntoView(); $(x.id).focus({ preventScroll: true }); } };
+draw(); if (ui.state === 'linked-part') { met = 'webhooks'; draw(); addEventListener('load', () => $('webhooks').scrollIntoView()); } addEventListener('hashchange', arrive); addEventListener('load', arrive);
+</script>
+</body>
+</html>

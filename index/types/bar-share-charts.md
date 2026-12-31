@@ -3,8 +3,8 @@
 
 Let someone compare a handful of things, or see what makes up a whole.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: bar-share-charts/pie-and-donut, bar-share-charts/press-a-bar-to-go-deeper, bar-share-charts/top-few-and-the-rest, bar-share-charts/money-in-and-out, bar-share-charts/satisfaction-score.
-12 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: bar chart, column chart, bar list, pie chart, donut, stacked bar, grouped bar, clustered column, 100% stacked, proportion bar, bullet chart, budget vs actual, goal line, waterfall, bridge chart, treemap, outliers, pie and donut chart, doughnut chart, ring chart, drill-down chart, drilldown, drill through, interactive bar chart, top N chart, top 10 with others, other bucket, long tail bar, cash flow chart, cash in and out chart, income and expense chart, diverging bar chart, Sankey diagram, NPS chart, net promoter score, CSAT chart, satisfaction gauge.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: bar-share-charts/pie-and-donut, bar-share-charts/press-a-bar-to-go-deeper, bar-share-charts/top-few-and-the-rest, bar-share-charts/money-in-and-out, bar-share-charts/satisfaction-score, bar-share-charts/marked-part-against-the-rest.
+13 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: bar chart, column chart, bar list, pie chart, donut, stacked bar, grouped bar, clustered column, 100% stacked, proportion bar, bullet chart, budget vs actual, goal line, waterfall, bridge chart, treemap, outliers, pie and donut chart, doughnut chart, ring chart, drill-down chart, drilldown, drill through, interactive bar chart, top N chart, top 10 with others, other bucket, long tail bar, cash flow chart, cash in and out chart, income and expense chart, diverging bar chart, Sankey diagram, NPS chart, net promoter score, CSAT chart, satisfaction gauge, compare selection to baseline, outlier analysis, explain the difference, selection vs rest, scatter plot selection.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people see a figure and ask what is behind it: **Drill-down chart** (`press-a-bar-to-go-deeper`). Each press opens one bar, and the last one shows the orders themselves.
 - If a few very large orders can decide the ranking: **Bars with one-off orders marked** (`one-off-orders-apart`). People see the lucky order before they act on the order of the bars.
 - If there are hundreds of parts in levels, and you want to see all of them at once: **Treemap with drill-down** (`blocks-you-enter`). Blocks fit far more parts than bars, and one press goes a level in.
+- If a group of points stands out and nobody knows what they have in common: **Selected points compared with the rest** (`marked-part-against-the-rest`). It goes through every field for you and puts the largest difference first. A drill-down only opens what you already suspect.
 
 ## Compare
 
@@ -36,6 +37,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Waterfall chart | Why did it change? | Up to about 10 steps | Good between steps | Some: floating bars | Rows, details open below | High |
 | Cash flow chart | More in or more out? | 12 months, 2 bars each | Good, net is written | A little: two colours | Months become rows | Medium |
 | Net Promoter Score chart | How happy are people? | One score, 3 parts | Good, all is written | Some: how it is counted | Parts named under the bar | Medium |
+| Selected points compared with the rest | What do these have in common? | Hundreds, in two groups | Good, all is written | Some: marked and rest | Fields one below another | High: needs single records |
 | Treemap with drill-down | What is inside what? | Hundreds, in levels | Poor by area alone | Some: area, levels | List does most of the work | High |
 | Bars with one-off orders marked | Is the ranking real? | Up to about 10 | Very good | A little: striped part | Name above bar | Medium: needs single orders |
 
@@ -91,12 +93,17 @@ Two bars a month, money in and money out, with what is left written under them. 
 One large score beside a bar of its three groups, and how many people gave each answer. Best for: Survey results with one question asked again and again: NPS, CSAT, support ratings, staff surveys. Avoid when: There are fewer than 30 answers: read them one by one. For stars on a product page use ratings/reviews-with-spread.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/satisfaction-score.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/previews/satisfaction-score.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/previews/satisfaction-score-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/satisfaction-score.html)
 
-### 11. Treemap with drill-down (`blocks-you-enter`)
+### 11. Selected points compared with the rest (`marked-part-against-the-rest`)
+
+Drag a frame around the odd points: bars show what they have in common and the others do not. Best for: Finding the cause of late orders, slow pages or returns when each record has many fields. Avoid when: There are only a few records, or only one or two facts are known about each.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/marked-part-against-the-rest.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/previews/marked-part-against-the-rest.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/previews/marked-part-against-the-rest-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/marked-part-against-the-rest.html)
+
+### 12. Treemap with drill-down (`blocks-you-enter`)
 
 Larger share, larger block. Press a block to see what is inside it. Best for: Two or three levels with many parts: costs, storage, products in categories, pages in sections. Avoid when: People need to compare exactly, there is one level only, or amounts can be negative. In the test: Pleasant to walk through. Map and list light up together, and the way back is always clear.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/blocks-you-enter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/previews/blocks-you-enter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/previews/blocks-you-enter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/blocks-you-enter.html)
 
-### 12. Bars with one-off orders marked (`one-off-orders-apart`)
+### 13. Bars with one-off orders marked (`one-off-orders-apart`)
 
 New idea, not seen in a product yet. Striped parts are single large orders. Switch them off and the ranking changes. Best for: Sales, donations or usage where one customer can lift a whole row: shops with trade orders, agencies, charities. Avoid when: Most of the income is large single orders anyway, or you only have totals. In the test: A ranked chart that admits what it rests on. The rows changing places makes the point at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/one-off-orders-apart.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/previews/one-off-orders-apart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/previews/one-off-orders-apart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/bar-share-charts/one-off-orders-apart.html)

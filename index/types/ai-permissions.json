@@ -3,7 +3,7 @@
  "name": "AI approvals and permissions",
  "section": "ai",
  "job": "Let an AI assistant do work for you, and be asked before it does something that matters.",
- "summary": "Allow prompts, editable previews, batch approval, permission modes, a trial on past cases, and memory prompts.",
+ "summary": "Allow prompts, editable previews, batch approval, rules per action, modes, a second AI, past cases, and memory.",
  "usefulness": 57,
  "aka": [
   "human in the loop",
@@ -20,7 +20,15 @@
   "AI memory",
   "guardrails",
   "HITL",
-  "asking before acting"
+  "asking before acting",
+  "agent profiles",
+  "autonomy profile",
+  "permission rules",
+  "allowlist",
+  "auto review",
+  "AI reviewer",
+  "approve for me",
+  "automatic approval check"
  ],
  "tags": [
   "ai",
@@ -29,7 +37,9 @@
   "permission",
   "trust",
   "memory",
-  "undo"
+  "undo",
+  "rules",
+  "review"
  ],
  "decide": [
   {
@@ -61,6 +71,16 @@
    "if": "The assistant learns facts about customers and habits",
    "use": "remember-this",
    "because": "A wrong fact that nobody saw spoils every later answer. A sentence is quickly checked."
+  },
+  {
+   "if": "Some kinds of action are always fine and others never",
+   "use": "a-rule-per-kind-of-action",
+   "because": "Each kind gets Allow, Ask or Never once. Two sets, careful and free, cover most jobs."
+  },
+  {
+   "if": "Long jobs must run on, but a wrong action would hurt",
+   "use": "second-ai-checks",
+   "because": "Each action is compared with the request and the records. People look only at what was refused."
   }
  ],
  "compare": {
@@ -120,6 +140,22 @@
     "Offered too often",
     "Very good",
     "Small, plus a list"
+   ],
+   "a-rule-per-kind-of-action": [
+    "Every action of one kind",
+    "Yes, the rules, at any time",
+    "As many as your rules say",
+    "A rule too wide, long forgotten",
+    "Good, one long list",
+    "Medium: sort all actions by kind"
+   ],
+   "second-ai-checks": [
+    "Whatever passes the check",
+    "Refused ones, in words",
+    "Only when it refuses",
+    "The checker can be wrong too",
+    "Very good, one card",
+    "Large: a second model, its rules"
    ]
   }
  },
@@ -145,7 +181,9 @@
   "A no that ends the job. Let people say what to do instead, and go on with the rest.",
   "Two people answer the same question. The first answer closes it for everyone and shows the name.",
   "Shift+Tab to change the mode on a web page: it breaks moving backwards with the keyboard.",
-  "Saving facts about people in silence. They find out when an answer is strange."
+  "Saving facts about people in silence. They find out when an answer is strange.",
+  "A check by another AI sold as safe. It makes mistakes too: keep money, deleting and company limits outside of it.",
+  "A check that did not answer counted as a yes. No answer means the action does not run."
  ],
  "usedIn": [
   "ai-assistant-pages",
@@ -260,6 +298,30 @@
    "publisher": "OpenAI",
    "howUsed": "Controls to see, correct, delete and switch off memory; deleting a chat does not delete what was remembered from it.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Auto-review",
+   "url": "https://learn.chatgpt.com/docs/sandboxing/auto-review.md",
+   "publisher": "OpenAI",
+   "howUsed": "A separate AI reviewer looks at each action that needs a yes. A refusal goes back with its reason, people can allow one retry of that exact action, and a check that times out does not run. Basis for second-ai-checks.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Configure auto mode",
+   "url": "https://code.claude.com/docs/en/auto-mode-config.md",
+   "publisher": "Anthropic",
+   "howUsed": "A list of recently blocked actions, where one can be allowed for a retry that is checked again.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Profiles & Permissions",
+   "url": "https://docs.warp.dev/agents/capabilities/agent-profiles-permissions/",
+   "publisher": "Warp",
+   "howUsed": "Named profiles, each with a level for every kind of action, copied from a default, and a list that always asks. Basis for a-rule-per-kind-of-action.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -405,7 +467,7 @@
      "as": "alternative"
     },
     {
-     "ref": "ai-settings/ai-connectors-list",
+     "ref": "ai-permissions/a-rule-per-kind-of-action",
      "as": "alternative"
     }
    ],
@@ -569,6 +631,125 @@
     573
    ],
    "previewPhone": "web/ai/ai-permissions/previews/this-act-this-effect-phone.jpg"
+  },
+  {
+   "id": "a-rule-per-kind-of-action",
+   "name": "Permission rules per action",
+   "usefulness": 50,
+   "idea": "A list of kinds of action, each set to Allow, Ask or Never. Save sets and pick one for each chat.",
+   "bestFor": "Teams and people who work with an assistant every day and know which actions they trust it with.",
+   "avoidWhen": "People try the assistant for the first time: they cannot know the answers yet. Start with allow-once-or-always and let its “always” fill these rules.",
+   "tradeoffs": {
+    "gains": [
+     "Everything it may do can be read on one page",
+     "The same question never comes twice",
+     "A careful and a free set are one press apart"
+    ],
+    "costs": [
+     "Has to be set before its use is felt",
+     "A kind can hide very different actions",
+     "Nobody comes back to look at old rules"
+    ]
+   },
+   "seenIn": [
+    "Warp agent profiles",
+    "Claude connectors (Always allow, Always ask, Blocked)",
+    "ChatGPT app permissions"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Heading “What the assistant may do” and one line",
+     "The sets as a row of buttons: Careful, Free, own ones. Then New set, and a menu to rename, reset or delete",
+     "One row for each kind of action: Read, Write drafts, Send emails, Change records, Refund or pay, Delete. Name, examples, and Allow, Ask, Never at the right",
+     "Below a rule that is on Allow: its exception, “Always ask when the address is new”",
+     "At the right a chat with the chosen set: a job of five steps, and for each step whether it does it, asks or will not. Below, how often it would ask"
+    ],
+    "flow": [
+     "Pick a set. The rules and the example job follow",
+     "Press Ask or Never on a row. It is saved at once with Undo, and the example job changes",
+     "New set: give it a name. It starts as a copy of the set in view",
+     "In a chat pick the set in the message box. A new chat starts with Careful",
+     "During work: Allow runs, Ask stops with Skip and Allow once, Never is left out and said at the end"
+    ],
+    "behaviour": [
+     "The strictest rule wins: company rule, then Never, then Ask, then Allow",
+     "Refund or pay has no Allow. Money is asked for every time",
+     "A company rule shows a lock, the rule in words and who set it, instead of buttons",
+     "A step that is two kinds at once takes the stricter rule",
+     "A new kind of action starts on Ask in every set and is marked New",
+     "Changing a rule counts from the next action on, also in chats that are open",
+     "Careful and Free cannot be deleted, only set back. Chats of a deleted set fall back to Careful",
+     "“Always allow” in a question in the chat changes the rule here, and says so",
+     "Two sets cannot have the same name"
+    ],
+    "states": [
+     "default: Careful, asks once in the example job",
+     "free-set: Free, asks twice, exception for new addresses",
+     "own-set: a third set, Month end",
+     "running: the job waits for an answer at a step on Ask",
+     "company-rule: Delete is locked by the company"
+    ],
+    "keyboard": [
+     "Tab: from one button to the next, Enter or Space chooses",
+     "After a change the focus stays on the chosen rule",
+     "Enter in the name: makes the set"
+    ],
+    "phone": "Each kind takes two lines: name and examples, then Allow, Ask and Never in full width. The example job stands below the rules.",
+    "a11y": [
+     "Each row of buttons is a group with the name of the kind, and the chosen one is pressed",
+     "A lock is followed by words",
+     "How often it would ask is a polite live region"
+    ],
+    "copy": [
+     "Name what happens: “Send emails”, not “gmail.send”",
+     "Allow, Ask, Never: three words, the same in every row",
+     "Examples below each name, so that nobody has to guess what belongs to it"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same list in Settings. In a chat the sets open as a sheet from the message box"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A settings file with three lists: allow, ask, deny"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Use the careful rules.” Changing single rules is left to a screen"
+    }
+   ],
+   "alternatives": [
+    "permission-mode",
+    "allow-once-or-always",
+    "permissions",
+    "second-ai-checks"
+   ],
+   "states": [
+    "default",
+    "free-set",
+    "own-set",
+    "running",
+    "company-rule"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/ai/ai-permissions/a-rule-per-kind-of-action.html",
+   "preview": "web/ai/ai-permissions/previews/a-rule-per-kind-of-action.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/ai/ai-permissions/previews/a-rule-per-kind-of-action-phone.jpg"
   },
   {
    "id": "batch-approval",
@@ -847,7 +1028,7 @@
      "as": "alternative"
     },
     {
-     "ref": "ai-settings/ai-access-by-team",
+     "ref": "ai-permissions/a-rule-per-kind-of-action",
      "as": "alternative"
     }
    ],
@@ -858,6 +1039,128 @@
     620
    ],
    "previewPhone": "web/ai/ai-permissions/previews/permission-mode-phone.jpg"
+  },
+  {
+   "id": "second-ai-checks",
+   "name": "A second AI checks",
+   "usefulness": 42,
+   "idea": "A second AI looks at each action before it runs. You are asked only when it refuses one.",
+   "bestFor": "Long jobs with many small actions that nobody wants to approve one by one, by people who will look at a refusal.",
+   "avoidWhen": "One wrong action cannot be repaired, or the law asks for a yes from a person. The checker makes mistakes too.",
+   "tradeoffs": {
+    "gains": [
+     "Work runs on, and still each action was looked at",
+     "Refusals come with a reason, so the look is worth it",
+     "Many mistakes are corrected before anybody sees them"
+    ],
+    "costs": [
+     "Each action takes a second or two longer and costs a second model",
+     "It can let a wrong one through, or stop a right one",
+     "People trust it more than they should"
+    ]
+   },
+   "seenIn": [
+    "ChatGPT and Codex (Approve for me)",
+    "Claude Code (auto mode)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The chat, with the job as a list: one row for each action",
+     "A row that passed: a tick, what was done, “Checked and sent, 10:14 am”, and Details",
+     "A row that was corrected says so: “The first draft had a wrong amount and was corrected”",
+     "A refused row is the only one with colour: “Not sent: reminder to Kestrel Print Studio”, the reason in one or two sentences, and two buttons, Leave it out and Allow this once",
+     "Details: what was compared, line by line with a tick or a cross, and the full text of the email",
+     "In the message box: who says yes, “A second AI checks” or “Ask me each time”"
+    ],
+    "flow": [
+     "The assistant prepares an action. The row says “The second AI is checking” for a second or two",
+     "Passed: it runs, and the next one starts",
+     "Refused: the assistant gets the reason and may try one better version. If that passes too, the row only notes it",
+     "Refused again: the row stops, stays not sent, and asks the person",
+     "Allow this once checks and sends exactly this email. Leave it out goes on without it. Or write in the message box what to change: the new version is checked again"
+    ],
+    "behaviour": [
+     "The checker sees the messages of the person, the exact action and the records it touches. It does not see the reasoning of the first AI, and cannot act itself",
+     "It compares: does it go to the right place, do the facts match the records, was it asked for, may it be undone",
+     "Allow this once covers this one action, unchanged. A changed text is a new action",
+     "A company rule beats the yes of a person: then the card says so and has no Allow button",
+     "No answer within 30 seconds: the action does not run. The card says that this means nothing about the action, with Check again and Decide myself",
+     "After 3 refusals in a row the job stops and asks how to go on",
+     "Money and deleting are asked of the person as well, whatever the checker says",
+     "Changing to “Ask me each time” counts from the next action on",
+     "Buttons on a new card ignore a press in the first 300 ms"
+    ],
+    "states": [
+     "default: three sent, one refused",
+     "checking: the job runs from its start",
+     "details: what was compared and the email",
+     "allowed: sent, marked as refused by the check and allowed by you",
+     "left-out: not sent",
+     "no-answer: the check did not answer, nothing was sent"
+    ],
+    "keyboard": [
+     "Tab: Details of each row, then Leave it out, Allow this once, then the message box",
+     "Enter in the message box: sends what to do instead",
+     "After an answer the focus goes to the list"
+    ],
+    "phone": "The same list. The two buttons of the refused card share the width at 44 px. A refusal while the app is closed comes as one notification with the reason.",
+    "a11y": [
+     "A refusal is read out: what was not sent. Passed actions are not",
+     "The state of each row is in words, the icon only repeats it",
+     "Details buttons are named after the customer"
+    ],
+    "copy": [
+     "Say first what did not happen: “Not sent”",
+     "Give the reason as a fact with its source: “Paul Hendry wrote on 22 December that two boxes are missing”",
+     "“Allow this once”, never “Override”",
+     "“Checked” is not “safe”: do not promise it"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "One notification for each refusal, with the reason and Leave it out. Allowing needs the open app"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "The refusal with Leave it out and Later. Allowing is left to the phone"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A line “blocked” with the reason, and a command that lists the last refusals to allow one"
+    }
+   ],
+   "alternatives": [
+    "permission-mode",
+    "allow-once-or-always",
+    "a-rule-per-kind-of-action",
+    "agent-work"
+   ],
+   "states": [
+    "default",
+    "checking",
+    "details",
+    "allowed",
+    "left-out",
+    "no-answer"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/ai/ai-permissions/second-ai-checks.html",
+   "preview": "web/ai/ai-permissions/previews/second-ai-checks.jpg",
+   "previewSize": [
+    760,
+    740
+   ],
+   "previewPhone": "web/ai/ai-permissions/previews/second-ai-checks-phone.jpg"
   },
   {
    "id": "judged-by-past-cases",

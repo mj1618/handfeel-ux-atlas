@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tally counter</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 760px; margin: 0 auto; padding: 32px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--sp-8); align-items: start; }
+  .stage > section { min-width: 0; }
+  .cap { display: block; margin-bottom: 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 8px; } .top h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .top p { margin: 0; }
+  .pad { display: grid; place-content: center; justify-items: center; gap: 6px; width: 100%; min-height: 176px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--wash-accent); color: var(--text); font: inherit; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  .pad b { font-size: 72px; line-height: 76px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.02em; } .pad span { display: flex; align-items: center; gap: 6px; font-weight: var(--fw-medium); }
+  .pad:hover, .kind:hover { border-color: var(--accent); } .pad:active, .pad.is-hit, .kind:active, .kind.is-hit { background: color-mix(in oklab, var(--accent) 24%, var(--surface)); }
+  .say { min-height: 40px; margin: 8px 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .say.is-warn { color: var(--warn); } .say.is-bad { color: var(--bad); }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .edit { display: grid; align-content: center; min-height: 176px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); box-sizing: border-box; } .edit .ui-row { margin-top: 12px; }
+  .kinds { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; } .kinds li { display: flex; gap: 8px; }
+  .kind { flex: 1; min-width: 0; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 56px; padding: 8px 16px 8px 12px; text-align: left; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--wash-accent); color: var(--text); font: inherit; font-weight: var(--fw-medium); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; } .kind b { font-size: var(--fs-24); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .kinds .ui-btn { flex: none; width: 56px; height: auto; min-height: 56px; touch-action: manipulation; }
+  .sum { display: flex; justify-content: space-between; gap: 12px; margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) { .stage { padding: 20px 16px 32px; } .acts .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage">
+  <section aria-labelledby="one-h"><span class="cap">One thing</span>
+    <div class="top"><h2 id="one-h">Visitors today</h2><p class="ui-small ui-muted" id="room"></p></div>
+    <div id="face"></div>
+    <p class="say" id="say"></p>
+    <div class="acts"><button class="ui-btn" type="button" id="less"><i data-ui-icon="minus sm"></i>Take one off</button><button class="ui-btn" type="button" id="type">Type it</button><button class="ui-btn" type="button" id="reset">Set to zero</button></div>
+  </section>
+  <section aria-labelledby="many-h"><span class="cap">Several kinds, with a total</span>
+    <div class="top"><h2 id="many-h">Cartons received</h2></div>
+    <ul class="kinds" id="kinds"></ul>
+    <p class="sum"><span>Counted</span><span id="total"></span></p>
+    <p class="say" id="left" style="margin-bottom:0"></p>
+  </section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), MAX = 50, DUE = 24;
+  let n = 42, at = '2:14 pm', typing = false, quiet;
+  const kinds = [{ name: 'Undamaged', n: 18 }, { name: 'Damaged', n: 2 }, { name: 'No label', n: 1 }];
+  const clock = () => new Date().toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' }).toLowerCase();
+  const speak = (text) => { clearTimeout(quiet); quiet = setTimeout(() => ui.say(text), 700); }; // after a burst of presses only the last count is read out
+  const hit = (el) => { el.classList.add('is-hit'); setTimeout(() => el.classList.remove('is-hit'), 90); navigator.vibrate?.(8); };
+  const held = (e) => { if (e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault(); }; // one press, one count: a key held down does not run on
+
+  /* ---- one counter: the number itself is the button ---- */
+  function face() {
+    $('face').innerHTML = typing
+      ? '<form class="edit" id="form" novalidate><label class="ui-label" for="num">How many visitors so far?</label><input class="ui-input ui-input--xl" id="num" inputmode="numeric" autocomplete="off" aria-describedby="num-e"><p class="ui-error" id="num-e" hidden><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-alert"/></svg><span>Type a whole number, such as 42.</span></p><div class="ui-row"><button class="ui-btn ui-btn--primary">Use this number</button><button class="ui-btn" type="button" id="cancel">Cancel</button></div></form>'
+      : `<button class="pad" type="button" id="pad" aria-describedby="say"><b id="n"></b><span>${ui.icon('plus', 'sm')}Press for each visitor</span></button>`;
+    document.querySelector('.acts').hidden = typing; $('say').hidden = typing;
+    if (typing) {
+      $('num').value = n; $('num').focus({ preventScroll: true }); $('num').select();
+      $('form').onsubmit = (e) => { e.preventDefault(); const t = $('num').value.replace(/[\s,]/g, ''); if (!/^\d{1,6}$/.test(t)) { $('num').setAttribute('aria-invalid', true); $('num-e').hidden = false; $('num').focus(); return; } const old = n; n = +t; back(); if (old !== n) ui.toast(`Count changed from ${old} to ${n}`, { action: 'Undo', onAction() { n = old; draw(); } }); };
+      $('cancel').onclick = back; $('num').onkeydown = (e) => { if (e.key === 'Escape') { e.preventDefault(); back(); } };
+    } else { $('pad').onclick = () => { n++; at = clock(); hit($('pad')); draw(); speak(`${n} visitors`); }; $('pad').onkeydown = (e) => { held(e); if (['Backspace', '-', 'ArrowDown'].includes(e.key)) { e.preventDefault(); if (!e.repeat) off(); } }; draw(); }
+  }
+  const back = () => { typing = false; face(); $('pad').focus({ preventScroll: true }); };
+  function draw() {
+    if ($('n')) $('n').textContent = n;
+    $('room').textContent = `Room for ${MAX}`; $('less').setAttribute('aria-disabled', !n); $('reset').setAttribute('aria-disabled', !n);
+    const s = $('say'); s.className = 'say' + (n > MAX ? ' is-bad' : n >= MAX - 5 ? ' is-warn' : '');
+    s.textContent = n > MAX ? `${n - MAX} over the limit of ${MAX}. Counting goes on.` : n === MAX ? `The room is full: ${MAX} of ${MAX}.` : n >= MAX - 5 ? `Room for ${MAX - n} more.` : n ? `Last one at ${at}. Saved after every press.` : 'Nobody yet. The first press makes it 1.';
+  }
+  function off() { if (!n) return; n--; draw(); speak(`${n} visitors`); }
+  $('less').onclick = off; $('type').onclick = () => { typing = true; face(); };
+  $('reset').onclick = () => { if (!n) return; const old = n; n = 0; draw(); ui.toast(`Back to zero. It was ${old}`, { action: 'Undo', ms: 10000, onAction() { n += old; draw(); } }); };
+
+  /* ---- several counters side by side ---- */
+  $('kinds').innerHTML = kinds.map((k, i) => `<li><button class="kind" type="button" data-k="${i}">${ui.icon('plus', 'sm')}<span>${k.name}</span><b></b></button><button class="ui-btn ui-btn--icon" type="button" data-off="${i}" aria-label="Take one off ${k.name}">${ui.icon('minus', 'sm')}</button></li>`).join('');
+  function sum() {
+    const t = kinds.reduce((s, k) => s + k.n, 0);
+    kinds.forEach((k, i) => { document.querySelector(`[data-k="${i}"] b`).textContent = k.n; document.querySelector(`[data-off="${i}"]`).setAttribute('aria-disabled', !k.n); });
+    $('total').textContent = `${t} of ${DUE}`; const l = $('left'); l.className = 'say' + (t > DUE ? ' is-bad' : '');
+    l.textContent = t > DUE ? `${t - DUE} more than on the delivery note.` : t === DUE ? 'All there.' : `${DUE - t} still to come, by the delivery note.`; return t;
+  }
+  $('kinds').addEventListener('keydown', held);
+  $('kinds').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const k = kinds[b.dataset.k ?? b.dataset.off]; if (b.dataset.off) { if (!k.n) return; k.n--; } else { k.n++; hit(b); } speak(`${k.name} ${k.n}, ${sum()} in all`); });
+
+  if (ui.state === 'zero') { n = 0; kinds.forEach((k) => { k.n = 0; }); }
+  if (ui.state === 'full') { n = MAX; kinds[0].n = 21; }
+  if (ui.state === 'over') { n = MAX + 2; kinds[0].n = 23; }
+  if (ui.state === 'typing') typing = true;
+  face(); draw(); sum();
+});
+</script>
+</body>
+</html>

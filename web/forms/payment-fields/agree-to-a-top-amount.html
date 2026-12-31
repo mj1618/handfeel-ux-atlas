@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agree to a top amount</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, p, ul, dl, dd { margin: 0; }
+  main { max-width: 900px; margin-inline: auto; padding: 32px 24px 40px; }
+  h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } [tabindex="-1"]:focus { outline: 0; }
+  .lead { margin-top: 4px; color: var(--text-muted); max-width: 62ch; text-wrap: pretty; }
+  .two { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 48px; align-items: start; }
+  .stack { display: grid; gap: 20px; }
+  .most .ui-control { height: 56px; } .most .ui-input { font-size: var(--fs-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; min-width: 0; } .most .ui-control__affix { font-size: var(--fs-16); }
+  .quick { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rules { padding: 0; list-style: none; display: grid; gap: 8px; } .rules li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; line-height: 20px; } .rules .ui-icon { color: var(--text-muted); }
+  .go { display: grid; gap: 8px; }
+  .month { display: grid; gap: 12px; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px 20px 8px; }
+  .month__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
+  /* The limit is the whole track. What was taken fills it, and what would go over stands outside it. */
+  .bar { display: flex; height: 12px; gap: 2px; border-radius: 6px; background: var(--surface-2); overflow: clip; } .bar i { background: var(--primary); }
+  .rows { padding: 0; list-style: none; } .rows li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 10px; padding: 10px 0; border-top: 1px solid var(--line); line-height: 20px; } .rows small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .rows .ui-icon { color: var(--text-muted); } .rows .is-ask .ui-icon, .rows .is-ask small { color: var(--text); } .rows .is-ask small { font-weight: var(--fw-medium); }
+  .ask { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 14px; } .ask p { text-wrap: pretty; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 760px) { main { padding: 20px 16px 40px; } .two { grid-template-columns: minmax(0, 1fr); margin-top: 20px; } .btns .ui-btn { flex: 1 1 auto; } .month { padding-inline: 16px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+  <h1 id="title" tabindex="-1"></h1>
+  <p class="lead" id="lead"></p>
+  <div class="two">
+    <div>
+      <form class="stack" id="form" novalidate>
+        <div class="ui-field most"><label class="ui-label" for="most">The most we may take in a month</label>
+          <div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input" id="most" inputmode="decimal" autocomplete="off" aria-describedby="most-h most-e"><span class="ui-control__affix">a month</span></div>
+          <p class="ui-help" id="most-h">Two visits come to $256.00. We suggest $400.00, to leave room for a small extra.</p>
+          <p class="ui-error" id="most-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+        <div class="ui-field"><label class="ui-label" for="card">Pay with</label><span class="ui-select"><select id="card"><option>Credit card ending 4242</option><option>Debit card ending 5556</option></select></span></div>
+        <ul class="rules">
+          <li><i data-ui-icon="check"></i><span>You pay only for what you had, the day after each visit.</span></li>
+          <li><i data-ui-icon="help"></i><span>Would a payment go over your limit? We ask you first.</span></li>
+          <li><i data-ui-icon="refresh"></i><span>Change the limit or stop at any time.</span></li></ul>
+        <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="agree"></button><p class="ui-small ui-muted" id="fine">Nothing is taken today.</p></div>
+      </form>
+      <div class="stack" id="after" hidden></div>
+    </div>
+    <section class="month" aria-labelledby="m-h"><div class="month__top"><h2 id="m-h"></h2><span class="ui-num ui-muted" id="m-sum"></span></div>
+      <div class="bar" id="bar" role="img"></div><ul class="rows" id="rows"></ul></section>
+  </div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+  const $ = (id) => document.getElementById(id), money = ui.money, icon = ui.icon;
+  const VISIT = 128, SUGGEST = 400, TOP = 2000;
+  // The same three charges every month: two visits, and a visit with an extra
+  const JOBS = [{ day: '7 January', what: 'Cleaning visit', sum: 128 }, { day: '14 January', what: 'Cleaning visit', sum: 128 }, { day: '28 January', what: 'Visit and all windows', sum: 184 }];
+  let limit = SUGGEST, phase = 'form', once = false, card = 'Credit card ending 4242';
+  const read = () => { const t = $('most').value.replace(/[$,\s]/g, ''); return /^\d+(\.\d{1,2})?$/.test(t) ? +t : NaN; };
+  const problem = (n) => Number.isNaN(n) ? 'Enter an amount, such as 400' : n < VISIT ? `One visit costs ${money(VISIT)}. Enter at least that.` : n > TOP ? `The highest limit is ${money(TOP)} a month.` : '';
+  function say(text) { $('most-e').hidden = !text; $('most-e').lastElementChild.textContent = text; $('most-h').hidden = !!text; text ? $('most').setAttribute('aria-invalid', 'true') : $('most').removeAttribute('aria-invalid'); }
+  // Words that are drawn again in the middle of a press lose the press: change them only when they differ
+  const put = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+  function example() {
+    const live = phase !== 'form' && phase !== 'change'; const n = live ? limit : (problem(read()) ? 0 : read());
+    let sum = 0; const taken = [];
+    $('rows').innerHTML = JOBS.map((j, i) => {
+      const last = i === 2, over = n && sum + j.sum > n, ok = n && (!over || (live && last && once)), wait = live && phase === 'agreed'; if (ok) { sum += j.sum; taken.push(j.sum); }
+      const left = live && last && phase === 'left';
+      const note = !n ? 'Waiting for your limit' : left ? 'Not paid yet. We sent you an invoice' : over && !ok ? (live && !wait ? 'Waiting for your yes' : 'Over your limit: we ask first') : over ? 'Paid, you said yes' : live && !wait ? 'Paid by itself' : 'Paid by itself, with a receipt';
+      return `<li class="${over && !ok ? 'is-ask' : ''}">${icon(!n ? 'clock' : over && !ok ? 'help' : 'check')}<span>${j.what}<small>${j.day}. ${note}</small></span><span class="ui-num">${money(j.sum)}</span></li>`; }).join('');
+    $('m-h').textContent = live && phase !== 'agreed' ? 'January' : 'An example month'; $('m-sum').textContent = n ? `${money(sum)} of ${money(n)}` : '';
+    const whole = Math.max(n, sum) || 1; $('bar').innerHTML = taken.map((s) => `<i style="width:${s / whole * 100}%"></i>`).join(''); $('bar').setAttribute('aria-label', n ? `${money(sum)} of ${money(n)} used` : 'No limit yet');
+  }
+  function draw(focus) {
+    const form = phase === 'form' || phase === 'change'; $('form').hidden = !form; $('after').hidden = form;
+    $('title').textContent = { form: 'Agree to a monthly limit', change: 'Change your monthly limit', agreed: `You agreed to up to ${money(limit)} a month`, over: 'This payment goes over your limit', paid: 'Paid, and your limit stays', raised: `Your limit is now ${money(limit)} a month`, left: 'We did not take this payment', stopped: 'The agreement has ended' }[phase];
+    $('lead').textContent = form ? 'Bright Rooms Cleaning costs $128.00 a visit. Extras are added when you order them.' : { agreed: 'Nothing was taken today. We email a receipt after each payment.', over: 'Bright Rooms Cleaning asks before it takes more than you agreed to.', paid: 'You said yes to this one payment only.', raised: 'It counts from this month on.', left: 'You can pay the invoice by 11 January. Your next visit stays booked.', stopped: 'Nothing more is taken. We emailed you a confirmation.' }[phase];
+    if (form) put($('agree'), label()); else after();
+    document.querySelector('.month').hidden = phase === 'stopped'; example(); if (focus) $('title').focus();
+  }
+  const label = () => { const n = read(); return problem(n) ? (phase === 'change' ? 'Save the new limit' : 'Agree to the limit') : `${phase === 'change' ? 'Change to' : 'Agree to'} up to ${money(n)} a month`; };
+  function after() {
+    const sum = JOBS[0].sum + JOBS[1].sum, need = sum + JOBS[2].sum, up = Math.ceil(need / 50) * 50;
+    $('after').innerHTML = phase === 'over' ? `<div class="ask"><dl class="ui-totals"><dt>Visit and all windows, 28 January</dt><dd>${money(JOBS[2].sum)}</dd><dt>Left in your limit</dt><dd>${money(limit - sum)}</dd><div class="ui-totals__sum"><dt>Over your limit</dt><dd>${money(need - limit)}</dd></div></dl>
+      <div class="go"><button class="ui-btn ui-btn--primary ui-btn--block" data-do="once">Pay ${money(JOBS[2].sum)} this once</button><button class="ui-btn ui-btn--block" data-do="raise" data-n="${up}">Raise the limit to ${money(up)} and pay</button><button class="ui-btn ui-btn--ghost ui-btn--block" data-do="left">Do not take it</button></div><p class="ui-small ui-muted">If you do not answer by 31 January, nothing is taken and we send an invoice.</p></div>`
+      : phase === 'stopped' ? '<div class="btns"><button class="ui-btn" data-do="again">Agree again</button></div>'
+      : `<dl class="ui-dl ui-dl--rows"><div><dt>Limit</dt><dd class="ui-num">${money(limit)} a month</dd></div><div><dt>Paid with</dt><dd>${card}</dd></div><div><dt>Starts again</dt><dd>On the 1st of each month</dd></div></dl><div class="btns"><button class="ui-btn" data-do="change">Change the limit</button><button class="ui-btn ui-btn--danger-quiet" data-do="stop">Stop the agreement</button></div>${phase === 'agreed' && limit < need ? '<p class="ui-small ui-muted">Next in this demo: <button class="ui-link" type="button" data-do="over">a payment that goes over the limit</button></p>' : ''}`;
+  }
+  $('most').addEventListener('input', () => { if ($('most').hasAttribute('aria-invalid') && !problem(read())) say(''); put($('agree'), label()); example(); });
+  $('most').addEventListener('change', () => { const n = read(); say(problem(n)); if (!Number.isNaN(n)) ui.write($('most'), money(n, '')); });
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); const p = problem(read()); say(p); if (p) return $('most').focus();
+    const b = $('agree'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true');
+    setTimeout(() => { b.removeAttribute('aria-busy'); limit = read(); card = $('card').value; phase = 'agreed'; once = false; draw(true); ui.settle($('after')); }, 700); });
+  $('after').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const d = b.dataset.do;
+    if (d === 'stop') { const old = phase; phase = 'stopped'; draw(true); ui.toast('Agreement stopped', { action: 'Undo', onAction() { phase = old; draw(true); } }); return; }
+    if (d === 'change') { phase = 'change'; draw(); $('most').value = money(limit, ''); say(''); put($('agree'), label()); example(); $('most').focus(); $('most').select(); return; }
+    if (d === 'over') { once = false; phase = 'over'; } if (d === 'once') { once = true; phase = 'paid'; } if (d === 'raise') { limit = +b.dataset.n; once = false; phase = 'raised'; } if (d === 'left') phase = 'left'; if (d === 'again') { phase = 'form'; once = false; $('most').value = money(limit, ''); }
+    draw(true); ui.settle($('after')); });
+  document.addEventListener('ui:state', () => { const s = ui.state; limit = SUGGEST; once = s === 'paid-once'; $('most').value = s === 'too-low' ? '100.00' : money(limit, ''); phase = { agreed: 'agreed', 'over-limit': 'over', 'paid-once': 'paid', stopped: 'stopped' }[s] || 'form'; say(''); draw(); if (s === 'too-low') say(problem(read())); });
+</script>
+</body>
+</html>

@@ -91,6 +91,7 @@ Handle with a 44 px target at the left, number, name, price and the more button;
 - tv: Press and hold on a tile, move it with the arrows, press again.
 - terminal: J and K move the marked line down and up.
 - Equivalent to [Drag-and-drop product grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/collection-editors/drag-and-drop-product-grid.md) in Collection editors: The page as shoppers see it. Drag products to where they should stand.
+- Equivalent to [Sort once, rows stay](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting/sort-once-rows-stay.md) in Sorting a list: The sort runs once when you press it. After that rows stay put while you edit or drag them.
 
 ## Also consider
 
@@ -101,7 +102,6 @@ Handle with a 44 px target at the left, number, name, price and the more button;
 - [Customizable sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/your-own-order.md) in Sidebars: Pin, reorder and hide items. Hidden ones move under More.
 - [Kanban board](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
 - Alternative to [Drag-and-drop form builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/drag-and-drop-builder.md) in Form and field builders: Drag questions from the left onto the real form, and set the chosen one at the right.
-- Alternative to [Course outline with sections and lessons](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/course-outline.md) in Course builders: Sections and lessons in one list. Type to add, drag to move, publish what is ready.
 
 ## Tested by agents, not by people
 

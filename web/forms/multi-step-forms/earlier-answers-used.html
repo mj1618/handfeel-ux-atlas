@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open a business account: earlier answers used later</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .bar { display: flex; align-items: center; gap: var(--sp-3); height: 56px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); } .bar__brand { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: var(--fw-strong); }
+  .cols { max-width: 920px; margin: 0 auto; padding: 32px 24px 48px; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 56px; align-items: start; }
+  h1, h2, p { margin: 0; } h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; font-weight: var(--fw-strong); overflow-wrap: anywhere; text-wrap: balance; } h1:focus { outline: none; } .step { color: var(--text-muted); margin-bottom: 4px; font-size: var(--fs-13); line-height: 20px; }
+  form { min-width: 0; } #qs { display: grid; gap: 24px; margin: 24px 0; } #qs .ui-label, #qs legend { font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } #qs .ui-choices { margin: 0; } #qs .ui-field { max-width: 420px; } .short { max-width: 160px; }
+  .say { border-bottom: 2px solid var(--accent); padding-bottom: 1px; -webkit-box-decoration-break: clone; box-decoration-break: clone; } .say.is-new { animation: new 1.6s var(--ease-out); } @keyframes new { from { background: color-mix(in oklab, var(--accent) 34%, var(--surface)); } }
+  .from { display: flex; flex-wrap: wrap; gap: 0 8px; } .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .side { min-width: 0; padding-top: 4px; } .side h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .side dl { margin: 8px 0 0; border-top: 1px solid var(--line); } .side dl > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); } .side dt { grid-column: 1; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .side dd { grid-column: 1; margin: 0; overflow-wrap: anywhere; } .side .ui-btn--link { grid-column: 2; grid-row: 1 / 3; } .side .fix { grid-column: 1 / -1; display: grid; gap: 8px; }
+  .sum { margin-top: 20px; } .sum dt { overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .bar { padding: 0 16px; } .cols { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 20px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } .acts .ui-btn { flex: 1; } .side { border-top: 1px solid var(--line-press); padding-top: 16px; } .side dl { border-top: 0; } }
+  @media (prefers-reduced-motion: reduce) { .say.is-new { animation: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="bar"><span class="bar__brand"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span><span>Northfield Business Accounts</span></span></header>
+<main class="cols"><form id="form" novalidate><p class="step" id="step"></p><h1 id="title" tabindex="-1"></h1><div id="qs"></div><div class="acts"><button class="ui-btn ui-btn--lg" type="button" id="back">Back</button><button class="ui-btn ui-btn--primary ui-btn--lg" id="next">Next</button></div></form>
+  <aside class="side" aria-labelledby="side-h"><h2 id="side-h">Your answers so far</h2><dl id="so-far"></dl></aside></main>
+<!-- handfeel:component:end -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const A = { name: '', call: '', firm: '', land: '', others: '', owner: '', share: '', omail: '', income: '', card: '', ocard: '' }, own = new Set(); // own: filled-in answers the person has changed; these are never overwritten
+  const first = (s) => s.trim().split(/\s+/)[0] ?? '';
+  /* ---- what an earlier answer turns into. Without the answer there is always a phrase that still reads well ---- */
+  const V = { call: () => A.call || first(A.name), firm: () => A.firm || 'your business', owner: () => first(A.owner) || 'the other owner', money: () => A.land === 'New Zealand' ? 'NZD' : 'AUD' };
+  const FROM = { call: 'call', firm: 'firm', owner: 'owner', money: 'land' };
+  const CARD = (s) => s.toUpperCase().replace(/[^A-Z0-9 &'-]/g, '').split(/\s+/).reduce((t, w) => (t + ' ' + w).trim().length <= 22 && t !== null ? (t + ' ' + w).trim() : t, '').replace(/ (AND|&)$/, ''); // what fits on a card
+  const slug = () => A.firm.toLowerCase().replace(/\b(studio|pty|ltd|limited)\b/g, '').replace(/[^a-z0-9]/g, '');
+  const FILL = { // answers that are filled in from earlier ones
+    call: [() => first(A.name), 'From your full name.'], card: [() => CARD(A.firm), 'From the name of your business, 22 letters at most.'], omail: [() => A.owner && slug() ? `${first(A.owner).toLowerCase()}@${slug()}.example` : '', 'Our guess, from the two names. Please check it.'], share: [() => '50', 'We start with half each.'] };
+  const STEPS = [
+    { title: 'About you', q: ['name', 'call', 'firm'] },
+    { title: '{call|, |}tell us about {firm}', q: ['land', 'others'] },
+    { title: 'Who owns {firm} with you?', q: ['owner', 'share', 'omail'], when: () => A.others === 'Yes' },
+    { title: 'Money and cards for {firm}', q: ['income', 'card', 'ocard'] },
+    { title: '{call|, |}check what you told us', q: [] }];
+  const Q = {
+    name: { label: 'What is your full name?', short: 'Your name', need: 'Type your full name.', auto: 'name' }, call: { label: 'What should we call you?', short: 'We call you', optional: true },
+    firm: { label: 'What is your business called?', short: 'Business', optional: true, help: 'Leave it out if you have not decided. We then write “your business”.', auto: 'organization' },
+    land: { label: 'Where is {firm} registered?', short: 'Registered in', opts: ['Australia', 'New Zealand'], need: 'Choose a country.' }, others: { label: 'Does anybody else own a quarter or more of {firm}?', short: 'Other owners', opts: ['Yes', 'No'], need: 'Choose yes or no.' },
+    owner: { label: 'Full name of the other owner', short: 'Other owner', need: 'Type the name of the other owner.' }, share: { label: 'How much of {firm} does {owner} own?', short: 'Their share', end: '%', need: 'Type a share from 25 to 99.', ok: (v) => +v >= 25 && +v < 100 }, omail: { label: 'Where can we email {owner}?', short: 'Their email', need: 'Type an email address, such as name@company.example.', ok: (v) => /^\S+@\S+\.\S+$/.test(v), type: 'email' },
+    income: { label: 'How much comes into {firm} each month?', short: 'Money in each month', opts: () => ['Up to 10,000', '10,000 to 50,000', 'More than 50,000'].map((x) => `${x} ${V.money()}`), need: 'Choose one. An estimate is fine.' }, card: { label: 'What should stand on your card?', short: 'On the card', need: 'Type what should stand on the card.', ok: (v) => v && v.length <= 22 },
+    ocard: { label: 'Should {owner} get a card too?', short: 'Second card', opts: ['Yes', 'No'], need: 'Choose yes or no.', when: () => A.others === 'Yes' } };
+  let at = 0, back = false, fix = '', changed = '';
+  /* Text with {places}. Every word that comes from an answer is underlined, so a wrong one is seen */
+  const plain = (t) => t.replace(/\{(\w+)(?:\|([^|}]*)\|)?\}/g, (_, k, after = '') => { const v = V[k](); return v ? v + after : ''; }).replace(/^./, (c) => c.toUpperCase());
+  const rich = (t) => { let out = '', from = 0; t.replace(/\{(\w+)(?:\|([^|}]*)\|)?\}/g, (m, k, after, i) => { out += esc(t.slice(from, i)); from = i + m.length; const v = V[k](), real = A[FROM[k]] || (k === 'call' && A.name); out += v ? (real ? `<span class="say${changed === FROM[k] ? ' is-new' : ''}">${esc(v)}</span>` : esc(v)) + esc(after ?? '') : ''; return m; }); out += esc(t.slice(from)); return out.replace(/^[a-z]/, (c) => c.toUpperCase()); };
+  const steps = () => STEPS.filter((s) => !s.when || s.when()), asked = (s) => s.q.filter((k) => !Q[k].when || Q[k].when());
+  const refill = () => { for (const k in FILL) if (!own.has(k)) A[k] = FILL[k][0](); if (A.income) A.income = A.income.replace(/AUD|NZD/, V.money()); };
+
+  const field = (k) => { const q = Q[k], opts = typeof q.opts === 'function' ? q.opts() : q.opts, err = `<p class="ui-error" id="${k}-e" hidden>${ui.icon('alert', 'sm')}<span>${esc(q.need ?? '')}</span></p>`, help = FILL[k] && !own.has(k) && A[k] ? FILL[k][1] : q.help;
+    if (opts) return `<fieldset class="ui-choices" data-q="${k}" aria-describedby="${k}-e"><legend>${rich(q.label)}</legend>${opts.map((o) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${k}" value="${esc(o)}"${A[k] === o ? ' checked' : ''}><span>${esc(o)}</span></label>`).join('')}${err}</fieldset>`;
+    const input = `<input class="ui-input" id="f-${k}" name="${k}" value="${esc(A[k])}" autocomplete="${q.auto ?? 'off'}"${q.type ? ` type="${q.type}"` : ''}${q.end ? ' inputmode="numeric"' : ''} aria-describedby="${k}-h ${k}-e">`;
+    return `<div class="ui-field" data-q="${k}"><label class="ui-label" for="f-${k}"><span>${rich(q.label)}</span>${q.optional ? ' <span class="ui-label__hint">Optional</span>' : ''}</label>${q.end ? `<div class="ui-control short">${input}<span class="ui-control__affix">${q.end}</span></div>` : input}<p class="ui-help" id="${k}-h"${help ? '' : ' hidden'}>${esc(help ?? '')}</p>${err}</div>`; };
+  function draw(focus) {
+    const s = steps()[at], last = at === steps().length - 1; $('step').textContent = last ? 'Last step' : `Step ${at + 1} of ${steps().length}`; $('title').innerHTML = rich(s.title); $('back').hidden = !at; $('next').textContent = last ? 'Send application' : 'Next';
+    $('qs').innerHTML = last ? `<dl class="ui-dl ui-dl--rows ui-dl--start">${steps().flatMap(asked).filter((k) => A[k]).map((k) => `<div><dt>${Q[k].short}</dt><dd>${esc(A[k])}${Q[k].end ?? ''}</dd><button class="ui-btn ui-btn--link" type="button" data-back="${k}" aria-label="Change: ${Q[k].short}">Change</button></div>`).join('')}</dl>` : asked(s).map(field).join('');
+    side(); if (focus) { $('title').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle($('form')); }
+  }
+  /* ---- the answers behind the words, to put right on the spot ---- */
+  const KEYS = ['name', 'call', 'firm', 'land', 'others', 'owner', 'income'];
+  function side() {
+    const past = steps().slice(0, at).flatMap(asked), keys = KEYS.filter((k) => past.includes(k)); document.querySelector('.side').hidden = !keys.length || at === steps().length - 1;
+    $('so-far').innerHTML = keys.map((k) => fix === k ? `<div><div class="fix"><label class="ui-label" for="x-in">${Q[k].short}</label>${Q[k].opts ? `<span class="ui-select"><select id="x-in">${(typeof Q[k].opts === 'function' ? Q[k].opts() : Q[k].opts).map((o) => `<option${A[k] === o ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></span>` : `<input class="ui-input" id="x-in" value="${esc(A[k])}">`}<div class="acts"><button class="ui-btn ui-btn--sm" type="button" id="x-ok">Change</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" id="x-no">Cancel</button></div></div></div>` : `<div><dt>${Q[k].short}</dt><dd>${A[k] ? esc(A[k]) : '<span class="ui-muted">Left out</span>'}</dd><button class="ui-btn ui-btn--link" type="button" data-fix="${k}" aria-label="Change: ${Q[k].short}">${A[k] ? 'Change' : 'Add'}</button></div>`).join('');
+  }
+  const shut = (k) => { fix = ''; side(); document.querySelector(`[data-fix="${k}"]`)?.focus({ preventScroll: true }); };
+  function change() {
+    const k = fix, v = $('x-in').value.trim(); if (!v && !Q[k].optional) { $('x-in').setAttribute('aria-invalid', true); $('x-in').focus(); return; } if (v === A[k]) return shut(k);
+    const old = { ...A }, had = steps().length, was = steps()[at]; A[k] = v; if (FILL[k]) own.add(k); refill(); changed = k; fix = ''; at = Math.max(0, steps().indexOf(was) < 0 ? steps().length - 2 : steps().indexOf(was));
+    draw(); changed = ''; const kept = [...own].filter((x) => x !== k && FILL[x] && FILL[x][0]() !== A[x] && ({ call: 'name', card: 'firm', omail: 'owner' })[x] === k).map((x) => Q[x].short.toLowerCase());
+    const n = steps().length - had; ui.toast(n ? n > 0 ? 'One more step now: the other owner' : 'One step fewer. What you said about the other owner is kept, not sent' : kept.length ? `Changed everywhere, except where you wrote your own: ${kept.join(', ')}` : 'Changed everywhere it is used', { action: 'Undo', onAction() { Object.assign(A, old); at = Math.min(at, steps().length - 1); draw(); } });
+    document.querySelector(`[data-fix="${k}"]`)?.focus({ preventScroll: true });
+  }
+  $('so-far').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.fix) { fix = b.dataset.fix; side(); $('x-in').focus({ preventScroll: true }); $('x-in').select?.(); } else b.id === 'x-ok' ? change() : shut(fix); });
+  $('so-far').addEventListener('keydown', (e) => { if (e.target.id !== 'x-in') return; if (e.key === 'Enter') { e.preventDefault(); change(); } if (e.key === 'Escape') { e.preventDefault(); shut(fix); } });
+
+  /* ---- typing: the words on this page follow, the field itself is never drawn again ---- */
+  $('qs').addEventListener('input', (e) => {
+    const k = e.target.name; if (!k) return; A[k] = e.target.value.trim(); if (FILL[k]) A[k] ? own.add(k) : own.delete(k); const before = { ...A }; refill();
+    for (const x of asked(steps()[at])) { const box = document.querySelector(`[data-q="${x}"]`), lab = box.querySelector('legend') ?? box.querySelector('.ui-label > span'); const t = rich(Q[x].label); if (lab.innerHTML !== t) lab.innerHTML = t; if (x !== k && FILL[x] && !own.has(x)) { const f = $('f-' + x); if (f.value !== A[x]) f.value = A[x]; const h = $(x + '-h'); h.hidden = !A[x]; h.textContent = FILL[x][1]; } }
+    if (FILL[k]) $(k + '-h').hidden = own.has(k); $('title').innerHTML = rich(steps()[at].title); $('step').textContent = `Step ${at + 1} of ${steps().length}`; mark(k, false);
+  });
+  const good = (k) => Q[k].optional || (Q[k].ok ? Q[k].ok(A[k]) : !!A[k]);
+  const mark = (k, bad) => { $(k + '-e').hidden = !bad; const f = $('f-' + k); if (f) bad ? f.setAttribute('aria-invalid', true) : f.removeAttribute('aria-invalid'); };
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); const b = $('next'); if (at === steps().length - 1) { if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', true); setTimeout(() => { b.removeAttribute('aria-busy'); ui.toast(`Thank you${V.call() ? `, ${V.call()}` : ''}. The application for ${V.firm()} is sent`, { kind: 'good' }); }, 700); return; }
+    const bad = asked(steps()[at]).filter((k) => { mark(k, !good(k)); return !good(k); }); if (bad.length) { ($('f-' + bad[0]) ?? document.querySelector(`[name="${bad[0]}"]`)).focus(); return; } at = back && steps().slice(at).flatMap(asked).every(good) ? steps().length - 1 : at + 1; back = false; draw(true); });
+  $('qs').addEventListener('click', (e) => { const b = e.target.closest('[data-back]'); if (!b) return; at = steps().findIndex((x) => x.q.includes(b.dataset.back)); back = true; draw(); const f = $('f-' + b.dataset.back) ?? document.querySelector(`[name="${b.dataset.back}"]:checked`); f?.focus({ preventScroll: true }); f?.scrollIntoView({ block: 'center' }); });
+  $('back').onclick = () => { at--; draw(true); };
+
+  const ME = { name: 'Dana Whitlock', call: 'Dana', firm: 'Whitlock Design Studio', land: 'Australia', others: 'Yes', owner: 'Rafael Moreno', share: '50', income: '' };
+  const S = ui.state; if (S !== 'first') { Object.assign(A, ME); refill(); at = 3; }
+  if (S === 'left-out') { A.firm = ''; A.owner = 'Rafael Moreno'; refill(); } if (S === 'changing') fix = 'firm'; if (S === 'long-name') { A.firm = 'Whitlock, Moreno and Daughters Interior Design and Joinery'; refill(); } if (S === 'other-owner') at = 2; if (S === 'check') { A.income = '10,000 to 50,000 AUD'; A.ocard = 'Yes'; at = 4; }
+  draw();
+});
+</script>
+</body>
+</html>

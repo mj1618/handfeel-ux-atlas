@@ -3,7 +3,7 @@
 
 Book a time now; when an earlier one opens, see both and choose to move or keep.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Booked-out diaries where people cancel: clinics, specialists, inspections, driving tests, popular salons.

@@ -3,7 +3,7 @@
 
 Three large cards ask what you want to do, and the form and first page follow from it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketplaces and products with two sides: buyers and sellers, clients and freelancers, businesses and their accountants, teachers and students.

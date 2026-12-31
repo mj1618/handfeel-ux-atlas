@@ -3,7 +3,7 @@
 
 One button names the order, such as Newest first, and opens a short list of others.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any list, cards or search results with 4 to 7 useful orders.

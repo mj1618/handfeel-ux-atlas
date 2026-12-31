@@ -3,8 +3,8 @@
 
 Say something about one thing, get an answer, and close the matter.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: comments/comment-box.
-8 options, most useful first. Usefulness 67 of 100, which is how likely a normal product needs this. Also called: comment thread, annotations, mentions, @mention, inline comments, review comments, feedback pins, proofing, suggested edits, track changes, reactions, emoji reactions, quick poll, resolve comment, discussion, comment form, comment box, leave a comment, guest comments, blog comments, comment moderation.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: comments/comment-box, comments/naming-somebody-lets-them-in.
+9 options, most useful first. Usefulness 67 of 100, which is how likely a normal product needs this. Also called: comment thread, annotations, mentions, @mention, inline comments, review comments, feedback pins, proofing, suggested edits, track changes, reactions, emoji reactions, quick poll, resolve comment, discussion, comment form, comment box, leave a comment, guest comments, blog comments, comment moderation, mention to share, mention to invite, private comments, private discussion, tag a colleague, add people by mention, group mention.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody has to do something because of the comment: **Assigned comments** (`comment-with-a-job`). It has a name and a day, and it stays open. Add it to any of the others.
 - If yes, thanks, or one of three answers is enough: **Reactions and quick poll** (`quick-voices`). One press instead of six replies that say yes. Add it to a comment thread.
 - If work comes back in a new version and you check it: **Before and after for each comment** (`before-and-after-check`). It shows what was missed and what changed without asking. Comments come first, in another option.
+- If talks are private, and a third person joins now and then: **Naming somebody lets them in** (`naming-somebody-lets-them-in`). The name is the invitation, and the box says what they will read. For open pages use under-the-record.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Comments beside the text | Words in a text | Yes, to the word | Resolve hides it | Margin gets longer than text | Counts, then a sheet | Words get deleted |
 | Pinned annotations | A point on a picture | Yes, to the pixel | Resolve hides the pin | Pins crowd, use the list | Pins, then a sheet | Pins cover the design |
 | Suggested edits | A paragraph | Yes, word by word | Accept or decline | Accept all helps | Card under the paragraph | Accepted without reading |
+| Naming somebody lets them in | A record, for a few people | No, people describe it | It stays, people leave | Newcomers read all, or none | Same list and box | A wrong name reads all |
 | Assigned comments | One person and a day | Names the place | The person says done | Best: only yours show | Same list | A second task list |
 | Reactions and quick poll | A comment | No | Only a poll closes | Counts, not lines | Large targets | A thumb read as approval |
 | Before and after for each comment | A comment and a version | Yes, shows a cut-out | Right, or not yet | One pass, progress shown | Works, more scrolling | Needs saved versions |
@@ -58,17 +60,22 @@ Click a spot on a picture or page to leave a numbered pin with a comment. Best f
 Change the text yourself. The owner accepts or declines each change. Best for: Texts with one owner and several people who know better: prices, dates, legal lines, translations. Avoid when: It is about an opinion or a question, or everybody may simply edit. Take versions-suggestions/track-changes when several people work on the exact words of a whole document; this one when readers send a few corrections to a page with one owner. In the test: The quickest way from a mistake to the right words. It is a tool for wording only, and goes quiet when you want to talk.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/suggested-edits.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/previews/suggested-edits.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/previews/suggested-edits-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/suggested-edits.html)
 
-### 6. Assigned comments (`comment-with-a-job`)
+### 6. Naming somebody lets them in (`naming-somebody-lets-them-in`)
+
+A private talk on a page. Write @ and a name, and that person can read it once you send. Best for: Most talks start between two people, and a third one is needed now and then. Avoid when: Everybody may read everything anyway, or who may read is decided by somebody else.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/naming-somebody-lets-them-in.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/previews/naming-somebody-lets-them-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/previews/naming-somebody-lets-them-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/naming-somebody-lets-them-in.html)
+
+### 7. Assigned comments (`comment-with-a-job`)
 
 Name a person and a day in a comment; it stays on their list until it is done. Best for: Reviews with a deadline, handovers, month end: comments that ask for something. Avoid when: You already have a task list people live in. Then turn the comment into a task there. In the test: Clear about who has to do what. After sending you see the job in the list, with the name and the day.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/comment-with-a-job.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/previews/comment-with-a-job.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/previews/comment-with-a-job-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/comment-with-a-job.html)
 
-### 7. Reactions and quick poll (`quick-voices`)
+### 8. Reactions and quick poll (`quick-voices`)
 
 One press answers: a thumb under a comment, or a vote in a small poll. Best for: Thanks, "seen", "I agree", and small choices in a team. Avoid when: The answer has to count later: approvals, prices, contracts. A thumb is no signature. Not alone either: add it to a comment thread. In the test: Answering takes no thought and one press. It is an addition to comments, not a way to finish something.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/quick-voices.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/previews/quick-voices.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/previews/quick-voices-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/quick-voices.html)
 
-### 8. Before and after for each comment (`before-and-after-check`)
+### 9. Before and after for each comment (`before-and-after-check`)
 
 New idea, not seen in a product yet. A new version comes back: each comment shows its spot before and after. Say right or not yet. Best for: Work that goes back and forth: designs, brochures, web pages, plans, translations. Avoid when: There are no versions, or the person who does the work also decides if it is right. In the test: Like going down a checklist with the evidence beside it. Good for checking, no use for talking.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/before-and-after-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/previews/before-and-after-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/previews/before-and-after-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/before-and-after-check.html)
@@ -87,6 +94,7 @@ New idea, not seen in a product yet. A new version comes back: each comment show
 - Mixing notes for the team with comments a customer can read. If both exist, say at the box who will see it.
 - Asking guests for a name and an email before they can write. Text first, then the name, and the email is optional.
 - A guest’s comment that vanishes because it waits for approval. Show it to them, and say that it waits.
+- Letting somebody from outside in because their name was typed. Ask for one more tick.
 
 ## Test results
 

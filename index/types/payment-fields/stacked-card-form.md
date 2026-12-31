@@ -3,7 +3,7 @@
 
 Number, expiry, security code and name, each in its own labelled field.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Almost every product that takes cards: checkouts, subscriptions, adding a card in settings.
@@ -95,6 +95,7 @@ Same order, with expiry and code still side by side. Number keypad for the three
 - [Payment method list](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/payment-method-list.md): Choose card, wallet, bank or invoice; only the chosen one opens.
 - [One-page checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
 - Alternative to [Saved cards with new card option](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/saved-card-picker.md): Pick a card you used before, renew its date, or add a new one.
+- Alternative to [Card form with instalments](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/instalments-with-the-card.md): Type a credit card, then choose to pay it all now or in 3, 6 or 12 monthly payments.
 
 ## Tested by agents, not by people
 

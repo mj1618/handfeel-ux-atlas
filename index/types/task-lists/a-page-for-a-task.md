@@ -3,7 +3,7 @@
 
 One page for one task: description, subtasks, files, comments and history.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Tasks that take days, involve several people or need approval.

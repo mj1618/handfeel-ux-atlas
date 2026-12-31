@@ -88,6 +88,7 @@ The same two lists, no pictures. The arrows are in a menu: Move to top, up, down
 - [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/drag-or-move.md): Drag a row by its handle, or press the arrows to move it up or down.
 - [Saved view tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/views-as-tabs.md) in Saved views and columns: Saved views stand as tabs above the table. A dot marks one you changed.
 - [Customizable sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/your-own-order.md) in Sidebars: Pin, reorder and hide items. Hidden ones move under More.
+- Alternative to [Sort once, rows stay](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting/sort-once-rows-stay.md) in Sorting a list: The sort runs once when you press it. After that rows stay put while you edit or drag them.
 
 ## Tested by agents, not by people
 

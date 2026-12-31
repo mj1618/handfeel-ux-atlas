@@ -92,3 +92,4 @@ The main form. The recording button is as wide as the screen; the fields follow 
 - [Voice note with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/voice-note.md): The recording is kept, with the words beside it. Press a sentence to hear it.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
 - Alternative to [Text field with microphone button](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/microphone-in-field.md): A normal field with a microphone in it. Press, say it, and the words are filled in.
+- Alternative to [Answer by video or voice](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/answer-by-video-or-voice.md) in Surveys: Record yourself answering, watch or hear it, then send the clip. Writing is offered as well.

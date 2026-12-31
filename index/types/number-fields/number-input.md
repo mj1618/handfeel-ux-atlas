@@ -3,7 +3,7 @@
 
 A plain box for typing a number, with a unit or prefix and a short hint.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Any number people already know: a quantity, a weight, a rate, a number of days.
@@ -90,8 +90,8 @@ Full width with 16 px text. Whole numbers open the number keypad, decimals the o
 - [Currency input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/typed-money.md): Type or paste an amount any way; it is formatted as money when you leave.
 - [Text field](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/hint-then-error.md) in Text fields: A label, a box and a hint. If the answer is wrong, the error replaces the hint.
 - Alternative to [Slider with number input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/slider-with-number.md): Drag for a rough number or type the exact one; the result updates as you go.
+- Alternative to [Command palette that answers sums and conversions](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/answers-as-you-type.md) in Launchers and command menus: Type a sum, a unit, a currency, a time or a date. The answer is the first row, Enter copies it.
 - Alternative to [Guest and passenger picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/guest-picker.md): One field reads "2 adults, 1 child"; press it for a plus and minus per kind.
-- Alternative to [Measurement with its unit](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/measure-with-its-unit.md): A number with a unit menu that converts. Or type 5 ft 3 and get 160 cm.
 
 ## Tested by agents, not by people
 

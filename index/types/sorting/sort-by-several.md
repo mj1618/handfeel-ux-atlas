@@ -3,7 +3,7 @@
 
 Rows of column and direction, dragged into order: first status, then total.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long tables with many equal values, used by people who work in them every day.

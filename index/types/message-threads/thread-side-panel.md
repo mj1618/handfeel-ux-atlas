@@ -3,7 +3,7 @@
 
 Replies to one message open beside the channel, not in it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md
 Rebuild it with the product's own components. 
 
 - Best for: Busy channels, where one message can start a long talk that most people do not need.

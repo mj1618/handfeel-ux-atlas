@@ -3,7 +3,7 @@
 
 Ask a question. The answer is on the left, the page it comes from is marked on the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Hundreds of pages, people in a hurry, and questions whose answer is spread over two or three pages

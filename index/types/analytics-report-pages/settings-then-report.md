@@ -94,3 +94,4 @@ One column of fields with Run report and the size in a bar at the bottom. The sk
 - [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md): Read how the business did, check any figure, and close the month.
 - [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md): Get the figures you need from your data, trust them, and use them again next month.
 - [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
+- Alternative to [Choose before anything loads](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/choose-before-loading.md) in Filters: The page stays empty until one needed filter, such as owner or city, has a value.

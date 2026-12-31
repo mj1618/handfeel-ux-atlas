@@ -3,7 +3,7 @@
 
 One press adds 14 days; the new end date shows before and after.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tools that need colleagues, data or a month end before anybody can judge them.
@@ -75,3 +75,4 @@ The days stand in rows of 7. Buttons side by side below them.
 - [Trial ending notice](https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status/trial-ending-notice.md): Three days before the end, one notice says what is charged and when, or that nothing is.
 - [Trial ended page](https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status/trial-ended-page.md): Everything stays readable; choose a plan, move to the free one or download your data.
 - [Pricing cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
+- Alternative to [Trial counted in uses](https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status/counted-in-uses.md): The trial counts what you do, not days: “4 of 10 free invoices left”, and no end date.

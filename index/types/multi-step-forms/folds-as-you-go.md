@@ -3,7 +3,7 @@
 
 All steps on one page; a finished one folds to a summary and the next one opens.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md
 Rebuild it with the product's own components. 
 
 - Best for: 3 to 5 short parts finished in one go: checkouts, bookings, quick set-ups, sign-ups.

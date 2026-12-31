@@ -3,7 +3,7 @@
 
 A small question in the chat: allow this action once, always, or not at all.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md
 Rebuild it with the product's own components. 
 
 - Best for: Assistants in a chat that use tools: send, book, look up, update.
@@ -99,7 +99,7 @@ The card fills the width and the three buttons stack: Allow once, Always allow, 
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 - [Autonomy level per task](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.
 - Alternative to [Permission on click](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/permission-on-click.md) in Device permission prompts: Nothing is asked until you press the button that needs it, such as Use my location.
-- Alternative to [AI connectors list](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-connectors-list.md) in AI settings: All apps the assistant may use, each with a switch, its sign-in and what it may do there.
+- Alternative to [Permission rules per action](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/a-rule-per-kind-of-action.md): A list of kinds of action, each set to Allow, Ask or Never. Save sets and pick one for each chat.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Say when you need it. The cart shows what comes too late and what fixes it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Shops show an arrival day per line, or a choice of speed for the whole order at the checkout, and people compare the days in their head. Here they give the day, and the cart does the comparing and offers the cheapest set of fixes in one press. The closest found is the delivery date in ServiceNow's shopping hub: buyers set a date per line, but are not told which lines miss it or what helps. It fails if the promised days are not reliable, or if a replacement is not really the same.

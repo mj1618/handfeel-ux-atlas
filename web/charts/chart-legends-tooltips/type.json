@@ -3,7 +3,7 @@
   "name": "Chart legends, tooltips and goal lines",
   "section": "charts",
   "job": "Tell the lines or bars apart and read an exact value.",
-  "summary": "Tooltip, shared tooltip, values above the chart, interactive legend, direct labels, goal line, value labels.",
+  "summary": "Tooltip, shared tooltip, actions for marked points, values above, legend, labels on lines, goal line, value labels.",
   "usefulness": 76,
   "aka": [
     "chart tooltip",
@@ -21,7 +21,14 @@
     "average line",
     "hover values",
     "interactive legend",
-    "toggle series"
+    "toggle series",
+    "pinned tooltip",
+    "chart selection",
+    "select points in a chart",
+    "lasso selection",
+    "brush selection",
+    "exclude outliers",
+    "keep only"
   ],
   "tags": [
     "chart",
@@ -34,7 +41,11 @@
     "limit",
     "average",
     "labels",
-    "series"
+    "series",
+    "selection",
+    "exclude",
+    "group",
+    "actions"
   ],
   "decide": [
     {
@@ -71,6 +82,11 @@
       "if": "The chart is printed, shown on a slide, or has about 12 bars",
       "use": "value-labels",
       "because": "Every number can be read without pointing, and the scale at the side can go."
+    },
+    {
+      "if": "People find odd points and want to do something with them, such as leaving them out",
+      "use": "actions-for-marked-points",
+      "because": "The box stays where it is and holds the actions, so nobody has to rebuild the points as a filter."
     }
   ],
   "compare": {
@@ -138,6 +154,14 @@
         "Bars, up to about 12",
         "Complete",
         "Good, in thousands"
+      ],
+      "actions-for-marked-points": [
+        "None, averages below",
+        "One or many, with total",
+        "A pinned box beside the points",
+        "Points, up to five lines",
+        "What was left in",
+        "Good, box under the chart"
       ]
     }
   },
@@ -247,6 +271,14 @@
       "publisher": "Datawrapper",
       "howUsed": "Titles that state the finding with details below, direct labels before legends, tooltips that name what a number is, sources in small grey text.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Explore and Inspect Data in a View",
+      "url": "https://help.tableau.com/current/pro/desktop/en-us/data_explore_analyze_interact.htm",
+      "publisher": "Tableau",
+      "howUsed": "The tooltip of selected marks holds commands: keep only, exclude, group, make a set and show the data behind them. Basis for actions-for-marked-points.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -950,6 +982,127 @@
       "apps": [
         "any",
         "accounting"
+      ]
+    },
+    {
+      "id": "actions-for-marked-points",
+      "name": "Pinned tooltip with actions for selected points",
+      "usefulness": 48,
+      "idea": "Press a point or drag a frame: the box stays and offers keep only, leave out, group, see orders.",
+      "bestFor": "People who explore their own figures and meet points that are odd, or belong together.",
+      "avoidWhen": "The chart is only read, or others see it too: a point left out by one changes the picture for all.",
+      "tradeoffs": {
+        "gains": [
+          "The act is where the question comes up",
+          "Total and average of any points, without a calculator",
+          "Left-out points stay named and come back with one press"
+        ],
+        "costs": [
+          "People do not guess that points can be marked: a line above has to say so",
+          "A left-out point can make a chart look better than it is",
+          "Needs a rule for what averages do without the point"
+        ]
+      },
+      "seenIn": [
+        "Tableau (tooltip commands)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Line above the chart: \"Press a point, or drag a frame around several.\", later the chips of what was left out",
+          "Chart with a dot at every value. Marked dots get a ring",
+          "Pinned box beside the points: \"2 points marked\", which ones, total and average",
+          "Four actions in the box: Keep only, Leave out, Group, See orders",
+          "Legend with the average of each line, and below it the groups that were made"
+        ],
+        "flow": [
+          "Press a point, or drag a frame around several. Shift or Ctrl and a press adds one or takes one away",
+          "Read the total and the average in the box",
+          "Press Leave out: a gap opens in the line, the averages follow, and a chip says what is missing",
+          "Press the chip to bring them back, or Undo in the note"
+        ],
+        "behaviour": [
+          "Only pointing shows the small ordinary box. A press pins it",
+          "The box stands beside the points, never on them, and stays inside the card",
+          "Left-out points leave a gap that a thin dotted line bridges. They are never drawn as zero",
+          "Averages use only what is shown, and a line says so as long as something is missing",
+          "Group asks for a name and offers one. The points get a dashed ring and a row in the legend. Pressing it marks them again",
+          "See orders opens the rows behind the points, largest first",
+          "Leaving out changes only this view, not the data"
+        ],
+        "states": [
+          "Nothing marked",
+          "One point",
+          "Several, with total and average",
+          "Naming a group",
+          "Points left out: gap, chip, new average",
+          "Only the marked points shown",
+          "Orders open"
+        ],
+        "keyboard": [
+          "Tab to the chart, then arrow left and right: month by month, up and down: line by line",
+          "Space: mark the point or take it out. Shift and arrow: mark the next one too",
+          "Enter: to the first action in the box",
+          "Escape: close the box, nothing marked",
+          "Ctrl or Cmd + Z: undo"
+        ],
+        "phone": "Every tap adds a point, because there is no Shift key, and the box stands under the chart, so it never hides a line. Dragging sideways frames points; dragging up or down scrolls the page.",
+        "a11y": [
+          "The box is announced when it opens: how many points, which, and their total",
+          "Marked points have a ring, not only another colour",
+          "The actions are ordinary buttons with names, reached with Enter"
+        ],
+        "copy": [
+          "\"Leave out\", not \"Exclude\" or \"Delete\": nothing is deleted",
+          "Name the points: \"Online store, October 2026\"",
+          "\"Averages follow what is shown.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Tap to add points, the box and its actions stand under the chart"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Circle the points with a finger or a pen"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "dashboards/live-on-the-wall",
+          "how": "Nobody marks anything: odd points carry a written note"
+        },
+        {
+          "formFactor": "print",
+          "ref": "trend-charts/with-what-happened",
+          "how": "The left-out points are named in a line under the chart"
+        }
+      ],
+      "alternatives": [
+        "tooltip-at-the-point",
+        "bar-share-charts/marked-part-against-the-rest",
+        "trend-charts/with-what-happened"
+      ],
+      "states": [
+        "default",
+        "nothing-marked",
+        "one-point",
+        "naming",
+        "left-out",
+        "kept-only",
+        "grouped",
+        "orders"
+      ],
+      "height": 580,
+      "width": "container",
+      "apps": [
+        "analytics",
+        "commerce",
+        "accounting",
+        "logistics",
+        "health"
       ]
     }
   ],

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote lines: names first, then questions about each</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 920px; margin: 0 auto; padding: 24px 24px 40px; } main > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 20px; } h1, h2, h3 { margin: 0; }
+  .part { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: start; } .part.is-one { grid-template-columns: minmax(0, 560px); }
+  .ask { min-width: 0; display: grid; gap: 20px; } .ask h2, .ask h3 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .ask h2:focus { outline: none; } .ask .lead { margin: 4px 0 0; color: var(--text-muted); }
+  .names { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .names li { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); }
+  .names--in li { padding: 4px 0; } .names--in li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .go { flex: 1; min-width: 0; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 2px 8px; align-items: center; min-height: 52px; padding: 7px 10px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); } .go:hover { background: var(--wash-1); } .go[aria-current] { background: var(--wash-accent); font-weight: var(--fw-strong); } .go span { overflow-wrap: anywhere; } .go small { grid-column: 2; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); } .go > .ui-icon { color: var(--good); } .go i.dot { width: 10px; height: 10px; margin: 0 4px; border: 1.5px solid var(--line-field); border-radius: 50%; box-sizing: border-box; } .go[aria-current] i.dot { border-color: var(--accent); border-width: 3px; }
+  .side { min-width: 0; } .side h2 { font-size: var(--fs-14); line-height: 20px; margin-bottom: 8px; } .side .ui-field { margin-top: 12px; } #fold { display: none; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; } .same { justify-self: start; }
+  .places { display: flex; flex-wrap: wrap; gap: 4px 20px; } .ask fieldset { margin: 0; }
+  .at { display: none; } @media (max-width: 688px) { .at { display: inline; } }
+  .sums { max-width: 340px; margin-left: auto; } #save { margin-left: auto; }
+  @media (max-width: 760px) { main { padding: 16px 16px 32px; } .part { grid-template-columns: minmax(0, 1fr); gap: 16px; } .side h2 { display: none; } #fold { display: flex; width: 100%; justify-content: space-between; } .side:not(.is-open) .inner { display: none; } .side .inner { margin-top: 8px; } .acts .ui-btn { flex: 1 1 auto; } .sums { max-width: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main><header><h1 class="ui-title">Quote Q-1187</h1><span class="ui-small ui-muted">Prices before GST</span></header><div id="view"></div></main>
+<!-- handfeel:component:end -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, view = $('view');
+  // code | name | price | what the questions call several of them | no GST
+  const LIST = `DK-140|Standing desk, 140 cm|540|standing desks
+CH-BLK|Office chair, black|285|office chairs
+CH-GRY|Office chair, grey|285|office chairs
+CH-MTG|Meeting chair, stackable|96|meeting chairs
+DK-MTG|Meeting table, seats 8|890|meeting tables
+WB-120|Whiteboard, 120 x 90 cm|145|whiteboards
+MN-24|Monitor, 24 inch|249|monitors
+MN-27|Monitor, 27 inch|329|monitors
+MN-ARM|Monitor arm|89.5|monitor arms
+DC-USB|Docking station, USB-C|215|docking stations
+LM-DSK|Desk lamp, LED|48|desk lamps
+PP-A4|Printer paper, A4, box of 5|34.9|boxes of paper
+SV-ASM|Assembly on site|75|hours of assembly
+SV-DEL|Delivery|65|deliveries
+CF-BNS|Coffee beans, 1 kg|32|bags of coffee|n`.split('\n').map((r) => { const [code, name, price, many, n] = r.split('|'); return { code, name, price: +price, many, free: !!n }; });
+  const PLACES = ['Level 1', 'Level 2', 'Decide later'], cash = (n) => ui.money(n, ''), num = (s) => { const t = String(s).replace(/[$\s,]/g, ''); return /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN; };
+  let ids = 0, items = [], at = null, phase = 'names', single = false, tried = false, open = false;
+  const make = (name, o = {}) => { const x = LIST.find((l) => l.name === name); return { id: ++ids, name: x?.name ?? name, many: x?.many ?? '', list: x?.price, price: x ? cash(x.price) : '', free: !!x?.free, qty: '', place: '', note: '', ...o }; };
+  const ready = (l) => num(l.qty) > 0 && !isNaN(num(l.price)), sum = (l) => Math.round(num(l.qty) * num(l.price) * 100) / 100, cur = () => items.find((l) => l.id === at);
+  const call = (l) => l.many || `“${l.name}”`;
+
+  /* ---- adding a name: the same field on the first page and under the list ---- */
+  const adder = (label, help) => `<div class="ui-field"><label class="ui-label" for="add">${label}</label><div class="ui-combo" id="combo" data-ui-combo data-ui-create="Add “{}”"><div class="ui-control"><i data-ui-icon="plus"></i><input class="ui-input" id="add" placeholder="Desk, chair, monitor"${help ? ' aria-describedby="add-h"' : ''}></div><div class="ui-listbox" role="listbox" aria-label="Items">${LIST.map((x) => `<div class="ui-option" role="option" data-value="${esc(x.name)}"><span class="ui-option__text">${esc(x.name)}</span><span class="ui-option__end ui-num">${cash(x.price)}</span></div>`).join('')}</div></div>${help ? `<p class="ui-help" id="add-h">${help}</p>` : ''}</div>`;
+  function wire() {
+    $('combo')?.addEventListener('ui:change', (e) => { const name = (e.detail.chosen?.[0]?.label ?? e.detail.value ?? '').trim(); if (!name) return; const twice = items.find((l) => l.name.toLowerCase() === name.toLowerCase());
+      if (twice) ui.toast(`${twice.name} is already on the list`); else { items.push(make(name)); ui.say(`${name} added, ${items.length} on the list`); }
+      queueMicrotask(() => { if (phase === 'names') { names(); $('add').focus({ preventScroll: true }); } else { $('combo').uiSet(''); $('add').value = ''; side(); $('next') && nextLabel(); } }); });
+  }
+  function remove(id, after) { const i = items.findIndex((l) => l.id === id), l = items[i]; items.splice(i, 1); after(i); ui.toast(`${l.name} removed`, { action: 'Undo', onAction() { items.splice(i, 0, l); phase === 'names' ? names() : phase === 'check' ? check() : ask(at ?? l.id); } }); }
+
+  /* ---- 1. names ---- */
+  function names() {
+    phase = 'names';
+    view.innerHTML = `<div class="part is-one"><div class="ask"><div><h2 tabindex="-1">What is on this quote?</h2><p class="lead">List everything first. Then we ask how many, and where to, for each.</p></div>
+      ${adder('Item', 'Press Enter after each one. It does not have to be in the price list.')}
+      ${items.length ? `<ol class="names names--in" aria-label="On this quote">${items.map((l) => `<li><span>${esc(l.name)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-x="${l.id}" aria-label="Remove ${esc(l.name)}">${ui.icon('x', 'sm')}</button></li>`).join('')}</ol>` : '<p class="ui-muted" style="margin:0">Nothing on the list yet.</p>'}
+      <p class="ui-error" id="none" hidden>${ui.icon('alert', 'sm')}<span>Add at least one item first.</span></p>
+      <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="on">${items.length ? `That is all ${items.length > 1 ? items.length : ''}. Next` : 'Next'}</button></div></div></div>`;
+    ui.enhance(view); wire();
+    view.querySelectorAll('[data-x]').forEach((b) => { b.onclick = () => remove(+b.dataset.x, (i) => { names(); (view.querySelectorAll('[data-x]')[i] ?? $('add')).focus({ preventScroll: true }); }); });
+    $('on').onclick = () => { if (!items.length) { $('none').hidden = false; $('add').focus(); return; } ask((items.find((l) => !ready(l)) ?? items[0]).id, true); };
+  }
+
+  /* ---- 2. the same questions for each name ---- */
+  const state = (l) => ready(l) ? `${l.qty} at ${cash(num(l.price))}${l.place && l.place !== PLACES[2] ? `, ${l.place}` : ''}` : l.id !== at && (l.qty || l.seen) ? 'Not finished' : '';
+  function side() {
+    $('fold').firstElementChild.textContent = `Item ${items.findIndex((l) => l.id === at) + 1} of ${items.length}, ${items.filter(ready).length} done`; $('fold').setAttribute('aria-expanded', open);
+    $('list').innerHTML = items.map((l) => `<li><button class="go" type="button" data-go="${l.id}"${l.id === at ? ' aria-current="true"' : ''}>${ready(l) && l.id !== at ? ui.icon('check', 'sm') : '<i class="dot"></i>'}<span>${esc(l.name)}</span>${state(l) ? `<small>${state(l)}</small>` : ''}</button></li>`).join('');
+  }
+  const next = () => { const i = items.findIndex((l) => l.id === at); return items.slice(i + 1).find((l) => !ready(l)) ?? items.find((l) => l.id !== at && !ready(l)); };
+  const nextLabel = () => { const n = next(); $('next').textContent = single ? 'Back to the quote' : n ? `Next: ${n.name}` : 'See the whole quote'; };
+  function ask(id, focus) {
+    phase = 'ask'; at = id; tried = false; const l = cur(), i = items.indexOf(l), before = items.slice(0, i).reverse().find(ready); l.seen = true;
+    view.innerHTML = `<div class="part"><aside class="side${open ? ' is-open' : ''}"><h2>On this quote</h2><button class="ui-btn" type="button" id="fold" aria-controls="inner"><span></span>${ui.icon('chevron-down', 'sm')}</button><div class="inner" id="inner"><ol class="names" id="list"></ol>${adder('Something forgotten?')}</div></aside>
+      <form class="ask" id="form" novalidate><div><p class="lead" style="margin:0">Item ${i + 1} of ${items.length}</p><h2 tabindex="-1">${esc(l.name)}</h2></div>
+      ${before && !l.qty ? `<button class="ui-btn ui-btn--wrap same" type="button" id="same">${ui.icon('copy', 'sm')}Same as ${esc(before.name)}: ${before.qty}${before.place ? `, ${before.place}` : ''}</button>` : ''}
+      <div class="two"><div class="ui-field"><label class="ui-label" for="qty">How many ${esc(call(l))}?</label><input class="ui-input ui-input--num" id="qty" inputmode="decimal" autocomplete="off" value="${esc(l.qty)}" aria-describedby="qty-e"><p class="ui-error" id="qty-e" hidden></p></div>
+      <div class="ui-field"><label class="ui-label" for="price">What does one cost?</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="price" inputmode="decimal" autocomplete="off" value="${esc(l.price)}" aria-describedby="price-h price-e"></div><p class="ui-help" id="price-h">${l.list ? `${cash(l.list)} in the price list` : 'Not in the price list'}</p><p class="ui-error" id="price-e" hidden></p></div></div>
+      <fieldset class="ui-choices"><legend>Where do the ${esc(call(l))} go?</legend><div class="places">${PLACES.map((p) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="place" value="${p}"${l.place === p ? ' checked' : ''}><span>${p}</span></label>`).join('')}</div></fieldset>
+      <div class="ui-field"><label class="ui-label" for="note">Anything the customer should know about the ${esc(call(l))}? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" rows="2">${esc(l.note)}</textarea></div>
+      <div class="acts"><button class="ui-btn" type="button" id="back">${single ? 'Cancel' : 'Back'}</button><button class="ui-btn ui-btn--primary ui-btn--wrap" id="next"></button><button class="ui-btn ui-btn--danger-quiet" type="button" id="gone">Not needed</button></div></form></div>`;
+    ui.enhance(view); wire(); side(); nextLabel();
+    const old = { ...l }, keep = () => { l.qty = $('qty').value.trim(); l.price = $('price').value.trim(); l.note = $('note').value; l.place = view.querySelector('[name=place]:checked')?.value ?? ''; };
+    $('form').oninput = () => { keep(); side(); nextLabel(); if (tried) faults(); };
+    $('same')?.addEventListener('click', () => { $('qty').value = before.qty; const r = view.querySelector(`[value="${before.place}"]`); if (r) r.checked = true; keep(); side(); nextLabel(); $('same').remove(); $('next').focus({ preventScroll: true }); ui.say(`${before.qty}, ${before.place}`); });
+    const flag = (f, text) => { const e = $(f + '-e'); e.hidden = !text; e.innerHTML = text ? `${ui.icon('alert', 'sm')}<span>${esc(text)}</span>` : ''; text ? $(f).setAttribute('aria-invalid', true) : $(f).removeAttribute('aria-invalid'); return !!text; };
+    const faults = () => { const q = flag('qty', !l.qty ? 'Add a number, or press Not needed.' : num(l.qty) > 0 ? '' : `“${l.qty}” is not a number. Type it in figures, such as 12.`), p = flag('price', !l.price ? 'Add a price, or 0 if it is free.' : isNaN(num(l.price)) ? `“${l.price}” is not a price. Type it like 46.50.` : ''); return q ? 'qty' : p ? 'price' : ''; };
+    $('form').onsubmit = (e) => { e.preventDefault(); keep(); tried = true; const f = faults(); if (f) { $(f).focus(); return; } if (single) { single = false; check(true); return; } const n = next(); n ? ask(n.id, true) : check(true); };
+    $('back').onclick = () => { if (single) { Object.assign(l, old); single = false; check(true); } else if (i) ask(items[i - 1].id, true); else { names(); $('add').focus({ preventScroll: true }); } };
+    $('gone').onclick = () => remove(l.id, (k) => { if (!items.length) { single = false; names(); } else if (single) { single = false; check(true); } else { const n = items.slice(k).find((x) => !ready(x)) ?? items.find((x) => !ready(x)); n ? ask(n.id, true) : check(true); } });
+    $('list').onclick = (e) => { const b = e.target.closest('[data-go]'); if (b) { open = false; ask(+b.dataset.go, true); } };
+    $('fold').onclick = () => { open = !open; view.querySelector('.side').classList.toggle('is-open', open); $('fold').setAttribute('aria-expanded', open); };
+    if (focus) { $('qty').focus({ preventScroll: true }); $('qty').select(); ui.settle($('form')); scrollTo(0, 0); ui.say(`Item ${i + 1} of ${items.length}: ${l.name}`); }
+    faultsNow = () => { tried = true; $(faults())?.focus({ preventScroll: true }); };
+  }
+  let faultsNow = () => {};
+
+  /* ---- 3. everything together ---- */
+  function check(focus) {
+    phase = 'check'; const good = items.filter(ready), rest = items.filter((l) => !ready(l)), sub = good.reduce((s, l) => s + sum(l), 0), base = good.filter((l) => !l.free).reduce((s, l) => s + sum(l), 0), tax = Math.round(base * 10) / 100;
+    view.innerHTML = `<div class="ask"><h2 tabindex="-1">${rest.length ? `${rest.length} of ${items.length} still need a number` : `All ${items.length} items are ready`}</h2>
+      <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Item</th><th class="is-num">Number</th><th class="is-num">Price</th><th class="is-num">Amount</th><th><span class="ui-sr">Change</span></th></tr></thead><tbody>${items.map((l) => `<tr><td data-m="title"><span class="ui-two ui-two--wrap"><span>${esc(l.name)}</span>${l.place || l.note ? `<small>${esc([l.place, l.note].filter(Boolean).join('. '))}</small>` : ''}</span></td><td class="is-num" data-m="meta">${ready(l) ? `${l.qty}<span class="at"> at ${cash(num(l.price))}</span>` : ''}</td><td class="is-num">${ready(l) ? cash(num(l.price)) : ''}</td><td class="is-num" data-m="end">${ready(l) ? cash(sum(l)) : ''}</td><td class="is-num" data-m="status-end"><button class="ui-btn ui-btn--link" type="button" data-fix="${l.id}" aria-label="${ready(l) ? 'Change' : 'Finish'} ${esc(l.name)}">${ready(l) ? 'Change' : 'Finish'}</button></td></tr>`).join('')}</tbody></table></div>
+      <dl class="ui-totals sums"><dt>Subtotal</dt><dd>${cash(sub)}</dd><dt>GST, 10% of ${cash(base)}</dt><dd>${cash(tax)}</dd><div class="ui-totals__sum"><dt>Total AUD</dt><dd>${cash(sub + tax)}</dd></div></dl>
+      <div class="acts"><button class="ui-btn" type="button" id="more">${ui.icon('plus')}Add items</button><button class="ui-btn ui-btn--primary" type="button" id="save">Save quote</button></div></div>`;
+    view.querySelectorAll('[data-fix]').forEach((b) => { b.onclick = () => { single = true; ask(+b.dataset.fix, true); }; });
+    $('more').onclick = () => { names(); $('add').focus({ preventScroll: true }); };
+    $('save').onclick = () => { const b = $('save'); if (rest.length) { single = true; ask(rest[0].id, true); faultsNow(); return; } if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', true); setTimeout(() => { b.removeAttribute('aria-busy'); ui.toast(`Saved with ${items.length} ${items.length === 1 ? 'item' : 'items'}`, { kind: 'good' }); }, 600); };
+    if (focus) { view.querySelector('h2').focus({ preventScroll: true }); ui.settle(view); scrollTo(0, 0); }
+  }
+
+  const SEED = [['Standing desk, 140 cm', 12, 'Level 1'], ['Office chair, black', 12, 'Level 1'], ['Monitor, 27 inch', 12, 'Level 1'], ['Monitor arm', 12, 'Level 1'], ['Printer paper, A4, box of 5', 6, 'Level 2'], ['Assembly on site', 8, 'Level 1'], ['Coffee beans, 1 kg', 4, 'Level 2']];
+  const fill = (n) => { items = SEED.map(([name, q, place], i) => make(name, i < n ? { qty: String(q), place } : {})); };
+  ({ default() { fill(2); ask(items[2].id); }, names() { fill(0); items = items.slice(0, 4); names(); }, empty() { names(); }, error() { fill(2); items[2].qty = 'a dozen'; ask(items[2].id); faultsNow(); }, 'not-in-the-list'() { fill(4); items.splice(4, 0, make('Wall planner 2027')); ask(items[4].id); }, check() { fill(7); check(); }, 'not-finished'() { fill(5); check(); } })[ui.state]();
+});
+</script>
+</body>
+</html>

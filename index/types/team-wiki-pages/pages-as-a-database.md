@@ -3,7 +3,7 @@
 
 Every page is a row with kind, topic, owner and state. Show them as a table or a board.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Many pages of the same kind, such as procedures or policies, and the person who keeps them in order

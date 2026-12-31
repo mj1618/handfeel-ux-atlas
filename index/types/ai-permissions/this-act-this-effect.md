@@ -3,7 +3,7 @@
 
 You see the finished email or change, edit it in place, then send it or not.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md
 Rebuild it with the product's own components. 
 
 - Best for: Emails, quotes, posts, refunds and changes to records that somebody else will notice.

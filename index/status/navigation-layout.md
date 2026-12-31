@@ -17,7 +17,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Account menu `account-menu` | component | 86 | reviewed | `switchers` | 2 of 3 | Your profile, settings, theme and sign out behind your picture |
 | Breadcrumbs `breadcrumbs` | component | 86 | reviewed | `wayfinding` | 2 of 5 | Shows where a page sits and gives the way up |
 | List and detail `list-and-detail` | layout | 86 | reviewed | `list-and-detail` `list-and-detail-on-phone` | 3 of 5 | Pick on the left, read or edit on the right |
-| Command palette `command-palette` | component | 84 | reviewed | `launchers` | 6 of 9 | Find any page or action by typing, from the keyboard |
+| Command palette `command-palette` | component | 84 | reviewed | `launchers` | 7 of 9 | Find any page or action by typing, from the keyboard |
 | Global search `global-search` | component | 84 | reviewed | `search-boxes` `launchers` | 3 of 4 | One search over everything in the product, grouped by kind |
 | Popover `popover` | component | 84 | reviewed | `popovers-tooltips` | 2 of 3 | A small panel tied to the thing you pressed, for a little more detail or a few controls |
 | Tooltip `tooltip` | element | 84 | reviewed | `popovers-tooltips` | 1 of 6 | Names an icon or button when you point at it or focus it |
@@ -115,7 +115,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Letter index `letter-index` | component | 49 | reviewed | `stacked-lists` `directory-pages` | 2 of 5 | Jumps to a letter in a long list of names |
 | Keyboard navigation through an app `keyboard-navigation` | flow | 48 | reviewed | `keyboard-focus` `popovers-tooltips` | 3 of 4 | Moves, opens and acts without the mouse |
 | Submenu `nested-menu` | component | 48 | reviewed | `menus` | 1 of 3 | A menu row that opens a second menu |
-| Period or scope picker for the whole page `page-scope-picker` | component | 48 | reviewed | `table-filters` | 1 of 3 | One choice in the header for everything on the page |
+| Period or scope picker for the whole page `page-scope-picker` | component | 48 | built | `table-filters` | 1 of 3 | One choice in the header for everything on the page |
 | Right-to-left layout `rtl-layout` | layout | 48 | built | `page-layouts` | 1 of 3 | The whole layout mirrored for Arabic, Hebrew and others |
 | Search start page `search-page` | page | 48 | reviewed | `app-home-pages` | 1 of 2 | A page that begins with one search field, with past searches and ideas |
 | Sticky list headings `sticky-section-headers` | component | 48 | reviewed | `scroll-areas` `stacked-lists` | 1 of 3 | The heading of a group stays on top while its rows pass |

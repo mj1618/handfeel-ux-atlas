@@ -3,7 +3,7 @@
 
 Text and picture side by side, one feature per row, changing sides.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: Two or three features that decide the purchase and are easier to show than to describe

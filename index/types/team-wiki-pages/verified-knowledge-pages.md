@@ -3,7 +3,7 @@
 
 A bar on each page says who checked it and when. Old pages go back to their owner.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Support answers, prices, policies, health and safety: anything people act on without asking again

@@ -3,8 +3,8 @@
 
 Let someone give a correct address with little typing.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: address-fields/use-my-location, address-fields/say-where-it-happened.
-10 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: address form, address autocomplete, address lookup, postcode lookup, postcode finder, ZIP code, shipping address, delivery address, billing address, address book, address validation, address verification, paste address, address parser, location picker, location field, drop a pin, map picker, postcode checker, delivery area checker, do you deliver to me, ZIP code checker, use my location, current location button, use current location, locate me, detect my location, geolocation, GPS button, near me, nearest store finder, store locator field, location permission, location question, where did it happen, incident location, report a location, describe the location.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: address-fields/use-my-location, address-fields/say-where-it-happened, address-fields/short-map-code.
+11 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: address form, address autocomplete, address lookup, postcode lookup, postcode finder, ZIP code, shipping address, delivery address, billing address, address book, address validation, address verification, paste address, address parser, location picker, location field, drop a pin, map picker, postcode checker, delivery area checker, do you deliver to me, ZIP code checker, use my location, current location button, use current location, locate me, detect my location, geolocation, GPS button, near me, nearest store finder, store locator field, location permission, location question, where did it happen, incident location, report a location, describe the location, plus code, map code, open location code, digital address, no street address, place without an address, grid reference, location code.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the exact gate or door matters, or there is no address: **Map pin picker** (`point-on-the-map`). The only one that saves a point as well as an address.
 - If you do not deliver everywhere, or not at one price: **Delivery area check** (`delivery-area-check`). Two presses to yes or no, the day and the price, before anything is chosen. It does not check the address: put another option behind it.
 - If you ask where something happened, not where to send something: **Location question** (`say-where-it-happened`). An address, a point or a description all count, so somebody on a road without house numbers can answer too.
+- If some people have no street and number: farms, building sites, new estates, countries without house numbers: **Short map code** (`short-map-code`). Six characters and a town stand for a spot of 14 metres. They can be written on a gate or read out on the phone. Offer it beside the address form.
 
 ## Compare
 
@@ -34,6 +35,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Paste an address | Paste, then check the fields | None, if complete | No, only missing parts | Works for any text | Long page, button far down | Rules to read text |
 | Location question | Choose how to answer | None to a sentence | No, it shows how exact | Works for any place | Good, map slides sideways | Map and address service |
 | Map pin picker | Drag a map under a pin | A few letters, or none | Shows the nearest address | Best | Works, map takes half | Map service |
+| Short map code | Type a code, check the map | About 7 characters and a town | Shows distance, warns when far | Works for any place | Good: map under the field | Open formula, and a map |
 
 ## Options
 
@@ -86,6 +88,11 @@ Where did it happen? Answer with an address or postcode, a point on a map, or yo
 
 Drag the map under a pin to show the exact gate or door. Best for: Building sites, farms, events, campuses and back entrances. Avoid when: The postal address is enough for the person who has to find it. In the test: The only one that can say exactly where. More looking and dragging than an address needs.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/point-on-the-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/address-fields/previews/point-on-the-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/address-fields/previews/point-on-the-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/address-fields/point-on-the-map.html)
+
+### 11. Short map code (`short-map-code`)
+
+No street address? Type a short code and a town, and the map shows the exact square. Best for: Deliveries, visits and emergencies in places without street names or house numbers. Avoid when: Everybody has a street address: there it is one more field that people wonder about.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/short-map-code.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/address-fields/previews/short-map-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/address-fields/previews/short-map-code-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/address-fields/short-map-code.html)
 
 ## Pitfalls
 

@@ -3,7 +3,7 @@
 
 Find a record, then press Cmd+K again to see everything you can do to it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
 Rebuild it with the product's own components. 
 
 - Best for: People who handle many records an hour and do different things to each: check in, call, move, remind.

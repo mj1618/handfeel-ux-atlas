@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change from the notification</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 720px; margin-inline: auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); }
+  .page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .lead { margin: 4px 0 var(--sp-5); color: var(--text-muted); text-wrap: pretty; }
+  .day { margin: var(--sp-5) 0 0; padding-bottom: 6px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); border-bottom: 1px solid var(--line-press); }
+  .news { margin: 0; padding: 0; list-style: none; } .news > li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto auto; gap: 0 12px; align-items: start; padding: 12px 8px 12px 0; border-bottom: 1px solid var(--line); border-radius: var(--r-sm); }
+  .news > li:has([aria-expanded="true"]) { background: var(--wash-accent); }
+  .news .text { min-width: 0; line-height: 20px; padding-top: 1px; overflow-wrap: anywhere; } .news .kind { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin-top: 2px; font-size: var(--fs-13); color: var(--text-muted); } .news .kind span { display: inline-flex; align-items: center; gap: 4px; } .news time { padding-top: 2px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); white-space: nowrap; }
+  .news .pic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--surface-2); color: var(--text-muted); } .news .ui-btn--icon { margin: -2px 0; }
+  .now { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-top: 10px; padding: 8px 8px 8px 12px; border-radius: var(--r-md); background: var(--surface-2); line-height: 20px; } .now p { margin: 0; flex: 1 1 240px; text-wrap: pretty; }
+  #freq { width: min(340px, calc(100vw - 16px)); } #freq .head { padding: 8px 10px 6px; line-height: 20px; } #freq .head b { display: block; font-weight: var(--fw-strong); } #freq .head span { font-size: var(--fs-13); color: var(--text-muted); } #freq .tick { flex: none; width: 16px; height: 16px; color: var(--accent); } #freq [aria-checked="false"] .tick { visibility: hidden; }
+  .foot { margin: var(--sp-5) 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 640px) { .page { padding: var(--sp-5) var(--sp-4) var(--sp-10); } #freq { width: 100%; } .news > li { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 0 10px; } .news time { grid-column: 2; grid-row: 2; } .news .ui-btn--icon { grid-column: 3; grid-row: 1; margin: -8px -8px 0 0; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Notifications</h1>
+  <p class="lead">Too many of one kind? Change how often it comes from the menu beside it.</p>
+  <div id="view"></div>
+  <p class="foot">This sets what goes to your email and phone. Everything stays in this list for 90 days. <a class="ui-link" href="#settings" id="all">All notification settings</a></p>
+</main>
+<div class="ui-menu ui-menu--sheet" id="freq" popover aria-label="How often this kind comes"></div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, icon = ui.icon;
+  // The same kinds and last week's numbers as in the other options of this type
+  const KINDS = { status: ['Status changes', 46], comment: ['Comments on tasks you follow', 31], file: ['New files', 8], mention: ['Mentions and replies', 7], assigned: ['Tasks assigned to you', 4], due: ['Due dates', 5], security: ['Security alerts', 1] };
+  const WAYS = { each: ['Each one', 'At once, by email and phone'], daily: ['Once a day', 'One summary, weekdays at 5:00 pm'], weekly: ['Once a week', 'One summary, Mondays at 9:00 am'], off: ['Not at all', 'Only in this list'] };
+  const THEN = { each: 'You get each one again, at once.', daily: 'You get one summary a day. The next one comes today at 5:00 pm.', weekly: 'You get one summary a week. The next one comes on Monday 4 January at 9:00 am.', off: 'No more emails or phone messages. New ones still show in this list.' };
+  // id, kind, who, initials and colour, text, time, task
+  const NEWS = [['Today', [['n1', 'comment', 'Daniel Kim', 'DK', 2, 'commented on <b>Homepage design</b>: “Can the phone number go at the top?”', '9:42 am', 'Homepage design'], ['n2', 'mention', 'Sam Okafor', 'SO', 4, 'mentioned you in <b>Proposal for Oakline Furniture</b>', '9:15 am', ''], ['n3', 'status', 'Priya Nair', 'PN', 5, 'moved <b>Checkout error on mobile</b> to In progress', '8:50 am', 'Checkout error on mobile'], ['n4', 'security', '', '', 0, 'New sign-in to your account from Chrome in Melbourne', '8:31 am', '']]],
+    ['Yesterday', [['n5', 'comment', 'Laura Bennett', 'LB', 3, 'commented on <b>Homepage design</b>: “The new header is much clearer.”', '4:20 pm', 'Homepage design'], ['n6', 'status', 'James Whitlock', 'JW', 1, 'completed <b>Update the privacy page</b>', '2:05 pm', 'Update the privacy page'], ['n7', 'file', 'Emma Costa', 'EC', 6, 'added 12 photos to <b>Bright Dental website</b>', '11:30 am', '']]]];
+  const all = NEWS.flatMap(([, l]) => l), find = (id) => all.find((n) => n[0] === id);
+  let way, muted, note, on = null; // note: the answer that stands in the row where it was changed
+  const tag = (k, task) => muted.has(task) ? `<span>${icon('bell-off', 'sm')}Task muted</span>` : way[k] && way[k] !== 'each' ? `<span>${icon(way[k] === 'off' ? 'bell-off' : 'clock', 'sm')}${way[k] === 'off' ? 'Only in this list' : WAYS[way[k]][0]}</span>` : '';
+  function draw() { $('view').innerHTML = NEWS.map(([d, l]) => `<h2 class="day">${d}</h2><ul class="news">${l.map(([id, k, who, ini, col, text, at, task]) => `<li data-ui-context="freq" data-id="${id}">${who ? `<span class="ui-avatar ui-avatar--${col}" aria-hidden="true">${ini}</span>` : `<span class="pic">${icon('shield')}</span>`}<div class="text">${who ? `${esc(who)} ` : ''}${text}<div class="kind"><span>${KINDS[k][0]}</span>${tag(k, task)}</div></div><time>${at}</time><button class="ui-btn ui-btn--ghost ui-btn--icon" id="b-${id}" data-ui-menu="freq" data-ui-align="end" aria-label="How often you get: ${KINDS[k][0].toLowerCase()}">${icon('more')}</button>${note?.id === id ? `<div class="now"><p tabindex="-1"><b>${note.title}</b> ${note.text}</p>${note.undo ? '<button class="ui-btn ui-btn--sm" data-undo>Undo</button>' : ''}</div>` : ''}</li>`).join('')}</ul>`).join(''); ui.enhance($('view')); }
+  function fill(id) { on = id; const [, k, , , , , , task] = find(id), [name, n] = KINDS[k];
+    $('freq').innerHTML = `<div class="head"><b>${name}</b><span>${k === 'security' ? 'Always sent, so that you notice a stranger at once.' : `${n} last week. How often do you want them?`}</span></div>` + (k === 'security' ? `<button class="ui-menu__item" data-go="security">${icon('shield')}<span>Was this not you?</span></button>`
+      : `${Object.entries(WAYS).map(([w, [t, s]]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${(way[k] || 'each') === w}" data-w="${w}"><span class="tick">${icon('check', 'sm')}</span><span class="ui-two ui-two--wrap"><span>${t}</span><small>${s}</small></span></button>`).join('')}${task ? `<div class="ui-menu__sep"></div><button class="ui-menu__item" data-mute>${icon(muted.has(task) ? 'bell' : 'bell-off', 'sm')}<span class="ui-two ui-two--wrap"><span>${muted.has(task) ? 'Hear from this task again' : 'Mute only this task'}</span><small>${esc(task)}${muted.has(task) ? '' : ', until it is done'}</small></span></button>` : ''}`); }
+  // The menu is shared by all rows: fill it before the kit opens it
+  for (const t of ['click', 'contextmenu']) $('view').addEventListener(t, (e) => { const li = e.target.closest('[data-id]'); if (li && (t === 'contextmenu' || e.target.closest('[data-ui-menu]'))) fill(li.dataset.id); }, true);
+  const back = (id) => $(`b-${id}`)?.focus({ preventScroll: true });
+  function change(id, apply, title, text) { const old = [{ ...way }, new Set(muted)]; apply(); note = { id, title, text, undo: old }; draw(); back(id); ui.say(`${title} ${text}`); $('view').querySelector('.now')?.scrollIntoView({ block: 'nearest' }); }
+  $('freq').addEventListener('click', (e) => { const b = e.target.closest('.ui-menu__item'); if (!b) return; const id = on, [, k, , , , , , task] = find(id); ui.hide($('freq'));
+    if (b.dataset.go) return ui.toast('This opens your sign-ins, with a button to sign out everywhere');
+    if ('mute' in b.dataset) { const was = muted.has(task); return change(id, () => muted[was ? 'delete' : 'add'](task), was ? 'This task is back.' : 'This task is muted until it is done.', was ? '' : 'You still hear when somebody mentions you in it.'); }
+    const w = b.dataset.w; if (w === (way[k] || 'each')) return back(id); change(id, () => { way[k] = w; }, `${KINDS[k][0]}: ${WAYS[w][0].toLowerCase()}.`, THEN[w]); });
+  $('view').addEventListener('click', (e) => { if (!e.target.closest('[data-undo]')) return; const id = note.id; [way, muted] = note.undo; note = { id, title: 'Undone.', text: 'It is as it was before.' }; draw(); back(id); ui.say('Undone'); });
+  $('all').addEventListener('click', (e) => { e.preventDefault(); ui.toast('This opens the settings page with every kind'); });
+  const start = () => { const s = ui.state; way = {}; muted = new Set(); note = null; if (s === 'changed') { way.comment = 'daily'; note = { id: 'n1', title: `${KINDS.comment[0]}: once a day.`, text: THEN.daily, undo: [{}, new Set()] }; } if (s === 'turned-off') { way.status = 'off'; note = { id: 'n3', title: `${KINDS.status[0]}: not at all.`, text: THEN.off, undo: [{}, new Set()] }; } if (s === 'one-task-muted') { muted.add('Homepage design'); note = { id: 'n1', title: 'This task is muted until it is done.', text: 'You still hear when somebody mentions you in it.', undo: [{}, new Set()] }; } draw(); };
+  document.addEventListener('ui:state', start); start();
+  const openRow = { 'menu-open': 'n1', 'always-sent': 'n4' }[ui.state] || (hf.preview ? 'n1' : ''); if (openRow) requestAnimationFrame(() => requestAnimationFrame(() => $(`b-${openRow}`).click()));
+});
+</script>
+</body>
+</html>

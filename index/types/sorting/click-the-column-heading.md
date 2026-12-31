@@ -3,7 +3,7 @@
 
 Press a column heading to sort by it. An arrow shows column and direction; press again to reverse.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tables on a wide screen, where the fact to sort by is already a column.
@@ -81,3 +81,4 @@ Rows become cards and the head disappears. In its place a full-width "Sort by" s
 - [Sort menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting/sort-menu.md): One button names the order, such as Newest first, and opens a short list of others.
 - [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
 - Alternative to [Sort field with a direction button](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting/field-and-direction.md): One menu chooses what to sort by. A button beside it turns the order round.
+- Alternative to [Sort once, rows stay](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting/sort-once-rows-stay.md): The sort runs once when you press it. After that rows stay put while you edit or drag them.

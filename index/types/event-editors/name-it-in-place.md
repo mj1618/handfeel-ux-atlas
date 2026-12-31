@@ -3,7 +3,7 @@
 
 Click or drag in the calendar, type a title in the small box beside it, and press Enter.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Your own or a team calendar where most entries are a title and a time.

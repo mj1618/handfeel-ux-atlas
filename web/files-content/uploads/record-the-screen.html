@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record the screen and attach the clip</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; }
+  .all { display: grid; grid-template-columns: minmax(0, 1fr) 400px; min-height: 100dvh; } .page { position: relative; padding: 24px 32px; border-right: 1px solid var(--line); min-width: 0; } .page.is-rec::after { content: ''; position: absolute; inset: 0; border: 3px solid var(--bad); pointer-events: none; }
+  .shop { display: grid; gap: 16px; align-content: start; background: var(--surface); } .shop__top { display: flex; justify-content: space-between; align-items: center; } .shop__top span { display: flex; align-items: center; gap: 6px; } .shop svg.pic { width: 100%; max-height: 300px; border-radius: var(--r-md); background: oklch(0.93 0.02 80); } .shop .buy { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; } .shop .price { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .panel { padding: 24px; display: grid; gap: 20px; align-content: start; min-width: 0; } .panel[hidden] { display: none; } .rec { display: grid; gap: 12px; justify-items: start; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .rec > b { display: flex; align-items: center; gap: 8px; min-width: 0; overflow-wrap: anywhere; } .rec .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .clip { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; } .screen { position: relative; overflow: hidden; background: var(--surface-2); } .mini { position: absolute; top: 0; left: 0; transform-origin: 0 0; pointer-events: none; padding: 24px 32px; box-sizing: border-box; background: var(--surface); }
+  .hand { position: absolute; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: color-mix(in oklab, var(--accent) 45%, transparent); border: 2px solid var(--accent); box-sizing: border-box; } .hand.is-down { width: 28px; height: 28px; margin: -14px; } .big { position: absolute; inset: 0; margin: auto; width: 56px; height: 56px; display: grid; place-content: center; border: 0; border-radius: 50%; background: var(--strong); color: var(--on-strong); cursor: pointer; }
+  .play { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; } .play .ui-range { flex: 1; min-width: 0; } .play output { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .under { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; } .file { margin-top: 8px; }
+  .float { position: fixed; bottom: 24px; left: calc((100% - 400px) / 2); transform: translateX(-50%); z-index: 5; display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; border-radius: 99px; background: var(--strong); color: var(--on-strong); box-shadow: var(--shadow); font-variant-numeric: tabular-nums; white-space: nowrap; } .float[hidden] { display: none; } .float i { width: 10px; height: 10px; border-radius: 50%; background: var(--on-strong); } .float .ui-btn { border-radius: 99px; } .float .sq { width: 10px; height: 10px; border-radius: 2px; background: currentColor; }
+  .count { position: absolute; inset: 0; margin: auto; width: 112px; height: 112px; display: grid; place-content: center; border-radius: 50%; background: var(--strong); color: var(--on-strong); font-size: 56px; font-weight: var(--fw-strong); z-index: 4; }
+  .wait { display: grid; gap: 8px; } .how { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+  @media (max-width: 860px) and (min-width: 641px) { .all { grid-template-columns: minmax(0, 1fr) 320px; } .float { left: calc((100% - 320px) / 2); } .page { padding: 20px; } }
+  @media (max-width: 640px) { .all { grid-template-columns: minmax(0, 1fr); } .page { display: none; } .panel { padding: 16px; } #send { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div class="all">
+  <div class="page" id="page"><div class="shop" id="shop"></div><b class="count" id="count" hidden></b></div>
+  <main class="panel" id="panel">
+    <h1 class="ui-title">Report a problem</h1>
+    <div class="ui-field"><label class="ui-label" for="what">What goes wrong?</label><textarea class="ui-textarea" id="what" rows="3">I choose 160 cm, but the price stays the same.</textarea></div>
+    <div class="ui-field" role="group" aria-labelledby="show-l"><span class="ui-label" id="show-l">Show us <span class="ui-label__hint">Optional</span></span><div id="show"></div></div>
+    <div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="send">Send report</button></div>
+  </main>
+  <main class="panel" id="sent" hidden><h1 class="ui-title" tabindex="-1">Thank you, we have your report</h1><p id="sent-say"></p><div><button class="ui-btn" type="button" id="more">Report something else</button></div></main>
+</div>
+<div class="float" id="float" role="group" aria-label="Recording" hidden><i></i><span id="clock">0:00</span><button class="ui-btn ui-btn--danger" type="button" id="stop"><span class="sq"></span>Stop</button></div>
+<dialog class="ui-dialog ui-dialog--sm" id="ask" aria-labelledby="ask-h"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-h">What do you want to share?</h2></div><div class="ui-dialog__body"><p class="ui-small ui-muted" style="margin-bottom:12px">Your browser asks this, each time.</p><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="ask-h"><label class="ui-choice"><input class="ui-radio" type="radio" name="src" value="This tab" checked><span>This tab</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="src" value="One window"><span>One window</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="src" value="Entire screen"><span>Entire screen</span></label></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="share">Share</button></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), I = ui.icon, MAX = 180, phone = matchMedia('(max-width: 640px)'); // phones stand in here for every browser that cannot record a screen
+  const time = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s) % 60).padStart(2, '0')}`;
+  /* ---- the page that is recorded: a shop page with a fault. The price does not follow the size ---- */
+  const SIZES = ['120 cm', '140 cm', '160 cm'], live = { size: 1, basket: 0 };
+  const shop = (s) => `<div class="shop__top"><b>Harrow Furniture</b><span>${I('cart')}${s.basket ? `${s.basket} in basket` : 'Basket'}</span></div>
+    <svg class="pic" viewBox="0 0 560 260" aria-hidden="true"><path fill="oklch(0.87 0.03 75)" d="M0 214h560v46H0z"/><path fill="oklch(0.64 0.09 62)" d="M${[150, 124, 98][s.size]} 92h${[260, 312, 364][s.size]}v16H${[150, 124, 98][s.size]}z"/><path fill="oklch(0.56 0.09 60)" d="M${[164, 138, 112][s.size]} 108h12v112h-12zM${[384, 410, 436][s.size]} 108h12v112h-12zM${[290, 316, 342][s.size]} 108h94v44h-94z"/><circle cx="${[337, 363, 389][s.size]}" cy="130" r="4" fill="oklch(0.35 0.04 60)"/></svg>
+    <div><h2 class="ui-title">Oak desk</h2><p class="ui-muted">Solid oak, two drawers, oiled by hand</p></div>
+    <div class="buy"><div><p class="ui-small" style="margin-bottom:6px">Width</p><span class="ui-segment" role="group" aria-label="Width">${SIZES.map((x, i) => `<button type="button" data-size="${i}" aria-pressed="${i === s.size}">${x}</button>`).join('')}</span></div><div><p class="price">$1,290.00</p></div></div>
+    <div><button class="ui-btn ui-btn--lg" type="button" data-add>Add to basket</button></div>`;
+  const page = $('page'), tall = () => Math.min(page.clientHeight, $('shop').offsetHeight + 48);
+  function paint() { const had = document.activeElement?.closest?.('#shop') ? document.activeElement.dataset : null; $('shop').innerHTML = shop(live); if (had) $('shop').querySelector(had.size ? `[data-size="${had.size}"]` : '[data-add]').focus({ preventScroll: true }); }
+  $('shop').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.size) live.size = +b.dataset.size; else live.basket++; paint(); note({ down: true }); });
+
+  /* ---- the clip is a true replay: where the pointer was and what the page showed, moment by moment ---- */
+  let mode = 'start', clip = null, take = null, tick, up = 0, upTick, voice = true, file = '';
+  const note = (o = {}) => { if (take) take.log.push({ t: (Date.now() - take.from) / 1000, x: take.x, y: take.y, size: live.size, basket: live.basket, ...o }); };
+  page.addEventListener('pointermove', (e) => { if (!take) return; const r = page.getBoundingClientRect(); take.x = (e.clientX - r.left) / r.width; take.y = Math.min(1, (e.clientY - r.top) / tall()); note(); });
+  const sample = () => { const log = []; const go = (t0, t1, a, b, o) => { for (let k = 0; k <= 12; k++) { const p = k / 12, q = p * p * (3 - 2 * p); log.push({ t: t0 + (t1 - t0) * p, x: a[0] + (b[0] - a[0]) * q, y: a[1] + (b[1] - a[1]) * q, ...o }); } }; const A = [.5, .4], B = [.25, .84], C = [.08, .84], D = [.88, .84]; go(0, 2.4, A, B, { size: 1, basket: 0 }); log.push({ t: 2.7, x: B[0], y: B[1], size: 2, basket: 0, down: true }); go(4, 5.6, B, D, { size: 2, basket: 0 }); go(7.5, 9, D, C, { size: 2, basket: 0 }); log.push({ t: 9.3, x: C[0], y: C[1], size: 0, basket: 0, down: true }); go(10.4, 11.6, C, D, { size: 0, basket: 0 }); return { log, len: 12, src: 'This tab', w: page.clientWidth, h: tall(), voice: true }; };
+
+  function draw(focus) {
+    clearInterval(tick); const box = $('show'); $('float').hidden = mode !== 'rec'; page.classList.toggle('is-rec', mode === 'rec'); $('count').hidden = mode !== 'count'; $('panel').style.visibility = mode === 'rec' || mode === 'count' ? 'hidden' : ''; $('panel').hidden = mode === 'sent'; $('sent').hidden = mode !== 'sent';
+    if (phone.matches || mode === 'none' || file) {
+      box.innerHTML = file ? `<div class="rec"><b>${I('video', 'sm')} ${file}</b><span class="ui-small ui-muted" id="up"></span><div class="row"><button class="ui-btn" type="button" id="pick">Replace</button><button class="ui-btn ui-btn--danger-quiet" type="button" id="drop">Remove</button></div></div>` : `<div class="rec"><button class="ui-btn" type="button" id="pick">${I('upload')}Choose a video or picture</button><p class="ui-small ui-muted">${phone.matches ? 'A web page cannot record the screen of a phone, but your phone can:' : 'This browser cannot record the screen from a page. Your computer can:'}</p><ol class="ui-small how">${phone.matches ? '<li>Start Screen recording in the quick settings.</li><li>Show the problem, then stop.</li><li>Come back and choose the video here.</li>' : '<li>Open the screen recorder of your computer.</li><li>Show the problem, then stop.</li><li>Choose the video here.</li>'}</ol></div>`;
+      $('pick').onclick = choose; if ($('drop')) { $('drop').onclick = drop; status(); } if (focus) $('pick').focus({ preventScroll: true }); return;
+    }
+    if (clip) {
+      box.innerHTML = `<div class="clip"><div class="screen" id="screen"></div><div class="play"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="play" aria-label="Play">${I('play')}</button><input class="ui-range" type="range" id="seek" min="0" max="${clip.len}" step="0.1" value="0" aria-label="Place in the recording"><output class="ui-small" id="pos"></output></div></div>
+        <p class="ui-small ui-muted" style="margin-top:8px"><span id="up"></span> Does it show anything private? Then record again.</p><div class="under"><button class="ui-btn" type="button" id="record">Record again</button><button class="ui-btn ui-btn--danger-quiet" type="button" id="drop">Remove</button></div>`;
+      $('record').onclick = ask; $('drop').onclick = drop; player(); status(); if (focus) $('play').focus({ preventScroll: true }); return;
+    }
+    box.innerHTML = `<div class="rec"><div class="row"><button class="ui-btn ui-btn--lg" type="button" id="record">${I('video')}Record screen</button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" id="pick">Choose a file</button></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="voice"${voice ? ' checked' : ''}><span>Record my voice too</span></label><p class="ui-small ui-muted" id="said">${mode === 'refused' ? 'Nothing was recorded. Press Record screen when you are ready, or choose a file.' : 'Up to 3 minutes. You watch it before you send it.'}</p></div>`;
+    $('record').onclick = ask; $('pick').onclick = choose; $('voice').onchange = (e) => { voice = e.target.checked; }; if (focus) $('record').focus({ preventScroll: true });
+  }
+  const ask = () => ui.open('ask', $('record'));
+  $('ask').addEventListener('close', () => { if ($('ask').returnValue === 'share') count(); else if (!clip) { mode = 'refused'; draw(true); ui.say('Nothing was recorded'); } $('ask').returnValue = ''; });
+  function count() { mode = 'count'; draw(); let n = 3; $('count').textContent = n; ui.say('Recording starts in 3 seconds'); tick = setInterval(() => { if (--n) $('count').textContent = n; else start(); }, 700); }
+  function start(from = 0) {
+    mode = 'rec'; draw(); live.size = 1; live.basket = 0; paint(); take = { from: Date.now() - from * 1000, x: .5, y: .5, log: [], src: document.querySelector('[name=src]:checked').value }; note(); if (!from) { $('stop').focus({ preventScroll: true }); ui.settle($('float'), 400); }
+    tick = setInterval(() => { const s = (Date.now() - take.from) / 1000, left = Math.ceil(MAX - s); $('clock').textContent = left <= 15 ? `${time(s)}, ${left} s left` : time(s); if (s >= MAX) stop(); }, 200); $('clock').textContent = time(from);
+  }
+  function stop() { const len = Math.max(1, Math.min(MAX, (Date.now() - take.from) / 1000)); clip = { log: take.log, len, src: take.src, w: page.clientWidth, h: tall(), voice }; take = null; mode = 'done'; up = 0; draw(true); ui.settle($('panel'), 500); send(); ui.say(`Stopped. ${Math.round(len)} seconds recorded.`); }
+  $('stop').onclick = stop;
+
+  /* ---- it goes up at once, so Send does not have to wait ---- */
+  const size = () => clip ? (.4 + clip.len * .22).toFixed(1) : '6.4';
+  function send() { clearInterval(upTick); upTick = setInterval(() => { up = Math.min(100, up + 9); status(); if (up === 100) clearInterval(upTick); }, 180); }
+  const status = () => { const u = $('up'); if (u) u.textContent = up < 100 ? `Uploading, ${up}% of ${size()} MB.` : clip ? `${clip.src}, ${size()} MB${clip.voice ? ', with your voice' : ''}. Uploaded.` : `${size()} MB, uploaded`; };
+  function drop() { const old = [clip, file, up]; clip = null; file = ''; clearInterval(upTick); mode = 'start'; draw(true); ui.toast('Recording removed', { action: 'Undo', onAction() { [clip, file, up] = old; draw(); if (up < 100) send(); } }); }
+  function choose() { clip = null; file = 'screen-recording.mp4'; up = 0; draw(true); send(); } // the file window of the computer opens here
+
+  function player() {
+    const scr = $('screen'), w = scr.clientWidth || 350, z = w / (clip.w || 880); scr.style.height = `${Math.round((clip.h || 700) * z)}px`;
+    scr.innerHTML = `<div class="mini" inert aria-hidden="true" style="width:${clip.w}px;height:${clip.h}px;transform:scale(${z})"><div class="shop"></div></div><span class="hand"></span><button class="big" type="button" tabindex="-1" aria-hidden="true">${I('play')}</button>`;
+    const mini = scr.querySelector('.shop'), hand = scr.querySelector('.hand'), big = scr.querySelector('.big'); let pos = 0, on = false, was = '';
+    const put = () => { let k = clip.log.findLastIndex((e) => e.t <= pos); const e = clip.log[Math.max(0, k)] ?? { size: 1, basket: 0, x: .5, y: .5 }, key = `${e.size}/${e.basket}`; if (key !== was) { mini.innerHTML = shop(e); was = key; } hand.style.left = `${e.x * 100}%`; hand.style.top = `${e.y * 100}%`; hand.classList.toggle('is-down', clip.log.some((x) => x.down && pos >= x.t && pos - x.t < .5)); $('seek').value = pos; $('pos').textContent = `${time(pos)} of ${time(clip.len)}`; };
+    const set = (v) => { on = v; clearInterval(tick); big.hidden = on; big.style.display = on ? 'none' : ''; $('play').innerHTML = I(on ? 'pause' : 'play'); $('play').setAttribute('aria-label', on ? 'Pause' : 'Play'); if (on) { if (pos >= clip.len) pos = 0; let last = Date.now(); tick = setInterval(() => { pos = Math.min(clip.len, pos + (Date.now() - last) / 1000); last = Date.now(); if (pos >= clip.len) set(false); put(); }, 50); } put(); };
+    $('play').onclick = big.onclick = () => set(!on); $('seek').oninput = () => { pos = +$('seek').value; put(); }; put();
+  }
+  $('send').onclick = () => { const b = $('send'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', true); const t = setInterval(() => { if ((clip || file) && up < 100) return; clearInterval(t); b.removeAttribute('aria-busy'); done(true); }, 500); };
+  function done(focus) { mode = 'sent'; draw(); $('sent-say').textContent = clip ? `Your ${Math.round(clip.len)}-second recording came with it. We answer by email within one working day.` : `${file ? 'Your video came with it. ' : ''}We answer by email within one working day.`; if (focus) { $('sent').querySelector('h1').focus({ preventScroll: true }); ui.settle($('sent')); } }
+  $('more').onclick = () => { clip = null; file = ''; mode = 'start'; $('what').value = ''; draw(); $('what').focus({ preventScroll: true }); };
+
+  paint(); const S = ui.state;
+  if (['default', 'sent', 'uploading'].includes(S)) { if (phone.matches) file = 'screen-recording.mp4'; else clip = sample(); up = S === 'uploading' ? 46 : 100; }
+  if (S === 'refused') mode = 'refused'; if (S === 'cannot-record') mode = 'none';
+  draw(); if (S === 'recording' && !phone.matches) start(7); if (S === 'choose' && !phone.matches) queueMicrotask(() => ui.open('ask', $('record'))); if (S === 'sent') done();
+  let wide = innerWidth; addEventListener('resize', () => { if (innerWidth !== wide && !take && mode !== 'count' && mode !== 'sent') { wide = innerWidth; draw(); } });
+});
+</script>
+</body>
+</html>

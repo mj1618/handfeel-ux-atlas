@@ -3,7 +3,7 @@
 
 Your record exists already: type the code from the letter, choose a password, and you are in.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks, insurers, schools, clinics, suppliers and employers who know the person before the person has a login

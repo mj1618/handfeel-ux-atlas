@@ -3,7 +3,7 @@
 
 Three to six short features in equal columns: an icon, a title and one line.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: Several benefits of about the same weight, new products without good pictures, and a quick overview before longer sections

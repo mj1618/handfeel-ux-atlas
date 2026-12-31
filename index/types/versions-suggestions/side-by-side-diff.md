@@ -95,8 +95,8 @@ Always one column, with old and new line under each other and both numbers at th
 - [Track changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/track-changes.md): Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
 - [Code diff](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/code-diff.md) in Code blocks and snippets: Removed lines in red, added lines in green, in one column or side by side.
 - Alternative to [Conflicting record comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
+- Alternative to [Changes as proposals](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/changes-as-proposals.md) in Team wiki pages: Edit a copy, let somebody compare old and new side by side, then put it live.
 - Alternative to [Before and after comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
-- Alternative to [Template in several languages](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/several-languages.md) in Message and email templates: Original and translation side by side, with missing and out-of-date languages marked.
 
 ## Tested by agents, not by people
 

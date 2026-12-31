@@ -3,7 +3,7 @@
 
 A menu in the message box sets the whole chat: only suggest, ask first, or act without asking.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md
 Rebuild it with the product's own components. 
 
 - Best for: People who work with an assistant for hours, on jobs with different risk.
@@ -93,7 +93,7 @@ The menu comes up from the bottom with rows at least 56 px high. In the steps, S
 - [Approve a whole plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-to-the-whole-plan.md) in Approvals: A list of steps gets one yes. Untick what you do not want; final steps are marked.
 - Alternative to [Model picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/model-picker.md) in Prompt boxes: A small menu in the box: Automatic, Fast, Balanced or Thorough, each with what it is good for.
 - Alternative to [Settings with a test chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/settings-with-test-chat.md) in AI assistant setup: Settings on the left, a chat on the right that already uses them.
-- Alternative to [AI access by team](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-access-by-team.md) in AI settings: A table of functions and teams: a company rule for all, or a switch for each team.
+- Alternative to [Permission rules per action](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/a-rule-per-kind-of-action.md): A list of kinds of action, each set to Allow, Ask or Never. Save sets and pick one for each chat.
 
 ## Tested by agents, not by people
 

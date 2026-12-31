@@ -91,6 +91,7 @@ After finding, the list folds to "Your list, 6 lines" with Edit list. The writte
 - [Quick order form](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/by-code-and-amount.md) in Product lists and shop filters: Type a code and a quantity per line, paste a list, or load an earlier order.
 - [Product listing with cart drawer](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen/product-listing-with-cart-drawer.md): Filter a grid of products. Add one, and the basket slides in with the total.
 - [Reorder home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen/reorder-home-page.md): The shop opens with your last order filled in. Change the numbers and send it.
+- Alternative to [Cart from a photo or spoken list](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/filled-from-a-list.md) in Shopping carts: Photograph, say or type a list; check the product found for each line; add them all.
 
 ## Tested by agents, not by people
 

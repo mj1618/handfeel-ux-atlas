@@ -33,7 +33,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - map-search-pages (split view search; store locator): maps, table-filters, search-boxes, card-grids, drawers
 - template-gallery-pages (templates page; theme store): card-grids, search-boxes, table-filters, first-run, dialogs
 - status-pages (uptime page; incident page): timelines, status-labels
-- course-home-pages (syllabus page; class page): quizzes, accordions, setup-checklists, calendars, uploads, stat-tiles
+- course-home-pages (syllabus page; class page): quizzes, accordions, setup-checklists, calendars, stat-tiles
 - health-topic-pages (medical page; condition page): wayfinding, accordions, inline-messages
 - in-between-pages (Open in app and leaving; interstitial): text-links, quick-contact-marks, menus
 - health-record-pages (test results; medical history): timelines, trend-charts, description-lists, small-screen-tables, share-dialogs
@@ -65,9 +65,9 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - contact-pages (get in touch; find us): form-validation, text-fields, maps, calls-to-action, footers
 - services-pages (what we do; service cards): enquiry-forms, proof-sections, heroes, calls-to-action, feature-sections, plan-pickers, footers
 - videos-in-pages (video section; floating player): heroes, calls-to-action, images, dialogs
-- local-business-pages (Small business website; opening hours): navbars, maps, uploads, heroes, proof-sections, footers
+- local-business-pages (Small business website; opening hours): navbars, maps, heroes, proof-sections, footers
 - case-study-pages (customer story; customers page): proof-sections, calls-to-action, comparisons, plan-pickers
-- free-tool-pages (side product; converter page): checkers-calculators, uploads, calls-to-action, share-dialogs, footers
+- free-tool-pages (side product; converter page): checkers-calculators, calls-to-action, share-dialogs, footers
 - solution-pages (industry page; use case): heroes, proof-sections, feature-sections, enquiry-forms, plan-pickers
 - staff-profile-pages (practitioner page; doctor details): proof-sections, small-marks, quick-contact-marks, enquiry-forms
 - download-pages (get the app; installers): quick-contact-marks, code-blocks, app-download-designs, hero-designs
@@ -79,7 +79,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 
 ## Messaging
 
-- mail-inbox (message centre; messages page): sidebars, bulk-actions, stacked-lists, status-labels, trees-reordering, calendars, message-composers
+- mail-inbox (message centre; messages page): sidebars, bulk-actions, stacked-lists, status-labels, trees-reordering, calendars, message-composers, ai-answers
 - marketing-emails (Newsletters and promotion emails; newsletter): campaigns, transactional-emails, calls-to-action, discounts, subscription-changes
 - social-feeds (Feed pages; timeline): phone-navigation, stacked-lists
 - chat-home-pages (messaging app layout; channel list): message-threads, message-composers, message-actions, avatars, search-boxes
@@ -99,6 +99,28 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - goals-pages (Goals and project progress; OKR): gantt, kanban, budgets-forecasts, bar-share-charts
 - property-screen (Property: homes, rents and repairs; rental management): list-and-detail, kanban, triage-queues, getting-paid, status-trackers, record-pages, maps, payment-fields
 
+## Files and content
+
+- uploads (file upload; dropzone): file-viewers, imports-exports, form-validation, editable-grids, feedback-forms, media-players, long-jobs
+- article-pages (Article and blog post; reading page): wayfinding, navbars, comments, footers, share-dialogs
+- docs-pages (Documentation pages; API reference): launchers, wayfinding, sidebars, accordions, tabs
+- content-freshness (last updated; out of date): date-time-text, change-history, versions-suggestions, status-labels
+- blog-index-pages (Blog and news front; post list): card-grids, search-boxes, tabs, pagination, table-filters, calls-to-action, footers
+- file-managers (documents page; files page): wayfinding, bulk-actions, table-filters, card-grids, selects, share-dialogs, menus, confirmations
+- team-wiki-pages (knowledge base; internal docs): launchers, text-editors, trees-reordering, versions-suggestions
+- changelog-pages (what's new; release notes): product-tours, status-labels, tabs
+- media-library-pages (digital asset management; DAM): file-viewers, card-grids, table-filters, search-boxes, bulk-actions, saved-views, share-dialogs, confirmations
+- content-screen (CMS page; content management system): text-editors, comments, versions-suggestions, page-builders, calendars, kanban, index-pages, media-library-pages
+- page-builders (website builder; page editor): saving-changes, text-editors, versions-suggestions, language-region-pickers, trees-reordering
+- article-parts (post header; featured image): text-styles, names-ids-in-text, images, comments, scroll-areas, share-dialogs
+- video-pages (watch page; player page): comments, search-boxes
+- site-settings (Website settings and menus; menu management): trees-reordering, connect-and-verify, editable-grids
+- draft-previews (preview page; secret link): text-editors, versions-suggestions, segmented-controls, share-dialogs
+- live-stream-pages (livestream; webinar page): media-players, message-threads, polls, countdowns
+- presentation-editors (slide editor; slides viewer): versions-suggestions, share-dialogs
+- code-reviews (pull request; change review): versions-suggestions, code-editors, comments
+- lesson-pages (course player; learning page): quizzes, tabs, comments, status-trackers, drawers
+
 ## Forms
 
 - form-sent-pages (confirmation page; thank-you page): multi-step-forms, form-validation, transactional-emails, status-trackers, saving-changes, inline-messages
@@ -110,10 +132,10 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 
 ## Storefront
 
-- checkouts (checkout page; payment form): address-fields, choice-lists, form-validation, multi-step-forms, inline-messages
+- checkouts (checkout page; payment form): address-fields, choice-lists, form-validation, multi-step-forms, payment-fields, inline-messages
 - product-listings (Product lists and shop filters; PLP): navbars, table-filters, pagination, search-boxes, comparisons, address-fields, shop-promises
 - product-pages (PDP; item page): wayfinding, choice-lists, number-fields, accordions, product-zoom, related-products, tabs, description-lists
-- baskets (Shopping carts; cart): number-fields, promotion-sections, discounts, text-fields, drawers
+- baskets (Shopping carts; cart): number-fields, promotion-sections, discounts, text-fields, voice-input-fields, repeat-rules, drawers
 - customer-account-pages (self-service account; member area): status-trackers, address-fields, returns-refunds, accordions
 - order-detail-pages (single order view; purchase details): status-trackers, returns-refunds, transactional-emails, timelines, extra-checks
 - order-confirmation-pages (thank you; success page): status-trackers, timelines, getting-paid, returns-refunds, inline-messages
@@ -135,32 +157,11 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - customer-profiles (contact page; CRM record): timelines, description-lists, pipelines, comparisons, avatars, data-tables
 - support-inboxes (help desk; ticket queue): list-and-detail, message-threads, message-composers, chat-widgets, data-tables, bulk-actions, saved-views, status-labels
 - quotes (Quotes and approvals by customers; proposal): line-items, pipelines, invoice-editors, getting-paid, change-history, comparisons, status-trackers
-- client-portal-pages (extranet; customer area): getting-paid, uploads, message-threads, status-trackers, timelines
+- client-portal-pages (extranet; customer area): getting-paid, message-threads, status-trackers, timelines
 - customer-lists (customers page; contacts list): table-filters, bulk-actions, saved-views, pipelines, campaigns, imports-exports, discounts, rule-builders
 - crm-screen (sales dashboard; contact page): pipelines, customer-profiles, record-pages, timelines, attention-insights, message-composers, quotes, task-lists
 - help-desk-screen (support inbox; ticket page): support-inboxes, message-threads, message-composers, customer-profiles, triage-queues, returns-refunds, dashboards, chat-widgets
 - review-management (Answering the reviews you receive; customer reviews inbox): ratings, triage-queues, transactional-emails, campaigns
-
-## Files and content
-
-- article-pages (Article and blog post; reading page): wayfinding, navbars, comments, footers, share-dialogs
-- docs-pages (Documentation pages; API reference): launchers, wayfinding, sidebars, accordions, tabs
-- content-freshness (last updated; out of date): date-time-text, change-history, versions-suggestions, status-labels
-- blog-index-pages (Blog and news front; post list): card-grids, search-boxes, tabs, pagination, table-filters, calls-to-action, footers
-- file-managers (documents page; files page): wayfinding, uploads, bulk-actions, table-filters, card-grids, share-dialogs, menus, confirmations
-- team-wiki-pages (knowledge base; internal docs): launchers, text-editors, trees-reordering, versions-suggestions
-- changelog-pages (what's new; release notes): product-tours, status-labels, tabs
-- media-library-pages (digital asset management; DAM): uploads, file-viewers, card-grids, table-filters, search-boxes, bulk-actions, share-dialogs, confirmations
-- content-screen (CMS page; content management system): text-editors, comments, versions-suggestions, page-builders, calendars, kanban, index-pages, media-library-pages
-- page-builders (website builder; page editor): saving-changes, text-editors, versions-suggestions, language-region-pickers, trees-reordering
-- article-parts (post header; featured image): text-styles, names-ids-in-text, images, comments, scroll-areas, share-dialogs
-- video-pages (watch page; player page): comments, search-boxes
-- site-settings (Website settings and menus; menu management): trees-reordering, connect-and-verify, editable-grids
-- draft-previews (preview page; secret link): text-editors, versions-suggestions, segmented-controls, share-dialogs
-- live-stream-pages (livestream; webinar page): media-players, message-threads, polls, countdowns
-- presentation-editors (slide editor; slides viewer): uploads, versions-suggestions, share-dialogs
-- code-reviews (pull request; change review): versions-suggestions, code-editors, comments
-- lesson-pages (course player; learning page): quizzes, tabs, comments, status-trackers, uploads, drawers
 
 ## Calendar and booking
 
@@ -185,7 +186,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 
 - pay-invoice-pages (payment link; pay a bill online): invoice-editors, getting-paid, bills-expenses, choice-lists, form-validation
 - accounting-screen (bookkeeping screen; bank reconciliation): dashboards, stat-tiles, bank-reconciliation, invoice-editors, getting-paid, trend-charts, bills-expenses, financial-reports
-- transaction-history-pages (transactions page; account activity): bank-reconciliation, bills-expenses, search-boxes, table-filters, pagination, date-ranges, uploads
+- transaction-history-pages (transactions page; account activity): bank-reconciliation, bills-expenses, search-boxes, table-filters, pagination, date-ranges
 - banking-screen (Banking: accounts, payments and cards; account overview): list-and-detail, bank-overview-pages, transaction-history-pages, multi-step-forms, extra-checks, status-trackers, date-ranges, confirmations
 - bank-overview-pages (online banking home; accounts page): stat-tiles, trend-charts, bank-reconciliation, stacked-lists
 
@@ -197,5 +198,5 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 ## People and HR
 
 - people-directories (Staff directories and org charts; employee directory): list-and-detail, avatars, search-boxes, table-filters, stacked-lists, description-lists, trees-reordering, leave
-- job-board-pages (careers page; open positions): list-and-detail, table-filters, stacked-lists, multi-step-forms, uploads, form-validation, hiring
+- job-board-pages (careers page; open positions): list-and-detail, table-filters, stacked-lists, multi-step-forms, form-validation, hiring
 - hr-screen (HR dashboard; HR portal): leave, rosters, people-directories, approvals, time-tracking, attention-insights, setup-checklists, permissions

@@ -80,13 +80,13 @@ One column. The owner answers from the notification: Let in, Say no. Opening it 
 
 ## The same job elsewhere
 
-- phone: The owner gets a notification with name and reason, and answers with Let in or Say no. See [No-access page with request](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
+- phone: The owner gets a notification with name and reason, and answers with Let in or Say no. See [No-access page: ask or switch account](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
 - watch: The same notification: the name, the document and two buttons. It gives the role that was asked for.
 - email: The request as a message with the reason and buttons that work without signing in again.
 
 ## Also consider
 
-- [No-access page with request](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
+- [No-access page: ask or switch account](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
 - [Access check in a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/check-before-you-send.md): Put a link in a message and see who cannot open it, before you send it.
 - [Invite people with roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
 - Alternative to [Expired or removed link page](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages/link-expired-page.md) in Shared link and password pages: Says why the link no longer works and lets you ask the sender for a new one.

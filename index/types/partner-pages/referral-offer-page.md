@@ -72,4 +72,4 @@ Plans in three rows with the price at the end, dates in three narrow columns, th
 
 - [Invited by a friend page](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/invited-by-a-friend-page.md): The friend’s name and words first, her gift beside them, and it stays in sight until you are in.
 - [Lead capture page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
-- [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
+- [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans or lengths, see the full price and choose or change one.

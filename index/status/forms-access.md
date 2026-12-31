@@ -4,17 +4,17 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 
 | Piece | Kind | Usefulness | Status | Where | Ways built | What it is for |
 |---|---|---|---|---|---|---|
-| Sign-in `sign-in` | page | 97 | reviewed | `sign-in` | 8 of 17 | Let a known person into their account |
+| Sign-in `sign-in` | page | 97 | reviewed | `sign-in` | 10 of 17 | Let a known person into their account |
 | Form layout `form-layouts` | layout | 94 | reviewed | `form-layouts` | 10 of 13 | Arrange labels, fields, groups and buttons so that a form is easy to fill |
 | Form validation `form-validation` | flow | 90 | reviewed | `form-validation` | 8 of 10 | Tell people what is wrong, when it helps them and where they can fix it |
-| Sign-up `sign-up` | flow | 90 | reviewed | `sign-up` | 7 of 14 | Make a new account with as few questions as possible |
+| Sign-up `sign-up` | flow | 90 | reviewed | `sign-up` | 9 of 14 | Make a new account with as few questions as possible |
 | Form field with label, help and error `form-field` | component | 88 | reviewed | `text-fields` `field-labels` | 6 of 6 | Label, input, hint and error as one unit that belongs together |
 | Error message on a field `field-error` | element | 86 | reviewed | `form-validation` | 2 of 4 | Say what is wrong with one field and how to mend it |
-| Multi-step form `multi-step-forms` | flow | 82 | reviewed | `multi-step-forms` | 6 of 8 | Split a long form into ordered parts with a clear way back |
+| Multi-step form `multi-step-forms` | flow | 82 | reviewed | `multi-step-forms` | 7 of 8 | Split a long form into ordered parts with a clear way back |
 | Password reset `account-recovery` | flow | 80 | reviewed | `account-recovery` | 2 of 5 | Get back in with a new password when the old one is forgotten |
 | Saving changes `saving-changes` | flow | 79 | reviewed | `saving-changes` `sync-presence` | 8 of 10 | Keep what was edited, and show that it was kept |
 | Verify your email address `email-verification` | flow | 78 | built | `connect-and-verify` | 2 of 5 | Prove that an email address belongs to the person |
-| Two-factor check `extra-checks` | flow | 78 | reviewed | `extra-checks` | 4 of 8 | Ask for a second proof after the password |
+| Two-factor check `extra-checks` | flow | 78 | reviewed | `extra-checks` | 5 of 8 | Ask for a second proof after the password |
 | Line items and repeating rows `line-items` | section | 78 | reviewed | `line-items` | 7 of 7 | Enter several similar lines, such as products on an invoice, and see the total |
 | Setup checklist `setup-checklists` | component | 77 | reviewed | `setup-checklists` | 5 of 5 | List what is left to do before the product is useful |
 | Social sign-in button `social-sign-in-button` | component | 77 | built | `sign-in` | 0 of 4 | Button that names an outside account |
@@ -23,7 +23,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Form sent confirmation `form-sent` | page | 74 | built | `form-sent-pages` | 5 of 5 | Say that it arrived, give a reference and tell what happens next |
 | Sign-in page design `sign-in-page-designs` | screen | 73 | built | `sign-in-page-designs` | 5 of 5 | The look of the page around the sign-in form |
 | Accept an invitation `invitation-acceptance` | flow | 72 | reviewed | `sign-up` | 2 of 3 | See who invited you and to what, then join |
-| Payment details form `payment-fields` | flow | 72 | reviewed | `payment-fields` | 7 of 10 | Enter or choose how to pay: card, wallet or bank account |
+| Payment details form `payment-fields` | flow | 72 | reviewed | `payment-fields` | 9 of 10 | Enter or choose how to pay: card, wallet or bank account |
 | Required and optional marks `required-optional-marks` | element | 72 | built | `field-labels` | 4 of 4 | Show which fields must be filled and which can stay empty |
 | Sign-in dialog over the page `sign-in-dialog` | component | 72 | built | `sign-in-walls` | 3 of 5 | Sign in or join without losing the page you were on |
 | Conditional fields `conditional-fields` | component | 70 | reviewed | `choice-lists` `read-only-forms` | 5 of 5 | Show a question only when an earlier answer makes it needed |
@@ -34,7 +34,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Sign out `sign-out` | flow | 70 | reviewed | `switchers` | 2 of 5 | Leave the account here or on every device, without losing work |
 | Account switcher `account-switcher` | component | 68 | reviewed | `switchers` | 3 of 6 | Change to another signed-in account without signing out |
 | Read-only and disabled form `read-only-forms` | section | 68 | built | `read-only-forms` | 7 of 7 | Show the values of a form to someone who may not, or not yet, change them |
-| Add another (repeating group) `repeating-group` | component | 68 | reviewed | `line-items` | 3 of 10 | Enter the same set of fields for as many items as needed |
+| Add another (repeating group) `repeating-group` | component | 68 | reviewed | `line-items` | 4 of 10 | Enter the same set of fields for as many items as needed |
 | Session timeout warning `session-timeout` | component | 68 | reviewed | `account-recovery` | 2 of 6 | Warns before signing someone out and lets them stay |
 | Set up two-factor sign-in `two-factor-setup` | flow | 68 | reviewed | `extra-checks` | 1 of 4 | Add a second proof to an account and prove that it works |
 | Check your answers page `review-answers` | page | 66 | reviewed | `multi-step-forms` | 2 of 3 | Show every answer with a change link before it is sent |
@@ -45,7 +45,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Language and region picker `language-region-pickers` | component | 62 | reviewed | `language-region-pickers` | 5 of 5 | Choose language, country, currency or time zone |
 | Rule and condition builder `rule-builders` | component | 62 | reviewed | `rule-builders` | 7 of 7 | Say when something should count or happen, without code |
 | Session expired `session-expired` | screen | 62 | reviewed | `account-recovery` | 1 of 2 | Say that the sign-in ended, and carry on at the same place after signing in |
-| Survey form `survey` | flow | 62 | built | `surveys` | 6 of 7 | Ask a longer set of questions, with sections and paths that depend on answers |
+| Survey form `survey` | flow | 62 | reviewed | `surveys` `choice-lists` | 7 of 7 | Ask a longer set of questions, with sections and paths that depend on answers |
 | Welcome screen `welcome-screen` | screen | 62 | built | `first-run` | 0 of 5 | Greet a new person and offer one good first step |
 | Workspace chooser after sign-in `workspace-chooser` | screen | 62 | reviewed | `switchers` | 2 of 3 | Pick which organisation to enter, or find and join one |
 | Bot check (CAPTCHA) `bot-check` | component | 60 | built | `bot-checks` | 7 of 8 | Keep robots out of a form without making people prove much |
@@ -77,7 +77,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Prefilled form `prefilled-form` | component | 54 | reviewed | `form-layouts` | 1 of 4 | Show what is already known, to confirm or correct |
 | Start from a template `template-choice` | section | 54 | reviewed | `first-run` `template-gallery-pages` | 2 of 3 | Begin with a ready set-up instead of an empty page |
 | Address block `address-block` | component | 52 | built | `text-links` | 0 of 0 | Address shown by country rules, with a map link |
-| Card number field `card-number-field` | component | 52 | reviewed | `payment-fields` | 0 of 3 | Type card, date and code without mistakes |
+| Card number field `card-number-field` | component | 52 | built | `payment-fields` | 0 of 3 | Type card, date and code without mistakes |
 | Browser autofill and saved logins `field-autofill` | component | 52 | mapped |  | 0 of 5 | Offer saved names, addresses, cards and passwords at the field |
 | Import error review `import-errors` | section | 52 | reviewed | `imports-exports` | 2 of 3 | Show the rows that did not fit, to fix or skip |
 | Account recovery without the usual proof `lost-access-recovery` | flow | 52 | built | `account-recovery` | 1 of 6 | Get back in when phone, email or passkey is gone |

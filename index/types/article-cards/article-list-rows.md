@@ -3,7 +3,7 @@
 
 One article per row: title and first lines, with a small picture at the side.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Blogs, news and topic pages where people go through many articles in order
@@ -79,3 +79,4 @@ The picture is 96 px and square, the text lines go, topic and date stay. Titles 
 - [Two-line list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
 - [Blog list by year](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/dated-text-list.md) in Blog and news front pages: All posts as plain dated rows under their year, with no pictures.
 - Alternative to [Most read list](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards/most-read-list.md): Ten numbered titles in the order of how many people read them, for today, week or year.
+- Alternative to [One story per card, swiped](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards/one-story-per-card.md): One article fills the screen. Swipe up for the next one, or change to the usual list.

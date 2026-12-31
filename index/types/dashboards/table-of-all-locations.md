@@ -3,7 +3,7 @@
 
 One row per site or client with the same figures. A press opens its dashboard.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md
 Rebuild it with the product's own components. 
 
 - Best for: Chains, agencies, landlords and bookkeepers who look after five or more
@@ -79,9 +79,9 @@ The table becomes a list: name and one figure, then what is wrong in words. The 
 - [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.
 - [Cross-filter dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/press-to-narrow.md): Press a bar in one chart and all the other charts show only that.
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
+- Alternative to [Choose before anything loads](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/choose-before-loading.md) in Filters: The page stays empty until one needed filter, such as owner or city, has a value.
 - Alternative to [Switcher with All workspaces](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/all-or-one.md) in Account and workspace switchers: Start with all companies in one list, or pick one to narrow the same page.
 - Alternative to [Dense trading-desk look](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-designs/dense-terminal-dashboard.md) in Dashboard designs: A blue text-mode screen: one letter width, thin frames, everything at once, run by keys.
-- Alternative to [Service status by region](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/service-by-region-grid.md) in Service status pages: A table with services down and regions across; only cells with trouble have colour.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Ask in your own words; next to the answer you see how each word was understood.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with many fields and people who come with a question, not with a field name.
@@ -90,8 +90,8 @@ The answer comes first as one sentence, then the reading, then the chart, so a w
 - [Natural-language filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/ask-in-words.md) in Filters: Type what you want in plain words; it becomes filters you can see and correct.
 - [Interactive answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/interactive-answer.md) in AI answers and sources: The answer is one sentence and a live table you can filter, sort and act on.
 - [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/shows-its-assumptions.md) in Prompt boxes: While you type, it lists what it will use, marks what it assumed, and lets you change it.
+- Alternative to [Line of field and filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/line-of-chips.md): The report is one line of phrases. Type to add one, press one to swap it.
 - Alternative to [Saved query with fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/saved-query.md) in Code, query and formula editors: Somebody writes the query once. Everybody else fills in two fields and gets the rows.
-- Alternative to [Report rebuilt from your spreadsheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/rebuild-from-a-spreadsheet.md): Paste the table you make by hand; its figures show which live report it is.
 
 ## Tested by agents, not by people
 

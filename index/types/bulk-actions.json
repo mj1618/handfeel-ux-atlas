@@ -3,7 +3,7 @@
  "name": "Bulk actions",
  "section": "tables",
  "job": "Change many records at once, without changing the wrong ones.",
- "summary": "Bulk action bar with select all, bulk edit form, exceptions, pasted lists, batch runs, group approval.",
+ "summary": "Bulk action bar, edit form, chosen rows in their own table, exceptions, pasted lists, rules, batch runs, approval.",
  "usefulness": 79,
  "aka": [
   "batch actions",
@@ -23,7 +23,22 @@
   "select all results",
   "select all pages",
   "select across pages",
-  "select all rows in all pages"
+  "select all rows in all pages",
+  "bulk editor",
+  "select by rule",
+  "select by pattern",
+  "conditional selection",
+  "row selection",
+  "spreadsheet bulk edit",
+  "edit selected rows in a grid",
+  "multi-row edit",
+  "subset table",
+  "open selection as table",
+  "select matching rows",
+  "select where",
+  "select by criteria",
+  "select items matching",
+  "wildcard select"
  ],
  "tags": [
   "selection",
@@ -67,6 +82,16 @@
    "if": "Somebody answers a queue of requests, and most of them are routine",
    "use": "alike-ones-together",
    "because": "One decision clears the routine ones and leaves time for the odd ones."
+  },
+  {
+   "if": "Each of the chosen records needs its own value, and they are far apart in the list",
+   "use": "chosen-rows-in-their-own-table",
+   "because": "A small table with only those rows, and every edit is in the full table at once."
+  },
+  {
+   "if": "The rows share something that can be said in one line, and the others must stay in view",
+   "use": "select-by-a-rule",
+   "because": "One condition ticks them on all pages. If the others may go, a filter and select all is simpler."
   }
  ],
  "compare": {
@@ -126,6 +151,22 @@
     "Set aside for a look",
     "Good: one button per group",
     "High: rules people trust"
+   ],
+   "chosen-rows-in-their-own-table": [
+    "Ticking rows, then Open",
+    "Own values for each row",
+    "Only the chosen rows",
+    "Goes back, with a reason",
+    "Good: a card per row",
+    "Medium: same records, two views"
+   ],
+   "select-by-a-rule": [
+    "Typing a condition",
+    "Many rows with something alike",
+    "Matches marked and counted",
+    "Told afterwards",
+    "Works, panel fills half",
+    "Medium: conditions, live count"
    ]
   }
  },
@@ -136,7 +177,8 @@
   "Actions with icons, or words only",
   "The edit form as a page, a drawer or a dialog",
   "Labels as checkboxes with a dash, or as a field with Add and Remove",
-  "Asking first above 50 records, or above another number"
+  "Asking first above 50 records, or above another number",
+  "In a table of chosen rows: save each edit at once, or keep them until one Save for all"
  ],
  "pitfalls": [
   "Select all ticks 50 rows, and people believe it was all 230. Say the number, and offer the rest as a second press.",
@@ -279,6 +321,30 @@
    "publisher": "Microsoft",
    "howUsed": "Voucher numbers copied from a spreadsheet, across rows and columns, go straight into a filter of the list.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Rows",
+   "url": "https://www.visidata.org/docs/rows/",
+   "publisher": "VisiData",
+   "howUsed": "Selecting rows by a pattern or an expression, and opening the selected rows as a sheet whose edits reach the source.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Select files by pattern",
+   "url": "https://help.gnome.org/users/gnome-help/stable/files-select.html.en",
+   "publisher": "GNOME Help",
+   "howUsed": "A small window that selects all items whose name matches a pattern with * and ?.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Bulk editing",
+   "url": "https://help.shopify.com/en/manual/shopify-admin/productivity-tools/bulk-editing-products.md",
+   "publisher": "Shopify",
+   "howUsed": "Select products, choose the properties, and change them for several products in one table.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -588,7 +654,7 @@
      "as": "alternative"
     },
     {
-     "ref": "side-panels/several-things-selected",
+     "ref": "bulk-actions/chosen-rows-in-their-own-table",
      "as": "alternative"
     }
    ],
@@ -600,6 +666,125 @@
     731
    ],
    "previewPhone": "web/tables/bulk-actions/previews/change-many-at-once-phone.jpg"
+  },
+  {
+   "id": "chosen-rows-in-their-own-table",
+   "name": "Edit chosen rows in their own table",
+   "usefulness": 60,
+   "idea": "Tick rows, open just those in a small table, and edit each one. The full table changes too.",
+   "bestFor": "Eight to fifty records that each need their own values: prices, stock, owners, notes, dates",
+   "avoidWhen": "All of them get the same value (use the edit form or the bar), or there are hundreds",
+   "tradeoffs": {
+    "gains": [
+     "Only the rows that matter are on the screen, however far apart they are in the full table",
+     "Every row can get its own value, and one line on top sets a value for all",
+     "It is the same data, so there is nothing to import or carry back"
+    ],
+    "costs": [
+     "A second place for the same rows. The way back must always be in sight",
+     "Changes are live from the first edit, so Undo matters more than Save",
+     "Wide: with more than about six fields the table scrolls sideways"
+    ]
+   },
+   "seenIn": [
+    "Shopify (bulk editor: select products, choose the properties, edit them in one table)",
+    "VisiData (selected rows open as a sheet of their own, and edits reach the source sheet)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The full table with ticks. The bulk bar has one action: \"Open 8 in their own table\"",
+     "Two tabs above: \"All orders 230\" and \"Chosen orders 8\". The second is there only once rows were opened",
+     "A line: \"What you change here also changes in the full table.\" After an edit: \"5 changes in 4 orders, saved in the full table too.\" and \"Undo last\". At the right \"Back to all orders\"",
+     "The small table: first the line \"All 8\", then one line for each order. Status, warehouse, assigned to and note are fields, customer and total are text, and at the end a cross takes the row out"
+    ],
+    "flow": [
+     "Tick eight orders and press \"Open 8 in their own table\"",
+     "Change a status here, a person there, type a note and press Enter for the note of the next order",
+     "In the line \"All 8\" choose Mia Chen. All eight get her, with a message",
+     "Press \"Back to all orders\". The ticks are still there, and what was changed has a tint",
+     "Press the tab \"Chosen orders\" to go on"
+    ],
+    "behaviour": [
+     "Each edit is saved when the field is left. There is no Save button and no draft",
+     "The rows are the same records, not copies. A change made in the full table or by a colleague shows here too",
+     "The set is fixed when it is opened. Ticking more rows afterwards changes the button in the bar to \"Open 9 in their own table\"",
+     "Rows keep the order they have in the full table, and no row leaves when its value changes",
+     "The line on top says \"Different\" when the values differ. Nothing happens to them until somebody chooses",
+     "A value that is not allowed goes back to the old one, with the reason under the field. In a change for all, those rows stay as they are and the message says how many",
+     "\"Undo last\" goes back one step at a time. A change for all is one step",
+     "The cross takes a row out of this table and out of the selection. The order itself is not touched, and Undo brings it back",
+     "The tint in the full table stays until another set is opened or the page is left"
+    ],
+    "states": [
+     "Ticked: the bar with the button",
+     "Own table, nothing changed yet",
+     "Edited: number of changes and Undo",
+     "Refused: \"It is packed in Melbourne, so it cannot move.\"",
+     "Back in the full table: changed values tinted",
+     "Last row taken out: the full table again"
+    ],
+    "keyboard": [
+     "Tab: from field to field, then the cross, then the next row",
+     "Enter in a note: the note of the next row, Shift+Enter the one before",
+     "Shift and click: ticks a range in the full table"
+    ],
+    "phone": "The bar stands at the bottom with the one button. Each order becomes a card with its four fields in two columns, each with its label. The card \"All 8\" comes first.",
+    "a11y": [
+     "The tabs are a navigation with aria-current, because each shows a different table",
+     "Each field has its full name: \"Status, order 4417\"",
+     "A refusal is read out at once and stands under its field",
+     "Changed values in the full table are also in the count line, not only tinted"
+    ],
+    "copy": [
+     "\"Open 8 in their own table\": the number, and what happens",
+     "\"Take out\" for the cross, never \"Delete\"",
+     "Say where it is saved: \"saved in the full table too\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "One card for each order with its fields"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same table, wide enough for four fields"
+    },
+    {
+     "formFactor": "spreadsheet",
+     "ref": "imports-exports/see-the-result-first",
+     "how": "Export the rows, edit them there and bring them back, with a check first"
+    }
+   ],
+   "alternatives": [
+    "change-many-at-once",
+    "editable-grids/change-now-apply-later",
+    "editable-grids/like-a-spreadsheet",
+    "bar-over-the-list"
+   ],
+   "states": [
+    "own-table",
+    "ticked",
+    "edited",
+    "refused",
+    "back"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/tables/bulk-actions/chosen-rows-in-their-own-table.html",
+   "preview": "web/tables/bulk-actions/previews/chosen-rows-in-their-own-table.jpg",
+   "previewSize": [
+    1020,
+    646
+   ],
+   "previewPhone": "web/tables/bulk-actions/previews/chosen-rows-in-their-own-table-phone.jpg"
   },
   {
    "id": "some-cannot",
@@ -898,6 +1083,10 @@
     {
      "ref": "editable-grids/paste-and-match",
      "as": "alternative"
+    },
+    {
+     "ref": "bulk-actions/select-by-a-rule",
+     "as": "alternative"
     }
    ],
    "path": "web/tables/bulk-actions/paste-a-list.html",
@@ -1188,6 +1377,134 @@
     800
    ],
    "previewPhone": "web/tables/bulk-actions/previews/alike-ones-together-phone.jpg"
+  },
+  {
+   "id": "select-by-a-rule",
+   "name": "Select by a rule",
+   "usefulness": 43,
+   "idea": "Type a condition, such as total at least $200, and all matching rows get ticked.",
+   "bestFor": "Long tables where the wanted rows share something and the others must stay in view: ledgers, stock, files, contacts",
+   "avoidWhen": "A filter does the job: filter first, then select all that match. It is easier to explain",
+   "tradeoffs": {
+    "gains": [
+     "Rules add up: tick everything from one customer, then untick what is packed already",
+     "The other rows stay, so the ticked ones are seen among their neighbours",
+     "One rule replaces dozens of ticks over many pages"
+    ],
+    "costs": [
+     "People know filters and expect the list to get shorter. The panel must say that it selects",
+     "Most matches are on other pages, so numbers and \"show all\" have to be there",
+     "The rule runs once. Rows that match later are not ticked"
+    ]
+   },
+   "seenIn": [
+    "VisiData (select or unselect rows by a pattern in a column, or by an expression)",
+    "GNOME Files (\"Select Items Matching\" with * and ?)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Button \"Select by rule\" at the right of the title",
+     "It opens a panel between the title and the table: \"Select orders where\" field, comparison, value. Further lines begin with \"and\"",
+     "Below: \"Add a condition\", then \"38 match\" with how many are on this page and their total, then \"Unselect 3\", \"Select 21 more\" and \"Close\"",
+     "In the table the value that made a row match is marked",
+     "The usual bulk bar, as soon as something is ticked"
+    ],
+    "flow": [
+     "Press \"Select by rule\". The cursor is in the value of the first condition: Customer contains",
+     "Type \"riverside\". At every key the matching values are marked and the count follows. Nothing is ticked yet",
+     "Press Enter or the Select button. The rows are ticked, the bulk bar appears",
+     "Change the rule to Assigned to is Mia Chen and press \"Unselect 3\": those three are out again",
+     "Close the panel and act on the ticks as always"
+    ],
+    "behaviour": [
+     "Typing only shows what would match. Ticks change with the button or Enter",
+     "The rule looks at all pages, not only the one in view",
+     "Select adds to what is ticked, Unselect takes away. Neither touches rows that do not match",
+     "The buttons carry the numbers that will change: rows that are ticked already are not counted again",
+     "Words: contains, starts with, does not contain. Capitals, accents and apostrophes do not matter, and * stands for anything: St*School",
+     "Numbers: is at least, is at most. Lists: is, is not",
+     "Up to four conditions, and all must be true. For \"or\", run a second rule: selections add up",
+     "An empty value matches nothing",
+     "Another field sets the comparison and the value back",
+     "Each press has Undo for its own step",
+     "The rule is not kept after closing the page. A rule that should always hold is a saved view or an automation"
+    ],
+    "states": [
+     "Matching: marked values, the count, nothing ticked",
+     "Selected: only \"Unselect 38\" is left",
+     "Take some out: both buttons",
+     "No match: \"No order matches\", Select is off",
+     "No value yet: \"Type a value to see what matches.\"",
+     "Closed: only the button"
+    ],
+    "keyboard": [
+     "Enter in a value: selects",
+     "Escape in the panel: closes it, the ticks stay",
+     "Tab: field, comparison, value, cross of each line, then the buttons",
+     "Shift and click: ticks a range by hand"
+    ],
+    "phone": "The panel is as wide as the screen: field and comparison side by side, the value below. The buttons fill the line under the count. The bulk bar is at the bottom edge.",
+    "a11y": [
+     "The panel is a form named \"Select by rule\", and the button has aria-expanded",
+     "The number of matches is read out half a second after the last key",
+     "Each select and field has a name: Field, Comparison, Value",
+     "Marked values use the mark element, underlined and in bold, not only coloured"
+    ],
+    "copy": [
+     "\"Select orders where\", so that nobody takes it for a filter",
+     "Numbers in the buttons: \"Select 21 more\", \"Unselect 3\"",
+     "\"38 match\", then what that means: \"9 on this page\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The panel over the list, the bulk bar at the bottom"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same as on a desktop"
+    },
+    {
+     "formFactor": "desktop app",
+     "ref": "",
+     "how": "A small dialog from the Edit menu: Select items matching"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"Select all orders over 200 dollars that are not packed\""
+    }
+   ],
+   "alternatives": [
+    "bar-over-the-list",
+    "paste-a-list",
+    "table-filters/add-a-filter",
+    "rule-builders"
+   ],
+   "states": [
+    "matching",
+    "selected",
+    "take-some-out",
+    "no-match",
+    "closed"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/tables/bulk-actions/select-by-a-rule.html",
+   "preview": "web/tables/bulk-actions/previews/select-by-a-rule.jpg",
+   "previewSize": [
+    1020,
+    680
+   ],
+   "previewPhone": "web/tables/bulk-actions/previews/select-by-a-rule-phone.jpg"
   }
  ],
  "created": "2026-12-28",

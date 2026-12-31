@@ -3,7 +3,7 @@
 
 Two stay on screen; swipe or press a name to change either one.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md
 Rebuild it with the product's own components. 
 
 - Best for: Phones, and a last decision between two when there are many others in the list

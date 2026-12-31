@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One product at a time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+[hidden] { display: none !important; } :is(h1, h2):focus { outline: 0; }
+/* ---- Pictures: flat drawings in centimetres, coloured from the theme. --ink stays dark and --paper light in every theme. ---- */
+/* A finish has a name, so its hue must hold in every theme: --c1 is blue in one and orange in the next, but --info stays blue and --bad red. */
+:root { --hue-blue: var(--info); --hue-red: color-mix(in oklab, var(--bad) 62%, var(--warn)); --hue-gold: var(--warn); --hue-leaf: var(--good); }
+:root[data-theme^="plain"] { --hue-blue: var(--c1); --hue-red: var(--c2); --hue-gold: var(--c4); --hue-leaf: var(--c6); }
+:root { --ink: var(--text); --paper: var(--surface); --tile: color-mix(in oklab, color-mix(in oklab, var(--hue-gold) 60%, var(--hue-red)) 8%, var(--surface-2)); --warm: color-mix(in oklab, var(--hue-gold) 60%, var(--hue-red)); }
+:root[data-dark] { --ink: var(--bg); --paper: color-mix(in oklab, var(--text) 90%, var(--bg)); --tile: color-mix(in oklab, color-mix(in oklab, var(--warm) 14%, var(--paper)) 42%, var(--bg)); }
+:root {
+  --f-brass: color-mix(in oklab, color-mix(in oklab, var(--hue-gold) 82%, var(--hue-red)) 74%, color-mix(in oklab, var(--paper) 50%, var(--ink)));
+  --f-black: color-mix(in oklab, var(--ink) 84%, var(--paper)); --f-white: color-mix(in oklab, var(--paper) 94%, var(--ink));
+  --f-nickel: color-mix(in oklab, var(--paper) 62%, var(--ink)); --f-oak: color-mix(in oklab, color-mix(in oklab, var(--hue-gold) 62%, var(--hue-red)) 56%, color-mix(in oklab, var(--paper) 76%, var(--ink)));
+  --f-green: color-mix(in oklab, color-mix(in oklab, var(--hue-leaf) 60%, var(--hue-gold)) 56%, var(--ink)); --f-blue: color-mix(in oklab, var(--hue-blue) 54%, color-mix(in oklab, var(--paper) 30%, var(--ink)));
+  --f-terracotta: color-mix(in oklab, var(--hue-red) 70%, color-mix(in oklab, var(--paper) 55%, var(--ink)));
+  --f-linen: color-mix(in oklab, color-mix(in oklab, var(--hue-gold) 22%, var(--paper)) 97%, var(--ink)); --glow: color-mix(in oklab, var(--hue-gold) 30%, var(--paper));
+}
+.art { display: block; width: 100%; height: 100%; overflow: visible; }
+.lamp { --pd: color-mix(in oklab, var(--p) 76%, var(--ink)); --pl: color-mix(in oklab, var(--p) 72%, var(--paper)); --sd: color-mix(in oklab, var(--s) 84%, var(--ink)); --sl: color-mix(in oklab, var(--s) 62%, var(--paper)); }
+.lamp .p { fill: var(--p); } .lamp .pd { fill: var(--pd); } .lamp .pl { fill: var(--pl); } .lamp .s { fill: var(--s); } .lamp .sd { fill: var(--sd); } .lamp .sl { fill: var(--sl); } .lamp .gl { fill: var(--glow); } .lamp .ik { fill: var(--f-black); } .lamp .sh { fill: color-mix(in oklab, var(--ink) 13%, var(--tile)); }
+.lamp [data-l] { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke: var(--p); } .lamp [data-l="pd"] { stroke: var(--pd); } .lamp [data-l="sd"] { stroke: var(--sd); } .lamp [data-l="ik"] { stroke: var(--f-black); } .lamp [data-l="gl"] { stroke: var(--f-brass); } .lamp [data-l="sl"] { stroke: var(--sl); }
+.dot { display: inline-block; flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--p); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 32%, transparent); }
+/* ==== This option ==== */
+.wrap { max-width: 1040px; margin-inline: auto; padding: 24px 32px 40px; }
+.top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 20px; } .top h1 { font-size: 28px; line-height: 36px; letter-spacing: -.015em; font-weight: var(--fw-strong); } .top .ui-choice { margin-left: auto; } #openliked { display: none; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 72px; align-items: start; }
+.deal { display: grid; gap: 18px; justify-items: center; min-width: 0; }
+.pile { position: relative; display: grid; width: min(420px, 100%); } .pile > * { grid-area: 1 / 1; min-width: 0; }
+.pile::before { content: ""; position: absolute; inset: auto 14px -9px; height: 40px; border: 1px solid var(--line); border-radius: 0 0 var(--r-lg) var(--r-lg); background: var(--surface-2); } .pile.is-last::before { display: none; }
+.card { position: relative; display: grid; align-content: start; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; } .card.is-held { cursor: grabbing; }
+.card.is-back { transition: transform var(--dur-2) var(--ease-out); } .card.is-off { transition: transform var(--dur-3) var(--ease-out), opacity var(--dur-3); opacity: 0; pointer-events: none; z-index: 2; }
+.tile { display: block; aspect-ratio: 8 / 7; background: var(--tile); overflow: hidden; } .tile .art { height: 100%; }
+.about { display: grid; gap: 10px; padding: 16px 18px 18px; } .about__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: var(--fs-20); line-height: 28px; } .about h2 { font: inherit; font-weight: var(--fw-strong); min-width: 0; } .about__top span { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.fins { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-left: -9px; } .fin { position: relative; display: grid; place-items: center; width: 36px; height: 36px; cursor: pointer; } .fin input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .fin .dot { width: 20px; height: 20px; } .fin :checked + .dot { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); } .fin :focus-visible + .dot { outline: 2px solid var(--accent); outline-offset: 5px; } .fins > span { margin-left: 6px; color: var(--text-muted); }
+.stamp { position: absolute; top: 16px; z-index: 1; display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 99px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-16); font-weight: var(--fw-strong); opacity: 0; } .stamp--like { left: 16px; } .stamp--skip { right: 16px; }
+.acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(420px, 100%); } .acts .is-wide { grid-column: 1 / -1; }
+.under { display: flex; align-items: center; justify-content: space-between; width: min(420px, 100%); min-height: 32px; } .under .ui-btn { margin-right: -10px; }
+.liked h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .liked > p { margin-top: 8px; }
+.rows li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); } .rows .tile { width: 64px; aspect-ratio: 1; border-radius: var(--r-md); } .rows .ui-btn--sm { margin-top: 6px; } .inb { display: flex; align-items: center; gap: 4px; min-height: 28px; font-size: var(--fs-13); }
+.liked__foot { display: grid; gap: 8px; margin-top: 16px; }
+.end { display: grid; gap: 14px; width: min(420px, 100%); padding: 32px 0; } .end h2 { font-size: var(--fs-20); line-height: 28px; } .end .ui-row { flex-wrap: wrap; }
+@media (max-width: 860px) {
+  .wrap { padding: 12px 16px 16px; } .top { margin-bottom: 12px; gap: 8px; } .top h1 { flex: 1; font-size: 22px; line-height: 28px; } .top .ui-choice { display: none; } #openliked { display: inline-flex; }
+  .two { grid-template-columns: minmax(0, 1fr); } .aside { display: none; } .tile { aspect-ratio: 1 / .92; } .rows .tile { aspect-ratio: 1; } .deal { gap: 16px; } .fin { width: 44px; height: 44px; } .fins { margin-block: -6px; }
+  .acts { position: sticky; bottom: 0; z-index: 3; padding-block: 10px; background: var(--surface); } .under { margin-top: -14px; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><h1>Table lamps</h1><button class="ui-btn" id="openliked" type="button" data-ui-dialog="sheet"><i data-ui-icon="heart"></i><span></span></button></div>
+  <div class="two"><section class="deal" id="deal" aria-label="One lamp at a time"></section><aside class="aside liked" data-liked aria-label="Liked"></aside></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-labelledby="sheet-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sheet-t">Liked</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body liked" data-liked></div></dialog>
+<script>
+const toneOf = () => { const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); c.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text').trim(); c.fillRect(0, 0, 1, 1); const p = c.getImageData(0, 0, 1, 1).data; document.documentElement.toggleAttribute('data-dark', p[0] + p[1] + p[2] > 420); };
+toneOf(); window.hf?.on?.('theme', () => requestAnimationFrame(toneOf));
+
+/* ==== Drawings. Every lamp is drawn in centimetres: x from its middle, y up from what it stands on. ==== */
+const FIN = { brass: 'Brass', black: 'Black', white: 'White', nickel: 'Nickel', oak: 'Oak', green: 'Green', blue: 'Blue', terracotta: 'Terracotta' };
+const n1 = v => Math.round(v * 100) / 100;
+const el = {
+  r: (x, y, w, h, c, q = 0) => `<rect class="${c}" x="${n1(x)}" y="${n1(y)}" width="${n1(w)}" height="${n1(h)}" rx="${n1(q)}"/>`,
+  p: (c, d) => `<path class="${c}" d="${d.replace(/-?\d*\.?\d+(e-?\d+)?/g, v => n1(+v))}"/>`,
+  l: (c, w, d) => `<path data-l="${c}" stroke-width="${n1(w)}" d="${d.replace(/-?\d*\.?\d+(e-?\d+)?/g, v => n1(+v))}"/>`,
+  c: (x, y, r, c) => `<circle class="${c}" cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}"/>`,
+  e: (x, y, a, b, c) => `<ellipse class="${c}" cx="${n1(x)}" cy="${n1(y)}" rx="${n1(a)}" ry="${n1(b)}"/>`
+};
+function shade(top, y, w, h, t = .82) { // y = top edge
+  const a = w * t / 2, b = w / 2, k = w * .045;
+  return el.p('s', `M${-a} ${y} L${a} ${y} L${b} ${y + h} Q0 ${y + h + k * 2} ${-b} ${y + h}Z`) + el.p('sl', `M${-a} ${y} L${-a * .45} ${y} L${-b * .45} ${y + h + k * .9} Q${-b * .8} ${y + h + k * .5} ${-b} ${y + h}Z`) + el.p('sd', `M${a * .62} ${y} L${a} ${y} L${b} ${y + h} Q${b * .85} ${y + h + k * .5} ${b * .62} ${y + h + k * .8}Z`);
+}
+const KIND = {
+  drum(h, w) { const s = Math.min(h * .44, w * .74), b = Math.min(w * .3, 14); return el.r(-w * .025 - .3 - (h > 100 ? .5 : 0), -h + s * .5, w * .05 + .6 + (h > 100 ? 1 : 0), h - s * .5 - 1, 'p') + el.p('pd', `M${-b} 0 L${-b} -1 Q${-b} -2 ${-b + 1} -2 L${b - 1} -2 Q${b} -2 ${b} -1 L${b} 0Z`) + shade(0, -h, w, s, .86); },
+  cone(h, w) { const s = Math.min(h * .42, w * .7), y = -h + s * .92, b = w * .27; return el.p('p', `M${-b * .5} 0 C${-b * 1.5} ${y * .28} ${-b * 1.35} ${y * .68} ${-b * .28} ${y * .86} L${-b * .24} ${y} L${b * .24} ${y} L${b * .28} ${y * .86} C${b * 1.35} ${y * .68} ${b * 1.5} ${y * .28} ${b * .5} 0Z`) + el.p('pl', `M${-b * .55} ${y * .2} C${-b * 1.05} ${y * .34} ${-b * .95} ${y * .62} ${-b * .5} ${y * .74} C${-b * .72} ${y * .6} ${-b * .8} ${y * .36} ${-b * .55} ${y * .2}Z`) + el.r(-b * .62, -1, b * 1.24, 1, 'pd') + shade(0, -h, w, s, .6); },
+  globe(h, w) { const r = w / 2, b = w * .3; return el.p('p', `M${-b} 0 L${-b * .8} ${-(h - w * .93)} L${b * .8} ${-(h - w * .93)} L${b} 0Z`) + el.p('pd', `M${b * .4} 0 L${b * .32} ${-(h - w * .93)} L${b * .8} ${-(h - w * .93)} L${b} 0Z`) + el.c(0, -h + r, r, 'gl') + el.p('sl', `M${-r * .72} ${-h + r * .9} A${r * .74} ${r * .74} 0 0 1 ${-r * .1} ${-h + r * .28} A${r * 1.1} ${r * 1.1} 0 0 0 ${-r * .72} ${-h + r * .9}Z`); },
+  mush(h, w) { const d = Math.min(w * .5, h * .5), y = -h + d, a = w * .13, b = w * .3; return el.p('p', `M${-b} 0 Q${-a} ${-h * .1} ${-a} ${y} L${a} ${y} Q${a} ${-h * .1} ${b} 0Z`) + el.p('pd', `M${a * .3} ${y} L${a} ${y} Q${a} ${-h * .1} ${b} 0 L${b * .4} 0 Q${a * .3} ${-h * .1} ${a * .3} ${y}Z`) + el.e(0, y, w * .42, w * .05, 'gl') + el.p('p', `M${-w / 2} ${y} C${-w / 2} ${y - d * 1.32} ${w / 2} ${y - d * 1.32} ${w / 2} ${y}Z`) + el.p('pl', `M${-w * .4} ${y - d * .22} C${-w * .36} ${y - d * .72} ${-w * .2} ${y - d * .86} ${-w * .06} ${y - d * .88} C${-w * .22} ${y - d * .7} ${-w * .3} ${y - d * .5} ${-w * .32} ${y - d * .22}Z`); },
+  arm(h, w) { const b = Math.min(w * .26, 11), x0 = -w / 2 + b, ex = x0 - w * .02, ey = -h * .56, hx = w / 2 - w * .22, hy = -h + h * .05, t = Math.max(1.1, w * .03, h * .015), q = Math.min(w * .28, 14); return el.p('pd', `M${x0 - b} 0 L${x0 - b} -1.4 Q${x0 - b} -2.4 ${x0 - b + 1} -2.4 L${x0 + b - 1} -2.4 Q${x0 + b} -2.4 ${x0 + b} -1.4 L${x0 + b} 0Z`) + el.l('p', t, `M${x0} -2 L${ex} ${ey} L${hx} ${hy}`) + el.c(ex, ey, t * 1.25, 'pd') + `<g transform="translate(${n1(hx)} ${n1(hy)}) rotate(-22)">` + el.p('gl', `M${-q * .7} ${q * 1.05} L${q * .7} ${q * 1.05} L${q * .55} ${q * 1.3} L${-q * .55} ${q * 1.3}Z`) + el.p('p', `M${-q * .3} ${-q * .3} L${q * .3} ${-q * .3} L${q * .85} ${q * 1.1} L${-q * .85} ${q * 1.1}Z`) + el.p('pd', `M${q * .08} ${-q * .3} L${q * .3} ${-q * .3} L${q * .85} ${q * 1.1} L${q * .3} ${q * 1.1}Z`) + '</g>'; },
+  tube(h, w) { const a = w / 2; let s = el.r(-a * .8, -2.4, a * .16, 2.4, 'p') + el.r(a * .64, -2.4, a * .16, 2.4, 'p') + el.r(-a, -h, w, h - 2, 's', w * .07) + el.r(-a, -h, w * .28, h - 2, 'sl', w * .07); for (let y = -h + h * .12; y < -h * .1; y += h * .11) s += el.l('sd', .35, `M${-a} ${y} L${a} ${y}`); return s + el.r(-a, -h, w, 1.3, 'p', .6) + el.r(-a, -3.2, w, 1.3, 'p', .6); },
+  disc(h, w) { const a = w / 2, b = w * .36; return el.r(-w * .03, -h + 3, w * .06, h - 4, 'p') + el.p('pd', `M${-b} 0 L${-b} -1.4 Q${-b} -2.6 ${-b + 1.2} -2.6 L${b - 1.2} -2.6 Q${b} -2.6 ${b} -1.4 L${b} 0Z`) + el.e(0, -h + w * .24, w * .3, w * .035, 'gl') + el.p('p', `M${-a} ${-h + w * .24} Q${-a * .9} ${-h} 0 ${-h} Q${a * .9} ${-h} ${a} ${-h + w * .24}Z`) + el.p('pl', `M${-a * .84} ${-h + w * .17} Q${-a * .6} ${-h + w * .04} ${-a * .05} ${-h + w * .035} Q${-a * .5} ${-h + w * .09} ${-a * .6} ${-h + w * .17}Z`); },
+  bell(h, w) { const b = w * .28, x = -w / 2 + b, s = w * .3, hx = w / 2 - s; return el.p('pd', `M${x - b} 0 L${x - b} -1.4 Q${x - b} -2.4 ${x - b + 1} -2.4 L${x + b - 1} -2.4 Q${x + b} -2.4 ${x + b} -1.4 L${x + b} 0Z`) + el.l('p', Math.max(1.1, w * .04, h * .015), `M${x} -2 L${x} ${-h + (hx - x) / 2 + .6} A${(hx - x) / 2} ${(hx - x) / 2} 0 0 1 ${hx} ${-h + (hx - x) / 2 + .6} L${hx} ${-h + h * .3}`) + el.e(hx, -h + h * .28 + s * 1.15, s * .8, s * .13, 'gl') + el.p('p', `M${hx - s * .22} ${-h + h * .26} Q${hx - s * .3} ${-h + h * .3 + s * .35} ${hx - s} ${-h + h * .28 + s * 1.15} L${hx + s} ${-h + h * .28 + s * 1.15} Q${hx + s * .3} ${-h + h * .3 + s * .35} ${hx + s * .22} ${-h + h * .26}Z`) + el.p('pd', `M${hx + s * .05} ${-h + h * .26} L${hx + s * .22} ${-h + h * .26} Q${hx + s * .3} ${-h + h * .3 + s * .35} ${hx + s} ${-h + h * .28 + s * 1.15} L${hx + s * .45} ${-h + h * .28 + s * 1.15} Q${hx + s * .1} ${-h + h * .3 + s * .4} ${hx + s * .05} ${-h + h * .26}Z`); },
+  tri(h, w) { const s = Math.min(h * .4, w * .68), y = -h + s * .7, b = w * .42, t = Math.max(1.3, w * .045, h * .018); return el.l('pd', t, `M0 ${y} L${b * .18} -.6`) + el.l('p', t, `M0 ${y} L${-b} -.6 M0 ${y} L${b} -.6`) + shade(0, -h, w, s, .84); },
+};
+const SOLID = new Set(['mush', 'arm', 'disc', 'bell', 'arc', 'clip', 'pdome', 'pcone', 'wup', 'warm']);
+/* One lamp as a <g>, in centimetres. f = finish, s = colour of the shade. */
+function lampG(p, f = p.f[0], more = '') { return `<g class="lamp" style="--p:var(--f-${f});--s:var(--f-${p.s || (['sdrum', 'scone'].includes(p.k) ? f : 'linen')})" ${more}>${KIND[p.k](p.h, p.w)}</g>`; }
+/* A picture in a square tile. */
+function pic(p, f) {
+  const hang = p.k[0] === 'p' && ['pdome', 'pglobe', 'pcone', 'pdrum'].includes(p.k), H = p.h, W = p.w;
+  const side = hang ? Math.max(W * 1.45, H * 2) : Math.max(H * 1.3, W * 1.62), y = hang ? -H - side * .34 : -side + side * .13, wall = ['wglobe', 'wup', 'warm', 'clip'].includes(p.k);
+  const extra = hang ? `<g class="lamp" style="--p:var(--f-black)">${el.l('p', side * .008, `M0 ${n1(y)} L0 ${-H - (p.k === 'pdrum' ? 6 : 0)}`)}</g>` : wall ? '' : `<g class="lamp">${el.e(0, 0, W * .42, side * .016, 'sh')}</g>`;
+  const top = wall ? -H / 2 - side / 2 : y;
+  return `<svg class="art" viewBox="${n1(-side / 2)} ${n1(top)} ${n1(side)} ${n1(side)}" aria-hidden="true" focusable="false">${extra}${lampG(p, f)}</svg>`;
+}
+const dot = f => `<span class="dot" style="--p:var(--f-${f})"></span>`;
+/* ==== This option: twelve lamps, best sellers first, the same ones as in the grid ==== */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], icon = ui.icon, cash = (n) => `$${n}`;
+const LAMPS = [['204', 'Alder table lamp', 'drum', 46, 28, 129, 'brass black nickel', 'Dimmable, 1.8 m cable'], ['231', 'Fern reading lamp', 'arm', 42, 34, 149, 'black brass white green', 'Head turns, dimmable'], ['118', 'Pebble lamp', 'mush', 28, 24, 89, 'white terracotta green blue', 'Soft evening light'], ['207', 'Harbour ceramic lamp', 'cone', 52, 34, 165, 'blue green white terracotta', 'Glazed by hand'], ['262', 'Lark cordless lamp', 'disc', 31, 14, 95, 'white black brass green', '14 hours on one charge'], ['240', 'Moon globe lamp', 'globe', 26, 20, 79, 'brass black white', 'Opal glass'], ['219', 'Foundry desk lamp', 'arm', 58, 46, 189, 'black nickel green', 'Head turns, 2 m cable'], ['152', 'Willow paper lantern', 'tube', 36, 20, 69, 'oak black', 'Folds flat'], ['226', 'Swan bedside lamp', 'bell', 40, 27, 119, 'brass black white', 'Dimmable'], ['211', 'Tripod table lamp', 'tri', 50, 30, 139, 'oak black', 'Linen shade'], ['245', 'Dune mushroom lamp', 'mush', 38, 32, 159, 'terracotta white black', 'Dimmable'], ['205', 'Alder small lamp', 'drum', 34, 22, 99, 'brass black nickel', 'For a shelf or bedside']]
+  .map(([id, name, k, h, w, price, f, fact]) => ({ id, name, k, h, w, price, f: f.split(' '), fact }));
+const lamp = (id) => LAMPS.find((p) => p.id === id);
+let queue, at, liked, basket, past, fin; /* past: what was done with each lamp, for Undo */
+const START = { default: [['204', 'like'], ['231', 'skip'], ['118', 'like']], added: [['204', 'like'], ['231', 'skip'], ['118', 'add']], 'liked-open': [['204', 'like'], ['231', 'like'], ['118', 'like']], end: LAMPS.map((p, i) => [p.id, i % 4 === 0 ? 'like' : 'skip']) };
+function start(state) { queue = LAMPS.map((p) => p.id); at = 0; liked = []; basket = []; past = []; fin = {}; for (const [id, what] of START[state] || []) note(id, what); draw(); if (state === 'liked-open') queueMicrotask(() => matchMedia('(max-width: 860px)').matches && ui.open('sheet')); }
+const finish = (id) => fin[id] || lamp(id).f[0];
+function note(id, what) { past.push({ id, what, had: liked.includes(id) }); if (what !== 'skip' && !liked.includes(id)) liked.unshift(id); if (what === 'add' && !basket.includes(id)) basket.push(id); at++; }
+const face = (p) => `<span class="stamp stamp--like" aria-hidden="true">${icon('heart')}Like</span><span class="stamp stamp--skip" aria-hidden="true">${icon('x')}Skip</span><span class="tile">${pic(p, finish(p.id))}</span><div class="about"><div class="about__top"><h2 id="pname" tabindex="-1">${p.name}</h2><span>${cash(p.price)}</span></div><p>${p.h} cm high. ${p.fact}.</p>
+  <fieldset class="fins"><legend class="ui-sr">Finish</legend>${p.f.map((f) => `<label class="fin"><input type="radio" name="fin" value="${f}" aria-label="${FIN[f]}"${f === finish(p.id) ? ' checked' : ''}>${dot(f)}</label>`).join('')}<span id="fname">${FIN[finish(p.id)]}</span></fieldset></div>`;
+function draw() {
+  const p = lamp(queue[at]), skipped = LAMPS.filter((x) => !liked.includes(x.id)).length;
+  $('#deal').innerHTML = p ? `<div class="pile${at === queue.length - 1 ? ' is-last' : ''}"><article class="card" id="card" aria-labelledby="pname">${face(p)}</article></div>
+    <div class="acts"><button class="ui-btn ui-btn--xl" type="button" data-do="skip">${icon('x')}Skip</button><button class="ui-btn ui-btn--xl ui-btn--primary" type="button" data-do="like">${icon('heart')}Like</button><button class="ui-btn ui-btn--lg is-wide" type="button" data-do="add">${icon('cart')}Add to basket</button></div>
+    <div class="under"><span class="ui-small ui-muted">${at ? `${at + 1} of ${queue.length}` : 'Swipe right to like, left to skip'}</span>${past.length ? `<button class="ui-btn ui-btn--ghost" type="button" data-do="undo">${icon('undo')}Go back one</button>` : ''}</div>`
+    : `<div class="end"><h2 id="pname" tabindex="-1">You have seen all ${LAMPS.length} lamps</h2><p>${liked.length ? `You liked ${liked.length}. They stay in your list on this device.` : 'You did not like any of them.'}</p><div class="ui-row">${skipped ? `<button class="ui-btn" type="button" data-do="again">Look again at the ${skipped} skipped</button>` : ''}<button class="ui-btn ui-btn--ghost" type="button" data-do="undo">${icon('undo')}Go back one</button></div></div>`;
+  drawLiked();
+}
+function drawLiked() {
+  const rest = liked.filter((id) => !basket.includes(id)), sum = rest.reduce((n, id) => n + lamp(id).price, 0);
+  $('#openliked span').textContent = `Liked ${liked.length}`; $('#sheet-t').textContent = `Liked ${liked.length}`;
+  $$('[data-liked]').forEach((box) => { const side = box.tagName === 'ASIDE'; box.innerHTML = `${side ? `<h2>Liked <span class="ui-count">${liked.length}</span></h2>` : ''}${liked.length ? `<ul class="rows">${liked.map((id) => { const p = lamp(id), inb = basket.includes(id); return `<li><span class="tile">${pic(p, finish(id))}</span><span class="ui-two ui-two--wrap"><span>${p.name}</span><small>${FIN[finish(id)]}, ${cash(p.price)}</small><span>${inb ? `<span class="inb">${icon('check', 'sm')}In basket</span>` : `<button class="ui-btn ui-btn--sm" type="button" data-buy="${id}" aria-label="Add ${p.name} to basket">Add to basket</button>`}</span></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-drop="${id}" aria-label="Remove ${p.name} from liked">${icon('x', 'sm')}</button></li>`; }).join('')}</ul>${rest.length > 1 ? `<div class="liked__foot"><button class="ui-btn ui-btn--block" type="button" data-all>Add all ${rest.length} to basket, ${cash(sum)}</button></div>` : ''}` : '<p class="ui-muted">Lamps you like are kept here, so you can choose between them later.</p>'}`; });
+}
+let busy = 0;
+function decide(what, from) {
+  if (performance.now() < busy) return; const id = queue[at], old = $('#card'); if (!id) return; busy = performance.now() + 220;
+  const focus = document.activeElement?.dataset?.do; note(id, what);
+  const ghost = old.cloneNode(true); ghost.removeAttribute('id'); ghost.inert = true; $$('[id]', ghost).forEach((e) => e.removeAttribute('id')); $$('input', ghost).forEach((e) => { e.name = 'gone'; });
+  draw(); const pile = $('.pile');
+  if (pile && !matchMedia('(prefers-reduced-motion: reduce)').matches) { ghost.classList.remove('is-held', 'is-back'); pile.append(ghost); ghost.style.transform = from || 'none'; ghost.getBoundingClientRect(); ghost.classList.add('is-off'); ghost.style.transform = what === 'skip' ? 'translateX(-130%) rotate(-9deg)' : 'translateX(130%) rotate(9deg)'; setTimeout(() => ghost.remove(), 360); }
+  if (focus) ($(`[data-do="${focus}"]`) || $('#pname'))?.focus({ preventScroll: true });
+  const n = lamp(queue[at]), did = { skip: 'skipped', like: 'liked', add: 'added to the basket and to liked' }[what]; ui.say(`${lamp(id).name} ${did}. ${n ? `Next: ${n.name}, ${cash(n.price)}` : 'That was the last one'}`);
+  if (what === 'add') ui.toast(`${lamp(id).name}, ${FIN[finish(id)].toLowerCase()}, is in your basket`, { action: 'Undo', onAction: undo });
+}
+function undo() { const l = past.pop(); if (!l) return; at = Math.max(0, at - 1); if (queue[at] !== l.id) queue.splice(at, 0, l.id); if (l.what !== 'skip' && !l.had) liked = liked.filter((x) => x !== l.id); if (l.what === 'add') basket = basket.filter((x) => x !== l.id); draw(); ui.toast.clear(); ($('[data-do="undo"]') || $('[data-do="like"]')).focus({ preventScroll: true }); ui.say(`Back to ${lamp(l.id).name}`); }
+const buy = (ids) => { basket.push(...ids); drawLiked(); ui.toast(ids.length > 1 ? `${ids.length} lamps are in your basket` : `${lamp(ids[0]).name} is in your basket`, { action: 'Undo', onAction() { basket = basket.filter((x) => !ids.includes(x)); drawLiked(); } }); };
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset, box = b.closest('[data-liked]');
+  if (d.do === 'undo') undo(); else if (d.do === 'again') { queue = LAMPS.map((p) => p.id).filter((id) => !liked.includes(id)); at = 0; past = []; draw(); $('#pname').focus(); } else if (d.do) decide(d.do);
+  else if (d.buy) { buy([d.buy]); $(`[data-drop="${d.buy}"]`, box)?.focus(); } else if ('all' in d) { buy(liked.filter((id) => !basket.includes(id))); $('[data-drop]', box)?.focus(); }
+  else if (d.drop) { const i = liked.indexOf(d.drop), id = d.drop; liked.splice(i, 1); drawLiked(); ($$('[data-drop]', box)[Math.min(i, liked.length - 1)] || $('[data-ui-close]', box.closest('dialog') || undefined) || $('[data-do]')).focus(); ui.toast(`${lamp(id).name} is no longer in liked`, { action: 'Undo', onAction() { liked.splice(i, 0, id); drawLiked(); } }); }
+});
+$('#deal').addEventListener('change', (e) => { if (e.target.name !== 'fin') return; const id = queue[at]; fin[id] = e.target.value; $('#card .tile').innerHTML = pic(lamp(id), fin[id]); $('#fname').textContent = FIN[fin[id]]; });
+/* The card follows the finger. Past a quarter of its width, or with a quick flick, it counts. */
+let held = null;
+$('#deal').addEventListener('pointerdown', (e) => { const c = e.target.closest('#card'); if (!c || e.button || e.target.closest('.fins')) return; held = { c, x: e.clientX, y: e.clientY, t: performance.now(), dx: 0, on: false, id: e.pointerId }; });
+addEventListener('pointermove', (e) => { if (!held || e.pointerId !== held.id) return; const dx = e.clientX - held.x; if (!held.on) { if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - held.y)) return; held.on = true; held.c.classList.add('is-held'); } held.dx = dx; held.c.style.transform = `translateX(${dx}px) rotate(${dx / 34}deg)`; $('.stamp--like', held.c).style.opacity = Math.max(0, Math.min(1, dx / 80)); $('.stamp--skip', held.c).style.opacity = Math.max(0, Math.min(1, -dx / 80)); });
+const letGo = (e) => { if (!held || e.pointerId !== held.id) return; const { c, dx, t, on } = held; held = null; if (!on) return; c.classList.remove('is-held'); const fast = Math.abs(dx) / (performance.now() - t) > .5 && Math.abs(dx) > 30;
+  if (e.type === 'pointerup' && (fast || Math.abs(dx) > c.offsetWidth / 4)) return decide(dx > 0 ? 'like' : 'skip', c.style.transform); c.classList.add('is-back'); c.style.transform = ''; $$('.stamp', c).forEach((s) => { s.style.opacity = 0; }); };
+addEventListener('pointerup', letGo); addEventListener('pointercancel', letGo);
+/* Arrow keys decide, except inside the finishes, where they choose one */
+addEventListener('keydown', (e) => { if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input, dialog, select')) return; if (e.key === 'ArrowLeft') { e.preventDefault(); decide('skip'); } else if (e.key === 'ArrowRight') { e.preventDefault(); decide('like'); } else if (e.key === 'Backspace') { e.preventDefault(); undo(); } });
+document.addEventListener('ui:state', () => start(ui.state)); start(ui.state);
+</script>
+</body>
+</html>

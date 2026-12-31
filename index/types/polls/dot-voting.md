@@ -3,7 +3,7 @@
 
 You get five votes to spread. Put more than one on what you want most.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Workshops and planning: turning 8 to 30 ideas into the three to work on.
@@ -79,3 +79,4 @@ The same rows. The bar with the votes left sticks to the top while the list scro
 
 - [Ranked choice poll](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/put-in-order.md): Press the choices in your order. If your first cannot win, your vote goes to your second.
 - [Open poll with names](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/names-beside-answers.md): Tick your answers and see everybody’s names beside theirs. Anyone can add an answer.
+- Alternative to [Poll where voters add answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/voters-add-answers.md): Bars as usual, and a voter can add the answer that is missing while the poll runs.

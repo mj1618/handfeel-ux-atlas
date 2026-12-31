@@ -96,7 +96,7 @@ The text is left-aligned and the button takes the full width. The three moments 
 - [Feature tabs with screenshot](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/feature-tabs-with-screenshot.md) in Feature sections: Press a feature on the left and the large picture on the right changes.
 - Alternative to [Alternating feature rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/alternating-feature-rows.md) in Feature sections: Text and picture side by side, one feature per row, changing sides.
 - Alternative to [Dark product landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.
-- Alternative to [Result-first course page](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-sales-pages/result-first-course-page.md) in Course sales pages: The first thing you see is the finished work. Go back through the weeks to see how it began.
+- Alternative to [Checklist of short demos](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/checklist-of-short-demos.md) in Feature sections: Pick a task from a list and click through it in the product. Each finished one gets a tick.
 
 ## Tested by agents, not by people
 

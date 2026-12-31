@@ -3,7 +3,7 @@
 
 Part 3 of 5 stands above the text; previous and next part stand below it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Courses, guides in parts, tutorials and stories told over some weeks

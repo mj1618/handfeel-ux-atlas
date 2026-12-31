@@ -3,7 +3,7 @@
 
 Press a number from 0 to 10 in the email. The page that opens already has your answer.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md
 Rebuild it with the product's own components. 
 
 - Best for: Asking customers now and then whether they would recommend you, when they are not in your product

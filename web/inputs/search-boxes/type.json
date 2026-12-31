@@ -3,7 +3,7 @@
   "name": "Search and results",
   "section": "inputs",
   "job": "Let someone type a few words and get to the right thing.",
-  "summary": "Search field, live filter, results page, suggestions, examples, full screen, scoped, form, tokens, find in page.",
+  "summary": "Search field, filter, results page, suggestions, examples, full screen, scope, form, tokens, find, find or filter.",
   "usefulness": 90,
   "aka": [
     "search bar",
@@ -49,7 +49,13 @@
     "search guides",
     "search refiners",
     "search suggestions chips",
-    "search prompts"
+    "search prompts",
+    "find or filter",
+    "search or filter toggle",
+    "highlight or filter",
+    "calendar search",
+    "search beside the view",
+    "filter toggle"
   ],
   "decide": [
     {
@@ -111,6 +117,11 @@
       "if": "Your search understands more than names, and people do not know it",
       "use": "example-searches",
       "because": "Examples show what can be asked. One press runs them and leaves the words in the field."
+    },
+    {
+      "if": "The place of a match matters, as in a calendar, a plan or a tree, and at times people want only the matches",
+      "use": "finds-or-filters",
+      "because": "Find lists matches from every month beside the unchanged calendar. Filter hides the rest. One switch, the same words."
     }
   ],
   "compare": {
@@ -218,6 +229,14 @@
         "Yes, clearing restores it",
         "None: it teaches",
         "Buttons wrap under the field"
+      ],
+      "finds-or-filters": [
+        "Beside the view, or in it",
+        "As you type",
+        "Hundreds, spread over time",
+        "Find yes, Filter hides the rest",
+        "A little: two ways",
+        "List above the days"
       ]
     }
   },
@@ -266,7 +285,8 @@
     "data-tables",
     "comboboxes",
     "saved-views",
-    "toolbars"
+    "toolbars",
+    "calendars"
   ],
   "sources": [
     {
@@ -458,6 +478,22 @@
       "url": "https://www.nngroup.com/articles/form-design-placeholders/",
       "publisher": "Nielsen Norman Group",
       "howUsed": "Why the examples also stand outside the field, and why the placeholder is not the label",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Searching, finding and filtering events",
+      "url": "https://www.busymac.com/docs/busycal/70611-searching-finding-and-filtering-events",
+      "publisher": "BusyMac",
+      "howUsed": "One field: Search lists matches at the side and outlines them, Filter leaves only matches in the view and stays on when the dates change.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "User interface: tree navigation",
+      "url": "https://code.visualstudio.com/docs/getstarted/userinterface",
+      "publisher": "Visual Studio Code",
+      "howUsed": "Find in the file tree with a button that changes between highlighting and filtering.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1904,6 +1940,125 @@
         "education",
         "accounting",
         "support"
+      ]
+    },
+    {
+      "id": "finds-or-filters",
+      "name": "One field that finds or filters",
+      "usefulness": 42,
+      "idea": "Find lists every match beside the unchanged view. Filter hides everything else. One switch.",
+      "bestFor": "Calendars, rosters, plans and trees, where what stands around a match tells something",
+      "avoidWhen": "It is a plain list: there the live filter is enough, and a second way only raises a question",
+      "tradeoffs": {
+        "gains": [
+          "Matches from outside the shown month are found",
+          "What is around a match stays visible",
+          "The same words serve both, nothing is typed twice"
+        ],
+        "costs": [
+          "People have to understand two ways",
+          "A filter that was left on looks like missing data",
+          "The list takes room from the view"
+        ]
+      },
+      "seenIn": [
+        "BusyCal",
+        "Visual Studio Code (file tree)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Month with arrows and Today on the left, the search field on the right",
+          "Beside the field a switch: Find, Filter. Under it one line on what the chosen way does",
+          "The calendar with the deliveries of each working day",
+          "Find: a list at the side, grouped into this month, later and earlier, with date, items and order number",
+          "Filter: a line above the calendar with “Showing 2 of 45 deliveries”, Show all, and the nearest match in another month"
+        ],
+        "flow": [
+          "Type. In Find, the list fills and matches in the calendar get an outline. Everything else stays",
+          "Press a result, or use the arrow keys and Enter. The calendar goes to its month and marks it. Words and list stay",
+          "Press Filter. The list goes away, and only matches are left in the calendar",
+          "Change the month: the filter stays on, and the line counts again",
+          "Show all, the cross or Escape clears the words and brings everything back"
+        ],
+        "behaviour": [
+          "Find is the way at the start: it hides nothing",
+          "Find looks in all months, Filter works on what is shown",
+          "Matches are looked for in customer, items, order number and date. All words must occur",
+          "Changing the way keeps the words",
+          "In the list: this month first, then later ones from the nearest on, then earlier ones from the nearest back",
+          "A day with more than three deliveries shows its matches first, the rest under “2 more”",
+          "While a filter is on, the line above the view always says so, with the way to end it",
+          "If the filter leaves nothing in this month, say so and offer the nearest match elsewhere",
+          "Results appear at every key, without Enter"
+        ],
+        "states": [
+          "Default: Find with 7 matches, 2 of them this month",
+          "Filter: 2 of 45 shown",
+          "Empty: nothing typed",
+          "Result opened in January",
+          "No match in any month",
+          "Matches only in other months",
+          "Filter with nothing in this month"
+        ],
+        "keyboard": [
+          "/: to the field",
+          "Up and down: move in the list, the focus stays in the field",
+          "Enter: go to the marked result",
+          "Escape: clear the words",
+          "Tab then left and right: change the way"
+        ],
+        "phone": "The calendar is a list of days. The results stand above it in a box that scrolls by itself, and a press moves the days to the match. The switch fills the width under the field.",
+        "a11y": [
+          "The number of matches is read out",
+          "The field and the list work as a combobox",
+          "Outline and bold type mark a match, not colour alone",
+          "Moving to a result announces its name and month"
+        ],
+        "copy": [
+          "“Find” and “Filter”, with one line that says what each does",
+          "“Showing 2 of 45 deliveries”, never only “Filtered”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Results above the list of days, one press to jump there"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "Two shortcuts for the same field, one for each way"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“When does Harlow get the next delivery?” The answer names the day"
+        }
+      ],
+      "alternatives": [
+        "search-boxes/narrows-the-list",
+        "search-boxes/finds-in-place",
+        "table-filters/hidden-by-filters",
+        "calendars/month-at-a-glance"
+      ],
+      "states": [
+        "default",
+        "filter",
+        "empty",
+        "result-opened",
+        "no-match",
+        "only-elsewhere",
+        "filter-nothing-here"
+      ],
+      "height": 720,
+      "width": "full",
+      "apps": [
+        "booking",
+        "logistics",
+        "projects",
+        "any"
       ]
     }
   ],

@@ -3,7 +3,7 @@
 
 Ten codes to keep on paper. Each one signs you in once when your phone is gone.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product with a second step, above all when support cannot check who is calling.
@@ -89,3 +89,5 @@ The codes stay in two columns, 16 px, with the day under a used one. Saving on t
 - [Two-factor setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/set-it-up.md): Scan a QR code with your app, type one code to test it, save ten recovery codes.
 - [Alternative verification methods](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/choose-another-way.md): A list of every way to sign in, with what you need and how long each takes.
 - [Password reset and session timeout](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md): Get back in after forgetting your password or being signed out.
+- Alternative to [Sign up without personal details](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/no-personal-details.md) in Sign-up and joining: One press gives you an account number. No name, email or password is asked.
+- Alternative to [Account number sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/account-number-only.md) in Sign-in: One long number is the whole sign-in. No name, email or password.

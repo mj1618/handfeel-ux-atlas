@@ -3,7 +3,7 @@
 
 A day-by-day list where each free gap is its own row, with a button to fill it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md
 Rebuild it with the product's own components. 
 
 - Best for: Small teams and people who book as they go: “when can I fit in an hour?”, on a phone, in a side panel, or with a screen reader.
@@ -104,6 +104,7 @@ The same list. In each row the time stands above the name, and Add is 44 px high
 - [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/day-and-unplanned.md): Tasks without a time wait in a list; drag one onto a free hour of the day.
 - [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md): Put an event in the calendar, once or repeatedly, and change it later.
 - Alternative to [Day list with free gaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists/day-list-with-gaps.md) in Bookings list for staff: One day in order, with each free gap as its own row to book, and who has arrived.
+- Alternative to [Guest chooses how long](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/guest-chooses-how-long.md) in Booking pages and time slots: First how long, with the price; then only days and start times where that length fits.
 
 ## Tested by agents, not by people
 

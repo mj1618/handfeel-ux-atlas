@@ -3,7 +3,7 @@
 
 Ideas in order of the money they bring, each ready to accept, with its actual result later.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md
 Rebuild it with the product's own components. 
 
 - Best for: Prices, plans, costs and settings: improvements for a quiet hour, where the effect can be estimated
@@ -86,6 +86,7 @@ The amount and the minutes stand on the first line, then the title, the reason a
 - [Next best action cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/do-this-next.md): Each card names one thing to do, why, and a button that does it.
 - [Automation suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/work-still-by-hand.md): Shows the hours spent on repeated steps, and a rule for each, tried on last week’s work.
 - [Goals scorecard](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
+- Alternative to [What your filter leaves out](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/what-the-filter-leaves-out.md): Under the filter: how much is outside it, and which few customers or groups weigh most there.
 
 ## Tested by agents, not by people
 

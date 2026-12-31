@@ -3,7 +3,7 @@
 
 The average, a bar for each star, and the reviews. Press a bar to read only those.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, bookings and marketplaces, where people read the bad reviews before they decide
@@ -95,8 +95,8 @@ One column: average, bars with rows of 44 px, qualities, photo strip that scroll
 - [Search across documents with AI](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/ask-the-whole-archive.md) in AI answers and sources: One question reads every document and shows how many say what. Press a number to read them.
 - [Star rating](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/star-rating.md): Five stars in a row. Press one to give your score, press another to change it.
 - Alternative to [Trust profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/trust-profile.md) in Public profile pages: Rating, finished jobs, answer time and checks first, with a booking box beside them.
+- Alternative to [Reviews by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/topics-buyers-mention.md): Topics buyers write about, with how many were happy. Press one to read just those parts.
 - Alternative to [Testimonial wall with topic filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/many-voices.md) in Testimonials and social proof: Many short quotes in columns; press a topic to read only those, problems included.
-- Alternative to [Histogram](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/histogram.md) in Heat maps, scatter plots and histograms: Columns count how many values fall in each range, with the middle one marked.
 
 ## Tested by agents, not by people
 

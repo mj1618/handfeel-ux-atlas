@@ -3,8 +3,8 @@
 
 See what is new, read it, and answer or put away each message without losing your place.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: mail-inbox/folders-and-labels, mail-inbox/drafts-list, mail-inbox/invitation-with-answers, mail-inbox/secure-message-box.
-12 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: email inbox, mail client, message centre, messages page, inbox layout, unified inbox, shared inbox, customer messages, triage inbox, inbox zero, priority inbox, reading pane, email triage, focus and reply, chat inbox, AI inbox, inbox board, email kanban, mail layouts, split view inbox, manage subscriptions, unsubscribe page, newsletter manager, clean up inbox, email folders, email labels, move to folder, file email, label emails, mail rules, meeting invitation, calendar invite, meeting invite, meeting request, event invitation email, invite preview, accept or decline meeting, RSVP in the inbox, propose new time, drafts, drafts folder, unsent messages, message drafts, drafts and scheduled, autosaved draft, resume draft, unfinished messages, secure messages, secure message box, digital letter box, digital mailbox, secure inbox, official letters, government inbox, patient messages, secure clinical messaging, bank messages, letters online.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: mail-inbox/folders-and-labels, mail-inbox/drafts-list, mail-inbox/invitation-with-answers, mail-inbox/bundled-by-sender, mail-inbox/ai-sorts-in-groups, mail-inbox/sections-from-saved-searches, mail-inbox/answer-in-a-row, mail-inbox/secure-message-box.
+16 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: email inbox, mail client, message centre, messages page, inbox layout, unified inbox, shared inbox, customer messages, triage inbox, inbox zero, priority inbox, reading pane, email triage, focus and reply, chat inbox, AI inbox, inbox board, email kanban, mail layouts, split view inbox, manage subscriptions, unsubscribe page, newsletter manager, clean up inbox, email folders, email labels, move to folder, file email, label emails, mail rules, meeting invitation, calendar invite, meeting invite, meeting request, event invitation email, invite preview, accept or decline meeting, RSVP in the inbox, propose new time, drafts, drafts folder, unsent messages, message drafts, drafts and scheduled, autosaved draft, resume draft, unfinished messages, secure messages, secure message box, digital letter box, digital mailbox, secure inbox, official letters, government inbox, patient messages, secure clinical messaging, bank messages, letters online, bundle emails, group by sender, bundled notifications, stacked emails, collapse emails from one sender, inbox sections, multiple inboxes, saved searches, smart folders, search folders, grouped inbox, reply later, answer later, batch replies, reply mode, AI triage, AI inbox cleanup, organize my inbox, bulk triage.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you already have a list, and people want to get through what is new: **One message at a time** (`one-at-a-time`). Add it as a button on the list, not instead of it. It removes choosing, but the urgent message was seventh in the queue.
 - If an office, bank or clinic sends letters with private facts: **Secure message box** (`secure-message-box`). The email names nothing, and the letter waits behind the sign-in, with what to do on top.
 - If a few messages each take days, such as quotes or applications, and people work on a wide screen: **Kanban inbox** (`board-by-stage`). The cards show whose move it is and since when: seeing who needs an answer took no press at 1280 px. Automatic mail does not fit.
+- If a few systems send most of the mail, between messages from people: **Bundled senders** (`bundled-by-sender`). In the demo 61 messages take 40 rows, with nothing to set up. Add it to three panes or a full-width list.
+- If mail has piled up, and you can run a language model on it: **AI tidy-up in groups** (`ai-sorts-in-groups`). 19 messages become five questions, each with its reason. Nothing moves without a yes.
+- If your work has a few fixed streams: one customer, money, deliveries: **Sections from saved searches** (`sections-from-saved-searches`). You say what belongs together, and new mail files itself. Kinds that suit everybody are in split-by-kind.
+- If you answer in one sitting, once or twice a day: **Answer in a row** (`answer-in-a-row`). All the boxes stand open below each other, and new mail does not get in. It is a page beside any inbox.
 
 ## Compare
 
@@ -33,8 +37,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Drafts list | 6 drafts, one open | Your own half-written replies | Not made for it | Search by person or words | List, then the draft | Answering an outdated message |
 | Split inbox | 9 of one kind | Two text lines help: 3 presses | 2 presses, the whole tab | 4 presses, same tab | Same tabs, one column | Urgent mail in another tab |
 | Meeting invitation in the inbox | About 7 messages | A clash is named in the row | As in three panes | Your day needs no looking up | Facts, answer, then your day | The calendar is not complete |
+| Bundled senders | 9 rows holding 26 messages | Between the bundles, as in lists | One by one, senders differ | The list stays, bundle stays open | Same list, same bundles | Urgent notice behind a count |
+| AI tidy-up in groups | 5 groups | Named under what stays | One yes, with a reason | A plain inbox, one press away | Large buttons under each group | A wrong one in a group |
 | Manage subscriptions by sender | 9 senders | Under Messages: 10 presses | 12 presses, but gone for good | 4 presses, same place | One sheet per sender | Asked is not yet stopped |
 | One message at a time | 1 message | Worst: step through, no dates | Only the 2 unread ones | 3 presses, the queue waits | Best: four buttons for the thumb | Urgent one far down the queue |
+| Sections from saved searches | 9 messages in three sections | A section for it, if made | One section: archive all | Its section, or search | One column, headings stay on top | A wrong search hides mail |
+| Answer in a row | 3 messages with open boxes | What you set aside, oldest first | Not made for it | Leave, and drafts are kept | Message above, box below | Something urgent waits outside |
 | AI summary inbox | 5 things to do | Best: on top, no press | 1 press, far down the page | Search is under Messages | One long page | Wrong, or leaves something out |
 | Secure message box | 6 letters, one open | Best: what to do, by when | None: only this office writes | Kept 7 years in one list | List, then the letter | Nobody signs in to read |
 | Kanban inbox | 17 cards in four columns | Good: dates on cards, two columns | 7 presses, one by one | Search filters the columns | Weakest: one column at a time | Cards that nobody moves |
@@ -76,27 +84,47 @@ Tabs for People, Updates, Receipts and Reading, each shown its own way. Best for
 The invitation opens with Yes, Maybe and No, and your own day beside it shows any clash. Best for: Any inbox that also has a calendar: work mail, client portals, booking and project tools. Avoid when: You cannot see the person’s calendar: show the facts and the three buttons only. Bookings by customers are not invitations, they need confirming.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/invitation-with-answers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/invitation-with-answers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/invitation-with-answers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/invitation-with-answers.html)
 
-### 8. Manage subscriptions by sender (`manage-by-sender`)
+### 8. Bundled senders (`bundled-by-sender`)
+
+One row per busy sender, however much it sends. Press it and its messages unfold in place. Best for: Inboxes where a few systems or shops send many notices a day between the mail from people. Avoid when: Every notice needs its own answer, or most mail comes from people who write once.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/bundled-by-sender.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/bundled-by-sender.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/bundled-by-sender-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/bundled-by-sender.html)
+
+### 9. AI tidy-up in groups (`ai-sorts-in-groups`)
+
+The AI proposes what to do with whole groups of mail. You say yes to each group. Best for: Overfull inboxes and the first day after a holiday, where most mail needs the same few steps. Avoid when: Mail with private facts that may not go to a language model, or an inbox of twenty messages.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/ai-sorts-in-groups.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/ai-sorts-in-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/ai-sorts-in-groups-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/ai-sorts-in-groups.html)
+
+### 10. Manage subscriptions by sender (`manage-by-sender`)
 
 One row per sender with how much they send. Unsubscribe or clear all their mail in one press. Best for: Mail products whose people get many newsletters and offers, as a second page beside the inbox. Avoid when: Your product only holds messages from people or from your own system. For your own emails, build a preferences page. In the test: It shows who fills the inbox, and one press ends it. For the mail of today you are back in a plain list.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/manage-by-sender.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/manage-by-sender.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/manage-by-sender-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/manage-by-sender.html)
 
-### 9. One message at a time (`one-at-a-time`)
+### 11. One message at a time (`one-at-a-time`)
 
 Shows one new message with four large buttons, then the next. Best for: Clearing 5 to 30 new messages in one go, as a mode started from an ordinary inbox. Avoid when: People look for a certain message, or urgent ones must be picked out first. In the test: Restful in order, slow for anything else. A mode, not an inbox.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/one-at-a-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/one-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/one-at-a-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/one-at-a-time.html)
 
-### 10. AI summary inbox (`summary-first`)
+### 12. Sections from saved searches (`sections-from-saved-searches`)
+
+Split the inbox into your own sections. Each one is a search you save, such as one customer. Best for: People with a few fixed streams of mail, such as one big job, money and deliveries, who know what they look for. Avoid when: People who never use search words, or an inbox of ten messages.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/sections-from-saved-searches.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/sections-from-saved-searches.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/sections-from-saved-searches-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/sections-from-saved-searches.html)
+
+### 13. Answer in a row (`answer-in-a-row`)
+
+Set aside what needs an answer, then answer it all on one page. New mail waits outside. Best for: People who answer mail once or twice a day and lose time jumping in and out of messages. Avoid when: Each answer needs a long look elsewhere first, or a team shares the mail.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/answer-in-a-row.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/answer-in-a-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/answer-in-a-row-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/answer-in-a-row.html)
+
+### 14. AI summary inbox (`summary-first`)
 
 A page of things to do and to know, each linked to its message. Best for: People who get far more than they can read and open the inbox to find out what to do. Avoid when: A missed message has serious results, or messages may not be sent to a language model. In the test: The page answers the question before you ask it. You decide more than you read.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/summary-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/summary-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/summary-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/summary-first.html)
 
-### 11. Secure message box (`secure-message-box`)
+### 15. Secure message box (`secure-message-box`)
 
 Letters from an office wait behind a sign-in. The email only says that something came. Best for: Councils, tax offices, banks, insurers, clinics and schools that send letters with private facts, and must be able to prove it. Avoid when: Nothing in the message is private. A normal email is read sooner than one that asks for a sign-in.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/secure-message-box.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/secure-message-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/secure-message-box-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/secure-message-box.html)
 
-### 12. Kanban inbox (`board-by-stage`)
+### 16. Kanban inbox (`board-by-stage`)
 
 Messages are cards in columns: New, To answer, Waiting, Done. Best for: Few messages that each take days, such as quotes, applications or press requests. Avoid when: There are more than about 50 open messages, or most need no answer. In the test: Good at who owes whom an answer. Tiring for everything that needs no answer.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/board-by-stage.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/board-by-stage.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/previews/board-by-stage-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/mail-inbox/board-by-stage.html)
@@ -127,6 +155,9 @@ Messages are cards in columns: New, To answer, Waiting, Done. Best for: Few mess
 - Opening an old draft without showing that the other person has written again.
 - A notice that gives away the subject of a private letter, or one so vague that it looks like fraud.
 - A link in the notice that ends on the start page instead of the letter.
+- A bundle that hides the one notice that matters. Put it on the row, and leave it behind when the rest is archived.
+- Mail that stands in two sections at once. Show it in the first that fits, and say which one took it.
+- An AI that acts on the whole inbox after one press. Ask group by group, with the reason and the names.
 
 ## Test results
 
@@ -166,6 +197,6 @@ Goals:
 
 ## Often used with it
 
-[Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Count badges, unread and new marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/count-badges.md), [Dates and times as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md)
+[Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Count badges, unread and new marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/count-badges.md), [Dates and times as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=mail-inbox. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.json

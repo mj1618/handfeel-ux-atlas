@@ -3,8 +3,8 @@
 
 Let people follow what was said, see what is new, and answer.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-8 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: chat, message list, chat window, conversation view, thread, direct messages, DM, group chat, team chat, channel, email thread, email chain, reply in thread, video call, video meeting, message request, chat UI, chat messages, conversation thread, direct message.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: message-threads/private-notes-between-mails.
+9 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: chat, message list, chat window, conversation view, thread, direct messages, DM, group chat, team chat, channel, email thread, email chain, reply in thread, video call, video meeting, message request, chat UI, chat messages, conversation thread, direct message, thread notes, email notes, note to self, private notes, sticky notes on email.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If anybody can write to your people: **Message requests** (`message-requests`). One answer for each new person, not one for each message. Add it in front of any of the others.
 - If people have to see or show something: an appointment, a lesson, an interview: **Video call** (`video-call`). A matter with several questions is settled in one go. Nothing is left to read afterwards, so write down what was agreed.
 - If every message belongs to an order, a case or a job, and people come back after hours or days: **Channel with topics** (`topics-in-a-channel`). You read topic by topic with one button and can skip whole ones. Each new one needs a name first.
+- If one person handles a matter by email and phone over weeks: **Private notes between the emails** (`private-notes-between-mails`). What was said on the phone stands between the emails it belongs to. Add it to the email thread.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Collapsed email thread | One subject only | New ones are open | Read the newest | Best: full page | Good, two lines each | Reply goes to the wrong people |
 | Thread side panel | Main list stays short | Slow: open thread after thread | Look in each thread | Panel is narrow | Thread covers the channel | Decisions hidden in a thread |
 | Video call | One at a time | Nothing left to read | Asked on the spot | Show it on the screen | Works, small pictures | Nothing is written down |
+| Private notes between the emails | One subject only | Your notes tell what happened | Read the newest | Full page, files in notes | Good, note button at the end | Taken for something that is sent |
 | Channel with topics | Best: one place for each | Best: Next, topic by topic | Last lines show your name | Good, wide lines | Topic list, then topic | Messages in the wrong topic |
 | Message requests | One person at a time | New people wait in a list | One decision for each person | Files held back until accepted | List, then the person | A real customer waits unseen |
 | Chat with open questions on top | Mixed, but questions stand apart | Questions on top, then scroll back | Best: a list, no search | Good, wide lines | List takes a third | Wrong or forgotten questions |
@@ -58,17 +60,22 @@ Replies to one message open beside the channel, not in it. Best for: Busy channe
 Check sound and picture, join, then keep the call in a small window. Best for: Appointments, lessons, interviews and support, where people have to see or show something. Avoid when: A written answer is enough, or people need to find it again later. In the test: Joining is safe: you see yourself, hear nothing by surprise, and the button says the microphone is off.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/video-call.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/video-call.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/video-call-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/video-call.html)
 
-### 6. Channel with topics (`topics-in-a-channel`)
+### 6. Private notes between the emails (`private-notes-between-mails`)
+
+Write a note to yourself between two emails: a phone call, a number, a photo. Only you see it. Best for: One person deals with long matters by email and by phone, and comes back after days. Avoid when: Colleagues need the note too: use a team note in a support inbox.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/private-notes-between-mails.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/private-notes-between-mails.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/private-notes-between-mails-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/private-notes-between-mails.html)
+
+### 7. Channel with topics (`topics-in-a-channel`)
 
 Every message belongs to a named topic; read one topic at a time. Best for: Rooms where messages are about orders, cases or jobs, and people come back after hours or days. Avoid when: Small talk, or people who will not give things a name. In the test: Next, Next, Next: 21 messages in six short talks instead of one long mix.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/topics-in-a-channel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/topics-in-a-channel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/topics-in-a-channel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/topics-in-a-channel.html)
 
-### 7. Message requests (`message-requests`)
+### 8. Message requests (`message-requests`)
 
 A new person waits until you accept, decline or block them. Best for: Public profiles, marketplaces and work addresses that strangers can write to. Avoid when: Every message is a customer who must get an answer, as on a support line. In the test: One clear question for each new person, with the facts above it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/message-requests.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/message-requests.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/message-requests-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/message-requests.html)
 
-### 8. Chat with open questions on top (`open-questions`)
+### 9. Chat with open questions on top (`open-questions`)
 
 New idea, not seen in a product yet. Questions to you stay on top of the chat until you answer them. Best for: Teams who ask each other for things in chat all day, and people who are often away for hours. Avoid when: The chat is mostly news and small talk, or a task list already holds what people ask for. In the test: The only one that tells you who waits. For everything else it is a channel with less room.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/open-questions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/open-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/open-questions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/open-questions.html)
@@ -86,6 +93,7 @@ New idea, not seen in a product yet. Questions to you stay on top of the chat un
 - Reading out the whole conversation to a screen reader when it opens. Announce only what arrives after that.
 - Marking everything as read on opening. Do it when the end was in view for about a second.
 - Losing half-written text when somebody presses Edit, opens another thread or changes the tab. Keep a draft for each place.
+- A private note that looks like an email, or a box where the two can be mixed up. Give it another colour, a lock and the words, and never quote it.
 
 ## Test results
 

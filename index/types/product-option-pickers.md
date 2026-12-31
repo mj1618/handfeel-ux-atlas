@@ -4,7 +4,7 @@
 Choose the exact version of a product and see which ones can be had.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: variant picker, variant selector, option picker, size picker, size selector, colour swatches, color swatches, product options, product variants, SKU selector, size chart, size guide, fit finder, quick add.
+8 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: variant picker, variant selector, option picker, size picker, size selector, colour swatches, color swatches, product options, product variants, SKU selector, size chart, size guide, fit finder, quick add, size recommendation, recommended size, your size, runs small, runs large, true to size, size from past orders.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people buy from the product list and know their size: **Quick add: size asked on Add to basket** (`asked-when-adding`). Two presses, and they stay in the list.
 - If things come back because they do not fit: **Size picker with fit advice** (`size-picker-with-fit-help`). It turns height and usual size into one suggestion, with the reason.
 - If you sell clothing, shoes or anything worn: **Size guide** (`size-guide`). People who know their measures want the table. Offer it beside every size picker.
+- If signed-in customers have bought clothes or shoes from you before: **Your likely size** (`likely-size-named`). Their kept and returned sizes answer the question, so they only confirm. Give newcomers the fit advice or the size guide.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Quick add: size asked on Add to basket | None until Add | Two, basket included | After pressing Add | 12 sizes | No |
 | Size picker with fit advice | All sizes | Two, after two answers | At once | 10 sizes | Yes: suggests one |
 | Option dropdowns | Only the chosen ones | Four | After opening | 50 per option | No |
+| Your likely size | All sizes, one named | One to confirm | At once | 10 sizes | Yes: from past orders |
 | List of versions | All combinations | One | At once, per line | 12, or 50 with search | No |
 
 ## Options
@@ -61,7 +63,12 @@ Give your height and usual size; one size is marked "For you", with the reason. 
 One menu per option; each line shows its stock and price. Best for: Long lists and three or more options: lengths, capacities, parts, voltages. Avoid when: There are fewer than ten sizes: people overlook the menu and are surprised by it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers/option-dropdowns.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-option-pickers/previews/option-dropdowns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-option-pickers/previews/option-dropdowns-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-option-pickers/option-dropdowns.html)
 
-### 7. List of versions (`list-of-versions`)
+### 7. Your likely size (`likely-size-named`)
+
+Names one size from what you kept and sent back, and says if this one runs small. Best for: Shops with accounts where people come back for clothes or shoes, and many returns are about size. Avoid when: Most buyers are new or are guests, or you do not know which returns were about size.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers/likely-size-named.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-option-pickers/previews/likely-size-named.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-option-pickers/previews/likely-size-named-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-option-pickers/likely-size-named.html)
+
+### 8. List of versions (`list-of-versions`)
 
 Each line is one whole version with its stock and price; choose one line. Best for: Few versions, versions with their own prices, and buyers who know what they need. Avoid when: Every combination exists: 6 sizes in 8 colours make 48 lines.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers/list-of-versions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-option-pickers/previews/list-of-versions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-option-pickers/previews/list-of-versions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-option-pickers/list-of-versions.html)
@@ -82,6 +89,6 @@ Each line is one whole version with its stock and price; choose one line. Best f
 
 ## Often used with it
 
-[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Product picture galleries](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md), [Product image zoom and size views](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Selects](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects.md), [Add to cart, buy now and pay buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Stock and delivery date messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages.md)
+[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Product picture galleries](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md), [Product image zoom and size views](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Selects](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects.md), [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [Add to cart, buy now and pay buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Stock and delivery date messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=product-option-pickers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.json

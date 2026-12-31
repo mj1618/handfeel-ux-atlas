@@ -3,7 +3,7 @@
 
 Two sources disagree: pick the right value for each fact that differs.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md
 Rebuild it with the product's own components. 
 
 - Best for: Supplier data against your own, imports, duplicates, a bill against an order, two systems that are kept in step

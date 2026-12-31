@@ -3,8 +3,8 @@
 
 Let someone choose which notifications they get, where, and when.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: notification-preferences/ways-to-reach-me.
-10 options, most useful first. Usefulness 74 of 100, which is how likely a normal product needs this. Also called: notification settings, email preferences, alert settings, notification matrix, preference centre, unsubscribe page, do not disturb, quiet hours, mute, email frequency, push settings, notification frequency, digest settings, mute notifications, notification fallback, notification escalation, email if unread, staff notifications, notification recipients, notification channels, alert channels, contact methods, push devices, test notification, verify phone for alerts.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: notification-preferences/changed-from-the-message, notification-preferences/ways-to-reach-me.
+11 options, most useful first. Usefulness 74 of 100, which is how likely a normal product needs this. Also called: notification settings, email preferences, alert settings, notification matrix, preference centre, unsubscribe page, do not disturb, quiet hours, mute, email frequency, push settings, notification frequency, digest settings, mute notifications, notification fallback, notification escalation, email if unread, staff notifications, notification recipients, notification channels, alert channels, contact methods, push devices, test notification, verify phone for alerts, inline notification settings, change frequency from notification, turn off this type of notification, notification row menu, get fewer of these.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people complain that they get too many notifications: **Notification volume review** (`volume-review`). It names the loudest kinds and bundles them once a day in one press. Add it to a settings page.
 - If something important at work must always reach somebody in the team: **Team notification recipients** (`team-recipients`). It puts what reaches nobody on top, and three presses close the gap. Personal settings stay beside it.
 - If news must really arrive, by more than email: **Notification channels** (`ways-to-reach-me`). A test and a clear “blocked” show a dead channel before it matters. Add it next to one of the others.
+- If people have a list of notifications and rarely open settings: **Change from the notification itself** (`changed-from-the-message`). The moment one annoys them is the moment they change it. Keep a settings page behind it.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Notification matrix | Kind and channel | Up to three per kind | No | No | On Save | List, then a sheet |
 | Notification switch list | Kind | One per kind | No | No | At once | Same, no changes needed |
 | Unsubscribe page | One kind of email | One | Yes, once a month | Says what stays | At once, with Undo | Two full-width buttons |
+| Change from the notification itself | One kind, or one task | One of four | Yes, once a day or week | Says when the next comes | At once, with Undo | Same menu, as a sheet |
 | Notification level presets | How much in total | One of three | No | Yes, last week’s examples | At once | Choices first, examples below |
 | Notify by email only if not seen | The order of channels | Two waits, plus exceptions | Unseen news shares one email | Yes, an example with times | At once | Same steps, waits underneath |
 | Per-project notification settings | Project | One, plus the exceptions | No | Says how many it covers | At once, with Undo | Rows with a sheet |
@@ -52,37 +54,42 @@ One switch for each kind of notification, and all go to the same places. Best fo
 A link in the email opens a page to stop that kind, or get it less often. Best for: Newsletters, tips, offers and digests sent by email, also to people without an account. Avoid when: The message is about security, a payment or an order: those are not optional. In the test: The shortest way to stop one kind of email, and it says clearly what still comes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/from-the-message.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/previews/from-the-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/previews/from-the-message-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/from-the-message.html)
 
-### 4. Notification level presets (`three-levels`)
+### 4. Change from the notification itself (`changed-from-the-message`)
+
+Open the menu beside a notification and choose how often that kind comes: each, daily, weekly, never. Best for: Every product with a list of notifications. It stands beside a settings page and writes to the same settings. Avoid when: There is no list in the product and all news goes by email: then use the link in the email (from-the-message).
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/changed-from-the-message.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/previews/changed-from-the-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/previews/changed-from-the-message-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/changed-from-the-message.html)
+
+### 5. Notification level presets (`three-levels`)
 
 Pick one of three levels, and see which of last week’s news it lets through. Best for: People who will not read a list of settings, and the first question during sign-up. Avoid when: Needs differ from person to person, or by channel. In the test: Three clear cards, and last week’s news shows at once what each one leaves out.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/three-levels.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/previews/three-levels.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/previews/three-levels-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/three-levels.html)
 
-### 5. Notify by email only if not seen (`email-if-not-seen`)
+### 6. Notify by email only if not seen (`email-if-not-seen`)
 
 News shows in the app first, then on the phone, then by email, only while you have not seen it. Best for: Products that people have open during the day and that also reach them by phone and email. Avoid when: You cannot tell reliably whether something was seen, or email is the only channel. In the test: Three steps you read like a sentence, and an example with times that proves what you just set.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/email-if-not-seen.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/previews/email-if-not-seen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/previews/email-if-not-seen-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/email-if-not-seen.html)
 
-### 6. Per-project notification settings (`default-with-exceptions`)
+### 7. Per-project notification settings (`default-with-exceptions`)
 
 One level for all projects, and a different one for the few that need it. Best for: Project tools, chat and code hosts, where people are in ten or more spaces and care about three. Avoid when: People work in one place, or the kind of event matters more than the project. In the test: Easy once you see that a project either follows the general level or has its own.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/default-with-exceptions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/previews/default-with-exceptions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/previews/default-with-exceptions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/default-with-exceptions.html)
 
-### 7. Do not disturb schedule (`quiet-times`)
+### 8. Do not disturb schedule (`quiet-times`)
 
 Set the days and hours notifications may arrive; the rest waits. Best for: Products on people’s phones, teams in several time zones, shift work. Avoid when: You only send email, or notifications are rare. In the test: The picture of the week answers “when will it buzz?” without reading. One odd day takes a dialog.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/quiet-times.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/previews/quiet-times.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/previews/quiet-times-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/quiet-times.html)
 
-### 8. Team notification recipients (`team-recipients`)
+### 9. Team notification recipients (`team-recipients`)
 
 Each work event with the people who are really told about it, and a warning when it is nobody. Best for: Teams of about 4 to 50 people where failed payments, outages or new enquiries must not go unnoticed. Avoid when: One or two people do everything, or only personal news is sent. In the test: The one thing that is wrong stands on top with its button. The rest is a calm list you can check in a minute.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/team-recipients.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/previews/team-recipients.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/previews/team-recipients-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/team-recipients.html)
 
-### 9. Notification channels (`ways-to-reach-me`)
+### 10. Notification channels (`ways-to-reach-me`)
 
 Each way to reach you as a row: whether it works, a test button, and how to repair it. Best for: Products whose news must arrive: on-call alerts, payments, bookings, security, deliveries. Avoid when: You only send email to the address people sign in with.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/ways-to-reach-me.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/previews/ways-to-reach-me.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/previews/ways-to-reach-me-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/ways-to-reach-me.html)
 
-### 10. Notification volume review (`volume-review`)
+### 11. Notification volume review (`volume-review`)
 
 New idea, not seen in a product yet. See which kinds sent the most last week, how many you opened, and turn those down. Best for: Busy products where people complain about too many notifications, offered as a check every few months. Avoid when: People get fewer than about 20 a week, or have no history yet. In the test: Starts from the real noise, and shows the new number before anything is saved.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/volume-review.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/previews/volume-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/previews/volume-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/notification-preferences/volume-review.html)
@@ -102,6 +109,7 @@ New idea, not seen in a product yet. See which kinds sent the most last week, ho
 - An app left open in a background tab counted as “seen”. Then nothing reaches the phone, and the news is lost.
 - Everybody turned the same event off for good reasons, and nobody notices that it now reaches no one.
 - Calling a channel “connected” because a number was typed in. Ask for a code, and show when something last arrived.
+- “Turn this off” in a menu that does not say what “this” is: the message, the task or the whole kind.
 
 ## Test results
 

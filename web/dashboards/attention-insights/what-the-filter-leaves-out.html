@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What your filter leaves out</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1000px; margin-inline: auto; gap: var(--sp-5); }
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 24px; } .head h1, .head p { margin: 0; }
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .filters .ui-btn b { font-weight: var(--fw-strong); } .filters .is-set { border-color: var(--accent); background: var(--wash-accent); }
+  .sum { display: grid; gap: 10px; padding-bottom: var(--sp-5); border-bottom: 1px solid var(--line-press); } .sum__two { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; } .sum__two > .out { text-align: right; } .sum span { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .sum b { display: block; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.022em; font-variant-numeric: tabular-nums; } .sum .out b { color: var(--accent); }
+  .bar { display: flex; gap: 2px; height: 16px; } .bar i { min-width: 2px; background: color-mix(in oklab, var(--text-muted) 46%, var(--surface)); border-radius: 3px 0 0 3px; } .bar i:last-child { flex: 1; background: var(--accent); border-radius: 0 3px 3px 0; } .bar i:only-child { border-radius: 3px; } .bar.is-all i { background: color-mix(in oklab, var(--text-muted) 46%, var(--surface)); }
+  .h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; } .h h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .h p { margin: 0; color: var(--text-muted); }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); margin: 0; padding: 0; list-style: none; } .cards > li { min-width: 0; display: grid; grid-template-rows: auto auto 1fr auto; gap: 6px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .cards .n { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.022em; margin: 0; } .cards h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); text-wrap: pretty; } .cards p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; text-wrap: pretty; } .cards .do { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .meter { display: block; height: 6px; margin: 2px 0 4px; border-radius: 3px; background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / calc(var(--v) * 1%) 100%, var(--surface-2); }
+  .rest { margin: 0; color: var(--text-muted); text-wrap: pretty; } .calm { display: flex; gap: 12px; align-items: start; padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); } .calm p { margin: 0; } .calm .ui-icon { flex: none; margin-top: 1px; color: var(--text-muted); }
+  @media (max-width: 860px) { .cards { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } }
+  @media (max-width: 640px) { .cards .do .ui-btn { flex: 1; } .filters .ui-btn { min-width: 0; } .sum b { font-size: 24px; line-height: 32px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="head"><div><h1 class="ui-title">Customers</h1><p class="ui-muted">October to December 2026</p></div><span class="ui-segment" id="by" role="group" aria-label="Figure"><button type="button" aria-pressed="true" data-value="income">Income</button><button type="button" aria-pressed="false" data-value="cleans">Cleans</button></span></header>
+  <div class="filters" id="filters" role="group" aria-label="Filters"></div>
+  <section class="sum" id="sum" aria-label="In your filter and left out"></section>
+  <section id="out" aria-labelledby="out-h" style="display:grid;gap:16px"></section>
+  <section aria-labelledby="list-h"><div class="ui-heading"><h2 id="list-h" tabindex="-1" style="outline:0"></h2></div>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Customer</th><th>Kind</th><th>Contract</th><th>Team</th><th class="is-num" id="col"></th></tr></thead><tbody id="rows"></tbody></table></div><button class="ui-btn ui-btn--sm" type="button" id="more" style="margin-top:12px"></button></section>
+</main>
+<div id="menus"></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="see"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="see-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="see-b"></div><div class="ui-dialog__foot" id="see-f"></div></dialog>
+
+<script>
+  /* Larkfield Cleaning: 240 customers, 5 teams. The same invented business in every option of this type. Made by rule, the same every time. */
+  const $ = (id) => document.getElementById(id), esc = ui.escape; let seed = 4711; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, pick = (a) => a[Math.floor(rnd() * a.length)], from = (l) => { let r = rnd() * l.reduce((t, x) => t + x[1], 0); return l.find((x) => (r -= x[1]) <= 0)[0]; };
+  const FIRST = 'Pilar Jonah Ingrid Samuel Anneke Mara Tobias Leila Owen Ruth Hugo Beatriz Farid Celia Magnus Yara'.split(' '), LAST = 'Quintana Whitlock Halvorsen Adeyemi Lindqvist Renner Farahani Castellane Abernathy Marchetti Nakamura Osei Petrov Sandoval'.split(' ');
+  const FIRMS = 'Aldermoor Dental|Station Road Architects|Copper Lane Studios|Westbrook Accounting|Hollis Legal|Parkside Physiotherapy|Canal Street Design|Moreland Insurance|Birch and Partners|Tillman Engineering|North Quay Offices|Fairfield Library|Rowan Street Clinic|Ellery Print|Sefton Travel|Garrick Recruitment|Oakfield Surveyors|Millbank Optics|Pierpoint Media|Lowe Consulting'.split('|');
+  const FIELDS = { kind: 'Kind', contract: 'Contract', team: 'Team', area: 'Area', since: 'Customer since' };
+  const C = Array.from({ length: 240 }, (_, i) => {
+    const firm = i < 21, big = i === 0, kind = firm ? 'Office' : i < 34 ? 'Shared building' : 'Home', contract = big ? 'Every day' : firm ? from([['Every day', 34], ['Weekly', 38], ['Monthly', 28]]) : kind === 'Home' ? from([['Weekly', 38], ['Every two weeks', 40], ['Monthly', 14], ['One-off', 8]]) : from([['Weekly', 70], ['Monthly', 30]]);
+    const visits = { 'Every day': 62, Weekly: 13, 'Every two weeks': 6, Monthly: 3, 'One-off': 1 }[contract], price = big ? 390 : firm ? 120 + Math.floor(rnd() * 12) * 10 : kind === 'Home' ? 85 + Math.floor(rnd() * 9) * 5 : 160 + Math.floor(rnd() * 8) * 10;
+    return { name: big ? 'Marlow Medical Centre' : firm ? FIRMS[i - 1] : kind === 'Home' ? `${pick(FIRST)} ${pick(LAST)}` : `${pick(['Elm', 'Harbour', 'Tower', 'Mill', 'Bridge', 'Linden'])} ${pick(['Court', 'House', 'Terrace', 'Gardens'])}`, kind, contract, team: big ? 'Team 2' : `Team ${1 + Math.floor(rnd() * 5)}`, area: big ? 'Aldermoor' : pick(['Aldermoor', 'Westbrook', 'Canal side', 'Northgate']), since: from([['2026', 22], ['2025', 28], ['2024 or before', 50]]), income: visits * price, cleans: visits };
+  });
+  const VALUES = { kind: ['Home', 'Office', 'Shared building'], contract: ['Every day', 'Weekly', 'Every two weeks', 'Monthly', 'One-off'], team: ['Team 1', 'Team 2', 'Team 3', 'Team 4', 'Team 5'], area: ['Aldermoor', 'Westbrook', 'Canal side', 'Northgate'], since: ['2026', '2025', '2024 or before'] };
+  const MEASURE = { income: ['Income', (n) => `$${Math.round(n).toLocaleString('en-AU')}`], cleans: ['Cleans', (n) => n.toLocaleString('en-AU')] }, PLURAL = { Home: 'homes', Office: 'offices', 'Shared building': 'shared buildings' };
+  let filter = { contract: ['Weekly', 'Every two weeks'] }, extra = [], by = 'income', open = 6; const start = { 'no-filter': {}, 'two-filters': { kind: ['Home'], team: ['Team 1', 'Team 3'] }, 'nothing-to-tell': { team: ['Team 1', 'Team 2', 'Team 3', 'Team 4'] }, 'none-match': { kind: ['Office'], contract: ['One-off'] } }[ui.state]; if (start) filter = start;
+  /* A group that was added back stands beside the filter as its own chip: the filter itself is not widened, so nothing else slips in. */
+  const sum = (l) => l.reduce((t, c) => t + c[by], 0), fits = (c) => Object.entries(filter).every(([k, v]) => !v.length || v.includes(c[k])) || extra.some((x) => (x.one ? c === x.one : c[x.k] === x.v)), fmt = (n) => MEASURE[by][1](n), pct = (n) => (n > 0 && n < .005 ? 'under 1%' : `${Math.round(n * 100)}%`), num = (n, w = 'customer') => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const word = (k, v) => (k === 'kind' ? PLURAL[v] : k === 'contract' ? { 'Every day': 'daily contracts', Weekly: 'weekly contracts', 'Every two weeks': 'two-weekly contracts', Monthly: 'monthly contracts', 'One-off': 'one-off cleans' }[v] : k === 'since' ? `customers since ${v}` : k === 'team' ? `customers of ${v}` : `customers in ${v}`);
+
+  /* Only what weighs more than its number is worth a card: 10% or more of the whole figure, and at least 1.5 times the share it has of the customers. */
+  function insights() {
+    const out = C.filter((c) => !fits(c)), all = sum(C), found = [], dull = [];
+    const top = [...out].sort((a, b) => b[by] - a[by])[0]; if (top && top[by] / all >= .05) found.push({ one: top, list: [top], share: top[by] / all, title: `One customer: ${top.name}`, why: `${top.kind}, ${top.contract.toLowerCase()}, ${top.team}` });
+    for (const k of Object.keys(FIELDS)) { let any = false; for (const v of VALUES[k]) { const list = out.filter((c) => c[k] === v), share = sum(list) / all, of = list.length / C.length; if (list.length > 1 && share >= .1 && share / of >= 1.5) { any = true; found.push({ k, v, list, share, title: `${list.length} ${word(k, v)}`, why: `${pct(of)} of all customers, but ${pct(share)} of the ${MEASURE[by][0].toLowerCase()}` }); } } if (!any) dull.push(FIELDS[k].toLowerCase()); }
+    const seen = []; return { out, all, dull, found: found.sort((a, b) => b.share - a.share).filter((f) => { const same = seen.some((s) => s.one === f.one && f.list.filter((c) => s.list.includes(c)).length > .85 * Math.max(f.list.length, s.list.length)); if (!same) seen.push(f); return !same; }).slice(0, 3) };
+  }
+  function draw() {
+    const inside = C.filter((c) => fits(c)), { out, all, found, dull } = insights(), a = sum(inside), b = sum(out), on = out.length > 0, less = MEASURE[by][0].toLowerCase();
+    Object.keys(FIELDS).forEach((k) => { const v = filter[k] ?? [], el = $(`f-${k}`); el.classList.toggle('is-set', v.length > 0); el.firstElementChild.innerHTML = v.length ? `${k === 'team' && v.length < 3 ? '' : `${FIELDS[k]} `}<b>${v.length > 2 ? `${v.length} of ${VALUES[k].length}` : v.map(esc).join(', ')}</b>` : FIELDS[k]; document.querySelectorAll(`#m-${k} [data-v]`).forEach((m) => m.setAttribute('aria-checked', String(v.includes(m.dataset.v)))); }); $('clear').hidden = !Object.keys(filter).length;
+    $('also').innerHTML = extra.map((x, i) => `<span class="ui-chip"><button type="button" data-off="${i}">Also <b>${esc(x.name)}</b></button><button type="button" data-off="${i}" aria-label="Take ${esc(x.name)} out again">${ui.icon('x', 'sm')}</button></span>`).join('');
+    $('sum').innerHTML = `<div class="sum__two"><div><span>${on ? 'In your filter' : 'All customers'}, ${num(inside.length)}</span><b>${fmt(a)}</b></div>${on ? `<div class="out"><span>Left out, ${num(out.length)}</span><b>${fmt(b)}</b></div>` : ''}</div><div class="bar${on ? '' : ' is-all'}" role="img" aria-label="${on ? `${pct(a / all)} of the ${less} is in your filter, ${pct(b / all)} is left out` : 'Nothing is left out'}">${a ? `<i style="width:${a / all * 100}%"></i>` : ''}${on ? '<i></i>' : ''}</div>`;
+    $('out').hidden = !on; $('out').innerHTML = `<div class="h"><h2 id="out-h">What your filter leaves out</h2>${found.length ? `<p>Share of all ${less}</p>` : ''}</div>` + (found.length ? `<ul class="cards">${found.map((f, i) => `<li><p class="n" style="color:var(--text)">${pct(f.share)}</p><h3>${esc(f.title)}</h3><div><span class="meter" style="--v:${f.share * 100}" aria-hidden="true"></span><p>${esc(f.why)}</p></div><div class="do"><button class="ui-btn ui-btn--sm" type="button" data-see="${i}">See ${f.one ? 'customer' : f.list.length}</button><button class="ui-btn ui-btn--sm" type="button" data-add="${i}">Add to filter</button></div></li>`).join('')}</ul>${dull.length ? `<p class="rest">Also looked at: ${dull.join(', ').replace(/, ([^,]*)$/, ' and $1')}. Nothing there weighs more than its number of customers.</p>` : ''}` : `<div class="calm">${ui.icon('check')}<div><p><b style="font-weight:600">No surprise in what is left out</b></p><p class="ui-muted">${num(out.length)}, ${pct(out.length / C.length)} of all, bring ${pct(b / all)} of the ${less}. No single customer or group stands out.</p></div></div>`);
+    const l = inside.sort((x, y) => y[by] - x[by]); $('list-h').textContent = l.length ? `${num(l.length)}${on ? ' in your filter' : ''}` : 'No customer matches this filter'; $('col').textContent = MEASURE[by][0];
+    $('rows').innerHTML = l.length ? row(l.slice(0, open)) : '<tr><td colspan="5" data-m="title" class="ui-muted">Take one filter away, or add a group from above.</td></tr>'; $('more').hidden = l.length <= open; $('more').textContent = `Show ${Math.min(20, l.length - open)} more`;
+  }
+  const row = (l) => l.map((c) => `<tr><td data-m="title">${esc(c.name)}</td><td data-m="meta">${c.kind}</td><td data-m="meta-end">${c.contract}</td><td>${c.team}</td><td class="is-num" data-m="end">${fmt(c[by])}</td></tr>`).join('');
+
+  $('filters').innerHTML = Object.entries(FIELDS).map(([k, n]) => `<button class="ui-btn" type="button" id="f-${k}" data-ui-menu="m-${k}"><span>${n}</span>${ui.icon('chevron-down', 'sm')}</button>`).join('') + `<span id="also" style="display:contents"></span><button class="ui-btn ui-btn--ghost" type="button" id="clear">Clear</button>`;
+  $('menus').innerHTML = Object.entries(VALUES).map(([k, v]) => `<div class="ui-menu ui-menu--sheet" id="m-${k}" popover aria-label="${FIELDS[k]}">${v.map((x) => `<button class="ui-menu__item" role="menuitemcheckbox" aria-checked="false" data-f="${k}" data-v="${esc(x)}">${ui.icon('check')}<span>${esc(x)}</span></button>`).join('')}</div>`).join('');
+  const copy = () => Object.fromEntries(Object.entries(filter).map(([k, v]) => [k, [...v]]));
+  $('menus').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (!b) return; const { f, v } = b.dataset, l = filter[f] ?? []; filter = { ...filter, [f]: l.includes(v) ? l.filter((x) => x !== v) : VALUES[f].filter((x) => l.includes(x) || x === v) }; if (!filter[f].length || filter[f].length === VALUES[f].length) delete filter[f]; if (!Object.keys(filter).length) extra = []; open = 6; draw(); tell(); });
+  $('clear').onclick = () => { const was = copy(), had = extra; filter = {}; extra = []; draw(); $('f-kind').focus(); ui.toast('Filter cleared', { action: 'Undo', onAction() { filter = was; extra = had; draw(); } }); };
+  $('by').addEventListener('ui:change', (e) => { by = e.detail.value; draw(); tell(); });
+  $('more').onclick = () => { open += 20; draw(); };
+  const tell = () => { const { found, out } = insights(); ui.say(out.length ? `${num(out.length)} left out. ${found[0] ? `${found[0].title}: ${pct(found[0].share)}` : 'No surprise'}` : 'Nothing is left out'); };
+  function add(f) { const had = extra; extra = [...extra, f.one ? { one: f.one, name: f.one.name } : { k: f.k, v: f.v, name: word(f.k, f.v) }]; draw(); $('list-h').focus({ preventScroll: true }); ui.settle($('out')); ui.toast(`${num(f.list.length)} added to your filter`, { action: 'Undo', onAction() { extra = had; draw(); } }); tell(); }
+  $('also').addEventListener('click', (e) => { const b = e.target.closest('[data-off]'); if (!b) return; extra = extra.filter((_, i) => i !== +b.dataset.off); draw(); ($('also').querySelector('button') ?? $('f-kind')).focus(); tell(); });
+  function see(f, el) { const l = [...f.list].sort((x, y) => y[by] - x[by]), wide = Object.keys(filter).filter((k) => f.list.some((c) => !filter[k].includes(c[k]))); $('see-t').textContent = f.title; $('see-b').innerHTML = `<p style="margin:0">${fmt(sum(l))}, ${pct(f.share)} of all ${MEASURE[by][0].toLowerCase()}. Left out by ${wide.map((k) => `${FIELDS[k].toLowerCase()}: ${filter[k].join(', ')}`).join('; ')}.</p><ul class="ui-list ui-list--flush">${l.slice(0, 25).map((c) => `<li class="ui-list__row"><span class="ui-two"><span>${esc(c.name)}</span><small>${c.kind}, ${c.contract.toLowerCase()}, ${c.team}</small></span><span class="ui-list__end"><span class="ui-num">${fmt(c[by])}</span></span></li>`).join('')}</ul>${l.length > 25 ? `<p class="ui-muted ui-small">The first 25 of ${l.length}</p>` : ''}`; $('see-f').innerHTML = '<button class="ui-btn ui-btn--primary" type="button">Add to filter</button>'; $('see-f').firstChild.onclick = () => { ui.close('see'); add(f); }; ui.open('see', el); }
+  $('out').addEventListener('click', (e) => { const s = e.target.closest('[data-see]'), a = e.target.closest('[data-add]'), f = insights().found; if (s) see(f[+s.dataset.see], s); if (a) add(f[+a.dataset.add]); });
+  draw(); if (ui.state === 'group-added') add(insights().found[0]); if (ui.state === 'details') setTimeout(() => see(insights().found[0]), 40);
+</script>
+</body>
+</html>

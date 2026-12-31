@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line of field and filter chips</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  html { scroll-padding-bottom: 96px; }
+  .ui-page { max-width: 1280px; margin-inline: auto; width: 100%; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; } .top .ui-crumbs { flex-basis: 100%; } .top nav { flex-basis: 100%; } .top h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); min-width: 0; overflow-wrap: anywhere; text-wrap: balance; } .top__end { margin-left: auto; display: flex; gap: 8px; }
+  .work { display: grid; grid-template-columns: var(--cols, 288px minmax(0, 1fr)); gap: var(--gap, 32px); align-items: start; } .work > * { min-width: 0; }
+  .main, .result, .panel, .set, .found, .seen, .paste, .mail__body, #open, #running { grid-template-columns: minmax(0, 1fr); }
+  .note { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); text-wrap: pretty; } .note b { font-weight: var(--fw-medium); color: var(--text); }
+  .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; } .bars li { display: grid; grid-template-columns: minmax(88px, 26%) minmax(0, 1fr) minmax(76px, auto); gap: 12px; align-items: center; min-height: 32px; font-size: var(--fs-14); } .bars li > span:first-child { overflow-wrap: anywhere; line-height: 1.3; } .bars i { display: block; height: 16px; border-radius: 0 3px 3px 0; background: var(--c1); width: var(--w); min-width: 1px; } .bars .rest i { background: var(--line-field); } .bars .rest { color: var(--text-muted); } .bars b { font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .foot { display: none; }
+  @media (max-width: 860px) {
+    .work { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .foot { display: flex; gap: 8px; position: sticky; bottom: 0; z-index: 5; margin: auto -16px calc(-1 * var(--sp-10)); padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } .foot .ui-btn { flex: 1 1 0; min-width: 0; min-height: 44px; }
+    .top__end .is-wide { display: none; }
+  }
+  @media (max-width: 480px) { .bars li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 5px 0; } .bars li > span:nth-child(2) { grid-row: 2; grid-column: 1 / -1; } .bars i { height: 10px; } }
+  .ask { display: grid; gap: 8px; } .ask__box { display: flex; align-items: flex-start; gap: 8px; padding: 6px; border: 1px solid var(--line-field); border-radius: var(--r-lg); background: var(--surface); cursor: text; } .ask__box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .ask__line { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; } .ask__line > span[data-at] { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-width: 0; } .ask__line small { padding-inline: 2px; font-size: var(--fs-14); color: var(--text-muted); }
+  .phrase { display: inline-flex; min-width: 0; max-width: 100%; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); } .phrase > button { min-height: 34px; border: 0; border-radius: calc(var(--r-md) - 1px); background: none; color: inherit; font: inherit; cursor: pointer; } .phrase > button:first-child { min-width: 0; padding: 4px 12px; font-weight: var(--fw-medium); text-align: left; overflow-wrap: anywhere; } .phrase > button:first-child:has(+ .x) { padding-right: 4px; } .phrase > button:hover { background: var(--wash-1); } .phrase > [aria-expanded=true] { background: var(--wash-accent); color: var(--accent); }
+  .phrase .x { flex: none; display: grid; place-items: center; width: 28px; color: var(--text-muted); } .phrase.is-m { background: var(--wash-accent); border-color: color-mix(in oklab, var(--accent) 40%, var(--surface)); } .phrase.is-only, .phrase.is-p { background: var(--surface-2); }
+  .ask__in { flex: 1 1 200px; min-width: 0; height: 36px; padding: 0 6px; border: 0; outline: 0; background: none; color: var(--text); font: inherit; } .ask__in::placeholder { color: var(--text-muted); opacity: 1; }
+  #hints { width: min(440px, calc(100vw - 32px)); padding: 4px; } #hints .ui-listbox { max-height: 320px; } .word { font-size: var(--fs-14); }
+  @media (pointer: coarse), (max-width: 860px) { .phrase > button { min-height: 44px; } .phrase .x { width: 40px; } .ask__in { height: 44px; font-size: 16px; flex-basis: 160px; } }
+  .panel { display: grid; gap: 20px; } .part { display: grid; gap: 6px; } .part__head { display: flex; align-items: center; justify-content: space-between; min-height: 28px; } .part__head h2 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  .slot { display: flex; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); } .slot > button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; border-radius: var(--r-md); } .slot > button:first-child { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; padding: 6px 4px 6px 12px; text-align: left; overflow-wrap: anywhere; } .slot > button:hover { background: var(--wash-1); } .slot .x { width: 36px; display: grid; place-items: center; color: var(--text-muted); flex: none; } .slot b { font-weight: var(--fw-medium); }
+  .part .ui-btn--ghost { justify-self: start; margin-left: -8px; } .result { display: grid; gap: 20px; } .result > * { min-width: 0; }
+  .big { font-size: var(--fs-32); line-height: 1.2; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; margin: 0; }
+  .bars i.seg { display: inline-block; border-radius: 0; margin-right: 1px; vertical-align: top; } .bars i.s1 { background: var(--c1); } .bars i.s2 { background: var(--c2); } .bars i.s3 { background: var(--c3); } .bars i.s4 { background: var(--c4); } .bars i.s0 { background: var(--line-field); }
+  @media (min-width: 641px) { #fields { width: 288px; } } #fields .ui-menu__item { align-items: flex-start; } #fields .ui-two small { white-space: normal; } @media (min-width: 641px) { #vals { width: 280px; } } #vals .list { max-height: 264px; overflow: auto; display: grid; gap: 2px; margin: 0 -4px; padding: 4px; }
+  #ways .ui-two small { white-space: normal; } @media (min-width: 641px) { #ways { width: 272px; } } #ways .ui-menu__item[aria-disabled=true] { color: var(--text-muted); }
+  .start { display: grid; gap: 8px; justify-items: center; margin-top: 12px; }
+  @media (max-width: 860px) { .slot > button:first-child { min-height: 44px; } .slot .x { width: 44px; } }
+  #vals .ui-choice { min-height: 32px; align-items: center; } #vals .ui-choice > .ui-check { margin-top: 0; } @media (pointer: coarse), (max-width: 640px) { #vals .ui-choice { min-height: 46px; } }
+  @media (max-width: 860px) { .ui-page { display: flex; flex-direction: column; min-height: 100dvh; } .ui-page > * { min-width: 0; } }
+  .fig { border: 0; background: none; color: inherit; font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; padding: 4px 6px; margin: -4px -6px; border-radius: 4px; } .fig:hover { background: var(--wash-2); text-decoration: underline; } @media (pointer: coarse), (max-width: 860px) { .fig { min-height: 44px; min-width: 44px; text-align: right; margin: -12px -6px; } }
+  @media (min-width: 641px) { #b-in td[data-m=status] { white-space: nowrap; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#reports">Reports</a></li></ol></nav><h1 id="title"></h1><span class="ui-badge" id="state">Not saved</span>
+    <div class="top__end"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" data-ui-tip="Redo" data-ui-tip-key="mod+shift+z" data-ui-key="mod+shift+z"><i data-ui-icon="redo"></i></button><button class="ui-btn ui-btn--primary is-wide" id="save-top" data-ui-dialog="save">Save report</button></div></header>
+  <section class="ask" aria-label="The report in one line"><div class="ask__box" id="ask-box"><div class="ask__line" id="line"><input class="ask__in" id="ask" type="text" role="combobox" aria-expanded="false" aria-controls="hint-list" aria-autocomplete="list" aria-label="Add a field, a filter or a period" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></div></div><p class="ui-error" id="ask-e" hidden></p></section>
+    <section class="result" id="result" aria-label="Result">
+      <div class="ui-spread" id="bar"><p class="note" id="scope"></p><button class="ui-btn" id="way" data-ui-menu="ways" data-ui-align="end"><i data-ui-icon="chart sm"></i><span id="way-l">Bars</span><i data-ui-icon="chevron-down sm"></i></button></div>
+      <div id="chart"></div><div id="table"></div><p class="note" id="counted"></p>
+    </section>
+  <div class="foot" data-ui-foot><button class="ui-btn ui-btn--primary" id="save-foot" data-ui-dialog="save">Save</button></div>
+</main>
+<div class="ui-popover ui-popover--flush" id="hints" popover="manual"><div class="ui-listbox" id="hint-list" role="listbox" aria-label="Fields, values and periods"></div></div>
+<div class="ui-menu ui-menu--sheet" id="fields" popover aria-label="Choose a field"><label class="ui-menu__search"><i data-ui-icon="search sm"></i><input type="search" placeholder="Find a field" aria-label="Find a field"></label><div role="menu" aria-label="Fields" id="fields-in"></div><p class="ui-menu__none" hidden>No field with that name</p></div>
+<div class="ui-popover ui-popover--sheet" id="vals" popover aria-label="Choose values"><div class="ui-stack ui-stack--sm"><b id="vals-t"></b><div class="list" id="vals-in"></div><div class="ui-spread"><button class="ui-btn ui-btn--ghost ui-btn--sm" id="vals-none">Clear</button><button class="ui-btn ui-btn--sm" data-ui-close>Done</button></div></div></div>
+<div class="ui-menu ui-menu--sheet" id="ways" popover aria-label="Show as"></div>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="behind"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="b-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p class="note" id="b-n"></p><div id="b-in"></div></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="save"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><form id="save-form">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Save report</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack">
+    <div class="ui-field"><label class="ui-label" for="save-name">Name</label><input class="ui-input" id="save-name" autofocus maxlength="80" aria-describedby="save-err"><p class="ui-error" id="save-err" hidden><i data-ui-icon="alert sm"></i><span>Give it a name, so others can find it</span></p></div>
+    <fieldset class="ui-choices"><legend>Who can open it</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="Only you can open it" checked><span>Only me</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="Everyone at Larkfield can open it"><span>Everyone at Larkfield</span></label></fieldset>
+    <p class="note" id="save-keeps"></p>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save report</button></div></form>
+</dialog>
+<script>
+/* The shop: Larkfield Homewares, invented. Two years of order lines, made once from a fixed seed, so every figure adds up. */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const LF = (() => {
+  let s = 41207; const rnd = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const pick = (list, w) => { let r = rnd() * list.reduce((a, x) => a + w(x), 0); for (const x of list) if ((r -= w(x)) < 0) return x; return list[0]; };
+  const PRODUCTS = [['Linen quilt cover, queen', 'Bedding', 289, 9, .05], ['Linen sheet set', 'Bedding', 249, 7, .06], ['Wool throw', 'Bedding', 159, 8, .03], ['Feather pillow', 'Bedding', 69, 7, .02], ['Stoneware dinner set', 'Kitchen', 219, 8, .05], ['Oak chopping board', 'Kitchen', 79, 8, .01], ['Glass carafe', 'Kitchen', 45, 7, .04], ['Oak side table', 'Furniture', 349, 5, .07], ['Rattan armchair', 'Furniture', 590, 3, .09], ['Table lamp, brass', 'Lighting', 189, 8, .17], ['Paper pendant', 'Lighting', 120, 5, .13], ['Bath towel set', 'Bathroom', 95, 9, .02], ['Bath mat', 'Bathroom', 39, 6, .02], ['Jute rug', 'Rugs', 320, 4, .1], ['Wool rug', 'Rugs', 780, 1.6, .12], ['Glass vase', 'Decor', 65, 8, .04], ['Wall mirror', 'Decor', 240, 3, .08], ['Seagrass basket', 'Storage', 55, 8, .01], ['Shelf bracket', 'Storage', 24, 5, .01]].map(([name, cat, price, w, back]) => ({ name, cat, price, w, back }));
+  const CHANNELS = [['Online store', 50], ['Carlton shop', 24], ['Geelong shop', 15], ['Wholesale', 11]];
+  const STATES = [['VIC', 46], ['NSW', 21], ['QLD', 12], ['SA', 7], ['WA', 6], ['TAS', 5], ['ACT', 2.4], ['NT', .6]];
+  const first = 'Ailsa Bao Carmen Dev Esther Farid Grace Hugo Ines Jonah Kirra Leila Marcus Nadia Oscar Priya Quentin Rosa Samir Tilly Umut Vera Will Yuki'.split(' '), last = 'Abbott Bianchi Chandra Doyle Eriksen Fraser Ghosh Hartley Ito Jovanovic Kaur Lindqvist Mbeki Nguyen Okafor Petrov Quinn Rossi Singh Tran'.split(' ');
+  const people = Array.from({ length: 460 }, (_, i) => ({ name: first[i % 24] + ' ' + last[(i * 7 + (i / 120 | 0)) % 20], st: pick(STATES, (x) => x[1])[0], w: 1 / (i % 90 + 14), from: i < 90 ? 0 : Math.floor(rnd() * 726), seen: 0 }));
+  const trade = ['Bellbird Cafe Group', 'Coast Road Motel', 'Hartwell Interiors', 'Merri Creek Kindergarten', 'Northcote Guest House', 'Oakleigh Homestore', 'Pier Street Hotel', 'Sunbury Styling Co', 'The Ormond and Bentleigh District Community Housing Association', 'Westgate Furnishings'].map((name, i) => ({ name, st: STATES[i % 5][0], w: 1 / (i + 2), from: 0, seen: 9 }));
+  const season = [.8, .75, .85, .9, 1, .95, .9, .95, 1, 1.1, 1.5, 1.6], day = [.8, .85, .95, 1, 1.15, 1.4, 1.05];
+  const LINES = []; let no = 1040;
+  for (let d = new Date(2025, 0, 1), i = 0; i < 726; i++, d = ui.date.addDays(d, 1)) {
+    const iso = ui.date.iso(d), n = Math.round(4.4 * season[d.getMonth()] * day[d.getDay()] * (iso > '2026' ? 1.14 : 1) * (.65 + rnd() * .7));
+    for (let k = 0; k < n; k++) {
+      const ch = pick(CHANNELS, (x) => x[1])[0], who = pick(ch === 'Wholesale' ? trade : people, (x) => x.from > i ? 0 : x.w), st = ch.endsWith('shop') ? 'VIC' : who.st, ty = ch === 'Wholesale' ? 'Trade' : who.seen++ ? 'Returning' : 'New'; no++;
+      const off = ch === 'Wholesale' ? .2 : rnd() < .16 ? .1 : 0, used = new Set();
+      for (let l = 1 + (rnd() < .42) + (rnd() < .16); l--;) {
+        const p = pick(PRODUCTS, (x) => x.w * (x.cat === 'Decor' && d.getMonth() > 9 ? 1.6 : 1)); if (used.has(p.name)) continue; used.add(p.name);
+        const q = ch === 'Wholesale' ? 2 + Math.floor(rnd() * 5) : rnd() < .2 ? 2 : 1, gross = q * p.price, disc = Math.round(gross * off * 100) / 100, back = rnd() < p.back * (ch === 'Online store' ? 1.5 : .6) ? Math.round((gross - disc) / q * 100) / 100 * (rnd() < .5 ? q : 1) : 0;
+        LINES.push({ o: no, d: iso, p: p.name, c: p.cat, ch, st, cu: who.name, ty, q, g: gross, di: disc, re: back });
+      }
+    }
+  }
+  const sum = (l, f) => { let t = 0; for (const x of l) t += f(x); return Math.round(t * 1e4) / 1e4; }, uniq = (l, f) => new Set(l.map(f)).size, net = (x) => x.g - x.di - x.re;
+  const cash = (n) => ui.money(Math.round(Math.round(n * 100) / 100)).replace(/\.00$/, ''), num = (n) => Math.round(n).toLocaleString('en-AU'), pct = (n) => (Math.round(n * 10) / 10).toFixed(1) + '%';
+  const M = {
+    net: { name: 'Net sales', how: 'Price times quantity, less discounts and refunds. Without GST and shipping.', fmt: cash, format: 'money', calc: (l) => sum(l, net) },
+    gross: { name: 'Gross sales', how: 'Price times quantity, before discounts and refunds. Without GST and shipping.', fmt: cash, format: 'money', calc: (l) => sum(l, (x) => x.g) },
+    gst: { name: 'Net sales with GST', how: 'Net sales plus 10% GST. Without shipping.', fmt: cash, format: 'money', calc: (l) => sum(l, net) * 1.1 },
+    orders: { name: 'Orders', how: 'Orders placed, also those refunded later. Drafts and cancelled orders are not counted.', fmt: num, format: 'number', calc: (l) => uniq(l, (x) => x.o) },
+    items: { name: 'Items sold', how: 'Pieces on all orders, before returns.', fmt: num, format: 'number', calc: (l) => sum(l, (x) => x.q) },
+    aov: { name: 'Average order', how: 'Net sales divided by orders.', fmt: cash, format: 'money', rate: true, calc: (l) => l.length ? sum(l, net) / uniq(l, (x) => x.o) : 0 },
+    refunds: { name: 'Refunds', how: 'Money given back, counted in the month of the order. Without GST.', fmt: cash, format: 'money', calc: (l) => sum(l, (x) => x.re) },
+    back: { name: 'Refund rate', how: 'Refunds as a share of gross sales.', fmt: pct, format: 'percent', rate: true, calc: (l) => l.length ? sum(l, (x) => x.re) / sum(l, (x) => x.g) * 100 : 0 },
+    disc: { name: 'Discounts', how: 'Money taken off by codes, sales and trade prices. Without GST.', fmt: cash, format: 'money', calc: (l) => sum(l, (x) => x.di) },
+    people: { name: 'Customers', how: 'Different customers with at least one order.', fmt: num, format: 'number', calc: (l) => uniq(l, (x) => x.cu) } };
+  const WD = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const D = {
+    cat: { name: 'Category', many: 'categories', get: (x) => x.c }, product: { name: 'Product', many: 'products', get: (x) => x.p }, channel: { name: 'Channel', many: 'channels', get: (x) => x.ch }, state: { name: 'State', many: 'states', get: (x) => x.st },
+    customer: { name: 'Customer', many: 'customers', get: (x) => x.cu }, type: { name: 'Customer type', many: 'customer types', get: (x) => x.ty },
+    month: { name: 'Month', many: 'months', time: true, get: (x) => x.d.slice(0, 7), label: (k) => MN[+k.slice(5) - 1] + ' ' + k.slice(0, 4) }, weekday: { name: 'Weekday', many: 'weekdays', order: WD, get: (x) => WD[(ui.date.fromIso(x.d).getDay() + 6) % 7] } };
+  const P = { q4: ['This quarter', '2026-10-01', '2026-12-27'], dec: ['This month', '2026-12-01', '2026-12-27'], nov: ['Last month', '2026-11-01', '2026-11-30'], week: ['Last 7 days', '2026-12-21', '2026-12-27'], q3: ['Last quarter', '2026-07-01', '2026-09-30'], y26: ['This year', '2026-01-01', '2026-12-27'], y25: ['Last year', '2025-01-01', '2025-12-31'] };
+  const dt = (iso, y) => { const d = ui.date.fromIso(iso); return d.getDate() + ' ' + MN[d.getMonth()] + (y ? ' ' + d.getFullYear() : ''); };
+  const span = (a, b) => dt(a, a.slice(0, 4) !== b.slice(0, 4)) + ' to ' + dt(b, true), when = (p) => span(P[p][1], P[p][2]);
+  const take = (from, to, only = {}) => LINES.filter((x) => x.d >= from && x.d <= to && Object.entries(only).every(([k, v]) => !v || !v.length || v.includes(D[k].get(x))));
+  const group = (l, dim) => { const m = new Map(); for (const x of l) { const k = D[dim].get(x); m.has(k) ? m.get(k).push(x) : m.set(k, [x]); } return m; };
+  const agg = (l, dim, meas) => { const r = [...group(l, dim)].map(([k, x]) => ({ k, name: D[dim].label ? D[dim].label(k) : k, v: M[meas].calc(x), lines: x })); const o = D[dim].order; return D[dim].time ? r.sort((a, b) => a.k < b.k ? -1 : 1) : o ? r.sort((a, b) => o.indexOf(a.k) - o.indexOf(b.k)) : r.sort((a, b) => b.v - a.v || (a.name < b.name ? -1 : 1)); };
+  const values = (dim) => { const o = D[dim].order; return o || [...group(LINES, dim)].sort((a, b) => D[dim].time ? (a[0] < b[0] ? -1 : 1) : b[1].length - a[1].length).map((x) => x[0]); };
+  /* Bars lying down: a name of any length fits. Everything after the first n goes into one grey bar, never for rates. */
+  const bars = (all, meas, n = 10) => { const rows = all.filter((r) => r.v), none = all.length - rows.length; if (!rows.length) return '<p class="note">All of them are 0.</p>'; const show = rows.length > n + 1 ? rows.slice(0, n) : rows, rest = rows.slice(show.length), top = Math.max(1e-9, ...show.map((r) => r.v)), bar = (r, c = '') => `<li class="${c}"><span>${esc(r.name)}</span><span>${r.v > top ? '' : `<i style="--w:${Math.max(0, r.v / top * 100).toFixed(1)}%"></i>`}</span><b>${M[meas].fmt(r.v)}</b></li>`;
+    return `<ol class="bars">${show.map((r) => bar(r)).join('')}${rest.length && !M[meas].rate ? bar({ name: `${rest.length} more together`, v: M[meas].calc(rest.flatMap((r) => r.lines)) }, 'rest') : ''}</ol>${rest.length && M[meas].rate ? `<p class="note">The ${n} highest of ${rows.length}. The table has them all.</p>` : ''}${none ? `<p class="note">${none} more had none: ${all.filter((r) => !r.v).slice(0, 4).map((r) => esc(r.name)).join(', ')}${none > 4 ? ' and others' : ''}.</p>` : ''}`; };
+  return { LINES, M, D, P, MN, take, group, agg, values, bars, when, span, dt, cash, num, pct, net, sum };
+})();
+/* Saving keeps the choices, not today's figures. */
+const saver = { on: false, title: () => '', keeps: () => '', mark() { $('state').textContent = this.on ? 'Saved' : 'Not saved'; }, dirty() { this.on = false; this.mark(); },
+  init(o) { Object.assign(this, o); $('save').addEventListener('ui:open', () => { $('save-name').value = this.title(); $('save-keeps').textContent = this.keeps(); $('save-err').hidden = true; $('save-name').removeAttribute('aria-invalid'); $('save-name').select(); });
+    $('save-form').onsubmit = (e) => { e.preventDefault(); const n = $('save-name').value.trim(); $('save-err').hidden = !!n; $('save-name').toggleAttribute('aria-invalid', false); if (!n) { $('save-name').setAttribute('aria-invalid', 'true'); $('save-name').focus(); return; } this.on = true; this.mark(); ui.close('save'); const foot = document.querySelector('.foot'); if (foot) { foot.style.pointerEvents = 'none'; setTimeout(() => foot.style.pointerEvents = '', 600); } ui.toast(`Saved “${n}”. ${document.querySelector('[name=who]:checked').value}.`, { kind: 'good' }); }; } };
+const { M, D, P } = LF, START = { m: ['net'], by: ['cat'], only: {}, p: 'q4', way: 'bars' };
+let S = structuredClone(START), past = [], next = [], asking = null, value = null, all = false, chartOf = 0;
+const HOME = { net: 'Money', gross: 'Money', gst: 'Money', aov: 'Money', disc: 'Money', refunds: 'Returns', back: 'Returns', orders: 'Counts', items: 'Counts', people: 'Counts' }, hidden = ui.state === 'restricted';
+const change = (f) => { past.push(JSON.stringify(S)); if (past.length > 50) past.shift(); next = []; f(S); all = false; saver.on = false; draw(); };
+const hop = (from, to) => { if (!from.length) return; to.push(JSON.stringify(S)); S = JSON.parse(from.pop()); saver.on = false; draw(); };
+const data = () => LF.take(P[S.p][1], P[S.p][2], S.only).filter((x) => !hidden || x.ch !== 'Wholesale');
+/* Every figure is a button: it opens the order lines it is made of. */
+let figs = []; const fig = (lines, name, meas, tab) => `<button type="button" class="fig" data-fig="${figs.push([lines, name, meas]) - 1}"${tab ? ` tabindex="${tab}"` : ''} aria-label="${esc(name)}, ${M[meas].fmt(M[meas].calc(lines))}: show the orders">${M[meas].fmt(M[meas].calc(lines))}</button>`;
+const press = (box, rows, meas, tab) => box.querySelectorAll('.bars li:not(.rest) b').forEach((b, i) => { b.innerHTML = fig(rows[i].lines, rows[i].name, meas, tab); });
+document.addEventListener('click', (e) => { const f = e.target.closest('[data-fig]'); if (!f) return; const [lines, name, meas] = figs[f.dataset.fig], l = [...lines].sort((a, b) => LF.net(b) - LF.net(a)), n = new Set(l.map((x) => x.o)).size, show = l.slice(0, 40), back = show.some((x) => x.re);
+  $('b-t').textContent = name; $('b-n').textContent = `${l.length} ${l.length === 1 ? 'item line' : 'item lines'} on ${n} ${n === 1 ? 'order' : 'orders'}, largest first. ${M[meas].name}: ${M[meas].fmt(M[meas].calc(l))}.`;
+  $('b-in').innerHTML = `<div class="ui-tablewrap"><table class="ui-table ui-table--compact ui-table--reflow"><thead><tr><th>Order</th><th>Customer</th><th>Product</th><th class="is-num">Pieces</th>${back ? '<th class="is-num">Refund</th>' : ''}<th class="is-num">Net sales</th></tr></thead><tbody>${show.map((x) => `<tr><td data-m="meta"><span style="white-space:nowrap"><a class="ui-link" href="#order-${x.o}">#${x.o}</a>, ${LF.dt(x.d)}</span></td><td data-m="title">${esc(x.cu)}</td><td data-m="status">${esc(x.p)}</td><td class="is-num">${x.q}</td>${back ? `<td class="is-num">${x.re ? ui.money(x.re) : ''}</td>` : ''}<td class="is-num" data-m="end">${ui.money(LF.net(x))}</td></tr>`).join('')}</tbody></table></div>${l.length > 40 ? `<p class="note">The 40 largest of ${l.length}. The figure counts all of them.</p>` : ''}`; ui.open('behind', f); });
+/* A way of showing it that does not fit says why, in the menu itself. */
+const WAYS = { bars: ['Bars', 'One bar for each part', () => S.by.length ? '' : 'Needs a split'], line: ['Line', 'A course over time', () => D[S.by[0]]?.time ? '' : 'Needs Month as the first split'], table: ['Table only', 'Every part with its figure', () => S.by.length ? '' : 'Needs a split'], one: ['One figure', 'The total in large type', () => S.by.length ? 'Remove the split first' : ''] };
+const fit = () => { if (WAYS[S.way][2]()) S.way = S.by.length ? (D[S.by[0]].time ? 'line' : 'bars') : 'one'; };
+const lower = (x) => x.toLowerCase().replace('gst', 'GST'), list = (a) => a.length < 3 ? a.join(' and ') : a.slice(0, 2).join(', ') + ` and ${a.length - 2} more`;
+const title = () => S.m.length ? list(S.m.map((x, i) => i ? lower(M[x].name) : M[x].name)) + (S.by.length ? ' by ' + S.by.map((x) => lower(D[x].name)).join(' and ') : '') : 'New report';
+/* The line: measures, "by" splits, "only" filters, then the period. A word always goes to its own place. */
+const chip = (kind, i, label, name, off = true) => `<span class="phrase is-${kind}"><button type="button" data-edit="${kind}" data-i="${i}" ${kind === 'only' ? 'data-ui-popover="vals"' : 'data-ui-menu="fields"'} aria-label="${esc(name)}: change">${label}</button>${off ? `<button type="button" class="x" tabindex="-1" data-off="${kind}" data-i="${i}" aria-label="Remove ${esc(name)}">${ui.icon('x', 'sm')}</button>` : ''}</span>`;
+const shownValues = (k, v) => (v.length ? esc(list(v.map(D[k].label || String))) : `any ${lower(D[k].name)}`);
+function panel() {
+  const only = Object.entries(S.only);
+  if ($('vals').matches(':popover-open') && $('line').querySelectorAll('[data-edit=only]').length === only.length) { $('line').querySelectorAll('[data-edit=only]').forEach((x) => { x.innerHTML = shownValues(x.dataset.i, S.only[x.dataset.i]); }); return; } // while its values are open a chip stays the same element
+  $('line').querySelectorAll('[data-at]').forEach((x) => x.remove());
+  const put = (word, html) => `<span data-at>${word ? `<small>${word}</small>` : ''}${html}</span>`;
+  $('ask').insertAdjacentHTML('beforebegin', S.m.map((x, i) => put(i ? 'and' : '', chip('m', i, M[x].name, M[x].name))).join('') + S.by.map((x, i) => put(i ? 'and' : 'by', chip('by', i, D[x].name, `By ${lower(D[x].name)}`))).join('') + only.map(([k, v], i) => put(i ? 'and' : 'only', chip('only', k, shownValues(k, v), `Only ${D[k].name}`))).join('') + (S.m.length ? put('', chip('p', 0, P[S.p][0], 'Period', false)) : ''));
+  $('ask').placeholder = S.m.length ? 'Add a field or filter' : 'Such as orders by month';
+}
+function draw() {
+  figs = []; fit(); panel(); const l = data(), has = S.m.length > 0; $('title').textContent = title(); saver.mark(); $('undo').disabled = !past.length; $('redo').disabled = !next.length; $('save-top').disabled = $('save-foot').disabled = !has; $('state').hidden = !has;
+  $('scope').textContent = LF.when(S.p) + Object.entries(S.only).filter(([, v]) => v.length).map(([k, v]) => `, ${list(v.map(D[k].label || String))}`).join('') + '.'; $('way-l').textContent = WAYS[S.way][0]; $('bar').hidden = !has || !l.length;
+  $('ways').innerHTML = Object.entries(WAYS).map(([k, [n, what, no]]) => `<button class="ui-menu__item" role="menuitemradio" data-way="${k}" aria-checked="${S.way === k}"${no() ? ' aria-disabled="true"' : ''}>${ui.icon('check')}<span class="ui-two ui-two--wrap"><span>${n}</span><small>${no() || what}</small></span></button>`).join('');
+  if (!has) { $('chart').innerHTML = `<div class="ui-empty"><i data-ui-art="search"></i><h3>Write your report as one line</h3><p>Type a figure, then how to split it. Or begin with one of these.</p><div class="start"><button class="ui-btn" data-quick="net|cat">Net sales by category</button><button class="ui-btn" data-quick="orders|month">Orders by month</button><button class="ui-btn" data-quick="back|product">Refund rate by product</button></div></div>`; ui.enhance($('chart')); $('table').innerHTML = $('counted').textContent = ''; return; }
+  if (!l.length) { const f = Object.keys(S.only).filter((k) => S.only[k].length); $('chart').innerHTML = `<div class="ui-empty"><h3>No orders match</h3><p>Nobody ordered from ${LF.when(S.p)} with ${f.map((k) => `${lower(D[k].name)} ${esc(list(S.only[k]))}`).join(' and ')}.</p><div class="ui-empty__actions">${f.map((k) => `<button class="ui-btn" data-off="only" data-i="${k}">Remove ${lower(D[k].name)}</button>`).join('')}<button class="ui-btn" data-year>Look at this year</button></div></div>`; $('table').innerHTML = $('counted').textContent = ''; return; }
+  chartOf = Math.min(chartOf, S.m.length - 1); const main = S.m[chartOf], m = M[main], [a, b] = S.by, rows = a ? LF.agg(l, a, main) : [];
+  const parts = b ? LF.agg(l, b, main) : [], kept = parts.slice(0, parts.length > 4 ? 3 : 4), other = parts.length > 4 && !m.rate, tone = (k, i) => { const v = b ? LF.values(b) : []; return v.length < 5 ? v.indexOf(k) + 1 : i + 1; }, keyed = [...kept.map((x, i) => [x.name, tone(x.k, i), (y) => D[b].get(y) === x.k]), ...(other ? [['Everything else', 0, (y) => !kept.some((k) => k.k === D[b].get(y))]] : [])];
+  const legend = b ? `<ul class="ui-legend">${keyed.map(([n, c]) => `<li class="ui-s${c}">${esc(n)}</li>`).join('')}</ul>` : '';
+  const box = $('chart'); box.innerHTML = '';
+  if (S.way === 'one') box.innerHTML = S.m.map((x) => `<p class="note">${M[x].name}</p><p class="big">${M[x].fmt(M[x].calc(l))}</p>`).join('');
+  else if (S.way === 'line') { box.innerHTML = '<figure class="ui-chart"></figure>'; const v = (x) => Math.round(m.calc(x) * 10) / 10; ui.chart(box.firstChild, { type: rows.length > 3 ? 'line' : 'bar', format: m.format, height: 300, labels: rows.map((r) => r.name.split(' ')[0]), series: b ? keyed.map(([n, c, is]) => ({ name: n, colour: c || 6, values: rows.map((r) => v(r.lines.filter(is))) })) : [{ name: m.name, values: rows.map((r) => v(r.lines)) }] }); }
+  else if (S.way === 'bars') { if (b && !m.rate) { const show = rows.slice(0, 10), top = Math.max(...show.map((r) => r.v)); box.innerHTML = legend + `<ol class="bars">${show.map((r) => `<li><span>${esc(r.name)}</span><span style="white-space:nowrap;font-size:0">${keyed.map(([, c, is]) => { const w = m.calc(r.lines.filter(is)) / top * 100; return w > .2 ? `<i class="seg s${c}" style="--w:calc(${w.toFixed(1)}% - 1px)"></i>` : ''; }).join('')}</span><b>${m.fmt(r.v)}</b></li>`).join('')}</ol>`; } else box.innerHTML = LF.bars(rows, main, 10) + (b ? `<p class="note">${m.name} for each ${lower(D[a].name)}. A rate cannot be stacked, so the ${D[b].many} are in the table.</p>` : ''); if (rows.length > 11) box.insertAdjacentHTML('beforeend', m.rate ? '' : `<p class="note">The 10 largest of ${rows.length} ${D[a].many}. The table has them all.</p>`); press(box, rows.filter((x) => x.v), main, '-1'); }
+  if (S.way === 'one') $('table').innerHTML = ''; else {
+    /* With a second split the table lists each pair, so it says the same as the chart. */
+    const flat = b ? rows.flatMap((r) => parts.map((p) => ({ name: r.name, sub: p.name, lines: r.lines.filter((y) => D[b].get(y) === p.k) })).filter((x) => x.lines.length).sort((x, y) => D[b].time || D[b].order || parts.length < 5 ? 0 : M[main].calc(y.lines) - M[main].calc(x.lines)).map((x, i) => ({ ...x, first: !i }))) : rows, show = all ? flat : flat.slice(0, 20), share = !m.rate && main !== 'people' && S.m.length === 1;
+    $('table').innerHTML = `<div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="All figures"><table class="ui-table ui-table--compact"><thead><tr><th>${D[a].name}</th>${b ? `<th>${D[b].name}</th>` : ''}${S.m.map((x, i) => `<th class="is-num">${S.m.length > 1 ? `<button class="ui-sort" data-main="${i}" aria-pressed="${i === chartOf}" aria-label="Show ${lower(M[x].name)} in the chart">${i === chartOf ? ui.icon('chart', 'sm') : ''}${M[x].name}</button>` : M[x].name}</th>`).join('')}${share ? '<th class="is-num">Share</th>' : ''}</tr></thead><tbody>${show.map((r) => `<tr><td>${b && !r.first ? `<span class="ui-sr">${esc(r.name)}</span>` : esc(r.name)}</td>${b ? `<td>${esc(r.sub)}</td>` : ''}${S.m.map((x) => `<td class="is-num">${fig(r.lines, r.name + (r.sub ? ', ' + r.sub : ''), x)}</td>`).join('')}${share ? `<td class="is-num">${LF.pct(m.calc(r.lines) / m.calc(l) * 100)}</td>` : ''}</tr>`).join('')}</tbody><tfoot><tr><td${b ? ' colspan="2"' : ''}><b>All together</b></td>${S.m.map((x) => `<td class="is-num"><b>${M[x].fmt(M[x].calc(l))}</b></td>`).join('')}${share ? '<td class="is-num"><b>100.0%</b></td>' : ''}</tr></tfoot></table></div>${flat.length > 20 && !all ? `<p><button class="ui-btn" data-all>Show all ${flat.length} rows</button></p>` : ''}`; }
+  $('counted').innerHTML = (hidden ? `<b>Without Wholesale.</b> You may not see those orders, so no figure here includes them. Hana Moritz can give you access.<br>` : '') + S.m.map((x) => `<b>${M[x].name}:</b> ${M[x].how}`).join('<br>') + '<br>Orders up to the end of yesterday. Press a figure to see the orders behind it.';
+}
+$('fields').addEventListener('beforetoggle', (e) => { if (e.newState !== 'open' || !asking) return; const { kind, i } = asking, cur = kind === 'p' ? S.p : S[kind][i], src = kind === 'm' ? M : D, groups = kind === 'm' ? ['Money', 'Counts', 'Returns'] : [''];
+  const item = (k) => { const used = kind === 'only' ? k in S.only : S[kind].includes(k), eg = kind === 'm' ? M[k].how.split('. ')[0].replace(/\.$/, '') : LF.values(k).slice(0, 3).map(D[k].label || String).join(', '); return `<button class="ui-menu__item" role="menuitem" data-field="${k}"${used && k !== cur ? ' aria-disabled="true"' : ''}><span class="ui-two"><span>${src[k].name}${k === cur ? ' (now)' : used ? ' (already in)' : ''}</span><small>${esc(eg)}</small></span></button>`; };
+  if (kind === 'p') { $('fields-in').innerHTML = Object.keys(P).filter((k) => k !== cur).map((k) => `<button class="ui-menu__item" role="menuitem" data-field="${k}"><span class="ui-two"><span>${P[k][0]}${k === cur ? ' (now)' : ''}</span><small>${LF.when(k)}</small></span></button>`).join(''); return; }
+  $('fields-in').innerHTML = `<div class="ui-menu__label">Swap for</div>` + groups.map((g) => (g ? `<div class="ui-menu__label">${g}</div>` : '') + Object.keys(src).filter((k) => k !== cur && (!g || HOME[k] === g)).map(item).join('')).join(''); });
+document.addEventListener('click', (e) => { const t = e.target.closest('[data-add],[data-edit]'); if (t) { asking = { kind: t.dataset.add || t.dataset.edit, i: t.dataset.i }; if (t.dataset.edit === 'only') values(t.dataset.i); } }, true);
+function values(k) { value = k; $('vals-t').textContent = `${D[k].name} is any of`; $('vals-in').innerHTML = LF.values(k).slice().reverse().sort((a, b) => D[k].time ? (a < b ? 1 : -1) : 0).map((v) => v).sort((a, b) => D[k].time || D[k].order ? 0 : a < b ? -1 : 1).map((v) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${esc(v)}"${S.only[k]?.includes(v) ? ' checked' : ''}><span>${esc(D[k].label ? D[k].label(v) : v)}</span></label>`).join(''); }
+$('vals-in').onchange = () => { const v = [...$('vals-in').querySelectorAll(':checked')].map((x) => x.value), k = value; change((s) => { s.only[k] = v; }); };
+$('vals-none').onclick = () => { const k = value; change((s) => { s.only[k] = []; }); values(k); };
+$('fields-in').onclick = (e) => { const b = e.target.closest('[data-field]'); if (!b || b.getAttribute('aria-disabled')) return; const k = b.dataset.field, { kind, i } = asking; ui.hide($('fields'));
+  change((s) => { if (kind === 'p') s.p = k; else if (kind === 'only') s.only[k] = []; else if (i != null) s[kind][i] = k; else s[kind].push(k); if (kind === 'by' && s.by[0] === k && D[k].time) s.way = 'line'; });
+  document.querySelector(`[data-edit="${kind}"][data-i="${i}"]`)?.focus(); };
+document.addEventListener('click', (e) => { const q = (s) => e.target.closest(s); let b;
+  if (b = q('[data-off]')) { const { off, i } = b.dataset; change((s) => { if (off === 'only') delete s.only[i]; else s[off].splice(i, 1); }); $('ask').focus(); }
+  if (b = q('[data-quick]')) { const [m, by] = b.dataset.quick.split('|'); change((s) => { s.m = [m]; s.by = [by]; s.way = D[by].time ? 'line' : 'bars'; if (D[by].time) s.p = 'y26'; }); $('way').focus(); }
+  if (b = q('[data-way]')) { if (!b.getAttribute('aria-disabled')) { ui.hide($('ways')); change((s) => { s.way = b.dataset.way; }); } }
+  if (b = q('[data-main]')) { chartOf = +b.dataset.main; draw(); document.querySelector(`[data-main="${chartOf}"]`).focus(); } if (q('[data-all]')) { all = true; draw(); } if (q('[data-year]')) change((s) => { s.p = 'y26'; }); });
+$('undo').onclick = () => hop(past, next); $('redo').onclick = () => hop(next, past); saver.init({ title: () => [title(), ...Object.entries(S.only).filter(([, v]) => v.length).map(([k, v]) => list(v.map(D[k].label || String)))].join(', ').slice(0, 80), keeps: () => `The period stays “${lower(P[S.p][0])}” and moves on by itself.` });
+
+/* Typing: every measure, split, value and period is one phrase. The longest phrase that fits wins, small words are skipped. */
+const ALSO = { net: 'sales revenue turnover', gst: 'sales with tax', orders: 'number of orders', items: 'units pieces quantity', aov: 'aov basket average order value', refunds: 'returns', back: 'return rate', people: 'buyers', disc: 'codes', cat: 'group', product: 'item', type: 'new or returning', state: 'region', channel: 'shop source' };
+const BOOK = [...Object.keys(M).map((k) => ({ kind: 'm', k, name: M[k].name, what: 'Figure', words: ALSO[k] ?? '' })), ...Object.keys(D).map((k) => ({ kind: 'by', k, name: D[k].name, say: `by ${lower(D[k].name)}`, what: 'Split', words: `${ALSO[k] ?? ''} ${D[k].many}` })), ...Object.keys(P).map((k) => ({ kind: 'p', k, name: P[k][0], what: LF.when(k), words: '' })), ...['channel', 'state', 'type', 'cat', 'product', 'weekday'].flatMap((d) => LF.values(d).map((v) => ({ kind: 'only', k: d, v, name: v, say: `only ${v}`, what: D[d].name, words: '' })))];
+const flat = (x) => x.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, ' ').replace(/\s+/g, ' ').trim(), names = (b) => [flat(b.name), ...(b.kind === 'by' ? [flat(D[b.k].many)] : b.kind === 'm' ? flat(ALSO[b.k] ?? '').split(' ').filter((x) => x === 'sales' || x === 'revenue' || x === 'returns' || x === 'units') : [])];
+function read(text) {
+  let w = flat(text).split(' ').filter(Boolean); const got = [], lost = [];
+  while (w.length) { let hit = null, n = Math.min(5, w.length); for (; n; n--) { const p = w.slice(0, n).join(' '), all = BOOK.filter((b) => names(b).includes(p) || (p.length > 3 && names(b).includes(p.replace(/s$/, '')))); if (all.length) { hit = all[0]; break; } } if (hit) { got.push(hit); w = w.slice(n); } else { const x = w.shift(); if (!/^(by|per|and|only|in|for|the|of|from|with|over|each|at|a)$/.test(x)) lost.push(x); } }
+  return { got, lost };
+}
+const full = (b) => (b.kind === 'm' && S.m.length > 3) || (b.kind === 'by' && S.by.length > 1), inLine = (b) => (b.kind === 'only' ? S.only[b.k]?.includes(b.v) : b.kind === 'p' ? S.p === b.k : S[b.kind].includes(b.k));
+const add = (s, b) => { if (b.kind === 'p') s.p = b.k; else if (b.kind === 'only') { const l = s.only[b.k] ??= []; if (!l.includes(b.v)) l.push(b.v); } else if (!s[b.kind].includes(b.k)) { s[b.kind].push(b.k); if (b.kind === 'by' && s.by[0] === b.k && D[b.k].time) { s.way = 'line'; if (s.p === 'q4') s.p = 'y26'; } } };
+const ask = $('ask'), hints = $('hints'), hintList = $('hint-list'); let offer = [];
+const nav = ui.listbox(ask, hintList, { pick: (o) => take(offer[o.dataset.n]) });
+function wrong(text) { $('ask-e').hidden = !text; $('ask-e').innerHTML = text ? `${ui.icon('alert', 'sm')}<span>${esc(text)}</span>` : ''; if (text) { ask.setAttribute('aria-invalid', 'true'); ask.setAttribute('aria-describedby', 'ask-e'); } else { ask.removeAttribute('aria-invalid'); ask.removeAttribute('aria-describedby'); } }
+function hint() {
+  const q = flat(ask.value).replace(/^(by|only|per|and|in) /, ''), several = read(ask.value); offer = []; const free = BOOK.filter((b) => !inLine(b) && !full(b));
+  if (several.got.length > 1 && !several.lost.length) offer.push({ many: several.got });
+  if (!q) offer.push(...(!S.m.length ? free.filter((b) => b.kind === 'm').slice(0, 6) : [...free.filter((b) => b.kind === 'by').slice(0, 3), ...free.filter((b) => b.kind === 'only').slice(0, 3), ...free.filter((b) => b.kind === 'm').slice(0, 2)]));
+  else offer.push(...free.map((b) => { const n = flat(b.name); return [n.startsWith(q) ? 3 : n.split(' ').some((x) => x.startsWith(q)) ? 2 : flat(b.words).split(' ').some((x) => x.startsWith(q)) ? 1 : 0, b]; }).filter((x) => x[0]).sort((a, b) => b[0] - a[0]).slice(0, 8).map((x) => x[1]));
+  hintList.innerHTML = offer.map((b, n) => `<div class="ui-option" role="option" data-n="${n}"><span class="ui-two"><span>${b.many ? b.many.map((x) => esc(x.say ?? x.name)).join(', ') : `${b.kind === 'by' ? '<span class="ui-muted">by</span> ' : b.kind === 'only' ? '<span class="ui-muted">only</span> ' : ''}${ui.mark(b.name, q)}`}</span></span><span class="ui-option__end">${b.many ? `All ${b.many.length}` : esc(b.what)}</span></div>`).join('') || `<p class="ui-listbox__none">No field or value starts with “${esc(ask.value.trim())}”</p>`;
+  if (!hints.matches(':popover-open')) ui.show(hints, ask, { manual: true }); else ui.place(hints, ask); ask.setAttribute('aria-expanded', 'true'); nav.refresh();
+}
+const shut = () => { if (hints.matches(':popover-open')) ui.hide(hints); ask.setAttribute('aria-expanded', 'false'); };
+function take(b) { if (!b) return; ask.value = ''; wrong(''); const l = b.many ?? [b]; change((s) => { if (!s.m.length && !l.some((x) => x.kind === 'm')) s.m.push('net'); l.forEach((x) => add(s, x)); }); shut(); ask.focus(); ui.say(`Added ${l.map((x) => x.say ?? x.name).join(', ')}. ${title()}`); }
+ask.addEventListener('input', () => { wrong(''); if (ask.value.trim()) hint(); else shut(); });
+ask.addEventListener('click', () => { if (!hints.matches(':popover-open')) hint(); });
+ask.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== ask) shut(); }, 120));
+$('ask-box').addEventListener('click', (e) => { if (e.target.closest('button') || e.target === ask) return; ask.focus(); hint(); });
+const chips = () => [...$('line').querySelectorAll('[data-edit]')];
+ask.addEventListener('keydown', (e) => {
+  const open = hints.matches(':popover-open');
+  if (e.key === 'Escape' && open) { e.preventDefault(); e.stopPropagation(); return shut(); }
+  if (e.key === 'ArrowDown' && !open) { e.preventDefault(); return hint(); }
+  if (e.key === 'Enter' && !offer.length && ask.value.trim()) { e.preventDefault(); const r = read(ask.value); shut(); if (r.got.length) { change((s) => { if (!s.m.length && !r.got.some((x) => x.kind === 'm')) s.m.push('net'); r.got.forEach((x) => add(s, x)); }); ask.value = r.lost.join(' '); } wrong(`Nothing in your data is called “${r.lost.join(' ')}”. Try a figure, a split, a value such as Carlton shop, or a period.`); return ask.focus(); }
+  if (ask.selectionStart || ask.selectionEnd || (e.key !== 'Backspace' && e.key !== 'ArrowLeft') || ask.value) return;
+  const c = chips(); if (c.length) { e.preventDefault(); shut(); c.at(-1).focus(); } // the first Backspace marks the last phrase, the second takes it off
+});
+$('line').addEventListener('keydown', (e) => {
+  const c = e.target.closest('[data-edit]'); if (!c) return; const l = chips(), n = l.indexOf(c);
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); (l[n + (e.key === 'ArrowLeft' ? -1 : 1)] ?? (e.key === 'ArrowRight' ? ask : c)).focus(); }
+  if ((e.key === 'Backspace' || e.key === 'Delete') && c.dataset.edit !== 'p') { e.preventDefault(); off(c.dataset.edit, c.dataset.i); (chips()[Math.max(0, n - (e.key === 'Backspace' ? 1 : 0))] ?? ask).focus(); }
+});
+const off = (kind, i) => change((s) => { if (kind === 'only') delete s.only[i]; else s[kind].splice(i, 1); });
+/* While somebody types in a field, Cmd or Ctrl + Z belongs to that field. */
+addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && e.target.matches('textarea, input:not([type=checkbox]):not([type=radio])') && e.target.value) e.stopImmediatePropagation(); }, true);
+document.addEventListener('ui:state', () => {
+  S = structuredClone(START); S.only = { channel: ['Online store'] };
+  if (ui.state === 'empty') S = { ...S, m: [], by: [], only: {} };
+  if (ui.state === 'nothing') S = { ...S, p: 'week', only: { channel: ['Wholesale'], state: ['NT'] } };
+  if (ui.state === 'long') S = { ...S, m: ['net', 'orders', 'back'], by: ['product'], p: 'y26', only: { channel: ['Online store'], state: ['VIC', 'NSW'], cat: ['Lighting', 'Decor'] } };
+  draw();
+});
+addEventListener('load', () => { if (ui.state === 'swap') setTimeout(() => $('line').querySelector('[data-edit=by]').click(), 60); if (ui.state === 'typing') { ask.focus(); ask.value = 'carl'; hint(); } if (ui.state === 'unknown') { ask.value = 'warehouse'; wrong('Nothing in your data is called “warehouse”. Try a figure, a split, a value such as Carlton shop, or a period.'); } });
+</script>
+</body>
+</html>

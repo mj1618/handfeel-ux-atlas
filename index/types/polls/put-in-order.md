@@ -3,7 +3,7 @@
 
 Press the choices in your order. If your first cannot win, your vote goes to your second.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One winner out of three to six similar choices: a name, a place, a board seat, what to build first.

@@ -3,7 +3,7 @@
 
 Press the nine-dot button and pick an app from a grid of icons.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Suites of five or more separate apps, where each app needs the full width and has no shared sidebar.

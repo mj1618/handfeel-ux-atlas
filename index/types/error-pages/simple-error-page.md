@@ -77,7 +77,7 @@ The same page. Both buttons take the full width, one under the other. Contact su
 - [404 page with suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-found-with-ways-on.md): Offers the page closest to the address you typed, then a search box.
 - [500 page with retry and saved work](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/broken-try-again.md): Shows your unsaved work, keeps it, and tries again by itself.
 - [First-use empty state](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
-- Alternative to [No-access page with request](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md): Shows who can let you in, and lets you ask or switch account right there.
+- Alternative to [No-access page: ask or switch account](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md): Shows who can let you in, and lets you ask or switch account right there.
 - Alternative to [Maintenance page with return time](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/down-for-work.md): Says until when, what still works, and opens by itself when it is over.
 - Alternative to [Unsupported browser notice](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/unsupported-browser.md): Says what this browser or screen lacks, how to update, and how to go on elsewhere.
 

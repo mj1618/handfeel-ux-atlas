@@ -3,7 +3,7 @@
 
 Type only your postcode to see if we deliver to you, when, and for how much.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops with their own vans, groceries, furniture, meals and home services that serve only some places

@@ -3,7 +3,7 @@
 
 Tabs pick one column. Each card has a button that sends it to the next.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md
 Rebuild it with the product's own components. 
 
 - Best for: Phones and narrow side panels, for people who update a few tasks between other work.

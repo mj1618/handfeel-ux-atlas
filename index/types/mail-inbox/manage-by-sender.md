@@ -3,7 +3,7 @@
 
 One row per sender with how much they send. Unsubscribe or clear all their mail in one press.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md
 Rebuild it with the product's own components. 
 
 - Best for: Mail products whose people get many newsletters and offers, as a second page beside the inbox.
@@ -100,8 +100,9 @@ One row per sender with "23 in 30 days, opened 1". A press opens a sheet with th
 - [Split inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/split-by-kind.md): Tabs for People, Updates, Receipts and Reading, each shown its own way.
 - [Unsubscribe page](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/from-the-message.md) in Notification preferences: A link in the email opens a page to stop that kind, or get it less often.
 - [Notification volume review](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/volume-review.md) in Notification preferences: See which kinds sent the most last week, how many you opened, and turn those down.
+- Alternative to [Bundled senders](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/bundled-by-sender.md): One row per busy sender, however much it sends. Press it and its messages unfold in place.
+- Alternative to [AI tidy-up in groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/ai-sorts-in-groups.md): The AI proposes what to do with whole groups of mail. You say yes to each group.
 - Alternative to [Spam folder with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/spam-folder-with-reasons.md) in Mail rules, spam and away replies: Messages that may be real stand on top, each with why it is here and a Not spam button.
-- Alternative to [Rule from a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/rule-from-a-message.md) in Mail rules, spam and away replies: Open a mail, press Make a rule, and pick which others like it should go the same way.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 The invitation opens with Yes, Maybe and No, and your own day beside it shows any clash.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any inbox that also has a calendar: work mail, client portals, booking and project tools.

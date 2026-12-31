@@ -3,7 +3,7 @@
 
 Letters from an office wait behind a sign-in. The email only says that something came.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Councils, tax offices, banks, insurers, clinics and schools that send letters with private facts, and must be able to prove it.

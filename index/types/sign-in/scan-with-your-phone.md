@@ -3,7 +3,7 @@
 
 Scan a code with a phone that is already signed in, and confirm there.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
 Rebuild it with the product's own components. 
 
 - Best for: Products that live on the phone and are sometimes used on a computer, and any screen without a keyboard.

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay for Plainbook from your bank</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  h1:focus { outline: 0; }
+  p { margin: 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); }
+  .mark { width: 32px; height: 32px; flex: none; border-radius: var(--r-md); background: var(--primary); color: var(--on-primary); }
+  .lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; overflow-wrap: anywhere; } .lead b { color: var(--text); font-weight: var(--fw-medium); }
+  .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .plainbtn { border: 0; background: none; padding: 2px 0; font: inherit; cursor: pointer; text-align: left; }
+  [hidden] { display: none !important; }
+  body { background: var(--bg); }
+  .door { min-height: 100dvh; padding: max(40px, calc(50dvh - 300px)) 20px 40px; }
+  .card { width: 100%; max-width: 440px; margin: 0 auto; padding: 40px; border: 1px solid var(--line); border-radius: calc(var(--r-lg) + 4px); background: var(--surface); display: grid; gap: var(--sp-8); }
+  .card section, .card form { display: grid; gap: var(--sp-5); min-width: 0; }
+  .part { padding-top: var(--sp-5); border-top: 1px solid var(--line); }
+
+  .card.is-wide { max-width: 880px; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: var(--sp-8) var(--sp-12); }
+  .card.is-wide .brand { grid-column: 1 / -1; }
+  .sum { font-size: 32px; line-height: 40px; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .sum small { font-size: var(--fs-14); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .bank { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: var(--r-md); background: var(--surface-2); }
+  .ui-choices--list .ui-choice { align-items: center; } .ui-choices--list .ui-choice > span:last-child { flex: 1; }
+  .side { align-self: start; padding: var(--sp-5); border-radius: var(--r-lg); background: var(--bg); display: grid; gap: var(--sp-4); } .side h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+  .steps { display: grid; gap: var(--sp-4); margin: 0; padding: 0; list-style: none; counter-reset: s; } .steps li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 10px; counter-increment: s; } .steps li::before { content: counter(s); grid-row: span 2; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); font-size: var(--fs-12); font-weight: var(--fw-medium); } .steps b { font-weight: var(--fw-medium); line-height: 24px; } .steps span { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .facts { border-top: 1px solid var(--line); margin: 0; } .facts > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; } .facts small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .okline { display: flex; align-items: center; gap: 8px; } .okline .ui-icon { color: var(--good); }
+
+  /* The bank's own page: another look, so it is clear that you have left Plainbook */
+  #bank { min-height: 100dvh; background: var(--surface-2); } #bank header.bar { display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 var(--sp-6); background: var(--strong); color: var(--on-strong); font-weight: var(--fw-strong); }
+  #bank .sheet { width: min(440px, 100% - 32px); margin: 40px auto; padding: var(--sp-8); border-radius: var(--r-lg); background: var(--surface); display: grid; gap: var(--sp-5); } #bank .ui-dl { margin: 0; }
+  @media (max-width: 860px) { .card.is-wide { max-width: 440px; grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .card.is-wide { max-width: none; gap: var(--sp-6); } #bank .sheet { margin: 16px auto; padding: var(--sp-5); } }
+
+  /* Inside */
+  #inside { min-height: 100dvh; background: var(--surface); }
+  .top { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .next { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-3); padding: 10px 8px 10px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .next > .ui-icon { color: var(--text-muted); } .next > p { flex: 1 1 260px; min-width: 0; text-wrap: pretty; }
+  .tasks { border-top: 1px solid var(--line); }
+  .task { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-4); align-items: center; min-height: 72px; padding: 12px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  .task small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .task b { font-weight: var(--fw-medium); }
+  @media (max-width: 640px) {
+    body { background: var(--surface); } .door { padding: var(--sp-6) 20px var(--sp-8); } .card { padding: 0; border: 0; max-width: none; gap: var(--sp-6); }
+    .top { padding: 0 var(--sp-4); } .plainbtn { padding: 12px 0; margin: -10px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="door" id="door"><main class="card" id="card">
+  <div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 10h9M9 16h14M9 22h11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Plainbook</div>
+
+  <form id="v-pay" novalidate>
+    <header><h1 tabindex="-1">Pay for one year of Plainbook</h1><p class="lead">Send invoices and see who has paid. No sign-up form.</p></header>
+    <p class="sum">$228.00 <small>Paid once, does not renew</small></p>
+    <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Your bank" id="banks"></div>
+    <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="pay"><span id="pay-t"></span></button>
+    <p class="fine">You approve it at your bank. We never see your bank password.</p>
+  </form>
+  <aside class="side" id="side" aria-label="How it works"><h2>Your account comes with the payment</h2>
+    <ol class="steps"><li><b>Approve $228.00 at your bank</b><span>In its app or on its page</span></li><li><b>Your bank tells us who paid</b><span>Name, address and account number. Not your balance or other payments.</span></li><li><b>Your account is ready</b><span>Name and address are filled in. You add an email.</span></li></ol>
+    <p class="fine">Paying by card? A card does not tell us who you are, so you <button class="plainbtn ui-link" type="button" id="card-way">fill in a short form</button> first.</p></aside>
+
+  <form id="v-paid" novalidate hidden>
+    <header><p class="okline"><i data-ui-icon="check-circle"></i><span>$228.00 paid from <span data-bank></span></span></p><h1 tabindex="-1" id="paid-t" style="margin-top: 12px"></h1><p class="lead" id="paid-l"></p></header>
+    <dl class="facts" id="facts"></dl>
+    <div class="ui-field" id="f-street" hidden><label class="ui-label" for="street">Business address</label><input class="ui-input ui-input--xl" id="street" autocomplete="street-address" aria-describedby="street-h street-e"><p class="ui-help" id="street-h">Printed on your invoices. Your bank did not send one.</p><p class="ui-error" id="street-e" hidden></p></div>
+    <div class="ui-field"><label class="ui-label" for="email">Email</label><input class="ui-input ui-input--xl" id="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="email-h email-e"><p class="ui-help" id="email-h">For your receipt, and to sign in next time.</p><p class="ui-error" id="email-e" hidden></p></div>
+    <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="open"><span>Open my account</span></button>
+  </form>
+
+  <section id="v-refused" hidden>
+    <header><h1 tabindex="-1">Nothing was paid</h1><p class="lead">The payment was cancelled at <span data-bank></span>. No account was made, and we kept nothing about you.</p></header>
+    <div class="ui-stack ui-stack--sm"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" id="retry"><span>Try again</span></button><button class="ui-btn ui-btn--ghost ui-btn--xl ui-btn--block" type="button" id="other"><span>Choose another bank</span></button></div>
+  </section>
+
+  <section id="v-exists" hidden>
+    <header><p class="okline"><i data-ui-icon="check-circle"></i><span>$228.00 paid from <span data-bank></span></span></p><h1 tabindex="-1" style="margin-top: 12px">You already have an account</h1><p class="lead">This bank account paid for Plainbook before, so we added the year to your account. It now runs until 14 March 2028.</p></header>
+    <div class="ui-stack ui-stack--sm"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" id="mine"><span>Email me a sign-in link</span></button><button class="ui-btn ui-btn--ghost ui-btn--xl ui-btn--block" type="button" id="refund"><span>Send the money back</span></button></div>
+    <p class="fine">The link goes to e•••@brightside.example.</p>
+  </section>
+</main></div>
+
+<div id="bank" hidden><header class="bar"><i data-ui-icon="bank"></i><span data-bank></span></header>
+  <main class="sheet"><header><h1 tabindex="-1">Approve this payment</h1><p class="lead">You are signed in as Emma J Walsh.</p></header>
+    <b class="sum">$228.00</b>
+    <dl class="ui-dl ui-dl--start"><dt>To</dt><dd>Plainbook</dd><dt>From</dt><dd>Business, ends in 4471</dd><dt>Reference</dt><dd>PB-20938</dd></dl>
+    <div class="part"><b>Plainbook also gets</b><p class="ui-muted" style="margin-top: 4px">Your full name, address and account number. Nothing else, and only this once.</p></div>
+    <div class="ui-stack ui-stack--sm"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" id="yes"><span>Approve payment</span></button><button class="ui-btn ui-btn--xl ui-btn--block" type="button" id="no"><span>Cancel</span></button></div></main></div>
+
+<div id="inside" hidden>
+  <header class="top"><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 10h9M9 16h14M9 22h11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Plainbook</div><button class="ui-btn ui-btn--ghost" data-ui-menu="me" data-ui-align="end"><i data-ui-icon="user"></i><span id="who"></span></button></header>
+  <main class="ui-page ui-page--narrow">
+    
+    <div><h1 tabindex="-1">Welcome. Create your first invoice</h1><p class="lead" id="in-l"></p></div>
+    <div class="tasks" id="list"></div>
+  </main>
+</div>
+
+<div class="ui-menu" id="me" popover><div class="ui-menu__label" id="me-mail"></div><button class="ui-menu__item" id="out"><i data-ui-icon="logout"></i><span>Sign out</span></button></div>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="fix" aria-labelledby="fix-t"><button class="ui-sheet__grip" type="button"></button><form id="fix-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="fix-t"></h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="fixed" id="fix-l"></label><input class="ui-input" id="fixed" aria-describedby="fixed-h fixed-e"><p class="ui-help" id="fixed-h">Only here. Your bank keeps what it has.</p><p class="ui-error" id="fixed-e" hidden></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save</button></div></form></dialog>
+
+<script>
+  const $ = (s, at = document) => at.querySelector(s), id = (s) => document.getElementById(s);
+  const busy = (b, ms, then) => { if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); then(); }, ms); };
+  const fail = (f, text) => { const e = id(`${f}-e`); id(f).setAttribute('aria-invalid', 'true'); e.innerHTML = `${ui.icon('alert', 'sm')}<span>${ui.escape(text)}</span>`; e.hidden = false; id(f).focus(); ui.say(text); };
+  const clear = (f) => { id(f).removeAttribute('aria-invalid'); id(`${f}-e`).hidden = true; };
+  const TASKS = [['Create an invoice', 'Takes about two minutes', 'Create', 'Invoice INV-0001 created'], ['Add a customer', 'Or import a list later', 'Add', 'Customer added'], ['Connect your bank', 'See payments as they arrive', 'Connect', 'Bank connected']];
+  let done = [];
+  const tasks = () => { const first = [0, 1, 2].find((i) => !done.includes(i)); id('list').innerHTML = TASKS.map(([n, s, a], i) => `<div class="task"><div><b>${n}</b><small>${s}</small></div>${done.includes(i) ? '<span class="ui-status ui-status--done ui-status--good">Done</span>' : `<button class="ui-btn${i === first ? ' ui-btn--primary' : ''}" data-t="${i}" aria-label="${a}: ${n}">${a}</button>`}</div>`).join(''); };
+  id('list').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (!b) return; const i = +b.dataset.t; done.push(i); tasks(); ($('[data-t]') ?? $('#inside h1')).focus(); ui.toast(TASKS[i][3], { action: 'Undo', onAction() { done = done.filter((x) => x !== i); tasks(); $(`[data-t="${i}"]`).focus(); } }); });
+
+  const BANKS = [['harbour', 'Harbour Bank'], ['kestrel', 'Kestrel Bank'], ['union', 'Union Street Credit Union']];
+  /* What each bank answers in this demo: everything, no address, or an account that has paid before */
+  const ANSWERS = { harbour: 'all', kestrel: 'no-address', union: 'known' };
+  let bank = 'harbour', view = 'pay', me = {};
+  const nameOf = () => BANKS.find((b) => b[0] === bank)[1];
+  id('banks').innerHTML = BANKS.map(([k, n]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="bank" value="${k}"><span class="bank">${ui.icon('bank', 'sm')}</span><span>${n}</span></label>`).join('');
+  function choose(k) { bank = k; $(`[value="${k}"]`).checked = true; id('pay-t').textContent = 'Pay $228.00 at your bank'; document.querySelectorAll('[data-bank]').forEach((x) => { x.textContent = nameOf(); }); }
+  id('banks').addEventListener('change', (e) => choose(e.target.value));
+
+  function show(v, focus = true) {
+    view = v; for (const k of ['pay', 'paid', 'refused', 'exists']) id(`v-${k}`).hidden = k !== v; id('side').hidden = v !== 'pay'; id('card').classList.toggle('is-wide', v === 'pay');
+    id('bank').hidden = v !== 'bank'; id('inside').hidden = v !== 'inside'; id('door').hidden = v === 'bank' || v === 'inside'; scrollTo(0, 0);
+    if (focus) $('h1', v === 'bank' ? id('bank') : v === 'inside' ? id('inside') : id(`v-${v}`)).focus();
+  }
+  addEventListener('popstate', () => { if (view === 'bank') show('refused'); });
+  id('v-pay').addEventListener('submit', (e) => { e.preventDefault(); busy(id('pay'), 600, () => { history.pushState({ v: 'bank' }, ''); show('bank'); }); });
+  id('card-way').addEventListener('click', () => ui.toast('That is the ordinary form: see Single-page sign-up in this index.', { kind: 'info' }));
+  id('no').addEventListener('click', () => { history.replaceState({}, ''); show('refused'); });
+  id('yes').addEventListener('click', (e) => busy(e.currentTarget, 900, () => { history.replaceState({}, ''); back(); }));
+  id('retry').addEventListener('click', () => { history.pushState({ v: 'bank' }, ''); show('bank'); });
+  id('other').addEventListener('click', () => { show('pay', false); $('[name="bank"]:checked').focus(); });
+
+  /* Back from the bank. Only what it did not send is asked for */
+  function back(focus) {
+    const a = ANSWERS[bank]; if (a === 'known') return show('exists', focus);
+    me = { name: 'Emma Walsh', address: a === 'all' ? '18 Sydney Road, Brunswick VIC 3056' : '' };
+    id('paid-t').textContent = 'Your account is ready'; id('paid-l').textContent = a === 'all' ? `${nameOf()} filled in your name and address. Only your email is missing.` : `${nameOf()} sent your name. Two things are missing.`;
+    id('f-street').hidden = a === 'all'; id('street').value = ''; id('email').value = ''; clear('email'); clear('street'); facts(); show('paid', focus);
+  }
+  function facts() { id('facts').innerHTML = [['name', 'Name'], ['address', 'Address']].filter(([k]) => me[k]).map(([k, t]) => `<div><dt>${t}</dt><dd>${ui.escape(me[k])} <button class="plainbtn ui-link" type="button" data-fix="${k}">Change<span class="ui-sr"> ${t.toLowerCase()}</span></button></dd></div>`).join(''); }
+  let fixing;
+  id('facts').addEventListener('click', (e) => { const b = e.target.closest('[data-fix]'); if (!b) return; fixing = b.dataset.fix; const t = fixing === 'name' ? 'Name' : 'Address'; id('fix-t').textContent = `Change your ${t.toLowerCase()}`; id('fix-l').textContent = t; id('fixed').value = me[fixing]; clear('fixed'); ui.open('fix', b); id('fixed').focus(); id('fixed').select(); });
+  id('fix-f').addEventListener('submit', (e) => { e.preventDefault(); const v = id('fixed').value.trim(); if (!v) return fail('fixed', 'Type something here, or press Cancel.'); me[fixing] = v; ui.close('fix'); facts(); $(`[data-fix="${fixing}"]`).focus(); });
+  for (const f of ['email', 'street', 'fixed']) id(f).addEventListener('input', () => id(f).getAttribute('aria-invalid') && clear(f));
+  id('v-paid').addEventListener('submit', (e) => {
+    e.preventDefault(); const m = id('email').value.trim(), s = id('street').value.trim();
+    if (!me.address && !s) return fail('street', 'Type the address for your invoices.');
+    if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(m)) return fail('email', m ? 'This needs an @ and an ending, such as .com' : 'Type your email.');
+    busy(id('open'), 600, () => enter(m));
+  });
+  function enter(m, focus) { id('who').textContent = me.name; id('me-mail').textContent = m; id('in-l').textContent = `Paid until 28 December 2027. The receipt is on its way to ${m}.`; tasks(); show('inside', focus); }
+  id('mine').addEventListener('click', (e) => busy(e.currentTarget, 600, () => ui.toast('Link sent. It works for 15 minutes')));
+  id('refund').addEventListener('click', (e) => busy(e.currentTarget, 700, () => { show('pay'); ui.toast('$228.00 goes back to the same bank account today', { ms: 8000 }); }));
+  id('out').addEventListener('click', () => { ui.hide(id('me')); done = []; show('pay'); });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const s = ui.state; choose({ missing: 'kestrel', exists: 'union' }[s] ?? 'harbour');
+    if (s === 'bank' || s === 'refused') show(s, false); else if (s === 'paid' || s === 'missing' || s === 'exists') back(false); else if (s === 'inside') { me = { name: 'Emma Walsh' }; enter('emma@walsh.example', false); } else show('pay', false);
+  });
+</script>
+</body>
+</html>

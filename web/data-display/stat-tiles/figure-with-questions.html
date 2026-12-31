@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stat with suggested questions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-3); } .head h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .head p { margin: 0; color: var(--text-muted); }
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); margin: 0; padding: 0; list-style: none; }
+  .tile { min-width: 0; display: grid; grid-template-rows: auto auto auto 1fr; padding: 12px var(--sp-4) 10px; border: 1px solid var(--line); border-radius: var(--r-lg); } .tile.is-on { border-color: var(--line-field); }
+  .tile h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .big { margin: 2px 0 0; font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; } .was { margin: 0 0 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .qs { margin: 0 -8px; padding: 6px 0 0; list-style: none; border-top: 1px solid var(--line); align-self: start; }
+  .q { display: grid; grid-template-columns: minmax(0, 1fr) 16px; gap: 8px; align-items: center; width: 100%; min-height: 36px; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--accent); font: inherit; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); text-align: left; cursor: pointer; text-wrap: pretty; }
+  .q .ui-icon { color: var(--text-muted); } .q:hover { background: var(--wash-1); } .q[aria-expanded="true"] { background: var(--wash-accent); } .q:focus-visible, .next button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .q[aria-expanded="true"] .ui-icon { transform: rotate(90deg); }
+  .answer { grid-column: 1 / -1; min-width: 0; border: 1px solid var(--line-field); border-radius: var(--r-lg); padding: var(--sp-4) var(--sp-5) var(--sp-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .answer:focus { outline: 0; }
+  .answer__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; } .answer__top p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .answer h3 { margin: 2px 0 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .answer__top .ui-btn { margin: -4px -8px 0 0; }
+  .say { margin: 0; max-width: 68ch; text-wrap: pretty; }
+  .bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; height: 150px; margin: 0; padding: 0; list-style: none; } .bars li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 18px; min-width: 0; text-align: center; } .bars i { align-self: end; position: relative; height: calc(var(--h) * 1%); min-height: 2px; border-radius: 3px 3px 0 0; background: color-mix(in oklab, var(--text-muted) 36%, var(--surface)); } .bars .is-it i { background: var(--c1); }
+  .bars b { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); padding-bottom: 2px; font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-strong); white-space: nowrap; font-style: normal; } .bars span { justify-self: center; font-size: var(--fs-12); line-height: 18px; color: var(--text-muted); white-space: nowrap; } .bars .is-it span { color: var(--text); font-weight: var(--fw-strong); } .bars { padding-top: 20px; }
+  .rows { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; } .rows li { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 12px; align-items: center; } .rows div { display: flex; align-items: center; gap: 8px; } .rows i { flex: none; height: 20px; width: calc(var(--h) * .8%); min-width: 2px; border-radius: 0 3px 3px 0; background: color-mix(in oklab, var(--text-muted) 36%, var(--surface)); } .rows .is-it i { background: var(--c1); } .rows b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .next { padding-top: var(--sp-3); border-top: 1px solid var(--line); } .next p { margin: 0 0 6px; color: var(--text-muted); font-size: var(--fs-13); } .next div { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 960px) { .tiles { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .tiles { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .q { min-height: 44px; font-size: var(--fs-14); } .answer { padding: 14px 16px 16px; } .bars { gap: 2px; } .rows li { grid-template-columns: minmax(0, 1fr); gap: 2px; } .rows i { width: calc(var(--h) * .7%); } .next div { display: grid; } .next .ui-btn { height: auto; min-height: 44px; justify-content: flex-start; text-align: left; white-space: normal; padding-block: 8px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><h1>December so far</h1><p id="lead">1 to 28 December, up to 2:40 pm today. Press a question to see its answer.</p></header>
+  <ul class="tiles" id="tiles" aria-label="Key figures"></ul>
+</main>
+
+<script>
+  /* An online shop, 1 to 28 December 2026, up to 2:40 pm on the 28th. The same numbers in every option of this type. */
+  const DAYS = {
+    sales: [[822,1002,1121,1748,1983,1747,958,1194,1503,1603,2183,2878,2155,1295,1364,2124,2493,2641,3856,2871,1849,2170,1654,1523,166,1257,1342,814], [731,939,912,937,2039,1850,1632,921,1094,1130,1344,2257,2840,2185,1092,1629,1943,1974,2475,3238,2817,1322,1559,985,129,954,2025,952]],
+    orders: [[10,14,15,21,28,22,13,15,17,19,28,33,28,15,17,25,30,36,49,38,25,27,21,19,2,16,20,9], [13,14,14,17,26,28,22,14,16,17,23,30,37,31,16,23,26,31,43,50,45,23,22,16,2,15,27,14]],
+    items: [[65,89,97,138,180,148,89,94,124,126,202,227,193,101,114,174,220,235,344,240,170,175,135,124,14,116,122,64], [69,80,75,90,168,153,132,75,92,101,124,191,234,196,101,146,160,172,224,279,238,120,132,88,12,87,164,77]],
+    returns: [[0,1,0,0,2,1,0,1,0,1,2,6,1,0,1,1,0,2,1,1,0,1,2,1,0,0,1,1], [1,0,0,1,0,1,1,0,1,0,1,1,2,0,0,1,1,0,1,2,1,0,1,0,0,1,1,0]],
+  };
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const sum = (a) => a.reduce((t, n) => t + n, 0);
+  const n0 = (n, d = 0) => n.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const dayName = (i, long) => { const d = ui.date.fromIso(`2026-12-${String(i + 1).padStart(2, '0')}`), w = ui.date.DAYS[d.getDay()]; return long ? `${w} ${i + 1} December` : `${w.slice(0, 3)} ${i + 1} Dec`; };
+
+  /* Every answer is worked out from the days above. Each question: the figure it belongs to, its words, and what comes back:
+     a finding, one or two sentences, a small chart, and the questions that follow from it. */
+  const dollars = (n) => `$${n0(Math.round(n))}`, now = (k) => DAYS[k][0], was = (k) => DAYS[k][1], pct = (a, b) => Math.round(Math.abs(a / b - 1) * 100), old = ui.state !== 'first-year';
+  const wd = (i) => ui.date.fromIso(`2026-12-${String(i + 1).padStart(2, '0')}`).getDay(), best = (v) => v.indexOf(Math.max(...v)), short = (i) => String(i + 1), listed = (a) => `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+  const byDay = (v, f, it) => ({ kind: 'bars', items: v.map((n, i) => ({ name: short(i), v: n, show: f(n), it: it.includes(i), label: innerWidth > 640 || i % 7 === 0 || (it.includes(i) && it.length < 3 && i % 7 > 1 && i % 7 < 6) })) });
+  const byWeekday = (k, f) => { const t = [1, 2, 3, 4, 5, 6, 0].map((w) => { const v = now(k).filter((_, i) => wd(i) === w); return { name: ui.date.DAYS[w], v: sum(v) / v.length }; }), hi = best(t.map((x) => x.v)); return [t, hi, { kind: 'bars', items: t.map((x, i) => ({ name: x.name.slice(0, 3), v: x.v, show: f(x.v), it: i === hi, label: true, all: true })) }]; };
+  const weeks = (v) => [0, 7, 14, 21].map((a) => sum(v.slice(a, a + 7))), WEEKS = ['1 to 7', '8 to 14', '15 to 21', '22 to 28'], pair = (a, b, f, names = ['This December', 'Last December']) => ({ kind: 'rows', items: [{ name: names[0], v: a, show: f(a), it: true }, { name: names[1], v: b, show: f(b) }] });
+  const S = sum(now('sales')), O = sum(now('orders')), I = sum(now('items')), R = sum(now('returns')), S0 = sum(was('sales')), O0 = sum(was('orders')), I0 = sum(was('items')), R0 = sum(was('returns'));
+  const Q = {
+    why: { of: 'sales', old: true, q: 'Why more than last year?', a() { const each = S / O, each0 = S0 / O0; return { t: 'Larger orders, not more of them', say: `There were ${O0 - O} fewer orders than last year, but each was worth ${dollars(each)} instead of ${dollars(each0)}. That made up for it and brought ${dollars(S - S0)} on top.`, c: pair(each, each0, dollars, ['Per order, this December', 'Per order, last December']), next: ['bigger', 'best', 'slower'] }; } },
+    best: { of: 'sales', q: 'Which days sold the most?', a() { const v = now('sales'), top = v.map((n, i) => [n, i]).sort((a, b) => b[0] - a[0]).slice(0, 3); return { t: `${dayName(top[0][1], true)}, with ${dollars(top[0][0])}`, say: `${listed(top.slice(1).map(([n, i]) => `${dayName(i)} (${dollars(n)})`))} came next. The three days brought ${Math.round(sum(top.map((x) => x[0])) / S * 100)}% of the month so far.`, c: byDay(v, dollars, top.map((x) => x[1])), next: ['weekday', 'peak', 'weeks'] }; } },
+    weekday: { of: 'sales', q: 'Which weekday sells best?', a() { const [t, hi, c] = byWeekday('sales', dollars), lo = t.reduce((a, x, i) => (x.v < t[a].v ? i : a), 0); return { t: `${t[hi].name}, with ${dollars(t[hi].v)} on average`, say: `${t[lo].name} is the weakest, with ${dollars(t[lo].v)}. Each weekday came four times this month, so one odd day still counts for a quarter.`, c, next: ['best', 'weeks'] }; } },
+    peak: { of: 'sales', q: 'What made 19 December so strong?', a() { const i = 18, each = now('sales')[i] / now('orders')[i]; return { t: `${now('orders')[i]} orders, twice as many as usual`, say: `An order was worth ${dollars(each)} that day, close to the usual ${dollars(S / O)}. So it was the number of orders, not their size. It was the last Saturday before Christmas.`, c: { kind: 'rows', items: [{ name: 'Orders on 19 December', v: now('orders')[i], show: n0(now('orders')[i]), it: true }, { name: 'Orders on a usual day', v: O / 28, show: n0(O / 28) }] }, next: ['bigger', 'busy'] }; } },
+    weeks: { of: 'sales', q: 'How did it go week by week?', a() { const w = weeks(now('sales')), hi = best(w); return { t: `${WEEKS[hi]} December was the best week`, say: `It brought ${dollars(w[hi])}, and the week after it ${dollars(w[hi + 1] ?? 0)}. The last week holds Christmas Day and is not over until tonight.`, c: { kind: 'rows', items: w.map((v, i) => ({ name: `${WEEKS[i]} December`, v, show: dollars(v), it: i === hi })) }, next: ['best', 'weekday'] }; } },
+    slower: { of: 'orders', old: true, q: 'When did we lose orders?', a() { const a = weeks(now('orders')), b = weeks(was('orders')), d = a.map((v, i) => v - b[i]), lo = d.indexOf(Math.min(...d)); return { t: `${WEEKS[lo]} December fell furthest behind`, say: `That week had ${-d[lo]} fewer orders than the same days last year. Over the whole month it is ${O0 - O} fewer.`, c: { kind: 'rows', items: [{ name: `${WEEKS[lo]}, this December`, v: a[lo], show: n0(a[lo]), it: true }, { name: `${WEEKS[lo]}, last December`, v: b[lo], show: n0(b[lo]) }] }, next: ['why', 'busy'] }; } },
+    busy: { of: 'orders', q: 'Which weekday is busiest?', a() { const [t, hi, c] = byWeekday('orders', (n) => n0(n)); return { t: `${t[hi].name}, with ${n0(t[hi].v)} orders on average`, say: `A usual day has ${n0(O / 28)}.`, c, next: ['slower', 'weekday'].filter((k) => old || k !== 'slower') }; } },
+    size: { of: 'items', q: 'How many items are in an order?', a() { const v = weeks(now('items')).map((n, i) => n / weeks(now('orders'))[i]); return { t: `${n0(I / O, 1)} items on average`, say: old ? `Last year it was ${n0(I0 / O0, 1)}. Week by week it moved between ${n0(Math.min(...v), 1)} and ${n0(Math.max(...v), 1)}.` : `Week by week it moved between ${n0(Math.min(...v), 1)} and ${n0(Math.max(...v), 1)}.`, c: { kind: 'rows', items: v.map((n, i) => ({ name: `${WEEKS[i]} December`, v: n, show: n0(n, 1), it: i === best(v) })) }, next: ['price', 'best'] }; } },
+    price: { of: 'items', q: 'What does an item bring in?', a() { return { t: `${ui.money(S / I)} on average`, say: old ? `Last year it was ${ui.money(S0 / I0)}. Net sales divided by items sold, after returns and discounts.` : 'Net sales divided by items sold, after returns and discounts.', c: old ? pair(S / I, S0 / I0, (n) => ui.money(n)) : null, next: ['size', 'best'] }; } },
+    bigger: { of: 'items', old: true, q: 'Are people buying more at once?', a() { return { t: I / O > I0 / O0 ? 'Yes, about one item more' : 'No', say: `An order holds ${n0(I / O, 1)} items, against ${n0(I0 / O0, 1)} last year. An item brings in ${ui.money(S / I)}, against ${ui.money(S0 / I0)}.`, c: pair(I / O, I0 / O0, (n) => `${n0(n, 1)} items`), next: ['size', 'price'] }; } },
+    rate: { of: 'returns', q: 'How many orders come back?', a() { return { t: `${n0(R / O * 100, 1)} in every 100`, say: `${R} returns on ${O} orders.${old ? ` Last year it was ${n0(R0 / O0 * 100, 1)} in every 100.` : ''} A return often belongs to an order from the month before.`, c: old ? pair(R / O * 100, R0 / O0 * 100, (n) => `${n0(n, 1)} in 100`) : null, next: ['when', 'without'] }; } },
+    when: { of: 'returns', q: 'On which day did most come back?', a() { const v = now('returns'), i = best(v); return { t: `${dayName(i, true)}, with ${v[i]} returns`, say: `No other day had more than ${Math.max(...v.filter((_, k) => k !== i))}. Without that day there were ${R - v[i]} returns${old ? `, against ${R0} in the whole of last year’s period` : ''}.`, c: byDay(v, (n) => n0(n), [i]), next: ['rate', 'without'] }; } },
+    without: { of: 'returns', q: 'Do returns follow the sales?', a() { const a = weeks(now('returns')), b = weeks(now('orders')); return { t: 'Not this month', say: `The week with the most orders, ${WEEKS[best(b)]} December, had ${a[best(b)]} returns. ${WEEKS[best(a)]} December had ${a[best(a)]}, and fewer orders.`, c: { kind: 'rows', items: a.map((v, i) => ({ name: `${WEEKS[i]} December`, v, show: `${v} returns`, it: i === best(a) })) }, next: ['when', 'rate'] }; } },
+  };
+  const FIGS = [['sales', 'Net sales', dollars(S), dollars(S0), ['why', 'best', 'weekday']], ['orders', 'Orders', n0(O), n0(O0), ['slower', 'busy']], ['items', 'Items sold', n0(I), n0(I0), ['size', 'price', 'bigger']], ['returns', 'Returns', n0(R), n0(R0), ['when', 'rate', 'without']]];
+  let on = null, home = null, trail = []; // on: the question that is answered. home: the tile whose answer is open
+  const offered = (l) => l.filter((k) => old || !Q[k].old);
+  $('#tiles').innerHTML = FIGS.map(([k, name, v, w, l]) => `<li class="tile" data-tile="${k}"><h2>${name}</h2><p class="big">${v}</p><p class="was">${old ? `${w} last year` : 'First December'}</p><ul class="qs" aria-label="Questions about ${name.toLowerCase()}">${offered(l).slice(0, 3).map((q) => `<li><button class="q" type="button" data-q="${q}" aria-expanded="false"><span>${Q[q].q}</span>${ui.icon('chevron-right', 'sm')}</button></li>`).join('')}</ul></li>`).join('');
+  const box = document.createElement('li'); box.className = 'answer'; box.id = 'answer'; box.tabIndex = -1; box.setAttribute('aria-labelledby', 'a-t');
+  function chart(c) {
+    if (!c) return ''; const hi = Math.max(...c.items.map((x) => x.v));
+    if (c.kind === 'rows') return `<ul class="rows">${c.items.map((x) => `<li class="${x.it ? 'is-it' : ''}"><span>${x.name}</span><div><i style="--h:${x.v / hi * 100}" aria-hidden="true"></i><b>${x.show}</b></div></li>`).join('')}</ul>`;
+    const few = c.items.filter((x) => x.it).length < 2 || innerWidth > 640; return `<ul class="bars">${c.items.map((x) => `<li class="${x.it ? 'is-it' : ''}"><i style="--h:${x.v / hi * 100}">${(x.it && (few || x.v === hi)) || (x.all && innerWidth > 640) ? `<b aria-hidden="true">${x.show}</b>` : ''}</i><span aria-hidden="true">${x.label ? x.name : ''}</span><span class="ui-sr">${c.items.length > 7 ? `${x.name} December` : x.name}: ${x.show}</span></li>`).join('')}</ul>`;
+  }
+  function paint() {
+    const r = Q[on].a(), next = offered(r.next).filter((k) => !trail.includes(k)).slice(0, 3);
+    box.innerHTML = `<div class="answer__top"><div><p>${Q[on].q}</p><h3 id="a-t">${r.t}</h3></div><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-shut aria-label="Close the answer">${ui.icon('x')}</button></div><p class="say">${r.say}</p>${chart(r.c)}<div class="next">${next.length || trail.length > 1 ? `<p>${next.length ? 'Ask next' : 'You have seen all of these'}</p>` : ''}<div>${trail.length > 1 ? `<button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-back>${ui.icon('arrow-left', 'sm')}Back</button>` : ''}${next.map((k) => `<button class="ui-btn ui-btn--sm" type="button" data-next="${k}">${Q[k].q}</button>`).join('')}</div></div>`;
+  }
+  /* The answer opens under the row of tiles that the pressed one stands in. */
+  function put() { const tiles = $$('.tile'), t = $(`[data-tile="${home}"]`), cols = getComputedStyle($('#tiles')).gridTemplateColumns.split(' ').length, last = tiles[Math.min(tiles.length - 1, Math.floor(tiles.indexOf(t) / cols) * cols + cols - 1)]; if (last.nextElementSibling !== box) last.after(box); }
+  function show() { $$('.tile').forEach((t) => t.classList.toggle('is-on', t.dataset.tile === home)); $$('.q').forEach((b) => { const is = on === b.dataset.q && b.closest('.tile').dataset.tile === home; b.setAttribute('aria-expanded', String(is)); if (is) b.setAttribute('aria-controls', 'answer'); else b.removeAttribute('aria-controls'); }); if (!on) return box.remove(); paint(); put(); }
+  const shut = () => { const k = trail[0], h = home; on = home = null; trail = []; show(); $(`[data-tile="${h}"] [data-q="${k}"]`)?.focus(); };
+  function ask(k) { on = k; show(); const r = Q[k].a(); ui.say(`${r.t}. ${r.say}`); box.scrollIntoView({ block: 'nearest', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); }
+  $('#tiles').addEventListener('click', (e) => {
+    const q = e.target.closest('[data-q]'), n = e.target.closest('[data-next]');
+    if (q) { const k = q.dataset.q, h = q.closest('.tile').dataset.tile; if (on === k && home === h) return shut(); home = h; trail = [k]; ask(k); }
+    if (n) { trail.push(n.dataset.next); ask(n.dataset.next); ui.settle(box); box.focus({ preventScroll: true }); }
+    if (e.target.closest('[data-back]')) { trail.pop(); ask(trail.at(-1)); box.focus({ preventScroll: true }); }
+    if (e.target.closest('[data-shut]')) shut();
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && on) { e.preventDefault(); shut(); } });
+  let wide = innerWidth; addEventListener('resize', () => { if (innerWidth === wide) return; wide = innerWidth; if (on) { const had = document.activeElement, i = box.contains(had) ? $$('button', box).indexOf(had) : -1; paint(); put(); if (i >= 0) $$('button', box)[i]?.focus(); } });
+  if (!old) $('#lead').textContent = 'The shop opened on 1 December. Questions about last year come next December.';
+  const start = { default: ['sales', ['best']], 'follow-up': ['sales', ['why', 'bigger']], 'first-year': ['returns', ['when']] }[ui.state === 'default' || !ui.state ? 'default' : ui.state]; if (start) { [home, trail] = start; on = trail.at(-1); show(); }
+</script>
+</body>
+</html>

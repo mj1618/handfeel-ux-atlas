@@ -3,7 +3,7 @@
 
 Answer how many are affected and how long it can wait; the priority follows from a grid.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Help desks, IT and bug reports, where many people file requests for one team.

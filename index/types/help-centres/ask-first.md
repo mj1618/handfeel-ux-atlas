@@ -93,8 +93,8 @@ One column. The field stays at the top of the page and its text is 16 px, so the
 - [Searchable FAQ](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages/searchable-faq.md) in FAQ pages: A search field on top narrows the questions as you type and marks the words.
 - [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.
 - Alternative to [Contact by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
+- Alternative to [Answer first, then contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/answer-first-then-contact.md) in Contact pages: Search or open an answer first. The ways to reach a person appear right after it.
 - Alternative to [Contact form with topic routing](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/contact-that-sorts.md) in Calls to action, newsletter and contact: Pick a topic above the message: it shows a quick answer, the right field and who will reply.
-- Alternative to [Help with an order](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/start-from-your-order.md): Pick the order it is about, then what is wrong. The answer has your dates and amounts.
 
 ## Tested by agents, not by people
 

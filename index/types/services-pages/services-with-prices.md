@@ -76,7 +76,7 @@ One column. A bar at the bottom shows the first totals and “See your list”, 
 
 ## Also consider
 
-- [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
+- [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans or lengths, see the full price and choose or change one.
 - [Service and price list page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/service-and-price-list-page.md) in Small business website pages: Every service with its time and price. Add one or more, see the total, then pick a time.
 - [Good, better, best packages](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/good-better-best.md) in Quotes and approvals by customers: Three versions side by side, extras to tick, and a total that follows.
 - Alternative to [Single service page](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages/single-service-page.md): One service in full: cost, what is in it, steps, who does it, with the enquiry beside it.

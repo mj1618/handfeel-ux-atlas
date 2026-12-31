@@ -3,7 +3,7 @@
  "name": "Address and place fields",
  "section": "inputs",
  "job": "Let someone give a correct address with little typing.",
- "summary": "Address form, autocomplete, current location, postcode, delivery check, saved, paste, map pin, where it happened.",
+ "summary": "Address form, autocomplete, location, postcode, delivery check, saved, paste, pin, map code, where it happened.",
  "usefulness": 80,
  "aka": [
   "address form",
@@ -43,7 +43,15 @@
   "where did it happen",
   "incident location",
   "report a location",
-  "describe the location"
+  "describe the location",
+  "plus code",
+  "map code",
+  "open location code",
+  "digital address",
+  "no street address",
+  "place without an address",
+  "grid reference",
+  "location code"
  ],
  "tags": [
   "address",
@@ -101,6 +109,11 @@
    "if": "You ask where something happened, not where to send something",
    "use": "say-where-it-happened",
    "because": "An address, a point or a description all count, so somebody on a road without house numbers can answer too."
+  },
+  {
+   "if": "Some people have no street and number: farms, building sites, new estates, countries without house numbers",
+   "use": "short-map-code",
+   "because": "Six characters and a town stand for a spot of 14 metres. They can be written on a gate or read out on the phone. Offer it beside the address form."
   }
  ],
  "compare": {
@@ -192,6 +205,14 @@
     "Works for any place",
     "Good, map slides sideways",
     "Map and address service"
+   ],
+   "short-map-code": [
+    "Type a code, check the map",
+    "About 7 characters and a town",
+    "Shows distance, warns when far",
+    "Works for any place",
+    "Good: map under the field",
+    "Open formula, and a map"
    ]
   }
  },
@@ -448,6 +469,30 @@
    "url": "https://github.com/alphagov/govuk-design-system/discussions/6205",
    "publisher": "GOV.UK Design System",
    "howUsed": "Which public services ask for a location, and why own location cannot be the only way",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Address pattern",
+   "url": "https://designsystem.digital.gov/patterns/create-a-user-profile/address/",
+   "publisher": "U.S. Web Design System",
+   "howUsed": "Asks for a Google Plus Code beside the usual parts of a physical address, with an example under the label.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Find and share a location using Plus Codes",
+   "url": "https://support.google.com/maps/answer/7047426?hl=en",
+   "publisher": "Google Maps Help",
+   "howUsed": "What the codes are for, such as deliveries and emergency services, and how people get theirs.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Open Location Code specification",
+   "url": "https://github.com/google/open-location-code/blob/main/Documentation/Specification/specification.md",
+   "publisher": "Google",
+   "howUsed": "The characters used, the size of a square and how a short code is completed with a town. The demo works by it.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1039,6 +1084,10 @@
     {
      "ref": "product-listings/deliver-to-bar",
      "as": "alternative"
+    },
+    {
+     "ref": "address-fields/short-map-code",
+     "as": "equivalent"
     }
    ],
    "path": "web/inputs/address-fields/use-my-location.html",
@@ -1714,7 +1763,12 @@
     "logistics",
     "projects"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "address-fields/short-map-code",
+     "as": "alternative"
+    }
+   ],
    "path": "web/inputs/address-fields/say-where-it-happened.html",
    "preview": "web/inputs/address-fields/previews/say-where-it-happened.jpg",
    "previewSize": [
@@ -1873,6 +1927,138 @@
     568
    ],
    "previewPhone": "web/inputs/address-fields/previews/point-on-the-map-phone.jpg"
+  },
+  {
+   "id": "short-map-code",
+   "name": "Short map code",
+   "usefulness": 28,
+   "idea": "No street address? Type a short code and a town, and the map shows the exact square.",
+   "bestFor": "Deliveries, visits and emergencies in places without street names or house numbers",
+   "avoidWhen": "Everybody has a street address: there it is one more field that people wonder about",
+   "tradeoffs": {
+    "gains": [
+     "Works where no address exists",
+     "Exact to a gate or a door",
+     "Short enough to write down or read out",
+     "The formula is open and needs no service"
+    ],
+    "costs": [
+     "Few people know their code, so they have to look it up",
+     "One wrong character is a different place",
+     "Post offices and older systems may not take it",
+     "Says nothing to a driver without a map"
+    ]
+   },
+   "seenIn": [
+    "U.S. Web Design System",
+    "Google Maps (Plus Codes)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "A field “Map code” with an example under it: six characters and a town",
+     "“Where do I find my code?”, which opens three short steps",
+     "A button that gets the code for where the person is",
+     "An optional line for the driver: “Green gate, second shed”",
+     "A small map with the square, and below it the distance and direction from the town",
+     "Deliver here"
+    ],
+    "flow": [
+     "Type or paste the code with a town",
+     "After a short pause the map shows the square and says “3.0 km north of Ashbridge”",
+     "Not the right spot: press the map. The square moves and the code in the field changes",
+     "Press Deliver here. The code stands there large, with the way to say it on the phone, Copy code and Change"
+    ],
+    "behaviour": [
+     "Accept small letters, spaces, a missing plus, and the full code of ten characters without a town. Tidy it when the person leaves the field",
+     "Codes use only 2 to 9 and C F G H J M P Q R V W X. Name the wrong character, and offer the likely one: B is 8, S is 5, Z is 2",
+     "A short code needs a town. Without one, show the towns nearby as buttons",
+     "The short code means the spot with that ending nearest to the town",
+     "More than 12 km from the town: warn that one wrong character moves the spot this far, but let it pass",
+     "A code that ends at the plus covers 275 metres. Ask for the last two characters",
+     "Complain only after a pause of a third of a second, and not at all about a code that is still too short",
+     "Keep the point, the code and the driver’s line. Do not turn it into an invented street address",
+     "Offer it as another way beside the address form, not as an extra field for everybody"
+    ],
+    "states": [
+     "Default: code found, square on the map",
+     "Empty",
+     "Wrong letter, with a button for the likely one",
+     "No town, with towns as buttons",
+     "Too short: how many characters are missing",
+     "Far away: the warning, and no map of that place",
+     "Chosen"
+    ],
+    "keyboard": [
+     "Enter in the field: Deliver here",
+     "Arrow keys on the map: move by one square, with Shift by five",
+     "Tab: field, steps, button, driver’s line, Deliver here, map"
+    ],
+    "phone": "The map stands right under the field, then the steps, the button and the driver’s line. Deliver here takes the full width.",
+    "a11y": [
+     "Distance and direction say in words what the map shows",
+     "Messages under the field are read out",
+     "The map has a name and works with arrow keys"
+    ],
+    "copy": [
+     "“For a place without a street address”, so that others pass it by",
+     "“Map codes never have the letter B. Is it 8?”",
+     "Say it on the phone as single characters: “8 3 W W plus H C”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "address-fields/use-my-location",
+     "how": "One press gives the code of where you stand"
+    },
+    {
+     "formFactor": "phone call",
+     "ref": "",
+     "how": "The caller reads out six characters and the town, and staff repeat them"
+    },
+    {
+     "formFactor": "paper",
+     "ref": "",
+     "how": "The code on a sign at the gate"
+    },
+    {
+     "formFactor": "car",
+     "ref": "",
+     "how": "The code goes into the navigation like an address"
+    }
+   ],
+   "alternatives": [
+    "address-fields/point-on-the-map",
+    "address-fields/use-my-location",
+    "address-fields/say-where-it-happened",
+    "address-fields/address-form"
+   ],
+   "states": [
+    "default",
+    "empty",
+    "wrong-letter",
+    "no-town",
+    "too-short",
+    "far-away",
+    "chosen"
+   ],
+   "height": 560,
+   "width": "container",
+   "apps": [
+    "logistics",
+    "commerce",
+    "health",
+    "support"
+   ],
+   "linkedFrom": [],
+   "path": "web/inputs/address-fields/short-map-code.html",
+   "preview": "web/inputs/address-fields/previews/short-map-code.jpg",
+   "previewSize": [
+    860,
+    480
+   ],
+   "previewPhone": "web/inputs/address-fields/previews/short-map-code-phone.jpg"
   }
  ],
  "created": "2026-12-28",

@@ -66,7 +66,7 @@ The lists stand under each other. In the table the label goes above its three va
 
 ## The same job elsewhere
 
-- phone: Levels as cards to swipe, the slider fixed on top. See [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
+- phone: Levels as cards to swipe, the slider fixed on top. See [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans or lengths, see the full price and choose or change one.
 - print: Two pages: give and take, then the table.
 - tablet: At a fair: move the slider together with the visitor.
 

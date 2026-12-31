@@ -3,8 +3,8 @@
 
 Let someone open any page or record, or start an action, without going through menus.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-8 options, most useful first. Usefulness 84 of 100, which is how likely a normal product needs this. Also called: command palette, command menu, command bar, cmd+k, ctrl+k, quick switcher, quick open, omnibox, global search, spotlight, slash commands, quick actions, action menu, ask bar, app launcher, app switcher, waffle menu, nine dots menu, universal search.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: launchers/answers-as-you-type.
+9 options, most useful first. Usefulness 84 of 100, which is how likely a normal product needs this. Also called: command palette, command menu, command bar, cmd+k, ctrl+k, quick switcher, quick open, omnibox, global search, spotlight, slash commands, quick actions, action menu, ask bar, app launcher, app switcher, waffle menu, nine dots menu, universal search, calculator in search, inline calculator, unit converter, currency converter, instant answers, command box, run any command.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the product is a set of separate apps: **App launcher grid** (`app-launcher`). People pick from what they see, in the same place each time.
 - If one request often changes many records: **AI command bar** (`ask-bar`). One sentence replaces selecting rows, and every change is shown first.
 - If the same short form is filled in many times a day: **Multi-step command palette** (`step-by-step-command`). Each question offers only what is possible, and one typed line can answer them all.
+- If people keep a calculator or a converter open next to your product: **Command palette that answers sums and conversions** (`answers-as-you-type`). The palette they already use gives the answer before Enter, ready to paste. Add it to the palette.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Command palette with action panel | Cmd+K, then Cmd+K again | Act on a found record | Very fast | Low: second layer is hidden | Good, with an Actions button | High: actions per record type |
 | Slash menu | / in the text | Insert blocks, facts, saved text | Very fast | Medium: needs a hint | Good, with an Insert bar | High: works at the cursor |
 | Quick actions sheet | A button, or a long press | Do the likely next thing | Fast: two taps for what is likely | High: everything is written out | Made for it | Medium: choosing likely actions |
+| Command palette that answers sums and conversions | Cmd+K, then a sum | Get a result, not a page | Very fast: answer while typing | Low: needs a hint | Good, a tap copies | Medium: reading sums, fresh rates |
 | App launcher grid | Nine-dot button | Change to another app | Medium: two presses, no typing | High: all apps in sight | Good, as a bottom sheet | Low |
 | AI command bar | Typing a sentence, on any page | Change many records at once | Fast for many, slow for one | Medium: limits are invisible | Good, also by dictation | High: AI, checks, undo |
 | Multi-step command palette | Cmd+K, then a command | Fill in a short form | Very fast when repeated | Medium: it asks each question | Works, a form is as good | Medium |
@@ -58,17 +60,22 @@ Type / while writing to insert a heading, a fact or saved text. Best for: Letter
 On a phone, one button opens a sheet with the most likely actions. Best for: Phone use between other things: at a front desk, on the way, with one hand. Avoid when: On a wide screen with a keyboard, or when you cannot tell what is likely next. In the test: The likely thing is one tap away and says why it is there. Anything else still works, a little slower.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/phone-quick-actions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/phone-quick-actions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/phone-quick-actions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/phone-quick-actions.html)
 
-### 6. App launcher grid (`app-launcher`)
+### 6. Command palette that answers sums and conversions (`answers-as-you-type`)
+
+Type a sum, a unit, a currency, a time or a date. The answer is the first row, Enter copies it. Best for: Products where people work with amounts, measures and dates all day: accounting, trade, clinics, travel. Avoid when: The result has to be kept and explained. Then it belongs in a field or a calculator of its own.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/answers-as-you-type.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/answers-as-you-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/answers-as-you-type-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/answers-as-you-type.html)
+
+### 7. App launcher grid (`app-launcher`)
 
 Press the nine-dot button and pick an app from a grid of icons. Best for: Suites of five or more separate apps, where each app needs the full width and has no shared sidebar. Avoid when: The product is one app with sections: a sidebar shows them all the time and saves a press. Take app-home-pages/app-launcher-tiles when choosing an app is the first page after sign-in; this one when people switch apps from any page. In the test: Calm and obvious for changing apps. For a record or an action it is only the first step of the way.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/app-launcher.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/app-launcher.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/app-launcher-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/app-launcher.html)
 
-### 7. AI command bar (`ask-bar`)
+### 8. AI command bar (`ask-bar`)
 
 Type what you want in plain words, check the proposed changes, confirm. Best for: Changes that touch many records and are awkward to select by hand: move a whole day, remind everybody who owes. Avoid when: One record and one action: a button is faster. Also when a wrong guess cannot be undone or checked at a glance. In the test: The only one that moved a whole day, and it showed every clash first. For one small thing the confirmation feels like a detour.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/ask-bar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/ask-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/ask-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/ask-bar.html)
 
-### 8. Multi-step command palette (`step-by-step-command`)
+### 9. Multi-step command palette (`step-by-step-command`)
 
 Pick a command, and the same box asks for each detail in turn. Best for: Short forms filled in many times a day by the same people: book, move, take a payment, check in. Avoid when: More than four parts, long text, or parts people need to compare side by side: use a form. In the test: Like dictating a booking: each question offers only what is free, and the whole line can be typed at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/step-by-step-command.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/step-by-step-command.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/step-by-step-command-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/step-by-step-command.html)
@@ -88,6 +95,7 @@ Pick a command, and the same box asks for each detail in turn. Best for: Short f
 - Taking a browser or screen reader shortcut, or acting on single letters while somebody types in a field.
 - Deleting or sending on the first Enter with no undo, or proposing to send something when people only asked to see it.
 - A launcher with no visible button, which touch users and newcomers never find.
+- Answering a number that was meant as a record. 2041 is an invoice: only work something out when there is a sign, a unit or a place.
 
 ## Test results
 
@@ -124,6 +132,6 @@ Goals:
 
 ## Often used with it
 
-[App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Phone navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [New button and create menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create.md)
+[App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Phone navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [New button and create menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=launchers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.json

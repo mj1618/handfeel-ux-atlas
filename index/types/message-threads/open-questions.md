@@ -3,7 +3,7 @@
 
 Questions to you stay on top of the chat until you answer them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. In other chats a question scrolls away like any line, and unread marks clear when it was seen, not when it was answered. Here a question to a named person stays in a list for both sides until it is answered, and the pair is kept. Closest: add-ons for team chats that remind about messages without a reply; they work beside the chat, not in it. It fails when it guesses wrongly, so the person who asks sees a tick before sending, and anybody can add or take off a question.
@@ -92,6 +92,7 @@ Same order, without faces in the list. The tabs share the width. "Hide questions
 - [AI summary inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/summary-first.md) in Inbox pages: A page of things to do and to know, each linked to its message.
 - Alternative to [Mentions and replies inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-home-pages/mentions-inbox.md) in Team chat home pages: One list of messages that name you, answer you or are written only to you.
 - Alternative to [Remind me if no reply](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders/only-if-nobody-answered.md) in Reminders and appointment reminders: Send a message or invoice; it only comes back to you if no reply or payment arrives.
+- Alternative to [Private notes between the emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/private-notes-between-mails.md): Write a note to yourself between two emails: a phone call, a number, a photo. Only you see it.
 
 ## Tested by agents, not by people
 

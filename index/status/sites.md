@@ -18,7 +18,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Landing page designs `landing-page-designs` | page | 74 | reviewed | `landing-page-designs` | 6 of 6 | Give a whole landing page one clear look |
 | Customer logo strip `logo-wall` | section | 74 | reviewed | `proof-sections` | 1 of 5 | Shows which known firms use it |
 | Privacy policy page `privacy-policy-page` | page | 73 | reviewed | `policy-pages` | 3 of 4 | What data is kept, why, and the reader's rights |
-| Contact form `contact-form` | section | 72 | reviewed | `contact-pages` | 0 of 4 | Send a message to a business |
+| Contact form `contact-form` | section | 72 | built | `contact-pages` | 0 of 4 | Send a message to a business |
 | Feature section `feature-section` | section | 72 | reviewed | `feature-sections` | 6 of 9 | What it does, in short parts a visitor can scan |
 | How it works section `how-it-works-section` | section | 72 | reviewed | `feature-sections` | 2 of 8 | Three to five steps from start to result |
 | Terms page `terms-page` | page | 72 | reviewed | `policy-pages` | 3 of 3 | Rules of use, readable and findable |
@@ -44,7 +44,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Software product website `software-website` | page | 64 | reviewed | `landing-pages` `landing-page-designs` | 4 of 4 | Whole site: what it does, prices, proof, sign-up |
 | Whole storefront flow `storefront-screen` | flow | 64 | reviewed | `storefront-screen` | 6 of 6 | Finding, choosing and buying in one go |
 | Appointment booking screens `booking-screen` | screen | 63 | reviewed | `booking-screen` | 5 of 5 | Booking for customers and the desk that receives them |
-| Features page `features-page` | page | 63 | reviewed | `feature-sections` | 1 of 4 | All features, or one in depth |
+| Features page `features-page` | page | 63 | reviewed | `feature-sections` | 2 of 4 | All features, or one in depth |
 | Long text section `long-text-section` | section | 62 | built | `content-sections` | 6 of 6 | Explains something at length on a page and keeps it readable |
 | Video section `video-section` | section | 61 | built | `videos-in-pages` | 5 of 5 | A film about the product or place inside a page |
 | Opening hours `opening-hours` | component | 60 | reviewed | `local-business-pages` `footers` | 2 of 8 | Open now or not, times per day and exceptions |

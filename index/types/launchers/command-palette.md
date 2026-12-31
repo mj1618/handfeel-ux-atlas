@@ -3,7 +3,7 @@
 
 Press Cmd+K, type a few letters, and open a page or start an action.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Products people use all day, with more pages, records and actions than a sidebar can show.

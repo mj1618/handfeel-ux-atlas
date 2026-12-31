@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type a phone number, pay on the phone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  :is(h1, h2):focus { outline: 0; }
+  .bar { height: 60px; border-bottom: 1px solid var(--line); }
+  .bar > div { width: min(1080px, 100% - 64px); height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); color: var(--text); text-decoration: none; min-height: 44px; }
+  .mark { width: 24px; height: 24px; flex: none; color: var(--accent); }
+  .link { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: pointer; min-height: 24px; flex: none; }
+  .link:hover { text-decoration-thickness: 2px; }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .end { margin-left: auto; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: var(--fw-medium); }
+  .page { width: min(1080px, 100% - 64px); margin: 0 auto; padding: var(--sp-8) 0 var(--sp-16); display: grid; grid-template-columns: minmax(0, 1fr) 368px; gap: var(--sp-6) 72px; align-items: start; }
+  .page > header { grid-column: 1 / -1; }
+  .side { position: sticky; top: var(--sp-6); padding: var(--sp-5) var(--sp-6) var(--sp-6); border-radius: var(--r-lg); background: var(--surface-2); }
+  .side summary { display: none; }
+  .pic { width: 52px; height: 52px; flex: none; border-radius: var(--r-md); background: var(--surface); }
+  .lines { margin: var(--sp-4) 0 0; padding: 0; list-style: none; display: grid; gap: var(--sp-3); }
+  .lines > li { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; }
+  .lines b { display: block; font-weight: var(--fw-medium); } .lines small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .cut { margin-top: var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--line-press); }
+  .code { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2); }
+  .code .ui-error { grid-column: 1 / -1; margin: 0; }
+  .side .ui-totals__sum { border-top-color: var(--line-press); border-bottom: 0; padding-bottom: 0; margin-top: 2px; }
+  .card4 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-4); }
+  .card4 > .ui-field { grid-column: span 6; } .card4 > .is-3 { grid-column: span 3; }
+  .pays { border: 1px solid var(--line-press); border-radius: var(--r-md); }
+  .pays > div + div { border-top: 1px solid var(--line); }
+  .pays > div > .ui-choice { padding: 11px 12px; align-items: center; } .pays .ui-choice .ui-radio { margin-top: 0; }
+  .pays__body { padding: 4px 12px 16px; }
+  .ways > .ui-choice { align-items: center; } .ways > .ui-choice .ui-radio { margin-top: 0; }
+  .done { max-width: 620px; } .done > * + * { margin-top: var(--sp-4); }
+  [hidden] { display: none !important; }
+  @media (max-width: 860px) {
+    .page { width: calc(100% - 32px); padding: 0 0 var(--sp-12); grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+    .bar > div { width: calc(100% - 32px); }
+    .side { position: static; order: -1; margin: 0 -16px; padding: 0 16px; border-radius: 0; border-bottom: 1px solid var(--line); }
+    .side summary { display: flex; align-items: center; gap: 6px; min-height: 52px; cursor: pointer; list-style: none; } .side summary::-webkit-details-marker { display: none; }
+    .side summary b { margin-left: auto; font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .side details[open] summary .ui-icon { rotate: 180deg; }
+    .side details[open] { padding-bottom: var(--sp-5); } .side h2 { display: none; } .side .lines { margin-top: var(--sp-1); }
+  }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .link { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; } }
+  .pay { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: 0 48px; align-items: start; } .step { display: grid; gap: var(--sp-5); min-width: 0; align-content: start; } .step h1 + p { margin-top: 4px; }
+  .num { display: grid; gap: var(--sp-3); } .step .ui-btn--xl { justify-self: stretch; } .or { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .code2 { display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); } .code2 b { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .wait { display: flex; align-items: center; gap: 10px; } .wait .ui-spinner { flex: none; }
+  /* the phone beside the page: a drawing that works, so both ends can be tried */
+  .phone { display: grid; gap: 10px; } .phone > p { text-align: center; } .shell { position: relative; display: grid; height: 470px; padding: 8px; border-radius: 32px; background: color-mix(in oklab, var(--text) 86%, var(--surface)); } .screen { display: flex; flex-direction: column; min-height: 0; border-radius: 25px; background: var(--surface); overflow: hidden; }
+  .idle { display: grid; place-content: center; justify-items: center; gap: 10px; height: 100%; padding: 20px; text-align: center; background: var(--surface-2); color: var(--text-muted); } .idle b { color: var(--text); font-size: 40px; line-height: 48px; font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
+  .app { display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0; padding: 18px 14px 14px; overflow-y: auto; } .app__top { text-align: center; } .app__top b { display: block; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .app dl { margin: 0; display: grid; } .app dl > div { padding: 8px 0; border-top: 1px solid var(--line); } .app dt { font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); } .app dd { margin: 0; font-size: var(--fs-13); line-height: 18px; } .app .ui-select { display: block; margin-top: 4px; }
+  .app__do { display: grid; gap: 8px; margin-top: auto; position: sticky; bottom: 0; background: inherit; } .rise { animation: rise var(--dur-3) var(--ease-out); } @keyframes rise { from { translate: 0 40px; opacity: 0; } }
+  .only { display: none; }
+  @media (min-width: 861px) and (max-width: 1060px) { .page { gap: var(--sp-6) 40px; grid-template-columns: minmax(0, 1fr) 320px; } .pay { gap: 0 28px; } }
+  @media (max-width: 960px) { .pay { grid-template-columns: minmax(0, 1fr); } .phone { display: none; } .only { display: grid; } .wide { display: none !important; } #app .app { padding: 0; } #app .app dd, #app .app dt { font-size: var(--fs-14); line-height: 20px; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="p-mugs" viewBox="0 0 64 64"><ellipse cx="33" cy="51" rx="23" ry="2.500" fill="var(--a-shade)"/><path d="M28 17h20v18a5 5 0 0 1-5 5H33a5 5 0 0 1-5-5z" fill="var(--a-main)"/><path d="M48 21h2.500a4.500 4.500 0 0 1 0 9H48" fill="none" stroke="var(--a-main)" stroke-width="3"/><path d="M13 27h24v18a6 6 0 0 1-6 6H19a6 6 0 0 1-6-6z" fill="var(--a-sun)"/><path d="M13 27h24v9c-3 3-5-1-8 1s-5 2-8 0-5 1-8-1z" fill="var(--a-paper)"/><path d="M13 31.500h-2.500a4.500 4.500 0 0 0 0 9H13" fill="none" stroke="var(--a-sun)" stroke-width="3"/><path d="M13 27h24" stroke="var(--a-line)" stroke-width="1.500"/></symbol>
+  <symbol id="p-pan" viewBox="0 0 64 64"><ellipse cx="28" cy="49" rx="20" ry="2.500" fill="var(--a-shade)"/><path d="M44 31h13a2.500 2.500 0 0 1 0 5H44z" fill="var(--a-ink)"/><path d="M10 27h36v14a7 7 0 0 1-7 7H17a7 7 0 0 1-7-7z" fill="var(--a-warm)"/><rect x="8" y="24" width="40" height="5" rx="2.500" fill="color-mix(in oklab, var(--a-warm) 70%, var(--a-ink))"/><path d="M14 24c2-6 26-6 28 0z" fill="color-mix(in oklab, var(--a-warm) 82%, var(--a-paper))"/><circle cx="28" cy="17" r="2.500" fill="var(--a-ink)"/></symbol>
+  <symbol id="p-spoons" viewBox="0 0 64 64"><ellipse cx="32" cy="55" rx="22" ry="2.500" fill="var(--a-shade)"/><g stroke-linecap="round" stroke-width="3.500" fill="none"><path d="M17 27l4 25" stroke="var(--a-sun)"/><path d="M32 27v25" stroke="var(--a-warm)"/><path d="M47 27l-4 25" stroke="var(--a-sun)"/></g><ellipse cx="16" cy="19" rx="6" ry="9" transform="rotate(-9 16 19)" fill="var(--a-sun)"/><path d="M26 10h12v15a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4z" fill="var(--a-warm)"/><path d="M30 14v9M34 14v9" stroke="var(--a-paper)" stroke-width="1.800" stroke-linecap="round"/><ellipse cx="48" cy="19" rx="6" ry="9" transform="rotate(9 48 19)" fill="var(--a-sun)"/></symbol>
+</svg>
+<header class="bar"><div><a class="brand" href="#shop" data-away="the shop"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="currentColor"/><path d="M8 17V7l8 10V7" fill="none" stroke="var(--surface)" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>Northgate Kitchen</a><a class="ui-btn ui-btn--ghost" href="#basket" data-away="the basket" data-gone><i data-ui-icon="cart"></i>Back to basket</a></div></header>
+<main class="page">
+  <div id="main"><div class="pay"><section class="step" id="step"></section><aside class="phone" id="phone" aria-label="The customer’s phone"><div class="shell"><div class="screen" id="screen"></div></div><p class="fine">What the phone shows</p></aside></div></div>
+  <aside class="side" id="sum" aria-label="Your order"></aside>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="app" aria-label="Payment app on this phone" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body" id="appbody"></div></dialog>
+<script>
+  /* ---- The shop and the order. Every option of this type shows the same ones. ---- */
+  const byId = (id) => document.getElementById(id), icon = ui.icon, money = ui.money, esc = ui.escape;
+  const ITEMS = [
+    { pic: 'pan', name: 'Enamel saucepan', note: '2 litres, red, with lid', qty: 1, each: 84 },
+    { pic: 'mugs', name: 'Set of two mugs', note: 'Blue and sand, 300 ml', qty: 1, each: 38 },
+    { pic: 'spoons', name: 'Set of three wooden spoons', note: 'Beech, 30 cm', qty: 1, each: 24 }];
+  const pic = (name) => `<svg class="ui-art pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-${name}"/></svg>`;
+  const lineList = () => `<ul class="lines">${ITEMS.map((i) => `<li>${pic(i.pic)}<div><b>${i.name}</b><small>${i.note}${i.qty > 1 ? `, ${i.qty} of them` : ''}</small></div><span class="ui-num">${money(i.qty * i.each)}</span></li>`).join('')}</ul>`;
+  const goods = () => ITEMS.reduce((n, i) => n + i.qty * i.each, 0);
+  document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (!a) return; e.preventDefault(); ui.toast(`This would open ${a.dataset.away}.${byId('ok') ? '' : ' What you typed is kept.'}`, { kind: 'info' }); });
+  /* ---- This option: the number goes to the payment service, which rings the phone. The page only waits. ---- */
+  const WAYS = { standard: ['Wed 6 to Fri 8 January', 'Standard', 9.5], express: ['Thu 31 December, by 6 pm', 'Express', 16.5] }, HOME = 'Unit 3, 14 Tannery Lane, Fitzroy VIC 3065';
+  const LIFE = 300, CODE = '47'; let step, number, way, left, clock, timer, busy, bad, told;
+  const total = () => goods() + WAYS[way][2], narrow = matchMedia('(max-width: 960px)');
+  const digits = (v) => v.replace(/[^\d+]/g, '').replace(/^\+?61/, '0'), pretty = (d) => d.replace(/^(\d{4})(\d{0,3})(\d{0,3}).*/, (_, a, b, c) => [a, b, c].filter(Boolean).join(' '));
+  const wrong = (d) => !d ? 'Type your mobile number' : !/^04/.test(d) ? 'A mobile number starts with 04 or +61 4' : d.length !== 10 ? `A mobile number has 10 digits, this one has ${d.length}` : '';
+  const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  const card = `<button class="link" type="button" data-do="card">Pay by card instead</button>`;
+  const note = (kind, sign, title, text) => `<div class="ui-alert ui-alert--${kind}" role="alert">${icon(sign)}<div class="ui-alert__body"><p class="ui-alert__title">${title}</p><p>${text}</p></div></div>`;
+  const form = (label = 'Send to my phone', main = true) => `<form class="num" id="form" novalidate><div class="ui-field"><label class="ui-label" for="tel">Mobile number</label><input class="ui-input ui-input--xl" id="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="0412 345 678" value="${esc(number ? pretty(number) : '')}" aria-describedby="tel-h tel-e"${bad ? ' aria-invalid="true"' : ''}><p class="ui-error" id="tel-e"${bad ? '' : ' hidden'}>${icon('alert', 'sm')}<span>${bad || ''}</span></p><p class="ui-help" id="tel-h">Used for this payment only. We do not keep it.</p></div><button class="ui-btn ui-btn--xl${main ? ' ui-btn--primary' : ''}" id="send">${label}</button></form>`;
+  const SAID = {
+    declined: () => note('warn', 'x-circle', 'You declined it on your phone', 'Nothing was paid. Your basket is as it was.'),
+    expired: () => note('warn', 'clock', 'The request ran out after 5 minutes', 'Nothing was paid. Send it again when you have your phone.'),
+    'no-app': () => note('bad', 'alert', `${pretty(number)} has no payment app`, 'Check the number, or pay by card. Nothing was sent.') };
+  function draw(focus) {
+    const s = byId('step');
+    if (step === 'waiting') s.innerHTML = `<div><h1 id="h" tabindex="-1">Approve it on your phone</h1><p>We sent ${money(total())} to <b class="ui-num">${pretty(number)}</b>. Open the notification.</p></div><div class="code2"><b>${CODE}</b><p>Your phone must show the same number. If it does not, decline.</p></div><p class="wait"><span class="ui-spinner" role="img" aria-label="Waiting"></span><span>Waiting for you, <span class="ui-num" id="clock">${mmss(left)}</span> left</span></p><div class="or"><button class="link" type="button" data-do="again">${told ? 'Sent again' : 'Send it again'}</button><button class="link" type="button" data-do="number">Use another number</button>${card}</div>`;
+    else if (step === 'paid') s.innerHTML = `<div class="done"><h1 id="h" tabindex="-1">Order 4471 is paid</h1><p>Thank you, Noor. The receipt is in your app and on its way to noor@abernathy.example.</p><dl class="ui-dl ui-dl--rows"><div><dt>Arrives</dt><dd>${WAYS[way][0]}</dd></div><div><dt>Goes to</dt><dd>${HOME}</dd></div><div><dt>Paid</dt><dd class="ui-num">${money(total())}, on your phone</dd></div></dl></div>`;
+    else { const again = step !== 'number'; s.innerHTML = `<div><h1 id="h" tabindex="-1">Pay with your phone</h1><p class="ui-muted">Your payment app knows your address and card, so there is nothing else to fill in.</p></div>${SAID[step]?.() || ''}
+      <div class="only num"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-do="here">${icon('mobile')}Open the payment app</button><div class="ui-divider ui-divider--label">or on another phone</div></div>${form(again && step !== 'no-app' ? 'Send again' : 'Send to my phone', !narrow.matches)}<div class="or">${card}</div>`; }
+    drawPhone(); drawSum(); if (focus) byId(focus)?.focus({ preventScroll: true });
+  }
+  const app = (here) => `<div class="app rise"><div class="app__top"><span class="fine">Pay Northgate Kitchen</span><b>${money(total())}</b>${here ? '' : `<span class="fine">Number <strong>${CODE}</strong></span>`}</div><dl><div><dt>Deliver to</dt><dd>Noor Abernathy<br>${HOME}</dd></div><div><dt>Delivery</dt><dd><span class="ui-select ui-select--sm"><select data-way aria-label="Delivery">${Object.entries(WAYS).map(([k, w]) => `<option value="${k}"${k === way ? ' selected' : ''}>${w[1]}, ${money(w[2])}</option>`).join('')}</select></span></dd></div><div><dt>Pay with</dt><dd>Visa ending 2209</dd></div></dl><div class="app__do"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-do="approve">Approve</button><button class="ui-btn" type="button" data-do="decline">Decline</button></div></div>`;
+  const idle = (sign, text) => `<div class="idle"><b>9:41</b>${sign ? icon(sign) : ''}<span>${text}</span></div>`;
+  function drawPhone() { byId('screen').innerHTML = step === 'waiting' ? app() : idle(...{ paid: ['check-circle', `Paid ${money(total())}`], declined: ['x-circle', 'Declined'], expired: ['clock', 'The request has ended'] }[step] || ['bell', 'The request appears here']); if (byId('app').open) byId('appbody').innerHTML = app(true); }
+  function drawSum() { const open = byId('sum').querySelector('details')?.open, wide = matchMedia('(min-width: 861px)').matches; byId('sum').innerHTML = `<details ${wide || open ? 'open' : ''}><summary>${icon('chevron-down', 'sm')}<span>Your order, ${ITEMS.length} items</span><b>${money(total())}</b></summary><h2>Your order</h2>${lineList()}<dl class="ui-totals cut"><dt>Items</dt><dd>${money(goods())}</dd><dt>Delivery, ${WAYS[way][1].toLowerCase()}</dt><dd>${money(WAYS[way][2])}</dd><div class="ui-totals__sum"><dt>Total</dt><dd>${money(total())}</dd></div></dl><p class="fine">Includes GST of ${money(total() / 11)}</p></details>`; }
+  const stop = () => { clearInterval(clock); clearTimeout(timer); busy = false; };
+  function wait(focus) { stop(); step = 'waiting'; left = LIFE; clock = setInterval(() => { left--; const c = byId('clock'); if (c) c.textContent = mmss(left); if (left === 60) ui.say('One minute left to approve it on your phone'); if (left <= 0) end('expired'); }, 1000); draw(focus && 'h'); if (focus) ui.say(`Sent to ${pretty(number)}. Approve it on your phone. It must show ${CODE}`); }
+  function end(what) { stop(); step = what; if (byId('app').open) ui.close('app'); draw(); setTimeout(() => byId(what === 'no-app' ? 'tel' : 'h')?.focus({ preventScroll: true }), 40); if (what === 'paid') { document.title = 'Order 4471 is paid'; ui.say(`Paid ${money(total())}`); } }
+  function send() { const b = byId('send'), t = byId('tel'); if (busy) return; number = digits(t.value); bad = wrong(number); if (bad) { t.setAttribute('aria-invalid', 'true'); byId('tel-e').hidden = false; byId('tel-e').lastElementChild.textContent = bad; t.focus(); return; } busy = true; told = false; b.setAttribute('aria-busy', 'true'); timer = setTimeout(() => { busy = false; number.endsWith('110') ? end('no-app') : wait(true); }, 800); }
+  byId('step').addEventListener('submit', (e) => { e.preventDefault(); send(); });
+  byId('step').addEventListener('input', (e) => { if (e.target.id !== 'tel' || !bad) return; bad = wrong(digits(e.target.value)); if (!bad) { e.target.removeAttribute('aria-invalid'); byId('tel-e').hidden = true; } });
+  byId('step').addEventListener('change', (e) => { if (e.target.id === 'tel' && !wrong(digits(e.target.value))) ui.write(e.target, pretty(digits(e.target.value))); });
+  document.addEventListener('change', (e) => { if (!e.target.matches('[data-way]')) return; way = e.target.value; const inApp = !!e.target.closest('#app'); draw(); (inApp ? byId('appbody') : byId('screen')).querySelector('[data-way]').focus(); ui.say(`Total ${money(total())}`); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-do]'); if (!b || b.getAttribute('aria-busy') === 'true') return; const d = b.dataset.do;
+    if (d === 'card') ui.toast('This would open the card form. Your order is kept.', { kind: 'info' });
+    if (d === 'number') { stop(); step = 'number'; draw('tel'); byId('tel').select(); }
+    if (d === 'again') { told = true; wait(); byId('step').querySelector('[data-do="again"]').focus(); ui.say('Sent again. The first request no longer works.'); setTimeout(() => { told = false; const x = byId('step').querySelector('[data-do="again"]'); if (x) x.textContent = 'Send it again'; }, 4000); }
+    if (d === 'here') { byId('appbody').innerHTML = app(true); ui.open('app', b); }
+    if (d === 'approve') { b.setAttribute('aria-busy', 'true'); timer = setTimeout(() => end('paid'), 900); }
+    if (d === 'decline') end('declined');
+  });
+  narrow.addEventListener('change', () => { if (byId('tel')) number = digits(byId('tel').value); draw(); });
+  function begin(s) { stop(); if (byId('app').open) ui.close('app'); way = 'standard'; bad = ''; told = false; number = s === 'default' ? '' : s === 'no-app' ? '0491570110' : '0491570156'; if (s === 'waiting') return wait(); step = s === 'default' ? 'number' : s; draw(); }
+  document.addEventListener('ui:state', () => begin(ui.state)); begin(ui.state);
+</script>
+</body>
+</html>

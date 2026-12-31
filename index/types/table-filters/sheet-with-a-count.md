@@ -3,7 +3,7 @@
 
 One button opens all filters in a sheet; "Show 34 companies" applies them.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
 Rebuild it with the product's own components. 
 
 - Best for: Any list with several filters on a phone, and slow lists where each change costs a wait

@@ -3,7 +3,7 @@
 
 See which kinds sent the most last week, how many you opened, and turn those down.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Settings ask people to guess: nobody knows how much a switch will send, or what they would miss without it. This page starts from what was sent, turns the loudest kinds down in one press, and replays last week under the new choice before saving. Closest: Gmail’s list of senders by how often they write, without summaries, opened counts or a before and after. It could fail when last week was unusual, or when people read notifications without opening them.
@@ -84,6 +84,7 @@ Each kind is a block: name and “opened 1 of 46”, the bar with its count, the
 - [Notification switch list](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/switch-list.md): One switch for each kind of notification, and all go to the same places.
 - [Grouped notifications](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
 - Alternative to [Unsubscribe page](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/from-the-message.md): A link in the email opens a page to stop that kind, or get it less often.
+- Alternative to [Change from the notification itself](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/changed-from-the-message.md): Open the menu beside a notification and choose how often that kind comes: each, daily, weekly, never.
 - Alternative to [Manage subscriptions by sender](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/manage-by-sender.md) in Inbox pages: One row per sender with how much they send. Unsubscribe or clear all their mail in one press.
 
 ## Tested by agents, not by people

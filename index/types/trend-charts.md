@@ -3,8 +3,8 @@
 
 See how a number changes over time, and read any point exactly.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: trend-charts/bars-and-line.
-10 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: line chart, line graph, area chart, time series, trend chart, multi-line chart, year over year chart, small multiples, annotated chart, forecast chart, chart with range slider, stacked area chart, stacked area graph, 100% stacked area chart, indexed chart, rebased chart, percent change chart, growth comparison chart, combo chart, combination chart, bar and line chart, column and line chart, dual axis chart, two axis chart.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: trend-charts/bars-and-line, trend-charts/find-one-line-among-many.
+11 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: line chart, line graph, area chart, time series, trend chart, multi-line chart, year over year chart, small multiples, annotated chart, forecast chart, chart with range slider, stacked area chart, stacked area graph, 100% stacked area chart, indexed chart, rebased chart, percent change chart, growth comparison chart, combo chart, combination chart, bar and line chart, column and line chart, dual axis chart, two axis chart, highlight a line, search in a chart, find a series, one line in colour, grey lines chart, spaghetti chart.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the next question is always why it jumped: **Annotated line chart** (`with-what-happened`). In the test it was the only one that gave the reason for a jump: the note stands at the point itself.
 - If somebody has to plan stock, staff or cash: **Forecast chart with range** (`what-may-come`). A likely range shows how far off the plan may be. It says little about the past, so keep another chart beside it.
 - If people ask about any stretch of days in long data: **Line chart with range zoom** (`zoom-into-a-stretch`). In the test it was the only one that could add up 10 May to 20 June. It has more controls than the others.
+- If there are dozens of lines and each reader looks for their own one: **Line chart with one line highlighted by search** (`find-one-line-among-many`). Typing two letters lights the line up, and the grey rest shows whether it is large or small. Small charts take many screens for that.
 
 ## Compare
 
@@ -29,6 +30,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Multi-line chart with direct labels | Which one grows, which shrinks? | Two to six, rest grey | Point: values beside the names | Only says it is unfinished | One series per name | Good up to five |
 | Combo chart | How do two numbers go together? | Bars and one line | Point: both, and their result | Only says it is unfinished | Two numbers per period | Good, both scales stay |
 | Stacked area chart | What is the total made of? | Two to five bands, rest grey | Point: amount and share of each | Only says it is unfinished | Parts that add up, none negative | Good up to five |
+| Line chart with one line highlighted by search | Where does mine stand? | Dozens in grey, a few lit | Point: the lit lines | Only says it is unfinished | One series per name | Good, names beside the chart |
 | Annotated line chart | Why did it jump? | One | Point, or press a note | Only if somebody wrote a note | Somebody who writes notes | Good, with a list below |
 | Small multiples | Which one behaves differently? | Seven to forty | Point once: all, and the sum | Open one: year before in grey | One series per name | Good, but long |
 | Forecast chart with range | What comes next? | One, and a range | Point: forecast and range | Yes: inside the range or not | A full year or more | Good, but only 13 past weeks |
@@ -62,27 +64,32 @@ Bars for one number, a line for another, on the same months, each with its own n
 Coloured bands add up to the total; press a band to put it at the bottom. Best for: Two to five parts of one total over at least ten or so dates: sales by channel, costs by kind, visits by source, storage by team. Avoid when: Each part matters by itself, parts overtake each other, or values can be negative: use lines. Fewer than about ten dates: use stacked columns. In the test: The whole comes first, the parts follow with amount and share. By eye you can trust the top and the bottom, for the rest you point.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/stacked-area.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/stacked-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/stacked-area-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/stacked-area.html)
 
-### 6. Annotated line chart (`with-what-happened`)
+### 6. Line chart with one line highlighted by search (`find-one-line-among-many`)
+
+All lines are grey. Type a name and its line lights up, with the rest still there to compare. Best for: Dozens of products, shops or people on one chart, where each reader looks for a certain one. Avoid when: There are six lines or fewer: name them all at their ends instead.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/find-one-line-among-many.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/find-one-line-among-many.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/find-one-line-among-many-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/find-one-line-among-many.html)
+
+### 7. Annotated line chart (`with-what-happened`)
 
 Notes above the line mark what happened; press one to compare before and after. Best for: Explaining jumps to people who were not there: launches, price changes, outages, campaigns. Avoid when: Nobody will write the notes, or the chart is a small tile. In the test: The only one that says why. The reason is read before the number.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/with-what-happened.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/with-what-happened.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/with-what-happened-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/with-what-happened.html)
 
-### 7. Small multiples (`small-multiples`)
+### 8. Small multiples (`small-multiples`)
 
 One small chart for each thing, in a grid; pointing at one reads the same week in all. Best for: Seven to forty things of one kind: product types, shops, regions, servers, staff. Avoid when: There are only two to six: one chart with named lines compares them better. In the test: The eye goes along the shapes and stops at the odd one. Questions about the whole need the table.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/small-multiples.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/small-multiples.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/small-multiples-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/small-multiples.html)
 
-### 8. Forecast chart with range (`what-may-come`)
+### 9. Forecast chart with range (`what-may-come`)
 
 The line goes on past today as a dashed line inside a band that gets wider. Best for: Planning stock, staff and cash from figures with a yearly pattern. Avoid when: There is less than a year of data, or nobody can say how the forecast is made. In the test: Made for looking ahead. The likely range is easier to believe than one number, and ticking a plan answers at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/what-may-come.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/what-may-come.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/what-may-come-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/what-may-come.html)
 
-### 9. Indexed line chart (`common-start`)
+### 10. Indexed line chart (`common-start`)
 
 Every line starts at 0% and shows how much it grew since the day you pick. Best for: Comparing the growth of things of very different size: a small and a large shop, channels, plans, regions, funds. Avoid when: The amounts themselves are the question, there is only one line, or some things have no value at the start. In the test: One question, answered at once: who grew most. Everything else takes longer than in the other charts, and what a point holds must be read first.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/common-start.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/common-start.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/common-start-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/common-start.html)
 
-### 10. Line chart with range zoom (`zoom-into-a-stretch`)
+### 11. Line chart with range zoom (`zoom-into-a-stretch`)
 
 A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in. Best for: Years of daily data, or anything finer: sales, energy, prices, traffic, measurements. Avoid when: There are fewer than about 60 points. A period menu is enough then. In the test: A tool more than a picture. It asks for a choice first and then answers questions the others cannot.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/zoom-into-a-stretch.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/zoom-into-a-stretch.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/zoom-into-a-stretch-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/zoom-into-a-stretch.html)

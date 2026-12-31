@@ -3,8 +3,8 @@
 
 Let an AI assistant do work for you, and be asked before it does something that matters.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: human in the loop, tool approval, permission prompt, allow once, always allow, agent permissions, approve AI action, autonomy settings, permission mode, auto mode, shadow mode, AI memory, guardrails, HITL, asking before acting.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: ai-permissions/a-rule-per-kind-of-action, ai-permissions/second-ai-checks.
+8 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: human in the loop, tool approval, permission prompt, allow once, always allow, agent permissions, approve AI action, autonomy settings, permission mode, auto mode, shadow mode, AI memory, guardrails, HITL, asking before acting, agent profiles, autonomy profile, permission rules, allowlist, auto review, AI reviewer, approve for me, automatic approval check.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the same people want more care for one job and more speed for the next: **Permission mode switch** (`permission-mode`). One switch beside the message sets how much is asked. It can be tightened while the work runs, and money is still asked.
 - If you want people to hand over a task they do every week: **Autonomy proposal with track record** (`judged-by-past-cases`). They see what it would have done with their own cases, and each difference becomes a rule. It takes more reading than any other form.
 - If the assistant learns facts about customers and habits: **Memory approval prompt** (`remember-this`). A wrong fact that nobody saw spoils every later answer. A sentence is quickly checked.
+- If some kinds of action are always fine and others never: **Permission rules per action** (`a-rule-per-kind-of-action`). Each kind gets Allow, Ask or Never once. Two sets, careful and free, cover most jobs.
+- If long jobs must run on, but a wrong action would hurt: **A second AI checks** (`second-ai-checks`). Each action is compared with the request and the records. People look only at what was refused.
 
 ## Compare
 
@@ -22,8 +24,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Allow once or always | One action, or its kind | Yes, in words: “until 11 January” | Many, until always allowed | Yes without reading | Very good, three wide buttons | Small |
 | Action preview and approval | One finished email or change | Best: edit it in place | One per action | Slow for many | Good, one long page | Medium: a preview per action |
+| Permission rules per action | Every action of one kind | Yes, the rules, at any time | As many as your rules say | A rule too wide, long forgotten | Good, one long list | Medium: sort all actions by kind |
 | Batch approval list | A whole list, minus unticked rows | Yes, open a row | One for the whole job | Rows go unread | Good, rows become cards | Medium: checks and partial failures |
 | Permission mode switch | Everything in this chat | Yes, in words, until it leaves | You choose how many | Forgetting which mode is on | Good, as a bottom sheet | Medium: sort all actions by risk |
+| A second AI checks | Whatever passes the check | Refused ones, in words | Only when it refuses | The checker can be wrong too | Very good, one card | Large: a second model, its rules |
 | Autonomy proposal with track record | One kind of work, from now | Rules yes, email text no | None afterwards | Few cases prove little | Works, long page to scroll | Large: dry runs and records |
 | Memory approval prompt | One fact, no action | Yes, reword it | Now and then | Offered too often | Very good | Small, plus a list |
 
@@ -39,22 +43,32 @@ A small question in the chat: allow this action once, always, or not at all. Bes
 You see the finished email or change, edit it in place, then send it or not. Best for: Emails, quotes, posts, refunds and changes to records that somebody else will notice. Avoid when: The assistant only reads, or there are more than about five at once. In the test: The calmest one to judge: you read what the customer will read, and the reasons stand beside it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/this-act-this-effect.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-permissions/previews/this-act-this-effect.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-permissions/previews/this-act-this-effect-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-permissions/this-act-this-effect.html)
 
-### 3. Batch approval list (`batch-approval`)
+### 3. Permission rules per action (`a-rule-per-kind-of-action`)
+
+A list of kinds of action, each set to Allow, Ask or Never. Save sets and pick one for each chat. Best for: Teams and people who work with an assistant every day and know which actions they trust it with. Avoid when: People try the assistant for the first time: they cannot know the answers yet. Start with allow-once-or-always and let its “always” fill these rules.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/a-rule-per-kind-of-action.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-permissions/previews/a-rule-per-kind-of-action.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-permissions/previews/a-rule-per-kind-of-action-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-permissions/a-rule-per-kind-of-action.html)
+
+### 4. Batch approval list (`batch-approval`)
 
 All planned actions in one list. Odd cases are unticked on top, then one button runs the rest. Best for: Regular jobs with 5 to 200 similar actions: reminders, price changes, replies, clean-ups. Avoid when: The actions depend on each other, or each one needs real thought. In the test: One look at three odd cases, one press for eleven emails. The routine rows invite you not to open them.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/batch-approval.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-permissions/previews/batch-approval.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-permissions/previews/batch-approval-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-permissions/batch-approval.html)
 
-### 4. Permission mode switch (`permission-mode`)
+### 5. Permission mode switch (`permission-mode`)
 
 A menu in the message box sets the whole chat: only suggest, ask first, or act without asking. Best for: People who work with an assistant for hours, on jobs with different risk. Avoid when: People use it now and then, or a mistake cannot be undone. Then keep “ask first” fixed. In the test: The mode is always in sight and can be tightened in the middle of a run. One setting covers very different acts.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/permission-mode.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-permissions/previews/permission-mode.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-permissions/previews/permission-mode-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-permissions/permission-mode.html)
 
-### 5. Autonomy proposal with track record (`judged-by-past-cases`)
+### 6. A second AI checks (`second-ai-checks`)
+
+A second AI looks at each action before it runs. You are asked only when it refuses one. Best for: Long jobs with many small actions that nobody wants to approve one by one, by people who will look at a refusal. Avoid when: One wrong action cannot be repaired, or the law asks for a yes from a person. The checker makes mistakes too.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/second-ai-checks.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-permissions/previews/second-ai-checks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-permissions/previews/second-ai-checks-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-permissions/second-ai-checks.html)
+
+### 7. Autonomy proposal with track record (`judged-by-past-cases`)
 
 New idea, not seen in a product yet. It asks to take over a task, and shows what it would have done with your last 23 cases. Best for: Handing over work that comes back every week and that you did yourself so far. Avoid when: There are fewer than about 20 past cases, or every case is new. In the test: You decide on your own cases and not on a promise. It is a page to read, not a quick question.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/judged-by-past-cases.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-permissions/previews/judged-by-past-cases.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-permissions/previews/judged-by-past-cases-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-permissions/judged-by-past-cases.html)
 
-### 6. Memory approval prompt (`remember-this`)
+### 8. Memory approval prompt (`remember-this`)
 
 The assistant offers one sentence to remember. You keep it, reword it or refuse it. Best for: Assistants that people use for months, about the same customers and habits. Avoid when: Questions are one-off, or the facts belong in a field of the customer record. In the test: A single sentence, quickly checked. It does its small job and nothing else.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/remember-this.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-permissions/previews/remember-this.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-permissions/previews/remember-this-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-permissions/remember-this.html)
@@ -73,6 +87,8 @@ The assistant offers one sentence to remember. You keep it, reword it or refuse 
 - Two people answer the same question. The first answer closes it for everyone and shows the name.
 - Shift+Tab to change the mode on a web page: it breaks moving backwards with the keyboard.
 - Saving facts about people in silence. They find out when an answer is strange.
+- A check by another AI sold as safe. It makes mistakes too: keep money, deleting and company limits outside of it.
+- A check that did not answer counted as a yes. No answer means the action does not run.
 
 ## Test results
 

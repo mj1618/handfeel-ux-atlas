@@ -3,7 +3,7 @@
 
 Steps up and down lead from the old total to the new one.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Explaining why a total changed: profit, sales, cash, headcount, a price.
@@ -92,7 +92,7 @@ The picture turns: one row per step with name and amount on top and the floating
 - [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md): Read how the business did, check any figure, and close the month.
 - Alternative to [Drill-down chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/press-a-bar-to-go-deeper.md): Press a bar to see what is inside it, level by level, down to the single orders.
 - Alternative to [Cash flow chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/money-in-and-out.md): Two bars a month, money in and money out, with what is left written under them.
-- Alternative to [Variance review (flux analysis)](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/variance-review.md) in Financial reports and ledgers: Bars lead from last year’s profit to this one; you write why each large change happened.
+- Alternative to [Selected points compared with the rest](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/marked-part-against-the-rest.md): Drag a frame around the odd points: bars show what they have in common and the others do not.
 
 ## Tested by agents, not by people
 

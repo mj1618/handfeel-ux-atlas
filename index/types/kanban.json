@@ -29,7 +29,13 @@
   "column actions",
   "add card",
   "collapse column",
-  "column menu"
+  "column menu",
+  "card aging",
+  "card ageing",
+  "stale cards",
+  "stuck tasks",
+  "inactive tasks",
+  "fading cards"
  ],
  "tags": [
   "drag and drop",
@@ -38,7 +44,9 @@
   "workflow",
   "teams",
   "backlog",
-  "limits"
+  "limits",
+  "ageing",
+  "stuck"
  ],
  "decide": [
   {
@@ -69,7 +77,12 @@
   {
    "if": "Too much is started and too little finished",
    "use": "with-a-limit",
-   "because": "Only this one shows how long a task has sat still."
+   "because": "It marks the step where work piles up, and says which task to finish first."
+  },
+  {
+   "if": "Tasks are forgotten halfway, and nobody notices",
+   "use": "cards-that-fade",
+   "because": "A card pales by itself when nothing happens to it, so the forgotten ones show without a rule or a report."
   }
  ],
  "compare": {
@@ -122,6 +135,13 @@
     "Not part of it",
     "About 16, one column folded",
     "Medium: menu, rename, order"
+   ],
+   "cards-that-fade": [
+    "What did we forget?",
+    "2 presses, by menu",
+    "4 presses, in the open task",
+    "About 19",
+    "Low: one date per task"
    ]
   }
  },
@@ -282,6 +302,14 @@
    "publisher": "Atlassian",
    "howUsed": "Sort by date or name from the menu of the list; it cannot be undone there",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Card Aging",
+   "url": "https://www.shortcut.com/help/fields-and-features/card-aging/",
+   "publisher": "Shortcut",
+   "howUsed": "Cards fade in steps after 1, 2 and 4 weeks without activity, only in started states, with days that a team can set. Basis for cards-that-fade.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -1196,6 +1224,129 @@
     680
    ],
    "previewPhone": "web/projects/kanban/previews/with-a-limit-phone.jpg"
+  },
+  {
+   "id": "cards-that-fade",
+   "name": "Board with card ageing",
+   "usefulness": 42,
+   "idea": "A started card fades the longer nothing happens to it. Any change brings it back.",
+   "bestFor": "Teams whose tasks get stuck without anybody saying so.",
+   "avoidWhen": "Tasks often wait for weeks on purpose: everything then looks forgotten.",
+   "tradeoffs": {
+    "gains": [
+     "Forgotten work shows without a report or a meeting",
+     "Nothing to keep up to date: it counts by itself",
+     "The list gives the order for a short talk"
+    ],
+    "costs": [
+     "Pale can be read as unimportant, so the days are written too",
+     "A quick comment makes a stuck task look fresh",
+     "Needs a date of the last change on every task"
+    ]
+   },
+   "seenIn": [
+    "Shortcut",
+    "Trello (Card Aging)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The Kanban board, unchanged in To do and Done",
+     "Cards in In progress and In review in four steps, from white to pale with a dashed edge",
+     "\"Quiet 9 days\" first in the line of facts",
+     "A key above the board: \"Nothing happened for\", with the four steps",
+     "Button \"5 quiet tasks\", which opens them, longest first",
+     "Menu for the speed: over 1, 2 or 4 weeks, or do not fade"
+    ],
+    "flow": [
+     "Look at the board: the pale cards are the forgotten ones",
+     "Press \"5 quiet tasks\" and go through them from the top. A press goes to the card",
+     "Move it, change it, or press Still working on it: the card is fresh again"
+    ],
+    "behaviour": [
+     "Any change wakes a card: a move, a new person, date, note or tick. Looking at it or putting it higher in its column does not",
+     "Only started steps fade. Waiting in To do is normal, and Done is over",
+     "The steps come after 2, 4 and 7 days, or twice or four times that",
+     "The words stay dark enough to read in every step. Only the card and its edge change",
+     "The speed is one setting for the whole team",
+     "Undo takes the card back to the days it had"
+    ],
+    "states": [
+     "Fresh, and three steps of quiet",
+     "Nothing quiet: the button says so",
+     "List of quiet tasks open",
+     "Task open, with its days and Still working on it",
+     "Fading off: no key, all cards alike"
+    ],
+    "keyboard": [
+     "Tab: to the board, then from column to column",
+     "Arrow keys: from card to card. Enter opens the task",
+     "Space picks a card up, arrow keys move it, Space puts it down",
+     "Enter on the quiet tasks button, then arrow keys and Enter: go to that card",
+     "Ctrl or Cmd + Z: undo"
+    ],
+    "phone": "Columns snap one per swipe. The button for quiet tasks stands above the board in half the width, and its list comes up as a sheet, so nobody has to swipe through columns to find them.",
+    "a11y": [
+     "The days are written on the card and read with it",
+     "The key names each step in days",
+     "A woken card is announced"
+    ],
+    "copy": [
+     "\"Quiet 9 days\", not \"Stale\" or \"Overdue\": it may be nobody’s fault",
+     "\"Still working on it\"",
+     "\"Nothing happened for\", with the days"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "kanban/one-column-at-a-time",
+     "how": "Quiet cards stand at the top of the column with their days"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "kanban-on-tv",
+     "how": "The three quietest cards take turns in large type during the meeting"
+    },
+    {
+     "formFactor": "paper",
+     "ref": "",
+     "how": "A dot on the sticky note for every day it did not move"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "One notice in the morning: the quietest task of yours"
+    }
+   ],
+   "alternatives": [
+    "with-a-limit",
+    "columns-and-cards",
+    "attention-insights/do-this-next"
+   ],
+   "states": [
+    "default",
+    "four-weeks",
+    "quiet-list",
+    "task-open",
+    "nothing-quiet",
+    "off"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "projects",
+    "support",
+    "crm"
+   ],
+   "linkedFrom": [],
+   "path": "web/projects/kanban/cards-that-fade.html",
+   "preview": "web/projects/kanban/previews/cards-that-fade.jpg",
+   "previewSize": [
+    1020,
+    680
+   ],
+   "previewPhone": "web/projects/kanban/previews/cards-that-fade-phone.jpg"
   }
  ],
  "created": "2026-12-28",

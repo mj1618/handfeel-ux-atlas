@@ -4,14 +4,14 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 
 | Piece | Kind | Usefulness | Status | Where | Ways built | What it is for |
 |---|---|---|---|---|---|---|
-| Event calendar `event-calendar` | component | 82 | reviewed | `calendars` | 5 of 11 | See what is on which day and hour, find a gap and move things |
-| Task list `task-list` | component | 80 | reviewed | `task-lists` | 5 of 7 | Write down what has to be done and tick it off, alone or with others |
-| Kanban board `kanban-board` | component | 76 | reviewed | `kanban` | 4 of 11 | Work as cards in columns by state, moved as it goes on |
-| Booking page `booking-page` | flow | 74 | reviewed | `slot-pickers` `booking-screen` | 4 of 6 | Outsiders choose a service and a free time and get booked |
+| Event calendar `event-calendar` | component | 82 | reviewed | `calendars` | 8 of 11 | See what is on which day and hour, find a gap and move things |
+| Task list `task-list` | component | 80 | reviewed | `task-lists` | 6 of 7 | Write down what has to be done and tick it off, alone or with others |
+| Kanban board `kanban-board` | component | 76 | reviewed | `kanban` | 7 of 11 | Work as cards in columns by state, moved as it goes on |
+| Booking page `booking-page` | flow | 74 | reviewed | `slot-pickers` `booking-screen` | 5 of 6 | Outsiders choose a service and a free time and get booked |
 | Time slot picker `time-slot-picker` | component | 70 | reviewed | `slot-pickers` | 5 of 6 | Pick one of the free times |
 | Task detail `task-page` | page | 69 | reviewed | `task-lists` `projects-screen` | 3 of 3 | One piece of work: text, people, dates, steps, files and talk |
 | Agenda list `agenda-list` | component | 68 | reviewed | `calendars` | 2 of 4 | Coming events or tasks in order under day headings |
-| Event form `event-form` | component | 68 | reviewed | `event-editors` | 3 of 5 | Put an event in the calendar with time, place, people and repeat, and change it later |
+| Event form `event-form` | component | 68 | reviewed | `event-editors` | 4 of 5 | Put an event in the calendar with time, place, people and repeat, and change it later |
 | Approval step `approval-flow` | flow | 66 | built | `approvals` | 0 of 0 | Someone must say yes first, with a reason if not |
 | Project home page `project-home` | page | 66 | reviewed | `project-home-pages` | 6 of 6 | What it is for, how it goes and where everything is |
 | Quick add task `quick-add-task` | component | 65 | reviewed | `task-lists` | 2 of 4 | One line that becomes a task with date, person and label |
@@ -36,7 +36,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Bookings list for staff `bookings-admin` | page | 57 | built | `staff-booking-lists` | 3 of 3 | All bookings to search, filter and act on |
 | Calendar list with overlay `calendar-layers` | component | 57 | built | `calendars` | 0 of 5 | Turn people, rooms and calendars on or off and see them together in one grid |
 | Process checklist `checklist` | component | 57 | reviewed | `task-lists` `inspections` | 3 of 4 | Fixed steps to tick so that nothing is forgotten |
-| Due date chip and menu `due-date` | component | 57 | built | `task-cards` | 2 of 5 | When something is due, red when late, changed on the spot |
+| Due date chip and menu `due-date` | component | 57 | built | `task-cards` | 3 of 5 | When something is due, red when late, changed on the spot |
 | Event page `event-page` | page | 57 | reviewed | `event-pages` `event-page-designs` | 5 of 5 | What, when, where and how to get a place |
 | Today view `today-view` | screen | 57 | reviewed | `task-lists` `projects-screen` | 2 of 4 | Only what should be done today, with the calendar beside it |
 | Booking card `booking-card` | component | 56 | reviewed | `my-bookings-pages` | 2 of 3 | One booking with its time, place and the actions that make sense now |
@@ -134,7 +134,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Moved or cancelled event notice `event-change-notice` | component | 42 | built | `queues-check-in` | 1 of 4 | Tells people what changed: old and new time, and what to do |
 | Inspection checklist `inspection-checklist` | screen | 42 | built | `inspections` | 4 of 4 | Check points on site as pass or fail, with photos |
 | Cancellation and no-show policy `no-show-policy` | screen | 42 | built | `booking-extras` | 2 of 3 | Set how late people may cancel, what it costs and whether a card or deposit is held |
-| Online booking for salons `online-booking-for-salons` | flow | 42 | reviewed | `slot-pickers` | 0 of 0 | Service, person, time, details |
+| Online booking for salons `online-booking-for-salons` | flow | 42 | built | `slot-pickers` | 0 of 0 | Service, person, time, details |
 | My place in the queue `queue-position` | component | 42 | built | `queues-check-in` | 3 of 7 | How long until it is my turn, from my own phone |
 | Follow a task `task-followers` | component | 42 | built | `alert-watch` | 1 of 2 | Choose who hears about changes without being responsible |
 | Ready-made automations `automation-recipes` | component | 41 | reviewed | `automation-builders` `attention-insights` | 2 of 3 | Pick a finished rule and fill in the blanks |

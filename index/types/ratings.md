@@ -3,8 +3,8 @@
 
 Let someone say how good something was, or see what others thought and why.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-8 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: star rating, rate, review, reviews, customer reviews, product reviews, feedback, feedback widget, was this page helpful, thumbs up, thumbs down, NPS, net promoter score, CSAT, customer satisfaction, CES, customer effort score, survey, microsurvey, scorecard, rating breakdown, rating histogram, score.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: ratings/topics-buyers-mention, ratings/better-of-two.
+10 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: star rating, rate, review, reviews, customer reviews, product reviews, feedback, feedback widget, was this page helpful, thumbs up, thumbs down, NPS, net promoter score, CSAT, customer satisfaction, CES, customer effort score, survey, microsurvey, scorecard, rating breakdown, rating histogram, score, reviews by topic, review topics, smart filters, review keywords, what buyers mention, search reviews, pairwise comparison, this or that, head to head rating, ranked list, which did you like better.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you want an opinion from people who are using your product now: **In-app survey card** (`in-app-survey`). It asks right after the task, in a corner, without stopping the work.
 - If you want an opinion from people who are not in your product: **NPS survey in email** (`one-to-ten-from-a-message`). They answer in the email itself, so a single press is enough.
 - If the parts matter more than the sum: suppliers, courses, interviews: **Multi-criteria rating** (`several-qualities`). A weak spot shows up that one overall score would hide. It asks for every row, so expect fewer answers.
+- If readers have one worry, such as fit, noise or battery, and there are 30 reviews or more: **Reviews by topic** (`topics-buyers-mention`). They read only the sentences about it, good and bad. Put it beside the breakdown by stars, or in its place.
+- If one person rates many things of a kind and wants a list in order: restaurants, films, wines: **Pick the better of two** (`better-of-two`). Choosing between two is easier than a number, and the scores stay comparable with each other.
 
 ## Compare
 
@@ -27,9 +29,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Star rating with follow-up | Stars, then reasons fitted to them | 1 | Yes, contact box at 1 to 2 | A score and its cause | The team | Low scores nobody answers |
 | Write a review | Stars, words, photos, then submits | 3, it wants words first | After sending, link to support | A full story in their words | Everybody, after a check | Most people never finish it |
 | Was this helpful | Presses Yes or No | 1, but only Yes or No | Yes, link to support | Which pages fail | The team | Mostly unhappy people answer |
+| Reviews by topic | Presses a topic and reads | None, it is for reading | No | What is said about one worry | Everybody | Wrong topic for a sentence |
 | In-app survey card | Presses 1 to 5 in a card | 1 | Yes, link after sending | How one task went | The team | Annoys when shown too often |
 | NPS survey in email | Presses a number in an email | 1 | Yes, contact box at 0 to 6 | Loyalty over time | The team | Mail scanners press links too |
 | Multi-criteria rating | Rates 4 to 6 named qualities | 6, every row and Save | No | Strong and weak sides | Team, or everybody as averages | Same number for every row |
+| Pick the better of two | Picks one of two, repeatedly | 4, one more as lists grow | No | An order, then a score | The person, friends | Useless for a first rating |
 
 ## Options
 
@@ -58,20 +62,30 @@ Stars, headline, text and photos in one form, with a preview of what others will
 Yes and No under the content. Only No opens a short question. Best for: Help pages, documentation, chat and AI answers, search results. Avoid when: You need to know how good, not only whether it worked. In the test: Answering costs less than deciding whether to answer.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/helpful-or-not.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/previews/helpful-or-not.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/previews/helpful-or-not-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/helpful-or-not.html)
 
-### 6. In-app survey card (`in-app-survey`)
+### 6. Reviews by topic (`topics-buyers-mention`)
+
+Topics buyers write about, with how many were happy. Press one to read just those parts. Best for: Products with 30 or more reviews and a few typical worries: chairs, shoes, phones, hotels. Avoid when: There are only a few reviews, or they are a line each: a topic then holds one or two.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/topics-buyers-mention.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/previews/topics-buyers-mention.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/previews/topics-buyers-mention-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/topics-buyers-mention.html)
+
+### 7. In-app survey card (`in-app-survey`)
 
 After a task, a small card in the corner asks one question. You can ignore or close it. Best for: Software and accounts people use often, to learn how one task or the whole product feels. Avoid when: People come once, or the page is a payment, an emergency or an error. In the test: It turns up when the task is done, takes one press, and leaves when told to.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/in-app-survey.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/previews/in-app-survey.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/previews/in-app-survey-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/in-app-survey.html)
 
-### 7. NPS survey in email (`one-to-ten-from-a-message`)
+### 8. NPS survey in email (`one-to-ten-from-a-message`)
 
 Press a number from 0 to 10 in the email. The page that opens already has your answer. Best for: Asking customers now and then whether they would recommend you, when they are not in your product. Avoid when: The person is in the product already, or you want to know how one task went. In the test: The page greets you with your own number, so you know it arrived and can still change or remove it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/one-to-ten-from-a-message.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/previews/one-to-ten-from-a-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/previews/one-to-ten-from-a-message-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/one-to-ten-from-a-message.html)
 
-### 8. Multi-criteria rating (`several-qualities`)
+### 9. Multi-criteria rating (`several-qualities`)
 
 A short table: rate each named quality from 1 to 5, or say you are not sure. Best for: Suppliers, courses, interviews, rooms and tools, where the weak side matters. Avoid when: You want a quick pulse, or cannot name four to six qualities that differ. In the test: Quick row by row, but it wants every row. The comparison at the end is the reward.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/several-qualities.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/previews/several-qualities.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/previews/several-qualities-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/several-qualities.html)
+
+### 10. Pick the better of two (`better-of-two`)
+
+Say if you liked it, then which of two was better, a few times. The score follows. Best for: Apps where one person rates many things of a kind over years and looks back at the list. Avoid when: Strangers rate one thing once, as in a shop: there is nothing to compare it with.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/better-of-two.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/previews/better-of-two.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/previews/better-of-two-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/ratings/better-of-two.html)
 
 ## Pitfalls
 
@@ -123,6 +137,6 @@ Goals:
 
 ## Often used with it
 
-[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md), [Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md), [Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md), [Feedback widgets and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md), [Surveys](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Form and survey responses](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md)
+[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md), [Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md), [Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md), [Feedback widgets and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md), [Surveys](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Form and survey responses](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=ratings. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.json

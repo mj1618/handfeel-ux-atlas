@@ -3,7 +3,7 @@
  "name": "File uploads",
  "section": "files-content",
  "job": "Let someone add files, see that they arrived, and fix the ones that did not.",
- "summary": "Button, dropzone, document scanner, details per file, QR code, checklist, bulk sorting, image slots, full page, queue.",
+ "summary": "Button, dropzone, scanner, screen recording, details, QR code, checklist, bulk sorting, image slots, page, queue.",
  "usefulness": 75,
  "aka": [
   "file upload",
@@ -48,7 +48,14 @@
   "page edge detection",
   "capture document",
   "scan and split documents",
-  "receipt scanner"
+  "receipt scanner",
+  "screen recording",
+  "record screen",
+  "screen capture",
+  "record my screen button",
+  "bug report with video",
+  "screencast upload",
+  "capture tab"
  ],
  "tags": [
   "files",
@@ -113,6 +120,11 @@
    "if": "Uploading takes minutes",
    "use": "background-upload-queue",
    "because": "People can go on working, and a lost connection costs nothing."
+  },
+  {
+   "if": "People have to show you something that happens on their screen, such as a fault or a way of working",
+   "use": "record-the-screen",
+   "because": "One press records it and attaches the clip. Nobody needs another program or has to look for a file. Keep Choose a file beside it."
   }
  ],
  "compare": {
@@ -204,6 +216,14 @@
     "Camera and a page list",
     "Marks the page, still keeps it",
     "Best: made for it"
+   ],
+   "record-the-screen": [
+    "One clip",
+    "Record, or choose a file",
+    "The person",
+    "One line, then a player",
+    "Record again, clip is kept",
+    "Choose a video instead"
    ]
   }
  },
@@ -256,7 +276,9 @@
   "form-validation",
   "empty-states",
   "editable-grids",
-  "media-library-pages"
+  "media-library-pages",
+  "feedback-forms",
+  "media-players"
  ],
  "sources": [
   {
@@ -469,6 +491,30 @@
    "howUsed": "Automatic capture when the page is in view, or the shutter button; drag the corners to fit the page, then keep the scan and add more.",
    "accessed": "2026-12-31",
    "verified": true
+  },
+  {
+   "title": "Screen capture",
+   "url": "https://uppy.io/docs/screen-capture/",
+   "publisher": "Uppy",
+   "howUsed": "Recording the screen or one program inside an uploader and saving it as a video. Desktop browsers only.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "MediaDevices: getDisplayMedia()",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getDisplayMedia",
+   "publisher": "MDN",
+   "howUsed": "The browser itself asks what to share. What happens when the person says no or the page may not ask.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Recording links",
+   "url": "https://jam.dev/recording-links",
+   "publisher": "Jam",
+   "howUsed": "Screen recording as a way to hand in a fault.",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
@@ -595,7 +641,7 @@
      "as": "alternative"
     },
     {
-     "ref": "job-board-pages/job-application-form",
+     "ref": "uploads/record-the-screen",
      "as": "alternative"
     }
    ],
@@ -1913,6 +1959,136 @@
     800
    ],
    "previewPhone": "web/files-content/uploads/previews/background-upload-queue-phone.jpg"
+  },
+  {
+   "id": "record-the-screen",
+   "name": "Record the screen",
+   "usefulness": 46,
+   "idea": "Press Record screen, show what happens, press Stop. The clip is attached, ready to watch and send.",
+   "bestFor": "Fault reports, help requests and feedback, where showing takes seconds and describing takes a page",
+   "avoidWhen": "Most people are on a phone, where a web page cannot record the screen, or their screens hold data you must not receive",
+   "tradeoffs": {
+    "gains": [
+     "No other program, no file to find",
+     "Shows the steps, which people leave out in words",
+     "Can be watched and taken again before it is sent"
+    ],
+    "costs": [
+     "Computers only",
+     "The browser asks what to share, every time",
+     "Can show private things by accident",
+     "Somebody has to watch it: a clip cannot be searched"
+    ]
+   },
+   "seenIn": [
+    "Uppy",
+    "Jam"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "A field “Show us” in an ordinary form, with Record screen and, beside it, Choose a file",
+     "Under them: Record my voice too, and “Up to 3 minutes. You watch it before you send it.”",
+     "While recording: a red frame around what is recorded, and a small dark bar at the bottom with the time and Stop. The form is out of the picture",
+     "Afterwards in the field: a player with play, a slider and the length, then source, size and upload state, Record again and Remove"
+    ],
+    "flow": [
+     "Press Record screen",
+     "The browser asks: this tab, one window or the entire screen. Press Share",
+     "3, 2, 1, then the time runs. Use the page as usual",
+     "Press Stop. The form comes back with the clip in it, and it is already uploading",
+     "Watch it, record again if needed, then send the form"
+    ],
+    "behaviour": [
+     "Offer the tab first: it shows the least of what is private",
+     "Hide your own form while recording, so it does not cover what the person wants to show",
+     "Ask for the microphone only when the box is ticked",
+     "Stop is always in view. The browser’s own “Stop sharing” ends the recording in the same way",
+     "Limit: 3 minutes. The last 15 seconds are counted down, then it stops and keeps what it has",
+     "The upload starts at Stop. Send may be pressed at once and waits for it",
+     "Record again keeps the old clip until a new one exists",
+     "Remove offers Undo",
+     "If the person cancels the browser’s question, nothing is lost, and the field says what to do. It is not shown as an error",
+     "What is typed in the form is kept throughout",
+     "Test for the browser feature. Without it, Record screen is not shown"
+    ],
+    "states": [
+     "Default: a clip of 12 seconds, uploaded",
+     "Start: nothing recorded yet",
+     "Choose: the browser’s question",
+     "Recording",
+     "Refused: “Nothing was recorded. Press Record screen when you are ready, or choose a file.”",
+     "Uploading, with percent",
+     "This browser cannot record: three steps with the computer’s own recorder, and Choose a video",
+     "Sent"
+    ],
+    "keyboard": [
+     "The focus is on Stop while recording: Enter ends it",
+     "After Stop the focus is on Play",
+     "Arrow keys on the slider move through the clip"
+    ],
+    "phone": "A web page cannot record the screen of a phone. The button becomes “Choose a video or picture”, with three short steps for the phone’s own recorder.",
+    "a11y": [
+     "“Recording starts in 3 seconds” and “Stopped. 12 seconds recorded.” are read out",
+     "The bar is a named group",
+     "The time is not read out every second",
+     "The written description stays, so nobody has to record"
+    ],
+    "copy": [
+     "“Record screen”, not “Capture”",
+     "Ask before it is sent: “Does it show anything private? Then record again.”",
+     "Say the limit before the start"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The phone’s own screen recorder, then Choose a video"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "A program in the menu bar can record any window and hands back a link"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "As on the phone: the system’s recorder, then choose the video"
+    }
+   ],
+   "alternatives": [
+    "feedback-forms/marked-screenshot",
+    "uploads/file-upload-button",
+    "uploads/upload-from-phone-by-qr-code",
+    "surveys/answer-by-video-or-voice"
+   ],
+   "states": [
+    "default",
+    "start",
+    "choose",
+    "recording",
+    "refused",
+    "uploading",
+    "cannot-record",
+    "sent"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "support",
+    "any",
+    "projects",
+    "education"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/uploads/record-the-screen.html",
+   "preview": "web/files-content/uploads/previews/record-the-screen.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/files-content/uploads/previews/record-the-screen-phone.jpg"
   }
  ],
  "created": "2026-12-28",
@@ -1920,9 +2096,9 @@
   "app-shells",
   "text-editors",
   "picture-fields",
+  "baskets",
   "prompt-boxes",
-  "file-lists",
-  "ratings"
+  "file-lists"
  ],
  "path": "web/files-content/uploads",
  "doc": "index/types/uploads.md",

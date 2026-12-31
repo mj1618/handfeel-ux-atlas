@@ -3,7 +3,7 @@
 
 Three days before the end, one notice says what is charged and when, or that nothing is.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trials that turn into a paid plan with a saved card. Also good before a trial that just ends.

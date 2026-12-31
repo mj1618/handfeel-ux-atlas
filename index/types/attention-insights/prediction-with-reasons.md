@@ -3,7 +3,7 @@
 
 A score for a record, with the reasons that raise or lower it and how often such guesses came true.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Leads, renewals, late payments and missed appointments, with some hundred past cases to learn from

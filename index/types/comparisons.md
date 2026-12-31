@@ -3,8 +3,8 @@
 
 Let someone see how two or more things differ, and pick one.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: comparisons/pros-and-cons.
-9 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: comparison table, compare products, product comparison, versus, vs page, side by side, diff table, spec comparison, decision matrix, before and after, best of list, buying guide, alternative page, head to head, merge conflict, pros and cons, advantages and disadvantages, for and against, pros and cons box, do and do not list, dos and donts.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: comparisons/ask-and-get-a-table, comparisons/pros-and-cons.
+10 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: comparison table, compare products, product comparison, versus, vs page, side by side, diff table, spec comparison, decision matrix, before and after, best of list, buying guide, alternative page, head to head, merge conflict, pros and cons, advantages and disadvantages, for and against, pros and cons box, do and do not list, dos and donts, ai comparison, ask to compare, generated comparison table, ai shopping assistant, compare for me.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people already search for you against one named rival: **Us versus them page** (`us-versus-them-page`). It answers both sides, says where the rival is ahead, and gives the price of switching.
 - If you have tested five or more and can defend the order: **Ranked roundup page** (`ranked-roundup-page`). The whole order fits on one screen, and each place links to its review.
 - If you describe one thing and it has a real downside: **Pros and cons** (`pros-and-cons`). Good and bad points are read in seconds and the bad ones earn trust. Not tested yet.
+- If people can say what they need but do not know which facts matter: **Ask and get a table** (`ask-and-get-a-table`). Their words become the rows, so a table of twenty facts shrinks to the four that count. Show the source and keep the full table one press away.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Comparison table | 2 to 4 | The reader, line by line | A few minutes | Fair, slides sideways | The same facts for each | A cart button per column |
 | Verdict-first comparison page | 3 to 5 picks | You, for each need | Ten seconds | Good, answers become a list | Tests and a date | One button, for the winner |
+| Ask and get a table | 3, picked from all | The reader, from their words | A few seconds | Good, three narrow columns | Clean facts and reviews | A cart button per column |
 | Two-item comparison | 2, from any number | The reader | Under a minute | Best, made for it | The same facts for each | One cart button per side |
 | Conflicting record comparison | 2 versions of one | The reader, and it is saved | Seconds per question | Good, answers stay side by side | Where each value came from | Saved values, with Undo |
 | Pros and cons | 1 at a time | The reader, with your points | Ten seconds | Very good, one below the other | 2 to 5 honest points each | A button for that one |
@@ -45,37 +47,42 @@ Each thing is a column, each fact is a line; a switch hides what is the same. Be
 Says which one is best for whom at the top; table and reasons follow. Best for: Buying guides in a shop, help with choosing a plan or a course, internal advice on which tool to use. Avoid when: You have not tested or used the things, or must stay neutral. In the test: Like asking somebody who knows. The line "Not for you if" makes it believable.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/verdict-first-comparison-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/previews/verdict-first-comparison-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/previews/verdict-first-comparison-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/verdict-first-comparison-page.html)
 
-### 3. Two-item comparison (`two-with-a-swipe`)
+### 3. Ask and get a table (`ask-and-get-a-table`)
+
+Write what you need in your own words. A table is made with only the rows that matter. Best for: Shops with many similar products and many facts, where buyers describe a situation and not a specification. Avoid when: Facts are missing or not checked, or people already know the two products they weigh.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/ask-and-get-a-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/previews/ask-and-get-a-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/previews/ask-and-get-a-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/ask-and-get-a-table.html)
+
+### 4. Two-item comparison (`two-with-a-swipe`)
 
 Two stay on screen; swipe or press a name to change either one. Best for: Phones, and a last decision between two when there are many others in the list. Avoid when: People need three or four at once on a wide screen. In the test: Quick and clear for two. It says how much better, so there is nothing to work out.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/two-with-a-swipe.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/previews/two-with-a-swipe.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/previews/two-with-a-swipe-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/two-with-a-swipe.html)
 
-### 4. Conflicting record comparison (`which-one-is-right`)
+### 5. Conflicting record comparison (`which-one-is-right`)
 
 Two sources disagree: pick the right value for each fact that differs. Best for: Supplier data against your own, imports, duplicates, a bill against an order, two systems that are kept in step. Avoid when: Nothing has to be changed, or one source is always right: then use it and show what changed. In the test: A short form that asks fair questions and says what each answer causes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/which-one-is-right.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/previews/which-one-is-right.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/previews/which-one-is-right-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/which-one-is-right.html)
 
-### 5. Pros and cons (`pros-and-cons`)
+### 6. Pros and cons (`pros-and-cons`)
 
 Good points in one list, bad points in the other, for one thing at a time. Best for: Reviews, product pages, plan and tool descriptions, and any proposal with a real downside. Avoid when: People compare several things on the same facts: a table shows them on one line. And when you have no honest con, leave it out.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/pros-and-cons.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/previews/pros-and-cons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/previews/pros-and-cons-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/pros-and-cons.html)
 
-### 6. Before and after comparison (`before-and-after`)
+### 7. Before and after comparison (`before-and-after`)
 
 One place at two moments; drag the divider or read the list of changes. Best for: Building work, cleaning, design changes, photo editing, maps, plans: one thing that was changed. Avoid when: The things are different, or the pictures were not taken from the same spot. In the test: Understood at once. The list turns a nice picture into facts.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/before-and-after.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/previews/before-and-after.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/previews/before-and-after-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/before-and-after.html)
 
-### 7. Us versus them page (`us-versus-them-page`)
+### 8. Us versus them page (`us-versus-them-page`)
 
 Your product against one named rival, also where the rival is better. Best for: People who search for "you or them", and customers who want to leave the other product. Avoid when: You cannot check the facts about the other one, or would have to hide where it is better. In the test: Advertising that you can believe, because it says when to buy the other one.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/us-versus-them-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/previews/us-versus-them-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/previews/us-versus-them-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/us-versus-them-page.html)
 
-### 8. Weighted scoring comparison (`weighted-scoring`)
+### 9. Weighted scoring comparison (`weighted-scoring`)
 
 Say how much each point matters, and the list sorts itself by score. Best for: Teams that choose a supplier, a tool, a flat or a candidate and have to explain the choice. Avoid when: One person buys something small, or the facts cannot be turned into points fairly. In the test: Playful and honest at once. Every press moves the list, and close calls are called close.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/weighted-scoring.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/previews/weighted-scoring.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/previews/weighted-scoring-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/weighted-scoring.html)
 
-### 9. Ranked roundup page (`ranked-roundup-page`)
+### 10. Ranked roundup page (`ranked-roundup-page`)
 
 A numbered list with scores on top, then a short review of each. Best for: Review sites, shop magazines and lists of tools, with five to fifteen things. Avoid when: There are only two or three, or you cannot say why number 2 is not number 1. In the test: Easy to skim, pleasant to read. Good for finding candidates, weak for the last decision.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/ranked-roundup-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/previews/ranked-roundup-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/previews/ranked-roundup-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/comparisons/ranked-roundup-page.html)
@@ -131,6 +138,6 @@ Goals:
 
 ## Often used with it
 
-[Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Tables on small screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Feature sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md)
+[Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Tables on small screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [Feature sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=comparisons. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.json

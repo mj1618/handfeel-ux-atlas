@@ -94,7 +94,7 @@ No floating button, because it covers other buttons. “Help” stands in the to
 - [Help popover](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
 - Alternative to [Contact channels grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
 - Alternative to [Help menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks/help-menu.md) in Need help blocks and help menus: A question mark in the bar opens guides, shortcuts, what is new and contact.
-- Alternative to [Help widget with search first](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/help-first-widget.md) in Chat widgets and live chat: Opens on a search and articles for this page. A person is one press below.
+- Alternative to [Answer first, then contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/answer-first-then-contact.md) in Contact pages: Search or open an answer first. The ways to reach a person appear right after it.
 
 ## Tested by agents, not by people
 

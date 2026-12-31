@@ -3,7 +3,7 @@
 
 Tiles above a list count its rows. Press one to show only those rows.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md
 Rebuild it with the product's own components. 
 
 - Best for: Work lists where every item is in one of three to six states: orders, invoices, tickets, applications.

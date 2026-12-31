@@ -3,7 +3,7 @@
 
 Type the total first, then share it over lines until “Left to place” is $0.00.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md
 Rebuild it with the product's own components. 
 
 - Best for: Supplier bills, receipts, card payments and shared costs, where the total is on paper and the lines are up to you

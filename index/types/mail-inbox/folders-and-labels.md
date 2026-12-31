@@ -3,7 +3,7 @@
 
 Put a mail in one folder, give it any number of labels, and find it by either in the side menu.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Work mail that belongs to jobs, customers or cases and is looked for again weeks later
@@ -95,3 +95,4 @@ One pane at a time. The name of the folder at the top opens a sheet with all fol
 - [Split inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/split-by-kind.md): Tabs for People, Updates, Receipts and Reading, each shown its own way.
 - [Tree view](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/folders-that-open.md) in Trees and reordering: Folders inside folders. The arrow opens one; pressing the name chooses it.
 - [Tag picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/shared-tags.md) in Multi-selects and tag inputs: Tick tags from a shared list, or type a new one; near matches are shown first.
+- Alternative to [Sections from saved searches](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/sections-from-saved-searches.md): Split the inbox into your own sections. Each one is a search you save, such as one customer.

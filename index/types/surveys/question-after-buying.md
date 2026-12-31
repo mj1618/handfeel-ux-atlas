@@ -3,7 +3,7 @@
 
 One question on the thank-you page, right after the order. One press answers it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Online shops, bookings and sign-ups that want to know how people found them or why they bought

@@ -3,7 +3,7 @@
  "name": "Event forms and repeats",
  "section": "calendar-booking",
  "job": "Put an event in the calendar, once or repeatedly, and change it later.",
- "summary": "Full form, quick popover, typed sentence, repeats with real dates, moving with consequences, time finder.",
+ "summary": "Full form, quick popover, typed sentence, copy of an earlier event, repeats with real dates, moving, time finder.",
  "usefulness": 60,
  "aka": [
   "create event",
@@ -22,7 +22,13 @@
   "no-show",
   "find a time",
   "scheduling assistant",
-  "natural language date"
+  "natural language date",
+  "duplicate event",
+  "copy event",
+  "event template",
+  "event suggestions",
+  "autofill event",
+  "reuse past event"
  ],
  "tags": [
   "dates",
@@ -68,6 +74,11 @@
    "if": "People add many small events from the keyboard",
    "use": "type-a-sentence",
    "because": "One line holds title, time, place and people, and shows how it was read."
+  },
+  {
+   "if": "Similar events come back, but not on fixed days",
+   "use": "from-an-earlier-event",
+   "because": "The last one fills time, place, people and notes. Only the day is checked."
   }
  ],
  "compare": {
@@ -127,6 +138,14 @@
     "Your own calendar only",
     "Good, dictation works too",
     "High: reading language"
+   ],
+   "from-an-earlier-event": [
+    "A few letters of the title",
+    "One press, check the day",
+    "No: a copy each time",
+    "Holidays only",
+    "Good, list under the title",
+    "Low to medium"
    ]
   }
  },
@@ -277,6 +296,15 @@
    "publisher": "Daring Fireball",
    "howUsed": "The argument that forms with many fields feel like hard work, and that plain sentences are the easier way in. Used for the trade-offs of the typed sentence.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Event suggestions",
+   "url": "https://www.busymac.com/docs/busycal/event-suggestions",
+   "product": "BusyCal",
+   "publisher": "Busy Apps",
+   "howUsed": "Typing a title offers earlier events as templates; time, alarms and attendees are copied, notes only when there are none yet. Basis for from-an-earlier-event.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -906,6 +934,119 @@
    "previewPhone": "web/calendar-booking/event-editors/previews/move-or-cancel-phone.jpg"
   },
   {
+   "id": "from-an-earlier-event",
+   "name": "From an earlier event",
+   "usefulness": 50,
+   "origin": "sourced",
+   "idea": "Type a few letters, choose an earlier event, and only the day is left to check.",
+   "bestFor": "Things that come back without a rhythm: classes, interviews, payroll, visits to the same customer.",
+   "avoidWhen": "It happens on fixed days: make it repeat. Or people see each other’s titles and notes by accident: suggest only their own events.",
+   "tradeoffs": {
+    "gains": [
+     "Time, place, people, reminder and notes in two presses",
+     "Nobody has to make or keep templates",
+     "What differs from last time is marked, with a way back"
+    ],
+    "costs": [
+     "An old mistake is copied too, such as a guest who has left",
+     "Helps only after some weeks of use",
+     "Old notes may not be meant for new guests"
+    ]
+   },
+   "seenIn": [
+    "BusyCal"
+   ],
+   "spec": {
+    "anatomy": [
+     "Title field, with a list of up to four earlier events below it: name, time, place, people, when it was last",
+     "Last row: New event with the typed name",
+     "Line after choosing: “Copied from Tue 15 Dec. Check the day, and change what is different.”, and Undo",
+     "The usual fields: day, start, end, place, reminder, people, notes",
+     "Under a field that was changed: “Was 10 am. Put back”"
+    ],
+    "flow": [
+     "Press into the title: what you plan most often is offered at once",
+     "Type “back”: earlier events with that word",
+     "Arrow down and Enter, or a press: all fields are filled",
+     "The day is marked, ready to type over. It is the next such weekday that is not a holiday",
+     "Save. The button says how many people are invited"
+    ],
+    "behaviour": [
+     "Each kind of event is listed once, as it was the last time",
+     "Order: titles that begin with the letters, then how often, then how recent",
+     "Copied: title, time of day, length, place, people, reminder, notes. Never the day, the answers of guests or files",
+     "Notes and a day you have typed yourself are kept",
+     "A new start moves the end, so the length stays",
+     "Undo takes everything back and leaves what was typed",
+     "No earlier event: Enter opens an empty form with this title",
+     "What is saved now is the one offered next time"
+    ],
+    "states": [
+     "Default: “back” typed, two earlier events",
+     "Often planned: before typing",
+     "Filled: copied, day marked",
+     "Changed: four fields differ from last time",
+     "No match: a plain new event",
+     "Saved"
+    ],
+    "keyboard": [
+     "Up and down: through the list. Enter: take it",
+     "Escape: close the list and fill in by hand",
+     "Tab from the day through the fields to Save"
+    ],
+    "phone": "The list stands under the title with full-width rows, with the last date on its own line. Day has its own row, start and end share one.",
+    "a11y": [
+     "The title is a combobox with a listbox",
+     "After choosing, the source and the proposed day are read out",
+     "The colour that shows the filled fields fades; the line above stays"
+    ],
+    "copy": [
+     "“Last on Tue 15 Dec”",
+     "“Was Studio. Put back”",
+     "“Undo, start empty”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "calendars-on-phone",
+     "how": "The same list above the keyboard when a new event is named"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Another back care class on 6 January.” It repeats time, place and people, then asks"
+    }
+   ],
+   "alternatives": [
+    "group-bookings/copy-past-event",
+    "repeats-as-dates",
+    "full-event-form",
+    "type-a-sentence"
+   ],
+   "states": [
+    "default",
+    "often-planned",
+    "filled",
+    "changed",
+    "no-match",
+    "saved"
+   ],
+   "height": 800,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/event-editors/from-an-earlier-event.html",
+   "preview": "web/calendar-booking/event-editors/previews/from-an-earlier-event.jpg",
+   "previewSize": [
+    760,
+    335
+   ],
+   "previewPhone": "web/calendar-booking/event-editors/previews/from-an-earlier-event-phone.jpg"
+  },
+  {
    "id": "find-a-time-for-all",
    "name": "Meeting time finder",
    "usefulness": 46,
@@ -1195,6 +1336,10 @@
     "any"
    ],
    "linkedFrom": [
+    {
+     "ref": "event-editors/from-an-earlier-event",
+     "as": "alternative"
+    },
     {
      "ref": "repeat-rules/type-it-in-words",
      "as": "alternative"

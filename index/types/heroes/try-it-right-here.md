@@ -81,7 +81,7 @@ The inputs come first and the result below them. A bar with the price and the bu
 
 - [Interactive demo landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/interactive-demo-landing-page.md) in Landing pages: The first screen is a working tool you can use without an account.
 - [Search hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes/search-hero.md): A large search bar under the headline; its button says how many results are waiting.
-- [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
+- [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans or lengths, see the full price and choose or change one.
 - [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
 - Alternative to [Hero with product screenshot](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes/see-it-at-work.md): Headline and button on top, a large picture of the product below that plays on request.
 - Alternative to [Calculator with live result](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/calculator-with-live-result.md) in Checkers and calculators: Fields start with typical values; the answer beside them changes as you type or drag.

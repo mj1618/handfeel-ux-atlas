@@ -3,7 +3,7 @@
 
 The head of a column: name, count, total, a plus, and a menu to rename, colour, sort, move or fold it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Boards whose columns belong to the team: names, order and colours change as the work changes.

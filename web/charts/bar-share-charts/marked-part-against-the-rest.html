@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare a selection with the rest: slow orders</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 320px; min-width: 0; }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .plot { position: relative; height: 236px; cursor: crosshair; touch-action: pan-y; user-select: none; -webkit-user-select: none; border-radius: var(--r-sm); } .plot:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .plot circle { fill: var(--rest); } .plot circle.is-in { fill: var(--accent); } .plot .is-dim { fill: color-mix(in oklab, var(--text-muted) 22%, var(--surface)); } .plot .is-val { fill: var(--text); }
+  .demo { --rest: color-mix(in oklab, var(--text-muted) 52%, var(--surface)); }
+  .frame { fill: color-mix(in oklab, var(--accent) 9%, transparent); stroke: var(--accent); stroke-width: 1.5; }
+  .sum { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-6); margin: 0; line-height: 24px; } .sum span { display: inline-flex; align-items: center; gap: 8px; } .sum i { width: 12px; height: 12px; border-radius: 3px; background: var(--rest); } .sum .is-in i { background: var(--accent); } .sum b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .what { margin: var(--sp-2) 0 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-10); margin: 0; padding: 0; list-style: none; } .fields > li { min-width: 0; border-top: 1px solid var(--line-press); padding-top: var(--sp-3); }
+  .fields h3 { margin: 0 0 var(--sp-1); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-3); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .fields h3 small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .val { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 0 var(--sp-3); align-items: center; width: calc(100% + 16px); min-height: 40px; margin: 0 -8px; padding: 3px 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; cursor: pointer; }
+  .val:hover { background: var(--wash-1); } .val[aria-pressed="true"] { background: var(--wash-3); } .val:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .pair { display: grid; gap: 2px; } .pair > span { display: grid; grid-template-columns: minmax(0, 1fr) 40px; align-items: center; gap: 8px; font-size: var(--fs-12); line-height: 14px; font-variant-numeric: tabular-nums; } .pair > span > :last-child { text-align: right; color: var(--text-muted); } .pair .is-in > :last-child { color: var(--text); font-weight: var(--fw-strong); }
+  .pair i { height: 9px; min-width: 2px; border-radius: 2px; background: var(--rest); } .pair .is-in i { background: var(--accent); }
+  .same { margin: 0; color: var(--text-muted); } .note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 0; padding: 10px 14px; border-radius: var(--r-md); background: var(--bg); } .note[hidden] { display: none; }
+  .none { padding: var(--sp-5) 0; color: var(--text-muted); margin: 0; max-width: 60ch; }
+  @media (max-width: 720px) { .fields { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .val { grid-template-columns: 104px minmax(0, 1fr); min-height: 44px; } .head .ui-btn { flex: 1; justify-content: space-between; } .plot { height: 210px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="t"></h1><p id="sub">Each dot is an order from November 2026, by the days it took to arrive</p></div>
+    <button class="ui-btn" data-ui-menu="ways" data-ui-align="end"><span id="ways-l"></span><i data-ui-icon="chevron-down sm"></i></button></header>
+  <div class="plot" id="plot" tabindex="0" role="group" aria-label="Orders by date and days to arrive" aria-describedby="how"><svg aria-hidden="true"></svg></div>
+  <p class="sum" id="sum" role="status"></p>
+  <p class="note" id="note" hidden></p>
+  <section id="out" aria-label="What is different"></section>
+  <p class="ui-sr" id="how">Arrow keys move the frame, Shift and arrow keys change its size, Escape takes it away. The menu above marks common groups.</p>
+</main>
+<div class="ui-menu ui-menu--sheet" id="ways" popover aria-label="Mark orders">
+  <div class="ui-menu__label">Mark</div>
+  <button class="ui-menu__item" role="menuitemradio" data-way="slow"><i data-ui-icon="check"></i><span>Took 8 days or more</span></button>
+  <button class="ui-menu__item" role="menuitemradio" data-way="quick"><i data-ui-icon="check"></i><span>Arrived within 2 days</span></button>
+  <button class="ui-menu__item" role="menuitemradio" data-way="sale"><i data-ui-icon="check"></i><span>Placed 23 to 29 November</span></button>
+  <div class="ui-menu__sep"></div>
+  <button class="ui-menu__item" role="menuitemradio" data-way="none"><i data-ui-icon="check"></i><span>Nothing</span></button>
+</div>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="orders"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="o-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="o-b"></div></dialog>
+
+<script>
+  /* The online homewares shop of this type: its delivered orders from November 2026. Made by rule, the same every time. */
+  const $ = (s, r = document) => r.querySelector(s), esc = ui.escape, clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+  let seed = 90210; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, from = (list) => { let r = rnd() * list.reduce((t, x) => t + x[1], 0); return list.find((x) => (r -= x[1]) <= 0)?.[0] ?? list[0][0]; };
+  const WHO = ['Priya Menon', 'Tom Gallagher', 'Alice Nguyen', 'Marlowe Hotel', 'Ben Castellano', 'Grace Oduya', 'Hannah Weiss', 'Luca Moretti', 'Sophie Laurent', 'Daniel Petrov', 'Isla Campbell', 'Ravi Shankaran', 'Emily Tran-Whitfield'];
+  const FIELDS = [['carrier', 'Carrier'], ['state', 'Sent to'], ['kind', 'Category'], ['size', 'Parcel'], ['when', 'Placed on'], ['channel', 'Channel'], ['buyer', 'Customer'], ['pay', 'Paid by'], ['code', 'Discount code']];
+  const ORDERS = Array.from({ length: 486 }, (_, i) => {
+    const day = from(Array.from({ length: 30 }, (_, d) => [d + 1, d > 21 && d < 29 ? 1.9 : 1])), state = from([['Victoria', 44], ['New South Wales', 24], ['Queensland', 13], ['Western Australia', 11], ['South Australia', 8]]);
+    const carrier = from(state === 'Western Australia' ? [['Swift Parcel', 62], ['Postline', 38]] : [['Postline', 56], ['Swift Parcel', 24], ['City Couriers', state === 'Victoria' ? 34 : 0]]);
+    const kind = from([['Cookware', 24], ['Bed linen', 21], ['Lighting', 17], ['Tableware', 16], ['Rugs', 9], ['Storage', 13]]), size = kind === 'Rugs' || (kind === 'Lighting' && rnd() < .4) ? 'Over 10 kg' : from([['Under 2 kg', 52], ['2 to 10 kg', 48]]);
+    const stuck = carrier === 'Swift Parcel' && day >= 9 && rnd() < (state === 'Western Australia' ? .93 : .2);
+    const days = stuck ? 8 + Math.floor(rnd() * rnd() * 7) : rnd() < .012 ? 8 + Math.floor(rnd() * 3) : carrier === 'City Couriers' ? 1 + Math.floor(rnd() * 2) : 2 + Math.floor((rnd() + rnd()) * 2.6);
+    const w = ui.date.fromIso(`2026-11-${String(day).padStart(2, '0')}`).getDay();
+    return { no: 8100 + i, day, days, jx: rnd() - .5, jy: rnd() - .5, who: WHO[Math.floor(rnd() * WHO.length)], v: Math.round(38 + rnd() ** 3 * 520), carrier, state, kind, size, when: w % 6 ? 'Monday to Friday' : 'Weekend', channel: from([['Online store', 71], ['Marketplaces', 21], ['Phone', 8]]), buyer: from([['First order', 42], ['Bought before', 58]]), pay: from([['Card', 66], ['Wallet', 24], ['Bank transfer', 10]]), code: from([['None', 78], ['Newsletter', 22]]) };
+  });
+  const TOP = 15, plot = $('#plot'), WAYS = { slow: [1, 30, 8, TOP], quick: [1, 30, 0, 2], sale: [23, 29, 0, TOP] }, NAMES = { slow: 'Took 8 days or more', quick: 'Arrived within 2 days', sale: 'Placed 23 to 29 November', none: 'Mark orders', own: 'Your own frame' }, SHORT = { slow: 'Slow orders', quick: 'Quick orders', sale: 'Orders of the sale week', own: 'The marked orders' };
+  let way = 'slow', f = WAYS.slow, value = null, all = false, geo; // f: first day, last day, least and most days on the way
+  const inside = (o) => !!f && o.day >= f[0] && o.day <= f[1] && o.days >= f[2] && o.days <= f[3], pct = (n) => (n > 0 && n < .005 ? 'under 1%' : `${Math.round(n * 100)}%`);
+
+  function draw(rough) {
+    const W = plot.clientWidth, H = plot.clientHeight; if (!W) return; const L = 52, R = 4, T = 8, B = 26, dx = (W - L - R) / 30, dy = (H - T - B) / (TOP + 1), x = (d) => L + dx * (d - .5), y = (n) => T + dy * (TOP - n + .5); geo = { L, T, dx, dy, W, H, B };
+    let s = ''; for (let n = 0; n <= TOP; n += 5) s += `<line class="${n ? 'ui-chart__grid' : 'ui-chart__base'}" x1="${L}" x2="${W - R}" y1="${y(n) + dy / 2}" y2="${y(n) + dy / 2}"/><text class="ui-chart__tick" x="${L - 8}" y="${y(n) + (n ? 4 : -2)}" text-anchor="end">${n === 15 ? '15 days' : n}</text>`;
+    for (let d = 1; d <= 30; d++) if (W > 700 ? d % 7 === 2 || d === 30 : [2, 16, 30].includes(d)) s += `<text class="ui-chart__tick" x="${x(d)}" y="${H - 6}" text-anchor="${d === 30 ? 'end' : 'middle'}">${d} Nov</text>`;
+    s += ORDERS.map((o) => { const hit = inside(o), v = value && o[value[0]] === value[1]; return `<circle class="${value ? (v ? (hit ? 'is-in' : 'is-val') : 'is-dim') : hit ? 'is-in' : ''}" cx="${(x(o.day) + o.jx * dx * .8).toFixed(1)}" cy="${(y(o.days) + o.jy * dy * .8).toFixed(1)}" r="${W < 480 ? 2.4 : 3}"/>`; }).join('');
+    if (f) s += `<rect class="frame" x="${x(f[0]) - dx / 2}" y="${y(f[3]) - dy / 2}" width="${dx * (f[1] - f[0] + 1)}" height="${dy * (f[3] - f[2] + 1)}" rx="4"/>`;
+    $('svg', plot).setAttribute('viewBox', `0 0 ${W} ${H}`); $('svg', plot).innerHTML = s; if (!rough) words();
+  }
+  /* Each field: the share of every value among the marked orders and among the rest. The largest gap decides the order. */
+  function compare() {
+    const A = ORDERS.filter(inside), B = ORDERS.filter((o) => !inside(o));
+    return FIELDS.map(([k, name]) => { const vals = [...new Set(ORDERS.map((o) => o[k]))].map((v) => ({ v, a: A.filter((o) => o[k] === v).length / (A.length || 1), b: B.filter((o) => o[k] === v).length / (B.length || 1) })).sort((p, q) => q.a - p.a || q.b - p.b), top = [...vals].sort((p, q) => (q.a - q.b) - (p.a - p.b))[0]; return { k, name, vals, top, gap: Math.max(...vals.map((v) => Math.abs(v.a - v.b))) }; }).sort((p, q) => q.gap - p.gap);
+  }
+  function words() {
+    const A = ORDERS.filter(inside), n = A.length, rest = ORDERS.length - n, enough = n >= 12 && rest >= 12, list = enough ? compare() : [], odd = list.filter((x) => x.gap >= .15), dull = list.filter((x) => x.gap < .15), days = (s) => { const v = s.map((o) => o.days).sort((a, b) => a - b); return v[Math.floor(v.length / 2)]; };
+    $('#ways-l').textContent = NAMES[way]; document.querySelectorAll('[data-way]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.way === way)));
+    $('#t').textContent = !f ? 'How long did orders take?' : odd.length ? `${SHORT[way]}: ${pct(odd[0].top.a)} ${{ carrier: 'went with', state: 'went to', kind: 'were', size: 'were', when: 'were placed', channel: 'came from', buyer: 'were from', pay: 'were paid by', code: 'used' }[odd[0].k]} ${odd[0].top.v}` : enough ? `${SHORT[way]} are like all the others` : `${n} ${n === 1 ? 'order' : 'orders'} marked`;
+    $('#sum').innerHTML = f ? `<span class="is-in"><i aria-hidden="true"></i><b>${n}</b> marked${n ? `, usually ${days(A)} days` : ''}</span><span><i aria-hidden="true"></i><b>${rest}</b> others${rest ? `, usually ${days(ORDERS.filter((o) => !inside(o)))} days` : ''}</span>` : `<span><i aria-hidden="true"></i><b>${ORDERS.length}</b> orders, usually ${days(ORDERS)} days</span>`;
+    const card = (x) => { const vals = x.vals.slice(0, 5), more = x.vals.length - vals.length; return `<li><h3>${x.name}<small>${Math.round(x.gap * 100)} points apart</small></h3>${vals.map((v) => `<button class="val" type="button" data-k="${x.k}" data-v="${esc(v.v)}" aria-pressed="${!!value && value[0] === x.k && value[1] === v.v}" aria-label="${esc(v.v)}: ${pct(v.a)} of the marked orders, ${pct(v.b)} of the others"><span>${esc(v.v)}</span><span class="pair" aria-hidden="true"><span class="is-in"><i style="width:${v.a * 100}%"></i><span>${pct(v.a)}</span></span><span><i style="width:${v.b * 100}%"></i><span>${pct(v.b)}</span></span></span></button>`).join('')}${more ? `<p class="ui-small ui-muted">${more} more</p>` : ''}</li>`; };
+    const names = (l) => l.map((x) => x.name.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' and $1');
+    $('#out').innerHTML = !f ? '<p class="none">Drag a frame around the dots that look odd. Every field of those orders is then compared with all the others.</p>' : !enough ? `<p class="none">${n < 12 ? 'Too few orders to compare. Mark at least 12, so that one order does not decide the result.' : 'Almost everything is marked. Leave at least 12 orders outside the frame to compare with.'}</p>`
+      : `${odd.length ? `<h2 class="what">What is different about them</h2><ul class="fields" style="margin-top:12px">${odd.map(card).join('')}</ul>` : '<p class="none">No field differs by 15 points or more. What you marked is probably chance.</p>'}${dull.length ? `<div class="ui-row ui-row--wrap" style="margin-top:24px"><p class="same">About the same: ${names(dull)}.</p><button class="ui-btn ui-btn--sm" type="button" id="dull" aria-expanded="${all}">${all ? 'Hide them' : 'Show them'}</button></div>${all ? `<ul class="fields" style="margin-top:16px">${dull.map(card).join('')}</ul>` : ''}` : ''}`;
+    note(A);
+  }
+  function note(A) { const p = $('#note'); p.hidden = !value; if (!value) return; const is = (o) => o[value[0]] === value[1], a = A.filter(is).length, b = ORDERS.filter(is).length; p.innerHTML = `<span><b style="font-weight:600">${esc(value[1])}</b>: ${a} of the ${A.length} marked, and ${b - a} of the others</span><span class="ui-row"><button class="ui-btn ui-btn--sm" type="button" id="see"${a ? '' : ' disabled'}>See the ${a} orders</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="off">Show all</button></span>`; }
+  function set(next, name) { f = next; way = name; value = null; all = false; draw(); }
+
+  $('#out').addEventListener('click', (e) => {
+    if (e.target.closest('#dull')) { all = !all; words(); $('#dull').focus(); return; }
+    const b = e.target.closest('.val'); if (!b) return; const { k, v } = b.dataset; value = value && value[0] === k && value[1] === v ? null : [k, v]; draw(); [...document.querySelectorAll('.val')].find((x) => x.dataset.k === k && x.dataset.v === v)?.focus({ preventScroll: true }); if (value) { ui.say($('#note span').textContent); const r = plot.getBoundingClientRect(); if (r.bottom < 80 || r.top < -40) $('#sum').scrollIntoView({ block: 'end', behavior: 'smooth' }); }
+  });
+  $('#note').addEventListener('click', (e) => {
+    if (e.target.closest('#off')) { const [k, v] = value; value = null; draw(); [...document.querySelectorAll('.val')].find((x) => x.dataset.k === k && x.dataset.v === v)?.focus({ preventScroll: true }); }
+    if (e.target.closest('#see')) see(e.target.closest('#see'));
+  });
+  function see(by, n = 10) {
+    const list = ORDERS.filter((o) => inside(o) && (!value || o[value[0]] === value[1])).sort((a, b) => b.days - a.days || a.no - b.no); $('#o-t').textContent = `${list.length} marked orders${value ? `, ${value[1]}` : ''}`;
+    $('#o-b').innerHTML = `<div><div class="ui-tablewrap"><table class="ui-table ui-table--compact ui-table--reflow"><thead><tr><th>Order</th><th>Customer</th><th>Carrier</th><th>Sent to</th><th class="is-num">Days</th></tr></thead><tbody>${list.slice(0, n).map((o) => `<tr><td data-m="meta">#${o.no}, ${o.day} Nov</td><td data-m="title">${o.who}</td><td data-m="meta-end">${o.carrier}</td><td>${o.state}</td><td class="is-num" data-m="end">${o.days} days</td></tr>`).join('')}</tbody></table></div>${list.length > n ? `<button class="ui-btn ui-btn--sm" type="button" id="more" style="margin-top:12px">Show all ${list.length}</button>` : ''}</div>`;
+    if (list.length > n) $('#more').onclick = () => { see(null, 999); $('#orders [data-ui-close]').focus(); }; if (by) ui.open('orders', by);
+  }
+  $('#ways').addEventListener('click', (e) => { const b = e.target.closest('[data-way]'); if (!b) return; ui.hide($('#ways')); const w = b.dataset.way; set(WAYS[w] ?? null, w); ui.say($('#t').textContent); });
+
+  /* The frame snaps to whole days, so that it can be said in words and moved by keys. */
+  const cell = (e) => { const r = plot.getBoundingClientRect(); return [clamp(Math.floor((e.clientX - r.left - geo.L) / geo.dx) + 1, 1, 30), clamp(TOP - Math.floor((e.clientY - r.top - geo.T) / geo.dy), 0, TOP)]; };
+  let down = null;
+  plot.addEventListener('pointerdown', (e) => { if (!e.button) down = { px: e.clientX, py: e.clientY, at: cell(e) }; });
+  addEventListener('pointermove', (e) => { if (!down || (!down.on && Math.hypot(e.clientX - down.px, e.clientY - down.py) < 6)) return; if (!down.on) { down.on = true; try { plot.setPointerCapture(e.pointerId); } catch { /* the finger has gone */ } } const [a, b] = down.at, [c, d] = cell(e); f = [Math.min(a, c), Math.max(a, c), Math.min(b, d), Math.max(b, d)]; way = 'own'; value = null; draw(true); });
+  addEventListener('pointerup', (e) => { const d = down; down = null; if (!d) return; if (d.on) { set(f, 'own'); ui.say($('#t').textContent); } else if (f && plot.contains(e.target)) { const [x, y] = cell(e); if (x < f[0] || x > f[1] || y < f[2] || y > f[3]) set(null, 'none'); } });
+  addEventListener('pointercancel', () => { if (down?.on) set(f, 'own'); down = null; });
+  plot.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && f) { e.preventDefault(); return set(null, 'none'); } const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (!m) return; e.preventDefault();
+    let [a, b, c, d] = f ?? [12, 18, 8, 12]; if (f && e.shiftKey) { b = clamp(b + m[0], a, 30); d = clamp(d + m[1], c, TOP); } else if (f) { const dx = clamp(m[0], 1 - a, 30 - b), dy = clamp(m[1], -c, TOP - d); a += dx; b += dx; c += dy; d += dy; }
+    set([a, b, c, d], 'own'); ui.say(`${a} to ${b} November, ${c} to ${d} days. ${$('#sum').textContent}`);
+  });
+  const start = { 'nothing-marked': [null, 'none'], 'too-few': [[2, 4, 5, 6], 'own'], 'no-difference': [[3, 8, 0, TOP], 'own'], 'sale-week': [WAYS.sale, 'sale'] }[ui.state] ?? [WAYS.slow, 'slow'];
+  if (ui.state === 'value-pressed') value = ['carrier', 'Swift Parcel']; [f, way] = start; draw(); new ResizeObserver(() => draw(true)).observe(plot);
+</script>
+</body>
+</html>

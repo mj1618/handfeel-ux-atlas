@@ -3,7 +3,7 @@
 
 Good points in one list, bad points in the other, for one thing at a time.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reviews, product pages, plan and tool descriptions, and any proposal with a real downside.

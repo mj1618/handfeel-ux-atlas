@@ -3,7 +3,7 @@
 
 Today’s routine actions run at 5 pm by themselves. You only stop the wrong ones.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Suggestion lists make people press yes for things they always approve, and full automation hides them. Here the answer is yes by default, each item can be stopped until a fixed time, and the plan only runs on days when somebody has opened it. The closest is the queue of automatically applied recommendations in Google Ads, which is set per kind and runs whether or not anybody looked. It fails if people open the list out of habit without reading, so large or first-time actions always ask.

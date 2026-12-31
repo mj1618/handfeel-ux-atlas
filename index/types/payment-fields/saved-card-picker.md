@@ -3,7 +3,7 @@
 
 Pick a card you used before, renew its date, or add a new one.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Customers who sign in and pay again: shops, bookings, subscriptions, travel.
@@ -91,6 +91,7 @@ The same list at full width, rows at least 60 px high. The menu keeps its 44 px 
 - [Saved address picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/saved-first.md) in Address and place fields: Your saved addresses are a list. Pick one, edit it in place, or add another.
 - Alternative to [Payment method list](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/payment-method-list.md): Choose card, wallet, bank or invoice; only the chosen one opens.
 - Alternative to [Wallet buttons above a card form](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/wallet-buttons-first.md): Press a wallet button and approve, or fill in the card form below it.
+- Alternative to [Agree to a spending limit](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/agree-to-a-top-amount.md): Set the most that may be taken in a month. Payments below it go through by themselves.
 
 ## Tested by agents, not by people
 

@@ -85,6 +85,7 @@ Rows become cards: name, company, email and phone, then the rest on one line. Wr
 - tablet: The same table with fewer columns at once.
 - desktop: The preview pane of a spreadsheet program when it opens a text file.
 - terminal: A dry run that prints lines with plus, tilde and cross, then asks to go on.
+- Equivalent to [Edit chosen rows in their own table](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/chosen-rows-in-their-own-table.md) in Bulk actions: Tick rows, open just those in a small table, and edit each one. The full table changes too.
 
 ## Also consider
 
@@ -94,7 +95,6 @@ Rows become cards: name, company, email and phone, then the rest on one line. Wr
 - [Batch edits with review](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/change-now-apply-later.md) in Editable tables: Changes are collected and marked, reviewed as old and new, then applied together.
 - Alternative to [Partial success result](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
 - Alternative to [Bulk edit form](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
-- Alternative to [Import result page](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/what-came-in.md): See how many rows were added, updated, skipped or left out, open each list, or undo it all.
 
 ## Tested by agents, not by people
 

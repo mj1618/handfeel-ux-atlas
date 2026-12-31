@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-03-16">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard of followed figures</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .brand { padding: 4px 6px 16px; } .me { padding: 10px 6px 2px; margin-top: 8px; }
+  @media (max-width: 860px) { .ui-main { padding-bottom: 64px; } }
+  .ui-page { max-width: 1160px; }
+  .digest { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-6); margin: -8px 0 0; } .digest p { margin: 0; flex: 1 1 320px; text-wrap: pretty; } .digest .ui-btn { flex: none; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 288px), 1fr)); gap: var(--sp-4); margin: 0; padding: 0; list-style: none; }
+  .fig { position: relative; min-width: 0; display: grid; align-content: start; padding: 14px 16px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .fig:hover { border-color: var(--line-field); }
+  .fig__top { display: flex; align-items: flex-start; gap: 8px; min-height: 44px; } .fig__top > div { flex: 1; min-width: 0; } .fig__top .ui-btn { margin: -4px -6px 0 0; z-index: 1; }
+  .fig h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; } .fig h2 button { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; cursor: pointer; } .fig h2 button::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-lg); } .fig h2 button:focus-visible { outline: 0; } .fig h2 button:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .fig small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; overflow-wrap: anywhere; }
+  .big { margin: 8px 0 0; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.022em; font-variant-numeric: tabular-nums; } .big small { display: inline; font-size: var(--fs-14); font-weight: var(--fw-regular); letter-spacing: 0; }
+  .delta { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .delta b { color: var(--text); font-weight: var(--fw-strong); }
+  .spark { display: block; width: 100%; height: 48px; margin-top: 12px; overflow: visible; } .spark path { fill: none; stroke: var(--c1); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .muted { display: inline-flex; align-items: center; gap: 4px; }
+  .add { display: grid; place-content: center; justify-items: center; gap: 4px; min-height: 180px; padding: 16px; border: 1px dashed var(--line-field); border-radius: var(--r-lg); background: none; color: var(--text); font: inherit; font-weight: var(--fw-medium); cursor: pointer; text-align: center; } .add small { font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); } .add:hover { background: var(--wash-1); } .add:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .pick { list-style: none; margin: 0; padding: 0; } .pick li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); } .pick li:first-child { border-top: 0; } .pick .ui-two { flex: 1; min-width: 0; } .pick .ui-btn { min-width: 104px; }
+  .scope { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } #one .big { margin: 0; } #one .ui-chart { margin: 0; }
+  .mail { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 16px; background: var(--bg); } .mail h3 { margin: 0 0 6px; font-size: var(--fs-14); } .mail ul { margin: 0; padding: 0; list-style: none; } .mail li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; } .mail li > :last-child { text-align: right; } .mail p { margin: 0; }
+  @media (max-width: 640px) { .ui-pagehead__actions { width: 100%; } .ui-pagehead__actions .ui-select { flex: 1; } .digest { margin-top: 0; } .scope { grid-template-columns: 1fr 1fr; } .scope > :last-child { grid-column: 1 / -1; } .add { min-height: 120px; } }
+</style>
+</head>
+<body>
+<div class="ui-app">
+  <aside class="ui-sidebar">
+    <div class="ui-person brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark">T</span><span class="ui-two"><b>Tamarisk Yoga</b><small>3 studios</small></span></div>
+    <nav aria-label="Main"><ul class="ui-nav">
+      <li><a class="ui-nav__item" href="#home" aria-current="page"><i data-ui-icon="home"></i><span>Home</span></a></li>
+      <li><a class="ui-nav__item" href="#timetable" data-away="Timetable"><i data-ui-icon="calendar"></i><span>Timetable</span></a></li>
+      <li><a class="ui-nav__item" href="#bookings" data-away="Bookings"><i data-ui-icon="calendar-check"></i><span>Bookings</span></a></li>
+      <li><a class="ui-nav__item" href="#people" data-away="People"><i data-ui-icon="users"></i><span>People</span></a></li>
+      <li><a class="ui-nav__item" href="#teachers" data-away="Teachers"><i data-ui-icon="user"></i><span>Teachers</span></a></li>
+      <li><a class="ui-nav__item" href="#payments" data-away="Payments"><i data-ui-icon="card"></i><span>Payments</span></a></li>
+      <li><a class="ui-nav__item" href="#reports" data-away="Reports"><i data-ui-icon="chart"></i><span>Reports</span></a></li>
+    </ul></nav>
+    <div class="ui-sidebar__end"><a class="ui-nav__item" href="#settings" data-away="Settings"><i data-ui-icon="gear"></i><span>Settings</span></a><div class="ui-person me"><span class="ui-avatar ui-avatar--sm ui-avatar--5">OF</span><span class="ui-two"><span>Odile Farrant</span></span></div></div>
+  </aside>
+  <main class="ui-main">
+    <div class="ui-topbar"><span class="ui-truncate" style="padding-left:8px">Tamarisk Yoga</span><span class="ui-avatar ui-avatar--sm ui-avatar--5" style="margin-right:8px">OF</span></div>
+    <div class="ui-page" id="page">
+      <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Following</h1></div>
+        <div class="ui-pagehead__actions"><span class="ui-select ui-select--sm" id="order-w"><select id="order" aria-label="Order"><option value="mine">Order I followed them</option><option value="change">Biggest change first</option><option value="name">By name</option></select></span><button class="ui-btn ui-btn--primary" id="find" data-ui-dialog="all"><i data-ui-icon="plus"></i>Find figures</button></div></header>
+      <div class="digest" id="digest"></div>
+      <ul class="cards" id="cards" aria-label="Figures you follow"></ul>
+      <div id="none"></div>
+    </div>
+  </main>
+</div>
+<nav class="ui-tabbar" aria-label="Main">
+  <a href="#home" aria-current="page"><i data-ui-icon="home"></i>Home</a><a href="#timetable" data-away="Timetable"><i data-ui-icon="calendar"></i>Timetable</a><a href="#people" data-away="People"><i data-ui-icon="users"></i>People</a><a href="#more" data-away="More"><i data-ui-icon="menu"></i>More</a>
+</nav>
+<div class="ui-menu ui-menu--sheet" id="menu" popover aria-label="Figure">
+  <button class="ui-menu__item" data-do="open"><i data-ui-icon="filter"></i><span>Change period or filter</span></button>
+  <button class="ui-menu__item" data-do="mute"><i data-ui-icon="bell-off"></i><span id="mute-l"></span></button>
+  <div class="ui-menu__sep"></div>
+  <button class="ui-menu__item" data-do="stop"><i data-ui-icon="x"></i><span>Stop following</span></button>
+</div>
+<dialog class="ui-dialog ui-dialog--drawer" id="all"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Find figures</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a figure" placeholder="Income, no-shows" autofocus></div><ul class="pick" id="pick" aria-label="All figures"></ul></div></dialog>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="one"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body">
+  <div class="scope"><div class="ui-field"><label class="ui-label" for="s-days">Period</label><span class="ui-select"><select id="s-days"><option value="7">7 days</option><option value="28">4 weeks</option><option value="84">12 weeks</option></select></span></div><div class="ui-field"><label class="ui-label" for="s-studio">Studio</label><span class="ui-select"><select id="s-studio"></select></span></div><div class="ui-field"><label class="ui-label" for="s-kind">Class</label><span class="ui-select"><select id="s-kind"></select></span></div></div>
+  <div id="one-n"></div><figure class="ui-chart" id="one-c"></figure></div><div class="ui-dialog__foot" id="one-f"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="mail"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Your digest</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body">
+  <div class="ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="m-often">How often</label><span class="ui-select"><select id="m-often"><option value="day">Every morning</option><option value="week">Every Monday</option><option value="month">First of the month</option><option value="never">Never</option></select></span></div><div class="ui-field is-half is-keep"><label class="ui-label" for="m-way">Where</label><span class="ui-select"><select id="m-way"><option>Email</option><option>Team chat</option></select></span></div></div>
+  <div class="mail" id="m-b"></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div></dialog>
+
+<script>
+  /* ---- Tamarisk Yoga: three studios, 40 classes a week. The same made-up figures in every option of this type. ---- */
+  const D = (() => {
+    const { fromIso, addDays, iso } = ui.date, TODAY = fromIso('2027-03-16');
+    const STUDIOS = ['Hillside', 'Wharf Street', 'Old Bakery'], CAP = [18, 16, 12];
+    const TEACHERS = ['Rosamund Achterberg', 'Dimity Falk', 'Theo Marchetti', 'Ngaire Pohatu', 'Ines Caldeira', 'Wilhelmina Oyelaran-Castellanos', 'Callum Adeyemi', 'Saskia Lindqvist'];
+    // day (0 is Monday), start in minutes, name, studio, teacher, usual bookings, income per booking, running since
+    const WEEK = [
+      [0, 375, 'Morning yoga', 1, 2, 13, 20], [0, 420, 'Vinyasa', 0, 4, 15, 20], [0, 570, 'Chair yoga for stiff backs and sore knees', 2, 1, 9, 16], [0, 735, 'Lunchtime yoga', 1, 3, 11, 18], [0, 1050, 'Evening vinyasa', 0, 4, 16, 20], [0, 1080, 'Evening stretch', 1, 5, 15, 18, '2027-03-01'], [0, 1110, 'Beginners', 2, 6, 10, 17], [0, 1170, 'Yin yoga', 0, 2, 13, 22],
+      [1, 375, 'Morning yoga', 1, 2, 13, 20], [1, 420, 'Vinyasa', 0, 4, 16, 20], [1, 570, 'Gentle yoga', 2, 1, 8, 18], [1, 735, 'Lunchtime yoga', 1, 3, 11, 18], [1, 1065, 'Evening vinyasa', 0, 4, 16, 20], [1, 1080, 'Evening stretch', 1, 5, 15, 18, '2027-03-01'], [1, 1155, 'Beginners', 2, 6, 10, 17], [1, 1170, 'Yin yoga', 0, 2, 12, 22],
+      [2, 375, 'Morning yoga', 1, 2, 12, 20], [2, 420, 'Vinyasa', 0, 7, 14, 20], [2, 570, 'Gentle yoga', 2, 1, 8, 18], [2, 735, 'Lunchtime yoga', 1, 3, 12, 18], [2, 1065, 'Evening vinyasa', 0, 7, 17, 20], [2, 1110, 'Power yoga', 1, 3, 13, 20], [2, 1155, 'Beginners', 2, 6, 9, 17],
+      [3, 375, 'Morning yoga', 1, 2, 12, 20], [3, 420, 'Vinyasa', 0, 4, 15, 20], [3, 570, 'Chair yoga for stiff backs and sore knees', 2, 1, 10, 16], [3, 735, 'Lunchtime yoga', 1, 3, 10, 18], [3, 1065, 'Evening vinyasa', 0, 4, 15, 20], [3, 1110, 'Yoga for pregnancy', 2, 0, 7, 19], [3, 1170, 'Yin yoga', 0, 2, 11, 22],
+      [4, 420, 'Vinyasa', 0, 7, 13, 20], [4, 570, 'Gentle yoga', 2, 1, 8, 18], [4, 735, 'Lunchtime yoga', 1, 3, 13, 18], [4, 1050, 'Friday stretch', 0, 0, 10, 20],
+      [5, 480, 'Vinyasa', 0, 4, 17, 20], [5, 540, 'Beginners', 2, 6, 11, 17], [5, 570, 'Power yoga', 1, 0, 14, 20], [5, 660, 'Parents and babies', 2, 0, 9, 19],
+      [6, 540, 'Sunday yoga', 0, 0, 16, 20], [6, 1020, 'Yin yoga', 0, 2, 14, 22]];
+    const dice = (seed) => { let t = Math.imul(seed ^ 0x9e3779b9, 0x85ebca6b); t = Math.imul(t ^ (t >>> 13), 0xc2b2ae35); return ((t ^ (t >>> 16)) >>> 0) / 4294967296; };
+    const all = [], from = fromIso('2026-09-01');
+    for (let d = from, n = 0; d < TODAY; d = addDays(d, 1), n++) {
+      const day = iso(d); if (day >= '2026-12-24' && day <= '2027-01-03') continue; // closed over New Year
+      const season = 0.88 + 0.12 * (n / 196) + (day >= '2027-01-04' && day <= '2027-01-31' ? 0.05 : 0);
+      WEEK.forEach(([w, at, name, studio, teacher, usual, price, since], i) => {
+        if (w !== (d.getDay() + 6) % 7 || (since && day < since)) return;
+        const cap = CAP[studio], slump = name === 'Yin yoga' && day >= '2027-02-15' ? -2 : 0;
+        const booked = Math.max(2, Math.min(cap, Math.round(usual * season + slump + (dice(n * 97 + i * 13) - 0.5) * 5)));
+        let missed = 0; for (let k = 0; k < booked; k++) missed += dice(n * 7919 + i * 101 + k * 31) < (at === 375 ? 0.15 : 0.045);
+        all.push({ date: d, day, w, at, name, studio, teacher, cap, booked, missed, came: booked - missed, income: booked * price, isNew: !!since });
+      });
+    }
+    // Today, 9:10 on a Tuesday morning. teacher null: nobody to teach it.
+    const today = [[375, 'Morning yoga', 1, 2, 14, 0, 12], [420, 'Vinyasa', 0, 7, 18, 0, 17], [570, 'Gentle yoga', 2, 1, 9, 0, 2], [735, 'Lunchtime yoga', 1, 3, 11, 0], [1065, 'Evening vinyasa', 0, null, 16, 0], [1080, 'Evening stretch', 1, 5, 16, 3], [1155, 'Beginners', 2, null, 10, 0], [1170, 'Yin yoga', 0, 2, 12, 0]]
+      .map(([at, name, studio, teacher, booked, waiting, came]) => ({ date: TODAY, day: '2027-03-16', w: 1, at, name, studio, teacher, cap: CAP[studio], booked, waiting, came }));
+    const failed = [['Marisol Trengove', 89], ['Bartholomew Achebe-Whitlock', 89], ['Juno Castellane', 89], ['Pim Rasmussen', 49]];
+    const time = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+    const sum = (rows, key) => rows.reduce((t, r) => t + r[key], 0), full = (rows) => rows.filter((r) => r.booked >= r.cap).length;
+    const between = (a, b) => { const x = iso(a), y = iso(b); return all.filter((r) => r.day >= x && r.day <= y); };
+    const whole = (n) => n.toLocaleString('en-AU'), dollars = (n) => `$${whole(Math.round(n))}`;
+    const short = (d, wd = true) => `${wd ? `${ui.date.DAYS[d.getDay()].slice(0, 3)} ` : ''}${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+    return { TODAY, STUDIOS, CAP, TEACHERS, WEEK, all, today, failed, time, sum, full, between, whole, dollars, short, addDays, iso, fromIso, first: (t) => TEACHERS[t].split(' ')[0] };
+  })();
+  document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (a) { e.preventDefault(); ui.toast(`${a.dataset.away} opens here. It is not part of this demo.`, { kind: 'info', ms: 3500 }); } });
+  const $ = (id) => document.getElementById(id), esc = ui.escape, Y = D.addDays(D.TODAY, -1);
+  document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (a) { e.preventDefault(); ui.toast(`${a.dataset.away} opens here. It is not part of this demo.`, { kind: 'info', ms: 3500 }); } });
+  /* The figures anyone can follow. What a person follows is a figure with a period, a studio and a class. */
+  const M = {
+    booked: { name: 'Bookings', note: 'Places booked', of: (r) => D.sum(r, 'booked'), show: D.whole, less: 'fewer' },
+    income: { name: 'Income', note: 'What the bookings brought in', of: (r) => D.sum(r, 'income'), show: D.dollars, less: 'less', format: 'money' },
+    missed: { name: 'No-shows', note: 'Booked, but did not come', of: (r) => D.sum(r, 'missed'), show: D.whole, less: 'fewer' },
+    full: { name: 'Full classes', note: 'No place left when they began', of: D.full, show: D.whole, less: 'fewer' },
+    share: { name: 'Places filled', note: 'Booked places of all places', of: (r) => (r.length ? D.sum(r, 'booked') / D.sum(r, 'cap') * 100 : 0), show: (n) => `${Math.round(n)}%`, less: 'less', format: 'percent' },
+    runs: { name: 'Classes held', note: 'Without the cancelled ones', of: (r) => r.length, show: D.whole, less: 'fewer' },
+    came: { name: 'Visits', note: 'People who came', of: (r) => D.sum(r, 'came'), show: D.whole, less: 'fewer' },
+    empty: { name: 'Free places', note: 'Places nobody booked', of: (r) => D.sum(r, 'cap') - D.sum(r, 'booked'), show: D.whole, less: 'fewer' },
+  };
+  const KINDS = [...new Set(D.WEEK.map((w) => w[2]))].sort(), SPAN = { 7: 'last 7 days', 28: 'last 4 weeks', 84: 'last 12 weeks' }, BEFORE = { 7: 'the 7 days before', 28: 'the 4 weeks before', 84: 'the 12 weeks before' };
+  let n = 0; const F = (k, days = 7, studio = '', kind = '', more) => ({ id: ++n, k, days, studio, kind, ...more }), same = (a, b) => a.k === b.k && a.days === b.days && a.studio === b.studio && a.kind === b.kind;
+  let list = [F('booked'), F('income', 28), F('missed', 7, '1'), F('share', 28, '0'), F('booked', 28, '', 'Yin yoga')], order = 'mine', often = 'week', menuFor = null, draft = null, base = null, failed = ui.state === 'part-failed' ? 2 : 0;
+  if (ui.state === 'nothing-followed') list = [];
+  const rows = (f, a, b) => D.between(a, b).filter((r) => (f.studio === '' || r.studio === +f.studio) && (!f.kind || r.name === f.kind));
+  function read(f) {
+    const m = M[f.k], now = m.of(rows(f, D.addDays(Y, 1 - f.days), Y)), was = m.of(rows(f, D.addDays(Y, 1 - 2 * f.days), D.addDays(Y, -f.days))), size = f.days === 84 ? 7 : 1, parts = [];
+    for (let i = 0; i < f.days / size; i++) { const a = D.addDays(Y, 1 - f.days + i * size), b = D.addDays(a, size - 1), r = rows(f, a, b), old = rows(f, D.addDays(a, -f.days), D.addDays(b, -f.days)); parts.push({ a, v: r.length ? m.of(r) : 0, was: old.length ? m.of(old) : 0, any: r.length }); }
+    return { m, now, was, parts, d: now - was, rel: was ? Math.abs(now - was) / was : 0 };
+  }
+  const place = (f) => [f.kind, f.studio !== '' ? D.STUDIOS[f.studio] : f.kind ? '' : 'All studios', SPAN[f.days]].filter(Boolean).join(', ');
+  const change = (f, r) => { const d = r.m.format === 'percent' ? Math.round(r.now) - Math.round(r.was) : Math.round(r.d); return !d ? `Same as ${BEFORE[f.days]}` : `<b>${r.m.format === 'percent' ? `${Math.abs(d)} ${Math.abs(d) === 1 ? 'point' : 'points'}` : r.m.show(Math.abs(d))} ${d > 0 ? 'more' : r.m.less}</b> than ${BEFORE[f.days]}`; };
+  function spark(r) { const p = r.parts.filter((x) => x.any), hi = Math.max(...p.map((x) => x.v), 1), lo = Math.min(...p.map((x) => x.v)), y = (v) => 44 - (v - lo * .6) / (hi - lo * .6 || 1) * 40, x = (i) => i / Math.max(1, p.length - 1) * 200; return `<svg class="spark" viewBox="0 0 200 48" preserveAspectRatio="none" aria-hidden="true"><path d="M${p.map((q, i) => `${x(i).toFixed(1)} ${y(q.v).toFixed(1)}`).join('L')}"/></svg>`; }
+  const sorted = () => { const l = [...list]; if (order === 'name') l.sort((a, b) => M[a.k].name.localeCompare(M[b.k].name) || a.id - b.id); if (order === 'change') { const c = new Map(l.map((f) => [f, read(f).rel])); l.sort((a, b) => c.get(b) - c.get(a)); } return l; };
+  function draw() {
+    const l = sorted(), some = l.length; $('order-w').hidden = some < 2; $('cards').hidden = !some; $('digest').hidden = !some; $('find').hidden = !some; order = $('order').value;
+    $('cards').innerHTML = l.map((f) => { const r = read(f), off = f.id === failed; return `<li class="fig" data-id="${f.id}"><div class="fig__top"><div><h2><button type="button" data-open="${f.id}">${r.m.name}</button></h2><small>${esc(place(f))}</small></div><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" data-ui-menu="menu" data-ui-align="end" data-more="${f.id}" aria-label="More for ${esc(`${r.m.name}, ${place(f)}`)}">${ui.icon('more', 'sm')}</button></div>`
+      + (off ? `<p class="big ui-muted">–</p><p class="delta">Could not load. The others are complete.</p><div style="margin-top:12px;position:relative;z-index:1"><button class="ui-btn ui-btn--sm" type="button" data-again>Try again</button></div>` : `<p class="big">${r.m.show(r.now)}</p><p class="delta">${change(f, r)}</p>${spark(r)}`) + (f.mute ? `<small class="muted" style="display:inline-flex;margin-top:8px">${ui.icon('bell-off', 'sm')}Not in the digest</small>` : '') + '</li>'; }).join('') + (some ? `<li style="display:grid"><button class="add" type="button" data-ui-dialog="all">${ui.icon('plus')}Follow another figure<small>${Object.keys(M).length} to choose from</small></button></li>` : '');
+    if (some) { const top = [...l].filter((f) => f.id !== failed && !f.mute).map((f) => [f, read(f)]).sort((a, b) => b[1].rel - a[1].rel)[0]; $('digest').innerHTML = `<p>${top && top[1].d ? `Biggest change: <b style="font-weight:600">${top[1].m.name}, ${esc(place(top[0]))}</b>. ${change(...top).replace(/<\/?b>/g, '')}.` : 'Nothing has changed much.'}</p><button class="ui-btn ui-btn--sm" type="button" data-ui-dialog="mail">${ui.icon('mail', 'sm')}${{ day: 'Digest every morning', week: 'Digest every Monday', month: 'Digest every month', never: 'Digest is off' }[often]}</button>`; }
+    $('none').innerHTML = some ? '' : `<div class="ui-empty">${ui.art('search')}<h3>You do not follow any figures yet</h3><p>Pick the ones you care about. They gather here and in one short email a week.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" data-ui-dialog="all">Find figures</button></div><p class="ui-small" style="margin-top:20px">Most owners start with</p><div class="ui-row ui-row--wrap" style="justify-content:center">${['booked', 'income', 'missed'].map((k) => `<button class="ui-btn ui-btn--sm" type="button" data-quick="${k}">${ui.icon('plus', 'sm')}${M[k].name}</button>`).join('')}</div></div>`;
+  }
+  function follow(f, by) { list.push(f); draw(); picks(); ui.toast(`Following ${M[f.k].name}, ${place(f)}`, { action: 'Undo', onAction() { list = list.filter((x) => x !== f); draw(); picks(); } }); }
+  function stop(f) { const i = list.indexOf(f), was = [...list]; list = list.filter((x) => x !== f); draw(); picks(); ui.toast(`Stopped following ${M[f.k].name}`, { action: 'Undo', onAction() { list = was; draw(); picks(); } }); return i; }
+  function picks() {
+    const t = $('q').value, on = Object.entries(M).filter(([, m]) => ui.matches(`${m.name} ${m.note}`, t)), had = document.activeElement?.dataset?.pick;
+    $('pick').innerHTML = on.map(([k, m]) => { const f = F(k), got = list.filter((x) => x.k === k).length, is = list.some((x) => same(x, f)); return `<li><span class="ui-two ui-two--wrap"><span>${ui.mark(m.name, t)}</span><small>${m.note}. ${m.show(read(f).now)} in the last 7 days${got > 1 || (got && !is) ? `. Followed ${got === 1 ? 'once' : `${got} times`} with a filter`.replace('once with a filter', 'with a filter') : ''}</small></span><button class="ui-btn ui-btn--sm ui-btn--toggle" type="button" data-pick="${k}" aria-pressed="${is}" aria-label="${is ? 'Following' : 'Follow'} ${m.name}">${is ? `${ui.icon('check', 'sm')}Following` : 'Follow'}</button></li>`; }).join('') || `<li class="ui-muted">No figure called “${esc(t)}”. Try bookings, income or places.</li>`;
+    if (had) document.querySelector(`[data-pick="${had}"]`)?.focus();
+  }
+  /* One figure large. Changing the period or a filter shows the new version at once; following it is a second, separate choice. */
+  function openOne(f, by) { base = f; draft = { ...f }; $('s-days').value = f.days; $('s-studio').value = f.studio; $('s-kind').value = f.kind; one(); ui.open('one', by); requestAnimationFrame(one); }
+  function one() {
+    const r = read(draft), had = list.find((x) => same(x, draft)), changed = !same(base, draft), size = draft.days === 84; $('one-t').textContent = r.m.name;
+    $('one-n').innerHTML = `<p class="big">${r.m.show(r.now)}</p><p class="delta">${r.parts.some((p) => p.any) ? change(draft, r) : 'No classes match these filters.'}</p>`;
+    ui.chart($('one-c'), { type: draft.days === 7 ? 'bar' : 'line', height: 220, format: r.m.format, title: `${r.m.name}, ${place(draft)}`, labels: r.parts.map((p) => (draft.days === 7 ? `${ui.date.DAYS[p.a.getDay()].slice(0, 3)} ${p.a.getDate()}` : D.short(p.a, false))), series: [{ name: size ? 'Per week' : 'Per day', values: r.parts.map((p) => Math.round(p.v)) }, { name: BEFORE[draft.days].replace('the', 'The'), values: r.parts.map((p) => Math.round(p.was)), colour: 0 }] });
+    $('one-f').innerHTML = had ? `<button class="ui-btn ui-btn--toggle" type="button" aria-pressed="true" data-one="stop">${ui.icon('check')}Following</button>` : `${changed && list.includes(base) ? '<button class="ui-btn" type="button" data-one="change">Change the one I follow</button>' : ''}<button class="ui-btn ui-btn--primary" type="button" data-one="add">${list.includes(base) ? 'Follow this one too' : 'Follow'}</button>`;
+  }
+  $('s-studio').innerHTML = '<option value="">All studios</option>' + D.STUDIOS.map((s, i) => `<option value="${i}">${s}</option>`).join(''); $('s-kind').innerHTML = '<option value="">All classes</option>' + KINDS.map((k) => `<option>${esc(k)}</option>`).join('');
+  for (const [id, key] of [['s-days', 'days'], ['s-studio', 'studio'], ['s-kind', 'kind']]) $(id).onchange = () => { draft[key] = key === 'days' ? +$(id).value : $(id).value; one(); ui.say($('one-n').textContent); };
+  $('one-f').onclick = (e) => { const a = e.target.closest('[data-one]')?.dataset.one; if (!a) return; if (a === 'stop') { stop(list.find((x) => same(x, draft))); one(); $('one-f').querySelector('button:last-child').focus(); return; } ui.close('one'); const f = F(draft.k, draft.days, draft.studio, draft.kind); if (a === 'add') follow(f); else { const was = { ...base }; Object.assign(base, { days: f.days, studio: f.studio, kind: f.kind }); draw(); ui.toast(`Now following ${place(base)}`, { action: 'Undo', onAction() { Object.assign(base, was); draw(); } }); } };
+  function mail() { const l = list.filter((f) => !f.mute); $('m-often').value = often; $('m-b').innerHTML = often === 'never' ? '<p class="ui-muted">No digest is sent. Your figures stay on this page.</p>' : `<h3>As it would arrive today</h3>${l.length ? `<ul>${l.map((f) => [f, read(f)]).sort((a, b) => b[1].rel - a[1].rel).map(([f, r]) => `<li><span class="ui-two ui-two--wrap"><span>${r.m.name}</span><small>${esc(place(f))}</small></span><span class="ui-two ui-two--wrap"><b class="ui-num">${r.m.show(r.now)}</b><small>${change(f, r).replace(/<\/?b>/g, '').replace(/ than .*/, '')}</small></span></li>`).join('')}</ul>` : '<p class="ui-muted">All your figures are muted.</p>'}`; }
+  $('mail').addEventListener('ui:open', mail); $('m-often').onchange = () => { often = $('m-often').value; mail(); draw(); };
+  $('all').addEventListener('ui:open', () => { $('q').value = ''; picks(); }); $('q').oninput = picks; $('order').onchange = () => { order = $('order').value; draw(); };
+  $('pick').onclick = (e) => { const k = e.target.closest('[data-pick]')?.dataset.pick; if (!k) return; const f = list.find((x) => same(x, F(k))); if (f) stop(f); else follow(F(k)); };
+  $('page').addEventListener('click', (e) => {
+    const o = e.target.closest('[data-open]'), m = e.target.closest('[data-more]'), qk = e.target.closest('[data-quick]'), again = e.target.closest('[data-again]');
+    if (o) { const f = list.find((x) => x.id === +o.dataset.open); if (f.id !== failed) openOne(f, o); } if (qk) { follow(F(qk.dataset.quick)); document.querySelector('[data-open]').focus(); }
+    if (again) { again.setAttribute('aria-busy', true); setTimeout(() => { const id = failed; failed = 0; draw(); document.querySelector(`[data-open="${id}"]`).focus(); ui.say('Loaded'); }, 900); }
+  });
+  for (const k of ['click', 'keydown']) document.addEventListener(k, (e) => { const m = e.target.closest?.('[data-more]'); if (m) { menuFor = list.find((x) => x.id === +m.dataset.more); $('mute-l').textContent = menuFor.mute ? 'Put back in the digest' : 'Leave out of the digest'; } }, true);
+  $('menu').addEventListener('click', (e) => { const a = e.target.closest('[data-do]')?.dataset.do; if (!a) return; const f = menuFor; ui.hide($('menu')); if (a === 'open') openOne(f, document.querySelector(`[data-open="${f.id}"]`)); if (a === 'mute') { f.mute = !f.mute; draw(); document.querySelector(`[data-more="${f.id}"]`).focus(); ui.say(f.mute ? 'Left out of the digest' : 'Back in the digest'); } if (a === 'stop') { const i = sorted().indexOf(f); stop(f); (document.querySelectorAll('[data-open]')[Math.min(i, list.length - 1)] ?? document.querySelector('.ui-empty button')).focus(); } });
+  draw();
+  const START = { 'find-figures': () => ui.open('all'), 'figure-open': () => openOne(list[2]), 'other-filter': () => { openOne(list[0]); $('s-studio').value = '0'; $('s-studio').onchange(); }, digest: () => ui.open('mail') };
+  if (START[ui.state]) setTimeout(START[ui.state], 40);
+</script>
+</body>
+</html>

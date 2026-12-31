@@ -3,7 +3,7 @@
 
 Stack steps such as keep, summarise and sort; each one shows how many rows are left.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Analysts and operations people with questions in two stages, who would otherwise write SQL.
@@ -87,6 +87,7 @@ Steps over the full width. The end result opens as a sheet from "See 6 rows" at 
 - [Pivot table builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/pivot-table-builder.md): Drag fields into rows, columns, values and filters; the table turns as you move them.
 - [Condition rows with live count](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
 - [Analysis notebook](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/analysis-notebook.md) in Analytics report pages: A document of text and live charts that explains one question from top to bottom.
+- Alternative to [Line of field and filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/line-of-chips.md): The report is one line of phrases. Type to add one, press one to swap it.
 - Alternative to [SQL editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/sql-editor.md) in Code, query and formula editors: Write a query, see the rows under it, and look at any change before it happens.
 - Alternative to [Saved query with fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/saved-query.md) in Code, query and formula editors: Somebody writes the query once. Everybody else fills in two fields and gets the rows.
 

@@ -3,7 +3,7 @@
 
 A dialog asks you to confirm it is you, only when you do something risky.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md
 Rebuild it with the product's own components. 
 
 - Best for: Limits, payout accounts, exports, deleting, and changing how somebody signs in

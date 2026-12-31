@@ -99,6 +99,7 @@ The foot of the form stays at the bottom of the screen, so the figure is in view
 - [Spending limit](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/your-own-ceiling.md): You type the most you want to spend a month, when to be told, and what stops at the limit.
 - [Batch prompt table](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/batch-prompt-table.md) in AI assistant pages: A table where the AI fills a whole column, one answer for each row.
 - [Action preview and approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/this-act-this-effect.md) in AI approvals and permissions: You see the finished email or change, edit it in place, then send it or not.
+- Alternative to [Trial counted in uses](https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status/counted-in-uses.md) in Trial status and trial end: The trial counts what you do, not days: “4 of 10 free invoices left”, and no end date.
 
 ## Tested by agents, not by people
 

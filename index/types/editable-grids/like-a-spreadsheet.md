@@ -100,8 +100,8 @@ For small corrections only. Rows are 44 px, number and name stay in view, the re
 - [Line item grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
 - [Dense data entry](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/dense-entry.md) in Form layouts: The whole record on one screen, filled with the keyboard only. Enter moves on.
 - Alternative to [Quick add row](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/quick-add-row.md): An empty row waits at the end of the table. Type, press Enter, and the next empty row is ready.
+- Alternative to [Edit chosen rows in their own table](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/chosen-rows-in-their-own-table.md) in Bulk actions: Tick rows, open just those in a small table, and edit each one. The full table changes too.
 - Alternative to [Weekly timesheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/fill-in-the-week.md) in Time tracking and timesheets: One table for the week: jobs down, days across, type the hours.
-- Alternative to [Sum of selected cells](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/sum-of-selected-cells.md): Drag over some figures and read their sum, average and count. Press one to copy it.
 
 ## Tested by agents, not by people
 

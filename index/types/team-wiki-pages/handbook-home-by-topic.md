@@ -3,7 +3,7 @@
 
 A front page with one search field and eight topics, each with its most-read pages.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Companies of 50 people and more, where most only read, and everybody's first weeks

@@ -3,7 +3,7 @@
 
 Each way to reach you as a row: whether it works, a test button, and how to repair it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products whose news must arrive: on-call alerts, payments, bookings, security, deliveries.

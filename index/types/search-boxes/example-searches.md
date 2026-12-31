@@ -3,7 +3,7 @@
 
 Example searches in the empty field and as buttons under it; they turn into ways to narrow the search.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A search that understands more than names: amounts, months and states. People do not know what they may ask.

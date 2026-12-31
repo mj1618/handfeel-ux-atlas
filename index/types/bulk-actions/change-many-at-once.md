@@ -3,7 +3,7 @@
 
 One form for many records. Only the fields you touch are changed.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
 Rebuild it with the product's own components. 
 
 - Best for: Changing several facts of many records: owners, dates, categories, tags, notes.
@@ -100,7 +100,7 @@ One column: fields first, then "What will change". The bar at the bottom always 
 - [Import preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
 - Alternative to [Assignee picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/assignee-picker.md) in People and avatars: Press the avatar to search people and give the task to somebody else.
 - Alternative to [Tag picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/shared-tags.md) in Multi-selects and tag inputs: Tick tags from a shared list, or type a new one; near matches are shown first.
-- Alternative to [Several selected: mixed values](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/several-things-selected.md) in Properties and side panels: Select many things and change them together; what differs says Mixed.
+- Alternative to [Edit chosen rows in their own table](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/chosen-rows-in-their-own-table.md): Tick rows, open just those in a small table, and edit each one. The full table changes too.
 
 ## Tested by agents, not by people
 

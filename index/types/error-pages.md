@@ -4,7 +4,7 @@
 See why a page did not open, and carry on.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: error-pages/page-gone, error-pages/unsupported-browser.
-8 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: 404 page, page not found, 500 page, server error page, 403 page, access denied, permission denied, request access, forbidden, 503 page, maintenance page, service unavailable, error boundary, partial page error, something went wrong, offline page, 410 page, page gone, withdrawn page, content no longer available, this item was deleted, unpublished page, unsupported browser, browser not supported page, outdated browser, update your browser, old browser banner, device not supported, best on desktop, noscript message.
+8 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: 404 page, page not found, 500 page, server error page, 403 page, access denied, permission denied, request access, forbidden, 503 page, maintenance page, service unavailable, error boundary, partial page error, something went wrong, offline page, 410 page, page gone, withdrawn page, content no longer available, this item was deleted, unpublished page, unsupported browser, browser not supported page, outdated browser, update your browser, old browser banner, device not supported, best on desktop, noscript message, wrong account, switch account, signed in with the wrong account, not you.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -13,7 +13,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people arrive by typed, old or shared links: **404 page with suggestions** (`not-found-with-ways-on`). The nearest match was one press away; the simple page took three.
 - If saving a form or opening a page can fail on your server: **500 page with retry and saved work** (`broken-try-again`). The work stays visible and saves by itself. On the simple page it was gone.
 - If one block of a page with several sources failed: **Section error with retry** (`one-part-failed`). Everything else stays usable, and an older copy can fill the gap.
-- If the page exists but this person may not open it: **No-access page with request** (`not-allowed-ask`). They can switch account or ask a named person on the spot. If the page is secret, answer as not found.
+- If the page exists but this person may not open it: **No-access page: ask or switch account** (`not-allowed-ask`). They can switch account or ask a named person on the spot. If the page is secret, answer as not found.
+- If the person has the right, but is signed in with another account: **No-access page: ask or switch account** (`not-allowed-ask`). The page shows the account in use, with a switch. If another account on this device has access, it offers that one first.
 - If the whole app is closed for planned work: **Maintenance page with return time** (`down-for-work`). It says until when and opens by itself.
 - If people open links to things that somebody deleted, withdrew or replaced: **Removed content page** (`page-gone`). It says that the link is right and the thing is gone, and why. Not tested yet.
 - If the browser, device or screen cannot do what the page needs: **Unsupported browser notice** (`unsupported-browser`). It names what is missing and closes no more than that. Not tested yet.
@@ -26,7 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | 404 page with suggestions | Wrong, old or deleted address | Menu, matches, search | Open the closest match | Only for moved pages | Nothing typed yet | Medium: needs a lookup |
 | 500 page with retry and saved work | Server failed | Menu and your unsaved work | Try again, or leave it | Yes, 3 more tries | Kept, saved once | High: local copy, safe retries |
 | Section error with retry | One source of several | All but one block | Try again, or older data | Yes, every minute | Not touched | Medium, for each block |
-| No-access page with request | No right to this page | Menu, account, request form | Switch account, or ask | When the owner answers | Only the note | Medium: needs a named owner |
+| No-access page: ask or switch account | No right to this page | Menu, account, request form | Switch account, or ask | When the owner answers | Only the note | Medium: needs a named owner |
 | Maintenance page with return time | Whole app closed | Return time and updates | Wait, or use the copy | Yes, checks every minute | Draft kept, saved later | High: runs elsewhere |
 | Removed content page | Deleted, withdrawn or replaced page | Menu, what it was, the reason | Open the replacement, or restore | Yes, once it is restored | Nothing typed yet | Medium: record each deletion |
 | Unsupported browser notice | Old browser, small screen, no camera | All, some or none of it | Update, or go on elsewhere | Yes, after the update | Nothing typed yet | Low: plain page, version list |
@@ -53,7 +54,7 @@ Shows your unsaved work, keeps it, and tries again by itself. Best for: Server f
 Only the failed block shows an error and Try again; the rest still works. Best for: Dashboards and record pages that draw on several sources. Avoid when: The missing part is what the page is for; then show the full error page. In the test: Hardly an interruption. One box waits while you go on working.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/one-part-failed.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/previews/one-part-failed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/previews/one-part-failed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/one-part-failed.html)
 
-### 5. No-access page with request (`not-allowed-ask`)
+### 5. No-access page: ask or switch account (`not-allowed-ask`)
 
 Shows who can let you in, and lets you ask or switch account right there. Best for: Team products where links get passed around. Avoid when: Nobody can say yes, or the page should stay secret: then answer as not found. Take share-dialogs/ask-to-get-in when it is one shared item, and its owner answers in the share dialog; this one when a whole area of the product is closed to somebody. In the test: Not a dead end: somebody with a name has your request.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/previews/not-allowed-ask.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/previews/not-allowed-ask-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/not-allowed-ask.html)
@@ -100,7 +101,7 @@ agent-driven Chromium session with mouse, touch and keyboard, same goals on ever
 - Best for Wrong, old and deleted links: **404 page with suggestions**. The right invoice took 1 press. The simple page took 3, and 4 on a phone.
 - Best for A save that fails on the server: **500 page with retry and saved work**. The invoice stayed readable all the time and nothing was typed twice. The simple page came back with an empty form.
 - Best for Dashboards with several sources: **Section error with retry**. The other blocks worked on, and yesterday's figures were 1 press away.
-- Best for Links passed around in a team: **No-access page with request**. Asking a named person took 1 press. The simple page only says "ask the owner".
+- Best for Links passed around in a team: **No-access page: ask or switch account**. Asking a named person took 1 press. The simple page only says "ask the owner".
 - Best for Planned downtime: **Maintenance page with return time**. It gives a time, admits a delay, and a draft written meanwhile was saved.
 
 Goals:
@@ -116,7 +117,7 @@ Goals:
 | 404 page with suggestions | 5/5 | 1 | 5/5 | 6 | 5/5 | 1 | 5/5 | 6 | 0 |
 | 500 page with retry and saved work | 5/5 | 1.6 | 5/5 | 6.6 | 5/5 | 1.8 | 5/5 | 6.6 | 0 |
 | Section error with retry | 5/5 | 1.4 | 5/5 | 5.8 | 5/5 | 1.6 | 5/5 | 5.8 | 0 |
-| No-access page with request | 5/5 | 1.2 | 5/5 | 6 | 5/5 | 1.2 | 5/5 | 6 | 0 |
+| No-access page: ask or switch account | 5/5 | 1.2 | 5/5 | 6 | 5/5 | 1.2 | 5/5 | 6 | 0 |
 | Maintenance page with return time | 5/5 | 2.2 | 5/5 | 5.8 | 5/5 | 2 | 5/5 | 6 | 0 |
 
 ## Often used with it

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One price, choose the length</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, p, ul, dl, dd { margin: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); }
+  .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); } }
+  @media (max-width: 480px) { .top__who { display: none; } }
+  .ui-page { max-width: 880px; margin-inline: auto; width: 100%; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } h1:focus { outline: 0; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .lead { margin-top: 4px; color: var(--text-muted); max-width: 62ch; text-wrap: pretty; }
+  .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; } .price b { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .price span { color: var(--text-muted); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; }
+  .long .ui-choice { align-items: center; min-height: 52px; } .long .ui-choice__text { flex: 1; } .long .sum { margin-left: auto; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: var(--fw-medium); }
+  .other { display: flex; align-items: center; gap: 10px; margin: 12px 0 0 42px; } .other .ui-stepper { width: 132px; }
+  .now { display: grid; gap: 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px; } .now .until { display: grid; } .now .until b { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .has { display: flex; gap: 10px; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); line-height: 20px; } .has.is-warn { background: color-mix(in oklab, var(--warn) 16%, var(--surface)); } .has .ui-icon { flex: none; }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: 20px; } .ui-page { gap: 20px; } .other { margin-left: 0; }
+    html:has(#form:not([hidden])) { --bar-bottom: 76px; } .paybar { position: fixed; z-index: 2; inset: auto 0 0; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } .ui-page:has(#form:not([hidden])) { padding-bottom: 96px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M8.5 10.5l2 2 3.5-4M17 10.5h3M8.5 18.5l2 2 3.5-4M17 18.5h3" stroke-linecap="round" stroke-linejoin="round"/></svg>Worklist</span>
+  <span class="ui-row"><span class="top__who ui-small ui-muted ui-truncate">Harrow and Finch</span><span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Imogen Kaur">IK</span></span>
+</header>
+<main class="ui-page">
+  <header><h1 id="title" tabindex="-1"></h1><p class="lead" id="lead"></p></header>
+  <div id="has"></div>
+  <div class="price" id="price"><b>$48.00</b><span>a month, for your whole team, including GST</span></div>
+  <form class="two" id="form" novalidate>
+    <div class="long"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="How long to pay for" id="list"></div>
+      <div class="other" id="other" hidden><label class="ui-label" for="n">Months</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One month fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="n" type="number" min="1" max="36" value="4" aria-describedby="n-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One month more"><i data-ui-icon="plus sm"></i></button></div></div><p class="ui-error" id="n-e" hidden><i data-ui-icon="alert sm"></i><span>Choose 1 to 36 months</span></p></div>
+    <aside class="now"><div class="until"><span class="ui-muted">Paid until</span><b id="until" aria-live="polite"></b></div>
+      <dl class="ui-totals"><dt id="sum-l"></dt><dd id="sum-r"></dd><div class="ui-totals__sum"><dt>Pay today</dt><dd id="sum-t"></dd></div></dl>
+      <div class="ui-alert ui-alert--bad" id="refused" role="alert" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Your bank refused the card</p><p>Nothing was charged. Try again or use another card.</p></div></div>
+      <div class="ui-field"><label class="ui-label" for="card">Pay with</label><span class="ui-select"><select id="card"><option value="4471">Card ending 4471</option><option value="0002">Card ending 0002 (is refused)</option></select></span></div>
+      <div class="paybar"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="pay"></button></div><p class="ui-small ui-muted">One payment. It does not renew by itself: we email you 14 days and 3 days before the end.</p></aside>
+  </form>
+  <div id="after" hidden></div>
+</main>
+<script>
+// The same business and the same Pro price as in the other options of this type.
+const $ = (id) => document.getElementById(id), PRICE = 48, SET = [1, 3, 6, 12, 24], MAX = 36, today = ui.date.today(), money = ui.money;
+let end = null, pick = 1, was = null, last = 0; // end: the day the paid time is over, or null
+const day = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]} ${d.getFullYear()}`, months = (n) => `${n} ${n === 1 ? 'month' : 'months'}`;
+// New time starts when the paid time ends, so nothing is lost by paying early
+const from = () => (end && end > today ? end : today), until = (n) => ui.date.addMonths(from(), n);
+const count = () => { if (pick !== 'other') return pick; const v = $('n').value.trim(); return /^\d+$/.test(v) && +v >= 1 && +v <= MAX ? +v : 0; };
+function list() { $('list').innerHTML = [...SET, 'other'].map((n) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="len" value="${n}" ${n === pick ? 'checked' : ''}><span class="ui-choice__text"><span>${n === 'other' ? 'Another length' : months(n)}</span><span class="ui-small ui-muted">${n === 'other' ? `1 to ${MAX} months` : `Until ${day(until(n))}`}</span></span>${n === 'other' ? '' : `<span class="sum">${money(PRICE * n)}</span>`}</label>`).join(''); ui.enhance($('list')); }
+// Words that are drawn again in the middle of a press lose the press: change them only when they differ
+const put = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+function sum() { const n = count(); $('other').hidden = pick !== 'other'; const bad = pick === 'other' && !n; $('n-e').hidden = !bad; bad ? $('n').setAttribute('aria-invalid', 'true') : $('n').removeAttribute('aria-invalid');
+  $('until').textContent = n ? day(until(n)) : 'Choose a length'; $('sum-l').textContent = n ? `${months(n)} × ${money(PRICE)}` : 'Months'; $('sum-r').textContent = n ? money(n * PRICE) : ''; $('sum-t').textContent = n ? money(n * PRICE) : ''; put($('pay'), n ? `Pay ${money(n * PRICE)}` : 'Pay'); }
+function draw(done) { const left = end ? Math.round((end - today) / 864e5) : 0;
+  $('title').textContent = done ? `Paid until ${day(end)}` : end ? 'Add time' : 'One price. Choose how long';
+  $('lead').textContent = done ? `${money(last * PRICE)} went from your card. The receipt is in your email.` : end ? 'New months start when the paid ones end. You lose nothing by paying early.' : 'Every month costs the same, whether you pay for one or for many.';
+  $('form').hidden = $('price').hidden = !!done; $('has').hidden = !!done || !end; $('after').hidden = !done;
+  if (end) $('has').innerHTML = `<p class="has ${left <= 14 ? 'is-warn' : ''}">${ui.icon(left <= 14 ? 'alert' : 'calendar-check')}<span><b>Paid until ${day(end)}.</b> ${left === 1 ? '1 day' : `${left} days`} left.${left <= 14 ? ' After that you can read and export, but not change anything.' : ''}</span></p>`;
+  if (done) $('after').innerHTML = '<div class="ui-row ui-row--wrap"><button class="ui-btn" id="more">Add more time</button></div>'; else { list(); sum(); } }
+$('list').addEventListener('change', (e) => { pick = e.target.value === 'other' ? 'other' : +e.target.value; sum(); if (pick === 'other' && was !== 'other') ui.say('Type the number of months'); was = pick; });
+$('n').addEventListener('input', sum); $('n').addEventListener('change', sum);
+$('form').addEventListener('submit', (e) => { e.preventDefault(); const n = count(), b = $('pay'); if (!n) return $('n').focus(); if (b.getAttribute('aria-busy') === 'true') return; $('refused').hidden = true; b.setAttribute('aria-busy', 'true');
+  setTimeout(() => { b.removeAttribute('aria-busy'); if ($('card').value === '0002') { $('refused').hidden = false; $('card').focus(); return; } end = until(n); last = n; draw(true); $('title').focus(); scrollTo(0, 0); ui.settle($('after')); }, 800); });
+$('after').addEventListener('click', (e) => { if (e.target.closest('#more')) { pick = last; was = null; if (!SET.includes(pick)) { pick = 'other'; $('n').value = last; } draw(); $('title').focus(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; end = { 'add-time': ui.date.addMonths(today, 2), 'running-out': ui.date.addDays(today, 3), paid: ui.date.addMonths(today, 6) }[s] || null; pick = s === 'another-length' ? 'other' : end ? 6 : 1; last = 6; $('card').value = s === 'refused' ? '0002' : '4471'; draw(s === 'paid'); $('refused').hidden = s !== 'refused'; });
+</script>
+</body>
+</html>

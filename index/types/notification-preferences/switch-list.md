@@ -3,7 +3,7 @@
 
 One switch for each kind of notification, and all go to the same places.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with up to about 15 kinds and one or two channels
@@ -76,7 +76,7 @@ The same list, edge to edge with 16 px margins. Examples may take two lines. “
 - [Settings list with current values](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
 - Alternative to [List of automatic messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/list-by-event.md) in Message and email templates: All messages in the order a customer gets them, each with a switch, last sent and edited.
 - Alternative to [Unsubscribe page](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/from-the-message.md): A link in the email opens a page to stop that kind, or get it less often.
-- Alternative to [Consent settings page](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/consent-settings-page.md) in Privacy settings and data requests: Each use of your data has a Yes and a No, with what is stored and for how long.
+- Alternative to [Change from the notification itself](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/changed-from-the-message.md): Open the menu beside a notification and choose how often that kind comes: each, daily, weekly, never.
 
 ## Tested by agents, not by people
 

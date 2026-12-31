@@ -3,7 +3,7 @@
 
 Press a bar to see what is inside it, level by level, down to the single orders.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reports where the next question is "what is in there?": sales, costs, tickets or hours by team, kind and record.
@@ -89,4 +89,5 @@ Name and amount on the first line, the bar over the full width below, the arrow 
 - [Waterfall chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/how-it-got-here.md): Steps up and down lead from the old total to the new one.
 - [Tree and pivot tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables.md): See a total and what it is made of, as deep as needed.
 - Alternative to [Top N with others](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/top-few-and-the-rest.md): The largest few have a bar each; everything else is summed in one grey bar you can open.
+- Alternative to [Selected points compared with the rest](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/marked-part-against-the-rest.md): Drag a frame around the odd points: bars show what they have in common and the others do not.
 - Alternative to [Drill-through menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/drill-through-menu.md) in Chart controls: type, time step, breakdown and records: Press a bar for a menu: see its records, zoom in to days, or break it down.

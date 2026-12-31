@@ -3,7 +3,7 @@
 
 Pick a free time with a named person, and they call you.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Sales, advice and anything that needs ten minutes of talking

@@ -3,7 +3,7 @@
 
 Everything you started and did not send, in one list. Press one and write on where you stopped.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product where people write messages or posts and get interrupted: mail, chat, help desk, social media.
@@ -92,3 +92,4 @@ Inbox, Drafts with its number and Sent in a bar at the bottom. The list fills th
 - [Post queue with fixed times](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/post-queue.md) in Post and broadcast composers: Set the times once; every new post takes the next free one.
 - [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
 - [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md): Let someone write a message to the right person and send it without regret.
+- Alternative to [Answer in a row](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/answer-in-a-row.md): Set aside what needs an answer, then answer it all on one page. New mail waits outside.

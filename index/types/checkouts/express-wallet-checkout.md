@@ -3,7 +3,7 @@
 
 A wallet button on top fills in address and card, so there is no form.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Phones, small baskets and first-time buyers in a hurry. Put it above any other checkout.

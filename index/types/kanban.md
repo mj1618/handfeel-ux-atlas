@@ -3,8 +3,8 @@
 
 Let a team see work by status, spot what is stuck, and move it on.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: kanban/column-with-its-own-menu.
-6 options, most useful first. Usefulness 74 of 100, which is how likely a normal product needs this. Also called: kanban board, boards, task board, card board, scrum board, sprint board, swimlanes, agile board, drag and drop columns, status board, wip limits, trello board, sticky note board, backlog, board column, board column header, kanban column header, kanban group heading, list header, list actions, column actions, add card, collapse column, column menu.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: kanban/column-with-its-own-menu, kanban/cards-that-fade.
+7 options, most useful first. Usefulness 74 of 100, which is how likely a normal product needs this. Also called: kanban board, boards, task board, card board, scrum board, sprint board, swimlanes, agile board, drag and drop columns, status board, wip limits, trello board, sticky note board, backlog, board column, board column header, kanban column header, kanban group heading, list header, list actions, column actions, add card, collapse column, column menu, card aging, card ageing, stale cards, stuck tasks, inactive tasks, fading cards.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,7 +14,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people use it on a phone: **Mobile board, one column at a time** (`one-column-at-a-time`). Sending a task on took 1 press, against 2 to 4.
 - If there are many more ideas than the team can start: **Board with backlog panel** (`backlog-beside-board`). The list holds the ideas, so To do stays short.
 - If the question is who does what: **Swimlane board** (`rows-by-person`). Load and gaps show by row, and handing over is a drag.
-- If too much is started and too little finished: **Board with WIP limits** (`with-a-limit`). Only this one shows how long a task has sat still.
+- If too much is started and too little finished: **Board with WIP limits** (`with-a-limit`). It marks the step where work piles up, and says which task to finish first.
+- If tasks are forgotten halfway, and nobody notices: **Board with card ageing** (`cards-that-fade`). A card pales by itself when nothing happens to it, so the forgotten ones show without a rule or a report.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Board with backlog panel | What do we start next? | 4 presses, two views | 4 presses, in the open task | About 27, 8 of them rows | High: a list and a board |
 | Swimlane board | Who has how much? | 3 presses, inside a person | 1 drag; 4 presses on phone | 10 to 12 | High: a grid that folds |
 | Board with WIP limits | What is stuck, and where? | 2 presses, by menu | 4 presses, in the open task | About 19 | Medium: rules and settings |
+| Board with card ageing | What did we forget? | 2 presses, by menu | 4 presses, in the open task | About 19 | Low: one date per task |
 
 ## Options
 
@@ -58,6 +60,11 @@ Statuses across, people down. Drop a card in another row to give it to them. Bes
 
 Each column shows its limit, turns red when over it, and says what to finish first. Best for: Teams that start too much and finish too little, and want to see where work piles up. Avoid when: Tasks differ wildly in size, or nobody has agreed on the limits: then the red is ignored. In the test: It answers before you ask: the red column names the job that has waited longest. The rest is the familiar board.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/with-a-limit.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/kanban/previews/with-a-limit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/kanban/previews/with-a-limit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/kanban/with-a-limit.html)
+
+### 7. Board with card ageing (`cards-that-fade`)
+
+A started card fades the longer nothing happens to it. Any change brings it back. Best for: Teams whose tasks get stuck without anybody saying so. Avoid when: Tasks often wait for weeks on purpose: everything then looks forgotten.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/cards-that-fade.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/kanban/previews/cards-that-fade.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/kanban/previews/cards-that-fade-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/kanban/cards-that-fade.html)
 
 ## Pitfalls
 

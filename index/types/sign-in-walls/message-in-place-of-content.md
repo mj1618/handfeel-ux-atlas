@@ -77,6 +77,6 @@ What is inside comes first, cut to three lines and "and 2 more", then the form. 
 
 ## Also consider
 
-- [No-access page with request](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
+- [No-access page: ask or switch account](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
 - [Content fades out (soft wall)](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls/content-fades-out.md): Read the first part. The text fades into a box, and the rest opens there with your email.
 - [Email and password sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/email-and-password.md) in Sign-in: Type email and password in one form, then sign in.

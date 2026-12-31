@@ -3,7 +3,7 @@
 
 After a task, a small card in the corner asks one question. You can ignore or close it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md
 Rebuild it with the product's own components. 
 
 - Best for: Software and accounts people use often, to learn how one task or the whole product feels

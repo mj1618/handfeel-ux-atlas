@@ -3,7 +3,7 @@
 
 Texts scroll past while one picture stays in place and changes with them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: One thing that goes through three to five stages, such as an invoice, an order or a report, told once on the page

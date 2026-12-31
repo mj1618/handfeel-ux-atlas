@@ -3,7 +3,7 @@
 
 Nothing is hidden: every match is marked, and arrows jump from one to the next.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Long documents, price lists, contracts, logs and policies
@@ -85,6 +85,7 @@ A magnifier in the header opens a bar over it: field, count, two arrows and a cr
 - [Live list filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/narrows-the-list.md): The list below gets shorter with every letter you type.
 - [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md): Let someone look closely at a picture, document or recording without downloading it.
 - Alternative to [Highlighted text](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/highlighted-text.md) in Text styles and lists: Marks the words that match a search, or what a reader selected to keep.
+- Alternative to [One field that finds or filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/finds-or-filters.md): Find lists every match beside the unchanged view. Filter hides everything else. One switch.
 
 ## Tested by agents, not by people
 

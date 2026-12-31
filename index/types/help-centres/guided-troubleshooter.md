@@ -89,8 +89,8 @@ One column with answers of 56 px. “Your answers” stands below the question, 
 - [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
 - [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md): Reach the right person and know when they will answer.
 - Alternative to [Contact by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
+- Alternative to [Answer first, then contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/answer-first-then-contact.md) in Contact pages: Search or open an answer first. The ways to reach a person appear right after it.
 - Alternative to [Eligibility checker](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/eligibility-checker.md) in Checkers and calculators: Answer one question per page, then read yes or no, why, and what to do now.
-- Alternative to [Grouped by solution](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages/grouped-by-solution.md) in Discussion and question pages: Each suggestion once, with how many tried it and how many it worked for.
 
 ## Tested by agents, not by people
 

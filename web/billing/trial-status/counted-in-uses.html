@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trial counted in uses</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, p, ul, ol { margin: 0; } [tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 960px; margin-inline: auto; }
+.win { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; }
+.uses { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3) var(--sp-6); padding: var(--sp-4); background: var(--surface-2); }
+.uses.is-low { background: color-mix(in oklab, var(--warn) 16%, var(--surface)); } .uses.is-out { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); } .uses.is-on { background: color-mix(in oklab, var(--good) 11%, var(--surface)); }
+.uses b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .uses p { text-wrap: pretty; }
+/* One mark for each use: full = still there, outline = spent */
+.pips { display: flex; gap: 4px; margin: 8px 0; padding: 0; } .pips i { flex: 0 1 36px; height: 10px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px var(--line-field); } .pips .is-left { background: var(--primary); box-shadow: none; }
+.win__top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); } .win__top > span:first-child { display: flex; align-items: center; gap: var(--sp-2); font-weight: var(--fw-strong); min-width: 0; }
+.win__body { padding: var(--sp-4); display: grid; gap: var(--sp-3); } h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+.spent { width: min(340px, 84vw); display: grid; gap: var(--sp-3); } .spent h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .spent ol { padding: 0; list-style: none; } .spent ol li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--line); line-height: 20px; } .spent ul { padding-left: 18px; line-height: 22px; }
+td .ui-btn { white-space: nowrap; }
+@media (max-width: 640px) { .uses { grid-template-columns: minmax(0, 1fr); } .uses > .ui-btn { width: 100%; } }
+.uses .ui-link { display: inline-block; padding-block: 2px; }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <section class="win" aria-label="The app with the trial">
+    <div id="uses" role="region" aria-label="Trial"></div>
+    <div class="win__top"><span><span class="ui-avatar ui-avatar--square ui-avatar--mark">H</span><span class="ui-truncate">Harrow and Finch</span></span><span class="ui-avatar ui-avatar--1" role="img" aria-label="Signed in as Imogen Kaur">IK</span></div>
+    <div class="win__body"><div class="ui-spread"><h1>Invoices</h1><button class="ui-btn" id="new"><i data-ui-icon="plus"></i>New draft</button></div>
+      <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Customer</th><th class="is-num">Total</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p class="ui-small ui-muted" id="note"></p></div>
+  </section>
+</main>
+<div class="ui-popover" id="spent" popover aria-label="What was counted"><div class="spent" id="spent-in"></div></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="pay" data-ui-strict><form id="payf" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Choose a plan</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack">
+    <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Plan">
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="plan" value="Studio" checked><span class="ui-choice__text"><span><b>Studio</b>, $48.00 a month</span><span class="ui-small ui-muted">What you are trying now. Up to 5 people, unlimited invoices</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="plan" value="Business"><span class="ui-choice__text"><span><b>Business</b>, $78.00 a month</span><span class="ui-small ui-muted">Up to 15 people, approvals and job costs</span></span></label></div>
+    <div class="ui-fields">
+      <div class="ui-field"><label class="ui-label" for="cn">Card number</label><input class="ui-input" id="cn" inputmode="numeric" autocomplete="cc-number" aria-describedby="cn-e"><p class="ui-error" id="cn-e" hidden></p></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="ce">Expiry</label><input class="ui-input" id="ce" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" aria-describedby="ce-e"><p class="ui-error" id="ce-e" hidden></p></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="cc">Security code</label><input class="ui-input" id="cc" inputmode="numeric" autocomplete="cc-csc" aria-describedby="cc-e"><p class="ui-error" id="cc-e" hidden></p></div>
+    </div>
+    <p id="paysum"></p>
+  </div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" id="paygo"></button></div>
+</form></dialog>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, m = ui.money;
+// choosing a plan: the same dialog in every option. when: '' = pays today
+const PRICE = { Studio: 48, Business: 78 };
+let payWhen = '', payDone = null;
+const digits = s => s.replace(/\D/g, '');
+const RULES = { cn: v => digits(v).length >= 13 ? '' : 'Enter all the numbers on the front of the card', ce: v => /^(0[1-9]|1[0-2])\/?\d\d$/.test(v.replace(/\s/g, '')) ? '' : 'Write it like 04/29', cc: v => /^\d{3,4}$/.test(v.trim()) ? '' : 'The 3 or 4 numbers on the back' };
+const checkField = id => { const f = document.getElementById(id), e = document.getElementById(id + '-e'), t = RULES[id](f.value); e.textContent = t; e.hidden = !t; f.setAttribute('aria-invalid', !!t); return !t; };
+function paySum() { const p = $('#payf').plan.value, c = m(PRICE[p]);
+  $('#paysum').innerHTML = payWhen ? '<b>$0.00 today.</b> First payment ' + c + ' on ' + payWhen + ', then every month. Cancel before then and nothing is charged.' : '<b>' + c + ' today</b>, then on the 28th of every month.';
+  $('#paygo').textContent = payWhen ? 'Choose ' + p : 'Pay ' + c; }
+function choosePlan(when, done, by) { payWhen = when; payDone = done; $('#payf').reset(); Object.keys(RULES).forEach(id => { document.getElementById(id).removeAttribute('aria-invalid'); document.getElementById(id + '-e').hidden = true; }); paySum(); ui.open('pay', by); }
+$('#payf').addEventListener('change', e => { if (e.target.name === 'plan') paySum(); });
+$('#payf').addEventListener('focusout', e => { if (RULES[e.target.id] && e.target.value) checkField(e.target.id); });
+$('#payf').addEventListener('submit', e => { e.preventDefault(); const bad = Object.keys(RULES).filter(id => !checkField(id)); if (bad.length) return document.getElementById(bad[0]).focus();
+  const plan = $('#payf').plan.value, card = digits($('#cn').value).slice(-4); ui.close('pay', 'done'); payDone({ plan, card, price: m(PRICE[plan]) }); });
+/* Counted: an invoice that leaves the house. Drafts, changes, reminders and sending the same one again cost nothing. */
+const ALL = 10;
+const DRAFTS = [['Bellbird Primary School', 4290], ['Margaux Oyelaran', 412.5], ['Okafor and Daughters', 1860], ['Northgate Dental Group and Partners', 6212.5], ['Tran Family Bakery', 268.75]];
+const OLD = [['Riverside Physiotherapy', '22 Dec'], ['Harbour Cafe', '21 Dec'], ['Lindqvist Legal', '19 Dec'], ['Cooper and Lane', '17 Dec'], ['Baxter Plumbing', '16 Dec'], ['Meridian Travel', '15 Dec'], ['Oakfield Vets', '14 Dec'], ['Fernhill Dental', '14 Dec'], ['Ashgrove School', '12 Dec'], ['Kestrel Print', '11 Dec']];
+let rows, used, plan = null, extra = 0;
+const left = () => ALL - used.length, many = n => n + (n === 1 ? ' free invoice' : ' free invoices');
+function drawUses() { const n = left(), el = $('#uses'); el.className = 'uses ' + (plan ? 'is-on' : n === 0 ? 'is-out' : n === 1 ? 'is-low' : '');
+  el.innerHTML = plan ? '<div><p tabindex="-1" id="line"><b>' + plan.plan + ' is on.</b></p><p>You paid ' + plan.price + ' with the card ending ' + plan.card + '. Send as many invoices as you like.</p></div>'
+    : '<div><p tabindex="-1" id="line"><b>Studio trial: ' + (n ? n + ' of ' + ALL + ' free invoices left' : 'all ' + ALL + ' free invoices are sent') + '</b></p><div class="pips" aria-hidden="true">' + Array.from({ length: ALL }, (_, i) => '<i class="' + (i < n ? 'is-left' : '') + '"></i>').join('') + '</div><p>' + (n ? 'No end date. Only sending a new invoice counts.' : 'Your invoices and drafts stay. Choose a plan to send more.') + ' <button class="ui-link" type="button" data-ui-popover="spent">See what was counted</button></p></div><button class="ui-btn' + (n ? '' : ' ui-btn--primary') + '" id="choose">Choose a plan</button>';
+  $('#spent-in').innerHTML = '<h2>' + used.length + ' of ' + ALL + ' used</h2><ol>' + used.slice(0, 4).map(u => '<li><span>' + ui.escape(u[0]) + '</span><span class="ui-num ui-muted">' + u[1] + '</span></li>').join('') + '</ol>' + (used.length > 4 ? '<p class="ui-small ui-muted">And ' + (used.length - 4) + ' more, back to ' + used.at(-1)[1] + '</p>' : '') + '<div><h2>Never counted</h2><ul><li>Drafts and changes</li><li>Sending the same invoice again</li><li>Reminders and credit notes</li></ul></div>'; }
+function drawRows() { const n = left();
+  $('#rows').innerHTML = rows.map((r, i) => '<tr><td data-m="title"><span class="ui-two"><span>' + ui.escape(r.name) + '</span><small>INV-' + r.id + (r.sent ? ', sent ' + r.sent : ', draft') + '</small></span></td><td class="is-num" data-m="end">' + m(r.sum) + '</td><td data-m="status">' + (r.sent ? '<span class="ui-status ui-status--part">Sent</span>' : '<button class="ui-btn ui-btn--sm" data-send="' + i + '" aria-label="Send the invoice to ' + ui.escape(r.name) + (plan ? '' : n ? ', uses 1 of ' + n : ', needs a plan') + '">' + (!plan && !n ? ui.icon('lock', 'sm') : '') + 'Send' + (plan || !n ? '' : '<span class="ui-muted">uses 1 of ' + n + '</span>') + '</button>') + '</td></tr>').join('');
+  $('#note').hidden = !!plan; $('#note').textContent = n ? 'Sending takes 1 from the count. Undo gives it back.' : 'You can still write drafts, download and print.'; }
+const draw = () => { drawUses(); drawRows(); };
+function pay(by, then) { choosePlan('', r => { plan = r; draw(); $('#line').focus(); if (then) then(); }, by); }
+function send(i) { const r = rows[i]; r.sent = 'today'; if (!plan) used.unshift([r.name, 'Today']); draw();
+  const next = document.querySelector('[data-send]'); (next || $('#line')).focus({ preventScroll: true });
+  const n = left(); ui.toast('INV-' + r.id + ' sent.' + (plan ? '' : n ? ' ' + many(n) + ' left' : ' That was the last free one'), { ms: 10000, action: 'Undo', onAction() { r.sent = ''; const at = used.findIndex(u => u[0] === r.name && u[1] === 'Today'); if (at >= 0) used.splice(at, 1); draw(); document.querySelector('[data-send="' + i + '"]')?.focus({ preventScroll: true }); ui.say(many(left()) + ' left'); } }); }
+$('#rows').addEventListener('click', e => { const b = e.target.closest('[data-send]'); if (!b) return; const i = +b.dataset.send; plan || left() ? send(i) : pay(b, () => ui.toast('Your draft is still here. Press Send when you are ready')); });
+$('#uses').addEventListener('click', e => { if (e.target.closest('#choose')) pay(e.target.closest('#choose')); });
+$('#new').onclick = () => { const d = [['Hollis Street Bookshop', 96], ['Penrose Garden Centre', 740], ['Vale Community Choir', 180]][extra % 3]; rows.unshift({ name: d[0], sum: d[1], id: 2050 + extra++, sent: '' }); draw(); ui.toast('Draft made. Drafts are free'); };
+document.addEventListener('ui:state', () => { const n = { 'last-one': 1, 'used-up': 0, 'plan-chosen': 0 }[S] ?? 4, gone = ALL - n; plan = S === 'plan-chosen' ? { plan: 'Studio', price: '$48.00', card: '4471' } : null; extra = 0;
+  used = OLD.slice(0, gone); rows = [...DRAFTS.slice(0, 3).map(([name, sum], i) => ({ name, sum, id: 2049 - i, sent: '' })), { name: 'Riverside Physiotherapy', sum: 412.5, id: 2046, sent: '22 Dec' }, { name: 'Harbour Cafe', sum: 186.4, id: 2045, sent: '21 Dec' }]; draw();
+  if (S === 'what-counted') addEventListener('load', () => requestAnimationFrame(() => document.querySelector('[data-ui-popover="spent"]').click())); });
+</script>
+</body>
+</html>

@@ -3,8 +3,8 @@
 
 Put an event in the calendar, once or repeatedly, and change it later.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: create event, event form, new event, appointment form, meeting form, quick add event, recurring event, recurrence picker, repeat rule, rrule, edit series, reschedule, cancel booking, no-show, find a time, scheduling assistant, natural language date.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: event-editors/from-an-earlier-event.
+7 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: create event, event form, new event, appointment form, meeting form, quick add event, recurring event, recurrence picker, repeat rule, rrule, edit series, reschedule, cancel booking, no-show, find a time, scheduling assistant, natural language date, duplicate event, copy event, event template, event suggestions, autofill event, reuse past event.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If others are booked on it and it has to move or go: **Reschedule or cancel with impact** (`move-or-cancel`). Who is affected, the fee and the message are seen before the button is pressed.
 - If several busy colleagues must be free at once: **Meeting time finder** (`find-a-time-for-all`). It compares the calendars and offers the times, so nobody has to.
 - If people add many small events from the keyboard: **Natural language quick add** (`type-a-sentence`). One line holds title, time, place and people, and shows how it was read.
+- If similar events come back, but not on fixed days: **From an earlier event** (`from-an-earlier-event`). The last one fills time, place, people and notes. Only the day is checked.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Quick event popover | A free slot in the calendar | Nothing: a slot is enough | Simple ones, under More options | Your own week only | Good, as a bottom sheet | Medium: placing and dragging |
 | Recurrence editor with date preview | An event that exists | Rhythm and end | Best: every rule and exception | On each date | Good, dates below the rule | High: date rules |
 | Reschedule or cancel with impact | A booking that exists | New time, or a reason | This one, or this and later | Staff, room and guests | Good, one column | High: fees and messages |
+| From an earlier event | A few letters of the title | One press, check the day | No: a copy each time | Holidays only | Good, list under the title | Low to medium |
 | Meeting time finder | The people | People and a length | No | Best: everybody side by side | Good, grid is turned | High: needs all calendars |
 | Natural language quick add | An empty line | One sentence | Simple ones, with an end | Your own calendar only | Good, dictation works too | High: reading language |
 
@@ -50,12 +52,17 @@ Set how often it repeats and see every real date beside it. Fix the odd one righ
 Choose a new time or cancel, and see beside it who is affected, the fee and the message. Best for: Appointments, classes and visits with clients, where a change costs money or trust. Avoid when: Only you are affected. Drag it in the calendar and offer Undo. In the test: Reassuring: who, how much and which words are all there before the press.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/move-or-cancel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-editors/previews/move-or-cancel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-editors/previews/move-or-cancel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-editors/move-or-cancel.html)
 
-### 5. Meeting time finder (`find-a-time-for-all`)
+### 5. From an earlier event (`from-an-earlier-event`)
+
+Type a few letters, choose an earlier event, and only the day is left to check. Best for: Things that come back without a rhythm: classes, interviews, payroll, visits to the same customer. Avoid when: It happens on fixed days: make it repeat. Or people see each other’s titles and notes by accident: suggest only their own events.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/from-an-earlier-event.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-editors/previews/from-an-earlier-event.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-editors/previews/from-an-earlier-event-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-editors/from-an-earlier-event.html)
+
+### 6. Meeting time finder (`find-a-time-for-all`)
 
 Add people and a length. It offers the best times and shows everybody’s day side by side. Best for: Meetings of three or more people whose calendars you may see: teams, interviews, reviews. Avoid when: Most guests are from outside, so their calendars are hidden. Send a poll or a booking link. In the test: The hard question becomes the easy one. For anything with two people it is too much machine.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/find-a-time-for-all.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-editors/previews/find-a-time-for-all.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-editors/previews/find-a-time-for-all-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-editors/find-a-time-for-all.html)
 
-### 6. Natural language quick add (`type-a-sentence`)
+### 7. Natural language quick add (`type-a-sentence`)
 
 Type “Lunch with Priya tomorrow 12:30” and watch it turn into an event below. Best for: People who live on the keyboard, a quick-add shortcut, and phones with dictation. Avoid when: Your users write in many languages, or every event needs fixed fields such as service and price. In the test: By far the fastest for something new, and it shows what it understood while you type.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/type-a-sentence.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-editors/previews/type-a-sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-editors/previews/type-a-sentence-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-editors/type-a-sentence.html)

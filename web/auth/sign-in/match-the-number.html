@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match the number in the email</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The form is the page: one card in the middle */
+  .door { --h-lg: 44px; min-height: 100dvh; display: grid; justify-items: center; align-content: start; padding: 56px 20px 24px; }
+  .door__side { width: 100%; max-width: 432px; display: flex; flex-direction: column; }
+  body { background: var(--bg); }
+  .box { padding: 32px; border: 1px solid var(--line); border-radius: calc(var(--r-lg) + 4px); background: var(--surface); }
+  .brand { white-space: nowrap; display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  .brand svg { width: 28px; height: 28px; flex: none; border-radius: 7px; background: var(--primary); color: var(--on-primary); }
+  .step { display: grid; gap: 20px; margin-top: 24px; }
+  .step :is(.ui-input, .ui-control):not(.ui-input--code) { font-size: var(--fs-16); } .step .ui-btn--lg { font-size: 15px; }
+  .step h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; outline: 0; }
+  .step h1 + p { margin: 6px 0 0; color: var(--text-muted); text-wrap: pretty; }
+  .step form { display: grid; gap: 16px; }
+  .step p { margin: 0; text-wrap: pretty; }
+  .step .ui-error, .slot { min-height: 18px; }
+  .slot { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .slot--warn { color: var(--warn); }
+  .step .ui-field:has(> .slot:empty) { margin-bottom: -4px; } /* the empty message line is not extra air */
+  .between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  form > .between { margin-top: -4px; }
+  .foot { color: var(--text-muted); }
+  .textbtn { position: relative; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+  .textbtn::before { content: ""; position: absolute; inset: -4px -2px; }
+  @media (max-width: 640px) { .textbtn::before { inset: -12px -4px; } }
+  .long { overflow-wrap: anywhere; }
+  .ui-btn[aria-busy="true"] { color: transparent; }
+  .you { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; border-radius: var(--r-md); background: var(--bg); }
+  .you > .ui-icon { color: var(--text-muted); }
+  .you > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .try { padding-top: 12px; display: flex; justify-content: center; color: var(--text-muted); font-size: var(--fs-13); }
+  .try .ui-btn { color: var(--text-muted); }
+  #tries { max-width: min(340px, calc(100vw - 32px)); }
+  @media (max-width: 480px) { .door { padding: 0; background: var(--surface); } .door__side { min-height: 100dvh; } .box { padding: 24px 20px; border: 0; border-radius: 0; } .try { margin-top: auto; padding-bottom: 12px; } }
+
+  /* Inside: the page that was asked for */
+  .in { min-height: 100dvh; background: var(--surface); }
+  .in .ui-navbar { display: flex; }
+  .in main { max-width: 760px; margin: 0 auto; padding: 40px 24px 56px; display: grid; gap: 28px; }
+  .in h1 { margin: 0; font-size: var(--fs-32); line-height: 40px; letter-spacing: -.022em; font-weight: var(--fw-strong); outline: 0; }
+  .in h1 + p { margin: 4px 0 0; color: var(--text-muted); }
+  .in__ok { display: flex; gap: 8px; margin: 0; } .in__ok .ui-icon { color: var(--good); }
+  .in__table { overflow-x: auto; }
+  @media (max-width: 640px) { .in .ui-navbar { padding: 0 16px; } .in .ui-navbar__links { display: none; } .in main { padding: 24px 16px 40px; gap: 24px; } .in h1 { font-size: var(--fs-24); line-height: 32px; } }
+
+  .bill { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; } .bill > div { flex: 1 1 260px; min-width: 0; }
+  .in .ui-table :is(th, td):not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; } .in tfoot :is(th, td) { font-weight: var(--fw-strong); border-bottom: 0; } .in tfoot th { text-align: left; }
+  @media (max-width: 480px) { .in .ui-table :is(th, td):nth-child(2) { display: none; } }
+
+  /* The number is the page */
+  .match { display: grid; justify-items: center; gap: 14px; padding: 24px 16px 18px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); }
+  .match b { font-size: 88px; line-height: 88px; font-weight: var(--fw-medium); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .wait { color: var(--text-muted); }
+  .wait { display: flex; align-items: center; gap: 10px; min-height: 20px; }
+  .wait i { width: 8px; height: 8px; margin: 0 6px; flex: none; border-radius: 50%; background: var(--accent); animation: wait 1.8s ease-in-out infinite; } @keyframes wait { 50% { opacity: .25; } }
+  .here { display: none; }
+  /* The mail on the other device, drawn beside the page so both halves can be tried */
+  .door:has(#handset:not([hidden])) { grid-template-columns: minmax(0, 432px) auto; justify-content: center; gap: 56px; }
+  .handset { align-self: start; width: 296px; min-height: 540px; display: flex; flex-direction: column; padding: 40px 20px 24px; border: 8px solid var(--strong); border-radius: 36px; background: var(--surface-float); position: relative; }
+  .handset[hidden] { display: none; }
+  .handset::before { content: ""; position: absolute; top: 14px; left: 50%; translate: -50% 0; width: 64px; height: 6px; border-radius: 3px; background: var(--wash-3); }
+  .mail { flex: 1; display: grid; align-content: start; gap: 16px; } .mail p { margin: 0; text-wrap: pretty; } .mail h2 { margin: 0; font-size: var(--fs-20); line-height: 26px; outline: 0; text-wrap: balance; }
+  .mail .from { padding-bottom: 12px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } .mail .ui-dl { font-size: var(--fs-13); margin: 0; }
+  .nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .nums .ui-btn { height: 64px; padding: 0; font-size: 24px; font-variant-numeric: tabular-nums; }
+  .peek { position: fixed; z-index: 6; right: 12px; bottom: 12px; left: 12px; display: flex; align-items: center; gap: 12px; padding: 12px 8px 12px 14px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); animation: ui-rise var(--dur-2) var(--ease-out); } .peek .ui-two { flex: 1; }
+  #letter .mail { padding-bottom: 8px; }
+  @media (max-width: 860px) { .door:has(#handset:not([hidden])) { grid-template-columns: minmax(0, 1fr); gap: 0; } .handset { display: none; } .here { display: block; } .door:has(.match) .try { padding-bottom: 88px; } }
+  @media (min-width: 861px) { .peek { display: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div class="door" id="door">
+  <div class="door__side">
+    <div class="box"><div class="brand"><span id="mark" style="display: contents"></span>Plainbook</div><main class="step" id="step"></main></div>
+    <div class="try"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-menu="tries">Things to try in this demo</button><div class="ui-menu" id="tries" popover></div></div>
+  </div>
+  <section class="handset" id="handset" aria-label="Your mail, on your phone"></section>
+</div>
+<div class="in" id="inside" hidden></div>
+<div class="away" id="away" hidden></div>
+<div id="extra"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="letter" aria-label="The mail"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body" id="letter-in"></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+  const $ = (s, at = document) => at.querySelector(s), esc = ui.escape, I = ui.icon;
+  const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 10h9M9 16h14M9 22h11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+  const known = { 'anna@keller.example': { name: 'Anna Keller', password: 'quarterly-report' }, 'ben@postbox.example': { name: 'Ben Okafor' }, 'anna@northfield.example': { name: 'Anna Keller' } };
+  const nameOf = (email) => known[email]?.name ?? email.split('@')[0].split(/[._-]+/).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
+  const letters = (name) => name.split(' ').map((w) => w[0].toUpperCase()).slice(0, 2).join('');
+  const now = { email: '', wrong: 0 }; // what this visit remembers
+  const views = {}, acts = {};
+  let timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const every = (fn, ms) => { const t = setInterval(() => fn(() => clearInterval(t)), ms); timers.push(t); };
+  const calm = () => { timers.forEach((t) => { clearTimeout(t); clearInterval(t); }); timers = []; $('#extra').replaceChildren(); };
+
+  /** Puts a step on the page. Focus goes to the field to fill in, otherwise to the title. */
+  function show(name, data = {}) {
+    calm(); deeper(name); Object.assign(now, data); now.view = name;
+    $('#inside').hidden = true; $('#away').hidden = true; $('#door').hidden = false;
+    $('#step').innerHTML = views[name](); land($('#step'));
+  }
+  let first = true, deep = false;
+  /** Back in the browser goes to the first step, instead of off the page halfway. */
+  function deeper(name) { if (first || deep || name === START || name === 'one') return; deep = true; history.pushState({ step: 1 }, ''); }
+  window.addEventListener('popstate', () => { deep = false; if (!$('#inside').hidden) return; if (typeof stepBack === 'function') stepBack(); else if (typeof leaving === 'function') leaving(); else show(START); });
+  function land(at) {
+    window.scrollTo(0, 0);
+    if (first && window.parent !== window) { first = false; return; } // never take focus from the page around the demo
+    first = false; const to = $('[data-focus]', at) ?? $('h1', at); if (!to) return;
+    if (to.matches('h1')) to.tabIndex = -1; to.focus({ preventScroll: true });
+    if (to.matches('input') && to.value) to.select(); // a remembered address is replaced by typing
+  }
+  const title = (h, p) => `<header><h1>${h}</h1>${p ? `<p>${p}</p>` : ''}</header>`;
+  const PLACE = 'To see invoice INV-1042';
+
+  const emailField = ({ label = 'Email', focus = false, auto = 'username' } = {}) => `<div class="ui-field"><label class="ui-label" for="email">${label}</label><input class="ui-input" id="email" name="email" type="email" autocomplete="${auto}" autocapitalize="none" spellcheck="false" value="${esc(now.email)}"${focus ? ' data-focus' : ''}></div>`;
+
+  /** One message per field, under it, in a line that is always there so the button below does not jump. */
+  function complain(input, text) {
+    const f = input.closest('.ui-field'); $('.ui-error', f)?.remove(); const slot = $('.slot', f); if (slot) slot.hidden = true;
+    f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${input.id}-error">${I('alert', 'sm')}<span>${text}</span></p>`);
+    input.setAttribute('aria-invalid', true); input.setAttribute('aria-describedby', `${input.id}-error`); input.focus(); window.hf?.announce(text);
+  }
+  function clear(input) {
+    if (!input.hasAttribute('aria-invalid')) return; const f = input.closest('.ui-field'); $('.ui-error', f)?.remove();
+    const slot = $('.slot', f); if (slot) slot.hidden = false; input.removeAttribute('aria-invalid'); if (slot) input.setAttribute('aria-describedby', 'slot'); else input.removeAttribute('aria-describedby');
+  }
+  function readEmail(input) {
+    const v = input.value.trim(); input.value = v;
+    if (!v) { complain(input, 'Enter your email address.'); return null; }
+    if (v.split('@').length > 2) { complain(input, 'There are two addresses here. Keep one.'); return null; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { complain(input, 'This needs an @ and an ending, like name@postbox.example.'); return null; }
+    return (now.email = v.toLowerCase());
+  }
+  /** The button turns while we wait, and nothing can be sent twice. */
+  function work(button, then, ms = 900) {
+    button.setAttribute('aria-busy', true); button.closest('form')?.querySelectorAll('input').forEach((i) => { i.readOnly = true; });
+    window.hf?.announce('One moment'); if (then) later(then, ms);
+  }
+  document.addEventListener('submit', (e) => { e.preventDefault(); const b = $('[type=submit]', e.target); if (b.getAttribute('aria-busy') === 'true' || b.getAttribute('aria-disabled') === 'true') return; acts[e.target.dataset.do](e.target, b); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('button[data-do], a[data-do]'); if (!b || b.getAttribute('aria-busy') === 'true') return; e.preventDefault(); acts[b.dataset.do](b, b); });
+  document.addEventListener('input', (e) => e.target.matches('.step input') && clear(e.target));
+  acts.joinpage = () => ui.toast('Creating an account is its own page: see Sign-up in this index.', { kind: 'info' });
+
+  /** Signed in: straight to the page that was asked for. */
+  function arrive(o = {}) {
+    calm(); $('#door').hidden = true; $('#away').hidden = true; const at = $('#inside'); at.hidden = false;
+    const p = { email: now.email || 'anna@keller.example', note: '', ...o }; p.name ??= nameOf(p.email); 
+    at.innerHTML = `<header class="ui-navbar"><span class="brand">${LOGO}Plainbook</span><div class="ui-navbar__end"><button type="button" class="ui-btn ui-btn--ghost" data-ui-menu="me"><span class="ui-avatar ui-avatar--sm ui-avatar--${p.colour ?? 1}">${letters(p.name)}</span><span class="ui-truncate" style="max-width: min(150px, 32vw)">${esc(p.name)}</span>${I('chevron-down', 'sm')}</button></div></header>
+      <div class="ui-menu" id="me" popover><div class="ui-menu__label long">${esc(p.email)}</div><button class="ui-menu__item" data-do="leave">${I('logout')}<span>Sign out</span></button></div>
+      <main><p class="in__ok">${I('check-circle')}<span>Signed in as ${esc(p.name)}.${p.note ? ` ${p.note}` : ''}</span></p>${invoice()}</main>`;
+    window.hf?.announce(`Signed in as ${p.name}`); land(at);
+  }
+  acts.leave = () => { $('#inside').replaceChildren(); window.hf?.announce('Signed out'); if (typeof leaving === 'function') leaving(); else { now.wrong = 0; show(START); } };
+
+  /** "Things to try" under the form: fills in what a person would have typed. */
+  function tries(list) {
+    $('#tries').innerHTML = list.map(([label, hint], i) => `<button class="ui-menu__item" data-try="${i}"><span class="ui-two ui-two--wrap"><span>${label}</span><small>${hint}</small></span></button>`).join('');
+    $('#tries').addEventListener('click', (e) => { const b = e.target.closest('[data-try]'); if (b) setTimeout(list[b.dataset.try][2], 60); });
+  }
+  const fill = (id, v) => { const i = $(`#${id}`); if (i) { i.value = v; clear(i); } };
+
+  let paid = false;
+  const mark = () => (paid ? '<span class="ui-badge ui-badge--good">Paid today</span>' : '<span class="ui-badge ui-badge--warn">Due in 4 days</span>');
+  const invoice = () => `<div class="bill"><div><h1>Invoice INV-1042</h1><p>Bright Dental Studio, due 1 January 2027 <span id="state">${mark()}</span></p></div><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-do="paid">${paid ? 'Undo' : 'Mark as paid'}</button></div>
+      <div class="in__table"><table class="ui-table"><thead><tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Amount</th></tr></thead><tbody><tr><td>Website design</td><td>1</td><td>$2,400.00</td></tr><tr><td>Hosting, 12 months</td><td>12</td><td>$360.00</td></tr><tr><td>Support, hours</td><td>5</td><td>$475.00</td></tr></tbody><tfoot><tr><th scope="row">Total</th><td></td><td>$3,235.00</td></tr></tfoot></table></div>`;
+  acts.paid = (b) => { paid = !paid; b.textContent = paid ? 'Undo' : 'Mark as paid'; $('#state').innerHTML = mark(); window.hf?.announce(paid ? 'Marked as paid' : 'Not paid'); };
+
+  /* Each request has its own number. The mail shows it among two others, always in rising order */
+  const START = 'ask', WAIT = 30, LIVES = 600, SETS = [{ n: '58', of: ['23', '58', '91'] }, { n: '14', of: ['14', '39', '76'] }, { n: '83', of: ['27', '62', '83'] }];
+  const anna = { email: 'anna@keller.example' };
+  now.sent = 0; now.pressed = ''; let post = 'none'; // what the mail on the other device shows
+  const set = () => SETS[(now.sent + SETS.length - 1) % SETS.length];
+  const clock = (plus = 0) => { const t = new Date(Date.now() + plus * 60000); return `${t.getHours()}:${String(t.getMinutes()).padStart(2, '0')}`; };
+  const left = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} left`;
+
+  views.ask = () => { post = 'none'; mail(); return `${title('Sign in with your email', `${PLACE}. You do not need a password.`)}
+    <form novalidate data-do="ask">${emailField({ focus: true, auto: 'email' })}<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="submit">${I('mail')}Email me</button></form>
+    <p class="foot">Next you see a number here. Press the same number in the mail, on any device.</p>`; };
+  acts.ask = (form, b) => { if (readEmail($('#email'))) work(b, send, 600); };
+  function send() { now.sent += 1; now.at = clock(); post = known[now.email] ? 'ask' : 'nobody'; show('number'); }
+
+  views.number = () => {
+    let s = LIVES, r = WAIT; mail();
+    every((stop) => { s -= 1; const l = $('#left'); if (l) l.textContent = left(s); if (s <= 0) { stop(); post = 'old'; show('expired'); } }, 1000);
+    every((stop) => { r -= 1; const b = $('#again'); if (!b) return stop(); if (r > 0) { b.textContent = `Send again in ${r} s`; return; } stop(); b.textContent = 'Send again'; b.removeAttribute('aria-disabled'); }, 1000);
+    later(() => { $('#extra').innerHTML = `<div class="peek" role="status"><span class="ui-avatar ui-avatar--1">${I('mail')}</span><span class="ui-two"><span class="ui-strong">Are you signing in?</span><small>Your mail, just now</small></span><button type="button" class="ui-btn ui-btn--sm" data-do="open">Open mail</button></div>`; }, 900);
+    return `${title(`Press ${set().n} in your mail`, `We sent a mail to <b class="long">${esc(now.email)}</b>. <button type="button" class="textbtn ui-link" data-do="change">Change</button>`)}
+      <div class="match"><b aria-hidden="true">${set().n}</b><p class="wait" role="status"><i></i>Waiting for your mail</p></div>
+      <p class="foot">Open it on any device. This page then signs you in by itself.<span class="here"> Mail on this phone? Remember the number first.</span></p>
+      <div class="between foot"><span class="ui-small ui-num" id="left">${left(LIVES)}</span><button type="button" class="ui-btn ui-btn--sm ui-num" id="again" data-do="again" aria-disabled="true">Send again in ${WAIT} s</button></div>`;
+  };
+  acts.again = (b) => { if (b.getAttribute('aria-disabled') !== 'true') work(b, send, 500); };
+  acts.change = () => show('ask');
+  acts.fresh = (b) => work(b, send, 600);
+  const over = (h, p, more = '') => `${title(h, p)}<div class="ui-stack" style="gap: 12px"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-do="fresh" data-focus>Email me a new number</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--lg ui-btn--block" data-do="change">Use another address</button></div>${more}`;
+  views['wrong-number'] = () => { mail(); return over('That was another number', `${now.pressed} was pressed in the mail, but this page showed ${set().n}. Nobody was signed in, and that mail no longer works.`); };
+  views.stopped = () => { mail(); return over('Stopped from your mail', 'Somebody pressed “I am not signing in”. Nobody was signed in.', '<p class="foot">Was it a slip? A new number takes a moment.</p>'); };
+  views.expired = () => { mail(); return over('This number has expired', `It was sent at ${clock(-10)} and worked for 10 minutes.`); };
+
+  /* The mail, on the phone beside the page or, on a phone, in a sheet */
+  const from = () => `<p class="from ui-small foot">Plainbook, hello@plainbook.example<br>To ${esc(now.email)}</p>`;
+  const faces = {
+    none: () => `<div class="mail"><h2>Inbox</h2><p class="foot">No new mail.</p></div>`,
+    ask: () => `<div class="mail">${from()}<h2 tabindex="-1">Are you signing in?</h2><p>Press the number you see on the screen where you are signing in.</p><div class="nums">${set().of.map((n) => `<button type="button" class="ui-btn" data-n="${n}">${n}</button>`).join('')}</div><dl class="ui-dl ui-dl--start"><dt>Where</dt><dd>Near Melbourne</dd><dt>What</dt><dd>Laptop, web browser</dd><dt>When</dt><dd>Today, ${now.at ?? clock()}</dd></dl><p class="ui-small foot">Did not ask for this? Press no number.</p><button type="button" class="ui-btn ui-btn--danger-quiet" data-do="notme">I am not signing in</button></div>`,
+    yes: () => `<div class="mail">${from()}<h2 tabindex="-1">You are signed in</h2><p>Go back to the other screen. This one stays signed out.</p></div>`,
+    no: () => `<div class="mail">${from()}<h2 tabindex="-1">Nobody was signed in</h2><p>${now.pressed ? `${now.pressed} is not the number on the other screen. Ask for a new mail there.` : 'We stopped it. You do not have to do anything else.'}</p></div>`,
+    old: () => `<div class="mail">${from()}<h2 tabindex="-1">This mail is too old</h2><p>Its numbers worked for 10 minutes. Ask for a new one where you want to sign in.</p></div>`,
+    nobody: () => `<div class="mail">${from()}<h2 tabindex="-1">There is no account with this address</h2><p>Somebody typed it to sign in. If that was you, try your other address or create an account.</p><button type="button" class="ui-btn" data-do="joinpage">Create an account</button></div>`,
+  };
+  function mail() { const h = faces[post](); $('#handset').innerHTML = h; $('#letter-in').innerHTML = h; }
+  acts.open = (b) => ui.open('letter', b);
+  const shut = () => { if ($('#letter').open) ui.close('letter'); };
+  acts.notme = () => { now.pressed = ''; post = 'no'; shut(); show('stopped'); };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-n]'); if (!b || now.view !== 'number' || post !== 'ask') return;
+    const right = b.dataset.n === set().n; now.pressed = b.dataset.n; post = right ? 'yes' : 'no';
+    if (!right) { shut(); show('wrong-number'); return; }
+    mail(); later(() => { shut(); arrive({ email: now.email, note: 'You pressed the number in your mail.' }); }, 900);
+  });
+  function leaving() { show('ask', { email: '' }); }
+
+  tries([
+    ['Press the right number', 'In the mail on the phone', () => { Object.assign(now, anna); send(); }],
+    ['Press a wrong one', 'It ends this attempt at once', () => { Object.assign(now, anna, { sent: now.sent || 1, pressed: '' }); now.pressed = set().of.find((n) => n !== set().n); post = 'no'; show('wrong-number'); }],
+    ['An address without an account', 'The page looks the same, the mail does not', () => { now.email = 'sam@postbox.example'; send(); }],
+    ['A number that has run out', 'It takes 10 minutes by itself', () => { Object.assign(now, anna); post = 'old'; show('expired'); }]]);
+  const go = (view, p, o = {}) => { Object.assign(now, anna, { sent: 1, at: clock() }, o); post = p; show(view); };
+  const starts = { number: () => go('number', 'ask'), ask: () => show('ask'), 'wrong-number': () => go('wrong-number', 'no', { pressed: '91' }), stopped: () => go('stopped', 'no'), expired: () => go('expired', 'old') };
+
+  $('#mark').innerHTML = LOGO;
+  const begin = ui.state === 'default' ? Object.keys(starts)[0] : ui.state;
+  (starts[begin] ?? Object.values(starts)[0])();
+</script>
+</body>
+</html>

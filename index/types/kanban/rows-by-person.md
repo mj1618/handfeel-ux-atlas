@@ -3,7 +3,7 @@
 
 Statuses across, people down. Drop a card in another row to give it to them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md
 Rebuild it with the product's own components. 
 
 - Best for: Sharing work out and daily meetings: who has too much, who has nothing, what nobody has taken.

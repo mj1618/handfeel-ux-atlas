@@ -3,7 +3,7 @@
 
 A link in the email opens a page to stop that kind, or get it less often.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md
 Rebuild it with the product's own components. 
 
 - Best for: Newsletters, tips, offers and digests sent by email, also to people without an account
@@ -77,6 +77,7 @@ Most people open it here. One column, both buttons full width and at least 44 px
 - phone: The same page, opened from the mail app. The mail app’s own Unsubscribe is nearer to the thumb.
 - email: The way in: a button beside the sender and a link at the end of the message.
 - text message: Reply STOP to end one kind of message. The answer names what was stopped and how to start again.
+- Equivalent to [Change from the notification itself](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/changed-from-the-message.md): Open the menu beside a notification and choose how often that kind comes: each, daily, weekly, never.
 - Equivalent to [Single-page account](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages/single-page-account.md) in My account pages: All sections on one page. Press Change to edit a line in place.
 
 ## Also consider
@@ -86,7 +87,6 @@ Most people open it here. One column, both buttons full width and at least 44 px
 - [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete, cancel or close something without losing the wrong thing.
 - [Grouped notifications](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
 - Alternative to [Daily or weekly digest](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/digest-email.md) in Transactional emails: Many updates in one email: what waits for you on top, the rest grouped by topic.
-- Alternative to [Manage subscriptions by sender](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/manage-by-sender.md) in Inbox pages: One row per sender with how much they send. Unsubscribe or clear all their mail in one press.
 
 ## Tested by agents, not by people
 

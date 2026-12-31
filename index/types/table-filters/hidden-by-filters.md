@@ -3,7 +3,7 @@
 
 The end of the list says how many rows each filter hides, and one press shows them.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
 Rebuild it with the product's own components. 
 
 - Best for: Shared lists where a missing row leads to a wrong step: orders, invoices, contacts, stock, tickets
@@ -104,6 +104,7 @@ The block is the last item of the list and as wide as the screen, with lines 48 
 - [Saved views and columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md): Come back to the same way of looking at a list, with only the columns you need.
 - Alternative to [Result count line with filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-toolbars/result-count-line.md) in Toolbars over tables and lists: "37 of 310 invoices" above the list, with a chip for each filter and Clear filters.
 - Alternative to [Near matches below exact results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/near-matches-below-exact-results.md) in Search results pages: After the exact results come those that miss by one thing, grouped by what you give up.
+- Alternative to [Pause or lock a filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/pause-or-lock-a-filter.md): Each filter has a tick to switch it off for now and a lock that keeps it when you clear.
 
 ## Tested by agents, not by people
 

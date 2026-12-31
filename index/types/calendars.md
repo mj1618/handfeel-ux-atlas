@@ -3,8 +3,8 @@
 
 See what is on which day, find a gap, and move things.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: calendars/project-deadlines-on-a-month.
-9 options, most useful first. Usefulness 73 of 100, which is how likely a normal product needs this. Also called: event calendar, calendar view, month view, week view, day view, agenda, schedule view, scheduler, time grid, year view, planner, time blocking, timeboxing, free time finder, open slots list, appointment calendar, project calendar, task calendar, deadline calendar, calendar view of tasks, due date calendar.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: calendars/project-deadlines-on-a-month, calendars/events-as-a-table, calendars/one-line-of-time, calendars/events-on-a-map.
+12 options, most useful first. Usefulness 73 of 100, which is how likely a normal product needs this. Also called: event calendar, calendar view, month view, week view, day view, agenda, schedule view, scheduler, time grid, year view, planner, time blocking, timeboxing, free time finder, open slots list, appointment calendar, project calendar, task calendar, deadline calendar, calendar view of tasks, due date calendar, calendar list view, table of events, event table, export events, timeline calendar, horizontal day view, continuous calendar, filmstrip calendar, event map, map view of appointments, events near me.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If work has a length but no time yet: **Day view with unscheduled tasks** (`day-and-unplanned`). The list of open tasks and the free hours stand side by side.
 - If things last days or weeks, and the question is when there is room: **Year planner** (`year-planner`). A whole year with its free weeks fits on one screen.
 - If every day needs a record, and some were missed: **Calendar of missing entries** (`which-days-are-missing`). It marks the gaps and leads from one to the next.
+- If people look up or add up past events, such as hours for an invoice: **Events as a table** (`events-as-a-table`). A filter, a sum and Copy rows replace typing them over.
+- If things run past midnight, such as night shifts and travel: **One line of time** (`one-line-of-time`). The evening runs on into the morning, so one event stays one bar.
+- If events are at many addresses, and one trip could cover several: **Events on a map** (`events-on-a-map`). Pins show who is close by, with the next date on each.
 
 ## Compare
 
@@ -30,8 +33,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Agenda with free gaps | What comes next, and free hours | Best by length, across days | Good: short gaps stay hidden | Press a gap; move in form | Very good, but a long scroll | Medium: working out the gaps |
 | Project calendar with deadlines | Due days and length of tasks | Empty days and weeks | All shown, the row grows | Drag, pull an end, drop in | A list by week, overdue first | Medium |
 | Day view with unscheduled tasks | One day and open tasks | Labelled, one day at a time | Good, side by side | Drag, draw, or press | Good: choose task, then time | High: dragging and free time |
+| Events as a table | Hours and events added up | Does not show gaps | Good: a list has no limit | Form only, delete many at once | Cards, total at the bottom | Medium: sorting, copying |
 | Year planner | Things of a day or longer | Best for free weeks | Bars stack up | Drag over days, drag bars | Bars without words | Medium |
+| One line of time | Now, next, and through the night | By eye, a day at once | Stacked below each other | Press a free place | Good: the line runs down | High: endless line, folded nights |
 | Calendar of missing entries | Days without a record | Shows gaps in records | One total per day | Form, one day after another | Good: form in a sheet | Low |
+| Events on a map | Where things are | Not at all | One pin per address | New event at a place | Map above, list below | High: map service, addresses |
 
 ## Options
 
@@ -70,15 +76,30 @@ A project’s tasks on a month: bars from start to due, overdue ones on top, dra
 Tasks without a time wait in a list; drag one onto a free hour of the day. Best for: People who plan their own day around fixed appointments, and jobs that still need a slot. Avoid when: Everything already has a fixed time, or several people share the work: use a team planner. In the test: Good company for one working day. Questions about other days mean stepping through them.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/day-and-unplanned.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendars/previews/day-and-unplanned.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendars/previews/day-and-unplanned-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendars/day-and-unplanned.html)
 
-### 8. Year planner (`year-planner`)
+### 8. Events as a table (`events-as-a-table`)
+
+One row per event, with columns to sort, a filter, a total of hours, and rows to copy. Best for: Looking things up and adding things up: all visits to one customer, hours for an invoice, a list to paste into a mail or a sheet. Avoid when: People plan with it: free time, overlaps and the shape of a day cannot be seen. Use the week or the agenda with free gaps.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/events-as-a-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendars/previews/events-as-a-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendars/previews/events-as-a-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendars/events-as-a-table.html)
+
+### 9. Year planner (`year-planner`)
 
 Twelve months in twelve rows, with a bar for everything that lasts days or weeks. Best for: Leave, projects, school terms, campaigns, seasons and maintenance. Avoid when: Entries are meetings and calls. They are too short to see here. Take leave/year-calendar-leave-planner when somebody plans their own days off and must see what is left; this one when everybody looks at one year of projects, terms or seasons. In the test: One look answers what the others need paging for, and nothing else.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/year-planner.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendars/previews/year-planner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendars/previews/year-planner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendars/year-planner.html)
 
-### 9. Calendar of missing entries (`which-days-are-missing`)
+### 10. One line of time (`one-line-of-time`)
+
+All days on one long line you pull sideways, where each evening runs on into the next morning. Best for: Days that do not stop at midnight: night shifts, travel, launches. Also one person who wants to see now, next and tomorrow on one line. Avoid when: Many things happen at once, or people compare weekdays with each other: use the week by the hour.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/one-line-of-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendars/previews/one-line-of-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendars/previews/one-line-of-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendars/one-line-of-time.html)
+
+### 11. Calendar of missing entries (`which-days-are-missing`)
 
 A month that marks the days nobody filled in; save one and the next opens. Best for: Anything due every day: timesheets, daily checks, readings, takings, attendance. Avoid when: Days can be empty for good reasons. Then the marks nag without cause. In the test: Another job, done well: it leads from gap to gap and says when the month is complete.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/which-days-are-missing.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendars/previews/which-days-are-missing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendars/previews/which-days-are-missing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendars/which-days-are-missing.html)
+
+### 12. Events on a map (`events-on-a-map`)
+
+Every event with an address is a pin that says its next date; press one to see what is on there. Best for: Work at other people’s addresses: visits, installs, viewings, lessons. “Who else is close by when I am there anyway?”. Avoid when: Most events are calls or in one building, or the order of stops matters: that is route planning.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/events-on-a-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendars/previews/events-on-a-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendars/previews/events-on-a-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendars/events-on-a-map.html)
 
 ## Pitfalls
 
@@ -136,6 +157,6 @@ Goals:
 
 ## Often used with it
 
-[Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md), [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Calendar toolbar, mini calendar and events](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md)
+[Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Calendar toolbar, mini calendar and events](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md), [Task cards, due dates and priority](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=calendars. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.json

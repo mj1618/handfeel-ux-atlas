@@ -3,7 +3,7 @@
   "name": "To-do cards and insights",
   "section": "dashboards",
   "job": "Tell people the few things worth doing or knowing, and let them act right there.",
-  "summary": "Suggested next steps, unusual figures, ranked ideas, late customers, predictions and work to automate.",
+  "summary": "Suggested next steps, unusual figures, what a filter hides, ranked ideas, late customers, predictions, automation.",
   "usefulness": 64,
   "aka": [
     "insights",
@@ -29,7 +29,13 @@
     "AI score",
     "score breakdown",
     "why this score",
-    "likelihood to buy"
+    "likelihood to buy",
+    "excluded values insight",
+    "associative insights",
+    "what the filter hides",
+    "filter blind spot",
+    "hidden by filter",
+    "left out by filter"
   ],
   "tags": [
     "suggestions",
@@ -40,7 +46,9 @@
     "retention",
     "advice",
     "prediction",
-    "score"
+    "score",
+    "filter",
+    "excluded"
   ],
   "decide": [
     {
@@ -82,6 +90,11 @@
       "if": "You can estimate what a customer, deal or invoice will do, and somebody decides what to do about it",
       "use": "prediction-with-reasons",
       "because": "The reasons can be checked one by one, and people see how often such a guess was right."
+    },
+    {
+      "if": "People filter a list or report and then decide from what is left",
+      "use": "what-the-filter-leaves-out",
+      "because": "It shows what the filter hides when that is worth a lot, and adds it back with one press."
     }
   ],
   "compare": {
@@ -157,6 +170,14 @@
         "High: people are judged by it",
         "A year of known outcomes",
         "Yes, how often it came true"
+      ],
+      "what-the-filter-leaves-out": [
+        "The filter somebody set",
+        "Look, or add it back",
+        "Filter stays as it is",
+        "Low: nothing changes by itself",
+        "Records with several fields",
+        "No, only the new sum"
       ]
     }
   },
@@ -200,7 +221,8 @@
     "toasts",
     "empty-states",
     "rule-builders",
-    "trend-charts"
+    "trend-charts",
+    "table-filters"
   ],
   "sources": [
     {
@@ -353,6 +375,14 @@
       "publisher": "Google PAIR",
       "howUsed": "How to show confidence so that people neither trust a guess too much nor too little. Informed “How sure” as a count of past cases.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Discovering your data with associative insights",
+      "url": "https://help.qlik.com/en-US/sense/May2026/Subsystems/Hub/Content/Sense_Hub/Selections/associative-insights.htm",
+      "publisher": "Qlik",
+      "howUsed": "Cards show what the values left out by a selection contribute to a measure, and fields without a finding are listed as looked at. Basis for what-the-filter-leaves-out.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1217,6 +1247,128 @@
         "projects",
         "commerce",
         "crm"
+      ]
+    },
+    {
+      "id": "what-the-filter-leaves-out",
+      "name": "What your filter leaves out",
+      "usefulness": 38,
+      "idea": "Under the filter: how much is outside it, and which few customers or groups weigh most there.",
+      "bestFor": "Lists and reports where people filter first and then decide on money, staff or offers.",
+      "avoidWhen": "The filter only finds one record, or what is left out does not matter for the decision.",
+      "tradeoffs": {
+        "gains": [
+          "Catches the one large customer that a filter hides",
+          "Works on any filter without setting up a rule",
+          "Adds a group back without opening the filter up"
+        ],
+        "costs": [
+          "Takes the space above the list",
+          "Can distract from a filter that was meant exactly so",
+          "Has to look through all records at every change"
+        ]
+      },
+      "seenIn": [
+        "Qlik Sense (associative insights)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Filters as buttons that show their values, and Clear",
+          "Two sums side by side, in your filter and left out, with one bar in two parts",
+          "Up to three cards: share of the whole figure, who it is, and why it is worth a look",
+          "On each card: See 11, and Add to filter",
+          "A line with the fields that were looked at and gave nothing",
+          "The list of what is in the filter"
+        ],
+        "flow": [
+          "Filter as usual. The sums and the cards follow at once",
+          "Read the first card: \"11 offices, 5% of all customers, but 22% of the income\"",
+          "Press See 11 to check who they are",
+          "Press Add to filter: a chip \"Also offices\" joins the filter and the list grows"
+        ],
+        "behaviour": [
+          "A group gets a card when it brings at least 10% of the whole figure and 1.5 times its share of customers. A single customer gets one from 5%",
+          "Largest first, three at most. Two groups made of the same customers count as one",
+          "Adding puts the group beside the filter. The filter itself is not widened, so nothing else slips in",
+          "The figure can be switched, here income or cleans, and the cards change with it",
+          "Without a filter the whole block is gone"
+        ],
+        "states": [
+          "Something large is left out: cards",
+          "A group added back: chip and Undo",
+          "No surprise: one calm line with the share",
+          "No filter: no block at all",
+          "No customer matches: the cards still show what is outside",
+          "List of a group open"
+        ],
+        "keyboard": [
+          "Tab: filters, then the cards, then the list",
+          "Enter on a filter opens it, arrow keys move, Space or Enter switches a value",
+          "After Add to filter the focus is on the heading of the list",
+          "Escape closes a filter or the list of a group"
+        ],
+        "phone": "Cards stand one below another under the sums, the largest first. Filters wrap to two lines and open as a sheet from below.",
+        "a11y": [
+          "The bar is read as one sentence with both shares",
+          "After each change of the filter the number left out and the first finding are announced",
+          "The cards are a list, and their buttons follow the title they belong to"
+        ],
+        "copy": [
+          "\"Left out, 66 customers\", not \"Excluded\"",
+          "Set the two shares against each other: \"5% of all customers, but 22% of the income\"",
+          "\"No surprise in what is left out\" when there is nothing to say"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A line above the list: \"Left out: 11 offices, 22% of the income\". A tap opens the card"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The cards in a column beside the list"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "A filtered report ends with one sentence about what it leaves out"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "After the answer it adds: \"Without offices. They bring another 22%\""
+        },
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "A footnote with the filter and the share outside it"
+        }
+      ],
+      "alternatives": [
+        "speaks-when-it-shifts",
+        "ranked-by-what-it-brings",
+        "bar-share-charts/marked-part-against-the-rest"
+      ],
+      "states": [
+        "default",
+        "group-added",
+        "details",
+        "two-filters",
+        "nothing-to-tell",
+        "no-filter",
+        "none-match"
+      ],
+      "height": 860,
+      "width": "container",
+      "apps": [
+        "analytics",
+        "crm",
+        "commerce",
+        "accounting",
+        "booking"
       ]
     },
     {

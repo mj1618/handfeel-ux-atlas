@@ -1,6 +1,6 @@
 # State
 
-As of 2026-12-31. 440 web types with 3,075 options and 301 device components are built. The wave of 34 types and 56 options planned that day is finished and pushed. **A wave of 65 options for 50 existing types is running next** (`backlog.json`): ways of common pieces that rounds 6 and 7 of the map found missing. Unfinished options in `web/` belong to it.
+As of 2026-12-31. **Nothing is half finished.** 440 web types with 3,139 options and 301 device components are built. Two waves were built that day: 34 types with 54 options from pieces rated 40 to 49, and 64 options that are new ways of common pieces, found in rounds 6 and 7 of the map. None of it is reviewed.
 
 **Where the work stands**
 - **Mapping** is done as far as it pays (`map/README.md`). **Building** covers every piece rated 50 or more, bar three on purpose, and nearly all web pieces rated 40 to 49. **Reviewing** has to be done again: see the next point.
@@ -51,6 +51,8 @@ Met while building wave 2 (2026-12-29), each by two or more builders:
 
 Met in the waves of 2026-12-31, each reported by a builder and not fixed:
 
+- **Two-line cells** (`ui-two`) keep a fixed height when a table turns into cards: `height: auto !important`.
+- **Text written on a button** in a field's change or blur handler loses the press on that button. Write it only when it differs.
 - **Right-to-left:** `kit/ui.css` uses left and right in many places, so `dir="rtl"` needs local overrides.
 - **`<output for>` of a slider** is overwritten by the kit with the raw number; use a `span` for a computed text.
 - **`data-ui-press`** changes `aria-pressed` after the button's own click listener ran; read it in a `setTimeout`.

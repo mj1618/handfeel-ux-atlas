@@ -3,7 +3,7 @@
 
 It asks to take over a task, and shows what it would have done with your last 23 cases.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Assistants offer “always allow” without proof, and tests on past cases sit in an admin tool, rated by hand. Here the offer opens with your own decisions beside the assistant’s, and each difference becomes a rule in one press. A practice week lies between maybe and yes. Closest: Intercom’s batch tests, and “shadow mode” in engineering. It fails when records are thin, or when 21 of 23 is read as safe although the rare case is the expensive one.

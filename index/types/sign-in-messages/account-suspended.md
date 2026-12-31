@@ -82,4 +82,4 @@ The same card, edge to edge with 16 px of air. Buttons fill the width and stand 
 
 - [Failed payment recovery](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages/payment-failed.md) in Billing, payment methods and cancelling: Says what failed and until when all works, with a box beside it to pay right there.
 - [Account locked (too many tries)](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/account-locked.md): Says until when it is locked, and offers a link by email instead of waiting.
-- [No-access page with request](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
+- [No-access page: ask or switch account](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.

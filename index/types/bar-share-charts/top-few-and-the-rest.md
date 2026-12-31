@@ -3,7 +3,7 @@
 
 The largest few have a bar each; everything else is summed in one grey bar you can open.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long lists where a few matter: products, customers, pages, countries, suppliers, reasons.

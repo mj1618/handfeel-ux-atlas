@@ -3,7 +3,7 @@
 
 Pick one of three levels, and see which of last week’s news it lets through.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md
 Rebuild it with the product's own components. 
 
 - Best for: People who will not read a list of settings, and the first question during sign-up

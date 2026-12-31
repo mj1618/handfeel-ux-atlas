@@ -3,8 +3,8 @@
 
 Show a few key numbers and whether they are good.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 85 of 100, which is how likely a normal product needs this. Also called: KPI card, metric card, number card, scorecard, big number, summary stats, stat card, key figures, metric tile, KPI tile, money bar, stats with trend, KPI tabs, goal tracker card, clickable stat cards.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: stat-tiles/figure-with-questions.
+7 options, most useful first. Usefulness 85 of 100, which is how likely a normal product needs this. Also called: KPI card, metric card, number card, scorecard, big number, summary stats, stat card, key figures, metric tile, KPI tile, money bar, stats with trend, KPI tabs, goal tracker card, clickable stat cards, suggested questions, ask about a metric, question chips, follow-up questions, explain this number.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If there is an agreed number to reach, or not to pass, by a date: **Stat with goal progress** (`figure-on-the-way`). 86% means nothing without the date. The mark for "by now" turns it into ahead or behind while something can still be done.
 - If there is a list right below, and each figure counts rows of it: **Stat tiles as filters** (`press-to-filter`). The figure is the filter. The number and the rows are one count, so they cannot disagree.
 - If people doubt the number, or must explain it to somebody: **Stat with breakdown** (`opens-into-its-parts`). It shows the sum, down to single records, in the place where the question came up.
+- If people see a figure and do not know what to ask about it, or which chart would tell them: **Stat with suggested questions** (`figure-with-questions`). The questions stand ready in plain words, and each opens a sentence and one small chart. The next questions follow from the answer.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Stat with goal progress | Will we reach the goal? | Yes, ahead or behind | Changes the goal | A goal and a date | One tile in a row |
 | Stat tiles as filters | Which ones need work? | No | Filters the list | The rows themselves | Two by two, then list |
 | Stat with breakdown | Why this number? | No | Opens the sum | Every record behind it | Two by two, then sum |
+| Stat with suggested questions | What should I ask next? | No, says why | Answers a question | Daily values, prepared questions | One tile, answer below it |
 
 ## Options
 
@@ -58,6 +60,11 @@ Tiles above a list count its rows. Press one to show only those rows. Best for: 
 
 Press a number to see the sum behind it, down to single orders. Best for: Numbers that get questioned: net sales, tax to pay, a balance, a bonus, a bill. Avoid when: The figure is a simple count with one list behind it. Link to that list. In the test: Like a good accountant: every line adds up, and you can keep asking until you see a name.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/opens-into-its-parts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stat-tiles/previews/opens-into-its-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stat-tiles/previews/opens-into-its-parts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stat-tiles/opens-into-its-parts.html)
+
+### 7. Stat with suggested questions (`figure-with-questions`)
+
+Two or three questions under each figure. A press answers in a sentence with a small chart. Best for: Owners and managers who read figures now and then, and do not build reports. Avoid when: People know their charts and want to choose period and split themselves.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-with-questions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stat-tiles/previews/figure-with-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stat-tiles/previews/figure-with-questions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stat-tiles/figure-with-questions.html)
 
 ## Pitfalls
 

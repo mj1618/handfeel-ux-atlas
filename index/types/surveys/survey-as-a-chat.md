@@ -3,7 +3,7 @@
 
 Questions come as chat messages with buttons to press. Every answer can be changed.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Surveys inside a chat window or messaging app that people already have open
@@ -81,3 +81,4 @@ The same over the full width. Choices wrap onto several lines and the newest que
 
 - [Chatbot with handover to a person](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/bot-to-human.md) in Chat widgets and live chat: A bot asks short questions, looks things up, then passes it all to a person.
 - [One question at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/one-question-at-a-time.md): One large question fills the screen. Press an answer or its letter and the next one comes.
+- Alternative to [Answer by video or voice](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/answer-by-video-or-voice.md): Record yourself answering, watch or hear it, then send the clip. Writing is offered as well.

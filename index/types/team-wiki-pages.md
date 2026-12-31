@@ -3,8 +3,8 @@
 
 Find how we do things here, see whether it is still right, and correct it when it is not.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: knowledge base, internal docs, intranet, handbook, company wiki, internal wiki, employee handbook, knowledge management, SOP library, standard operating procedures, team documentation, wiki layout.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: team-wiki-pages/changes-as-proposals.
+7 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: knowledge base, internal docs, intranet, handbook, company wiki, internal wiki, employee handbook, knowledge management, SOP library, standard operating procedures, team documentation, wiki layout, change requests, draft and review, review before publish, merge request for docs, approval workflow for pages, policy pages.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people come with a question and the pages are in good order: **Ask the wiki, with sources** (`ask-the-wiki-page`). A question in your own words was answered at the right line with one Enter, at both widths. It cannot say what changed.
 - If you have many pages of the same kind, or somebody must manage them all: **Wiki pages as a database table** (`pages-as-a-database`). Only here did one pass hand over all pages of somebody who left, in five presses.
 - If the same people follow the same rules every day, and the rules change: **What changed since you last read** (`changes-since-last-read`). The only one that showed what is different since the last visit, without a press. Add it to one of the others.
+- If somebody has to agree before a page changes for everybody: **Changes as proposals** (`changes-as-proposals`). Readers keep the old text until then, and the reviewer sees only the words that differ.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Wiki page with page tree | All pages and the open one | Guess the branch, or search | Line under the title | Edit in the page | Branches hide pages | Medium: the tree gets untidy |
 | Wiki home by topic | Eight topics and a search field | Best: topic, then list | Line under the title | Edit in the page | Good, with fuller topics | Medium: somebody keeps the topics |
 | Verified pages with owners | Pages with a trust mark | Search, or a long list | Best: coloured bar on every page | Edit, and the owner is asked | Good by queue, poor to browse | High: every page needs an owner |
+| Changes as proposals | Old and new, side by side | The same search or tree | Every change has a second reader | A copy, then a review | Good: only changes are read | High: somebody must answer proposals |
 | Ask the wiki, with sources | An answer beside its page | Ask in your own words | Warning when a source is old | Edit in the source beside it | Best: size does not matter | High: untidy pages, wrong answers |
 | Wiki pages as a database table | A table of all pages | Filter by kind, topic, owner | State column, sortable | Side panel, many at once | Best: made for it | High: fields must be filled in |
 | What changed since you last read | Old and new lines | Search, or folded topics | Date and reason of the change | Edit in the page | Good: only what you read | Low: it builds itself |
@@ -44,17 +46,22 @@ A front page with one search field and eight topics, each with its most-read pag
 A bar on each page says who checked it and when. Old pages go back to their owner. Best for: Support answers, prices, policies, health and safety: anything people act on without asking again. Avoid when: The wiki holds notes, plans and minutes. Nobody checks those, and everything turns red. In the test: The bar above the text settles whether to trust it before you read a word. Clearing your own queue has a good rhythm.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/verified-knowledge-pages.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/team-wiki-pages/previews/verified-knowledge-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/team-wiki-pages/previews/verified-knowledge-pages-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/team-wiki-pages/verified-knowledge-pages.html)
 
-### 4. Ask the wiki, with sources (`ask-the-wiki-page`)
+### 4. Changes as proposals (`changes-as-proposals`)
+
+Edit a copy, let somebody compare old and new side by side, then put it live. Best for: Rules, prices, safety and public help pages, where a wrong line costs money and somebody has to agree. Avoid when: Most edits are typos, or nobody has time to look: proposals pile up and people stop writing.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/changes-as-proposals.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/team-wiki-pages/previews/changes-as-proposals.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/team-wiki-pages/previews/changes-as-proposals-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/team-wiki-pages/changes-as-proposals.html)
+
+### 5. Ask the wiki, with sources (`ask-the-wiki-page`)
 
 Ask a question. The answer is on the left, the page it comes from is marked on the right. Best for: Hundreds of pages, people in a hurry, and questions whose answer is spread over two or three pages. Avoid when: Pages are old or contradict each other, or a wrong answer would be dangerous and nobody reads the source. In the test: Ask as you would ask a colleague, and see the line it comes from. The shortest way in when you do not know the words.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/ask-the-wiki-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/team-wiki-pages/previews/ask-the-wiki-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/team-wiki-pages/previews/ask-the-wiki-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/team-wiki-pages/ask-the-wiki-page.html)
 
-### 5. Wiki pages as a database table (`pages-as-a-database`)
+### 6. Wiki pages as a database table (`pages-as-a-database`)
 
 Every page is a row with kind, topic, owner and state. Show them as a table or a board. Best for: Many pages of the same kind, such as procedures or policies, and the person who keeps them in order. Avoid when: People come to read. A table with 300 rows is the least friendly front door there is. In the test: A good workbench for whoever keeps the wiki in order, and a cold welcome for somebody with a question.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/pages-as-a-database.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/team-wiki-pages/previews/pages-as-a-database.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/team-wiki-pages/previews/pages-as-a-database-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/team-wiki-pages/pages-as-a-database.html)
 
-### 6. What changed since you last read (`changes-since-last-read`)
+### 7. What changed since you last read (`changes-since-last-read`)
 
 New idea, not seen in a product yet. Only the lines that changed in pages you know, old crossed out and new marked. Best for: Staff who follow the same rules every day: support, shops, warehouses, clinics, branches. Avoid when: People read a page once and never again, or pages are rewritten every week and everything is marked. In the test: A minute of reading and you are up to date. Old and new side by side correct the habit.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/changes-since-last-read.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/team-wiki-pages/previews/changes-since-last-read.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/team-wiki-pages/previews/changes-since-last-read-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/team-wiki-pages/changes-since-last-read.html)

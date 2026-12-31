@@ -3,7 +3,7 @@
 
 Enter your mobile number, then approve the payment in your own bank app.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Countries where banks support it (PayTo, pay by bank and similar), larger sums, and people who do not trust card forms.
@@ -88,6 +88,7 @@ The bank app is on the same device, so the waiting screen starts with "Open my b
 - [Wallet buttons above a card form](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/wallet-buttons-first.md): Press a wallet button and approve, or fill in the card form below it.
 - [Bank transfer with details to copy](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/bank-transfer-first.md) in Pay an invoice online: Amount, account and reference, each with a Copy button, and a code for the bank app.
 - [Payment pending page](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages/payment-pending-page.md) in Order confirmation and thank-you pages: Says it is not paid yet, how to pay or what we wait for, and until when.
+- Alternative to [Agree to a spending limit](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/agree-to-a-top-amount.md): Set the most that may be taken in a month. Payments below it go through by themselves.
 - Alternative to [Micro-deposit verification](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/small-deposit-proof.md) in Connecting and verifying domains, banks and email: We send 1 cent with a code to your bank account, and you type the code here.
 
 ## Tested by agents, not by people

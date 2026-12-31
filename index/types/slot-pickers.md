@@ -3,8 +3,8 @@
 
 Let someone book an appointment, a visit or a place that suits them.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-9 options, most useful first. Usefulness 69 of 100, which is how likely a normal product needs this. Also called: appointment booking, time slot picker, scheduling page, reservation form, booking widget, booking calendar, availability picker, delivery slot picker, arrival window, seat map, seat selection, waitlist, earlier appointment, preferred times, cancellation list.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: slot-pickers/guest-chooses-how-long.
+10 options, most useful first. Usefulness 69 of 100, which is how likely a normal product needs this. Also called: appointment booking, time slot picker, scheduling page, reservation form, booking widget, booking calendar, availability picker, delivery slot picker, arrival window, seat map, seat selection, waitlist, earlier appointment, preferred times, cancellation list, choose duration, variable duration booking, multiple durations, hourly booking, room booking, room hire, book by the hour, flexible length.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the first free time is weeks away and people often cancel: **Waitlist for an earlier time** (`earlier-time-waitlist`). The person has a certain time, and a cancelled one finds its next taker. Works on top of any other picker.
 - If one exact hour counts, such as 5:30 pm, and any day will do: **Preferred time calendar** (`nearest-time-calendar`). One setting shows every day that suits. A plain calendar took five or six presses.
 - If seats, tables or desks differ: **Seat map picker** (`place-on-a-plan`). Where you sit is the choice, so show the room.
+- If the guest decides how long, such as a room, a court or a call: **Guest chooses how long** (`guest-chooses-how-long`). With the length first, every time shown really fits and has its price.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Calendar then time slots | A day | 1 or 2 | Slow: opens day after day | Five weeks, without times | Good: day above, times below | Medium |
 | Service, staff, then time | A service | 3 or more | Slowest: steps, then days | Seven days with counts | Very good: one question each | High: services, staff, lengths |
 | Next available slots | A time | 1 | Fast for evenings, else by scrolling | None, but can start later | Very good | Low |
+| Guest chooses how long | A length | 1 to 3 | Slow: opens day after day | Five weeks, days that fit | Good: lengths, days, then times | Medium: free stretches, prices |
 | Arrival window picker | A day | 1 to 3 | Two-hour windows only | Seven days with prices | Very good | High: routes and prices |
 | Preferred days and times first | Your days and hours | 1 to 3 | Very fast: tick days and hours | Only days that fit, soonest first | Good: ticks above, times below | Medium |
 | Waitlist for an earlier time | A time | 1, 2 with the wish for earlier | Fast for evenings, else by scrolling | None: list of first times | Very good: offer opens from a text | High: matching, messages, expiry |
@@ -50,32 +52,37 @@ Choose the service, then the person, then a time that fits both. Best for: Busin
 The next few free times as large buttons, with no calendar to search. Best for: When soon matters most: repairs, urgent care, support calls, first contact. Avoid when: People plan around a certain day or week. In the test: The fastest page to finish. You read four lines and press one.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/first-free.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/first-free-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/first-free.html)
 
-### 4. Arrival window picker (`arrival-windows`)
+### 4. Guest chooses how long (`guest-chooses-how-long`)
+
+First how long, with the price; then only days and start times where that length fits. Best for: Rooms, courts, studios, equipment and advice sold by the hour, and calls of 15, 30 or 60 minutes. Avoid when: The service decides the length, as with a haircut: let people choose the service.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/guest-chooses-how-long.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/guest-chooses-how-long.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/guest-chooses-how-long-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/guest-chooses-how-long.html)
+
+### 5. Arrival window picker (`arrival-windows`)
 
 Pick a two-hour window for a visit or delivery, with the price of each one. Best for: Anything that comes to the customer: repairs, home visits, deliveries, collections. Avoid when: The customer comes to you: they need a start time, not a window. In the test: Clear and honest: few choices, a price on each, and a promise that sounds possible to keep.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/arrival-windows.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/arrival-windows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/arrival-windows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/arrival-windows.html)
 
-### 5. Preferred days and times first (`your-times-first`)
+### 6. Preferred days and times first (`your-times-first`)
 
 Tick the days and hours that suit you; only free times that fit are listed, soonest first. Best for: People with fixed weeks: shifts, school runs, part-time work. Clinics, tutors, trades and classes with evening or Saturday times. Avoid when: Few times are free at all, or most people take the first one: then the ticks are in the way. In the test: One question a person can answer without thinking, and every time in the list fits. The list follows each tick.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/your-times-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/your-times-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/your-times-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/your-times-first.html)
 
-### 6. Waitlist for an earlier time (`earlier-time-waitlist`)
+### 7. Waitlist for an earlier time (`earlier-time-waitlist`)
 
 Book a time now; when an earlier one opens, see both and choose to move or keep. Best for: Booked-out diaries where people cancel: clinics, specialists, inspections, driving tests, popular salons. Avoid when: The next free time is a day or two away, or visits need days of preparation. In the test: Relief: a time is safe, and the offer needs one look and one press. It is clear that nothing is lost by saying no.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/earlier-time-waitlist.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/earlier-time-waitlist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/earlier-time-waitlist-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/earlier-time-waitlist.html)
 
-### 7. Week availability grid (`week-in-columns`)
+### 8. Week availability grid (`week-in-columns`)
 
 Seven days side by side with all free times, so the whole week is seen at once. Best for: Flexible people, and meetings that must fit around an own calendar. Avoid when: Few times are free: then it is a large, nearly empty grid. In the test: Everything is in view and nothing needs opening. Dense, but the rows make it easy to scan.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/week-in-columns.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/week-in-columns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/week-in-columns-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/week-in-columns.html)
 
-### 8. Seat map picker (`place-on-a-plan`)
+### 9. Seat map picker (`place-on-a-plan`)
 
 Pick a numbered seat, table or desk on a plan of the room, or from a list. Best for: Places that differ: classes, theatres, restaurants, desks, trains. Avoid when: All places are alike: ask only for the number of people. In the test: You see the room and point at your spot. It answers where, never when.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/place-on-a-plan.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/place-on-a-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/place-on-a-plan-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/place-on-a-plan.html)
 
-### 9. Preferred time calendar (`nearest-time-calendar`)
+### 10. Preferred time calendar (`nearest-time-calendar`)
 
 New idea, not seen in a product yet. Set the time that suits you; every day shows its free time closest to it. Best for: People tied to an hour: after work, in the lunch break, before school ends. Avoid when: Few times a day are free, or people have a day in mind and no hour. In the test: A look of puzzlement, then the calendar answers for five weeks at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/nearest-time-calendar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/nearest-time-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/nearest-time-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/nearest-time-calendar.html)

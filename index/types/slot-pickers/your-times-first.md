@@ -3,7 +3,7 @@
 
 Tick the days and hours that suit you; only free times that fit are listed, soonest first.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: People with fixed weeks: shifts, school runs, part-time work. Clinics, tutors, trades and classes with evening or Saturday times.
@@ -96,9 +96,9 @@ The table comes first, at full width with cells 44 px high, then the dates, then
 - [Next available slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free.md): The next few free times as large buttons, with no calendar to search.
 - [Week availability grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/week-in-columns.md): Seven days side by side with all free times, so the whole week is seen at once.
 - [Paintable availability grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/paint-the-week.md) in Opening hours and booking rules: Drag over a grid of the week to open hours, and drag over open hours to close them.
+- Alternative to [Guest chooses how long](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/guest-chooses-how-long.md): First how long, with the price; then only days and start times where that length fits.
 - Alternative to [Visit type that changes the free times](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras/visit-type-filters-times.md) in Booking payment, extras and rules: A switch above the times: any way, in person, phone or video. Times come and go with it.
 - Alternative to [Waitlist for an earlier time](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/earlier-time-waitlist.md): Book a time now; when an earlier one opens, see both and choose to move or keep.
-- Alternative to [Flexible dates search](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/flexible-dates.md) in Travel search forms: Say a weekend in March or a week in May. You get the cheapest dates, not a calendar.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tooltip with actions: sales per month</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .demo { max-width: 960px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); }
+  .fig { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .fig > figcaption { font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 24px; } .fig > figcaption small { display: block; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); line-height: 20px; }
+  .plot { position: relative; height: 340px; border-radius: var(--r-sm); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .plot > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .ui-legend li::before { width: 14px; height: 3px; border-radius: 2px; }
+  .cross { stroke: var(--text); stroke-width: 1; shape-rendering: crispEdges; }
+    .ui-chart__tip { z-index: 3; max-width: calc(100% - 8px); } .ui-chart__tip p { margin: 0; color: var(--text-muted); }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 280px; } }
+
+  /* this option */
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); min-height: var(--h-md); margin: 0; color: var(--text-muted); }
+  .plot { cursor: crosshair; touch-action: pan-y; } .plot:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .gap { fill: none; stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 2 4; } .ring { fill: none; stroke: var(--text); stroke-width: 2; } .group { fill: none; stroke: var(--text-muted); stroke-width: 1.5; stroke-dasharray: 3 2; }
+  .frame { fill: color-mix(in oklab, var(--accent) 12%, transparent); stroke: var(--accent); stroke-width: 1; } .val { fill: var(--text); font-size: 12px; font-weight: 600; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+  .box { position: absolute; z-index: 4; width: 268px; padding: 10px 12px 12px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); font-size: var(--fs-13); line-height: 18px; cursor: default; user-select: text; }
+  .box h2 { margin: 0; padding-right: 32px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .box > p { margin: 0; color: var(--text-muted); text-wrap: pretty; } .box dl { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin: 8px 0 10px; } .box dt { color: var(--text-muted); } .box dd { margin: 0; text-align: right; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .box .shut { position: absolute; top: 4px; right: 4px; } .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .acts .ui-btn { justify-content: flex-start; padding: 0 8px; } .naming { display: grid; gap: 8px; } .naming div { display: flex; gap: 6px; }
+  .key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-6); margin: 0; padding: 0; list-style: none; line-height: 24px; } .key > li { display: flex; align-items: center; gap: 8px; } .key i { width: 14px; height: 3px; border-radius: 2px; background: var(--_s); } .key .dots { width: 12px; height: 12px; border: 1.5px dashed var(--text-muted); border-radius: 50%; background: none; } .key b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .key small { font-size: var(--fs-13); color: var(--text-muted); }
+  .orders p { margin: 0 0 var(--sp-3); }
+  @media (max-width: 640px) { .box { position: static; width: auto; box-shadow: none; } .box h2 { padding-right: 48px; } .box { position: relative; left: 0 !important; top: 0 !important; } .key { display: grid; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <figure class="fig" aria-labelledby="t">
+    <figcaption id="t">Sales per month by channel<small>December 2025 to November 2026</small></figcaption>
+    <div class="bar" id="bar"></div>
+    <div class="plot" id="plot"><svg aria-hidden="true"></svg><div class="ui-chart__tip" hidden></div></div>
+    <div id="under"></div>
+    <ul class="key" id="key" aria-label="Lines and groups"></ul>
+  </figure>
+</main>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet orders" id="orders"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="o-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="o-b"></div></dialog>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  const dollars = (n) => `${n < 0 ? '−' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-AU')}`, tick = (n) => (n >= 1000 ? `$${n / 1000}k` : `$${n}`);
+  /* Round steps for the scale: 1, 2, 2.5 or 5 times a power of ten. */
+  function scale(hi, parts = 4) { const raw = Math.max(1, hi) / parts, m = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find((k) => k * m >= raw * .82) * m; return { step, top: Math.ceil(hi / step - .001) * step }; }
+  const path = (p) => `M${p.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}`;
+  /* A homewares business. Net sales per month in dollars, December 2025 to November 2026. The same numbers in every option of this type. */
+  const MON = ['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'], N = 12;
+  const monthOf = (i) => `${ui.date.MONTHS[(i + 11) % 12]} ${i ? 2026 : 2025}`;
+  const SALES = [
+    { name: 'Online store', c: 1, v: [41280, 33940, 32610, 36150, 38420, 43070, 40360, 44910, 47830, 45240, 63480, 51690] },
+    { name: 'City shop', c: 2, v: [38110, 27460, 26020, 28730, 29380, 30120, 27940, 26860, 28510, 29070, 36900, 34900] },
+    { name: 'Wholesale', c: 3, v: [14320, 15870, 17440, 16980, 19260, 20110, 22870, 21340, 23950, 25610, 26420, 24180] },
+  ];
+  const TOTAL = MON.map((_, i) => SALES.reduce((t, s) => t + s.v[i], 0));
+  /* Scale, grid and months. Every option draws its own marks on top. */
+  function frameOf(plot, hi, { L = 44, R = 8, T = 12, B = 28, on = null, grid = true, names = MON } = {}) {
+    const W = plot.clientWidth, H = plot.clientHeight, n = names.length, { step, top } = scale(hi), slot = (W - L - R) / n, x = (i) => L + slot * (i + .5), y = (v) => T + (H - T - B) * (1 - v / top), every = Math.max(1, Math.ceil(34 / slot)); let s = '';
+    for (let v = 0; v <= top; v += step) if (grid || !v) s += `<line class="${v ? 'ui-chart__grid' : 'ui-chart__base'}" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/>${grid ? `<text class="ui-chart__tick" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${tick(v)}</text>` : ''}`;
+    s += names.map((m, i) => (i === on || (n - 1 - i) % every === 0 && (on === null || Math.abs(on - i) >= every) ? `<text class="ui-chart__tick${i === on ? ' is-now' : ''}" x="${x(i)}" y="${H - 8}" text-anchor="middle">${m}</text>` : '')).join('');
+    return { W, H, L, R, T, B, x, y, slot, s, month: (px) => clamp(Math.floor((px - L) / slot), 0, n - 1) };
+  }
+  const paint = (plot, g, s) => { const el = $('svg', plot); el.setAttribute('viewBox', `0 0 ${g.W} ${g.H}`); el.innerHTML = s; };
+  const lineOf = (g, s, more = '') => `<path class="ui-chart__line ui-s${s.c}${more}" d="${path(s.v.map((v, i) => [g.x(i), g.y(v)]))}"/>`;
+  const dot = (g, s, i, r = 4) => `<circle class="ui-chart__dot ui-s${s.c}" cx="${g.x(i)}" cy="${g.y(s.v[i])}" r="${r}"/>`;
+  const slider = (el, label) => Object.entries({ role: 'slider', tabindex: 0, 'aria-label': label, 'aria-valuemin': 1, 'aria-valuemax': N }).forEach(([k, v]) => el.setAttribute(k, v));
+  const says = (el, i, text) => { el.setAttribute('aria-valuenow', i + 1); el.setAttribute('aria-valuetext', text); };
+  /* A point is month + line * 12. out: left out. keep: the only ones shown. marked: chosen now. */
+  const plot = $('#plot'), tip = $('.ui-chart__tip', plot), box = document.createElement('div'), small = matchMedia('(max-width: 640px)');
+  box.className = 'box'; box.hidden = true; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Marked points');
+  let g, marked = new Set(), out = new Set(), keep = null, groups = [], seen = null, frame = null, naming = false, first = 0;
+  const S = (k) => SALES[Math.floor(k / N)], V = (k) => S(k).v[k % N], all = [...Array(N * SALES.length).keys()], shown = (k) => !out.has(k) && (!keep || keep.has(k)), add = (list) => list.reduce((t, k) => t + V(k), 0);
+  const months = (list) => { const m = [...new Set(list.map((k) => k % N))].sort((a, b) => a - b); return m.length === 1 ? monthOf(m[0]) : m.length === m.at(-1) - m[0] + 1 ? `${ui.date.MONTHS[(m[0] + 11) % 12]} to ${monthOf(m.at(-1))}` : m.length <= 3 ? m.map((i) => MON[i]).join(', ') : `${m.length} months`; };
+  const lines = (list) => { const l = [...new Set(list.map((k) => S(k).name))]; return l.length === SALES.length ? 'All channels' : l.join(' and '); }, points = (n) => `${n} ${n === 1 ? 'point' : 'points'}`;
+  function draw() {
+    if (!plot.clientWidth) return;
+    const vis = all.filter(shown), ms = keep && vis.length ? [Math.min(...vis.map((k) => k % N)), Math.max(...vis.map((k) => k % N))] : [0, 11]; first = ms[0];
+    const names = MON.slice(ms[0], ms[1] + 1), top = Math.max(...vis.map(V), 1000);
+    g = frame0(names, top); let s = g.s;
+    SALES.forEach((q, l) => { // a point that was left out leaves a gap, crossed by a thin dotted line
+      const run = names.map((_, i) => l * N + first + i).filter(shown); for (let i = 1; i < run.length; i++) s += `<path class="${run[i] - run[i - 1] === 1 ? `ui-chart__line ui-s${q.c}` : 'gap'}" d="${path([run[i - 1], run[i]].map((k) => [X(k), Y(k)]))}"/>`;
+    });
+    groups.forEach((o) => o.list.filter(shown).forEach((k) => { s += `<circle class="group" cx="${X(k)}" cy="${Y(k)}" r="9"/>`; }));
+    vis.forEach((k) => { const on = marked.has(k); s += `<circle class="ui-chart__dot ui-s${S(k).c}" cx="${X(k)}" cy="${Y(k)}" r="${on ? 6 : 4}"/>${on ? `<circle class="ring" cx="${X(k)}" cy="${Y(k)}" r="9"/>` : k === seen ? `<circle class="ring" cx="${X(k)}" cy="${Y(k)}" r="7"/>` : ''}`; });
+    if (vis.length <= 6) vis.forEach((k) => { s += `<text class="val" x="${X(k)}" y="${Y(k) - 14}" text-anchor="middle">${dollars(V(k))}</text>`; });
+    if (frame) s += `<rect class="frame" x="${Math.min(frame.x, frame.x2)}" y="${Math.min(frame.y, frame.y2)}" width="${Math.abs(frame.x2 - frame.x)}" height="${Math.abs(frame.y2 - frame.y)}"/>`;
+    paint(plot, g, s);
+    tip.hidden = seen === null || marked.has(seen) || !!frame; if (!tip.hidden) { tip.innerHTML = `<b>${monthOf(seen % N)}</b><div class="ui-s${S(seen).c}">${S(seen).name}<b>${dollars(V(seen))}</b></div>`; const w = tip.offsetWidth, h = tip.offsetHeight, y = Y(seen); tip.style.left = `${clamp(X(seen) - w / 2, 0, g.W - w)}px`; tip.style.top = `${y - 14 - h > -4 ? y - 14 - h : y + 14}px`; }
+    place(); const k = seen ?? [...marked][0] ?? vis[0]; plot.setAttribute('aria-valuenow', k % N + 1);
+    plot.setAttribute('aria-valuetext', `${monthOf(k % N)}, ${S(k).name}: ${dollars(V(k))}${marked.has(k) ? ', marked' : ''}`);
+  }
+  const frame0 = (names, top) => frameOf(plot, top, { names }), X = (k) => g.x(k % N - first), Y = (k) => g.y(V(k));
+  /* The box stands beside the marked points and never on them; on a phone it stands under the chart. */
+  function place() {
+    box.hidden = !marked.size || !!frame; const home = small.matches ? $('#under') : plot; if (box.parentNode !== home) home.append(box); if (box.hidden || small.matches) return;
+    const xs = [...marked].map(X), ys = [...marked].map(Y), w = box.offsetWidth, right = Math.max(...xs) + 20, left = Math.min(...xs) - 20 - w;
+    box.style.left = `${right + w <= g.W ? right : left >= 0 ? left : clamp(right, 0, g.W - w)}px`; box.style.top = `${clamp((Math.min(...ys) + Math.max(...ys)) / 2 - box.offsetHeight / 2, 0, Math.max(0, g.H - box.offsetHeight))}px`;
+  }
+  const act = (id, icon, name) => `<button class="ui-btn ui-btn--sm" type="button" data-act="${id}">${ui.icon(icon, 'sm')}${name}</button>`;
+  function fill() {
+    const list = [...marked].sort((a, b) => a - b); if (!list.length) { naming = false; return; } const one = list.length === 1;
+    box.innerHTML = `<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon shut" type="button" data-act="none" aria-label="Unmark">${ui.icon('x', 'sm')}</button><h2>${one ? dollars(V(list[0])) : `${points(list.length)} marked`}</h2><p>${lines(list)}, ${months(list)}</p>`
+      + (one ? '<dl></dl>' : `<dl><dt>Total</dt><dd>${dollars(add(list))}</dd><dt>Average</dt><dd>${dollars(add(list) / list.length)}</dd></dl>`)
+      + (naming ? `<form class="naming"><label class="ui-label" for="g-n">Name of the group</label><div><input class="ui-input ui-input--sm" id="g-n" maxlength="24" value="${months(list)}"><button class="ui-btn ui-btn--sm">Save</button></div></form>` : `<div class="acts">${act('keep', 'filter', 'Keep only')}${act('out', 'eye-off', 'Leave out')}${act('group', 'tag', 'Group')}${act('orders', 'list', 'See orders')}</div>`);
+  }
+  function around() {
+    const n = out.size, chip = (t, id, b) => `<span class="ui-chip"><button type="button" data-back="${id}">${t}</button><button type="button" data-back="${id}" aria-label="${b}">${ui.icon('x', 'sm')}</button></span>`;
+    $('#bar').innerHTML = keep || n ? `${keep ? chip(`Only ${points(keep.size)} shown`, 'keep', 'Show all points') : ''}${n ? chip(`${points(n)} left out`, 'out', 'Put them back') : ''}<span>Averages follow what is shown.</span>` : `<span>${matchMedia('(pointer: coarse)').matches ? 'Tap points to mark them.' : 'Press a point, or drag a frame around several.'}</span>`;
+    $('#key').innerHTML = SALES.map((q, l) => { const v = all.filter((k) => Math.floor(k / N) === l && shown(k)); return `<li class="ui-s${q.c}"><i aria-hidden="true"></i>${q.name} <small>${v.length ? `average ${dollars(add(v) / v.length)}` : 'not shown'}</small></li>`; }).join('')
+      + groups.map((o, i) => `<li><i class="dots" aria-hidden="true"></i><button class="ui-link" type="button" data-group="${i}">${ui.escape(o.name)}</button> <small>${points(o.list.length)}, ${dollars(add(o.list))}</small><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" data-ungroup="${i}" aria-label="Remove the group ${ui.escape(o.name)}">${ui.icon('x', 'sm')}</button></li>`).join('');
+  }
+  const all3 = () => { fill(); around(); draw(); };
+  const mark = (list, say = true) => { marked = new Set(list); naming = false; fill(); draw(); if (say) ui.say(marked.size ? `${points(marked.size)} marked, ${dollars(add([...marked]))}. Press Enter for actions` : 'Nothing marked'); };
+  function toggle(k, more) { const m = new Set(more ? marked : marked.size === 1 && marked.has(k) ? [k] : []); if (!m.delete(k)) m.add(k); mark(m); }
+  const past = []; const remember = () => past.push([new Set(out), keep && new Set(keep), groups.slice()]);
+  function undo() { const p = past.pop(); if (!p) return; [out, keep, groups] = p; marked.clear(); all3(); ui.say('Undone'); }
+  function done(text) { marked.clear(); seen = null; all3(); plot.focus({ preventScroll: true }); seen = null; draw(); ui.toast(text, { action: 'Undo', onAction: undo }); }
+  function act2(id) {
+    const list = [...marked].sort((a, b) => a - b); if (id === 'none') { mark([]); plot.focus({ preventScroll: true }); seen = null; draw(); return; }
+    if (id === 'keep') { remember(); keep = new Set(list); done(`Only ${points(list.length)} shown`); }
+    if (id === 'out') { if (all.filter(shown).length === list.length) return ui.toast('That would leave nothing to show', { kind: 'warn' }); remember(); list.forEach((k) => out.add(k)); done(`${points(list.length)} left out`); }
+    if (id === 'group') { naming = true; fill(); place(); $('#g-n').focus(); $('#g-n').select(); }
+    if (id === 'orders') orders(list);
+  }
+  box.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b) act2(b.dataset.act); });
+  box.addEventListener('submit', (e) => { e.preventDefault(); const name = $('#g-n').value.trim() || months([...marked]); remember(); groups = [...groups, { name, list: [...marked].sort((a, b) => a - b) }]; done(`Group “${name}” made`); });
+  box.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; e.preventDefault(); e.stopPropagation(); if (naming) { naming = false; fill(); place(); $('[data-act="group"]', box).focus(); } else act2('none'); });
+  $('#bar').addEventListener('click', (e) => { const b = e.target.closest('[data-back]'); if (!b) return; remember(); if (b.dataset.back === 'keep') keep = null; else out.clear(); marked.clear(); all3(); plot.focus({ preventScroll: true }); seen = null; draw(); });
+  $('#key').addEventListener('click', (e) => { const b = e.target.closest('[data-group]'), x = e.target.closest('[data-ungroup]'); if (b) mark(groups[b.dataset.group].list.filter(shown)); if (x) { remember(); groups = groups.filter((_, i) => i !== +x.dataset.ungroup); all3(); plot.focus({ preventScroll: true }); seen = null; draw(); } });
+
+  /* The orders behind the points. Made by rule: they add up to the points exactly. */
+  const WHO = ['Priya Menon', 'Tom Gallagher', 'Alice Nguyen', 'Ben Castellano', 'Grace Oduya', 'Hannah Weiss', 'Luca Moretti', 'Sophie Laurent', 'Daniel Petrov', 'Isla Campbell', 'Emily Tran-Whitfield'], FIRMS = ['Marlowe Hotel', 'Okafor Interiors', 'Brightwater Offices', 'Northfield Group', 'Harbour Kitchens'];
+  function made(k) { let r = 7 + k * 131; const rnd = () => (r = r * 16807 % 2147483647) / 2147483647; rnd(); const l = Math.floor(k / N), n = Math.round(V(k) / [112, 68, 540][l]), w = Array.from({ length: n }, () => .25 + rnd() ** 4 * 5), W = w.reduce((a, b) => a + b); let left = V(k); return w.map((x, i) => { const v = i === n - 1 ? left : Math.round(V(k) * x / W); left -= v; const pool = l === 2 ? FIRMS : WHO; return { v, k, day: 1 + Math.floor(rnd() * 28), no: 3000 + k * 640 + i, who: pool[Math.floor(rnd() * pool.length)] }; }); }
+  function orders(list, n = 8) {
+    const rows = list.flatMap(made).sort((a, b) => b.v - a.v), rest = rows.slice(n); $('#o-t').textContent = `${rows.length.toLocaleString('en-AU')} orders`;
+    $('#o-b').innerHTML = `<div><p class="ui-muted">${lines(list)}, ${months(list)}. Together ${dollars(add(list))}, largest first.</p><div class="ui-tablewrap"><table class="ui-table ui-table--compact ui-table--reflow"><thead><tr><th>Order</th><th>Customer</th><th>Channel</th><th class="is-num">Amount</th></tr></thead><tbody>${rows.slice(0, n).map((o) => `<tr><td data-m="meta">#${o.no}, ${o.day} ${MON[o.k % N]}</td><td data-m="title">${o.who}</td><td data-m="meta-end">${S(o.k).name}</td><td class="is-num" data-m="end">${dollars(o.v)}</td></tr>`).join('')}</tbody></table></div>${rest.length ? `<div class="ui-spread" style="margin-top:12px"><span class="ui-muted">${rest.length.toLocaleString('en-AU')} more, ${dollars(rest.reduce((t, o) => t + o.v, 0))} together</span><button class="ui-btn ui-btn--sm" type="button" id="more">Show 20 more</button></div>` : ''}</div>`;
+    if (rest.length) $('#more').onclick = () => { orders(list, n + 20); $('#more')?.focus(); }; if (!$('#orders').open) ui.open('orders', $('[data-act="orders"]', box));
+  }
+
+  /* Mouse: press marks one, Shift or Ctrl adds, a drag frames several. Finger: every tap adds or takes away. */
+  const at = (e) => { const r = plot.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, near = (x, y, max) => all.filter(shown).map((k) => [k, Math.hypot(X(k) - x, Y(k) - y)]).sort((a, b) => a[1] - b[1]).find((p) => p[1] <= max)?.[0] ?? null;
+  let down = null; const inBox = (e) => box.contains(e.target);
+  plot.addEventListener('pointerdown', (e) => { if (inBox(e) || e.button) return; const [x, y] = at(e); down = { x, y, touch: e.pointerType !== 'mouse' }; });
+  addEventListener('pointermove', (e) => { const [x, y] = at(e); if (down && !down.touch && (frame || Math.hypot(x - down.x, y - down.y) > 6)) { frame = { x: down.x, y: down.y, x2: clamp(x, 0, g.W), y2: clamp(y, 0, g.H) }; marked = new Set(all.filter((k) => shown(k) && X(k) >= Math.min(frame.x, frame.x2) && X(k) <= Math.max(frame.x, frame.x2) && Y(k) >= Math.min(frame.y, frame.y2) && Y(k) <= Math.max(frame.y, frame.y2))); draw(); return; } if (e.pointerType !== 'mouse' || down) return; const k = plot.contains(e.target) && !inBox(e) ? near(x, y, 26) : null; if (k !== seen && !plot.matches(':focus-visible')) { seen = k; draw(); } });
+  addEventListener('pointerup', (e) => { if (!down) return; const d = down; down = null; if (frame) { frame = null; mark([...marked]); return; } const [x, y] = at(e); if (Math.hypot(x - d.x, y - d.y) > 10) return; const k = near(x, y, d.touch ? 34 : 26); if (k === null) { if (marked.size) mark([]); } else toggle(k, d.touch || e.shiftKey || e.ctrlKey || e.metaKey); });
+  addEventListener('pointercancel', () => { down = frame = null; draw(); });
+  slider(plot, 'Sales per month. Left and Right: month. Up and Down: line. Space marks a point, Enter goes to the actions');
+  plot.addEventListener('focus', () => { if (plot.matches(':focus-visible')) { seen ??= [...marked][0] ?? all.filter(shown)[0]; draw(); } }); plot.addEventListener('blur', () => { if (seen !== null) { seen = null; draw(); } });
+  plot.addEventListener('keydown', (e) => {
+    if (e.target !== plot) return; const vis = all.filter(shown), k = seen ?? vis[0]; let to = null;
+    if (e.key === ' ') { e.preventDefault(); seen = k; return toggle(k, true); } if (e.key === 'Enter') { e.preventDefault(); if (!marked.size) mark([k]); return $('.acts button', box)?.focus(); } if (e.key === 'Escape' && marked.size) { e.preventDefault(); return mark([]); }
+    const same = vis.filter((x) => Math.floor(x / N) === Math.floor(k / N)), i = same.indexOf(k), col = vis.filter((x) => x % N === k % N).sort((a, b) => V(b) - V(a)), j = col.indexOf(k);
+    to = { ArrowRight: same[i + 1], ArrowLeft: same[i - 1], ArrowUp: col[j - 1], ArrowDown: col[j + 1], Home: same[0], End: same.at(-1) }[e.key]; if (/^Arrow|Home|End/.test(e.key)) e.preventDefault(); if (to === undefined || to === null) return;
+    if (e.shiftKey) marked = new Set([...marked, k, to]); seen = to; fill(); draw();
+  });
+  document.addEventListener('keydown', (e) => { if (past.length && (e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !e.target.closest('input')) { e.preventDefault(); undo(); $$('.ui-toast').forEach((t) => t.remove()); } });
+
+  const PEAK = [10, 10 + N], QUIET = [1, 2, 3, 4].flatMap((m) => [m, m + N]); // October in the online store and the city shop; January to April in both
+  ({ 'nothing-marked': () => {}, 'one-point': () => { marked = new Set([10]); }, 'left-out': () => { out = new Set(PEAK); }, 'kept-only': () => { keep = new Set(QUIET); }, grouped: () => { groups = [{ name: 'October sale', list: PEAK }]; }, naming: () => { marked = new Set(PEAK); naming = true; } }[ui.state] ?? (() => { marked = new Set(PEAK); }))();
+  all3(); new ResizeObserver(draw).observe(plot); small.addEventListener('change', draw); if (ui.state === 'orders') setTimeout(() => orders(PEAK), 60);
+</script>
+</body>
+</html>

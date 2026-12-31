@@ -3,7 +3,7 @@
   "name": "Size, colour and option pickers",
   "section": "storefront",
   "job": "Choose the exact version of a product and see which ones can be had.",
-  "summary": "Size buttons, swatches, dropdowns, picture swatches, a version list, quick add, fit advice, size guide.",
+  "summary": "Size buttons, swatches, dropdowns, version list, quick add, fit advice, likely size, size guide.",
   "usefulness": 66,
   "aka": [
     "variant picker",
@@ -19,7 +19,14 @@
     "size chart",
     "size guide",
     "fit finder",
-    "quick add"
+    "quick add",
+    "size recommendation",
+    "recommended size",
+    "your size",
+    "runs small",
+    "runs large",
+    "true to size",
+    "size from past orders"
   ],
   "tags": [
     "product",
@@ -27,7 +34,9 @@
     "size",
     "colour",
     "stock",
-    "shop"
+    "shop",
+    "fit",
+    "returns"
   ],
   "decide": [
     {
@@ -64,6 +73,11 @@
       "if": "You sell clothing, shoes or anything worn",
       "use": "size-guide",
       "because": "People who know their measures want the table. Offer it beside every size picker."
+    },
+    {
+      "if": "Signed-in customers have bought clothes or shoes from you before",
+      "use": "likely-size-named",
+      "because": "Their kept and returned sizes answer the question, so they only confirm. Give newcomers the fit advice or the size guide."
     }
   ],
   "compare": {
@@ -123,6 +137,13 @@
         "In the table",
         "12 sizes",
         "Yes: by measuring"
+      ],
+      "likely-size-named": [
+        "All sizes, one named",
+        "One to confirm",
+        "At once",
+        "10 sizes",
+        "Yes: from past orders"
       ]
     }
   },
@@ -162,7 +183,8 @@
     "product-zoom",
     "baskets",
     "choice-lists",
-    "selects"
+    "selects",
+    "order-history-pages"
   ],
   "sources": [
     {
@@ -227,6 +249,22 @@
       "publisher": "Maropost",
       "howUsed": "Size or colour is chosen on the product card, without the product page. Basis for asked-when-adding.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "How Zalando uses technology to help customers find the right size",
+      "url": "https://corporate.zalando.com/en/node/11013",
+      "publisher": "Zalando",
+      "howUsed": "Size advice drawn from product data, customer feedback and returns, then made personal. Basis for likely-size-named.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How Zalando uses technology to help customers find the right size",
+      "url": "https://corporate.zalando.com/en/technology/how-zalando-uses-technology-help-customers-find-right-size",
+      "publisher": "Zalando",
+      "howUsed": "Size advice drawn from product data, customer feedback and returns, then made personal. Basis for likely-size-named.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1011,6 +1049,119 @@
       "apps": [
         "commerce"
       ]
+    },
+    {
+      "id": "likely-size-named",
+      "name": "Your likely size",
+      "usefulness": 55,
+      "idea": "Names one size from what you kept and sent back, and says if this one runs small.",
+      "bestFor": "Shops with accounts where people come back for clothes or shoes, and many returns are about size.",
+      "avoidWhen": "Most buyers are new or are guests, or you do not know which returns were about size.",
+      "tradeoffs": {
+        "gains": [
+          "Nothing to fill in",
+          "One press takes the size",
+          "People see and can correct what it is based on"
+        ],
+        "costs": [
+          "Needs past orders and the reasons for returns",
+          "Wrong for gifts and shared accounts unless they say so",
+          "Says nothing to a first-time buyer"
+        ]
+      },
+      "seenIn": [
+        "Zalando"
+      ],
+      "spec": {
+        "anatomy": [
+          "Name and price",
+          "Panel: the size in a large box, \"Your likely size is L\", the reason in one sentence, See the 3 orders behind this, Not for me",
+          "All sizes as buttons; the named one says \"Likely\"",
+          "Colours, then stock and arrival",
+          "Main button that names the size: \"Take L and add to basket\""
+        ],
+        "flow": [
+          "The page opens with the size named. Nothing is chosen yet",
+          "Press the main button to take that size and add it in one go",
+          "Or press another size: the panel says what to expect, such as \"You sent back the Birch parka in M: too tight\"",
+          "Open the orders, untick what was for somebody else, and the size is worked out again at once",
+          "Not for me: the panel stops using the orders and only says how the jacket runs"
+        ],
+        "behaviour": [
+          "Usual size: the size kept most often in the last two years, corrected for how each thing runs. The newest wins a tie",
+          "Add or take off a size when this product runs small or large",
+          "\"Runs small\" is shown when buyers clearly took one size up. Say how many: 6 in 10",
+          "The size is never chosen silently: it counts only through the button that names it",
+          "Returned things count as a warning for that size, not as a size worn",
+          "A thing in a very different size is left unticked and shown",
+          "Likely size sold out in this colour: say so and offer the colour that has it, never a smaller size",
+          "No past orders: only how it runs, and Sign in"
+        ],
+        "states": [
+          "Default: L is named",
+          "Smaller size chosen, with the warning",
+          "Orders behind it: a dialog with ticks and the result below",
+          "Likely size sold out in this colour",
+          "No history: runs small, and Sign in",
+          "For someone else"
+        ],
+        "keyboard": [
+          "Tab: links of the panel, sizes, colours, main button",
+          "Arrow keys: next size",
+          "Escape closes the orders and returns to the link"
+        ],
+        "phone": "Same order below the picture. The orders open as a sheet.",
+        "a11y": [
+          "The panel is a live region: a new size is read out",
+          "The size button is called \"L, In stock, your likely size\"",
+          "Ticks are real checkboxes named after the product"
+        ],
+        "copy": [
+          "Always give the reason: \"You usually keep M, and this jacket runs small.\"",
+          "\"Likely\", not \"perfect fit\"",
+          "Speak of the garment, never of the body"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same; the orders behind it come up in a sheet"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "Scan the loyalty card in the shop: the shelf screen names the size and where it hangs"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Your usual size is M, but this one runs small. Shall I add L?\""
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "\"Back in stock in your size, L\", with the size already in the link"
+        }
+      ],
+      "alternatives": [
+        "product-option-pickers/size-picker-with-fit-help",
+        "product-option-pickers/size-guide"
+      ],
+      "states": [
+        "default",
+        "smaller-size",
+        "orders-behind-it",
+        "likely-size-sold-out",
+        "no-history",
+        "for-someone-else"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "commerce"
+      ],
+      "origin": "sourced"
     }
   ],
   "created": "2026-12-28"

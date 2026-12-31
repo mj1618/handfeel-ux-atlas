@@ -15,7 +15,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Sales pipeline `sales-pipeline` | screen | 64 | reviewed | `pipelines` | 6 of 6 | Deals by stage |
 | Support inbox `support-inbox` | screen | 64 | reviewed | `support-inboxes` `help-desk-screen` | 7 of 7 | Requests from customers with their state |
 | Bank reconciliation `bank-reconciliation` | screen | 62 | reviewed | `bank-reconciliation` | 6 of 6 | Match bank lines to the books |
-| Chat widget `chat-widget` | component | 62 | reviewed | `chat-widgets` | 6 of 10 | A corner button opens a chat for help |
+| Chat widget `chat-widget` | component | 62 | reviewed | `chat-widgets` | 7 of 10 | A corner button opens a chat for help |
 | Quote `quote` | screen | 62 | reviewed | `quotes` | 7 of 7 | Priced offer the customer can accept |
 | Record a payment `record-a-payment` | component | 62 | reviewed | `getting-paid` | 1 of 1 | Amount, date and way of a payment |
 | Expense claim `expense-claim` | screen | 61 | reviewed | `bills-expenses` | 2 of 5 | Receipts gathered into a claim with policy checks |
@@ -93,7 +93,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Journal entry form `journal-entry-form` | component | 46 | reviewed | `financial-reports` | 1 of 3 | Balanced debit and credit lines with a running difference |
 | Chase late supplier orders `late-order-chaser` | screen | 46 | built | `purchase-requests` | 2 of 2 | Lists orders past their date and sends the supplier a reminder |
 | Leave approval list `leave-approval-list` | page | 46 | reviewed | `leave` | 1 of 1 | Requests to accept or refuse |
-| Medical appointment booking `medical-appointment-booking` | flow | 46 | reviewed | `slot-pickers` | 0 of 0 | Doctor, slot, details and pay |
+| Medical appointment booking `medical-appointment-booking` | flow | 46 | built | `slot-pickers` | 0 of 0 | Doctor, slot, details and pay |
 | Open a bank account `open-a-bank-account` | flow | 46 | built | `send-money` | 2 of 3 | From phone number to a working account |
 | POS product tile grid `pos-product-tile-grid` | component | 46 | reviewed | `point-of-sale` | 0 of 3 | Coloured or pictured keys for quick sale |
 | Account balance display `account-balance-display` | component | 45 | built | `send-money` | 1 of 4 | How much money there is and what is really available |

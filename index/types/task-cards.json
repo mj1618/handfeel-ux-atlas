@@ -3,7 +3,7 @@
  "name": "Task cards, due dates and priority",
  "section": "projects",
  "job": "See a task or project at a glance and change its date, priority or state on the spot.",
- "summary": "Task card, project card, ticking off, due date chip, priority menu, priority marks and matrix.",
+ "summary": "Task card, project card, ticking off, due date chip, a week without a day, priority menu, marks and matrix.",
  "usefulness": 61,
  "aka": [
   "task card",
@@ -28,7 +28,13 @@
   "mark as done",
   "task checkbox",
   "impact urgency matrix",
-  "priority matrix"
+  "priority matrix",
+  "this week",
+  "sometime this week",
+  "flexible due date",
+  "due this week",
+  "week without a day",
+  "fuzzy due date"
  ],
  "tags": [
   "tasks",
@@ -73,6 +79,11 @@
    "if": "Everybody marks their own request as urgent",
    "use": "impact-and-urgency",
    "because": "Two plain questions replace an opinion, and the answer is the same for everyone."
+  },
+  {
+   "if": "It has to happen this week, but any day will do",
+   "use": "some-time-this-week",
+   "because": "Nobody makes up a date, and it is late only when the week is over."
   }
  ],
  "compare": {
@@ -140,6 +151,14 @@
     "A form, 300 px or more",
     "Questions, then the grid",
     "Medium: agree on the grid"
+   ],
+   "some-time-this-week": [
+    "The week, and that no day is set",
+    "The day, or another week",
+    "Two, or one drag",
+    "A tray above the week",
+    "Tray, then a row per day",
+    "Medium: dragging, week changes"
    ]
   }
  },
@@ -184,7 +203,8 @@
   "status-labels",
   "date-time-fields",
   "menus",
-  "toasts"
+  "toasts",
+  "calendars"
  ],
  "sources": [
   {
@@ -284,6 +304,15 @@
    "publisher": "IBM",
    "howUsed": "States need shape or words next to colour. Basis for marks that differ without colour.",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "HEY Calendar",
+   "url": "https://www.hey.com/calendar/",
+   "product": "HEY Calendar",
+   "publisher": "37signals",
+   "howUsed": "Things to do “sometime this week” stand on top of the week without a day. Basis for some-time-this-week.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -623,7 +652,12 @@
     "any",
     "crm"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "task-cards/some-time-this-week",
+     "as": "alternative"
+    }
+   ],
    "origin": "sourced",
    "path": "web/projects/task-cards/due-date-chip.html",
    "preview": "web/projects/task-cards/previews/due-date-chip.jpg",
@@ -965,6 +999,111 @@
     656
    ],
    "previewPhone": "web/projects/task-cards/previews/priority-mark-phone.jpg"
+  },
+  {
+   "id": "some-time-this-week",
+   "name": "Some time this week",
+   "usefulness": 54,
+   "origin": "sourced",
+   "idea": "A task gets a week, not a day; it waits on top of the week until a day is settled.",
+   "bestFor": "Things that matter this week but on no certain day: calls, thank-you notes, small jobs. People who give everything a Friday date and then move it.",
+   "avoidWhen": "Somebody else waits for a certain day: give it a due date.",
+   "tradeoffs": {
+    "gains": [
+     "No made-up dates, so the real ones count",
+     "Nothing turns red on Wednesday that could still be done on Friday",
+     "The week shows how much is still without a day"
+    ],
+    "costs": [
+     "Easy to put off until Friday: what is left has to be said",
+     "Exports and other calendars know only days",
+     "The start of the week must be the same for everybody"
+    ]
+   },
+   "seenIn": [
+    "HEY Calendar"
+   ],
+   "spec": {
+    "anatomy": [
+     "Tray on top of the week: “Some time this week”, how many have no day, the cards, a field to add one",
+     "Below, a column per day with the tasks that have a day",
+     "Card: tick, title, date button. In the tray it says “Pick a day”",
+     "Menu: Some time this week, the days that are left with their dates, Some time next week, The week after, No date",
+     "In other lists the chip has a clock in place of the calendar: “This week”"
+    ],
+    "flow": [
+     "Type into the field and press Enter: the task is in this week, without a day",
+     "Know the day? Press “Pick a day” and choose, or drag the card down to it",
+     "Changed your mind: the same menu, or drag it back up",
+     "Do it any day and tick it in the tray. It never needs a day"
+    ],
+    "behaviour": [
+     "Stored as the Monday of its week, apart from the due date. A task has one or the other",
+     "It is late only when the week is over. Then it moves to the new week by itself and says “Left from last week”, later “Left 2 weeks running”",
+     "From Friday on the chip says how many days are left",
+     "Next week says “Next week”, later ones “Week of 11 Jan”",
+     "In a list by date it stands after the days of its week",
+     "Every move offers Undo"
+    ],
+    "states": [
+     "Default: three without a day, four with one",
+     "Menu open",
+     "Left over: nobody got to them last week",
+     "All settled: the tray is empty and says so"
+    ],
+    "keyboard": [
+     "Tab: tick, date button. Enter: open the menu",
+     "Arrow keys and Enter: choose. Escape: close, back on the button",
+     "Escape while dragging: the card goes back"
+    ],
+    "phone": "The tray comes first, then a row per day. No dragging: the date button opens a sheet from the bottom with the same choices.",
+    "a11y": [
+     "Dragging is never the only way: the menu does all of it",
+     "The button reads “This week, no day yet. Change”",
+     "After a move the focus stays on the card, and the new place is read out"
+    ],
+    "copy": [
+     "“Some time this week”, not “Unscheduled”",
+     "“Left from last week”, not “Overdue”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "task-lists-on-phone",
+     "how": "The first group of the week, above today"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Remind me to call Rosa some time this week.” It repeats: this week, no day"
+    }
+   ],
+   "alternatives": [
+    "due-date-chip",
+    "task-lists/by-when",
+    "calendars/day-and-unplanned"
+   ],
+   "states": [
+    "default",
+    "menu-open",
+    "left-over",
+    "all-settled"
+   ],
+   "height": 720,
+   "width": "container",
+   "apps": [
+    "projects",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/projects/task-cards/some-time-this-week.html",
+   "preview": "web/projects/task-cards/previews/some-time-this-week.jpg",
+   "previewSize": [
+    1144,
+    611
+   ],
+   "previewPhone": "web/projects/task-cards/previews/some-time-this-week-phone.jpg"
   },
   {
    "id": "impact-and-urgency",

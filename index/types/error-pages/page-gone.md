@@ -79,6 +79,6 @@ The facts stand under their labels. Buttons full width, the main one first.
 ## Also consider
 
 - [404 page with suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-found-with-ways-on.md): Offers the page closest to the address you typed, then a search box.
-- [No-access page with request](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md): Shows who can let you in, and lets you ask or switch account right there.
+- [No-access page: ask or switch account](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md): Shows who can let you in, and lets you ask or switch account right there.
 - [Trash with restore](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/bin-with-days.md) in File managers: A list of deleted files with the days left, and Put back on every row.
 - [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md): Show people where they are, and take them a level up, back, or to a part of the page.

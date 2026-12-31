@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survey question answered by video or voice</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, p { margin: 0; }
+  .full { min-height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; } .top { display: flex; align-items: center; gap: 16px; padding: 14px 24px; } .top .ui-progress { flex: 1; } .top span { white-space: nowrap; }
+  .stage { width: 100%; max-width: 688px; box-sizing: border-box; margin: 0 auto; padding: max(16px, 7vh) 24px 16px; align-self: start; display: grid; gap: 16px; min-width: 0; } .stage h1 { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); text-wrap: balance; } .stage h1:focus { outline: none; }
+  .bot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 24px; border-top: 1px solid var(--line); min-height: 65px; box-sizing: border-box; }
+  .ways { justify-self: start; }
+  .box { position: relative; display: grid; border-radius: var(--r-lg); overflow: hidden; background: var(--surface-2); height: 320px; } .box > svg { grid-area: 1 / 1; width: 100%; height: 100%; display: block; } .box.is-rec { outline: 3px solid var(--bad); outline-offset: 2px; }
+  .tag { position: absolute; top: 12px; left: 12px; display: flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 99px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; } .tag i { width: 10px; height: 10px; border-radius: 50%; background: var(--on-strong); } .is-rec .tag i { animation: beat 1.2s steps(2, jump-none) infinite; } @keyframes beat { to { background: transparent; box-shadow: inset 0 0 0 2px var(--on-strong); } }
+  .count { grid-area: 1 / 1; place-self: center; z-index: 1; display: grid; place-content: center; width: 96px; height: 96px; border-radius: 50%; background: var(--strong); color: var(--on-strong); font-size: 48px; font-weight: var(--fw-strong); }
+  .wave { grid-area: 1 / 1; align-self: center; display: flex; align-items: center; justify-content: center; gap: 3px; height: 120px; padding: 0 24px; min-width: 0; overflow: hidden; } .wave i { flex: 0 1 5px; min-width: 2px; height: var(--v, 4%); border-radius: 3px; background: var(--line-field); } .wave i.on { background: var(--accent); } .box--voice { height: 200px; }
+  .off { grid-area: 1 / 1; place-self: center; max-width: 42ch; padding: 24px; text-align: center; display: grid; justify-items: center; gap: 8px; } .off p { color: var(--text-muted); }
+  .play { display: flex; align-items: center; gap: 12px; } .play .ui-range { flex: 1; min-width: 0; } .play output { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .acts p { flex: 1 1 220px; min-width: 0; } .dot { width: 12px; height: 12px; border-radius: 50%; background: currentColor; } .stop { width: 12px; height: 12px; border-radius: 2px; background: currentColor; }
+  .stage .ui-textarea { min-height: 160px; font-size: var(--fs-16); }
+  .kept { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 640px) { .top, .bot { padding-inline: 16px; } .stage { padding: 8px 16px 16px; align-self: start; } .stage h1 { font-size: 22px; line-height: 28px; } .box { height: 300px; } .box--voice { height: 180px; } .ways { justify-self: stretch; display: flex; } .ways button { flex: 1; } .acts .ui-btn--primary, .acts .ui-btn--danger { width: 100%; } .acts p { flex-basis: 100%; } }
+  @media (prefers-reduced-motion: reduce) { .is-rec .tag i { animation: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="full"><header class="top"><b>Harrow Office</b><progress class="ui-progress" max="8" value="8" aria-label="Progress"></progress><span class="ui-small ui-muted">Question 8 of 8</span></header>
+  <section class="stage" id="stage"></section>
+  <footer class="bot"><span class="ui-small ui-muted" id="foot"></span><button class="ui-btn" type="button" id="skip">Skip</button></footer></main>
+<!-- handfeel:component:end -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), stage = $('stage'), MAX = 120, I = ui.icon;
+  const WAYS = { video: ['Video', 'video'], voice: ['Voice', 'mic'], text: ['Text', 'edit'] };
+  let way = 'video', step = 'ready', sec = 0, pos = 0, playing = false, tick, text = '', blocked = false, silent = false;
+  const clips = { video: 0, voice: 0 }; // seconds kept for each way: changing the way loses nothing
+  const time = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s) % 60).padStart(2, '0')}`;
+  const words = (s) => s < 60 ? `${s} seconds` : `${Math.floor(s / 60)} min ${s % 60} s`;
+  /* A stand-in for camera and microphone, so that the demo never asks for yours: a drawn person, and a made-up loudness for every moment */
+  const loud = (i) => silent ? .02 : .12 + .8 * Math.abs(Math.sin(i * 1.7) * Math.sin(i * .37 + 1)) * (i % 11 > 8 ? .2 : 1);
+  const person = `<svg viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Your camera picture"><path fill="oklch(0.86 0.025 80)" d="M0 0h640v320H0z"/><path fill="oklch(0.79 0.035 230)" d="M60 30h150v150H60z"/><path stroke="oklch(0.94 0.01 90)" stroke-width="8" fill="none" d="M60 30h150v150H60zM135 30v150M60 105h150"/><path fill="oklch(0.62 0.06 60)" d="M450 110h150v10H450zM450 200h150v10H450z"/><path fill="oklch(0.5 0.09 240)" d="M462 60h16v50h-16zM500 150h18v50h-18z"/><path fill="oklch(0.6 0.1 30)" d="M480 66h14v44h-14zM470 156h22v44h-22z"/><path fill="oklch(0.55 0.08 150)" d="M498 56h18v54h-18z"/>
+    <path fill="oklch(0.3 0.03 50)" d="M250 130c0-60 30-86 72-86s72 26 72 86c0 40 6 74 14 96H236c8-22 14-56 14-96Z"/><path fill="oklch(0.42 0.07 210)" d="M190 320c4-58 44-82 92-88h80c48 6 88 30 92 88Z"/><path fill="oklch(0.66 0.07 55)" d="M298 196h48v42c0 14-48 14-48 0z"/><ellipse cx="322" cy="140" rx="48" ry="62" fill="oklch(0.72 0.075 58)"/><path fill="oklch(0.3 0.03 50)" d="M272 128c4-44 24-62 52-62s48 20 48 60c-18-8-30-20-38-34-12 18-34 30-62 36Z"/><g fill="oklch(0.25 0.03 50)"><circle cx="303" cy="138" r="4.5"/><circle cx="341" cy="138" r="4.5"/></g><ellipse id="mouth" cx="322" cy="172" rx="13" ry="3" fill="oklch(0.42 0.1 25)"/></svg>`;
+  const bars = (n, upto) => `<div class="wave" aria-hidden="true">${Array.from({ length: 56 }, (_, i) => `<i style="--v:${Math.round(loud(i * n / 56) * 100)}%"${i / 56 < upto ? ' class="on"' : ''}></i>`).join('')}</div>`;
+
+  function draw(focus) {
+    clearInterval(tick); playing = false; const clip = clips[way], rec = step === 'rec', head = `<h1 id="q" tabindex="-1">What would make ordering from us easier for you?</h1>`;
+    $('skip').textContent = step === 'sent' ? 'Close' : 'Skip'; $('foot').textContent = step === 'sent' ? '' : 'You can leave this question out.'; $('skip').hidden = step === 'sent' || rec || step === 'count';
+    if (step === 'sent') {
+      const said = way === 'text' ? text.trim() : ''; stage.innerHTML = `<h1 id="q" tabindex="-1">Thank you, Imogen. That was the last question.</h1><p>${said ? `You wrote: “${ui.escape(said)}”` : clip ? `Your ${way === 'video' ? 'video' : 'recording'} of ${words(clip)} has arrived.` : 'You left the last question out.'} Changes are possible until Friday 15 January.</p><div class="kept"><button class="ui-btn" type="button" id="again">${said || clip ? 'Change answer' : 'Answer after all'}</button>${clip && !said ? '<button class="ui-btn ui-btn--danger-quiet" type="button" id="erase">Delete recording</button>' : ''}</div>`;
+      $('again').onclick = () => { step = clip && way !== 'text' ? 'review' : 'ready'; draw(true); }; $('erase') && ($('erase').onclick = () => { const old = clips[way]; clips[way] = 0; draw(true); ui.toast('Recording deleted', { action: 'Undo', ms: 10000, onAction() { clips[way] = old; step = 'sent'; draw(); } }); });
+      if (focus) $('q').focus({ preventScroll: true }); return;
+    }
+    const busy = rec || step === 'count', off = blocked && way !== 'text';
+    stage.innerHTML = head + `<span class="ui-segment ways" role="group" aria-label="Answer by"${busy ? ' style="visibility:hidden"' : ''}>${Object.entries(WAYS).map(([k, [n, i]]) => `<button type="button" aria-pressed="${k === way}" data-value="${k}">${I(i, 'sm')} ${n}</button>`).join('')}</span>`
+      + (way === 'text' ? `<div class="ui-field"><label class="ui-sr" for="own">Your answer</label><textarea class="ui-textarea" id="own" maxlength="2000">${ui.escape(text)}</textarea></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="send">Send answer</button><p class="ui-error" id="none" hidden>${I('alert', 'sm')}<span>Write a few words, or press Skip.</span></p></div>`
+      : off ? `<div class="box box--voice"><div class="off">${I(WAYS[way][1])}<b>The ${way === 'video' ? 'camera' : 'microphone'} is blocked</b><p>Press the lock beside the address, allow it, then try again. Or answer in writing.</p><div class="kept"><button class="ui-btn" type="button" id="retry">Try again</button><button class="ui-btn" type="button" id="write">Write instead</button></div></div></div>`
+      : `<div class="box${way === 'voice' ? ' box--voice' : ''}${rec ? ' is-rec' : ''}">${way === 'video' ? person : clip ? bars(clip, 0) : bars(56, -1).replace(/--v:\d+%/g, '--v:4%')}${step === 'count' ? '<b class="count" id="count">3</b>' : ''}${rec || step === 'review' ? `<span class="tag">${rec ? '<i></i>' : ''}<span id="clock">${rec ? time(sec) : words(clip)}</span></span>` : ''}</div>`
+        + (step === 'review' ? `${silent ? `<div class="ui-alert ui-alert--warn">${I('alert')}<div class="ui-alert__body"><p class="ui-alert__title">We could not hear you</p><p>Check that the microphone is on, then record again.</p></div></div>` : ''}<div class="play"><button class="ui-btn ui-btn--icon" type="button" id="play" aria-label="Play">${I('play')}</button><input class="ui-range" type="range" id="seek" min="0" max="${clip}" step="0.1" value="0" aria-label="Place in the recording"><output class="ui-small" id="pos">0:00 of ${time(clip)}</output></div>
+            <div class="acts">${silent ? '<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="redo">Record again</button><button class="ui-btn ui-btn--lg" type="button" id="send">Send it anyway</button>' : '<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="send">Send answer</button><button class="ui-btn ui-btn--lg" type="button" id="redo">Record again</button>'}</div>`
+          : rec ? `<div class="acts"><button class="ui-btn ui-btn--danger ui-btn--lg" type="button" id="halt"><span class="stop"></span>Stop</button><p class="ui-small ui-muted" id="rest">Up to 2 minutes. Nothing is sent yet.</p></div>`
+          : `<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="${step === 'count' ? 'halt' : 'rec'}">${step === 'count' ? 'Cancel' : '<span class="dot"></span>Record'}</button><p class="ui-small ui-muted">Up to 2 minutes. You ${way === 'video' ? 'see' : 'hear'} it before you send it. Only our research team does after that, and we delete it after 90 days.</p></div>`));
+    stage.querySelector('.ways').addEventListener('ui:change', (e) => { way = e.detail.value; step = clips[way] ? 'review' : 'ready'; draw(); stage.querySelector('[aria-pressed="true"]').focus({ preventScroll: true }); });
+    const on = (id, f) => { const b = $(id); if (b) b.onclick = f; };
+    on('rec', start); on('redo', () => { silent = false; start(); }); on('halt', halt); on('retry', () => { blocked = false; draw(true); }); on('write', () => { way = 'text'; step = 'ready'; draw(true); });
+    on('send', () => { if (way === 'text' && !text.trim()) { $('none').hidden = false; $('own').focus(); return; } const b = $('send'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', true); setTimeout(() => { step = 'sent'; draw(true); }, 700); });
+    if ($('own')) $('own').oninput = (e) => { text = e.target.value; $('none').hidden = true; };
+    if (step === 'review') player(clip);
+    if (focus) ($('halt') ?? $('play') ?? $('own') ?? $('rec') ?? $('retry') ?? $('q')).focus({ preventScroll: true });
+  }
+  const speak = (i, on) => { const m = $('mouth'); if (m) m.setAttribute('ry', on ? (2 + loud(i) * 11).toFixed(1) : 3); };
+
+  function start() {
+    step = 'count'; draw(true); let n = 3; ui.say('Recording starts in 3 seconds');
+    tick = setInterval(() => { if (--n) { $('count').textContent = n; return; } step = 'rec'; sec = 0; draw(true); ui.settle($('halt'), 400); run(); }, 700);
+  }
+  function run() {
+    clearInterval(tick); const from = Date.now() - sec * 1000; let k = 0;
+    const wave = stage.querySelectorAll('.wave i'); if (wave.length) wave.forEach((b) => b.style.setProperty('--v', '4%'));
+    tick = setInterval(() => { k++; sec = (Date.now() - from) / 1000; $('clock').textContent = time(sec); speak(k, true);
+      if (wave.length) wave.forEach((b, i) => { const at = k - (wave.length - i); b.style.setProperty('--v', at < 0 ? '4%' : `${Math.round(loud(at) * 100)}%`); b.className = at < 0 ? '' : 'on'; });
+      const left = Math.ceil(MAX - sec); if (left <= 10) $('rest').textContent = `${left} seconds left`; if (sec >= MAX) halt(); }, 120);
+  }
+  function halt() { clearInterval(tick); if (step === 'count') { step = clips[way] ? 'review' : 'ready'; draw(); ($('redo') ?? $('rec')).focus({ preventScroll: true }); return; } clips[way] = Math.max(1, Math.min(MAX, Math.round(sec))); step = 'review'; draw(true); ui.settle(stage.querySelector('.acts'), 500); ui.say(`Stopped. ${words(clips[way])}. Listen, then send it.`); }
+  function player(clip) {
+    pos = 0; const seek = $('seek'), wave = stage.querySelectorAll('.wave i');
+    const put = () => { seek.value = pos; $('pos').textContent = `${time(pos)} of ${time(clip)}`; wave.forEach((b, i) => { b.className = pos && i / wave.length <= pos / clip ? 'on' : ''; }); speak(Math.round(pos * 8), playing); };
+    const set = (on) => { playing = on; clearInterval(tick); $('play').innerHTML = I(on ? 'pause' : 'play'); $('play').setAttribute('aria-label', on ? 'Pause' : 'Play'); if (on) { if (pos >= clip) pos = 0; tick = setInterval(() => { pos = Math.min(clip, pos + .1); if (pos >= clip) set(false); put(); }, 100); } put(); };
+    $('play').onclick = () => set(!playing); seek.oninput = () => { pos = +seek.value; put(); }; put();
+  }
+  $('skip').onclick = () => { clips.video = clips.voice = 0; text = ''; step = 'sent'; draw(true); };
+
+  const S = ui.state; if (S === 'voice') { way = 'voice'; clips.voice = 52; step = 'review'; } if (S === 'text') way = 'text'; if (S === 'blocked') blocked = true;
+  if (S === 'recording') { step = 'rec'; sec = 14; } if (S === 'review' || S === 'sent') { clips.video = 38; step = S; } if (S === 'not-heard') { way = 'voice'; silent = true; clips.voice = 21; step = 'review'; }
+  draw(); if (S === 'recording') run();
+});
+</script>
+</body>
+</html>

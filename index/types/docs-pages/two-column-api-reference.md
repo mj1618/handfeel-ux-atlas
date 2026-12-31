@@ -3,7 +3,7 @@
 
 The explanation on the left, the matching request and response on the right.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: APIs and tools with many calls, for people who know what they want and need the exact form
@@ -89,13 +89,13 @@ Under 1,100 px the example moves between the text and the list of parameters, so
 - tablet: Landscape keeps both sides if the list of calls folds away. Portrait is the phone form.
 - terminal: A help command prints one call with its parameters and one example. Large tools split it by topic.
 - desktop: In a code editor: the parameters of a call and one example in a box at the text cursor.
-- Equivalent to [Developer landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/solution-pages/developers-landing-page.md) in Solution pages: Install command and sample on the first screen, and a request you can send right there.
 
 ## Also consider
 
 - [Three-column docs](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/three-column-docs.md): All pages on the left, the text in the middle, this page's contents on the right.
 - [Single-page manual](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/single-page-manual.md): The whole manual on one page, with a contents list and a search inside it.
 - [API key manager](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/keys-shown-once.md) in Integrations, API keys and webhooks: Create a named key with limits, copy it once, and replace it without a gap.
+- Alternative to [Docs that adapt to the reader](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/pages-that-know-the-reader.md): Signed-in readers see only what their plan and version have, with their own key in the examples.
 - Alternative to [Developer quickstart](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/developer-quickstart.md) in First-run questions and templates: Copy three short steps with your key filled in; the page shows when your first request arrives.
 - Alternative to [Code tabs by language](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/code-language-tabs.md) in Code blocks and snippets: One tab per language. Choose Python once and every example shows Python.
 

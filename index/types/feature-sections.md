@@ -3,8 +3,8 @@
 
 Show visitors what a product does for them, so they can find the part they care about.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: feature-sections/integrations-section.
-8 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: features section, feature grid, feature list, benefits section, bento grid, how it works, product tour section, zigzag layout, scrollytelling, all features page, capabilities, what is included, integrations grid, works with, logo grid, app integrations, connected apps section, partner logos, compatible with, integration logos.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: feature-sections/integrations-section, feature-sections/checklist-of-short-demos.
+9 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: features section, feature grid, feature list, benefits section, bento grid, how it works, product tour section, zigzag layout, scrollytelling, all features page, capabilities, what is included, integrations grid, works with, logo grid, app integrations, connected apps section, partner logos, compatible with, integration logos, features page, interactive demo, product demo, click-through demo, guided demo, try it yourself, demo checklist.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one feature matters most and four or five others support it: **Bento feature grid** (`bento-feature-grid`). Size says what is important before anybody reads.
 - If buyers arrive with a checklist, or you have more than twelve features: **Grouped feature list** (`grouped-feature-list`). They look one thing up. Nothing needs selling at that point.
 - If one thing changes in stages, and visitors have time to read: **Sticky scroll features** (`sticky-scroll-features`). The picture stays, so people see what changed. Do not use it for unrelated features.
+- If visitors want to try your software before they give an email address: **Checklist of short demos** (`checklist-of-short-demos`). They do a real task in three presses. A picture only says that they could.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Bento feature grid | Four to six | Look around | One big, others small | Cropped to fit each tile | Medium | Stacks: as long as rows |
 | Grouped feature list | Twelve or more | Search or jump | Everything, very briefly | None | Very high | Groups fold up |
 | Sticky scroll features | Three to five stages | Scroll | One stage at a time | One picture in several states | Very high | Not sticky: plain rows |
+| Checklist of short demos | Three to six tasks | Click through a task | One screen of the product | Several small ones per task | Medium | Demo opens under its task |
 
 ## Options
 
@@ -72,6 +74,11 @@ Every feature by name and one line, in groups, with a search box. Best for: The 
 
 Texts scroll past while one picture stays in place and changes with them. Best for: One thing that goes through three to five stages, such as an invoice, an order or a report, told once on the page. Avoid when: Features are unrelated, visitors come to look something up, or most of them are on a phone. In the test: A clear little story if you go along with it. Slow if you came with a question.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/sticky-scroll-features.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/feature-sections/previews/sticky-scroll-features.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/feature-sections/previews/sticky-scroll-features-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/feature-sections/sticky-scroll-features.html)
+
+### 9. Checklist of short demos (`checklist-of-short-demos`)
+
+Pick a task from a list and click through it in the product. Each finished one gets a tick. Best for: Software people want to feel before they sign up, with three to six tasks that each take under a minute. Avoid when: The product is not a screen, or a task cannot be shown in five presses.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/checklist-of-short-demos.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/feature-sections/previews/checklist-of-short-demos.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/feature-sections/previews/checklist-of-short-demos-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/feature-sections/checklist-of-short-demos.html)
 
 ## Pitfalls
 

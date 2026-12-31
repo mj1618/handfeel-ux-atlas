@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changes as proposals</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option: top bar, page text, facts, editing, search ---- */
+html { scroll-padding-top: 80px; } /* messages and the text cursor stay clear of the Save bar */ html:has(.keep) { --bar-bottom: 72px; scroll-padding-bottom: 88px; } body { background: var(--surface); }
+/* a person in a menu: the kit lets the first part of an item grow */
+.ui-menu__item > .ui-avatar { flex: none; } .ui-menu:has(.ui-avatar) { min-width: 272px; }
+.skip { position: absolute; left: 8px; top: 8px; z-index: 40; padding: 8px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); transform: translateY(-80px); } .skip:focus { transform: none; }
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--sp-3); height: 56px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); background: var(--surface); }
+.brand { display: flex; align-items: center; gap: 10px; min-height: 40px; color: var(--text); font-weight: var(--fw-strong); text-decoration: none; white-space: nowrap; }
+.top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+.find { display: flex; align-items: center; gap: 8px; width: 280px; min-height: var(--h-md); padding: 0 8px 0 10px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); color: var(--text-muted); font: inherit; text-align: left; cursor: pointer; } .find:hover { background: var(--wash-1); } .find span { flex: 1; }
+.only-phone { display: none; }
+.wiki { max-width: 720px; min-width: 0; } .wiki h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+:is(h1, h2, h3)[tabindex="-1"]:focus { outline: 0; }
+.wiki__top { display: flex; align-items: flex-start; gap: var(--sp-3); } .wiki__name { flex: 1; min-width: 0; } .wiki__do { display: flex; gap: var(--sp-2); flex: none; }
+.wiki__crumbs { margin-bottom: var(--sp-3); } .ui-crumbs a { display: inline-block; padding: 2px 0; } .ui-crumbs li[aria-current] { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; } .wiki__sum { margin: 4px 0 0; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.facts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-4); margin: var(--sp-4) 0 0; padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.facts > span { display: inline-flex; align-items: center; gap: 6px; } .facts b { color: var(--text); font-weight: var(--fw-medium); }
+.mark { display: inline-flex; align-items: center; gap: 6px; } .mark > .ui-icon { flex: none; } .mark--ok > .ui-icon { color: var(--good); } .mark--due > .ui-icon { color: var(--warn); } .mark--late > .ui-icon, .mark--none > .ui-icon { color: var(--bad); }
+.wiki > .ui-alert { margin-top: var(--sp-4); } .ui-alert__body p { text-wrap: pretty; }
+.body { margin-top: var(--sp-6); font-size: var(--fs-16); line-height: 26px; } .body > :first-child { margin-top: 0; }
+.body p { margin: 0 0 var(--sp-4); max-width: 68ch; text-wrap: pretty; } .body h2 { margin: var(--sp-6) 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.body :is(ul, ol) { margin: 0 0 var(--sp-4); padding-left: 24px; max-width: 68ch; } .body li { padding-left: 4px; margin-bottom: 6px; } .body li::marker { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.body table { width: 100%; max-width: 560px; margin: 0 0 var(--sp-4); border-collapse: collapse; font-size: var(--fs-14); line-height: 20px; } .body :is(th, td) { padding: 9px 16px 9px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-variant-numeric: tabular-nums; } .body th { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); }
+.body .note { padding: 10px 14px; border-radius: var(--r-md); background: var(--surface-2); max-width: none; font-size: var(--fs-14); line-height: 22px; }
+.body.is-edit { margin-inline: -12px; padding: 12px; border: 1px solid var(--line-field); border-radius: var(--r-md); outline: 0; } .body.is-edit:focus { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+h1.is-edit { margin: -4px -8px !important; padding: 4px 8px; border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--line-field); outline: 0; } h1.is-edit:focus { box-shadow: inset 0 0 0 2px var(--accent); }
+.tools { position: sticky; top: 56px; z-index: 6; display: flex; gap: 4px; margin: var(--sp-4) -12px 0; padding: 4px 8px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); } .tools + .body { margin-top: var(--sp-2); }
+.keep { position: sticky; bottom: 0; z-index: 7; display: flex; align-items: center; gap: var(--sp-2); margin: var(--sp-6) -12px 0; padding: 12px; border-top: 1px solid var(--line); background: var(--surface); } .keep .ui-input { flex: 1; min-width: 0; }
+.kids { margin-top: var(--sp-6); } .kids h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-14); font-weight: var(--fw-strong); } .kids ul { margin: 0; padding: 0; list-style: none; } .kids a { display: block; padding: 10px 0; border-top: 1px solid var(--line); }
+.locked { padding: var(--sp-10) 0; } .locked p { max-width: 52ch; }
+.hits { max-height: min(56vh, 460px); } .hit { display: grid; gap: 1px; min-width: 0; flex: 1; } .hit b { font-weight: var(--fw-medium); } .hit small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; } #find-list .ui-option { align-items: flex-start; padding-block: 8px; height: auto; } #find-list .ui-option .mark { margin-top: 2px; }
+.none { padding: var(--sp-5) var(--sp-4); color: var(--text-muted); } .none b { display: block; color: var(--text); font-weight: var(--fw-medium); }
+@media (max-width: 860px) {
+  .only-phone { display: inline-flex; } .top { padding: 0 var(--sp-3); gap: var(--sp-1); } .brand { min-width: 0; line-height: 20px; white-space: normal; } .brand .ui-avatar, .top__end { flex: none; } .top .find, .top .not-phone { display: none; }
+  .wiki h1 { font-size: 22px; line-height: 28px; }
+}
+@media (max-width: 560px) { html:has(.keep) { --bar-bottom: 124px; scroll-padding-bottom: 140px; } .wiki__crumbs li[aria-current] { display: none; } .wiki__top { flex-direction: column; } .wiki__name { flex: none; width: 100%; } .keep { flex-wrap: wrap; } .keep .ui-input { flex: 1 0 100%; } .keep .ui-btn { flex: 1; } }
+/* ---- this option ---- */
+main { max-width: 1160px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-16); outline: 0; } main > .wiki { margin-inline: auto; }
+.tag { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-3); margin-top: var(--sp-4); padding: 10px 14px; border-radius: var(--r-md); background: var(--wash-accent); font-size: var(--fs-14); line-height: 20px; } .tag p { flex: 1 1 260px; margin: 0; } .tag.is-late { background: color-mix(in oklab, var(--warn) 14%, var(--surface)); }
+.prop h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; } .prop__top { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-6); } .prop__top > div:first-child { flex: 1 1 340px; min-width: 0; } .prop__do { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.prop__by { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-2); margin: var(--sp-2) 0 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .prop__why { margin: var(--sp-3) 0 0; font-size: var(--fs-16); line-height: 24px; max-width: 68ch; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); margin: var(--sp-5) 0 var(--sp-3); font-size: var(--fs-14); } .bar p { margin: 0; color: var(--text-muted); }
+.sides { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; font-size: 15px; line-height: 24px; } .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .pair > * { min-width: 0; padding: 8px 20px; overflow-wrap: anywhere; } .pair > * + * { border-left: 1px solid var(--line); }
+.pair--head { border-bottom: 1px solid var(--line); background: var(--bg); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .pair--head b { color: var(--text); font-weight: var(--fw-strong); }
+.pair:nth-child(2) > * { padding-top: 16px; } .pair:last-child > * { padding-bottom: 16px; } .pair .is-h { font-weight: var(--fw-strong); padding-top: 16px; } .pair .is-li { padding-left: 36px; position: relative; } .pair .is-li::before { content: "•"; position: absolute; left: 22px; color: var(--text-muted); }
+.pair .is-old { background: color-mix(in oklab, var(--bad) 7%, var(--surface)); } .pair .is-new { background: color-mix(in oklab, var(--good) 9%, var(--surface)); } .pair .is-none { background: var(--bg); }
+.pair del { text-decoration-thickness: 1px; background: color-mix(in oklab, var(--bad) 20%, var(--surface)); border-radius: 2px; } .pair ins { text-decoration: none; background: color-mix(in oklab, var(--good) 26%, var(--surface)); border-radius: 2px; font-weight: var(--fw-medium); }
+.gap { padding: 6px 20px; border-block: 1px solid var(--line); background: var(--bg); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .gap + .gap { border-top: 0; }
+.talk { max-width: 640px; margin-top: var(--sp-8); } .talk h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: 24px; } .talk form { display: grid; gap: var(--sp-2); justify-items: start; margin-top: var(--sp-4); } .talk .ui-field { width: 100%; }
+.edit { display: grid; gap: 2px; margin-top: var(--sp-4); } .edit textarea { display: block; width: calc(100% + 24px); margin-inline: -12px; padding: 5px 11px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-size: var(--fs-16); line-height: 26px; resize: none; overflow: hidden; field-sizing: content; } .edit textarea:hover { border-color: var(--line-press); } .edit textarea:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.edit .is-h textarea { font-weight: var(--fw-strong); margin-top: var(--sp-3); } .edit .is-li { position: relative; padding-left: 20px; } .edit .is-li::before { content: "•"; position: absolute; left: 4px; top: 6px; line-height: 26px; color: var(--text-muted); } .edit .is-changed textarea { background: color-mix(in oklab, var(--good) 9%, var(--surface)); }
+.keep p { flex: 1; margin: 0; font-size: var(--fs-14); }
+.body li.is-fresh, .body p.is-fresh { border-radius: 3px; background: var(--wash-accent); box-shadow: 0 0 0 3px var(--wash-accent); }
+@media (max-width: 860px) { main { padding: var(--sp-4) var(--sp-4) var(--sp-12); } .prop h1 { font-size: 22px; line-height: 28px; } }
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); } .pair > * { padding-inline: 14px; } .pair > * + * { border-left: 0; } .pair--head > :first-child, .pair .is-none, .pair.is-same > :first-child { display: none; } .pair .is-li { padding-left: 30px; } .pair .is-li::before { left: 16px; } .gap { padding-inline: 14px; }
+  .prop__do { position: fixed; z-index: 7; left: 0; right: 0; bottom: 0; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--surface); } .prop__do .ui-btn { flex: 1; } html:has(.prop__do) { --bar-bottom: 72px; } main:has(.prop__do) { padding-bottom: 112px; } .keep p { flex: 1 0 100%; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Skip to the page</a>
+<header class="top"><a class="brand" href="#page"><span class="ui-avatar ui-avatar--square ui-avatar--mark">H</span>Harrow handbook</a>
+  <div class="top__end"><button class="ui-btn" id="waiting" type="button" data-ui-menu="list" data-ui-align="end">Proposals <span class="ui-count" id="n"></span></button><span class="ui-avatar ui-avatar--2" role="img" aria-label="You are signed in as Malik Osei">MO</span></div></header>
+<div class="ui-menu ui-menu--sheet" id="list" popover aria-label="Proposals"></div>
+<main id="main" tabindex="-1"></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><form id="ask-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Ask for a review</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="ask-t">What changes?</label><input class="ui-input" id="ask-t" maxlength="80" autofocus aria-describedby="ask-e"><p class="ui-error" id="ask-e" hidden><i data-ui-icon="alert sm"></i><span>Say in a few words what changes</span></p></div><div class="ui-field"><label class="ui-label" for="ask-w">Why? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="ask-w" rows="2"></textarea></div>
+  <div class="ui-field"><label class="ui-label" for="ask-r">Who looks at it?</label><span class="ui-select"><select id="ask-r"><option value="Priya Raghunathan">Priya Raghunathan, looks after this page</option><option value="Tomasz Wieczorek-Lindqvist">Tomasz Wieczorek-Lindqvist</option></select></span></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Ask for a review</button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, { icon } = ui, copy = (x) => structuredClone(x), ME = 'Malik Osei';
+const FACE = { 'Malik Osei': ['MO', 2], 'Priya Raghunathan': ['PR', 5], 'Tomasz Wieczorek-Lindqvist': ['TW', 3] }, face = (n) => `<span class="ui-avatar ui-avatar--xs ui-avatar--${FACE[n][1]}" aria-hidden="true">${FACE[n][0]}</span>`, first = (n) => n.split(' ')[0];
+/* The live page is a list of blocks. A proposal keeps the page it started from and its own copy of it. */
+let page = [['a', 'p', 'You can refund up to $100 yourself. Above that, get approval first.'], ['b', 'h', 'Before you refund'], ['c', 'li', 'The item has arrived back, or the customer has sent a photo of the fault.'], ['d', 'li', 'The order is less than 30 days old. For older orders, ask your team lead.'], ['e', 'li', 'You give back the price on the order, not the price today.'], ['f', 'h', 'Refund an order'], ['g', 'li', 'Open the order and press Refund.'], ['h', 'li', 'Tick the items and set the quantity. Tick shipping too when the fault is ours.'], ['i', 'li', 'Press Refund. The customer gets an email at once.'], ['j', 'h', 'When the money is back'], ['k', 'p', 'Card payments take 3 to 5 working days, bank transfers 1 to 2.']].map(([id, t, x]) => ({ id, t, x }));
+const change = (from, to, plus = []) => { const l = copy(from); for (const b of l) if (to[b.id] !== undefined) b.x = to[b.id]; for (const [after, b] of plus) l.splice(l.findIndex((x) => x.id === after) + 1, 0, b); return l.filter((b) => b.x !== null); };
+let props = [{ id: 1, title: 'Refunds up to $200 without approval', by: 'Tomasz Wieczorek-Lindqvist', to: ME, when: 'today, 9:12 am', state: 'waiting', why: 'Nine out of ten approvals in November were between $100 and $200, and all were granted. Customers waited a day for nothing.', base: copy(page), talk: [['Priya Raghunathan', 'today, 9:40 am', 'Finance is fine with this. Please check the days with your team.']],
+  next: change(page, { a: 'You can refund up to $200 yourself. Above that, get approval first.', d: 'The order is less than 60 days old. For older orders, ask your team lead.' }, [['k', { id: 'l', t: 'p', x: 'Banks are closed on 1 January. Tell customers to allow one more day.' }]]) }];
+let view = { at: 'review', id: 1 }, draft = null, whole = false, fresh = [], updated = 'Changed by Priya on 18 December', serial = 2;
+/* Words that differ inside one block */
+const words = (s) => s.match(/\s+|[^\s]+/g) ?? [];
+function inline(a, b) {
+  const x = words(a), y = words(b), t = Array.from({ length: x.length + 1 }, () => new Uint16Array(y.length + 1)); for (let i = x.length - 1; i >= 0; i--) for (let j = y.length - 1; j >= 0; j--) t[i][j] = x[i] === y[j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+  if (t[0][0] < Math.max(x.length, y.length) * .4) return [`<del>${esc(a)}</del>`, `<ins>${esc(b)}</ins>`]; let i = 0, j = 0; const o = [], n = [];
+  while (i < x.length || j < y.length) { if (i < x.length && j < y.length && x[i] === y[j]) { o.push(esc(x[i++])); n.push(esc(y[j++])); } else if (j >= y.length || (i < x.length && t[i + 1][j] >= t[i][j + 1])) o.push(`<del>${esc(x[i++])}</del>`); else n.push(`<ins>${esc(y[j++])}</ins>`); }
+  return [o.join(''), n.join('')];
+}
+/* Both pages as pairs of blocks, in reading order */
+function pairs(a, b) { const out = [], had = new Set(b.map((x) => x.id)); let i = 0; for (const n of b) { const k = a.findIndex((x) => x.id === n.id); if (k >= 0) { while (i < k) { if (!had.has(a[i].id)) out.push([a[i], null]); i++; } i = Math.max(i, k + 1); out.push([a[k], n]); } else out.push([null, n]); } while (i < a.length) { if (!had.has(a[i].id)) out.push([a[i], null]); i++; } return out; }
+const differs = ([o, n]) => !o || !n || o.x !== n.x, count = (p) => pairs(p.base, p.next).filter(differs).length, many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+function sides(p) {
+  const l = pairs(p.base, p.next), near = l.map((x, i) => whole || differs(x) || (l[i + 1] && differs(l[i + 1]) && l[i][1]?.t === 'h')); let html = '', skip = 0;
+  const cell = (b, cls, inner) => `<div class="is-${b.t} ${cls}">${inner}</div>`, flush = () => { if (skip) html += `<div class="gap">${many(skip, 'line')} without a change</div>`; skip = 0; };
+  l.forEach(([o, n], i) => { if (!near[i]) { skip++; return; } flush(); if (!differs([o, n])) { html += `<div class="pair is-same">${cell(o, '', esc(o.x))}${cell(n, '', esc(n.x))}</div>`; return; } const [a, b] = o && n ? inline(o.x, n.x) : [o && `<del>${esc(o.x)}</del>`, n && `<ins>${esc(n.x)}</ins>`]; html += `<div class="pair">${o ? cell(o, 'is-old', `<span class="ui-sr">Old: </span>${a}`) : '<div class="is-none"></div>'}${n ? cell(n, 'is-new', `<span class="ui-sr">New: </span>${b}`) : '<div class="is-none"></div>'}</div>`; }); flush();
+  return `<div class="sides"><div class="pair pair--head"><span><b>Live page</b>, what everybody reads now</span><span><b>Proposal</b>, only you and ${first(p.by === ME ? p.to : p.by)} see it</span></div>${html}</div>`;
+}
+/* The live page has moved on since the copy was made */
+const late = (p) => pairs(p.base, page).filter(differs).map(([o, n]) => (o ?? n).id), clash = (p) => { const l = late(p), own = pairs(p.base, p.next).filter(differs).map(([o, n]) => (o ?? n).id); return l.filter((x) => own.includes(x)); };
+/* Bring the live page's changes into the copy. Where both changed the same line the copy keeps its own, and says so. */
+function catchUp(p) { const own = new Set(pairs(p.base, p.next).filter(differs).map(([o, n]) => (o ?? n).id)), gone = new Set(p.base.filter((b) => !p.next.some((n) => n.id === b.id)).map((b) => b.id)), next = copy(page).filter((b) => !gone.has(b.id)).map((b) => (own.has(b.id) ? p.next.find((n) => n.id === b.id) ?? b : b)); p.next.forEach((n, i) => { if (!next.some((b) => b.id === n.id) && !p.base.some((b) => b.id === n.id)) next.splice(next.findIndex((b) => b.id === p.next[i - 1]?.id) + 1, 0, n); }); p.next = next; p.base = copy(page); }
+const read = () => { const out = []; let ul = []; const flush = () => { if (ul.length) out.push(`<ul>${ul.join('')}</ul>`); ul = []; }; for (const b of page) { const c = fresh.includes(b.id) ? ' class="is-fresh"' : ''; if (b.t === 'li') ul.push(`<li><span${c}>${esc(b.x)}</span></li>`); else { flush(); out.push(b.t === 'h' ? `<h2>${esc(b.x)}</h2>` : `<p${c}>${esc(b.x)}</p>`); } } flush(); return out.join(''); };
+const STATE = { waiting: (p) => p.to === ME ? 'Waiting for you' : `Waiting for ${first(p.to)}`, back: (p) => p.by === ME ? 'Back with you' : `Back with ${first(p.by)}`, live: () => 'Live', off: () => 'Withdrawn' }, open = () => props.filter((p) => p.state === 'waiting' || p.state === 'back');
+function menu() { const l = open(); $('n').textContent = l.length; $('list').innerHTML = `<div class="ui-menu__label">Refund a customer</div>${l.map((p) => `<button class="ui-menu__item" data-open="${p.id}"><span class="ui-two ui-two--wrap"><span>${esc(p.title)}</span><small>${first(p.by)}, ${p.when}. ${STATE[p.state](p)}</small></span></button>`).join('') || '<p class="ui-menu__none">Nothing is waiting</p>'}${draft ? `<button class="ui-menu__item" data-draft><span class="ui-two"><span>Your copy</span><small>Not sent yet</small></span></button>` : ''}`; }
+const top_ = (title, sub, act) => `<div class="wiki__top"><div class="wiki__name"><nav class="wiki__crumbs" aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#page">Customer service</a></li><li aria-current="page">${title}</li></ol></nav><h1 tabindex="-1">${title}</h1>${sub}</div><div class="wiki__do">${act}</div></div>`;
+function draw(focus) {
+  menu(); const m = $('main'), v = view.at;
+  if (v === 'page') m.innerHTML = `<article class="wiki">${top_('Refund a customer', '<p class="wiki__sum">Give a customer their money back for a returned, faulty or missing item.</p>', `<button class="ui-btn" type="button" data-edit>${icon('edit')}${draft ? 'Go on with your copy' : 'Propose a change'}</button>`)}<p class="facts"><span>${face('Priya Raghunathan')}<span><b>Priya Raghunathan</b> looks after this page</span></span><span>${updated}</span></p>${open().map((p) => `<div class="tag"><p><b class="ui-strong">${esc(p.title)}</b><br><span class="ui-muted">${first(p.by)} proposes ${many(count(p), 'change')}. ${STATE[p.state](p)}</span></p><button class="ui-btn ui-btn--sm" type="button" data-open="${p.id}">Compare</button></div>`).join('')}<div class="body">${read()}</div></article>`;
+  if (v === 'edit') { m.innerHTML = `<article class="wiki">${top_('Refund a customer', '', '')}<div class="tag"><p><b class="ui-strong">You are writing in a copy.</b> Everybody still reads the live page until this is approved.</p></div><div class="edit" id="edit"></div><div class="keep"><p id="left" role="status"></p><button class="ui-btn ui-btn--ghost" type="button" data-drop>Throw away</button><button class="ui-btn ui-btn--primary" type="button" id="send">Ask for a review</button></div></article>`; blocks(); }
+  if (v === 'review') {
+    const p = props.find((x) => x.id === view.id), mine = p.by === ME, my = p.to === ME && p.state === 'waiting', l = late(p), both = clash(p), n = count(p);
+    m.innerHTML = `<article class="prop"><nav class="wiki__crumbs" aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#page">Refund a customer</a></li><li aria-current="page">Proposal</li></ol></nav><div class="prop__top"><div><h1 tabindex="-1">${esc(p.title)}</h1><p class="prop__by">${face(p.by)}<span>${mine ? 'You' : esc(p.by)}, ${p.when}</span><span class="ui-badge${my ? ' ui-badge--accent' : ''}">${STATE[p.state](p)}</span></p>${p.why ? `<p class="prop__why">${esc(p.why)}</p>` : ''}</div>
+      ${my ? `<div class="prop__do"><button class="ui-btn" type="button" data-back>Ask for changes</button><button class="ui-btn ui-btn--primary" type="button" data-live${l.length ? ' disabled' : ''}>Put it live</button></div>` : mine && p.state !== 'live' && p.state !== 'off' ? `<div class="prop__do"><button class="ui-btn" type="button" data-withdraw>Withdraw</button><button class="ui-btn${p.state === 'back' ? ' ui-btn--primary' : ''}" type="button" data-more>Change the copy</button></div>` : ''}</div>
+      ${l.length ? `<div class="tag is-late"><p><b class="ui-strong">The live page has changed since this copy was made.</b> ${both.length ? `${many(both.length, 'line')} changed in both. The proposal’s wording is kept there, so read it once more.` : 'The changes do not touch each other.'}</p><button class="ui-btn ui-btn--sm" type="button" data-catch>Bring the copy up to date</button></div>` : ''}
+      <div class="bar"><p>${n ? many(n, 'change') : 'Nothing differs from the live page any more'}</p><span class="ui-segment" role="group" aria-label="How much to show"><button aria-pressed="${!whole}" data-value="part">Only changes</button><button aria-pressed="${whole}" data-value="whole">Whole page</button></span></div>${sides(p)}
+      <section class="talk"><h2>Comments</h2>${p.talk.map(([by, at, x]) => `<div class="ui-comment"><span class="ui-avatar ui-avatar--${FACE[by][1]}" aria-hidden="true">${FACE[by][0]}</span><div class="ui-comment__head"><b>${by === ME ? 'You' : esc(by)}</b><time>${at}</time></div><p class="ui-comment__body">${esc(x)}</p></div>`).join('') || '<p class="ui-muted">None yet</p>'}<form id="say" novalidate><div class="ui-field"><label class="ui-label" for="say-t">${view.asking ? `What should ${first(p.by)} change?` : 'Add a comment'}</label><textarea class="ui-textarea" id="say-t" rows="2" aria-describedby="say-e"></textarea><p class="ui-error" id="say-e" hidden>${icon('alert', 'sm')}<span>Write what is missing or wrong</span></p></div><div class="ui-row"><button class="ui-btn">${view.asking ? `Send back to ${first(p.by)}` : 'Comment'}</button>${view.asking ? '<button class="ui-btn ui-btn--ghost" type="button" data-notback>Cancel</button>' : ''}</div></form></section></article>`;
+  }
+  ui.enhance(m); if (focus) { scrollTo(0, 0); m.querySelector('h1').focus({ preventScroll: true }); }
+}
+/* ---- writing in the copy: every line is a field that grows, Enter makes the next one ---- */
+const grow = (t) => { if (!CSS.supports('field-sizing', 'content')) { t.style.height = 'auto'; t.style.height = `${t.scrollHeight + 2}px`; } };
+const NAME = { h: 'Heading', p: 'Paragraph', li: 'List item' };
+const block = (b) => `<div class="is-${b.t}" data-b="${b.id}"><textarea rows="1" aria-label="${NAME[b.t]}">${esc(b.x)}</textarea></div>`;
+function blocks() { $('edit').innerHTML = draft.next.map(block).join(''); $('edit').querySelectorAll('textarea').forEach(grow); tell(); }
+/* A new or removed line touches only itself and its neighbour, so undo in the other lines keeps working */
+function tell() { const n = count(draft); for (const d of $('edit').children) { const o = draft.base.find((b) => b.id === d.dataset.b); d.classList.toggle('is-changed', !o || o.x !== draft.next.find((b) => b.id === d.dataset.b).x); } $('left').textContent = n ? `${many(n, 'change')} in your copy` : 'Nothing changed yet'; $('send').disabled = !n; $('send').textContent = draft.id ? 'Ask again' : 'Ask for a review'; }
+$('main').addEventListener('input', (e) => { const d = e.target.closest('[data-b]'); if (!d) return; draft.next.find((b) => b.id === d.dataset.b).x = e.target.value.replace(/\n/g, ' '); grow(e.target); tell(); });
+$('main').addEventListener('keydown', (e) => {
+  const d = e.target.closest('[data-b]'); if (!d || e.isComposing) return; const l = draft.next, i = l.findIndex((b) => b.id === d.dataset.b), t = e.target;
+  if (e.key === 'Enter') { e.preventDefault(); const b = { id: `n${serial++}`, t: l[i].t === 'h' ? 'p' : l[i].t, x: t.value.slice(t.selectionEnd).trimStart() }; l[i].x = t.value.slice(0, t.selectionStart).trimEnd(); l.splice(i + 1, 0, b); if (t.value !== l[i].x) t.value = l[i].x; d.insertAdjacentHTML('afterend', block(b)); const x = d.nextElementSibling.firstElementChild; grow(t); grow(x); tell(); x.focus(); x.setSelectionRange(0, 0); }
+  if (e.key === 'Backspace' && !t.selectionStart && !t.selectionEnd && i) { e.preventDefault(); const p = l[i - 1], n = p.x.length, x = d.previousElementSibling.firstElementChild; if (l[i].x) x.value = p.x = `${p.x} ${l[i].x}`.trim(); l.splice(i, 1); d.remove(); grow(x); tell(); x.focus(); x.setSelectionRange(n, n); }
+  const to = e.key === 'ArrowDown' && t.selectionStart === t.value.length ? i + 1 : e.key === 'ArrowUp' && !t.selectionEnd ? i - 1 : -1; if (l[to]) { e.preventDefault(); const x = $('edit').children[to].firstElementChild; x.focus(); }
+});
+/* ---- the steps of a proposal ---- */
+const go = (v, f = true) => { view = v; draw(f); }, start = () => { draft ??= { base: copy(page), next: copy(page) }; go({ at: 'edit' }); };
+const toLive = (p) => { const was = { page, updated, fresh }; fresh = pairs(p.base, p.next).filter(differs).map(([, n]) => n?.id).filter(Boolean); page = copy(p.next); p.state = 'live'; updated = `Changed by ${first(p.by)} today, checked by ${first(p.to)}`; go({ at: 'page' }); ui.toast('It is live. Everybody reads the new page now', { kind: 'good', ms: 10000, action: 'Undo', onAction() { ({ page, updated, fresh } = was); p.state = 'waiting'; go({ at: 'review', id: p.id }); } }); };
+document.addEventListener('click', (e) => {
+  const q = (s) => e.target.closest(s), p = props.find((x) => x.id === view.id); let b;
+  if (q('a[href="#page"]')) { e.preventDefault(); go({ at: 'page' }); }
+  if (b = q('[data-open]')) { ui.hide($('list')); go({ at: 'review', id: +b.dataset.open }); }
+  if (q('[data-edit]') || q('[data-draft]')) { ui.hide($('list')); start(); }
+  if (q('[data-drop]')) { const was = draft; draft = null; go({ at: 'page' }); if (count(was)) ui.toast('Your copy is gone', { action: 'Undo', onAction() { draft = was; go({ at: 'edit' }); } }); }
+  if (q('#send')) { if (draft.id) { const x = props.find((y) => y.id === draft.id); x.next = draft.next; x.state = 'waiting'; x.when = 'just now'; draft = null; go({ at: 'review', id: x.id }); ui.toast(`${first(x.to)} gets a message`); } else { $('ask-e').hidden = true; $('ask-t').removeAttribute('aria-invalid'); ui.open('ask', q('#send')); } }
+  if (q('[data-live]')) toLive(p);
+  if (q('[data-back]') || q('[data-notback]')) { view.asking = !!q('[data-back]'); draw(); const t = $('say-t'); t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'center' }); }
+  if (q('[data-more]')) { draft = { id: p.id, base: p.base, next: copy(p.next) }; go({ at: 'edit' }); }
+  if (q('[data-withdraw]')) { const s = p.state; p.state = 'off'; go({ at: 'page' }); ui.toast('Withdrawn. The live page stays as it is', { action: 'Undo', onAction() { p.state = s; go({ at: 'review', id: p.id }); } }); }
+  if (q('[data-catch]')) { catchUp(p); draw(); document.querySelector('[data-live], h1').focus({ preventScroll: true }); ui.toast('The copy is up to date'); }
+});
+$('main').addEventListener('ui:change', (e) => { if (!e.target.closest('.ui-segment')) return; whole = e.detail.value === 'whole'; const y = scrollY; draw(); scrollTo(0, y); document.querySelector('.ui-segment [aria-pressed=true]').focus({ preventScroll: true }); });
+$('main').addEventListener('submit', (e) => { e.preventDefault(); const p = props.find((x) => x.id === view.id), t = $('say-t'), x = t.value.trim(); $('say-e').hidden = !!x; if (!x) { t.setAttribute('aria-invalid', 'true'); return t.focus(); } p.talk.push([ME, 'just now', x]); if (view.asking) { p.state = 'back'; view.asking = false; ui.toast(`Sent back to ${first(p.by)} with your comment`); } const y = scrollY; draw(); scrollTo(0, y); $('say-t').focus({ preventScroll: true }); });
+$('ask-f').onsubmit = (e) => { e.preventDefault(); const t = $('ask-t'), x = t.value.trim(); $('ask-e').hidden = !!x; if (!x) { t.setAttribute('aria-invalid', 'true'); return t.focus(); } const p = { id: serial++, title: x, by: ME, to: $('ask-r').value, when: 'just now', state: 'waiting', why: $('ask-w').value.trim(), base: draft.base, next: draft.next, talk: [] }; props.push(p); draft = null; ui.close('ask'); go({ at: 'review', id: p.id }); ui.toast(`${first(p.to)} gets a message. The live page stays as it is until then`); };
+if (ui.state === 'page') view = { at: 'page' };
+if (ui.state === 'editing') { draft = { base: copy(page), next: change(page, { i: 'Press Refund. The customer gets an email at once, also when only part of the order is refunded.' }) }; view = { at: 'edit' }; }
+if (ui.state === 'sent') { props.push({ id: 7, title: 'Say what happens with part of an order', by: ME, to: 'Priya Raghunathan', when: 'today, 2:05 pm', state: 'waiting', why: '', base: copy(page), talk: [], next: change(page, { i: 'Press Refund. The customer gets an email at once, also when only part of the order is refunded.' }) }); view = { at: 'review', id: 7 }; }
+if (ui.state === 'page-moved-on') page = change(page, { d: 'The order is less than 45 days old. For older orders, ask your team lead.', k: 'Card payments take 3 to 5 working days, bank transfers 1 to 2, gift cards are back at once.' });
+draw();
+</script>
+</body>
+</html>

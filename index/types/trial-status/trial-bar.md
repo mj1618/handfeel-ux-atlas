@@ -3,7 +3,7 @@
 
 A line across the top says how many days are left, with a button to choose a plan.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product with a time-limited trial. Build this first.
@@ -83,4 +83,5 @@ The text wraps to two or three lines with the button below it. The cross stays i
 - [Required action banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
 - [Deadline as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns/deadline-as-text.md) in Countdowns and time left: A sentence with the day and the time left: Due Friday 8 January, in 11 days.
 - Alternative to [Trial ending notice](https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status/trial-ending-notice.md): Three days before the end, one notice says what is charged and when, or that nothing is.
+- Alternative to [Trial counted in uses](https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status/counted-in-uses.md): The trial counts what you do, not days: “4 of 10 free invoices left”, and no end date.
 - Alternative to [Plan offer after set-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/plan-at-the-end.md) in First-run questions and templates: When set-up is done, see which plan has what you asked for: try it free, or go on with Free.

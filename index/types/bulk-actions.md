@@ -3,8 +3,8 @@
 
 Change many records at once, without changing the wrong ones.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 79 of 100, which is how likely a normal product needs this. Also called: batch actions, group approve, partial selection, multi-select bar, mass update, mass edit, selection toolbar, select all, bulk edit, batch processing, bulk approve, paste to select, select by list of IDs, select all that match, select all results, select all pages, select across pages, select all rows in all pages.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: bulk-actions/chosen-rows-in-their-own-table, bulk-actions/select-by-a-rule.
+8 options, most useful first. Usefulness 79 of 100, which is how likely a normal product needs this. Also called: batch actions, group approve, partial selection, multi-select bar, mass update, mass edit, selection toolbar, select all, bulk edit, batch processing, bulk approve, paste to select, select by list of IDs, select all that match, select all results, select all pages, select across pages, select all rows in all pages, bulk editor, select by rule, select by pattern, conditional selection, row selection, spreadsheet bulk edit, edit selected rows in a grid, multi-row edit, subset table, open selection as table, select matching rows, select where, select by criteria, select items matching, wildcard select.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody sends the numbers of the records to change, in an email or a spreadsheet: **Paste a list to select rows** (`paste-a-list`). Forty pasted numbers become ticked rows in one press, and those that do not exist are named. By search it is one round per number.
 - If the same job comes back every day or week: invoice, pay, send, confirm: **Batch run (choose the job first)** (`pick-the-action-first`). The product already knows which records are ready. Nobody should hunt for them with checkboxes.
 - If somebody answers a queue of requests, and most of them are routine: **Batch similar items (grouped approval)** (`alike-ones-together`). One decision clears the routine ones and leaves time for the odd ones.
+- If each of the chosen records needs its own value, and they are far apart in the list: **Edit chosen rows in their own table** (`chosen-rows-in-their-own-table`). A small table with only those rows, and every edit is in the full table at once.
+- If the rows share something that can be said in one line, and the others must stay in view: **Select by a rule** (`select-by-a-rule`). One condition ticks them on all pages. If the others may go, a filter and select all is simpler.
 
 ## Compare
 
@@ -23,10 +25,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Bulk action bar with select all | Ticking rows | One simple change | The count | Told afterwards | Good: bar at the bottom | Medium: select across pages |
 | Bulk edit form | Ticking rows, then Edit | Several changes together | Old and new values | That field stays, with a reason | Works, but long | High: mixed values, preview |
+| Edit chosen rows in their own table | Ticking rows, then Open | Own values for each row | Only the chosen rows | Goes back, with a reason | Good: a card per row | Medium: same records, two views |
 | Bulk action with exceptions | Ticking rows | Rules that depend on status | What goes, what stays, why | Named before, some fixed there | Good: exceptions first | Medium: rules per action |
 | Paste a list to select rows | Pasting numbers | Lists sent by somebody else | Found, not found, near matches | Missing named, statuses told afterwards | Works: pasting is fiddly | Medium: reading messy text |
 | Batch run (choose the job first) | Choosing the job | Jobs that come back | Groups, totals, result | Not in the list | Good: ticks and one button | High: a page per job |
 | Batch similar items (grouped approval) | Opening the queue | Many small approvals | The rule and the total | Set aside for a look | Good: one button per group | High: rules people trust |
+| Select by a rule | Typing a condition | Many rows with something alike | Matches marked and counted | Told afterwards | Works, panel fills half | Medium: conditions, live count |
 
 ## Options
 
@@ -40,25 +44,35 @@ Tick rows, and the table head turns into a bar: the count, Select all 230, and t
 One form for many records. Only the fields you touch are changed. Best for: Changing several facts of many records: owners, dates, categories, tags, notes. Avoid when: One fact changes (put it in the action bar), or every record needs its own value (use an editable grid). In the test: Careful and exact. You read what each order has now, and what it will have, before anything is saved.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/change-many-at-once.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/previews/change-many-at-once.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/previews/change-many-at-once-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/change-many-at-once.html)
 
-### 3. Bulk action with exceptions (`some-cannot`)
+### 3. Edit chosen rows in their own table (`chosen-rows-in-their-own-table`)
+
+Tick rows, open just those in a small table, and edit each one. The full table changes too. Best for: Eight to fifty records that each need their own values: prices, stock, owners, notes, dates. Avoid when: All of them get the same value (use the edit form or the bar), or there are hundreds.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/chosen-rows-in-their-own-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/previews/chosen-rows-in-their-own-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/previews/chosen-rows-in-their-own-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/chosen-rows-in-their-own-table.html)
+
+### 4. Bulk action with exceptions (`some-cannot`)
 
 Before it runs, it shows which records will go, which will not, and why. Best for: Actions with rules that depend on the state of each record: ship, invoice, pay, refund, archive. Avoid when: Every record can take every action, or a left-out record does not matter enough to name it. In the test: The awkward questions are answered before the press, and what is left over is still ticked afterwards.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/some-cannot.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/previews/some-cannot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/previews/some-cannot-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/some-cannot.html)
 
-### 4. Paste a list to select rows (`paste-a-list`)
+### 5. Paste a list to select rows (`paste-a-list`)
 
 Paste order numbers from an email: matching rows are ticked, missing ones are named. Best for: Lists that arrive from outside: a courier, a warehouse, finance or a customer sends 10 to 500 numbers. Avoid when: The list holds only names, which match several records. Or people can describe the rows with a filter. In the test: Paste, read one line, go on. The missing numbers are named, so nobody counts the list again.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/paste-a-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/previews/paste-a-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/previews/paste-a-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/paste-a-list.html)
 
-### 5. Batch run (choose the job first) (`pick-the-action-first`)
+### 6. Batch run (choose the job first) (`pick-the-action-first`)
 
 Choose a job and get only the records that are ready for it, already ticked. Best for: Jobs that come back: invoicing shipped orders, paying bills, sending reminders, printing labels. Avoid when: What to do differs from one time to the next. Then start from the table with an action bar. In the test: The work is laid out ready. You check a list, not hunt for rows, and press once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/pick-the-action-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/previews/pick-the-action-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/previews/pick-the-action-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/pick-the-action-first.html)
 
-### 6. Batch similar items (grouped approval) (`alike-ones-together`)
+### 7. Batch similar items (grouped approval) (`alike-ones-together`)
 
 Similar requests are grouped for one decision; unusual ones are listed separately. Best for: Queues of small requests that repeat: refunds, expense claims, leave, access requests, matched payments. Avoid when: Requests all differ, a wrong yes is costly, or somebody must have looked at each one by law. In the test: Quick on the dull ones, honest about the odd ones. The rule can be read before you trust it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/alike-ones-together.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/previews/alike-ones-together.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/previews/alike-ones-together-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/alike-ones-together.html)
+
+### 8. Select by a rule (`select-by-a-rule`)
+
+Type a condition, such as total at least $200, and all matching rows get ticked. Best for: Long tables where the wanted rows share something and the others must stay in view: ledgers, stock, files, contacts. Avoid when: A filter does the job: filter first, then select all that match. It is easier to explain.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/select-by-a-rule.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/previews/select-by-a-rule.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/previews/select-by-a-rule-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/bulk-actions/select-by-a-rule.html)
 
 ## Pitfalls
 

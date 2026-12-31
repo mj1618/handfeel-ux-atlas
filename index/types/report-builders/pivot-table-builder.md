@@ -3,7 +3,7 @@
 
 Drag fields into rows, columns, values and filters; the table turns as you move them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Finance, operations and anybody who already uses pivot tables in a spreadsheet.

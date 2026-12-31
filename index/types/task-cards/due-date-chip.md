@@ -3,7 +3,7 @@
 
 A small date button that says Tomorrow, Friday or 5 days late; press it to move the date.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every list, card and detail page of tasks, invoices, follow-ups and other things with a deadline.
@@ -82,3 +82,4 @@ The menu is a sheet from the bottom with rows of 44 px. The keyboard opens only 
 - [Date input with calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/type-or-pick.md) in Date and time fields: A text field you can type a date into, with a button that opens a calendar.
 - [Dates and times as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md): Show when something happened or will happen, so it is understood at once.
 - [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
+- Alternative to [Some time this week](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards/some-time-this-week.md): A task gets a week, not a day; it waits on top of the week until a day is settled.

@@ -3,7 +3,7 @@
 
 All planned actions in one list. Odd cases are unticked on top, then one button runs the rest.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md
 Rebuild it with the product's own components. 
 
 - Best for: Regular jobs with 5 to 200 similar actions: reminders, price changes, replies, clean-ups.

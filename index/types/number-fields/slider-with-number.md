@@ -3,7 +3,7 @@
 
 Drag for a rough number or type the exact one; the result updates as you go.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Price calculators and estimates, where people try values to see the result.
@@ -83,7 +83,7 @@ The thumb grows to 24 px in a strip 44 px high. The box is above the track, so a
 - [Number input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/number-input.md): A plain box for typing a number, with a unit or prefix and a short hint.
 - [Number stepper](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/step-or-type.md): Minus and plus buttons around a number you can also type.
 - [Preset amounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/common-amounts.md): A few ready amounts to press, and Other to type your own.
-- [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
+- [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans or lengths, see the full price and choose or change one.
 - Alternative to [Calculated field](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields/calculated-field.md) in Fields that depend on other fields: The answer stands as text, not in a box, and changes as you type in the fields above.
 - Alternative to [Pricing calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/say-how-much-you-use.md) in Pricing and plan pickers: Enter your team size and see the cheapest plan and its full price.
 - Alternative to [Calculator with live result](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/calculator-with-live-result.md) in Checkers and calculators: Fields start with typical values; the answer beside them changes as you type or drag.

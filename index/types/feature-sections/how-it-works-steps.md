@@ -3,7 +3,7 @@
 
 Three or four numbered steps from start to result, each with its time.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: New or unusual services, marketplaces, anything people fear is a lot of work, and products where somebody else has to act too
@@ -77,6 +77,7 @@ Under 1080 px the line turns and runs down the left side with the numbers on it.
 - [Sticky scroll features](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/sticky-scroll-features.md): Texts scroll past while one picture stays in place and changes with them.
 - [Service start page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/service-start-page.md) in Landing pages: Plain text says what it does, time, cost and what you need, then one Start button.
 - [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- Alternative to [Checklist of short demos](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/checklist-of-short-demos.md): Pick a task from a list and click through it in the product. Each finished one gets a tick.
 - Alternative to [Tap-through web story](https://mj1618.github.io/handfeel-ux-atlas/index/types/stories/web-story.md) in Stories: One story as a page with its own link; press through six pictures at your own pace.
 
 ## Tested by agents, not by people

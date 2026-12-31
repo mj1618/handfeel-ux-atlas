@@ -3,7 +3,7 @@
 
 Tasks without a time wait in a list; drag one onto a free hour of the day.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md
 Rebuild it with the product's own components. 
 
 - Best for: People who plan their own day around fixed appointments, and jobs that still need a slot.

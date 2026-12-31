@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Some time this week</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by every option of this type */
+  .stage { max-width: 1120px; margin: 0 auto; padding: 32px; display: grid; gap: 28px; align-content: start; }
+  .cap { margin: 0 0 10px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  h2.cap { font-size: var(--fs-14); font-weight: var(--fw-strong); color: var(--text); }
+  .stage p { margin: 0; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; cursor: pointer; }
+  .chip:hover { background: color-mix(in oklab, var(--text) 5%, var(--surface)); }
+  .chip .ui-icon { width: 16px; height: 16px; flex: none; color: var(--text-muted); }
+  .chip--none { color: var(--text-muted); border-style: dashed; }
+  .chip--bad { color: var(--bad); font-weight: var(--fw-medium); border-color: color-mix(in oklab, var(--bad) 45%, var(--surface)); }
+  .chip--warn { color: var(--warn); font-weight: var(--fw-medium); border-color: color-mix(in oklab, var(--warn) 45%, var(--surface)); }
+  .chip--bad .ui-icon, .chip--warn .ui-icon { color: inherit; }
+  .chip--read { border-color: transparent; padding: 0; cursor: default; background: none; }
+  .tick { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 50%; }
+  .tick i, .tick b { display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid var(--line-field); border-radius: 50%; color: transparent; transition: background var(--dur-1), border-color var(--dur-1); }
+  .tick .ui-icon { width: 14px; height: 14px; stroke-width: 2.4; }
+  .tick:hover b { border-color: var(--good); color: var(--good); }
+  .tick[aria-checked="true"] b { background: var(--good); border-color: var(--good); color: var(--surface); }
+  .tick[aria-disabled="true"] { cursor: default; } .tick[aria-disabled="true"] b { border-style: dashed; border-color: var(--line-press); color: transparent; }
+  .mark { width: 16px; height: 16px; flex: none; }
+  .mark .off { fill: color-mix(in oklab, var(--text) 24%, var(--surface)); } .mark .on { fill: currentColor; }
+  .mark--1 { color: var(--bad); }
+  @media (max-width: 639px) { .stage { padding: 20px 16px 32px; gap: 24px; } .chip { min-height: 36px; padding: 0 10px; } .chip--read { padding: 0; } .tick { width: 36px; height: 36px; } .chip, .tick { position: relative; } .chip::before, .tick::before { content: ""; position: absolute; inset: -4px 0; } }
+
+  /* ---- this option ---- */
+  .stage { max-width: 1160px; } .wk { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; } .wk h2, .wk h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .tray { padding: 14px 16px 16px; border-bottom: 1px solid var(--line-press); background: var(--wash-accent); } .tray__h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-bottom: 10px; } .tray__h h2 { font-size: var(--fs-16); line-height: 24px; } .tray__h p { color: var(--text-muted); font-size: var(--fs-13); }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; } .days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, .7fr) minmax(0, .7fr); } .d { min-width: 0; min-height: 188px; padding: 10px 8px 12px; } .d + .d { border-left: 1px solid var(--line); } .d h3 { display: flex; justify-content: space-between; gap: 4px; padding: 0 4px; margin-bottom: 8px; font-weight: var(--fw-medium); } .d h3 span { color: var(--text-muted); font-weight: var(--fw-regular); } .d.is-today h3 { color: var(--accent); font-weight: var(--fw-strong); } .d .cards { grid-template-columns: minmax(0, 1fr); }
+  .is-over { box-shadow: inset 0 0 0 2px var(--accent); background: var(--wash-accent); }
+  .c { display: grid; align-content: start; grid-template-columns: 28px minmax(0, 1fr); gap: 0 4px; padding: 7px 8px 8px 5px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); cursor: grab; touch-action: pan-y; } .c > span { padding-top: 4px; line-height: 20px; overflow-wrap: anywhere; } .c .chip { grid-column: 2; justify-self: start; margin-top: 6px; } .c.is-done > span { color: var(--text-muted); text-decoration: line-through; } .c.is-up { opacity: 0; } .c.is-new { animation: fresh 1.6s ease-out; } @keyframes fresh { 0%, 40% { box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 35%, transparent); } }
+  .ghost { position: fixed; z-index: 20; margin: 0; pointer-events: none; box-shadow: var(--shadow); cursor: grabbing; } .is-dragging, .is-dragging * { cursor: grabbing !important; user-select: none; } .d .chip { max-width: 100%; } @media (min-width: 900px) and (max-width: 1140px) { .d .chip { grid-column: 1 / -1; margin-left: 3px; padding-inline: 6px; } }
+  .add { display: flex; gap: 8px; margin-top: 10px; } .add .ui-input { flex: 0 1 380px; min-width: 0; background: var(--surface); }
+  .looks { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin: 0; } .looks > div { display: grid; gap: 6px; justify-items: start; align-content: start; min-width: 0; } .looks .cap { margin: 0; } .looks .chip { white-space: nowrap; } .chip--week { border-color: color-mix(in oklab, var(--accent) 45%, var(--surface)); }
+  @media (max-width: 899px) { .looks { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .days { grid-template-columns: minmax(0, 1fr); } .d { display: grid; grid-template-columns: 84px minmax(0, 1fr); min-height: 52px; padding: 10px 12px; } .d + .d { border-left: 0; border-top: 1px solid var(--line); } .d h3 { flex-direction: column; justify-content: start; margin: 0; padding: 4px 0 0; } }
+  @media (max-width: 639px) { .cards { grid-template-columns: minmax(0, 1fr); } .looks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wk { margin-inline: -16px; border-inline: 0; border-radius: 0; } .c { grid-template-columns: 36px minmax(0, 1fr); } .c > span { padding-top: 8px; } .c .chip { margin-bottom: 4px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="wk" aria-label="This week">
+    <div class="tray" data-drop="week"><div class="tray__h"><h2>Some time this week</h2><p id="left"></p></div><ul class="cards" id="tray"></ul><form class="add" id="add"><input class="ui-input" aria-label="Add something for this week" placeholder="Add something for this week" autocomplete="off"><button class="ui-btn">Add</button></form></div>
+    <div class="days" id="days"></div>
+  </section>
+  <section><h2 class="cap">The same on a chip, in any list</h2><div class="looks" id="looks"></div></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="move" popover aria-label="When"></div>
+<script>
+/* Shared by every option of this type: the people, the tasks and how a due date is written */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const D = ui.date, today = D.today(), day = (n) => D.iso(D.addDays(today, n));
+const TEAM = { dana: ['Dana Whitlock', 'DW', 1], malik: ['Malik Osei', 'MO', 2], priya: ['Priya Raghunathan', 'PR', 5], tom: ['Tom Becker', 'TB', 3] };
+const face = (id, size = 'sm') => id ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[id][2]}" aria-hidden="true">${TEAM[id][1]}</span>` : `<span class="ui-avatar ui-avatar--${size} ui-avatar--none" aria-hidden="true">${ui.icon('user', 'sm')}</span>`;
+const MON = D.MONTHS.map((m) => m.slice(0, 3)), DAY = D.DAYS;
+const short = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${MON[d.getMonth()]}`; };
+const long = (iso) => { const d = D.fromIso(iso); return `${DAY[d.getDay()].slice(0, 3)} ${short(iso)}`; };
+const away = (iso) => Math.round((D.fromIso(iso) - today) / 864e5);
+/* the words change as the day comes near */
+function due(iso, done) {
+  if (!iso) return { text: 'No date', kind: 'none', full: 'No due date' };
+  const n = away(iso), full = long(iso);
+  if (done) return { text: short(iso), kind: '', full };
+  if (n < -13) return { text: `${Math.floor(-n / 7)} weeks late`, kind: 'bad', full };
+  if (n < -1) return { text: `${-n} days late`, kind: 'bad', full };
+  if (n === -1) return { text: 'Yesterday', kind: 'bad', full };
+  if (n === 0) return { text: 'Today', kind: 'warn', full };
+  if (n === 1) return { text: 'Tomorrow', kind: '', full };
+  if (n < 7) return { text: DAY[D.fromIso(iso).getDay()], kind: '', full };
+  return { text: n > 180 ? `${short(iso)} ${iso.slice(0, 4)}` : short(iso), kind: '', full };
+}
+/* ---- this option ---- */
+/* a task has a day, or only a week (its Monday), or neither */
+const monday = (n = 0) => D.iso(D.addDays(today, -((today.getDay() + 6) % 7) + 7 * n)), W0 = monday(), weekOf = (d) => D.iso(D.addDays(D.fromIso(d), -((D.fromIso(d).getDay() + 6) % 7)));
+let n = 0; const T = (title, week, due = '', o = {}) => ({ id: ++n, title, week, due, done: false, ...o });
+let tasks = [T('Collect logos and photos from the client', W0, '', { left: 1 }), T('Write a thank-you note to Okafor and Daughters', W0), T('Compare two hosting plans for the new site', W0), T('Send the proposal to Okafor and Daughters', W0, day(0)), T('Fix the contact form on the Bellbird site', W0, day(1)), T('Design the new home page', W0, day(3)), T('Check old page addresses', W0, day(3))];
+const S = ui.state; if (S === 'all-settled') tasks = tasks.filter((t) => t.due); if (S === 'left-over') tasks = tasks.map((t) => (t.due ? t : { ...t, left: t.left ? 2 : 1 }));
+const words = (t) => { if (t.due) return due(t.due, t.done); const k = away(t.week) / 7; return { kind: 'week', text: t.left ? (t.left > 1 ? `Left ${t.left} weeks running` : 'Left from last week') : k <= 0 ? (today.getDay() % 6 === 0 || today.getDay() === 5 ? `${8 - (today.getDay() || 7)} ${today.getDay() ? 'days' : 'day'} left` : 'This week') : k > 0 && k <= 1 ? 'Next week' : `Week of ${short(t.week)}`, full: `some time in the week of ${long(t.week)}` }; };
+const chip = (t) => { const w = t.week || t.due ? words(t) : due(''); return `<button type="button" class="chip chip--${w.kind === 'bad' ? 'bad' : w.kind}" data-when="${t.id}" aria-haspopup="menu" aria-label="${t.due ? `On ${w.full}` : t.week ? w.text + ', no day yet' : 'No date'}. Change">${ui.icon(t.due ? 'calendar' : 'clock')}${t.due || !t.week || t.left ? w.text : 'Pick a day'}</button>`; };
+const card = (t) => `<li class="c${t.done ? ' is-done' : ''}${t.id === fresh ? ' is-new' : ''}" data-id="${t.id}"><button type="button" class="tick" role="checkbox" aria-checked="${t.done}" aria-label="${ui.escape(t.title)}"><b>${ui.icon('check')}</b></button><span>${ui.escape(t.title)}</span>${t.done ? '' : chip(t)}</li>`;
+let fresh = 0;
+function draw() {
+  const free = tasks.filter((t) => t.week === W0 && !t.due), open = free.filter((t) => !t.done).length, days = [0, 1, 2, 3, 4, 5, 6].map((k) => D.iso(D.addDays(D.fromIso(W0), k)));
+  $('#left').textContent = open ? `${open} ${open === 1 ? 'task' : 'tasks'} without a day. ${matchMedia('(pointer: coarse), (max-width: 639px)').matches ? 'Pick one when you know, or leave it.' : 'Drag one down when you know, or leave it.'}` : 'Everything has a day or is done.';
+  $('#tray').innerHTML = free.map(card).join('');
+  $('#days').innerHTML = days.map((d) => { const x = D.fromIso(d); return `<div class="d${away(d) === 0 ? ' is-today' : ''}" data-drop="${d}"><h3><b style="font-weight:inherit">${away(d) === 0 ? 'Today' : DAY[x.getDay()].slice(0, 3)}</b><span>${short(d)}</span></h3><ul class="cards" aria-label="${long(d)}">${tasks.filter((t) => t.due === d).map(card).join('')}</ul></div>`; }).join('');
+  fresh = 0;
+}
+const look = (c, w, icon, kind = 'week') => `<div><span class="chip chip--${kind} chip--read" style="padding:0 8px;border-color:var(--line-press)">${ui.icon(icon)}${w}</span><span class="cap">${c}</span></div>`;
+$('#looks').innerHTML = look('No day, any day will do', 'This week', 'clock') + look('From Friday on', '2 days left', 'clock') + look('Later', 'Next week', 'clock') + look('Further away', `Week of ${short(monday(2))}`, 'clock') + look('Nobody got to it', 'Left from last week', 'clock') + look('Settled: a due date', 'Thursday', 'calendar', '');
+const find = (id) => tasks.find((t) => t.id === +id);
+function move(t, to) { // to: a day, "week" for this week, "+1" for a later week, '' for none
+  const was = { ...t }; Object.assign(t, /^\d{4}/.test(to) ? { due: to, week: weekOf(to), left: 0 } : to === '' ? { due: '', week: '', left: 0 } : { due: '', week: to === 'week' ? W0 : monday(+to), left: 0 }); if (t.due === was.due && t.week === was.week) { Object.assign(t, was); return; }
+  fresh = t.id; draw(); ($(`[data-when="${t.id}"]`) ?? $('#add input')).focus({ preventScroll: true });
+  ui.toast(t.due ? `On ${long(t.due)}` : !t.week ? 'Moved out, without a date' : t.week === W0 ? 'Some time this week' : to === '+1' ? 'Some time next week' : `Some time in the week of ${short(t.week)}`, { action: 'Undo', onAction() { Object.assign(t, was); fresh = t.id; draw(); $(`[data-when="${t.id}"]`)?.focus({ preventScroll: true }); } });
+}
+/* the menu: the days that are left, then the weeks */
+let of = null; const menu = document.getElementById('move');
+function openMenu(b) {
+  of = find(b.dataset.when); const it = (v, text, end, on, icon) => `<button type="button" class="ui-menu__item" role="menuitemradio" aria-checked="${!!on}" data-to="${v}">${ui.icon(icon ?? 'check')}<span>${text}</span>${end ? `<span class="ui-menu__end">${end}</span>` : ''}</button>`, days = [0, 1, 2, 3, 4, 5, 6].map((k) => D.iso(D.addDays(D.fromIso(W0), k))).filter((d) => away(d) >= 0);
+  menu.innerHTML = it('week', 'Some time this week', '', !of.due && of.week === W0) + '<div class="ui-menu__sep"></div>' + days.map((d) => it(d, away(d) === 0 ? 'Today' : away(d) === 1 ? 'Tomorrow' : DAY[D.fromIso(d).getDay()], short(d), of.due === d)).join('') + '<div class="ui-menu__sep"></div>' + it('+1', 'Some time next week', `from ${short(monday(1))}`) + it('+2', 'The week after', `from ${short(monday(2))}`) + it('', 'No date', '', false, 'x');
+  ui.show(menu, b, { align: 'start' }); (menu.querySelector('[aria-checked="true"]') ?? menu.querySelector('button')).focus();
+}
+let shut = [0, 0]; menu.addEventListener('beforetoggle', (e) => { if (e.newState === 'closed') shut = [of?.id, performance.now()]; });
+menu.addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (!b) return; const t = of; ui.hide(menu); move(t, b.dataset.to); $(`[data-when="${t.id}"]`)?.focus({ preventScroll: true }); });
+document.addEventListener('click', (e) => {
+  if (e.detail && performance.now() - dropped < 80) return; const w = e.target.closest('[data-when]'), k = e.target.closest('.c .tick');
+  if (w && !(shut[0] === +w.dataset.when && performance.now() - shut[1] < 250)) openMenu(w);
+  if (k) { const t = find(k.closest('.c').dataset.id); t.done = !t.done; draw(); $(`[data-id="${t.id}"] .tick`).focus({ preventScroll: true }); if (t.done) ui.toast('Done', { action: 'Undo', onAction() { t.done = false; draw(); } }); }
+});
+$('#add').addEventListener('submit', (e) => { e.preventDefault(); const i = $('#add input'), v = i.value.trim(); if (!v) return i.focus(); const t = T(v[0].toUpperCase() + v.slice(1), W0); tasks.push(t); fresh = t.id; i.value = ''; draw(); ui.say('Added, some time this week'); });
+/* dragging: a quick way for the mouse. Everything it does is in the menu too */
+let held = null, dropped = -1e4;
+document.addEventListener('pointerdown', (e) => { const c = e.target.closest('.c'); if (!c || e.button || e.pointerType === 'touch' || e.target.closest('.tick')) return; const r = c.getBoundingClientRect(); held = { c, id: c.dataset.id, x: e.clientX, y: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width }; });
+document.addEventListener('pointermove', (e) => {
+  if (!held) return; if (!held.g) { if (Math.hypot(e.clientX - held.x, e.clientY - held.y) < 5) return; held.g = held.c.cloneNode(true); held.g.classList.add('ghost'); held.g.style.width = `${held.w}px`; held.g.setAttribute('aria-hidden', 'true'); document.body.append(held.g); held.c.classList.add('is-up'); document.documentElement.classList.add('is-dragging'); }
+  held.g.style.left = `${e.clientX - held.dx}px`; held.g.style.top = `${e.clientY - held.dy}px`; const over = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-drop]'); $$('.is-over').forEach((x) => x !== over && x.classList.remove('is-over')); over?.classList.add('is-over'); held.over = over;
+});
+const drop = (ok) => { if (!held) return; const { g, over, id, c } = held; held = null; if (!g) return; dropped = performance.now(); g.remove(); c.classList.remove('is-up'); document.documentElement.classList.remove('is-dragging'); $$('.is-over').forEach((x) => x.classList.remove('is-over')); if (ok && over) move(find(id), over.dataset.drop); };
+document.addEventListener('pointerup', () => drop(true)); document.addEventListener('pointercancel', () => drop(false)); document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && held?.g) drop(false); });
+draw(); if (S === 'menu-open') addEventListener('load', () => setTimeout(() => $('#tray [data-when]').click(), 80));
+</script>
+</body>
+</html>

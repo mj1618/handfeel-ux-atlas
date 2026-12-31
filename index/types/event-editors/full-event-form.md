@@ -3,7 +3,7 @@
 
 One page with every field: title, time, repeat, place and notes, with the people beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Meetings and appointments with other people, a room, notes or a repeat. The form behind “New event” and “Edit”.

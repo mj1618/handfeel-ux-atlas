@@ -3,7 +3,7 @@
 
 Say how much each point matters, and the list sorts itself by score.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams that choose a supplier, a tool, a flat or a candidate and have to explain the choice
@@ -85,9 +85,9 @@ The answer stays on top of the screen while the weights are changed below it, so
 - [Verdict-first comparison page](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/verdict-first-comparison-page.md): Says which one is best for whom at the top; table and reasons follow.
 - [Product finder quiz](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
 - [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
+- Alternative to [Ask and get a table](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/ask-and-get-a-table.md): Write what you need in your own words. A table is made with only the rows that matter.
 - Alternative to [Ranking question](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/rank-the-answers.md) in Radio groups and choice cards: Click answers in the order you like them, or drag them. A number shows the place.
 - Alternative to [Application review queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/application-review-queue.md) in Hiring and performance reviews: One application at a time beside the same few points. Decide, and the next one opens.
-- Alternative to [Eligibility checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/eligibility-checklist.md) in Checkers and calculators: Every requirement in one list; answer each in its row and see which one is not met.
 
 ## Tested by agents, not by people
 

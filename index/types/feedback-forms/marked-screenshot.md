@@ -83,3 +83,4 @@ The picture on top, the form under it. One tap marks a part; there is no drawing
 - [Pinned annotations](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/on-the-exact-spot.md) in Comments and mentions: Click a spot on a picture or page to leave a numbered pin with a comment.
 - [Image annotation](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/annotate.md) in Image editors: Draw arrows, boxes and text on the photo, and cover what is private.
 - [Feedback button with a small panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/feedback-button-with-panel.md): A button on every page opens a small panel with one text field. The page address goes along.
+- Alternative to [Record the screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/record-the-screen.md) in File uploads: Press Record screen, show what happens, press Stop. The clip is attached, ready to watch and send.

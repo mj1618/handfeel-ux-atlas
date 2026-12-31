@@ -3,7 +3,7 @@
 
 Uploads run in a small corner panel while you keep working on other pages.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md
 Rebuild it with the product's own components. 
 
 - Best for: Dozens to thousands of files, or large ones such as video, that take minutes.

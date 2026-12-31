@@ -3,7 +3,7 @@
 
 Four to six weeks as a grid of days, with the names of events in each day.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md
 Rebuild it with the product's own components. 
 
 - Best for: Whole-day things and an overview: deadlines, deliveries, campaigns, leave, and a few appointments a day.

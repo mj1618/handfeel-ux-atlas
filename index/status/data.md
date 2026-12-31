@@ -5,11 +5,11 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Piece | Kind | Usefulness | Status | Where | Ways built | What it is for |
 |---|---|---|---|---|---|---|
 | Data table `data-table` | component | 97 | reviewed | `data-tables` | 4 of 4 | Rows and columns of records to scan, sort, select and open |
-| Filters `table-filters` | component | 90 | reviewed | `table-filters` | 6 of 7 | Narrow a table or list to the rows that match |
-| Sortable column headers `sortable-columns` | component | 88 | reviewed | `data-tables` `sorting` | 2 of 3 | Press a heading to order the rows by it; an arrow shows which way |
-| Stat tile `stat` | component | 85 | reviewed | `stat-tiles` | 4 of 7 | One number that matters, with its label and often a comparison |
+| Filters `table-filters` | component | 90 | reviewed | `table-filters` | 7 of 7 | Narrow a table or list to the rows that match |
+| Sortable column headers `sortable-columns` | component | 88 | reviewed | `data-tables` `sorting` | 3 of 3 | Press a heading to order the rows by it; an arrow shows which way |
+| Stat tile `stat` | component | 85 | reviewed | `stat-tiles` | 5 of 7 | One number that matters, with its label and often a comparison |
 | Description list `description-list` | component | 84 | reviewed | `description-lists` | 3 of 7 | Facts of one thing as labels with their values |
-| Row selection `row-selection` | component | 84 | reviewed | `data-tables` `bulk-actions` | 3 of 8 | Tick rows of a table or list to act on them together |
+| Row selection `row-selection` | component | 84 | reviewed | `data-tables` `bulk-actions` | 4 of 8 | Tick rows of a table or list to act on them together |
 | List `list` | component | 83 | reviewed | `stacked-lists` | 7 of 12 | Things of one kind, one under the other, each with a name and a few facts |
 | Plain read-only table `plain-table` | component | 83 | built | `data-tables` | 4 of 5 | A few rows of facts to read, with no sorting, ticks or links |
 | Table on a phone `responsive-table` | component | 82 | reviewed | `small-screen-tables` | 5 of 5 | A wide table made readable on a narrow screen |
@@ -32,7 +32,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Quick filter chips `filter-chips` | component | 70 | reviewed | `table-filters` | 1 of 3 | Ready-made filters that switch on with one press |
 | Numbers as text `number-format` | element | 70 | built | `numbers-as-text` | 8 of 8 | Write amounts, percentages and big numbers so they are read right. Only used inside other demos |
 | Progress and status tracker `status-tracker` | component | 70 | reviewed | `status-trackers` | 5 of 6 | Shows how far an order, request or case is and what comes next |
-| Active filters `active-filters` | component | 69 | reviewed | `table-filters` | 2 of 5 | Shows which filters are on and removes them one by one or all |
+| Active filters `active-filters` | component | 69 | reviewed | `table-filters` | 3 of 5 | Shows which filters are on and removes them one by one or all |
 | Work queue `work-queue` | screen | 68 | reviewed | `triage-queues` | 3 of 3 | Everything that waits for someone, in the order to deal with it |
 | Table totals row `table-totals` | component | 67 | built | `data-tables` | 6 of 6 | Adds up, averages or counts a column at the end of a table. One sortable table shows it, unnamed |
 | Comparison table `comparison-table` | component | 66 | reviewed | `comparisons` | 3 of 5 | The same facts of several things next to each other |
@@ -53,7 +53,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Trend indicator `trend-indicator` | element | 62 | reviewed | `stat-tiles` `numbers-as-text` | 4 of 7 | Says a value went up or down since before, and if that is good |
 | Key facts block `key-facts` | section | 61 | reviewed | `description-lists` `record-pages` | 2 of 3 | The five or so facts of a record people look for first |
 | Meter `meter` | component | 61 | built | `meters-gauges` | 8 of 8 | How full or far something is, against a limit or range. Parts hide in stat tiles and usage limits |
-| Bulk edit `bulk-edit` | flow | 60 | reviewed | `bulk-actions` `editable-grids` | 2 of 5 | Change one or more fields on many records at once |
+| Bulk edit `bulk-edit` | flow | 60 | reviewed | `bulk-actions` `editable-grids` | 3 of 5 | Change one or more fields on many records at once |
 | Row opens in a side panel `side-peek` | layout | 60 | reviewed | `list-and-detail` `index-pages` | 2 of 5 | Look at one record beside the table and step to the next |
 | Unread and new markers `unread-marker` | element | 60 | built | `count-badges` | 3 of 4 | Small mark on what someone has not seen yet |
 | Quick add row `add-row` | component | 58 | built | `editable-grids` | 2 of 4 | Add a new line in the table or list itself. Hides in line items and task lists |

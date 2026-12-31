@@ -3,7 +3,7 @@
   "name": "Product lists and shop filters",
   "section": "storefront",
   "job": "Let shoppers get from many products to the few worth opening or buying.",
-  "summary": "Filters, spec list, quick add, deliver-to bar, what you own, quiz, order form, menu, looks and sizes.",
+  "summary": "Filters, spec list, quick add, deliver-to bar, what you own, quiz, order form, menu, looks, swipe, sizes.",
   "usefulness": 72,
   "aka": [
     "product listing page",
@@ -35,7 +35,12 @@
     "ship-to bar",
     "postcode checker",
     "delivery area check",
-    "location selector"
+    "location selector",
+    "swipe to shop",
+    "swipe shopping",
+    "like or skip",
+    "product card swipe",
+    "discovery feed"
   ],
   "tags": [
     "shop",
@@ -52,7 +57,9 @@
     "saved device",
     "delivery",
     "location",
-    "postcode"
+    "postcode",
+    "swipe",
+    "likes"
   ],
   "decide": [
     {
@@ -104,6 +111,11 @@
       "if": "Stock, days or prices depend on where the customer is",
       "use": "deliver-to-bar",
       "because": "The place is set once in the header, and every product then shows a day that is true. It goes on top of any of the other lists."
+    },
+    {
+      "if": "People come to look around on a phone, not to find one thing",
+      "use": "one-product-at-a-time",
+      "because": "Each product gets the whole screen and one small decision. What they like is kept. Keep the grid for everybody who searches."
     }
   ],
   "compare": {
@@ -195,6 +207,14 @@
         "20 to thousands",
         "Good, place in its own line",
         "High: stock and days per area"
+      ],
+      "one-product-at-a-time": [
+        "One yes or no each",
+        "1",
+        "Yes, on the card",
+        "10 to 50 per round",
+        "Made for it",
+        "Low: good pictures"
       ]
     }
   },
@@ -238,7 +258,8 @@
     "baskets",
     "comparisons",
     "address-fields",
-    "shop-promises"
+    "shop-promises",
+    "saved-items-pages"
   ],
   "sources": [
     {
@@ -429,6 +450,14 @@
       "publisher": "Buunto",
       "howUsed": "Confirms the postcode, keeps a Change button beside it, and says plainly when a place is not served. Basis for the wording and the refused postcode in deliver-to-bar.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Would You Swipe It",
+      "url": "https://apps.shopify.com/would-you-swipe-it",
+      "publisher": "Shopify App Store",
+      "howUsed": "A shop turns a collection into cards: like, skip, choose a version or add to the cart, and liked ones are kept. Basis for one-product-at-a-time.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1610,6 +1639,120 @@
       "apps": [
         "commerce"
       ]
+    },
+    {
+      "id": "one-product-at-a-time",
+      "name": "One product at a time",
+      "usefulness": 31,
+      "idea": "One large product card. Swipe or press Like, Skip or Add; liked ones gather in a list.",
+      "bestFor": "Clothes, lamps, gifts and art, where taste decides and people browse on a phone without a plan.",
+      "avoidWhen": "People know what they want, compare numbers, or the range has hundreds of products and no way to narrow it.",
+      "tradeoffs": {
+        "gains": [
+          "Every product is really looked at",
+          "One easy decision at a time",
+          "Ends in a short list to choose from"
+        ],
+        "costs": [
+          "Slow way through a long range",
+          "No comparing side by side",
+          "A swipe is hidden until you know it, so buttons are needed too"
+        ]
+      },
+      "seenIn": [
+        "Would You Swipe It, an app for Shopify shops"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title of the list. On a phone the Liked button with its count stands beside it",
+          "One card: large picture, name and price on one line, height and one fact, finishes as dots with the name of the chosen one",
+          "Skip and Like, equally large, side by side. Like is the filled one",
+          "Add to basket below, full width",
+          "\"4 of 12\" at the left, Go back one at the right",
+          "Liked list at the side: small picture, name, finish, price, Add to basket, a cross. Below it Add all with the sum"
+        ],
+        "flow": [
+          "Look at the card and press Like or Skip, or drag it right or left",
+          "While it is dragged the card tilts and a label says Like or Skip",
+          "The card leaves to that side and the next one is there",
+          "A liked lamp goes to the top of the list",
+          "Add to basket also likes it, and says so with Undo",
+          "After the last card: how many were liked, and Look again at the skipped ones"
+        ],
+        "behaviour": [
+          "A drag counts from a quarter of the card width, or as a quick flick of 30 px. Less springs back",
+          "Up and down still scrolls the page",
+          "A dragged card moves with the finger, 1 degree of tilt per 34 px",
+          "Best sellers first, as in the grid. Never the same product twice in one round",
+          "The finish chosen on the card is the one that is liked or added",
+          "Go back one takes back the last decision, as often as wanted, also the like and the basket",
+          "Add all adds only what is not in the basket yet",
+          "Two decisions need 220 ms between them, so a double press does not skip a product"
+        ],
+        "states": [
+          "Default: fourth card, two liked",
+          "First card: nothing liked yet, a line says which way to swipe",
+          "Added: one liked lamp is in the basket",
+          "Liked list open (a sheet on a phone)",
+          "End: all seen, look again at the skipped"
+        ],
+        "keyboard": [
+          "Left arrow: skip. Right arrow: like",
+          "Backspace: go back one",
+          "Tab: finishes, Skip, Like, Add to basket, Go back one",
+          "Arrow keys inside the finishes choose a finish"
+        ],
+        "phone": "The card fills the width, the buttons stay at the bottom edge near the thumb. The liked list is a sheet behind the Liked button.",
+        "a11y": [
+          "Everything a swipe does is also a button",
+          "Each decision is read out with the next name and price",
+          "The focus stays on the button that was pressed",
+          "With reduced motion the next card is simply there"
+        ],
+        "copy": [
+          "Like, Skip, Add to basket: always with words, never only a heart and a cross",
+          "Say \"You have seen all 12 lamps\", not \"No more results\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same, and the natural home of it: thumb swipes, buttons at the bottom"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Card in the middle, liked list at the side, as on a desk"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "One product fills the screen; left skips, right likes, the list goes to the phone"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Left out: the picture is too small to judge by"
+        }
+      ],
+      "alternatives": [
+        "product-listings/grid-with-filters",
+        "product-listings/help-me-choose"
+      ],
+      "states": [
+        "default",
+        "first",
+        "added",
+        "liked-open",
+        "end"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "commerce"
+      ],
+      "origin": "sourced"
     }
   ],
   "created": "2026-12-28"

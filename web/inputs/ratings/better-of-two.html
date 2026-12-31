@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick the better of two</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 640px; margin-inline: auto; padding: 32px 24px 40px; } h1, h2, p, ol { margin: 0; } ol { padding: 0; list-style: none; } [hidden] { display: none !important; } :is(h1, h2):focus { outline: 0; }
+  h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; font-weight: var(--fw-strong); text-wrap: balance; } .stack { display: grid; gap: 20px; }
+  .of { min-height: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .feel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .feel button { display: grid; justify-items: center; gap: 10px; padding: 22px 8px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; font-weight: var(--fw-medium); cursor: pointer; } .feel .ui-icon { width: 28px; height: 28px; }
+  .pair { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .pair::after { content: "or"; position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line-press); font-size: var(--fs-13); pointer-events: none; }
+  .place { display: grid; align-content: start; min-width: 0; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; overflow: hidden; } .place > svg { display: block; width: 100%; aspect-ratio: 4 / 3; background: var(--surface-2); } .place > span { display: grid; gap: 2px; padding: 14px 16px 16px; } .place b { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .place small { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .place .new { justify-self: start; }
+  :is(.place, .feel button):hover { border-color: var(--accent); background: var(--wash-1); } :is(.place, .feel button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .place.is-won { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; } .foot .ui-btn--ghost { margin-left: auto; }
+  .score { display: flex; align-items: center; gap: 20px; } .score > b { display: grid; place-items: center; flex: none; min-width: 88px; height: 88px; border-radius: 50%; background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); font-size: var(--fs-32); line-height: 1; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .score p { margin-top: 4px; }
+  .rank li { display: grid; grid-template-columns: 28px 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 12px 8px 4px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; } .rank li > :first-child { text-align: right; color: var(--text-muted); } .rank svg { width: 44px; height: 44px; border-radius: var(--r-md); background: var(--surface-2); } .rank .is-new { border-radius: var(--r-md); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .rank .is-new + li { border-top-color: transparent; } .rank .gap { display: block; padding: 6px 12px 6px 44px; color: var(--text-muted); font-size: var(--fs-13); } .rank .gap > :first-child { text-align: left; }
+  .dish .t { fill: color-mix(in oklab, var(--text) 14%, var(--surface-2)); } .dish .p { fill: var(--surface); } .dish .a { fill: color-mix(in oklab, var(--h) 70%, var(--surface)); } .dish .d { fill: color-mix(in oklab, var(--h) 62%, var(--text)); } .dish .g { fill: color-mix(in oklab, var(--c6) 70%, var(--text)); } .dish [data-l] { fill: none; stroke: color-mix(in oklab, var(--text) 60%, var(--surface)); stroke-width: 2; stroke-linecap: round; }
+  @media (max-width: 560px) { main { padding: 20px 16px 32px; } h1 { font-size: 22px; line-height: 28px; } .pair { gap: 10px; } .place > span { padding: 12px; } .place > svg { aspect-ratio: 1; } .feel { grid-template-columns: 1fr; gap: 10px; } .feel button { display: flex; align-items: center; justify-content: flex-start; padding: 14px 16px; min-height: 60px; } .foot .ui-btn { flex: 1 1 auto; } .foot .ui-btn--ghost { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main id="main" aria-live="off"></main>
+<script>
+  const $ = (s) => document.querySelector(s), icon = ui.icon, esc = ui.escape;
+  /* Restaurants this person has already rated, best first inside each group. */
+  const ART = {
+    pizza: '<circle class="a" cx="60" cy="45" r="27"/><circle class="d" cx="51" cy="38" r="4.500"/><circle class="d" cx="68" cy="36" r="4.500"/><circle class="d" cx="63" cy="54" r="4.500"/><circle class="d" cx="47" cy="53" r="4"/><path class="g" d="M58 44c4-4 9-2 10 1-4 3-8 2-10-1z"/>',
+    bowl: '<circle class="a" cx="60" cy="45" r="25"/><path data-l d="M44 40c6-6 10 6 16 0s10 6 16 0M44 49c6-6 10 6 16 0s10 6 16 0"/><circle class="p" cx="70" cy="55" r="6"/><circle class="d" cx="70" cy="55" r="3"/><path class="g" d="M44 57c3-5 9-5 12-1-3 4-9 5-12 1z"/>',
+    fish: '<path class="a" d="M36 46c9-16 32-16 42-2l9-7v18l-9-7c-10 13-33 13-42-2z"/><circle class="d" cx="46" cy="43" r="2"/><path class="g" d="M50 65c6-5 16-5 21 0-6 4-15 4-21 0z"/>',
+    curry: '<path class="a" d="M60 20a25 25 0 0 1 0 50z"/><path class="t" d="M60 20a25 25 0 0 0 0 50z"/><circle class="d" cx="70" cy="38" r="4"/><circle class="d" cx="73" cy="52" r="4"/><path class="g" d="M62 45c4-3 8-1 8 2-3 2-6 1-8-2z"/>',
+    taco: '<path class="a" d="M38 56a16 16 0 0 1 32 0zM52 62a16 16 0 0 1 32 0z" transform="translate(-1 -8)"/><path class="g" d="M40 39c4-7 9-3 13-6s9 1 12 6zM54 47c4-7 9-3 13-6s9 1 12 6z" opacity=".9"/><path class="d" d="M37 47h32v3H37zM51 54h32v3H51z"/>' };
+  const dish = (p) => `<svg class="dish" viewBox="0 0 120 90" style="--h:var(--c${p.hue})" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><circle class="t" cx="60" cy="47" r="38"/><circle class="p" cx="60" cy="45" r="37"/>${ART[p.art]}</svg>`;
+  const mk = (s) => s.trim().split('\n').map((l) => { const [name, kind, where, art, hue] = l.trim().split('|'); return { name, kind, where, art, hue }; });
+  const LISTS = { liked: mk(`Bar Lucera|Italian|Carlton|pizza|2
+    Nakama Noodle House|Japanese|Fitzroy|bowl|4
+    Saffron and Rye|Indian|Brunswick|curry|4
+    The Tin Pier|Seafood|Williamstown|fish|1
+    Casa Moreno|Mexican|Collingwood|taco|4
+    Pho Linh Dan|Vietnamese|Footscray|bowl|2
+    Harbour Grill|Seafood|Docklands|fish|2`), fine: mk(`Slice Yard|Pizza|Richmond|pizza|4
+    Green Lantern|Thai|Northcote|curry|2
+    Taqueria Sol|Mexican|Preston|taco|2`), not: mk(`Quay Street Kitchen|Bistro|Southbank|fish|4
+    Noodle Express|Noodles|City|bowl|4`) };
+  const NEW = { name: 'Osteria Fiora', kind: 'Italian', where: 'Fitzroy North', art: 'pizza', hue: 2, fresh: true };
+  const FEEL = [['liked', 'I liked it', 'thumb-up', 10, 6.7], ['fine', 'It was fine', 'minus', 6.6, 3.4], ['not', 'I did not like it', 'thumb-down', 3.3, 0]];
+  const band = (f) => FEEL.find((x) => x[0] === f);
+  let lists, step, feel, lo, hi, mid, log, tried, busy;
+  /* The place in the group gives the score: first is the top of the range, last the bottom, the rest evenly between. */
+  const scoreAt = (f, i, n) => { const [, , , a, b] = band(f); return n < 2 ? (a + b) / 2 : a - (a - b) * i / (n - 1); };
+  const ranked = () => FEEL.flatMap(([f]) => lists[f].map((p, i) => ({ ...p, score: scoreAt(f, i, lists[f].length) })));
+  const total = () => FEEL.reduce((n, [f]) => n + lists[f].length, 0);
+  function render(focus) {
+    const m = $('#main');
+    if (step === 'feel') m.innerHTML = `<div class="stack"><div><p class="of">You went on 26 December</p><h1 id="h" tabindex="-1">How was ${NEW.name}?</h1></div><div class="feel">${FEEL.map(([k, t, i]) => `<button type="button" data-feel="${k}">${icon(i)}${t}</button>`).join('')}</div>${total() ? '' : '<p class="ui-muted">This is your first one. From the second on, you compare it with places you know.</p>'}</div>`;
+    if (step === 'pair') { const old = lists[feel][mid], left = Math.ceil(Math.log2(hi - lo + 1)); const card = (p, k, key) => `<button class="place" type="button" data-pick="${k}">${dish(p)}<span>${p.fresh ? '<span class="ui-badge ui-badge--accent new">New</span>' : `<small>Number ${ranked().findIndex((x) => x.name === p.name) + 1} in your list</small>`}<b>${esc(p.name)}</b><small>${p.kind}, ${p.where}</small></span></button>`;
+      m.innerHTML = `<div class="stack"><div><p class="of">${left < 2 ? 'Last question' : `About ${left} questions left`}</p><h1 id="h" tabindex="-1">Which did you like better?</h1></div><div class="pair" role="group" aria-labelledby="h">${card(NEW, 'new')}${card(old, 'old')}</div><div class="foot"><button class="ui-btn" type="button" data-same>Too hard to say</button><button class="ui-btn" type="button" data-skip>Skip, ask me another</button><button class="ui-btn ui-btn--ghost" type="button" data-back>${icon('arrow-left', 'sm')}Back</button></div></div>`; }
+    if (step === 'done') { const all = ranked(), i = all.findIndex((p) => p.fresh), from = Math.max(0, Math.min(i - 2, all.length - 5)), s = all[i].score, few = all.length < 4, row = (p, k) => `<li${p.fresh ? ' class="is-new" aria-current="true"' : ''}><span>${k + 1}</span>${dish(p)}<span class="ui-two"><span>${esc(p.name)}</span><small>${p.kind}, ${p.where}</small></span><b>${p.score.toFixed(1)}</b></li>`;
+      m.innerHTML = `<div class="stack"><div class="score"><b aria-hidden="true">${s.toFixed(1)}</b><div><h1 id="h" tabindex="-1">${NEW.name}: ${s.toFixed(1)}<span class="ui-sr"> out of 10</span></h1><p>${all.length < 2 ? 'The first restaurant in your list.' : `Number ${i + 1} of your ${all.length} restaurants.`} ${few ? 'The score settles once you have rated a few more.' : 'The score comes from its place in your list.'}</p></div></div>
+        <ol class="rank" aria-label="Your list around it">${from ? `<li class="gap"><span>${from} above</span></li>` : ''}${all.slice(from, from + 5).map((p, k) => row(p, from + k)).join('')}${all.length > from + 5 ? `<li class="gap"><span>${all.length - from - 5} below</span></li>` : ''}</ol>
+        <div class="foot"><button class="ui-btn ui-btn--primary" type="button" data-save>Done</button><button class="ui-btn" type="button" data-back>${log.length > 1 ? 'Change my last answer' : 'Change my answer'}</button><button class="ui-btn ui-btn--ghost" type="button" data-again>Start again</button></div></div>`; }
+    if (focus) { $('#h').focus({ preventScroll: true }); ui.settle(m); }
+  }
+  const snap = () => log.push({ step, feel, lo, hi, mid, tried: [...tried] });
+  function next(focus = true) { if (lo >= hi) { lists[feel].splice(lo, 0, NEW); step = 'done'; } else { step = 'pair'; mid = (lo + hi) >> 1; if (tried.includes(mid)) { const free = []; for (let k = lo; k < hi; k++) if (!tried.includes(k)) free.push(k); if (!free.length) { lo = hi = mid; return next(focus); } mid = free.sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid))[0]; } } render(focus); if (step === 'done') { const all = ranked(), i = all.findIndex((p) => p.fresh); ui.say(`${NEW.name} gets ${all[i].score.toFixed(1)}, number ${i + 1} of ${all.length}`); } else if (focus) ui.say(`${NEW.name}, or ${lists[feel][mid].name}?`); }
+  const answer = (k) => { if (busy || step !== 'pair') return; busy = true; const c = $(`[data-pick="${k}"]`); c.classList.add('is-won'); setTimeout(() => { busy = false; snap(); if (k === 'new') hi = mid; else lo = mid + 1; next(); }, 220); };
+  $('#main').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || busy) return; const d = b.dataset;
+    if (d.feel) { snap(); feel = d.feel; lo = 0; hi = lists[feel].length; tried = []; next(); }
+    else if (d.pick) answer(d.pick);
+    else if ('same' in d) { snap(); lo = hi = mid + 1; next(); }
+    else if ('skip' in d) { snap(); tried.push(mid); const k = mid; next(); if (step === 'done' && k === mid) ui.toast('No other one to compare with, so it stands beside the last one'); }
+    else if ('back' in d) { for (const k of Object.keys(lists)) lists[k] = lists[k].filter((p) => !p.fresh); const was = log.pop(); if (was) ({ step, feel, lo, hi, mid, tried } = was); render(true); }
+    else if ('again' in d) begin('first-question', true);
+    else if ('save' in d) { b.setAttribute('aria-disabled', 'true'); b.className = 'ui-btn ui-btn--done'; b.innerHTML = `${icon('check')}Saved to your list`; ui.say('Saved to your list'); }
+  });
+  /* Left and right choose a card, as the two stand on the screen */
+  addEventListener('keydown', (e) => { if (step !== 'pair' || e.repeat || e.altKey || e.metaKey || e.ctrlKey) return; if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); $(`[data-pick="${e.key === 'ArrowLeft' ? 'new' : 'old'}"]`).focus(); } if (e.key === 'Backspace') { e.preventDefault(); $('[data-back]').click(); } });
+  function begin(s, focus) {
+    lists = s === 'first-ever' ? { liked: [], fine: [], not: [] } : structuredClone(LISTS); log = []; tried = []; busy = false; step = 'feel'; feel = ''; lo = hi = mid = 0;
+    if (s === 'default' || s === 'score') { snap(); feel = 'liked'; hi = lists.liked.length; if (s === 'score') { log.push({ step: 'pair', feel, lo: 2, hi: 3, mid: 2, tried: [] }); lo = hi = 2; } return next(false); } render(focus);
+  }
+  document.addEventListener('ui:state', () => begin(ui.state)); begin(ui.state);
+</script>
+</body>
+</html>

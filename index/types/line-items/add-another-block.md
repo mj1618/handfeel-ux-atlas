@@ -3,7 +3,7 @@
 
 The same small form repeats for each item; “Add another” adds the next.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to five things with several fields each: people, addresses, vehicles, special items. Forms people fill in once
@@ -85,6 +85,7 @@ One column. Quantity and Price stay side by side. The add button runs over the f
 - [Line item grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/keyboard-grid.md): A table you type straight into; Enter starts the next line.
 - [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [Split a total with amount remaining](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/split-a-total.md): Type the total first, then share it over lines until “Left to place” is $0.00.
+- Alternative to [Names first, then questions about each](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/names-first.md): List everything by name in one go, then answer the same few questions for each, with its name in them.
 
 ## Tested by agents, not by people
 

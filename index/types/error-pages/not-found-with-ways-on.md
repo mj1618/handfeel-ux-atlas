@@ -91,7 +91,7 @@ One column with 16 px edges. The header becomes a bar with a menu button. The bu
 ## Also consider
 
 - [Simple error page](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/simple-error-page.md): One heading, one line of help and a button back to the dashboard.
-- [No-access page with request](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md): Shows who can let you in, and lets you ask or switch account right there.
+- [No-access page: ask or switch account](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md): Shows who can let you in, and lets you ask or switch account right there.
 - [No results state](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/nothing-matches.md) in Empty states: Says what was not found and offers to remove one filter at a time.
 - [Search with autosuggest](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/suggests-as-you-type.md) in Search and results: A panel under the field suggests searches and shows top products as you type.
 - Alternative to [Link expired or already used](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/link-expired.md) in Sign-in messages: link sent, expired, locked, failed: Says why the link does not work, and one press sends a new one.

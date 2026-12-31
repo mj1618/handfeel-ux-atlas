@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command palette that answers, Mistral Street Clinic</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every launcher option: the clinic's own screens behind the launcher */
+  .brand { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 6px; margin-bottom: 8px; font-weight: var(--fw-strong); }
+  .ui-sidebar .ui-nav { margin-top: 12px; }
+  .launch { width: 100%; justify-content: flex-start; font-weight: var(--fw-regular); color: var(--text-muted); border-color: var(--line-field); }
+  .launch kbd { margin-left: auto; }
+  .page h1:focus { outline: 0; }
+  .page td .ui-link { display: inline-block; padding-block: 4px; margin-block: -4px; }
+  .page .is-new { background: var(--wash-accent); } .page tbody tr:has([data-go]) { cursor: pointer; }
+  @media (max-width: 640px) { .page .ui-pagehead__actions:not(:empty) { flex: 1 0 100%; order: 3; } }
+  .page .ui-table td:first-child { white-space: nowrap; }
+  .only-phone { display: none; }
+  @media (max-width: 860px) { .only-phone { display: inline-flex; } .not-phone { display: none !important; } }
+  @media (max-width: 860px) { .ui-btn { min-height: 44px; } .ui-control > .ui-btn { min-height: 0; } .page td .ui-link { padding-block: 13px; margin-block: -13px; } }
+
+/* This option */
+  .looking { display: flex; align-items: center; gap: 10px; padding: 8px; color: var(--text-muted); font-size: var(--fs-13); }
+  .looking .ui-spinner { width: 14px; height: 14px; }
+  #hits .answer { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 var(--sp-4); height: auto; padding: var(--sp-4); }
+  .answer small { display: block; font-size: var(--fs-14); line-height: 20px; color: var(--text-muted); overflow-wrap: anywhere; } .answer b { display: block; margin: 2px 0; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .answer .is-word { font-size: var(--fs-16); line-height: 24px; letter-spacing: 0; } .answer .ui-option__end { display: inline-flex; align-items: center; gap: 6px; }
+  .also { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; }
+</style>
+</head>
+<body>
+<div class="ui-app">
+  <aside class="ui-sidebar">
+    <div class="brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark">M</span><span>Mistral Street Clinic</span></div>
+    <button class="ui-btn launch" data-open data-ui-key="mod+k"><i data-ui-icon="search"></i>Search<kbd class="ui-kbd" data-ui-kbd="mod+k"></kbd></button>
+    <nav aria-label="Main"><ul class="ui-nav" data-nav></ul></nav>
+    <div class="ui-sidebar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--3">BT</span><span class="ui-two"><span>Bea Toomey</span><small>Front desk</small></span></span></div>
+  </aside>
+  <main class="ui-main">
+    <div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="drawer" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate" id="place">Today</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-open data-ui-key="mod+k" aria-label="Search or run a command"><i data-ui-icon="search"></i></button></div>
+    <div class="ui-page page" id="page"></div>
+  </main>
+</div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="drawer" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Mistral Street Clinic</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><nav aria-label="Main, in the drawer"><ul class="ui-nav" data-nav></ul></nav></div></dialog>
+<dialog class="ui-dialog ui-dialog--command" id="palette" aria-label="Command palette">
+  <div class="ui-command">
+    <div class="ui-command__head"><i data-ui-icon="search"></i><input class="ui-command__input" id="ask" type="search" role="combobox" aria-expanded="true" aria-controls="hits" aria-autocomplete="list" aria-label="Find a patient or page, do something, or work out a sum" placeholder="Search, or type a sum" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" autofocus>
+      <button class="ui-btn ui-btn--ghost ui-btn--icon only-phone" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="ui-listbox" id="hits" role="listbox" aria-label="Results"></div>
+    <div class="ui-command__foot not-phone"><kbd class="ui-kbd" data-ui-kbd="enter"></kbd><span id="verb"></span><span class="also" id="also" hidden><kbd class="ui-kbd" data-ui-kbd="shift+enter"></kbd>Go on with it</span></div>
+  </div>
+</dialog>
+
+<script>
+/* ---- The clinic. The same people, days and screens in every launcher option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money, date: D } = ui;
+const TODAY = D.today(), NOW = 10 * 60 + 25;
+const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+const dayName = (iso) => { const d = D.fromIso(iso), n = Math.round((d - TODAY) / 864e5); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `${D.DAYS[d.getDay()].slice(0, 3)} ${D.text(d, false)}`; };
+const PATIENTS = [
+  ['ondine', 'Ondine Marchetti', '14 Mar 1984', '0491 570 006'], ['theo', 'Theo Marsh', '2 Sep 1971', '0491 570 156'], ['marisol', 'Marisol Quintero', '30 Jan 1990', '0491 570 157'],
+  ['sam58', 'Sam Okoye', '8 Jun 1958', '0491 570 158'], ['sam91', 'Sam Okoye', '19 Nov 1991', '0491 570 159'], ['anneliese', 'Anneliese Vandersloot-Papadimitriou', '5 May 1949', '0491 570 110'],
+  ['martin', 'Martin Abara', '21 Oct 1966', '0491 570 313'], ['iris', 'Iris Delacourt', '11 Feb 2003', '0491 570 737'], ['kofi', 'Kofi Lindgren', '27 Jul 1979', '0491 571 266'],
+  ['wren', 'Wren Halloran', '3 Dec 1995', '0491 571 491'], ['dev', 'Dev Castellan', '16 Apr 1988', '0491 571 804'], ['noor', 'Noor Whitlock', '9 Aug 1962', '0491 572 549'], ['marnie', 'Marnie Folau', '24 Mar 1974', '0491 572 665'],
+].map(([id, name, born, phone]) => ({ kind: 'patient', id, name, born, phone, sub: `Born ${born}`, icon: 'user', words: `patient ${phone}` }));
+const patient = (id) => PATIENTS.find((p) => p.id === id);
+let serial = 0;
+const APPTS = [
+  ['2026-12-28', 540, 'kofi', 'Hana Field', 1, 'Follow-up', 'Finished'], ['2026-12-28', 585, 'iris', 'Jonas Reeve', 2, 'First visit', 'Finished'], ['2026-12-28', 600, 'wren', 'Hana Field', 1, 'Follow-up', 'Booked'],
+  ['2026-12-28', 630, 'theo', 'Jonas Reeve', 2, 'Follow-up', 'Booked'], ['2026-12-28', 675, 'ondine', 'Hana Field', 1, 'Follow-up', 'Booked'], ['2026-12-28', 780, 'anneliese', 'Hana Field', 1, 'First visit', 'Booked'], ['2026-12-28', 840, 'martin', 'Jonas Reeve', 2, 'Follow-up', 'Booked'],
+  ['2026-12-29', 540, 'marisol', 'Hana Field', 1, 'Follow-up', 'Booked'], ['2026-12-31', 630, 'sam91', 'Jonas Reeve', 2, 'First visit', 'Booked'],
+  ['2027-01-01', 540, 'dev', 'Hana Field', 1, 'Follow-up', 'Booked'], ['2027-01-01', 570, 'noor', 'Hana Field', 1, 'Follow-up', 'Booked'], ['2027-01-01', 600, 'sam58', 'Hana Field', 1, 'First visit', 'Booked'], ['2027-01-01', 660, 'marnie', 'Jonas Reeve', 2, 'Follow-up', 'Booked'], ['2027-01-01', 690, 'kofi', 'Jonas Reeve', 2, 'Follow-up', 'Booked'], ['2027-01-01', 780, 'iris', 'Hana Field', 1, 'Follow-up', 'Booked'], ['2027-01-01', 840, 'marisol', 'Jonas Reeve', 2, 'Follow-up', 'Booked'],
+  ['2027-01-04', 570, 'martin', 'Hana Field', 1, 'Follow-up', 'Booked'], ['2027-01-04', 720, 'theo', 'Jonas Reeve', 2, 'Follow-up', 'Booked'],
+].map(([iso, at, who, with_, room, what, state]) => ({ id: `a${++serial}`, iso, at, who, with: with_, room, what, state }));
+const next = (id) => APPTS.filter((a) => a.who === id && a.state !== 'Finished' && (a.iso > D.iso(TODAY) || a.iso === D.iso(TODAY))).sort((a, b) => (a.iso + String(a.at).padStart(4, 0)).localeCompare(b.iso + String(b.at).padStart(4, 0)))[0];
+const when = (a) => `${dayName(a.iso)}, ${clock(a.at)}`;
+const whenIn = (a) => when(a).replace(/^T(?=o)/, 't'); // inside a sentence: moved to tomorrow, 10:00 am
+const INVOICES = [['2044', 'theo', 118, 'Draft'], ['2041', 'ondine', 92, 'Overdue 6 days'], ['2039', 'marisol', 184, 'Overdue 19 days'], ['2038', 'martin', 92, 'Paid'], ['2032', 'sam58', 236.5, 'Overdue 31 days'], ['2030', 'kofi', 92, 'Paid']]
+  .map(([id, who, sum, state]) => ({ kind: 'invoice', id, name: `Invoice ${id}`, who, sum, state, sub: `${patient(who).name}, ${money(sum)}`, icon: 'receipt', words: `invoice bill ${patient(who).name}` }));
+const LETTERS = [['l1', 'Referral to Dr Amara Voss', 'ondine', 'Knee pain after a fall, please arrange a scan.'], ['l2', 'Progress report for Coastline Insurance', 'marisol', 'Full range of movement is back in the left shoulder.'], ['l3', 'Return to work letter', 'martin', 'Light duties for two weeks, no lifting above 5 kg.']]
+  .map(([id, name, who, text]) => ({ kind: 'letter', id, name, who, text, sub: `About ${patient(who).name}`, icon: 'file', words: `letter ${patient(who).name} ${text}` }));
+const PLACES = [['today', 'Today', 'home', 'home start'], ['calendar', 'Calendar', 'calendar', 'week schedule diary'], ['patients', 'Patients', 'users', 'people clients'], ['letters', 'Letters', 'mail', 'referrals reports'], ['invoices', 'Invoices', 'receipt', 'bills money'], ['reports', 'Reports', 'chart', 'figures numbers revenue income money sales takings statistics'], ['team', 'Team', 'briefcase', 'staff hours'], ['settings', 'Settings', 'settings', 'options preferences']]
+  .map(([id, name, ic, words]) => ({ kind: 'place', id, name, icon: ic, words, sub: 'Page' }));
+const place = (id) => PLACES.find((p) => p.id === id);
+
+/* ---- finding: the start of a name beats the start of a word, that beats skipped letters (ninv = New invoice), that beats the small print ---- */
+const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function skips(q, words) {
+  if (!q) return true; if (!words.length) return false; const [w, ...rest] = words;
+  for (let n = Math.min(q.length, w.length); n > 0; n--) if (q.startsWith(w.slice(0, n)) && skips(q.slice(n), rest)) return true;
+  return skips(q, rest);
+}
+function score(t, query) {
+  const q = fold(query.trim()), name = fold(t.name), parts = name.split(/[\s-]+/), ws = q.split(/\s+/), rest = fold(`${t.sub ?? ''} ${t.words ?? ''}`).split(/[\s,-]+/);
+  const digits = q.replace(/\s/g, ''); if (/^\d{4,}$/.test(digits)) return parts.includes(digits) ? 95 : fold(t.phone ?? '').replace(/\s/g, '').includes(digits) ? 85 : rest.includes(digits) ? 45 : 0; // a phone or invoice number, typed with or without spaces
+  if (name === q) return 100; if (name.startsWith(q)) return 90; if (ws.every((w) => parts.some((p) => p.startsWith(w)))) return 80;
+  if (q.length > 2 && !/\s/.test(q) && skips(q, parts)) return 70; if (ws.every((w) => [...parts, ...rest].some((p) => p.startsWith(w)))) return 50;
+  return 0;
+}
+const find = (list, query, boost = () => 0) => list.map((t) => [score(t, query), t]).filter(([n]) => n).sort((a, b) => b[0] + boost(b[1]) - a[0] - boost(a[1])).map(([, t]) => t);
+
+/* Nothing fits: names that look or sound close, so a name that was only heard still finds the person (ondeen, marketi) */
+const sound = (w) => w[0] + w.slice(1).replace(/[aeiouy]/g, '').replace(/(.)\1+/g, '$1');
+function apart(a, b) { let row = [...b, 0].map((_, i) => i); for (let i = 1; i <= a.length; i++) { const now = [i]; for (let j = 1; j <= b.length; j++) now[j] = Math.min(row[j] + 1, now[j - 1] + 1, row[j - 1] + (a[i - 1] !== b[j - 1])); row = now; } return row[b.length]; }
+const alike = (w, n) => w.length > 3 && w[0] === n[0] && ((sound(w).length > 2 && sound(w) === sound(n)) || apart(w, n) <= Math.round(Math.max(w.length, n.length) / 3));
+const near = (list, query) => { const ws = fold(query.trim()).split(/\s+/); return list.filter((t) => { const parts = fold(t.name).split(/[\s-]+/); return ws.some((w) => parts.some((n) => alike(w, n))) && ws.every((w) => parts.some((n) => alike(w, n) || (w.length > 1 && n.startsWith(w)))); }).slice(0, 4); };
+/* Still nothing: leave words out until something fits, so "move anneliese" and "ondine wednesday" still find the person */
+const SMALL = /^(an?|the|for|to|of|and|is|are|has|on|at|in|my|me|with|his|her|how|much|many|what|show|open|find|see)$/;
+const fewer = (query, look) => { const named = (t) => fold(t.name).split(/[\s-]+/).some((w) => ws.some((x) => w.startsWith(x))), all = fold(query.trim()).split(/\s+/), ws = all.filter((w) => !SMALL.test(w)).slice(0, 6); for (let n = ws.length - (ws.length === all.length); n > 0; n--) { const out = []; for (let m = 1; m < 1 << ws.length; m++) { const some = ws.filter((_, i) => m >> i & 1); if (some.length === n && some.join('').length > 2) for (const t of look(some.join(' '))) if (!out.some((x) => x.id === t.id && x.name === t.name)) out.push(t); } if (out.length) return out.sort((x, y) => named(y) - named(x)).slice(0, 4); } return []; };
+const closest = (list, q) => { const l = near(list, q); return l.length ? l : [(x) => find(list, x), (x) => near(list, x)].reduce((got, look) => (got.length ? got : fewer(q, look)), []); };
+
+/* ---- the screens: go(thing) opens any patient, invoice, letter or page ---- */
+let view = place('today'), fresh = null; const trail = [];
+const rowsFor = (list, day) => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>${day ? 'When' : 'Time'}</th><th>Patient</th><th>With</th><th>Progress</th></tr></thead><tbody>${list.map((a) => `<tr class="${a.id === fresh ? 'is-new' : ''}"><td data-m="end" class="ui-num">${day ? when(a) : clock(a.at)}</td><td data-m="title"><a class="ui-link ui-link--quiet" href="#${a.who}" data-go="patient:${a.who}">${esc(patient(a.who).name)}</a></td><td data-m="meta">${a.with}, room ${a.room}</td><td data-m="status"><span class="ui-status${{ Finished: ' ui-status--done', Arrived: ' ui-status--part', Cancelled: ' ui-status--stopped' }[a.state] ?? ''}">${a.state}</span></td></tr>`).join('')}</tbody></table></div>`;
+const head = (title, extra = '', lead = '') => `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">${esc(title)}</h1></div><div class="ui-pagehead__actions">${extra}</div>${lead ? `<p class="ui-pagehead__lead">${esc(lead)}</p>` : ''}</header>`;
+const listOf = (list) => `<ul class="ui-list ui-list--flush">${list.map((t) => `<li><a class="ui-list__row" href="#${t.id}" data-go="${t.kind}:${t.id}">${t.kind === 'patient' ? face(t) : icon(t.icon)}<span class="ui-two"><span>${esc(t.name)}</span><small>${esc(t.sub)}</small></span>${t.state ? `<span class="ui-list__end">${t.state}</span>` : ''}</a></li>`).join('')}</ul>`;
+const face = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${(PATIENTS.indexOf(p) % 6) + 1}" aria-hidden="true">${esc(p.name.split(/[\s-]/).map((w) => w[0]).slice(0, 2).join(''))}</span>`;
+const onDay = (iso) => APPTS.filter((a) => a.iso === iso).sort((a, b) => a.at - b.at);
+const SCREENS = {
+  today: () => head('Today', '', 'Monday 28 December, 10:25 am') + rowsFor(onDay(D.iso(TODAY))),
+  calendar: () => head('Calendar') + [...new Set(APPTS.map((a) => a.iso))].sort().map((iso) => `<section class="ui-stack ui-stack--sm"><div class="ui-heading"><h2>${dayName(iso)}</h2></div>${rowsFor(onDay(iso))}</section>`).join(''),
+  patients: () => head('Patients') + listOf(PATIENTS), letters: () => head('Letters') + listOf(LETTERS), invoices: () => head('Invoices') + listOf(INVOICES),
+  reports: () => head('Reports') + '<dl class="ui-stats"><div class="ui-stat"><dt>Appointments this week</dt><dd>16</dd></div><div class="ui-stat"><dt>Invoices overdue</dt><dd>3</dd></div><div class="ui-stat"><dt>Free today</dt><dd>4 hours</dd></div></dl>',
+  team: () => head('Team') + '<dl class="ui-dl ui-dl--rows"><div><dt>Hana Field</dt><dd>Room 1, until 4:00 pm</dd></div><div><dt>Jonas Reeve</dt><dd>Room 2, until 5:30 pm</dd></div><div><dt>Bea Toomey</dt><dd>Front desk</dd></div></dl>',
+  settings: () => head('Settings') + '<dl class="ui-dl ui-dl--rows"><div><dt>Clinic</dt><dd>Mistral Street Clinic</dd></div><div><dt>Opening hours</dt><dd>Monday to Friday, 8:30 am to 5:30 pm</dd></div></dl>',
+};
+const here = (id) => { const a = next(id); return a?.iso === D.iso(TODAY) && a.state === 'Booked' ? a : null; };
+/* A form checks itself: check(values) gives [which field, what is wrong], or does the work */
+const minutes = (s) => { const m = /^(\d{1,2})(?:[:.]?(\d{2}))?\s*(am|pm)?$/i.exec(s.trim()); if (!m || +m[1] > 23 || +(m[2] ?? 0) > 59) return null; let h = +m[1]; if (m[3]) h = h % 12 + (/pm/i.test(m[3]) ? 12 : 0); else if (h < 7) h += 12; return h * 60 + +(m[2] ?? 0); };
+const booking = (p, move) => ({ kind: 'form', id: 'appointment', name: move ? 'Move appointment' : 'New appointment', save: move ? 'Move it' : 'Book it', fields: [['Patient', p?.name], ['Day', 'Tue 29 Dec'], ['Time', move && p && next(p.id) ? clock(next(p.id).at) : '10:00 am']], check([name, day, time]) {
+  const who = p && name === p.name ? [p] : find(PATIENTS, name), d = D.parse(day), at = minutes(time), old = move && who.length === 1 ? next(who[0].id) : null;
+  if (!who.length) { const n = near(PATIENTS, name)[0]; return [0, `No patient called “${name}”.${n ? ` Did you mean ${n.name}?` : ''}`]; }
+  if (who.length > 1) return [0, new Set(who.map((x) => x.name)).size > 1 ? 'Several patients fit. Write the full name.' : 'Two patients have this name. Add the year of birth.'];
+  if (move && !old) return [0, `${who[0].name} has nothing booked`];
+  if (!d) return [1, 'Write a day, such as Tue 29 Dec']; if (at === null) return [2, 'Write a time, such as 10:30 am'];
+  const iso = D.iso(d), busy = APPTS.find((a) => a !== old && a.iso === iso && a.at === at && a.with === (old?.with ?? 'Hana Field')); if (busy) return [2, `${clock(at)} is taken by ${patient(busy.who).name}`];
+  if (old) { const was = { iso: old.iso, at: old.at }; Object.assign(old, { iso, at }); go(who[0]); fresh = old.id; draw(true); ui.toast(`Moved to ${whenIn(old)}`, { action: 'Undo', onAction() { Object.assign(old, was); draw(); } }); return; }
+  const a = { id: `a${++serial}`, iso, at, who: who[0].id, with: 'Hana Field', room: 1, what: 'Follow-up', state: 'Booked' }; APPTS.push(a); go(who[0]); fresh = a.id; draw(true);
+  ui.toast(`Booked for ${whenIn(a)}`, { action: 'Undo', onAction() { APPTS.splice(APPTS.indexOf(a), 1); draw(); } });
+} });
+const RECORDS = {
+  place: (v) => SCREENS[v.id](),
+  patient: (p) => head(p.name, `${here(p.id) ? `<button class="ui-btn" type="button" data-arrive="${p.id}">Check in</button>` : ''}${next(p.id) ? `<button class="ui-btn" type="button" data-move="${p.id}">Move</button>` : ''}<button class="ui-btn" type="button" data-book="${p.id}">New appointment</button>`, `Born ${p.born}`) + `<dl class="ui-dl ui-dl--rows"><div><dt>Phone</dt><dd>${p.phone}</dd></div><div><dt>Next appointment</dt><dd>${next(p.id) ? when(next(p.id)) : 'None booked'}</dd></div></dl>` + (APPTS.some((a) => a.who === p.id) ? `<section class="ui-stack ui-stack--sm"><div class="ui-heading"><h2>Appointments</h2></div>${rowsFor(APPTS.filter((a) => a.who === p.id).sort((a, b) => a.iso.localeCompare(b.iso) || a.at - b.at), true)}</section>` : '') + listOf([...INVOICES, ...LETTERS].filter((x) => x.who === p.id)),
+  invoice: (v) => head(v.name, '', v.sub) + `<dl class="ui-dl ui-dl--rows"><div><dt>Patient</dt><dd><a class="ui-link" href="#${v.who}" data-go="patient:${v.who}">${esc(patient(v.who).name)}</a></dd></div><div><dt>Amount</dt><dd class="ui-num">${money(v.sum)}</dd></div><div><dt>Progress</dt><dd>${v.state}</dd></div></dl>`,
+  letter: (v) => head(v.name, '', v.sub) + `<p>${esc(v.text)}</p>`,
+  form: (v) => head(v.name) + `<form class="ui-form" data-form>${v.fields.map(([l, val], i) => `<div class="ui-field"><label class="ui-label" for="nf${i}">${l}</label><input class="ui-input" id="nf${i}" value="${esc(val ?? '')}" autocomplete="off"></div>`).join('')}<div class="ui-form__actions"><button class="ui-btn ui-btn--primary">${v.save}</button><button class="ui-btn" type="button" data-go="place:today">Cancel</button></div></form>`,
+};
+function draw(focus) {
+  $('#page').innerHTML = (view.screen ?? RECORDS[view.kind])(view); const title = $('#place'); if (title) title.textContent = view.name;
+  $$('[data-nav] a').forEach((a) => (a.dataset.go === `${view.kind}:${view.id}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  if (focus) { scrollTo(0, 0); const to = $$('[data-form] input').find((x) => !x.value) ?? $$('[data-form] input')[1] ?? $('#page h1'); to?.focus({ focusVisible: false }); to?.select?.(); } // selected, so a new day is just typed over
+}
+function go(thing) { if (view !== thing && view.kind !== 'form') { trail.unshift(view); } view = thing; fresh = null; draw(true); }
+const thing = (ref) => { const [kind, id] = ref.split(':'); return { place: PLACES, patient: PATIENTS, invoice: INVOICES, letter: LETTERS }[kind].find((t) => t.id === id); };
+$$('[data-nav]').forEach((n) => { n.innerHTML = PLACES.map((p) => `<li><a class="ui-nav__item" href="#${p.id}" data-go="place:${p.id}">${icon(p.icon)}<span>${p.name}</span></a></li>`).join(''); });
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-go]') ?? e.target.closest('.page tbody tr')?.querySelector('[data-go]'); if (!a) return; e.preventDefault(); a.closest('dialog')?.close(); go(thing(a.dataset.go)); });
+document.addEventListener('submit', (e) => {
+  if (!e.target.matches('[data-form]')) return; e.preventDefault(); const form = view, inputs = $$('input', e.target), v = inputs.map((x) => x.value.trim()), empty = v.findIndex((x, i) => !x && (i === 0 || form.check));
+  $$('.ui-error', e.target).forEach((x) => x.remove()); inputs.forEach((x) => { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); });
+  const bad = empty >= 0 ? [empty, `Enter the ${form.fields[empty][0].toLowerCase()}`] : form.check?.(v); if (bad) { const x = inputs[bad[0]]; x.setAttribute('aria-invalid', true); x.setAttribute('aria-describedby', 'nf-bad'); x.insertAdjacentHTML('afterend', `<p class="ui-error" id="nf-bad">${icon('alert', 'sm')}<span>${esc(bad[1])}</span></p>`); return x.focus(); }
+  if (!form.check) { go(place('today')); ui.toast(form.done); }
+});
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-book], [data-arrive], [data-move]'); if (!b) return; if (b.dataset.book) return go(booking(patient(b.dataset.book))); if (b.dataset.move) return go(booking(patient(b.dataset.move), true));
+  const a = here(b.dataset.arrive); a.state = 'Arrived'; draw(true); ui.toast(`${patient(a.who).name} checked in`, { action: 'Undo', onAction() { a.state = 'Booked'; draw(); } });
+});
+
+/* ---- This option: the box works out sums, units, money, times and dates itself ---- */
+const tidy = (n) => Number(n.toPrecision(12)), group3 = (n, d) => n.toLocaleString('en-AU', { minimumFractionDigits: d?.[0] ?? 0, maximumFractionDigits: d?.[1] ?? 4 }).replace('-', '\u2212');
+const size = (n, most) => [0, Math.abs(n) >= 1 || !n ? most : Math.min(8, most + 1 - Math.floor(Math.log10(Math.abs(n))))];
+class Stop extends Error {}
+/* + - x / ^ ( ), percent the way people mean it: 276 + 10% is a tenth more, 15% of 240, 20% off 80 */
+function sum(text) {
+  let q = text.toLowerCase().replace(/\btimes\b|×|(?<=[\d)%\s])x(?=[\s\d($])/g, '*').replace(/\bdivided by\b|÷/g, '/').replace(/\bplus\b/g, '+').replace(/\bminus\b|\u2212/g, '-').replace(/=\s*$/, '').trim();
+  if (/^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(q) || /(^|\D)0\d/.test(q)) return null; // a date or a phone number, not a sum
+  let part = false; const cut = q.replace(/(\s*([-+*/^(]|\bof\b|\boff\b))+\s*$/, ''); if (cut !== q) { part = true; q = cut; }
+  const tok = q.match(/\d[\d,]*(?:\.\d+)?k?|\.\d+|\bof\b|\boff\b|[-+*/^()%$]|\S/g); if (!tok || !tok.every((t) => /^(\d[\d,]*(\.\d+)?k?|\.\d+|of|off|[-+*/^()%$])$/.test(t))) return null;
+  const open = tok.filter((t) => t === '(').length - tok.filter((t) => t === ')').length; if (open > 0) { part = true; tok.push(...Array(open).fill(')')); }
+  if (!tok.some((t, i) => i && /^([-+*/^]|of|off)$/.test(t))) return null;
+  let i = 0; const cash = tok.includes('$'), read = [], num = () => {
+    if (tok[i] === '-') { i++; read.push('\u2212'); return { v: -num().v }; }
+    if (tok[i] === '(') { i++; read.push('('); const v = add().v; if (tok[i++] !== ')') throw 0; read.push(')'); return { v }; }
+    if (tok[i] === '$') i++; const t = tok[i++]; if (!/^[\d.]/.test(t ?? '')) throw 0;
+    const k = t.endsWith('k'), v = Number(t.replace(/[,k]/g, '')) * (k ? 1000 : 1); read.push(`${cash && tok[i - 2] === '$' ? '$' : ''}${group3(v, [0, 8])}`); if (tok[i] === '%') { i++; read[read.length - 1] += '%'; return { v: v / 100, pct: true }; } return { v }; };
+  const pow = () => { const a = num(); if (tok[i] !== '^') return a; i++; read.push('^'); return { v: a.v ** pow().v }; };
+  const mul = () => { let a = pow(); while (/^([*/]|of|off)$/.test(tok[i] ?? '')) { const o = tok[i++]; read.push({ '*': '×', '/': '÷' }[o] ?? o); const b = pow(); if (o === '/' && !b.v) throw new Stop('Nothing can be divided by 0'); if (o === 'off' && !a.pct) throw 0; a = { v: o === '/' ? a.v / b.v : o === 'off' ? b.v * (1 - a.v) : a.v * b.v }; } return a; };
+  const add = () => { let a = mul(); while (tok[i] === '+' || tok[i] === '-') { const s = tok[i++] === '+' ? 1 : -1; read.push(s > 0 ? '+' : '\u2212'); const b = mul(); a = { v: a.v + s * (b.pct && !a.pct ? a.v * b.v : b.v), pct: a.pct && b.pct }; } return a; };
+  let v; try { v = add().v; if (i < tok.length) return null; } catch (e) { if (e instanceof Stop) return { no: e.message, read: q.replace(/\*/g, '×').replace(/\//g, '÷') }; return null; }
+  if (!Number.isFinite(v)) return { no: 'This number is too large to write down', read: q };
+  v = tidy(v); const d = cash ? [2, 2] : /\.\d\d(?!\d)/.test(q) || (!Number.isInteger(v) && Number.isInteger(tidy(v * 100))) ? [2, 2] : size(v, 4), out = group3(v, d), short = Math.abs(Number(v.toFixed(d[1])) - v) > 1e-9;
+  return { read: read.join(' ').replace(/\( /g, '(').replace(/ \)/g, ')').replace(/^\u2212 /, '\u2212'), out: (cash ? out.replace(/^(\u2212?)/, '$1$') : out), copy: out.replace(/,/g, '').replace('\u2212', '-'), note: part ? 'So far' : short ? 'Rounded' : '' };
+}
+/* [what it measures, how many of the base unit, one, many, where it goes when nobody says, other ways to write it] */
+const UNITS = { kg: ['weight', 1, 'kg', 'kg', 'lb', 'kilo kilos kilogram kilograms kgs'], g: ['weight', .001, 'g', 'g', 'oz', 'gram grams'], lb: ['weight', .45359237, 'lb', 'lb', 'kg', 'lbs pound pounds'], oz: ['weight', .028349523, 'oz', 'oz', 'g', 'ounce ounces'], st: ['weight', 6.35029318, 'stone', 'stone', 'kg', 'stone stones'],
+  m: ['length', 1, 'm', 'm', 'ft', 'metre metres meter meters'], cm: ['length', .01, 'cm', 'cm', 'in', 'centimetre centimetres'], mm: ['length', .001, 'mm', 'mm', 'in', 'millimetre millimetres'], km: ['length', 1000, 'km', 'km', 'mi', 'kilometre kilometres kms'], in: ['length', .0254, 'in', 'in', 'cm', 'inch inches'], ft: ['length', .3048, 'ft', 'ft', 'cm', 'foot feet'], mi: ['length', 1609.344, 'mile', 'miles', 'km', 'mile miles'],
+  ml: ['volume', .001, 'ml', 'ml', 'floz', 'millilitre millilitres'], l: ['volume', 1, 'l', 'l', 'floz', 'litre litres liter liters'], floz: ['volume', .0295735, 'fl oz', 'fl oz', 'ml', ''],
+  min: ['time', 1, 'minute', 'minutes', 'h', 'mins minute minutes'], h: ['time', 60, 'hour', 'hours', 'min', 'hr hrs hour hours'], day: ['time', 1440, 'day', 'days', 'h', 'days'], week: ['time', 10080, 'week', 'weeks', 'day', 'weeks'],
+  c: ['temperature', 0, '°C', '°C', 'f', '°c celsius degc'], f: ['temperature', 0, '°F', '°F', 'c', '°f fahrenheit degf'],
+  aud: ['money', 1, 'A$', 'AUD', 'usd', '$ dollar dollars'], usd: ['money', 1.52, 'US$', 'USD', 'aud', 'us$'], eur: ['money', 1.66, '€', 'EUR', 'aud', '€ euro euros'], gbp: ['money', 1.92, '£', 'GBP', 'aud', '£ quid sterling'], nzd: ['money', .91, 'NZ$', 'NZD', 'aud', 'nz$'], jpy: ['money', .0102, '¥', 'JPY', 'aud', '¥ yen'] };
+const unit = (w) => w && Object.keys(UNITS).find((k) => k === w || UNITS[k][5].split(' ').includes(w));
+const NUM = String.raw`(\d[\d,]*(?:\.\d+)?|\.\d+)`, plain = (t) => Number(t.replace(/,/g, ''));
+const amount = (n, u, most = 2) => (UNITS[u][0] === 'money' ? `${group3(n, u === 'jpy' ? [0, 0] : [2, 2])} ${UNITS[u][3]}` : `${group3(tidy(n), size(n, most))} ${Math.abs(n) === 1 ? UNITS[u][2] : UNITS[u][3]}`.replace(' °', ' °'));
+function convert(text) {
+  const q = text.toLowerCase().trim(), feet = q.match(new RegExp(`^(\\d+)\\s*(?:ft|foot|feet|')\\s*${NUM}\\s*(?:inch(?:es)?|in|")?(?:\\s*(?:in|to))?(?:\\s*([a-z]+))?$`));
+  let n, from, to, read;
+  if (feet) { n = +feet[1] + plain(feet[2]) / 12; from = 'ft'; to = unit(feet[3]); read = `${feet[1]} ft ${feet[2]} in`; }
+  else {
+    const m = q.match(new RegExp(`^([£€¥]|us\\$|nz\\$|\\$)?\\s*${NUM}\\s*([a-z°]+)?(?:\\s+(?:in|to|into|as)(?:\\s+([a-z°$£€¥]*))?)?$`)); if (!m || !(m[1] || m[3])) return null;
+    from = unit(m[3]) ?? unit(m[1]); if (!from || (m[1] === '$' && !m[4] && !m[3])) return null; n = plain(m[2]); to = unit(m[4]); read = amount(n, from, 8);
+  }
+  const [kind, f, , , usual] = UNITS[from], other = to ?? usual; if (UNITS[other][0] !== kind) return { no: `${kind[0].toUpperCase()}${kind.slice(1)} cannot be turned into ${UNITS[other][0]}`, read: `${read} to ${UNITS[other][3]}` };
+  const v = kind === 'temperature' ? (from === other ? n : from === 'c' ? n * 9 / 5 + 32 : (n - 32) * 5 / 9) : n * f / UNITS[other][1], out = amount(v, other);
+  return { read: `${read} to ${UNITS[other][3]}`, out, copy: out.replace(/ .*/, '').replace(/,/g, '').replace('\u2212', '-'), note: kind === 'money' ? 'Bank rate of today, 9:00 am' : '' };
+}
+/* Hours ahead of Greenwich on 28 December. Here is Melbourne. */
+const HERE = 11, CITY = { london: 0, paris: 1, berlin: 1, dublin: 0, 'new york': -5, toronto: -5, 'los angeles': -8, 'san francisco': -8, tokyo: 9, singapore: 8, 'hong kong': 8, delhi: 5.5, auckland: 13, sydney: 11, brisbane: 10, adelaide: 10.5, perth: 8, melbourne: 11 };
+const cityOf = (w) => w && (CITY[w] !== undefined ? w : w.length > 2 && Object.keys(CITY).find((c) => c.startsWith(w))), nice = (c) => c.replace(/(^|\s)\w/g, (x) => x.toUpperCase());
+const moment = (t) => { const d = D.addDays(TODAY, Math.floor(t / 1440)), m = ((t % 1440) + 1440) % 1440; return [clock(m), `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`]; };
+function times(text) {
+  const q = text.toLowerCase().trim().replace(/\?$/, ''); let m = q.match(/^(?:what )?time (?:is it )?(?:in )?([a-z ]+)$|^([a-z ]+?) time$/), c = m && cityOf((m[1] ?? m[2]).trim());
+  if (c) { const [t, d] = moment(NOW + (CITY[c] - HERE) * 60); return { read: `Time in ${nice(c)} now`, out: t, copy: t, note: `${d}. Here it is ${clock(NOW)}` }; }
+  m = q.match(/^(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)\s+(in |at )?([a-z ]+?)(?: (?:time )?(?:in|to) ([a-z ]+))?$/); if (!m || +m[1] > 12 || +m[1] < 1 || +(m[2] ?? 0) > 59) return null;
+  c = cityOf(m[5].trim()); const at = (+m[1] % 12 + (m[3] === 'pm' ? 12 : 0)) * 60 + +(m[2] ?? 0); if (!c) return null;
+  if (m[4]?.startsWith('in')) { const [t, d] = moment(at + (CITY[c] - HERE) * 60); return { read: `${clock(at)} here, in ${nice(c)}`, out: t, copy: t, note: `${d} in ${nice(c)}` }; }
+  const to = !m[6] || m[6].startsWith('here') ? '' : cityOf(m[6].trim()) ?? '', [t, d] = moment(at + ((to ? CITY[to] : HERE) - CITY[c]) * 60); return { read: `${clock(at)} in ${nice(c)}`, out: t, copy: t, note: `${d}, ${to ? `in ${nice(to)}` : 'here'}` };
+}
+const longDay = (d) => `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`, gap = (a, b) => Math.round((b - a) / 864e5);
+function dates(text) {
+  const q = text.toLowerCase().trim().replace(/\?$/, ''); let m = q.match(/^(day|week)s? (?:until|till|to|since) (.+)$/);
+  if (m) { let d = /\d|^[a-z]{3,}$/.test(m[2]) && D.parse(m[2]); if (!d) return null; const back = / since /.test(q); if (!back && d < TODAY) d = D.addMonths(d, 12); const n = Math.abs(gap(TODAY, d)), out = m[1] === 'week' ? `${Math.floor(n / 7)} weeks${n % 7 ? ` and ${n % 7} ${n % 7 === 1 ? 'day' : 'days'}` : ''}` : `${n} ${n === 1 ? 'day' : 'days'}`; return { read: `${back ? longDay(d) : 'Today'} to ${back ? 'today' : longDay(d)}`, out, copy: out, note: '' }; }
+  m = q.match(/^(?:(.+?)\s*([+-])|(in))\s*(\d{1,4})\s*(day|week|month)s?$/) ?? (() => { const x = q.match(/^(\d{1,4})\s*(day|week|month)s? (from (?:now|today|.+)|ago)$/); return x && [0, x[3] === 'ago' ? '' : x[3].slice(5), x[3] === 'ago' ? '-' : '+', 0, x[1], x[2]]; })(); if (!m) return null;
+  const start = !m[1] || /^(today|now)$/.test(m[1]) ? TODAY : /[a-z]/.test(m[1]) ? D.parse(m[1]) : null; if (!start) return null; const n = +m[4] * (m[2] === '-' ? -1 : 1), d = m[5] === 'month' ? D.addMonths(start, n) : D.addDays(start, n * (m[5] === 'week' ? 7 : 1)), out = longDay(d);
+  return { read: `${start === TODAY ? 'Today' : longDay(start)} ${n < 0 ? '\u2212' : '+'} ${m[4]} ${m[5]}${m[4] === '1' ? '' : 's'}`, out, copy: out, note: `${Math.abs(gap(TODAY, d))} days ${d < TODAY ? 'ago' : 'from today'}` };
+}
+const answer = (q) => { if (!/\d|time|until|till|since/.test(q)) return null; const a = times(q) ?? dates(q) ?? convert(q) ?? sum(q); return a && { kind: 'answer', name: a.out ?? a.no, ...a, typed: q }; };
+let live = null; const kept = [['15% of 240', 'c'], ['6 weeks from today', 'c'], ['82 kg in lb', 'c']].map(([q]) => answer(q));
+const answerRow = (a, i) => a.no ? `<div class="ui-option answer" role="option" data-i="${i}" aria-disabled="true"><span><small>${esc(a.read)}</small><b class="is-word">${esc(a.no)}</b></span></div>`
+  : `<div class="ui-option answer" role="option" data-i="${i}" aria-label="${esc(`${a.read} is ${a.out}${a.note ? `, ${a.note}` : ''}. Copy`)}"><span><small>${esc(a.read)}</small><b>${esc(a.out)}</b>${a.note ? `<small>${esc(a.note)}</small>` : ''}</span><span class="ui-option__end">${icon('copy', 'sm')}Copy</span></div>`;
+async function copy(a) {
+  let ok = true; try { await navigator.clipboard.writeText(a.copy); } catch { const t = document.createElement('textarea'); t.value = a.copy; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); ok = document.execCommand('copy'); t.remove(); }
+  ui.toast(ok ? `Copied ${a.copy}` : `The answer is ${a.copy}. This browser does not let us copy it.`, ok ? {} : { kind: 'warn' });
+}
+
+/* ---- This option ---- */
+const box = $('#ask'), hits = $('#hits'), palette = $('#palette');
+const form = (name, save, fields, done) => ({ kind: 'form', id: name, name, save, fields, done });
+const due = () => onDay(D.iso(TODAY)).find((a) => a.state === 'Booked' && a.at >= NOW);
+const DO = [
+  { id: 'appt', name: 'New appointment', icon: 'calendar', key: 'a', words: 'book booking', who: true, run: (p) => go(booking(p)) },
+  { id: 'move', name: 'Move an appointment', icon: 'refresh', words: 'reschedule change postpone shift another day', who: true, can: (p) => next(p.id), say: (p) => [`Move appointment for ${p.name}`, when(next(p.id))], run: (p) => go(booking(p, true)) },
+  { id: 'in', name: 'Check in', icon: 'check-circle', words: 'arrived here', who: true, only: true, can: (p) => here(p.id), say: (p) => [`Check in ${p.name}`, `${clock(here(p.id).at)} with ${here(p.id).with}`], run: (p) => arrived(here(p.id)) },
+  { id: 'inv', name: 'New invoice', icon: 'receipt', key: 'i', words: 'bill charge', who: true, run: (p) => go(form('New invoice', 'Save draft', [['Patient', p?.name], ['For', 'Follow-up, 30 minutes'], ['Amount', '92.00']], 'Invoice 2045 saved as a draft')) },
+  { id: 'letter', name: 'New letter', icon: 'mail', key: 'l', words: 'write referral report', who: true, run: (p) => go(form('New letter', 'Save letter', [['Patient', p?.name], ['To']], 'Letter saved')) },
+  { id: 'add', name: 'Add a patient', icon: 'user-plus', key: 'p', words: 'new register', run: (name = '') => go(form('Add a patient', 'Add patient', [['Name', name], ['Born'], ['Phone']], 'Patient added')) },
+  { id: 'dark', name: 'Switch between light and dark', icon: 'moon', words: 'theme colours night', run: () => hf.setTheme(hf.theme === 'plain-dark' ? 'plain' : 'plain-dark') },
+  { id: 'close', name: 'Close the day', icon: 'lock', words: 'finish end reconcile', off: 'Only the practice manager can', run() {} },
+].map((a) => ({ kind: 'do', sub: '', ...a })), LISTED = DO.filter((d) => !d.only), ADD = DO.find((d) => d.id === 'add');
+const arrived = (a) => { a.state = 'Arrived'; go(place('today')); ui.toast(`${patient(a.who).name} checked in`, { action: 'Undo', onAction() { a.state = 'Booked'; draw(); } }); };
+const arrive = () => { const a = due(); return a && { kind: 'do', id: 'arrive', name: `Check in ${patient(a.who).name}`, sub: `${clock(a.at)} with ${a.with}`, icon: 'check-circle', words: 'arrived here', run: () => arrived(a) }; };
+/* An action and a person in one go: "book ondine" is New appointment, already filled in */
+const both = (q) => { const ws = q.split(/\s+/).filter((w, i) => !i || !/^(for|to|with|about|an?|the)$/i.test(w)), out = []; for (let n = 1; n < ws.length; n++) for (const [a, b] of [[ws.slice(0, n), ws.slice(n)], [ws.slice(n), ws.slice(0, n)]].map((x) => x.map((y) => y.join(' ')))) { const does = find(DO.filter((d) => d.who), a), who = find(PATIENTS, b); for (const d of does.slice(0, 1)) for (const p of (who.length ? who : near(PATIENTS, b)).filter((x) => !d.can || d.can(x)).slice(0, 2)) if (!out.some((x) => x.id === d.id + p.id)) out.push({ kind: 'do', id: d.id + p.id, name: d.say?.(p)[0] ?? `${d.name} for ${p.name}`, sub: d.say?.(p)[1] ?? p.sub, icon: d.icon, run: () => d.run(p) }); } return out.slice(0, 3); };
+const OLDER = [['Marsha Tillery', '4 Apr 1952'], ['Theodora Finch', '17 May 1969'], ['Samir Haddow', '12 Jan 1980']].map(([name, born]) => ({ kind: 'patient', older: true, id: name, name, born, phone: 'Not kept', sub: `Born ${born}, last seen 2019`, icon: 'user' }));
+const recent = [thing('patient:ondine'), thing('letter:l1'), thing('patient:anneliese'), thing('place:calendar')];
+const KIND = { patient: 'Patient', invoice: 'Invoice', letter: 'Letter', place: 'Page', do: 'Action' };
+const row = (t, q = '', i = 0) => `<div class="ui-option" role="option" data-i="${i}"${t.off ? ' aria-disabled="true"' : ''}>${t.kind === 'patient' ? face(t, 'ui-avatar--sm') : icon(t.icon)}<span class="ui-two"><span>${ui.mark(t.name, q)}</span>${t.off || (t.sub && t.kind !== 'place') ? `<small>${esc(t.off ?? t.sub)}${t.kind === 'invoice' ? `, ${t.state.toLowerCase()}` : ''}</small>` : ''}</span><span class="ui-option__end">${t.key ? `<kbd class="ui-kbd not-phone">${t.key.toUpperCase()}</kbd>` : ''}${KIND[t.kind]}</span></div>`;
+let shown = [], timer;
+/* Everything that fits. "bill ondine" is the bill she has before it is a new one, unless the words say new */
+function look(q) {
+  const does = both(q), has = does.length && !/\b(new|add|write|create|charge)\b/i.test(q) ? find([...INVOICES, ...LETTERS], q).slice(0, 2) : [];
+  return [...has, ...does, ...find([...[arrive()].filter(Boolean), ...LISTED, ...PLACES, ...PATIENTS, ...INVOICES, ...LETTERS], q, (t) => (recent.includes(t) ? 6 : 0) - (t.off ? 60 : 0))].filter((t, i, all) => all.findIndex((x) => x === t || (t.kind === 'do' && x.name === t.name)) === i && all.slice(0, i).filter((x) => x.kind === t.kind).length < 4).slice(0, 9); // at most 4 of a kind, so invoices cannot push out the action
+}
+const nav = ui.listbox(box, hits, { pick: (o) => pick(shown[o.dataset.i]) });
+const line = (t, q, i) => (t.kind === 'answer' ? `<div class="ui-option" role="option" data-i="${i}">${icon('history')}<span class="ui-two"><span class="ui-num">${esc(t.out)}</span><small>${esc(t.read)}</small></span><span class="ui-option__end">Answer</span></div>` : row(t, q, i));
+const group = (name, list, q) => (list.length ? `<div class="ui-listbox__label">${name}</div>${list.map((t) => line(t, q, shown.push(t) - 1)).join('')}` : '');
+function show(slow = 500) {
+  const q = box.value.trim(); clearTimeout(timer); shown = [];
+  if (!q) hits.innerHTML = group('Suggested', [arrive()].filter(Boolean)) + group('Recent answers', kept.slice(0, 3)) + group('Recent', recent.slice(0, 3)) + group('Actions', LISTED);
+  else if (answer(q)) { // the answer comes first, whatever else fits stands below it
+    const a = live = answer(q), also = look(q).slice(0, 3); hits.innerHTML = answerRow(a, shown.push(a) - 1) + (also.length ? group('Also found', also, q) : group('Recent answers', kept.filter((k) => k.read !== a.read).slice(0, 3)));
+  } else {
+    const top = look(q);
+    hits.innerHTML = top.map((t) => row(t, q, shown.push(t) - 1)).join('');
+    const old = q.length > 2 ? find(OLDER, q) : [];
+    const end = () => {
+      hits.querySelector('.looking')?.remove();
+      if (old.length) hits.insertAdjacentHTML('beforeend', group('Older records', old, q)); // always below: the first row never changes under a finger that is about to press Enter
+      else if (!top.length) { const alikes = near([...PATIENTS, ...PLACES, ...LISTED.filter((d) => !d.off)], q), close = alikes.length ? alikes : fewer(q, look), name = /^\D+$/.test(q) && q.split(/\s+/).length < 4 && (!close.length || alikes.length); hits.insertAdjacentHTML('beforeend', `<p class="ui-listbox__none">No patient, page, letter or action called “${esc(q)}”.</p>` + group('Did you mean', close) + (name ? (close.length ? '<div class="ui-listbox__label">Or</div>' : '') + row({ ...ADD, key: '', name: `Add “${q}” as a patient` }, '', shown.push({ ...ADD, key: '', run: () => ADD.run(q) }) - 1) : '')); } // offered only for something that can be a name
+      if (!nav.active) nav.refresh(); say();
+    };
+    if (q.length > 2) { hits.insertAdjacentHTML('beforeend', '<div class="looking"><span class="ui-spinner"></span>Looking in older records</div>'); timer = setTimeout(end, slow); } else end();
+  }
+  nav.refresh(); say();
+}
+let told; const say = () => { clearTimeout(told); told = setTimeout(() => ui.say(shown[0]?.typed && box.value.trim() ? `${shown[0].read}: ${shown[0].out ?? shown[0].no}${shown[0].note ? `. ${shown[0].note}` : ''}` : hits.querySelector('.ui-listbox__none') ? shown.length && shown[0].id !== 'add' ? `Nothing by that name. Did you mean ${shown[0].name}?` : shown.length ? `Nothing found. Enter adds ${box.value.trim()} as a patient` : 'Nothing found' : shown.length === 1 ? '1 result' : `${shown.length} results`), 500); };
+hits.addEventListener('ui:active', (e) => { const t = shown[e.detail.option?.dataset.i]; const now = !!t && t === live; $('#also').hidden = !now; $('#verb').textContent = t?.kind === 'answer' ? (now ? 'Copy answer' : 'Change this sum') : !t ? (shown[0]?.no ? 'No answer' : '') || (shown.length ? 'Not allowed' : hits.querySelector('.looking') ? 'Looking' : 'Nothing found') : t.kind === 'do' ? 'Run' : `Open ${KIND[t.kind].toLowerCase()}`; });
+function pick(t) {
+  if (!t) return; clearTimeout(told); clearTimeout(timer);
+  if (t.kind === 'answer' && t !== live) { ui.write(box, t.typed); show(); box.focus(); return; } // an old answer comes back as its sum
+  palette.close(); if (t.kind === 'answer') { kept.unshift(...kept.splice(0).filter((k) => k.typed !== t.typed)); kept.unshift(t); copy(t); return; }
+  if (t.kind !== 'do') { if (!t.older) recent.unshift(...recent.splice(0).filter((r) => r !== t)), recent.unshift(t); go(t); return; }
+  t.run(); if (t.key && !t.told && matchMedia('(min-width: 861px) and (hover: hover)').matches) { // no keys to teach on a phone
+    t.told = true; ui.toast(`Next time, just press ${t.key.toUpperCase()}`, { kind: 'info' }); }
+}
+box.addEventListener('input', () => show(ui.state === 'slow' ? 4000 : 500));
+/* Shift + Enter puts the answer into the box, to go on with it */
+box.addEventListener('keydown', (e) => { if (e.key !== 'Enter' || !e.shiftKey) return; const t = shown[nav.active?.dataset.i]; if (!t || t !== live) return; e.preventDefault(); e.stopImmediatePropagation(); if (/^-?[\d.]+$/.test(t.copy)) { kept.unshift(t); const [, u] = t.out.match(/^[^a-z°]*([a-z°].*)$/i) ?? []; ui.write(box, t.copy + (u ? ` ${u}` : ' ')); show(); } }, true);
+/* Escape clears the words first, then closes */
+box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.value) { e.preventDefault(); box.value = ''; show(); } });
+$$('[data-open]').forEach((b) => b.addEventListener('click', () => { if (palette.open) return palette.close(); box.value = ''; show(); ui.open(palette, b); }));
+palette.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+k')) { e.preventDefault(); palette.close(); } });
+document.addEventListener('keydown', (e) => { if ($('dialog[open]') || e.metaKey || e.ctrlKey || e.altKey || e.target.matches('input, textarea')) return; DO.find((a) => a.key === e.key.toLowerCase())?.run(); if (DO.some((a) => a.key === e.key.toLowerCase())) e.preventDefault(); });
+const EXAMPLE = { default: '3 x 92 + 10%', currency: '120 usd in aud', time: '3pm london', 'cannot': '82 kg in cm', words: 'ond' };
+draw(); box.value = EXAMPLE[ui.state] ?? '';
+addEventListener('load', () => { ui.open(palette, $$('[data-open]').find((b) => b.offsetParent)); show(); });
+</script>
+</body>
+</html>

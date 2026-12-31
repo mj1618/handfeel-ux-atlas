@@ -4,7 +4,7 @@
 Put a list in the order that answers the question, and see which order it is in.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 74 of 100, which is how likely a normal product needs this. Also called: sort by, sort menu, sort dropdown, order by, sortable table, column sorting, multi-sort, multi-column sort, sort order, ascending descending, relevance sort, best match, default sort order.
+7 options, most useful first. Usefulness 74 of 100, which is how likely a normal product needs this. Also called: sort by, sort menu, sort dropdown, order by, sortable table, column sorting, multi-sort, multi-column sort, sort order, ascending descending, relevance sort, best match, default sort order, sort once, keep sorted, manual sort, static sort, turn off automatic sorting, save row positions, rows jump while editing, sort then reorder by hand.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If there are more than about 5 facts to sort by, and both directions make sense: **Sort field with a direction button** (`field-and-direction`). Six facts and two directions are 8 choices apart and 12 in one menu.
 - If many rows share the same first value, such as a status, and the order inside it matters: **Sort by several columns** (`sort-by-several`). First status, then promised date. No single order can say that.
 - If two to four orders are used all the time, and there is room above the list: **Sort tabs** (`sort-tabs`). Every order is in sight, and one press changes it.
+- If people edit the rows while they are sorted, or want to move some by hand afterwards: **Sort once, rows stay** (`sort-once-rows-stay`). The row in hand stays where it is, and "Sort again" puts things right when they are done.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Best match, with the reason | None, 2 for another | Name plus reason per row | Points | The product | The same |
 | Sort field with a direction button | 1 for direction, 2 for field | Field and direction apart | 1 | The person | Two buttons, full width |
 | Sort by several columns | 3 to 5 per level | Numbered headings and a sentence | Up to 4 | The person, once | Rows of two menus |
+| Sort once, rows stay | 2, then 1 to repeat | A sentence above the table | 1, then by hand | The person, once | The same, with grips |
 | Sort tabs | 1 | Selected tab | 1 | The person, from few | Two rows, or a strip |
 
 ## Options
@@ -54,7 +56,12 @@ One menu chooses what to sort by. A button beside it turns the order round. Best
 Rows of column and direction, dragged into order: first status, then total. Best for: Long tables with many equal values, used by people who work in them every day. Avoid when: Newcomers or short lists. One order and a filter do it faster.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting/sort-by-several.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/sorting/previews/sort-by-several.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/sorting/previews/sort-by-several-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/sorting/sort-by-several.html)
 
-### 6. Sort tabs (`sort-tabs`)
+### 6. Sort once, rows stay (`sort-once-rows-stay`)
+
+The sort runs once when you press it. After that rows stay put while you edit or drag them. Best for: Tables people edit or put in order by hand: packing lists, task lists, price lists, stock counts. Avoid when: The table is only read, or new rows must appear in the right place by themselves.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting/sort-once-rows-stay.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/sorting/previews/sort-once-rows-stay.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/sorting/previews/sort-once-rows-stay-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/sorting/sort-once-rows-stay.html)
+
+### 7. Sort tabs (`sort-tabs`)
 
 Two to four orders stand above the list as tabs or chips. One press changes the order. Best for: Feeds, communities, product lists and anything where people switch between a few orders often. Avoid when: More than 4 orders, or filters in the same place that look alike.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting/sort-tabs.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/sorting/previews/sort-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/sorting/previews/sort-tabs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/sorting/sort-tabs.html)
@@ -73,9 +80,10 @@ Two to four orders stand above the list as tabs or chips. One press changes the 
 - Statuses in the order of the alphabet instead of the order of the work
 - Sort choices that look like filters: people think the other rows are hidden
 - Keeping the scroll position after a new sort, so people land in the middle
+- A row that jumps away while somebody is still editing it, because the sort runs at every change
 
 ## Often used with it
 
-[Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Toolbars over tables and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-toolbars.md), [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Saved views and columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md)
+[Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Toolbars over tables and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-toolbars.md), [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Saved views and columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=sorting. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting.json

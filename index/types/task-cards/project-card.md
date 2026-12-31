@@ -3,7 +3,7 @@
 
 Name, state, the latest update in one sentence, progress, end date and people of one project.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Overviews of 3 to 30 projects for owners, team leads and customers.
