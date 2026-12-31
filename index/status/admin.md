@@ -318,16 +318,16 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Committed spend tracker `commitment-tracker` | component | 22 | built | `usage-cost-reports` | 1 of 2 | How much of a yearly contract is used |
 | Turn an account into another kind `convert-account-kind` | flow | 22 | built | `account-changes` | 1 of 3 | Personal to business, user to shared, child to adult: what changes and what is asked |
 | Give the same access as a colleague `copy-access-from-person` | component | 22 | built | `permissions` | 1 of 3 | Set up a person by copying somebody's rights, after seeing the difference |
-| Personal data marking `data-classification` | component | 22 | mapped |  | 0 of 3 | Mark which fields hold private data and who sees them |
+| Personal data marking `data-classification` | component | 22 | built | `data-protection-rules` | 3 of 3 | Mark which fields hold private data and who sees them |
 | Display settings `display-arrangement` | page | 22 | mapped |  | 0 of 2 | Resolution, brightness and how screens sit together |
 | Exception to a rule with an end date `exception-with-expiry` | flow | 22 | built | `risk-and-compliance` | 1 of 3 | Accept a risk or allow a breach of policy for now: reason, who agreed, until when |
 | Hotspot settings `hotspot` | component | 22 | built | `wifi-and-vpn` | 1 of 2 | Share my connection with a name and password |
 | Lifetime offer `lifetime-offer` | component | 22 | built | `paywalls` | 1 of 1 | Pay once instead of every month |
 | Things without an owner `ownerless-records` | screen | 22 | built | `team-members` | 1 of 3 | Groups, automations and files whose owner has left: find each a new one |
 | Theme and accent settings of the system `personalisation-page` | page | 22 | reviewed | `profile-security` | 1 of 4 | Colours, icons and cursor of a device |
-| Policy text generator `policy-generator` | flow | 22 | mapped |  | 0 of 1 | Answer questions and get a privacy or terms text |
+| Policy text generator `policy-generator` | flow | 22 | built | `data-protection-rules` | 1 of 1 | Answer questions and get a privacy or terms text |
 | Publish an app in the marketplace `publish-app` | flow | 22 | built | `developer-apps` | 1 of 2 | Describe an add-on, send it for review and follow it |
-| Records retention schedule `records-retention` | screen | 22 | mapped |  | 0 of 0 | Which papers are kept how long, then destroyed |
+| Records retention schedule `records-retention` | screen | 22 | built | `data-protection-rules` | 2 of 2 | Which papers are kept how long, then destroyed |
 | Report-only mode for a rule `rule-report-only-mode` | component | 22 | built | `device-access-rules` | 1 of 4 | A rule runs on real cases and only notes what it would have done |
 | Update rollout in waves `staged-rollout` | page | 22 | built | `experiments-rollouts` | 0 of 2 | Give an update to a few first and stop if it breaks |
 | Trial switch on a paywall `trial-switch-on-a-paywall` | component | 22 | built | `paywalls` | 1 of 1 | Turns the trial on and shows the price after |

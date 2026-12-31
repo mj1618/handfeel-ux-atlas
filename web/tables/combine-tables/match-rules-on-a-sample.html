@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match rules tested on a sample</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .ui-table td.new, .ui-table th.new { background: var(--wash-accent); }
+  .none { color: var(--text-muted); }
+  h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); }
+  .ui-tablewrap--scroll .ui-table td:not(.is-pin) { white-space: nowrap; }
+  @media (max-width: 640px) { .ui-table .is-pin { min-width: 128px; } }
+.split { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); min-height: 100vh; } .split > * { min-width: 0; }
+  .rules { padding: 24px; border-right: 1px solid var(--line-press); display: grid; gap: 18px; align-content: start; } .rules ol { list-style: none; margin: 0; padding: 0; } .rules li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } .rules li:last-child { border-bottom: 1px solid var(--line); } .rules li .ui-segment { grid-column: 1 / -1; justify-self: start; margin-left: 26px; } .rules .mv { display: flex; }
+  .out { padding: 24px; } .out h2 { margin: 0 0 14px; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); } .out td { vertical-align: middle; } .out .ui-select { max-width: 260px; } .ask { background: color-mix(in oklab, var(--warn) 14%, var(--surface)); }
+  @media (max-width: 960px) { .split { display: block; } .rules { padding: 16px; border-right: 0; border-bottom: 1px solid var(--line-press); } .out { padding: 16px; } }
+</style>
+</head>
+<body>
+<div class="split"><section class="rules" aria-label="Rules"><div><h1>How do we know it is the same customer?</h1><p class="ui-muted" style="margin:6px 0 0">The first rule that fits decides.</p></div><ol id="r"></ol>
+  <div class="ui-field"><label class="ui-label" for="no">If nothing fits</label><span class="ui-select"><select id="no"><option value="add">Add as a new customer</option><option value="skip">Skip the row</option></select></span></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Use these rules</button></section>
+<section class="out" aria-label="Test on 13 rows"><h2 id="n" aria-live="polite"></h2><div class="ui-tablewrap"><table class="ui-table ui-table--compact ui-table--reflow"><thead><tr><th>In the file</th><th>Your customer</th><th>Found by</th></tr></thead><tbody id="t"></tbody></table></div></section></div>
+<script>
+/* Two lists of the same customers: ours, and the one from the accounting app */
+const $ = id => document.getElementById(id), esc = ui.escape;
+const A = { name: 'Customers', cols: ['No.', 'Name', 'Email', 'Suburb'], rows: [
+  ['C-1001', 'Bellbird Primary School', 'office@bellbird.example', 'Fitzroy'], ['C-1002', 'Okafor and Daughters', 'hello@okafor.example', 'Carlton'],
+  ['C-1003', 'Harbour Dental Care', 'desk@harbourdental.example', 'Docklands'], ['C-1004', 'Lindqvist Architects', 'studio@lindqvist.example', 'Richmond'],
+  ['C-1005', 'Corner Street Café', 'orders@cornerstreet.example', 'Fitzroy'], ['C-1006', 'Weller Joinery', 'tomas@weller.example', 'Brunswick'],
+  ['C-1007', 'Marchetti Physiotherapy', 'front@marchetti.example', 'Kew'], ['C-1008', 'Pell Rowe Accountants', 'team@pellrowe.example', 'Richmond'],
+  ['C-1009', 'Northcote Community Library and Learning Centre', 'library@northcote.example', 'Northcote'], ['C-1010', 'Sorensen Travel', 'annika@sorensen.example', 'Carlton'],
+  ['C-1011', 'Raghunathan Law', 'office@raghunathan.example', 'Docklands'], ['C-1012', 'Osei Catering', 'malik@osei.example', 'Brunswick']] };
+const B = { name: 'Accounts', cols: ['Code', 'Company', 'Contact email', 'Terms', 'Credit limit', 'Owes'], rows: [
+  ['C-1001', 'Bellbird Primary School', 'accounts@bellbird.example', '30 days', 10000, 4290], ['C-1002', 'Okafor & Daughters', 'hello@okafor.example', '14 days', 5000, 0],
+  ['C1003', 'Harbour Dental Care', 'desk@harbourdental.example', '30 days', 8000, 1265.4], ['C-1004', 'Lindqvist Architects', 'studio@lindqvist.example', '30 days', 15000, 6120],
+  ['C-1005', 'Corner Street Cafe', 'orders@cornerstreet.example', '7 days', 2000, 318.4], ['C-1006', 'Weller Joinery Pty Ltd', 'tomas@weller.example', '14 days', 4000, 0],
+  ['C-1008', 'Pell Rowe Accountants', 'team@pellrowe.example', '30 days', 12000, 2210], ['C-1009', 'Northcote Library', 'library@northcote.example', '45 days', 20000, 940],
+  ['C-1010', 'Sorensen Travel', 'annika@sorensen.example', '14 days', 6000, 0], ['C-1011', 'Raghunathan Law', 'office@raghunathan.example', '30 days', 10000, 3875.5],
+  ['C-0940', 'Fernhill Motors', 'parts@fernhill.example', '30 days', 3000, 0]] };
+const cell = (v, c) => v === undefined || v === null || v === '' ? '<span class="none">empty</span>' : typeof v === 'number' ? (c === 'Credit limit' ? '$' + v.toLocaleString('en-AU') : ui.money(v)) : esc(v);
+const isNum = c => ['Credit limit', 'Owes'].includes(c);
+/* Every pair of rows whose chosen columns are the same */
+function join(on) { const pairs = []; A.rows.forEach((a, i) => B.rows.forEach((b, j) => { if (on.length && on.every(([x, y]) => String(a[x]).toLowerCase() === String(b[y]).toLowerCase())) pairs.push([i, j]); }));
+  const a = new Set(pairs.map(p => p[0])), b = new Set(pairs.map(p => p[1])); return { pairs, onlyA: A.rows.map((_, i) => i).filter(i => !a.has(i)), onlyB: B.rows.map((_, i) => i).filter(i => !b.has(i)), matched: a.size, twice: pairs.length - a.size }; }
+
+const IN = [...B.rows.map(r => [r[0], r[1], r[2]]), ['', 'Corner Street Catering', ''], ['', 'Raghunathan Law Office', 'new@raghunathan.example']];
+let rules = [['no', 'Number is the same', true], ['mail', 'Email is the same', true], ['name', 'Name is alike', true]], loose = 'alike', none = 'add', pickd = new Map(), before = null;
+if (ui.state === 'one-rule') rules = [['no', 'Number is the same', true], ['mail', 'Email is the same', false], ['name', 'Name is alike', false]]; if (ui.state === 'too-loose') { rules = [rules[2], rules[0], rules[1]]; loose = 'loose'; }
+const words = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, 'and').replace(/pty ltd/g, '').split(/[^a-z0-9]+/).filter(w => w && w !== 'and');
+const close = (a, b) => { const x = words(a), y = words(b), n = x.filter(w => y.includes(w)).length; return loose === 'exact' ? x.join() === y.join() : loose === 'alike' ? n >= Math.min(x.length, y.length) : n > 0; };
+const TEST = { no: (r, a) => r[0] && r[0] === a[0], mail: (r, a) => r[2] && r[2] === a[2], name: (r, a) => close(r[1], a[1]) }, BY = { no: 'Same number', mail: 'Same email', name: 'Name is alike' };
+const find = r => { for (const [k, , on] of rules) if (on) { const hit = A.rows.map((a, i) => i).filter(i => TEST[k](r, A.rows[i])); if (hit.length) return { k, hit }; } return { hit: [] }; };
+function drawRules() { $('r').innerHTML = rules.map(([k, t, on], i) => `<li data-k="${k}"><label class="ui-choice"><input class="ui-check" type="checkbox"${on ? ' checked' : ''}><span>${t}</span></label><span class="mv"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-mv="-1" aria-label="Move ${t} up"${i ? '' : ' disabled'}>${ui.icon('arrow-up', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-mv="1" aria-label="Move ${t} down"${i < 2 ? '' : ' disabled'}>${ui.icon('arrow-down', 'sm')}</button></span>${k === 'name' && on ? `<span class="ui-segment" role="group" aria-label="How alike">${[['exact', 'Exactly'], ['alike', 'Alike'], ['loose', 'One word']].map(([v, l]) => `<button data-value="${v}" aria-pressed="${v === loose}">${l}</button>`).join('')}</span>` : ''}</li>`).join(''); }
+function draw() { const res = IN.map(find), key = res.map(x => x.hit.join()), up = res.filter((x, i) => x.hit.length === 1 || pickd.has(i)).length, ask = res.filter((x, i) => x.hit.length > 1 && !pickd.has(i)).length, nw = res.filter(x => !x.hit.length).length;
+  $('n').textContent = [`${up} found`, ask && `${ask} to choose`, nw && `${nw} ${none === 'add' ? 'new' : 'skipped'}`].filter(Boolean).join(', ');
+  const order = res.map((x, i) => [x.hit.length > 1 && !pickd.has(i) ? 0 : !x.hit.length ? 1 : x.k === 'name' ? 2 : x.k === 'mail' ? 3 : 4, i]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  $('t').innerHTML = order.map(([, i]) => { const r = IN[i], x = res[i], many = x.hit.length > 1, ch = before && before[i] !== key[i]; return `<tr data-i="${i}"${many && !pickd.has(i) ? ' class="ask"' : ''}><td data-m="title"><span class="ui-two ui-two--wrap"><span>${esc(r[1])}</span><small>${esc([r[0], r[2]].filter(Boolean).join(', ') || 'No number, no email')}</small></span></td><td data-m="meta">${many ? `<span class="ui-select ui-select--sm"><select aria-label="Which customer is ${esc(r[1])}"><option value="">${x.hit.length} possible, choose</option>${x.hit.map(k => `<option value="${k}"${pickd.get(i) === k ? ' selected' : ''}>${esc(A.rows[k][1])}</option>`).join('')}</select></span>` : x.hit.length ? `<span class="ui-two ui-two--wrap"><span>${esc(A.rows[x.hit[0]][1])}</span><small>${A.rows[x.hit[0]][0]}, ${esc(A.rows[x.hit[0]][2])}</small></span>` : `<b>${none === 'add' ? 'New customer' : 'Skipped'}</b>`}</td><td data-m="status">${x.k ? BY[x.k] : 'Nothing fits'}${ch ? ' <span class="ui-badge ui-badge--accent">Changed</span>' : ''}</td></tr>`; }).join('');
+  return key; }
+const change = fn => { before = IN.map(r => find(r).hit.join()); fn(); pickd.clear(); draw(); };
+$('r').addEventListener('change', e => { const k = e.target.closest('li')?.dataset.k; if (e.target.matches('.ui-check')) { change(() => rules.find(r => r[0] === k)[2] = e.target.checked); if (k === 'name') { drawRules(); $('r').querySelector('[data-k=name] input').focus(); } } });
+$('r').addEventListener('ui:change', e => { if (e.detail?.value && e.target.closest('.ui-segment')) change(() => loose = e.detail.value); });
+$('r').addEventListener('click', e => { const b = e.target.closest('[data-mv]'); if (!b) return; const k = b.closest('li').dataset.k, i = rules.findIndex(r => r[0] === k), j2 = i + +b.dataset.mv; change(() => rules.splice(j2, 0, rules.splice(i, 1)[0])); drawRules(); const li = $('r').querySelector(`[data-k=${k}]`); (li.querySelector(`[data-mv="${b.dataset.mv}"]:not(:disabled)`) || li.querySelector('[data-mv]:not(:disabled)')).focus(); });
+$('no').onchange = () => { none = $('no').value; draw(); };
+$('t').onchange = e => { const i = +e.target.closest('tr').dataset.i; e.target.value ? pickd.set(i, +e.target.value) : pickd.delete(i); before = null; draw(); $('t').querySelector(`[data-i="${i}"] select`)?.focus(); };
+$('go').onclick = () => { $('go').disabled = true; $('go').textContent = 'Saved'; ui.toast('Rules saved for every import from the accounting app', { action: 'Undo', onAction() { $('go').disabled = false; $('go').textContent = 'Use these rules'; } }); };
+drawRules(); draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block your name and style in prompts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pg { max-width: 760px; margin-inline: auto; width: 100%; } .ans { border-radius: var(--r-lg); padding: var(--sp-4); background: var(--surface); border: 1px solid var(--line); display: grid; gap: var(--sp-2); } .ans b { display: flex; gap: var(--sp-2); align-items: center; } .ans p { margin: 0; } .ans q { quotes: none; } .ans.is-stop b .ui-icon { color: var(--bad); } .ans mark { font-weight: 600; }
+.log { list-style: none; margin: 0; padding: 0; } .log li { display: flex; gap: var(--sp-3); border-top: 1px solid var(--line); padding: var(--sp-3) 0; } .log li:first-child { border: 0; } .log span:first-child { flex: 1; min-width: 0; } .try { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); } .sugg { margin: var(--sp-2) 0 0; }
+</style>
+</head>
+<body>
+<main class="ui-page pg">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Your name in AI prompts</h1></div></header>
+  <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Who may use your name in a prompt" id="who">
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="none" checked><span class="ui-choice__text"><span>Nobody may use my name</span><span class="ui-small ui-muted">The picture maker refuses prompts such as “in the style of Imogen Kerr”</span></span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="me"><span class="ui-choice__text"><span>Only I may</span><span class="ui-small ui-muted">For your own drafts, when you are signed in</span></span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="all"><span class="ui-choice__text"><span>Everybody may</span></span></label></div>
+  <div class="ui-field" id="nf"><label class="ui-label" for="nm">Names that are blocked</label>
+    <div class="ui-combo" data-ui-combo data-ui-multi data-ui-create id="names"><div class="ui-control"><input class="ui-input" id="nm" placeholder="Add a name"></div><div class="ui-listbox" role="listbox" aria-label="Names"><div class="ui-option" role="option" aria-selected="true" data-value="Imogen Kerr"><span>Imogen Kerr</span></div><div class="ui-option" role="option" aria-selected="true" data-value="imogenkerr"><span>imogenkerr</span></div><div class="ui-option" role="option" data-value="Kerr prints"><span>Kerr prints</span></div></div></div>
+    <p class="ui-help">Capitals, spaces and one wrong letter are caught too.</p></div>
+  <section><div class="ui-heading ui-heading--rule"><h2>Try a prompt</h2></div><div class="ui-field"><label class="ui-sr" for="pr">Prompt</label><textarea class="ui-textarea" id="pr" rows="2">A harbour at dusk in the style of Imogen Ker</textarea></div>
+    <div class="try" id="try"><button class="ui-btn ui-btn--sm">Two pears, imogenkerr look</button><button class="ui-btn ui-btn--sm">Flat boats in blue and orange, no outlines</button></div>
+    <div class="ans" id="ans" role="status" style="margin-top:var(--sp-4)"></div></section>
+  <section id="ls"><div class="ui-heading ui-heading--rule"><h2 id="lh"></h2></div><ul class="log" id="log"></ul></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+let who = ui.state === 'everybody' ? 'all' : 'none', names = ['Imogen Kerr', 'imogenkerr'];
+if (ui.state === 'goes-through') $('pr').value = 'Flat boats in blue and orange, no outlines';
+const LOG = ui.state === 'nothing-stopped' ? [] : [['Tea towel pattern, Imogen Kerr style', '27 Dec'], ['Fox in a forest by imogen kerr, 4k', '26 Dec'], ['Kitchen poster like ImogenKerr', '23 Dec'], ['Christmas card, imogen kerr colours', '19 Dec']];
+const near = (a, b) => { if (a === b) return true; if (b.length < 6 || Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++; const x = a.slice(i), y = b.slice(i); return x.slice(1) === y.slice(1) || x === y.slice(1) || x.slice(1) === y; };
+/* looks at every run of one to four words, without spaces and marks */
+function hit(text) { const w = [...text.matchAll(/[\p{L}\p{N}]+/gu)].map((m) => ({ t: m[0].toLowerCase(), a: m.index, b: m.index + m[0].length })); let best = null; for (const n of names) { const k = n.toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''); if (!k) continue; for (let i = 0; i < w.length; i++) for (let j = i; j < Math.min(w.length, i + 4); j++) { const run = w.slice(i, j + 1).map((x) => x.t).join(''); if (near(run, k) && (!best || run === k)) best = { a: w[i].a, b: w[j].b, n, exact: run === k }; } } return best; }
+const mk = (t, h) => h ? `${esc(t.slice(0, h.a))}<mark>${esc(t.slice(h.a, h.b))}</mark>${esc(t.slice(h.b))}` : esc(t);
+function test() { const t = $('pr').value.trim(), h = t && hit(t), a = $('ans'); a.classList.toggle('is-stop', !!h && who !== 'all');
+  a.innerHTML = !t ? '<p class="ui-muted">Type a prompt to see what would happen.</p>' : h && who !== 'all' ? `<b>${ui.icon('x-circle')}${who === 'me' ? 'Stopped for others, works for you' : 'Stopped'}</b><p><q>${mk(t, h)}</q></p><p class="ui-small ui-muted">${h.exact ? '' : `Read as ${esc(h.n)}. `}People see: “This artist does not allow her name in prompts. Describe the picture instead.”</p>` : `<b>${ui.icon('check')}Goes through</b><p class="ui-small ui-muted">${h ? 'You allow everybody to use your name.' : 'Your name is not in it. A style described in other words cannot be stopped.'}</p>`; }
+function draw() { $('who').querySelector(`[value="${who}"]`).checked = true; $('nf').hidden = who === 'all'; $('ls').hidden = who === 'all'; $('lh').textContent = LOG.length ? 'Stopped 38 times this month' : 'Nothing stopped yet'; $('log').innerHTML = LOG.length ? LOG.map(([t, d]) => `<li><span>${mk(t, hit(t))}</span><span class="ui-muted ui-num">${d}</span></li>`).join('') : '<li class="ui-muted">Prompts with your name will be listed here, without who wrote them.</li>'; test(); }
+$('who').addEventListener('change', (e) => { const old = who; who = e.target.value; draw(); ui.toast({ none: 'Your name is blocked', me: 'Only you can use your name', all: 'Everybody can use your name' }[who], { action: 'Undo', onAction() { who = old; draw(); } }); });
+$('names').addEventListener('ui:change', (e) => { names = e.detail.chosen.map((c) => c.label || c.value); draw(); });
+$('pr').addEventListener('input', test); $('try').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { ui.write($('pr'), b.textContent); test(); } });
+draw();
+</script>
+</body>
+</html>

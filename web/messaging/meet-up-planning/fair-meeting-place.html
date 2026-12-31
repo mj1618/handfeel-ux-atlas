@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fair meeting place by travel time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, p { margin: 0; }
+  .stage { max-width: 1120px; margin-inline: auto; padding: var(--sp-8) var(--sp-6) 72px; font-size: var(--fs-14); }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-5); margin-bottom: var(--sp-5); } h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8); align-items: start; }
+  .map { display: block; width: 100%; border-radius: var(--r-lg); background: var(--surface-2); } .map .w { fill: color-mix(in oklab, var(--info) 14%, var(--surface)); } .map .r { fill: none; stroke: var(--surface); stroke-width: 6; } .map .l { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; } .map .me { fill: var(--surface); stroke: var(--line-field); stroke-width: 1.5; } .map text { font-size: 12px; font-weight: 600; fill: var(--text); text-anchor: middle; } .map .pl { fill: var(--text-muted); } .map .pl.on { fill: var(--accent); } .map .nm { font-size: 13px; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+  .pls { list-style: none; margin: 0; padding: 0; } .pls li { border-bottom: 1px solid var(--line); }
+  .pl-b { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; padding: var(--sp-3) 0; cursor: pointer; } .pl-b b { font-size: var(--fs-16); line-height: 24px; } .pl-b small { grid-column: 2; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .pl-b .m { grid-column: 3; grid-row: 1 / 3; text-align: right; } .m strong { display: block; font-size: var(--fs-16); line-height: 24px; white-space: nowrap; } .m span { color: var(--text-muted); font-size: var(--fs-13); }
+  .tb { list-style: none; margin: 0 0 var(--sp-4) 32px; padding: 0; display: grid; gap: 6px; } .tb li { display: grid; grid-template-columns: 76px minmax(0, 1fr) 118px; gap: var(--sp-3); align-items: center; border: 0; font-size: var(--fs-13); } .tb i { display: block; height: 8px; border-radius: 4px; background: var(--c1); } .tb .is-max i { background: var(--c2); } .tb li > :last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-5); }
+  .ppl { margin-top: var(--sp-4); } .ppl .ui-heading { margin-bottom: 0; } .per { display: grid; grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--sp-3); align-items: center; padding: 6px 0; }
+  .done { padding: var(--sp-6); border-radius: var(--r-lg); background: var(--wash-accent); } .done h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .done ul { list-style: none; margin: var(--sp-4) 0; padding: 0; } .done li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 6px 0; border-bottom: 1px solid var(--line); } .done li b { white-space: nowrap; }
+  .out { display: flex; gap: 8px; margin-bottom: var(--sp-3); } .out svg { flex: none; margin-top: 2px; color: var(--warn); }
+  @media (max-width: 860px) { .stage { padding: var(--sp-6) var(--sp-4) 72px; } .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .res { order: -1; } .top .ui-segment { width: 100%; } .top .ui-segment button { flex: 1; } .tb { margin-left: 0; } }
+</style>
+</head>
+<body>
+<main class="stage"><div class="top"><h1 id="h" tabindex="-1">Where should we meet?</h1><span class="ui-segment" role="group" aria-label="What counts as fair" id="fair"><button type="button" aria-pressed="true" data-value="max">Nobody travels long</button><button type="button" aria-pressed="false" data-value="sum">Least in total</button></span></div>
+  <div class="two"><div><div id="map"></div>
+      <section class="ppl" aria-labelledby="ph"><div class="ui-heading"><h2 id="ph">Where people start</h2></div><div id="ppl"></div></section></div>
+    <section class="res" id="res" aria-label="Places"></section></div></main>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, esc = ui.escape;
+const SUB = { Fitzroy: [96, 92], Northcote: [170, 46], Brunswick: [60, 150], Carlton: [150, 150], Footscray: [44, 250], 'St Kilda': [230, 300], Richmond: [262, 170], 'Box Hill': [420, 120], Geelong: [30, 390] };
+const HOW = { car: ['By car', 6, .20], train: ['By train', 12, .15], bike: ['By bike', 3, .34] };
+let P = [['Imogen', 'IK', 'Fitzroy', 'train'], ['Priya', 'PR', 'Richmond', 'train'], ['Tom', 'TB', 'Footscray', 'car'], ['Rosa', 'RD', 'St Kilda', 'bike'], ['Yuki', 'YT', 'Box Hill', 'train']].map(([n, i, s, h]) => ({ n, i, s, h }));
+if (S === 'start-missing') P[4].s = ''; if (S === 'one-far-away') Object.assign(P[2], { s: 'Geelong' });
+const PL = [['Riverside Cafe', 'Coffee and cakes, tables for 8', [206, 196]], ['Carlton Market Hall', 'Food stalls, no booking', [142, 128]], ['Harbour Kitchen', 'Lunch, book by Thursday', [120, 262]], ['The Garden Room, Hawthorn', 'Lunch, quiet', [330, 176]]].map(([n, w, at]) => ({ n, w, at }));
+let by = 'max', on = null, done = S === 'chosen';
+const min = (p, pl) => { const a = SUB[p.s], [, base, f] = HOW[p.h]; return Math.round((base + Math.hypot(a[0] - pl.at[0], a[1] - pl.at[1]) * f) / 5) * 5 || 5; };
+const clock = m => { const t = 600 - m; return `${t / 60 | 0}:${String(t % 60).padStart(2, '0')} am`; };
+function calc() { const q = P.filter(p => p.s); PL.forEach(pl => { pl.t = q.map(p => [p, min(p, pl)]); pl.max = Math.max(...pl.t.map(x => x[1])); pl.sum = pl.t.reduce((a, x) => a + x[1], 0); }); return [...PL].sort((a, b) => by === 'max' ? a.max - b.max || a.sum - b.sum : a.sum - b.sum || a.max - b.max); }
+function draw() {
+  const l = calc(); if (!on || !PL.includes(on)) on = l[0]; const miss = P.filter(p => !p.s), top = l[0];
+  $('map').innerHTML = `<svg class="map" viewBox="0 0 470 ${P.some(p => p.s === 'Geelong') ? 420 : 340}" role="img" aria-label="Map with ${P.length - miss.length} starting points and ${PL.length} places. ${esc(on.n)} is chosen"><path class="w" d="M0 330C90 300 140 340 210 330S330 380 470 340V420H0Z"/><path class="r" d="M0 210C120 170 200 210 280 190S400 130 470 150M150 0C160 100 190 200 240 340M60 0C70 120 40 260 70 330"/>${P.filter(p => p.s).map(p => `<line class="l" x1="${SUB[p.s][0]}" y1="${SUB[p.s][1]}" x2="${on.at[0]}" y2="${on.at[1]}"/>`).join('')}${P.filter(p => p.s).map(p => `<circle class="me" cx="${SUB[p.s][0]}" cy="${SUB[p.s][1]}" r="14"/><text x="${SUB[p.s][0]}" y="${SUB[p.s][1] + 4}">${p.i}</text>`).join('')}${PL.map(pl => `<circle class="pl${pl === on ? ' on' : ''}" cx="${pl.at[0]}" cy="${pl.at[1]}" r="${pl === on ? 9 : 5}"/>`).join('')}<text class="nm" x="${Math.min(380, Math.max(90, on.at[0]))}" y="${on.at[1] + 26}">${esc(on.n)}</text></svg>`;
+  $('h').textContent = done ? 'We meet at ' + on.n : 'Where should we meet?'; $('fair').hidden = done;
+  $('res').innerHTML = done ? `<div class="done"><h2>Saturday 16 January, 10:00 am</h2><p>When to leave, to be there in time:</p><ul>${on.t.map(([p, m]) => `<li><span>${p.n}, ${HOW[p.h][0].toLowerCase()} from ${p.s}</span><b>${clock(m)}</b></li>`).join('')}</ul><p class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" type="button" id="tell">Send everybody their time</button><button class="ui-btn" type="button" id="other">Choose another place</button></p></div>` :
+    (miss.length ? `<p class="out">${ui.icon('alert', 'sm')}<span>${miss.map(p => p.n).join(' and ')} ${miss.length === 1 ? 'is' : 'are'} not counted: no starting point yet.</span></p>` : '') + `<ul class="pls" role="radiogroup" aria-label="Places">${l.map((pl, i) => `<li><label class="pl-b"><input class="ui-radio" type="radio" name="pl" value="${PL.indexOf(pl)}"${pl === on ? ' checked' : ''}><b>${esc(pl.n)}</b><small>${esc(pl.w)}</small><span class="m"><strong>${by === 'max' ? 'Up to ' + pl.max + ' min' : pl.sum + ' min in all'}</strong><span>${i ? '' : by === 'max' ? 'fairest' : 'shortest'}</span></span></label>${pl === on ? `<ul class="tb">${pl.t.map(([p, m]) => `<li class="${m === pl.max ? 'is-max' : ''}"><span>${p.n}</span><i style="width:${m / Math.max(60, pl.max) * 100}%"></i><span>${m} min ${HOW[p.h][0].toLowerCase()}</span></li>`).join('')}</ul>` : ''}</li>`).join('')}</ul><div class="acts"><button class="ui-btn ui-btn--primary" type="button" id="go">Meet at ${esc(on.n)}</button></div><p class="ui-small ui-muted" style="margin-top:12px">Times are estimates for a Saturday morning.</p>`;
+}
+$('ppl').innerHTML = P.map((p, i) => `<div class="per"><span class="ui-avatar ui-avatar--sm ui-avatar--${i + 1}">${p.i}</span><span>${p.n}</span><span class="ui-select"><select data-p="${i}" data-k="s" aria-label="${p.n} starts in"><option value="">Not said yet</option>${Object.keys(SUB).map(s => `<option${s === p.s ? ' selected' : ''}>${s}</option>`).join('')}</select></span><span class="ui-select"><select data-p="${i}" data-k="h" aria-label="${p.n} comes by">${Object.entries(HOW).map(([k, h]) => `<option value="${k}"${k === p.h ? ' selected' : ''}>${h[0]}</option>`).join('')}</select></span></div>`).join('');
+$('ppl').addEventListener('change', e => { const { p, k } = e.target.dataset; if (k === 's' && !e.target.value && P.filter(x => x.s).length < 3) { e.target.value = P[p].s; return ui.toast('At least 2 starting points are needed.', { kind: 'warn' }); } P[p][k] = e.target.value; if (!done) on = null; draw(); ui.say(`Fairest place now: ${on.n}`); });
+$('fair').addEventListener('ui:change', e => { by = e.detail.value; on = null; draw(); });
+$('res').addEventListener('change', e => { if (e.target.name !== 'pl') return; on = PL[e.target.value]; draw(); $('res').querySelector('input:checked').focus({ preventScroll: true }); });
+$('res').addEventListener('click', e => { const id = e.target.closest('button')?.id; if (id === 'go') { done = true; draw(); ui.settle($('res')); $('h').focus(); } if (id === 'other') { done = false; draw(); $('res').querySelector('input:checked').focus(); } if (id === 'tell') { const b = $('tell'); b.className = 'ui-btn ui-btn--done'; b.setAttribute('aria-disabled', 'true'); b.textContent = `Sent to ${on.t.length} people`; } });
+if (S === 'least-in-total') { by = 'sum'; document.querySelectorAll('#fair button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === 'sum')); }
+draw();
+</script>
+</body>
+</html>

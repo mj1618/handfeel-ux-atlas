@@ -1,0 +1,976 @@
+{
+ "id": "combine-tables",
+ "name": "Combining two tables",
+ "section": "tables",
+ "job": "Bring two lists together by what they have in common, and decide which values win.",
+ "summary": "Join by two column menus, leftover rows, circles for the kind, lines, place on a map, match rules and rules per field.",
+ "usefulness": 25,
+ "aka": [
+  "table join",
+  "join tables",
+  "lookup join",
+  "merge queries",
+  "merge tables",
+  "attach by field",
+  "vlookup",
+  "data blending",
+  "join builder",
+  "record matching",
+  "overlay profile",
+  "merge rules",
+  "spatial join",
+  "left join",
+  "upsert"
+ ],
+ "tags": [
+  "tables",
+  "join",
+  "import",
+  "merge",
+  "matching",
+  "data preparation"
+ ],
+ "decide": [
+  {
+   "if": "People want a few columns from another list",
+   "use": "two-column-menus",
+   "because": "Two menus and a count are all it takes. It is the one to start with."
+  },
+  {
+   "if": "The two lists were typed by different people",
+   "use": "matched-and-leftover-rows",
+   "because": "The rows that fit nowhere are the work, and here they are paired one by one."
+  },
+  {
+   "if": "An import updates records that people also edit by hand",
+   "use": "keep-or-replace-per-field",
+   "because": "Each field has its own rule, so a file cannot wipe out a corrected phone number."
+  },
+  {
+   "if": "Records have no number they share",
+   "use": "match-rules-on-a-sample",
+   "because": "Several rules in order, tried on real rows before anything is saved."
+  },
+  {
+   "if": "It matters which rows stay and which go",
+   "use": "venn-join-types",
+   "because": "The circles show how many rows each choice keeps, without words like outer join."
+  },
+  {
+   "if": "Three or more tables, or two columns must match",
+   "use": "lines-between-columns",
+   "because": "All tables and their connections are in one picture."
+  },
+  {
+   "if": "The lists share only where things are",
+   "use": "join-by-location",
+   "because": "An address in a zone is a match too, and the map shows who falls outside."
+  }
+ ],
+ "compare": {
+  "criteria": [
+   "What you decide",
+   "Rows without a match",
+   "More than two tables",
+   "Clear to newcomers",
+   "On a phone",
+   "Work to build"
+  ],
+  "rows": {
+   "two-column-menus": [
+    "Which columns are the same",
+    "Counted, stay empty",
+    "One after another",
+    "High",
+    "Good",
+    "Low"
+   ],
+   "matched-and-leftover-rows": [
+    "What each odd row belongs to",
+    "Paired by hand",
+    "No",
+    "High",
+    "Good",
+    "Medium"
+   ],
+   "keep-or-replace-per-field": [
+    "Which value wins",
+    "Not part of it",
+    "No",
+    "High",
+    "Fair, a long page",
+    "Medium"
+   ],
+   "match-rules-on-a-sample": [
+    "What makes two records the same",
+    "Added as new or skipped",
+    "No",
+    "Medium",
+    "Fair, rules above rows",
+    "Medium: name matching"
+   ],
+   "venn-join-types": [
+    "Which rows stay",
+    "Kept or dropped by group",
+    "No",
+    "Medium: circles need a look",
+    "Good",
+    "Low"
+   ],
+   "lines-between-columns": [
+    "How tables hang together",
+    "Counted, stay empty",
+    "Yes",
+    "Medium",
+    "Fair, tables get narrow",
+    "High: dragging and drawing"
+   ],
+   "join-by-location": [
+    "Which place counts",
+    "Shown on the map",
+    "No",
+    "High",
+    "Good, map above list",
+    "High: map and distances"
+   ]
+  }
+ },
+ "smallVariations": [
+  "A dialog, a side panel or a page of its own",
+  "A table name in front of columns that exist in both lists, such as \"Accounts: Email\"",
+  "Ignoring capitals, spaces and dashes when values are compared",
+  "Updating by itself when the second table changes, or copying once",
+  "The trade names of the joins beside the plain ones, for people who look for them"
+ ],
+ "pitfalls": [
+  "A join that makes rows multiply. When one customer has two accounts, say so and ask: take the first, or a row for each.",
+  "Dropping rows that have no match without a word. Always show how many, and which.",
+  "A match count of 0 without help. Offer the pair of columns that does match.",
+  "An empty value in the file that wipes out a good one. Keep ours unless somebody asks for the opposite.",
+  "Treating C-1003 and C1003 as different, or 0012 and 12 as the same. Compare without dashes, but keep leading zeros.",
+  "Matching people by name alone. Two customers can share a name: ask when more than one fits.",
+  "Changing hundreds of records without a sample first and an Undo after.",
+  "Words such as inner, outer, overlay and key without a plain sentence beside them."
+ ],
+ "usedIn": [
+  "imports-exports",
+  "database-browsers",
+  "duplicate-records"
+ ],
+ "goesWith": [
+  "imports-exports",
+  "data-cleaning",
+  "duplicate-records",
+  "data-tables"
+ ],
+ "sources": [
+  {
+   "title": "Merge queries overview",
+   "url": "https://learn.microsoft.com/en-us/power-query/merge-queries-overview",
+   "publisher": "Microsoft",
+   "howUsed": "Choose a column in each table, several pairs if needed, see the estimated number of matches before saving. Basis for the two menus.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How fuzzy matching works in Power Query",
+   "url": "https://learn.microsoft.com/en-us/power-query/fuzzy-matching",
+   "publisher": "Microsoft",
+   "howUsed": "How alike two texts must be, as a threshold. Background for \"Name is alike\".",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Aggregate, join, or union data",
+   "url": "https://help.tableau.com/current/prep/en-us/prep_combine.htm",
+   "publisher": "Tableau",
+   "howUsed": "Join type by pressing the circles, bars of included and excluded rows, recommended pairs of columns.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Join your data",
+   "url": "https://help.tableau.com/current/pro/desktop/en-us/joining_tables.htm",
+   "publisher": "Tableau",
+   "howUsed": "Tables dragged on to a canvas, and columns that must hold the same kind of data.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Vector general: joins",
+   "url": "https://docs.qgis.org/3.40/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html",
+   "publisher": "QGIS",
+   "howUsed": "Join by field and by location: inside, touching; a row for each match or only the first; discard what has none; a prefix for joined fields.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Spatial Join",
+   "url": "https://pro.arcgis.com/en/pro-app/latest/tool-reference/analysis/spatial-join.htm",
+   "publisher": "Esri",
+   "howUsed": "Nearest as a match option, and points that lie in several areas count once for each.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Batch importing MARC records",
+   "url": "https://docs.evergreen-ils.org/docs/latest/cataloging/batch_importing_MARC.html",
+   "publisher": "Evergreen",
+   "howUsed": "Match sets with a weight for each point, and overlay profiles that preserve, replace or add single fields.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "CSV import extension",
+   "url": "https://support.airtable.com/docs/csv-import-extension",
+   "publisher": "Airtable",
+   "howUsed": "Merge with existing records by a chosen field, skip blank values, and what happens when a value occurs twice.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Understand the import tool",
+   "url": "https://knowledge.hubspot.com/import-and-export/understand-the-import-tool",
+   "publisher": "HubSpot",
+   "howUsed": "An import that creates new records and updates existing ones.",
+   "accessed": "2026-12-31",
+   "verified": true
+  }
+ ],
+ "variants": [
+  {
+   "id": "two-column-menus",
+   "name": "Join with two column menus",
+   "usefulness": 25,
+   "idea": "Pick the column that is the same in both tables, tick what to add, and see how many match.",
+   "bestFor": "Adding a few columns from one other list, when both share a number or an email.",
+   "avoidWhen": "The values are written differently in the two lists, or three tables are involved.",
+   "tradeoffs": {
+    "gains": [
+     "Three choices, all on one screen",
+     "The number of matches is known before anything is added",
+     "Everybody knows menus and tick boxes"
+    ],
+    "costs": [
+     "Rows without a match are counted, not solved",
+     "One pair of columns at a time"
+    ]
+   },
+   "seenIn": [
+    "Microsoft Power Query",
+    "QGIS",
+    "Airtable"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Heading: \"Add columns from another table\"",
+     "Menu for the other table",
+     "Two menus side by side with an equals sign, each named after its table",
+     "One line of help: an example value from each column, or a better pair",
+     "Tick list of the columns that can come along",
+     "Button with the count: \"Add 2 columns\"",
+     "Right: \"9 of 12 customers match\", one sentence about the rest, then the finished table with the new columns tinted"
+    ],
+    "flow": [
+     "Choose the table. The pair of columns with the most matches is chosen already, and at a tie the first one",
+     "Change a menu if needed. The count and the table follow at once",
+     "Tick the columns to add",
+     "Press the button. A toast confirms it and offers Undo"
+    ],
+    "behaviour": [
+     "Values are compared without regard to capitals",
+     "All rows of the first table stay. Without a match the new columns say \"empty\"",
+     "When another pair matches at least two rows more, the help line offers it: \"Use No. and Code to match 9\"",
+     "When one customer has two accounts, a choice appears: take the first, or a row for each. The sentence then says how the table grows",
+     "The button is off while nothing matches or no column is ticked",
+     "Added columns stay linked to the other table, and say so in their column menu"
+    ],
+    "states": [
+     "9 of 12 match (default)",
+     "Nothing matches: 0 of 12, the reason, and the pair that works",
+     "One customer matches twice"
+    ],
+    "keyboard": [
+     "Tab: menus, ticks, button, table",
+     "Enter in the form: add the columns"
+    ],
+    "phone": "The form comes first, the result below it. The table scrolls sideways with the name pinned.",
+    "a11y": [
+     "Each menu is labelled with the name of its table",
+     "The match count is read out when it changes",
+     "The table region can be focused and scrolled with the keys"
+    ],
+    "copy": [
+     "\"9 of 12 customers match\", not \"75% match rate\"",
+     "\"The other 3 stay in the table, with the new columns empty.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A sheet in three steps: table, column, what to add"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "A dialog over the sheet with both tables as small previews"
+    }
+   ],
+   "alternatives": [
+    "imports-exports/match-check-import",
+    "combine-tables/matched-and-leftover-rows"
+   ],
+   "states": [
+    "default",
+    "nothing-matches",
+    "matches-twice"
+   ],
+   "height": 660,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "combine-tables/venn-join-types",
+     "as": "alternative"
+    },
+    {
+     "ref": "combine-tables/lines-between-columns",
+     "as": "equivalent"
+    }
+   ],
+   "path": "web/tables/combine-tables/two-column-menus.html",
+   "preview": "web/tables/combine-tables/previews/two-column-menus.jpg",
+   "previewSize": [
+    1200,
+    660
+   ],
+   "previewPhone": "web/tables/combine-tables/previews/two-column-menus-phone.jpg"
+  },
+  {
+   "id": "matched-and-leftover-rows",
+   "name": "Join with matched and leftover rows",
+   "usefulness": 23,
+   "idea": "Three counts: matched, only in one list, only in the other. Pair the leftovers by hand.",
+   "bestFor": "Lists that were kept by different people, where every row counts: customers, suppliers, stock, members.",
+   "avoidWhen": "Thousands of leftovers: change the match rules first.",
+   "tradeoffs": {
+    "gains": [
+     "Rows that fit nowhere are in plain sight",
+     "Likely partners are found and explained",
+     "Shows when the join is really finished"
+    ],
+    "costs": [
+     "Work by hand for each odd row",
+     "The shared column must be chosen before"
+    ]
+   },
+   "seenIn": [
+    "Tableau Prep",
+    "QGIS"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Heading with both tables, and which columns were compared",
+     "Three large counts that are also the tabs: Matched, Only in Customers, Only in Accounts",
+     "Leftover row: our record, arrow, the likely partner with the reason below, then Pair them, Find, Keep alone",
+     "Bar at the bottom: how many rows fit nowhere, what will happen to them, and \"Join the tables\""
+    ],
+    "flow": [
+     "The page opens on the leftovers of the first table",
+     "Press \"Pair them\" for a likely partner, or Find to choose from all that are left",
+     "Press \"Keep alone\" when there is no partner. In the other list the button is \"Leave out\"",
+     "The counts change and the next row moves up",
+     "Press \"Join the tables\" at any time"
+    ],
+    "behaviour": [
+     "A partner is proposed when the number is the same without dashes and spaces, or the email or the name is the same",
+     "Find lists only rows that are still free",
+     "A pair made by hand can be taken apart in Matched",
+     "What is left open is not lost: customers stay with empty columns, accounts are left out. The bar says so",
+     "Pairs made by hand are remembered for the next time the lists are joined",
+     "After a pair is made the list takes no press for half a second"
+    ],
+    "states": [
+     "Leftovers of our list (default)",
+     "Matched",
+     "Only in Accounts",
+     "Nothing left: \"Every row has a place.\""
+    ],
+    "keyboard": [
+     "Left and right arrow: between the three counts",
+     "Tab, Enter: the buttons of a row",
+     "Escape: closes Find"
+    ],
+    "phone": "The three counts scroll sideways. Each leftover is a block: record, partner, reason, buttons. The join button is as wide as the screen.",
+    "a11y": [
+     "The counts are tabs with one panel",
+     "Find is a dialog; the focus returns to its button",
+     "After pairing the focus goes to the next row"
+    ],
+    "copy": [
+     "Reasons in words: \"Same number, written without the dash: C1003\"",
+     "\"3 rows fit nowhere yet.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "One leftover per screen, with Pair and Keep alone at the bottom"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Two lists side by side; drag a row on to its partner"
+    }
+   ],
+   "alternatives": [
+    "duplicate-records",
+    "imports-exports/pair-the-people",
+    "combine-tables/match-rules-on-a-sample"
+   ],
+   "states": [
+    "default",
+    "matched",
+    "only-in-accounts",
+    "nothing-left"
+   ],
+   "height": 600,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "combine-tables/two-column-menus",
+     "as": "alternative"
+    },
+    {
+     "ref": "combine-tables/venn-join-types",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/tables/combine-tables/matched-and-leftover-rows.html",
+   "preview": "web/tables/combine-tables/previews/matched-and-leftover-rows.jpg",
+   "previewSize": [
+    1200,
+    600
+   ],
+   "previewPhone": "web/tables/combine-tables/previews/matched-and-leftover-rows-phone.jpg"
+  },
+  {
+   "id": "keep-or-replace-per-field",
+   "name": "Keep, replace or add per field (overlay rules)",
+   "usefulness": 22,
+   "idea": "Each field has a rule: keep ours, replace, fill if empty or add. A real record shows the result.",
+   "bestFor": "Imports and syncs that come again and again into records people also edit by hand.",
+   "avoidWhen": "A first import into an empty list, or two single records to merge.",
+   "tradeoffs": {
+    "gains": [
+     "Good values are safe, field by field",
+     "The result is seen on real records",
+     "Set once, used for every import"
+    ],
+    "costs": [
+     "A menu for each field is work with 60 fields",
+     "Does not decide which records belong together"
+    ]
+   },
+   "seenIn": [
+    "Evergreen",
+    "Airtable"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Heading \"What may an import change?\" and a pager with the customer: \"Bellbird Primary School, 1 of 5\"",
+     "One line for each field: name, menu with the rule, ours now, in the file, after the import",
+     "What will change is bold on a tint, with one word that says why: replaced, added, was empty",
+     "Foot: \"11 values change in 4 of 5 customers\", and \"Update 4 customers\""
+    ],
+    "flow": [
+     "Look at the sample record: the right column is the result",
+     "Change a rule. The result and the count change at once",
+     "Go through a few more customers with the arrows",
+     "Press \"Update 4 customers\". A toast offers Undo"
+    ],
+    "behaviour": [
+     "Rules: Keep ours; Replace; Fill if empty; Add to ours. Add is only offered for fields that hold several values, such as email and tags",
+     "Good start: names keep, contact details add or fill, money and terms replace, because the accounting app knows them",
+     "An empty value in the file never replaces ours, whatever the rule",
+     "Values that differ only in capitals count as the same",
+     "Adding skips what is already there",
+     "The count covers all records of the file, not only the one shown",
+     "More than 12 fields: group them, and let a rule be set for the group",
+     "The rules are saved with the source of the file"
+    ],
+    "states": [
+     "Mixed rules (default)",
+     "The file has an empty value: \"theirs is empty\"",
+     "The file wins everywhere",
+     "Nothing changes: the button is off and says so"
+    ],
+    "keyboard": [
+     "Tab: from menu to menu. Arrow keys change the rule",
+     "Tab to the arrows, Enter: next customer"
+    ],
+    "phone": "Each field is a block: name and menu on one line, ours and the file in small letters, the result in a box below. The button is as wide as the screen.",
+    "a11y": [
+     "Each menu is labelled with its field",
+     "Customer and count are read out when they change",
+     "Changes are bold and named, not only tinted"
+    ],
+    "copy": [
+     "Rules in everyday words, with \"ours\" and \"in the file\"",
+     "The button counts records: \"Update 4 customers\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Only the fields that change, one customer at a time"
+    }
+   ],
+   "alternatives": [
+    "duplicate-records/survivorship-rules",
+    "imports-exports/changes-by-kind",
+    "combine-tables/match-rules-on-a-sample"
+   ],
+   "states": [
+    "default",
+    "empty-value",
+    "incoming-wins",
+    "nothing-changes"
+   ],
+   "height": 620,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/tables/combine-tables/keep-or-replace-per-field.html",
+   "preview": "web/tables/combine-tables/previews/keep-or-replace-per-field.jpg",
+   "previewSize": [
+    1200,
+    620
+   ],
+   "previewPhone": "web/tables/combine-tables/previews/keep-or-replace-per-field-phone.jpg"
+  },
+  {
+   "id": "match-rules-on-a-sample",
+   "name": "Match rules tested on a sample",
+   "usefulness": 21,
+   "idea": "Say what makes two records the same, and see at once which customer each row would find.",
+   "bestFor": "Files without a shared number, or from several sources that write names differently.",
+   "avoidWhen": "Both lists share a clean number: one pair of columns is enough.",
+   "tradeoffs": {
+    "gains": [
+     "Several rules, so one missing number does no harm",
+     "Each row says by which rule it was found",
+     "Too loose a rule shows its mistakes at once"
+    ],
+    "costs": [
+     "Rules in an order take a moment to understand",
+     "A sample may miss rare cases"
+    ]
+   },
+   "seenIn": [
+    "Evergreen",
+    "HubSpot"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Question as heading: \"How do we know it is the same customer?\"",
+     "Rules in order, each with a tick box and arrows to move it",
+     "How alike a name must be: Exactly, Alike, One word",
+     "\"If nothing fits\": add as new, or skip",
+     "Right: \"11 found, 2 new\", then the rows: in the file, your customer, found by"
+    ],
+    "flow": [
+     "Look at the rows on top: these are the doubtful ones",
+     "Turn a rule on or off, move it, or change how alike names must be",
+     "Rows whose answer is new get the mark \"Changed\"",
+     "Choose by hand where two customers are possible",
+     "Press \"Use these rules\""
+    ],
+    "behaviour": [
+     "Rules are tried from the top. The first that finds somebody decides",
+     "When that rule finds several customers, the row asks. It never takes one by itself",
+     "Alike: all words of the shorter name are in the longer one, without accents, \"and\", \"&\" and \"Pty Ltd\"",
+     "Order of rows: to choose, new, found by name, found by email, found by number",
+     "The sample takes rows of each kind from the file, not only the first ones",
+     "Every change of a rule forgets choices made by hand, because they may no longer fit",
+     "The rules are saved with the source of the file and used for the next import"
+    ],
+    "states": [
+     "Three rules (default)",
+     "Only one rule: more new customers",
+     "Too loose: a wrong pair to choose from"
+    ],
+    "keyboard": [
+     "Tab, Space: turn a rule on or off",
+     "Enter on an arrow: move the rule. The focus stays on it"
+    ],
+    "phone": "Rules first, then the count and one card for each row.",
+    "a11y": [
+     "Move buttons name their rule: \"Move Email is the same up\"",
+     "The count is read out after each change",
+     "\"Changed\" is a word, not only a colour"
+    ],
+    "copy": [
+     "Rules as sentences: \"Email is the same\"",
+     "\"2 possible, choose\", never a percentage alone"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Only the doubtful rows, one at a time, with rules fixed at the desk"
+    }
+   ],
+   "alternatives": [
+    "duplicate-records/duplicate-rules",
+    "combine-tables/keep-or-replace-per-field",
+    "imports-exports/see-the-result-first"
+   ],
+   "states": [
+    "default",
+    "one-rule",
+    "too-loose"
+   ],
+   "height": 720,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "combine-tables/matched-and-leftover-rows",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/tables/combine-tables/match-rules-on-a-sample.html",
+   "preview": "web/tables/combine-tables/previews/match-rules-on-a-sample.jpg",
+   "previewSize": [
+    1020,
+    612
+   ],
+   "previewPhone": "web/tables/combine-tables/previews/match-rules-on-a-sample-phone.jpg"
+  },
+  {
+   "id": "venn-join-types",
+   "name": "Join type as circles (Venn diagram)",
+   "usefulness": 20,
+   "idea": "Two circles show how many rows are in one list, the other or both. Press the parts to keep.",
+   "bestFor": "Deciding which rows stay, and lists of what is missing: customers without an account.",
+   "avoidWhen": "Every row must stay anyway, or people only want extra columns.",
+   "tradeoffs": {
+    "gains": [
+     "One picture instead of five trade words",
+     "Real counts in each part",
+     "Finding what is missing is one press"
+    ],
+    "costs": [
+     "Does not show which columns are compared",
+     "Hides that a row may match several times",
+     "Circles are strange to some people"
+    ]
+   },
+   "seenIn": [
+    "Tableau Prep"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Sentence that says what is kept: \"All customers, with their account where there is one\"",
+     "Two overlapping circles named after the tables, with a count and two words in each of the three parts",
+     "Five buttons for the usual choices",
+     "Right: number of rows with the trade name of the join in grey, then the rows"
+    ],
+    "flow": [
+     "Look at the counts",
+     "Press a part of the circles to keep it or drop it, or press one of the usual choices",
+     "Sentence, count and rows change at once"
+    ],
+    "behaviour": [
+     "Kept parts are filled, others are empty. All seven combinations work",
+     "The usual choices: All customers (left join), Only matches (inner join), Everything (full outer join), All accounts (right join), Without a match (left anti join)",
+     "Rows keep the order of the first table; rows only in the second come last",
+     "Missing values are written as \"empty\"",
+     "Circles keep their size whatever the counts, so small numbers can still be pressed"
+    ],
+    "states": [
+     "All customers (default)",
+     "Only matches",
+     "Without a match",
+     "Nothing kept: says to press a part"
+    ],
+    "keyboard": [
+     "Tab: to each part of the circles, then the usual choices",
+     "Space or Enter: keep or drop the part"
+    ],
+    "phone": "The circles take the full width, with larger letters. The rows follow below.",
+    "a11y": [
+     "Each part is a checkbox named with its count: \"9 in both\"",
+     "The sentence is read out after each change",
+     "The focused part has a thick outline"
+    ],
+    "copy": [
+     "Plain name first, trade name second",
+     "\"no account\", \"in both\", \"no customer\" inside the circles"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The usual choices as a list with a small picture each"
+    }
+   ],
+   "alternatives": [
+    "combine-tables/two-column-menus",
+    "combine-tables/matched-and-leftover-rows"
+   ],
+   "states": [
+    "default",
+    "only-matches",
+    "without-a-match",
+    "nothing-kept"
+   ],
+   "height": 640,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/tables/combine-tables/venn-join-types.html",
+   "preview": "web/tables/combine-tables/previews/venn-join-types.jpg",
+   "previewSize": [
+    1020,
+    544
+   ],
+   "previewPhone": "web/tables/combine-tables/previews/venn-join-types-phone.jpg"
+  },
+  {
+   "id": "lines-between-columns",
+   "name": "Lines between columns (join canvas)",
+   "usefulness": 19,
+   "idea": "Tables are boxes of columns; drag a line between two columns that mean the same.",
+   "bestFor": "Three or more tables, or two columns that must both match.",
+   "avoidWhen": "One other table and one column: two menus are quicker.",
+   "tradeoffs": {
+    "gains": [
+     "All connections in one picture",
+     "A second line adds a second condition",
+     "Same way for two tables or six"
+    ],
+    "costs": [
+     "Dragging is slow and needs another way beside it",
+     "Boxes with many columns get long",
+     "Lines cross when there are many"
+    ]
+   },
+   "seenIn": [
+    "Tableau",
+    "Microsoft Access"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Sentence that says what to do next",
+     "A box for each table: name, number of rows, one line per column with a tick box and a round port at the edge",
+     "Lines from port to port, each with a small button that shows how many rows match and a cross",
+     "Right: \"12 customers, 9 with an account, 12 with a manager\", then the rows with the ticked columns"
+    ],
+    "flow": [
+     "Drag from a port to a column of another table. A dashed line follows the pointer and the column lights up",
+     "Or press one port, then the other",
+     "The line stands and shows its matches; the rows change at once",
+     "Tick the columns that should be in the result",
+     "Press the count on a line to remove it. A toast offers Undo"
+    ],
+    "behaviour": [
+     "A line goes from the first table to another one. Anything else is refused with a sentence",
+     "Two lines to the same table mean that both must match",
+     "A table without a line adds nothing to the result, and the sentence asks for a line to it",
+     "Columns with the same name and matching values are connected when a table is added",
+     "Dropping a line on nothing does nothing",
+     "Lines follow their columns when the window changes"
+    ],
+    "states": [
+     "Three tables, two lines (default)",
+     "Two lines to one table",
+     "No lines: \"Draw a line to Accounts and to Sales areas\"",
+     "One port chosen: asks for the second"
+    ],
+    "keyboard": [
+     "Tab: to a tick box or port. Enter on a port, then Enter on another: draws the line",
+     "Escape: forgets the first port",
+     "Enter on a count: removes the line"
+    ],
+    "phone": "First table on the left, the others below each other on the right. Ports have a target of 44 px. Pressing two ports is easier than dragging.",
+    "a11y": [
+     "Ports are buttons: \"Connect Email of Customers\"",
+     "A new line is read out with its matches",
+     "Line buttons name both columns"
+    ],
+    "copy": [
+     "\"Now choose the column that means the same as No.\"",
+     "\"Both lines to Accounts must match\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "combine-tables/two-column-menus",
+     "how": "Two column menus for each table"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same canvas with a finger or pencil"
+    }
+   ],
+   "alternatives": [
+    "combine-tables/two-column-menus",
+    "database-browsers"
+   ],
+   "states": [
+    "default",
+    "two-lines",
+    "no-lines"
+   ],
+   "height": 640,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/tables/combine-tables/lines-between-columns.html",
+   "preview": "web/tables/combine-tables/previews/lines-between-columns.jpg",
+   "previewSize": [
+    1200,
+    640
+   ],
+   "previewPhone": "web/tables/combine-tables/previews/lines-between-columns-phone.jpg"
+  },
+  {
+   "id": "join-by-location",
+   "name": "Join by location on a map",
+   "usefulness": 17,
+   "idea": "Points get the values of the area they lie in. Those outside every area stand out on the map.",
+   "bestFor": "Customers and delivery zones, shops and sales areas, reports and districts.",
+   "avoidWhen": "Both lists have a shared code, such as a postcode: use the menus.",
+   "tradeoffs": {
+    "gains": [
+     "Needs no shared column at all",
+     "Rows outside or in two areas are seen at once",
+     "The nearest area is one press away"
+    ],
+    "costs": [
+     "Every address needs a point on the map first",
+     "Areas that overlap need a decision",
+     "More to build than any other way"
+    ]
+   },
+   "seenIn": [
+    "QGIS",
+    "ArcGIS Pro"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Map with the areas, their names, and a dot for each customer",
+     "Red ring: in no area. Amber dot: in two areas",
+     "Heading, then the choice: \"The zone it lies in\" or \"The nearest zone\"",
+     "\"10 of 12 lie in a zone\"",
+     "Table: customer, zone, delivery day. Rows that need a decision are on top",
+     "Button \"Add zone and delivery day\""
+    ],
+    "flow": [
+     "The areas are applied at once with \"The zone it lies in\"",
+     "For a customer outside: press \"Take City, 1.7 km\", or change the choice to the nearest zone for all",
+     "For a customer in two areas: choose in the small menu",
+     "Press a dot to find its row, or a row to find its dot",
+     "Add the two columns"
+    ],
+    "behaviour": [
+     "Nearest is measured to the edge of the area, in a straight line, and shown with one decimal",
+     "A dashed line shows which area a point outside was given",
+     "In two areas, the first in the order of the areas is taken until somebody chooses",
+     "Choices made by hand stay when the rule changes",
+     "Points on a border belong to the area listed first",
+     "Addresses that are not found on the map are listed on top as \"No place found\""
+    ],
+    "states": [
+     "Two outside, one in two zones (default)",
+     "Nearest zone: dashed lines and kilometres",
+     "One customer chosen on map and list"
+    ],
+    "keyboard": [
+     "Tab: through the dots, then the choice and the table",
+     "Enter or Space on a dot: choose it"
+    ],
+    "phone": "The map is 320 px high on top; choice and table follow. Dots have a target of 44 px. The table scrolls sideways with the name pinned.",
+    "a11y": [
+     "Each dot is a button: \"Harbour Dental Care: in no zone\"",
+     "Everything the map says is also in the table",
+     "A ring and not only red marks a point outside"
+    ],
+    "copy": [
+     "\"In no zone\", not \"null\" or \"unmatched\"",
+     "Distance with its unit on the button: \"Take City, 1.7 km\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A full-screen map with the open cases as cards at the bottom"
+    },
+    {
+     "formFactor": "car",
+     "ref": "",
+     "how": "Not done there: the driver only gets the finished zone"
+    }
+   ],
+   "alternatives": [
+    "territory-maps",
+    "imports-exports/addresses-become-pins",
+    "map-layers"
+   ],
+   "states": [
+    "default",
+    "nearest-zone",
+    "one-chosen"
+   ],
+   "height": 700,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/tables/combine-tables/join-by-location.html",
+   "preview": "web/tables/combine-tables/previews/join-by-location.jpg",
+   "previewSize": [
+    1200,
+    700
+   ],
+   "previewPhone": "web/tables/combine-tables/previews/join-by-location-phone.jpg"
+  }
+ ],
+ "created": "2026-12-31",
+ "linkedFrom": [],
+ "path": "web/tables/combine-tables",
+ "doc": "index/types/combine-tables.md",
+ "devices": [],
+ "review": null
+}

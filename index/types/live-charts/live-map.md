@@ -75,3 +75,4 @@ The globe in full width, 330 px high, the list under it. Up and down scrolls the
 
 - [Live view with counters and a feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-charts/live-shop-view.md): How many are on the site, in carts and at the checkout, with a list of what they do.
 - [Live view](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/live-view.md) in Analytics report pages: What happens right now, minute by minute, with today beside last Monday.
+- Alternative to [Earthquake list and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/hazard-and-crime-maps/earthquake-map.md) in Hazard, air quality and crime maps: Circles by strength and age, and a list. The title says how strong, where and how long ago.

@@ -208,12 +208,12 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Facts that need care `care-facts` | component | 22 | built | `patient-lists` | 1 of 1 | Short list of facts that need care on a thing |
 | Values with from and to dates `dated-values-table` | component | 22 | built | `change-history` | 1 of 4 | One fact over time, such as job, price or address: which value held in which period |
 | Link to a file or folder `file-link-shortcut` | element | 22 | built | `file-managers` | 1 of 1 | An entry that points elsewhere, with a way to its target and a sign when broken |
-| Formula error help `formula-check` | component | 22 | mapped |  | 0 of 3 | Says why a formula fails and shows where its values come from |
-| Import match and overlay rules `import-overlay-rules` | screen | 22 | mapped |  | 0 of 2 | How incoming records find their twin, and which fields may replace what is there |
+| Formula error help `formula-check` | component | 22 | built | `formula-checking` | 6 of 6 | Says why a formula fails and shows where its values come from |
+| Import match and overlay rules `import-overlay-rules` | screen | 22 | built | `combine-tables` | 2 of 2 | How incoming records find their twin, and which fields may replace what is there |
 | Include and exclude tag filter `include-exclude-tag-filter` | component | 22 | reviewed | `table-filters` | 2 of 3 | Each tag can be wanted, unwanted or ignored in one list |
-| Join two tables by a column `join-tables-dialog` | component | 22 | mapped |  | 0 of 6 | Match rows of two tables on a shared column and choose which columns come along |
+| Join two tables by a column `join-tables-dialog` | component | 22 | built | `combine-tables` | 5 of 6 | Match rows of two tables on a shared column and choose which columns come along |
 | Is it safe for me? `safe-or-not-lookup` | component | 22 | built | `checkers-calculators` | 1 of 5 | Look up a food, plant or product and get safe, limited or avoid, with the reason |
-| Show formulas `show-formulas` | element | 22 | mapped |  | 0 of 0 | Switch a sheet from results to the formulas behind them |
+| Show formulas `show-formulas` | element | 22 | built | `formula-checking` | 1 of 1 | Switch a sheet from results to the formulas behind them |
 | Spreadsheet add-in `spreadsheet-add-in` | component | 22 | built | `integrations` | 1 of 3 | Use a product's data and functions as formulas and commands inside a spreadsheet |
 | Bring a copy up to date with its original `sync-copy-with-original` | component | 22 | built | `versions-suggestions` | 1 of 3 | A copy or fork lags behind its source: see what is new there and take it in |
 | Ask for a record to be handed to you `ask-for-record-handover` | flow | 21 | mapped |  | 0 of 2 | You find a case somebody else owns and ask for it with a note; the owner hands it over or says no |

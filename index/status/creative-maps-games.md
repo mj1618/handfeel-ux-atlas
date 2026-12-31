@@ -401,7 +401,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | 3D measuring tool `3d-measuring-tool` | component | 22 | mapped |  | 0 of 0 | Press points or faces to read sizes |
 | 3D print slicer `3d-print-slicer` | screen | 22 | built | `export-presets` | 1 of 1 | Place models, set, slice and check the time |
 | 3D viewport `3d-viewport` | component | 22 | built | `3d-editors` | 3 of 3 | A window into a space to turn and move in |
-| Air quality map `air-quality-map` | page | 22 | mapped |  | 0 of 0 | Air, pollen or noise by place, with advice |
+| Air quality map `air-quality-map` | page | 22 | built | `hazard-and-crime-maps` | 1 of 1 | Air, pollen or noise by place, with advice |
 | Audio device setup `audio-device-setup` | component | 22 | reviewed | `device-permission-prompts` | 1 of 1 | Choose microphone, speaker and delay |
 | B-roll suggestions `b-roll-suggestion` | component | 22 | mapped |  | 0 of 1 | Offers a picture or short clip to lay over a long talking part; you approve each |
 | Card table `card-table` | screen | 22 | mapped |  | 0 of 3 | Cards moved by drag or tap |
@@ -411,18 +411,18 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Copy and paste edits `copy-and-paste-edits` | component | 22 | built | `presets-and-copied-settings` | 2 of 4 | Take some settings from one item to others |
 | Crop overlay guides `crop-overlay-guides` | component | 22 | built | `image-editors` | 1 of 1 | Thirds and other lines over the picture while framing |
 | Dialogue choices `dialogue-choices` | component | 22 | mapped |  | 0 of 4 | Pick a reply |
-| Disaster map `disaster-map` | page | 22 | mapped |  | 0 of 0 | Fire, flood or quake with edges and time |
+| Disaster map `disaster-map` | page | 22 | built | `hazard-and-crime-maps` | 4 of 4 | Fire, flood or quake with edges and time |
 | DJ decks `dj-decks` | screen | 22 | mapped |  | 0 of 2 | Two songs, tempo and a slider between |
 | Drum pads `drum-pads` | component | 22 | mapped |  | 0 of 0 | Tap to play sounds |
 | E-book preview `e-book-preview` | screen | 22 | built | `draft-previews` | 1 of 1 | See a book on different readers |
 | Equaliser curve `equaliser-curve` | component | 22 | reviewed | `node-eq-curve` | 0 of 2 | Drag dots on a curve to lift or lower tones |
-| Flow map `flow-map` | component | 22 | mapped |  | 0 of 3 | Movement between places as lines |
+| Flow map `flow-map` | component | 22 | built | `data-maps` | 3 of 3 | Movement between places as lines |
 | Game board `game-board` | component | 22 | mapped |  | 0 of 0 | A board of cells with pieces and turns |
 | Garden planner `garden-planner` | screen | 22 | built | `room-planners` | 1 of 1 | Beds and plants on a plan with spacing |
 | Geographic feature editor `geographic-feature-editor` | screen | 22 | built | `maps` | 1 of 4 | Add and change things on a map |
 | GPS track view `gps-track-view` | component | 22 | mapped |  | 0 of 1 | Follow or replay a recorded way |
 | Head-to-head record `head-to-head-record` | component | 22 | built | `sports-fixtures` | 1 of 1 | Two teams against each other through the years |
-| Hexbin map `hexbin-map` | component | 22 | mapped |  | 0 of 0 | Points counted in even hexagons |
+| Hexbin map `hexbin-map` | component | 22 | built | `data-maps` | 2 of 2 | Points counted in even hexagons |
 | Interactive picture of the world `interactive-picture-of-the-world` | page | 22 | built | `live-charts` | 1 of 1 | A turning globe with places or lines |
 | Interactive video builder `interactive-video-builder` | screen | 22 | built | `course-builders` | 1 of 1 | Buttons and questions placed over a film |
 | Item tooltip `item-tooltip` | component | 22 | built | `skill-trees-and-game-shops` | 2 of 3 | Name, rarity and numbers of a thing |
@@ -430,7 +430,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Layer comps `layer-comps` | component | 22 | built | `canvas-editors` | 1 of 1 | Save which layers show as named versions |
 | Level meter `level-meter` | component | 22 | mapped |  | 0 of 5 | How loud it is now |
 | Lip-sync or duet recording `lip-sync-or-duet-recording` | component | 22 | built | `video-recording` | 1 of 1 | Record beside or over somebody else's clip |
-| Local incident map `local-incident-map` | page | 22 | mapped |  | 0 of 0 | What happened near you, by kind and time |
+| Local incident map `local-incident-map` | page | 22 | built | `hazard-and-crime-maps` | 3 of 3 | What happened near you, by kind and time |
 | Loop and sample browser `loop-and-sample-browser` | component | 22 | built | `beat-and-song-makers` | 1 of 1 | Hear and filter sounds by key, tempo and mood |
 | Map inset locator `map-inset-locator` | component | 22 | built | `pan-and-zoom` | 1 of 1 | A small map that shows where the large one is |
 | Matchmaking queue `matchmaking-queue` | component | 22 | mapped |  | 0 of 3 | Looking for others, with time and a way out |
@@ -451,9 +451,9 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Respawn screen `respawn-screen` | screen | 22 | built | `game-results` | 1 of 2 | How you fell and when you return |
 | Scene detection `scene-detection` | component | 22 | mapped |  | 0 of 0 | Cuts a long film where the picture changes |
 | Selection edge refine `selection-edge-refine` | component | 22 | built | `selection-tools` | 1 of 3 | Clean up hair and soft edges of a selection |
-| Shot list table `shot-list-table` | component | 22 | mapped |  | 0 of 0 | Shots with size, angle, state and notes |
+| Shot list table `shot-list-table` | component | 22 | built | `storyboards-and-shot-lists` | 3 of 3 | Shots with size, angle, state and notes |
 | Stem separation `stem-separation` | component | 22 | mapped |  | 0 of 1 | Break a song into voice, drums and the rest |
-| Storyboard panel `storyboard-panel` | component | 22 | mapped |  | 0 of 0 | Frames in a row with notes and time |
+| Storyboard panel `storyboard-panel` | component | 22 | built | `storyboards-and-shot-lists` | 2 of 2 | Frames in a row with notes and time |
 | Tap to focus with exposure slide `tap-to-focus-with-exposure-slide` | component | 22 | mapped |  | 0 of 0 | Tap what must be sharp, drag for brightness |
 | Timeline ruler `timeline-ruler` | component | 22 | mapped |  | 0 of 3 | Marks of time above the tracks |
 | Timeline zoom scroller `timeline-zoom-scroller` | component | 22 | mapped |  | 0 of 0 | A scroll bar whose ends change the zoom |

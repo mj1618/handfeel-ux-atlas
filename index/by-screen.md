@@ -57,6 +57,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - client-accounts (agency account; reseller console): switchers, team-members, permissions, bulk-actions, calendars, confirmations
 - visibility-settings (Who can see and reach you; private account): connected-app-access, device-permission-prompts, feed-controls, share-dialogs
 - support-access (Let a helper into your account or; grant login access): permissions, security-settings, connected-app-access
+- data-protection-rules (sensitive fields; PII): permissions, change-history, document-makers, data-leak-alerts
 
 ## Dashboards
 

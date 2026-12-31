@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event in the group chat</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, p { margin: 0; }
+  .chat { display: flex; flex-direction: column; height: 100dvh; min-height: 480px; max-width: 760px; margin-inline: auto; border-inline: 1px solid var(--line); font-size: var(--fs-14); }
+  .hd { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-5); border-bottom: 1px solid var(--line); } .hd h1 { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); } .hd p { color: var(--text-muted); font-size: var(--fs-13); }
+  .pin { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 48px; padding: var(--sp-2) var(--sp-5); border: 0; border-bottom: 1px solid var(--line); background: var(--wash-accent); color: inherit; font: inherit; text-align: left; cursor: pointer; } .pin[hidden] { display: none; } .pin > span:nth-of-type(1) { flex: 1; min-width: 0; } .pin svg { flex: none; }
+  .log { flex: 1; overflow: auto; padding: var(--sp-5); } .log .ui-chat { max-width: none; }
+  .ev { align-self: stretch; width: min(420px, 100%); margin: var(--sp-2) 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); background: var(--surface); }
+  .ev h2 { font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); } .ev dl { margin: var(--sp-3) 0 var(--sp-4); display: grid; gap: 6px; } .ev dl div { display: flex; gap: 10px; } .ev dd { margin: 0; } .ev dt svg { margin-top: 1px; } .ev del { color: var(--text-muted); }
+  .ans { display: flex; gap: var(--sp-2); } .ans .ui-btn { flex: 1; } .ev .n { margin-top: var(--sp-3); color: var(--text-muted); }
+  .sys { align-self: center; padding: 4px 12px; color: var(--text-muted); font-size: var(--fs-13); text-align: center; }
+  .tip { align-self: flex-start; }
+  .ft { display: flex; align-items: flex-end; gap: var(--sp-2); padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); } .ft .ui-input { flex: 1; min-width: 0; }
+  .ft .ui-btn { height: var(--h-lg); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+  @media (max-width: 640px) { .chat { border: 0; } .hd, .log, .ft, .pin { padding-inline: var(--sp-4); } .ft #plan span { display: none; } }
+</style>
+</head>
+<body>
+<main class="chat">
+  <header class="hd"><span class="ui-avatar ui-avatar--3">WE</span><div><h1>Weekend walks</h1><p>8 people</p></div></header>
+  <button class="pin" id="pin" type="button" hidden><i data-ui-icon="pin sm"></i><span id="pint"></span><span class="ui-small" id="pinn"></span></button>
+  <div class="log" id="log" tabindex="0" role="log" aria-label="Messages"><div class="ui-chat" id="msgs"></div></div>
+  <form class="ft" id="send" data-ui-foot><button class="ui-btn" type="button" id="plan" aria-label="Make a plan"><i data-ui-icon="calendar"></i><span>Plan</span></button><input class="ui-input" id="msg" aria-label="Message" placeholder="Message" autocomplete="off"><button class="ui-btn ui-btn--primary ui-btn--icon" aria-label="Send"><i data-ui-icon="send"></i></button></form>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="mk" aria-labelledby="mkt"><button class="ui-sheet__grip" type="button"></button><form id="mkf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mkt">Make a plan</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="w">What</label><input class="ui-input" id="w" autocomplete="off" placeholder="Walk to Harrow Point"></div>
+  <div class="pair"><div class="ui-field"><label class="ui-label" for="d">Day</label><div class="ui-control" data-ui-date id="db"><input class="ui-input" id="d" data-value="2027-01-16" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-field"><label class="ui-label" for="h">Time</label><span class="ui-select"><select id="h"></select></span></div></div>
+  <div class="ui-field"><label class="ui-label" for="p">Where do you meet?</label><input class="ui-input" id="p" autocomplete="off" placeholder="Marrow Bay station, main entrance"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" type="button" id="cancel" hidden>Cancel the plan</button><button class="ui-btn ui-btn--primary" type="submit" id="mks">Send to the group</button></div></form></dialog>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, esc = ui.escape, D = ui.date;
+$('h').innerHTML = Array.from({ length: 27 }, (_, i) => { const m = 420 + i * 30, h = m / 60 | 0, t = `${(h + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; return `<option>${t}</option>`; }).join('');
+const talk = [['Rosa', 'Anyone up for a walk after the holidays?'], ['Tom', 'Yes! I can drive 2 people from Fitzroy.'], ['Priya', 'Saturday 16 at 10? We could meet at Marrow Bay station.', 1], ['Yuki', 'Good for me if there is lunch.']];
+const others = { yes: ['Rosa', 'Tom', 'Priya', 'Yuki'], maybe: ['Ben'], no: ['Ailsa'] };
+let ev = S === 'no-plan-yet' ? null : { w: 'Walk to Harrow Point', d: '2027-01-16', h: '10:00 am', p: 'Marrow Bay station, main entrance', me: S === 'answered' || S === 'changed' ? 'yes' : '', mine: S === 'my-plan', off: false }, after = [];
+if (S === 'changed') { ev.old = '10:00 am'; ev.h = '11:30 am'; after = [['sys', 'Imogen moved the walk to 11:30 am. Everybody who is coming was told.'], ['Priya', 'Better, thanks. I have to be back by 4.']]; }
+if (S === 'cancelled') { ev.off = true; after = [['sys', 'Imogen cancelled the walk: storm warning.'], ['Tom', 'Shame. February then?']]; }
+const day = s => { const d = D.fromIso(s); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const count = k => others[k].length + (ev.me === k ? 1 : 0) + (k === 'yes' && !ev.mine ? 1 : 0);
+const bub = ([who, t, plan], i) => who === 'sys' ? `<p class="sys">${esc(t)}</p>` : who === 'me' ? `<div class="ui-bubble ui-bubble--me">${esc(t)}</div>` : `<div class="ui-bubble">${esc(t)}</div><span class="ui-chat__meta">${who}</span>${plan && !ev ? `<button class="ui-btn ui-btn--sm tip" type="button" id="tip">${ui.icon('calendar', 'sm')}Make this the plan</button>` : ''}`;
+function card() {
+  if (!ev) return ''; const list = k => { const l = (k === 'yes' && !ev.mine ? ['Imogen'] : []).concat(others[k], ev.me === k ? ['you'] : []); return l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l.at(-1) : l[0]; };
+  return `<section class="ev" id="ev" aria-label="Plan"><h2>${ev.off ? 'Cancelled: ' : ''}${esc(ev.w)}</h2><dl><div><dt>${ui.icon('calendar')}</dt><dd><b>${day(ev.d)}, ${ev.old ? `<del>${ev.old}</del> ` : ''}${ev.h}</b></dd></div>${ev.p ? `<div><dt>${ui.icon('map-pin')}</dt><dd>${esc(ev.p)}</dd></div>` : ''}</dl>
+  ${ev.off ? '<p class="n">Nothing to do. It is gone from your calendar.</p>' : (ev.mine ? '<button class="ui-btn" type="button" id="edit">Change the plan</button>' : `<span class="ans" role="group" aria-label="Can you come?">${[['yes', 'Coming'], ['maybe', 'Maybe'], ['no', 'Can’t']].map(([k, t]) => `<button class="ui-btn ui-btn--toggle" type="button" aria-pressed="${ev.me === k}" data-ans="${k}">${t}</button>`).join('')}</span>`) + `<p class="n" id="n">${ev.fresh ? 'Nobody has answered yet.' : `<b>${count('yes')} coming</b>: ${list('yes')}. Maybe: ${list('maybe')}.`}</p>`}</section>`;
+}
+function draw(end) {
+  $('msgs').innerHTML = `<span class="ui-chat__day">Today</span>` + talk.map(bub).join('') + (ev ? `<p class="sys">${ev.mine ? 'You' : 'Imogen'} made a plan</p>` + card() : '') + after.map(bub).join('');
+  $('pin').hidden = !ev || ev.off; if (ev) { $('pint').innerHTML = `<b>${esc(ev.w)}</b>, ${day(ev.d).replace(/^(\w{3})\w*/, '$1').replace(/ (\w{3})\w*$/, ' $1')}, ${ev.h}`; $('pinn').textContent = ev.fresh ? '' : ev.me === 'yes' ? 'You are coming' : ev.me || ev.mine ? '' : 'Answer'; }
+  if (end) $('log').scrollTop = 1e6;
+}
+function form(f) { $('mkt').textContent = f.edit ? 'Change the plan' : 'Make a plan'; $('mks').textContent = f.edit ? 'Save and tell the group' : 'Send to the group'; $('cancel').hidden = !f.edit; $('w').value = f.w || ''; $('p').value = f.p || ''; $('h').value = f.h || '10:00 am'; $('db').uiSet?.(f.d || '2027-01-16'); ui.open('mk'); (f.w ? $('mks') : $('w')).focus(); form.edit = f.edit; }
+$('msgs').addEventListener('click', e => { if (e.target.closest('#tip')) form({ w: 'Walk', d: '2027-01-16', h: '10:00 am', p: 'Marrow Bay station' }); if (e.target.closest('#edit')) form({ ...ev, edit: 1 }); });
+$('msgs').addEventListener('click', e => { const b = e.target.closest('[data-ans]'); if (!b) return; ev.me = b.dataset.ans; const s = $('log').scrollTop; draw(); $('log').scrollTop = s; $('ev').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); ui.say(ev.me === 'yes' ? 'You are coming' : ev.me === 'no' ? 'You cannot come' : 'You said maybe'); });
+$('pin').onclick = () => { $('ev').scrollIntoView({ block: 'center' }); ($('ev').querySelector('button') || $('pin')).focus({ preventScroll: true }); };
+$('plan').onclick = () => ev && !ev.off ? form(ev.mine ? { ...ev, edit: 1 } : {}) : form({});
+$('mkf').onsubmit = e => { e.preventDefault(); if (!$('w').value.trim()) return $('w').focus(); if (!$('db').uiValue) return $('d').focus(); const ed = form.edit, was = ev, n = { w: $('w').value.trim(), d: $('db').uiValue, h: $('h').value, p: $('p').value.trim(), me: '', mine: true, fresh: !ed }; if (ed) { n.fresh = was.fresh; if (was.h !== n.h && was.d === n.d) n.old = was.h; after.push(['sys', was.h !== n.h || was.d !== n.d ? `You moved it to ${day(n.d)}, ${n.h}. Everybody was told.` : was.p !== n.p ? 'You changed the meeting place. Everybody was told.' : 'You changed the text. Nobody was disturbed.']); } else after = []; ev = n; ui.close('mk'); draw(true); };
+$('cancel').onclick = () => { const old = { ...ev }, a = after.slice(); ev.off = true; after.push(['sys', 'You cancelled the plan. Everybody was told.']); ui.close('mk'); draw(true); ui.toast('Plan cancelled', { action: 'Undo', onAction() { ev = old; after = a; draw(true); } }); };
+$('send').onsubmit = e => { e.preventDefault(); const t = $('msg').value.trim(); if (!t) return; (ev ? after : talk).push(['me', t]); $('msg').value = ''; draw(true); };
+draw(true); addEventListener('load', () => { $('log').scrollTop = 1e6; });
+</script>
+</body>
+</html>

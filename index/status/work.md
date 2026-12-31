@@ -323,8 +323,8 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Stopwatch `stopwatch` | component | 23 | built | `timers-and-stopwatches` | 3 of 3 | Counts up, with laps |
 | Session template with overbooking `clinic-session-template` | component | 22 | built | `working-hours` | 1 of 2 | Sets which slots open when, for which visit type, and how many extra |
 | One-to-one meetings at an event `event-meeting-slots` | flow | 22 | mapped |  | 0 of 2 | Ask people for a meeting, get a slot and a table |
-| Group activity organiser `group-activity` | screen | 22 | mapped |  | 0 of 2 | Time, meeting place, route and who joins |
-| Meet-up organiser `meet-up-organiser` | screen | 22 | mapped |  | 0 of 0 | Agree on plan, place and who comes |
+| Group activity organiser `group-activity` | screen | 22 | built | `meet-up-planning` | 2 of 2 | Time, meeting place, route and who joins |
+| Meet-up organiser `meet-up-organiser` | screen | 22 | built | `meet-up-planning` | 3 of 3 | Agree on plan, place and who comes |
 | My finished work `personal-productivity` | component | 22 | built | `day-and-week-planning` | 1 of 2 | What I got done by day or week |
 | Run of show `run-of-show` | screen | 22 | mapped |  | 0 of 5 | Cues by the minute with who does what and how far over time |
 | Shift the times of many records `shift-record-times` | component | 22 | built | `bulk-actions` | 1 of 5 | Corrects a wrong clock by moving many records by the same amount |

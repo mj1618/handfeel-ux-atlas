@@ -81,3 +81,4 @@ The kinds go over the full width at the top. The hours are a strip at the bottom
 
 - [Rain radar with a time slider](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers/rain-radar-loop.md): Press play and the rain moves over the map. One sentence says when it reaches you.
 - [Now and the next hours (weather card)](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/now-and-the-next-hours.md) in Figures and stat tiles: The state now as a large figure, one sentence on what comes next, and the coming hours in a row.
+- Alternative to [Air quality map](https://mj1618.github.io/handfeel-ux-atlas/index/types/hazard-and-crime-maps/air-quality-map.md) in Hazard, air quality and crime maps: Numbered dots show air, pollen or noise. Your place gets one number, one word and advice.

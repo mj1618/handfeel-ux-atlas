@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy generator</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  .stage { max-width: 1180px; margin-inline: auto; padding: var(--sp-8) var(--sp-6) 72px; font-size: var(--fs-14); }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-5); margin-bottom: var(--sp-6); }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); }
+  .two { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+  .q__n { color: var(--text-muted); font-size: var(--fs-13); margin-bottom: var(--sp-3); } .q__n progress { display: block; width: 100%; margin-top: 6px; }
+  .q h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); margin-bottom: 4px; } .q .h { color: var(--text-muted); margin-bottom: var(--sp-4); }
+  .q__b { min-height: 216px; } .q .ui-choice { padding-block: 6px; } .q .acts { display: flex; gap: var(--sp-3); margin-top: var(--sp-5); }
+  .pol { height: 620px; overflow: auto; padding: var(--sp-8) clamp(16px, 5vw, 48px); border: 1px solid var(--line); border-radius: var(--r-lg); scroll-behavior: smooth; font-size: 15px; line-height: 24px; }
+  .pol h3 { font-size: var(--fs-20); line-height: 28px; margin-bottom: 4px; } .pol h4 { margin: var(--sp-5) 0 2px; font-size: var(--fs-16); line-height: 24px; }
+  .cl { display: block; width: calc(100% + 24px); margin-inline: -12px; padding: 4px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background var(--dur-3); }
+  .cl:hover { background: var(--wash-1); } .cl.is-now { background: var(--wash-accent); } .cl:focus-visible { outline: 2px solid var(--accent); }
+  .gap { padding: 1px 6px; border-radius: var(--r-sm); background: color-mix(in oklab, var(--warn) 20%, var(--surface)); color: var(--text); }
+  .small { margin-top: var(--sp-5); color: var(--text-muted); font-size: var(--fs-13); } .sw { display: none; }
+  @media (prefers-reduced-motion: reduce) { .pol { scroll-behavior: auto; } }
+  @media (max-width: 860px) { .stage { padding: var(--sp-5) var(--sp-4) 72px; } .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .q__b { min-height: 0; } .pol { height: 300px; padding: var(--sp-4); } .top { margin-bottom: var(--sp-5); } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="top"><h1 id="h1">Privacy policy</h1><span class="ui-segment" role="group" aria-label="Text"><button type="button" aria-pressed="true" data-value="privacy">Privacy policy</button><button type="button" aria-pressed="false" data-value="terms">Terms of sale</button></span></div>
+  <div class="two">
+    <section class="q" aria-label="Questions"><div class="q__n"><span id="qn"></span><progress class="ui-progress" id="qp" aria-label="Questions answered"></progress></div>
+      <h2 id="qt" tabindex="-1"></h2><p class="h" id="qh"></p><form id="form" novalidate><div class="q__b" id="qb"></div><div class="acts"><button class="ui-btn" type="button" id="back">Back</button><button class="ui-btn ui-btn--primary" type="submit" id="next"></button></div></form></section>
+    <section><div class="pol" id="pol" tabindex="0" role="region" aria-label="The text"></div><p class="small">Example text, not legal advice. Press a paragraph to change its answer.</p></section>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, esc = ui.escape;
+const and = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l.at(-1) : l[0], gap = t => `<span class="gap">${t}</span>`, low = s => s.toLowerCase();
+// id, question, help, kind, options; then the clauses: heading, question it comes from, words
+const DOC = {
+  privacy: { title: 'Privacy policy', q: [
+    ['co', 'What is your company called?', 'As it stands in the register.', 'text', 'Pellrowe Interiors Ltd'],
+    ['mail', 'Where can people write about their data?', 'A mailbox somebody reads.', 'text', 'privacy@pellrowe.example'],
+    ['what', 'What do you know about customers?', 'Tick everything you keep.', 'many', ['Name and address', 'Email', 'Phone number', 'What they bought', 'Bank details for refunds', 'Pages they looked at']],
+    ['why', 'What do you use it for?', '', 'many', ['Delivering orders', 'Answering questions', 'Sending news and offers', 'Improving the website']],
+    ['who', 'Who else gets it?', 'Companies that work for you.', 'many', ['Couriers', 'The payment company', 'The newsletter service', 'Our accountant', 'Nobody']],
+    ['long', 'How long do you keep orders?', 'Company accounts must be kept for at least 6 years in the UK.', 'one', ['6 years', '7 years', '10 years']],
+    ['news', 'How do people get your newsletter?', '', 'one', ['They tick a box', 'They get it after buying', 'We do not send one']],
+    ['ads', 'Do you show adverts to people on other websites?', '', 'one', ['Yes', 'No']]],
+    c: [['Who we are', 'co', a => `${a.co ? esc(a.co) : gap('Your company')} runs this website and decides what happens with your data.`],
+      ['', 'mail', a => `Write to ${a.mail ? esc(a.mail) : gap('your email')} about anything in this text.`],
+      ['What we know about you', 'what', a => a.what?.length ? `We keep: ${low(and(a.what))}.` : `We keep: ${gap('what you know')}.`],
+      ['What we use it for', 'why', a => a.why?.length ? `We use it for ${low(and(a.why))}. Not for anything else.` : `We use it for ${gap('your reasons')}.`],
+      ['Who else gets it', 'who', a => !a.who?.length ? `We share it with ${gap('who gets it')}.` : a.who.includes('Nobody') ? 'We give your data to nobody.' : `We share only what is needed with ${low(and(a.who))}. They may not use it for themselves.`],
+      ['How long we keep it', 'long', a => a.long ? `We keep orders and invoices for ${a.long} after the end of the financial year, then we destroy them.` : `We keep orders for ${gap('how long')}.`],
+      ['News and offers', 'news', a => !a.news ? gap('How people get your newsletter') : a.news === 'They tick a box' ? 'You get our newsletter only if you ticked the box. Every one has a link to stop.' : a.news === 'We do not send one' ? 'We do not send a newsletter.' : 'After an order we write to you about similar things. Every email has a link to stop, and you can say no when you order.'],
+      ['Adverts', 'ads', a => !a.ads ? gap('Adverts: yes or no') : a.ads === 'Yes' ? 'If you agree, partners show you our adverts on other websites. You can take that back at any time.' : 'We do not follow you around other websites.'],
+      ['Your rights', null, () => 'You can ask for a copy of your data, have mistakes corrected, and have it deleted when no law makes us keep it.']] },
+  terms: { title: 'Terms of sale', q: [
+    ['co', 'What is your company called?', 'As it stands in the register.', 'text', 'Pellrowe Interiors Ltd'],
+    ['send', 'How long does delivery take?', 'The longest time you can promise.', 'one', ['3 working days', '2 weeks', '6 weeks, made to order']],
+    ['pay', 'When do people pay?', '', 'one', ['When they order', 'Half now, half on delivery', 'By invoice, 30 days']],
+    ['ret', 'How long can people send things back?', 'Longer than the law asks for is fine.', 'one', ['14 days', '30 days', '60 days']],
+    ['back', 'Who pays for sending it back?', '', 'one', ['We do', 'The customer']]],
+    c: [['Who sells to you', 'co', a => `You buy from ${a.co ? esc(a.co) : gap('Your company')}.`], ['Delivery', 'send', a => a.send ? `We deliver within ${a.send}. If it takes longer, you can cancel and get your money back.` : `We deliver within ${gap('how long')}.`],
+      ['Payment', 'pay', a => a.pay ? { 'When they order': 'You pay when you order.', 'Half now, half on delivery': 'You pay half when you order and half when it arrives.', 'By invoice, 30 days': 'You get an invoice and pay within 30 days.' }[a.pay] : `You pay ${gap('when')}.`],
+      ['Sending things back', 'ret', a => a.ret ? `You can send anything back within ${a.ret} after it arrives, without a reason.` : `You can send things back within ${gap('how long')}.`], ['', 'back', a => a.back ? (a.back === 'We do' ? 'We pay for the way back.' : 'You pay for the way back, unless the item is broken or wrong.') : gap('Who pays for the way back')]] } };
+const FULL = { co: 'Pellrowe Interiors Ltd', mail: 'privacy@pellrowe.example', what: ['Name and address', 'Email', 'Phone number', 'What they bought'], why: ['Delivering orders', 'Answering questions', 'Sending news and offers'], who: ['Couriers', 'The payment company', 'Our accountant'], long: '6 years', news: 'They tick a box', ads: 'No' };
+let doc = S === 'terms' ? 'terms' : 'privacy', A = S === 'start' ? {} : S === 'finished' || S === 'published' ? { ...FULL } : S === 'terms' ? { co: FULL.co, send: '2 weeks' } : { co: FULL.co, mail: FULL.mail, what: FULL.what }, at = 0, live = S === 'published' ? JSON.stringify(A) : '';
+const Q = () => DOC[doc].q, has = q => Array.isArray(A[q[0]]) ? A[q[0]].length : !!A[q[0]], done = () => Q().filter(has).length;
+const clash = () => doc !== 'privacy' ? '' : A.news && A.news !== 'We do not send one' && A.why && !A.why.includes('Sending news and offers') ? ['why', 'You send a newsletter, but “Sending news and offers” is not ticked here.'] : '';
+function text(now) {
+  $('pol').innerHTML = `<h3>${DOC[doc].title}</h3><p class="ui-muted">Valid from ${ui.date.text(ui.date.today())}</p>` + DOC[doc].c.map(([h, q, f]) => (h ? `<h4>${h}</h4>` : '') + (q ? `<button type="button" class="cl${q === now ? ' is-now' : ''}" data-q="${q}">${f(A)}</button>` : `<p>${f(A)}</p>`)).join('');
+  const el = $('pol').querySelector('.is-now'); if (el) $('pol').scrollTop = Math.max(0, el.offsetTop - $('pol').offsetTop - 90);
+}
+function ask(move) {
+  const fin = at >= Q().length, n = done(), c = clash(); $('qp').max = Q().length; $('qp').value = n; $('back').hidden = at === 0;
+  if (fin) {
+    const open = Q().length - n, same = live === JSON.stringify(A); $('qn').textContent = open ? `${n} of ${Q().length} answered` : 'All answered';
+    $('qt').textContent = open ? `${open} ${open === 1 ? 'gap is' : 'gaps are'} left` : c ? 'Two answers do not fit' : same ? 'This text is on your website' : live ? 'Your website shows the old text' : 'Your text is ready'; $('qh').textContent = open ? 'They are marked in the text.' : c ? '' : same ? 'We remind you in a year to read it again.' : 'Read it once from top to bottom. It has to be true.';
+    $('qb').innerHTML = (c ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p>${c[1]}</p></div><button class="ui-btn ui-btn--sm" type="button" data-q="${c[0]}">Change</button></div>` : '') + (open || c ? '' : `<p style="margin-top:12px"><button class="ui-btn" type="button" id="copy"><i data-ui-icon="copy"></i>Copy the text</button></p>`);
+    $('next').hidden = same || !!c; $('next').textContent = open ? 'Go to the first gap' : live ? 'Publish the change' : 'Publish on the website'; text('');
+  } else {
+    const [id, t, h, kind, opt] = Q()[at]; $('qn').textContent = `Question ${at + 1} of ${Q().length}`; $('qt').textContent = t; $('qh').textContent = h; $('next').hidden = false; $('next').textContent = at === Q().length - 1 ? 'Finish' : 'Next';
+    $('qb').innerHTML = kind === 'text' ? `<input class="ui-input" id="a" aria-labelledby="qt" autocomplete="off" placeholder="${opt}" value="${esc(A[id] || '')}">` : `<div class="ui-choices" role="${kind === 'one' ? 'radiogroup' : 'group'}" aria-labelledby="qt">${opt.map(o => `<label class="ui-choice"><input class="${kind === 'one' ? 'ui-radio' : 'ui-check'}" type="${kind === 'one' ? 'radio' : 'checkbox'}" name="a" value="${o}"${(kind === 'one' ? A[id] === o : A[id]?.includes(o)) ? ' checked' : ''}><span>${o}</span></label>`).join('')}</div>`; text(id);
+  }
+  if (move) ($('qb').querySelector('input:checked, input') && !fin ? $('qb').querySelector('input:checked') || $('qb').querySelector('input') : $('qt')).focus({ preventScroll: true });
+}
+$('qb').addEventListener('input', e => { const [id, , , kind] = Q()[at]; if (kind === 'many') { const box = [...$('qb').querySelectorAll('input')], no = box.find(b => b.value === 'Nobody'); if (no && e.target.checked) box.forEach(b => { if (e.target === no ? b !== no : b === no) b.checked = false; }); A[id] = box.filter(b => b.checked).map(b => b.value); } else A[id] = e.target.value.trim() ? e.target.value : ''; $('qp').value = done(); text(id); });
+const jump = id => { at = Q().findIndex(q => q[0] === id); ask(true); };
+$('pol').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b) jump(b.dataset.q); });
+$('qb').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b) jump(b.dataset.q); if (e.target.closest('#copy')) { navigator.clipboard?.writeText($('pol').innerText).catch(() => {}); ui.toast('Text copied', { kind: 'good' }); } });
+$('form').onsubmit = e => { e.preventDefault(); if (at >= Q().length) { const g = Q().find(q => !has(q)); if (g) return jump(g[0]); live = JSON.stringify(A); ask(true); ui.toast('Published on the website', { kind: 'good' }); return; } at++; ask(true); };
+$('back').onclick = () => { at--; ask(true); };
+document.querySelector('.top .ui-segment').addEventListener('ui:change', e => { doc = e.detail.value; $('h1').textContent = DOC[doc].title; at = Math.max(0, Q().findIndex(q => !has(q))); ask(); });
+if (S === 'terms') { $('h1').textContent = DOC.terms.title; document.querySelectorAll('.top .ui-segment button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === 'terms')); }
+if (S === 'conflict') { A = { ...FULL, why: ['Delivering orders'] }; }
+at = Q().findIndex(q => !has(q)); if (at < 0) at = Q().length; ask();
+</script>
+</body>
+</html>

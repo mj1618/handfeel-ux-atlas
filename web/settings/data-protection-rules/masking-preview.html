@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data masking preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, p { margin: 0; }
+  .stage { max-width: 960px; margin-inline: auto; padding: var(--sp-10) var(--sp-6) 112px; font-size: var(--fs-14); }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); }
+  .top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: center; justify-content: space-between; margin-bottom: var(--sp-5); }
+  .top .ui-segment { max-width: 100%; }
+  .rec { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); margin-bottom: var(--sp-3); color: var(--text-muted); }
+  .cmp { display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr); }
+  .cmp > * { display: contents; }
+  .cmp > * > * { min-height: 52px; padding: var(--sp-2) var(--sp-4); border-bottom: 1px solid var(--line); display: flex; align-items: center; min-width: 0; overflow-wrap: anywhere; }
+  .cmp .k { padding-left: 0; color: var(--text-muted); }
+  .cmp .h > * { min-height: 48px; font-weight: var(--fw-strong); font-size: var(--fs-16); color: var(--text); }
+  .cmp .r { background: var(--wash-accent); }
+  .cmp .h .r { border-radius: var(--r-lg) var(--r-lg) 0 0; } .cmp > :last-child .r { border-bottom: 0; border-radius: 0 0 var(--r-lg) var(--r-lg); }
+  .r .ui-btn { width: 100%; height: auto; min-height: 36px; padding: 6px 10px; justify-content: space-between; text-align: left; white-space: normal; background: var(--surface); }
+  .r .ui-btn > span { min-width: 0; overflow-wrap: anywhere; } .r .ui-btn svg { flex: none; }
+  .r .ui-btn[data-m=full] { border-color: transparent; background: none; }
+  .r .ui-btn[data-m=none] > span { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); }
+  .r .ui-btn[data-m=part] > span { font-weight: var(--fw-strong); }
+  .note { margin-top: var(--sp-4); color: var(--text-muted); }
+  .short { display: inline-flex; gap: 6px; color: var(--text); }
+  @media (max-width: 640px) {
+    .stage { padding: var(--sp-6) var(--sp-4) 112px; } .top .ui-segment { width: 100%; } .top .ui-segment button { flex: 1; padding-inline: 6px; }
+    .cmp { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+    .cmp .k { grid-column: 1; min-height: 0; padding: var(--sp-3) 0 0; border: 0; font-size: var(--fs-13); }
+    .cmp .h .k { display: none; } .cmp .l { grid-column: 1; padding-inline: 0 var(--sp-3); min-height: 40px; }
+    .cmp > :not(.h) .k { grid-row: 1; } .cmp > :not(.h) .l { grid-row: 2; } .cmp > :not(.h) .r { grid-column: 2; grid-row: 1 / 3; padding: var(--sp-2); }
+    .cmp > :not(.h) { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="top"><h1>What each team sees</h1>
+    <span class="ui-segment" role="group" aria-label="Team" id="team"></span></div>
+  <div class="ui-alert ui-alert--bad" id="err" role="alert" hidden style="margin-bottom:16px"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Not saved. The team still sees what it saw before</p><p>Your changes are still here. Check the connection and save again.</p></div></div>
+  <div class="rec"><span id="who"></span><button class="ui-btn ui-btn--sm" type="button" id="next"><i data-ui-icon="refresh sm"></i>Try another customer</button></div>
+  <div class="cmp" id="cmp"></div>
+  <p class="note" id="note" role="status"></p>
+  <div class="ui-savebar" id="bar" hidden><p id="bart"></p><button class="ui-btn" type="button" id="undo">Discard</button><button class="ui-btn ui-btn--primary" type="button" id="save"></button></div>
+</main>
+<div class="ui-menu" id="how" popover aria-label="How it is shown"></div>
+<script>
+const $ = id => document.getElementById(id);
+const FIELDS = ['Name', 'Email', 'Mobile', 'Address', 'Date of birth', 'Bank account', 'Last order'];
+const PEOPLE = [['Priya Raghunathan', 'priya@pellrowe.example', '07700 900 142', '14 Alder Row, Leeds LS6 2AB', '9 March 1988', '40-12-08 5531 3310', 'Oak bench, 12 December'],
+  ['Bartholomew Featherstonehaugh-Okonkwo', 'accounts.payable@northern-hospitality-group.example', '07700 900 877', 'Unit 7, Canal Works, Manchester M4 6JG', '30 November 1961', '20-44-19 7710 0082', '24 dining chairs, 3 December'],
+  ['Li', 'li@studio.example', '412', 'York', 'Not given', 'Not given', 'Sample cards, 27 December']];
+const dots = '•••• ', short = v => v === 'Not given' ? v : null;
+const PART = [v => v.split(' ').length > 1 ? v.split(' ').map(w => w[0] + '.').join(' ') : null, v => v[0] + '•••@' + v.split('@')[1], v => v.length > 6 ? dots + v.slice(-3) : null,
+  v => { const p = v.split(', '); return p.length > 1 ? p.pop().replace(/ [A-Z]+\d.*/, '') : null; }, v => v.split(' ').pop(), v => dots + v.slice(-4), v => v.split(', ').pop()];
+const HOW = { full: 'Show all of it', part: 'Show a part', none: 'Hide it' };
+const R = { Sales: ['full', 'full', 'full', 'full', 'none', 'none', 'full'], Support: ['full', 'part', 'part', 'full', 'none', 'part', 'full'], Accounts: ['full', 'full', 'none', 'full', 'none', 'full', 'full'], Warehouse: ['part', 'none', 'part', 'full', 'none', 'none', 'full'] };
+const saved = JSON.parse(JSON.stringify(R)); let team = 'Support', p = 0, at = 0, fail = ui.state === 'error';
+if (ui.state === 'short-values') p = 2; if (ui.state === 'long-values') p = 1; if (ui.state === 'warehouse') team = 'Warehouse';
+if (ui.state === 'changed' || ui.state === 'error') { R.Support[1] = 'none'; R.Support[4] = 'part'; }
+function view(i) { const v = PEOPLE[p][i], m = R[team][i]; if (short(v)) return ['full', v]; if (m === 'full') return ['full', v]; if (m === 'none') return ['none', 'Hidden']; const x = PART[i](v); return x ? ['part', x] : ['none', 'Hidden, too short to cut', 1]; }
+const cell = i => { const [m, v] = view(i); return `<span>${m === 'none' ? ui.icon('eye-off', 'sm') : ''}${ui.escape(v)}</span>${ui.icon('chevron-down', 'sm')}`; };
+$('team').innerHTML = Object.keys(R).map(t => `<button type="button" aria-pressed="${t === team}" data-value="${t}">${t}</button>`).join('');
+function draw() {
+  $('who').textContent = 'Customer: ' + PEOPLE[p][0];
+  $('cmp').innerHTML = `<div class="h"><span class="k"></span><span class="l">Full record</span><span class="r" id="rh">${team} sees</span></div>` + FIELDS.map((f, i) => `<div><span class="k">${f}</span><span class="l">${ui.escape(PEOPLE[p][i])}</span><span class="r"><button class="ui-btn" type="button" data-ui-menu="how" data-i="${i}" id="b${i}" data-m="${view(i)[0]}" aria-label="${f}, ${team} sees ${ui.escape(view(i)[1])}. Change">${cell(i)}</button></span></div>`).join('');
+  say();
+}
+function say() {
+  const n = FIELDS.filter((f, i) => view(i)[2]).length; let d = 0; for (const t in R) R[t].forEach((m, i) => { if (m !== saved[t][i]) d++; });
+  $('note').innerHTML = n ? `<span class="short">${ui.icon('info', 'sm')}<span>${n === 1 ? '1 value is' : n + ' values are'} too short to show a part without giving it away, so ${n === 1 ? 'it is' : 'they are'} hidden completely.</span></span>` : 'Press a value on the right to show more or less of it.';
+  $('bar').hidden = !d; $('bart').textContent = d === 1 ? '1 change is not live yet' : d + ' changes are not live yet'; $('save').textContent = 'Save for the teams';
+}
+$('team').addEventListener('ui:change', e => { team = e.detail.value; draw(); });
+$('next').onclick = () => { p = (p + 1) % PEOPLE.length; draw(); };
+document.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; at = +b.dataset.i; const v = PEOPLE[p][at];
+  $('how').innerHTML = Object.keys(HOW).map(k => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${R[team][at] === k}" data-k="${k}">${ui.icon('check')}<span>${HOW[k]}</span><span class="ui-menu__end">${k === 'part' && !short(v) ? ui.escape(PART[at](v) || 'Too short') : ''}</span></button>`).join(''); }, true);
+$('how').addEventListener('click', e => { const k = e.target.closest('[data-k]'); if (!k) return; R[team][at] = k.dataset.k; ui.hide($('how')); const b = $('b' + at); b.dataset.m = view(at)[0]; b.innerHTML = cell(at); b.setAttribute('aria-label', `${FIELDS[at]}, ${team} sees ${view(at)[1]}. Change`); b.focus(); say(); });
+$('undo').onclick = () => { for (const t in R) R[t] = saved[t].slice(); $('err').hidden = true; draw(); $('b0').focus({ preventScroll: true }); };
+$('save').onclick = () => { if (fail) { fail = false; $('err').hidden = false; scrollTo(0, 0); return; } const old = JSON.parse(JSON.stringify(saved)); for (const t in R) saved[t] = R[t].slice(); $('err').hidden = true; say(); ui.toast('Saved. The teams see it this way from now on.', { action: 'Undo', onAction() { for (const t in R) R[t] = (saved[t] = old[t]).slice(); draw(); } }); $('b0').focus({ preventScroll: true }); };
+if (ui.state === 'error') { fail = false; $('err').hidden = false; }
+draw();
+</script>
+</body>
+</html>

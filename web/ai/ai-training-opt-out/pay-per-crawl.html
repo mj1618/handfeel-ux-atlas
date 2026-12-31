@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay per crawl</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pg { max-width: 920px; margin-inline: auto; width: 100%; } .price { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--sp-8); align-items: center; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); padding: var(--sp-5); } .price output { display: block; font-size: var(--fs-32); font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; } .price .ui-control { max-width: 220px; }
+.co { list-style: none; margin: 0; padding: 0; } .co li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto; gap: var(--sp-2) var(--sp-5); align-items: center; border-top: 1px solid var(--line); padding: var(--sp-3) 0; } .co li:first-child { border: 0; } .off { display: grid; gap: var(--sp-4); }
+@media (max-width: 720px) { .price { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-4); } .co li { grid-template-columns: minmax(0, 1fr); } .co .ui-segment { justify-self: start; } .pg.is-dirty { padding-bottom: 96px; } }
+</style>
+</head>
+<body>
+<main class="ui-page pg">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Charge AI crawlers</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <form id="fm" data-ui-dirty="sb" novalidate style="display:grid;gap:var(--sp-8)">
+    <div class="price"><div class="ui-field"><label class="ui-label" for="p">Price for one page</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="p" inputmode="decimal" value="0.010" aria-describedby="pe"><span class="ui-control__affix">AUD</span></div><p class="ui-error" id="pe" hidden><i data-ui-icon="alert sm"></i><span>Between 0.001 and 10 dollars</span></p></div>
+      <div aria-live="polite"><output id="est"></output><span class="ui-muted" id="why"></span></div></div>
+    <section><div class="ui-heading"><h2>Who pays</h2></div><ul class="co" id="co"></ul></section>
+    <div class="ui-savebar" id="sb" hidden><p>Not saved yet</p><button class="ui-btn" type="reset">Discard</button><button class="ui-btn ui-btn--primary">Save price and rules</button></div>
+  </form>
+  <details><summary class="ui-link" style="cursor:pointer;padding:6px 0">What a crawler gets</summary><div class="ui-code" style="margin-top:var(--sp-3)"><div class="ui-code__head">Without payment</div><pre tabindex="0" id="resp" style="white-space:pre-wrap"></pre></div></details>
+</main>
+<script>
+/* invented crawlers: name, company, what for, pages read in 30 days, visitors sent back, times it ignored robots.txt */
+const BOTS = [['NorthlightBot', 'Northlight AI', 'train', 18420, 0, 0], ['CorpusCrawler', 'Open Corpus Project', 'train', 9310, 0, 0], ['Gatherbot', 'Gather Labs', 'train', 7655, 0, 1204], ['CorvidSearch', 'Corvid', 'search', 6240, 812, 0], ['AnswerlyBot', 'Answerly', 'search', 4105, 366, 0], ['Pagewell-Index', 'Pagewell', 'search', 1930, 41, 0], ['Northlight-User', 'Northlight AI', 'visit', 1284, 503, 0], ['HelperAgent', 'Helper', 'visit', 640, 118, 22], ['StyleSetBot', 'StyleSet', 'train', 410, 0, 410]].map(([n, co, use, hits, back, bad]) => ({ n, co, use, hits, back, bad }));
+const USE = { train: 'Training', search: 'AI search', visit: 'Assistants' };
+const num = (x) => x.toLocaleString('en-AU');
+const $ = (id) => document.getElementById(id);
+/* the most each company has agreed to pay for a page; none: has no payment account */
+const MAX = { NorthlightBot: .012, CorvidSearch: .02, AnswerlyBot: .005, CorpusCrawler: 0, Gatherbot: 0 };
+const list = BOTS.filter((b) => b.n in MAX).map((b) => ({ ...b, max: ui.state === 'nobody-pays' ? 0 : MAX[b.n], rule: b.n === 'Gatherbot' ? 'block' : b.n === 'CorvidSearch' ? 'free' : 'charge' }));
+if (ui.state === 'price-too-high') $('p').value = '0.050';
+let saved; const price = () => { const t = $('p').value.trim().replace(',', '.'); return /^\d*\.?\d+$/.test(t) && +t >= .001 && +t <= 10 ? +t : null; }, pays = (b, p) => b.rule === 'charge' && b.max >= p;
+$('lead').innerHTML = ui.state === 'nobody-pays' ? 'Nothing earned yet. No company has a payment account.' : 'Earned in December: <b class="ui-num">$168.40</b>, paid out on 5 January.';
+const cents = (p) => '$' + (p < .1 ? p.toFixed(3) : p.toFixed(2));
+$('co').innerHTML = list.map((b) => `<li data-n="${b.n}"><span class="ui-two"><span>${b.co}</span><small>${b.n}, ${num(b.hits)} pages in 30 days</small></span><span class="res"></span><span class="ui-segment" role="group" aria-label="${b.co}"><button type="button" data-value="free" aria-pressed="false">Free</button><button type="button" data-value="charge" aria-pressed="false">Charge</button><button type="button" data-value="block" aria-pressed="false">Block</button></span></li>`).join('');
+function draw() {
+  const p = price(), ch = list.filter((b) => b.rule === 'charge'), ok = p ? ch.filter((b) => pays(b, p)) : [], sum = ok.reduce((a, b) => a + b.hits * p, 0), top = Math.max(0, ...ch.map((b) => b.max));
+  $('est').textContent = p ? `${ui.money(sum)} a month` : '–';
+  $('why').textContent = !p ? 'Enter a price to see what it brings.' : !ch.length ? 'Nobody is charged.' : ok.length ? `if they read as much as in the last 30 days. ${ok.length} of ${ch.length} charged ${ch.length === 1 ? 'company pays' : 'companies pay'} this price.` : top ? `Nobody pays this much. The highest offer is ${cents(top)}.` : 'No charged company has a payment account yet. Until then they are turned away.';
+  for (const b of list) { const li = $('co').querySelector(`[data-n="${b.n}"]`); li.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.value === b.rule)); li.querySelector('.res').innerHTML = b.rule === 'free' ? '<span class="ui-muted">Reads for nothing</span>' : b.rule === 'block' ? '<span class="ui-muted">Turned away</span>' : !b.max ? 'Turned away, has no payment account' : !p ? '' : pays(b, p) ? `<b class="ui-num">${ui.money(b.hits * p)}</b> a month` : `Turned away, pays up to <span class="ui-num">${cents(b.max)}</span>`; }
+  $('resp').textContent = `402 Payment Required\nprice: ${p ? p.toFixed(3) : '?'} AUD per page\ncontact: imogen@imogenkerr.example`;
+}
+const snap = () => { saved = [$('p').value, list.map((b) => b.rule)]; }, back = (s) => { $('p').value = s[0]; list.forEach((b, i) => { b.rule = s[1][i]; }); err(); draw(); };
+const err = () => { const bad = price() === null; $('pe').hidden = !bad; $('p').setAttribute('aria-invalid', bad); return bad; };
+$('p').addEventListener('input', () => { ui.toast.clear(); if (price() !== null) err(); draw(); }); $('p').addEventListener('blur', () => setTimeout(err, 250));
+$('co').addEventListener('ui:change', (e) => { e.stopPropagation(); const b = list.find((x) => x.n === e.target.closest('li').dataset.n); if (b.rule === e.detail.value) return; b.rule = e.detail.value; draw(); $('sb').hidden = false; ui.toast.clear(); });
+$('fm').addEventListener('reset', () => { const s = saved; setTimeout(() => { back(s); $('sb').hidden = true; }); });
+$('fm').addEventListener('submit', (e) => { e.preventDefault(); if (err()) { $('p').focus(); setTimeout(() => { $('sb').hidden = false; }); return; } const old = saved; snap(); $('sb').hidden = true; ui.toast(`Saved. New price from now on: ${cents(price())} a page`, { action: 'Undo', onAction() { back(old); snap(); } }); });
+snap(); draw();
+</script>
+</body>
+</html>

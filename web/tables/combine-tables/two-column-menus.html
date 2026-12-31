@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join with two column menus</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .ui-table td.new, .ui-table th.new { background: var(--wash-accent); }
+  .none { color: var(--text-muted); }
+  h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); }
+  .ui-tablewrap--scroll .ui-table td:not(.is-pin) { white-space: nowrap; }
+  @media (max-width: 640px) { .ui-table .is-pin { min-width: 128px; } }
+.split { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); min-height: 100vh; } .split > * { min-width: 0; }
+  form { padding: 24px; display: grid; gap: 20px; align-content: start; border-right: 1px solid var(--line-press); }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr); gap: 8px; align-items: end; } .pair > b { height: var(--h-lg); display: grid; place-items: center; font-weight: var(--fw-regular); }
+  .res { padding: 24px 24px 24px; } .res h2 { margin: 0 0 4px; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); } .res > p { margin: 0 0 16px; color: var(--text-muted); }
+  .res .ui-table td { font-size: var(--fs-13); } form legend { font-size: var(--fs-14); }
+  @media (max-width: 900px) { .split { display: block; } form { padding: 16px; border-right: 0; border-bottom: 1px solid var(--line-press); } .res { padding: 16px; } }
+</style>
+</head>
+<body>
+<div class="split"><form id="f"><h1>Add columns from another table</h1>
+  <div class="ui-field"><label class="ui-label" for="tb">Take columns from</label><span class="ui-select"><select id="tb"><option>Accounts</option></select></span></div>
+  <div><div class="pair"><div class="ui-field"><label class="ui-label" for="ka">Customers</label><span class="ui-select"><select id="ka"></select></span></div><b aria-label="is the same as">=</b><div class="ui-field"><label class="ui-label" for="kb">Accounts</label><span class="ui-select"><select id="kb"></select></span></div></div>
+  <p class="ui-help" id="hint" style="margin-top:8px"></p></div>
+  <fieldset class="ui-choices"><legend>Add these columns</legend><div id="cols" style="display:contents"></div></fieldset>
+  <button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></form>
+<section class="res" aria-label="Result"><h2 id="n" aria-live="polite"></h2><p id="sub"></p><div id="twice" class="ui-row ui-row--wrap" style="margin-bottom:16px" hidden><span>Lindqvist Architects has 2 accounts:</span><span class="ui-segment" role="group" aria-label="When one customer has two accounts"><button data-value="one" aria-pressed="true">Take the first</button><button data-value="all" aria-pressed="false">A row for each</button></span></div><div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="Preview"><table class="ui-table ui-table--compact" id="t"></table></div></section></div>
+<script>
+/* Two lists of the same customers: ours, and the one from the accounting app */
+const $ = id => document.getElementById(id), esc = ui.escape;
+const A = { name: 'Customers', cols: ['No.', 'Name', 'Email', 'Suburb'], rows: [
+  ['C-1001', 'Bellbird Primary School', 'office@bellbird.example', 'Fitzroy'], ['C-1002', 'Okafor and Daughters', 'hello@okafor.example', 'Carlton'],
+  ['C-1003', 'Harbour Dental Care', 'desk@harbourdental.example', 'Docklands'], ['C-1004', 'Lindqvist Architects', 'studio@lindqvist.example', 'Richmond'],
+  ['C-1005', 'Corner Street Café', 'orders@cornerstreet.example', 'Fitzroy'], ['C-1006', 'Weller Joinery', 'tomas@weller.example', 'Brunswick'],
+  ['C-1007', 'Marchetti Physiotherapy', 'front@marchetti.example', 'Kew'], ['C-1008', 'Pell Rowe Accountants', 'team@pellrowe.example', 'Richmond'],
+  ['C-1009', 'Northcote Community Library and Learning Centre', 'library@northcote.example', 'Northcote'], ['C-1010', 'Sorensen Travel', 'annika@sorensen.example', 'Carlton'],
+  ['C-1011', 'Raghunathan Law', 'office@raghunathan.example', 'Docklands'], ['C-1012', 'Osei Catering', 'malik@osei.example', 'Brunswick']] };
+const B = { name: 'Accounts', cols: ['Code', 'Company', 'Contact email', 'Terms', 'Credit limit', 'Owes'], rows: [
+  ['C-1001', 'Bellbird Primary School', 'accounts@bellbird.example', '30 days', 10000, 4290], ['C-1002', 'Okafor & Daughters', 'hello@okafor.example', '14 days', 5000, 0],
+  ['C1003', 'Harbour Dental Care', 'desk@harbourdental.example', '30 days', 8000, 1265.4], ['C-1004', 'Lindqvist Architects', 'studio@lindqvist.example', '30 days', 15000, 6120],
+  ['C-1005', 'Corner Street Cafe', 'orders@cornerstreet.example', '7 days', 2000, 318.4], ['C-1006', 'Weller Joinery Pty Ltd', 'tomas@weller.example', '14 days', 4000, 0],
+  ['C-1008', 'Pell Rowe Accountants', 'team@pellrowe.example', '30 days', 12000, 2210], ['C-1009', 'Northcote Library', 'library@northcote.example', '45 days', 20000, 940],
+  ['C-1010', 'Sorensen Travel', 'annika@sorensen.example', '14 days', 6000, 0], ['C-1011', 'Raghunathan Law', 'office@raghunathan.example', '30 days', 10000, 3875.5],
+  ['C-0940', 'Fernhill Motors', 'parts@fernhill.example', '30 days', 3000, 0]] };
+const cell = (v, c) => v === undefined || v === null || v === '' ? '<span class="none">empty</span>' : typeof v === 'number' ? (c === 'Credit limit' ? '$' + v.toLocaleString('en-AU') : ui.money(v)) : esc(v);
+const isNum = c => ['Credit limit', 'Owes'].includes(c);
+/* Every pair of rows whose chosen columns are the same */
+function join(on) { const pairs = []; A.rows.forEach((a, i) => B.rows.forEach((b, j) => { if (on.length && on.every(([x, y]) => String(a[x]).toLowerCase() === String(b[y]).toLowerCase())) pairs.push([i, j]); }));
+  const a = new Set(pairs.map(p => p[0])), b = new Set(pairs.map(p => p[1])); return { pairs, onlyA: A.rows.map((_, i) => i).filter(i => !a.has(i)), onlyB: B.rows.map((_, i) => i).filter(i => !b.has(i)), matched: a.size, twice: pairs.length - a.size }; }
+
+let ka = 0, kb = ui.state === 'nothing-matches' ? 2 : 0, take = new Set([3, 5]), done = false;
+let each = false; if (ui.state === 'matches-twice') B.rows.push(['C-1004', 'Lindqvist Interiors', 'interiors@lindqvist.example', '7 days', 1500, 210]);
+$('ka').innerHTML = A.cols.map((c, i) => `<option value="${i}">${c}</option>`).join(''); $('kb').innerHTML = B.cols.slice(0, 5).map((c, i) => `<option value="${i}">${c}</option>`).join('');
+$('ka').value = ka; $('kb').value = kb;
+$('cols').innerHTML = B.cols.map((c, i) => i < 3 ? '' : `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${i}"${take.has(i) ? ' checked' : ''}><span>${c}</span></label>`).join('') + `<label class="ui-choice"><input class="ui-check" type="checkbox" value="1"><span>Company</span></label>`;
+function draw() { const j = join([[ka, kb]]), cols = [...take].sort((a, b) => (a < 3) - (b < 3) || a - b), of = new Map([...j.pairs].reverse()), rows = A.rows.flatMap((a, i) => each ? (j.pairs.filter(p => p[0] === i).length ? j.pairs.filter(p => p[0] === i) : [[i, null]]) : [[i, of.get(i)]]);
+  $('twice').hidden = !(j.twice === 1 && B.rows.length > 11);
+  $('n').textContent = `${j.matched} of ${A.rows.length} customers match`;
+  $('sub').textContent = each && j.twice === 1 ? `The table grows from 12 to ${rows.length} rows.` : !j.matched ? `${A.cols[ka]} and ${B.cols[kb]} have no value in common.` : j.matched < 12 ? `The other ${12 - j.matched} stay in the table, with the new columns empty.` : 'Every customer gets its account.';
+  const best = A.cols.flatMap((_, x) => B.cols.slice(0, 3).map((_, y) => ({ x, y, n: join([[x, y]]).matched }))).sort((p, q) => q.n - p.n)[0];
+  const better = best.n > j.matched && (best.n - j.matched > 1 || !j.matched) ? best : null; $('hint').innerHTML = better ? `<button type="button" class="ui-link" id="use">Use ${A.cols[better.x]} and ${B.cols[better.y]}</button> to match ${better.n}` : `For example ${esc(A.rows[0][ka])} and ${esc(cell(B.rows[0][kb], B.cols[kb]))}`;
+  if (better) $('use').onclick = () => { ka = better.x; kb = better.y; $('ka').value = ka; $('kb').value = kb; draw(); $('ka').focus(); };
+  $('t').innerHTML = `<thead><tr><th class="is-pin">Name</th><th>${ka === 1 ? 'No.' : A.cols[ka]}</th>${cols.map(c => `<th class="new${isNum(B.cols[c]) ? ' is-num' : ''}">${B.cols[c]}</th>`).join('')}</tr></thead><tbody>${rows.map(([i, k]) => { const a = A.rows[i], b = B.rows[k]; return `<tr><td class="is-pin">${esc(a[1])}</td><td>${esc(a[ka === 1 ? 0 : ka])}</td>${cols.map(c => `<td class="new${isNum(B.cols[c]) ? ' is-num' : ''}">${cell(b?.[c], B.cols[c])}</td>`).join('')}</tr>`; }).join('')}</tbody>`;
+  const b = $('go'); b.disabled = !j.matched || !cols.length; b.textContent = !cols.length ? 'Choose a column' : `Add ${cols.length} ${cols.length === 1 ? 'column' : 'columns'}`; }
+$('ka').onchange = () => { ka = +$('ka').value; draw(); }; $('kb').onchange = () => { kb = +$('kb').value; draw(); };
+$('cols').onchange = e => { const v = +e.target.value; e.target.checked ? take.add(v) : take.delete(v); draw(); };
+$('f').onsubmit = e => { e.preventDefault(); const n = take.size; $('go').textContent = 'Added'; $('go').disabled = true; ui.toast(`${n} ${n === 1 ? 'column' : 'columns'} added to Customers`, { action: 'Undo', onAction: draw }); };
+$('twice').addEventListener('ui:change', e => { each = e.detail.value === 'all'; draw(); });
+draw();
+</script>
+</body>
+</html>

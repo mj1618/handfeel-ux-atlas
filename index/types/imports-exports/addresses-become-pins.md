@@ -89,3 +89,4 @@ The map stays on top, 250 px high, while the list scrolls under it. Closer, furt
 - [Map pin picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/point-on-the-map.md) in Address and place fields: Drag the map under a pin to show the exact gate or door.
 - [Address verification](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/suggested-correction.md) in Address and place fields: After Continue, the corrected address stands beside yours, with the changes marked.
 - [Split list and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
+- Alternative to [Join by location on a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/combine-tables/join-by-location.md) in Combining two tables: Points get the values of the area they lie in. Those outside every area stand out on the map.

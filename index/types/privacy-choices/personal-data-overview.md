@@ -88,6 +88,7 @@ A block per fact: kind, value, reason with since when, “Seen by: …”, then 
 - [Activity history with delete](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/activity-history.md): What was recorded, day by day. Delete one entry, a day or a period, or pause it.
 - [Health summary by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/record-by-topic.md) in Health record and test result pages: Allergies on top, then a block each for medicines, conditions, results and more.
 - Alternative to [What leaves your device](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/what-leaves-your-device.md): Each kind of data has a row: it stays on this device, or it goes to someone, and when.
+- Alternative to [Field sensitivity labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-protection-rules/field-sensitivity-labels.md) in Personal data rules for a company: Every field gets a mark: not personal, personal or sensitive. The mark decides who sees it.
 
 ## Tested by agents, not by people
 

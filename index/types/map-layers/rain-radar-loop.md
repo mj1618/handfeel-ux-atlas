@@ -82,3 +82,4 @@ Sentence, place, bars and slider over the full width, and the play button with t
 
 - [Weather map layers](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers/weather-layers.md): Choose rain, wind or temperature and an hour. Places on the map show the number.
 - [Now and the next hours (weather card)](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/now-and-the-next-hours.md) in Figures and stat tiles: The state now as a large figure, one sentence on what comes next, and the coming hours in a row.
+- Alternative to [Storm path map](https://mj1618.github.io/handfeel-ux-atlas/index/types/hazard-and-crime-maps/storm-path-map.md) in Hazard, air quality and crime maps: The path of a storm with a cone for what is not certain. Says when your town must be ready.

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lines between columns</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .ui-table td.new, .ui-table th.new { background: var(--wash-accent); }
+  .none { color: var(--text-muted); }
+  h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); }
+  .ui-tablewrap--scroll .ui-table td:not(.is-pin) { white-space: nowrap; }
+  @media (max-width: 640px) { .ui-table .is-pin { min-width: 128px; } }
+.split { display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 1fr); min-height: 100vh; } .split > * { min-width: 0; }
+  .canvas { position: relative; padding: 24px; border-right: 1px solid var(--line-press); background: var(--bg); } .canvas h1 { margin-bottom: 18px; min-height: 28px; }
+  .boxes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 130px; align-items: start; } .right { display: grid; gap: 20px; }
+  .box { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .box h2 { margin: 0; padding: 10px 14px; font-size: var(--fs-14); font-weight: var(--fw-strong); border-bottom: 1px solid var(--line-press); } .box h2 small { font-weight: 400; color: var(--text-muted); display: block; font-size: var(--fs-12); }
+  .col { position: relative; display: flex; align-items: center; min-height: 38px; padding: 0 14px; border-bottom: 1px solid var(--line); } .col:last-child { border: 0; } .col label { display: flex; gap: 8px; align-items: center; min-width: 0; flex: 1; min-height: 38px; overflow-wrap: anywhere; } .col.is-over { background: var(--wash-accent); }
+  .port { position: absolute; z-index: 3; top: 50%; translate: 0 -50%; width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: crosshair; touch-action: none; } .port::after { content: ''; position: absolute; inset: 7px; border-radius: 50%; border: 2px solid var(--line-field); background: var(--surface); } .port:hover::after, .port[aria-pressed="true"]::after { border-color: var(--accent); background: var(--accent); } .port.on::after { border-color: var(--accent); }
+  .L .port { right: -14px; } .R .port { left: -14px; }
+  .canvas > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; } .canvas > svg path { fill: none; stroke: var(--accent); stroke-width: 2.5; } .canvas > svg path.tmp { stroke-dasharray: 6 5; }
+  .tag { position: absolute; z-index: 2; translate: -50% -50%; background: var(--surface); }
+  .res { padding: 24px; } .res h2 { margin: 0 0 14px; font-size: var(--fs-16); font-weight: var(--fw-strong); } .res .ui-table td { font-size: var(--fs-13); }
+  @media (max-width: 960px) { .split { display: block; } .canvas { padding: 16px 12px; border-right: 0; border-bottom: 1px solid var(--line-press); } .res { padding: 16px; } .boxes { column-gap: 84px; } .box h2, .col { padding-inline: 10px; } .col, .col label { min-height: 44px; } .port { width: 44px; height: 44px; } .port::after { inset: 14px; } .L .port { right: -22px; } .R .port { left: -22px; } .L .col { padding-right: 18px; } .R .col { padding-left: 18px; } }
+</style>
+</head>
+<body>
+<div class="split"><section class="canvas" id="cv" aria-label="Tables and lines"><h1 id="say" aria-live="polite"></h1><svg id="s" aria-hidden="true"></svg><div id="tags"></div><div class="boxes"><div class="box L" id="b0"></div><div class="right"><div class="box R" id="b1"></div><div class="box R" id="b2"></div></div></div></section>
+<section class="res" aria-label="Result"><h2 id="n"></h2><div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="Result rows"><table class="ui-table ui-table--compact" id="t"></table></div></section></div>
+<script>
+/* Two lists of the same customers: ours, and the one from the accounting app */
+const $ = id => document.getElementById(id), esc = ui.escape;
+const A = { name: 'Customers', cols: ['No.', 'Name', 'Email', 'Suburb'], rows: [
+  ['C-1001', 'Bellbird Primary School', 'office@bellbird.example', 'Fitzroy'], ['C-1002', 'Okafor and Daughters', 'hello@okafor.example', 'Carlton'],
+  ['C-1003', 'Harbour Dental Care', 'desk@harbourdental.example', 'Docklands'], ['C-1004', 'Lindqvist Architects', 'studio@lindqvist.example', 'Richmond'],
+  ['C-1005', 'Corner Street Café', 'orders@cornerstreet.example', 'Fitzroy'], ['C-1006', 'Weller Joinery', 'tomas@weller.example', 'Brunswick'],
+  ['C-1007', 'Marchetti Physiotherapy', 'front@marchetti.example', 'Kew'], ['C-1008', 'Pell Rowe Accountants', 'team@pellrowe.example', 'Richmond'],
+  ['C-1009', 'Northcote Community Library and Learning Centre', 'library@northcote.example', 'Northcote'], ['C-1010', 'Sorensen Travel', 'annika@sorensen.example', 'Carlton'],
+  ['C-1011', 'Raghunathan Law', 'office@raghunathan.example', 'Docklands'], ['C-1012', 'Osei Catering', 'malik@osei.example', 'Brunswick']] };
+const B = { name: 'Accounts', cols: ['Code', 'Company', 'Contact email', 'Terms', 'Credit limit', 'Owes'], rows: [
+  ['C-1001', 'Bellbird Primary School', 'accounts@bellbird.example', '30 days', 10000, 4290], ['C-1002', 'Okafor & Daughters', 'hello@okafor.example', '14 days', 5000, 0],
+  ['C1003', 'Harbour Dental Care', 'desk@harbourdental.example', '30 days', 8000, 1265.4], ['C-1004', 'Lindqvist Architects', 'studio@lindqvist.example', '30 days', 15000, 6120],
+  ['C-1005', 'Corner Street Cafe', 'orders@cornerstreet.example', '7 days', 2000, 318.4], ['C-1006', 'Weller Joinery Pty Ltd', 'tomas@weller.example', '14 days', 4000, 0],
+  ['C-1008', 'Pell Rowe Accountants', 'team@pellrowe.example', '30 days', 12000, 2210], ['C-1009', 'Northcote Library', 'library@northcote.example', '45 days', 20000, 940],
+  ['C-1010', 'Sorensen Travel', 'annika@sorensen.example', '14 days', 6000, 0], ['C-1011', 'Raghunathan Law', 'office@raghunathan.example', '30 days', 10000, 3875.5],
+  ['C-0940', 'Fernhill Motors', 'parts@fernhill.example', '30 days', 3000, 0]] };
+const cell = (v, c) => v === undefined || v === null || v === '' ? '<span class="none">empty</span>' : typeof v === 'number' ? (c === 'Credit limit' ? '$' + v.toLocaleString('en-AU') : ui.money(v)) : esc(v);
+const isNum = c => ['Credit limit', 'Owes'].includes(c);
+/* Every pair of rows whose chosen columns are the same */
+function join(on) { const pairs = []; A.rows.forEach((a, i) => B.rows.forEach((b, j) => { if (on.length && on.every(([x, y]) => String(a[x]).toLowerCase() === String(b[y]).toLowerCase())) pairs.push([i, j]); }));
+  const a = new Set(pairs.map(p => p[0])), b = new Set(pairs.map(p => p[1])); return { pairs, onlyA: A.rows.map((_, i) => i).filter(i => !a.has(i)), onlyB: B.rows.map((_, i) => i).filter(i => !b.has(i)), matched: a.size, twice: pairs.length - a.size }; }
+
+const M = { name: 'Sales areas', cols: ['Suburb', 'Manager'], rows: [['Fitzroy', 'Imogen Kerr'], ['Carlton', 'Imogen Kerr'], ['Richmond', 'Malik Osei'], ['Docklands', 'Malik Osei'], ['Brunswick', 'Priya Nair'], ['Northcote', 'Priya Nair'], ['Kew', 'Priya Nair']] }, T = [A, B, M];
+/* a line: our column, other table, its column */
+let lines = { 'no-lines': [], 'two-lines': [[0, 1, 0], [2, 1, 2]] }[ui.state] || [[0, 1, 0], [3, 2, 0]], tick = new Set(['0.1', '1.3', '1.5', '2.1']), from = null, tmp = null;
+T.forEach((t, i) => $('b' + i).innerHTML = `<h2>${t.name}<small>${t.rows.length} rows</small></h2>` + t.cols.map((c, k) => `<div class="col" data-c="${i}.${k}"><label><input class="ui-check" type="checkbox" value="${i}.${k}"${tick.has(i + '.' + k) ? ' checked' : ''} aria-label="Show ${c} of ${t.name}"><span>${c}</span></label><button class="port" data-p="${i}.${k}" aria-pressed="false" aria-label="Connect ${c} of ${t.name}"></button></div>`).join(''));
+const hits = (i, t) => { const on = lines.filter(l => l[1] === t); return on.length ? T[t].rows.filter(r => on.every(l => String(A.rows[i][l[0]]).toLowerCase() === String(r[l[2]]).toLowerCase())) : []; };
+const count = l => new Set(A.rows.filter(a => T[l[1]].rows.some(r => String(r[l[2]]).toLowerCase() === String(a[l[0]]).toLowerCase())).map(a => a[0])).size;
+const spot = p => { const o = $('cv').getBoundingClientRect(), r = document.querySelector(`[data-p="${p}"]`).getBoundingClientRect(); return [r.left + r.width / 2 - o.left, r.top + r.height / 2 - o.top]; };
+const curve = ([x, y], [u, v]) => `M${x} ${y}C${x + (u - x) / 2} ${y} ${x + (u - x) / 2} ${v} ${u} ${v}`;
+function wires() { $('s').innerHTML = lines.map(l => `<path d="${curve(spot('0.' + l[0]), spot(l[1] + '.' + l[2]))}"/>`).join('') + (tmp ? `<path class="tmp" d="${curve(...tmp)}"/>` : ''); lines.forEach((l, i) => { const a = spot('0.' + l[0]), b = spot(l[1] + '.' + l[2]), e = $('tags').children[i]; if (e) { e.style.left = (a[0] + b[0]) / 2 + 'px'; e.style.top = (a[1] + b[1]) / 2 + 'px'; } }); }
+function draw() { $('tags').innerHTML = lines.map((l, i) => `<button class="ui-btn ui-btn--sm tag" data-l="${i}" aria-label="Remove the line from ${A.cols[l[0]]} to ${T[l[1]].cols[l[2]]} of ${T[l[1]].name}. ${count(l)} match">${count(l)}${ui.icon('x', 'sm')}</button>`).join('');
+  document.querySelectorAll('.port').forEach(p => { p.classList.toggle('on', lines.some(l => '0.' + l[0] === p.dataset.p || l[1] + '.' + l[2] === p.dataset.p)); p.setAttribute('aria-pressed', from === p.dataset.p); }); wires();
+  const free = [1, 2].filter(t => !lines.some(l => l[1] === t)).map(t => T[t].name), two = [1, 2].find(t => lines.filter(l => l[1] === t).length > 1);
+  $('say').textContent = from ? `Now choose the column that means the same as ${T[from[0]].cols[from[2]]}` : free.length ? `Draw a line to ${free.join(' and to ')}` : 'Lines join columns that mean the same'; if (!from && two && lines.length > 1) $('say').textContent = `Both lines to ${T[two].name} must match`;
+  const cols = [...tick].map(x => x.split('.').map(Number)).filter(([t]) => !t || lines.some(l => l[1] === t)).sort((a, b) => a[0] - b[0] || a[1] - b[1]), rows = A.rows.map((a, i) => [a, hits(i, 1)[0], hits(i, 2)[0]]), ok = [1, 2].filter(t => lines.some(l => l[1] === t)).map(t => `${rows.filter(r => r[t]).length} with ${t === 1 ? 'an account' : 'a manager'}`);
+  $('n').textContent = ['12 customers', ...ok].join(', ');
+  $('t').innerHTML = cols.length ? `<thead><tr>${cols.map(([t, c], i) => `<th class="${i ? '' : 'is-pin'}${t ? ' new' : ''}${isNum(T[t].cols[c]) ? ' is-num' : ''}">${T[t].cols[c]}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${cols.map(([t, c], i) => `<td class="${i ? '' : 'is-pin'}${t ? ' new' : ''}${isNum(T[t].cols[c]) ? ' is-num' : ''}">${cell(r[t]?.[c], T[t].cols[c])}</td>`).join('')}</tr>`).join('')}</tbody>` : '<tbody><tr><td>Tick a column to see it here.</td></tr></tbody>'; }
+function link(p, q) { if (p[0] !== '0') [p, q] = [q, p]; if (p[0] !== '0' || q[0] === '0') return ui.toast('A line goes from Customers to another table'), false; const l = [+p[2], +q[0], +q[2]]; if (!lines.some(x => x.join() === l.join())) lines.push(l); ui.say(`${A.cols[l[0]]} joined to ${T[l[1]].cols[l[2]]}, ${count(l)} match`); return true; }
+let drag = null;
+document.querySelectorAll('.port').forEach(p => { p.addEventListener('pointerdown', e => { drag = { p: p.dataset.p, x: e.clientX, y: e.clientY, moved: false }; p.setPointerCapture(e.pointerId); });
+  p.addEventListener('pointermove', e => { if (!drag) return; if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6) drag.moved = true; if (!drag.moved) return; const o = $('cv').getBoundingClientRect(); tmp = [spot(drag.p), [e.clientX - o.left, e.clientY - o.top]]; wires(); const c = document.elementFromPoint(e.clientX, e.clientY)?.closest('.col'); document.querySelectorAll('.col').forEach(x => x.classList.toggle('is-over', x === c && x.dataset.c[0] !== drag.p[0])); });
+  const stop = e => { if (!drag) return; const d = drag; tmp = null; document.querySelectorAll('.is-over').forEach(x => x.classList.remove('is-over')); if (d.moved) { const c = e.type === 'pointerup' && document.elementFromPoint(e.clientX, e.clientY)?.closest('.col'); if (c && c.dataset.c !== d.p) link(d.p, c.dataset.c); from = null; draw(); setTimeout(() => drag = null); } else drag = null; }; p.addEventListener('pointerup', stop); p.addEventListener('pointercancel', stop);
+  p.addEventListener('click', () => { if (drag?.moved) return; const me = p.dataset.p; if (from === me) from = null; else if (from && link(from, me)) from = null; else from = me; draw(); }); });
+$('cv').addEventListener('change', e => { e.target.checked ? tick.add(e.target.value) : tick.delete(e.target.value); draw(); });
+$('tags').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const l = lines.splice(+b.dataset.l, 1)[0]; draw(); document.querySelector(`[data-p="0.${l[0]}"]`).focus({ preventScroll: true }); ui.toast(`Line from ${A.cols[l[0]]} to ${T[l[1]].cols[l[2]]} removed`, { action: 'Undo', onAction() { if (!lines.some(x => x.join() === l.join())) lines.push(l); draw(); } }); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && from) { from = null; draw(); } }); new ResizeObserver(wires).observe($('cv')); draw();
+</script>
+</body>
+</html>

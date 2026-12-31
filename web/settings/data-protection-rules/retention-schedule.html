@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Records retention schedule</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, p { margin: 0; }
+  .stage { max-width: 1080px; margin-inline: auto; padding: var(--sp-10) var(--sp-6) 96px; font-size: var(--fs-14); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-5); margin-bottom: var(--sp-6); }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } .top p { margin-top: 4px; color: var(--text-muted); }
+  table { width: 100%; border-collapse: collapse; } th { text-align: left; font-weight: var(--fw-medium); font-size: var(--fs-13); color: var(--text-muted); }
+  th, td { padding: var(--sp-3) var(--sp-4) var(--sp-3) 0; border-bottom: 1px solid var(--line); vertical-align: middle; } thead th { border-color: var(--line-press); padding-block: var(--sp-2); }
+  tbody tr { cursor: pointer; } tbody tr:hover { background: var(--wash-1); }
+  td:first-child .ui-btn { height: auto; min-height: 32px; padding: 0; white-space: normal; text-align: left; font-weight: var(--fw-medium); color: var(--text); }
+  .t { font-size: var(--fs-16); font-weight: var(--fw-strong); white-space: nowrap; } td small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  td:last-child { padding-right: 0; } .nx { display: none; } .foot { margin-top: var(--sp-5); color: var(--text-muted); font-size: var(--fs-13); }
+  .is-open .t { color: var(--bad); }
+  .says { display: grid; gap: var(--sp-4); } .says .pair { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--sp-3); }
+  .res { padding: var(--sp-4); border-radius: var(--r-lg); background: var(--wash-accent); } .res b { display: block; font-size: var(--fs-16); line-height: 24px; } .res p + p { margin-top: 4px; color: var(--text-muted); }
+  @media (max-width: 720px) {
+    .stage { padding: var(--sp-6) var(--sp-4) 96px; } thead { display: none; } table, tbody { display: block; }
+    tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-4); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); } td { display: block; padding: 0; border: 0; }
+    td:nth-child(2) { grid-column: 2; grid-row: 1; text-align: right; align-self: center; } td:nth-child(2) small { display: none; } td:nth-child(3), td:nth-child(4) { grid-column: 1 / -1; color: var(--text-muted); } .nx { display: inline; } td:nth-child(4) small { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="top"><div><h1>How long we keep things</h1><p id="lead"></p></div><button class="ui-btn ui-btn--primary" type="button" id="add"><i data-ui-icon="plus"></i>Add a kind of record</button></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="files"></i><h3>No rules yet</h3><p>Without a rule, everything is kept and nobody knows until when. Start with invoices, payroll and staff files.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" id="start">Start with the usual 8</button></div></div>
+  <table id="tab"><thead><tr><th>Records</th><th>Keep for</th><th>Then</th><th>Next to go</th></tr></thead><tbody id="body"></tbody></table>
+  <p class="foot" id="foot">Legal minimums shown are the UK periods for company and payroll records. The other periods are examples, not legal advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="ed" aria-labelledby="edt"><form id="form" novalidate style="display:contents">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="edt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="says">
+    <div class="ui-field" id="nmf"><label class="ui-label" for="nm">Records</label><input class="ui-input" id="nm" autocomplete="off" placeholder="Accident book"></div>
+    <div class="ui-field"><label class="ui-label" for="yr">Keep for</label><div class="pair"><input class="ui-input ui-input--num" id="yr" inputmode="numeric" autocomplete="off" aria-describedby="yre why"><span class="ui-select"><select id="un" aria-label="Years, months or days"><option value="y">years</option><option value="m">months</option><option value="d">days</option><option value="x">for good</option></select></span></div><p class="ui-error" id="yre" hidden><i data-ui-icon="alert sm"></i><span></span></p><p class="ui-help" id="why"></p></div>
+    <div class="ui-field" id="frf"><label class="ui-label" for="fr">Counted from</label><span class="ui-select"><select id="fr"></select></span></div>
+    <div class="ui-field" id="thf"><label class="ui-label" for="th">Then</label><span class="ui-select"><select id="th"><option value="ask">ask before destroying</option><option value="auto">destroy by itself</option><option value="blank">keep, but take out the names</option></select></span></div>
+    <div class="res" id="res" role="status"></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit" id="save">Save rule</button></div></form></dialog>
+<script>
+const $ = id => document.getElementById(id), D = ui.date, day = d => d.getDate() + ' ' + D.MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+const FROM = { fy: 'the end of the financial year', ty: 'the end of the tax year', made: 'the day it was made', last: 'the last contact', left: 'the day they leave', dec: 'the day of the decision' };
+const THEN = { ask: 'Dana is asked first', auto: 'Destroyed by itself', blank: 'Names are taken out' }, UN = { y: ['year', 'years'], m: ['month', 'months'], d: ['day', 'days'] };
+// n, keep, unit, from, then, reason, legal minimum in years, example: words + its date, how many already older per year less
+const RAW = [['Invoices and accounts', 6, 'y', 'fy', 'ask', 'Law: at least 6 years from the end of the financial year', 6, 'An invoice from June 2020', '2020-06-14', 1240],
+  ['Payroll', 3, 'y', 'ty', 'ask', 'Law: at least 3 years from the end of the tax year', 3, 'A payslip from May 2023', '2023-05-31', 312],
+  ['Staff files', 6, 'y', 'left', 'ask', 'Our choice: claims can come years later', 0, 'The file of somebody who left on 29 January 2021', '2021-01-29', 9],
+  ['Orders and contracts', 6, 'y', 'fy', 'ask', 'Our choice: same as the invoice', 0, 'An order from November 2020', '2020-11-20', 2105],
+  ['Job applications, not hired', 12, 'm', 'dec', 'auto', 'Our choice: long enough to answer a complaint', 0, 'An application refused on 9 January 2026', '2026-01-09', 38],
+  ['Enquiries that never became an order', 2, 'y', 'last', 'blank', 'Our choice: people come back within two years', 0, 'An enquiry last answered on 4 January 2025', '2025-01-04', 460],
+  ['Shop camera recordings', 30, 'd', 'made', 'auto', 'Our choice: theft is noticed within a month', 0, 'A recording from 29 November', '2026-11-29', 30],
+  ['Board minutes', 0, 'x', 'made', 'ask', 'Our choice: the history of the company', 0, 'Minutes', '2026-12-01', 0],
+  ['Accident book', null, 'y', 'made', 'ask', '', 0, 'An entry from March 2024', '2024-03-12', 6]];
+let rules = RAW.map(([n, k, u, f, t, why, min, ex, d, c]) => ({ n, k, u, f, t, why, min, ex, d, c })), cur = null, trig = null;
+const S = ui.state, ro = S === 'view-only';
+if (S === 'empty') rules = []; if (S === 'complete') Object.assign(rules[8], { k: 3, why: 'Our choice: with the insurer' });
+function ends(r) { let b = D.fromIso(r.d); const close = (m, d) => { let e = new Date(b.getFullYear(), m, d); if (e < b) e = new Date(b.getFullYear() + 1, m, d); return e; }; if (r.f === 'fy') b = close(2, 31); if (r.f === 'ty') b = close(3, 5); return r.u === 'd' ? D.addDays(b, r.k) : D.addMonths(b, r.k * (r.u === 'y' ? 12 : 1)); }
+const span = r => r.u === 'x' ? 'For good' : r.k == null ? 'Not decided' : r.k + ' ' + UN[r.u][r.k === 1 ? 0 : 1];
+function draw() {
+  $('none').hidden = !!rules.length; $('tab').hidden = $('foot').hidden = !rules.length; $('add').hidden = ro || !rules.length;
+  const open = rules.filter(r => r.k == null).length, l = [...rules].sort((a, b) => (a.k != null) - (b.k != null));
+  $('lead').textContent = ro ? 'Dana Whitlock keeps this list. You can read it.' : !rules.length ? '' : open ? `${open} of ${rules.length} kinds of record ${open === 1 ? 'has' : 'have'} no rule yet.` : `All ${rules.length} kinds of record have a rule.`;
+  $('body').innerHTML = l.map(r => { const i = rules.indexOf(r), no = r.k == null, x = r.u === 'x'; return `<tr data-i="${i}" class="${no ? 'is-open' : ''}"><td>${ro ? `<b>${ui.escape(r.n)}</b>` : `<button class="ui-btn ui-btn--link" type="button" id="r${i}">${ui.escape(r.n)}</button>`}<small>${ui.escape(r.why)}</small></td><td><span class="t">${span(r)}</span><small>${no || x ? '' : 'after ' + FROM[r.f]}</small></td><td>${no ? 'Kept until you decide' : x ? 'Never destroyed' : THEN[r.t]}</td><td>${no || x ? '' : '<span class="nx">Next: </span>' + day(ends(r)) + `<small>${ui.escape(r.ex)}</small>`}</td></tr>`; }).join('');
+}
+function edit(r, isNew) {
+  cur = r; cur.isNew = isNew; $('edt').textContent = isNew ? 'New kind of record' : r.n; $('nmf').hidden = !isNew; $('nm').value = r.n; $('yr').value = r.k || ''; $('un').value = r.u; $('fr').innerHTML = Object.entries(FROM).map(([k, v]) => `<option value="${k}">${v}</option>`).join(''); $('fr').value = r.f; $('th').value = r.t;
+  $('why').textContent = r.why; calc(); ui.open('ed', trig); $(isNew ? 'nm' : 'yr').focus();
+}
+const now = () => ({ ...cur, k: $('un').value === 'x' ? 0 : parseInt($('yr').value, 10) || null, u: $('un').value, f: $('fr').value, t: $('th').value });
+function low(r) { return r.min && r.u !== 'x' && r.k && r.k * { y: 12, m: 1, d: 1 / 30.4 }[r.u] < r.min * 12 - .01; }
+function calc() {
+  const r = now(), x = r.u === 'x', bad = low(r); $('yr').disabled = x; $('frf').hidden = $('thf').hidden = x;
+  $('yre').hidden = !bad; $('why').hidden = bad; if (bad) { $('yre').querySelector('span').textContent = `The law asks for at least ${r.min} years.`; $('yr').setAttribute('aria-invalid', 'true'); } else $('yr').removeAttribute('aria-invalid');
+  const res = $('res'); res.hidden = bad || (!x && !r.k); if (res.hidden) return;
+  if (x) { res.innerHTML = '<p><b>Nothing is ever destroyed</b></p><p>Only right for papers without private details.</p>'; return; }
+  const e = ends(r), past = e < D.today(), ex = r.ex || 'Something made today';
+  res.innerHTML = `<p><b>${ui.escape(ex)} ${past ? 'is due now' : 'goes on ' + day(e)}</b></p><p>${r.t === 'ask' ? 'Dana gets a question first. Nothing goes without her yes.' : r.t === 'auto' ? 'It is destroyed that night, without a question.' : 'What it was about stays, the person does not.'}${past ? ' The first ones wait 7 days, so you can still stop it.' : ''}</p>`;
+}
+$('body').addEventListener('click', e => { const t = e.target.closest('tr'); if (!t || ro) return; trig = t.querySelector('button'); edit(rules[t.dataset.i]); });
+$('add').onclick = () => { trig = $('add'); edit({ n: '', k: null, u: 'y', f: 'made', t: 'ask', why: '', min: 0, ex: '', d: '2026-12-28', c: 0 }, true); };
+$('start').onclick = () => { rules = RAW.slice(0, 8).map(([n, k, u, f, t, why, min, ex, d, c]) => ({ n, k, u, f, t, why, min, ex, d, c })); draw(); $('add').focus(); ui.toast('8 usual rules added. Open one to change it.'); };
+$('form').addEventListener('input', calc);
+$('form').onsubmit = e => { e.preventDefault(); const r = now(); if (cur.isNew && !$('nm').value.trim()) return $('nm').focus(); if ((r.u !== 'x' && !r.k) || low(r)) { if (!r.k) { $('yre').hidden = false; $('yre').querySelector('span').textContent = 'Write how many, such as 3.'; } return $('yr').focus(); }
+  const old = rules.slice(); r.n = cur.isNew ? $('nm').value.trim() : r.n; if (cur.isNew) { r.ex = 'One made today'; r.why = 'Our choice'; rules.push(r); } else { if (!r.why) r.why = 'Our choice'; rules[rules.indexOf(cur)] = r; } ui.close('ed'); draw(); $('r' + rules.indexOf(r)).focus();
+  ui.toast(`${r.n}: ${span(r).toLowerCase()}${r.u === 'x' ? '' : ' after ' + FROM[r.f]}`, { action: 'Undo', onAction() { rules = old; draw(); } }); };
+draw();
+if (S === 'edit' || S === 'too-short') queueMicrotask(() => { trig = $('r1'); edit(rules[1]); if (S === 'too-short') { $('yr').value = 2; calc(); } });
+</script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type the number you expected</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .top { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top output { flex: none; min-width: 44px; font: var(--fw-strong) var(--fs-14)/1 var(--font-mono); }
+  .top .ui-control { flex: 1; min-width: 0; } .top .ui-input { font-family: var(--font-mono); }
+  .sheet { position: relative; min-width: 0; }
+  .sheet table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: var(--fs-14); font-variant-numeric: tabular-nums; background: var(--surface); }
+  .sheet th { height: 28px; padding: 0; background: var(--bg); color: var(--text-muted); font-size: var(--fs-12); font-weight: var(--fw-regular); text-align: center; border: solid var(--line); border-width: 0 1px 1px 0; }
+  .sheet th.is-in { background: var(--wash-accent); color: var(--text); font-weight: var(--fw-strong); }
+  .sheet td { position: relative; height: 38px; padding: 2px 10px; border: solid var(--line); border-width: 0 1px 1px 0; cursor: cell; line-height: 1.25; }
+  .sheet td.n { text-align: right; white-space: nowrap; } .sheet td.b { font-weight: var(--fw-strong); } .sheet td.over { white-space: nowrap; }
+  .sheet td.err { color: color-mix(in oklab, var(--bad) 65%, var(--text)); font-weight: var(--fw-medium); }
+  .sheet td:focus { outline: 0; } .sheet td[aria-selected="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
+  .sheet td.cause { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); box-shadow: inset 0 0 0 2px var(--bad); }
+  .sheet td.used { background: var(--wash-accent); }
+  .sheet .r { width: 40px; } .sheet .A { width: auto; } .sheet .B { width: 76px; } .sheet .C { width: 104px; } .sheet .D { width: 96px; } .sheet .E { width: 128px; }
+  .cellref { font-family: var(--font-mono); }
+  @media (max-width: 760px) {
+    .top { padding: 8px 12px; } .top output { min-width: 32px; }
+    .sheet table { font-size: var(--fs-13); } .sheet td { padding: 2px 5px; height: 40px; }
+    .sheet .r { width: 24px; } .sheet .B { width: 38px; } .sheet .C { width: 66px; } .sheet .D { width: 64px; } .sheet .E { width: 84px; }
+  }
+.split { display: grid; grid-template-columns: minmax(0, 800px) minmax(0, 420px); gap: 28px; align-items: start; padding-right: 24px; }
+  .ask { padding-top: 20px; } .ask h1 { margin: 0 0 14px; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); }
+  .ask .ui-input { font-size: var(--fs-20); font-weight: var(--fw-strong); } .ask form { display: flex; gap: 8px; align-items: end; } .ask .ui-field { flex: 1; min-width: 0; }
+  .ans { margin-top: 20px; } .ans h2 { margin: 0 0 4px; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .ans p { margin: 0; }
+  .ans article { padding: 14px 0; border-top: 1px solid var(--line); } .ans .ui-row { margin-top: 10px; }
+  @media (max-width: 1000px) { .split { display: flex; flex-direction: column; gap: 0; padding: 0; align-items: stretch; } .ask { order: -1; padding: 16px; border-bottom: 1px solid var(--line-press); } }
+</style>
+</head>
+<body>
+<div class="split"><div class="sheet" id="sheet"></div>
+<section class="ask" aria-label="Find the difference"><h1 id="t"></h1>
+  <form id="f"><div class="ui-field"><label class="ui-label" for="want">What did you expect?</label><input class="ui-input ui-input--num" id="want" inputmode="decimal" autocomplete="off"></div><button class="ui-btn ui-btn--lg" id="find">Find why</button></form>
+  <div class="ans" id="ans" aria-live="polite"></div></section></div>
+<script>
+/* A small sheet: values, formulas, errors that remember where they started */
+const $ = id => document.getElementById(id);
+const BASE = {
+  A1: 'Item', B1: 'Qty', C1: 'Price', D1: 'Discount', E1: 'Amount',
+  A2: 'Standing desk, oak', B2: '12', C2: '620', D2: '10%', A3: 'Office chair', B3: '12', C3: '285', D3: '10%',
+  A4: 'Monitor arm, double', B4: '24', C4: '95', D4: '5%', A5: 'Cable tray', B5: '12', C5: '18', D5: '0%',
+  A6: 'Delivery', B6: '1', C6: '240', D6: '0%', A7: 'Assembly, per hour', B7: '16', C7: '75', D7: '0%',
+  A8: 'Subtotal', E8: '=SUM(E2:E7)', A9: 'Volume discount', E9: '=IF(AND(E8>10000,B2>=12),ROUND(E8*3%,2),0)',
+  A10: 'Tax', E10: '=(E8-E9)*10%', A11: 'Total', E11: '=E8-E9+E10', A12: 'Per person', B12: '12', E12: '=E11/B12' };
+for (let r = 2; r < 8; r++) BASE['E' + r] = `=B${r}*C${r}*(1-D${r})`;
+const COLS = 'ABCDE', FN = ['SUM', 'AVERAGE', 'MIN', 'MAX', 'COUNT', 'ROUND', 'IF', 'AND', 'OR', 'XLOOKUP'];
+let raw = {}, memo = {}, past = [], rows = 12;
+const colOf = id => id[0], rowOf = id => +id.slice(1);
+const cellsIn = (a, b) => { const out = []; for (let c = COLS.indexOf(a[0]); c <= COLS.indexOf(b[0]); c++) for (let r = rowOf(a); r <= rowOf(b); r++) out.push(COLS[c] + r); return out; };
+const isErr = v => !!v && typeof v === 'object';
+const near = (word, list) => { const d = (a, b) => { const t = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = t[0]; t[0] = i; for (let j = 1; j <= b.length; j++) { const q = t[j]; t[j] = Math.min(t[j] + 1, t[j - 1] + 1, p + (a[i - 1] !== b[j - 1])); p = q; } } return t[b.length]; };
+  return list.map(x => [d(word.toLowerCase(), x.toLowerCase()), x]).sort((a, b) => a[0] - b[0]).filter(x => x[0] < 3).map(x => x[1])[0]; };
+
+function parse(src) {
+  const re = /\s*(#REF!|\$?[A-Z]\$?\d+(?::\$?[A-Z]\$?\d+)?|[A-Z]+|"[^"]*"|\d+\.?\d*|<=|>=|<>|[-+*\/=<>(),%])/gyi, tok = []; let m, i = 0, last = 1; re.lastIndex = 1;
+  while (last < src.length && (m = re.exec(src))) { last = re.lastIndex; tok.push(m[1]); }
+  if (last < src.trimEnd().length) throw 'syntax';
+  const is = (...x) => x.includes(tok[i]), next = () => tok[i++], need = x => { if (next() !== x) throw 'syntax'; };
+  const bin = (sub, ops) => () => { let l = sub(); while (is(...ops)) { const op = next(); l = { t: 'op', op, k: [l, sub()] }; } return l; };
+  const atom = () => { const x = next(); if (x === undefined) throw 'syntax'; let n;
+    if (x === '(') { n = { t: 'par', k: [cmp()] }; need(')'); } else if (x === '-') return { t: 'neg', k: [atom()] };
+    else if (x === '#REF!') n = { t: 'gone', k: [] }; else if (x[0] === '"') n = { t: 'v', v: x.slice(1, -1), k: [] }; else if (/^\d/.test(x)) n = { t: 'v', v: +x, k: [] };
+    else if (/\d/.test(x)) { const [a, b] = x.toUpperCase().replace(/\$/g, '').split(':'); n = b ? { t: 'range', a, b, k: [] } : { t: 'ref', id: a, k: [] }; }
+    else if (/^[A-Z]+$/i.test(x)) { n = { t: 'fn', name: x.toUpperCase(), k: [] }; if (!is('(')) return { ...n, t: 'word' }; next(); if (!is(')')) do n.k.push(cmp()); while (is(',') && next()); need(')'); }
+    else throw 'syntax';
+    if (is('%')) { next(); n = { t: 'pct', k: [n] }; } return n; };
+  const cmp = bin(bin(bin(atom, ['*', '/']), ['+', '-']), ['>', '<', '>=', '<=', '=', '<>']);
+  const tree = cmp(); if (i < tok.length) throw 'syntax'; return tree;
+}
+const read = text => { const s = (text ?? '').trim(); if (!s) return null; const n = s.replace(/[$,\s]/g, ''); return /^-?\d*\.?\d+%$/.test(n) ? parseFloat(n) / 100 : /^-?\d*\.?\d+$/.test(n) ? +n : s; };
+const isF = id => (raw[id] ?? '')[0] === '=';
+let stack = [];
+function val(id) {
+  if (id in memo) return memo[id];
+  if (!isF(id)) return memo[id] = read(raw[id]);
+  if (stack.includes(id)) return { err: '#LOOP!', kind: 'loop', at: id, path: stack.slice(stack.indexOf(id)) };
+  stack.push(id); let v;
+  try { v = ev(parse(raw[id]), id); } catch (e) { if (e !== 'syntax') throw e; v = { err: '#ERROR!', kind: 'syntax', at: id }; }
+  stack.pop();
+  if (isErr(v) && v.kind === 'loop' && stack.length && v.at !== id && v.path.includes(id)) return v;
+  return memo[id] = v;
+}
+const flat = (n, at) => n.t === 'range' ? cellsIn(n.a, n.b).map(val) : [ev(n, at)];
+function ev(n, at) {
+  const bad = (err, kind, more) => ({ err, kind, at, ...more });
+  const num = k => { const v = ev(k, at); if (isErr(v)) return v; if (v === null) return 0; if (typeof v === 'string') return bad('#VALUE!', 'text', { ref: k.id, text: v }); return +v; };
+  switch (n.t) {
+    case 'v': return n.v; case 'ref': return val(n.id); case 'par': return ev(n.k[0], at); case 'gone': return bad('#REF!', 'gone');
+    case 'range': return bad('#VALUE!', 'syntax'); case 'word': return bad('#NAME?', 'name', { name: n.name });
+    case 'neg': { const v = num(n.k[0]); return isErr(v) ? v : -v; } case 'pct': { const v = num(n.k[0]); return isErr(v) ? v : v / 100; }
+    case 'op': { const cmp = !'+-*/'.includes(n.op), get = cmp ? k => ev(k, at) ?? 0 : num, a = get(n.k[0]); if (isErr(a)) return a; const b = get(n.k[1]); if (isErr(b)) return b;
+      switch (n.op) { case '+': return a + b; case '-': return a - b; case '*': return a * b; case '/': return b === 0 ? bad('#DIV/0!', 'zero', { ref: n.k[1].id }) : a / b;
+        case '>': return a > b; case '<': return a < b; case '>=': return a >= b; case '<=': return a <= b; case '=': return a === b; default: return a !== b; } }
+    case 'fn': { const { name, k } = n; if (!FN.includes(name)) return bad('#NAME?', 'name', { name });
+      if (name === 'IF') { const c = ev(k[0], at); return isErr(c) ? c : k[c ? 1 : 2] ? ev(k[c ? 1 : 2], at) : false; }
+      if (name === 'XLOOKUP') { const w = ev(k[0], at), i = flat(k[1], at).indexOf(w); return isErr(w) ? w : i < 0 ? bad('#N/A', 'none', { text: w, a: k[1].a, b: k[1].b }) : flat(k[2], at)[i]; }
+      const all = k.flatMap(x => flat(x, at)), e = all.find(isErr); if (e) return e;
+      if (name === 'AND') return all.every(Boolean); if (name === 'OR') return all.some(Boolean);
+      if (name === 'ROUND') { const p = 10 ** (all[1] || 0); return Math.round(all[0] * p + 1e-9) / p; }
+      const nums = all.filter(x => typeof x === 'number'); if (name === 'COUNT') return nums.length; const sum = nums.reduce((a, b) => a + b, 0);
+      if (name === 'AVERAGE') return nums.length ? sum / nums.length : bad('#DIV/0!', 'zero', {}); return name === 'SUM' ? sum : nums.length ? Math[name.toLowerCase()](...nums) : 0; } }
+}
+const tree = id => { try { return isF(id) ? parse(raw[id]) : null; } catch { return null; } };
+/* What a formula reads: single cells and ranges */
+const reads = id => { const out = [], go = n => { if (n.t === 'ref') out.push({ a: n.id, b: n.id }); if (n.t === 'range') out.push({ a: n.a, b: n.b }); n.k.forEach(go); }; const t = tree(id); t && go(t); return out.filter((x, i) => out.findIndex(y => y.a === x.a && y.b === x.b) === i); };
+const readCells = id => [...new Set(reads(id).flatMap(r => cellsIn(r.a, r.b)))];
+const allIds = () => { const out = []; for (let r = 1; r <= rows; r++) for (const c of COLS) out.push(c + r); return out; };
+const usedBy = id => allIds().filter(x => isF(x) && readCells(x).includes(id));
+const money = n => ui.money(n, '');
+function show(id, v = val(id)) {
+  if (v === null) return ''; if (isErr(v)) return v.err; if (typeof v === 'boolean') return v ? 'TRUE' : 'FALSE'; if (typeof v !== 'number') return v;
+  return colOf(id) === 'D' || (colOf(id) === 'B' && rowOf(id) > 12) ? +(v * 100).toFixed(2) + '%' : colOf(id) === 'B' ? String(v) : money(v);
+}
+const label = id => { const row = raw['A' + rowOf(id)], head = raw[colOf(id) + 1]; return colOf(id) === 'E' ? row : colOf(id) === 'B' && rowOf(id) === 12 ? 'People' : head; };
+
+/* Why it fails, in plain words, and what would put it right */
+function why(e) {
+  const f = raw[e.at], swap = (a, b) => ({ [e.at]: f.replace(a, b) });
+  if (e.kind === 'text') { const n = (e.text.match(/\d+(\.\d+)?/) || [])[0]; return { cell: e.ref || e.at, title: `${e.ref || 'A part'} is text, not a number`, text: `“${e.text}” cannot be multiplied. Keep only the number.`, fix: n && e.ref && { label: `Change to ${show(e.ref, +n)}`, set: { [e.ref]: n } } }; }
+  if (e.kind === 'zero') { const r = e.ref; return { cell: r || e.at, title: r ? `${r} is ${raw[r] ? 'zero' : 'empty'}` : 'There are no numbers to divide by', text: 'Nothing can be divided by zero. Type a number there, or leave the result blank until there is one.', fix: r && { label: 'Leave it blank', set: { [e.at]: `=IF(${r}=0,"",${f.slice(1)})` } } }; }
+  if (e.kind === 'name') { const g = near(e.name, FN); return { cell: e.at, title: `There is no function called ${e.name}`, text: g ? `Did you mean ${g}?` : 'Check the spelling.', fix: g && { label: `Change to ${g}`, set: swap(e.name, g) } }; }
+  if (e.kind === 'gone') return { cell: e.at, title: 'It uses a cell that was deleted', text: 'Put the right cell in place of #REF! in the formula.' };
+  if (e.kind === 'none') { const list = cellsIn(e.a, e.b).map(val), g = near(String(e.text), list.map(String)); return { cell: e.at, title: `“${e.text}” is not in the list`, text: `${e.a}:${e.b} holds ${list.join(', ')}.`, fix: g && { label: `Change to ${g}`, set: swap(`"${e.text}"`, `"${g}"`) } }; }
+  if (e.kind === 'loop') { const me = reads(e.at).find(r => r.a !== r.b && cellsIn(r.a, r.b).includes(e.at)), b = me && colOf(me.b) + (rowOf(e.at) - 1); return { cell: e.at, title: 'Circular reference', text: e.path.length > 1 ? `${[...e.path, e.at].join(' needs ')}, so none of them can finish.` : `${e.at} adds itself up: it is inside its own range, so it can never finish.`, fix: me && { label: `Change to ${me.a}:${b}`, set: swap(`${me.a}:${me.b}`, `${me.a}:${b}`) } }; }
+  return { cell: e.at, title: 'The formula is not finished', text: 'Look for a missing bracket, comma or cell.' };
+}
+
+/* The table is made once; after that only text and classes change */
+const G = { sel: 'E11', marks: {}, formulas: false, onselect() {}, ondraw() {} };
+const recalc = () => { memo = {}; stack = []; };
+function load(change = {}, more = 12) { raw = { ...BASE, ...change }; rows = more; past = []; recalc(); }
+function put(change) { past.push({ ...raw }); raw = { ...raw, ...change }; recalc(); draw(); }
+function back() { if (!past.length) return; raw = past.pop(); recalc(); draw(); }
+function make() {
+  $('sheet').innerHTML = `<table role="grid" aria-label="Quote for an office of 12"><colgroup><col class="r">${[...COLS].map(c => `<col class="${c}">`).join('')}</colgroup><thead><tr><th><span class="ui-sr">Row</span></th>${[...COLS].map(c => `<th scope="col" id="col${c}">${c}</th>`).join('')}</tr></thead><tbody>${Array.from({ length: rows }, (_, i) => `<tr><th scope="row" id="row${i + 1}">${i + 1}</th>${[...COLS].map(c => `<td id="${c}${i + 1}" role="gridcell" tabindex="-1"></td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+function draw() {
+  for (const id of allIds()) { const td = $(id), v = val(id), r = rowOf(id), c = colOf(id), f = G.formulas && isF(id);
+    const text = f ? raw[id] : show(id); if (td.textContent !== text) td.textContent = text; text ? td.removeAttribute('aria-label') : td.setAttribute('aria-label', id + ' empty');
+    td.className = [r === 1 || (c === 'A' && r > 7 && r < 12) || (r === 11) ? 'b' : '', c !== 'A' && !f ? 'n' : '', f ? 'f' : '', c === 'A' && r > 7 && r < 12 ? 'over' : '', isErr(v) && !f ? 'err' : '', G.marks[id] || ''].join(' ').trim();
+    td.setAttribute('aria-selected', id === G.sel); td.tabIndex = id === G.sel ? 0 : -1; }
+  for (const c of COLS) $('col' + c).classList.toggle('is-in', c === colOf(G.sel)); for (let r = 1; r <= rows; r++) $('row' + r).classList.toggle('is-in', r === rowOf(G.sel));
+  const bar = $('fx'); if (bar) { $('at').textContent = G.sel; if (document.activeElement !== bar && bar.value !== (raw[G.sel] ?? '')) bar.value = raw[G.sel] ?? ''; }
+  G.ondraw();
+}
+function select(id, focus) { G.sel = id; G.onselect(id); draw(); if (focus) $(id).focus({ preventScroll: focus === 'still' }); }
+function fixIt(fix, said) { const was = allIds().filter(id => isErr(val(id))).length; put(fix.set); const now = allIds().filter(id => isErr(val(id))).length;
+  ui.toast(said || (was > now ? `Fixed. ${was - now} ${was - now === 1 ? 'cell works' : 'cells work'} again.` : 'Changed.'), { action: 'Undo', onAction: back }); }
+document.addEventListener('DOMContentLoaded', () => {
+  $('sheet').addEventListener('mousedown', e => { const td = e.target.closest('td'); if (td) select(td.id, 'still'); });
+  $('sheet').addEventListener('keydown', e => { const d = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
+    if (d && !e.metaKey && !e.ctrlKey) { e.preventDefault(); select(COLS[Math.min(4, Math.max(0, COLS.indexOf(colOf(G.sel)) + d[0]))] + Math.min(rows, Math.max(1, rowOf(G.sel) + d[1])), true); }
+    else if ((e.key === 'Enter' || e.key === 'F2') && $('fx')) { e.preventDefault(); $('fx').focus(); $('fx').select(); }
+    else if ((e.metaKey || e.ctrlKey) && e.key === 'z') { e.preventDefault(); back(); } });
+  const bar = $('fx'); if (!bar) return;
+  const commit = () => { const t = bar.value.trim(); if (t !== (raw[bar.dataset.for || G.sel] ?? '')) put({ [bar.dataset.for || G.sel]: t }); };
+  bar.addEventListener('focus', () => { bar.dataset.for = G.sel; });
+  bar.addEventListener('blur', () => { commit(); delete bar.dataset.for; draw(); });
+  bar.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $(G.sel).focus(); } if (e.key === 'Escape') { e.stopPropagation(); bar.value = raw[G.sel] ?? ''; $(G.sel).focus(); } });
+});
+
+const KINDS = { default: [{ E8: '=SUM(E2:E6)' }, '14506.93'], 'swapped-digits': [{ B3: '21' }, '14506.93'], 'no-single-cause': [{ E8: '=SUM(E2:E6)', B3: '21' }, '14200'], 'before-typing': [{ E8: '=SUM(E2:E6)' }, ''] };
+const [change, want0] = KINDS[ui.state] || KINDS.default; load(change); make(); let found = null, hot = [];
+/* Try one change at a time, work the whole sheet out again, keep what gives the expected number */
+function look(cell, want) { const from = val(cell), tries = [], keep = raw, add = (set, title, text, cells, rank) => tries.push({ set, title, text, cells, rank });
+  const feeds = new Set(), q = [cell]; while (q.length) { const x = q.pop(); if (feeds.has(x)) continue; feeds.add(x); q.push(...readCells(x)); }
+  for (const id of feeds) { const r = raw[id]; if (!r) continue;
+    if (isF(id)) { const s = /SUM\(([A-Z])(\d+):\1(\d+)\)/.exec(r); if (s) { const n = s[1] + (+s[3] + 1); if (n !== id && raw[n]) add({ [id]: r.replace(s[0], `SUM(${s[1]}${s[2]}:${n})`) }, `${id} leaves out ${label(n)}`, `The ${label(id).toLowerCase()} stops at row ${s[3]}. ${label(n)} is ${show(n)} in row ${rowOf(n)}.`, [id, n], 0); }
+      if (/>(?!=)/.test(r)) add({ [id]: r.replace(/>(?!=)(?=\d+[,)])/g, '>=') }, `${id} says “more than” where “at least” fits`, 'One of its limits is met exactly.', [id], 2); continue; }
+    const v = read(r); if (typeof v !== 'number' || !v) continue; const pc = r.includes('%'), d = r.replace('%', ''), w = pc ? '%' : '';
+    if (/^\d+$/.test(d)) for (let i = 0; i < d.length - 1; i++) { const x = d.slice(0, i) + d[i + 1] + d[i] + d.slice(i + 2); if (x !== d && x[0] !== '0') add({ [id]: x + w }, `${id} may have two digits swapped`, `${label(id)} of ${raw['A' + rowOf(id)]} is ${d}${w}. With ${x}${w} the number is right.`, [id], 1); }
+    for (const [x, t] of [[+d * 10, 'a zero missing'], [+d / 10, 'a zero too many']]) add({ [id]: String(+x.toFixed(4)) + w }, `${id} may have ${t}`, `${label(id)} of ${raw['A' + rowOf(id)]} is ${d}${w}. With ${+x.toFixed(4)}${w} the number is right.`, [id], 3);
+    if (pc) add({ [id]: '0%' }, `The discount in ${id} may not apply`, `Without the ${r} on ${raw['A' + rowOf(id)]} the number is right.`, [id], 4); }
+  for (const t of tries) { raw = { ...keep, ...t.set }; recalc(); const v = val(cell); t.gap = isErr(v) || v === from ? Infinity : Math.abs(v - want); t.now = v; } raw = keep; recalc();
+  tries.sort((a, b) => a.gap - b.gap || a.rank - b.rank); return { hits: tries.filter(t => t.gap < .0051).sort((a, b) => a.rank - b.rank), close: tries.filter(t => t.gap >= .0051 && t.gap < Math.abs(from - want) * .5).slice(0, 1) }; }
+const card = (t, i, main) => `<article><h2>${ui.escape(t.title)}</h2><p>${ui.escape(t.text)}</p><div class="ui-row ui-row--wrap"><button class="ui-btn${main ? ' ui-btn--primary' : ''}" data-fix="${i}">${isF(Object.keys(t.set)[0]) ? `Correct ${Object.keys(t.set)[0]}` : `Change to ${ui.escape(Object.values(t.set)[0])}`}</button><button class="ui-btn" data-see="${t.cells.at(-1)}">Go to ${t.cells.at(-1)}</button></div></article>`;
+function answer() { const w = read($('want').value), v = val(G.sel); found = null; hot = [];
+  if (typeof w !== 'number') { $('ans').innerHTML = $('want').value.trim() ? '<p>Write a number, such as 14,506.93</p>' : '<p class="ui-muted">Type the figure from your notes, the bill or last month. The sheet is searched for one change that explains it.</p>'; return draw(); }
+  if (isErr(v) || typeof v !== 'number') { $('ans').innerHTML = `<p>${G.sel} is not a number. Choose a cell with a number first.</p>`; return draw(); }
+  const gap = v - w; if (Math.abs(gap) < .0051) { $('ans').innerHTML = `<h2>${G.sel} is what you expected</h2>`; return draw(); }
+  const r = look(G.sel, w); found = r.hits.length ? r.hits : r.close; hot = r.hits[0]?.cells || []; const by = `${money(Math.abs(gap))} too ${gap > 0 ? 'high' : 'low'}.`;
+  $('ans').innerHTML = r.hits.length ? `<p class="ui-muted" style="margin-bottom:12px">${by} ${r.hits.length === 1 ? 'One change explains it:' : `${r.hits.length} changes would each explain it:`}</p>` + r.hits.map((t, i) => card(t, i, !i)).join('') : `<h2>No single change explains it</h2><p>${by} There may be two mistakes, or the figure you expected is off.</p>` + (r.close.length ? `<p style="margin:16px 0 8px">This comes closest, with ${money(r.close[0].now)}:</p>` + card({ ...r.close[0], text: r.close[0].text.replace('the number is right', `the number is ${money(r.close[0].now)}`) }, 0, false) : ''); draw(); }
+let cell = ''; G.sel = 'E11';
+G.ondraw = () => { const v = val(G.sel); $('t').textContent = typeof v === 'number' ? `${G.sel} ${label(G.sel)} shows ${show(G.sel)}` : `${G.sel} has no number to check`; for (const id of allIds()) $(id).classList.toggle('used', hot.includes(id)); };
+G.onselect = id => { if (id !== cell) { cell = id; $('want').value = ''; found = null; hot = []; $('ans').innerHTML = ''; } };
+$('f').onsubmit = e => { e.preventDefault(); answer(); };
+$('want').addEventListener('change', () => { const n = read($('want').value); if (typeof n === 'number') ui.write($('want'), money(n)); });
+$('ans').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.see) { const s = b.dataset.see; hot = [s]; draw(); $(s).scrollIntoView({ block: 'nearest' }); return; }
+  const t = found[+b.dataset.fix], w = $('want').value; put(t.set); answer(); $('want').focus(); ui.toast(`${G.sel} is now ${show(G.sel)}`, { action: 'Undo', onAction() { back(); $('want').value = w; answer(); } }); };
+cell = 'E11'; $('want').value = want0 && money(+want0); answer();
+</script>
+</body>
+</html>

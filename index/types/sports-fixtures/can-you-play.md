@@ -78,3 +78,4 @@ The same cards. The three buttons are 48 px high and share the width.
 - [Availability grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/availability-grid.md): Players down the side, games across; each column says how many can play and what is missing.
 - [Date poll](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/date-poll.md) in Polls and date polls: Each time is a row: say yes, if needed or no. The time that suits most is marked.
 - [Attendee list inside an event](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/attendees-in-an-event.md) in Classes, guest lists and helpers: Names with their answers inside the event card, with your own answer, adding and reminding.
+- Alternative to [Activity card with Join](https://mj1618.github.io/handfeel-ux-atlas/index/types/meet-up-planning/activity-card.md) in Planning a meet-up: One card says when, where, which way and who is coming. Press Join.

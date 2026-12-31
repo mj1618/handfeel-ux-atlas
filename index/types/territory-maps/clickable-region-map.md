@@ -76,3 +76,4 @@ The map at full width, names on two lines, no ticks. Save stays at the bottom. B
 - [Region list with map](https://mj1618.github.io/handfeel-ux-atlas/index/types/territory-maps/region-list-with-map.md): Tick areas in a grouped list with a search. The map beside it shows the same choice.
 - [Drill-down map](https://mj1618.github.io/handfeel-ux-atlas/index/types/territory-maps/drill-down-map.md): Press a region to zoom in on its areas. A path at the top leads back out.
 - [Service area editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/service-area.md) in Maps and locations: Set where you deliver by distance, by district or by drawing, and test an address.
+- Alternative to [Crime map by area](https://mj1618.github.io/handfeel-ux-atlas/index/types/hazard-and-crime-maps/crime-by-area.md) in Hazard, air quality and crime maps: Areas shaded by crimes per 1,000 residents, one compared with the city. Or the few hot spots.

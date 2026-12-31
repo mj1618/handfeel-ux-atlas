@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change the plan and tell everyone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, p { margin: 0; }
+  .stage { max-width: 960px; margin-inline: auto; padding: var(--sp-10) var(--sp-6) 72px; font-size: var(--fs-14); }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } .lead { margin: 4px 0 var(--sp-6); color: var(--text-muted); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); margin-bottom: var(--sp-3); }
+  .pair { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--sp-3); }
+  .msg { padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); } .msg > p:first-child { font-size: var(--fs-16); font-weight: var(--fw-strong); line-height: 24px; } .msg ul { margin: var(--sp-2) 0 0; padding: 0; list-style: none; } .msg li { padding: 2px 0; } .msg del { color: var(--text-muted); } .msg .q { margin-top: var(--sp-3); display: flex; gap: var(--sp-2); flex-wrap: wrap; } .msg .q span { padding: 5px 12px; border: 1px dashed var(--line-press); border-radius: var(--r-md); font-size: var(--fs-13); }
+  .warn { display: flex; gap: 8px; margin-top: var(--sp-4); } .warn svg { flex: none; margin-top: 2px; color: var(--warn); } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-5); }
+  .ppl { list-style: none; margin: 0; padding: 0; } .ppl li { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); } .ppl .ui-two { flex: 1; min-width: 0; } .ppl .ui-btn { flex: none; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-4); }
+  @media (max-width: 760px) { .stage { padding: var(--sp-6) var(--sp-4) 72px; } .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .acts .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div id="edit"><h1>Change the walk to Harrow Point</h1><p class="lead">5 people are coming, 1 is not sure.</p>
+    <div class="ui-alert ui-alert--bad" id="err" role="alert" hidden style="margin-bottom:20px"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Nobody was told, and nothing has changed</p><p>There was no connection. Send it again.</p></div></div>
+    <form class="two" id="form" novalidate><div class="ui-stack ui-stack--lg">
+      <div class="pair"><div class="ui-field"><label class="ui-label" for="d">Day</label><span class="ui-select"><select id="d"><option>Saturday 16 January</option><option>Sunday 17 January</option><option>Saturday 23 January</option></select></span></div><div class="ui-field"><label class="ui-label" for="t">Time</label><span class="ui-select"><select id="t"><option>9:00 am</option><option>10:00 am</option><option>11:30 am</option><option>1:00 pm</option></select></span></div></div>
+      <div class="ui-field"><label class="ui-label" for="p">Meeting place</label><input class="ui-input" id="p" autocomplete="off"></div>
+      <div class="ui-field"><label class="ui-label" for="b">What to bring <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="b" autocomplete="off"></div>
+      <div class="ui-field"><label class="ui-label" for="w">Why? <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="w" autocomplete="off" placeholder="The early train is cancelled"></div></div>
+    <section aria-labelledby="mh"><h2 id="mh"></h2><div class="msg" id="msg" role="status"></div><p class="warn" id="warn" hidden><i data-ui-icon="alert sm"></i><span id="warnt"></span></p>
+      <div class="acts"><button class="ui-btn ui-btn--primary" type="submit" id="go"></button><button class="ui-btn" type="button" id="back">Put it back</button></div></section></form></div>
+  <div id="sent" hidden><div class="bar"><div><h1 id="sh" tabindex="-1"></h1><p class="ui-muted" id="ss" style="margin-top:4px"></p></div><button class="ui-btn" type="button" id="nudge"></button></div><ul class="ppl" id="ppl"></ul><div class="acts"><button class="ui-btn" type="button" id="again">Change something else</button></div></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, esc = ui.escape;
+let was = { d: 'Saturday 16 January', t: '10:00 am', p: 'Marrow Bay station, main entrance', b: 'Good shoes, water', w: '' }, fail = S === 'not-sent';
+const P = [['Priya Raghunathan', 'PR', 1, 'Has to be back by 3 pm'], ['Tom Baxter', 'TB', 2, 'Drives, 2 free seats'], ['Rosa Delgado', 'RD', 3, ''], ['Yuki Tanaka', 'YT', 4, 'Joins for lunch'], ['Malik Osei', 'MO', 5, ''], ['Ben Whitcombe', 'BW', 6, 'Was not sure']];
+let R = ['yes', 'yes', 'seen', '', 'no', '']; const RT = { yes: ['Still coming', 'ui-status--done'], seen: ['Has read it', 'ui-status--part'], no: ['Can’t any more', 'ui-status--stopped'], '': ['Not read yet', ''] };
+const val = () => ({ d: $('d').value, t: $('t').value, p: $('p').value.trim(), b: $('b').value.trim(), w: $('w').value.trim() });
+const set = v => ['d', 't', 'p', 'b', 'w'].forEach(k => $(k).value = v[k]);
+function look() {
+  const v = val(), big = v.d !== was.d || v.t !== was.t || v.p !== was.p, small = v.b !== was.b, any = big || small;
+  $('mh').textContent = big ? 'This is what 6 people get' : small ? 'Nobody gets a message' : 'Nothing has changed yet';
+  const line = (k, l) => v[k] !== was[k] ? `<li>${l}: <del>${esc(was[k])}</del> <b>${esc(v[k])}</b></li>` : '';
+  $('msg').innerHTML = big ? `<p>${v.d !== was.d ? 'The walk has a new day' : v.t !== was.t ? 'The walk starts ' + (parseFloat(v.t) < 10 && v.t.includes('am') ? 'earlier' : 'later') : 'We meet somewhere else'}</p><ul>${line('d', 'Day')}${line('t', 'Time')}${line('p', 'Place')}${line('b', 'Bring')}</ul>${v.w ? `<p style="margin-top:8px">“${esc(v.w)}”</p>` : ''}<div class="q" aria-hidden="true"><span>Still coming</span><span>Can’t any more</span></div>` : small ? '<p>A small change</p><ul><li>What to bring is updated on the plan. People see it when they look.</li></ul>' : '<p>Change the day, the time or the place</p><ul><li>Here you see the message before it goes out.</li></ul>';
+  const late = v.t === '11:30 am' || v.t === '1:00 pm'; $('warn').hidden = !(late && v.t !== was.t) && v.d === was.d; $('warnt').textContent = v.d !== was.d ? 'All 6 said yes to another day, so everybody is asked again.' : v.t === '1:00 pm' ? 'Back at about 4:30 pm. Priya has to be back by 3 pm.' : 'Back at about 3 pm. Priya has to be back by 3 pm: that is tight.';
+  const gt = big ? 'Change it and tell 6 people' : 'Save'; if ($('go').textContent !== gt) $('go').textContent = gt; $('go').setAttribute('aria-disabled', any ? 'false' : 'true'); $('go').hidden = !any; $('back').hidden = !any;
+}
+function sent() {
+  $('edit').hidden = true; $('sent').hidden = false; const n = k => R.filter(r => r === k).length, wait = n('') + n('seen');
+  $('sh').textContent = wait ? `${n('yes')} of 6 are still coming` : `Everybody has answered: ${n('yes')} are coming`; $('ss').textContent = `${was.d}, ${was.t}, ${was.p}`; $('nudge').hidden = !wait; $('nudge').textContent = wait === 1 ? 'Remind 1 person' : `Remind ${wait} people`; $('nudge').removeAttribute('aria-disabled');
+  $('ppl').innerHTML = P.map((p, i) => [p, R[i], i]).sort((a, b) => ['no', '', 'seen', 'yes'].indexOf(a[1]) - ['no', '', 'seen', 'yes'].indexOf(b[1])).map(([p, r]) => `<li><span class="ui-avatar ui-avatar--${p[2]}">${p[1]}</span><span class="ui-two ui-two--wrap"><span>${p[0]}</span>${p[3] ? `<small>${p[3]}</small>` : ''}</span><span class="ui-status ${RT[r][1]}">${RT[r][0]}</span></li>`).join('');
+}
+$('form').addEventListener('input', look);
+$('back').onclick = () => { set(was); look(); $('t').focus(); };
+$('form').onsubmit = e => { e.preventDefault(); const v = val(), big = v.d !== was.d || v.t !== was.t || v.p !== was.p; if (!big && v.b === was.b) return; if (!v.p) return $('p').focus(); if (fail) { fail = false; $('err').hidden = false; scrollTo(0, 0); return; } $('err').hidden = true; const old = { ...was }; was = { ...v, w: '' }; if (!big) { look(); $('b').focus(); return ui.toast('Saved. Nobody got a message.', { action: 'Undo', onAction() { was = old; set(was); look(); } }); }
+  R = ['', '', '', '', '', '']; sent(); $('sh').textContent = '6 people were told just now'; $('sh').focus(); ui.settle($('sent')); setTimeout(() => { if (!$('sent').hidden) { R[0] = 'yes'; R[2] = 'seen'; sent(); } }, 2500); };
+$('nudge').onclick = () => { if ($('nudge').getAttribute('aria-disabled')) return; const n = $('nudge').textContent.replace(/\D/g, ''); $('nudge').setAttribute('aria-disabled', 'true'); $('nudge').textContent = 'Reminded just now'; ui.toast(n === '1' ? '1 person was reminded.' : n + ' people were reminded.', { kind: 'good' }); };
+$('again').onclick = () => { $('sent').hidden = true; $('edit').hidden = false; set(was); look(); $('d').focus(); };
+set(was);
+if (['answers', 'everybody-answered'].includes(S)) { was.t = '11:30 am'; set(was); if (S === 'everybody-answered') R = ['yes', 'yes', 'yes', 'yes', 'no', 'yes']; sent(); }
+else if (S === 'small-change') $('b').value = 'Good shoes, water, a rain jacket'; else if (S === 'new-day') $('d').value = 'Saturday 23 January'; else if (S !== 'nothing-changed') { $('t').value = '11:30 am'; $('w').value = 'The early train is cancelled'; }
+look(); if (S === 'not-sent') { fail = false; $('err').hidden = false; }
+</script>
+</body>
+</html>

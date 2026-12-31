@@ -112,6 +112,7 @@ Each kind is a block: what happens, the reason, the number with its status, the 
 - [Batch edits with review](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/change-now-apply-later.md) in Editable tables: Changes are collected and marked, reviewed as old and new, then applied together.
 - [Undo an import or bulk change](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/undo-bulk-change.md) in Change history and audit logs: Choose a past import, see what each record goes back to, and put hundreds back at once.
 - Alternative to [Sample record mapping](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/sample-record-mapping.md): Check three finished records and fix what is wrong; all rows follow.
+- Alternative to [Keep, replace or add per field (overlay rules)](https://mj1618.github.io/handfeel-ux-atlas/index/types/combine-tables/keep-or-replace-per-field.md) in Combining two tables: Each field has a rule: keep ours, replace, fill if empty or add. A real record shows the result.
 
 ## Tested by agents, not by people
 

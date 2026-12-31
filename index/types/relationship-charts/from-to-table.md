@@ -81,3 +81,5 @@ Names above the table are turned. With many places the table scrolls sideways an
 - [Sankey diagram](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/sankey-diagram.md): Bands as wide as their amounts run from start to end; press a name to follow it.
 - [Heat maps, scatter plots, histograms and risk matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md): See when it is busy, how values are spread, and which things do not fit the rest.
 - [Butterfly chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/butterfly-chart.md): Two groups share one list of names in the middle; their bars grow to the left and right.
+- Alternative to [Flow map with width by amount](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-maps/flow-map.md) in Hexagon and flow maps: Arrows between places, wider where more moves. Hide the small ones with a slider.
+- Alternative to [Flow map from one place](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-maps/one-place-to-many.md) in Hexagon and flow maps: Choose one place. Lines fan out to all others, with the number at each end.

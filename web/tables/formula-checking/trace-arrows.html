@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace arrows</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .top { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top output { flex: none; min-width: 44px; font: var(--fw-strong) var(--fs-14)/1 var(--font-mono); }
+  .top .ui-control { flex: 1; min-width: 0; } .top .ui-input { font-family: var(--font-mono); }
+  .sheet { position: relative; min-width: 0; }
+  .sheet table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: var(--fs-14); font-variant-numeric: tabular-nums; background: var(--surface); }
+  .sheet th { height: 28px; padding: 0; background: var(--bg); color: var(--text-muted); font-size: var(--fs-12); font-weight: var(--fw-regular); text-align: center; border: solid var(--line); border-width: 0 1px 1px 0; }
+  .sheet th.is-in { background: var(--wash-accent); color: var(--text); font-weight: var(--fw-strong); }
+  .sheet td { position: relative; height: 38px; padding: 2px 10px; border: solid var(--line); border-width: 0 1px 1px 0; cursor: cell; line-height: 1.25; }
+  .sheet td.n { text-align: right; white-space: nowrap; } .sheet td.b { font-weight: var(--fw-strong); } .sheet td.over { white-space: nowrap; }
+  .sheet td.err { color: color-mix(in oklab, var(--bad) 65%, var(--text)); font-weight: var(--fw-medium); }
+  .sheet td:focus { outline: 0; } .sheet td[aria-selected="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
+  .sheet td.cause { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); box-shadow: inset 0 0 0 2px var(--bad); }
+  .sheet td.used { background: var(--wash-accent); }
+  .sheet .r { width: 40px; } .sheet .A { width: auto; } .sheet .B { width: 76px; } .sheet .C { width: 104px; } .sheet .D { width: 96px; } .sheet .E { width: 128px; }
+  .cellref { font-family: var(--font-mono); }
+  @media (max-width: 760px) {
+    .top { padding: 8px 12px; } .top output { min-width: 32px; }
+    .sheet table { font-size: var(--fs-13); } .sheet td { padding: 2px 5px; height: 40px; }
+    .sheet .r { width: 24px; } .sheet .B { width: 38px; } .sheet .C { width: 66px; } .sheet .D { width: 64px; } .sheet .E { width: 84px; }
+  }
+.bar2 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .bar2 p { margin: 0; font-size: var(--fs-16); font-weight: var(--fw-strong); flex: 1 1 260px; }
+  .sheet { max-width: 1010px; padding-right: 130px; background: var(--surface); }
+  .sheet svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
+  .sheet path.l { fill: none; stroke: var(--accent); stroke-width: 2; } .sheet path.h { fill: var(--accent); } .sheet circle { fill: var(--accent); } .sheet rect { fill: none; stroke: var(--accent); stroke-width: 2; rx: 3px; }
+  .sheet .bad.l, .sheet rect.bad { stroke: var(--bad); stroke-width: 2.5; } .sheet .bad.h, .sheet circle.bad { fill: var(--bad); }
+  .sheet rect.out { stroke: var(--warn); stroke-dasharray: 5 4; }
+  @media (max-width: 760px) { .sheet { padding-right: 46px; } .sheet .D { width: 58px; } .bar2 { padding: 10px 12px; } }
+  #depth[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div class="top"><output id="at">E11</output><div class="ui-control"><input class="ui-input" id="fx" aria-label="Formula" autocomplete="off" spellcheck="false" autocapitalize="off"></div></div>
+<div class="bar2"><p id="say" aria-live="polite"></p>
+  <span class="ui-segment" role="group" aria-label="Show arrows" id="way"><button data-value="in" aria-pressed="true">Comes from</button><button data-value="out" aria-pressed="false">Used by</button></span>
+  <span class="ui-row" id="depth"><button class="ui-btn ui-btn--icon" id="less" aria-label="One step less"><i data-ui-icon="minus sm"></i></button><span class="ui-num" id="steps"></span><button class="ui-btn ui-btn--icon" id="more" aria-label="One step more"><i data-ui-icon="plus sm"></i></button></span></div>
+<div class="sheet" id="sheet"></div>
+<script>
+/* A small sheet: values, formulas, errors that remember where they started */
+const $ = id => document.getElementById(id);
+const BASE = {
+  A1: 'Item', B1: 'Qty', C1: 'Price', D1: 'Discount', E1: 'Amount',
+  A2: 'Standing desk, oak', B2: '12', C2: '620', D2: '10%', A3: 'Office chair', B3: '12', C3: '285', D3: '10%',
+  A4: 'Monitor arm, double', B4: '24', C4: '95', D4: '5%', A5: 'Cable tray', B5: '12', C5: '18', D5: '0%',
+  A6: 'Delivery', B6: '1', C6: '240', D6: '0%', A7: 'Assembly, per hour', B7: '16', C7: '75', D7: '0%',
+  A8: 'Subtotal', E8: '=SUM(E2:E7)', A9: 'Volume discount', E9: '=IF(AND(E8>10000,B2>=12),ROUND(E8*3%,2),0)',
+  A10: 'Tax', E10: '=(E8-E9)*10%', A11: 'Total', E11: '=E8-E9+E10', A12: 'Per person', B12: '12', E12: '=E11/B12' };
+for (let r = 2; r < 8; r++) BASE['E' + r] = `=B${r}*C${r}*(1-D${r})`;
+const COLS = 'ABCDE', FN = ['SUM', 'AVERAGE', 'MIN', 'MAX', 'COUNT', 'ROUND', 'IF', 'AND', 'OR', 'XLOOKUP'];
+let raw = {}, memo = {}, past = [], rows = 12;
+const colOf = id => id[0], rowOf = id => +id.slice(1);
+const cellsIn = (a, b) => { const out = []; for (let c = COLS.indexOf(a[0]); c <= COLS.indexOf(b[0]); c++) for (let r = rowOf(a); r <= rowOf(b); r++) out.push(COLS[c] + r); return out; };
+const isErr = v => !!v && typeof v === 'object';
+const near = (word, list) => { const d = (a, b) => { const t = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = t[0]; t[0] = i; for (let j = 1; j <= b.length; j++) { const q = t[j]; t[j] = Math.min(t[j] + 1, t[j - 1] + 1, p + (a[i - 1] !== b[j - 1])); p = q; } } return t[b.length]; };
+  return list.map(x => [d(word.toLowerCase(), x.toLowerCase()), x]).sort((a, b) => a[0] - b[0]).filter(x => x[0] < 3).map(x => x[1])[0]; };
+
+function parse(src) {
+  const re = /\s*(#REF!|\$?[A-Z]\$?\d+(?::\$?[A-Z]\$?\d+)?|[A-Z]+|"[^"]*"|\d+\.?\d*|<=|>=|<>|[-+*\/=<>(),%])/gyi, tok = []; let m, i = 0, last = 1; re.lastIndex = 1;
+  while (last < src.length && (m = re.exec(src))) { last = re.lastIndex; tok.push(m[1]); }
+  if (last < src.trimEnd().length) throw 'syntax';
+  const is = (...x) => x.includes(tok[i]), next = () => tok[i++], need = x => { if (next() !== x) throw 'syntax'; };
+  const bin = (sub, ops) => () => { let l = sub(); while (is(...ops)) { const op = next(); l = { t: 'op', op, k: [l, sub()] }; } return l; };
+  const atom = () => { const x = next(); if (x === undefined) throw 'syntax'; let n;
+    if (x === '(') { n = { t: 'par', k: [cmp()] }; need(')'); } else if (x === '-') return { t: 'neg', k: [atom()] };
+    else if (x === '#REF!') n = { t: 'gone', k: [] }; else if (x[0] === '"') n = { t: 'v', v: x.slice(1, -1), k: [] }; else if (/^\d/.test(x)) n = { t: 'v', v: +x, k: [] };
+    else if (/\d/.test(x)) { const [a, b] = x.toUpperCase().replace(/\$/g, '').split(':'); n = b ? { t: 'range', a, b, k: [] } : { t: 'ref', id: a, k: [] }; }
+    else if (/^[A-Z]+$/i.test(x)) { n = { t: 'fn', name: x.toUpperCase(), k: [] }; if (!is('(')) return { ...n, t: 'word' }; next(); if (!is(')')) do n.k.push(cmp()); while (is(',') && next()); need(')'); }
+    else throw 'syntax';
+    if (is('%')) { next(); n = { t: 'pct', k: [n] }; } return n; };
+  const cmp = bin(bin(bin(atom, ['*', '/']), ['+', '-']), ['>', '<', '>=', '<=', '=', '<>']);
+  const tree = cmp(); if (i < tok.length) throw 'syntax'; return tree;
+}
+const read = text => { const s = (text ?? '').trim(); if (!s) return null; const n = s.replace(/[$,\s]/g, ''); return /^-?\d*\.?\d+%$/.test(n) ? parseFloat(n) / 100 : /^-?\d*\.?\d+$/.test(n) ? +n : s; };
+const isF = id => (raw[id] ?? '')[0] === '=';
+let stack = [];
+function val(id) {
+  if (id in memo) return memo[id];
+  if (!isF(id)) return memo[id] = read(raw[id]);
+  if (stack.includes(id)) return { err: '#LOOP!', kind: 'loop', at: id, path: stack.slice(stack.indexOf(id)) };
+  stack.push(id); let v;
+  try { v = ev(parse(raw[id]), id); } catch (e) { if (e !== 'syntax') throw e; v = { err: '#ERROR!', kind: 'syntax', at: id }; }
+  stack.pop();
+  if (isErr(v) && v.kind === 'loop' && stack.length && v.at !== id && v.path.includes(id)) return v;
+  return memo[id] = v;
+}
+const flat = (n, at) => n.t === 'range' ? cellsIn(n.a, n.b).map(val) : [ev(n, at)];
+function ev(n, at) {
+  const bad = (err, kind, more) => ({ err, kind, at, ...more });
+  const num = k => { const v = ev(k, at); if (isErr(v)) return v; if (v === null) return 0; if (typeof v === 'string') return bad('#VALUE!', 'text', { ref: k.id, text: v }); return +v; };
+  switch (n.t) {
+    case 'v': return n.v; case 'ref': return val(n.id); case 'par': return ev(n.k[0], at); case 'gone': return bad('#REF!', 'gone');
+    case 'range': return bad('#VALUE!', 'syntax'); case 'word': return bad('#NAME?', 'name', { name: n.name });
+    case 'neg': { const v = num(n.k[0]); return isErr(v) ? v : -v; } case 'pct': { const v = num(n.k[0]); return isErr(v) ? v : v / 100; }
+    case 'op': { const cmp = !'+-*/'.includes(n.op), get = cmp ? k => ev(k, at) ?? 0 : num, a = get(n.k[0]); if (isErr(a)) return a; const b = get(n.k[1]); if (isErr(b)) return b;
+      switch (n.op) { case '+': return a + b; case '-': return a - b; case '*': return a * b; case '/': return b === 0 ? bad('#DIV/0!', 'zero', { ref: n.k[1].id }) : a / b;
+        case '>': return a > b; case '<': return a < b; case '>=': return a >= b; case '<=': return a <= b; case '=': return a === b; default: return a !== b; } }
+    case 'fn': { const { name, k } = n; if (!FN.includes(name)) return bad('#NAME?', 'name', { name });
+      if (name === 'IF') { const c = ev(k[0], at); return isErr(c) ? c : k[c ? 1 : 2] ? ev(k[c ? 1 : 2], at) : false; }
+      if (name === 'XLOOKUP') { const w = ev(k[0], at), i = flat(k[1], at).indexOf(w); return isErr(w) ? w : i < 0 ? bad('#N/A', 'none', { text: w, a: k[1].a, b: k[1].b }) : flat(k[2], at)[i]; }
+      const all = k.flatMap(x => flat(x, at)), e = all.find(isErr); if (e) return e;
+      if (name === 'AND') return all.every(Boolean); if (name === 'OR') return all.some(Boolean);
+      if (name === 'ROUND') { const p = 10 ** (all[1] || 0); return Math.round(all[0] * p + 1e-9) / p; }
+      const nums = all.filter(x => typeof x === 'number'); if (name === 'COUNT') return nums.length; const sum = nums.reduce((a, b) => a + b, 0);
+      if (name === 'AVERAGE') return nums.length ? sum / nums.length : bad('#DIV/0!', 'zero', {}); return name === 'SUM' ? sum : nums.length ? Math[name.toLowerCase()](...nums) : 0; } }
+}
+const tree = id => { try { return isF(id) ? parse(raw[id]) : null; } catch { return null; } };
+/* What a formula reads: single cells and ranges */
+const reads = id => { const out = [], go = n => { if (n.t === 'ref') out.push({ a: n.id, b: n.id }); if (n.t === 'range') out.push({ a: n.a, b: n.b }); n.k.forEach(go); }; const t = tree(id); t && go(t); return out.filter((x, i) => out.findIndex(y => y.a === x.a && y.b === x.b) === i); };
+const readCells = id => [...new Set(reads(id).flatMap(r => cellsIn(r.a, r.b)))];
+const allIds = () => { const out = []; for (let r = 1; r <= rows; r++) for (const c of COLS) out.push(c + r); return out; };
+const usedBy = id => allIds().filter(x => isF(x) && readCells(x).includes(id));
+const money = n => ui.money(n, '');
+function show(id, v = val(id)) {
+  if (v === null) return ''; if (isErr(v)) return v.err; if (typeof v === 'boolean') return v ? 'TRUE' : 'FALSE'; if (typeof v !== 'number') return v;
+  return colOf(id) === 'D' || (colOf(id) === 'B' && rowOf(id) > 12) ? +(v * 100).toFixed(2) + '%' : colOf(id) === 'B' ? String(v) : money(v);
+}
+const label = id => { const row = raw['A' + rowOf(id)], head = raw[colOf(id) + 1]; return colOf(id) === 'E' ? row : colOf(id) === 'B' && rowOf(id) === 12 ? 'People' : head; };
+
+/* Why it fails, in plain words, and what would put it right */
+function why(e) {
+  const f = raw[e.at], swap = (a, b) => ({ [e.at]: f.replace(a, b) });
+  if (e.kind === 'text') { const n = (e.text.match(/\d+(\.\d+)?/) || [])[0]; return { cell: e.ref || e.at, title: `${e.ref || 'A part'} is text, not a number`, text: `“${e.text}” cannot be multiplied. Keep only the number.`, fix: n && e.ref && { label: `Change to ${show(e.ref, +n)}`, set: { [e.ref]: n } } }; }
+  if (e.kind === 'zero') { const r = e.ref; return { cell: r || e.at, title: r ? `${r} is ${raw[r] ? 'zero' : 'empty'}` : 'There are no numbers to divide by', text: 'Nothing can be divided by zero. Type a number there, or leave the result blank until there is one.', fix: r && { label: 'Leave it blank', set: { [e.at]: `=IF(${r}=0,"",${f.slice(1)})` } } }; }
+  if (e.kind === 'name') { const g = near(e.name, FN); return { cell: e.at, title: `There is no function called ${e.name}`, text: g ? `Did you mean ${g}?` : 'Check the spelling.', fix: g && { label: `Change to ${g}`, set: swap(e.name, g) } }; }
+  if (e.kind === 'gone') return { cell: e.at, title: 'It uses a cell that was deleted', text: 'Put the right cell in place of #REF! in the formula.' };
+  if (e.kind === 'none') { const list = cellsIn(e.a, e.b).map(val), g = near(String(e.text), list.map(String)); return { cell: e.at, title: `“${e.text}” is not in the list`, text: `${e.a}:${e.b} holds ${list.join(', ')}.`, fix: g && { label: `Change to ${g}`, set: swap(`"${e.text}"`, `"${g}"`) } }; }
+  if (e.kind === 'loop') { const me = reads(e.at).find(r => r.a !== r.b && cellsIn(r.a, r.b).includes(e.at)), b = me && colOf(me.b) + (rowOf(e.at) - 1); return { cell: e.at, title: 'Circular reference', text: e.path.length > 1 ? `${[...e.path, e.at].join(' needs ')}, so none of them can finish.` : `${e.at} adds itself up: it is inside its own range, so it can never finish.`, fix: me && { label: `Change to ${me.a}:${b}`, set: swap(`${me.a}:${me.b}`, `${me.a}:${b}`) } }; }
+  return { cell: e.at, title: 'The formula is not finished', text: 'Look for a missing bracket, comma or cell.' };
+}
+
+/* The table is made once; after that only text and classes change */
+const G = { sel: 'E11', marks: {}, formulas: false, onselect() {}, ondraw() {} };
+const recalc = () => { memo = {}; stack = []; };
+function load(change = {}, more = 12) { raw = { ...BASE, ...change }; rows = more; past = []; recalc(); }
+function put(change) { past.push({ ...raw }); raw = { ...raw, ...change }; recalc(); draw(); }
+function back() { if (!past.length) return; raw = past.pop(); recalc(); draw(); }
+function make() {
+  $('sheet').innerHTML = `<table role="grid" aria-label="Quote for an office of 12"><colgroup><col class="r">${[...COLS].map(c => `<col class="${c}">`).join('')}</colgroup><thead><tr><th><span class="ui-sr">Row</span></th>${[...COLS].map(c => `<th scope="col" id="col${c}">${c}</th>`).join('')}</tr></thead><tbody>${Array.from({ length: rows }, (_, i) => `<tr><th scope="row" id="row${i + 1}">${i + 1}</th>${[...COLS].map(c => `<td id="${c}${i + 1}" role="gridcell" tabindex="-1"></td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+function draw() {
+  for (const id of allIds()) { const td = $(id), v = val(id), r = rowOf(id), c = colOf(id), f = G.formulas && isF(id);
+    const text = f ? raw[id] : show(id); if (td.textContent !== text) td.textContent = text; text ? td.removeAttribute('aria-label') : td.setAttribute('aria-label', id + ' empty');
+    td.className = [r === 1 || (c === 'A' && r > 7 && r < 12) || (r === 11) ? 'b' : '', c !== 'A' && !f ? 'n' : '', f ? 'f' : '', c === 'A' && r > 7 && r < 12 ? 'over' : '', isErr(v) && !f ? 'err' : '', G.marks[id] || ''].join(' ').trim();
+    td.setAttribute('aria-selected', id === G.sel); td.tabIndex = id === G.sel ? 0 : -1; }
+  for (const c of COLS) $('col' + c).classList.toggle('is-in', c === colOf(G.sel)); for (let r = 1; r <= rows; r++) $('row' + r).classList.toggle('is-in', r === rowOf(G.sel));
+  const bar = $('fx'); if (bar) { $('at').textContent = G.sel; if (document.activeElement !== bar && bar.value !== (raw[G.sel] ?? '')) bar.value = raw[G.sel] ?? ''; }
+  G.ondraw();
+}
+function select(id, focus) { G.sel = id; G.onselect(id); draw(); if (focus) $(id).focus({ preventScroll: focus === 'still' }); }
+function fixIt(fix, said) { const was = allIds().filter(id => isErr(val(id))).length; put(fix.set); const now = allIds().filter(id => isErr(val(id))).length;
+  ui.toast(said || (was > now ? `Fixed. ${was - now} ${was - now === 1 ? 'cell works' : 'cells work'} again.` : 'Changed.'), { action: 'Undo', onAction: back }); }
+document.addEventListener('DOMContentLoaded', () => {
+  $('sheet').addEventListener('mousedown', e => { const td = e.target.closest('td'); if (td) select(td.id, 'still'); });
+  $('sheet').addEventListener('keydown', e => { const d = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
+    if (d && !e.metaKey && !e.ctrlKey) { e.preventDefault(); select(COLS[Math.min(4, Math.max(0, COLS.indexOf(colOf(G.sel)) + d[0]))] + Math.min(rows, Math.max(1, rowOf(G.sel) + d[1])), true); }
+    else if ((e.key === 'Enter' || e.key === 'F2') && $('fx')) { e.preventDefault(); $('fx').focus(); $('fx').select(); }
+    else if ((e.metaKey || e.ctrlKey) && e.key === 'z') { e.preventDefault(); back(); } });
+  const bar = $('fx'); if (!bar) return;
+  const commit = () => { const t = bar.value.trim(); if (t !== (raw[bar.dataset.for || G.sel] ?? '')) put({ [bar.dataset.for || G.sel]: t }); };
+  bar.addEventListener('focus', () => { bar.dataset.for = G.sel; });
+  bar.addEventListener('blur', () => { commit(); delete bar.dataset.for; draw(); });
+  bar.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $(G.sel).focus(); } if (e.key === 'Escape') { e.stopPropagation(); bar.value = raw[G.sel] ?? ''; $(G.sel).focus(); } });
+});
+
+const KINDS = { default: [{ C5: '18 each' }, 'E11'], 'missed-row': [{ E8: '=SUM(E2:E6)' }, 'E8'], circular: [{ E8: '=SUM(E2:E7)-E9' }, 'E8'], 'used-by': [{}, 'B2', 'out'] };
+const [change, at, dir = 'in'] = KINDS[ui.state] || KINDS.default; load(change); make(); G.sel = at; let way = dir, steps = 1;
+const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('aria-hidden', 'true'); $('sheet').append(svg);
+if (way === 'out') queueMicrotask(() => $('way').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === 'out')));
+/* the shortest way from the failing cell back to the cell that causes it */
+function chain(id) { const e = val(id); if (!isErr(e)) return []; if (e.kind === 'loop') return [...e.path.map((x, i) => [e.path[(i + 1) % e.path.length], x])];
+  const end = why(e).cell, q = [[id]], seen = new Set([id]); while (q.length) { const p = q.shift(), x = p.at(-1); if (x === end) return p.slice(1).map((c, i) => [c, p[i]]);
+    for (const c of readCells(x)) if (!seen.has(c) && (c === end || isErr(val(c)))) { seen.add(c); q.push([...p, c]); } } return []; }
+function levels(max) { const out = [], seen = new Set(); let now = [G.sel]; for (let s = 0; s < max && now.length; s++) { const nxt = [];
+    for (const id of now) { if (seen.has(id)) continue; seen.add(id);
+      if (way === 'in') for (const r of reads(id)) { out.push({ from: r, to: id, s }); nxt.push(...cellsIn(r.a, r.b)); } else for (const u of usedBy(id)) { out.push({ from: { a: id, b: id }, to: u, s }); nxt.push(u); } }
+    now = nxt.filter(x => way === 'out' || isF(x)); } return out; }
+const box = (a, b = a) => { const o = $('sheet').getBoundingClientRect(), p = $(a).getBoundingClientRect(), q = $(b).getBoundingClientRect(); return { l: p.left - o.left, t: p.top - o.top, r: q.right - o.left, b: q.bottom - o.top }; };
+let arcs = 0;
+function arrow(f, to, cls) { const a = box(f.a, f.b), z = box(to), y1 = (a.t + a.b) / 2, y2 = (z.t + z.b) / 2, wide = innerWidth > 760; let d, tip;
+  if (Math.abs(y1 - y2) < 2) { const y = a.b - 7; return `<path class="l ${cls}" d="M${a.r - 8} ${y}H${z.l - 7}"/><path class="h ${cls}" d="M${z.l + 1} ${y}l-10 -5v10z"/><circle class="${cls}" cx="${a.r - 8}" cy="${y}" r="3.5"/>`; }
+  if (Math.abs(a.r - z.r) < 2) { const room = wide ? 110 : 36, out = Math.min(room, (wide ? 26 : 10) + (arcs++ % 4) * (wide ? 24 : 9)); const y = y2 - 6 + (arcs % 3) * 6; d = `M${a.r - 6} ${y1}C${a.r + out * 1.3} ${y1} ${a.r + out * 1.3} ${y} ${z.r + 8} ${y}`; tip = `M${z.r - 1} ${y}l10 -5v10z`; }
+  else { const x1 = a.r - 8, x2 = z.l + 1; d = `M${x1} ${y1}C${x1 + 40} ${y1} ${x2 - 50} ${y2} ${x2 - 8} ${y2}`; tip = `M${x2} ${y2}l-10 -5v10z`; }
+  return `<path class="l ${cls}" d="${d}"/><path class="h ${cls}" d="${tip}"/>` + (f.a === f.b ? `<circle class="${cls}" cx="${Math.abs(a.r - z.r) < 2 ? a.r - 6 : a.r - 8}" cy="${y1}" r="3.5"/>` : `<rect class="${cls}" x="${a.l + 2}" y="${a.t + 2}" width="${a.r - a.l - 4}" height="${a.b - a.t - 4}"/>`); }
+G.ondraw = () => {
+  arcs = 0; const e = val(G.sel), err = way === 'in' && isErr(e), red = err ? chain(G.sel) : [], deep = levels(9), max = Math.max(1, ...deep.map(x => x.s + 1)); steps = Math.min(steps, max);
+  let html = '', text;
+  if (err) html = red.map(([f, t]) => arrow({ a: f, b: f }, t, 'bad')).join(''); else html = deep.filter(x => x.s < steps).map(x => arrow(x.from, x.to, '')).join('');
+  const w = err && why(e);
+  if (err) text = e.kind === 'loop' ? `Circular reference: ${[...e.path, e.path[0]].join(' needs ')}` : w.cell === G.sel ? `The cause is here: ${w.title}` : `${G.sel} fails because ${w.title}`;
+  else if (way === 'out') { const n = new Set(deep.map(x => x.to)).size; text = n ? `${n} ${n === 1 ? 'cell uses' : 'cells use'} ${G.sel}` : `Nothing uses ${G.sel}`; }
+  else { const r = reads(G.sel), s = r.find(x => x.a !== x.b), after = s && colOf(s.b) + (rowOf(s.b) + 1), missed = s && after !== G.sel && isF(after) && /SUM/.test(raw[G.sel]);
+    if (missed) { const b = box(after); html += `<rect class="out" x="${b.l + 2}" y="${b.t + 2}" width="${b.r - b.l - 4}" height="${b.b - b.t - 4}"/>`; }
+    text = missed ? `${G.sel} adds ${s.a} to ${s.b} and leaves out ${after}, ${label(after)}` : r.length ? `${G.sel} comes from ${r.map(x => x.a === x.b ? x.a : `${x.a} to ${x.b}`).join(', ').replace(/, ([^,]*)$/, ' and $1')}` : raw[G.sel] ? `${G.sel} is typed in. It has no formula` : `${G.sel} is empty`; }
+  document.querySelectorAll('td.cause').forEach(td => td.classList.remove('cause')); if (w && w.cell !== G.sel) $(w.cell).classList.add('cause');
+  svg.innerHTML = html; if ($('say').textContent !== text) $('say').textContent = text;
+  $('depth').hidden = err || !deep.length; $('steps').textContent = `${steps} ${steps === 1 ? 'step' : 'steps'}`; $('less').disabled = steps < 2; $('more').disabled = steps >= max;
+};
+$('less').onclick = () => { steps--; draw(); }; $('more').onclick = () => { steps++; draw(); };
+$('way').addEventListener('ui:change', e => { way = e.detail.value; steps = 1; draw(); }); G.onselect = () => { steps = 1; };
+$('sheet').addEventListener('dblclick', e => { const td = e.target.closest('td'), r = td && reads(td.id)[0]; if (r) select(r.a, true); });
+new ResizeObserver(() => G.ondraw()).observe($('sheet')); draw();
+</script>
+</body>
+</html>

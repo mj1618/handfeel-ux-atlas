@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No AI label on each work</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.art { color-scheme: light; --q0: color-mix(in oklab, var(--c4) 10%, Canvas); --qb: color-mix(in oklab, var(--c1) 70%, Canvas); --qbl: color-mix(in oklab, var(--c1) 26%, Canvas); --qbd: color-mix(in oklab, var(--c1) 62%, CanvasText); --qo: color-mix(in oklab, var(--c2) 78%, Canvas); --qol: color-mix(in oklab, var(--c2) 30%, Canvas); --qy: color-mix(in oklab, var(--c4) 72%, Canvas); --qg: color-mix(in oklab, var(--c6) 70%, Canvas); --qgl: color-mix(in oklab, var(--c6) 28%, Canvas); --qgd: color-mix(in oklab, var(--c6) 60%, CanvasText); display: block; width: 100%; aspect-ratio: 4/3; background: var(--q0); }
+.art .o { fill: var(--qo); } .art .ol { fill: var(--qol); } .art .b { fill: var(--qb); } .art .bl { fill: var(--qbl); } .art .bd { fill: var(--qbd); } .art .y { fill: var(--qy); } .art .g { fill: var(--qg); } .art .gl { fill: var(--qgl); } .art .gd { fill: var(--qgd); } .art .p { fill: var(--q0); }
+.art .s { fill: none; stroke: var(--qbd); stroke-width: 1.4; stroke-linecap: round; } .art .sg { stroke: var(--qgd); } .art .sw { stroke: var(--q0); }
+.wall { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: var(--sp-6) var(--sp-5); }
+.wk { min-width: 0; position: relative; } .open { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: none; cursor: pointer; } .open:hover { border-color: var(--text); }
+.wk .tick { position: absolute; left: 6px; top: 6px; padding: 6px; border-radius: var(--r-md); background: var(--surface); display: grid; box-shadow: 0 0 0 1px var(--line); }
+.cap { display: flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-2); } .cap > span { flex: 1; min-width: 0; } .lb { flex: none; } .lb[aria-pressed="false"] { color: var(--text-muted); }
+.pub { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--sp-5); align-items: start; } .pub .art, .fm .art { border-radius: var(--r-md); }
+.says { border: 1px solid var(--line-field); border-radius: var(--r-md); padding: var(--sp-3) var(--sp-4); } .says b { display: flex; gap: var(--sp-2); align-items: center; } .says p { margin: var(--sp-1) 0 0; }
+.fm { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--sp-5); align-items: start; }
+@media (max-width: 640px) { .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-3); } .cap { flex-wrap: wrap; } .cap > span { flex-basis: 100%; } .pub, .fm { grid-template-columns: minmax(0, 1fr); } .fm .art { max-width: 160px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Your works</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" data-ui-dialog="pub"><i data-ui-icon="plus"></i>Publish a work</button></div><p class="ui-pagehead__lead" id="lead" aria-live="polite"></p></header>
+  <div class="ui-toolbar"><span class="ui-segment" role="group" aria-label="Show" id="show"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="on">No AI</button><button aria-pressed="false" data-value="off">Not labelled</button></span><div class="ui-toolbar__end"><button class="ui-btn" id="all"></button></div></div>
+  <div class="ui-bulk" id="bulk" hidden><b id="n"></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" data-set="1">Add No AI label</button><button class="ui-btn ui-btn--sm" data-set="0">Remove label</button><button class="ui-btn ui-btn--sm ui-btn--ghost" id="clr">Clear</button></div>
+  <ul class="wall" id="wall"></ul>
+  <div class="ui-empty" id="none" hidden><h3>Nothing here</h3><p id="np"></p></div>
+</main>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="view"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="vt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p class="ui-small ui-muted" style="margin:0 0 var(--sp-3)">This is what visitors see.</p><div class="pub" id="vb"></div></div></dialog>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="pub"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Publish a work</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="fm"><div id="pa"></div><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="ti">Title</label><input class="ui-input" id="ti" value="Pears, second study"><p class="ui-error" id="te" hidden><i data-ui-icon="alert sm"></i><span>Give it a title</span></p></div>
+    <label class="ui-choice"><input class="ui-check ui-check--lg" type="checkbox" id="na" checked><span class="ui-choice__text"><span>No AI use</span><span class="ui-small ui-muted">Nobody may train AI on this work or copy its style with AI. Your choice is kept for the next work.</span></span></label></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="go">Publish</button></div></dialog>
+<script>
+/* Twelve small prints, flat shapes only. */
+const ART = (() => {
+  const P = (d, c) => `<path d="${d}" class="${c}"/>`, C = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" class="${c}"/>`, R = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${c}"/>`;
+  const leaf = (x, y, a, s, c) => `<path transform="translate(${x} ${y}) rotate(${a}) scale(${s})" d="M0 0C7-6 7-18 0-26C-7-18-7-6 0 0Z" class="${c}"/>`;
+  const p = {
+    harbour: R(0, 0, 120, 52, 'ol') + C(84, 40, 13, 'o') + P('M0 44L22 34L48 46L70 40L120 50V56H0Z', 'b') + R(0, 52, 120, 38, 'bd') + P('M30 62L44 36V62ZM46 62V42L56 62Z', 'p') + P('M26 65H60L55 71H31Z', 'o') + P('M70 60h26M74 66h18M66 78h30M12 80h18', 's sw'),
+    fig: R(0, 0, 120, 90, 'ol') + `<ellipse cx="60" cy="58" rx="46" ry="22" class="b"/><ellipse cx="60" cy="56" rx="36" ry="16" class="bl"/>` + P('M46 58C36 58 34 44 46 34L48 26L51 34C62 44 58 58 46 58Z', 'bd') + `<ellipse cx="76" cy="50" rx="14" ry="12" class="bd"/><ellipse cx="76" cy="50" rx="11" ry="9" class="o"/>` + P('M70 48h1M76 45h1M82 49h1M74 53h1M79 54h1', 's sw'),
+    paddock: R(0, 0, 120, 90, 'bl') + C(28, 22, 9, 'y') + P('M0 48C30 34 60 40 120 30V90H0Z', 'gl') + P('M0 62C40 46 80 58 120 48V90H0Z', 'g') + P('M0 78C40 66 90 76 120 66V90H0Z', 'gd') + P('M88 50V34', 's sg') + C(88, 30, 9, 'gd') + C(80, 35, 6, 'gd') + C(96, 35, 6, 'gd'),
+    tram: R(0, 0, 120, 90, 'b') + R(0, 66, 120, 24, 'bd') + R(20, 26, 68, 40, 'o') + R(20, 48, 68, 5, 'p') + [26, 42, 58, 74].map((x) => R(x, 32, 10, 12, 'y')).join('') + P('M0 16H120M54 16V26', 's') + C(34, 67, 4, 'p') + C(74, 67, 4, 'p') + P('M8 30l-4 10M104 20l-4 10M98 44l-4 10M112 54l-4 10M14 54l-4 10M110 34l-3 8', 's sw'),
+    pears: R(0, 0, 120, 90, 'gl') + R(0, 62, 120, 28, 'ol') + P('M44 74C28 74 26 56 36 48C40 44 38 34 45 34S51 44 54 48C64 56 60 74 44 74Z', 'y') + P('M76 76C62 76 60 60 68 53C72 49 70 41 76 41S81 49 84 53C93 60 90 76 76 76Z', 'g') + P('M45 34q1-7 5-9M76 41q0-6-3-9', 's') + leaf(50, 27, 60, .55, 'gd'),
+    swim: R(0, 0, 120, 90, 'bd') + C(88, 20, 9, 'p') + C(92, 17, 8, 'bd') + P('M0 40C30 36 60 44 120 38V90H0Z', 'b') + P('M20 58q10-5 20 0t20 0 20 0 20 0M8 72q10-5 20 0t20 0 20 0 20 0', 's sw') + C(56, 52, 4.5, 'ol') + P('M50 57C40 55 36 58 32 62H76C72 56 64 55 62 57Z', 'ol') + C(20, 14, 1, 'p') + C(44, 22, 1, 'p') + C(60, 10, 1, 'p') + C(110, 32, 1, 'p'),
+    lanterns: R(0, 0, 120, 90, 'bd') + P('M0 12Q60 30 120 8', 's sw') + [[24, 34, 11, 'o'], [58, 42, 13, 'y'], [94, 32, 10, 'ol']].map(([x, y, r, c]) => P(`M${x} ${y - r}V${y - r - 9}`, 's sw') + C(x, y, r, c) + P(`M${x - r * .6} ${y - r * .4}H${x + r * .6}M${x - r * .8} ${y + 2}H${x + r * .8}`, 's')).join('') + P('M0 90V74L20 64L40 74L62 62L88 76L104 68L120 74V90Z', 'b'),
+    banksia: R(0, 0, 120, 90, 'p') + P('M60 88V30', 's sg') + [[-62, 72], [62, 70], [-50, 58], [52, 56]].map(([a, y]) => leaf(60, y, a, 1.35, 'g')).join('') + `<rect x="47" y="10" width="26" height="44" rx="13" class="o"/>` + [16, 22, 28, 34, 40, 46].map((y) => P(`M50 ${y}q5 3 10 0t10 0`, 's sw')).join(''),
+    storm: R(0, 0, 120, 90, 'bl') + C(30, 22, 16, 'b') + C(54, 16, 20, 'bd') + C(82, 22, 17, 'b') + C(102, 18, 14, 'bd') + R(0, 0, 120, 14, 'bd') + P('M62 34L52 50H60L54 64L74 45H65L72 34Z', 'y') + P('M0 66C20 58 34 72 56 64S96 58 120 68V90H0Z', 'bd') + P('M0 76q10-5 20 0t20 0 20 0 20 0 20 0 20 0', 's sw'),
+    kitchen: R(0, 0, 120, 90, 'ol') + R(22, 10, 42, 40, 'bl') + P('M43 10V50M22 30H64', 's') + R(0, 62, 120, 28, 'o') + P('M78 62V44H102V62Z', 'b') + P('M102 47q8 0 7 7t-7 5', 's') + P('M84 38q-4-5 0-10t0-9M94 38q-4-5 0-10t0-9', 's') + P('M34 62V54H50V62Z', 'gd') + leaf(42, 55, -24, .8, 'g') + leaf(42, 55, 24, .8, 'g') + leaf(42, 55, 0, .9, 'g'),
+    roof: R(0, 0, 120, 90, 'bl') + C(94, 20, 8, 'p') + P('M18 48L52 22L86 48Z', 'o') + R(26, 48, 52, 32, 'p') + R(46, 58, 12, 22, 'bd') + R(32, 54, 9, 9, 'b') + R(63, 54, 9, 9, 'b') + P('M0 78H120V90H0Z', 'g') + leaf(98, 80, 0, 1.7, 'gd') + leaf(108, 80, 0, 1.2, 'g'),
+    lemon: R(0, 0, 120, 90, 'gl') + P('M60 90V56', 's sg') + C(60, 38, 28, 'g') + C(42, 48, 16, 'gd') + C(80, 46, 15, 'gd') + [[48, 30], [70, 26], [58, 46], [82, 44], [40, 50], [70, 58]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="5.4" ry="4.2" class="y"/>`).join(''),
+  };
+  return (id, label) => `<svg class="art" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${p[id]}</svg>`;
+})();
+const WORKS = [['harbour', 'Harbour at six', 2026], ['fig', 'Fig on a blue plate', 2026], ['paddock', 'The long paddock', 2026], ['tram', 'Tram in the rain', 2025], ['pears', 'Two pears', 2025], ['swim', 'Night swim', 2025], ['lanterns', 'Paper lanterns', 2025], ['banksia', 'Banksia study', 2024], ['storm', 'Storm over Kettle Bay', 2024], ['kitchen', 'Winter kitchen', 2024], ['roof', 'The red roof', 2023], ['lemon', 'Lemon tree', 2023]].map(([id, t, y]) => ({ id, t, y }));
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+let works = WORKS.map((w, i) => ({ ...w, k: 'w' + i, no: [0, 1, 4, 7].includes(i) })), show = 'all', sel = new Set();
+if (ui.state === 'all-labelled') works.forEach((w) => { w.no = true; });
+if (ui.state === 'selected') ['w2', 'w3', 'w5'].forEach((k) => sel.add(k));
+function draw(focus, part) {
+  const n = works.filter((w) => w.no).length, l = works.filter((w) => show === 'all' || w.no === (show === 'on'));
+  $('lead').innerHTML = n === works.length ? `All ${n} works say <b>No AI</b>.` : `<b>${n} of ${works.length}</b> works say No AI.`;
+  $('all').hidden = !l.length; $('all').textContent = sel.size === l.length && l.length ? 'Select none' : 'Select all'; $('bulk').hidden = !sel.size; $('n').textContent = `${sel.size} selected`;
+  $('none').hidden = !!l.length; $('np').textContent = show === 'on' ? 'No work has the label yet.' : 'Every work has the label.';
+  $('wall').innerHTML = l.map((w) => `<li class="wk" data-k="${w.k}"><button class="open" aria-label="${esc(w.t)}, see the public page">${ART(w.id)}</button><label class="tick"><input class="ui-check" type="checkbox" ${sel.has(w.k) ? 'checked' : ''} aria-label="Select ${esc(w.t)}"></label><div class="cap"><span class="ui-two"><span>${esc(w.t)}</span><small>${w.y}</small></span><button class="ui-btn ui-btn--sm ui-btn--toggle lb" aria-pressed="${w.no}" aria-label="No AI label on ${esc(w.t)}"><i data-ui-icon="${w.no ? 'check' : 'plus'} sm"></i>No AI</button></div></li>`).join('');
+  if (focus) ($('wall').querySelector(`[data-k="${focus}"] ${part}`) || $('wall').querySelector(part) || $('show').querySelector('button')).focus();
+}
+const of = (e) => works.find((w) => w.k === e.closest('[data-k]')?.dataset.k);
+function set(ws, on, focus) { const old = ws.map((w) => w.no); ws.forEach((w) => { w.no = on; }); draw(focus, '.lb'); if (ws.length > 1 || show !== 'all') ui.toast(ws.length > 1 ? `Label ${on ? 'added to' : 'removed from'} ${ws.length} works` : `Label ${on ? 'added' : 'removed'}: ${ws[0].t}`, { action: 'Undo', onAction() { ws.forEach((w, i) => { w.no = old[i]; }); draw(); } }); }
+$('wall').addEventListener('click', (e) => { const w = of(e.target); if (e.target.closest('.lb')) return set([w], !w.no, w.k); if (e.target.closest('.open')) see(w); });
+let lastTick; $('wall').addEventListener('click', (e) => { if (e.target.type !== 'checkbox') return; const w = of(e.target), l = [...$('wall').children].map((c) => c.dataset.k), i = l.indexOf(w.k), on = e.target.checked, j = e.shiftKey && lastTick ? l.indexOf(lastTick) : i; for (let x = Math.min(i, j < 0 ? i : j); x <= Math.max(i, j); x++) on ? sel.add(l[x]) : sel.delete(l[x]); lastTick = w.k; draw(w.k, 'input'); });
+$('all').onclick = () => { const l = works.filter((w) => show === 'all' || w.no === (show === 'on')); sel = sel.size === l.length ? new Set() : new Set(l.map((w) => w.k)); draw(); };
+$('clr').onclick = () => { sel.clear(); draw(); $('all').focus(); };
+$('bulk').addEventListener('click', (e) => { const s = e.target.closest('[data-set]')?.dataset.set; if (s === undefined) return; const ws = works.filter((w) => sel.has(w.k)); sel.clear(); set(ws, s === '1'); $('all').focus(); });
+$('show').addEventListener('ui:change', (e) => { show = e.detail.value; sel.clear(); draw(); });
+let vw; function see(w) { vw = w; $('vt').textContent = w.t; $('vb').innerHTML = `${ART(w.id, w.t)}<div class="ui-stack"><div><b>Imogen Kerr</b><br><span class="ui-muted">Print, ${w.y}</span></div>${w.no ? `<div class="says"><b>${ui.icon('shield')}No AI use</b><p class="ui-small">Imogen Kerr does not allow AI training on this work or copies of its style.</p></div><p class="ui-small ui-muted">The page and the downloaded file also say so in a form that machines read. It is a clear no, not a lock.</p>` : '<p class="ui-muted">No label. Visitors and machines are told nothing about AI.</p>'}<button class="ui-btn" id="vs">${w.no ? 'Remove the label' : 'Add No AI label'}</button></div>`; if (!$('view').open) ui.open('view'); }
+$('vb').addEventListener('click', (e) => { if (e.target.id === 'vs') { vw.no = !vw.no; draw(); see(vw); $('vs').focus(); } });
+$('pa').innerHTML = ART('pears'); $('go').onclick = () => { const t = $('ti').value.trim(); $('te').hidden = !!t; $('ti').setAttribute('aria-invalid', !t); if (!t) return $('ti').focus(); const w = { id: 'pears', t, y: 2026, k: 'n' + works.length, no: $('na').checked }; works.unshift(w); show = 'all'; $('show').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', !i)); ui.close('pub'); draw(); ui.toast(`Published${w.no ? ' with the No AI label' : ''}`); };
+draw(); if (ui.state === 'publish') setTimeout(() => ui.open('pub'), 60); if (ui.state === 'public-page') setTimeout(() => see(works[0]), 60);
+</script>
+</body>
+</html>

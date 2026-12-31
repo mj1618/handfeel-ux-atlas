@@ -84,3 +84,4 @@ Unchanged. The field and its button stay side by side, and long answers wrap.
 - [Dot voting](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/dot-voting.md): You get five votes to spread. Put more than one on what you want most.
 - Alternative to [One word from everyone (live word cloud)](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/one-word-from-everyone.md): Everybody types one word on their phone. The same words grow on the big screen.
 - Alternative to [Shared playlist](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries/shared-playlist.md) in Music libraries and playlists: Several people add to one list. Each song shows who added it, and they can take turns.
+- Alternative to [Vote on what, when and where](https://mj1618.github.io/handfeel-ux-atlas/index/types/meet-up-planning/vote-what-when-where.md) in Planning a meet-up: Three short lists side by side. Tick what suits you, add an idea, and one person decides.

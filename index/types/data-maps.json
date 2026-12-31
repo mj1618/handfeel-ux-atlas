@@ -1,0 +1,773 @@
+{
+ "id": "data-maps",
+ "name": "Hexagon and flow maps",
+ "section": "charts",
+ "job": "Show on a map where there is how much of something, or how much moves from one place to another.",
+ "summary": "Hexbin maps, flow maps with width by amount, lines from one place, and connection maps with arcs.",
+ "usefulness": 22,
+ "aka": [
+  "hexbin map",
+  "hexagonal binning",
+  "hexagon map",
+  "honeycomb map",
+  "points grouped in hexagons",
+  "flow map",
+  "origin and destination map",
+  "OD map",
+  "migration map",
+  "movement lines",
+  "trade flow map",
+  "connection map",
+  "flight routes map",
+  "route network map",
+  "arc map",
+  "spider map",
+  "desire lines",
+  "link map"
+ ],
+ "tags": [
+  "map",
+  "chart",
+  "hexagon",
+  "flow",
+  "routes",
+  "density",
+  "movement"
+ ],
+ "decide": [
+  {
+   "if": "There are thousands of points and the question is where most of them are",
+   "use": "hexbin-map",
+   "because": "Even hexagons can be counted and compared, and pins would cover each other."
+  },
+  {
+   "if": "The share that goes wrong matters as much as the number",
+   "use": "hexbin-size-and-colour",
+   "because": "Size says how many, colour says how bad, so three late ones out of four do not shout."
+  },
+  {
+   "if": "Things move between many places and people look for the big movements",
+   "use": "flow-map",
+   "because": "Wide arrows stand out, and small ones can be hidden."
+  },
+  {
+   "if": "The question is about one branch, town or warehouse at a time",
+   "use": "one-place-to-many",
+   "because": "Only its own lines are drawn, so nothing crosses."
+  },
+  {
+   "if": "People want to know if there is a line from A to B, not how much moves",
+   "use": "connection-map",
+   "because": "Thin arcs show the network, and two selects give the way with its changes."
+  }
+ ],
+ "compare": {
+  "criteria": [
+   "Question it answers",
+   "Data it needs",
+   "Exact numbers",
+   "Limit before it gets messy",
+   "On a phone",
+   "Work to build"
+  ],
+  "rows": {
+   "hexbin-map": [
+    "Where are most?",
+    "Points",
+    "Press a hexagon",
+    "None: more points help",
+    "Good, larger hexagons",
+    "Low"
+   ],
+   "hexbin-size-and-colour": [
+    "Where is it worst?",
+    "Points with yes or no",
+    "Press a hexagon",
+    "About 300 hexagons",
+    "Good, list helps",
+    "Low"
+   ],
+   "flow-map": [
+    "Which movements are biggest?",
+    "From, to, amount",
+    "List and press",
+    "About 60 arrows",
+    "Show fewer arrows",
+    "High: arrows, slider"
+   ],
+   "one-place-to-many": [
+    "Where does it go from here?",
+    "From, to, amount",
+    "At each place",
+    "About 40 places",
+    "Good",
+    "Medium"
+   ],
+   "connection-map": [
+    "Can I get there directly?",
+    "Pairs of places",
+    "None on the lines",
+    "About 80 lines",
+    "Good, selects help",
+    "Medium: finding the way"
+   ]
+  }
+ },
+ "smallVariations": [
+  "Squares or triangles instead of hexagons",
+  "Hexagons as columns in a tilted view. Pretty, but the front ones hide the back ones",
+  "One equal hexagon for each state or district, a different chart that shares the name",
+  "Dots that run along the lines to show the direction. Offer a way to stop them",
+  "Straight lines or curves",
+  "Colours from another part of the theme, as long as they go from pale to strong",
+  "A slider for the hour of the day below the map",
+  "A globe for flights across the oceans"
+ ],
+ "pitfalls": [
+  "A colourful map under the data. Use a plain grey one with few names.",
+  "All lines at once. With 14 towns there are already 182. Hide the small ones and say how many are hidden.",
+  "Two directions on top of each other. Give each its own side of the line.",
+  "Lines that look like roads. Say that they are not the way the van drives.",
+  "A legend that changes its steps when the map is moved.",
+  "Hexagons so small that each holds one point, or so large that a whole region is one.",
+  "Counts that only show where people live. Offer a share as well.",
+  "Half of four is not a trend. Leave hexagons with few points grey.",
+  "Rainbow colours, in which nobody can say which is more.",
+  "No list. A map cannot be read out, sorted or copied."
+ ],
+ "usedIn": [
+  "logistics-screen",
+  "maps"
+ ],
+ "goesWith": [
+  "chart-legends-tooltips",
+  "map-layers",
+  "map-parts"
+ ],
+ "sources": [
+  {
+   "title": "Hexbin map",
+   "url": "https://www.data-to-viz.com/graph/hexbinmap.html",
+   "publisher": "from Data to Viz",
+   "howUsed": "The name stands for two things: one hexagon per region, and points counted in even hexagons with a colour ramp. Basis for hexbin-map and the note in smallVariations.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "HexagonLayer",
+   "url": "https://deck.gl/docs/api-reference/aggregation-layers/hexagon-layer",
+   "publisher": "deck.gl, OpenJS Foundation",
+   "howUsed": "Colour and height each take their own weight, the radius is set, and pointing shows the count. Basis for hexbin-map and for two values in one hexagon.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Layers",
+   "url": "https://docs.kepler.gl/docs/user-guides/c-types-of-layers",
+   "publisher": "kepler.gl",
+   "howUsed": "Hexbin, line and arc layers with colour and width by a value. Arcs show the distance between two points, not the route. Informed connection-map and its pitfall.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "FlowmapBlue",
+   "url": "https://www.flowmap.blue/",
+   "publisher": "Ilya Boyandin",
+   "howUsed": "Movements between places from a table of origins and destinations, a legend for widths, curved lines, and a lock that keeps the scale fixed. Basis for flow-map.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "flowmap.gl",
+   "url": "https://github.com/visgl/flowmap.gl",
+   "publisher": "vis.gl",
+   "howUsed": "Library that draws numbers of movements between places as a map layer. Informed the choice of a line for each pair of places.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Flow map",
+   "url": "https://www.highcharts.com/docs/maps/flowmap-series",
+   "publisher": "Highcharts",
+   "howUsed": "Width by weight, a curve factor, arrow heads and lines that grow towards the end. Informed flow-map and one-place-to-many.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Create and use a link map",
+   "url": "https://doc.arcgis.com/en/insights/latest/create/link-maps.htm",
+   "publisher": "Esri",
+   "howUsed": "Links without direction are spider lines, with direction they are flow maps, and width shows the amount. Basis for the split between the options.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Generate Desire Lines",
+   "url": "https://doc.esri.com/en/arcgis-pro/latest/tool-reference/business-analyst/generate-desire-lines.html",
+   "publisher": "Esri",
+   "howUsed": "Lines from each customer to a store, often called spider diagrams. Basis for one-place-to-many.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Visualizing geographic connections",
+   "url": "https://www.data-to-viz.com/story/MapConnection.html",
+   "publisher": "from Data to Viz",
+   "howUsed": "Many connections on one map hide each other; curves and fewer lines help. Informed connection-map.",
+   "accessed": "2026-12-31",
+   "verified": true
+  }
+ ],
+ "variants": [
+  {
+   "id": "hexbin-map",
+   "name": "Hexbin map",
+   "usefulness": 24,
+   "idea": "Points are counted in even hexagons. The darker a hexagon, the more it holds.",
+   "bestFor": "Orders, visits, faults, sightings: hundreds to millions of points",
+   "avoidWhen": "Figures that belong to districts, or fewer than about 50 points",
+   "tradeoffs": {
+    "gains": [
+     "Reads in a second, with thousands of points",
+     "Same size everywhere, so hexagons compare fairly",
+     "Every hexagon has an exact number"
+    ],
+    "costs": [
+     "Borders of hexagons mean nothing",
+     "Often shows only where people live"
+    ]
+   },
+   "seenIn": [
+    "deck.gl",
+    "kepler.gl"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Plain map with town names",
+     "Hexagons with a thin gap, five steps from pale to dark",
+     "Legend at the bottom left with the range of each step",
+     "Beside the map: total and period, width of a hexagon (10, 20, 30 km), the six busiest hexagons with bars",
+     "Card at the top left for the chosen hexagon"
+    ],
+    "flow": [
+     "See the dark hexagons",
+     "Point at one: its count",
+     "Press one: dark outline and a card with count, place, share of all and rank",
+     "Change the width: everything is counted again, and the place you chose stays chosen",
+     "Press a row: the map goes there"
+    ],
+    "behaviour": [
+     "Hexagons stand on a point. The grid is fixed to the map, so moving the map never changes a count",
+     "Empty hexagons are not drawn",
+     "Each width has its own fixed steps, for example 1–9, 10–24, 25–49, 50–99, 100 and more at 20 km",
+     "Places are named after the nearest town: “13 km east of Kelby”",
+     "Fewer than 50 points: dots instead of hexagons, and no legend",
+     "On a dark theme the ramp runs from dark to bright: more always stands out"
+    ],
+    "states": [
+     "20 km",
+     "30 km",
+     "One chosen",
+     "Few: “Only 38 parcels, so each one is a dot”"
+    ],
+    "keyboard": [
+     "Arrow keys: move the map, or to the next hexagon when one is chosen",
+     "Enter: choose the hexagon in the middle",
+     "Escape: let go",
+     "Plus and minus: zoom"
+    ],
+    "phone": "Total and width first, then the map with the legend on it, then the list. Pressing a row brings the map into view.",
+    "a11y": [
+     "The map is a group named “map”, reached with one Tab. Everything it shows is also in the panel as text",
+     "The card is a status and is read out",
+     "The ramp works without colour vision"
+    ],
+    "copy": [
+     "“Parcels in a hexagon”",
+     "“13 km east of Kelby”, never a grid number",
+     "“Width of a hexagon”, not “bin size”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same, starting with larger hexagons"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "Full screen without controls, busiest places beside it"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "As on a desktop"
+    }
+   ],
+   "alternatives": [
+    "map-layers/heat-map-layer",
+    "map-parts/marker-clusters",
+    "maps/areas-by-value",
+    "data-maps/hexbin-size-and-colour"
+   ],
+   "states": [
+    "default",
+    "large",
+    "picked",
+    "few"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/charts/data-maps/hexbin-map.html",
+   "preview": "web/charts/data-maps/previews/hexbin-map.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/charts/data-maps/previews/hexbin-map-phone.jpg"
+  },
+  {
+   "id": "flow-map",
+   "name": "Flow map with width by amount",
+   "usefulness": 23,
+   "idea": "Arrows between places, wider where more moves. Hide the small ones with a slider.",
+   "bestFor": "Parcels, commuters, migration, trade, transfers between branches",
+   "avoidWhen": "More than about 40 places, or you need exact figures for all pairs: use a from-to table",
+   "tradeoffs": {
+    "gains": [
+     "The big movements are seen first",
+     "Both directions at once",
+     "The slider shows what is left out"
+    ],
+    "costs": [
+     "Small arrows are lost",
+     "Lines cross, and are not the roads"
+    ]
+   },
+   "seenIn": [
+    "FlowmapBlue",
+    "Highcharts Maps"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Plain map, a circle for each place, larger for more",
+     "Two half arrows for each pair, one on each side of the line",
+     "Legend with three widths",
+     "Beside the map: the busiest line as the title, slider “Hide lines under 60 a day”, how many lines and how much of all is shown, the busiest lines as a list",
+     "Card for the chosen line or place"
+    ],
+    "flow": [
+     "Read the title and see the widest arrow",
+     "Point at an arrow: its two directions stand out, the rest turns grey",
+     "Press it: the card shows both numbers",
+     "Press a place: all its arrows, with the totals out and in",
+     "Move the slider down to see more"
+    ],
+    "behaviour": [
+     "Each direction runs on its own side, so the two never cover each other",
+     "Width grows evenly with the amount. Nothing is thinner than 1.4 px",
+     "Large arrows are drawn last and in the strongest colour",
+     "Starts at 60 a day on a desktop and 100 on a phone: about 30 of 182 lines",
+     "A line picked in the list that is hidden moves the slider down until it shows",
+     "The scale stays the same when the map is moved"
+    ],
+    "states": [
+     "Starting view",
+     "All lines",
+     "One line chosen",
+     "One place chosen"
+    ],
+    "keyboard": [
+     "Tab: slider, then rows",
+     "Enter on the map: pick what is nearest the middle",
+     "Escape: let go",
+     "Arrow keys on the map: move it",
+     "Plus and minus: zoom"
+    ],
+    "phone": "Title and slider first, then the map with fewer arrows, then the list.",
+    "a11y": [
+     "The map is a group named “map”, reached with one Tab. Everything it shows is also in the panel as text",
+     "Rows say “Kelby to Port Alder, 338”",
+     "The line under the slider says what is shown and is read out"
+    ],
+    "copy": [
+     "Title names the biggest: “Kelby to Port Alder is the busiest line”",
+     "“Shows 32 of 182 lines and 54% of all parcels”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same with fewer arrows, list below"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "Full screen with moving dots along the ten widest"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "As on a desktop"
+    }
+   ],
+   "alternatives": [
+    "relationship-charts/sankey-diagram",
+    "relationship-charts/from-to-table",
+    "data-maps/one-place-to-many"
+   ],
+   "states": [
+    "default",
+    "all",
+    "line",
+    "town"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/charts/data-maps/flow-map.html",
+   "preview": "web/charts/data-maps/previews/flow-map.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/charts/data-maps/previews/flow-map-phone.jpg"
+  },
+  {
+   "id": "one-place-to-many",
+   "name": "Flow map from one place",
+   "usefulness": 21,
+   "idea": "Choose one place. Lines fan out to all others, with the number at each end.",
+   "bestFor": "One branch, warehouse, hospital or school: where its customers, goods or people go",
+   "avoidWhen": "You look for the biggest movement in the whole network",
+   "tradeoffs": {
+    "gains": [
+     "No crossing lines",
+     "A number at every place",
+     "From and to with one switch"
+    ],
+    "costs": [
+     "One place at a time",
+     "Hides what moves between the others"
+    ]
+   },
+   "seenIn": [
+    "ArcGIS Pro"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Plain map, the chosen place as a large dark dot",
+     "A curved line to every other place, wider for more, with a small arrow on the wide ones",
+     "Name and number at every place",
+     "Beside the map: total as the title, switch “Sent from” or “Coming to”, select for the place, all others in order with bars"
+    ],
+    "flow": [
+     "Read the total and see the widest line",
+     "Press another place on the map: the lines start there",
+     "Switch the direction: widths, numbers and list change",
+     "Point at a row: its line stands out"
+    ],
+    "behaviour": [
+     "The widest line is always 20 px, so small places can be read too. Therefore there is no legend: the number stands at the place",
+     "All lines bend the same way, so that neighbours part early",
+     "A press within 60 px takes the nearest place",
+     "The direction stays when the place changes"
+    ],
+    "states": [
+     "Out of a middle-sized town",
+     "Coming in",
+     "A small town"
+    ],
+    "keyboard": [
+     "Tab: direction, place, rows",
+     "Enter on a row: start from that place",
+     "Enter on the map: start from the nearest place",
+     "Arrow keys on the map: move it",
+     "Plus and minus: zoom"
+    ],
+    "phone": "Total, switch and select first, then the map, then the list with bars.",
+    "a11y": [
+     "The map is a group named “map”, reached with one Tab. Everything it shows is also in the panel as text",
+     "The total is a status and is read out after each change",
+     "The list holds every number that is on the map"
+    ],
+    "copy": [
+     "“1,079 parcels a day leave Kelby” and “come to Kelby”: the verb gives the direction"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Total and the three largest, as a list"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "As on a desktop"
+    }
+   ],
+   "alternatives": [
+    "data-maps/flow-map",
+    "territory-maps/region-list-with-map",
+    "relationship-charts/from-to-table"
+   ],
+   "states": [
+    "default",
+    "coming-in",
+    "small-town"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "data-maps/connection-map",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/charts/data-maps/one-place-to-many.html",
+   "preview": "web/charts/data-maps/previews/one-place-to-many.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/charts/data-maps/previews/one-place-to-many-phone.jpg"
+  },
+  {
+   "id": "connection-map",
+   "name": "Connection map with arcs",
+   "usefulness": 20,
+   "idea": "Thin arcs show which places have a direct line. Choose two to see the way and its changes.",
+   "bestFor": "Flight, train, bus and van networks, partner branches, cable links",
+   "avoidWhen": "The amount matters: arcs are all the same width",
+   "tradeoffs": {
+    "gains": [
+     "Shows the whole network calmly",
+     "Answers “direct or with a change?”",
+     "Works by pressing the map or with two selects"
+    ],
+    "costs": [
+     "Says nothing about how much",
+     "Arcs are not the real way"
+    ]
+   },
+   "seenIn": [
+    "kepler.gl",
+    "Highcharts Maps"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Plain map with a dot for each place",
+     "One arc for each direct line, all the same width",
+     "Beside the map: the answer as the title, selects From and To with a button to swap them, then the direct lines or the legs of the way"
+    ],
+    "flow": [
+     "See the network and its centre",
+     "Point at a place: its lines stand out",
+     "Press a place: it is From, its lines are blue, the rest grey, and the list shows frequency and time",
+     "Press a second place: the way between them is thick, and the title says “Direct, 6 vans a day” or “One change, at Port Alder”",
+     "Press a third place: it starts again from there"
+    ],
+    "behaviour": [
+     "Fewest changes first, then the shortest time",
+     "Arcs bend upwards and cross as little as possible",
+     "Time is without the wait, and says so",
+     "Swap keeps the way and turns its legs round",
+     "Escape or the first place again clears both"
+    ],
+    "states": [
+     "Whole network",
+     "One town",
+     "Direct",
+     "One change",
+     "Two changes"
+    ],
+    "keyboard": [
+     "Tab: From, swap, To, rows",
+     "Enter on the map: choose the place nearest the middle",
+     "Escape: clear",
+     "Arrow keys on the map: move it",
+     "Plus and minus: zoom"
+    ],
+    "phone": "Answer and selects first, then the map, then the lines or legs.",
+    "a11y": [
+     "The map is a group named “map”, reached with one Tab. Everything it shows is also in the panel as text",
+     "The answer is a status and is read out",
+     "The two selects do everything the map does"
+    ],
+    "copy": [
+     "“One change, at Port Alder”",
+     "“4 h 10 min on the road, without the wait”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same, selects on top"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "Departure hall: network with the next departures beside it"
+    },
+    {
+     "formFactor": "car",
+     "ref": "",
+     "how": "None: the route is what counts there"
+    }
+   ],
+   "alternatives": [
+    "journey-planners/map-of-all-lines",
+    "travel-search-forms",
+    "data-maps/one-place-to-many"
+   ],
+   "states": [
+    "default",
+    "one-town",
+    "direct",
+    "one-change",
+    "two-changes"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/charts/data-maps/connection-map.html",
+   "preview": "web/charts/data-maps/previews/connection-map.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/charts/data-maps/previews/connection-map-phone.jpg"
+  },
+  {
+   "id": "hexbin-size-and-colour",
+   "name": "Hexbin map with size and colour",
+   "usefulness": 18,
+   "idea": "Size shows how many, colour shows the share that went wrong. Both in one hexagon.",
+   "bestFor": "Late deliveries, faults, complaints, unpaid visits: a share that needs its count beside it",
+   "avoidWhen": "Only one figure matters. One colour ramp is read faster",
+   "tradeoffs": {
+    "gains": [
+     "Large and red is what to fix first",
+     "Small samples do not shout",
+     "No second map needed"
+    ],
+    "costs": [
+     "Two legends to learn",
+     "Small hexagons are hard to press"
+    ]
+   },
+   "seenIn": [
+    "deck.gl"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Plain map with town names",
+     "A hexagon in each cell: its area is the number, its colour one of three steps",
+     "Two small legends side by side: size and colour",
+     "Beside the map: the finding as the title, switch “All” or “Over 10% late”, the hexagons with most late parcels"
+    ],
+    "flow": [
+     "Look for large and red",
+     "Point at one: count and how many late",
+     "Press one: share here beside the share everywhere",
+     "Switch to “Over 10% late” to leave only the red ones"
+    ],
+    "behaviour": [
+     "Area, not width, grows with the number. 100 and more fill the cell",
+     "Three colours only: grey is fine, yellow is watch, red is act",
+     "Fewer than 5 parcels are always grey and say “Too few parcels to judge”",
+     "The list is in order of late parcels, not of the share: that is where work saves most",
+     "Arrow keys jump over cells that are not drawn"
+    ],
+    "states": [
+     "All",
+     "Only over 10% late",
+     "One chosen"
+    ],
+    "keyboard": [
+     "Arrow keys: next hexagon when one is chosen",
+     "Enter: choose the one in the middle",
+     "Escape: let go"
+    ],
+    "phone": "Finding and switch first, then the map with both legends, then the list. The list is the easier way to press.",
+    "a11y": [
+     "The map is a group named “map”, reached with one Tab. Everything it shows is also in the panel as text",
+     "The share stands as a number in the list, not only as a colour",
+     "The card is read out"
+    ],
+    "copy": [
+     "Title says the finding: “Late parcels pile up around Redmere and Westhope”",
+     "“36 of 145 late”, then the share"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same, list more important than the map"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "As on a desktop"
+    }
+   ],
+   "alternatives": [
+    "data-maps/hexbin-map",
+    "relationship-charts",
+    "maps/areas-by-value"
+   ],
+   "states": [
+    "default",
+    "late-only",
+    "picked"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/charts/data-maps/hexbin-size-and-colour.html",
+   "preview": "web/charts/data-maps/previews/hexbin-size-and-colour.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/charts/data-maps/previews/hexbin-size-and-colour-phone.jpg"
+  }
+ ],
+ "created": "2026-12-31",
+ "linkedFrom": [],
+ "path": "web/charts/data-maps",
+ "doc": "index/types/data-maps.md",
+ "devices": [],
+ "review": null
+}

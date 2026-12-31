@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field sensitivity labels</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  .stage { max-width: 1080px; margin-inline: auto; padding: var(--sp-10) var(--sp-6) 96px; font-size: var(--fs-14); }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); }
+  .lead { margin-top: 4px; color: var(--text-muted); }
+  .new { margin: var(--sp-6) 0; padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .new h2, .grp h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .sug { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-5); align-items: center; padding: var(--sp-3) 0; }
+  .sug + .sug { border-top: 1px solid var(--line); } .sug:last-child { padding-bottom: 0; }
+  .sug p span { color: var(--text-muted); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-2); }
+  .bar .ui-control { flex: 1 1 220px; max-width: 320px; }
+  .rows { margin: 0; padding: 0; list-style: none; }
+  .head, .row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) 170px minmax(0, 1.3fr); gap: var(--sp-5); align-items: center; }
+  .head { padding: var(--sp-2) 0; border-bottom: 1px solid var(--line-press); color: var(--text-muted); font-size: var(--fs-13); }
+  .row { min-height: 52px; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); }
+  .row b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .ex { color: var(--text-muted); overflow-wrap: anywhere; }
+  .grp { margin-top: var(--sp-6); }
+  .who { justify-content: flex-start; width: 100%; height: auto; min-height: 32px; padding-inline: 8px; margin-left: -8px; text-align: left; white-space: normal; }
+  .who svg { flex: none; } .who small { display: block; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  .row .ui-select { width: 100%; }
+  .row[data-l=s] select { border-color: var(--accent); background: var(--wash-accent); font-weight: var(--fw-strong); }
+  .row[data-l=o] select { color: var(--text-muted); }
+  .none { padding: var(--sp-6) 0; }
+  #pop { width: min(320px, calc(100vw - 32px)); } #pop fieldset + fieldset { margin-top: var(--sp-4); }
+  @media (max-width: 700px) {
+    .stage { padding: var(--sp-6) var(--sp-4) 96px; } .head { display: none; }
+    .row { grid-template-columns: minmax(0, 1fr) 148px; gap: 2px var(--sp-3); padding: var(--sp-3) 0; }
+    .row > .ex { grid-column: 1; grid-row: 2; } .row > .ui-select { grid-column: 2; grid-row: 1 / 3; } .row > .w { grid-column: 1 / -1; }
+    .sug { grid-template-columns: minmax(0, 1fr); } .bar .ui-control { max-width: none; flex-basis: 100%; }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <h1>Which data is private?</h1>
+  <p class="lead" id="lead">Mark each field. The mark decides who sees it.</p>
+  <div class="ui-alert ui-alert--bad" id="err" role="alert" hidden style="margin-top:16px"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The new mark was not saved</p><p>Date of birth is still seen by everyone.</p></div><button class="ui-btn ui-btn--sm" id="retry" type="button">Try again</button></div>
+  <section class="new" id="new" aria-labelledby="newh"><h2 id="newh" tabindex="-1"></h2><div id="sugs"></div></section>
+  <div class="bar" style="margin-top:24px"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Find a field" aria-label="Find a field"></div>
+    <span class="ui-segment" role="group" aria-label="Show"><button type="button" aria-pressed="true" data-value="all">All</button><button type="button" aria-pressed="false" data-value="p">Personal</button><button type="button" aria-pressed="false" data-value="s">Sensitive</button></span></div>
+  <div id="list"></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-label="Who sees this field">
+  <fieldset class="ui-choices"><legend id="popt">Seen by</legend><div id="teams" style="display:contents"></div></fieldset>
+  <fieldset class="ui-choices"><legend>Everybody else sees</legend>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="m" value="part"><span class="ui-choice__text"><span>A part of it</span><span class="ui-small ui-muted" id="mpart"></span></span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="m" value="none"><span class="ui-choice__text"><span>Only that it is filled in</span><span class="ui-small ui-muted">Hidden</span></span></label></fieldset>
+</div>
+<script>
+const $ = id => document.getElementById(id), TEAMS = ['Sales', 'Support', 'Accounts', 'Human resources', 'Warehouse'], NAMES = { o: 'Not personal', p: 'Personal', s: 'Sensitive' };
+// group, name, example, part shown, level, teams for "personal", teams for "sensitive", why (only when not marked)
+const F = [
+  ['Customers', 'Customer number', 'C-20418', 'C-2…', 'o'], ['Customers', 'Name', 'Priya Raghunathan', 'P. R.', 'p'],
+  ['Customers', 'Email', 'priya@pellrowe.example', 'p…@pellrowe.example', 'p'], ['Customers', 'Mobile', '07700 900 142', '… 142', 'p'],
+  ['Customers', 'Delivery address', '14 Alder Row, Leeds LS6 2AB', 'Leeds', 'p'], ['Customers', 'Favourite colours', 'Sage, oak', 'Sage…', 'o'],
+  ['Customers', 'Bank account for refunds', '40-12-08 5531 3310', '… 3310', 's'], ['Customers', 'Date of birth', '9 March 1988', '1988', null, 'It looks like a date of birth', 'p'],
+  ['Staff', 'Job title', 'Upholsterer', 'Uph…', 'o'], ['Staff', 'Home address', '3 Mill Lane, York YO1 7EP', 'York', 's'],
+  ['Staff', 'National Insurance number', 'QQ 12 34 56 C', '… 56 C', 's'], ['Staff', 'Salary', '£31,400', '£30,000 to £35,000', 's'],
+  ['Staff', 'Sick notes', '2 files', 'Files exist', null, 'Files about health', 's'], ['Staff', 'Emergency contact', 'Daniel Marsh, 07700 900 877', 'Daniel M.', 'p']
+].map(([g, n, ex, part, l, why, sug], i) => ({ i, g, n, ex, part, l, why, sug, mask: 'part', t: null }));
+const usual = (f, l) => l === 'o' ? TEAMS.slice() : f.g === 'Staff' ? (l === 's' ? ['Human resources'] : ['Human resources', 'Accounts']) : (l === 's' ? ['Accounts'] : ['Sales', 'Support', 'Accounts']);
+F.forEach(f => { if (f.l) f.t = usual(f, f.l); });
+let show = 'all', cur = null, ro = false, fail = false;
+const S = ui.state;
+if (S === 'all-marked') F.forEach(f => { if (!f.l) { f.l = f.sug; f.t = usual(f, f.l); } });
+if (S === 'many') for (let k = 1; k <= 186; k++) { const f = { i: F.length, g: 'Imported from the old shop', n: 'Column ' + k + (k % 9 ? '' : ' (delivery instructions left with a neighbour or in the porch)'), ex: 'Text ' + (1000 + k * 7), part: 'Text…', l: 'o', mask: 'part' }; f.t = TEAMS.slice(); F.push(f); }
+if (S === 'view-only') ro = true;
+const seen = f => f.t.length === TEAMS.length ? ['Everyone', ''] : [f.t.join(', ') || 'Nobody', 'Others see ' + (f.mask === 'part' ? f.part : 'that it is filled in')];
+function row(f) {
+  const [a, b] = seen(f);
+  return `<li class="row" data-i="${f.i}" data-l="${f.l}"><b>${ui.escape(f.n)}</b><span class="ex">${ui.escape(f.ex)}</span>` +
+    (ro ? `<span>${NAMES[f.l]}</span>` : `<span class="ui-select"><select aria-label="Mark for ${ui.escape(f.n)}">${Object.entries(NAMES).map(([k, v]) => `<option value="${k}"${k === f.l ? ' selected' : ''}>${v}</option>`).join('')}</select></span>`) +
+    `<div class="w">${ro || f.l === 'o' ? `<span class="ex">${a}</span>` : `<button class="ui-btn ui-btn--ghost who" type="button" data-ui-popover="pop" aria-label="${ui.escape(f.n)}: seen by ${ui.escape(a)}. Change">${ui.icon(f.l === 's' ? 'lock' : 'eye', 'sm')}<span>${ui.escape(a)}<small>${ui.escape(b)}</small></span></button>`}</div></li>`;
+}
+function draw() {
+  const open = F.filter(f => !f.l), q = $('q').value;
+  $('new').hidden = !open.length || ro;
+  $('newh').textContent = open.length === 1 ? '1 new field has no mark yet' : open.length + ' new fields have no mark yet';
+  $('sugs').innerHTML = open.map((f, n) => `<div class="sug"><p><b>${f.g}: ${f.n}</b><br><span>${f.why}. Hidden from everyone until you decide.</span></p><span class="ui-row ui-row--wrap"><button class="ui-btn${n ? '' : ' ui-btn--primary'}" type="button" data-mark="${f.sug}" data-i="${f.i}">Mark as ${NAMES[f.sug].toLowerCase()}</button><button class="ui-btn" type="button" data-mark="${f.sug === 's' ? 'p' : 's'}" data-i="${f.i}">${NAMES[f.sug === 's' ? 'p' : 's']}</button><button class="ui-btn ui-btn--ghost" type="button" data-mark="o" data-i="${f.i}">Not personal</button></span></div>`).join('');
+  const hits = F.filter(f => f.l && (show === 'all' || f.l === show) && ui.matches(f.g + ' ' + f.n, q));
+  $('list').innerHTML = [...new Set(hits.map(f => f.g))].map((g, n) => `<section class="grp"><h2>${g}</h2>${n ? '' : `<div class="head"><span>Field</span><span>Example</span><span>Mark</span><span>Seen by</span></div>`}<ul class="rows">${hits.filter(f => f.g === g).map(row).join('')}</ul></section>`).join('') || `<p class="none">No field called “${ui.escape(q)}”. <button class="ui-btn ui-btn--link" type="button" id="clr">Show all fields</button></p>`;
+}
+function mark(f, l, sel) {
+  const was = { l: f.l, t: f.t };
+  if (fail) { fail = false; $('err').hidden = false; f.want = l; draw(); return; }
+  f.l = l; f.t = usual(f, l); draw();
+  const el = document.querySelector(`.row[data-i="${f.i}"] select`); if (sel && el) el.focus(); else $('new').hidden ? $('q').focus({ preventScroll: true }) : $('newh').focus();
+  ui.toast(`${f.n} is ${NAMES[l].toLowerCase()} now. Seen by ${seen(f)[0].toLowerCase() === 'everyone' ? 'everyone' : seen(f)[0]}.`, { action: 'Undo', onAction() { Object.assign(f, was); draw(); } });
+}
+document.addEventListener('change', e => {
+  const r = e.target.closest('.row');
+  if (r && e.target.matches('select')) return mark(F[r.dataset.i], e.target.value, true);
+  if (!e.target.closest('#pop') || !cur) return;
+  cur.t = TEAMS.filter((t, i) => $('t' + i).checked); cur.mask = document.querySelector('[name=m]:checked').value;
+  const b = document.querySelector(`.row[data-i="${cur.i}"] .who`); if (b) { const [x, y] = seen(cur); b.querySelector('span').innerHTML = ui.escape(x) + `<small>${ui.escape(y)}</small>`; b.setAttribute('aria-label', `${cur.n}: seen by ${x}. Change`); }
+});
+document.addEventListener('click', e => {
+  const w = e.target.closest('.who'), m = e.target.closest('[data-mark]');
+  if (m) mark(F[m.dataset.i], m.dataset.mark);
+  if (e.target.id === 'clr') { $('q').value = ''; show = 'all'; document.querySelectorAll('.bar .ui-segment button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === 'all')); draw(); $('q').focus(); }
+  if (w) { cur = F[w.closest('.row').dataset.i]; $('popt').textContent = cur.n + ' is seen by'; $('mpart').textContent = 'Such as ' + cur.part;
+    $('teams').innerHTML = TEAMS.map((t, i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" id="t${i}"${cur.t.includes(t) ? ' checked' : ''}><span>${t}</span></label>`).join('');
+    document.querySelector(`[name=m][value=${cur.mask}]`).checked = true; }
+}, true);
+$('q').oninput = draw;
+document.querySelector('.bar .ui-segment').addEventListener('ui:change', e => { show = e.detail.value; draw(); });
+$('retry').onclick = () => { $('err').hidden = true; mark(F[7], F[7].want || 's'); };
+if (S === 'error') { F[7].want = 'p'; $('err').hidden = false; $('err').querySelector('.ui-alert__body p:last-child').textContent = 'Date of birth stays hidden from everyone until it is marked.'; }
+if (ro) $('lead').textContent = 'Only Dana Whitlock, who looks after data protection, can change the marks.';
+draw();
+</script>
+</body>
+</html>

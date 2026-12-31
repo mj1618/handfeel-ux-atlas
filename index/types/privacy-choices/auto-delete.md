@@ -86,6 +86,7 @@ Cards below each other. A row becomes: name, number, bars over the full width, s
 - [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
 - Alternative to [Blank out a person but keep the records](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/blank-out-a-person.md): See what is blanked out, what stays and who takes over. Then the name becomes a code for good.
 - Alternative to [Suggested clean-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/suggested-clean-up.md) in Storage, backups and deletion: Groups that are safe to remove, already ticked. One button frees the space.
+- Alternative to [Records retention schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-protection-rules/retention-schedule.md) in Personal data rules for a company: One row per kind of record: keep how long, counted from when, and what happens then.
 
 ## Tested by agents, not by people
 

@@ -51,7 +51,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Content: articles, pages, media
 
 - Screens: content-screen, page-builders, video-pages, site-settings, draft-previews, streaming-homes, music-libraries, journals
-- Parts: share-dialogs, image-editors, design-editors, rulers-and-guides, book-and-film-lists, ai-photo-effects, clip-speed-and-transitions, animation-editors
+- Parts: share-dialogs, image-editors, design-editors, rulers-and-guides, book-and-film-lists, ai-photo-effects, ai-training-opt-out, storyboards-and-shot-lists
 
 ## Health: patients, records, appointments
 

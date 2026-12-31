@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disposal review</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, p { margin: 0; }
+  .stage { max-width: 860px; margin-inline: auto; padding: var(--sp-10) var(--sp-6) 96px; font-size: var(--fs-14); }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); margin-bottom: var(--sp-5); }
+  .ui-tabs { margin-bottom: var(--sp-2); }
+  .it { padding: var(--sp-5) 0; border-bottom: 1px solid var(--line); }
+  .it__h { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-5); align-items: center; }
+  .it h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .it p { color: var(--text-muted); }
+  .it .held { display: flex; gap: 8px; margin-top: var(--sp-2); color: var(--text); } .held svg { flex: none; margin-top: 2px; }
+  .files { margin: var(--sp-3) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .files li { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; border-bottom: 1px solid var(--line); } .files li:last-child { border: 0; }
+  .files label { display: flex; align-items: center; gap: var(--sp-3); flex: 1; min-width: 0; min-height: 44px; } .files small { margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); text-align: right; }
+  .files span { min-width: 0; overflow-wrap: anywhere; } .opn { margin: 4px 0 0 -8px; }
+  .facts { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-2); } .facts li { display: flex; gap: 8px; } .facts svg { flex: none; margin-top: 2px; }
+  @media (max-width: 640px) { .stage { padding: var(--sp-6) var(--sp-4) 96px; } .it__h { grid-template-columns: minmax(0, 1fr); } .it__h .ui-row > * { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <h1 id="h" tabindex="-1"></h1>
+  <div class="ui-tabs" role="tablist" aria-label="Papers"><button class="ui-tab" role="tab" aria-controls="p" data-value="due">To decide <span class="ui-tab__n" id="n1"></span></button><button class="ui-tab" role="tab" aria-controls="p" data-value="wait">Going soon <span class="ui-tab__n" id="n2"></span></button><button class="ui-tab" role="tab" aria-controls="p" data-value="gone">Destroyed</button></div>
+  <div id="p"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="kill" aria-labelledby="kt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="kt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="facts" id="kf"></ul></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close autofocus>Not now</button><button class="ui-btn ui-btn--danger" type="button" data-ui-close="yes" id="ky"></button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="keep" aria-labelledby="pt"><button class="ui-sheet__grip" type="button"></button><form id="kform" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><fieldset class="ui-choices"><legend>Until when?</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="u" value="28 March 2027" checked><span>3 more months, 28 March 2027</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="u" value="28 December 2027"><span>1 more year, 28 December 2027</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="u" value="hold"><span class="ui-choice__text"><span>Until I release it</span><span class="ui-small ui-muted">For a court case, a complaint or an audit</span></span></label></fieldset>
+  <div class="ui-field"><label class="ui-label" for="rs">Why?</label><input class="ui-input" id="rs" autocomplete="off" placeholder="Complaint by a customer" aria-describedby="rse"><p class="ui-error" id="rse" hidden><i data-ui-icon="alert sm"></i><span>Write a reason. An auditor will ask for it.</span></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Keep them</button></div></form></dialog>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, ro = S === 'view-only';
+const mk = (n, c, why, files, held) => ({ n, c, why, files, held, off: new Set() });
+let due = [
+  mk('Job applications, not hired', 38, 'Kept 1 year after the decision. The time ended on 14 December.', ['Hannah Birch, upholsterer.pdf', 'Oliver Stanton, driver.pdf', 'Maximiliane Featherstone-Achterberg, showroom assistant and weekend cover.pdf'], ['Tom Ashdown, driver.pdf', 'he has complained about the decision']),
+  mk('Invoices, year to March 2020', 1184, 'Kept 6 years after the financial year. The time ended on 31 March.', ['Invoice 10021, Bellbird School.pdf', 'Invoice 10022, Okafor and Daughters.pdf', 'Invoice 10023, Northern Hospitality.pdf']),
+  mk('Staff file of Gareth Pike', 1, 'Kept 6 years after he left. The time ended on 18 December.', ['Gareth Pike, whole file'])];
+let wait = [{ n: 'Payroll, tax year 2022 to 2023', c: 296, on: '2 January 2027', by: 'you, 26 December' }];
+let gone = [['Enquiries from 2024', 412, '20 December 2026', 'Names taken out by the rule'], ['Shop camera recordings, November', 30, '18 December 2026', 'Destroyed by the rule'], ['Invoices, year to March 2019', 1097, '9 April 2026', 'Approved by Dana Whitlock']];
+let tab = 'due', open = S === 'files' ? 0 : -1, cur = null;
+if (S === 'nothing-due') due = []; if (S === 'going-soon') tab = 'wait'; if (S === 'destroyed') tab = 'gone';
+const num = n => n.toLocaleString('en-GB'), files = n => n === 1 ? '1 file' : num(n) + ' files', left = d => d.c - d.off.size;
+function draw() {
+  const total = due.reduce((t, d) => t + left(d), 0);
+  $('h').textContent = due.length ? `${due.length === 1 ? '1 group of papers has' : due.length + ' groups of papers have'} reached the end` : 'Nothing to decide'; $('n1').textContent = due.length; $('n2').textContent = wait.length;
+  if (tab === 'due') $('p').innerHTML = (ro ? '<p class="ui-muted" style="padding-top:16px">Dana Whitlock decides about these. She was reminded on 21 December.</p>' : '') + due.map((d, i) => `<section class="it"><div class="it__h"><div><h2>${d.n}</h2><p>${files(left(d))}. ${d.why}</p></div>${ro ? '' : `<div class="ui-row"><button class="ui-btn" type="button" data-keep="${i}" id="keep${i}">Keep longer</button><button class="ui-btn ui-btn--danger-quiet" type="button" data-kill="${i}" id="kill${i}">Destroy</button></div>`}</div>
+    ${d.held ? `<p class="held">${ui.icon('lock', 'sm')}<span>${d.held[0].split(',')[0]} is left out and stays: ${d.held[1]}.</span></p>` : ''}
+    <button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--fold opn" type="button" data-open="${i}" aria-expanded="${open === i}">${open === i ? 'Hide the files' : 'Look at the files'}</button>
+    ${open === i ? `<ul class="files">${d.files.map((f, k) => `<li><label><input class="ui-check" type="checkbox" data-f="${k}"${d.off.has(k) ? '' : ' checked'}${d.c === 1 || ro ? ' disabled' : ''}><span>${f}</span></label><small>${d.off.has(k) ? 'Stays' : ''}</small></li>`).join('')}${d.c > d.files.length ? `<li><span class="ui-muted">and ${num(d.c - d.files.length)} more of the same kind</span></li>` : ''}</ul>` : ''}</section>`).join('') + (due.length ? '' : `<div class="ui-empty"><i data-ui-art="done"></i><h3>All decided</h3><p>The next ones are invoices, on 31 March 2027. You get an email then.</p></div>`);
+  if (tab === 'wait') $('p').innerHTML = wait.map((w, i) => `<section class="it"><div class="it__h"><div><h2>${w.n}</h2><p>${files(w.c)}. Destroyed on ${w.on}. Decided by ${w.by}.</p></div>${ro ? '' : `<button class="ui-btn" type="button" data-stop="${i}">Stop it</button>`}</div></section>`).join('') || '<p class="ui-muted" style="padding-top:20px">Nothing is waiting to be destroyed.</p>';
+  if (tab === 'gone') $('p').innerHTML = gone.map(g => `<section class="it"><div class="it__h"><div><h2>${g[0]}</h2><p>${files(g[1])}. ${g[3]}, ${g[2]}.</p></div><button class="ui-btn ui-btn--sm" type="button" data-proof="${g[0]}"><i data-ui-icon="download sm"></i>Proof</button></div></section>`).join('');
+}
+document.querySelector('.ui-tabs').addEventListener('ui:change', e => { if (e.detail.value !== tab) { tab = e.detail.value; draw(); } });
+$('p').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const s = b.dataset;
+  if (s.open) { open = open === +s.open ? -1 : +s.open; draw(); document.querySelector(`[data-open="${s.open}"]`).focus(); }
+  if (s.stop) { const w = wait.splice(s.stop, 1)[0]; due.push(w.from || mk(w.n, w.c, 'Kept 3 years after the tax year. You stopped it today.', ['Payslips, April 2022.pdf', 'Payslips, May 2022.pdf'])); draw(); $('h').focus(); ui.toast('Stopped. The papers are back under To decide.', { kind: 'good' }); }
+  if (s.proof) ui.toast(`Proof for “${s.proof}”: what, how many, which rule, who and when.`);
+  if (s.keep) { cur = due[s.keep]; $('pt').textContent = `Keep “${cur.n}” longer`; $('rs').value = ''; $('rse').hidden = true; ui.open('keep', b); }
+  if (s.kill) { cur = due[s.kill]; const n = left(cur); $('kt').textContent = `Destroy ${files(n)}?`; $('ky').textContent = `Destroy ${files(n)}`;
+    $('kf').innerHTML = [['clock', 'They go on <b>4 January 2027</b>. Until then you can stop it.'], ['trash', 'After that nobody can bring them back, also not from backups.'], ['file', 'A proof stays: what, how many, which rule, who and when. No names.']].map(([i, t]) => `<li>${ui.icon(i, 'sm')}<span>${t}</span></li>`).join(''); ui.open('kill', b); } });
+$('p').addEventListener('change', e => { const f = e.target.dataset.f; if (f == null) return; const d = due[open]; e.target.checked ? d.off.delete(+f) : d.off.add(+f); e.target.closest('li').querySelector('small').textContent = e.target.checked ? '' : 'Stays'; e.target.closest('.it').querySelector('.it__h p').textContent = `${files(left(d))}. ${d.why}`; });
+$('kill').addEventListener('close', () => { if ($('kill').returnValue !== 'yes') return; const n = left(cur); due.splice(due.indexOf(cur), 1); const w = { n: cur.n, c: n, on: '4 January 2027', by: 'you, today', from: cur }; wait.unshift(w); open = -1; draw(); ui.settle($('p')); $('h').focus(); ui.toast(`${files(n)} will be destroyed on 4 January 2027.`, { action: 'Stop it', ms: 10000, onAction() { wait.splice(wait.indexOf(w), 1); due.unshift(w.from); draw(); } }); });
+$('kform').onsubmit = e => { e.preventDefault(); if (!$('rs').value.trim()) { $('rse').hidden = false; $('rs').setAttribute('aria-invalid', 'true'); return $('rs').focus(); } const u = document.querySelector('[name=u]:checked').value, c = cur; due.splice(due.indexOf(c), 1); open = -1; ui.close('keep'); draw(); ui.settle($('p')); $('h').focus(); ui.toast(u === 'hold' ? `${c.n}: kept until you release it.` : `${c.n}: kept until ${u}.`, { action: 'Undo', onAction() { due.unshift(c); draw(); } }); };
+$('rs').oninput = () => { $('rse').hidden = true; $('rs').removeAttribute('aria-invalid'); };
+document.querySelector(`[data-value=${tab}]`).setAttribute('aria-selected', 'true'); draw();
+if (S === 'confirm') queueMicrotask(() => $('kill0').click());
+</script>
+</body>
+</html>

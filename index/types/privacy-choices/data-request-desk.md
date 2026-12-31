@@ -91,6 +91,7 @@ The list first. A request opens over the whole screen with “All requests” to
 - [Searchable audit log](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
 - Alternative to [Blank out a person but keep the records](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/blank-out-a-person.md): See what is blanked out, what stays and who takes over. Then the name becomes a code for good.
 - Alternative to [Consent record (proof of consent)](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/proof-of-consent.md): Staff side: every yes and no of a person with date, place and the exact text they saw.
+- Alternative to [Disposal review queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-protection-rules/disposal-review.md) in Personal data rules for a company: Papers whose time is up wait for a yes: destroy them, or keep them longer with a reason.
 
 ## Tested by agents, not by people
 

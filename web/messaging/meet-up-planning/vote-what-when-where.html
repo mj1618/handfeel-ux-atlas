@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vote on what, when and where</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, p { margin: 0; }
+  .stage { max-width: 1120px; margin-inline: auto; padding: var(--sp-10) var(--sp-6) 96px; font-size: var(--fs-14); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-5); margin-bottom: var(--sp-6); } h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } .top p { margin-top: 4px; color: var(--text-muted); }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-8); align-items: start; }
+  .col h2 { display: flex; align-items: center; gap: 8px; min-height: 32px; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .col h2 svg { color: var(--accent); }
+  .opts { list-style: none; margin: var(--sp-3) 0 var(--sp-2); padding: 0; display: grid; gap: var(--sp-2); }
+  .opt { position: relative; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; } .opt label { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px var(--sp-3); align-items: center; padding: var(--sp-3) var(--sp-4); cursor: pointer; }
+  .opt .fill { position: absolute; inset: 0 auto 0 0; background: var(--wash-1); } .opt.is-top .fill { background: var(--wash-accent); } .opt.is-top { border-color: var(--accent); }
+  .opt b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .opt .c { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .opt small { grid-column: 2 / -1; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .opt .pick { position: relative; padding: 0 var(--sp-4) var(--sp-3) 48px; }
+  .won { margin-top: var(--sp-3); padding: var(--sp-5); border-radius: var(--r-lg); background: var(--wash-accent); } .won b { display: block; font-size: var(--fs-16); line-height: 24px; } .won p { margin-top: 2px; } .won .ui-btn { margin-top: var(--sp-3); }
+  .add { display: flex; gap: var(--sp-2); } .add .ui-input { min-width: 0; }
+  .plan { margin-top: var(--sp-8); padding-top: var(--sp-6); border-top: 1px solid var(--line-press); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-4); } .plan b { display: block; font-size: var(--fs-20); line-height: 28px; } .plan p { color: var(--text-muted); }
+  @media (max-width: 860px) { .stage { padding: var(--sp-6) var(--sp-4) 96px; } .three { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
+</style>
+</head>
+<body>
+<main class="stage"><div class="top"><div><h1 id="h" tabindex="-1"></h1><p id="s"></p></div></div>
+  <div class="three" id="cols"></div><div class="plan" id="plan" hidden></div></main>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, esc = ui.escape, boss = S === 'organiser' || S === 'all-decided' || S === 'tie';
+const N = 8, ME = 'you', C = [
+  { k: 'What', ic: 'flag', add: 'Another idea', won: null, o: [['Walk to Harrow Point', ['Imogen', 'Priya', 'Tom', 'Rosa', 'Yuki']], ['Bowling and pizza', ['Ben', 'Tom']], ['Boat trip', ['Ailsa', 'Rosa', 'Yuki']]] },
+  { k: 'When', ic: 'calendar', add: 'Another day', won: null, o: [['Saturday 16 January, 10 am', ['Imogen', 'Priya', 'Tom', 'Rosa', 'Yuki']], ['Sunday 17 January, 10 am', ['Imogen', 'Tom', 'Ben']], ['Saturday 23 January, 10 am', ['Priya', 'Rosa', 'Yuki', 'Ailsa']]] },
+  { k: 'Where to meet', ic: 'map-pin', add: 'Another place', won: null, o: [['Marrow Bay station', ['Imogen', 'Priya', 'Yuki', 'Ailsa']], ['Car park at the lighthouse', ['Tom', 'Rosa']], ['Tom’s place, then by car together', ['Tom', 'Ben']]] }];
+if (S === 'what-is-decided' || S === 'organiser') C[0].won = 0; if (S === 'all-decided') C.forEach(c => c.won = 0);
+if (S === 'tie') C[1].o[2][1].push('Imogen'); if (S === 'no-votes') C.forEach(c => { c.o = c.o.slice(0, 2); c.o.forEach(o => o[1] = []); });
+const names = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l.at(-1) : l[0] || 'Nobody yet';
+function col(c, i) {
+  if (c.won != null) { const [t, v] = c.o[c.won]; return `<h2>${ui.icon('check-circle')}${c.k}</h2><div class="won"><b>${esc(t)}</b><p>${v.length ? `Suits ${names(v)}` : 'Chosen by the organiser'}</p>${boss ? `<button class="ui-btn ui-btn--sm" type="button" data-open="${i}">Vote again</button>` : ''}</div>`; }
+  const max = Math.max(...c.o.map(o => o[1].length)), tie = c.o.filter(o => o[1].length === max).length > 1 && max;
+  return `<h2>${c.k}?</h2><ul class="opts">${c.o.map(([t, v], j) => `<li class="opt${v.length === max && max ? ' is-top' : ''}"><span class="fill" style="width:${v.length / N * 100}%"></span><label><input class="ui-check" type="checkbox" data-c="${i}" data-o="${j}"${v.includes(ME) ? ' checked' : ''}><b>${esc(t)}</b><span class="c" aria-label="${v.length} of ${N}">${v.length}</span><small>${names(v)}</small></label>${boss && (c.any || (v.length === max && max)) ? `<div class="pick"><button class="ui-btn ui-btn--sm" type="button" data-win="${i}" data-o="${j}" aria-label="Choose ${esc(t)}">Choose this</button></div>` : ''}</li>`).join('')}</ul>${boss && !c.any ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-any="${i}" style="margin:0 0 8px -8px">Choose another one</button>` : ''}${tie && boss ? '<p class="ui-small ui-muted" style="margin-bottom:8px">A tie: you decide.</p>' : ''}<form class="add" data-add="${i}"><input class="ui-input" aria-label="${c.add}" placeholder="${c.add}" autocomplete="off" maxlength="60"><button class="ui-btn ui-btn--lg" type="submit">Add</button></form>`;
+}
+function draw(only) {
+  if (!$('cols').children.length) $('cols').innerHTML = C.map((c, i) => `<section class="col" id="c${i}" aria-label="${c.k}"></section>`).join('');
+  C.forEach((c, i) => { if (only == null || only === i) $('c' + i).innerHTML = col(c, i); });
+  const d = C.filter(c => c.won != null).length, mine = C.filter(c => c.won == null && !c.o.some(o => o[1].includes(ME))).length;
+  $('h').textContent = d === 3 ? 'The plan is set' : 'Tick everything that suits you'; $('s').textContent = d === 3 ? 'Everybody was told.' : boss ? `${d} of 3 decided. You organise this, so you choose the winner.` : mine ? `Imogen decides on Friday 8 January. ${d ? d + ' of 3 is decided.' : ''}` : 'Saved. You can change your ticks until Friday 8 January.';
+  $('plan').hidden = d < 3; if (d === 3) { const can = C[1].o[C[1].won][1]; $('plan').innerHTML = `<div><b>${esc(C[0].o[C[0].won][0])}</b><p>${esc(C[1].o[C[1].won][0])}, ${esc(C[2].o[C[2].won][0])}. ${names(can)} said this day suits them.</p></div><button class="ui-btn ui-btn--primary" type="button" id="ask">Ask who is coming</button>`; }
+}
+$('cols').addEventListener('change', e => { const { c, o } = e.target.dataset; if (c == null) return; const v = C[c].o[o][1], i = v.indexOf(ME); i < 0 ? v.push(ME) : v.splice(i, 1); draw(+c); document.querySelector(`[data-c="${c}"][data-o="${o}"]`).focus(); });
+$('cols').addEventListener('submit', e => { e.preventDefault(); const f = e.target, i = +f.dataset.add, t = f.querySelector('input').value.trim(); if (!t) return f.querySelector('input').focus(); const same = C[i].o.find(o => o[0].toLowerCase() === t.toLowerCase()); if (same) { if (!same[1].includes(ME)) same[1].push(ME); } else C[i].o.push([t, [ME]]); draw(i); $('c' + i).querySelector('.add input').focus(); ui.toast(same ? 'It was there already, so you have ticked it.' : `Added, with your tick. The others are asked about it.`); });
+$('cols').addEventListener('click', e => { const w = e.target.closest('[data-win]'), o = e.target.closest('[data-open]'), y = e.target.closest('[data-any]'); if (y) { C[y.dataset.any].any = true; draw(+y.dataset.any); $('c' + y.dataset.any).querySelector('[data-win]').focus(); } if (w) { const i = +w.dataset.win; C[i].won = +w.dataset.o; draw(); $('h').focus(); ui.toast(`${C[i].k}: ${C[i].o[C[i].won][0]}`, { action: 'Undo', onAction() { C[i].won = null; draw(); } }); } if (o) { C[o.dataset.open].won = null; draw(); $('c' + o.dataset.open).querySelector('input').focus(); } });
+$('plan').addEventListener('click', e => { if (e.target.id === 'ask') { e.target.setAttribute('aria-disabled', 'true'); e.target.className = 'ui-btn ui-btn--done'; e.target.textContent = 'Sent to 8 people'; } });
+draw();
+</script>
+</body>
+</html>

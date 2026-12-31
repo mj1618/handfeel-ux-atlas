@@ -82,3 +82,4 @@ The same line at full width. Show and Change have 44 px targets. The number is h
 - [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md): Let someone keep their own details, look and sign-in right and safe.
 - [Step-up authentication](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
 - [Read-only and disabled forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms.md): Show a form to someone who may see it but not change it, and say why.
+- Alternative to [Data masking preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-protection-rules/masking-preview.md) in Personal data rules for a company: The full record on the left, what a team sees on the right. Change it right there.

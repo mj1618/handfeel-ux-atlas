@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shoot day view</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.fr { color-scheme: light; --p0: Canvas; --p1: color-mix(in oklab, CanvasText 9%, Canvas); --p2: color-mix(in oklab, CanvasText 20%, Canvas); --p3: color-mix(in oklab, CanvasText 38%, Canvas); --p4: color-mix(in oklab, CanvasText 60%, Canvas); --p5: color-mix(in oklab, CanvasText 82%, Canvas); display: block; width: 100%; aspect-ratio: 16/9; background: var(--p0); color: var(--p5); }
+.fr .a0 { fill: var(--p0); } .fr .a1 { fill: var(--p1); } .fr .a2 { fill: var(--p2); } .fr .a3 { fill: var(--p3); } .fr .a4 { fill: var(--p4); } .fr .a5 { fill: var(--p5); }
+.fr .l { stroke: var(--p5); stroke-width: .9; stroke-linejoin: round; stroke-linecap: round; } .fr .n { fill: none; } .fr .w { stroke: var(--p0); } .fr .mv { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .fr text { fill: var(--p5); font: 700 9px var(--font-ui); text-anchor: middle; }
+.day { max-width: 1104px; margin-inline: auto; width: 100%; } .cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+.bar { display: grid; gap: var(--sp-2); } .bar h1 { font-size: var(--fs-24); margin: 0; } .late { color: var(--bad); }
+.now .fr { border: 1px solid var(--line-press); border-radius: var(--r-lg); } .now h2 { font-size: var(--fs-20); margin: var(--sp-4) 0 var(--sp-1); } .now p { margin: 0 0 var(--sp-2); }
+.acts { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--sp-2); margin-top: var(--sp-4); } .acts .ui-btn--xl { min-height: 56px; }
+.next { list-style: none; margin: 0; padding: 0; } .next li { border-top: 1px solid var(--line); } .next li:first-child { border: 0; } .next .set { padding: var(--sp-4) 0 var(--sp-1); font-weight: 600; border: 0; font-size: var(--fs-13); } .next .set:first-child { padding-top: 0; }
+.rw { display: grid; grid-template-columns: 7ch 64px minmax(0, 1fr); gap: var(--sp-3); align-items: center; width: 100%; font: inherit; color: inherit; background: none; border: 0; padding: var(--sp-2) 0; text-align: left; cursor: pointer; min-height: 52px; border-radius: var(--r-md); } .rw:hover { background: var(--wash-1); } .rw svg.fr { border: 1px solid var(--line); border-radius: 3px; } .rw > span { min-width: 0; }
+.net { display: flex; gap: var(--sp-2); align-items: center; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .day { padding-bottom: 116px; } .acts { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; padding: var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); z-index: 5; } .bar h1 { font-size: var(--fs-20); } }
+</style>
+</head>
+<body>
+<main class="ui-page day">
+  <div class="bar"><h1 id="h" aria-live="polite"></h1><progress class="ui-progress ui-progress--thick" id="prog" aria-label="Shots filmed"></progress><p class="ui-small ui-muted" id="sub" style="margin:0"></p><p class="ui-small ui-muted net" id="net" style="margin:0" hidden><i data-ui-icon="offline sm"></i>No signal. Ticks are kept on this phone and sent later.</p></div>
+  <div class="cols" id="cols"><section class="now" aria-label="Filming now"><div id="now"></div>
+    <div class="acts" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--xl" id="got"><i data-ui-icon="check"></i>Got it</button><button class="ui-btn ui-btn--xl" id="take">Take <span id="tn"></span></button><button class="ui-btn ui-btn--xl ui-btn--icon" data-ui-menu="other" data-ui-align="end" aria-label="More for this shot"><i data-ui-icon="more"></i></button></div></section>
+    <section aria-labelledby="nx"><div class="ui-heading"><h2 id="nx">Next</h2></div><ol class="next" id="next"></ol><details id="dn" style="margin-top:var(--sp-5)"><summary class="ui-link" id="ds" style="padding:6px 0;cursor:pointer"></summary><ol class="next" id="done"></ol></details></section></div>
+  <div class="ui-empty" id="all" hidden><i data-ui-art="done"></i><h3>That is a wrap</h3><p id="aw"></p><div class="ui-empty__actions"><button class="ui-btn" id="un">Undo the last tick</button></div></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="other" popover><button class="ui-menu__item" data-do="end"><i data-ui-icon="clock"></i><span>Do it at the end of the day</span></button><button class="ui-menu__item" data-do="after"><i data-ui-icon="arrow-down"></i><span>Do the next one first</span></button><button class="ui-menu__item" data-do="cut"><i data-ui-icon="x"></i><span>Cut it from the film</span></button></div>
+<script>
+/* Pencil frames, drawn from a few parts. */
+const FR = (() => {
+  const R = (x, y, w, h, c, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" class="${c}"/>`;
+  const C = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" class="${c}"/>`;
+  const P = (d, c) => `<path d="${d}" class="${c}"/>`;
+  const loaf = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${P('M-9 4C-11-4-5-6 0-6S11-4 9 4Z', 'a2 l')}${P('M-4-4l2 4M0-5l2 4M4-4l2 4', 'n l')}</g>`;
+  /* o: hair (bun|short|long), apron, back, body tone, face */
+  const bust = (x, y, s, o = {}) => `<g transform="translate(${x} ${y}) scale(${o.flip ? -s : s} ${s})">
+    ${o.hair === 'bun' ? C(2, -31, 4.5, 'a5') : ''}${o.hair === 'long' ? P('M-10-18C-11-32 11-32 10-18L11-4H-11Z', 'a4') : ''}
+    ${P('M-22 26C-22 4-14-1-5-3V-9H5V-3C14-1 22 4 22 26Z', (o.body || 'a1') + ' l')}
+    ${o.apron ? P('M-9 26V6L-6-2M9 26V6L6-2M-9 7H9', 'n l') : ''}
+    <ellipse cx="0" cy="-17" rx="8.5" ry="10.5" class="${o.back ? 'a5' : 'a0'} l"/>
+    ${o.back ? '' : P('M-9-17C-10-31 10-31 9-17C6-24-3-25-9-17Z', 'a5') + (o.shut ? P('M-5-16q1.6 1.6 3.2 0M2-16q1.6 1.6 3.2 0', 'n l') : C(-3, -16, .9, 'a5') + C(3.4, -16, .9, 'a5')) + P('M-2.6-11.4q2.6 2 5.2 0', 'n l')}</g>`;
+  const fig = (x, y, s, c = 'a4') => `<g transform="translate(${x} ${y}) scale(${s})">${P('M-3 0V-9C-6-9-5-20 0-20S6-9 3-9V0H.6V-8H-.6V0Z', c + ' l')}${C(0, -23.4, 3, c + ' l')}</g>`;
+  const arm = (x, y, a, s = 1, c = 'a0') => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})">${P('M-7 60V8C-9 0-8-8-3-11C3-13 9-9 9-3L7 10V60Z', c + ' l')}${P('M-3-10V-2M1-11V-2M5-10V-2M-8 2C-13 0-13-7-9-7', 'n l')}</g>`;
+  const steam = (x, y) => P(`M${x} ${y}q-4-6 0-11t0-11M${x + 9} ${y + 2}q-4-6 0-11t0-11M${x + 18} ${y}q-4-6 0-11t0-11`, 'n l');
+  const pic = {
+    '1A': R(0, 0, 160, 90, 'a2') + P('M0 24H26V14H52V30H74V20H100V66H0Z', 'a4') + P('M100 66V10H160V72Z', 'a5') + P('M0 66H100L160 72V90H0Z', 'a1') + R(108, 40, 22, 22, 'a0') + R(134, 40, 11, 29, 'a3') + P('M108 63L84 90H140L131 65Z', 'a0') + R(106, 35, 42, 4, 'a2') + P('M119 40V62M108 51H130', 'n l') + [[8, 32], [16, 32], [34, 24], [42, 24], [82, 30], [90, 30], [82, 42], [34, 38]].map(([x, y]) => R(x, y, 4, 6, 'a5')).join('') + P('M66 84V34q0-5 6-5', 'n l') + C(73, 30, 2.4, 'a0 l'),
+    '1B': R(0, 0, 160, 90, 'a1') + P('M0 0H160V28L0 12Z', 'a4') + P('M22 14L138 26V42L22 34Z', 'a0 l') + `<text x="80" y="33" transform="rotate(4.6 80 30)" style="letter-spacing:3px">BREAD</text>` + P('M14 36L146 46V56L14 48Z', 'a3 l') + [0, 1, 2, 3, 4, 5].map((i) => P(`M${14 + i * 22} ${36 + i * 1.7}L${25 + i * 22} ${37 + i * 1.7}V${49 + i * 1.4}L${14 + i * 22} ${48 + i * 1.4}Z`, 'a0')).join('') + R(94, 58, 34, 34, 'a2 l') + R(99, 63, 24, 20, 'a0 l') + bust(66, 78, .92, { back: 1, hair: 'bun', body: 'a3' }) + P('M136 82L124 74M136 82l-1-7M136 82l-7-1', 'n') ,
+    '2A': R(0, 0, 160, 90, 'a1') + R(0, 0, 160, 40, 'a2') + P('M6 14H66M6 28H66', 'n l') + [14, 28, 42, 56].map((x) => loaf(x, 10, .6) + loaf(x, 24, .6)).join('') + R(112, 8, 40, 44, 'a4 l') + R(118, 16, 28, 16, 'a0 l') + C(120, 42, 2, 'a0') + C(128, 42, 2, 'a0') + bust(84, 44, .86, { hair: 'bun', apron: 1 }) + P('M28 54H134L152 84H8Z', 'a0 l') + P('M8 84H152V90H8Z', 'a3') + C(62, 66, 7, 'a1 l') + C(82, 70, 8, 'a1 l') + C(104, 65, 7, 'a1 l') + P('M112 76l3 1M120 72l3 1M44 74l3 1M36 68l3 1M90 60l2 1', 'n l'),
+    '2B': R(0, 0, 160, 90, 'a2') + P('M0 20L160 8M0 74L160 84', 'n l') + `<ellipse cx="80" cy="42" rx="42" ry="25" class="a0 l"/>` + P('M46 34C62 48 96 48 114 32M60 56q20 8 42-2', 'n l') + arm(58, 46, 24, 1.05) + arm(104, 46, -24, 1.05) + P('M14 34l3 2M22 52l3 1M142 26l3 1M136 58l3 2M128 16l2 2M28 20l3 1', 'n l'),
+    '2C': R(0, 0, 160, 90, 'a3') + C(68, 46, 33, 'a1 l') + C(68, 46, 21, 'a0 l') + P('M68 46L82 32', 'n l') + P('M66 26h4v10h-4z', 'a5') + Array.from({ length: 9 }, (_, i) => { const a = (150 + i * 30) * Math.PI / 180; return P(`M${68 + 25 * Math.cos(a)} ${46 + 25 * Math.sin(a)}L${68 + 30 * Math.cos(a)} ${46 + 30 * Math.sin(a)}`, 'n l'); }).join('') + P('M160 34C132 26 112 26 92 32C84 35 86 43 94 43L112 42C102 48 96 54 92 60C90 67 98 69 103 64C114 56 134 60 160 66Z', 'a0 l'),
+    '2D': R(0, 0, 160, 90, 'a2') + R(88, 6, 66, 62, 'a4 l') + R(96, 20, 50, 30, 'a5 l') + P('M100 46h42M100 36h42', 'n w') + bust(52, 56, 1.3, { hair: 'bun', apron: 1 }) + P('M66 72H150V77H66Z', 'a0 l') + loaf(86, 67, 1) + loaf(108, 67, 1) + loaf(130, 67, 1) + `<g>${steam(96, 56)}</g>`,
+    '3A': R(0, 0, 160, 90, 'a1') + R(0, 0, 160, 8, 'a4') + R(58, 14, 94, 26, 'a2 l') + P('M58 27H152', 'n l') + [68, 82, 96, 110, 124, 140].map((x) => loaf(x, 23, .62) + loaf(x + 2, 36, .62)).join('') + bust(106, 48, .56, { hair: 'bun', apron: 1 }) + R(66, 56, 94, 26, 'a0 l') + P('M66 62H160', 'n l') + R(126, 48, 12, 8, 'a3 l') + fig(56, 84, 1.7, 'a3') + fig(36, 86, 1.75, 'a5') + fig(16, 86, 1.6, 'a2'),
+    '3B': R(0, 0, 160, 90, 'a1') + P('M54 10H160M54 26H160', 'n l') + [70, 88, 142].map((x) => loaf(x, 6, .7) + loaf(x, 22, .7)).join('') + bust(110, 60, 1.35, { hair: 'bun', apron: 1 }) + P('M66 62L104 66L102 80L62 76Z', 'a0 l') + P('M70 60q14-9 30 4', 'a2 l') + P('M126 82C122 74 112 72 104 74', 'n l') + bust(26, 70, 2.1, { back: 1, body: 'a4' }),
+    '3C': R(0, 0, 160, 90, 'a1') + R(112, 0, 48, 90, 'a2') + bust(76, 78, 2.5, { hair: 'long', shut: 1, body: 'a3' }) + P('M42 92L56 64H100L114 92Z', 'a0 l') + P('M54 66C56 52 100 52 102 66Z', 'a2 l') + P('M68 58l4 6M80 56l4 7M92 58l4 6', 'n l') ,
+    '3D': R(0, 0, 160, 90, 'a2') + P('M0 62L160 44V90H0Z', 'a1') + `<g transform="rotate(-8 60 46)">${R(36, 14, 44, 66, 'a4 l', 5)}${R(41, 20, 34, 18, 'a0 l', 1)}${[0, 1, 2].map((r) => [0, 1, 2].map((c) => R(43 + c * 11, 44 + r * 10, 8, 6, 'a1', 1)).join('')).join('')}</g>` + `<text x="55" y="33" transform="rotate(-8 60 46)" style="font-size:8px">$9.50</text>` + `<g transform="rotate(10 110 40)">${R(76, 26, 42, 27, 'a0 l', 3)}${R(76, 32, 42, 5, 'a5')}</g>` + P('M160 30C140 28 122 34 110 40C104 45 110 50 118 47L128 45C120 52 118 58 124 60C134 64 146 60 160 62Z', 'a0 l'),
+    '4A': R(0, 0, 160, 90, 'a1') + R(44, 4, 72, 50, 'a0 l') + P('M80 4V54M44 28H116', 'n l') + P('M48 50C56 36 68 40 76 50M86 50V36M92 50V34', 'n l') + bust(36, 58, 1.35, { body: 'a3' }) + bust(122, 64, 1.05, { hair: 'long', body: 'a2' }) + P('M0 74H160V90H0Z', 'a0 l') + loaf(80, 70, 1.8) + P('M56 78C62 70 66 68 70 68M106 78C100 71 94 69 91 69', 'n l'),
+    '4B': R(0, 0, 160, 90, 'a2') + `<ellipse cx="78" cy="56" rx="66" ry="30" class="a0 l"/><ellipse cx="78" cy="54" rx="52" ry="22" class="a1"/>` + P('M36 58C30 34 48 26 78 26S126 34 120 58C118 70 38 70 36 58Z', 'a2 l') + P('M42 56C38 38 54 32 78 32S118 38 114 56C110 64 46 64 42 56Z', 'a0 l') + P('M60 44C68 36 92 38 98 46C104 54 90 56 82 54C72 60 54 54 60 44Z', 'a3 l') + P('M104 40L156 12L160 18L110 46Z', 'a1 l'),
+    '4C': R(0, 0, 160, 90, 'a4') + P('M0 78H160V90H0Z', 'a2') + R(26, 18, 108, 60, 'a5') + R(32, 34, 66, 38, 'a0') + R(104, 34, 24, 44, 'a3') + R(107, 38, 18, 24, 'a0') + `<text x="80" y="29" style="fill:var(--p0);font-size:8px;letter-spacing:2px">MORNING BREAD</text>` + P('M32 58H98V72H32Z', 'a2') + fig(46, 72, 1.1, 'a4') + fig(58, 72, .85, 'a3') + fig(84, 72, 1.1, 'a5') + P('M65 34V72', 'n l') + P('M32 72L16 90H112L98 72Z', 'a1'),
+  };
+  const moves = { in: 'M22 12L44 26M44 26l-9-1M44 26l-4-8M138 78L116 64M116 64l9 1M116 64l4 8', out: 'M44 26L22 12M22 12l9 1M22 12l4 8M116 64L138 78M138 78l-9-1M138 78l-4-8', right: 'M54 47H106M106 47l-9-6M106 47l-9 6' };
+  const blank = P('M58 58L74 38L86 52L92 45L104 58Z', 'a1') + C(94, 34, 4, 'a1');
+  return (id, move, label) => `<svg class="fr" viewBox="0 0 160 90" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${id === 'ink' ? '' : pic[id] || blank}${moves[move] ? `<path class="mv" d="${moves[move]}"/>` : ''}</svg>`;
+})();
+const SCENES = [{ n: 1, name: 'Street outside', when: 'dawn' }, { n: 2, name: 'Bakery kitchen', when: 'early morning' }, { n: 3, name: 'Shop counter', when: 'morning' }, { n: 4, name: 'Table by the window', when: 'morning' }];
+const SHOTS = [
+  ['1A', 1, 'Wide', 'Eye level', 'Still', 4, 'Empty street before dawn. One window is lit.', 'Most of the street is still asleep.'],
+  ['1B', 1, 'Medium', 'Low angle', 'Push in', 3, 'Rosa unlocks the shop door under the sign.', 'Sound: keys, a lock'],
+  ['2A', 2, 'Wide', 'High angle', 'Still', 4, 'Rosa flours the long bench. The oven glows behind her.', 'Rosa has been up since three.'],
+  ['2B', 2, 'Close-up', 'From above', 'Still', 3, 'Two hands fold the dough.', 'Sound: dough on wood'],
+  ['2C', 2, 'Extreme close-up', 'Eye level', 'Still', 2, 'Fingers turn the oven dial.', 'Sound: click'],
+  ['2D', 2, 'Medium', 'Eye level', 'Pull back', 4, 'The first loaves come out, steaming.', 'The first loaves come out at six.'],
+  ['3A', 3, 'Wide', 'Eye level', 'Pan right', 4, 'Three customers wait along the counter.', 'By seven there is a queue.'],
+  ['3B', 3, 'Medium', 'Over the shoulder', 'Still', 4, 'Rosa hands over a loaf in paper.', 'Sound: paper, a laugh'],
+  ['3C', 3, 'Close-up', 'Eye level', 'Still', 3, 'A customer closes her eyes and smells the bread.', ''],
+  ['3D', 3, 'Close-up', 'High angle', 'Still', 2, 'A card taps the terminal.', 'Sound: beep'],
+  ['4A', 4, 'Medium', 'Eye level', 'Still', 4, 'A father and his daughter tear the loaf in two.', 'We bake once a day.'],
+  ['4B', 4, 'Close-up', 'High angle', 'Push in', 3, 'Butter melts into a warm slice.', 'When it is gone, it is gone.'],
+  ['4C', 4, 'Wide', 'Eye level', 'Pull back', 5, 'The full shop from across the street. The name appears.', 'Harrow Street Bakery. Open from seven.'],
+].map(([id, sc, size, angle, move, sec, what, say]) => ({ id, pic: id, sc, size, angle, move, sec, what, say }));
+const MOVE = { 'Push in': 'in', 'Pull back': 'out', 'Pan right': 'right' };
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}${s % 1 ? '.' + Math.round(s % 1 * 10) : ''}`;
+const esc = ui.escape;
+const $ = (id) => document.getElementById(id);
+/* the order of the day follows light and camera places, not the story */
+const DAY = [['Street, before sunrise', ['1A', 10], ['1B', 20]], ['Kitchen, tripod', ['2A', 25], ['2D', 35]], ['Kitchen, close lens', ['2B', 20], ['2C', 15]], ['Counter', ['3A', 40], ['3B', 25], ['3C', 15], ['3D', 10]], ['Window table', ['4A', 35], ['4B', 15]], ['Across the street', ['4C', 30]]];
+const NOTE = { '2D': 'Real batch, one chance', '3A': 'Customers sign first', '3D': 'Cover the card number', '4C': 'Needs the ladder' };
+let q = [], plan = 5 * 60 + 20; for (const [set, ...ss] of DAY) for (const [id, min] of ss) { q.push({ ...SHOTS.find((s) => s.id === id), set, min, end: plan += min, takes: 1 }); }
+let done = q.splice(0, 6); done.forEach((s, i) => { s.takes = [3, 2, 2, 1, 4, 2][i]; });
+const PLANEND = plan; let now = done.at(-1).end + 25;
+if (ui.state === 'on-time') now = done.at(-1).end; if (ui.state === 'wrapped') { done.push(...q.splice(0)); now = PLANEND + 10; } if (ui.state === 'no-signal') $('net').hidden = false;
+const hm = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')}${m >= 720 ? ' pm' : ' am'}`;
+let past = []; const save = () => past.push([[...q], [...done], now, q[0]?.takes]), undo = () => { const p = past.pop(); if (!p) return; [q, done, now] = p; if (q[0]) q[0].takes = p[3]; draw(); };
+const row = (s, time, i) => `<li><button class="rw" data-i="${i}" aria-label="${s.id}, ${esc(s.what)}, ${i === undefined ? 'filmed' : 'at ' + time}"><span class="ui-num ui-small ui-muted">${time}</span>${FR(s.pic)}<span><b>${s.id}</b> <span class="ui-small ui-muted">${s.size}</span><br><span class="ui-small">${esc(s.what)}</span></span></button></li>`;
+function draw() {
+  const left = q.reduce((a, s) => a + s.min, 0), end = now + left, late = end - PLANEND, n = done.length, all = q.length + done.length;
+  $('h').innerHTML = !q.length ? `All ${all} shots filmed` : late > 4 ? `<span class="late">${late} min behind</span>, done at ${hm(end)}` : late < -4 ? `${-late} min ahead, done at ${hm(end)}` : `On time, done at ${hm(end)}`;
+  $('prog').max = all; $('prog').value = n; $('sub').textContent = q.length ? `${n} of ${all} filmed. Planned end ${hm(PLANEND)}. Now ${hm(now)}.` : `Planned end ${hm(PLANEND)}, finished ${hm(now)}.`;
+  $('cols').hidden = !q.length; $('all').hidden = !!q.length; $('un').hidden = !past.length;
+  if (!q.length) { $('aw').textContent = `${done.reduce((a, s) => a + s.takes, 0)} takes. Copy the cards before anything is packed.`; return; }
+  const s = q[0]; $('tn').textContent = s.takes + 1;
+  $('now').innerHTML = `${FR(s.pic, MOVE[s.move])}<h2>${s.id} ${esc(s.what)}</h2><p>${s.size}, ${s.angle.toLowerCase()}${s.move === 'Still' ? '' : ', ' + s.move.toLowerCase()}. ${s.min} min. <b>Take ${s.takes}</b></p>${NOTE[s.id] ? `<p><span class="ui-badge ui-badge--warn">${NOTE[s.id]}</span></p>` : ''}`;
+  let at = now + s.min, set = s.set; $('next').innerHTML = q.slice(1).map((x, i) => { const h = x.set !== set ? `<li class="set">${set = x.set}</li>` : '', r = row(x, hm(at), i + 1); at += x.min; return h + r; }).join('') || '<li class="ui-muted" style="padding:var(--sp-3) 0">Nothing. This is the last shot.</li>';
+  $('ds').textContent = `${n} filmed`; $('done').innerHTML = [...done].reverse().map((x) => row(x, `${x.takes} ${x.takes === 1 ? 'take' : 'takes'}`)).join('');
+}
+$('got').onclick = () => { const s = q[0]; save(); q.shift(); done.push(s); now += s.min + (s.takes - 1) * 3; draw(); ui.settle($('got').parentElement, 700); ui.toast(`${s.id} filmed, ${s.takes} ${s.takes === 1 ? 'take' : 'takes'}`, { action: 'Undo', onAction: undo }); if (!q.length) $('un').focus(); };
+$('take').onclick = () => { q[0].takes++; draw(); ui.say(`Take ${q[0].takes}`); };
+$('un').onclick = () => { undo(); $('got').focus(); };
+$('other').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; ui.hide($('other')); const s = q[0]; if (q.length < 2 && d !== 'cut') return ui.toast('It is already the last shot'); save(); q.shift(); if (d === 'end') q.push(s); if (d === 'after') q.splice(1, 0, s); draw(); ui.toast({ end: `${s.id} moved to the end`, after: `${s.id} comes after ${q[0]?.id}`, cut: `${s.id} cut from the film` }[d], { action: 'Undo', onAction: undo }); });
+$('next').addEventListener('click', (e) => { const b = e.target.closest('.rw'); if (!b) return; const i = +b.dataset.i, s = q[i]; save(); q.splice(i, 1); q.unshift(s); draw(); scrollTo({ top: 0, behavior: 'smooth' }); $('got').focus({ preventScroll: true }); ui.toast(`${s.id} is up now`, { action: 'Undo', onAction: undo }); });
+$('done').addEventListener('click', (e) => { const b = e.target.closest('.rw'); if (!b) return; const s = [...done].reverse()[[...$('done').querySelectorAll('.rw')].indexOf(b)]; save(); done = done.filter((x) => x !== s); q.unshift(s); s.takes++; draw(); scrollTo({ top: 0, behavior: 'smooth' }); ui.toast(`${s.id} is up again`, { action: 'Undo', onAction: undo }); });
+draw();
+</script>
+</body>
+</html>

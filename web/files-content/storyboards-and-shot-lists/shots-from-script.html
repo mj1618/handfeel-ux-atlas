@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shots marked on the script</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.fr { color-scheme: light; --p0: Canvas; --p1: color-mix(in oklab, CanvasText 9%, Canvas); --p2: color-mix(in oklab, CanvasText 20%, Canvas); --p3: color-mix(in oklab, CanvasText 38%, Canvas); --p4: color-mix(in oklab, CanvasText 60%, Canvas); --p5: color-mix(in oklab, CanvasText 82%, Canvas); display: block; width: 100%; aspect-ratio: 16/9; background: var(--p0); color: var(--p5); }
+.fr .a0 { fill: var(--p0); } .fr .a1 { fill: var(--p1); } .fr .a2 { fill: var(--p2); } .fr .a3 { fill: var(--p3); } .fr .a4 { fill: var(--p4); } .fr .a5 { fill: var(--p5); }
+.fr .l { stroke: var(--p5); stroke-width: .9; stroke-linejoin: round; stroke-linecap: round; } .fr .n { fill: none; } .fr .w { stroke: var(--p0); } .fr .mv { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .fr text { fill: var(--p5); font: 700 9px var(--font-ui); text-anchor: middle; }
+body { background: var(--surface); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: var(--sp-10); align-items: start; }
+.script { font-family: var(--font-mono); font-size: 14px; line-height: 1.7; max-width: 660px; padding-left: 74px; position: relative; } .script h2 { font: 700 14px/1.7 var(--font-mono); margin: var(--sp-6) 0 var(--sp-3); } .script h2:first-child { margin-top: 0; } .script p { margin: 0 0 var(--sp-3); } .script .v { margin-left: 18%; margin-right: 12%; } .script .v small { display: block; font-size: 13px; color: var(--text-muted); margin-left: 16%; }
+.u { cursor: text; border-radius: 3px; padding: 2px 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-user-select: none; user-select: none; } .u:hover { background: var(--wash-1); } .u.is-open { text-decoration: underline dotted var(--warn) 2px; text-underline-offset: 5px; } .u.is-lit { background: color-mix(in oklab, var(--accent) 14%, var(--surface)); } .u.is-sel, .u.is-sel:hover { background: color-mix(in oklab, var(--accent) 28%, var(--surface)); }
+.rail { position: absolute; width: 24px; border: 0; background: none; padding: 0; cursor: pointer; color: var(--text); font: 600 12px/1 var(--font-ui); display: flex; flex-direction: column; align-items: center; } .rail::after { content: ""; flex: 1; width: 2px; background: var(--line-field); margin-top: 4px; border-bottom: 2px solid var(--line-field); } .rail[aria-pressed="true"] { color: var(--accent); } .rail[aria-pressed="true"]::after { background: var(--accent); border-color: var(--accent); }
+.side { position: sticky; top: var(--sp-5); } .side ul { list-style: none; margin: 0; padding: 0; max-height: calc(100dvh - 190px); overflow: auto; } .side li { display: flex; align-items: center; gap: var(--sp-1); border-top: 1px solid var(--line); } .side li:first-child { border: 0; }
+.sh { flex: 1; min-width: 0; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: var(--sp-3); align-items: center; font: inherit; color: inherit; text-align: left; border: 0; background: none; border-radius: var(--r-md); padding: var(--sp-2); cursor: pointer; } .sh:hover { background: var(--wash-1); } .sh[aria-pressed="true"] { background: var(--wash-accent); } .sh svg { border: 1px solid var(--line); border-radius: 3px; } .sh span { min-width: 0; display: block; }
+.make { display: flex; gap: var(--sp-1); align-items: center; padding: var(--sp-1); } .make b { padding: 0 var(--sp-2); white-space: nowrap; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .side { position: static; } .side ul { max-height: none; } .script { padding-left: 52px; font-size: 13px; } .script .v { margin-inline: 8% 0; } .make { flex-wrap: wrap; } #make { position: fixed; inset: auto 16px 16px !important; width: auto; max-width: none; } .make b { flex-basis: 100%; } .make .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Bakery opening film, script</h1></div><p class="ui-pagehead__lead" id="lead" aria-live="polite"></p></header>
+  <div class="two"><div class="script" id="script" role="group" aria-label="Script. Arrow keys move by sentence, Shift and arrow keys mark more, Enter makes a shot"></div>
+    <section class="side" aria-labelledby="sl"><div class="ui-heading"><h2 id="sl">Shots</h2></div><ul id="list"></ul><p class="ui-muted" id="no" hidden>The first one becomes shot 1A.</p></section></div>
+</main>
+<div class="ui-popover ui-popover--flush" id="make" popover="manual" role="dialog" aria-label="Make a shot"><div class="make"><b id="mid"></b><button class="ui-btn ui-btn--sm" data-z="Wide">Wide</button><button class="ui-btn ui-btn--sm" data-z="Medium">Medium</button><button class="ui-btn ui-btn--sm" data-z="Close-up">Close-up</button></div></div>
+<script>
+/* Pencil frames, drawn from a few parts. */
+const FR = (() => {
+  const R = (x, y, w, h, c, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" class="${c}"/>`;
+  const C = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" class="${c}"/>`;
+  const P = (d, c) => `<path d="${d}" class="${c}"/>`;
+  const loaf = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${P('M-9 4C-11-4-5-6 0-6S11-4 9 4Z', 'a2 l')}${P('M-4-4l2 4M0-5l2 4M4-4l2 4', 'n l')}</g>`;
+  /* o: hair (bun|short|long), apron, back, body tone, face */
+  const bust = (x, y, s, o = {}) => `<g transform="translate(${x} ${y}) scale(${o.flip ? -s : s} ${s})">
+    ${o.hair === 'bun' ? C(2, -31, 4.5, 'a5') : ''}${o.hair === 'long' ? P('M-10-18C-11-32 11-32 10-18L11-4H-11Z', 'a4') : ''}
+    ${P('M-22 26C-22 4-14-1-5-3V-9H5V-3C14-1 22 4 22 26Z', (o.body || 'a1') + ' l')}
+    ${o.apron ? P('M-9 26V6L-6-2M9 26V6L6-2M-9 7H9', 'n l') : ''}
+    <ellipse cx="0" cy="-17" rx="8.5" ry="10.5" class="${o.back ? 'a5' : 'a0'} l"/>
+    ${o.back ? '' : P('M-9-17C-10-31 10-31 9-17C6-24-3-25-9-17Z', 'a5') + (o.shut ? P('M-5-16q1.6 1.6 3.2 0M2-16q1.6 1.6 3.2 0', 'n l') : C(-3, -16, .9, 'a5') + C(3.4, -16, .9, 'a5')) + P('M-2.6-11.4q2.6 2 5.2 0', 'n l')}</g>`;
+  const fig = (x, y, s, c = 'a4') => `<g transform="translate(${x} ${y}) scale(${s})">${P('M-3 0V-9C-6-9-5-20 0-20S6-9 3-9V0H.6V-8H-.6V0Z', c + ' l')}${C(0, -23.4, 3, c + ' l')}</g>`;
+  const arm = (x, y, a, s = 1, c = 'a0') => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})">${P('M-7 60V8C-9 0-8-8-3-11C3-13 9-9 9-3L7 10V60Z', c + ' l')}${P('M-3-10V-2M1-11V-2M5-10V-2M-8 2C-13 0-13-7-9-7', 'n l')}</g>`;
+  const steam = (x, y) => P(`M${x} ${y}q-4-6 0-11t0-11M${x + 9} ${y + 2}q-4-6 0-11t0-11M${x + 18} ${y}q-4-6 0-11t0-11`, 'n l');
+  const pic = {
+    '1A': R(0, 0, 160, 90, 'a2') + P('M0 24H26V14H52V30H74V20H100V66H0Z', 'a4') + P('M100 66V10H160V72Z', 'a5') + P('M0 66H100L160 72V90H0Z', 'a1') + R(108, 40, 22, 22, 'a0') + R(134, 40, 11, 29, 'a3') + P('M108 63L84 90H140L131 65Z', 'a0') + R(106, 35, 42, 4, 'a2') + P('M119 40V62M108 51H130', 'n l') + [[8, 32], [16, 32], [34, 24], [42, 24], [82, 30], [90, 30], [82, 42], [34, 38]].map(([x, y]) => R(x, y, 4, 6, 'a5')).join('') + P('M66 84V34q0-5 6-5', 'n l') + C(73, 30, 2.4, 'a0 l'),
+    '1B': R(0, 0, 160, 90, 'a1') + P('M0 0H160V28L0 12Z', 'a4') + P('M22 14L138 26V42L22 34Z', 'a0 l') + `<text x="80" y="33" transform="rotate(4.6 80 30)" style="letter-spacing:3px">BREAD</text>` + P('M14 36L146 46V56L14 48Z', 'a3 l') + [0, 1, 2, 3, 4, 5].map((i) => P(`M${14 + i * 22} ${36 + i * 1.7}L${25 + i * 22} ${37 + i * 1.7}V${49 + i * 1.4}L${14 + i * 22} ${48 + i * 1.4}Z`, 'a0')).join('') + R(94, 58, 34, 34, 'a2 l') + R(99, 63, 24, 20, 'a0 l') + bust(66, 78, .92, { back: 1, hair: 'bun', body: 'a3' }) + P('M136 82L124 74M136 82l-1-7M136 82l-7-1', 'n') ,
+    '2A': R(0, 0, 160, 90, 'a1') + R(0, 0, 160, 40, 'a2') + P('M6 14H66M6 28H66', 'n l') + [14, 28, 42, 56].map((x) => loaf(x, 10, .6) + loaf(x, 24, .6)).join('') + R(112, 8, 40, 44, 'a4 l') + R(118, 16, 28, 16, 'a0 l') + C(120, 42, 2, 'a0') + C(128, 42, 2, 'a0') + bust(84, 44, .86, { hair: 'bun', apron: 1 }) + P('M28 54H134L152 84H8Z', 'a0 l') + P('M8 84H152V90H8Z', 'a3') + C(62, 66, 7, 'a1 l') + C(82, 70, 8, 'a1 l') + C(104, 65, 7, 'a1 l') + P('M112 76l3 1M120 72l3 1M44 74l3 1M36 68l3 1M90 60l2 1', 'n l'),
+    '2B': R(0, 0, 160, 90, 'a2') + P('M0 20L160 8M0 74L160 84', 'n l') + `<ellipse cx="80" cy="42" rx="42" ry="25" class="a0 l"/>` + P('M46 34C62 48 96 48 114 32M60 56q20 8 42-2', 'n l') + arm(58, 46, 24, 1.05) + arm(104, 46, -24, 1.05) + P('M14 34l3 2M22 52l3 1M142 26l3 1M136 58l3 2M128 16l2 2M28 20l3 1', 'n l'),
+    '2C': R(0, 0, 160, 90, 'a3') + C(68, 46, 33, 'a1 l') + C(68, 46, 21, 'a0 l') + P('M68 46L82 32', 'n l') + P('M66 26h4v10h-4z', 'a5') + Array.from({ length: 9 }, (_, i) => { const a = (150 + i * 30) * Math.PI / 180; return P(`M${68 + 25 * Math.cos(a)} ${46 + 25 * Math.sin(a)}L${68 + 30 * Math.cos(a)} ${46 + 30 * Math.sin(a)}`, 'n l'); }).join('') + P('M160 34C132 26 112 26 92 32C84 35 86 43 94 43L112 42C102 48 96 54 92 60C90 67 98 69 103 64C114 56 134 60 160 66Z', 'a0 l'),
+    '2D': R(0, 0, 160, 90, 'a2') + R(88, 6, 66, 62, 'a4 l') + R(96, 20, 50, 30, 'a5 l') + P('M100 46h42M100 36h42', 'n w') + bust(52, 56, 1.3, { hair: 'bun', apron: 1 }) + P('M66 72H150V77H66Z', 'a0 l') + loaf(86, 67, 1) + loaf(108, 67, 1) + loaf(130, 67, 1) + `<g>${steam(96, 56)}</g>`,
+    '3A': R(0, 0, 160, 90, 'a1') + R(0, 0, 160, 8, 'a4') + R(58, 14, 94, 26, 'a2 l') + P('M58 27H152', 'n l') + [68, 82, 96, 110, 124, 140].map((x) => loaf(x, 23, .62) + loaf(x + 2, 36, .62)).join('') + bust(106, 48, .56, { hair: 'bun', apron: 1 }) + R(66, 56, 94, 26, 'a0 l') + P('M66 62H160', 'n l') + R(126, 48, 12, 8, 'a3 l') + fig(56, 84, 1.7, 'a3') + fig(36, 86, 1.75, 'a5') + fig(16, 86, 1.6, 'a2'),
+    '3B': R(0, 0, 160, 90, 'a1') + P('M54 10H160M54 26H160', 'n l') + [70, 88, 142].map((x) => loaf(x, 6, .7) + loaf(x, 22, .7)).join('') + bust(110, 60, 1.35, { hair: 'bun', apron: 1 }) + P('M66 62L104 66L102 80L62 76Z', 'a0 l') + P('M70 60q14-9 30 4', 'a2 l') + P('M126 82C122 74 112 72 104 74', 'n l') + bust(26, 70, 2.1, { back: 1, body: 'a4' }),
+    '3C': R(0, 0, 160, 90, 'a1') + R(112, 0, 48, 90, 'a2') + bust(76, 78, 2.5, { hair: 'long', shut: 1, body: 'a3' }) + P('M42 92L56 64H100L114 92Z', 'a0 l') + P('M54 66C56 52 100 52 102 66Z', 'a2 l') + P('M68 58l4 6M80 56l4 7M92 58l4 6', 'n l') ,
+    '3D': R(0, 0, 160, 90, 'a2') + P('M0 62L160 44V90H0Z', 'a1') + `<g transform="rotate(-8 60 46)">${R(36, 14, 44, 66, 'a4 l', 5)}${R(41, 20, 34, 18, 'a0 l', 1)}${[0, 1, 2].map((r) => [0, 1, 2].map((c) => R(43 + c * 11, 44 + r * 10, 8, 6, 'a1', 1)).join('')).join('')}</g>` + `<text x="55" y="33" transform="rotate(-8 60 46)" style="font-size:8px">$9.50</text>` + `<g transform="rotate(10 110 40)">${R(76, 26, 42, 27, 'a0 l', 3)}${R(76, 32, 42, 5, 'a5')}</g>` + P('M160 30C140 28 122 34 110 40C104 45 110 50 118 47L128 45C120 52 118 58 124 60C134 64 146 60 160 62Z', 'a0 l'),
+    '4A': R(0, 0, 160, 90, 'a1') + R(44, 4, 72, 50, 'a0 l') + P('M80 4V54M44 28H116', 'n l') + P('M48 50C56 36 68 40 76 50M86 50V36M92 50V34', 'n l') + bust(36, 58, 1.35, { body: 'a3' }) + bust(122, 64, 1.05, { hair: 'long', body: 'a2' }) + P('M0 74H160V90H0Z', 'a0 l') + loaf(80, 70, 1.8) + P('M56 78C62 70 66 68 70 68M106 78C100 71 94 69 91 69', 'n l'),
+    '4B': R(0, 0, 160, 90, 'a2') + `<ellipse cx="78" cy="56" rx="66" ry="30" class="a0 l"/><ellipse cx="78" cy="54" rx="52" ry="22" class="a1"/>` + P('M36 58C30 34 48 26 78 26S126 34 120 58C118 70 38 70 36 58Z', 'a2 l') + P('M42 56C38 38 54 32 78 32S118 38 114 56C110 64 46 64 42 56Z', 'a0 l') + P('M60 44C68 36 92 38 98 46C104 54 90 56 82 54C72 60 54 54 60 44Z', 'a3 l') + P('M104 40L156 12L160 18L110 46Z', 'a1 l'),
+    '4C': R(0, 0, 160, 90, 'a4') + P('M0 78H160V90H0Z', 'a2') + R(26, 18, 108, 60, 'a5') + R(32, 34, 66, 38, 'a0') + R(104, 34, 24, 44, 'a3') + R(107, 38, 18, 24, 'a0') + `<text x="80" y="29" style="fill:var(--p0);font-size:8px;letter-spacing:2px">MORNING BREAD</text>` + P('M32 58H98V72H32Z', 'a2') + fig(46, 72, 1.1, 'a4') + fig(58, 72, .85, 'a3') + fig(84, 72, 1.1, 'a5') + P('M65 34V72', 'n l') + P('M32 72L16 90H112L98 72Z', 'a1'),
+  };
+  const moves = { in: 'M22 12L44 26M44 26l-9-1M44 26l-4-8M138 78L116 64M116 64l9 1M116 64l4 8', out: 'M44 26L22 12M22 12l9 1M22 12l4 8M116 64L138 78M138 78l-9-1M138 78l-4-8', right: 'M54 47H106M106 47l-9-6M106 47l-9 6' };
+  const blank = P('M58 58L74 38L86 52L92 45L104 58Z', 'a1') + C(94, 34, 4, 'a1');
+  return (id, move, label) => `<svg class="fr" viewBox="0 0 160 90" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${id === 'ink' ? '' : pic[id] || blank}${moves[move] ? `<path class="mv" d="${moves[move]}"/>` : ''}</svg>`;
+})();
+const SCENES = [{ n: 1, name: 'Street outside', when: 'dawn' }, { n: 2, name: 'Bakery kitchen', when: 'early morning' }, { n: 3, name: 'Shop counter', when: 'morning' }, { n: 4, name: 'Table by the window', when: 'morning' }];
+const SHOTS = [
+  ['1A', 1, 'Wide', 'Eye level', 'Still', 4, 'Empty street before dawn. One window is lit.', 'Most of the street is still asleep.'],
+  ['1B', 1, 'Medium', 'Low angle', 'Push in', 3, 'Rosa unlocks the shop door under the sign.', 'Sound: keys, a lock'],
+  ['2A', 2, 'Wide', 'High angle', 'Still', 4, 'Rosa flours the long bench. The oven glows behind her.', 'Rosa has been up since three.'],
+  ['2B', 2, 'Close-up', 'From above', 'Still', 3, 'Two hands fold the dough.', 'Sound: dough on wood'],
+  ['2C', 2, 'Extreme close-up', 'Eye level', 'Still', 2, 'Fingers turn the oven dial.', 'Sound: click'],
+  ['2D', 2, 'Medium', 'Eye level', 'Pull back', 4, 'The first loaves come out, steaming.', 'The first loaves come out at six.'],
+  ['3A', 3, 'Wide', 'Eye level', 'Pan right', 4, 'Three customers wait along the counter.', 'By seven there is a queue.'],
+  ['3B', 3, 'Medium', 'Over the shoulder', 'Still', 4, 'Rosa hands over a loaf in paper.', 'Sound: paper, a laugh'],
+  ['3C', 3, 'Close-up', 'Eye level', 'Still', 3, 'A customer closes her eyes and smells the bread.', ''],
+  ['3D', 3, 'Close-up', 'High angle', 'Still', 2, 'A card taps the terminal.', 'Sound: beep'],
+  ['4A', 4, 'Medium', 'Eye level', 'Still', 4, 'A father and his daughter tear the loaf in two.', 'We bake once a day.'],
+  ['4B', 4, 'Close-up', 'High angle', 'Push in', 3, 'Butter melts into a warm slice.', 'When it is gone, it is gone.'],
+  ['4C', 4, 'Wide', 'Eye level', 'Pull back', 5, 'The full shop from across the street. The name appears.', 'Harrow Street Bakery. Open from seven.'],
+].map(([id, sc, size, angle, move, sec, what, say]) => ({ id, pic: id, sc, size, angle, move, sec, what, say }));
+const MOVE = { 'Push in': 'in', 'Pull back': 'out', 'Pan right': 'right' };
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}${s % 1 ? '.' + Math.round(s % 1 * 10) : ''}`;
+const esc = ui.escape;
+const $ = (id) => document.getElementById(id);
+/* the script: heading, action (a) or voice (v), each a list of sentences */
+const SCRIPT = [
+  ['EXT. STREET, DAWN', [['a', 'The street is empty and still dark.', 'One window is lit.'], ['v', 'Most of the street is still asleep.'], ['a', 'ROSA, 50, walks up with her collar high.', 'She finds the key and opens the door under the sign.']]],
+  ['INT. BAKERY KITCHEN, EARLY MORNING', [['a', 'Rosa throws flour over the long bench.', 'The oven glows behind her.'], ['v', 'Rosa has been up since three.'], ['a', 'Her hands fold the dough, turn it, fold it again.', 'She sets the oven without looking.'], ['a', 'The first loaves come out in a cloud of steam.'], ['v', 'The first loaves come out at six.']]],
+  ['INT. SHOP COUNTER, MORNING', [['a', 'Three customers wait along the counter.', 'The door opens again.'], ['a', 'Rosa hands a loaf across in paper.', 'The customer shuts her eyes and smells it.'], ['a', 'A card touches the terminal.']]],
+  ['INT. TABLE BY THE WINDOW, MORNING', [['a', 'A father and his daughter tear a loaf in two.', 'Butter melts into the warm slice.'], ['v', 'We bake once a day. When it is gone, it is gone.'], ['a', 'From across the street the whole shop is lit and full.', 'The name appears.']]],
+];
+const U = []; $('script').innerHTML = SCRIPT.map(([h, ps], i) => `<h2>${h}</h2>` + ps.map(([k, ...ss]) => `<p class="${k}">${k === 'v' ? '<small>VOICE</small>' : ''}${ss.map((t) => { U.push({ t, sc: i + 1, v: k === 'v' }); return `<span class="u" data-i="${U.length - 1}" tabindex="-1">${t}</span>`; }).join(' ')}</p>`).join('')).join('');
+/* from sentence, to sentence, size, picture */
+let shots = [[0, 2, 'Wide', '1A'], [3, 4, 'Medium', '1B'], [5, 7, 'Wide', '2A'], [8, 8, 'Close-up', '2B'], [10, 11, 'Medium', '2D'], [12, 12, 'Wide', '3A'], [14, 14, 'Medium', '3B'], [15, 15, 'Close-up', '3C'], [17, 17, 'Medium', '4A'], [18, 19, 'Close-up', '4B'], [20, 21, 'Wide', '4C']].map(([a, b, size, pic], i) => ({ a, b, size, pic, key: 'k' + i })), next = 50, lit = null, sel = null, mark = 0;
+if (ui.state === 'empty') shots = [];
+if (ui.state === 'all-covered') { shots.push({ a: 9, b: 9, size: 'Extreme close-up', pic: '2C', key: 'x1' }, { a: 13, b: 13, size: 'Medium', pic: '', key: 'x2' }, { a: 16, b: 16, size: 'Close-up', pic: '3D', key: 'x3' }); }
+const HOW = matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Drag over', el = (i) => $('script').querySelector(`[data-i="${i}"]`), missing = () => U.map((_, i) => i).filter((i) => !U[i].v && !shots.some((s) => s.a <= i && s.b >= i));
+function draw() {
+  shots.sort((x, y) => x.a - y.a || y.b - x.b); SCENES.forEach((sc) => shots.filter((s) => U[s.a].sc === sc.n).forEach((s, i) => { s.id = sc.n + String.fromCharCode(65 + i); }));
+  const m = missing(); $('lead').innerHTML = !shots.length ? `No shots yet. ${HOW} the words one shot should cover.` : m.length ? `${shots.length} shots. <button class="ui-btn ui-btn--link" id="nextm">${m.length} ${m.length === 1 ? 'sentence has' : 'sentences have'} no shot</button>` : `${shots.length} shots. Every sentence has one.`;
+  U.forEach((_, i) => el(i).classList.toggle('is-open', shots.length > 0 && m.includes(i)));
+  $('no').hidden = !!shots.length;
+  $('list').innerHTML = shots.map((s) => `<li><button class="sh" data-k="${s.key}" aria-pressed="${lit === s.key}">${FR(s.pic)}<span><span class="ui-truncate"><b>${s.id}</b> ${s.size}</span><span class="ui-small ui-muted ui-truncate">${esc(U.slice(s.a, s.b + 1).map((u) => u.t).join(' '))}</span></span></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-del="${s.key}" aria-label="Delete shot ${s.id}"><i data-ui-icon="x sm"></i></button></li>`).join('');
+  rails(); paint();
+}
+function rails() {
+  $('script').querySelectorAll('.rail').forEach((r) => r.remove()); const box = $('script').getBoundingClientRect(), ends = [], narrow = innerWidth <= 860;
+  for (const s of shots) { const a = el(s.a).getClientRects()[0], z = [...el(s.b).getClientRects()].at(-1), top = a.top - box.top, bot = z.bottom - box.top; let c = ends.findIndex((e) => e <= top + 1); if (c < 0) c = ends.length; ends[c] = bot; const b = document.createElement('button'); b.className = 'rail'; b.dataset.k = s.key; b.textContent = s.id; b.setAttribute('aria-pressed', lit === s.key); b.setAttribute('aria-label', `Shot ${s.id}, ${s.size}`); b.style.cssText = `left:${(narrow ? 24 : 44) - c * 24}px;top:${top + 2}px;height:${Math.max(24, bot - top - 4)}px`; $('script').append(b); }
+}
+function paint() { const s = shots.find((x) => x.key === lit); U.forEach((_, i) => { const e = el(i); e.classList.toggle('is-lit', !!s && i >= s.a && i <= s.b); e.classList.toggle('is-sel', !!sel && i >= sel[0] && i <= sel[1]); e.tabIndex = i === mark ? 0 : -1; }); document.querySelectorAll('.rail, .sh').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === lit)); }
+const nextId = () => { const sc = U[sel[0]].sc, before = shots.filter((s) => U[s.a].sc === sc && (s.a < sel[0] || s.a === sel[0] && s.b >= sel[1])).length; return sc + String.fromCharCode(65 + before); };
+function offer(focus) { if (!sel) return; $('mid').textContent = 'New shot ' + nextId(); const r = [...el(sel[1]).getClientRects()].at(-1); ui.show($('make'), el(sel[1]), { manual: true, at: { x: r.left, y: r.bottom + 4 } }); if (focus) $('make').querySelector('button').focus(); }
+const drop = () => { sel = null; ui.hide($('make')); paint(); };
+const range = (x, y) => { const sc = U[x].sc; let a = Math.min(x, y), b = Math.max(x, y); while (U[a].sc !== sc) a++; while (U[b].sc !== sc) b--; return [a, b]; };
+function choose(k) { lit = lit === k ? null : k; drop(); const s = shots.find((x) => x.key === lit); if (s) { el(s.a).scrollIntoView({ block: 'center', behavior: 'smooth' }); $('list').querySelector(`[data-k="${k}"]`).scrollIntoView({ block: 'nearest' }); } }
+/* marking: drag with a mouse; with a finger tap the first and then the last sentence */
+let from = null, tapped = null;
+$('script').addEventListener('pointerdown', (e) => { const u = e.target.closest('.u'); if (!u || e.button) return; const i = +u.dataset.i; lit = null; if (e.pointerType === 'touch') return; from = e.shiftKey && sel ? sel[0] : i; sel = range(from, i); mark = i; ui.hide($('make')); paint(); });
+addEventListener('pointermove', (e) => { if (from === null) return; const u = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.u'); if (u) { sel = range(from, +u.dataset.i); paint(); } });
+addEventListener('pointerup', () => { if (from === null) return; from = null; offer(); });
+$('script').addEventListener('click', (e) => { const r = e.target.closest('.rail'); if (r) return choose(r.dataset.k); const u = e.target.closest('.u'); if (u && e.pointerType === 'touch') { const i = +u.dataset.i; sel = sel && tapped !== null && tapped !== i && U[tapped].sc === U[i].sc && Math.abs(i - tapped) < 5 ? range(tapped, i) : [i, i]; tapped = sel[0] === sel[1] ? i : null; mark = i; paint(); offer(); } });
+$('script').addEventListener('keydown', (e) => { if (!e.target.matches('.u')) return; const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const n = Math.max(0, Math.min(U.length - 1, mark + d)); if (e.shiftKey) { from = null; anchor ??= mark; if (U[n].sc === U[anchor].sc) mark = n; sel = range(anchor, mark); } else { mark = n; anchor = null; sel = null; ui.hide($('make')); } paint(); el(mark).focus(); } if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sel ??= [mark, mark]; paint(); offer(true); } });
+let anchor = null;
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && sel) { drop(); el(mark).focus(); } });
+addEventListener('pointerdown', (e) => { if (sel && !e.target.closest('.u, #make')) drop(); });
+$('make').addEventListener('click', (e) => { const z = e.target.closest('[data-z]')?.dataset.z; if (!z || !sel) return; const s = { a: sel[0], b: sel[1], size: z, pic: '', key: 'k' + next++ }; shots.push(s); lit = s.key; sel = null; anchor = null; tapped = null; ui.hide($('make')); draw(); $('list').querySelector(`[data-k="${s.key}"]`).scrollIntoView({ block: 'nearest' }); el(mark).focus({ preventScroll: true }); ui.toast(`Shot ${s.id} added`, { action: 'Undo', onAction() { shots = shots.filter((x) => x !== s); lit = null; draw(); } }); });
+$('list').addEventListener('click', (e) => { const d = e.target.closest('[data-del]')?.dataset.del; if (d) { const s = shots.find((x) => x.key === d); shots = shots.filter((x) => x !== s); lit = null; draw(); ui.toast(`Shot ${s.id} deleted`, { action: 'Undo', onAction() { shots.push(s); draw(); } }); } else { const b = e.target.closest('.sh'); if (b) choose(b.dataset.k); } });
+$('lead').addEventListener('click', (e) => { if (e.target.id !== 'nextm') return; const m = missing(), i = m.find((x) => x > mark) ?? m[0]; mark = i; lit = null; sel = [i, i]; paint(); el(i).scrollIntoView({ block: 'center' }); el(i).focus(); offer(); });
+addEventListener('resize', rails); draw(); addEventListener('load', () => { rails(); if (ui.state === 'marking') { mark = 9; sel = [8, 9]; paint(); offer(); } });
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keep, replace or add, field by field</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .ui-table td.new, .ui-table th.new { background: var(--wash-accent); }
+  .none { color: var(--text-muted); }
+  h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); }
+  .ui-tablewrap--scroll .ui-table td:not(.is-pin) { white-space: nowrap; }
+  @media (max-width: 640px) { .ui-table .is-pin { min-width: 128px; } }
+.ui-page { padding-top: 24px; max-width: 1180px; } .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; } .head p { margin: 4px 0 0; }
+  .g { display: grid; } .g > div { display: grid; grid-template-columns: 120px 180px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: 0 16px; align-items: center; min-height: 56px; border-top: 1px solid var(--line); padding: 0; } .g > div:last-child { border-bottom: 1px solid var(--line); }
+  .g .hd { min-height: 36px; border: 0; color: var(--text-muted); font-size: var(--fs-13); } .g span { overflow-wrap: anywhere; } .g .f { font-weight: var(--fw-medium); } .g .v { color: var(--text-muted); } .g .used { color: var(--text); }
+  .g .af { align-self: stretch; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; padding: 6px 12px; } .g .af b { font-weight: var(--fw-strong); } .g .ch { background: var(--wash-accent); } .g .af small { color: var(--text-muted); font-size: var(--fs-13); } .g i { font-style: normal; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; } .foot p { margin: 0; }
+  .g .m { display: none; }
+  @media (max-width: 820px) { .g .hd { display: none; } .g > div { grid-template-columns: minmax(0, 1fr) minmax(0, 170px); gap: 4px 12px; padding: 10px 0; } .g .v { grid-column: 1 / -1; font-size: var(--fs-13); } .g .m { display: inline; } .g .af { grid-column: 1 / -1; padding: 8px 10px; background: var(--surface-2); border-radius: var(--r-sm); } .g .ch { background: var(--wash-accent); } .foot .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="ui-page"><div class="head"><div><h1>What may an import change?</h1><p class="ui-muted">For customers that are already in your list</p></div>
+  <span class="ui-row"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Customer before"><i data-ui-icon="chevron-left"></i></button><span id="who" aria-live="polite"></span><button class="ui-btn ui-btn--icon" id="next" aria-label="Next customer"><i data-ui-icon="chevron-right"></i></button></span></div>
+  <div class="g" id="g"></div>
+  <div class="foot"><p id="sum" aria-live="polite"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div></div>
+<script>
+/* Two lists of the same customers: ours, and the one from the accounting app */
+const $ = id => document.getElementById(id), esc = ui.escape;
+const A = { name: 'Customers', cols: ['No.', 'Name', 'Email', 'Suburb'], rows: [
+  ['C-1001', 'Bellbird Primary School', 'office@bellbird.example', 'Fitzroy'], ['C-1002', 'Okafor and Daughters', 'hello@okafor.example', 'Carlton'],
+  ['C-1003', 'Harbour Dental Care', 'desk@harbourdental.example', 'Docklands'], ['C-1004', 'Lindqvist Architects', 'studio@lindqvist.example', 'Richmond'],
+  ['C-1005', 'Corner Street Café', 'orders@cornerstreet.example', 'Fitzroy'], ['C-1006', 'Weller Joinery', 'tomas@weller.example', 'Brunswick'],
+  ['C-1007', 'Marchetti Physiotherapy', 'front@marchetti.example', 'Kew'], ['C-1008', 'Pell Rowe Accountants', 'team@pellrowe.example', 'Richmond'],
+  ['C-1009', 'Northcote Community Library and Learning Centre', 'library@northcote.example', 'Northcote'], ['C-1010', 'Sorensen Travel', 'annika@sorensen.example', 'Carlton'],
+  ['C-1011', 'Raghunathan Law', 'office@raghunathan.example', 'Docklands'], ['C-1012', 'Osei Catering', 'malik@osei.example', 'Brunswick']] };
+const B = { name: 'Accounts', cols: ['Code', 'Company', 'Contact email', 'Terms', 'Credit limit', 'Owes'], rows: [
+  ['C-1001', 'Bellbird Primary School', 'accounts@bellbird.example', '30 days', 10000, 4290], ['C-1002', 'Okafor & Daughters', 'hello@okafor.example', '14 days', 5000, 0],
+  ['C1003', 'Harbour Dental Care', 'desk@harbourdental.example', '30 days', 8000, 1265.4], ['C-1004', 'Lindqvist Architects', 'studio@lindqvist.example', '30 days', 15000, 6120],
+  ['C-1005', 'Corner Street Cafe', 'orders@cornerstreet.example', '7 days', 2000, 318.4], ['C-1006', 'Weller Joinery Pty Ltd', 'tomas@weller.example', '14 days', 4000, 0],
+  ['C-1008', 'Pell Rowe Accountants', 'team@pellrowe.example', '30 days', 12000, 2210], ['C-1009', 'Northcote Library', 'library@northcote.example', '45 days', 20000, 940],
+  ['C-1010', 'Sorensen Travel', 'annika@sorensen.example', '14 days', 6000, 0], ['C-1011', 'Raghunathan Law', 'office@raghunathan.example', '30 days', 10000, 3875.5],
+  ['C-0940', 'Fernhill Motors', 'parts@fernhill.example', '30 days', 3000, 0]] };
+const cell = (v, c) => v === undefined || v === null || v === '' ? '<span class="none">empty</span>' : typeof v === 'number' ? (c === 'Credit limit' ? '$' + v.toLocaleString('en-AU') : ui.money(v)) : esc(v);
+const isNum = c => ['Credit limit', 'Owes'].includes(c);
+/* Every pair of rows whose chosen columns are the same */
+function join(on) { const pairs = []; A.rows.forEach((a, i) => B.rows.forEach((b, j) => { if (on.length && on.every(([x, y]) => String(a[x]).toLowerCase() === String(b[y]).toLowerCase())) pairs.push([i, j]); }));
+  const a = new Set(pairs.map(p => p[0])), b = new Set(pairs.map(p => p[1])); return { pairs, onlyA: A.rows.map((_, i) => i).filter(i => !a.has(i)), onlyB: B.rows.map((_, i) => i).filter(i => !b.has(i)), matched: a.size, twice: pairs.length - a.size }; }
+
+const F = ['Name', 'Email', 'Phone', 'Terms', 'Credit limit', 'Tags'], R = { keep: 'Keep ours', replace: 'Replace', fill: 'Fill if empty', add: 'Add to ours' }, MANY = [1, 5];
+const DATA = [[['Bellbird Primary School', 'office@bellbird.example', '', '14 days', 8000, 'School'], ['Bellbird Primary', 'accounts@bellbird.example', '03 5550 0141', '30 days', 10000, 'Key customer']],
+  [['Okafor and Daughters', 'hello@okafor.example', '03 5550 0177', '14 days', 5000, ''], ['Okafor & Daughters', 'hello@okafor.example', '03 5550 0170', '14 days', '', 'Trade']],
+  [['Lindqvist Architects', 'studio@lindqvist.example', '', '30 days', 12000, 'Trade'], ['Lindqvist Architects', 'studio@lindqvist.example', '03 5550 0112', '30 days', 15000, 'Trade']],
+  [['Northcote Community Library and Learning Centre', 'library@northcote.example', '03 5550 0163', '30 days', 20000, 'Council'], ['Northcote Library', 'invoices@northcote.example', '', '45 days', 20000, 'Council, Slow to pay']],
+  [['Sorensen Travel', 'annika@sorensen.example', '03 5550 0128', '14 days', 6000, 'Trade'], ['Sorensen Travel', 'annika@sorensen.example', '03 5550 0128', '14 days', 6000, '']]];
+let rule = ui.state === 'incoming-wins' ? F.map(() => 'replace') : ui.state === 'nothing-changes' ? F.map(() => 'keep') : ['keep', 'add', 'fill', 'replace', 'replace', 'add'], at = ui.state === 'empty-value' ? 1 : 0;
+const same = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
+function result(f, a, b) { const r = rule[f]; if (b === '') return [a, a === '' ? '' : 'theirs is empty']; if (same(a, b)) return [a, 'the same']; if (a === '') return r === 'keep' ? [a, 'stays empty'] : [b, 'was empty']; if (r === 'replace') return [b, 'replaced']; if (r === 'add') { const has = String(a).split(', '), more = String(b).split(', ').filter(x => !has.some(y => same(x, y))); return more.length ? [[...has, ...more].join(', '), 'added'] : [a, 'the same']; } return [a, 'kept']; }
+$('g').innerHTML = `<div class="hd"><span>Field</span><span>Rule</span><span>Ours now</span><span>In the file</span><span style="padding-left:12px">After the import</span></div>` + F.map((n, f) => `<div data-f="${f}"><label class="f" for="r${f}">${n}</label><span class="ui-select"><select id="r${f}">${Object.entries(R).filter(([k]) => k !== 'add' || MANY.includes(f)).map(([k, t]) => `<option value="${k}"${rule[f] === k ? ' selected' : ''}>${t}</option>`).join('')}</select></span><span class="v o"></span><span class="v i"></span><span class="af"></span></div>`).join('');
+const txt = (v, f) => v === '' ? '<i class="none">empty</i>' : cell(v, F[f]);
+function draw() { const [a, b] = DATA[at]; $('who').textContent = `${a[0].length > 28 ? a[0].slice(0, 26) + '…' : a[0]}, ${at + 1} of ${DATA.length}`; $('prev').disabled = !at; $('next').disabled = at === DATA.length - 1;
+  let n = 0, who = 0; DATA.forEach(([x, y]) => { const c = F.filter((_, f) => !same(result(f, x[f], y[f])[0], x[f])).length; n += c; who += !!c; });
+  F.forEach((_, f) => { const row = $('g').querySelector(`[data-f="${f}"]`), [v, why] = result(f, a[f], b[f]), ch = !same(v, a[f]); row.querySelector('.o').innerHTML = '<span class="m">Ours: </span>' + txt(a[f], f); row.querySelector('.i').innerHTML = '<span class="m">File: </span>' + txt(b[f], f); row.querySelector('.o').classList.toggle('used', !ch || why === 'added'); row.querySelector('.i').classList.toggle('used', ch); const el = row.querySelector('.af'); el.classList.toggle('ch', ch); el.innerHTML = `${ch ? '<b>' : '<span>'}${txt(v, f)}${ch ? '</b>' : '</span>'}${why ? `<small>${why}</small>` : ''}`; });
+  $('sum').innerHTML = n ? `<b>${n} ${n === 1 ? 'value changes' : 'values change'}</b> in ${who} of ${DATA.length} customers. An empty value in the file never replaces yours.` : '<b>Nothing changes.</b> Every field is kept as it is.'; const t = n ? `Update ${who} ${who === 1 ? 'customer' : 'customers'}` : 'Nothing to update'; $('go').textContent = t; $('go').disabled = !n; }
+$('g').onchange = e => { rule[+e.target.closest('[data-f]').dataset.f] = e.target.value; draw(); };
+$('prev').onclick = () => { at--; draw(); if (!at) $('next').focus(); }; $('next').onclick = () => { at++; draw(); if (at === DATA.length - 1) $('prev').focus(); };
+$('go').onclick = () => { const t = $('go').textContent; $('go').disabled = true; $('go').textContent = 'Updated'; ui.toast(t.replace('Update', 'Updated'), { action: 'Undo', onAction: draw }); };
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detection rules by pattern</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, p { margin: 0; }
+  .stage { max-width: 1080px; margin-inline: auto; padding: var(--sp-10) var(--sp-6) 96px; font-size: var(--fs-14); }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .lead { margin: 4px 0 var(--sp-8); color: var(--text-muted); max-width: 60ch; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+  .rules { margin: var(--sp-2) 0 var(--sp-4); padding: 0; list-style: none; }
+  .rules li { border-bottom: 1px solid var(--line); }
+  .rules .ui-choice { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-4); padding: var(--sp-3) 0; }
+  .rules .ui-choice__text { order: -1; min-width: 0; } .rules .ui-choice__text > :first-child { font-weight: var(--fw-medium); }
+  .rules small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); overflow-wrap: anywhere; }
+  textarea.ui-textarea { min-height: 132px; margin-top: var(--sp-3); }
+  .out { margin-top: var(--sp-3); padding: var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); line-height: 26px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .out mark { padding: 2px 6px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font-weight: var(--fw-medium); }
+  .sum { margin: var(--sp-5) 0 0; font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 24px; }
+  .sum + p { color: var(--text-muted); }
+  .learn { margin-top: var(--sp-4); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--wash-accent); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .try { order: -1; } .stage { padding: var(--sp-6) var(--sp-4) 96px; } .lead { margin-bottom: var(--sp-6); } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <h1>Private numbers in notes and messages</h1>
+  <p class="lead">Whatever looks like one of these is covered before it is saved.</p>
+  <div class="two">
+    <section aria-labelledby="rh"><div class="ui-heading"><h2 id="rh">Cover these</h2><button class="ui-btn ui-btn--sm" type="button" data-ui-dialog="add" id="addb"><i data-ui-icon="plus sm"></i>Add your own</button></div><ul class="rules" id="rules"></ul></section>
+    <section class="try" aria-labelledby="th"><h2 id="th">Try it</h2>
+      <textarea class="ui-textarea" id="txt" aria-label="Text to try" spellcheck="false"></textarea>
+      <p class="sum" id="sum" role="status"></p><p id="hint"></p>
+      <div class="out" id="out" tabindex="0" role="region" aria-label="What is saved"></div></section>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="add"><button class="ui-sheet__grip" type="button"></button><form id="form" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Cover something of your own</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack">
+    <div class="ui-field"><label class="ui-label" for="nm">What is it called?</label><input class="ui-input" id="nm" placeholder="Staff number" autofocus autocomplete="off"></div>
+    <div class="ui-field"><label class="ui-label" for="ex">Write one as an example</label><input class="ui-input" id="ex" placeholder="PR-204918" autocomplete="off" aria-describedby="exh exe"><p class="ui-help" id="exh">Invent one. It is only used to learn the shape.</p><p class="ui-error" id="exe" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="learn" id="learn" hidden role="status"></div>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Cover it from now on</button></div></form></dialog>
+<script>
+const $ = id => document.getElementById(id);
+const luhn = s => { const d = s.replace(/\D/g, '').split('').reverse().map(Number); return d.reduce((t, n, i) => t + (i % 2 ? (n * 2 > 9 ? n * 2 - 9 : n * 2) : n), 0) % 10 === 0; };
+const RULES = [
+  { n: 'Card number', ex: '4111 1111 1111 1111', re: /\b\d(?:[ -]?\d){12,15}\b/g, ok: luhn, to: s => 'Card … ' + s.replace(/\D/g, '').slice(-4), on: 1, n30: 14 },
+  { n: 'Bank account', ex: '40-12-08 55313310', re: /\b\d{2}-\d{2}-\d{2}[ ,]*\d{4} ?\d{4}\b/g, to: s => 'Account … ' + s.replace(/\D/g, '').slice(-4), on: 1, n30: 6 },
+  { n: 'National Insurance number', ex: 'QQ 12 34 56 C', re: /\b[A-Z]{2} ?\d{2} ?\d{2} ?\d{2} ?[A-D]\b/g, to: () => 'National Insurance number', on: 1, n30: 2 },
+  { n: 'Email address', ex: 'priya@pellrowe.example', re: /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, to: () => 'Email', on: 0, n30: 0 },
+  { n: 'Mobile number', ex: '07700 900 142', re: /\b07\d{3} ?\d{3} ?\d{3}\b/g, to: s => 'Mobile … ' + s.slice(-3), on: 0, n30: 0 }];
+const TEXTS = { default: 'Mrs Raghunathan rang. Please charge the bench to 4111 1111 1111 1111 and send the refund for the lamp to 40-12-08 55313310. Order 2026 1204 8830 1177 can go out. Her mobile is 07700 900 142.', none: 'Mrs Raghunathan rang. The bench arrived and she is happy with it.', empty: '' };
+const S = ui.state; $('txt').value = S === 'nothing-found' ? TEXTS.none : S === 'empty' ? '' : TEXTS.default;
+if (S === 'all-off') RULES.forEach(r => r.on = 0);
+if (S === 'own-rule') own('Staff number', 'PR-204918', 1), $('txt').value = 'Key handed back by PR-204918 and PR-117302 on Monday.';
+function shape(ex) { const parts = ex.trim().match(/[A-Za-z]+|\d+|[^A-Za-z\d]+/g) || [], w = [], re = parts.map(p => { if (/^[A-Za-z]/.test(p)) { if (p.length <= 3) { w.push('“' + p.toUpperCase() + '”'); return p.toUpperCase(); } w.push(p.length + ' letters'); return `[A-Za-z]{${p.length}}`; } if (/^\d/.test(p)) { w.push(p.length + (p.length === 1 ? ' digit' : ' digits')); return `\\d{${p.length}}`; } w.push(p === ' ' ? 'a space' : p === '-' ? 'a dash' : 'the sign ' + p); return p.replace(/[^\w\s]/g, '\\$&'); }); return { words: w.join(', '), re: new RegExp('(?<![\\w-])' + re.join('') + '(?!\\w)', 'g'), digits: (ex.match(/\d/g) || []).length }; }
+function own(n, ex, quiet) { const s = shape(ex); RULES.unshift({ n, ex: s.words, re: s.re, to: () => n, on: 1, n30: null, own: 1 }); if (!quiet) { list(); run(); } }
+function list() { $('rules').innerHTML = RULES.map((r, i) => `<li><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-i="${i}"${r.on ? ' checked' : ''}><span class="ui-choice__text"><span>${ui.escape(r.n)}</span><small>${r.own ? '' : 'Such as '}${ui.escape(r.ex)}</small></span></label></li>`).join(''); }
+function run() {
+  const t = $('txt').value; let hits = [], near = 0;
+  RULES.forEach(r => { for (const m of t.matchAll(r.re)) { if (r.ok && !r.ok(m[0])) { near = m[0]; continue; } if (r.on && !hits.some(h => m.index < h.b && m.index + m[0].length > h.a)) hits.push({ a: m.index, b: m.index + m[0].length, to: r.to(m[0]) }); } });
+  hits.sort((x, y) => x.a - y.a); let o = '', at = 0; hits.forEach(h => { o += ui.escape(t.slice(at, h.a)) + `<mark>${ui.escape(h.to)}</mark>`; at = h.b; }); o += ui.escape(t.slice(at));
+  $('out').hidden = !t.trim(); $('out').innerHTML = o;
+  $('sum').textContent = !t.trim() ? 'Paste a note to see what would be covered' : hits.length ? (hits.length === 1 ? '1 number is covered' : hits.length + ' things are covered').replace('1 number', '1 thing') : RULES.some(r => r.on) ? 'Nothing to cover in this text' : 'Nothing is covered: every rule is off';
+  $('hint').textContent = near && RULES.find(r => r.ok).on ? `${near} stays: it is as long as a card number, but no card has this number.` : hits.length ? 'This is what is saved. Nobody can bring the numbers back.' : '';
+}
+$('rules').addEventListener('change', e => { const r = RULES[e.target.dataset.i]; r.on = e.target.checked; run(); });
+$('txt').oninput = run;
+const teach = () => { const v = $('ex').value.trim(), s = shape(v); $('learn').hidden = v.length < 4; if (v.length >= 4) $('learn').innerHTML = `Covers everything with this shape: <b>${ui.escape(s.words)}</b>`; };
+$('ex').oninput = () => { teach(); $('exe').hidden = true; $('ex').removeAttribute('aria-invalid'); };
+$('form').onsubmit = e => { e.preventDefault(); const v = $('ex').value.trim(), n = $('nm').value.trim(), s = shape(v); if (!n) { $('nm').focus(); return; }
+  if (v.length < 5 || s.digits < 3) { $('exe').hidden = false; $('exe').querySelector('span').textContent = 'Too short or too ordinary: it would cover normal words. Use 5 signs or more, with 3 digits.'; $('ex').setAttribute('aria-invalid', 'true'); $('ex').focus(); return; }
+  own(n, v); ui.close('add'); ui.toast(n + ' is covered from now on.', { action: 'Undo', onAction() { RULES.splice(RULES.findIndex(r => r.n === n), 1); list(); run(); } }); $('nm').value = $('ex').value = ''; teach(); };
+if (S === 'new-rule') { $('nm').value = 'Staff number'; $('ex').value = 'PR-204918'; teach(); queueMicrotask(() => ui.open('add')); }
+list(); run();
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One No AI setting for all works</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.art { color-scheme: light; --q0: color-mix(in oklab, var(--c4) 10%, Canvas); --qb: color-mix(in oklab, var(--c1) 70%, Canvas); --qbl: color-mix(in oklab, var(--c1) 26%, Canvas); --qbd: color-mix(in oklab, var(--c1) 62%, CanvasText); --qo: color-mix(in oklab, var(--c2) 78%, Canvas); --qol: color-mix(in oklab, var(--c2) 30%, Canvas); --qy: color-mix(in oklab, var(--c4) 72%, Canvas); --qg: color-mix(in oklab, var(--c6) 70%, Canvas); --qgl: color-mix(in oklab, var(--c6) 28%, Canvas); --qgd: color-mix(in oklab, var(--c6) 60%, CanvasText); display: block; width: 100%; aspect-ratio: 4/3; background: var(--q0); }
+.art .o { fill: var(--qo); } .art .ol { fill: var(--qol); } .art .b { fill: var(--qb); } .art .bl { fill: var(--qbl); } .art .bd { fill: var(--qbd); } .art .y { fill: var(--qy); } .art .g { fill: var(--qg); } .art .gl { fill: var(--qgl); } .art .gd { fill: var(--qgd); } .art .p { fill: var(--q0); }
+.art .s { fill: none; stroke: var(--qbd); stroke-width: 1.4; stroke-linecap: round; } .art .sg { stroke: var(--qgd); } .art .sw { stroke: var(--q0); }
+.pg { max-width: 760px; margin-inline: auto; width: 100%; } .big .ui-choice { padding: var(--sp-4); } .big .ui-choice__text > span:first-child { font-size: var(--fs-16); font-weight: 600; }
+.strip { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin: var(--sp-3) 0 0; } .strip div { position: relative; } .strip .art { border-radius: var(--r-sm); } .strip .ui-icon { position: absolute; right: 3px; bottom: 3px; background: var(--surface); border-radius: 50%; padding: 2px; }
+.ex { list-style: none; margin: 0; padding: 0; } .ex li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto auto; align-items: center; gap: var(--sp-3); border-top: 1px solid var(--line); padding: var(--sp-2) 0; } .ex .art { border-radius: var(--r-sm); } .ex li:first-child { border: 0; }
+.ex .ui-select { width: 190px; }
+@media (max-width: 640px) { .strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } .ex li { grid-template-columns: 56px minmax(0, 1fr) auto; } .ex .ui-select { grid-column: 1 / -1; grid-row: 2; width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page pg">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>AI and your works</h1></div></header>
+  <section class="big"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="May AI companies use your works?" id="rule">
+    <label class="ui-choice"><input class="ui-radio ui-radio--lg" type="radio" name="r" value="no"><span class="ui-choice__text"><span>No AI use</span><span class="ui-small ui-muted">No training, no copies of your style</span></span></label>
+    <label class="ui-choice"><input class="ui-radio ui-radio--lg" type="radio" name="r" value="ask"><span class="ui-choice__text"><span>Only if they ask me</span><span class="ui-small ui-muted">Requests come to imogen@imogenkerr.example</span></span></label>
+    <label class="ui-choice"><input class="ui-radio ui-radio--lg" type="radio" name="r" value="yes"><span class="ui-choice__text"><span>AI use allowed</span><span class="ui-small ui-muted">Anybody may train on them</span></span></label></div>
+    <p id="sum" aria-live="polite" style="margin:var(--sp-4) 0 0"></p><progress class="ui-progress" id="pg" max="248" value="0" hidden aria-label="Changing the works"></progress><div class="strip" id="strip"></div></section>
+  <section id="exs"><div class="ui-heading ui-heading--rule"><h2>Works with their own rule</h2><button class="ui-btn ui-btn--sm" data-ui-menu="pick" data-ui-align="end">Add a work</button></div><ul class="ex" id="ex"></ul><p class="ui-muted" id="noex" hidden>None. Every work follows the rule above.</p></section>
+  <p class="ui-small ui-muted" id="lim">Pages, downloads and partner sites carry the rule from today. Copies made before today are not called back.</p>
+</main>
+<div class="ui-menu" id="pick" popover aria-label="Add a work"><label class="ui-menu__search"><i data-ui-icon="search sm"></i><input type="search" placeholder="Find a work" aria-label="Find a work"></label><div role="menu" aria-label="Works" id="pl"></div><p class="ui-menu__none" hidden>No work by that name</p></div>
+<script>
+/* Twelve small prints, flat shapes only. */
+const ART = (() => {
+  const P = (d, c) => `<path d="${d}" class="${c}"/>`, C = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" class="${c}"/>`, R = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${c}"/>`;
+  const leaf = (x, y, a, s, c) => `<path transform="translate(${x} ${y}) rotate(${a}) scale(${s})" d="M0 0C7-6 7-18 0-26C-7-18-7-6 0 0Z" class="${c}"/>`;
+  const p = {
+    harbour: R(0, 0, 120, 52, 'ol') + C(84, 40, 13, 'o') + P('M0 44L22 34L48 46L70 40L120 50V56H0Z', 'b') + R(0, 52, 120, 38, 'bd') + P('M30 62L44 36V62ZM46 62V42L56 62Z', 'p') + P('M26 65H60L55 71H31Z', 'o') + P('M70 60h26M74 66h18M66 78h30M12 80h18', 's sw'),
+    fig: R(0, 0, 120, 90, 'ol') + `<ellipse cx="60" cy="58" rx="46" ry="22" class="b"/><ellipse cx="60" cy="56" rx="36" ry="16" class="bl"/>` + P('M46 58C36 58 34 44 46 34L48 26L51 34C62 44 58 58 46 58Z', 'bd') + `<ellipse cx="76" cy="50" rx="14" ry="12" class="bd"/><ellipse cx="76" cy="50" rx="11" ry="9" class="o"/>` + P('M70 48h1M76 45h1M82 49h1M74 53h1M79 54h1', 's sw'),
+    paddock: R(0, 0, 120, 90, 'bl') + C(28, 22, 9, 'y') + P('M0 48C30 34 60 40 120 30V90H0Z', 'gl') + P('M0 62C40 46 80 58 120 48V90H0Z', 'g') + P('M0 78C40 66 90 76 120 66V90H0Z', 'gd') + P('M88 50V34', 's sg') + C(88, 30, 9, 'gd') + C(80, 35, 6, 'gd') + C(96, 35, 6, 'gd'),
+    tram: R(0, 0, 120, 90, 'b') + R(0, 66, 120, 24, 'bd') + R(20, 26, 68, 40, 'o') + R(20, 48, 68, 5, 'p') + [26, 42, 58, 74].map((x) => R(x, 32, 10, 12, 'y')).join('') + P('M0 16H120M54 16V26', 's') + C(34, 67, 4, 'p') + C(74, 67, 4, 'p') + P('M8 30l-4 10M104 20l-4 10M98 44l-4 10M112 54l-4 10M14 54l-4 10M110 34l-3 8', 's sw'),
+    pears: R(0, 0, 120, 90, 'gl') + R(0, 62, 120, 28, 'ol') + P('M44 74C28 74 26 56 36 48C40 44 38 34 45 34S51 44 54 48C64 56 60 74 44 74Z', 'y') + P('M76 76C62 76 60 60 68 53C72 49 70 41 76 41S81 49 84 53C93 60 90 76 76 76Z', 'g') + P('M45 34q1-7 5-9M76 41q0-6-3-9', 's') + leaf(50, 27, 60, .55, 'gd'),
+    swim: R(0, 0, 120, 90, 'bd') + C(88, 20, 9, 'p') + C(92, 17, 8, 'bd') + P('M0 40C30 36 60 44 120 38V90H0Z', 'b') + P('M20 58q10-5 20 0t20 0 20 0 20 0M8 72q10-5 20 0t20 0 20 0 20 0', 's sw') + C(56, 52, 4.5, 'ol') + P('M50 57C40 55 36 58 32 62H76C72 56 64 55 62 57Z', 'ol') + C(20, 14, 1, 'p') + C(44, 22, 1, 'p') + C(60, 10, 1, 'p') + C(110, 32, 1, 'p'),
+    lanterns: R(0, 0, 120, 90, 'bd') + P('M0 12Q60 30 120 8', 's sw') + [[24, 34, 11, 'o'], [58, 42, 13, 'y'], [94, 32, 10, 'ol']].map(([x, y, r, c]) => P(`M${x} ${y - r}V${y - r - 9}`, 's sw') + C(x, y, r, c) + P(`M${x - r * .6} ${y - r * .4}H${x + r * .6}M${x - r * .8} ${y + 2}H${x + r * .8}`, 's')).join('') + P('M0 90V74L20 64L40 74L62 62L88 76L104 68L120 74V90Z', 'b'),
+    banksia: R(0, 0, 120, 90, 'p') + P('M60 88V30', 's sg') + [[-62, 72], [62, 70], [-50, 58], [52, 56]].map(([a, y]) => leaf(60, y, a, 1.35, 'g')).join('') + `<rect x="47" y="10" width="26" height="44" rx="13" class="o"/>` + [16, 22, 28, 34, 40, 46].map((y) => P(`M50 ${y}q5 3 10 0t10 0`, 's sw')).join(''),
+    storm: R(0, 0, 120, 90, 'bl') + C(30, 22, 16, 'b') + C(54, 16, 20, 'bd') + C(82, 22, 17, 'b') + C(102, 18, 14, 'bd') + R(0, 0, 120, 14, 'bd') + P('M62 34L52 50H60L54 64L74 45H65L72 34Z', 'y') + P('M0 66C20 58 34 72 56 64S96 58 120 68V90H0Z', 'bd') + P('M0 76q10-5 20 0t20 0 20 0 20 0 20 0 20 0', 's sw'),
+    kitchen: R(0, 0, 120, 90, 'ol') + R(22, 10, 42, 40, 'bl') + P('M43 10V50M22 30H64', 's') + R(0, 62, 120, 28, 'o') + P('M78 62V44H102V62Z', 'b') + P('M102 47q8 0 7 7t-7 5', 's') + P('M84 38q-4-5 0-10t0-9M94 38q-4-5 0-10t0-9', 's') + P('M34 62V54H50V62Z', 'gd') + leaf(42, 55, -24, .8, 'g') + leaf(42, 55, 24, .8, 'g') + leaf(42, 55, 0, .9, 'g'),
+    roof: R(0, 0, 120, 90, 'bl') + C(94, 20, 8, 'p') + P('M18 48L52 22L86 48Z', 'o') + R(26, 48, 52, 32, 'p') + R(46, 58, 12, 22, 'bd') + R(32, 54, 9, 9, 'b') + R(63, 54, 9, 9, 'b') + P('M0 78H120V90H0Z', 'g') + leaf(98, 80, 0, 1.7, 'gd') + leaf(108, 80, 0, 1.2, 'g'),
+    lemon: R(0, 0, 120, 90, 'gl') + P('M60 90V56', 's sg') + C(60, 38, 28, 'g') + C(42, 48, 16, 'gd') + C(80, 46, 15, 'gd') + [[48, 30], [70, 26], [58, 46], [82, 44], [40, 50], [70, 58]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="5.4" ry="4.2" class="y"/>`).join(''),
+  };
+  return (id, label) => `<svg class="art" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${p[id]}</svg>`;
+})();
+const WORKS = [['harbour', 'Harbour at six', 2026], ['fig', 'Fig on a blue plate', 2026], ['paddock', 'The long paddock', 2026], ['tram', 'Tram in the rain', 2025], ['pears', 'Two pears', 2025], ['swim', 'Night swim', 2025], ['lanterns', 'Paper lanterns', 2025], ['banksia', 'Banksia study', 2024], ['storm', 'Storm over Kettle Bay', 2024], ['kitchen', 'Winter kitchen', 2024], ['roof', 'The red roof', 2023], ['lemon', 'Lemon tree', 2023]].map(([id, t, y]) => ({ id, t, y }));
+const $ = (id) => document.getElementById(id), esc = ui.escape, N = 248;
+const NAME = { no: 'No AI use', ask: 'Only if they ask me', yes: 'AI use allowed' };
+let rule = ui.state === 'not-chosen' ? '' : 'no', ex = ui.state === 'not-chosen' || ui.state === 'no-exceptions' ? [] : [['paddock', 'yes'], ['tram', 'ask']], busy = 0;
+const w = (id) => WORKS.find((x) => x.id === id);
+function draw(done = N) {
+  $('rule').querySelectorAll('input').forEach((i) => { i.checked = i.value === rule; });
+  const own = ex.filter((e) => e[1] !== rule).length;
+  $('sum').innerHTML = !rule ? '<b>Nothing is chosen yet.</b> Until you do, your pages say nothing about AI.' : busy ? `Changing work <span class="ui-num">${done}</span> of ${N}` : `<b>${N - own} works</b> and every new one: ${NAME[rule].toLowerCase().replace('ai', 'AI').replace(' me', ' you')}.${own ? ` ${own} ${own === 1 ? 'differs' : 'differ'}.` : ''}`;
+  $('pg').hidden = !busy; $('pg').value = done;
+  $('strip').innerHTML = WORKS.slice(0, 8).map((x) => { const r = (ex.find((e) => e[0] === x.id) || [0, rule])[1]; return `<div>${ART(x.id, `${x.t}: ${NAME[r] || 'not chosen'}`)}${r ? ui.icon({ no: 'shield', ask: 'mail', yes: 'check' }[r], 'sm') : ''}</div>`; }).join('');
+  $('exs').hidden = !rule; $('lim').hidden = !rule; $('noex').hidden = !!ex.length;
+}
+function list(focus) { $('ex').innerHTML = ex.map(([id, r]) => `<li data-id="${id}">${ART(id)}<span class="ui-truncate">${esc(w(id).t)}</span><span class="ui-select ui-select--sm"><select aria-label="Rule for ${esc(w(id).t)}">${Object.entries(NAME).map(([k, v]) => `<option value="${k}" ${k === r ? 'selected' : ''}>${v}</option>`).join('')}</select></span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" aria-label="${esc(w(id).t)} follows the main rule again"><i data-ui-icon="x sm"></i></button></li>`).join(''); $('pl').innerHTML = WORKS.filter((x) => !ex.some((e) => e[0] === x.id)).map((x) => `<button class="ui-menu__item" data-id="${x.id}"><span>${esc(x.t)}</span></button>`).join(''); draw(); if (focus) $('ex').querySelector(`[data-id="${focus}"] select`)?.focus(); }
+function apply(v) { const old = rule; rule = v; clearInterval(busy); let n = 0; busy = setInterval(() => { n = Math.min(N, n + 23); if (n >= N) { clearInterval(busy); busy = 0; ui.toast(`${NAME[v]}: ${N - ex.length} works changed`, old ? { action: 'Undo', onAction() { rule = old; draw(); } } : {}); } if (busy) { $('sum').innerHTML = `Changing work <span class="ui-num">${n}</span> of ${N}`; $('pg').value = n; } else draw(); }, 90); draw(0); }
+$('rule').addEventListener('change', (e) => apply(e.target.value));
+$('ex').addEventListener('change', (e) => { const id = e.target.closest('li').dataset.id; ex.find((x) => x[0] === id)[1] = e.target.value; draw(); });
+$('ex').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const id = b.closest('li').dataset.id, keep = [...ex]; ex = ex.filter((x) => x[0] !== id); list(); document.querySelector('[data-ui-menu="pick"]').focus(); ui.toast(`${w(id).t} follows the main rule`, { action: 'Undo', onAction() { ex = keep; list(id); } }); });
+$('pl').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (!b) return; ui.hide($('pick')); ex.push([b.dataset.id, rule === 'no' ? 'yes' : 'no']); list(); setTimeout(() => $('ex').querySelector(`[data-id="${b.dataset.id}"] select`).focus(), 30); });
+list();
+</script>
+</body>
+</html>
