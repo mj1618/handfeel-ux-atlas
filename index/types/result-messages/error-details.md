@@ -83,4 +83,5 @@ One column. Labels stand above their values. The reference goes on its own line 
 - [Section error with retry](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/one-part-failed.md) in Error and no-access pages: Only the failed block shows an error and Try again; the rest still works.
 - [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
 - [Need help blocks and help menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.md): Find somebody or something that helps, right where people get stuck.
+- Alternative to [Error code reference](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/error-code-pages.md) in Documentation pages: Paste a code or a whole error message: what it means, the usual causes in order, and each fix.
 - Alternative to [Large result panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages/result-panel.md): A big coloured box on top of the page says how it ended, with a reference number.

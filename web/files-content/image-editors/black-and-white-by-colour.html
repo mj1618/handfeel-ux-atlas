@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black and white with a slider per colour</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); } .defs { position: absolute; }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); display: grid; grid-template-columns: minmax(0, 1fr) 304px; grid-template-areas: "top top" "stage side" "foot foot"; }
+  .ed__top { grid-area: top; display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); } .ed__top > div { flex: 1; min-width: 0; } .ed__top h1 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; } .ed__top p { margin: 0; overflow-wrap: anywhere; }
+  .stage { grid-area: stage; min-width: 0; background: var(--surface-2); padding: 24px; display: grid; place-items: center; align-content: center; min-height: 500px; }
+  .side { grid-area: side; min-width: 0; border-left: 1px solid var(--line); padding: 20px; display: grid; gap: 24px; align-content: start; } .side h2 { font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); margin: 0 0 8px; }
+  .ed__foot { grid-area: foot; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--surface); border-radius: 0 0 var(--r-lg) var(--r-lg); } .ed__foot p { flex: 1 1 200px; margin: 0; min-width: 0; }
+  .pic { display: block; width: 100%; height: 100%; }
+  @media (max-width: 859px) { body { padding: 0; } .ed { border: 0; border-radius: 0; grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "stage" "side" "foot"; } .stage { min-height: 0; padding: 16px; } .side { border-left: 0; border-top: 1px solid var(--line); padding: 16px; } .ed__foot { position: sticky; bottom: 0; z-index: 5; border-radius: 0; } .ed__foot p { flex-basis: 100%; } .ed__foot .ui-btn { flex: 1; } }
+  .ed { grid-template-areas: "top top" "stage side" "from side" "foot foot"; grid-template-rows: auto 1fr auto auto; } .stage { min-height: 0; padding-bottom: 12px; } .from { grid-area: from; min-width: 0; background: var(--surface-2); padding: 0 24px 24px; } .from fieldset { max-width: 648px; margin: 0 auto; }
+  .photo { position: relative; width: min(100%, 648px); aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; touch-action: none; cursor: ns-resize; } .photo canvas { display: block; width: 100%; height: 100%; }
+  .tag { position: absolute; z-index: 1; display: flex; align-items: center; gap: 8px; transform: translate(-50%, -50%); padding: 6px 12px; border-radius: 99px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: var(--lh-13); font-weight: var(--fw-medium); white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; } .tag i, .dot { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--surface); } .tag .ui-icon { width: 16px; height: 16px; }
+  .under { width: min(100%, 648px); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; margin-top: 12px; } .under p { margin: 0; flex: 1 1 200px; }
+  .looks { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px 8px; } .looks label { position: relative; display: grid; gap: 4px; font-size: var(--fs-12); line-height: var(--lh-12); text-align: center; cursor: pointer; } .looks input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; z-index: 1; } .looks canvas { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: var(--r-md); } .looks label:has(:checked) canvas { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); } .looks label:has(:checked) { font-weight: var(--fw-strong); } .looks label:has(:focus-visible) canvas { outline: 3px solid var(--accent); outline-offset: 5px; }
+  .mix { display: grid; gap: 4px; } .row { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 8px; align-items: center; padding: 3px 8px 3px 0; border-radius: var(--r-md); } .row.is-on { background: var(--wash-accent); } .eye { width: 32px; height: 32px; padding: 0; border: 0; background: none; border-radius: 50%; display: grid; place-items: center; cursor: pointer; } .eye .dot { width: 18px; height: 18px; border: 0; } .eye[aria-pressed="true"] .dot { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); } .row .ui-label { display: flex; justify-content: space-between; font-weight: var(--fw-regular); } .row output { color: var(--text-muted); }
+  .side .ui-heading { margin: 0; } .side .ui-heading h2 { margin: 0; } .side p { margin: 0; }
+  @media (max-width: 859px) { .ed { grid-template-areas: "top" "stage" "from" "side" "foot"; grid-template-rows: none; } .from { padding: 16px; background: var(--surface); border-top: 1px solid var(--line); } .stage { position: sticky; top: 0; z-index: 4; padding: 0 0 8px; } .photo { border-radius: 0; width: min(100%, 50vh); } .under { padding: 0 16px; margin-top: 8px; } .looks { display: flex; overflow-x: auto; margin: 0 -16px; padding: 6px 16px 8px; gap: 12px; } .looks label { flex: 0 0 96px; } .row { grid-template-columns: 44px minmax(0, 1fr); } .eye { width: 44px; height: 44px; } .ed__foot p { display: none; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><div><h1>Black and white</h1><p class="ui-small ui-muted">table-lamp.jpg, 4,000 × 3,000 pixels</p></div>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-tip-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button></header>
+  <section class="stage" aria-label="Photo">
+    <div class="photo" id="photo"><canvas id="cv" width="1000" height="750" role="img" aria-label="Table lamp, two mugs, a plant and a parcel in black and white"></canvas><div class="tag" id="tag" hidden></div></div>
+    <div class="under"><p class="ui-small ui-muted" id="hint">Drag up on a colour to make it lighter, down for darker.</p><button class="ui-btn ui-btn--toggle" id="orig" type="button" data-ui-press aria-pressed="false">Show in colour</button></div>
+  </section>
+  <section class="from" aria-label="Starting points"><fieldset class="ui-choices" style="display:block"><legend style="margin-bottom:8px">Start from</legend><div class="looks" id="looks"></div></fieldset></section>
+  <section class="side" aria-label="Tools">
+    <div><div class="ui-heading" style="margin-bottom:8px"><h2>How light each colour becomes</h2></div><div class="mix" id="mix"></div><p class="ui-small ui-muted" style="margin-top:8px">No purple or pink in this photo.</p></div>
+    <div class="ui-field"><label class="ui-label" for="con">Contrast <output class="ui-label__hint ui-num" id="con-o"></output></label><input class="ui-range" type="range" id="con" min="-50" max="50"></div>
+    <div><h2 id="tl">Tone</h2><span class="ui-segment" role="group" aria-labelledby="tl" id="tone"><button type="button" data-value="none">Neutral</button><button type="button" data-value="warm">Warm</button><button type="button" data-value="cool">Cool</button></span></div>
+  </section>
+  <footer class="ed__foot"><p class="ui-small ui-muted" id="note">The colours are kept, so you can come back and change this.</p><button class="ui-btn" id="reset" type="button">Start again</button><button class="ui-btn ui-btn--primary" id="save" type="button">Save photo</button></footer>
+</main>
+<script>
+/* The drawn sample photo, 1200 by 900 units for 4000 by 3000 pixels. A photo keeps its colours in every theme, so they do not come from the theme. */
+const C = { wall: [222, 214, 200], wall2: [190, 180, 164], sun: [255, 246, 224], table: [186, 138, 92], table2: [150, 104, 64], grain: [132, 88, 52], lamp: [38, 92, 104], stem: [178, 140, 74], stem2: [120, 90, 42], card: [202, 162, 114], card2: [170, 128, 82], card3: [220, 184, 138], tape: [228, 212, 180], paper: [250, 249, 246], ink: [40, 38, 36], shade: [60, 40, 24], glow: [255, 226, 160] };
+const tone = (v) => `rgb(${v})`, of = (k) => tone(C[k]);
+document.body.insertAdjacentHTML('afterbegin', `<svg class="defs" width="0" height="0" aria-hidden="true"><defs>
+<linearGradient id="g-wall" x1="0" x2="1" y2=".6"><stop offset="0" stop-color="${of('sun')}" stop-opacity=".55"/><stop offset="1" stop-color="${of('wall2')}" stop-opacity=".55"/></linearGradient>
+<linearGradient id="g-table" x2="0" y2="1"><stop offset="0" stop-color="${of('table')}"/><stop offset="1" stop-color="${of('table2')}"/></linearGradient>
+<linearGradient id="g-round" x2="1"><stop offset="0" stop-color="${of('paper')}" stop-opacity=".28"/><stop offset=".35" stop-color="${of('paper')}" stop-opacity=".06"/><stop offset="1" stop-color="${of('ink')}" stop-opacity=".42"/></linearGradient>
+<linearGradient id="g-stem" x2="1"><stop offset="0" stop-color="${of('stem')}"/><stop offset=".3" stop-color="${of('glow')}"/><stop offset="1" stop-color="${of('stem2')}"/></linearGradient>
+<g id="ph-bg"><path d="M-80-80h1360v730H-80z" style="fill:var(--ph-wall, ${of('wall')})"/><path d="M-80-80h1360v730H-80z" fill="url(#g-wall)"/><path d="M620-80h190L560 650H370zM860-80h150L760 650H610z" fill="${of('sun')}" opacity=".42"/><path d="M-80 645h1360v340H-80z" fill="url(#g-table)"/><path d="M-80 645h1360v7H-80z" fill="${of('sun')}" opacity=".35"/><path d="M-80 700q500 14 1360-4M-80 772q640-16 1360 10M-80 850q420 16 1360-6" fill="none" stroke="${of('grain')}" stroke-width="3" opacity=".35"/></g>
+<g id="ph-box"><ellipse cx="970" cy="772" rx="205" ry="20" fill="${of('shade')}" opacity=".38"/><path d="M790 500h340v270H790z" fill="${of('card')}"/><path d="M790 500l44-46h252l44 46z" fill="${of('card3')}"/><path d="M930 454h60l6 46v270h-72V500z" fill="${of('tape')}" opacity=".75"/><path d="M1092 500h38v270h-38z" fill="${of('card2')}" opacity=".55"/><path d="M818 560h196v132H818z" fill="${of('paper')}"/><g fill="${of('ink')}" font-family="Arial, sans-serif" font-size="19"><text x="830" y="586" font-weight="700">Imogen Hart</text><text x="830" y="610">14 Station Street</text><text x="830" y="633">Tel. 555 0148</text><path d="M830 648h5v32h-5zM839 648h2v32h-2zM846 648h7v32h-7zM858 648h3v32h-3zM866 648h8v32h-8zM879 648h2v32h-2zM886 648h5v32h-5zM896 648h8v32h-8zM910 648h3v32h-3zM918 648h6v32h-6zM930 648h2v32h-2zM937 648h7v32h-7z"/></g></g>
+<g id="ph-lamp-shadow"><ellipse cx="452" cy="756" rx="150" ry="17" fill="${of('shade')}" opacity=".45"/></g>
+<g id="ph-lamp"><path d="M424 420h14v310h-14z" fill="url(#g-stem)"/><circle cx="431" cy="560" r="17" fill="url(#g-stem)"/><path d="M330 742q0-34 101-36 101 2 101 36v10q-101 16-202 0z" style="fill:var(--ph-lamp, ${of('lamp')})"/><path d="M330 742q0-34 101-36 101 2 101 36v10q-101 16-202 0z" fill="url(#g-round)"/><path d="M352 196h158l66 228q-145 22-290 0z" style="fill:var(--ph-lamp, ${of('lamp')})"/><path d="M352 196h158l66 228q-145 22-290 0z" fill="url(#g-round)"/><path d="M286 424q145 22 290 0l-3-12q-142 20-284 0z" fill="${of('glow')}" opacity=".9"/><path d="M352 196h158l2 9H350z" fill="${of('glow')}" opacity=".6"/><path d="M478 716l22 12-12 5 20 9" fill="none" stroke="${of('paper')}" stroke-width="4"/></g>
+</defs></svg>`);
+/** The whole photo. The camera was held a little crooked: tilt puts that in. */
+const scene = ({ box = true, tilt = -2.4, style = '' } = {}) => `<g style="${style}" transform="rotate(${tilt} 600 450) scale(1.05) translate(-28 -22)"><use href="#ph-bg"/>${box ? '<use href="#ph-box"/>' : ''}<use href="#ph-lamp-shadow"/><use href="#ph-lamp"/></g>`;
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n)), fmt = (n) => Math.round(n).toLocaleString('en');
+/** Undo and redo for the whole edit. `get` returns the state, `set` puts one back and draws it. */
+const steps = { past: [], next: [], get: null, set: null, start: '',
+  begin(get, set) { this.get = () => JSON.stringify(get()); this.set = (s) => { set(JSON.parse(s)); this.show(); }; this.last = this.start = this.get(); this.show(); },
+  mark() { const now = this.get(); if (now === this.last) return; this.past.push(this.last); this.next = []; this.last = now; this.show(); },
+  go(from, to, word) { if (!from.length) return; to.push(this.last); this.last = from.pop(); this.set(this.last); ui.say(word); },
+  undo() { this.go(this.past, this.next, 'Undone'); }, redo() { this.go(this.next, this.past, 'Done again'); },
+  reset() { if (this.last === this.start) return; this.past.push(this.last); this.next = []; this.last = this.start; this.set(this.last); },
+  show() { for (const [id, off] of [['undo', !this.past.length], ['redo', !this.next.length], ['reset', this.last === this.start]]) { const b = document.getElementById(id); if (b) { const had = document.activeElement === b; b.disabled = off; if (off && had) $('.stage [tabindex="0"], .stage button')?.focus(); } } } };
+$('#undo')?.addEventListener('click', () => steps.undo()); $('#redo')?.addEventListener('click', () => steps.redo()); $('#reset')?.addEventListener('click', () => { steps.reset(); ui.toast('Back to the original', { action: 'Undo', onAction: () => steps.undo() }); });
+addEventListener('keydown', (e) => { if (e.target.matches('textarea, input:not([type=range]):not([type=radio]):not([type=checkbox])')) return; if (ui.isKey(e, 'mod+shift+z')) { e.preventDefault(); steps.redo(); } else if (ui.isKey(e, 'mod+z')) { e.preventDefault(); steps.undo(); } });
+/** Drag with mouse, pen or finger. `move` gets the way from the start, in pixels of the screen. */
+function dragging(el, start, move, end) { el.addEventListener('pointerdown', (e) => { if (e.button) return; const go = start(e); if (go === false) return; e.preventDefault(); el.setPointerCapture(e.pointerId); const x = e.clientX, y = e.clientY;
+  const m = (ev) => move(ev.clientX - x, ev.clientY - y, ev), u = (ev) => { el.removeEventListener('pointermove', m); el.removeEventListener('pointerup', u); el.removeEventListener('pointercancel', u); end?.(ev); };
+  el.addEventListener('pointermove', m); el.addEventListener('pointerup', u); el.addEventListener('pointercancel', u); }); }
+/* Colours by hue. Only the ones this photo holds get a slider. */
+const BANDS = [['red', 'Red', 0, [196, 48, 44]], ['orange', 'Orange', 30, [206, 128, 62]], ['yellow', 'Yellow', 52, [228, 190, 48]], ['green', 'Green', 118, [82, 138, 82]], ['teal', 'Teal', 190, [38, 108, 122]], ['blue', 'Blue', 222, [58, 92, 160]], ['purple', 'Purple', 275, [120, 70, 160]], ['pink', 'Pink', 325, [214, 90, 160]]], USED = BANDS.slice(0, 6);
+const mixOf = (...v) => Object.fromEntries(USED.map(([id], i) => [id, v[i]]));
+const LOOKS = [['plain', 'Even', mixOf(0, 0, 0, 0, 0, 0), 0], ['yellowf', 'Yellow filter', mixOf(10, 15, 35, 10, -15, -35), 6], ['redf', 'Red filter', mixOf(60, 40, 25, -35, -55, -65), 14], ['greenf', 'Green filter', mixOf(-40, -10, 15, 50, 5, -25), 6], ['soft', 'Soft film', mixOf(10, 20, 15, 20, 25, 20), -22], ['hard', 'Hard film', mixOf(-20, 10, 30, -25, -30, -30), 34]];
+const START = { look: 'plain', mix: LOOKS[0][2], con: 0, tone: 'none' };
+let s = JSON.parse(JSON.stringify(START)), only = '', colour = false, spot = null, data = null;
+const mug = (x, y, z, c) => `<g transform="translate(${x} ${y}) scale(${z})"><ellipse cy="124" rx="150" ry="14" fill="${of('shade')}" opacity=".35"/><path d="M126-70q76-6 62 66-14 66-84 66" fill="none" stroke="${tone(c)}" stroke-width="28"/><path d="M-130-120h260l-16 220q-4 30-34 30h-160q-30 0-34-30z" fill="${tone(c)}"/><path d="M-130-120h260l-16 220q-4 30-34 30h-160q-30 0-34-30z" fill="url(#g-round)"/></g>`;
+const leaf = (r, l) => `<path transform="rotate(${r})" d="M0 0Q-34 ${-l * .55} 0 ${-l}Q34 ${-l * .55} 0 0z" fill="${tone([82, 138, 82])}"/><path transform="rotate(${r})" d="M0 0V${-l * .9}" stroke="${tone([56, 102, 60])}" stroke-width="3"/>`;
+const plant = `<g transform="translate(180 600)">${[-52, 50, -26, 28, 0].map((r, i) => leaf(r, 190 + i * 22)).join('')}<path d="M-62 0H62L48 128H-48z" fill="${tone([236, 232, 224])}"/><path d="M-62 0H62L48 128H-48z" fill="url(#g-round)"/></g>`;
+const PHOTO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1000" height="750"><defs>${$('.defs defs').innerHTML}</defs>${scene({ tilt: 0 })}${plant}${mug(672, 690, .62, [196, 48, 44])}${mug(256, 800, .56, [228, 190, 48])}${mug(600, 810, .56, [58, 92, 160])}</svg>`;
+/** For each pixel once: how light it is, how strong its colour, and which two colours it lies between. */
+function read(src, w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(src, 0, 0, w, h); const px = x.getImageData(0, 0, w, h).data, n = w * h, o = { w, h, px, y: new Float32Array(n), sat: new Float32Array(n), a: new Uint8Array(n), b: new Uint8Array(n), t: new Float32Array(n) };
+  for (let i = 0; i < n; i++) { const r = px[i * 4], g = px[i * 4 + 1], b = px[i * 4 + 2], hi = Math.max(r, g, b), lo = Math.min(r, g, b), d = hi - lo; o.y[i] = .299 * r + .587 * g + .114 * b; o.sat[i] = Math.min(1, (d / 255) * 1.7); let u = d ? (hi === r ? ((g - b) / d + 6) % 6 : hi === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60 : 0; let k = 7; for (let j = 0; j < 8; j++) if (u >= BANDS[j][2]) k = j; const next = (k + 1) % 8, span = (BANDS[next][2] - BANDS[k][2] + 360) % 360; o.a[i] = k; o.b[i] = next; o.t[i] = ((u - BANDS[k][2] + 360) % 360) / span; }
+  return o; }
+function paint(cv, d, v, where = '') { const x = cv.getContext('2d'), img = x.createImageData(d.w, d.h), out = img.data, m = BANDS.map(([id]) => (v.mix[id] ?? 0) / 100), c = 1 + v.con / 60, tint = { none: [1, 1, 1], warm: [1.05, .99, .87], cool: [.92, .99, 1.07] }[v.tone], show = BANDS.findIndex(([id]) => id === where);
+  for (let i = 0, n = d.w * d.h; i < n; i++) { const f = (m[d.a[i]] * (1 - d.t[i]) + m[d.b[i]] * d.t[i]) * d.sat[i]; let g = d.y[i]; g += f > 0 ? f * (255 - g) * .85 : f * g * .95; g = (g - 118) * c + 118; const p = i * 4;
+    const near = show < 0 ? 0 : d.sat[i] > .22 ? (d.a[i] === show ? 1 - d.t[i] : d.b[i] === show ? d.t[i] : 0) : 0;
+    if (near > .5) { out[p] = d.px[p]; out[p + 1] = d.px[p + 1]; out[p + 2] = d.px[p + 2]; } else { if (show >= 0) g = g * .55 + 100; out[p] = g * tint[0]; out[p + 1] = g * tint[1]; out[p + 2] = g * tint[2]; } out[p + 3] = 255; }
+  x.putImageData(img, 0, 0); }
+$('#looks').innerHTML = LOOKS.map(([id, n]) => `<label><input type="radio" name="look" value="${id}"><canvas width="120" height="90" aria-hidden="true"></canvas><span>${n}</span></label>`).join('');
+$('#mix').innerHTML = USED.map(([id, n, , c]) => `<div class="row" data-r="${id}"><button class="eye" type="button" data-eye="${id}" aria-pressed="false" aria-label="Show where ${n.toLowerCase()} is" data-ui-tip="Show where" data-ui-tip-side="left"><span class="dot" style="background:${tone(c)}"></span></button><div><label class="ui-label" for="m-${id}"><span>${n}</span><output class="ui-num" id="o-${id}"></output></label><input class="ui-range" type="range" id="m-${id}" data-m="${id}" min="-100" max="100"></div></div>`).join('');
+const sign = (n) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0'), word = (n) => (n > 0 ? `${n} lighter` : n < 0 ? `${-n} darker` : 'unchanged');
+let asked = 0; const picture = () => { if (!data || asked) return; asked = requestAnimationFrame(() => { asked = 0; const cv = $('#cv'); if (colour) cv.getContext('2d').drawImage(PIC, 0, 0, cv.width, cv.height); else paint(cv, data, s, only); }); };
+function draw() { const l = $(`#looks input[value="${s.look}"]`); $$('#looks input').forEach((i) => { i.checked = i === l; });
+  for (const [id] of USED) { const r = $(`#m-${id}`); r.value = s.mix[id]; r.setAttribute('aria-valuetext', word(s.mix[id])); $(`#o-${id}`).textContent = sign(s.mix[id]); $(`[data-eye="${id}"]`).setAttribute('aria-pressed', only === id); $(`[data-r="${id}"]`).classList.toggle('is-on', spot?.id === id); }
+  $('#con').value = s.con; $('#con-o').textContent = sign(s.con); $$('#tone button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === s.tone)); $('#orig').setAttribute('aria-pressed', colour);
+  const t = $('#tag'); t.hidden = !spot || colour; if (spot) { const b = BANDS.find((x) => x[0] === spot.id); t.style.left = `${clamp(spot.x, 12, 88)}%`; t.style.top = `${clamp(spot.y, 6, 94)}%`; t.innerHTML = b ? `<i style="background:${tone(b[3])}"></i>${b[1]} ${sign(s.mix[b[0]] ?? 0)}${ui.icon('up-down', 'sm')}` : 'Already grey. Use Contrast'; } picture(); }
+const saved = (on) => { const b = $('#save'); b.innerHTML = on ? `${ui.icon('check')}Saved` : 'Save photo'; b.classList.toggle('ui-btn--done', on); b.classList.toggle('ui-btn--primary', !on); on ? b.setAttribute('aria-disabled', 'true') : b.removeAttribute('aria-disabled'); $('#note').textContent = on ? 'Saved in black and white. The colours are still kept.' : 'The colours are kept, so you can come back and change this.'; };
+const touch = () => { steps.mark(); saved(false); };
+const same = () => { const l = LOOKS.find(([, , m, c]) => c === s.con && USED.every(([id]) => m[id] === s.mix[id])); s.look = l ? l[0] : ''; };
+$('#looks').onchange = (e) => { const l = LOOKS.find((x) => x[0] === e.target.value); s = { ...s, look: l[0], mix: { ...l[2] }, con: l[3] }; spot = null; only = ''; colour = false; draw(); touch(); };
+$('#mix').addEventListener('input', (e) => { const n = +e.target.value; s.mix[e.target.dataset.m] = Math.abs(n) < 3 ? 0 : n; if (spot?.id !== e.target.dataset.m) spot = null; colour = false; same(); draw(); }); $('#mix').addEventListener('change', touch);
+$('#mix').addEventListener('dblclick', (e) => { const k = e.target.dataset.m; if (k) { s.mix[k] = 0; same(); draw(); touch(); } });
+$('#mix').addEventListener('click', (e) => { const b = e.target.closest('[data-eye]'); if (!b) return; only = only === b.dataset.eye ? '' : b.dataset.eye; colour = false; spot = null; draw(); });
+$('#con').oninput = (e) => { s.con = +e.target.value; same(); draw(); }; $('#con').onchange = touch;
+$('#tone').addEventListener('ui:change', (e) => { s.tone = e.target.dataset.value; draw(); touch(); });
+$('#orig').addEventListener('click', () => setTimeout(() => { colour = $('#orig').ariaPressed === 'true'; only = ''; draw(); }));
+/** The colour under the pointer: the mean of a few pixels, so a thin line is not caught by accident. */
+function under(e) { const r = $('#cv').getBoundingClientRect(), X = (e.clientX - r.left) / r.width, Y = (e.clientY - r.top) / r.height, sum = {}; let grey = 0, n = 0; for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const x = clamp(Math.round(X * data.w) + dx, 0, data.w - 1), y = clamp(Math.round(Y * data.h) + dy, 0, data.h - 1), i = y * data.w + x; n++; if (data.sat[i] < .07) { grey++; continue; } const k = data.t[i] < .5 ? data.a[i] : data.b[i]; sum[k] = (sum[k] ?? 0) + data.sat[i]; } const k = Object.keys(sum).sort((a, b) => sum[b] - sum[a])[0]; return { id: k === undefined || grey > n / 2 ? '' : BANDS[k][0], x: X * 100, y: Y * 100 }; }
+let from; dragging($('#photo'), (e) => { if (!data) return false; colour = false; only = ''; spot = under(e); from = s.mix[spot.id]; draw(); if (from === undefined) ui.say('Already grey. Use Contrast'); }, (dx, dy) => { if (from === undefined) return; const v = clamp(Math.round(from - dy * .7), -100, 100); s.mix[spot.id] = Math.abs(v) < 3 ? 0 : v; same(); draw(); }, () => { if (from === undefined) return; touch(); ui.say(`${BANDS.find((b) => b[0] === spot.id)[1]} ${word(s.mix[spot.id])}`); });
+$('#save').onclick = () => { if ($('#save').ariaDisabled !== 'true') { saved(true); spot = null; only = ''; colour = false; draw(); ui.say('Saved'); } };
+steps.begin(() => s, (x) => { s = x; spot = null; saved(false); draw(); });
+document.addEventListener('ui:state', () => { spot = null; only = ''; colour = false; saved(false);
+  if (ui.state === 'default') { s = { look: '', mix: mixOf(55, 0, 40, 25, -45, -30), con: 6, tone: 'none' }; spot = { id: 'teal', x: 35.5, y: 36 }; }
+  if (ui.state === 'red-filter') s = { look: 'redf', mix: { ...LOOKS[2][2] }, con: 14, tone: 'none' };
+  if (ui.state === 'even') s = JSON.parse(JSON.stringify(START)); if (ui.state === 'in-colour') { s = { look: '', mix: mixOf(55, 0, 40, 25, -45, -30), con: 6, tone: 'none' }; colour = true; }
+  if (ui.state === 'one-colour') { s = { look: '', mix: mixOf(55, 0, 40, 25, -45, -30), con: 6, tone: 'none' }; only = 'red'; }
+  draw(); steps.mark(); if (ui.state === 'saved') { s = { look: 'hard', mix: { ...LOOKS[5][2] }, con: 34, tone: 'warm' }; draw(); steps.mark(); saved(true); } });
+const PIC = new Image(); PIC.onload = () => { data = read(PIC, 1000, 750); const small = read(PIC, 120, 90); $$('#looks canvas').forEach((c, i) => paint(c, small, { mix: LOOKS[i][2], con: LOOKS[i][3], tone: 'none' })); draw(); };
+PIC.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(PHOTO)}`;
+draw();
+</script>
+</body>
+</html>

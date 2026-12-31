@@ -3,7 +3,7 @@
 
 Choose what the server will run, such as a website or a shop. Size and software follow.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who start their first server, and teams who want everybody to use the same few kinds

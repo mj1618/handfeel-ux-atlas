@@ -3,7 +3,7 @@
 
 One title fills the screen with the reason for it. Play it, or press Something else.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who cannot decide, small catalogues, and evenings with little time

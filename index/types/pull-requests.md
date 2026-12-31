@@ -4,7 +4,7 @@
 See which code changes wait for you, what blocks them, and take them in.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: pull request list, merge request list, merge box, merge checks, checks list, commit and merge box, merge checks widget, ready to merge, merge request reports, auto-merge, merge queue, AI code review, AI change summary on a pull request, review requests, PR inbox.
+7 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: pull request list, merge request list, merge box, merge checks, checks list, commit and merge box, merge checks widget, ready to merge, merge request reports, auto-merge, merge queue, AI code review, AI change summary on a pull request, review requests, PR inbox, merge conflict, merge conflict resolver, resolve conflicts, three-way merge, merge editor, ours and theirs.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If checks or approvals take longer than people want to wait: **Merge when ready (auto-merge)** (`merge-when-ready`). One press now, and the change goes in by itself later.
 - If reviewers do not know the change yet, or it touches many files: **AI summary on top of a pull request** (`ai-summary`). Two sentences say what changes, and three places say where to start.
 - If you want mistakes found before a person looks: **AI review comments on lines** (`ai-line-comments`). Each remark stands at its line, with a correction that takes one press.
+- If a change and main touched the same lines in several places: **Merge conflict editor** (`solve-conflicts`). Each place gets its choice, a count says what is left, and the result can still be typed.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Pull request list | What is open? | All changes | Titles and failed checks | Filter, open one | Low |
 | Review inbox (your turn first) | What do I do now? | Changes that involve me | How many wait for me | Review | Medium: whose turn it is |
 | Merge box with a list of checks | Can it go in? | One change | What is left | Merge | Medium |
+| Merge conflict editor | Which lines do we keep? | Files with conflicts | How many are left | Use this side | High: comparing, saving a commit |
 | AI summary on top of a pull request | What is this about? | One change | Two plain sentences | Next place | High: AI, links to lines |
 | Merge when ready (auto-merge) | Do I have to wait? | One change | The steps still to come | Merge when ready | High: queue, messages |
 | AI review comments on lines | Is something wrong? | Single lines | The first likely bug | Use this change | High: AI, commits |
@@ -44,17 +46,22 @@ Changes grouped by who has to act: your turn on top, one button for each. Best f
 A box says how many things are left, one row for each, and holds the Merge button. Best for: The end of every pull request page. Avoid when: The wait is long and nobody wants to come back. Offer “Merge when ready” in the same place.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pull-requests/merge-box.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/pull-requests/previews/merge-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/pull-requests/previews/merge-box-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/pull-requests/merge-box.html)
 
-### 4. AI summary on top of a pull request (`ai-summary`)
+### 4. Merge conflict editor (`solve-conflicts`)
+
+Your lines, theirs and the result side by side. Press one side, both, or type your own. Best for: Several conflicts in one or more files, solved in the browser by the person who knows the change. Avoid when: One line differs: the merge box can ask for it. Or whole files were rewritten on both sides: that needs the code editor and its tests.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pull-requests/solve-conflicts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/pull-requests/previews/solve-conflicts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/pull-requests/previews/solve-conflicts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/pull-requests/solve-conflicts.html)
+
+### 5. AI summary on top of a pull request (`ai-summary`)
 
 Two plain sentences on what changes, then three places to look at first. Best for: Changes of 3 to 50 files, and reviewers who do not know this part of the code. Avoid when: The change is a few lines. Reading them is faster than reading about them.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pull-requests/ai-summary.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/pull-requests/previews/ai-summary.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/pull-requests/previews/ai-summary-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/pull-requests/ai-summary.html)
 
-### 5. Merge when ready (auto-merge) (`merge-when-ready`)
+### 6. Merge when ready (auto-merge) (`merge-when-ready`)
 
 Press once now; the change goes in by itself when checks, approval and its turn are done. Best for: Teams whose checks take minutes or hours, or who merge many changes a day. Avoid when: Checks take seconds, or a person should pick the moment, such as before a holiday.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pull-requests/merge-when-ready.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/pull-requests/previews/merge-when-ready.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/pull-requests/previews/merge-when-ready-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/pull-requests/merge-when-ready.html)
 
-### 6. AI review comments on lines (`ai-line-comments`)
+### 7. AI review comments on lines (`ai-line-comments`)
 
 AI remarks stand under the line they are about, each with a correction to accept. Best for: A first look before a person reviews, so people talk about the idea and not about slips. Avoid when: The team has not agreed on what the AI should remark on. It will be ignored after a week.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pull-requests/ai-line-comments.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/pull-requests/previews/ai-line-comments.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/pull-requests/previews/ai-line-comments-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/pull-requests/ai-line-comments.html)
@@ -69,6 +76,7 @@ AI remarks stand under the line they are about, each with a correction to accept
 - An AI summary that stays after new commits. Say from which version it is and offer to write it again.
 - AI remarks that count as an approval. Say on the page that a person still has to look.
 - Twenty AI remarks on spelling. The likely bug has to be first, the rest must be easy to hide.
+- Conflicts named “ours” and “theirs”. Nobody remembers which is which. Name the branch and the person.
 
 ## Often used with it
 

@@ -3,7 +3,7 @@
 
 Shows how far the film is. Copy the link or address the email while you wait.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The last step of any video, audio or design tool that takes longer than a few seconds to make a file
@@ -79,4 +79,5 @@ The picture on top, the three ways below. A finished file goes to the share shee
 - [Inline progress bar with count](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/count-in-place.md) in Progress and long jobs: A bar where you pressed the button, with "340 of 1,250" and the time left.
 - [Notify when ready](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/ready-later.md) in Progress and long jobs: You ask for a file and leave. An email tells you when it is ready to download.
 - [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
+- Alternative to [Make a video smaller](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/smaller-file-with-estimate.md) in Export in many sizes and formats: Say how large the file may be, or slide the quality. See size, time and a sample first.
 - Alternative to [Render queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/render-queue.md) in Export in many sizes and formats: Exports waiting, being made, ready or failed, in one list that you can reorder.

@@ -3,7 +3,7 @@
   "name": "Number, money and slider fields",
   "section": "inputs",
   "job": "Let someone enter a number, an amount of money or a range.",
-  "summary": "Number and money inputs, steppers, cases and pieces, tally, sliders, preset amounts, splits, measures, pay, ranges.",
+  "summary": "Number and money inputs, steppers, two-part readings, cases, tally, sliders, preset amounts, splits, measures, pay.",
   "usefulness": 88,
   "aka": [
     "stepper",
@@ -81,7 +81,12 @@
     "fractional slider",
     "scrub speed by distance",
     "variable speed scrubbing",
-    "slow scrubbing"
+    "slow scrubbing",
+    "blood pressure field",
+    "two-part number",
+    "paired number input",
+    "systolic and diastolic",
+    "reading field"
   ],
   "tags": [
     "number",
@@ -96,7 +101,9 @@
     "salary",
     "pay rate",
     "case pack",
-    "precision"
+    "precision",
+    "reading",
+    "blood pressure"
   ],
   "decide": [
     {
@@ -183,6 +190,11 @@
       "if": "An exact place has to be found on a very long scale, by ear or by eye",
       "use": "slider-that-slows-down",
       "because": "Pulling away from the line slows the handle down, so one drag finds the area and then the second."
+    },
+    {
+      "if": "Two numbers are one reading, such as 120 over 80",
+      "use": "two-part-reading",
+      "because": "They are typed in one go, checked against each other and saved together."
     }
   ],
   "compare": {
@@ -330,6 +342,14 @@
         "Yes, while dragging",
         "Very good, thumb pulls down",
         "Medium: own slider"
+      ],
+      "two-part-reading": [
+        "Yes, both in one go",
+        "Yes, but never half",
+        "No",
+        "Yes, against normal ranges",
+        "Number keypad, moves on itself",
+        "Medium: jumping, paste, limits"
       ]
     }
   },
@@ -345,7 +365,8 @@
     "Three boxes with one unit menu for length, width and height",
     "Metric or Imperial as one switch for the whole page, when all fields change together",
     "Shares as parts (2 to 1 to 1) or as money instead of percent",
-    "A range of a fixed length, without handles at its ends"
+    "A range of a fixed length, without handles at its ends",
+    "Another pair in the same frame: a match result 3 : 1, tyre pressure front and rear, a fraction"
   ],
   "pitfalls": [
     "A press that drops the cursor inside the old number: typing 389 into 1,240.50 gives 3891,240.50. Select it all on the first press",
@@ -373,7 +394,8 @@
     "A slider with stops whose spoken value is the number of the stop, \"3\", and not \"50 people\"",
     "A range that gets shorter when it is pushed against the end of the scale. It has to stop there and keep its length",
     "A stepper for cases that shows only \"3\". Say 3 cases, 36 pieces",
-    "A slow handle that jumps to the finger when the drag ends, so the exact place is lost"
+    "A slow handle that jumps to the finger when the drag ends, so the exact place is lost",
+    "Two loose boxes for one reading. People save half of it, and nobody notices that the numbers are the wrong way round."
   ],
   "usedIn": [
     "product-editors",
@@ -395,7 +417,9 @@
     "line-items",
     "table-filters",
     "choice-lists",
-    "segmented-controls"
+    "segmented-controls",
+    "home-health-readings",
+    "vital-signs"
   ],
   "sources": [
     {
@@ -718,6 +742,14 @@
       "url": "https://www.w3.org/WAI/ARIA/apg/patterns/slider/",
       "publisher": "W3C",
       "howUsed": "Arrow keys for one step, Page Up and Page Down for larger ones, Home and End.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Understanding Blood Pressure Readings",
+      "url": "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings",
+      "publisher": "American Heart Association",
+      "howUsed": "The five ranges for the upper and the lower number, and what to do when a reading is severe; a checker that takes both numbers",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -2653,6 +2685,123 @@
         "support",
         "education",
         "any"
+      ]
+    },
+    {
+      "id": "two-part-reading",
+      "name": "Two-part reading (120 over 80)",
+      "usefulness": 26,
+      "idea": "Two joined boxes hold one reading; the cursor moves on by itself and both are checked together.",
+      "bestFor": "Blood pressure above all, and every measure that people say as a pair: \"one twenty over eighty\".",
+      "avoidWhen": "The two numbers also make sense alone, such as width and height. Then give each its own label.",
+      "tradeoffs": {
+        "gains": [
+          "Five digits and Enter save a reading, without a press in between",
+          "Half a reading or two swapped numbers cannot be saved",
+          "The pair is judged as a pair: the worse of the two counts"
+        ],
+        "costs": [
+          "Moving on by itself must stay out of the way when somebody corrects",
+          "Limits and ranges need a source and somebody who keeps them right"
+        ]
+      },
+      "seenIn": [
+        "Blood pressure diaries and clinic records",
+        "The calculator of the American Heart Association takes both numbers together"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "One label for both: \"Blood pressure\"",
+          "One frame around two boxes with a slash between them and the unit at the end. Figures 32 px, bold",
+          "\"upper\" and \"lower\" in small words under the boxes",
+          "Place for one message, for both boxes",
+          "Save reading, and the last three readings as \"128 over 82\" with day and time",
+          "Checked against normal: the verdict in words, one line of advice, and two rows of five steps that show where the upper and the lower number stand"
+        ],
+        "flow": [
+          "Press the first box, or arrive with Tab. What is in it is marked",
+          "Type 128: the cursor goes on to the second box. Type 82, press Enter",
+          "The reading is saved, both boxes are empty, and the cursor stands in the first for the next one. A toast offers Undo",
+          "With checking on, the verdict follows as soon as both numbers are there"
+        ],
+        "behaviour": [
+          "A number that starts with 1 or 2 has three digits, with 3 to 9 two. Then the cursor moves on by itself",
+          "A slash, a space, a point or a dash also moves on. The sign is not kept",
+          "Pasting or dictating \"142 over 91\", \"142/91\" or \"142 91\" fills both boxes",
+          "Backspace in the empty second box goes back to the end of the first. After a deletion nothing jumps",
+          "Moving on happens only when the cursor is at the end, never while a digit in the middle is corrected",
+          "Upper smaller than lower: \"The upper number is the larger one.\" with a button \"Swap to 128 over 82\"",
+          "Not possible: upper outside 60 to 260, lower outside 30 to 160. The words ask to look at the display again",
+          "Missing half: said on Save or when both boxes are left, and the focus goes to the missing one",
+          "Both boxes are stored as one value with one time",
+          "Verdict, from the American Heart Association: normal below 120 and below 80; elevated 120 to 129 and below 80; stage 1 from 130 or from 80; stage 2 from 140 or from 90; severe above 180 or above 120. The worse of the two decides"
+        ],
+        "states": [
+          "Default: one empty reading to type, one checked",
+          "One half missing",
+          "Wrong way round, with the swap button",
+          "Not possible",
+          "Saved: the reading stands first in the list",
+          "Severe: what to do now, in words"
+        ],
+        "keyboard": [
+          "Right at the end of the first box: to the second. Left at the start of the second: back",
+          "Backspace in the empty second box: back to the first",
+          "Enter saves"
+        ],
+        "phone": "The same frame with the number keypad. The keypad stays open while the cursor moves on. Save is as wide as the screen.",
+        "a11y": [
+          "A group with the label as its name; the boxes are called upper number and lower number",
+          "The message belongs to both boxes",
+          "The verdict is read out; the steps carry it in words, not only in colour"
+        ],
+        "copy": [
+          "\"128 over 82\", the way people say it",
+          "\"The lower number is missing.\"",
+          "One reading is not a diagnosis: say so, and name where the ranges come from"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "home-health-readings/keypad-log",
+          "how": "The same frame, or large keys of its own for people who measure every day."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Two wheels side by side, starting at the last reading."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"One twenty-eight over eighty-two\" is taken as one answer and read back."
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "Two boxes with a slash printed between them."
+        }
+      ],
+      "alternatives": [
+        "number-input",
+        "field-helpers/split-input",
+        "home-health-readings/keypad-log",
+        "vital-signs/vital-signs-form"
+      ],
+      "states": [
+        "default",
+        "one-missing",
+        "wrong-way-round",
+        "not-possible",
+        "saved",
+        "severe"
+      ],
+      "height": 480,
+      "width": "container",
+      "apps": [
+        "health"
       ]
     }
   ],

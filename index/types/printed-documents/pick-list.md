@@ -3,7 +3,7 @@
 
 Place first, large quantities, a box to tick and room to write, in the order you walk.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
 Rebuild it with the product's own components. 
 
 - Best for: Work done standing up with full hands: picking, packing, stock counts, cleaning rounds, equipment checks.

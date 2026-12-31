@@ -3,8 +3,8 @@
 
 Let people find, look at, sort out and get back the files of a team.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: file-managers/folders-as-icons, file-managers/shared-with-me, file-managers/for-me-or-for-everybody, file-managers/tray-to-file-later, file-managers/rename-many-by-a-rule.
-12 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: file browser, file explorer, documents page, files page, document library, folder view, shared drive, file picker, asset picker, trash, recycle bin, recently deleted, Miller columns, column view, photo grid, attachments page, free up space, storage manager, large files, icon view, file grid, folder grid, folder card, folder tile, folder icons, grid view of files, desktop icons, folder with files peeking out, shared with me, shared files, files from others, received files, file properties, properties panel, get info, file details panel, request access, shortcut to a shared file, delete for me, delete for everyone, delete for everybody, remove from my files, remove or destroy, delete shared file, transfer ownership, bulk rename, batch rename, rename multiple files, rename files by pattern, file name rule, number files, document inbox, unfiled documents, filing tray, drop zone for unsorted files, scan inbox, document intake, sort files later.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: file-managers/folders-as-icons, file-managers/shared-with-me, file-managers/for-me-or-for-everybody, file-managers/tray-to-file-later, file-managers/look-into-a-packed-file, file-managers/rename-many-by-a-rule.
+13 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: file browser, file explorer, documents page, files page, document library, folder view, shared drive, file picker, asset picker, trash, recycle bin, recently deleted, Miller columns, column view, photo grid, attachments page, free up space, storage manager, large files, icon view, file grid, folder grid, folder card, folder tile, folder icons, grid view of files, desktop icons, folder with files peeking out, shared with me, shared files, files from others, received files, file properties, properties panel, get info, file details panel, request access, shortcut to a shared file, delete for me, delete for everyone, delete for everybody, remove from my files, remove or destroy, delete shared file, transfer ownership, bulk rename, batch rename, rename multiple files, rename files by pattern, file name rule, number files, document inbox, unfiled documents, filing tray, drop zone for unsorted files, scan inbox, document intake, sort files later, zip viewer, unzip, extract files, archive, open archive, make a zip, compress files, password protected zip, compressed folder.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people own files that others use too, and can delete them: **Delete for me or for everybody** (`for-me-or-for-everybody`). Tidying up your own list must not take a file from the team. Add it to any of the others. Not tested yet.
 - If files arrive faster than anybody can sort them: scans, receipts, attachments: **Document tray to file later** (`tray-to-file-later`). They land in one tray and are named and filed one by one, when there is time.
 - If many files carry names such as IMG_4471 and need names that say something: **Rename many files by a rule** (`rename-many-by-a-rule`). One rule names them all, and every new name is seen before it counts.
+- If people get or send zips with many files: **Look into a packed file (zip)** (`look-into-a-packed-file`). They look inside first and take out the two files they need. Add it to any of the others.
 
 ## Compare
 
@@ -36,6 +37,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Delete for me or for everybody | Delete on a shared file | Letting go without harm | Yes: a choice for each | No | Very good, as a sheet | Medium: owners and rights |
 | Storage cleanup | What takes the most space | Making room | Yes: tick | No | Good | High: finding copies |
 | Document tray to file later | What just arrived | Naming and filing one by one | Yes, one after another | No, it makes the filing | Good: list, then one file | High: reading pages, mail addresses |
+| Look into a packed file (zip) | A zip in a folder | Taking out a few files | Yes: tick | No | Good, preview as a sheet | High: readers, passwords, damage |
 | Column browser | The top folder | Looking through deep folders | No | Yes | Weak: one column | Medium |
 | Rename many files by a rule | Ticked files in a folder | Names for a whole set | Yes, that is its job | No, it helps to get it | Fair: old above new | Medium: finding clashes |
 
@@ -91,12 +93,17 @@ What fills your storage, largest first. Tick files and see how much space you wi
 Files land unsorted in a tray; look at each one, give it a name and folder, and the next opens. Best for: Offices with scans, receipts and email attachments: bookkeeping, law, property, health, trades. Avoid when: People save their own work: ask for the folder while saving.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/tray-to-file-later.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-managers/previews/tray-to-file-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-managers/previews/tray-to-file-later-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-managers/tray-to-file-later.html)
 
-### 11. Column browser (`column-browser`)
+### 11. Look into a packed file (zip) (`look-into-a-packed-file`)
+
+Open a zip like a folder, look at the files, and take out only the ones you need. Best for: Shared drives, client portals and mail where people send zips with many photos or papers. Avoid when: People always want everything: unpack it for them when it arrives.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/look-into-a-packed-file.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-managers/previews/look-into-a-packed-file.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-managers/previews/look-into-a-packed-file-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-managers/look-into-a-packed-file.html)
+
+### 12. Column browser (`column-browser`)
 
 Each folder opens as a new column to the right, so the whole way stays in view. Best for: Deep folders on a wide screen, by people who look through them all day and like the keyboard. Avoid when: People compare dates and sizes, work on many files at once, or are mostly on small screens. In the test: You always see the way you came, and the arrow keys fly through it. On a phone it is a plain list.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/column-browser.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-managers/previews/column-browser.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-managers/previews/column-browser-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-managers/column-browser.html)
 
-### 12. Rename many files by a rule (`rename-many-by-a-rule`)
+### 13. Rename many files by a rule (`rename-many-by-a-rule`)
 
 Set a rule, see old and new name side by side, and clashes are marked before anything changes. Best for: Photos from a camera, scans, exports, product pictures named after a pattern. Avoid when: Only two or three files need a name: rename them in the list.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/rename-many-by-a-rule.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-managers/previews/rename-many-by-a-rule.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-managers/previews/rename-many-by-a-rule-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-managers/rename-many-by-a-rule.html)
@@ -119,6 +126,7 @@ Set a rule, see old and new name side by side, and clashes are marked before any
 - A grid that needs two presses on a phone. A finger opens with one, and a long press selects.
 - Renaming many files at once without a list of old and new names. One wrong rule and nobody finds anything.
 - A tray that nobody owns. Show how many files wait, and since when.
+- Unpacking 200 files straight into the open folder. Suggest a new folder with the name of the zip.
 
 ## Test results
 

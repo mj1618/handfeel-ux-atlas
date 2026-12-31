@@ -3,7 +3,7 @@
 
 A list of names that fit opens at the cursor as you type, with a line of help beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every editor where people write names they did not make up: scripts, queries, formulas, templates.

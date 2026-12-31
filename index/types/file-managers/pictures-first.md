@@ -3,7 +3,7 @@
 
 Rows of whole pictures, as large as you like. Press one to see it big.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
 Rebuild it with the product's own components. 
 
 - Best for: Folders that are mostly pictures, where people choose by eye: product photos, artwork, building sites

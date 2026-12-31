@@ -77,6 +77,6 @@ One column. The monthly fee stays in a bar at the bottom until the full answer i
 ## Also consider
 
 - [Nursery website with a day here](https://mj1618.github.io/handfeel-ux-atlas/index/types/care-home-and-nursery-websites/nursery-website-with-a-day-here.md): The day hour by hour with a picture for each, for babies, toddlers or preschool. Then visit and fees.
-- [School forms for parents](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms.md): Apply for a school place or say yes to a trip, and see what is still missing.
+- [School forms for parents](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms.md): Apply for a school place, say yes to a trip or ask for more time, and see what is still missing.
 - [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans or lengths, see the full price and choose or change one.
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.

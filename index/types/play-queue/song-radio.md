@@ -83,4 +83,4 @@ The cover is smaller, 96 px. The chips are one row that moves sideways and fades
 
 - [Autoplay when the list ends](https://mj1618.github.io/handfeel-ux-atlas/index/types/play-queue/autoplay-similar.md): A switch stands where your list ends. If it is on, similar songs follow, and you see which.
 - [Playlist editor with suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries/playlist-editor.md) in Music libraries and playlists: One playlist to drag into order. Below it stand songs that fit, each with an Add button.
-- [Film and music start pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes.md): Go on watching, or find something for tonight.
+- [Film and music start pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes.md): Go on watching or listening, or find something for tonight.

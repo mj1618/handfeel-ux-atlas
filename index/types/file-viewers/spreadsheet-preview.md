@@ -3,7 +3,7 @@
 
 The file opens as a table with a small summary over each column; also as chart, map or text.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Looking into a data file before importing, sharing or trusting it: exports, public data, attachments with many rows.

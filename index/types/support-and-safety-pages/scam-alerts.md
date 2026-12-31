@@ -3,7 +3,7 @@
 
 A dated list of current scams, each shown as the real message with its signs marked.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies whose name is used in new scams every few weeks.
@@ -79,3 +79,4 @@ The list first. A press opens the alert on the whole screen, with â€œAll scamsâ€
 - [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md): See what changed, whether it matters to me, and what I have to do.
 - Alternative to [Scam check before paying](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/scam-check-before-paying.md) in Sending and asking for money: Two questions before a risky payment, then advice that fits, and a button to hold it for a day.
 - Alternative to [Scam practice run](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/scam-practice.md): Fill in what strangers can find about you, and get the scam they could send.
+- Alternative to [Is this a scam? Check it](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/is-this-a-scam.md): Hand in the message, link, number or screenshot you got and hear how likely it is a scam, and why.

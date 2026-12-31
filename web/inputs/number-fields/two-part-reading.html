@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two numbers read as one</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } p, h2, h3, ul { margin: 0; } ul { padding: 0; list-style: none; } [hidden] { display: none !important; }
+.stage { max-width: 900px; margin: 0 auto; padding: 44px 32px; } .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 40px 64px; align-items: start; } .grid > * { min-width: 0; }
+.cap { margin: 0 0 16px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } legend { padding: 0; } .stack { display: grid; gap: 16px; justify-items: start; } .stack > * { min-width: 0; max-width: 100%; }
+/* One frame around both boxes: it is one reading */
+.pair { display: inline-flex; align-items: center; max-width: 100%; height: 64px; box-sizing: border-box; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); padding-right: 16px; margin-top: 6px; } .pair:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .pair.is-bad { border-color: var(--bad); } .pair.is-bad:focus-within { box-shadow: 0 0 0 1px var(--bad); }
+.pair input { width: 84px; min-width: 0; height: 100%; box-sizing: border-box; border: 0; padding: 0; margin: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-32); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; text-align: center; outline: 0; border-radius: var(--r-md); } .pair input:focus { background: var(--wash-accent); } .pair input::placeholder { color: var(--text-muted); opacity: .55; font-weight: var(--fw-regular); }
+.pair i { font-style: normal; font-size: var(--fs-32); line-height: 1; color: var(--text-muted); } .pair span { margin-left: 12px; color: var(--text-muted); }
+.names { display: flex; width: 188px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); margin-top: 4px; } .names span { width: 84px; text-align: center; } .names span + span { margin-left: 14px; }
+.msg { min-height: 20px; margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; } .msg:empty { min-height: 0; margin: 0; } .msg .ui-error { margin: 0; }
+.last { width: 100%; } .last h3 { font-size: var(--fs-14); line-height: 20px; margin-bottom: 4px; } .last li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; } .last li b { white-space: nowrap; } .last li span { color: var(--text-muted); text-align: right; }
+/* Checked against normal */
+.verdict { display: grid; gap: 2px; margin-top: 16px; } .verdict b { font-size: var(--fs-20); line-height: 28px; } .verdict p { line-height: 21px; }
+.scale { display: grid; gap: 14px; margin-top: 16px; } .scale > div { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: center; font-size: var(--fs-13); } .track { position: relative; display: flex; gap: 2px; height: 12px; } .track i { flex: 1; background: var(--surface-2); border: 1px solid var(--line); border-radius: 3px; } .track i.on { background: var(--text); border-color: var(--text); } .track i.on.w { background: var(--warn); border-color: var(--warn); } .track i.on.b { background: var(--bad); border-color: var(--bad); }
+.steps { display: grid; grid-template-columns: 52px repeat(5, minmax(0, 1fr)); font-size: var(--fs-12); line-height: 15px; color: var(--text-muted); margin-top: 6px; } .steps span:first-child { margin-right: 12px; } .steps span { text-align: center; } .steps .on { color: var(--text); font-weight: var(--fw-strong); }
+.foot { margin-top: 40px; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); }
+@media (max-width: 640px) { .stage { padding: 24px 16px 40px; } .stack > .ui-btn { --_h: var(--h-xl); width: 100%; } }
+</style>
+</head>
+<body>
+<main class="stage"><div class="grid">
+<!-- handfeel:component:start -->
+<section><p class="cap">Type both, save one reading</p><form class="stack" id="a" novalidate></form></section>
+<section><p class="cap">Checked against normal</p><form class="stack" id="b" novalidate></form></section>
+<!-- handfeel:component:end -->
+</div><p class="foot">Ranges: American Heart Association, as read in December 2026. One reading is not a diagnosis.</p></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+/* The upper number decides with the lower one: the worse of the two counts */
+const UP = [120, 130, 140, 181], LOW = [80, 80, 90, 121], NAME = ['Normal', 'Elevated', 'High, stage 1', 'High, stage 2', 'Severe'];
+const stepOf = (v, t) => t.filter((n) => v >= n).length, say = ['Below 120 over 80.', 'The upper number is a little high. Have it checked again.', 'Have it checked again by your doctor or clinic.', 'Have it checked again by your doctor or clinic soon.', 'Wait a minute and measure again. Still this high: ring your doctor now. With chest pain or trouble breathing, ring for an ambulance.'];
+const field = (id) => `<fieldset><legend class="ui-label">Blood pressure</legend><div class="pair" id="${id}-p"><input id="${id}-u" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="120" aria-label="Upper number" aria-describedby="${id}-m"><i aria-hidden="true">/</i><input id="${id}-l" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="80" aria-label="Lower number" aria-describedby="${id}-m"><span>mmHg</span></div><div class="names" aria-hidden="true"><span>upper</span><span>lower</span></div><div class="msg" id="${id}-m" role="status"></div></fieldset>`;
+/* Two boxes, one value. onValue gets [upper, lower] when both can be true, else null */
+function reading(id, onValue) {
+  const u = $(`#${id}-u`), l = $(`#${id}-l`), m = $(`#${id}-m`), p = $(`#${id}-p`); let undoing = false;
+  const num = (e) => (/^\d+$/.test(e.value) ? +e.value : null);
+  /* 1 or 2 starts three digits, 3 to 9 starts two */
+  const full = (v) => v.length === 3 || (v.length === 2 && +v[0] > 2);
+  function flaw(all) {
+    const a = num(u), b = num(l), out = (v, lo, hi) => v !== null && (v < lo || v > hi);
+    if (a === null && b === null) return all ? ['Type the upper and the lower number.', u] : null;
+    if (all && a === null) return ['The upper number is missing.', u]; if (all && b === null) return ['The lower number is missing.', l];
+    if (a !== null && b !== null && a < b) return [`The upper number is the larger one.`, u, `Swap to ${b} over ${a}`];
+    if (out(a, 60, 260)) return [`${a} is not possible for the upper number. Look at the display again.`, u]; if (out(b, 30, 160)) return [`${b} is not possible for the lower number. Look at the display again.`, l];
+    if (a !== null && a === b) return ['Both numbers are the same. Look at the display again.', l]; return null;
+  }
+  function tell(f) { p.classList.toggle('is-bad', !!f); for (const e of [u, l]) f ? e.setAttribute('aria-invalid', 'true') : e.removeAttribute('aria-invalid'); m.innerHTML = f ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${f[0]}</span></p>${f[2] ? `<button type="button" class="ui-btn ui-btn--sm">${f[2]}</button>` : ''}` : ''; }
+  const send = () => onValue(num(u) !== null && num(l) !== null && !flaw(true) ? [num(u), num(l)] : null);
+  const both = (t) => { const x = /^\D*(\d{2,3})\D+(\d{2,3})\D*$/.exec(t); if (!x) return false; ui.write(u, x[1]); ui.write(l, x[2]); l.focus(); l.setSelectionRange(9, 9); tell(flaw(false)); send(); return true; };
+  for (const e of [u, l]) {
+    e.addEventListener('paste', (ev) => { if (both(ev.clipboardData.getData('text'))) ev.preventDefault(); });
+    e.addEventListener('focus', () => e.select()); e.addEventListener('pointerup', (ev) => { if (e.dataset.in !== '1') { ev.preventDefault(); e.select(); e.dataset.in = '1'; } }); e.addEventListener('blur', () => { delete e.dataset.in; setTimeout(() => { if (!p.contains(document.activeElement) && (u.value || l.value)) tell(flaw(!!(u.value && l.value))); }, 200); });
+    e.addEventListener('input', (ev) => {
+      undoing = /^history/.test(ev.inputType || ''); if (!undoing && both(e.value)) return;
+      const t = e.value.replace(/\D/g, '').slice(0, 3), sep = e === u && /\d[\s/.,-]$/.test(e.value); if (t !== e.value) ui.write(e, t);
+      if (p.classList.contains('is-bad')) tell(flaw(false));
+      if (e === u && !undoing && ev.inputType !== 'deleteContentBackward' && t && (sep || full(t)) && e.selectionStart === e.value.length) l.focus();
+      if (e === l && full(t) && u.value) tell(flaw(false)); send(); });
+  }
+  u.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' && u.selectionStart === u.value.length && u.selectionEnd === u.value.length) { e.preventDefault(); l.focus(); } });
+  l.addEventListener('keydown', (e) => { if ((e.key === 'Backspace' && !l.value) || (e.key === 'ArrowLeft' && l.selectionStart === 0 && l.selectionEnd === 0)) { e.preventDefault(); u.focus(); u.setSelectionRange(9, 9); u.dataset.in = '1'; } });
+  m.addEventListener('click', (e) => { if (!e.target.closest('button')) return; const a = u.value; ui.write(u, l.value); ui.write(l, a); tell(flaw(false)); send(); l.focus(); });
+  return { set(a, b) { u.value = a ?? ''; l.value = b ?? ''; tell(null); send(); }, check() { const f = flaw(true); tell(f); if (f) f[1].focus(); return f ? null : [num(u), num(l)]; }, tell: () => tell(flaw(true)), first: u };
+}
+/* ---- type and save ---- */
+$('#a').innerHTML = field('a') + `<button class="ui-btn ui-btn--primary ui-btn--lg">Save reading</button><div class="last"><h3>Last readings</h3><ul id="list"></ul></div>`;
+$('#b').innerHTML = field('b') + `<div style="width:100%"><div id="v" role="status"></div><div id="sc"></div></div>`;
+let list = [[126, 78, 'Yesterday, 7:40 am'], [131, 84, 'Sat 26 Dec, 8:05 am']];
+const drawList = () => { $('#list').innerHTML = list.slice(0, 3).map(([a, b, t]) => `<li><b>${a} over ${b}</b><span>${t}</span></li>`).join(''); };
+const A = reading('a', () => {});
+$('#a').addEventListener('submit', (e) => { e.preventDefault(); const v = A.check(); if (!v) return; const old = list; list = [[...v, 'Today, 9:02 am'], ...list]; drawList(); A.set(); A.first.focus(); ui.toast(`Saved ${v[0]} over ${v[1]}`, { action: 'Undo', onAction() { list = old; drawList(); A.set(...v); } }); });
+/* ---- checked against normal ---- */
+function judge(v) {
+  const a = v ? stepOf(v[0], UP) : -1, b = v ? stepOf(v[1], LOW) : -1; const s = Math.max(a, b); const kind = (n) => (n > 2 ? 'b' : n > 0 ? 'w' : '');
+  $('#v').innerHTML = v ? `<div class="verdict"><b>${NAME[s]}</b><p>${say[s]}</p></div>` : '<div class="verdict"><p class="ui-muted">Type both numbers to see where they stand.</p></div>';
+  const row = (n, at) => `<div><span>${n}</span><span class="track" role="img" aria-label="${at < 0 ? 'nothing typed' : NAME[at]}">${NAME.map((_, i) => `<i class="${i === at ? 'on ' + kind(i) : ''}"></i>`).join('')}</span></div>`;
+  $('#sc').innerHTML = `<div class="scale">${row('Upper', a)}${row('Lower', b)}</div><div class="steps" aria-hidden="true"><span></span>${['Normal', 'Elevated', 'Stage 1', 'Stage 2', 'Severe'].map((n, i) => `<span class="${i === s && v ? 'on' : ''}">${n}</span>`).join('')}</div>`;
+}
+const B = reading('b', judge); $('#b').addEventListener('submit', (e) => { e.preventDefault(); B.check(); });
+document.addEventListener('ui:state', () => { const k = ui.state, S = { default: [[], [134, 82]], 'one-missing': [[128], [118]], 'wrong-way-round': [[82, 128], [118, 76]], 'not-possible': [[128, 8], [310, 82]], saved: [[], [118, 76]], severe: [[], [184, 112]] }[k] || [[], [134, 82]];
+  list = list.slice(-2); if (k === 'saved') list = [[128, 82, 'Today, 9:02 am'], ...list]; drawList(); A.set(...S[0]); B.set(...S[1]); if (S[0].length) A.tell(); if (k === 'one-missing' || k === 'not-possible') B.tell(); });
+</script>
+</body>
+</html>

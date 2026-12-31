@@ -4,7 +4,7 @@
 Do something by moving a finger, and find out that this is possible.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 34 of 100, which is how likely a normal product needs this. Also called: swipe, long press, pinch, gestures, finger gestures, swipe to delete, swipe to archive, touch and hold, press and hold, pinch zoom, double tap, pull down to refresh, gesture hint, swipe hint, ghost hand, peek hint, swipe tooltip, gestures tooltip, gesture education, hint motion.
+8 options, most useful first. Usefulness 34 of 100, which is how likely a normal product needs this. Also called: swipe, long press, pinch, gestures, finger gestures, swipe to delete, swipe to archive, touch and hold, press and hold, pinch zoom, double tap, pull down to refresh, gesture hint, swipe hint, ghost hand, peek hint, swipe tooltip, gestures tooltip, gesture education, hint motion, two-finger undo, finger shortcuts, gesture list.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a gesture is hidden and you can add only one hint: **Words at the edge** (`words-at-the-edge`). Words wait until they are read, work without movement and fit any gesture.
 - If only a swipe has to be shown, and the first row must stay clean: **Row nudge hint** (`row-nudge-hint`). The row shows its own buttons in 1.4 seconds and then leaves people alone.
 - If people have never made this movement, such as a hold or a pinch: **Animated hand hint** (`animated-hand-hint`). They see a finger do it and then try it on the real thing.
+- If an editor has five or more finger shortcuts, and people forget them: **List of finger shortcuts** (`gesture-list-for-editors`). One list shows them all on the real page, and people open it again when they need it.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Words at the edge | None | Teach any gesture | Read at the place | Says drag or key | Not read |
 | Row nudge hint | The row moves itself | Teach a swipe | Seen if looking there | Play on rows only | Missed, or annoying |
 | Animated hand hint | A hand shows it | Teach an unusual movement | Impossible to miss | Titles say the same | Too loud for small things |
+| List of finger shortcuts | Two to four fingers | Undo, zoom, copy, hide tools | No, that is the reason | Keys stand in the list | Nobody opens the list |
 
 ## Options
 
@@ -66,6 +68,11 @@ The first row slides a little by itself and shows the button behind it. Best for
 A drawn hand makes the movement on the real thing, then it is your turn. Best for: Two or three gestures the product cannot do without, on the first visit. Avoid when: People know the gesture, or there are more than three to learn.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures/animated-hand-hint.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/touch-gestures/previews/animated-hand-hint.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/touch-gestures/previews/animated-hand-hint-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/touch-gestures/animated-hand-hint.html)
 
+### 8. List of finger shortcuts (`gesture-list-for-editors`)
+
+All finger shortcuts on one sheet: press one to see it, then try it on the page. Best for: Drawing, photo, map and design apps with five or more finger shortcuts. Avoid when: An app with one or two gestures: a single hint is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures/gesture-list-for-editors.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/touch-gestures/previews/gesture-list-for-editors.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/touch-gestures/previews/gesture-list-for-editors-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/touch-gestures/gesture-list-for-editors.html)
+
 ## Pitfalls
 
 - A gesture as the only way to do something. Swipes and pinches need a button too
@@ -82,6 +89,6 @@ A drawn hand makes the movement on the real thing, then it is your turn. Best fo
 
 ## Often used with it
 
-[Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md), [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md), [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md), [Pan and zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md), [Press, hover and vibration feedback](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-feedback.md)
+[Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md), [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md), [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md), [Pan and zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md), [Pen and brush tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md), [Press, hover and vibration feedback](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-feedback.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=touch-gestures. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures.json

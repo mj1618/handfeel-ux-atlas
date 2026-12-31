@@ -3,7 +3,7 @@
 
 One email field instead of the form. You get a number, or a message when it opens.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Full courses and events, products and rounds without a date yet
@@ -78,3 +78,4 @@ Field and button stand below each other, both as wide as the page.
 - [My place in the queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/queue-status-page.md) in Check-in and waiting: A page with your place, the minutes left and when to be back. A text comes when you are next.
 - [Full page with other dates that have places](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages/full-with-other-dates.md): Your group is full; pick another one from the list and keep your answers.
 - Alternative to [Form closed page with the next date](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages/form-closed-with-next-date.md): Says that applications are closed, and shows the day they open again, large.
+- Alternative to [Not available in your country](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages/not-in-your-country.md): Names the country it takes you to be in, lets you correct it, and says what works there and when it opens.

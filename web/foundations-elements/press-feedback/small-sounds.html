@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small sounds for actions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h2, h3, p { margin: 0; }
+  main { margin-inline: auto; max-width: 880px; padding: 24px 24px 32px; }
+  .cap { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .sets { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; padding-bottom: 16px; } .sets .ui-choice { flex: none; } .vol { display: flex; align-items: center; gap: 12px; flex: 0 1 260px; min-width: 200px; } .vol input { flex: 1; min-width: 0; } .vol output { width: 3em; text-align: right; font-variant-numeric: tabular-nums; } .sets .cap { flex: 1 1 200px; }
+  .r { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr) minmax(0, 260px); gap: 8px 32px; align-items: center; min-height: 104px; padding: 12px 0; border-top: 1px solid var(--line); } h2 { font-size: var(--fs-20); line-height: 28px; }
+  .pat { display: block; width: 100%; max-width: 300px; height: auto; } .pat rect { fill: var(--text); } .pat rect.is-now { fill: var(--accent); } .pat path { stroke: var(--line); }
+  .act { display: grid; gap: 8px; } .res { display: flex; gap: 6px; align-items: flex-start; min-height: 20px; line-height: 20px; } .res .ui-icon { margin-top: 2px; flex: none; } .good { color: var(--good); } .bad { color: var(--bad); }
+  .tiny { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 48px; padding-top: 16px; border-top: 1px solid var(--line-press); } .tiny .ui-stepper { width: 160px; } .tiny .ui-field { min-width: 0; }
+  @media (max-width: 760px) { main { padding: 16px 16px 32px; } .r { grid-template-columns: minmax(0, 7fr) minmax(0, 9fr); gap: 12px 16px; min-height: 0; padding: 16px 0; } .act { grid-column: 1 / -1; } .tiny { grid-template-columns: minmax(0, 1fr); } .vol { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main>
+<h1 class="ui-sr">Small sounds for actions</h1>
+<div class="sets"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="on" checked><span>Sounds</span></label><div class="vol"><label for="vol">Volume</label><input class="ui-range" type="range" id="vol" min="0" max="100" step="5" value="40"><output id="volt">40%</output></div><p class="cap" id="note" role="status"></p></div>
+<div id="rows"></div>
+<div class="tiny"><div class="ui-field"><label class="ui-label" for="qty">Press: a short click</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="qty" type="number" min="1" max="12" value="3"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div>
+<div class="ui-field"><div class="ui-spread"><label class="ui-label" for="ty">Typing: a soft tick for each key</label><label class="ui-choice ui-small"><input class="ui-switch" type="checkbox" role="switch" id="keys"><span>Typing sounds</span></label></div><input class="ui-input" id="ty" placeholder="Note for the driver" autocomplete="off"></div></div>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id); let audio, on, vol, keys, waits = {}, last = {};
+  /* each note: start ms, length ms, pitch Hz. Up = good, down = bad, one = done. Nothing is longer than half a second */
+  const S = { sent: [[0, 90, 659], [100, 190, 988]], done: [[0, 170, 784]], failed: [[0, 140, 220], [170, 260, 156]], order: [[0, 100, 523], [120, 100, 659], [240, 250, 784]], press: [[0, 14, 1500]], key: [[0, 9, 1100]] };
+  const ROWS = [['sent', 'Sent', 'Two notes going up', 'Send invoice', 'check', 'Invoice INV-2046 sent', 'good', 500], ['done', 'Done', 'One soft note', 'Mark as packed', 'check', 'Order 4182 packed', 'good', 0], ['failed', 'Failed', 'Two low notes going down', 'Take payment', 'x-circle', 'Card declined. Nothing was charged.', 'bad', 700], ['order', 'Something new', 'Three notes, without a press', 'Wait for an order', 'bell', 'New order 4183, $64.00', '', 2000]];
+  const y = (hz) => 60 - Math.log2(hz / 130) * 18;
+  $('rows').innerHTML = ROWS.map(([k, n, how, b]) => `<section class="r" data-k="${k}" aria-label="${n}"><div><h2>${n}</h2><p class="cap">${how}</p></div><svg class="pat" viewBox="0 0 260 72" role="img" aria-label="${how}"><path d="M0 71.5H260"/>${S[k].map(([t, d, hz]) => `<rect x="${t / 2}" y="${y(hz)}" width="${d / 2}" height="8" rx="3" data-at="${t}"/>`).join('')}</svg><div class="act"><button class="ui-btn ui-btn--lg" type="button" data-go>${b}</button><p class="res" role="status"></p></div></section>`).join('');
+  /* sound starts with the first press on the page: browsers allow nothing before that */
+  function play(k) { const t0 = performance.now(); if (t0 - (last[k] || -999) < (k === 'key' ? 30 : 100)) return; last[k] = t0; if (!on || !vol) return; audio ??= new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); const small = k === 'press' || k === 'key';
+    for (const [t, d, hz] of S[k]) { const o = audio.createOscillator(), g = audio.createGain(), a = audio.currentTime + .01 + t / 1000, v = (vol / 100) ** 2 * (small ? .35 : .5); o.type = hz < 300 ? 'triangle' : 'sine'; o.frequency.value = k === 'key' ? hz * (.94 + Math.random() * .12) : hz; g.gain.setValueAtTime(0, a); g.gain.linearRampToValueAtTime(v, a + .005); g.gain.exponentialRampToValueAtTime(.0001, a + d / 1000 + .04); o.connect(g).connect(audio.destination); o.start(a); o.stop(a + d / 1000 + .06);
+      const r = document.querySelector(`[data-k="${k}"] [data-at="${t}"]`); if (r) { setTimeout(() => r.classList.add('is-now'), t); setTimeout(() => r.classList.remove('is-now'), t + Math.max(d, 160)); } } }
+  const res = (k, show) => { const r = ROWS.find((x) => x[0] === k), p = document.querySelector(`[data-k="${k}"] .res`); p.className = `res ${show ? r[6] : ''}`; p.innerHTML = show ? `${ui.icon(r[4], 'sm')}<span>${r[5]}</span>` : ''; };
+  $('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (!b || b.getAttribute('aria-busy') === 'true') return; const k = b.closest('[data-k]').dataset.k, ms = ROWS.find((x) => x[0] === k)[7]; if (on) { audio ??= new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } res(k, false);
+    /* the sound belongs to the result, not to the press: word and note come in the same moment */
+    const go = () => { b.removeAttribute('aria-busy'); if (k === 'order') b.textContent = 'Wait for an order'; b.disabled = false; res(k, true); play(k); }; if (!ms) return go(); if (k === 'order') { b.disabled = true; b.textContent = 'Listen, it comes by itself'; } else b.setAttribute('aria-busy', 'true'); clearTimeout(waits[k]); waits[k] = setTimeout(go, ms); });
+  function sets() { $('on').checked = on; $('vol').value = vol; $('vol').disabled = !on; $('volt').textContent = `${vol}%`; $('keys').checked = keys; $('keys').disabled = !on; $('note').textContent = !on || !vol ? 'No sound. You still see every result.' : 'Every result is on the screen too.'; }
+  $('on').addEventListener('change', () => { on = $('on').checked; if (on && !vol) vol = 40; sets(); if (on) play('done'); }); $('vol').addEventListener('input', () => { vol = +$('vol').value; sets(); }); $('vol').addEventListener('change', () => play('done')); $('keys').addEventListener('change', () => { keys = $('keys').checked; if (keys) play('key'); });
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-ui-step]')) play('press'); }); $('ty').addEventListener('input', () => { if (keys) play('key'); });
+  document.addEventListener('ui:state', () => { const s = ui.state; on = s !== 'sounds-off'; vol = 40; keys = s === 'typing-sounds'; sets(); for (const [k] of ROWS) res(k, k !== 'order' && s !== 'typing-sounds'); });
+}
+</script>
+</body>
+</html>

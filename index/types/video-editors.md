@@ -4,7 +4,7 @@
 Cut a recording, put words on it, and send the finished film out.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: video trimmer, clip trimmer, trim handles, trim range, cut start and end, subtitle editor, caption editor, caption timing, edit video by text, video timeline, render and share, video export, silence removal, clip maker, make a clip, create clip from transcript, cut and share a clip, quote clip, audiogram, podcast clip, clip from text, clip finder, AI clips, highlights from a long video, highlight clips, auto clips, find good clips, repurpose video, suggested highlights.
+11 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: video trimmer, clip trimmer, trim handles, trim range, cut start and end, subtitle editor, caption editor, caption timing, edit video by text, video timeline, render and share, video export, silence removal, clip maker, make a clip, create clip from transcript, cut and share a clip, quote clip, audiogram, podcast clip, clip from text, clip finder, AI clips, highlights from a long video, highlight clips, auto clips, find good clips, repurpose video, suggested highlights, video template, slideshow maker, photo video maker, photos to video, template video maker, promo video template, transport controls, transport bar, jog wheel, shuttle wheel, JKL keys, frame by frame, frame step, fast forward and rewind, loop in and out.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If clips are put in a new order, or captions are timed to the picture: **Timeline with video and caption tracks** (`timeline-with-tracks`). Order, length and gaps are all in one picture.
 - If the words of the captions have to be right: **Caption list beside the video** (`caption-list`). It reads like a text, with the time beside each line.
 - If the film is finished and has to leave the editor: **Export progress, then share** (`export-and-share`). The wait and the sending share one screen, so nobody has to sit and watch.
+- If there is no recording, only photos, and it should be a film in five minutes: **Video template with your photos** (`photos-into-a-ready-film`). Music, cuts and lengths are finished. People only fill numbered places.
+- If people look for the exact picture all day, in any of these editors: **Play, step and shuttle controls** (`keys-and-shuttle-wheel`). J, K and L find the place fast, the arrows and the wheel hit the picture.
 
 ## Compare
 
@@ -32,6 +34,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Type the start and end time | Makes one or more clips | A typed time | No, but several clips | 0.1 s, typed | Good | Low |
 | Clip from chosen lines | Makes separate clips, recording stays | Lines of the text | No, but several clips | 0.1 s with handles | Very good: tap first, tap last | High: speech to text |
 | Suggested clips from a long video | Offers clips to keep or drop | A list of suggestions | No, but several clips | 0.1 s with handles | Very good | Very high: judging what was said |
+| Video template with your photos | Fills a finished film with photos | Numbered places | No, lengths are fixed | Whole places | Very good: press, press | Medium: templates cost design work |
+| Play, step and shuttle controls | Finds a picture, loops, records a voice | Keys and a wheel | Does not cut | One picture | Good: wheel under the thumb | Medium: playing backwards smoothly |
 
 ## Options
 
@@ -80,6 +84,16 @@ Mark lines in the text of a long recording and get a short clip of them with cap
 Get the best short parts of a recording with a reason for each. Play, trim, then keep or drop. Best for: Teams that record talks every week and post short parts of them. Avoid when: You know which part you want. Choosing the lines yourself is quicker.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/suggested-clips.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-editors/previews/suggested-clips.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-editors/previews/suggested-clips-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-editors/suggested-clips.html)
 
+### 10. Video template with your photos (`photos-into-a-ready-film`)
+
+The film with its music and cuts is finished. Fill the numbered places with your photos. Best for: Shops, clubs and families who have photos and want a short film without editing. Avoid when: The film tells something in its own order or length. Then use timeline-with-tracks.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/photos-into-a-ready-film.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-editors/previews/photos-into-a-ready-film.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-editors/previews/photos-into-a-ready-film-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-editors/photos-into-a-ready-film.html)
+
+### 11. Play, step and shuttle controls (`keys-and-shuttle-wheel`)
+
+Go back, stop and forward with J, K and L, faster each press, or turn a wheel picture by picture. Best for: Editors, reviewers and people who write captions: everybody who looks for one exact picture again and again. Avoid when: People watch and trim once. A play button and the handles of film-strip-trimmer are enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/keys-and-shuttle-wheel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-editors/previews/keys-and-shuttle-wheel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-editors/previews/keys-and-shuttle-wheel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-editors/keys-and-shuttle-wheel.html)
+
 ## Pitfalls
 
 - Overwriting the original. Save a cut as a new clip or keep the first recording for a while, and say so.
@@ -92,9 +106,11 @@ Get the best short parts of a recording with a reason for each. Play, trim, then
 - A percentage that stands at 99 for a minute. Count the upload and the finishing work too.
 - Captions that change faster than people read. Warn above about 20 letters a second.
 - A suggested clip with only a score. Say why it was chosen and what is weak about it, or people have to watch it all.
+- A template that cannot be watched until every place is filled. Play it with numbers in the empty places.
+- A photo that loses its head in a wide film. Let people move the part that shows.
 
 ## Often used with it
 
-[Video and audio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Course builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md), [Export in many sizes and formats](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md), [Transcription](https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md), [AI video and music makers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music.md)
+[Video and audio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Course builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md), [Personal photo libraries](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries.md), [Export in many sizes and formats](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md), [Transcription](https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md), [AI video and music makers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=video-editors. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.json

@@ -3,7 +3,7 @@
 
 Choose a repository or drop a folder, check the filled-in settings, deploy, get the address.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hosting, app platforms and internal tools where developers bring code.

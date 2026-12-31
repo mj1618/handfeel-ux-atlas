@@ -3,7 +3,7 @@
 
 The speaker sees notes, the next slide and the time. The audience screen shows only the slide.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Talks in a room or a video call, with notes to read and a fixed time.
@@ -87,3 +87,5 @@ The phone is the remote: the slide small on top, then the next title, the notes,
 - [Slide viewer with arrows](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/slide-viewer.md): One slide at a time with arrows, a counter, all slides and full screen.
 - [Scrolling slides](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/scrolling-deck.md): All slides below each other with the speaker’s words; on a phone they turn into text.
 - Alternative to [Slide deck from saved charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-stories/slide-deck.md) in Data stories and written reports: Each saved chart becomes a slide with a headline and one sentence.
+- Alternative to [Custom slide show (slides for one audience)](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/some-slides-for-one-audience.md): One deck, several named versions: each has its own choice of slides in its own order.
+- Alternative to [Animation order on a slide](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/order-of-appearance.md): A list of what comes in on this slide: on which press, how and how fast, with Play to see it.

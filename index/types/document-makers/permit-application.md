@@ -3,7 +3,7 @@
 
 Kind, place, plans, fee: four steps with the price and the decision date beside them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Councils, landlords, event sites and authorities that must check a plan and charge for it.
@@ -90,3 +90,4 @@ One column. Fee and date move into a line above Next in the bar at the bottom. A
 - [Review and submit step](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
 - [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
 - [Venue hire enquiry form](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/venue-enquiry-form.md) in Venue hire, linked bookings and event tickets: Describe the event, see a guide price, send the request and wait for a yes.
+- Alternative to [Register a company](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers/register-a-company.md): Check the name at once, give out the shares until they make 100, and let every owner sign.

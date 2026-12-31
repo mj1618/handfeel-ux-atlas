@@ -3,7 +3,7 @@
 
 A diagram, plan or chart with all it says in words or as a table, beside it or behind a button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Diagrams, floor plans, charts and infographics that people have to understand or act on
@@ -81,3 +81,4 @@ One column: the picture first, the text right below. Letters in the picture stay
 - [Whole image, never cropped](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/whole-image.md): The picture gets smaller until all of it fits in the box. Nothing is cut off.
 - [Text over an image](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/text-over-image.md): A few words stand on the photo, with a dark fade or a box behind them.
 - Alternative to [Visually hidden text (sr-only)](https://mj1618.github.io/handfeel-ux-atlas/index/types/screen-reader-text/visually-hidden-text.md) in Text for screen readers: Extra words stand in the page, but only a screen reader reads them.
+- Alternative to [Picture with named parts](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/picture-with-named-parts.md): Names stand at the places they belong to: by a line, a number or a spot to press.

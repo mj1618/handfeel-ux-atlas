@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credits by role</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); } [hidden] { display: none !important; }
+  .demo { max-width: 860px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); } :where(.demo) :where(p, h2, h3, dl, dd, ul) { margin: 0; } .demo > * { min-width: 0; }
+  .demo .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .hero { padding: var(--sp-8); overflow-wrap: anywhere; } .read { font-size: 18px; line-height: 30px; }
+  .cred { margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--line-press); } .short { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; } .short p { flex: 1 1 280px; font-size: var(--fs-16); line-height: 24px; } .short b { font-weight: var(--fw-strong); }
+  /* Role on the left, names on the right, one line for each role */
+  .roles { margin-top: var(--sp-5); } .roles > div { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 4px var(--sp-6); padding: 10px 0; border-top: 1px solid var(--line); } .roles dt { color: var(--text-muted); line-height: 24px; } .roles dd { display: flex; flex-wrap: wrap; gap: 2px 20px; line-height: 24px; }
+  .who { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; } .who:hover { text-decoration-color: currentColor; } .who + small, dd small { color: var(--text-muted); font-size: var(--fs-13); } .one { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+  .cred .ask { margin-top: var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .card { width: min(320px, 100vw - 32px); display: grid; gap: var(--sp-3); } .card ul { list-style: none; padding: 0; display: grid; gap: 8px; } .card a { color: inherit; } .card li small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; } .pane { padding: var(--sp-5); } .pane .roles { margin: 0; } .pane .roles > div:first-child { border: 0; padding-top: 0; } .pane .roles > div { grid-template-columns: 96px minmax(0, 1fr); } .pane .roles > div:last-child { padding-bottom: 0; }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .hero { padding: var(--sp-5) var(--sp-4); } .two { grid-template-columns: minmax(0, 1fr); } .roles > div { grid-template-columns: minmax(0, 1fr); gap: 0; } .pane .roles > div { grid-template-columns: 96px minmax(0, 1fr); } .who { min-height: 44px; } .roles dd { gap: 0 20px; } .roles dt { padding-top: 4px; } .short .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Credits by role</h1>
+  <section><h2 class="cap">After the last paragraph: the two main names, then everybody by what they did</h2><div class="ui-card hero"><p class="read">After the due date the same message sounds like a complaint.</p>
+    <section class="cred" id="cred" role="doc-credits" aria-label="Credits"></section></div></section>
+  <div class="two">
+    <section><h2 class="cap">Three people: always open, no button</h2><div class="ui-card pane"><dl class="roles"><div><dt>Written by</dt><dd><button class="who" data-p="priya">Priya Raghunathan</button></dd></div><div><dt>Pictures</dt><dd><button class="who" data-p="jonah">Jonah Weiss</button></dd></div><div><dt>Editor</dt><dd><button class="who" data-p="hannah">Hannah Cole</button></dd></div></dl></div></section>
+    <section><h2 class="cap">Under the title: one line that leads to the list</h2><div class="ui-card pane"><h3 class="ui-title" style="margin-bottom:8px">How to get invoices paid on time</h3><p class="ui-muted">Priya Raghunathan, Malik Osei and <button class="ui-link" id="jump" style="padding-block:4px">9 others</button></p></div></section>
+  </div>
+</main>
+<div class="ui-popover" id="card" popover><div class="card" id="card-in"></div></div>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape;
+const PEOPLE = { priya: ['Priya Raghunathan', 'Head of accounts at Harrow Street', 14, [['Which customers to call and which to write to', 'Written by'], ['What a purchase order number is good for', 'Written by']]], malik: ['Malik Osei', 'Works with figures at Harrow Street', 6, [['How long customers really take to pay', 'Written by, Figures'], ['The cost of a paper invoice', 'Figures']]], hannah: ['Hannah Cole', 'Editor of these guides', 31, [['Where Monday’s late parcels went', 'Written by'], ['When to give up on a debt', 'Editor']]], bart: ['Bartholomew Featherstonehaugh-Cholmondeley', 'Lawyer for small companies in Newcastle', 2, [['When to give up on a debt', 'Checked by']]], jonah: ['Jonah Weiss', 'Draws and takes photos', 22, [['Packing tables that save your back', 'Pictures'], ['What a purchase order number is good for', 'Pictures']]], lin: ['Lin Zhao', 'Translates into Chinese', 9, [['How to write a reminder', 'Translation']]], sofia: ['Sofia Marchetti', 'Translates into Italian', 5, [['How to write a reminder', 'Translation']]] };
+// In the order of the work. Who did two things stands in both lines.
+const ROLES = [['Written by', ['priya', 'malik']], ['Figures', ['malik']], ['Editor', ['hannah']], ['Checked by', ['bart'], 'legal questions'], ['Pictures', ['jonah']], ['Translation', ['lin', 'sofia']], ['Thanks to', [], '', ['Ailsa McKinnon', 'Rosa Lindqvist', 'Dana Whitlock', 'Imogen Kerr']]];
+let open = false, many = false;
+const who = k => `<button class="who" data-p="${k}">${esc(PEOPLE[k][0])}</button>`;
+function draw() {
+  const few = 5, thanks = ROLES[6][3];
+  $('cred').innerHTML = `<div class="short"><p>By <b>Priya Raghunathan</b> and <b>Malik Osei</b>, with <b>9 others</b></p><button class="ui-btn ui-btn--fold" id="all" aria-expanded="${open}" aria-controls="roles">${open ? 'Hide credits' : 'All credits'}${ui.icon(open ? 'chevron-up' : 'chevron-down', 'sm')}</button></div>
+  <div id="roles" ${open ? '' : 'hidden'}><dl class="roles">${ROLES.map(([r, ks, note, plain]) => `<div><dt>${r}</dt><dd>${ks.map(k => `<span class="one">${who(k)}${note ? `<small>${note}</small>` : ''}</span>`).join('')}${plain ? `<span>${thanks.slice(0, few).map(esc).join(', ')}${many ? ', and 38 customers who told us how they pay' : ''} ${many ? '' : '<button class="ui-link" id="more">and 38 customers</button>'}</span>` : ''}</dd></div>`).join('')}</dl><p class="ask">Is somebody missing? <a class="ui-link" href="mailto:guides@harrowstreet.example">Tell the editor</a></p></div>`;
+}
+$('cred').addEventListener('click', e => { if (e.target.closest('#all')) { open = !open; draw(); $('all').focus(); } if (e.target.closest('#more')) { many = true; draw(); $('all').focus(); ui.say('and 38 customers who told us how they pay'); } });
+document.addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) person(b); const a = e.target.closest('#card a'); if (a) { e.preventDefault(); ui.hide($('card')); ui.toast(`${a.dataset.t || a.textContent} opens here`); } });
+function person(b) { const [name, what, n, works] = PEOPLE[b.dataset.p]; $('card').setAttribute('aria-label', name); $('card-in').innerHTML = `<div class="ui-two ui-two--wrap"><b>${esc(name)}</b><small>${esc(what)}</small></div><ul>${works.map(w => `<li><a class="ui-link" href="#x">${esc(w[0])}</a><small>${w[1]}</small></li>`).join('')}</ul><a class="ui-link" href="#x" data-t="All by ${esc(name)}">All ${n} with ${esc(name.split(' ')[0])}</a>`; ui.show($('card'), b, { align: 'start' }); }
+$('jump').onclick = () => { open = true; draw(); $('cred').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); $('all').focus({ preventScroll: true }); };
+document.addEventListener('ui:state', () => { const s = ui.state; open = s !== 'closed'; many = false; draw(); if (s === 'person-open') setTimeout(() => person(document.querySelector('#cred [data-p="malik"]')), 120); });
+</script>
+</body>
+</html>

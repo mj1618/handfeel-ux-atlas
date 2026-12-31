@@ -4,7 +4,7 @@
 Show what the weather will do in the next hours and days, so people can decide what to do and when.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 28 of 100, which is how likely a normal product needs this. Also called: weather page, weather app, weather dashboard, forecast page, local forecast, ten-day forecast, 10-day forecast, seven-day forecast, weekly weather, hourly forecast, meteogram, temperature range bars, rain radar, weather map, precipitation map, nowcast, weather widget, weather cards, UV index, best time to go.
+8 options, most useful first. Usefulness 28 of 100, which is how likely a normal product needs this. Also called: weather page, weather app, weather dashboard, forecast page, local forecast, ten-day forecast, 10-day forecast, seven-day forecast, weekly weather, hourly forecast, meteogram, temperature range bars, rain radar, weather map, precipitation map, nowcast, weather widget, weather cards, UV index, best time to go, weather warnings, weather warning list, severe weather alerts, severe weather, storm warning, heat warning, weather alerts.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the question is when the rain comes and how long it stays: **Rain map (radar, map first)** (`rain-map`). People see it coming, and the card says the time for their place.
 - If each person cares about something else: wind, sun, damp air: **Weather cards (one per measure)** (`weather-cards`). They pick their own few and see nothing else.
 - If people need a time slot for a job with limits: **Best time finder** (`best-time`). It turns ten days of figures into one answer with a button.
+- If weather can be dangerous, and people must know when and what to do: **Weather warnings by level and time** (`warnings-by-level-and-time`). Level, hours and advice stand in one row, the worst on top.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Weather page (now, hours, days) | What is it like now? | Hours and ten days | Medium, days open | Very fast | Made for it | Medium |
 | Ten-day forecast (bars on one scale) | Which day is best? | Ten days | Low, days open | Very fast | Very good | Low |
+| Weather warnings by level and time | Am I in danger, and when? | Seven days | Level by the hour, advice | Very fast: level first | Good, bars under titles | Low: official warnings feed |
 | Hourly graph (meteogram) | How does it change? | One, three or ten days | High: every hour | Slow: a chart to read | Good for 24 hours | Medium to high |
 | Rain map (radar, map first) | When does rain reach me? | Three hours | High in place and time | Fast through the card | Very good | High: live radar pictures |
 | Day columns (morning, afternoon, evening, night) | Which part of which day? | Ten days, four parts each | Medium | Fast: scan a row | Turns: days become rows | Low |
@@ -41,27 +43,32 @@ Large temperature and one sentence on top, then the next 24 hours, then ten days
 One row per day; a bar from lowest to highest temperature, all on the same scale. Best for: Side columns, travel and event pages, and any place where people ask which day is best. Avoid when: The time of the day decides, as for markets or building sites.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/ten-day-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/weather-forecasts/previews/ten-day-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/weather-forecasts/previews/ten-day-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/weather-forecasts/ten-day-list.html)
 
-### 3. Hourly graph (meteogram) (`hourly-graph`)
+### 3. Weather warnings by level and time (`warnings-by-level-and-time`)
+
+One row per warning, worst first: its level, a bar from start to end, and what to do. Best for: Weather services, councils, event and field work apps, and any page where a storm changes the plan. Avoid when: There is one warning now and then. A line above the forecast says it, see the weather page.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/warnings-by-level-and-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/weather-forecasts/previews/warnings-by-level-and-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/weather-forecasts/previews/warnings-by-level-and-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/weather-forecasts/warnings-by-level-and-time.html)
+
+### 4. Hourly graph (meteogram) (`hourly-graph`)
 
 Temperature line, rain bars and wind arrows on one time line; point at an hour to read it. Best for: People who plan to the hour and read charts: sailing, farming, building, energy, sport. Avoid when: Most readers want one answer. Then it belongs one step behind the weather page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/hourly-graph.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/weather-forecasts/previews/hourly-graph.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/weather-forecasts/previews/hourly-graph-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/weather-forecasts/hourly-graph.html)
 
-### 4. Rain map (radar, map first) (`rain-map`)
+### 5. Rain map (radar, map first) (`rain-map`)
 
 Play the rain across the map; a card says when it reaches your place and for how long. Best for: Short decisions outdoors: leave now or wait, cover the stock, stop the game. Avoid when: People plan days ahead, or there is no radar or short-term forecast for the region.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/rain-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/weather-forecasts/previews/rain-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/weather-forecasts/previews/rain-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/weather-forecasts/rain-map.html)
 
-### 5. Day columns (morning, afternoon, evening, night) (`day-columns`)
+### 6. Day columns (morning, afternoon, evening, night) (`day-columns`)
 
 Ten days as columns, four parts of the day as rows; read down for a day, across for mornings. Best for: Planning by part of the day over a week: shifts, markets, deliveries, sport, camping. Avoid when: The space is narrower than a page, or people only ask about today.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/day-columns.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/weather-forecasts/previews/day-columns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/weather-forecasts/previews/day-columns-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/weather-forecasts/day-columns.html)
 
-### 6. Weather cards (one per measure) (`weather-cards`)
+### 7. Weather cards (one per measure) (`weather-cards`)
 
 One card for rain, wind, UV or sunset, each with its answer; choose and order them yourself. Best for: Regular users with their own question, and start pages where weather is one of several blocks. Avoid when: People come once. They want the forecast, not a set of instruments.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/weather-cards.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/weather-forecasts/previews/weather-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/weather-forecasts/previews/weather-cards-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/weather-forecasts/weather-cards.html)
 
-### 7. Best time finder (`best-time`)
+### 8. Best time finder (`best-time`)
 
 Say how long, how warm and how much wind; it names the best slot and shades all that fit. Best for: Work and outings with limits: painting, moving, drone flights, lunch outside, deliveries, sport. Avoid when: People have no choice about the time. Then they need the weather for that time.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/best-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/weather-forecasts/previews/best-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/weather-forecasts/previews/best-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/weather-forecasts/best-time.html)
@@ -77,9 +84,10 @@ Say how long, how warm and how much wind; it names the best slot and shades all 
 - Meaning only by colour on the rain map. Add light, steady, heavy in words.
 - A warning that looks like an advert. Put it above the temperature and say from when to when.
 - Asking for the location before showing anything. Let people type a town.
+- A warning with a level but without what to do. Say what may happen and what to do now.
 
 ## Often used with it
 
-[Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Court and equipment booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Map layers and map styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md)
+[Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Court and equipment booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Map layers and map styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=weather-forecasts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.json

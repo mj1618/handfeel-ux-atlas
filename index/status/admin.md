@@ -289,7 +289,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Give a subscription `gift-subscription` | flow | 27 | built | `repeat-deliveries` | 1 of 3 | Pay for someone else's plan |
 | Safety check of what I share `sharing-safety-check` | flow | 27 | mapped |  | 0 of 2 | See and quickly stop what people and apps get from me |
 | Vacation mode `vacation-mode` | component | 27 | built | `site-settings` | 1 of 4 | Hide my shop or goals while I am away |
-| Emergency banner control `emergency-banner-control` | screen | 26 | mapped |  | 0 of 3 | Put an urgent notice on every page, safely |
+| Emergency banner control `emergency-banner-control` | screen | 26 | built | `site-settings` | 1 of 3 | Put an urgent notice on every page, safely |
 | Mobile network and SIM settings `mobile-network` | page | 26 | mapped |  | 0 of 2 | Plans, roaming and which SIM does what |
 | Remote support session `remote-support` | screen | 26 | mapped |  | 0 of 3 | See and steer someone's screen to help |
 | Subprocessor list `subprocessors` | page | 26 | mapped |  | 0 of 3 | Which other firms handle our customers' data |

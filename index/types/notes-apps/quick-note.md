@@ -3,7 +3,7 @@
 
 A small note opens in the corner of any page and remembers what you were looking at.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: CRM, orders, projects, support: during a call, somebody writes down what they hear while they look something up.

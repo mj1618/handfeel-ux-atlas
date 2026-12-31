@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live radio with saved stations</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .pp { box-sizing: border-box; max-width: 1040px; min-height: 100vh; margin: 0 auto; padding: 72px 32px 40px; display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 72px; align-content: start; align-items: start; }
+  .cover { display: block; flex: none; aspect-ratio: 1; border-radius: var(--r-md); overflow: hidden; } .cover svg { display: block; width: 100%; height: 100%; }
+  .deck > .cover { width: 184px; margin-bottom: 20px; border-radius: var(--r-lg); box-shadow: var(--shadow); }
+  .head { display: flex; align-items: start; gap: 8px; } .head h1 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: 600; overflow-wrap: anywhere; } .head .ui-btn { margin: -2px -8px 0 0; }
+  .on { margin: 2px 0 0; font-size: var(--fs-16); line-height: 24px; } .when { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .saved .ui-icon { fill: currentColor; }
+  .state { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; margin-top: 16px; }
+  .live { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; } .live::before { content: ""; width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--text-muted); }
+  .live.is-on::before { border: 0; background: var(--accent); }
+  .is-on.is-live::before { animation: beat 2s ease-in-out infinite; } @keyframes beat { 50% { box-shadow: 0 0 0 5px color-mix(in oklab, var(--accent) 24%, transparent); } }
+  .ends { display: flex; justify-content: space-between; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+  .only { margin: 4px 0 0; color: var(--text-muted); font-size: var(--fs-13); }
+  .keys { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; } .keys .ui-btn { width: 48px; height: 48px; padding: 0; } .keys .ui-icon { width: 26px; height: 26px; } .keys text { font: 700 6.500px var(--font-ui); fill: currentColor; stroke: none; }
+  .keys #play { width: 64px; height: 64px; border-radius: 50%; } .keys #play .ui-icon { width: 28px; height: 28px; }
+  .resume { margin: 12px 0 0 -12px; }
+  .vol { display: flex; align-items: center; gap: 12px; margin-top: 20px; color: var(--text-muted); } .vol .ui-range { flex: 1; }
+  .deck .ui-alert { margin-top: 12px; }
+  .panel { padding-top: 8px; } .panel .ui-control { margin: 4px 0 8px; }
+  .list { margin: 0 -12px; padding: 0; list-style: none; }
+  .list li { display: flex; align-items: center; gap: 4px; padding-right: 4px; border-radius: var(--r-md); } .list li:hover { background: var(--wash-1); } .list li.is-now { background: var(--wash-accent); }
+  .go { flex: 1; min-width: 0; display: grid; grid-template-columns: auto 44px minmax(0, 1fr); gap: 12px; align-items: center; padding: 6px 0 6px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .go .cover { width: 44px; border-radius: var(--r-sm); } .go .n { width: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .is-now .ui-two > span { font-weight: 600; } .go .ui-two small { overflow-wrap: anywhere; }
+  .grip { cursor: grab; touch-action: none; color: var(--text-muted); } .is-lift { position: relative; z-index: 2; background: var(--surface-float) !important; box-shadow: var(--shadow); }
+  .day { margin: 0; padding: 0; list-style: none; } .day li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding: 10px 12px; margin: 0 -12px; border-radius: var(--r-md); } .day time { color: var(--text-muted); font-variant-numeric: tabular-nums; } .day .is-now { background: var(--wash-accent); font-weight: 600; } .day .is-past { color: var(--text-muted); }
+  @media (max-width: 859px) { .pp { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 20px 20px 40px; align-content: start; } .deck > .cover { width: 132px; margin: 0 auto 16px; } .vol { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .is-on.is-live::before { animation: none; } }
+</style>
+</head>
+<body>
+<main class="pp">
+  <section class="deck" aria-label="Playing">
+    <span class="cover" id="cover"></span>
+    <div class="head"><h1 id="name"></h1><button class="ui-btn ui-btn--ghost ui-btn--icon" id="star"></button></div>
+    <p class="on" id="on"></p><p class="when" id="when"></p>
+    <div class="state"><span class="live" id="live" role="status"></span><button class="ui-btn ui-btn--sm" id="golive" hidden>Go to live</button></div>
+    <div id="line"><input class="ui-range" id="seek" type="range" min="-1800" max="0" step="15" value="0" aria-label="How far behind live"><div class="ends" aria-hidden="true"><span>30 min ago</span><span>Live</span></div></div>
+    <p class="only" id="only" hidden>This station can only be heard live. It does not let you go back.</p>
+    <div class="ui-alert ui-alert--bad" id="lost" hidden><i data-ui-icon="offline"></i><div class="ui-alert__body"><p class="ui-alert__title">No connection to the station</p><p id="lostt"></p></div><button class="ui-btn ui-btn--sm" id="retry">Try now</button></div>
+    <div class="keys"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Saved station before" data-ui-tip="Station before"></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="bk" aria-label="Back 15 seconds"></button><button class="ui-btn ui-btn--primary ui-btn--icon" id="play"></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="fw" aria-label="On 15 seconds"></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="Next saved station" data-ui-tip="Next station"></button></div>
+    <button class="ui-btn ui-btn--ghost resume" id="resume" hidden><i data-ui-icon="undo sm"></i><span></span></button>
+    <label class="vol"><span class="ui-sr">Volume</span><span id="volic"></span><input class="ui-range" id="vol" type="range" value="70"></label>
+  </section>
+  <section>
+    <div class="ui-tabs" role="tablist" aria-label="Stations" id="tabs"><button class="ui-tab" role="tab" aria-controls="p-my" id="t-my" data-value="my">My stations <span class="ui-tab__n" id="myn"></span></button><button class="ui-tab" role="tab" aria-controls="p-all" id="t-all" data-value="all">All stations</button><button class="ui-tab" role="tab" aria-controls="p-day" id="t-day" data-value="day">On today</button></div>
+    <div class="panel" id="p-my"><ol class="list" id="my"></ol><div class="ui-empty" id="nomy" hidden><h3>No saved stations yet</h3><p>Press the star beside a station and it stays here, one press away.</p><div class="ui-empty__actions"><button class="ui-btn" id="find1">Find a station</button></div></div></div>
+    <div class="panel" id="p-all" hidden><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Name, town or kind, such as jazz" aria-label="Find a station" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><ul class="list" id="all"></ul><p class="ui-muted" id="noall" hidden></p></div>
+    <div class="panel" id="p-day" hidden><ol class="day" id="day"></ol></div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), text = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+const own = (d) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const IC = { play: own('<path d="M6 3.500v13l10.500-6.500z" fill="currentColor"/>'), stop: own('<rect x="4.500" y="4.500" width="11" height="11" rx="1.500" fill="currentColor"/>'),
+  next: own('<path d="M4.500 4.500v11L13 10z" fill="currentColor"/><path d="M15.500 4.500v11"/>'), prev: own('<path d="M15.500 4.500v11L7 10z" fill="currentColor"/><path d="M4.500 4.500v11"/>'),
+  back: own('<path d="M10 3a7.200 7.200 0 1 1-6.700 4.600M10 .8 7.500 3 10 5.200"/><text x="10" y="12.700" text-anchor="middle">15</text>'), fwd: own('<path d="M10 3a7.200 7.200 0 1 0 6.700 4.600M10 .8 12.500 3 10 5.200"/><text x="10" y="12.700" text-anchor="middle">15</text>'),
+  sound: own('<path d="M3 7.500v5h3l4 3.500V4L6 7.500z"/><path d="M13 7.500a3.500 3.500 0 0 1 0 5M15.300 5a7 7 0 0 1 0 10"/>') };
+for (const [id, i] of [['prev', 'prev'], ['bk', 'back'], ['fw', 'fwd'], ['next', 'next'], ['volic', 'sound']]) $(id).innerHTML = IC[i];
+/* station signs, drawn for this demo */
+const C = (l, c, h) => `oklch(${l} ${c} ${h})`, art = (bg, d) => `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${bg}"/>${d}</svg>`;
+const SIGN = {
+  tide: art(C(.36, .08, 245), `<g fill="none" stroke="${C(.9, .06, 200)}" stroke-width="7" stroke-linecap="round"><path d="M18 40q10-12 21 0t21 0 21 0M18 58q10-12 21 0t21 0 21 0M18 76q10-12 21 0t21 0 21 0"/></g><circle cx="68" cy="20" r="8" fill="${C(.8, .15, 60)}"/>`),
+  news: art(C(.94, .02, 90), `<g fill="${C(.4, .13, 25)}"><rect x="20" y="22" width="60" height="16"/><rect x="20" y="48" width="26" height="30"/><rect x="54" y="48" width="26" height="6"/><rect x="54" y="60" width="26" height="6"/><rect x="54" y="72" width="18" height="6"/></g>`),
+  jazz: art(C(.3, .07, 300), `<path d="M34 72V28l36-8v42" fill="none" stroke="${C(.83, .13, 80)}" stroke-width="7"/><circle cx="26" cy="72" r="10" fill="${C(.83, .13, 80)}"/><circle cx="62" cy="62" r="10" fill="${C(.83, .13, 80)}"/>`),
+  bridge: art(C(.72, .1, 180), `<path d="M8 66h84M24 24v54M76 24v54M8 52Q18 30 24 26q26 46 52 0 6 4 16 26" fill="none" stroke="${C(.25, .05, 220)}" stroke-width="6" stroke-linecap="round"/>`),
+  small: art(C(.24, .05, 265), `<path d="M62 22a32 32 0 1 0 16 44 26 26 0 0 1-16-44z" fill="${C(.94, .04, 95)}"/>`),
+  desk: art(C(.8, .13, 75), `<g fill="${C(.28, .05, 60)}"><rect x="18" y="54" width="12" height="26"/><rect x="36" y="42" width="12" height="38"/><rect x="54" y="48" width="12" height="32"/><rect x="72" y="24" width="12" height="56"/></g>`),
+  dot: (h, s) => art(C(.5, .12, h), `<circle cx="50" cy="50" r="${s}" fill="none" stroke="${C(.95, .03, h)}" stroke-width="9"/><circle cx="50" cy="50" r="8" fill="${C(.95, .03, h)}"/>`) };
+/* start of each programme, its name, who. The last runs to midnight */
+const DAY = (a) => a.map(([h, name, who]) => ({ h, name, who }));
+const ST = [
+  { id: 'tide', name: 'Tideline 94.1', kind: 'Pop and new music', town: 'Fremantle', back: 1, key: 1, shows: DAY([[6, 'Up with the Boats', 'Rosa Lindqvist'], [10, 'Side Two', 'Theo Marsh'], [14, 'The Long Lunch', 'Nadia Okonjo'], [17, 'Home by Six', 'Jules Farrant'], [20, 'First Plays', 'Theo Marsh']]) },
+  { id: 'news', name: 'Market Street News', kind: 'News and talk', town: 'Melbourne', back: 1, key: 0, shows: DAY([[5, 'Early Edition', 'Hamish Dole'], [9, 'Questions, Answered', 'Ines Carvalho'], [12, 'The Midday Hour', 'Hamish Dole'], [13, 'Your Money This Week', 'Farida Aziz'], [15, 'Three O’Clock Report', 'Ines Carvalho'], [18, 'The Day in Full', 'Hamish Dole']]) },
+  { id: 'jazz', name: 'Blue Kettle Jazz', kind: 'Jazz', town: 'Hobart', back: 0, key: .75, shows: DAY([[7, 'Slow Coffee', 'Ed Tamura'], [12, 'Afternoon Quartets', 'Ed Tamura'], [18, 'Live at the Kettle', 'Mirri Shaw']]) },
+  { id: 'bridge', name: 'Nine Bridges Community Radio', kind: 'Local, run by volunteers', town: 'Launceston', back: 0, key: 1.12, shows: DAY([[8, 'Good Morning, Nine Bridges', 'Volunteers'], [13, 'What the council decided, and what it means for your street', 'Beth and Arun'], [16, 'After School', 'Year 11 of Bellbird College'], [19, 'Songs from Home', 'Listeners']]) },
+  { id: 'small', name: 'Small Hours Classical', kind: 'Classical', town: 'Adelaide', back: 1, key: .5, shows: DAY([[6, 'Morning Pieces', 'Clara Voss'], [11, 'One Composer, Two Hours', 'Clara Voss'], [13, 'Concert Hall', 'Recorded in Adelaide'], [19, 'Quiet Until Midnight', 'No presenter']]) },
+  { id: 'desk', name: 'The Trading Desk', kind: 'Business talk', town: 'Sydney', back: 1, key: 0, shows: DAY([[7, 'Before the Market Opens', 'Lena Brandt'], [10, 'Small Business Hour', 'Owen Pryce'], [14, 'Closing Prices', 'Lena Brandt'], [17, 'What We Learned Today', 'Owen Pryce']]) },
+  ...[['Paddock Country', 'Country', 'Tamworth', 40, 1], ['Radio Northside', 'Hits from the 80s and 90s', 'Brisbane', 350, 1], ['Kitchen Table Talk', 'Talk', 'Ballarat', 25, 0], ['Loud Garage', 'Rock', 'Newcastle', 20, 1], ['Second Language', 'News in easy English', 'Canberra', 230, 1], ['Harbour Sport', 'Sport', 'Sydney', 145, 0], ['Little Ears', 'For children', 'Perth', 320, 1], ['Folk on the Hill', 'Folk', 'Bendigo', 110, 0]].map(([name, kind, town, h, back], i) => ({ id: 'x' + i, name, kind, town, back, key: .8 + i * .06, sign: SIGN.dot(h, 22 + i % 3 * 5), shows: DAY([[6, 'Breakfast', name], [12, 'The Afternoon', name], [18, 'The Evening', name]]) }))];
+const by = (id) => ST.find((s) => s.id === id), sign = (s) => s.sign || SIGN[s.id], esc = ui.escape;
+/* the clock in the demo starts at 2:41 pm and runs */
+const T0 = performance.now(), now = () => 14 * 3600 + 41 * 60 + (performance.now() - T0) / 1000;
+const hour = (h) => `${h % 12 || 12}:00 ${h < 12 || h === 24 ? 'am' : 'pm'}`, showAt = (s, t) => { let i = s.shows.length - 1; while (i > 0 && s.shows[i].h * 3600 > t) i--; return i; }, endOf = (s, i) => s.shows[i + 1]?.h ?? 24;
+let mine = ['tide', 'news', 'jazz', 'bridge', 'small', 'desk'], st = by('tide'), on = false, busy = 0, behind = 0, stopped = null, lost = false, wait = 0, tab = 'my', lastT = performance.now(), shown = 0;
+/* sound: a plain tune in another key for each station; talk stations hum like a voice */
+const AC = window.AudioContext || window.webkitAudioContext; let ac, step = 0, due = 0;
+const RIFF = [[220, 261.600, 329.600, 440], [174.600, 220, 261.600, 349.200], [130.800, 261.600, 329.600, 392], [196, 246.900, 293.700, 392]], STEPS = [0, 2, 1, 3, 2, 1, 2, 3];
+const beep = () => { if (!ac || ac.state !== 'running') return; const t = ac.currentTime, talk = !st.key, v = $('vol').value / 100 * .16; if (talk && step % 7 > 4) return step++; const c = RIFF[Math.floor(step / 8) % 4], f = talk ? 120 + (step * 37 % 60) : c[STEPS[step % 8]] * st.key, o = ac.createOscillator(), g = ac.createGain(); step++; o.type = talk ? 'sine' : 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + (talk ? .22 : .5)); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .55); };
+const wake = () => { if (AC && navigator.userActivation?.hasBeenActive) { ac ??= new AC(); ac.resume(); } };
+
+const ago = (s) => { s = Math.round(s); return s < 60 ? `${s} seconds` : `${Math.round(s / 60)} min`; };
+function paint() {
+  const i = showAt(st, now() - behind), s = st.shows[i], live = behind < 5;
+  text($('on'), s.name); text($('when'), `${s.who === st.name ? '' : `${s.who} · `}${hour(s.h)} to ${hour(endOf(st, i))}${st.shows[i + 1] ? `. Then ${st.shows[i + 1].name}` : ''}`);
+  text($('live'), lost ? 'No sound' : busy ? 'Connecting' : !on ? 'On air now' : live ? 'Live' : `${ago(behind)} behind live`); $('live').className = `live${on && !busy && !lost ? ' is-on' : ''}${live ? ' is-live' : ''}`;
+  $('golive').hidden = !on || live || lost; $('line').hidden = !st.back; $('only').hidden = !!st.back; $('bk').disabled = !st.back || !on || lost || behind >= 1800; $('fw').disabled = !st.back || !on || live || lost;
+  $('seek').disabled = !on || lost; if (document.activeElement !== $('seek') || Math.abs(+$('seek').value + behind) > 20) { const v = String(-Math.round(behind / 15) * 15); if ($('seek').value !== v) $('seek').value = v; } $('seek').setAttribute('aria-valuetext', live ? 'Live' : `${ago(behind)} behind live`);
+  const face = `${on}${busy > 0}${st.id}`; if ($('play').dataset.face !== face) { $('play').dataset.face = face; $('play').innerHTML = on ? IC.stop : IC.play; $('play').setAttribute('aria-label', `${on ? 'Stop' : 'Play'} ${st.name}`); busy ? $('play').setAttribute('aria-busy', 'true') : $('play').removeAttribute('aria-busy'); }
+  const gone = stopped && stopped.id === st.id && !on ? now() - stopped.t : 0; $('resume').hidden = !(gone >= 10 && gone <= 1800 && st.back); if (!$('resume').hidden) text($('resume').lastElementChild, `Go on where you stopped, ${ago(gone)} ago`);
+  $('lost').hidden = !lost; if (lost) text($('lostt'), `Trying again in ${Math.max(1, Math.ceil(wait))} seconds. Other stations may still work.`);
+}
+function draw() {
+  const a = document.activeElement, box = a?.closest?.('.list')?.id, had = box && a.closest('li')?.dataset.id, part = a?.matches?.('.grip') ? '.grip' : a?.matches?.('[data-star]') ? '[data-star]' : '.go'; shown = showAt(st, now());
+  $('cover').innerHTML = sign(st); text($('name'), st.name); const kept = mine.includes(st.id); $('star').className = `ui-btn ui-btn--ghost ui-btn--icon${kept ? ' saved' : ''}`; $('star').innerHTML = ui.icon('star'); $('star').setAttribute('aria-pressed', kept); $('star').setAttribute('aria-label', kept ? 'Saved in My stations' : 'Save to My stations');
+  $('my').innerHTML = mine.map((id, i) => row(by(id), i)).join(''); $('nomy').hidden = !!mine.length; text($('myn'), mine.length ? String(mine.length) : ''); $('prev').disabled = $('next').disabled = mine.length < (mine.includes(st.id) ? 2 : 1); drawAll();
+  const n = showAt(st, now()); $('day').innerHTML = st.shows.map((s, i) => `<li class="${i === n ? 'is-now' : i < n ? 'is-past' : ''}"${i === n ? ' aria-current="true"' : ''}><time>${hour(s.h)}</time><span>${esc(s.name)}</span></li>`).join('');
+  if (had) $(box).querySelector(`[data-id="${had}"] ${part}`)?.focus({ preventScroll: true }); paint();
+}
+const row = (s, i) => { const k = showAt(s, now()), kept = mine.includes(s.id); return `<li data-id="${s.id}" data-name="${esc(s.name)}"${s === st ? ' class="is-now"' : ''}><button class="go" aria-label="Play ${esc(s.name)}. On now: ${esc(s.shows[k].name)}"${s === st ? ' aria-current="true"' : ''}><span class="n">${i == null ? '' : i + 1}</span><span class="cover">${sign(s)}</span><span class="ui-two"><span>${i == null ? ui.mark(s.name, $('q').value) : esc(s.name)}</span><small>${i == null ? ui.mark(`${s.kind}, ${s.town}`, $('q').value) : `${esc(s.shows[k].name)}, until ${hour(endOf(s, k))}`}</small></span></button>${i == null ? `<button class="ui-btn ui-btn--ghost ui-btn--icon${kept ? ' saved' : ''}" data-star aria-pressed="${kept}" aria-label="Save ${esc(s.name)}">${ui.icon('star')}</button>` : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm grip" aria-label="Move ${esc(s.name)}, with the up and down keys">${ui.icon('grip', 'sm')}</button>`}</li>`; };
+function drawAll() { const q = $('q').value.trim(), hits = ST.filter((s) => !q || ui.matches(`${s.name} ${s.kind} ${s.town}`, q)); $('all').innerHTML = hits.map((s) => row(s)).join(''); $('noall').hidden = !!hits.length; $('noall').textContent = `No station for “${q}”. Try a town, or a kind such as news or folk.`; }
+/* one press on a station is enough: it plays at once, live */
+function tune(s) { const same = s === st && on; if (same && behind < 5) return; st = s; behind = 0; stopped = null; lost = false; play(); draw(); ui.say(`${s.name}. ${s.shows[showAt(s, now())].name}`); }
+function play(from = 0) { wake(); on = true; busy = .6; behind = from; step = 0; paint(); }
+function stop() { stopped = { id: st.id, t: now() - behind }; on = false; busy = 0; lost = false; paint(); }
+const near = (d) => { const i = mine.indexOf(st.id); tune(by(mine[i < 0 ? 0 : (i + d + mine.length) % mine.length])); };
+const move = (s) => { if (!st.back || !on || lost) return; behind = Math.min(1800, Math.max(0, behind + s)); paint(); };
+const keep = (s) => { const i = mine.indexOf(s.id); if (i < 0) { mine.push(s.id); draw(); ui.say(`${s.name} saved, place ${mine.length}`); } else { mine.splice(i, 1); draw(); ui.toast(`${s.name} is no longer in My stations`, { action: 'Undo', onAction: () => { mine.splice(i, 0, s.id); draw(); } }); } };
+$('play').onclick = () => on ? stop() : play(); $('golive').onclick = () => { behind = 0; paint(); $('play').focus(); }; $('bk').onclick = () => move(15); $('fw').onclick = () => move(-15); $('prev').onclick = () => near(-1); $('next').onclick = () => near(1);
+$('resume').onclick = () => { play(Math.min(1800, now() - stopped.t)); $('play').focus(); }; $('retry').onclick = () => { wait = 0; $('play').focus(); };
+$('seek').oninput = (e) => { behind = -e.target.value; paint(); }; $('star').onclick = () => keep(st); $('q').oninput = drawAll; $('find1').onclick = () => { $('t-all').click(); $('q').focus(); };
+document.querySelectorAll('.list').forEach((l) => l.addEventListener('click', (e) => { const li = e.target.closest('li'); if (!li) return; const s = by(li.dataset.id); if (e.target.closest('[data-star]')) { keep(s); $('all').querySelector(`[data-id="${s.id}"] [data-star]`)?.focus({ preventScroll: true }); } else if (e.target.closest('.go')) tune(s); }));
+/* drag a station by its handle, or the arrow keys on the handle */
+const list = $('my'), moved = () => { const id = document.activeElement?.closest('li')?.dataset.id; mine = [...list.children].map((li) => li.dataset.id); [...list.children].forEach((li, i) => { li.querySelector('.n').textContent = i + 1; }); const i = mine.indexOf(id); if (i >= 0) ui.say(`${by(id).name}, place ${i + 1} of ${mine.length}`); };
+list.addEventListener('keydown', (e) => { const g = e.target.closest('.grip'); if (!g || !/^Arrow(Up|Down)$/.test(e.key)) return; e.preventDefault(); const li = g.closest('li'), o = e.key === 'ArrowUp' ? li.previousElementSibling : li.nextElementSibling; if (!o) return; e.key === 'ArrowUp' ? li.after(o) : li.before(o); moved(); });
+list.addEventListener('pointerdown', (e) => { const g = e.target.closest('.grip'); if (!g || e.button) return; e.preventDefault(); g.focus({ preventScroll: true }); const li = g.closest('li'); let y0 = e.clientY; li.classList.add('is-lift');
+  const go = (v) => { if (v.pointerId !== e.pointerId) return; let d = v.clientY - y0; const up = li.previousElementSibling, dn = li.nextElementSibling; if (dn && d > dn.offsetHeight / 2) { const h = dn.offsetHeight; li.before(dn); y0 += h; d -= h; } else if (up && d < -up.offsetHeight / 2) { const h = up.offsetHeight; li.after(up); y0 -= h; d += h; } li.style.transform = `translateY(${d}px)`; };
+  const end = () => { li.classList.remove('is-lift'); li.style.transform = ''; for (const [t, f] of [['pointermove', go], ['pointerup', end], ['pointercancel', end]]) document.removeEventListener(t, f); moved(); };
+  document.addEventListener('pointermove', go); document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end); });
+document.addEventListener('keydown', (e) => { const f = e.target; if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || f.closest?.('input, [role=tablist], .grip')) return;
+  if (e.key === ' ' && !f.closest('button, a')) $('play').click(); else if (e.key === 'ArrowLeft') move(15); else if (e.key === 'ArrowRight') move(-15); else if (/^[1-9]$/.test(e.key) && mine[e.key - 1]) tune(by(mine[e.key - 1])); else if (e.key.toLowerCase() === 'l' && on) { behind = 0; paint(); } else return; e.preventDefault(); });
+setInterval(() => { const n = performance.now(), d = Math.min(2, (n - lastT) / 1000); lastT = n; if (busy > 0) busy = Math.max(0, busy - d); else if (lost) { wait -= d; if (wait <= 0) { lost = false; busy = .6; behind = 0; } } else if (on && n > due) { due = n + 290; beep(); }
+  const i = showAt(st, now()); if (i !== shown) { shown = i; if (!list.querySelector('.is-lift')) draw(); } paint(); }, 100);
+const state = (s) => { if (s === 'behind-live') { on = true; behind = 260; } if (s === 'live-only') { st = by('jazz'); on = true; } if (s === 'lost-signal') { on = true; lost = true; wait = 12; } if (s === 'first-use') { mine = []; } if (s === 'search') { $('q').value = 'news'; } draw(); };
+state(ui.state); if (ui.state === 'search') addEventListener('load', () => $('t-all').click());
+</script>
+</body>
+</html>

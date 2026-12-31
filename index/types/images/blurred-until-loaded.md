@@ -3,7 +3,7 @@
 
 A tiny blurred copy stands there at once and turns into the sharp photo.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Large photos in articles, on shop pages and in galleries, often opened on phones

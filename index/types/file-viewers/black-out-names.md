@@ -3,7 +3,7 @@
 
 Personal details are marked for you; untick, add, check the preview, save a copy without them.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
 Rebuild it with the product's own components. 
 
 - Best for: Handing documents to others: applications, health and staff records, bank papers, answers to requests for records.

@@ -3,7 +3,7 @@
 
 Two questions on one page. A partner or children open a few more fields right below the answer.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Loans, tax, insurance and health cover, where only the applicant's close family matters
@@ -78,3 +78,4 @@ One column. In a row the name takes the full width, with age, Lives with you and
 
 - [Household members list](https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions/household-member-list.md): Add people one at a time in a small form. The list shows everyone, with Change and Remove.
 - [Fields that depend on other fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields.md): Fill or limit one field from the answer in another, so nobody types or picks it twice.
+- Alternative to [Countries where you pay tax](https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions/where-you-pay-tax.md): One row per country with your tax number, or the reason why you have none.

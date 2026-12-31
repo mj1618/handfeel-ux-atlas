@@ -4,7 +4,7 @@
 Get help with the thing you own, spot a scam, and know the rules of a community.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: manuals and downloads, product support page, serial number lookup, security hub, scam alerts page, fraud awareness page, scam checker, phishing quiz, community guidelines, group rules, membership questions, posting guidelines, register product, product registration, warranty registration, warranty check, warranty information, check coverage, warranty sign-up, warranty status.
+10 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: manuals and downloads, product support page, serial number lookup, security hub, scam alerts page, fraud awareness page, scam checker, phishing quiz, community guidelines, group rules, membership questions, posting guidelines, register product, product registration, warranty registration, warranty check, warranty information, check coverage, warranty sign-up, warranty status, is this a scam, link checker, suspicious message check, who called me, phone number lookup, screenshot scam check, scam verdict.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the group is private, or sellers and robots keep asking to join: **Membership questions** (`join-questions`). Three answers let an admin decide in seconds.
 - If most trouble comes from first posts, not from bad intent: **Rules at the first post** (`first-post-reminder`). The rule shows up while it can still be followed.
 - If you sell through shops, and owners ask if theirs is still covered: **Register a product and see its warranty** (`register-and-see-cover`). One number gives the end date, keeps the receipt, and leads to the claim.
+- If people hold a strange message, link or call and ask “Is this real?”: **Is this a scam? Check it** (`is-this-a-scam`). They hear about their own message, with the reason at each word and the next step.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Membership questions | Three questions | Three answers and a day | Before joining | An admin every day | Good |
 | Rules at the first post | The empty post | Nothing extra | While writing | Medium: tune what is noticed | Good, tips above the field |
 | Register a product and see its warranty | One field and their orders | Serial number and a date | After buying, and when it breaks | A record of every unit | Best: scan the label |
+| Is this a scam? Check it | Four things to hand in | The message, link or number | Right after a strange message | High: reports and new signs | Best: share the screenshot |
 
 ## Options
 
@@ -79,6 +81,11 @@ Three rules stand beside your first post and tick themselves off as you write. B
 
 Scan or type the serial number, or pick an order. Then see how long it is covered, and start a claim. Best for: Makers of machines, tools and devices that sell through shops and do not know who owns them. Avoid when: Everything is bought in your own shop. Then register it by yourself and show the cover in the order.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/register-and-see-cover.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/register-and-see-cover.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/register-and-see-cover-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/register-and-see-cover.html)
+
+### 10. Is this a scam? Check it (`is-this-a-scam`)
+
+Hand in the message, link, number or screenshot you got and hear how likely it is a scam, and why. Best for: Banks, shops, telecoms and public bodies whose name is used in scams, as a page of its own that people find in doubt. Avoid when: You can only look at words. Then a field in the security hub is enough and promises less.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/is-this-a-scam.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/is-this-a-scam.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/is-this-a-scam-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/is-this-a-scam.html)
 
 ## Pitfalls
 

@@ -3,7 +3,7 @@
 
 An open surface for sticky notes, boxes and arrows that several people move at once.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Planning, sorting ideas and drawing how something works, in a team.
@@ -80,6 +80,6 @@ The tools fill the bottom edge. One finger moves the view, two zoom. The first t
 - [Whiteboard with steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/workshop-board.md): A board that leads a group: write alone, sort together, vote, then decide who does what.
 - [Infinite canvas with overview map](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/infinite-canvas.md): A very large surface with a small map, a list of frames and titles that stay readable.
 - [Workflow canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/free-canvas.md) in Automation builders: Boxes and lines on a large map; drag from a box to link it, even where paths meet again.
+- Alternative to [Hints on an empty canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/hints-on-the-empty-canvas.md) in Empty states: Faint words and arrows on a blank page point to the real tools and vanish with your first stroke.
 - Alternative to [Drawing canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/drawing-canvas.md): A sheet to draw on with a finger, pen or mouse: colours, thickness, eraser, undo.
 - Alternative to [Drag-and-drop diagram editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/shape-editor.md) in Diagram editors: Drag shapes from a list onto a surface and draw lines between them.
-- Alternative to [Affinity map](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps/affinity-map.md) in Sorting notes into groups: Loose sticky notes on a surface. Drop one on another and they become a group.

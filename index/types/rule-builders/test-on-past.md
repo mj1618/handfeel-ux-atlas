@@ -3,7 +3,7 @@
 
 Before it goes live, see which past records the rule would have caught, held or missed.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Rules that touch money or customers and where the outcome is known later: fraud, approvals, routing.
@@ -88,8 +88,8 @@ The three figures stay side by side with shorter lines, then the orders, then th
 - [Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
 - [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md): Let an AI assistant do work for you, and be asked before it does something that matters.
 - Alternative to [AI assistant builder with test chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen/ai-assistant-builder.md) in AI product pages: Set up a chatbot at the left and talk to it at the right; a wrong answer is corrected on the spot.
+- Alternative to [Which rule goes first](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/which-rule-goes-first.md): Rules stand in order, and each one says how many it still gets to see.
 - Alternative to [Approval thresholds](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
-- Alternative to [Automation test run](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/try-it-first.md) in Automation builders: Choose a real person and see every email and task they would get, with nothing sent.
 
 ## Tested by agents, not by people
 

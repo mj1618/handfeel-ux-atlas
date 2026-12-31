@@ -3,7 +3,7 @@
 
 A board that leads a group: write alone, sort together, vote, then decide who does what.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Looking back at a project, choosing ideas and planning, with four to twelve people.
@@ -77,4 +77,6 @@ Two notes beside each other, and groups under each other in one column. The step
 - [Whiteboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/whiteboard.md): An open surface for sticky notes, boxes and arrows that several people move at once.
 - [Dot voting](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/dot-voting.md) in Polls and date polls: You get five votes to spread. Put more than one on what you want most.
 - [Select rows, then click where they go](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/pick-up-and-place.md) in Trees and reordering: Tick rows, press Move, then click the gap where they should go. Nothing is dragged.
+- Alternative to [Pinboard with cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/pinboard.md): One wall for cards with text, a picture or a link. People put them where they like, and it grows downwards.
 - Alternative to [Affinity map](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps/affinity-map.md) in Sorting notes into groups: Loose sticky notes on a surface. Drop one on another and they become a group.
+- Alternative to [Who drew what](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/who-drew-what.md): Press a name, and only what that person added stays strong. Press a part to see who made and changed it.

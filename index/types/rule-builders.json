@@ -3,7 +3,7 @@
  "name": "Rule and condition builders",
  "section": "forms",
  "job": "Let someone say which records a rule applies to, and what then happens.",
- "summary": "Conditions and an action in rows, sentences, groups, tables or a grid, with a check of what the rule catches.",
+ "summary": "Conditions and an action in rows, sentences, groups, tables or a grid, what they catch, and which goes first.",
  "usefulness": 62,
  "aka": [
   "condition builder",
@@ -29,7 +29,12 @@
   "rules by customer and item type",
   "circulation rules",
   "loan policy matrix",
-  "price matrix"
+  "price matrix",
+  "rule priority",
+  "rule precedence",
+  "first match wins",
+  "event priority",
+  "stop processing more rules"
  ],
  "tags": [
   "conditions",
@@ -79,6 +84,11 @@
    "if": "Two kinds decide together, such as customer and item, and most pairs follow a default",
    "use": "grid-with-fallback",
    "because": "Every pair shows its answer and where it comes from, and only the exceptions are filled in."
+  },
+  {
+   "if": "There are several rules, and one record can fit more than one",
+   "use": "which-rule-goes-first",
+   "because": "The order decides then. It shows who wins on real records, and which rule never gets a turn."
   }
  ],
  "compare": {
@@ -154,6 +164,14 @@
     "Every result is in its cell",
     "Good: one customer at a time",
     "Medium"
+   ],
+   "which-rule-goes-first": [
+    "Put existing rules in order",
+    "Whatever each rule holds",
+    "Good, winners are named",
+    "Counts and clashes per rule",
+    "Good, move by menu",
+    "Medium to high"
    ]
   }
  },
@@ -205,7 +223,8 @@
   "form-validation",
   "saving-changes",
   "toasts",
-  "editable-grids"
+  "editable-grids",
+  "trees-reordering"
  ],
  "sources": [
   {
@@ -321,6 +340,22 @@
    "url": "https://koha-community.org/manual/latest/en/html/administration.html",
    "publisher": "Koha",
    "howUsed": "Rules by patron category and item type, with All for either, and a fixed order from the most specific rule to the default for everything.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Manage email messages by using rules in Outlook",
+   "url": "https://support.microsoft.com/en-us/office/manage-email-messages-by-using-rules-in-outlook-c24f5dea-9465-4df4-ad17-a50704d66c59",
+   "publisher": "Microsoft",
+   "howUsed": "Stop processing more rules as a tick on each rule",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Custom rules for Web Application Firewall v2",
+   "url": "https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/custom-waf-rules-overview",
+   "publisher": "Microsoft",
+   "howUsed": "Each rule has its own priority number; lower runs first, and a match can stop the rest",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -876,6 +911,120 @@
    "previewPhone": "web/forms/rule-builders/previews/nested-groups-phone.jpg"
   },
   {
+   "id": "which-rule-goes-first",
+   "name": "Which rule goes first",
+   "usefulness": 48,
+   "idea": "Rules stand in order, and each one says how many it still gets to see.",
+   "bestFor": "Lists of rules that can catch the same record: mail, routing, discounts, blocks",
+   "avoidWhen": "Every rule only adds something of its own, so the order changes nothing",
+   "tradeoffs": {
+    "gains": [
+     "Shows which rules clash, and on which records",
+     "A rule that never runs is found before it hurts",
+     "Says what changes before you save"
+    ],
+    "costs": [
+     "Needs past records to count with",
+     "People have to understand “then stop”",
+     "Long lists need groups"
+    ]
+   },
+   "seenIn": [
+    "Outlook rules",
+    "Azure Web Application Firewall"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Rules from top to bottom: place number, what it catches, what it does",
+     "“Then stop” switch on each rule",
+     "How many it runs on, and how many an earlier rule took",
+     "Beside it: records that fit more than one rule, and which rule wins",
+     "Save bar with the effect"
+    ],
+    "flow": [
+     "Drag a rule, use the arrow keys, or type its new place",
+     "Counts and winners change at once",
+     "Press a record that fits two rules to see the way it takes",
+     "Read “Changes what happens to 12 orders” and save"
+    ],
+    "behaviour": [
+     "The first rule that fits runs; the next ones run too unless it says “then stop”",
+     "A rule whose records are all taken earlier says “Never runs” and names the rule in the way",
+     "Everything is counted on past orders; nothing changes until Save rules",
+     "Save can be undone from the message",
+     "If no record fits two rules, the page says that the order makes no difference"
+    ],
+    "states": [
+     "Default: one order chosen, its way shown",
+     "Changed: moved rule, save bar",
+     "Never runs: warning on the rule",
+     "No overlap: order makes no difference"
+    ],
+    "keyboard": [
+     "Focus on the grip: up and down arrows move the rule",
+     "Type a number and press Enter to send it to that place"
+    ],
+    "phone": "Rules take the full width with grip and menu; the records that fit several rules stand below.",
+    "a11y": [
+     "Every move is read out with the new place",
+     "Menu with Move to top, up, down and to the end for those who cannot drag",
+     "“Never runs” is a word, not only a colour"
+    ],
+    "copy": [
+     "“Then stop”, not “terminate processing”",
+     "Name the winner: “Runs: Large orders”",
+     "Effect in records, not in rules"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "One column, move by menu or number"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A list with priority numbers; a dry run prints which rule wins"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Put large orders before new customers”"
+    }
+   ],
+   "alternatives": [
+    "decision-table",
+    "test-on-past",
+    "trees-reordering/drag-or-move",
+    "trees-reordering/type-the-position"
+   ],
+   "states": [
+    "default",
+    "changed",
+    "never-runs",
+    "no-overlap"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "support",
+    "logistics",
+    "accounting",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/forms/rule-builders/which-rule-goes-first.html",
+   "preview": "web/forms/rule-builders/previews/which-rule-goes-first.jpg",
+   "previewSize": [
+    1020,
+    646
+   ],
+   "previewPhone": "web/forms/rule-builders/previews/which-rule-goes-first-phone.jpg"
+  },
+  {
    "id": "test-on-past",
    "name": "Rule test on past records",
    "usefulness": 47,
@@ -999,11 +1148,11 @@
      "as": "alternative"
     },
     {
-     "ref": "approvals/limits-decide-who",
+     "ref": "rule-builders/which-rule-goes-first",
      "as": "alternative"
     },
     {
-     "ref": "automation-builders/try-it-first",
+     "ref": "approvals/limits-decide-who",
      "as": "alternative"
     }
    ],
@@ -1272,15 +1421,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "rule-builders/which-rule-goes-first",
+     "as": "alternative"
+    },
+    {
      "ref": "approvals/limits-decide-who",
      "as": "alternative"
     },
     {
      "ref": "rule-builders/grid-with-fallback",
-     "as": "alternative"
-    },
-    {
-     "ref": "support-inboxes/routing-rules",
      "as": "alternative"
     }
    ],

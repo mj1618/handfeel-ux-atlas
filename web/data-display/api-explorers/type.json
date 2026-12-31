@@ -2,8 +2,8 @@
   "id": "api-explorers",
   "name": "API explorers",
   "section": "data-display",
-  "job": "Try a request on the page and copy the code.",
-  "summary": "Try-it panel, endpoint list, workbench, form that writes code, quickstart and test scenarios.",
+  "job": "Try a request on the page, copy the code, or see what another system sends you.",
+  "summary": "Try-it panel, endpoint list, workbench, form that writes code, quickstart, test scenarios and webhook tester.",
   "usefulness": 37,
   "aka": [
     "API playground",
@@ -18,7 +18,14 @@
     "REST client",
     "API tester",
     "code generator",
-    "API quickstart"
+    "API quickstart",
+    "webhook tester",
+    "webhook inspector",
+    "request inbox",
+    "request bin",
+    "event replay",
+    "webhook debugger",
+    "test webhook address"
   ],
   "tags": [
     "api",
@@ -60,6 +67,11 @@
       "if": "Most of the work is handling what can go wrong",
       "use": "test-scenarios",
       "because": "They pick the result, such as a declined card, and get the test value that causes it."
+    },
+    {
+      "if": "Another system will send messages to your code, and you want to see what they look like",
+      "use": "see-what-arrives",
+      "because": "Every message that arrives is shown as it came, and can be sent on to your code as often as you like."
     }
   ],
   "compare": {
@@ -119,6 +131,14 @@
         "High while building",
         "Medium: one test value each",
         "Very good, list then case"
+      ],
+      "see-what-arrives": [
+        "An address you give away",
+        "Seeing what is sent to you",
+        "High: copy, paste, wait",
+        "High while building",
+        "Medium: an address that takes everything",
+        "Good, list then message"
       ]
     }
   },
@@ -155,7 +175,8 @@
     "log-explorers",
     "integrations",
     "tabs",
-    "text-fields"
+    "text-fields",
+    "alert-watch"
   ],
   "sources": [
     {
@@ -235,6 +256,30 @@
       "url": "https://docs.stripe.com/payments/quickstart-checkout-sessions",
       "publisher": "Stripe",
       "howUsed": "A guide in steps that ends in code people take with them. Informed step-by-step-quickstart.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Inspect",
+      "url": "https://hookdeck.com/docs/console",
+      "publisher": "Hookdeck",
+      "howUsed": "Address made at once, samples from a library, forward to a local or public address, retry a captured request",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Webhook.site Docs: FAQ",
+      "url": "https://docs.webhook.site/",
+      "publisher": "Webhook.site",
+      "howUsed": "Address that ends, forwarding through the browser window or a command line program",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Traffic Inspector",
+      "url": "https://ngrok.com/docs/obs/traffic-inspection",
+      "publisher": "ngrok",
+      "howUsed": "List of requests with headers and body, and sending one again",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -845,6 +890,119 @@
       "width": "full",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "origin": "sourced",
+      "width": "full",
+      "apps": [
+        "any"
+      ],
+      "id": "see-what-arrives",
+      "name": "Webhook tester with a live list",
+      "usefulness": 31,
+      "height": 760,
+      "idea": "Copy a test address and watch each message arrive. Open one, and send it on to your own code.",
+      "bestFor": "Writing the code that receives webhooks, and finding out what another system really sends.",
+      "avoidWhen": "You are the one who sends the messages: then people need the delivery log in integrations/what-was-sent.",
+      "tradeoffs": {
+        "gains": [
+          "The real message is on screen before any code is written",
+          "The same message can be sent again until the code takes it",
+          "No waiting for a real payment: samples are one press away"
+        ],
+        "costs": [
+          "Anybody with the address can send to it, so test data only",
+          "Reaching code on your own computer needs a small helper program or the open browser window"
+        ]
+      },
+      "seenIn": [
+        "Webhook.site",
+        "Hookdeck Inspect",
+        "ngrok Traffic Inspector"
+      ],
+      "spec": {
+        "anatomy": [
+          "Top: \"Your test address\", the address in a read-only field, Copy, Send a sample (menu of events), Settings",
+          "One line on what to do with it",
+          "Left, 320 px: a green dot with \"4 arrived, listening\", Clear, and the messages with event, time to the second, and what your code said",
+          "Right: event as title, when it arrived, size, what this address answered, and whether the signature fits",
+          "Body and Headers in one box with Copy",
+          "Send it on to your own code: address, button, the answer below, and a switch \"Send on every new message by itself\""
+        ],
+        "flow": [
+          "Copy the address and paste it into the other system",
+          "The first message appears by itself and opens",
+          "Read body and headers",
+          "Type the address of your code, press Send on",
+          "Read what your code answered. Correct the code, press Send again",
+          "Turn on the switch, and new ones go on by themselves"
+        ],
+        "behaviour": [
+          "Newest first. A new message comes in on top, marked New until it is opened. It never changes what is open",
+          "The first message of an empty list opens by itself",
+          "Body is shown with its lines set out, but Copy and Send on use exactly what arrived",
+          "Send on sends the same body and headers, so the signature still fits",
+          "After the first try the button says Send again, and the answer says which try it was",
+          "The row in the list takes over the last answer of your code",
+          "The address answers 200 at once. Settings can make it answer 500 or after 30 seconds, to see whether the sender tries again",
+          "A sample is marked Sample",
+          "Clear has Undo. Messages and address end after 7 days, what arrived can still be read",
+          "The address of your code is remembered for all messages"
+        ],
+        "states": [
+          "default: four messages, a fifth arrives after 6 seconds",
+          "waiting: nothing yet, with a command for the terminal",
+          "your-code-refuses: 500 with the first lines of the error",
+          "nothing-answers: no program at that address",
+          "ended: the address no longer listens, with a link to a new one",
+          "A signature that does not fit says \"wrong secret\""
+        ],
+        "keyboard": [
+          "Tab goes from the address to the list, then to the message",
+          "Enter opens a message",
+          "Enter in the address of your code sends"
+        ],
+        "phone": "The address and the list fill the screen. A message opens in their place, with All messages on top. Focus returns to its row.",
+        "a11y": [
+          "The number of messages is a polite live region, and the event is read out when it arrives",
+          "The answer of your code is a live region, with words beside the icon",
+          "The new row is marked with the word New, not only with a colour"
+        ],
+        "copy": [
+          "\"Your code answered 500 in 84 ms\", not \"Delivery failed\"",
+          "\"Nothing answered at this address\", then a question: is your app running, and on this port?"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "A command that listens and passes each message on to a local port, one line per message"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Reading what arrived while the code runs elsewhere"
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "The address posts each message into a channel"
+        }
+      ],
+      "alternatives": [
+        "integrations/what-was-sent",
+        "request-workbench",
+        "test-scenarios",
+        "log-explorers/live-log-stream"
+      ],
+      "states": [
+        "default",
+        "waiting",
+        "your-code-refuses",
+        "nothing-answers",
+        "ended"
       ]
     }
   ],

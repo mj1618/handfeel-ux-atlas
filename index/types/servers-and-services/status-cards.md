@@ -3,7 +3,7 @@
 
 One card per service and server, with its state, one figure and one action. Trouble comes first.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first page of a hosting panel or team tool, up to about 30 things
@@ -82,3 +82,5 @@ One card per row. The heading comes first, so the answer needs no scrolling.
 - [Server page](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/server-page.md): One sentence says how the machine is, with the button that helps. Charts of its load follow.
 - [Overall status with component list](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/overall-status-with-component-list.md) in Service status pages: One sentence says how things are; below it, a line for each service with its state.
 - [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
+- Alternative to [Queues of background jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/queue-of-jobs.md): How many jobs wait in each queue and for how long. Failed ones below, to look into and run again.
+- Alternative to [Virtual machines with start and stop](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/list-of-virtual-machines.md): A table of machines, each with Start or Stop. Above it, what they take from the host together.

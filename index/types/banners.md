@@ -3,8 +3,8 @@
 
 Tell everyone about something that concerns the whole product or account.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: banners/new-version-with-a-way-back, banners/how-to-know-it-is-official.
-8 options, most useful first. Usefulness 77 of 100, which is how likely a normal product needs this. Also called: announcement bar, system banner, alert bar, notice bar, cookie banner, cookie consent, maintenance banner, payment failed banner, site message, broadcast message, site alert, notification bar, top bar message, GDPR banner, trial banner, offline banner, beta banner, phase banner, alpha banner, preview banner, switch back to the old version, classic version, official site banner, government banner, government masthead, site identifier, agency identifier, official website line, phishing warning.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: banners/new-version-with-a-way-back, banners/next-service-that-fits, banners/how-to-know-it-is-official.
+9 options, most useful first. Usefulness 77 of 100, which is how likely a normal product needs this. Also called: announcement bar, system banner, alert bar, notice bar, cookie banner, cookie consent, maintenance banner, payment failed banner, site message, broadcast message, site alert, notification bar, top bar message, GDPR banner, trial banner, offline banner, beta banner, phase banner, alpha banner, preview banner, switch back to the old version, classic version, official site banner, government banner, government masthead, site identifier, agency identifier, official website line, phishing warning, intervention banner, related service prompt, contextual banner, suggested next service, next step prompt, health campaign card, related service, sticky bottom banner.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If three or more notices can be true at once: **Combined banner with count** (`several-in-one`). Stacked banners push the page away; this keeps one line.
 - If a new version runs beside the old one, or a service is still being tested: **New version (beta) banner with a way back** (`new-version-with-a-way-back`). People try it more easily when the way back is on every page, and you hear why they leave.
 - If people pay or sign in on your site and others try to imitate it: **Official site banner** (`how-to-know-it-is-official`). It teaches the check on the page itself, before anything is typed, and stays out of the way.
+- If people finish a page and do not know that there is a next step: **Related service prompt (next step banner)** (`next-service-that-fits`). It names the one service that follows from this page. Not tested yet.
 
 ## Compare
 
@@ -29,6 +30,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Cookie consent banner | Only by answering | Answered | Say yes or no | Yes, at the bottom | About a quarter of the screen | Yes, at the page bottom |
 | New version (beta) banner with a way back | No, it belongs to the version | The trial period is over | Say what they think | No | 2 lines and two buttons | It never goes away |
 | Combined banner with count | Notice by notice | All are dealt with | Handle the most urgent first | No | As the first notice | While the list is open |
+| Related service prompt (next step banner) | Yes, on this page | Hidden, or another page opens | Start the next service | Yes, until the text ends | 3 lines and button | Yes, from the page foot |
 | Official site banner | No, only folded | Never | Check the address | No | 2 lines, more when open | Yes, on every page |
 
 ## Options
@@ -68,7 +70,12 @@ A line under the header says the version is new, asks for feedback and leads bac
 Shows only the most urgent notice. "2 more" opens the rest underneath. Best for: Products where several teams or systems put up notices: payments, bank links, storage, maintenance, news. Avoid when: There is hardly ever more than one. Then a basic banner is enough. In the test: Calm on top, complete underneath: seven notices cost the page one line.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/several-in-one.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/banners/previews/several-in-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/banners/previews/several-in-one-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/banners/several-in-one.html)
 
-### 8. Official site banner (`how-to-know-it-is-official`)
+### 8. Related service prompt (next step banner) (`next-service-that-fits`)
+
+A bar at the foot of the window offers the one service that people need after this page. Best for: Council, health, bank and help sites where people read one page and do not know that a second step exists. Avoid when: Several things could come next. A list of related links at the end is more honest.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/next-service-that-fits.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/banners/previews/next-service-that-fits.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/banners/previews/next-service-that-fits-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/banners/next-service-that-fits.html)
+
+### 9. Official site banner (`how-to-know-it-is-official`)
 
 A slim line on top says whose site it is, and opens to show how to check the address and the lock. Best for: Councils, tax offices, courts, health services, and banks that are often imitated. Avoid when: Nobody pretends to be you. A shop that swears to be real makes people suspicious.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/how-to-know-it-is-official.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/banners/previews/how-to-know-it-is-official.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/banners/previews/how-to-know-it-is-official-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/banners/how-to-know-it-is-official.html)
@@ -87,6 +94,7 @@ A slim line on top says whose site it is, and opens to show how to check the add
 - Telling everybody to pay when only the owner can.
 - A maintenance notice with a time but no time zone, or one that is still there a day later.
 - Text cut off with dots, with no way to read the rest.
+- Offering the same service on every page. If nothing fits this page, show nothing.
 
 ## Test results
 
@@ -117,6 +125,6 @@ Goals:
 
 ## Often used with it
 
-[App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Service status pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Last updated and content freshness](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.md), [Trial status and trial end](https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status.md)
+[App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Service status pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Last updated and content freshness](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.md), [Trial status and trial end](https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=banners. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.json

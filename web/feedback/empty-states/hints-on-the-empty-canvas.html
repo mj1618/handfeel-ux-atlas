@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hints on an empty canvas</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; } body { margin: 0; background: var(--surface); overflow: hidden; }
+  .board { position: relative; height: 100dvh; min-height: 480px; overflow: hidden; } .board [hidden] { display: none !important; }
+  #paper { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: 0; cursor: crosshair; } #paper[data-tool="move"], .is-view #paper { cursor: default; }
+  #paper:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+  .pen { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; } rect.rect { fill: var(--surface); stroke: var(--text); stroke-width: 1.75; } .note rect { fill: color-mix(in oklab, var(--c4) 30%, var(--surface)); } .item text { fill: var(--text); font: 15px/20px var(--font-ui); } .link { fill: none; stroke: var(--text); stroke-width: 1.75; }
+  .item .hit { fill: transparent; stroke: transparent; stroke-width: 14; } #paper[data-tool="move"] .item { cursor: move; } .box { fill: none; stroke: var(--accent); stroke-width: 1.5; pointer-events: none; }
+  .chrome { position: absolute; z-index: 3; display: flex; align-items: center; gap: 4px; padding: 6px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); }
+  .file { top: 16px; left: 16px; } .file span { padding: 0 10px 0 4px; font-weight: var(--fw-medium); white-space: nowrap; } .end { top: 16px; right: 16px; } .tools { top: 16px; left: 50%; translate: -50% 0; } .help { right: 16px; bottom: 16px; } .undo { left: 16px; bottom: 16px; }
+  .tools [aria-pressed="true"] { background: var(--wash-accent); color: var(--accent); }
+  /* The hints: words and arrows only, under the tools, and never in the way of a press */
+  .hints { position: absolute; inset: 0; z-index: 2; pointer-events: none; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; transition: opacity var(--dur-2) var(--ease-out), visibility 0s; } .hints.is-gone { opacity: 0; visibility: hidden; transition-delay: 0s, var(--dur-2); }
+  .hints p { margin: 0; text-wrap: balance; } .hint { position: absolute; display: flex; gap: 8px; } .hint svg { flex: none; width: 56px; height: 64px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .h-tools { top: 78px; left: 50%; translate: -28px 0; } .h-tools p { padding-top: 40px; max-width: 220px; } .h-file { top: 78px; left: 28px; } .h-file p { padding-top: 40px; max-width: 170px; } .h-help { right: 12px; bottom: 78px; flex-direction: row-reverse; text-align: right; } .h-help p { max-width: 180px; }
+  .mid { position: absolute; left: 50%; top: 54%; translate: -50% -50%; width: min(560px, 100% - 32px); display: grid; justify-items: center; gap: 20px; text-align: center; } .mid h1 { margin: 0; color: var(--text-muted); font-size: 26px; line-height: 34px; font-weight: var(--fw-regular); letter-spacing: -.01em; text-wrap: balance; }
+  .ready { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 12px; align-items: center; } .ready .ui-btn { pointer-events: auto; } .is-gone .ready .ui-btn { pointer-events: none; }
+  .ed { position: absolute; z-index: 2; min-width: 60px; border: 0; padding: 0; background: transparent; color: var(--text); font: 15px/20px var(--font-ui); outline: 0; resize: none; overflow: hidden; }
+  .for-touch { display: none; }
+  @media (max-width: 760px) {
+    .file { top: 8px; left: 8px; } .file span { max-width: 38vw; overflow: hidden; text-overflow: ellipsis; } .end { top: 8px; right: 8px; } .undo { left: 8px; bottom: auto; top: 72px; } .help { right: 8px; bottom: auto; top: 72px; } .tools { top: auto; bottom: 12px; gap: 2px; }
+    .h-file, .h-help { display: none; } .h-tools { top: auto; bottom: 84px; align-items: end; } .h-tools p { padding: 0 0 36px; max-width: 170px; } .h-tools svg { scale: 1 -1; } .mid { top: 42%; } .mid h1 { font-size: 22px; line-height: 30px; } .ready > span { flex: 1 0 100%; } .for-mouse { display: none; } .for-touch { display: inline; }
+  }
+  @media (max-height: 560px) { .h-help, .h-file { display: none; } }
+</style>
+</head>
+<body>
+<main class="board" id="board">
+  <svg id="paper" tabindex="0" role="application" aria-label="Board" aria-describedby="hints" data-tool="pen"><defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="var(--text)" stroke-width="1.75" stroke-linecap="round"/></marker></defs><g id="things"></g><g id="sel"></g></svg>
+  <div class="chrome file"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="m" aria-label="Board menu"><i data-ui-icon="menu"></i></button><span>Untitled board</span></div>
+  <div class="chrome tools" id="tools" role="group" aria-label="Tools">
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" data-tool="move" data-ui-key="v" data-ui-tip="Select and move" data-ui-tip-side="bottom" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3l5 13 2-5 5-2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" data-tool="pen" data-ui-key="p" data-ui-tip="Draw" data-ui-tip-side="bottom" aria-pressed="true"><i data-ui-icon="edit"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" data-tool="rect" data-ui-key="r" data-ui-tip="Box" data-ui-tip-side="bottom" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" data-tool="note" data-ui-key="n" data-ui-tip="Sticky note" data-ui-tip-side="bottom" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 3.5h13v8l-5 5h-8zM11.5 16.5v-5h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" data-tool="text" data-ui-key="t" data-ui-tip="Text" data-ui-tip-side="bottom" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6V4h12v2M10 4v12M8 16h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div class="chrome end"><button class="ui-btn ui-btn--ghost" id="share">Share</button></div>
+  <div class="chrome undo" role="group" aria-label="History"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="un" data-ui-key="mod+z" data-ui-tip="Undo"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="re" data-ui-key="mod+shift+z" data-ui-tip="Redo"><i data-ui-icon="redo"></i></button></div>
+  <div class="chrome help"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="help" aria-pressed="false" data-ui-tip="Show the hints" data-ui-tip-side="left"><i data-ui-icon="help"></i></button></div>
+  <div class="hints" id="hints">
+    <div class="hint h-file only-edit"><svg viewBox="0 0 56 64" aria-hidden="true"><path d="M44 58C20 54 8 36 8 6M2 14 8 5l7 8"/></svg><p>Open a board or save a picture</p></div>
+    <div class="hint h-tools only-edit"><svg viewBox="0 0 56 64" aria-hidden="true"><path d="M48 58C34 54 28 36 28 6M21 14l7-9 7 8"/></svg><p>Pick a tool and start<span class="for-mouse">. Each has a letter key</span></p></div>
+    <div class="hint h-help only-edit"><svg viewBox="0 0 56 64" aria-hidden="true"><path d="M8 6c18 4 24 22 24 50M25 49l7 9 7-9"/></svg><p>See these hints again</p></div>
+    <div class="mid" id="mid"><h1 id="mid-t"></h1><div class="ready only-edit" id="ready"><span>Or start with</span><button class="ui-btn" data-ready="flow">A flow chart</button><button class="ui-btn" data-ready="week">A week plan</button><button class="ui-btn" data-ready="notes">Three notes</button></div><div class="ready" id="ask" hidden><button class="ui-btn" id="ask-b">Ask to edit</button></div></div>
+  </div>
+</main>
+<div class="ui-menu" id="m" popover><button class="ui-menu__item" data-m="save"><i data-ui-icon="download"></i><span>Save as a picture</span></button><button class="ui-menu__item" data-m="clear"><i data-ui-icon="trash"></i><span>Clear the board</span></button></div>
+<script>
+const $ = id => document.getElementById(id), all = s => document.querySelectorAll(s), esc = ui.escape, paper = $('paper');
+let tool = 'pen', items = [], past = [], ahead = [], sel = null, view = false, live = null, drag = null, n = 0;
+const copy = () => JSON.stringify(items), keep = () => { past.push(copy()); ahead = []; }, chosen = () => items.find(i => i.id === sel);
+const size = i => { if (i.k !== 'pen') return i; const xs = i.p.map(p => p[0]), ys = i.p.map(p => p[1]), x = Math.min(...xs), y = Math.min(...ys); return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y }; };
+const words = i => (i.t || '').split('\n').map((l, a) => `<tspan x="${i.x + (i.k === 'text' ? 0 : 12)}" y="${i.y + (i.k === 'text' ? 16 : 25) + a * 20}">${esc(l) || ' '}</tspan>`).join('');
+const one = i => i.k === 'pen' ? `<g class="item" data-id="${i.id}"><polyline class="hit" points="${i.p.join(' ')}"/><polyline class="pen" points="${i.p.join(' ')}"/></g>`
+  : i.k === 'link' ? `<path class="link" d="${i.d}" marker-end="url(#tip)"/>`
+  : `<g class="item ${i.k}" data-id="${i.id}"><rect class="${i.k === 'text' ? 'hit' : i.k === 'rect' ? 'rect' : ''}" x="${i.x}" y="${i.y}" width="${i.w}" height="${i.h}" rx="${i.k === 'rect' ? 6 : 2}"/><text>${words(i)}</text></g>`;
+function draw() {
+  $('things').innerHTML = items.map(one).join('') + (live ? one(live) : '');
+  const s = chosen(), b = s && size(s); $('sel').innerHTML = b ? `<rect class="box" x="${b.x - 5}" y="${b.y - 5}" width="${b.w + 10}" height="${b.h + 10}" rx="4"/>` : '';
+  $('un').disabled = !past.length; $('re').disabled = !ahead.length;
+}
+// The hints go with the first mark, at the moment the pointer goes down, and do not come back by themselves in this visit.
+function hints(on) { $('mid').hidden = items.length > 0; $('hints').classList.toggle('is-gone', !on); $('help').setAttribute('aria-pressed', on); if (on) paper.setAttribute('aria-describedby', 'hints'); else paper.removeAttribute('aria-describedby'); }
+const hide = () => { $('hints').classList.add('is-gone'); $('help').setAttribute('aria-pressed', 'false'); paper.removeAttribute('aria-describedby'); };
+const pick = t => { tool = t; paper.dataset.tool = t; all('.ui-btn[data-tool]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tool === t)); if (t !== 'move') sel = null; draw(); };
+const at = e => { const r = paper.getBoundingClientRect(); return [Math.round(e.clientX - r.left), Math.round(e.clientY - r.top)]; };
+const shift = (i, dx, dy) => { if (i.k === 'pen') i.p = i.p.map(p => [p[0] + dx, p[1] + dy]); else { i.x += dx; i.y += dy; } };
+function edit(i, fresh) {
+  const box = document.createElement('textarea'), text = i.k === 'text', old = i.t || ''; let done = false; box.className = 'ed'; box.value = old; box.setAttribute('aria-label', text ? 'Text' : 'Words in it');
+  box.style.cssText = `left:${i.x + (text ? 0 : 12)}px;top:${i.y + (text ? 2 : 11)}px;width:${text ? 260 : Math.max(80, i.w - 24)}px;height:${text ? 60 : Math.max(24, i.h - 20)}px`;
+  i.t = ''; draw(); $('board').append(box); box.focus();
+  const end = () => { if (done) return; done = true; const now = box.value.trimEnd(); box.remove(); i.t = old; if (!fresh && now !== old) keep(); i.t = now; if (text) { i.w = Math.max(20, ...now.split('\n').map(l => l.length * 8)); i.h = 20 * now.split('\n').length; if (!now) { items = items.filter(o => o !== i); if (fresh) past.pop(); } } draw(); };
+  box.addEventListener('blur', end); box.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape' || (e.key === 'Enter' && !e.shiftKey)) { e.preventDefault(); end(); paper.focus(); } });
+}
+function put(k, x, y, w, h) { const i = { id: ++n, k, x, y, w, h, t: '' }; items.push(i); pick('move'); sel = k === 'text' ? null : i.id; edit(i, true); }
+paper.addEventListener('pointerdown', e => {
+  if (view || e.button || drag) return; const open = document.querySelector('.ed'); if (open) open.blur();
+  const [x, y] = at(e), g = e.target.closest('.item'); paper.setPointerCapture(e.pointerId);
+  if (tool === 'move') { sel = g ? +g.dataset.id : null; if (g) drag = { move: true, x, y, was: copy(), i: chosen() }; return draw(); }
+  hide(); keep(); drag = { x, y }; live = tool === 'pen' ? { id: 0, k: 'pen', p: [[x, y], [x + .1, y]] } : tool === 'rect' ? { id: 0, k: 'rect', x, y, w: 0, h: 0 } : null; draw();
+});
+paper.addEventListener('pointermove', e => { if (!drag) return; const [x, y] = at(e);
+  if (drag.move) { shift(drag.i, x - drag.x, y - drag.y); drag.x = x; drag.y = y; drag.did = true; }
+  else if (live?.k === 'pen') live.p.push([x, y]); else if (live) Object.assign(live, { x: Math.min(x, drag.x), y: Math.min(y, drag.y), w: Math.abs(x - drag.x), h: Math.abs(y - drag.y) });
+  draw(); });
+paper.addEventListener('pointerup', e => { if (!drag) return; const d = drag, l = live, [x, y] = at(e); drag = live = null;
+  if (d.move) { if (d.did) { past.push(d.was); ahead = []; } return draw(); }
+  if (tool === 'note') return put('note', x - 80, y - 60, 160, 120); if (tool === 'text') return put('text', x, y - 10, 20, 20);
+  if (l.k === 'rect' && (l.w < 8 || l.h < 8)) Object.assign(l, { x: d.x - 80, y: d.y - 40, w: 160, h: 80 });
+  l.id = ++n; items.push(l); if (l.k === 'rect') { pick('move'); sel = l.id; } draw(); });
+paper.addEventListener('pointercancel', () => { if (drag && !drag.move) past.pop(); drag = live = null; draw(); });
+paper.addEventListener('dblclick', e => { const g = e.target.closest('.item'), i = g && items.find(o => o.id === +g.dataset.id); if (i && !view && i.k !== 'pen') edit(i); });
+// By keyboard: Enter puts the chosen thing in the middle, arrows move it, Delete takes it away.
+paper.addEventListener('keydown', e => { if (view) return; const s = chosen(), step = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key];
+  if (e.key === 'Enter') { e.preventDefault(); if (tool === 'move') { if (s && s.k !== 'pen') edit(s); return; } const r = paper.getBoundingClientRect(), k = tool === 'pen' ? 'text' : tool, o = (items.length % 6) * 24, [w, h] = { text: [20, 20], note: [160, 120], rect: [160, 80] }[k]; hide(); keep(); put(k, Math.round(r.width / 2 - 80) + o, Math.round(r.height / 2 - 40) + o, w, h); }
+  else if (s && step) { e.preventDefault(); keep(); shift(s, ...step); draw(); }
+  else if (s && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); keep(); items = items.filter(i => i !== s); sel = null; draw(); }
+  else if (e.key === 'Escape') { sel = null; draw(); } });
+$('tools').addEventListener('click', e => { const b = e.target.closest('[data-tool]'); if (b) pick(b.dataset.tool); });
+const back = (from, to) => { if (!from.length) return; to.push(copy()); items = JSON.parse(from.pop()); sel = null; draw(); };
+$('un').onclick = () => back(past, ahead); $('re').onclick = () => back(ahead, past);
+$('help').onclick = () => hints($('hints').classList.contains('is-gone'));
+$('share').onclick = () => ui.toast('Link to this board copied');
+$('ask-b').onclick = () => { $('ask').hidden = true; $('mid-t').textContent = 'Imogen has your request. You can draw here as soon as she says yes'; ui.say($('mid-t').textContent); };
+all('[data-m]').forEach(b => b.onclick = () => { if (b.dataset.m === 'save') return ui.toast(items.length ? 'Saved as untitled-board.png' : 'The board is still empty'); if (!items.length) return; keep(); items = []; sel = null; draw(); ui.toast('Board cleared', { action: 'Undo', onAction: () => back(past, ahead) }); });
+// A ready piece lands in the middle as ordinary boxes and notes. One Undo takes the whole piece away.
+function ready(k) {
+  const r = paper.getBoundingClientRect(), small = r.width < 700, cx = Math.round(r.width / 2), cy = Math.round(r.height / 2), add = (k, x, y, w, h, t) => items.push({ id: ++n, k, x, y, w, h, t });
+  hide(); keep();
+  if (k === 'flow') ['Order comes in', 'Pack it', 'Hand it to\nthe courier'].forEach((s, a) => { const x = small ? cx - 80 : cx - 280 + a * 200, y = small ? cy - 180 + a * 120 : cy - 36; add('rect', x, y, 160, 72, s); if (a) items.push({ id: ++n, k: 'link', x: 0, y: 0, w: 0, h: 0, d: small ? `M${x + 80} ${y - 46}V${y - 4}` : `M${x - 38} ${y + 36}H${x - 4}` }); });
+  if (k === 'week') { const w = small ? 66 : 150; ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].forEach((s, a) => add('rect', Math.round(cx - 2.5 * (w + 4)) + a * (w + 4), cy - 120, w, 240, s)); }
+  if (k === 'notes') ['What went well', 'What did not', 'What we try next'].forEach((s, a) => add('note', small ? cx - 80 : cx - 270 + a * 190, small ? cy - 200 + a * 134 : cy - 60, 160, 120, s));
+  pick('move');
+}
+$('ready').addEventListener('click', e => { const b = e.target.closest('[data-ready]'); if (b) { ready(b.dataset.ready); paper.focus({ preventScroll: true }); ui.say('Added. Undo takes it away'); } });
+document.addEventListener('ui:state', () => { const s = ui.state; items = []; past = []; ahead = []; sel = live = drag = null; n = 0; view = s === 'may-only-look'; $('board').classList.toggle('is-view', view);
+  all('.only-edit, .tools, .undo, .help').forEach(x => x.hidden = view); $('ask').hidden = !view;
+  $('mid-t').innerHTML = view ? 'Nothing here yet. Imogen can draw on this board, you can only look' : '<span class="for-mouse">Draw or write anywhere on this page</span><span class="for-touch">Draw anywhere with your finger</span>'; pick('pen'); hints(true);
+  if (s === 'first-stroke') { const c = paper.getBoundingClientRect(); hide(); keep(); items.push({ id: ++n, k: 'pen', p: Array.from({ length: 41 }, (_, a) => [Math.round(c.width / 2 - 130 + a * 6.5), Math.round(c.height / 2 + Math.sin(a / 4) * 26)]) }); draw(); }
+  if (s === 'ready-piece') ready('flow');
+  if (s === 'hints-again') { ready('notes'); hints(true); } });
+</script>
+</body>
+</html>

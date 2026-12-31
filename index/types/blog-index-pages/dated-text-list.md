@@ -3,7 +3,7 @@
 
 All posts as plain dated rows under their year, with no pictures.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Engineering notes, essays, public notices and writers: anywhere the title does the work and there are no pictures

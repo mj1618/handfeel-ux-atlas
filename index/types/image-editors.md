@@ -4,7 +4,7 @@
 Make a photo, or several, fit for its place without leaving the app.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: image editor, photo editor, image cropper, crop image, crop and rotate, resize image, focal point picker, hotspot, image filters, photo adjustments, image annotation, screenshot markup, redact image, blur image, background remover, remove bg, AI image editing, magic edit, generative edit, bulk image editor, media editor, magic resize, resize to formats, ad size generator, banner resizer, banner generator, social media sizes, photo collage, collage maker, photo grid, collage board, memory board, select subject, object selection, subject selection, foreground select, AI mask, recolour an object, smart select, old photo repair, photo restoration, restore and colour, colourise photo, scratch removal.
+15 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: image editor, photo editor, image cropper, crop image, crop and rotate, resize image, focal point picker, hotspot, image filters, photo adjustments, image annotation, screenshot markup, redact image, blur image, background remover, remove bg, AI image editing, magic edit, generative edit, bulk image editor, media editor, magic resize, resize to formats, ad size generator, banner resizer, banner generator, social media sizes, photo collage, collage maker, photo grid, collage board, memory board, select subject, object selection, subject selection, foreground select, AI mask, recolour an object, smart select, old photo repair, photo restoration, restore and colour, colourise photo, scratch removal, black and white converter, black and white mixer, monochrome mixer, greyscale conversion, grayscale, channel mixer, face editor, portrait retouch, face and body retouch, skin smoothing, teeth whitening, red-eye fix, remove blemishes, expand picture, outpainting, generative expand, uncrop, enlarge canvas, extend background, macro recorder, actions panel, photo actions, batch actions, droplets, recipes for photos.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If several photos have to go into one picture: **Photo collage** (`photo-collage`). Ready layouts, borders to drag, and photos that change places.
 - If one thing in the photo needs another colour or light, and the rest must stay: **Select one thing in a photo** (`select-one-thing-in-a-photo`). You say which thing by a press, a scribble or its name.
 - If old prints are scanned: scratched, creased, faded or without colour: **Old photo repair** (`old-photo-repair`). One press mends all of it, and each repair can be refused.
+- If a photo has to be black and white, and the grey filter makes it dull: **Black and white with a slider per colour** (`black-and-white-by-colour`). A red and a teal can turn into the same grey. A slider per colour pulls them apart.
+- If people upload portraits or team photos and want a light touch on faces: **Face retouch** (`face-retouch`). Skin, eyes and teeth have their own strength for each person, and the rest of the photo stays.
+- If the photo is too narrow or too short for its place, and cropping would cut the subject: **Expand the picture** (`expand-the-picture`). The frame grows and the empty part is filled in. Nothing of the photo is lost.
+- If the same person prepares the same kind of photo every week, with several steps: **Record steps and play them on other files** (`recorded-steps`). The work is done once and written down. Any order of steps can be played again.
 
 ## Compare
 
@@ -35,7 +39,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | One design in many sizes | Place and size of every part | None | All sizes at once, 1 to 2 checked | Mostly, doubtful ones are named | High: a layout for each shape |
 | Photo collage | Several photos become one picture | None | 2 to 6 photos in a minute | Yes | Medium: layouts, dragging |
 | Select one thing in a photo | Only the thing you chose | None | 2 presses | Yes, the edge is shown first | High, needs a selection model |
+| Expand the picture | Room around the photo | None | 1 drag, 10 seconds, 1 choice | No, so choose from three | Medium, needs an image model |
 | Old photo repair | Damage, light and guessed colour | None | 1 press, then a look | No, so each can be refused | High, needs a repair model |
+| Record steps and play them on other files | Whatever was recorded, in order | A little: order counts | Seconds for each | Mostly, doubtful ones are shown | High: record, replay, check |
+| Face retouch | Skin, eyes and teeth per person | None | 1 press, then a look | Mostly, look at each face | High, needs face detection |
+| Black and white with a slider per colour | How light each colour becomes | A little, looks to start from | 1 press or 6 sliders | Yes | Medium: work on every pixel |
 
 ## Options
 
@@ -89,10 +97,30 @@ Several photos in one frame: pick a layout, drag the borders, drag one photo ont
 Click a thing, scribble over it or name it. Its outline is found and only that part changes. Best for: Product colours, a dull sky, a bright shirt, blurring what stands around. Avoid when: The whole background should go: the background remover does it in one press.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/select-one-thing-in-a-photo.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/select-one-thing-in-a-photo.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/select-one-thing-in-a-photo-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/select-one-thing-in-a-photo.html)
 
-### 11. Old photo repair (`old-photo-repair`)
+### 11. Expand the picture (`expand-the-picture`)
+
+Drag the edges outwards; the empty part is filled in, with three versions to choose from. Best for: Banners, covers and posts that need a wider or taller photo than the one that was taken. Avoid when: The photo is evidence, or shows a room or a view that somebody will rent, buy or visit.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/expand-the-picture.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/expand-the-picture.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/expand-the-picture-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/expand-the-picture.html)
+
+### 12. Old photo repair (`old-photo-repair`)
 
 One press mends scratches and adds colour; compare with the original and refuse any repair. Best for: Family albums, company anniversaries, archives, museums, local newspapers. Avoid when: The photo is evidence or a historical source: keep it as it is.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/old-photo-repair.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/old-photo-repair.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/old-photo-repair-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/old-photo-repair.html)
+
+### 13. Record steps and play them on other files (`recorded-steps`)
+
+Press Record, do the work once, switch steps on or off, then play the list on a whole folder. Best for: Shops, newsrooms and print teams that treat the same kind of photo again and again. Avoid when: Three fixed settings would do: batch-edit is quicker to understand.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/recorded-steps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/recorded-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/recorded-steps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/recorded-steps.html)
+
+### 14. Face retouch (`face-retouch`)
+
+Each face is found; smooth skin, brighten eyes and whiten teeth per person, or all in one press. Best for: Team pages, profile photos, school and wedding photographers. Avoid when: Passport, identity or medical photos: faces must stay as they are.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/face-retouch.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/face-retouch.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/face-retouch-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/face-retouch.html)
+
+### 15. Black and white with a slider per colour (`black-and-white-by-colour`)
+
+Say how light red, green or blue becomes in grey, or drag on the photo to change that grey. Best for: Photographers, magazines and print, where the photo itself has to be good in grey. Avoid when: One grey look for all photos is enough: that is a filter.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/black-and-white-by-colour.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/black-and-white-by-colour.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/black-and-white-by-colour-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/black-and-white-by-colour.html)
 
 ## Pitfalls
 
@@ -108,9 +136,12 @@ One press mends scratches and adds colour; compare with the original and refuse 
 - Changing the photo everywhere it is used, without saying so
 - Undo that goes back only to the start
 - Adding colour or a missing face to an old photo without saying that it was made up.
+- Making a face slimmer or lighter without being asked. Leave shape and skin colour alone, and keep moles and freckles
+- Expanding a photo of a real place and not saying that the edges are made up
+- Recording a crop at a fixed place and playing it on photos where the subject stands elsewhere
 
 ## Often used with it
 
-[Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Product image zoom and size views](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [Export in many sizes and formats](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md), [Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Images and captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md), [Profile picture and photo fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Properties and side panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md)
+[Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Product image zoom and size views](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [Export in many sizes and formats](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md), [Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md), [Images and captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md), [Profile picture and photo fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Properties and side panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=image-editors. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.json

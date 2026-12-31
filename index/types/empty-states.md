@@ -3,8 +3,8 @@
 
 Tell people why nothing is here, and what to do next.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 93 of 100, which is how likely a normal product needs this. Also called: blank slate, zero state, no data, no results, no results found, first use, first run, nothing here yet, zero data, inbox zero, all caught up, demo data, sample data, awaiting data, empty table, empty list, search other folders, found in archive, results in trash, search all accounts.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: empty-states/hints-on-the-empty-canvas.
+8 options, most useful first. Usefulness 93 of 100, which is how likely a normal product needs this. Also called: blank slate, zero state, no data, no results, no results found, first use, first run, nothing here yet, zero data, inbox zero, all caught up, demo data, sample data, awaiting data, empty table, empty list, search other folders, found in archive, results in trash, search all accounts, empty canvas hint, start here hint, blank canvas, placeholder guide, canvas welcome screen, arrows to the tools, empty whiteboard.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If empty is the goal, as in an inbox or task list: **All caught up state** (`all-done`). It is good news. Say so and ask for nothing.
 - If a dashboard or report makes no sense when empty: **Sample data state** (`example-filled-in`). Marked sample data shows what the page is for.
 - If something is connected, but its data is not here yet: **Waiting for data state** (`waiting-for-data`). It says when to expect data, and a test shows that it works.
+- If the empty thing is a page to draw, build or write on: **Hints on an empty canvas** (`hints-on-the-empty-canvas`). It shows the tools in their real place, and is gone as soon as somebody starts.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | No results here, found elsewhere | Matches are in another place | Open that place | 1, if it exists elsewhere | No, places instead | Medium: search each place |
 | All caught up state | All work is done | None | None needed | Yes | Little |
 | Sample data state | No figures yet | Look, then add your own | 0 sample, 2 real | No, the page itself | Much: believable sample data |
+| Hints on an empty canvas | Nothing drawn yet | Draw, or drop a ready piece | 1, anywhere on the page | No, words and arrows | Medium: arrows for each size |
 | Waiting for data state | Data is on its way | Wait, or send a test | None, it arrives itself | No, a timeline | Medium: real status checks |
 
 ## Options
@@ -61,7 +63,12 @@ Says that everything is done, and asks for nothing. Best for: Inboxes, approvals
 Fills the page with marked sample data until the first real data arrives. Best for: Dashboards and reports that make no sense when empty. Avoid when: People could mistake the figures for real ones. Take first-run/sample-workspace when the whole product looks empty at first; this one when it is a single page, such as a report. In the test: It explains the report better than any sentence. One real order then looks bare after the full sample.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/example-filled-in.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/empty-states/previews/example-filled-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/empty-states/previews/example-filled-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/empty-states/example-filled-in.html)
 
-### 7. Waiting for data state (`waiting-for-data`)
+### 7. Hints on an empty canvas (`hints-on-the-empty-canvas`)
+
+Faint words and arrows on a blank page point to the real tools and vanish with your first stroke. Best for: Whiteboards, drawing and diagram tools, page builders, form and flow editors. Avoid when: The empty thing is a list or a table: a message with one button in the middle is clearer.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/hints-on-the-empty-canvas.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/empty-states/previews/hints-on-the-empty-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/empty-states/previews/hints-on-the-empty-canvas-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/empty-states/hints-on-the-empty-canvas.html)
+
+### 8. Waiting for data state (`waiting-for-data`)
 
 Shows that it is connected, when to expect data, and how to test it. Best for: Payments, tracking, feeds and other connections. Avoid when: People add the data themselves, or it comes within seconds. In the test: The test payment settles the doubt in seconds. After that it is waiting, but not worrying.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/waiting-for-data.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/empty-states/previews/waiting-for-data.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/empty-states/previews/waiting-for-data-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/empty-states/waiting-for-data.html)
@@ -81,6 +88,7 @@ Shows that it is connected, when to expect data, and how to test it. Best for: P
 - Sample data without a clear mark. It ends up in a screenshot or a report.
 - Jokes and confetti. They wear off, and are wrong when somebody has a problem.
 - A picture and a big button in every small card. Use one line of text there.
+- Hints on a canvas that catch the first press, or that end up in the exported picture.
 
 ## Test results
 
@@ -112,6 +120,6 @@ Goals:
 
 ## Often used with it
 
-[Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [List pages (index pages)](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages.md), [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md), [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md), [Section and card headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/section-headings.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md)
+[Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [List pages (index pages)](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages.md), [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md), [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md), [Section and card headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/section-headings.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=empty-states. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.json

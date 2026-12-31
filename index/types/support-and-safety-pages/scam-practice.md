@@ -3,7 +3,7 @@
 
 Fill in what strangers can find about you, and get the scam they could send.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Staff training, schools, banks, and people who were caught before.

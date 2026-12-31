@@ -2,8 +2,8 @@
   "id": "household-and-work-questions",
   "name": "Household and work questions",
   "section": "forms",
-  "job": "Say in an application who you live with and what work you do or did, without missing anyone or any time.",
-  "summary": "Household list, family status, relationship pairs, job in own words, occupation lookup and work history, side by side.",
+  "job": "Say in an application who you live with, what work you do and where you pay tax, without leaving anything out.",
+  "summary": "Household list, family status, relationship pairs, own job title, occupation lookup, work history and tax countries.",
   "usefulness": 32,
   "aka": [
     "household members",
@@ -24,7 +24,16 @@
     "employment history",
     "work history",
     "employment gaps",
-    "gaps in employment"
+    "gaps in employment",
+    "tax residency",
+    "tax residence",
+    "self-certification",
+    "CRS form",
+    "FATCA form",
+    "tax status declaration",
+    "tax identification number",
+    "TIN",
+    "country of tax residence"
   ],
   "tags": [
     "application",
@@ -34,7 +43,9 @@
     "employment",
     "job",
     "census",
-    "benefits"
+    "benefits",
+    "tax",
+    "banking"
   ],
   "decide": [
     {
@@ -66,6 +77,11 @@
       "if": "The rules depend on how everybody in the home is related to everybody else",
       "use": "relationship-pairs",
       "because": "One sentence per pair is slow but cannot be misread the way a grid can."
+    },
+    {
+      "if": "You must report to tax offices, so you need every country and number",
+      "use": "where-you-pay-tax",
+      "because": "A row takes a number or a reason, and an address that does not fit is asked about at once."
     }
   ],
   "compare": {
@@ -125,6 +141,14 @@
         "Yes: all relations",
         "5 people: 10 questions",
         "Very good, one question"
+      ],
+      "where-you-pay-tax": [
+        "Countries and tax numbers",
+        "2 per country",
+        "Yes, from the address",
+        "Yes: numbers or reasons",
+        "People unsure where they are taxed",
+        "Good, one column"
       ]
     }
   },
@@ -135,7 +159,9 @@
     "Hours per week, pay or a contact person for each job",
     "A box to say why each question is asked",
     "A supporting document per person or per job",
-    "Names shown with initials in a circle"
+    "Names shown with initials in a circle",
+    "A separate yes or no for citizens of the United States",
+    "The same rows for a company, after questions that find its class"
   ],
   "pitfalls": [
     "Asking for more than is needed. Marital status can hurt and can be used against people: ask only when a rule depends on it, and say why.",
@@ -147,7 +173,8 @@
     "An official job list with no way out. The national statistics office of the UK tested suggestions while typing for its census and left them out.",
     "A job list that knows only official names. People type sparky, not electrician.",
     "An error about gaps without the dates. Say which months, next to the button that fills them.",
-    "Calling a gap a problem. Caring, studying and looking for work are ordinary answers."
+    "Calling a gap a problem. Caring, studying and looking for work are ordinary answers.",
+    "One field for one country. People who are taxed in two leave the second out."
   ],
   "usedIn": [
     "multi-step-forms",
@@ -242,6 +269,30 @@
       "product": "VA.gov Design System",
       "publisher": "U.S. Department of Veterans Affairs",
       "howUsed": "Periods with start and end, either only the latest or all of them, and a still serving answer. Asks to collect only the periods the form needs.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Controlling person tax residency self-certification form",
+      "url": "https://www.crs.hsbc.com/en/cmb/~/media/crs/pdfs/crs-cp_self_cert_form",
+      "publisher": "HSBC",
+      "howUsed": "A row per country with number or reason A, B or C, an explanation for B, a question when the address is in another country, and 30 days to report a change.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Top 20 CRS countries",
+      "url": "https://www.nab.com.au/content/dam/nab/documents/notice/banking/top-20-crs-countries.pdf",
+      "publisher": "NAB",
+      "howUsed": "Names, lengths and places of tax numbers: New Zealand 8 or 9, United Kingdom 10, none in the United Arab Emirates.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Tax entity classification",
+      "url": "https://www.westpac.com.au/business-banking/tax-entity-classification/",
+      "publisher": "Westpac",
+      "howUsed": "Countries where you are liable to pay tax, and proof when a country gives no number.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -871,6 +922,122 @@
       "width": "container",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "where-you-pay-tax",
+      "name": "Countries where you pay tax",
+      "usefulness": 27,
+      "idea": "One row per country with your tax number, or the reason why you have none.",
+      "bestFor": "Opening an account at a bank, broker, insurer or crypto exchange that has to report to tax offices.",
+      "avoidWhen": "You only need a tax number for an invoice. One field does that.",
+      "tradeoffs": {
+        "gains": [
+          "Two rows cover people who live between countries",
+          "The number’s own name and length stand at the field, so fewer wrong ones",
+          "A clash with the address is settled now, not by letter in three months"
+        ],
+        "costs": [
+          "Names and lengths of numbers for each country have to be kept up to date",
+          "People do not know where they are taxed: link to help, and do not advise"
+        ]
+      },
+      "seenIn": [
+        "HSBC, self-certification form",
+        "Westpac",
+        "NAB"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The question “Where do you pay tax?” and one line that says every country counts",
+          "A row for each country: country, tax number, remove",
+          "The label of the number is its local name, such as IRD number, with where to find it below",
+          "Under the number: I have no number. It opens the reasons",
+          "Add a country, Continue",
+          "When the address does not fit: a box below the rows with the address you hold and four answers",
+          "Last page: all countries with number or reason, one sentence to confirm"
+        ],
+        "flow": [
+          "Choose the country by typing a few letters. The focus goes to the number",
+          "Enter the number, or press I have no number and choose: applied and waiting, cannot get one (say why), the country does not require it",
+          "For a country that gives no tax numbers the field is replaced by that sentence. Nothing to choose",
+          "Add the next country",
+          "If you live somewhere that is not on the list, answer why: moved lately, only there for a time, address only for post, or I pay tax there too, which adds the country",
+          "Continue, read it once more, tick the sentence, Confirm"
+        ],
+        "behaviour": [
+          "Start with one row. The home country is never chosen for the person",
+          "The length is checked on leaving the number; spaces and dashes do not count. Where you do not know the rule, take any number",
+          "A country can stand on the list once",
+          "Changing the country empties the number",
+          "The question about the address appears as soon as a country is named and the one of the address is missing. It goes away when it is added",
+          "The same clue can come from a phone number or a standing payment abroad. Ask about one at a time",
+          "Never say which country is right: that is advice",
+          "Remove has Undo",
+          "The confirmed answer is kept with its date. The person promises to report a change within 30 days"
+        ],
+        "states": [
+          "default: two countries, one that gives no numbers",
+          "one-country: the usual case",
+          "no-number: the reasons open",
+          "address-does-not-fit: the question about the address",
+          "errors: wrong length, no number, no country",
+          "check-answers: everything once more"
+        ],
+        "keyboard": [
+          "Letters, then Down and Enter: choose a country",
+          "Tab: number, I have no number, remove",
+          "Arrow keys: change the reason",
+          "Enter in a number: Continue"
+        ],
+        "phone": "Country and number stand one below the other. Remove stays beside the country.",
+        "a11y": [
+          "Choosing a country moves the focus to its number, whose label carries the local name",
+          "Reasons are a group with its question as the legend",
+          "The question about the address is a group with its own heading, and its answers follow the rows"
+        ],
+        "copy": [
+          "“Where do you pay tax?”, not “jurisdiction of tax residence”",
+          "“This number has 8 or 9 digits. You entered 6.”",
+          "“You live in New Zealand, but it is not on your list”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same rows; the number can be read from a photo of a letter"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "At the branch: staff fill it in, the customer reads the last page and signs"
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "The form with one line for each country, to sign and send in"
+        }
+      ],
+      "alternatives": [
+        "line-items/add-another-block",
+        "household-and-work-questions/marital-status-and-dependants",
+        "multi-step-forms/one-question-at-a-time"
+      ],
+      "states": [
+        "default",
+        "one-country",
+        "no-number",
+        "address-does-not-fit",
+        "errors",
+        "check-answers"
+      ],
+      "height": 560,
+      "width": "container",
+      "apps": [
+        "banking",
+        "accounting"
       ]
     }
   ],

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-05-10">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask for more time or another exam</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } p { text-wrap: pretty; } h1, h2 { text-wrap: balance; }
+h1 { font-size: 32px; line-height: 38px; letter-spacing: -.02em; font-weight: var(--fw-strong); } h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.01em; font-weight: var(--fw-strong); }
+.wrap { width: min(960px, 100% - 64px); margin-inline: auto; } .lead { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); margin-top: 8px; }
+.site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; gap: 24px; min-height: 64px; } .site .end { margin-left: auto; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; min-width: 0; } .brand svg { width: 28px; height: 28px; color: var(--accent); flex: none; }
+main { padding-block: 40px 72px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 64px; align-items: start; margin-top: 28px; } .two > form { display: grid; gap: 28px; }
+.ui-choices legend { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); margin-bottom: 8px; padding: 0; } .cards { display: grid; gap: 8px; } .cards.is-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sum { position: sticky; top: 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px 24px 24px; } .was { color: var(--text-muted); } .was s { white-space: nowrap; } .new { margin-top: 2px; font-size: var(--fs-24); line-height: 30px; letter-spacing: -.02em; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .sum ul { margin: 14px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); list-style: none; display: grid; gap: 8px; } .sum li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; line-height: 20px; } .sum .ui-btn { margin-top: 20px; }
+.proof { display: grid; gap: 8px; justify-items: start; } .got { display: flex; align-items: center; gap: 8px; } .file { position: relative; } .file input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; font-size: 0; } .file:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dates { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-top: 24px; } .dates div { min-width: 0; } .dates small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .dates b { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .dates s { font-size: var(--fs-20); line-height: 28px; color: var(--text-muted); }
+.now { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; } .quote { margin-top: 24px; max-width: 60ch; font-size: var(--fs-16); line-height: 24px; } .quote small { display: block; margin-top: 4px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .line { margin-top: 32px; max-width: 460px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } .sum { position: static; padding: 16px; } }
+@media (max-width: 640px) { .wrap { width: calc(100% - 32px); } h1 { font-size: 26px; line-height: 32px; } main { padding-block: 24px 56px; } .site .wrap { min-height: 56px; gap: 12px; } .now .ui-btn { flex: 1 1 100%; } .dates { display: grid; } .dates > .ui-icon { display: none; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="#x">Elmfield College</a><span class="end ui-muted">Leo Novak, 11B</span></div></header>
+<main class="wrap" id="m"></main>
+<dialog class="ui-dialog ui-dialog--sm" id="no"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Take the request back?</h2></div><div class="ui-dialog__body"><p>The old date counts again. You can ask once more until that day.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Take it back</button></div></dialog>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), esc = ui.escape, D = ui.date;
+  const crest = '<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 3h22v11c0 6-5 10-11 12C8 24 3 20 3 14Z" fill="currentColor"/><path d="M14 20v-9m0 4c-4 0-5-2-5-5 3 0 5 1 5 5Zm0-2c0-3 2-5 5-5 0 4-2 5-5 5Z" fill="none" stroke="var(--on-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'; $('.brand').insertAdjacentHTML('afterbegin', crest);
+  const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], day = (iso) => { const d = D.fromIso(iso); return `${DAYS[d.getDay()]} ${D.text(d).replace(/ \d{4}$/, '')}`; };
+  /* what a student can ask for depends on the piece of work */
+  const WORK = { essay: { n: 'History essay', by: 'Ms Laurent', due: '2027-05-12', short: '2027-05-17' }, exam: { n: 'Maths exam', by: 'Mr Adeyemi', due: '2027-05-13', at: ', 9 am', slots: [['2027-05-20', 'Thursday 20 May, 3:30 pm'], ['2027-05-25', 'Tuesday 25 May, 3:30 pm']] }, map: { n: 'Geography map', by: 'Ms Laurent', due: '2027-05-21', short: '2027-05-26' } };
+  const LAST = '2027-05-24'; let d, view;
+  const fresh = () => ({ work: 'essay', why: '', how: 'short', until: '', slot: '2027-05-20', proof: 'later', file: '' });
+  const w = () => WORK[d.work], exam = () => d.work === 'exam', quick = () => !exam() && d.how === 'short';
+  const R = (n, v, t, sub, card) => `<label class="ui-choice${card ? ' ui-choice--card' : ''}"><input class="ui-radio" type="radio" name="${n}" value="${v}" ${d[n] === v ? 'checked' : ''}><span class="ui-choice__text"><span>${t}</span>${sub ? `<span class="ui-small ui-muted">${sub}</span>` : ''}</span></label>`;
+  const newDate = () => exam() ? WORK.exam.slots.find((s) => s[0] === d.slot)[1] : quick() ? day(w().short) : d.until ? day(d.until) : '';
+  /* the form: each part is drawn alone, so nothing somebody types in is redrawn */
+  function form() {
+    $('#m').innerHTML = `<h1 tabindex="-1">Ask for more time or another exam day</h1><p class="lead">For one piece of work, when you are ill or something has happened.</p><div class="two"><form novalidate>
+      <fieldset class="ui-choices"><legend>Which work?</legend><div class="cards">${Object.entries(WORK).map(([k, x]) => R('work', k, x.n, `${x.at ? 'On' : 'Due'} ${day(x.due)}${x.at || ''}`, 1)).join('')}</div></fieldset>
+      <fieldset class="ui-choices" id="whybox"><legend>What happened?</legend>${R('why', 'ill', 'I am ill or hurt')}${R('why', 'family', 'Something happened in my family')}${R('why', 'other', 'Something else')}<p class="ui-error" id="why-e" hidden></p></fieldset>
+      <fieldset class="ui-choices" id="how"></fieldset><fieldset class="ui-choices" id="proof"></fieldset></form><aside class="sum" aria-label="What you ask for"><div id="sum" aria-live="polite"></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go"></button><p class="ui-error" id="go-e" hidden style="margin-top:8px"></p></aside></div>`; how(); proof(); sum(); }
+  function how() { $('#how').innerHTML = exam() ? `<legend>Which day suits you?</legend>${WORK.exam.slots.map(([v, t]) => R('slot', v, t)).join('')}` : `<legend>How much time?</legend><div class="cards">${R('how', 'short', `3 school days, until ${day(w().short)}`, 'Yours at once. No proof needed, once for each piece of work.', 1)}${R('how', 'long', 'More than that', `${w().by} decides within 2 school days.`, 1)}</div><div class="ui-field" id="longer" style="margin-top:12px" ${d.how === 'long' ? '' : 'hidden'}><label class="ui-label" for="until">Until when?</label><div class="ui-control" data-ui-date style="max-width:220px"><input class="ui-input" id="until" data-value="${d.until}" data-min="${D.iso(D.addDays(D.fromIso(w().short), 1))}" data-max="2027-06-18" data-label="Until when"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>`; }
+  function proof() { const p = $('#proof'); p.hidden = quick(); p.innerHTML = `<legend>Proof</legend><p class="ui-muted" style="margin-bottom:8px">A note from a doctor or a parent is enough. It need not say what is wrong.</p>${R('proof', 'later', `I add it later, by ${day(LAST)}`)}${R('proof', 'now', 'I have it here')}<div class="proof" id="up" ${d.proof === 'now' ? '' : 'hidden'}></div>`; up(); }
+  function up() { $('#up').innerHTML = d.file ? `<span class="got">${ui.icon('file')}<span>${esc(d.file)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-x aria-label="Take the file away"><i data-ui-icon="x sm"></i></button></span>` : '<label class="ui-btn file"><i data-ui-icon="upload"></i>Add a photo or PDF<input type="file" id="f" accept=".pdf,image/*" aria-label="Add a photo or PDF"></label>'; }
+  function sum() { const x = w(), n = newDate(), li = (i, t) => `<li>${ui.icon(i)}<span>${t}</span></li>`;
+    $('#sum').innerHTML = `<p class="ui-strong">${x.n}</p><p class="was">${exam() ? 'Instead of' : 'Not'} <s>${day(x.due)}</s></p><p class="new">${n || 'Pick a date'}</p><ul>${quick() ? li('check', 'It counts at once') + li('user', `${x.by} is told that you have more time, not why`) : li('clock', `${x.by} answers by Wednesday 12 May`) + li('info', exam() ? 'Until then the first day still counts, unless you are too ill to come' : 'Until then the old date still counts') + (d.proof === 'later' ? li('file', `Proof by ${day(LAST)}`) : '')}</ul>`; $('#go').textContent = quick() ? 'Take 3 more days' : exam() ? 'Ask for this day' : 'Ask for more time'; }
+  const err = (id, t) => { const e = $(id); e.hidden = !t; e.innerHTML = t ? `${ui.icon('alert', 'sm')}<span>${t}</span>` : ''; };
+  function send() { if (!d.why) { err('#why-e', 'Choose what happened. No details needed.'); $('input[name="why"]').focus(); return; } if (!exam() && d.how === 'long' && !d.until) { err('#go-e', 'Pick the day until which you need time.'); $('#until').focus(); return; } if (!quick() && d.proof === 'now' && !d.file) { err('#go-e', 'Add the file, or choose to add it later.'); $('#f').focus(); return; } show(quick() ? 'granted' : 'waiting'); }
+  /* after sending: one page that says where it stands */
+  function status() { const x = w(), n = newDate(), at = x.at || '', due = `${day(x.due)}${at}`, isEx = exam();
+    const T = { granted: [`Your ${x.n.toLowerCase()} is now due ${n}`, `You have 3 more school days. ${x.by} knows.`], waiting: [`You asked for ${isEx ? 'another exam day' : 'more time'}`, `${x.by} answers by Wednesday 12 May. We email you and your parents.`], approved: [isEx ? 'You have another exam day' : 'You have more time', `Decided by ${x.by} today, 2:15 pm.`], refused: ['The old date stays', `Decided by ${x.by} today, 2:15 pm.`] }[view];
+    const ok = view === 'granted' || view === 'approved', first = isEx ? 'Exam was' : 'Was due', dates = `<div class="dates"><div><small>${view === 'refused' ? (isEx ? 'Exam' : 'Still due') : view === 'waiting' ? 'Counts for now' : first}</small>${ok ? `<s>${due}</s>` : `<b>${due}</b>`}</div>${ui.icon('arrow-right')}<div><small>${ok ? (isEx ? 'New exam day' : 'Now due') : 'You asked for'}</small>${view === 'refused' ? `<s>${n}</s>` : `<b>${n}</b>`}</div></div>`;
+    const need = !quick() && !d.file, file = `<label class="ui-btn file"><i data-ui-icon="upload"></i>Add proof<input type="file" id="f" accept=".pdf,image/*" aria-label="Add proof"></label>`;
+    const q = view === 'approved' ? `<p class="quote">${isEx ? 'Room 14, bring your calculator. The exam has other questions of the same kind.' : 'Get well first. Send me what you have, even when it is not finished.'}<small>${x.by}</small></p>` : view === 'refused' ? `<p class="quote">You had two weeks and the essay is almost done, so 3 more days should be enough. If it gets worse, come and see me.<small>${x.by}</small></p>` : '';
+    const btn = { granted: '<button class="ui-btn" data-do="more">I need more than that</button>', waiting: `${need ? file : ''}<button class="ui-btn" data-ui-dialog="no">Take it back</button>`, approved: need ? file : '', refused: `<button class="ui-btn ui-btn--primary" data-do="take">Take 3 more days instead</button><button class="ui-btn" data-do="talk">Ask the year head to look again</button>` }[view];
+    const steps = quick() ? '' : `<div class="line"><ol class="ui-timeline"><li class="is-done"><span>Sent</span><time>Today, 9:20 am</time></li><li class="${need ? 'is-now' : 'is-done'}">${need ? '<b>Proof missing</b>' : '<span>Proof is here</span>'}<time>${need ? `By ${day(LAST)}` : esc(d.file)}</time></li><li class="${view === 'waiting' ? 'is-next' : 'is-done'}"><span>${view === 'waiting' ? 'Decision' : view === 'approved' ? 'Approved' : 'Not approved'}</span><time>${view === 'waiting' ? 'By Wednesday 12 May' : 'Today, 2:15 pm'}</time></li></ol></div>`;
+    $('#m').innerHTML = `<p class="ui-muted">${x.n}</p><h1 tabindex="-1">${T[0]}</h1><p class="lead">${T[1]}</p>${dates}${q}${view === 'approved' && need ? `<p style="margin-top:16px">Add your proof by ${day(LAST)}, or the old date comes back.</p>` : ''}<div class="now">${btn}</div>${steps}`; }
+  function show(v, quiet) { view = v; v === 'form' ? form() : status(); if (!quiet) { scrollTo(0, 0); $('h1').focus({ preventScroll: true }); ui.settle($('#m')); } }
+  const m = $('#m');
+  m.addEventListener('change', (e) => { const t = e.target; if (t.id === 'f') { if (!t.files[0]) return; if (t.files[0].size > 10e6) { ui.toast('That file is over 10 MB. A photo is enough.', { kind: 'bad' }); return; } d.file = t.files[0].name; if (view === 'form') { up(); err('#go-e'); $('[data-x]').focus(); } else { status(); ui.toast('Proof added'); } return; }
+    if (t.type !== 'radio') return; d[t.name] = t.value; if (t.name === 'work') { d.how = 'short'; d.until = ''; how(); proof(); } if (t.name === 'how') { $('#longer').hidden = d.how !== 'long'; proof(); } if (t.name === 'proof') $('#up').hidden = d.proof !== 'now'; if (t.name === 'why') err('#why-e'); err('#go-e'); sum(); });
+  m.addEventListener('ui:change', (e) => { if (!e.target.closest('[data-ui-date]')) return; d.until = e.detail.bad ? '' : e.detail.value || ''; err('#go-e'); sum(); });
+  m.addEventListener('submit', (e) => { e.preventDefault(); send(); });
+  m.addEventListener('click', (e) => { if (e.target.closest('#go')) return send(); if (e.target.closest('[data-x]')) { d.file = ''; up(); $('#f').focus(); return; } const a = e.target.closest('[data-do]')?.dataset.do; if (a === 'more') { d.how = 'long'; show('form'); } if (a === 'take') { d.how = 'short'; show('granted'); } if (a === 'talk') ui.toast('The year head gets your request and the answer.'); });
+  $('#no').addEventListener('close', () => { if ($('#no').returnValue === 'yes') { d = fresh(); show('form'); ui.toast('Request taken back. The old date counts.'); } });
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#x"]')) e.preventDefault(); });
+  document.addEventListener('ui:state', () => { const s = ui.state; d = fresh(); if (s !== 'default') d.why = 'ill'; if (['exam', 'waiting', 'approved'].includes(s)) d.work = 'exam'; if (s === 'more-days' || s === 'refused') { d.how = 'long'; d.until = '2027-05-28'; } if (s === 'approved' || s === 'refused') d.file = 'note-dr-hale.pdf'; show({ 'given-at-once': 'granted', waiting: 'waiting', approved: 'approved', refused: 'refused' }[s] || 'form', true); });
+}
+</script>
+</body>
+</html>

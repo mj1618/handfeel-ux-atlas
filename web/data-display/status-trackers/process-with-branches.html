@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-29">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process flow with branches</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .wrap { max-width: 1160px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .wrap :is(h1, h2, p) { margin: 0; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 24px; }
+  .flow { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px 44px; align-items: center; } .flow > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; } .flow path { fill: none; stroke: var(--line-field); stroke-width: 2; } .flow path.is-done { stroke: var(--text); } .flow path.is-next { stroke-dasharray: 4 4; } .flow path.is-off { stroke-dasharray: 2 5; } .flow.is-path path:not(.is-on) { stroke: var(--line); } .flow path.is-on { stroke: var(--accent); stroke-width: 3; }
+  .lane { align-self: end; padding-bottom: 4px; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); }
+  .node { position: relative; z-index: 1; display: grid; gap: 2px; width: 100%; min-height: 72px; align-content: center; padding: 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; } .node:hover { background: linear-gradient(var(--wash-1), var(--wash-1)), var(--surface); } .node:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .node b { font-weight: var(--fw-strong); } .node[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .st { display: flex; gap: 6px; align-items: flex-start; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .st .ui-icon { flex: none; width: 16px; height: 16px; margin-top: 2px; } .node.is-now { border-color: var(--text); } .node.is-now .st { color: var(--text); font-weight: var(--fw-medium); } .node.is-stuck { border-color: var(--bad); background: color-mix(in oklab, var(--bad) 6%, var(--surface)); } .is-stuck .st { color: var(--bad); font-weight: var(--fw-medium); } .node.is-next, .node.is-off { border-style: dashed; } .is-next b, .is-off b { font-weight: var(--fw-medium); color: var(--text-muted); } .is-off b { text-decoration: line-through; } .node .in { display: none; }
+  .say { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .say[hidden] { display: none; } .say h2 { font-size: var(--fs-16); } .say .ui-row { grid-column: 1 / -1; margin-top: 8px; } .say p { grid-column: 1 / -1; }
+  .list h2 { font-size: var(--fs-16); padding-bottom: 8px; } .row { display: grid; grid-template-columns: 210px 230px minmax(0, 1fr) 100px; gap: 4px 20px; align-items: center; width: 100%; min-height: 56px; padding: 8px 12px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .row:hover { background: var(--wash-1); } .row[aria-current] { background: var(--wash-accent); } .row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .row > :last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .tiny { display: flex; align-items: center; } .tiny i { flex: 1; max-width: 26px; height: 2px; background: var(--line-field); } .tiny i.is-done { background: var(--text); } .tiny span { flex: none; display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border: 2px solid var(--line-field); border-radius: 11px; font-size: 12px; line-height: 1; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .tiny .ui-icon { width: 12px; height: 12px; stroke-width: 2.6; } .tiny .is-done { border-color: var(--text); background: var(--text); color: var(--surface); padding: 0; } .tiny .is-now { border-color: var(--text); } .tiny .is-stuck { border-color: var(--bad); color: var(--bad); background: none; } .tiny i.is-stuck, .tiny i.is-now { background: var(--line-field); }
+  @media (max-width: 760px) {
+    .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-6); } .lane { display: none; } .flow { grid-template-columns: repeat(var(--rows), minmax(0, 1fr)); gap: 26px 8px; align-items: stretch; } .node { min-height: 88px; padding: 8px; font-size: var(--fs-13); line-height: 18px; align-content: start; } .node .in { display: block; font-size: 12px; line-height: 16px; color: var(--text-muted); } .st { gap: 4px; line-height: 18px; } .st .ui-icon { width: 14px; height: 14px; }
+    .say { position: sticky; bottom: 8px; z-index: 3; box-shadow: var(--shadow); } .row { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 4px; } .row > .tiny { grid-column: 1; grid-row: 2; } .row > .w { grid-column: 1 / -1; font-size: var(--fs-13); } .row > :last-child { grid-column: 2; grid-row: 1; } .tiny i { width: 18px; flex: none; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 class="ui-title" id="t"></h1><p class="ui-muted" id="lead"></p></div><button class="ui-btn ui-btn--sm" id="fold" hidden></button></header>
+  <section class="flow" id="flow" aria-label="Process, from left to right"></section>
+  <section class="say" id="say" aria-live="polite" hidden></section>
+  <section class="list"><h2>In a table row</h2><div id="rows"></div></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, st = ui.state;
+/* One order goes through five stages. Each delivery is a branch: [what, packing, delivery, number of its invoice]. A step is [state, words]. */
+const D = (s, w) => [s, w], LANE = ['Order', 'Packing', 'Delivery', 'Invoice', 'Payment'];
+let ALL = [
+  { no: '1048', who: 'Okafor and Daughters', sum: '$7,164.00', at: 'Wed 23 Dec', lead: 'The 6 round tables hold it up. One of three deliveries has arrived.', parts: [['12 chairs, 24 cushions', D('done', 'Thu 24 Dec'), D('done', 'Arrived today, 10:05 am'), 0], ['12 chairs', D('done', 'Thu 24 Dec'), D('now', 'On the way, here tomorrow'), 0], ['6 round tables', D('stuck', 'Out of stock until 4 January'), D('next', 'After packing'), 1]], inv: [['INV-2046', D('next', 'After both deliveries')], ['INV-2047', D('next', 'After the tables')]], pay: D('next', '30 days after each invoice') },
+  { no: '1051', who: 'Harbour Bakery', sum: '$1,377.60', at: 'Thu 24 Dec', lead: 'Nothing holds it up. The invoice is due on 27 January.', parts: [['4 bar stools', D('done', 'Thu 24 Dec'), D('done', 'Arrived Mon 28 Dec'), 0]], inv: [['INV-2044', D('done', 'Sent Mon 28 Dec')]], pay: D('now', 'Due Wed 27 Jan') },
+  { no: '1052', who: 'Bellbird Primary School', sum: '$4,290.00', at: 'Mon 28 Dec', lead: 'Being packed in two parts.', parts: [['30 stacking chairs', D('now', 'Packing now'), D('next', 'After packing'), 0], ['2 trolleys', D('done', 'Today, 9:20 am'), D('next', 'Collected at 4 pm'), 0]], inv: [['INV-2048', D('next', 'After both deliveries')]], pay: D('next', '30 days after the invoice') },
+  { no: '1039', who: 'Lakeside Property Management and Maintenance', sum: '$2,850.00', at: 'Mon 7 Dec', lead: 'Finished. Paid on 22 December.', parts: [['1 meeting table', D('done', 'Tue 8 Dec'), D('done', 'Arrived Thu 10 Dec'), 0], ['8 chairs', D('done', 'Wed 9 Dec'), D('done', 'Arrived Fri 11 Dec'), 0]], inv: [['INV-2031', D('done', 'Sent Fri 11 Dec')]], pay: D('done', 'Paid Tue 22 Dec') }];
+const A = ALL[0];
+if (st === 'branch-cancelled') { A.lead = 'The tables were cancelled. The rest goes on.'; A.parts[2] = ['6 round tables', D('off', 'Cancelled today, 11:40 am'), D('off', 'Not needed'), 1]; A.inv[1][1] = D('off', 'Not needed'); A.pay = D('next', '30 days after the invoice'); A.sum = '$4,764.00'; }
+if (st === 'many') { A.lead = 'The 6 round tables hold it up. Five of eight deliveries have arrived.'; A.parts = [...['24 cushions', '12 chairs', '4 benches', '10 lamps', '2 counters'].map((w) => [w, D('done', 'Thu 24 Dec'), D('done', 'Arrived Mon 28 Dec'), 0]), ['12 chairs', D('done', 'Thu 24 Dec'), D('now', 'On the way, here tomorrow'), 0], ['8 planters', D('now', 'Packing now'), D('next', 'After packing'), 0], ['6 round tables', D('stuck', 'Out of stock until 4 January'), D('next', 'After packing'), 1]]; A.inv[0][1] = D('next', 'After 7 deliveries'); }
+let cur = st === 'all-done' ? ALL[3] : A, on = null, fold = true, N = [], L = [];
+const ICON = { done: 'check-circle', now: 'clock', stuck: 'alert', next: 'circle', off: 'x' }, SAY = { done: 'Done', now: 'In progress', stuck: 'Stuck', next: 'Later', off: 'Not needed' };
+function build() {
+  let p = cur.parts.map((x) => ({ w: x[0], pack: x[1], del: x[2], inv: x[3], n: 1 })); const ready = p.filter((x) => x.pack[0] === 'done' && x.del[0] === 'done');
+  const folds = p.length > 4 && ready.length > 1; $('fold').hidden = !folds; $('fold').textContent = fold ? `Show all ${p.length} deliveries` : 'Fold the finished ones';
+  if (folds && fold) p = [{ w: `${ready.length} deliveries`, pack: D('done', 'All packed'), del: D('done', 'All arrived'), inv: 0, n: ready.length }, ...p.filter((x) => !ready.includes(x))];
+  N = [{ id: 'o', lane: 0, row: 0, span: p.length, t: `#${cur.no}`, s: D('done', cur.at), from: [] }];
+  p.forEach((x, i) => N.push({ id: 'p' + i, lane: 1, row: i, span: 1, t: x.w, s: x.pack, from: ['o'] }, { id: 'd' + i, lane: 2, row: i, span: 1, t: x.w, s: x.del, from: ['p' + i] }));
+  cur.inv.forEach(([t, s], k) => { const mine = p.map((x, i) => x.inv === k ? i : -1).filter((i) => i >= 0); N.push({ id: 'i' + k, lane: 3, row: mine[0], span: mine.length, t, s, from: mine.map((i) => 'd' + i) }); });
+  N.push({ id: 'm', lane: 4, row: 0, span: p.length, t: 'Payment', s: cur.pay, from: cur.inv.map((_, k) => 'i' + k) });
+  L = N.flatMap((b) => b.from.map((a) => ({ a, b: b.id, s: b.s[0] === 'off' ? 'off' : N.find((x) => x.id === a).s[0] === 'off' ? 'off' : N.find((x) => x.id === a).s[0] === 'done' ? 'done' : 'next' }))); return p.length;
+}
+/** Everything before and after a step: the path that is marked. */
+const reach = (id) => { const s = new Set([id]), go = (x, k, o) => L.filter((l) => l[k] === x).forEach((l) => { s.add(l[o]); go(l[o], k, o); }); go(id, 'b', 'a'); go(id, 'a', 'b'); return s; };
+const down = () => matchMedia('(max-width: 760px)').matches;
+function lines() {
+  const f = $('flow'), r0 = f.getBoundingClientRect(), box = (id) => { const r = f.querySelector(`[data-n="${id}"]`).getBoundingClientRect(); return { l: r.left - r0.left, r: r.right - r0.left, t: r.top - r0.top, b: r.bottom - r0.top, x: (r.left + r.right) / 2 - r0.left, y: (r.top + r.bottom) / 2 - r0.top }; }, path = on && reach(on), v = down();
+  const el = (l) => { const a = box(l.a), b = box(l.b), p = v ? [a.x, a.b, b.x, b.t] : [a.r, a.y, b.l, b.y], [x1, y1, x2, y2] = p, R = 6; let d;
+    if (v) { const m = (y1 + y2) / 2, dx = x2 - x1, s = Math.sign(dx); d = Math.abs(dx) < 2 * R ? `M${x1} ${y1}L${x2} ${y2}` : `M${x1} ${y1}V${m - R}Q${x1} ${m} ${x1 + s * R} ${m}H${x2 - s * R}Q${x2} ${m} ${x2} ${m + R}V${y2}`; }
+    else { const m = (x1 + x2) / 2, dy = y2 - y1, s = Math.sign(dy); d = Math.abs(dy) < 2 * R ? `M${x1} ${y1}L${x2} ${y2}` : `M${x1} ${y1}H${m - R}Q${m} ${y1} ${m} ${y1 + s * R}V${y2 - s * R}Q${m} ${y2} ${m + R} ${y2}H${x2}`; }
+    return `<path class="is-${l.s} ${path && path.has(l.a) && path.has(l.b) ? 'is-on' : ''}" d="${d}"/>`; };
+  f.classList.toggle('is-path', !!on); f.querySelector('svg').innerHTML = L.map(el).join('');
+}
+function draw(focus) {
+  const rows = build(), v = down(); $('t').textContent = `Order #${cur.no}, ${cur.who}`; $('lead').textContent = cur.lead; $('flow').style.setProperty('--rows', rows);
+  $('flow').innerHTML = `<svg aria-hidden="true"></svg>${LANE.map((l, i) => `<span class="lane" style="grid-area:1 / ${i + 1}">${l}</span>`).join('')}${N.map((n) => `<button class="node is-${n.s[0]}" type="button" data-n="${n.id}" aria-pressed="${on === n.id}" style="grid-area:${v ? `${n.lane + 1} / ${n.row + 1} / auto / span ${n.span}` : `${n.row + 2} / ${n.lane + 1} / span ${n.span}`}"><span class="in">${n.t === LANE[n.lane] ? "" : LANE[n.lane]}</span><b><span class="ui-sr">${LANE[n.lane]}: </span>${esc(n.t)}</b><span class="st">${ui.icon(ICON[n.s[0]])}<span><span class="ui-sr">${SAY[n.s[0]]}. </span>${esc(n.s[1])}</span></span></button>`).join('')}`;
+  $('rows').innerHTML = ALL.map((o) => `<button class="row" type="button" data-o="${o.no}" ${o === cur ? 'aria-current="true"' : ''}><span>${esc(o.who)}</span>${tiny(o)}<span class="w">${esc(o.lead.split('. ')[0].replace(/\.$/, ''))}</span><span>#${o.no}</span></button>`).join('');
+  tell(); lines(); if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
+}
+/* The same flow in one line: one mark per stage, the worst state of its branches, and how many of them are done */
+function tiny(o) {
+  const S = [[D('done')], o.parts.map((p) => p[1]), o.parts.map((p) => p[2]), o.inv.map((i) => i[1]), [o.pay]].map((x) => x.filter((s) => s[0] !== 'off')), sum = S.map((l) => { const k = l.map((s) => s[0]), done = k.filter((x) => x === 'done').length, w = k.includes('stuck') ? 'stuck' : done === k.length ? 'done' : k.includes('now') || done ? 'now' : 'next'; return { w, t: w === 'done' ? ui.icon('check') : k.length > 1 ? `${done}/${k.length}` : w === 'stuck' ? '!' : '' }; });
+  return `<span class="tiny" role="img" aria-label="${sum.map((s, i) => `${LANE[i]} ${SAY[s.w].toLowerCase()}`).join(', ')}">${sum.map((s, i) => `${i ? `<i class="is-${sum[i - 1].w}"></i>` : ''}<span class="is-${s.w}">${s.t}</span>`).join('')}</span>`;
+}
+function tell() {
+  const n = N.find((x) => x.id === on), s = $('say'); s.hidden = !n; if (!n) return; const before = n.from.map((f) => N.find((x) => x.id === f)).filter((x) => !['done', 'off'].includes(x.s[0])), after = N.filter((x) => x.from.includes(n.id) && x.s[0] !== 'off');
+  s.innerHTML = `<h2>${LANE[n.lane]}: ${esc(n.t)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="shut" aria-label="Close"><i data-ui-icon="x"></i></button><p>${SAY[n.s[0]]}. ${esc(n.s[1])}.</p><p class="ui-small ui-muted">${n.s[0] === 'off' ? 'Nothing follows from it.' : `${before.length ? `Waits for: ${before.map((x) => `${LANE[x.lane].toLowerCase()} of ${esc(x.t)}`).join(', ')}. ` : ''}${after.length ? `Then: ${after.map((x) => `${LANE[x.lane].toLowerCase()}${x.t === LANE[x.lane] || x.t === n.t ? '' : ` ${esc(x.t)}`}`).join(', ')}.` : 'This is the last step.'}`}</p>${n.s[0] === 'stuck' ? '<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--sm" id="ask">Ask the supplier</button></div>' : ''}`;
+}
+const pick = (id) => { on = on === id ? null : id; document.querySelectorAll('[data-n]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.n === on)); tell(); lines(); };
+$('flow').onclick = (e) => { const b = e.target.closest('[data-n]'); if (b) pick(b.dataset.n); };
+/* Arrow keys follow the lines, or go to the branch beside */
+$('flow').onkeydown = (e) => { const b = e.target.closest('[data-n]'), n = b && N.find((x) => x.id === b.dataset.n); if (!n) return; if (e.key === 'Escape' && on) return pick(on); const v = down(), k = { ArrowRight: v ? 'side+' : 'on', ArrowLeft: v ? 'side-' : 'back', ArrowDown: v ? 'on' : 'side+', ArrowUp: v ? 'back' : 'side-' }[e.key]; if (!k) return; e.preventDefault();
+  const lane = N.filter((x) => x.lane === n.lane), i = lane.indexOf(n), to = k === 'on' ? N.find((x) => x.from.includes(n.id)) : k === 'back' ? N.find((x) => x.id === n.from[0]) : lane[i + (k === 'side+' ? 1 : -1)]; if (to) document.querySelector(`[data-n="${to.id}"]`).focus(); };
+$('say').onclick = (e) => { const b = e.target.closest('button'); if (b?.id === 'shut') { const was = on; pick(on); document.querySelector(`[data-n="${was}"]`).focus(); } if (b?.id === 'ask') { b.textContent = 'Asked just now'; b.setAttribute('aria-disabled', 'true'); b.id = ''; ui.toast('We asked the supplier about the 6 round tables.'); } };
+$('rows').onclick = (e) => { const b = e.target.closest('[data-o]'); if (!b) return; cur = ALL.find((o) => o.no === b.dataset.o); on = null; draw(`[data-o="${cur.no}"]`); ui.say(`Order ${cur.no}. ${cur.lead}`); $('t').scrollIntoView({ block: 'nearest' }); };
+$('fold').onclick = () => { fold = !fold; on = null; draw(); };
+if (st === 'step-open') on = 'p2';
+let was = down(); draw(); new ResizeObserver(() => { if (was !== down()) { was = down(); draw(); } else lines(); }).observe($('flow'));
+</script>
+</body>
+</html>

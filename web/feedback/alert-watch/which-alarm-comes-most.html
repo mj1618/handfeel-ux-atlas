@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which alarms come most often</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .ui-page { max-width: 1120px; margin-inline: auto; gap: var(--sp-5); } .ui-page :is(h1, h2, p) { margin: 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; } .head > div { flex: 1 1 320px; } .tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
+  .c { border-top: 1px solid var(--line); } .list { border-bottom: 1px solid var(--line); } .c__r { display: grid; grid-template-columns: 28px minmax(0, 1.1fr) minmax(0, 1fr) 96px minmax(0, 190px) 150px; gap: 4px 20px; align-items: center; min-height: 68px; padding: 8px 0; }
+  .c__o { display: contents; } .what { padding: 6px 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .what b { display: block; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .what:hover b { text-decoration: underline; text-underline-offset: 3px; } .what small, .small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .no { color: var(--text-muted); text-align: right; font-variant-numeric: tabular-nums; }
+  .bar { display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: 10px; align-items: center; font-variant-numeric: tabular-nums; } .bar b { font-size: var(--fs-16); font-weight: var(--fw-strong); white-space: nowrap; } .bar span { height: 20px; display: block; } .bar i { display: block; height: 100%; min-width: 3px; width: calc(var(--v) * 1%); border-radius: 3px; background: var(--c1); } .is-loud .bar i { background: var(--warn); } .is-set .bar i { background: var(--line-field); }
+  .num { font-variant-numeric: tabular-nums; } .do { text-align: right; } .do .ui-status { white-space: normal; }
+  .more { padding: 4px 0 20px 48px; display: grid; gap: 12px; } .strip { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2px; align-items: end; height: 48px; max-width: 640px; border-bottom: 1px solid var(--line-field); } .strip i { background: var(--c1); height: calc(var(--v) * 1%); min-height: 0; border-radius: 2px 2px 0 0; } .ends { display: flex; justify-content: space-between; max-width: 640px; font-size: var(--fs-13); color: var(--text-muted); }
+  .log { width: 100%; max-width: 760px; border-collapse: collapse; font-variant-numeric: tabular-nums; } .log th { text-align: left; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); } .log :is(th, td) { padding: 6px 16px 6px 0; border-bottom: 1px solid var(--line); } .more > button { justify-self: start; }
+  @media (max-width: 760px) { .c__r { grid-template-columns: 20px minmax(0, 1fr) minmax(0, 1.4fr); padding: 12px 0; gap: 6px 10px; } .c__r > :is(.what, .bar, .do) { grid-column: 2 / 4; } .c__r > .num { grid-column: 2; } .no { text-align: left; padding-top: 6px; align-self: start; } .do { text-align: left; } .more { padding-left: 0; } .log :is(th, td) { padding-right: 8px; font-size: var(--fs-13); } .tools .ui-segment { width: 100%; } .tools .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="head"><div><h1 class="ui-title" id="h"></h1><p class="ui-muted" id="lead"></p></div></header>
+  <div id="full"><div class="tools"><span class="ui-segment" role="group" aria-label="Order by" id="by"><button aria-pressed="true" data-value="n">Most often</button><button aria-pressed="false" data-value="time">Longest in all</button><button aria-pressed="false" data-value="idle">Unanswered</button></span><span class="ui-segment" role="group" aria-label="Period" id="span"><button aria-pressed="false" data-value="7">7 days</button><button aria-pressed="true" data-value="30">30 days</button></span></div>
+  <div class="list" id="list" style="margin-top:16px"></div></div>
+  <section class="ui-empty" id="empty" hidden><i data-ui-art="done"></i><h2 class="ui-title">No alarms in 30 days</h2><p>30 checks ran all the time. Alarms are kept for a year and are counted here by cause.</p></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="ways" popover aria-label="What to do about it"><div class="ui-menu__label">What to do about it</div>
+  <button class="ui-menu__item" data-way="fix"><i data-ui-icon="check-circle"></i><span>Repair the cause</span></button><button class="ui-menu__item" data-way="limit"><i data-ui-icon="trend-up"></i><span>Raise the limit</span></button><button class="ui-menu__item" data-way="mute"><i data-ui-icon="bell-off"></i><span>Silence for a month</span></button></div>
+<script>
+/* Fernhill Homewares, an online shop with one warehouse. Monday 28 December, 10:42 am. The same rules and counts as in "All alert rules in one list". */
+const $ = (id) => document.getElementById(id), esc = ui.escape, st = ui.state, today = ui.date.today();
+const CAUSE = [
+  { id: 'disk', name: 'Server memory is nearly full', is: 'Memory above 80%', n: 64, mins: 4, who: 'Joel Abara', acted: 3, limit: 'Limit raised to 90%', left: 3 }, { id: 'stock', name: 'Stock count differs', is: 'Difference above 2 items', n: 41, mins: 12, who: 'Warehouse team', acted: 8, limit: 'Limit raised to 5 items', left: 8 },
+  { id: 'slow', name: 'The website is slow', is: 'Page load above 3 s', n: 6, mins: 25, who: 'Joel Abara', acted: 5, limit: 'Limit raised to 4 s', left: 4 }, { id: 'pay', name: 'Card payments fail', is: 'Failed payments above 10%', n: 3, mins: 38, who: 'You', acted: 3, limit: 'Limit raised to 15%', left: 2 },
+  { id: 'sync', name: 'Stock sync has stopped', is: 'No sync for 20 minutes', n: 2, mins: 48, who: 'Tomas Lindgren', acted: 2, limit: 'Limit raised to 40 minutes', left: 1 }, { id: 'bank', name: 'The bank feed has stopped', is: 'No feed for 24 hours', n: 1, mins: 1002, who: 'Priya Raghunathan', acted: 1, limit: 'Limit raised to 48 hours', left: 0 },
+  { id: 'mail', name: 'Order emails go out late', is: 'More than 30 waiting', n: 1, mins: 20, who: 'You', acted: 1, limit: 'Limit raised to 50', left: 0 }, { id: 'sms', name: 'Text message credit runs out', is: 'Less than 3 days of credit', n: 1, mins: 162, who: 'You', acted: 1, limit: 'Limit set to 2 days', left: 0 }];
+/* The log: one line for each past alarm, spread over 30 days. Every figure on the page is counted from it. */
+CAUSE.forEach((c, x) => { c.log = Array.from({ length: c.n }, (_, i) => { const back = c.n === 1 ? (c.id === 'bank' ? 1 : 0) : i ? Math.floor(30 * Math.abs(Math.sin(i * 12.9898 + x) * 43758.5453 % 1)) : 0, h = 1 + (i * 7 + x * 5) % 9, wob = c.n < 3 ? 1 : .5 + ((i * 13) % 11) / 10; return { back, h, m: (i * 17 + 21) % 60, mins: Math.max(1, Math.round(c.mins * wob)), who: Math.floor((i + 1) * c.acted / c.n) > Math.floor(i * c.acted / c.n) ? c.who : '', after: 1 + (i * 5) % 9 }; }).sort((a, b) => a.back - b.back || b.h * 60 + b.m - a.h * 60 - a.m); });
+let by = 'n', days = 30, open = new Set(), all = new Set(), set = {}, cur;
+const PLAN = { fix: (c) => [`Task for ${c.who === 'You' ? 'you' : c.who}`, 0], limit: (c) => [c.limit, c.left], mute: () => ['Silent until 28 January', 0] };
+const dur = (m) => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 && m < 600 ? ` ${m % 60} min` : ''}`, when = (l) => `${l.back === 0 ? 'Today' : l.back === 1 ? 'Yesterday' : ui.date.text(ui.date.addDays(today, -l.back)).replace(/ 20\d\d$/, '')}, ${l.h}:${String(l.m).padStart(2, '0')} am`;
+const count = (c) => { const l = c.log.filter((x) => x.back < days), s = l.map((x) => x.mins).sort((a, b) => a - b); return { l, n: l.length, time: s.reduce((a, b) => a + b, 0), idle: l.filter((x) => !x.who).length, usual: s[Math.floor(s.length / 2)] ?? 0 }; };
+function draw(focus) {
+  const R = CAUSE.map((c) => ({ c, ...count(c) })).filter((r) => r.n), total = R.reduce((t, r) => t + r.n, 0), some = R.filter((r) => r.n > total * .15), loud = some.reduce((t, r) => t + r.n, 0); R.sort((a, b) => b[by] - a[by] || b.n - a.n); const max = Math.max(1, ...R.map((r) => r[by]));
+  const after = R.reduce((t, r) => t + (set[r.c.id] ? Math.round(set[r.c.id][1] * r.n / r.c.n) : r.n), 0), word = ['No', 'One', 'Two', 'Three'][some.length];
+  $('h').textContent = `${word} ${some.length === 1 ? 'cause' : 'causes'} made ${loud} of ${total} alarms`; $('lead').textContent = Object.keys(set).length ? `With what you decided, about ${after} would be left in ${days} days.` : `In the last ${days} days. ${R.reduce((t, r) => t + r.idle, 0)} of them ended by themselves, before anybody answered.`;
+  $('list').innerHTML = R.map((r, i) => { const c = r.c, o = open.has(c.id), d = set[c.id]; return `<section class="c ${some.includes(r) ? 'is-loud' : ''} ${d ? 'is-set' : ''}" data-id="${c.id}"><div class="c__r"><span class="no">${i + 1}</span><button class="what" type="button" data-open aria-expanded="${o}"><b>${esc(c.name)}</b><small>${c.is}</small></button><span class="bar"><span><i style="--v:${r[by] / max * 100}"></i></span><b>${by === 'time' ? dur(r.time) : r[by]}</b></span><span class="num"><span class="small">${by === 'time' ? (r.n === 1 ? 'Once' : `${r.n} times`) : 'Usually lasts'}</span>${by === 'time' ? (r.n > 1 ? `each ${dur(r.usual)}` : '') : dur(r.usual)}</span><span><span class="small">Answered by</span>${r.n - r.idle ? `${esc(c.who)}${r.idle ? `, ${r.n - r.idle} of ${r.n}` : ''}` : 'Nobody'}</span><span class="do">${d ? `<span class="ui-status ui-status--done">${d[0]}</span>` : `<button class="ui-btn ui-btn--sm" type="button" data-do aria-haspopup="menu" aria-label="Decide about ${esc(c.name)}">Decide<i data-ui-icon="chevron-down sm"></i></button>`}</span></div>${o ? more(r) : ''}</section>`; }).join('');
+  if (focus) document.querySelector(focus)?.focus({ preventScroll: true, focusVisible: false });
+}
+function more(r) {
+  const per = Array.from({ length: days }, (_, i) => r.l.filter((x) => x.back === days - 1 - i).length), top1 = Math.max(...per), L = all.has(r.c.id) ? r.l : r.l.slice(0, 5);
+  return `<div class="more"><div><div class="strip" style="--n:${days}" role="img" aria-label="Alarms per day, at most ${top1}">${per.map((n) => `<i style="--v:${n / top1 * 100}"></i>`).join('')}</div><div class="ends"><span>${days} days ago</span><span>At most ${top1} a day</span><span>Today</span></div></div><table class="log"><thead><tr><th>Began</th><th>Lasted</th><th>Answered by</th></tr></thead><tbody>${L.map((l) => `<tr><td>${when(l)}</td><td>${dur(l.mins)}</td><td>${l.who ? `${esc(l.who)}, after ${Math.min(l.after, l.mins)} min` : '<span class="ui-muted">Nobody, it ended by itself</span>'}</td></tr>`).join('')}</tbody></table>${r.l.length > L.length ? `<button class="ui-btn ui-btn--sm" type="button" data-all>Show all ${r.l.length}</button>` : ''}</div>`;
+}
+$('list').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const id = b.closest('[data-id]').dataset.id, at = `[data-id="${id}"]`;
+  if ('open' in b.dataset) { open.has(id) ? open.delete(id) : open.add(id); draw(`${at} [data-open]`); } if ('all' in b.dataset) { all.add(id); draw(`${at} [data-open]`); }
+  if ('do' in b.dataset) { cur = CAUSE.find((c) => c.id === id); ui.show($('ways'), b, { align: 'end' }); $('ways').querySelector('.ui-menu__item').focus({ focusVisible: false }); } };
+$('ways').onclick = (e) => { const w = e.target.closest('[data-way]')?.dataset.way; if (!w) return; const c = cur; ui.hide($('ways')); set[c.id] = PLAN[w](c); draw(`[data-id="${c.id}"] [data-open]`); ui.toast(`${c.name}: ${set[c.id][0].toLowerCase().replace('joel abara', 'Joel Abara')}.`, { action: 'Undo', onAction() { delete set[c.id]; draw(`[data-id="${c.id}"] [data-do]`); } }); };
+$('by').addEventListener('ui:change', (e) => { by = e.detail.value; draw(); }); $('span').addEventListener('ui:change', (e) => { days = +e.detail.value; draw(); });
+const press = (box, v) => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v));
+if (st === 'cause-open') open.add('disk'); if (st === 'longest') { by = 'time'; press($('by'), 'time'); } if (st === 'decided') { set.disk = PLAN.limit(CAUSE[0]); set.stock = PLAN.fix(CAUSE[1]); }
+if (st === 'empty') { $('full').hidden = true; $('empty').hidden = false; $('h').textContent = 'Past alarms'; $('lead').textContent = 'The last 30 days'; } else draw();
+</script>
+</body>
+</html>

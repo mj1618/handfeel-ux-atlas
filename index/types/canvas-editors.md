@@ -4,7 +4,7 @@
 Let people place, draw and arrange things freely on a surface, alone or together, and find their way around it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 45 of 100, which is how likely a normal product needs this. Also called: whiteboard, canvas editor, infinite canvas, artboard, design editor, drawing canvas, sketch pad, sticky notes, layers panel, layer list, smart guides, alignment guides, snapping, minimap, zoom and pan, retro board, brainstorming board, graphic editor, poster maker, grid settings, grids and guides, layout grid, pixel grid, isometric grid, dot grid, snap to grid.
+12 options, most useful first. Usefulness 45 of 100, which is how likely a normal product needs this. Also called: whiteboard, canvas editor, infinite canvas, artboard, design editor, drawing canvas, sketch pad, sticky notes, layers panel, layer list, smart guides, alignment guides, snapping, minimap, zoom and pan, retro board, brainstorming board, graphic editor, poster maker, grid settings, grids and guides, layout grid, pixel grid, isometric grid, dot grid, snap to grid, pinboard, bulletin board, tile board, mood board, sticky wall, corkboard, link board, underlay, plan as background, trace over a map, PDF underlay, floor plan tracing, background plan, wireframe view, outline mode, pixel preview, x-ray view, hidden objects, who made this, author colours, attribution, show authors, contributions by person.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the surface is larger than several screens: **Infinite canvas with overview map** (`infinite-canvas`). An overview map and a list of frames bring people to the right part.
 - If a group must come to a decision in one meeting: **Whiteboard with steps** (`workshop-board`). Write, group, vote and decide are steps, so nobody has to explain them.
 - If everything has to keep the same spacing: screens, plans, icons, maps: **Visible grid with snapping** (`visible-grid`). A grid people can see gives the sizes and gaps, and things jump onto it.
+- If people only want to put up texts, pictures and links for each other: **Pinboard with cards** (`pinboard`). Cards on one wall that grows downwards: no tools, no zoom, nothing to learn.
+- If there is a plan, a scan or a map, and something has to be drawn on top of it: **Draw over a plan or a map** (`trace-over-a-plan`). It lies pale and locked below, and one known length gives every drawing its real size.
+- If something is lost behind another part, or has the colour of the paper: **Outline view** (`outline-view`). Bare lines show every part, and the hidden ones are named and can be brought back.
+- If several people made a board and somebody asks who added what: **Who drew what** (`who-drew-what`). One press on a name leaves only their parts strong, and each part tells its own story.
 
 ## Compare
 
@@ -28,8 +32,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Layers panel | Beside any canvas | Nothing: it orders | List with small pictures | Everything | Good, under the canvas | Medium to high |
 | Drawing canvas | One sheet | Strokes | Not needed | Possible, slow | Very good | Medium |
 | Infinite canvas with overview map | No edges, very large | Frames made elsewhere | Map, list, next and previous | Everything | Frame by frame | Medium to high |
+| Pinboard with cards | One wall, grows downwards | Cards: text, picture, link | Scrolling | Everything | Very good, one column | Low to medium |
 | Whiteboard with steps | Groups that fill themselves | Notes | Steps | Notes to groups by menu | Good | High |
+| Draw over a plan or a map | A plan or map below | Areas, lines with metres, pen | Zoom, show the whole plan | Everything, scale by a number | Good for checking, small changes | High |
 | Visible grid with snapping | On any canvas | Nothing: it measures | Not its job | One arrow, one square | Good | Low to medium |
+| Outline view | On any canvas | Nothing: it shows | Next hidden part | O switches, Tab goes on | Good | Low to medium |
+| Who drew what | On any shared canvas | Nothing: it tells who | List of a person’s parts | Everything | Good, list under the canvas | Medium |
 
 ## Options
 
@@ -63,15 +71,35 @@ A sheet to draw on with a finger, pen or mouse: colours, thickness, eraser, undo
 A very large surface with a small map, a list of frames and titles that stay readable. Best for: Plans, process maps and research boards that several people only read or walk through. Avoid when: Everything fits on two screens: zoom and Show everything are enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/infinite-canvas.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/infinite-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/infinite-canvas-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/infinite-canvas.html)
 
-### 7. Whiteboard with steps (`workshop-board`)
+### 7. Pinboard with cards (`pinboard`)
+
+One wall for cards with text, a picture or a link. People put them where they like, and it grows downwards. Best for: Mood boards, notices for a team or a class, and collecting links and pictures for a project. Avoid when: Things have to be joined by arrows, or cards move through steps such as To do and Done.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/pinboard.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/pinboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/pinboard-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/pinboard.html)
+
+### 8. Whiteboard with steps (`workshop-board`)
 
 A board that leads a group: write alone, sort together, vote, then decide who does what. Best for: Looking back at a project, choosing ideas and planning, with four to twelve people. Avoid when: People want to think freely, or the group works at different times without a leader.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/workshop-board.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/workshop-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/workshop-board-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/workshop-board.html)
 
-### 8. Visible grid with snapping (`visible-grid`)
+### 9. Draw over a plan or a map (`trace-over-a-plan`)
+
+A PDF page or a piece of map lies pale and locked below, and what is drawn on it has real sizes. Best for: Shop floors, rooms, stands, gardens and routes that begin with a plan somebody already has. Avoid when: The plan is only looked at or gets a few comments. Then put marks on the PDF itself.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/trace-over-a-plan.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/trace-over-a-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/trace-over-a-plan-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/trace-over-a-plan.html)
+
+### 10. Visible grid with snapping (`visible-grid`)
 
 Squares, dots, columns or isometric lines behind the work, and things jump onto them. Best for: Screens, floor plans, icons, pixel work, maps and diagrams where all sizes come from one measure. Avoid when: People place a few things freely and only want them in line. Smart guides do that without a pattern behind the work.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/visible-grid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/visible-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/visible-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/visible-grid.html)
+
+### 11. Outline view (`outline-view`)
+
+The drawing as bare lines without colours, so that parts nobody can see are found and chosen. Best for: Finding what is behind, white on white or left over, before something is printed. Avoid when: There are only a few parts, or people know them by name. Then a layers panel does it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/outline-view.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/outline-view.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/outline-view-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/outline-view.html)
+
+### 12. Who drew what (`who-drew-what`)
+
+New idea, not seen in a product yet. Press a name, and only what that person added stays strong. Press a part to see who made and changed it. Best for: Boards that a group filled over days: asking back, giving credit, or going through one person’s ideas. Avoid when: Votes or ideas should be judged without names, or everybody works on it at the same moment.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/who-drew-what.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/who-drew-what.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/who-drew-what-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/who-drew-what.html)
 
 ## Pitfalls
 
@@ -90,6 +118,6 @@ Squares, dots, columns or isometric lines behind the work, and things jump onto 
 
 ## Often used with it
 
-[Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md), [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Colour pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md), [Font pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md), [Pan and zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md), [Brand kits](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits.md), [Diagram editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md), [Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md)
+[Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md), [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Colour pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md), [Font pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md), [Pan and zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md), [Brand kits](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits.md), [Diagram editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=canvas-editors. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.json

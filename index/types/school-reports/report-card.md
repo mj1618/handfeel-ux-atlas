@@ -76,4 +76,4 @@ Each subject becomes a block: name and mark on the first line, effort and change
 
 - [Results chart by subject and over time](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports/results-over-time.md): A bar per subject against the class. Press one for the line of all its tests.
 - [Parent dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports/parent-dashboard.md): First what the parent has to do, then how the child is doing, in words.
-- [Documents made from answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md): Answer a few questions and get the document you need: a contract, a letter, a court form or a permit.
+- [Documents made from answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md): Answer a few questions and get what you need: a contract, a letter, a permit, a CV or a registered company.

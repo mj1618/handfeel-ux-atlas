@@ -3,7 +3,7 @@
 
 Each photo stands where it was taken; press a stack to zoom in on it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trips, field work, property and site photos, wherever "where" is the question.
@@ -79,4 +79,5 @@ Map on top, photos below in 40 % of the height, four in a row. One finger moves,
 - [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
 - [Markers, pop-ups and map controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts.md): Mark places on a map, show their facts and move around it.
 - [People, places and things](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries/people-places-things.md): Press a face, a place or a thing. Then add another to narrow it down.
+- Alternative to [Photo details with date, map and camera](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries/when-where-and-camera.md): A panel beside one photo shows when, where and with what; correct one, or all from that camera.
 - Alternative to [Journal calendar and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/journals/calendar-and-map.md) in Journals and memories: Days with an entry are filled with their photo; switch to a map to look by place.

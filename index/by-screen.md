@@ -32,7 +32,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - side-panels (inspector; property panel): toolbars, accordions, tabs, colour-pickers, number-fields, segmented-controls, trees-reordering, design-editors
 - map-search-pages (split view search; store locator): maps, table-filters, search-boxes, card-grids, drawers
 - template-gallery-pages (templates page; theme store): card-grids, search-boxes, table-filters, first-run, dialogs
-- status-pages (uptime page; incident page): timelines, status-labels, alert-watch
+- status-pages (uptime page; incident page): timelines, status-labels, alert-watch, footers
 - course-home-pages (syllabus page; class page): quizzes, accordions, setup-checklists, calendars, stat-tiles
 - health-topic-pages (medical page; condition page): wayfinding, accordions, inline-messages
 - in-between-pages (Open in app and leaving; interstitial): text-links, quick-contact-marks, menus, dialogs
@@ -126,23 +126,23 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 ## Files and content
 
 - uploads (file upload; dropzone): imports-exports, form-validation, editable-grids, media-players, long-jobs
-- article-pages (Article and blog post; reading page): wayfinding, navbars, comments, pattern-charts, sharing-charts, footers, share-dialogs
+- article-pages (Article and blog post; reading page): wayfinding, navbars, comments, pattern-charts, sharing-charts, maps, footers, share-dialogs
 - docs-pages (Documentation pages; API reference): launchers, wayfinding, sidebars, accordions, tabs
 - content-freshness (last updated; out of date): date-time-text, change-history, versions-suggestions, status-labels, where-figures-come-from
 - blog-index-pages (Blog and news front; post list): card-grids, search-boxes, tabs, pagination, table-filters, calls-to-action, timelines, footers
-- file-viewers (lightbox; image viewer): comments, card-grids, search-boxes, imports-exports, comparisons, reading-settings, share-dialogs
+- file-viewers (lightbox; image viewer): comments, card-grids, search-boxes, imports-exports, comparisons, reading-settings, model-and-plan-viewers, share-dialogs
 - file-managers (documents page; files page): wayfinding, bulk-actions, table-filters, card-grids, selects, share-dialogs, menus, confirmations
 - team-wiki-pages (knowledge base; internal docs): launchers, text-editors, trees-reordering, versions-suggestions
 - changelog-pages (what's new; release notes): product-tours, status-labels, tabs
 - media-library-pages (digital asset management; DAM): card-grids, table-filters, search-boxes, bulk-actions, saved-views, text-editors, share-dialogs, confirmations
 - content-screen (CMS page; content management system): text-editors, comments, versions-suggestions, page-builders, calendars, kanban, index-pages, media-library-pages
 - page-builders (website builder; page editor): saving-changes, text-editors, versions-suggestions, language-region-pickers, trees-reordering, data-tables, rule-builders
-- article-parts (post header; featured image): text-styles, names-ids-in-text, images, comments, scroll-areas, share-dialogs
-- video-pages (watch page; player page): comments, search-boxes
+- article-parts (post header; featured image): text-styles, names-ids-in-text, images, comments, scroll-areas, notes-apps, share-dialogs
+- video-pages (watch page; player page): comments, search-boxes, polls
 - site-settings (Website settings and menus; menu management): trees-reordering, connect-and-verify, editable-grids
-- draft-previews (preview page; secret link): text-editors, versions-suggestions, segmented-controls, design-editors, share-dialogs
+- draft-previews (preview page; secret link): text-editors, versions-suggestions, segmented-controls, design-editors, colour-pickers, share-dialogs
 - live-stream-pages (livestream; webinar page): media-players, message-threads, polls
-- presentation-editors (slide editor; slides viewer): versions-suggestions, share-dialogs
+- presentation-editors (slide editor; slides viewer): versions-suggestions, text-editors, share-dialogs
 - code-reviews (pull request; change review): versions-suggestions, code-editors, comments, change-history
 - lesson-pages (course player; learning page): quizzes, tabs, comments, status-trackers, drawers
 - author-pages (writer page; contributor page): avatars, social-posts

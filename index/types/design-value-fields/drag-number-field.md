@@ -3,7 +3,7 @@
 
 Pull a number sideways and the drawing follows; click it to type.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Side panels with many numbers, where people try values while they look at the drawing.
@@ -89,3 +89,4 @@ Fields are 44 px high, two in a row, under the drawing, so the finger never cove
 - [Opacity slider](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/opacity-slider.md): Slide from see-through to solid; a checkerboard shows what will be transparent.
 - Alternative to [Position and size fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides/position-and-size-fields.md) in Rulers, guides, snapping and exact sizes: X, Y, width, height and angle as numbers: type them, or a sum such as 320 / 2.
 - Alternative to [Angle dial with number](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/angle-dial.md): Turn a small dial to point in a direction, or type the degrees beside it.
+- Alternative to [Curve editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/curve-with-points.md): Pull points on a line and watch light, colour or speed change with it.

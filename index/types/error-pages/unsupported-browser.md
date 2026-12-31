@@ -3,7 +3,7 @@
 
 Says what this browser or screen lacks, how to update, and how to go on elsewhere.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Web apps that need a recent browser, a camera, a big screen or another feature that not everybody has.

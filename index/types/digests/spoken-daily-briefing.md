@@ -77,5 +77,5 @@ Name of the story on top, the buttons below it. The player stays at the top whil
 ## Also consider
 
 - [Daily briefing with an end](https://mj1618.github.io/handfeel-ux-atlas/index/types/digests/daily-briefing-cards.md): Five things for today, one card at a time. After the last one you are done.
-- [Music and podcast players](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.md): Listen to music or talk at your own speed, and decide what comes next.
+- [Music and podcast players](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.md): Play music, talk, radio or single sounds, and decide what you hear next.
 - [Read aloud with word highlight](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/read-aloud-with-word-highlight.md) in Parts of an article: The computer reads and marks each word; press any sentence to hear it from there.

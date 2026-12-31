@@ -4,7 +4,7 @@
 Understand a cause, trust it and help, or get help.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: charity website, non-profit website, nonprofit website, NGO website, donation website, food bank website, fundraising website, community group website.
+6 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: charity website, non-profit website, nonprofit website, NGO website, donation website, food bank website, fundraising website, community group website, animal shelter website, rescue website, animal welfare website, adopt a pet, pet adoption website, lost and found pets.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people who need help, donors and volunteers come in equal numbers: **Three doors: need, give, help out** (`three-doors-need-give-help`). One press puts each of them on a page made for them.
 - If people ask what happens with their money, or trust has been hurt: **Where the money goes** (`where-the-money-goes`). The amount they mean to give is split in front of them, with bills.
 - If the work happens in local groups with their own days and people: **Local group page** (`local-group-page`). It shows this week in their suburb, and where hands are missing.
+- If animals, not money, are what the visitor comes for: **Animal shelter website: animals looking for a home** (`animals-looking-for-a-home`). People see who would suit their home and why, and ask to visit.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Three doors: need, give, help out | Three pictures to choose from | One of three doors | One press | One line under the doors | Medium: three short pages |
 | Local group page | What is on this week | I will come | In the list of the week | A name and a full shelf | High: each group, each week |
 | Where the money goes | How a dollar is split | Give $60 | Button in the header | Everything: bills, mistakes, accounts | High: new bills every week |
+| Animal shelter website: animals looking for a home | Faces, and who suits you | Ask to visit Olive | Lost and found, one press | Each animal’s needs, told openly | High: animals change daily |
 
 ## Options
 
@@ -52,6 +54,11 @@ What is on in your suburb this week: food for you, hands needed, and who runs it
 Choose an amount and see it split into food, vans, people and admin, with the bills. Best for: Charities whose donors ask for proof, and larger or regular gifts. Avoid when: The accounts are not ready to be shown, or change little.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/charity-websites/where-the-money-goes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/charity-websites/previews/where-the-money-goes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/charity-websites/previews/where-the-money-goes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/charity-websites/where-the-money-goes.html)
 
+### 6. Animal shelter website: animals looking for a home (`animals-looking-for-a-home`)
+
+Say how you live, see which animals would suit you and why, and ask to visit one. Best for: Animal shelters, rescues and foster networks with 5 to 200 animals. Avoid when: You mostly need money or voices, and nobody can take an animal home.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/charity-websites/animals-looking-for-a-home.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/charity-websites/previews/animals-looking-for-a-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/charity-websites/previews/animals-looking-for-a-home-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/charity-websites/animals-looking-for-a-home.html)
+
 ## Pitfalls
 
 - Help for people in need hidden in a menu, behind an appeal for money. Keep it on the first screen, always.
@@ -61,9 +68,10 @@ Choose an amount and see it split into food, vans, people and admin, with the bi
 - A pop-up that asks for money before the page has said anything.
 - Volunteers get a contact form and no date. Offer a day, an hour and a place.
 - Only success. One honest mistake, with what changed, is believed more than ten figures.
+- Animals that hide their problems. "Needs a garden" on the card saves a visit, and an animal that comes back.
 
 ## Often used with it
 
-[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Donation pages and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md), [About pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages.md), [Plan your visit pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Public timetables](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md)
+[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Donation pages and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md), [About pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages.md), [Plan your visit pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Public timetables](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=charity-websites. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/charity-websites.json

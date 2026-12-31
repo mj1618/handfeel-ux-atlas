@@ -3,7 +3,7 @@
 
 Offers three cards: import a file, use a template, or start from scratch.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md
 Rebuild it with the product's own components. 
 
 - Best for: Products that need a lot of content first, where people may have it in a file
@@ -82,6 +82,7 @@ The cards become rows with the picture on the left. Choosing a file opens the fi
 - [Template picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/choose-a-template.md) in First-run questions and templates: Pick a ready set-up for your trade, look inside first, or start empty.
 - [Column mapping import](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
 - Alternative to [Create first project wizard](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/first-project-with-help.md) in First-run questions and templates: Name your first project, get a starting list of tasks, invite people; it opens ready to work in.
+- Alternative to [Hints on an empty canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/hints-on-the-empty-canvas.md): Faint words and arrows on a blank page point to the real tools and vanish with your first stroke.
 
 ## Tested by agents, not by people
 

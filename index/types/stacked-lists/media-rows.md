@@ -3,7 +3,7 @@
 
 Rows led by a picture. Press the picture to play or add, the words to open.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Songs, videos, podcasts and lessons, and products that are picked one after another

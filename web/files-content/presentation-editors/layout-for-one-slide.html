@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slide layout picker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The same slides in every option of this type: 16:9, always light, text in hundredths of the slide's width */
+  html, body { height: 100%; } body { margin: 0; }
+  .slide { position: relative; display: block; width: 100%; max-width: none; margin: 0; padding: 0; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--line); text-align: left; }
+  .slide.is-dark { background: #17332c; color: #f4f7f5; --text-muted: #c3d3cc; --mark: #f4b860; }
+  .slide { --mark: #1f6b57; }
+  .bx { position: absolute; font-size: calc(var(--s) * 1cqw); line-height: 1.2; overflow-wrap: anywhere; }
+  .bx-title { font-weight: 650; letter-spacing: -.015em; text-wrap: balance; }
+  .bx-sub { color: var(--text-muted); } .bx-text { line-height: 1.35; }
+  .bx-text ul { margin: 0; padding: 0; list-style: none; } .bx-text li { position: relative; padding-left: 1.1em; margin-bottom: .55em; } .bx-text li::before { content: ""; position: absolute; left: 0; top: .52em; width: .4em; height: .4em; border-radius: 50%; background: var(--mark); }
+  .bx-figure { font-weight: 650; letter-spacing: -.03em; line-height: 1; color: var(--mark); white-space: nowrap; }
+  .bars { display: flex; align-items: stretch; gap: 3cqw; height: 100%; } .bars > div { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; font-size: 1.9cqw; gap: .8cqw; }
+  .bars i { display: block; border-radius: .4cqw .4cqw 0 0; background: #b9cbc3; } .bars .is-top i { background: var(--mark); } .bars .is-top b { color: var(--mark); } .bars b { font-weight: 600; font-variant-numeric: tabular-nums; } .bars span { color: var(--text-muted); }
+  .show { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: #0d1110; border: 0; padding: 0; margin: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; }
+  .show:not([open]) { display: none; } .show .slide { width: min(100vw, calc(100dvh * 16 / 9)); border-radius: 0; box-shadow: none; } .show:focus { outline: 0; }
+  .show__bar { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .show__bar span { padding: 0 8px; }
+
+
+/* This option */
+  .ly { display: grid; grid-template: auto minmax(0, 1fr) / 168px minmax(0, 1fr) 340px; height: 100dvh; background: var(--bg); }
+  .top { grid-column: 1 / -1; display: flex; align-items: center; gap: 4px; min-height: 52px; padding: 8px 16px; border-bottom: 1px solid var(--line); background: var(--surface); } .top b { min-width: 0; margin-right: 8px; } .top .gap { flex: 1; }
+  .strip { min-height: 0; overflow: auto; margin: 0; padding: 12px; border-right: 1px solid var(--line); background: var(--surface); list-style: none; } .strip li { margin-bottom: 12px; } .strip button { display: block; width: 100%; padding: 0; border: 0; border-radius: 6px; background: none; cursor: pointer; } .strip [aria-current] { outline: 2px solid var(--accent); outline-offset: 2px; } .strip button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .stage { display: grid; place-content: center; justify-items: center; gap: 14px; min-width: 0; min-height: 0; padding: 24px 32px; container-type: size; } .stage .slide { width: min(100cqw - 0px, calc((100cqh - 60px) * 16 / 9)); box-shadow: 0 0 0 1px var(--line), 0 6px 24px rgb(0 0 0 / .08); }
+  .stage .bx { transition: left var(--dur-3) var(--ease-out), top var(--dur-3) var(--ease-out), width var(--dur-3) var(--ease-out), height var(--dur-3) var(--ease-out), font-size var(--dur-3) var(--ease-out); outline: 0; } .stage .bx[contenteditable]:hover { box-shadow: 0 0 0 1px var(--mark); } .stage .bx:focus-visible, .stage .bx:focus { box-shadow: 0 0 0 2px #2b6fd6; border-radius: 2px; } .stage .is-dark .bx:focus { box-shadow: 0 0 0 2px #8fbcff; }
+  .stage .bx.is-blank::before { content: attr(data-hint); color: var(--text-muted); font-weight: 400; } .stage .bx-text { white-space: normal; }
+  .stage .bx-figure.is-blank::before { font-size: .4em; }
+  .bars b { white-space: nowrap; }
+  .hole { display: grid; place-items: center; width: 100%; height: 100%; border: .2cqw dashed #8c969b; border-radius: .6cqw; background: none; color: #566066; font: inherit; font-size: 2.2cqw; cursor: pointer; } .hole:hover { background: rgb(0 0 0 / .03); }
+  .aside { display: flex; align-items: center; gap: 10px; min-height: 40px; max-width: 100cqw; } .aside p { margin: 0; }
+  .pan { overflow: auto; padding: 16px 16px 32px; border-left: 1px solid var(--line); background: var(--surface); } .pan h1 { margin: 0 0 2px; } .pan > p { margin: 0 0 12px; } .lays { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+  .lay { display: block; min-width: 0; cursor: pointer; position: relative; } .lay input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; } .lay .slide { margin-bottom: 6px; } .lay > b { display: block; font-size: var(--fs-13); font-weight: var(--fw-medium); } .lay > small { display: block; font-size: var(--fs-12); color: var(--text-muted); }
+  .lay:hover .slide { box-shadow: 0 0 0 2px var(--line-press); } .lay input:checked + .slide { outline: 2px solid var(--accent); outline-offset: 2px; } .lay input:focus-visible + .slide { outline: 3px solid var(--accent); outline-offset: 2px; } .lay .hole { border-width: 1px; }
+  @media (max-width: 860px) { .ly { grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); height: auto; min-height: 100dvh; } .top { position: sticky; top: 0; z-index: 3; padding: 6px 8px 6px 16px; } .strip { display: flex; gap: 10px; order: 1; border: 0; border-bottom: 1px solid var(--line); overflow: auto hidden; scrollbar-width: none; } .strip li { flex: 0 0 92px; margin: 0; } .stage { order: 2; container-type: inline-size; padding: 16px; } .stage .slide { width: 100cqw; } .pan { order: 3; border: 0; border-top: 1px solid var(--line); overflow: visible; } }
+  @media (prefers-reduced-motion: reduce) { .stage .bx { transition: none; } }
+</style>
+</head>
+<body>
+<div class="ly"><header class="top"><b class="ui-truncate">Q4 sales review</b><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button><span class="gap"></span><button class="ui-btn" id="new"><i data-ui-icon="plus"></i>New slide</button></header>
+  <ol class="strip" id="strip" aria-label="Slides"></ol><main class="stage" id="stage"><div class="slide ui-paper" id="big" role="group"></div><div class="aside" id="aside" role="status"></div></main>
+  <aside class="pan" aria-labelledby="ph"><h1 class="ui-title" id="ph">Layout</h1><p class="ui-small ui-muted">Your words move into the new places.</p><div class="lays" id="lays" role="radiogroup" aria-labelledby="ph"></div></aside></div>
+<script>
+/* ---- The deck. The same eight slides in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const DECK = () => [
+  { id: 's1', kind: 'cover', title: 'Q4 sales review', body: ['Harrow Homewares, 28 December 2026'], notes: 'Welcome everyone. Fifteen minutes, then two decisions.' },
+  { id: 's2', kind: 'figure', title: 'Sales grew 16% to $824,000', figure: '$824,000', body: ['Up from $710,000 in the third quarter', '9,240 orders, $89 on average', 'Online shop 71%, stores 29%'], notes: 'The growth is all online. Stores stayed level.' },
+  { id: 's3', kind: 'chart', title: 'November was our best month yet', data: [['Jul', 228], ['Aug', 236], ['Sep', 246], ['Oct', 241], ['Nov', 302], ['Dec', 281]], body: ['Sales by month, in thousands of dollars'], notes: 'The sale week brought in $96,000 of the $302,000.' },
+  { id: 's4', kind: 'text', title: 'Three products made half the sales', body: ['Table lamps, $168,000', 'Linen sets, $141,000', 'Stoneware, $104,000'], notes: 'We ran out of lamps for six days in December.' },
+  { id: 's5', kind: 'figure', title: 'One order in nine arrived late', figure: '1 in 9', body: ['1,027 late orders, most of them in December', 'Packing took two days longer than usual', 'Late orders caused 4 of 10 refunds'], notes: 'This is the slide to talk about.' },
+  { id: 's6', kind: 'text', title: 'What we change in January', body: ['A second packing shift, Monday to Thursday', 'A second courier for Queensland and WA', 'Lamps ordered eight weeks ahead'], notes: 'The packing shift costs $6,200 a month.' },
+  { id: 's7', kind: 'figure', title: 'The goal for Q1 is $760,000', figure: '$760,000', body: ['Fewer than 1 late order in 30', 'Refunds below 2% of sales'], notes: 'Q1 is always quieter. Last year it was $655,000.' },
+  { id: 's8', kind: 'cover', title: 'Two decisions for today', body: ['1. Start the packing shift on 4 January', '2. Sign with the second courier'], notes: 'Ask for a yes or no on each.' },
+];
+/* A slide's content becomes boxes: x, y, w, h in % of the slide, s = letter size in % of its width */
+const fit = (text, size) => text.length > 110 ? size * .55 : text.length > 64 ? size * .7 : text.length > 40 ? size * .86 : size;
+function layout(s) {
+  const T = (y, size, h = 22) => ({ t: 'title', x: 7, y, w: 86, h, s: fit(s.title, size), text: s.title });
+  if (s.kind === 'cover') return [T(33, 7.2, 26), { t: 'sub', x: 7, y: 62, w: 80, h: 22, s: 2.9, text: s.body.join('\n') }];
+  if (s.kind === 'chart') return [T(9, 4.6, 14), { t: 'sub', x: 7, y: 23, w: 80, h: 7, s: 2.1, text: s.body[0] || '' }, { t: 'chart', x: 7, y: 35, w: 86, h: 56, s: 2, data: s.data }];
+  if (s.kind === 'figure') return [T(9, 4.6, 14), { t: 'figure', x: 7, y: 36, w: 40, h: 22, s: (s.figure || '').length > 9 ? 6 : 8.4, text: s.figure || '' }, { t: 'text', x: 52, y: 35, w: 41, h: 54, s: 2.7, text: s.body.join('\n') }];
+  const many = s.body.length > 5; return [T(9, 4.6, 14), { t: 'text', x: 7, y: 32, w: 82, h: 58, s: many ? 2.3 : 3.3, text: s.body.join('\n') }];
+}
+const inBox = (b) => b.t === 'chart' ? bars(b.data) : b.t === 'text' ? `<ul>${b.text.split('\n').map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : esc(b.text).replace(/\n/g, '<br>');
+const bars = (data) => { const top = Math.max(...data.map((d) => d[1]), 1); return `<div class="bars">${data.map(([n, v]) => `<div class="${v === top ? 'is-top' : ''}"><b>${v.toLocaleString('en-AU')}</b><i style="height:${v / top * 78}%"></i><span>${esc(n)}</span></div>`).join('')}</div>`; };
+const boxHtml = (b, i, extra = '') => `<div class="bx bx-${b.t}" data-b="${i}" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%;--s:${b.s}" ${extra}>${inBox(b)}</div>`;
+const slideHtml = (s, o = {}) => `<div class="slide ui-paper${s.kind === 'cover' ? ' is-dark' : ''}" ${o.hidden === false ? '' : 'aria-hidden="true"'}>${(s.boxes || layout(s)).map((b, i) => boxHtml(b, i)).join('')}</div>`;
+const words = (s) => [s.title, s.figure, ...s.body, ...(s.data || []).map((d) => d.join(' '))].filter(Boolean).join('. ');
+/* Present: the whole window, arrows, Escape. Returns to where it was started. */
+function present(slides, at = 0, done) {
+  const by = document.activeElement, d = document.createElement('dialog'); d.className = 'show'; d.setAttribute('aria-label', 'Presenting'); document.body.append(d);
+  let i = Math.max(0, at);
+  const draw = () => { d.innerHTML = slideHtml(slides[i]) + `<div class="show__bar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-s="-1" aria-label="Slide before" ${i ? '' : 'disabled'}>${icon('chevron-left')}</button><span class="ui-num">${i + 1} / ${slides.length}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-s="1" aria-label="Next slide" ${i < slides.length - 1 ? '' : 'disabled'}>${icon('chevron-right')}</button><button class="ui-btn ui-btn--ghost" data-x>End</button></div>`; ui.say(`Slide ${i + 1} of ${slides.length}. ${words(slides[i])}`); };
+  const go = (n) => { const to = Math.min(slides.length - 1, Math.max(0, i + n)); if (to !== i) { i = to; draw(); d.focus(); } };
+  d.tabIndex = -1; draw(); d.showModal(); d.focus();
+  d.onclick = (e) => { const b = e.target.closest('button'); if (b?.dataset.s) go(+b.dataset.s); else if (b) d.close(); else go(e.clientX < innerWidth / 3 ? -1 : 1); };
+  d.onkeydown = (e) => { const n = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[e.key] || (e.key === ' ' && e.target === d ? 1 : 0); if (n) { e.preventDefault(); go(n); } };
+  d.onclose = () => { d.remove(); by?.focus?.(); done?.(i); };
+}
+
+
+/* ---- This option: a slide keeps what it holds (title, text, big number, chart). A layout only says where each goes. ---- */
+const QUARTERS = [['Q1', 655], ['Q2', 690], ['Q3', 710], ['Q4', 824]];
+const LAY = {
+  cover: ['Title', { title: [7, 33, 86, 26, 7.2], text: [7, 62, 80, 22, 2.9] }], text: ['Title and text', { title: [7, 9, 86, 14, 4.6], text: [7, 32, 82, 58, 3.3] }],
+  two: ['Two columns', { title: [7, 9, 86, 14, 4.6], text: [7, 32, 40, 58, 2.9], text2: [53, 32, 40, 58, 2.9] }], number: ['Number and text', { title: [7, 9, 86, 14, 4.6], figure: [7, 36, 40, 22, 8.4], text: [52, 35, 41, 54, 2.7] }],
+  figure: ['One big number', { figure: [7, 24, 86, 30, 15], title: [7, 62, 86, 20, 4.2] }], chart: ['Chart', { title: [7, 9, 86, 14, 4.6], chart: [7, 28, 86, 64, 2] }],
+  half: ['Chart and text', { title: [7, 9, 86, 14, 4.6], chart: [7, 30, 48, 60, 2], text: [60, 32, 34, 58, 2.6] }], say: ['One sentence', { title: [12, 26, 76, 48, 6.4] }] };
+const HINT = { title: 'Add a title', text: 'Add text', text2: 'Add text', figure: 'Add a number', chart: 'Add a chart' }, WORD = { figure: 'big number', chart: 'chart', text: 'text' };
+let slides, at = 1, past = [], uid = 20;
+const has = { title: (s) => s.title, text: (s) => s.lines.some((l) => l.trim()), figure: (s) => s.figure, chart: (s) => s.data };
+const own = (s) => ({ id: s.id, title: s.title, lines: [...s.body], figure: s.figure || '', data: s.data || null, lay: { cover: 'cover', figure: 'number', chart: 'chart', text: 'text' }[s.kind] });
+const lost = (s, l = s.lay) => ['figure', 'chart', 'text'].filter((k) => has[k](s) && !LAY[l][1][k]), need = (s, l) => ['figure', 'chart'].filter((k) => LAY[l][1][k] && !has[k](s));
+const and = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
+/* Text in two columns: the first half on the left */
+const lines = (s, k, l = s.lay) => { if (l !== 'two') return s.lines; const half = Math.ceil(s.lines.length / 2); return k === 'text' ? s.lines.slice(0, half) : s.lines.slice(half); };
+const size = (s, k, base) => k === 'title' ? fit(s.title, base) : k === 'figure' && s.figure.length > 9 ? base * .72 : k.startsWith('text') && s.lines.length > 5 ? base * .76 : base;
+const val = (s, k, l) => k === 'title' ? s.title : k === 'figure' ? s.figure : lines(s, k, l).join('\n');
+const inner = (s, k, l) => k === 'chart' ? (s.data ? bars(s.data) : '') : k.startsWith('text') && l !== 'cover' ? `<ul>${lines(s, k, l).filter((x) => x.trim()).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : esc(val(s, k, l)).replace(/\n/g, '<br>');
+const css = (s, k, [x, y, w, h, z]) => (k === 'title' && y === 33 && s.title.length > 20 && (y = 26), k === 'text' && y === 62 && s.title.length > 20 && (y = 66), `left:${x}%;top:${y}%;width:${w}%;height:${h}%;--s:${size(s, k, z)}`), cls = (k, l) => k.startsWith('text') ? (l === 'cover' ? 'bx-sub' : 'bx-text') : 'bx-' + k;
+const small = (s, l = s.lay) => `<div class="slide ui-paper${l === 'cover' || l === 'say' ? ' is-dark' : ''}" aria-hidden="true">${Object.entries(LAY[l][1]).map(([k, b]) => { const none = k === 'text2' ? !lines(s, k, l).length : !has[k](s); return `<div class="bx ${cls(k, l)}" style="${css(s, k, b)}">${none ? (k === 'chart' ? '<span class="hole"></span>' : `<span style="color:var(--text-muted);font-weight:400${k === 'figure' ? ';font-size:.4em' : ''}">${HINT[k]}</span>`) : inner(s, k, l)}</div>`; }).join('')}</div>`;
+const keep = () => { past.push(JSON.stringify({ slides, at })); if (past.length > 60) past.shift(); $('#undo').disabled = false; }, S = () => slides[at];
+/* The large slide: each box stays the same element, so it glides to its new place */
+function stage(fresh) {
+  const s = S(), big = $('#big'), l = LAY[s.lay][1]; big.classList.toggle('is-dark', s.lay === 'cover' || s.lay === 'say'); big.setAttribute('aria-label', `Slide ${at + 1}, ${LAY[s.lay][0]}`); if (fresh) big.innerHTML = '';
+  $$('.bx', big).forEach((b) => { if (!l[b.dataset.k]) b.remove(); });
+  for (const [k, b] of Object.entries(l)) { let el = $(`[data-k="${k}"]`, big); if (!el) { el = document.createElement('div'); el.dataset.k = k; big.append(el); } el.className = 'bx ' + cls(k, s.lay); el.style.cssText = css(s, k, b);
+    if (k === 'chart') { el.innerHTML = s.data ? bars(s.data) : `<button type="button" class="hole" data-chart>${HINT.chart}</button>`; continue; }
+    el.contentEditable = 'true'; el.setAttribute('role', 'textbox'); el.setAttribute('aria-label', { title: 'Title', text: 'Text', text2: 'Text, second column', figure: 'Big number' }[k]); if (k.startsWith('text')) el.setAttribute('aria-multiline', 'true'); el.spellcheck = false; el.dataset.hint = HINT[k];
+    const blank = k === 'text2' ? !lines(s, k).length : !has[k](s); el.classList.toggle('is-blank', !!blank); if (document.activeElement !== el) el.innerHTML = blank ? '' : inner(s, k, s.lay); }
+  aside();
+}
+const aside = () => { const out = lost(S()); $('#aside').innerHTML = out.length ? `<p class="ui-small ui-muted">Kept, but not shown here: ${and(out.map((k) => WORD[k]))}</p>${Object.keys(LAY).some((l) => !lost(S(), l).length) ? `<button class="ui-btn ui-btn--sm" type="button" id="show">Show ${out.length > 1 ? 'them' : 'it'}</button>` : ''}` : ''; };
+function panel() { const s = S(), on = document.activeElement?.name === 'lay'; $('#lays').innerHTML = Object.entries(LAY).map(([id, [name]]) => { const out = lost(s, id), miss = need(s, id), note = miss.length ? `Has room for a ${and(miss.map((k) => WORD[k]))}` : out.length ? `Leaves out the ${and(out.map((k) => WORD[k]))}` : ''; return `<label class="lay"><input type="radio" name="lay" value="${id}" ${id === s.lay ? 'checked' : ''} aria-label="${name}${note ? '. ' + note : ''}">${small(s, id)}<b>${name}</b>${note ? `<small>${note}</small>` : ''}</label>`; }).join(''); if (on) $('[name="lay"]:checked').focus({ preventScroll: true }); }
+function strip() { $('#strip').innerHTML = slides.map((s, i) => `<li><button type="button" data-i="${i}" ${i === at ? 'aria-current="true"' : ''} aria-label="Slide ${i + 1}: ${esc(s.title || 'no title')}">${small(s)}</button></li>`).join(''); }
+const all = (fresh) => { strip(); stage(fresh); panel(); };
+const thumb = () => { $('#strip [aria-current]').innerHTML = small(S()); };
+function use(id, say = true) { const s = S(); if (s.lay === id) return; keep(); s.lay = id; stage(); panel(); thumb(); if (say) { const out = lost(s); ui.say(`${LAY[id][0]}. ${out.length ? 'Not shown: ' + and(out.map((k) => WORD[k])) : 'Everything is shown'}`); } }
+$('#lays').addEventListener('change', (e) => use(e.target.value));
+/* The first layout that has room for everything on the slide */
+$('#aside').addEventListener('click', (e) => { if (e.target.id !== 'show') return; const l = Object.keys(LAY).sort((a, b) => lost(S(), a).length - lost(S(), b).length || need(S(), a).length - need(S(), b).length)[0]; use(l); $('[name="lay"]:checked').focus({ preventScroll: true }); });
+$('#strip').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) pick(+b.dataset.i, true); });
+$('#strip').addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick(at + d, true); } });
+function pick(i, focus) { at = Math.max(0, Math.min(slides.length - 1, i)); all(true); const b = $('#strip [aria-current]'); b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); if (focus) b.focus({ preventScroll: true }); }
+/* Write on the slide. Lines of text stay lines, whatever the layout does with them */
+let typing = null;
+$('#big').addEventListener('focusin', () => { typing = JSON.stringify({ slides, at }); });
+$('#big').addEventListener('input', (e) => { const el = e.target.closest('[data-k]'), s = S(), k = el.dataset.k, t = el.innerText.replace(/\n+$/, ''); if (typing) { past.push(typing); typing = null; $('#undo').disabled = false; } if (k === 'title') s.title = t.replace(/\n/g, ' '); else if (k === 'figure') s.figure = t.replace(/\n/g, ' '); else { const l = t.split('\n').filter((x, i, a) => x.trim() || a.length === 1), other = lines(s, k === 'text' ? 'text2' : 'text'); s.lines = s.lay !== 'two' ? l : k === 'text' ? [...l, ...other] : [...other, ...l]; } el.classList.toggle('is-blank', !t.trim()); thumb(); });
+$('#big').addEventListener('focusout', () => { typing = null; setTimeout(() => { stage(); panel(); }, 0); });
+$('#big').addEventListener('keydown', (e) => { if (e.key === 'Enter' && /title|figure/.test(e.target.dataset.k || '')) e.preventDefault(); if (e.key === 'Escape') e.target.blur(); });
+$('#big').addEventListener('paste', (e) => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); });
+$('#big').addEventListener('click', (e) => { if (!e.target.closest('[data-chart]')) return; keep(); S().data = structuredClone(QUARTERS); stage(); panel(); thumb(); ui.toast('Chart added with sales by quarter', { action: 'Undo', onAction: undo }); });
+const undo = () => { if (!past.length) return; ({ slides, at } = JSON.parse(past.pop())); $('#undo').disabled = !past.length; const same = $('#strip').children.length === slides.length; strip(); stage(!same); panel(); };
+$('#undo').onclick = undo; addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z') && !e.target.isContentEditable) { e.preventDefault(); undo(); } });
+$('#new').onclick = () => { keep(); slides.splice(++at, 0, { id: 'n' + ++uid, title: '', lines: [''], figure: '', data: null, lay: 'text' }); all(true); $('[name="lay"]:checked').focus({ preventScroll: true }); $('#strip [aria-current]').scrollIntoView({ block: 'nearest', inline: 'nearest' }); };
+document.addEventListener('ui:state', () => { slides = DECK().map(own); at = 1; past = []; const s = ui.state; if (s === 'something-left-out') slides[1].lay = 'text'; if (s === 'new-slide') slides.splice(2, 0, { id: 'n1', title: '', lines: [''], figure: '', data: null, lay: 'text' }), at = 2; if (s === 'much-text') { at = 5; slides[5].lay = 'two'; slides[5].lines.push('One page a week on late orders, sent to everybody on Monday', 'Customers hear about a delay before they have to ask', 'Refunds above $200 are checked by the shop lead'); } $('#undo').disabled = true; all(true); });
+</script>
+</body>
+</html>

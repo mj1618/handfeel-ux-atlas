@@ -3,7 +3,7 @@
 
 Each category has its own row with three chosen posts and a link to all.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Blogs with four to eight clear subjects, readers who care about one or two of them, and posts that stay true for years
@@ -93,6 +93,7 @@ One column. The topic buttons scroll sideways. Latest is three short entries. In
 - [Wiki home by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/handbook-home-by-topic.md) in Team wiki pages: A front page with one search field and eight topics, each with its most-read pages.
 - [Sections by status](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages/sections-by-status.md) in List pages (index pages): Rows grouped under their status, each with a button for the next step.
 - Alternative to [News front page](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/newspaper-front-page.md): Stories in different sizes, placed by an editor: the biggest matters most.
+- Alternative to [Stories on a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/stories-on-a-map.md): Each post is a pin at its place, with the same posts as a list, by country or as a trip in chapters.
 - Alternative to [Topic page for one running story](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/one-running-story.md): Everything on one story at one address: where it stands, latest posts, background, dates and people.
 
 ## Tested by agents, not by people

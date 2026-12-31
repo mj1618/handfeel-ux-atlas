@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account health: limits with what to fix first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; }
+  .ah { display: grid; gap: 28px; max-width: 880px; margin: 0 auto; padding: 32px 32px 40px; } h1 { font-size: var(--fs-24); line-height: 32px; } h1 + p { color: var(--text-muted); margin-top: 2px; }
+  .word { display: inline-flex; gap: 6px; align-items: flex-start; } .word .ui-icon { flex: none; margin-top: 2px; } .is-bad > .ui-icon { color: var(--bad); } .is-warn > .ui-icon { color: var(--warn); }
+  /* every bar is drawn against its own limit, so the limit is at the same place in all of them */
+  .bar { --at: 66.667%; position: relative; height: 10px; border-radius: 5px; background: var(--wash-3); } .bar i { position: absolute; inset: 0 auto 0 0; width: min(calc(var(--v) * var(--at)), 100%); min-width: 4px; border-radius: 5px; background: var(--tone, var(--accent)); transition: width var(--dur-3) var(--ease-out); } .bar.is-warn { --tone: var(--warn); } .bar.is-bad { --tone: var(--bad); } .bar::after { content: ""; position: absolute; left: var(--at); top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: var(--text); box-shadow: 0 0 0 1px var(--surface); } .bar.is-none { background: repeating-linear-gradient(115deg, var(--wash-3) 0 4px, transparent 4px 8px); } .bar.is-none i { display: none; }
+  .first { display: grid; gap: 16px; padding: 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .first h2 { font-size: var(--fs-20); line-height: 28px; } .first .bar { height: 14px; margin: 4px 0 26px; border-radius: 7px; } .first .bar i { border-radius: 7px; } .first .bar b { position: absolute; left: var(--at); top: 22px; transform: translateX(-50%); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); white-space: nowrap; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 24px; } .top strong { font-size: var(--fs-24); line-height: 32px; font-variant-numeric: tabular-nums; }
+  .do { display: flex; flex-wrap: wrap; gap: 8px; } .facts { display: grid; gap: 6px; padding: 0; list-style: none; }
+  .rules { border-top: 1px solid var(--line-press); } .rules__head { display: grid; grid-template-columns: 220px minmax(0, 1fr) 210px 20px; gap: 0 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); padding: 8px 0; } .rules__head span:nth-child(2) { position: relative; } .rules__head em { position: absolute; left: 66.667%; transform: translateX(-50%); font-style: normal; }
+  .rule { border-top: 1px solid var(--line); } .rule summary { display: grid; grid-template-columns: 220px minmax(0, 1fr) 210px 20px; gap: 4px 20px; align-items: center; min-height: 56px; padding: 8px 0; cursor: pointer; list-style: none; border-radius: var(--r-md); } .rule summary::-webkit-details-marker { display: none; } .rule summary:hover h3 { text-decoration: underline; } .rule h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .rule .fig { font-variant-numeric: tabular-nums; } .rule .fig small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .rule summary > .ui-icon { transition: transform var(--dur-2); color: var(--text-muted); } .rule[open] summary > .ui-icon { transform: rotate(180deg); }
+  .rule__more { display: grid; gap: 6px; padding: 0 0 20px; max-width: 64ch; } .rule__more dl { margin: 0; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 16px; } .rule__more dt { color: var(--text-muted); } .rule__more dd { margin: 0; }
+  .late { list-style: none; padding: 0; } .late li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } .late small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 640px) { .ah { padding: 20px 16px 32px; gap: 24px; } .first { padding: 16px; } .do .ui-btn { width: 100%; } .rules__head { display: none; } .rule summary { grid-template-columns: minmax(0, 1fr) 20px; padding: 14px 0; row-gap: 10px; } .rule h3 { grid-column: 1; } .rule summary > .ui-icon { grid-column: 2; grid-row: 1; } .rule .bar, .rule .fig { grid-column: 1 / -1; } .rule__more dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .rule__more dd { margin-bottom: 8px; } }
+  @media (prefers-reduced-motion: reduce) { .bar i, .rule summary > .ui-icon { transition: none; } }
+</style>
+</head>
+<body>
+<main class="ah">
+  <header aria-live="polite"><h1 id="h" tabindex="-1"></h1><p id="lead"></p></header>
+  <section class="first" id="first" aria-labelledby="ft"></section>
+  <section class="rules" aria-label="All rules" id="rules"></section>
+  <p class="ui-small ui-muted">Counted over the last 30 days, up to midnight. Example data, the limits are invented.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="d" aria-labelledby="dt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="db"></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), pc = (v) => (Math.round(v * 1000) / 10).toFixed(1) + '%';
+/* Every rule counts what went wrong, so more is always worse and all bars read the same way. */
+const BASE = [
+  { id: 'late', n: 'Sent late', bad: 12, of: 261, max: 0.04, unit: 'orders', counts: 'Orders handed over after the day you promised', then: 'You cannot add new products until you are back under the limit', help: 'Send today’s orders before 4 pm, or promise one day more' },
+  { id: 'cancel', n: 'Cancelled by you', bad: 4, of: 261, max: 0.02, unit: 'orders', counts: 'Orders you cancelled, mostly because something was sold out', then: 'Your products move down in search', help: 'Correct the stock of the 3 products that were sold out' },
+  { id: 'track', n: 'Without a tracking number', bad: 7, of: 261, max: 0.05, unit: 'orders', counts: 'Orders sent without a number the courier knows', then: 'Payouts wait until the parcel has arrived', help: 'Print labels here, and the number is filled in for you' },
+  { id: 'reply', n: 'Answered after a day', bad: 2, of: 51, max: 0.1, unit: 'messages', counts: 'Messages from customers without an answer within 24 hours', then: 'Customers see “slow to answer” on your page', help: 'Set an automatic answer for weekends' },
+  { id: 'fault', n: 'Returned as faulty', bad: 1, of: 261, max: 0.03, unit: 'orders', counts: 'Returns with the reason broken, faulty or not as described', then: 'The product is taken off sale and checked', help: 'Nothing to do now' }];
+const LATE = [['4182', 'Margaux Oyelaran', '1 day late', '3 January', 1], ['4177', 'Bellbird Primary School', '1 day late', '3 January', 1], ['4169', 'Tomasz Wrona', '2 days late', '3 January'], ['4160', 'Okafor and Daughters', '1 day late', '2 January'], ['4158', 'Ailsa McKinnon', '1 day late', '2 January'], ['4231', 'Priya Raghunathan', '1 day late', '14 January'], ['4236', 'Northgate Community Health Partnership', '3 days late', '15 January'], ['4240', 'Rosa Delacroix', '1 day late', '15 January'], ['4244', 'Harlan Pike', '1 day late', '16 January'], ['4251', 'Imke Vos', '1 day late', '18 January'], ['4259', 'Marlow Street Dental', '2 days late', '19 January'], ['4263', 'Tevita Fonua', '1 day late', '20 January']];
+const TODAY = [['4301', 'Joanna Whitlam', '2 items'], ['4303', 'Bellbird Primary School', '14 items'], ['4304', 'Dev Anand', '1 item'], ['4306', 'Sunniva Berg', '3 items'], ['4309', 'Marlow Street Dental', '6 items'], ['4310', 'Caleb Osei-Mensah', '1 item'], ['4312', 'Lucia Ferrante', '2 items']];
+let rules, few, asked, sent, stopped;
+const share = (r) => r.bad / r.of / r.max, tone = (r) => few ? 'none' : share(r) > 1 ? 'bad' : share(r) >= 0.75 ? 'warn' : 'plain';
+const most = (r) => Math.floor(r.of * r.max + 1e-9), room = (r) => most(r) - r.bad;
+const say = (r) => few ? `${r.bad} of ${r.of} ${r.unit}` : room(r) < 0 ? `${-room(r)} too many` : room(r) === 0 ? 'No room left' : `Room for ${room(r)} more`;
+const bar = (r, label) => `<div class="bar is-${tone(r)}" style="--v:${share(r)}" role="${few ? 'img' : 'meter'}" aria-label="${r.n}${few ? ': not counted yet' : ''}"${few ? '' : ` aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100, Math.round(share(r) * 100))}" aria-valuetext="${pc(r.bad / r.of)}, limit ${pc(r.max)}"`}><i></i>${label ? `<b>Limit ${pc(r.max)}</b>` : ''}</div>`;
+const mark = (r) => tone(r) === 'bad' || tone(r) === 'warn' ? `<span class="word is-${tone(r)}">${ui.icon('alert', 'sm')}<span>${say(r)}</span></span>` : say(r);
+function draw() {
+  const list = [...rules].sort((a, b) => share(b) - share(a)), over = list.filter((r) => share(r) > 1), near = list.filter((r) => tone(r) === 'warn'), top = few ? null : over[0] || near[0];
+  $('h').textContent = stopped ? 'You cannot add new products' : few ? 'Too few orders to count yet' : over.length ? `${over.length} rule broken${near.length ? `, ${near.length} close to the limit` : ''}` : near.length ? `Inside all ${rules.length} rules, ${near.length} is close` : `Inside all ${rules.length} rules`;
+  $('lead').textContent = stopped ? 'Since this morning. What you already sell stays on sale.' : few ? `The rules count from 50 orders. You have ${rules[0].of}.` : over.length ? 'Fix it by 4 January, and nothing happens to your shop.' : near.length ? 'Nothing happens to your shop now.' : 'Nothing to do.';
+  $('first').hidden = !top; if (top) first(top, over.length);
+  const keep = new Set([...document.querySelectorAll('.rule[open]')].map((x) => x.dataset.id)), rest = list.filter((r) => r !== top);
+  $('rules').innerHTML = `<div class="rules__head" aria-hidden="true"><span>${top ? 'The other rules' : 'Rule'}</span><span>&nbsp;<em>Limit</em></span><span>Last 30 days</span></div>` + rest.map((r) => `<details class="rule" data-id="${r.id}"${keep.has(r.id) ? ' open' : ''}><summary><h3>${r.n}</h3>${bar(r)}<span class="fig">${few ? 'Not counted yet' : `<b>${pc(r.bad / r.of)}</b> of ${pc(r.max)}`}<small>${mark(r)}</small></span>${ui.icon('chevron-down', 'sm')}</summary><div class="rule__more"><dl><dt>What counts</dt><dd>${r.counts}: ${r.bad} of ${r.of} ${r.unit}</dd><dt>Beyond the limit</dt><dd>${r.then}</dd><dt>What helps</dt><dd>${r.help}</dd></dl></div></details>`).join('');
+}
+function first(r, broken) { const late = r.id === 'late', left = TODAY.length - sent.size;
+  $('first').innerHTML = `<div class="top"><h2 id="ft">${broken ? 'Fix first: ' : 'Watch: '}${r.n.toLowerCase()}</h2><span><strong>${pc(r.bad / r.of)}</strong></span></div>${bar(r, true)}<ul class="facts"><li class="word is-${tone(r)}">${ui.icon('alert', 'sm')}<span><b>${r.bad} of ${r.of} ${r.unit}. ${say(r)}.</b>${late && broken ? ' 5 of them drop out of the count by 3 January.' : ''}</span></li><li>${stopped ? 'This ends by itself on the day you are back under the limit.' : `${broken ? 'From 4 January' : 'Beyond the limit'}: ${r.then[0].toLowerCase() + r.then.slice(1)}.`}</li>${late ? (asked.size ? `<li>You asked not to count ${asked.size} of them. We answer within 2 days.</li>` : '') : `<li>${r.help}.</li>`}</ul><div class="do">${late ? (left ? `<button class="ui-btn ui-btn--primary" data-open="today">Show ${left} ${left === 1 ? 'order' : 'orders'} to send today</button>` : `<button class="ui-btn ui-btn--done" aria-disabled="true">${ui.icon('check')}All of today’s orders sent</button>`) + `<button class="ui-btn" data-open="late">See the ${r.bad} late ones</button>` : '<button class="ui-btn ui-btn--primary" data-open="stock">Correct the stock of 3 products</button>'}</div>`; }
+let what;
+function drawer(k) { what = k; const late = rules.find((r) => r.id === 'late');
+  if (k === 'late') { const n = asked.size; $('dt').textContent = `${late.bad} orders sent late`; $('db').innerHTML = `<p style="margin-bottom:12px">${n ? `If ${n === 1 ? 'this one is' : `these ${n} are`} taken out, you are at <b>${pc((late.bad - n) / late.of)}</b>. We answer within 2 days.` : 'Was it the courier’s fault? Ask us not to count it.'}</p><ul class="late">${LATE.slice(0, late.bad).map(([id, who, d, out, courier]) => `<li><span>#${id}, ${who}<small>${d}${courier ? ', courier came late' : ''}. Counts until ${out}</small></span>${asked.has(id) ? '<span class="ui-status ui-status--part">Asked</span>' : courier ? `<button class="ui-btn ui-btn--sm" data-ask="${id}" aria-label="Ask not to count order ${id}">Ask not to count</button>` : ''}</li>`).join('')}</ul>`; }
+  else if (k === 'today') { $('dt').textContent = 'Send today, before 4 pm'; $('db').innerHTML = `<ul class="late">${TODAY.map(([id, who, d]) => `<li><span>#${id}, ${who}<small>${d}</small></span>${sent.has(id) ? '<span class="ui-status ui-status--done">Sent</span>' : `<button class="ui-btn ui-btn--sm" data-sent="${id}" aria-label="Mark order ${id} as sent">Mark as sent</button>`}</li>`).join('')}</ul>`; }
+  else { $('dt').textContent = 'Sold out, but still on sale'; $('db').innerHTML = `<ul class="late">${[['Linen apron, blue', '4 in the shop, 0 on the shelf'], ['Stoneware bowl, large', '2 in the shop, 0 on the shelf'], ['Beeswax candles, set of 6', '1 in the shop, 0 on the shelf']].map(([a, b], i) => `<li><span>${a}<small>${b}</small></span>${sent.has('s' + i) ? '<span class="ui-status ui-status--done">Set to 0</span>' : `<button class="ui-btn ui-btn--sm" data-sent="s${i}" aria-label="Set ${a} to 0">Set to 0</button>`}</li>`).join('')}</ul>`; } }
+document.addEventListener('click', (e) => { const o = e.target.closest('[data-open]'); if (o) { drawer(o.dataset.open); ui.open('d', o); return; }
+  const b = e.target.closest('[data-ask], [data-sent]'); if (!b) return; const lines = [...$('db').querySelectorAll('li')], at = lines.indexOf(b.closest('li')); if (b.dataset.ask) asked.add(b.dataset.ask); else sent.add(b.dataset.sent); drawer(what); const next = [...$('db').querySelectorAll('li')].slice(at).map((l) => l.querySelector('button')).find(Boolean) || $('d').querySelector('[data-ui-close]'); next.focus(); draw(); });
+document.addEventListener('ui:state', () => { const s = ui.state; rules = BASE.map((r) => ({ ...r })); asked = new Set(); sent = new Set(); few = s === 'too-few-orders'; stopped = s === 'consequence'; const late = rules[0];
+  if (s === 'one-close' || s === 'all-inside') late.bad = 6; if (s === 'all-inside') rules[1].bad = 2; if (few) rules.forEach((r, i) => { r.bad = i ? 0 : 1; r.of = r.unit === 'orders' ? 23 : 8; });
+  draw(); });
+</script>
+</body>
+</html>

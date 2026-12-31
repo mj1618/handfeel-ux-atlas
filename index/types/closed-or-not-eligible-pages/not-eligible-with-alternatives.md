@@ -3,7 +3,7 @@
 
 Says no in the heading, names the rule and your answer, then offers what you can have.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Benefits, loans, free places, insurance and trials with fixed rules
@@ -78,3 +78,4 @@ The offer’s button fills the width. In the list the button stays at the right.
 - [Eligibility checker](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/eligibility-checker.md) in Checkers and calculators: Answer one question per page, then read yes or no, why, and what to do now.
 - [Not eligible: ask a person to look again](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages/ask-for-a-second-look.md): Every rule with the fact on record. Say which one is wrong, and a named person checks it.
 - [No-access page: ask or switch account](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
+- Alternative to [Not available in your country](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages/not-in-your-country.md): Names the country it takes you to be in, lets you correct it, and says what works there and when it opens.

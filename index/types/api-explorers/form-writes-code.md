@@ -3,7 +3,7 @@
 
 Choose what you want in plain words. The code beside it changes and lights up the new line.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One important call with many options, and people who want the code more than the call: embed code, checkout, reports.

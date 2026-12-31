@@ -3,7 +3,7 @@
 
 Write titles and points on the left; finished slides appear on the right.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Talks, reports and lessons by people who think in words, and first drafts made fast.
@@ -78,3 +78,5 @@ The current slide stays on top, small, and changes as you move through the text 
 - [Slide editor with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/thumbnail-strip-editor.md): Small slides at the left, one large slide you change by pressing on it.
 - [Markdown editor with preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/markdown-with-preview.md) in Text and block editors: Type plain text with symbols such as ## on the left, and see the page on the right.
 - Alternative to [AI slides with an outline first](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/slides-outline-first.md) in AI generators: From a topic you get a list of titles and points. Put it right, then make the slides.
+- Alternative to [Slide layout picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/layout-for-one-slide.md): Small pictures show ways to divide the slide. Press one, and your words move into it.
+- Alternative to [Present a document as slides](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/page-shown-as-slides.md): Your written page is shown full screen, one part after another. No deck is made.

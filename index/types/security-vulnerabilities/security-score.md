@@ -3,7 +3,7 @@
 
 One number out of 100, and the steps that raise it most, each with a button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small companies and owners without a security team, and settings that matter as much as code.

@@ -3,7 +3,7 @@
 
 One line holds the value as a bar, the target as a mark and last year in grey behind it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reports and dashboards with several values that each have a target: channels, people, shops.
@@ -82,4 +82,5 @@ Name at the left and figures at the right, with the bar below them at full width
 - [Goals scorecard](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
 - [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
 - [Gauge with zones](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/gauge-with-zones.md): A needle points into a named zone such as fast, on target or slow.
+- Alternative to [Account health (several limits at once)](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/rules-to-stay-within.md): Several rules, each with its limit and the room left. The one to fix first is on top.
 - Alternative to [Target list with pace mark](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets/target-list.md) in Sales targets: One bar per person, with a mark where they should be today. Furthest behind is first.

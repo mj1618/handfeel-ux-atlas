@@ -84,6 +84,7 @@ Leave the button out when there is no keyboard. With a keyboard attached the lis
 - tablet: Holding the Command key on an attached keyboard shows the list for the open app.
 - console: A row at the bottom of the screen shows what each button does here.
 - phone: Nothing. There are no shortcuts without a keyboard.
+- Equivalent to [List of finger shortcuts](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures/gesture-list-for-editors.md) in Touch gestures: All finger shortcuts on one sheet: press one to see it, then try it on the page.
 
 ## Also consider
 

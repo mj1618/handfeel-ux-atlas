@@ -3,18 +3,21 @@
 
 Watch or listen to a recording, find a moment in it again, and go on to the next one.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: watch page, video page, video player page, player page, podcast page, episode page, recording page, webinar recording, meeting recording page, audio player page, interactive transcript, video chapters, timestamped comments, video library page, theatre mode, chaptered recording, video review comments, up next queue.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: video-pages/watch-together, video-pages/where-to-watch, video-pages/what-is-in-this-film.
+9 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: watch page, video page, video player page, player page, podcast page, episode page, recording page, webinar recording, meeting recording page, audio player page, interactive transcript, video chapters, timestamped comments, video library page, theatre mode, chaptered recording, video review comments, up next queue, watch party, watch together, co-watching, SharePlay, shared viewing, listen together, streaming availability, where to stream, where to watch, rent or buy, listen on buttons, podcast subscribe buttons, age rating, parental rating, parents guide, content warnings, content advisory, maturity rating.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
 - If you have a library, and people come to watch more than one thing: **Watch page with up next list** (`player-with-up-next-list`). Everybody knows this page. Going on is one press without scrolling, and chapters and transcript fit under the player.
-- If people come back to find what somebody said: calls, meetings, interviews: **Player with transcript** (`player-with-transcript`). One remembered word finds a passing remark. The other five need reading, guessing or luck.
+- If people come back to find what somebody said: calls, meetings, interviews: **Player with transcript** (`player-with-transcript`). One remembered word finds a passing remark. The other pages need reading, guessing or luck.
 - If it runs longer than twenty minutes and most people need only some of it: **Recording with chapters** (`chaptered-recording-page`). Names and one-line answers let people choose first. A single part can be sent on its own.
 - If colleagues or clients should react to it: **Player with timed comments** (`player-with-timed-comments`). A remark that hangs at its second needs no explaining, and you see what still waits for an answer.
 - If it is a series people follow, or they mostly listen: **Series page with episodes** (`show-page-with-episodes`). The series is what they return to. The bar at the foot lets them look around while it plays.
 - If the picture itself is the point: **Theatre mode page** (`theatre-mode-page`). Nothing stands beside the film. Offer it as a mode of the watch page before you make it the only form.
+- If friends or colleagues in different places want to see the same thing at the same time: **Watch together in sync** (`watch-together`). One pause stops it for all, so nobody has to count down on the phone.
+- If you write about films or podcasts but do not play them: **Where to watch it** (`where-to-watch`). It names the service people already pay for first, then free, rent and buy.
+- If parents, or people who avoid some scenes, decide if they start it: **Age rating and what is in it** (`what-is-in-this-film`). An age alone does not say why. Strength and one line for each subject does.
 
 ## Compare
 
@@ -25,7 +28,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Recording with chapters | Named parts with their answer | Good if the summary names it | Link beside the parts | Small: a third | Good, but a long page | Cut and describe parts |
 | Player with timed comments | Comments at their second | Poor: slide along the time line | One small link under the text | Two thirds | Good, but faces overlap | Answer people |
 | Series page with episodes | All episodes of the series | Poor: only names of parts | One press, any episode | Tiny, or the whole window | Best: like a podcast app | Bring out new ones |
+| Watch together in sync | Faces, chat and the vote | Poor: ask the others | The group votes | Two thirds | Good: faces in a row | Much: same place for all, calls |
+| Where to watch it | Services with their prices | Not here | Does not apply | No film, a poster | Very good: a list | Keep prices right every day |
 | Theatre mode page | Nothing | Slow: scroll, open, read | Scroll down, or at the end | Largest | Same as a normal page | Little, but a good film |
+| Age rating and what is in it | Subjects with their strength, below | Only the scenes that matter | Does not apply | Half, before it starts | Very good: a list | Somebody has to watch and write |
 
 ## Options
 
@@ -54,10 +60,25 @@ Comments hang at their second: faces on the time line, the talk beside the video
 The series is the page. Press play on any episode and it plays in a bar at the foot. Best for: Podcasts, weekly sessions and training series that people come back to and often only listen to. Avoid when: There are fewer than five recordings, or people arrive for one of them from a link. In the test: Like a podcast app: everything goes on while you look around.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/show-page-with-episodes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/previews/show-page-with-episodes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/previews/show-page-with-episodes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/show-page-with-episodes.html)
 
-### 6. Theatre mode page (`theatre-mode-page`)
+### 6. Watch together in sync (`watch-together`)
+
+Friends join by a link. One pause stops it for all, with faces, chat and a vote on what is next. Best for: Teams, classes, families and fan groups who watch the same thing from different places. Avoid when: One person presents to many. Use a live page with chat: live-stream-pages/live-video-with-chat.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/watch-together.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/previews/watch-together.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/previews/watch-together-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/watch-together.html)
+
+### 7. Where to watch it (`where-to-watch`)
+
+Services sorted into in your plan, free, rent and buy, with prices. The ones you pay for come first. Best for: Film guides, magazines, search pages and libraries that do not play the film themselves. Podcasts too. Avoid when: You can play it yourself. Then put the player there.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/where-to-watch.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/previews/where-to-watch.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/previews/where-to-watch-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/where-to-watch.html)
+
+### 8. Theatre mode page (`theatre-mode-page`)
 
 The video fills the whole width on a dark ground. Everything else is below it. Best for: Films, product launches, demos with small print on the screen, and evenings. Avoid when: People take notes, jump about or work beside it. In the test: The best place to watch and the longest way to everything else.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/theatre-mode-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/previews/theatre-mode-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/previews/theatre-mode-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/theatre-mode-page.html)
+
+### 9. Age rating and what is in it (`what-is-in-this-film`)
+
+Before you press play: the age, and how strong violence, language and other things are. Best for: Films, series, games and books for families, schools and people who avoid some scenes. Avoid when: One picture in a feed is hard to look at. Cover that picture instead.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/what-is-in-this-film.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/previews/what-is-in-this-film.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/previews/what-is-in-this-film-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-pages/what-is-in-this-film.html)
 
 ## Pitfalls
 
@@ -73,6 +94,9 @@ The video fills the whole width on a dark ground. Everything else is below it. B
 - Page keys such as K and Space that also work while somebody types a comment.
 - An empty black box for a video that is private or gone. Say which of the two it is, and what to do.
 - A player that scrolls away on a phone while people read what is said.
+- Watching together without saying who paused. People think that it is broken.
+- Prices with no date, or a service that no longer has the film. One wrong row, and nobody trusts the list.
+- Warnings that tell the end of the story. Say what is seen, and keep who and why behind a second press.
 
 ## Test results
 
@@ -103,6 +127,6 @@ Goals:
 
 ## Often used with it
 
-[Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Blog and news front pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md), [Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Videos inside a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages.md), [AI summaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md)
+[Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Blog and news front pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md), [Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md), [Film and music start pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes.md), [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Videos inside a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages.md), [AI summaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=video-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.json

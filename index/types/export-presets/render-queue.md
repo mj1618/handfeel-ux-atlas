@@ -3,7 +3,7 @@
 
 Exports waiting, being made, ready or failed, in one list that you can reorder.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Films, large pictures and long reports, when one export takes longer than a minute.
@@ -76,3 +76,4 @@ The picture of the running one goes over the full width. Buttons of failed and r
 - [Render on another computer](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/render-on-another-computer.md): Choose who makes the film: this computer, the studio one, or a service, with time and price.
 - [Background task tray](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/goes-to-the-tray.md) in Progress and long jobs: A button in the top bar lists every running job, on whichever page you are.
 - [Export progress, then share](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/export-and-share.md) in Video editors: Shows how far the film is. Copy the link or address the email while you wait.
+- Alternative to [Make a video smaller](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/smaller-file-with-estimate.md): Say how large the file may be, or slide the quality. See size, time and a sample first.

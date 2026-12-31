@@ -3,7 +3,7 @@
 
 Draw the outline in one movement, smooth it afterwards, and draw over any part again.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Stylus and touch, organic shapes, and people who have never used a pen tool.
@@ -80,4 +80,5 @@ The best of the three for a finger. The page does not scroll while drawing on th
 - [Drawing canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/drawing-canvas.md) in Canvas, whiteboard and drawing editors: A sheet to draw on with a finger, pen or mouse: colours, thickness, eraser, undo.
 - [Background remover](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/background-remover.md) in Image editors: One press cuts the product out. Brush what went wrong, then choose a new background.
 - Alternative to [Lasso](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools/lasso.md) in Selection tools for pictures and drawings: Draw a line around it by hand, or click from corner to corner. The line closes by itself.
+- Alternative to [Eraser: whole line or only a part](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/whole-line-or-part-eraser.md): Touch a line and all of it goes, or rub out only what lies under the eraser.
 - Alternative to [Draw and hold](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing/draw-and-hold.md) in Shape editing: Draw a rough shape and keep still at the end. It becomes a clean one.

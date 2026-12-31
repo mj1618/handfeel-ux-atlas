@@ -3,7 +3,7 @@
 
 Write the form like a page of text; type / to turn a line into a question.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Short forms written by people who live in documents and notes, and products that already have a block editor.

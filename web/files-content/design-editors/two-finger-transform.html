@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move, size and turn with two fingers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.page { height: 100vh; height: 100dvh; min-height: 480px; display: flex; flex-direction: column; }
+.cv { flex: 1; position: relative; min-height: 0; overflow: hidden; background: var(--bg); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.sheet, #over { --accent: #02587d; --on-accent: #fff; --surface: #fff; --bad: #b3261e; } /* the page stays light in the dark theme, so its lines do too */
+.sheet { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: #fbf7f0; color: #24302d; box-shadow: 0 0 0 1px var(--line); }
+.ob { position: absolute; left: 0; top: 0; padding: 0; border: 0; background: none; color: inherit; cursor: grab; outline: none; display: grid; place-items: center; overflow: visible; font-family: var(--font-display); font-weight: 700; white-space: nowrap; letter-spacing: -.02em; line-height: 1; } .ob svg { display: block; width: 100%; height: 100%; } .ob.is-badge { border-radius: .4em; background: #b8452a; color: #fff; letter-spacing: 0; }
+.fr { position: absolute; left: 0; top: 0; border: 2px solid var(--accent); box-sizing: border-box; pointer-events: none; } .fr.is-focus { box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--accent); } .fr.is-even { border-color: var(--bad); }
+.arm { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .arm line { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 5; } .arm .even { stroke: var(--bad); stroke-dasharray: none; }
+.fin { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; padding: 0; border: 2px solid var(--accent); border-radius: 50%; background: color-mix(in oklab, var(--accent) 22%, transparent); cursor: grab; touch-action: none; outline: none; } .fin::after { content: ""; position: absolute; inset: 15px; border-radius: 50%; background: color-mix(in oklab, var(--accent) 45%, transparent); } .fin:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--accent); } .fin.is-real { pointer-events: none; width: 72px; height: 72px; margin: -36px 0 0 -36px; } .cv.is-on, .cv.is-on * { cursor: grabbing; }
+.tag { position: absolute; left: 0; top: 0; padding: 0 10px; border-radius: 6px; background: #24302d; color: #fff; font: 600 14px/28px var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+.all { position: absolute; right: 16px; top: 16px; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 28px; padding: 10px 20px; border-top: 1px solid var(--line); min-height: 60px; box-sizing: border-box; } .foot p { margin: 0; flex: 1 1 240px; min-width: 0; } .pair { display: flex; align-items: center; gap: 4px; } .pair output { min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; } .pair .ui-icon { flex: none; }
+@media (max-width: 640px) { .foot { padding: 10px 12px; gap: 6px 12px; justify-content: space-between; } .foot p { flex: 1 1 100%; text-align: center; } .pair output { min-width: 50px; } }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="cv" id="cv"><div class="sheet" id="sheet"></div><div id="over"></div><button class="ui-btn all" id="all" hidden>Show the whole page</button></div>
+  <div class="foot"><p class="ui-small ui-muted" id="hint"></p>
+    <div class="pair" role="group" aria-label="Size"><button class="ui-btn ui-btn--icon" data-size="-1" aria-label="Smaller"><i data-ui-icon="minus"></i></button><output id="size" aria-label="Size"></output><button class="ui-btn ui-btn--icon" data-size="1" aria-label="Larger"><i data-ui-icon="plus"></i></button></div>
+    <div class="pair" role="group" aria-label="Angle"><button class="ui-btn ui-btn--icon" data-turn="-1" aria-label="Turn left by 5 degrees"><i data-ui-icon="undo"></i></button><output id="angle" aria-label="Angle"></output><button class="ui-btn ui-btn--icon" data-turn="1" aria-label="Turn right by 5 degrees"><i data-ui-icon="redo"></i></button></div>
+    <div class="pair"><button class="ui-btn ui-btn--ghost" id="undo" data-ui-key="mod+z">Undo</button></div></div>
+</main>
+<script>
+/* the pictures of the shop, drawn here; a real product shows its own photos */
+const ART = {
+  desk: ['#dfe9e4', '<path d="M14 72h72" stroke="#b9cbc3" stroke-width="1.5"/><rect x="16" y="46" width="68" height="4" rx="1" fill="#c0874f"/><path d="M23 50v22M77 50v22" stroke="#33403c" stroke-width="3"/><rect x="26" y="50" width="20" height="7" fill="#a9733f"/><path d="M33 53.500h6" stroke="#5d3d1e" stroke-width="1.400"/><rect x="42" y="27" width="22" height="14" rx="1.500" fill="#33403c"/><path d="M53 41v4M48 45.500h10" stroke="#33403c" stroke-width="2"/><path d="M72 46v-6" stroke="#33403c"/><path d="M67 36c2-6 9-6 11 0l1 4H66z" fill="#d9694a"/>'],
+  lamp: ['#f3e3cf', '<path d="M38 82h28" stroke="#3a3734" stroke-width="4" stroke-linecap="round"/><path d="M52 82L40 52 62 34" fill="none" stroke="#3a3734" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="52" r="3" fill="#3a3734"/><path d="M56 22l22 14-7 12-25-13z" fill="#d9694a"/><path d="M68 47l4 24H34z" fill="#fff6d8" opacity=".55"/>'],
+  chair: ['#dde4ee', '<path d="M34 20h26c3 0 5 2 5 5l2 27H30l1-27c0-3 1-5 3-5z" fill="#3f5f8a"/><rect x="26" y="52" width="46" height="8" rx="4" fill="#2f4a6e"/><path d="M31 60l-5 24M67 60l5 24M40 60l-1 18M58 60l1 18" stroke="#a9733f" stroke-width="3" stroke-linecap="round"/>'],
+  plant: ['#e7ecd9', '<path d="M50 62C48 40 40 28 26 22c-2 18 8 34 24 40zM50 62c0-24 6-38 22-46 4 20-6 38-22 46zM50 62c-2-18-2-34 0-48 6 14 6 32 0 48z" fill="#4f7d4c"/><path d="M36 60h28l-4 24H40z" fill="#c86f4c"/><path d="M34 58h32v6H34z" fill="#b35f3f"/>'],
+  shelf: ['#efe4e1', '<path d="M22 16v70M78 16v70" stroke="#3a3734" stroke-width="3"/><path d="M20 30h60M20 52h60M20 74h60" stroke="#c0874f" stroke-width="4"/><path d="M28 28V17h5v11zM34 28V14h4v14zM40 28l3-12 4 1-3 11zM58 50V38h14v12zM30 50c-3-8 1-10 5-10s8 2 5 10zM32 72V60h22v12z" fill="#7a8fa8"/><path d="M34 28V14h4v14zM58 50V38h14v12z" fill="#d9694a"/>'],
+  sofa: ['#e6e1ee', '<path d="M18 40c0-6 4-9 9-9h46c5 0 9 3 9 9v14H18z" fill="#7a6aa0"/><path d="M12 48c0-4 3-6 6-6s6 2 6 6v8h52v-8c0-4 3-6 6-6s6 2 6 6v18c0 3-2 5-5 5H17c-3 0-5-2-5-5z" fill="#63548a"/><path d="M20 71v7M80 71v7" stroke="#3a3734" stroke-width="3"/><path d="M50 33v22" stroke="#63548a" stroke-width="1.500"/>'] };
+const art = (k) => `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="background:${ART[k][0]}">${ART[k][1]}</svg>`;
+const $ = (s) => document.querySelector(s), copy = (o) => JSON.parse(JSON.stringify(o)), thin = innerWidth < 640, W = thin ? 700 : 1000, H = thin ? 960 : 600, cv = $('#cv'), RAD = Math.PI / 180, norm = (a) => ((a % 360) + 540) % 360 - 180;
+/* x and y are the middle on the page, w and h the size, a the turn in degrees, w0 the size it came with. */
+const START = thin ? [{ id: 'pic', name: 'Picture of a desk', k: 'desk', x: 350, y: 560, w: 440, h: 330, a: 0 }, { id: 'title', name: 'Text: Summer sale', t: 'Summer sale', x: 350, y: 130, w: 480, h: 84, a: 0 }, { id: 'badge', name: 'Badge: 40% off', b: '40% off', x: 200, y: 290, w: 96, h: 36, a: 0 }]
+  : [{ id: 'title', name: 'Text: Summer sale', t: 'Summer sale', x: 236, y: 110, w: 370, h: 64, a: 0 }, { id: 'pic', name: 'Picture of a desk', k: 'desk', x: 590, y: 345, w: 440, h: 330, a: 0 }, { id: 'badge', name: 'Badge: 40% off', b: '40% off', x: 170, y: 380, w: 84, h: 31, a: 0 }];
+START.forEach((o) => { o.w0 = o.w; });
+let obs = copy(START), on = 'pic', V = { k: 1, x: 0, y: 0 }, F = new Map(), act = null, past = [], s0 = 1, ox = 0, oy = 0, focus = false, said;
+const get = (id = on) => obs.find((o) => o.id === id), S = () => s0 * V.k, X = (x) => ox + V.x + x * S(), Y = (y) => oy + V.y + y * S();
+/* With a mouse there is one pointer, so two drawn fingers stand in for a hand. On a touch screen your own fingers are used. */
+let pads = null; const touchOnly = matchMedia('(hover: none)').matches;
+const padsFor = (o, reach = 0) => { if (!o) return null; const r = Math.max(74, Math.min(o.w, o.h) * S() * .42, reach), a = (o.a - 36) * RAD; return [[X(o.x) - Math.cos(a) * r, Y(o.y) - Math.sin(a) * r], [X(o.x) + Math.cos(a) * r, Y(o.y) + Math.sin(a) * r]]; };
+$('#sheet').innerHTML = obs.map((o) => `<button class="ob${o.b ? ' is-badge' : ''}" id="${o.id}">${o.k ? art(o.k) : o.t || o.b}</button>`).join('');
+function fit() { const pad = innerWidth < 640 ? 12 : 40; s0 = Math.min((cv.clientWidth - pad * 2) / W, (cv.clientHeight - pad * 2) / H); ox = (cv.clientWidth - W * s0) / 2; oy = (cv.clientHeight - H * s0) / 2; }
+function draw() {
+  const k = S(), sh = $('#sheet'); sh.style.cssText = `width:${W * k}px;height:${H * k}px;transform:translate(${X(0)}px,${Y(0)}px)`;
+  for (const o of obs) { const e = document.getElementById(o.id); e.style.width = o.w * k + 'px'; e.style.height = o.h * k + 'px'; e.style.transform = `translate(${(o.x - o.w / 2) * k}px,${(o.y - o.h / 2) * k}px) rotate(${o.a}deg)`; if (!o.k) e.style.fontSize = (o.t ? o.w / 5.9 : o.h * .56) * k + 'px'; e.setAttribute('aria-pressed', o.id === on); e.setAttribute('aria-label', `${o.name}, ${pc(o)} per cent, ${Math.round(o.a)} degrees`); }
+  const o = get(), O = $('#over'), two = act?.two || act?.show; let h = '';
+  const P = F.size > 1 ? [...F.values()].slice(0, 2) : pads && !F.size ? pads : null;
+  if (o) { const even = two && o.a % 90 === 0; if (P) h += `<svg class="arm">${even ? `<line class="even" x1="0" x2="100%" y1="${Y(o.y)}" y2="${Y(o.y)}"/>` : ''}<line x1="${P[0][0]}" y1="${P[0][1]}" x2="${P[1][0]}" y2="${P[1][1]}"/></svg>`; h += `<div class="fr${focus ? ' is-focus' : ''}${even ? ' is-even' : ''}" style="width:${o.w * k + 6}px;height:${o.h * k + 6}px;transform:translate(${X(o.x - o.w / 2) - 3}px,${Y(o.y - o.h / 2) - 3}px) rotate(${o.a}deg)"></div>`; }
+  O.querySelectorAll('.arm, .fr, .tag, .is-real').forEach((e) => e.remove()); O.insertAdjacentHTML('afterbegin', h);
+  if (F.size && touching) O.insertAdjacentHTML('beforeend', [...F.values()].slice(0, 2).map((p) => `<i class="fin is-real" style="transform:translate(${p[0]}px,${p[1]}px)"></i>`).join(''));
+  for (const i of [0, 1]) { let e = O.querySelector(`[data-pad="${i}"]`); if (!pads || !o) { e?.remove(); continue; } if (!e) { e = document.createElement('button'); e.className = 'fin'; e.dataset.pad = i; e.setAttribute('aria-label', `${i ? 'Second' : 'First'} finger. Arrow keys move it.`); O.append(e); } e.style.transform = `translate(${pads[i][0]}px,${pads[i][1]}px)`; }
+  if (o && two) { const top = Math.min(...(P || []).map((p) => p[1] - 44), Y(o.y) - Math.hypot(o.w, o.h) * k / 2.4); O.insertAdjacentHTML('beforeend', `<span class="tag">${pc(o)}% &nbsp; ${Math.round(o.a)}°</span>`); const t = O.lastElementChild, x = P ? (P[0][0] + P[1][0]) / 2 : X(o.x); t.style.transform = `translate(${Math.max(8, Math.min(cv.clientWidth - t.offsetWidth - 8, x - t.offsetWidth / 2))}px,${Math.max(8, top - 32)}px)`; }
+  $('#size').textContent = o ? pc(o) + '%' : '–'; $('#angle').textContent = o ? Math.round(o.a) + '°' : '–'; document.querySelectorAll('[data-size], [data-turn]').forEach((b) => { b.disabled = !o; }); $('#undo').disabled = !past.length; $('#all').hidden = Math.abs(V.k - 1) < .01 && !V.x && !V.y;
+  const words = o ? (touchOnly || !pads ? 'Two fingers move, size and turn it. They may land beside it.' : 'Drag either finger. On a touch screen, use two of your own.') : 'Nothing chosen: two fingers now zoom the page.'; if (said !== words) $('#hint').textContent = said = words;
+}
+const pc = (o) => Math.round(o.w / o.w0 * 100);
+let touching = false;
+const keep = (w) => { past.push(w || copy(obs)); if (past.length > 60) past.shift(); };
+/* From two old points to two new ones: what lay between the fingers stays between them. */
+function begin2(P, w) { const o = get(); act = { two: true, from: P.map((p) => [...p]), o: o && { ...o }, V: { ...V }, was: w || act?.was || copy(obs), free: 0 }; }
+function two(P) {
+  const [a, b] = act.from, [c, d] = P, l0 = Math.max(12, Math.hypot(b[0] - a[0], b[1] - a[1])), l1 = Math.max(12, Math.hypot(d[0] - c[0], d[1] - c[1])), m0 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], m1 = [(c[0] + d[0]) / 2, (c[1] + d[1]) / 2]; let q = l1 / l0, r = norm((Math.atan2(d[1] - c[1], d[0] - c[0]) - Math.atan2(b[1] - a[1], b[0] - a[0])) / RAD); const w = act.o;
+  if (!w) { const k = Math.max(.5, Math.min(6, act.V.k * q)); q = k / act.V.k; V.k = k; V.x = m1[0] - ox - (m0[0] - ox - act.V.x) * q; V.y = m1[1] - oy - (m0[1] - oy - act.V.y) * q; draw(); return; }
+  if (!act.free) { if (Math.abs(r) > 6) act.free = Math.sign(r) * 6; else r = 0; } r -= act.free; /* a pinch alone does not tilt it, and there is no jump when turning begins */
+  q = Math.max(16 / w.w, Math.min(W * 3 / w.w, q)); let t = norm(w.a + r); if (act.free) for (const n of [-180, -135, -90, -45, 0, 45, 90, 135, 180]) if (Math.abs(t - n) < 4) t = norm(n); r = norm(t - w.a);
+  const x0 = X(w.x) - m0[0], y0 = Y(w.y) - m0[1], cs = Math.cos(r * RAD) * q, sn = Math.sin(r * RAD) * q, o = get(), nx = m1[0] + x0 * cs - y0 * sn, ny = m1[1] + x0 * sn + y0 * cs; o.x = (nx - ox - V.x) / S(); o.y = (ny - oy - V.y) / S(); o.w = w.w * q; o.h = w.h * q; if (t === 0 !== act.zero) { act.zero = t === 0; if (act.zero && act.free) navigator.vibrate?.(8); } o.a = t; act.went = true; draw();
+}
+const spot = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+cv.addEventListener('pointerdown', (e) => {
+  if (e.button || e.target.closest('#all') || F.size > 1) return; e.preventDefault(); const p = spot(e), pad = e.target.closest('[data-pad]'), b = e.target.closest('.ob'); touching = e.pointerType === 'touch'; if (touching) pads = null; cv.setPointerCapture(e.pointerId); cv.classList.add('is-on');
+  if (pad) { const i = +pad.dataset.pad; pad.focus({ preventScroll: true }); begin2(pads, copy(obs)); act.pad = i; act.p = e.pointerId; act.off = [pads[i][0] - p[0], pads[i][1] - p[1]]; draw(); return; }
+  F.set(e.pointerId, p); if (F.size === 1) { act = { p: e.pointerId, from: p, was: copy(obs), hit: b?.id, V: { ...V } }; if (b) { if (on !== b.id) pads = null; on = b.id; b.focus({ preventScroll: true }); act.o = { ...get() }; } else if (on && touching) act.o = null; } else { const w = act; if (w && !w.hit && !on && b) on = b.id; begin2([...F.values()], w?.was); }
+  focus = false; draw();
+});
+cv.addEventListener('pointermove', (e) => {
+  if (act?.pad !== undefined && act.p === e.pointerId) { const p = spot(e); pads = pads.map((q, i) => i === act.pad ? [p[0] + act.off[0], p[1] + act.off[1]] : q); two(pads); return; }
+  if (!F.has(e.pointerId)) return; F.set(e.pointerId, spot(e)); if (act?.two) { two([...F.values()].slice(0, 2)); return; } const p = F.get(e.pointerId), dx = p[0] - act.from[0], dy = p[1] - act.from[1]; if (!act.went && Math.hypot(dx, dy) < 4) return; act.went = true;
+  if (act.o) { const o = get(); o.x = act.o.x + dx / S(); o.y = act.o.y + dy / S(); } else if (!act.hit && V.k > 1) { V.x = act.V.x + dx; V.y = act.V.y + dy; } draw();
+});
+function up(e) {
+  if (act?.pad !== undefined && act.p === e.pointerId) { if (e.type === 'pointercancel') obs = act.was; else if (act.went) keep(act.was); done(); return; }
+  if (!F.has(e.pointerId)) return; F.delete(e.pointerId);
+  if (F.size === 1 && act) { /* one finger is lifted: the other goes on moving it, without a jump */ const o = get(); act = { p: [...F.keys()][0], from: [...F.values()][0], was: act.was, hit: act.o ? on : null, o: act.o && { ...o }, V: { ...V }, went: act.went }; draw(); return; }
+  if (F.size) return; if (e.type === 'pointercancel') { if (act) obs = act.was; } else if (act && JSON.stringify(obs) !== JSON.stringify(act.was)) keep(act.was); else if (act && !act.went && !act.two && !act.hit) { on = null; pads = null; } done();
+}
+function done() { const o = get(), t = act; act = null; cv.classList.remove('is-on'); if (!touching && !touchOnly && o) pads = pads && t?.pad !== undefined ? pads : padsFor(o); if (o && t?.went) ui.say(`${pc(o)} per cent, ${Math.round(o.a)} degrees`); draw(); }
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+/* one press at a time, for one hand, a mouse or the keyboard */
+let quiet; function change(f, words = true) { const o = get(); if (!o) return; if (!quiet) keep(); clearTimeout(quiet); quiet = setTimeout(() => { quiet = null; act = null; draw(); }, 900); f(o); if (pads) pads = padsFor(o); act = { show: true }; draw(); if (words) ui.say(`${pc(o)} per cent, ${Math.round(o.a)} degrees`); }
+const size = (o, q) => { q = Math.max(16 / o.w, Math.min(W * 3 / o.w, q)); o.w *= q; o.h *= q; }, sizeBy = (d, n = 10) => change((o) => size(o, Math.max(.05, (Math.round(pc(o) / n) * n + d * n) / 100) * o.w0 / o.w)), turnBy = (d, n = 5) => change((o) => { o.a = norm((Math.round(o.a / n) + d) * n); });
+document.querySelectorAll('[data-size]').forEach((b) => { b.onclick = () => sizeBy(+b.dataset.size); }); document.querySelectorAll('[data-turn]').forEach((b) => { b.onclick = () => turnBy(+b.dataset.turn); });
+$('#undo').onclick = () => { if (!past.length) return; clearTimeout(quiet); quiet = act = null; obs = past.pop(); if (pads) pads = padsFor(get()); draw(); ui.say('Undone'); }; $('#all').onclick = () => { V = { k: 1, x: 0, y: 0 }; if (pads) pads = padsFor(get()); draw(); };
+/* a trackpad: pinching arrives as a wheel with Ctrl, turning (in some browsers) as a gesture */
+cv.addEventListener('wheel', (e) => { e.preventDefault(); const p = spot(e); if (e.ctrlKey && get()) change((o) => size(o, Math.exp(-e.deltaY * .01)), false); else if (e.ctrlKey) { const k = Math.max(.5, Math.min(6, V.k * Math.exp(-e.deltaY * .01))), q = k / V.k; V = { k, x: p[0] - ox - (p[0] - ox - V.x) * q, y: p[1] - oy - (p[1] - oy - V.y) * q }; draw(); } else if (V.k > 1) { V.x -= e.deltaX; V.y -= e.deltaY; if (pads) pads = padsFor(get()); draw(); } }, { passive: false });
+let g0 = 0; cv.addEventListener('gesturestart', (e) => { e.preventDefault(); g0 = 0; }); cv.addEventListener('gesturechange', (e) => { e.preventDefault(); if (F.size > 1) return; const d = e.rotation - g0; g0 = e.rotation; change((o) => { o.a = norm(o.a + d); }, false); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { if (act?.was) { obs = act.was; F.clear(); act = null; draw(); } else if (on) { on = null; pads = null; draw(); } return; } if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], n = e.shiftKey ? 40 : 8, pad = e.target.closest?.('[data-pad]'), b = e.target.closest?.('.ob');
+  if (pad && d) { e.preventDefault(); const i = +pad.dataset.pad, w = copy(obs); if (!quiet) keep(w); clearTimeout(quiet); if (!act?.two) begin2(pads, w); pads = pads.map((q, j) => j === i ? [q[0] + d[0] * n, q[1] + d[1] * n] : q); two(pads); quiet = setTimeout(() => { quiet = null; act = null; draw(); }, 900); return; }
+  if (!b) return; if (d) { e.preventDefault(); change((o) => { o.x += d[0] * n; o.y += d[1] * n; }, false); } else if (e.key === '+' || e.key === '=') sizeBy(1); else if (e.key === '-') sizeBy(-1); else if (e.key === ']') turnBy(1); else if (e.key === '[') turnBy(-1); else if (e.key === '0') change((o) => { o.a = 0; });
+});
+$('#sheet').addEventListener('focusin', (e) => { const b = e.target.closest('.ob'); if (!b) return; focus = b.matches(':focus-visible'); if (on !== b.id && !F.size) { on = b.id; if (!touching && !touchOnly) pads = padsFor(get()); } draw(); }); $('#sheet').addEventListener('focusout', () => { focus = false; draw(); });
+fit(); const o0 = get();
+({ default: () => { o0.a = -12; o0.w *= .92; o0.h *= .92; pads = padsFor(o0); act = { show: true }; },
+  'smaller-than-a-finger': () => { on = 'badge'; const b = get(); b.a = -14; b.w *= 1.15; b.h *= 1.15; pads = padsFor(b, thin ? 110 : 130); act = { show: true }; },
+  'caught-level': () => { pads = padsFor({ ...o0, a: 36 }); act = { show: true }; },
+  'page-zoomed': () => { on = null; V = { k: 1.7, x: thin ? -120 : -520, y: thin ? -330 : -260 }; },
+  'before-touching': () => { pads = null; on = 'title'; } }[ui.state] || (() => {}))(); if (touchOnly && ui.state === 'default') act = { show: true };
+new ResizeObserver(() => { const had = pads; fit(); if (had && !F.size && !(act?.show && ui.state !== 'default')) pads = padsFor(get()); draw(); }).observe(cv); draw();
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 Read what a publisher or club offers, and see what opens when you join.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 34 of 100, which is how likely a normal product needs this. Also called: online magazine, magazine website, digital magazine, online magazine site, membership website, members-only website, member site, subscription website, paywall, metered paywall, gated content, club website, member area.
+6 options, most useful first. Usefulness 34 of 100, which is how likely a normal product needs this. Also called: online magazine, magazine website, digital magazine, online magazine site, membership website, members-only website, member site, subscription website, paywall, metered paywall, gated content, club website, member area, e-paper, ePaper, digital newspaper, digital edition, flipbook, flip book viewer, page turn, page flip, replica edition, digital magazine issue, PDF magazine viewer.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If most people arrive on a single story from search or a link: **Article preview, then join** (`article-preview-then-join`). They join where they want to read on, and the text goes on in place.
 - If members pay for things to use, such as templates, courses or recordings: **Members’ library with free samples** (`members-library`). Everybody sees all there is and can try some of it for free.
 - If people have joined and come back: **Member home** (`member-home`). It starts with what they were reading instead of selling again.
+- If you print an issue and readers want exactly those pages on a screen: **Issue with pages as printed** (`pages-as-printed`). The layout, the ads and the page numbers stay, and every story can still be read as text.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Member home | Members | The story they left | Not needed | Little, it fills itself | Good, one column |
 | Members’ library with free samples | People weighing up joining | Everything there is | Fully, with a look inside | Sorting and samples | Good, a list |
 | Issue contents page | Readers of a whole issue | Cover and list of stories | Some: a lock per story | Little: the issue is the plan | Good, a small cover |
+| Issue with pages as printed | Readers of the printed issue | A spread, as on paper | Some: pages with a lock | Little: the print file, stories marked | Good, but only with text view |
 
 ## Options
 
@@ -52,6 +54,11 @@ Everything members get is on show; some of it is free, the rest shows a first pa
 The cover of an issue beside its list of stories with page numbers, like a printed magazine. Best for: Magazines and journals that appear in issues with a theme. Avoid when: Stories come out one by one, without a fixed set.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/magazine-and-member-websites/issue-contents-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/magazine-and-member-websites/previews/issue-contents-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/magazine-and-member-websites/previews/issue-contents-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/magazine-and-member-websites/issue-contents-page.html)
 
+### 6. Issue with pages as printed (`pages-as-printed`)
+
+Turn the printed pages, jump with the strip of all pages, and press a story to read it as text. Best for: Newspapers, magazines, catalogues and club papers that are printed anyway and laid out with care. Avoid when: There is no printed issue: web pages are easier to read, to find and to share.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/magazine-and-member-websites/pages-as-printed.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/magazine-and-member-websites/previews/pages-as-printed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/magazine-and-member-websites/previews/pages-as-printed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/magazine-and-member-websites/pages-as-printed.html)
+
 ## Pitfalls
 
 - A wall over the first line. Let people read enough to want the rest.
@@ -64,9 +71,11 @@ The cover of an issue beside its list of stories with page numbers, like a print
 - Hiding the rest of the text only on the screen. It must not be sent to people who may not read it.
 - Text over a busy cover picture. Give the headline its own ground.
 - Ending a membership at once when a card is declined. Say until when everything stays open.
+- Printed pages on a phone with no way to read them as text. People pinch, scroll sideways and give up.
+- A page turn that takes a second. After the third page nobody wants to watch it.
 
 ## Often used with it
 
-[Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [School, club and community websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Article cards, lists and related articles](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Locked features](https://mj1618.github.io/handfeel-ux-atlas/index/types/locked-features.md), [Author pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/author-pages.md), [Sign in to continue and guest access](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls.md)
+[Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [School, club and community websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Article cards, lists and related articles](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Locked features](https://mj1618.github.io/handfeel-ux-atlas/index/types/locked-features.md), [Author pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/author-pages.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Sign in to continue and guest access](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=magazine-and-member-websites. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/magazine-and-member-websites.json

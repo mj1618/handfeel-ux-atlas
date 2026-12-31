@@ -3,7 +3,7 @@
 
 Comments hang at their second: faces on the time line, the talk beside the video.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Screen recordings for colleagues, review of a video before it goes out, training where people ask questions
@@ -18,7 +18,7 @@ Rebuild it with the product's own components.
 
 1. Site header, then two panes that fill the window
 2. Left: player, title and facts, Save and Share, two sentences, the next session as a link
-3. Player, the same in all six layouts: 16:9 picture with a large play button in the middle until the first play or the first move along the time line. Under it a time line cut into parts with small gaps, then play, back 10 s, forward 10 s, sound, time played and total, name of the part, captions, speed, full screen
+3. Player, the same on all pages that have one: 16:9 picture with a large play button in the middle until the first play or the first move along the time line. Under it a time line cut into parts with small gaps, then play, back 10 s, forward 10 s, sound, time played and total, name of the part, captions, speed, full screen
 4. Between picture and time line a row of faces, 24 px, each with a small line down to its second
 5. Right, 400 px: "Comments 8" and a filter (All, Not answered, Mine)
 6. Comments in the order of the film: face, name, time at the right as a button, text, answers indented under it, Answer. Delete only on your own
@@ -97,6 +97,7 @@ The player with its faces stays at the top, the list scrolls below, and the comm
 - [Player with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/player-with-transcript.md): Everything that is said stands beside the video. Search it, press a sentence, hear it.
 - [Pinned annotations](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/on-the-exact-spot.md) in Comments and mentions: Click a spot on a picture or page to leave a numbered pin with a comment.
 - [Webinar registration page](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/webinar-registration-page.md) in Event pages: Sign up with name and email; the same page later plays the stream and the recording.
+- Alternative to [Watch together in sync](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/watch-together.md): Friends join by a link. One pause stops it for all, with faces, chat and a vote on what is next.
 - Alternative to [Questions at the minute](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-notes-and-questions/questions-at-the-minute.md) in Lesson notes and questions: Ask at the moment you get lost; others see your question when the video gets there.
 
 ## Tested by agents, not by people

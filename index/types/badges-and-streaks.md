@@ -4,7 +4,7 @@
 Let people see what they have earned, and what comes next if they keep going.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: achievements, award, medal, trophy, badge collection, trophy case, gamification, XP, experience points, karma, reputation, trust level, rank, role tag, daily streak, habit chain, streak calendar, personal record, new best, points and badges, leaderboard and achievements.
+8 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: achievements, award, medal, trophy, badge collection, trophy case, gamification, XP, experience points, karma, reputation, trust level, rank, role tag, daily streak, habit chain, streak calendar, personal record, new best, points and badges, leaderboard and achievements, daily goals, daily quests, quests, quest tracker, quest progress, daily challenge, daily check-in, check-in badge, daily reward, missions, goals for today.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If many small, different actions should all add up: **Points and levels (XP)** (`points-and-levels`). One bar takes in everything, and each level gives something real.
 - If a community should look after itself, with rights that are earned: **Reputation that unlocks rights** (`reputation-privileges`). Each right has a price in points, so trust comes before power.
 - If readers must know at once whose answer to trust: **Role tag beside a name** (`role-tags`). One word beside the name answers it where it is asked.
+- If people come daily and do not know what to do next: **Goals for today (daily quests)** (`small-goals-for-today`). Three small goals name it, and a missed day costs nothing.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Points and levels (XP) | Any useful action | Points to the next level | Nothing is lost | Medium | Points for the wrong things | Medium: limits, history |
 | Badge award pop-up | One thing, just done | One large medal | Not affected | A short lift | Interrupts, if used often | Low |
 | Reputation that unlocks rights | Being useful to others | Score and next right | Nothing is lost | Medium | Chasing votes | High: rights everywhere |
+| Goals for today (daily quests) | Two or three different things today | What is left to do today | Nothing, new goals come | High | Busywork for a reward | Medium: goals, midnight, rewards |
 | Weekly goal streak | Enough days a week | How far this week is | Nothing, until Sunday | High | Weaker daily pull | Medium |
 
 ## Options
@@ -61,7 +63,12 @@ The moment you earn it: one large badge, what it is for, and Share. Best for: A 
 Others' votes give you points, and each level lets you do more in the community. Best for: Forums, wikis and question sites that are too large for staff to look after alone. Avoid when: The community has fewer than a few hundred people, or staff decide everything anyway.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/reputation-privileges.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/badges-and-streaks/previews/reputation-privileges.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/badges-and-streaks/previews/reputation-privileges-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/badges-and-streaks/reputation-privileges.html)
 
-### 7. Weekly goal streak (`weekly-goal-streak`)
+### 7. Goals for today (daily quests) (`small-goals-for-today`)
+
+Three small jobs for today, each with a progress bar, and a chest that opens when all are done. Best for: Learning, fitness, health and shop apps that want people to do something different and useful each day. Avoid when: One habit is all that counts. A streak or a weekly goal says it with less.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/small-goals-for-today.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/badges-and-streaks/previews/small-goals-for-today.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/badges-and-streaks/previews/small-goals-for-today-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/badges-and-streaks/small-goals-for-today.html)
+
+### 8. Weekly goal streak (`weekly-goal-streak`)
 
 Pick how many days a week; a ring fills up and whole weeks count in a row. Best for: Sport, reviews, courses beside a job: things done two to five times a week. Avoid when: It only works when done daily, such as medicine or vocabulary.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/weekly-goal-streak.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/badges-and-streaks/previews/weekly-goal-streak.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/badges-and-streaks/previews/weekly-goal-streak-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/badges-and-streaks/weekly-goal-streak.html)
@@ -78,9 +85,10 @@ Pick how many days a week; a ring fills up and whole weeks count in a row. Best 
 - Showing other people that somebody lost a streak, a level or a right.
 - Role colours that look like status colours, so that a moderator looks like an error.
 - Changing old rules without a word. Whoever earned a badge keeps it.
+- Goals for today that nobody can reach in a normal day. Three small ones that take ten minutes in all are enough.
 
 ## Often used with it
 
-[Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md), [Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md), [Discussion and question pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md), [Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Groups and followers](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md), [Results, celebrations and error details](https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Loyalty and membership cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Game screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md), [Plan your own day and week](https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning.md), [Days since, fasting and habit counters](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters.md)
+[Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md), [Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md), [Discussion and question pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md), [Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Groups and followers](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md), [Results, celebrations and error details](https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Loyalty and membership cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Game screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md), [Plan your own day and week](https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning.md), [Days since, fasting and habit counters](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=badges-and-streaks. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.json

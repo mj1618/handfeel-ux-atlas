@@ -3,8 +3,8 @@
 
 Let someone write and format text, from a short field to a long page.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: text-editors/add-a-link, text-editors/picture-in-the-text, text-editors/table-in-the-text, text-editors/block-toolbar, text-editors/embed-from-elsewhere, text-editors/show-hidden-marks, text-editors/paid-from-here-on.
-15 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: rich text editor, WYSIWYG, block editor, markdown editor, document editor, note editor, formatting toolbar, bubble menu, inline toolbar, slash commands, focus mode, zen mode, article editor, text formatting, TK reminders, placeholder text check, unfinished text warning, fill in later, link editor, insert link, add hyperlink, edit link, link popover, link bubble, paste link over text, internal link search, unlink, image in text, inline image, resize image in editor, image caption, alt text, alt text field, image description, wrap text around image, insert table, table editor, table size picker, add row or column, row and column handles, paste from spreadsheet, embed, media embed, iframe, inline frame, oEmbed, embed code, embedded video, embedded map, embedded form, embedded document, link preview card, click to load, block toolbar, element toolbar, quick edit toolbar, contextual toolbar, block controls, show formatting marks, formatting marks, show invisibles, nonprinting characters, non-printing characters, pilcrow button, show whitespace, whitespace marks, paywall in the editor, paywall break, movable paywall, draggable paywall, paid content divider, members-only divider, free preview, public preview, content gating, read more for members.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: text-editors/add-a-link, text-editors/picture-in-the-text, text-editors/table-in-the-text, text-editors/block-toolbar, text-editors/embed-from-elsewhere, text-editors/formula-with-symbols, text-editors/show-hidden-marks, text-editors/paid-from-here-on.
+16 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: rich text editor, WYSIWYG, block editor, markdown editor, document editor, note editor, formatting toolbar, bubble menu, inline toolbar, slash commands, focus mode, zen mode, article editor, text formatting, TK reminders, placeholder text check, unfinished text warning, fill in later, link editor, insert link, add hyperlink, edit link, link popover, link bubble, paste link over text, internal link search, unlink, image in text, inline image, resize image in editor, image caption, alt text, alt text field, image description, wrap text around image, insert table, table editor, table size picker, add row or column, row and column handles, paste from spreadsheet, embed, media embed, iframe, inline frame, oEmbed, embed code, embedded video, embedded map, embedded form, embedded document, link preview card, click to load, block toolbar, element toolbar, quick edit toolbar, contextual toolbar, block controls, show formatting marks, formatting marks, show invisibles, nonprinting characters, non-printing characters, pilcrow button, show whitespace, whitespace marks, paywall in the editor, paywall break, movable paywall, draggable paywall, paid content divider, members-only divider, free preview, public preview, content gating, read more for members, equation editor, formula editor, math editor, math input, LaTeX editor, insert equation, equation, math answer input, explained formula.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -24,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one person writes long texts in long sittings: **Distraction-free editor** (`distraction-free-editor`). Nothing on screen but the words, and the line stays at one height.
 - If readers pay for part of a text, such as a newsletter or an online magazine: **Line between free and paid text** (`paid-from-here-on`). The writer moves one line and sees at once what a visitor gets before paying.
 - If text jumps, or columns do not line up, and nobody sees why: **Show hidden marks** (`show-hidden-marks`). Signs for spaces, tabs and line ends show the cause. Add it to any editor for long texts.
+- If texts hold fractions, roots or sums, as in lessons and technical pages: **Formula editor for maths** (`formula-with-symbols`). Shapes with boxes need no code, and those who know the code can type it.
 
 ## Compare
 
@@ -41,6 +42,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Embed a video, map or page | Above the embed | Any: it is one tool | High: paste an address | Move up and down | Good, full width only | High: asking other sites |
 | Guided template editor | Beside the part being written | Five to ten short parts | Best: it asks questions | No: the template sets the order | Good, one part after another | Medium: plus making templates |
 | Markdown editor with preview | Typed as symbols | Any | Low: symbols must be learned | Move lines of text | Works, preview is a second tab | Low: text box and parser |
+| Formula editor for maths | Under the formula | Any: it is one tool | High: press a shape, fill boxes | Does not apply | Good, its own keys | High: cursor inside shapes |
 | Show hidden marks | One ¶ button in the bar | Any: it is one tool | Medium: signs are learned | Does not apply | Good, count at the bottom | Medium: a layer above text |
 | Distraction-free editor | Gone while you type | Long texts | Low: formatting needs shortcuts | Cut and paste | Good, tools appear on selection | Medium: scrolling and dimming |
 | Line between free and paid text | One line in the text | Any: it is one tool | High: free above, paid below | Does not apply | Good, line drags with a finger | Medium: line, visitor view, access |
@@ -107,17 +109,22 @@ The headings are there; each asks a question, and your answer becomes the text. 
 Type plain text with symbols such as ## on the left, and see the page on the right. Best for: Developers and technical writers, and text that is stored in files and compared line by line. Avoid when: Anybody else writes here now and then. Symbols look like mistakes to them. In the test: Fewest presses of all, for those who know the symbols. The page beside it removes the doubt.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/markdown-with-preview.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/markdown-with-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/markdown-with-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/markdown-with-preview.html)
 
-### 13. Show hidden marks (`show-hidden-marks`)
+### 13. Formula editor for maths (`formula-with-symbols`)
+
+Press Fraction, Root or Sum and fill the boxes, or type the code and see the formula. Best for: Lessons, exams, science, engineering, and help pages that explain how a price is worked out. Avoid when: The formula has to calculate. Then it needs fields and functions, not a picture of maths.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/formula-with-symbols.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/formula-with-symbols.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/formula-with-symbols-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/formula-with-symbols.html)
+
+### 14. Show hidden marks (`show-hidden-marks`)
 
 A ¶ button shows spaces, tabs, line ends and page breaks as faint signs while you write. Best for: Long documents, text pasted from elsewhere, translations and templates, where a gap or a jump has to be explained. Avoid when: Short messages and fields. There a tidy paste is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/show-hidden-marks.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/show-hidden-marks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/show-hidden-marks-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/show-hidden-marks.html)
 
-### 14. Distraction-free editor (`distraction-free-editor`)
+### 15. Distraction-free editor (`distraction-free-editor`)
 
 All buttons fade away while you type, and only the current paragraph stays dark. Best for: Long texts written in long sittings: articles, reports, chapters, course material. Avoid when: The text is short, or layout, tables and pictures are most of the work. In the test: Very quiet: the words stay at one height and the rest is gone. Formatting is an interruption.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/distraction-free-editor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/distraction-free-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/distraction-free-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/distraction-free-editor.html)
 
-### 15. Line between free and paid text (`paid-from-here-on`)
+### 16. Line between free and paid text (`paid-from-here-on`)
 
 Drag a line through the text: everybody reads what is above it, members read the rest. Best for: Newsletters, magazines, courses and members’ pages where a text is partly free. Avoid when: Whole posts are either free or paid. One setting for the post is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/paid-from-here-on.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/paid-from-here-on.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/paid-from-here-on-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/paid-from-here-on.html)
@@ -141,6 +148,7 @@ Drag a line through the text: everybody reads what is above it, members read the
 - A toolbar above a part that covers the line you read before you typed. Take it away while people type.
 - Hidden marks that are put into the text itself. They then turn up in copies, counts and prints. Draw them above it.
 - A paid line that stands right under a heading. The visitor then reads a title with nothing below it. Skip that place.
+- A formula put in as a picture. It cannot be corrected, enlarged or read out.
 
 ## Test results
 

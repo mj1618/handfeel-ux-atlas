@@ -3,7 +3,7 @@
 
 Choose your model; its row comes to the top of the full table with what works and what does not.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accessories, apps and spare parts that work fully with some models and partly with others.

@@ -4,7 +4,7 @@
 Report something that went wrong, add proof, follow the case and object to a decision.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: first notice of loss, fnol, insurance claim, make a claim, report a claim, claims intake, claim form, dispute a charge, chargeback, chargeback request, card dispute, dispute transaction, incident report, incident report form, safety incident report, accident form, accident report, near miss, witness statement, claim tracker, claim status, damage report, appeal, appeal form, reasons for appeal, objection, list of reasons, structured answers, grounds for appeal, complaint with several points.
+8 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: first notice of loss, fnol, insurance claim, make a claim, report a claim, claims intake, claim form, dispute a charge, chargeback, chargeback request, card dispute, dispute transaction, incident report, incident report form, safety incident report, accident form, accident report, near miss, witness statement, claim tracker, claim status, damage report, appeal, appeal form, reasons for appeal, objection, list of reasons, structured answers, grounds for appeal, complaint with several points, anonymous report, whistleblower report form, whistleblowing, whistleblower line, report something anonymously, speak up line, tip-off form, ethics hotline, report with a code.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody has to judge damage without going there: **Guided photos of the damage** (`guided-damage-photos`). The right photos at the first try save a second round of messages.
 - If many never finish the form, or cannot fill in forms well: **Incident report by chat** (`incident-report-by-chat`). They tell it in one sentence and are asked only for the rest.
 - If somebody objects to a decision and has more than one reason: **Reasons point by point** (`reasons-point-by-point`). Each reason gets its own proof and its own answer. One large text field gets two words, or two pages.
+- If people could be afraid to be known as the one who reported: **Anonymous report with a return code** (`report-without-a-name`). No name is asked, and the code still lets you ask back and tell them the outcome.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Quick incident report, details later | Staff, often | After 3 answers | Added afterwards | Very good | Who has it, what is missing | Low to medium |
 | Claim and dispute status | Cases that take days | At once, in the title | Sent when asked for | Good | Whose turn, by when | Medium: needs true dates |
 | Reasons point by point | Objections with several points | After the first reason | Belongs to one reason | Good, one column | Who answers, by when | Low to medium |
+| Anonymous report with a return code | Reports people fear to make | As soon as it is sent | Files, stripped of names | Good, one column | A code, questions, the outcome | Medium: safe storage |
 | Guided photos of the damage | Damage judged from photos | After 4 photos | The photos themselves | Best there | A day for the answer | High: camera and checks |
 | Incident report by chat | People who avoid forms | After one sentence | One photo in the chat | Good, report folds away | Who has it, its number | High: reading sentences |
 
@@ -56,12 +58,17 @@ The title says whose turn it is; below it stand the steps, the days and the mone
 Write one reason at a time, each with its own proof, then order the list and send it. Best for: Objections, appeals and complaints with more than one point, where somebody has to answer each of them. Avoid when: There is only one thing to say, or the reason can be chosen from a list: card-dispute-by-reason.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/reasons-point-by-point.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/previews/reasons-point-by-point.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/previews/reasons-point-by-point-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/reasons-point-by-point.html)
 
-### 6. Guided photos of the damage (`guided-damage-photos`)
+### 6. Anonymous report with a return code (`report-without-a-name`)
+
+No name is asked. You get a code, and with it you read questions, answer them and see the outcome. Best for: Whistleblowing, bullying, theft and safety reports where people fear what follows if they are known. Avoid when: You must reach the person, or pay them something. Then you need a name.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/report-without-a-name.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/previews/report-without-a-name.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/previews/report-without-a-name-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/report-without-a-name.html)
+
+### 7. Guided photos of the damage (`guided-damage-photos`)
 
 The camera shows an outline for each photo that is needed and asks again if one is blurred. Best for: Car, home and delivery damage, rented things handed back, and anything an expert judges from photos. Avoid when: One photo is enough, or the damage looks different every time.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/guided-damage-photos.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/previews/guided-damage-photos.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/previews/guided-damage-photos-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/guided-damage-photos.html)
 
-### 7. Incident report by chat (`incident-report-by-chat`)
+### 8. Incident report by chat (`incident-report-by-chat`)
 
 Tell it in your own words; a chat asks only what is missing while the report fills in beside it. Best for: People who do not like forms, or who report from a phone between two jobs. Avoid when: Many fields need exact values, or the same person files several reports a day.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/incident-report-by-chat.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/previews/incident-report-by-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/previews/incident-report-by-chat-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/incident-report-by-chat.html)
@@ -81,6 +88,7 @@ Tell it in your own words; a chat asks only what is missing while the report fil
 - A photo that is refused again and again, with no way past
 - Witness words tidied up by somebody else
 - One large box for all reasons and one heap of papers. Nobody can tell which paper proves what
+- An anonymous form that asks for an email “for updates”. Give a code instead, and say it is the only way back
 
 ## Often used with it
 

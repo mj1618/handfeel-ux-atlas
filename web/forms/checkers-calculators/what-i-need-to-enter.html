@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What you need to enter a country</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  :is(h1, h2, h3, p, ul) { margin: 0; } body { background: var(--surface); } main { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px 48px; max-width: 1120px; margin: 0 auto; padding: 32px; align-items: start; } header, footer { grid-column: 1 / -1; } h1 { font-size: 24px; line-height: 32px; letter-spacing: -.015em; }
+  .trip { display: grid; gap: 16px; } .res { min-width: 0; display: grid; gap: 16px; }
+  .first { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; align-items: center; padding: 16px 20px; border-radius: var(--r-lg); background: var(--wash-accent); } .first.is-late { background: color-mix(in oklab, var(--bad) 10%, var(--surface)); } .first b { font-size: 18px; line-height: 26px; } .cal { display: grid; justify-items: center; min-width: 60px; padding: 6px 8px; border-radius: var(--r-md); background: var(--surface); box-shadow: 0 0 0 1px var(--line); font-size: var(--fs-13); line-height: 16px; } .cal strong { font-size: 24px; line-height: 28px; font-variant-numeric: tabular-nums; }
+  .facts { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; justify-content: space-between; color: var(--text-muted); }
+  .list { padding: 0; list-style: none; border-top: 1px solid var(--line); } .list li { display: grid; grid-template-columns: 128px minmax(0, 1fr) 148px; gap: 4px 20px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--line); } .when { display: grid; font-weight: 600; font-variant-numeric: tabular-nums; } .when small { color: var(--text-muted); font-size: var(--fs-13); font-weight: 400; } .is-late .when, .is-late .why b { color: var(--bad); } .what b { font-weight: 600; } .what .c { color: var(--text-muted); } .why { color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; max-width: 60ch; } .is-done .when, .is-done .what b { color: var(--text-muted); } .is-done .why { display: none; }
+  .ui-field .ui-combo, .ui-field .ui-control { width: 100%; }
+  @media (max-width: 859px) { main { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 20px; } .trip { grid-template-columns: 1fr 1fr; gap: 12px; } .trip .wide { grid-column: 1 / -1; } .list li { grid-template-columns: minmax(0, 1fr) auto; } .list .when { grid-column: 1; } .list .what { grid-column: 1 / -1; grid-row: 2; } .list .ui-select { grid-column: 2; grid-row: 1; } .first { padding: 14px; } }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>What you need for your trip</h1><p class="ui-muted">Visa, papers and vaccines for each person, with the last day for each.</p></header>
+  <section class="trip" aria-label="Your trip">
+    <div class="ui-field wide"><label class="ui-label" for="pass">Passport</label><span class="ui-select"><select id="pass"><option value="uk">United Kingdom</option><option value="au">Australia</option><option value="in">India</option></select></span></div>
+    <div class="ui-field wide"><label class="ui-label" for="route">Route</label><span class="ui-select"><select id="route"><option value="ke,tz">London, Kenya, Tanzania</option><option value="tz,ke">London, Tanzania, Kenya</option><option value="ke">London, Kenya</option><option value="tz">London, Tanzania</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="d1" id="l1"></label><div class="ui-control" data-ui-date id="b1"><input class="ui-input" id="d1" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <div class="ui-field" id="f2"><label class="ui-label" for="d2" id="l2"></label><div class="ui-control" data-ui-date id="b2"><input class="ui-input" id="d2" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="e2" hidden><i data-ui-icon="alert sm"></i><span>This has to be after the first arrival</span></p></div>
+  </section>
+  <section class="res" id="res" aria-label="What you need"></section>
+  <footer class="ui-small ui-muted" id="foot"></footer>
+</main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="who"><form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="who-h"></h2></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="wn">First name</label><input class="ui-input" id="wn" required></div><div class="ui-field"><label class="ui-label" for="we">Passport runs out on</label><div class="ui-control" data-ui-date id="wb"><input class="ui-input" id="we"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="wy"><span>Has a yellow fever certificate</span></label></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" value="ok">Save</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const NAME = { ke: 'Kenya', tz: 'Tanzania' }, day = i => D.fromIso(i), plus = (i, n) => D.iso(D.addDays(day(i), n)), months = (i, n) => D.iso(D.addMonths(day(i), n)), today = D.iso(D.today());
+const M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], say = (i, y) => { const [a, b, c] = i.split('-'); return `${+c} ${M[b - 1]}${y || a !== today.slice(0, 4) && a !== '2027' ? ' ' + a : ''}`; }, days = i => Math.round((Date.UTC(...i.split('-').map((x, k) => k === 1 ? x - 1 : +x)) - Date.UTC(...today.split('-').map((x, k) => k === 1 ? x - 1 : +x))) / 864e5);
+const START = () => [{ n: 'Hannah', exp: '2031-03-14', yf: true, st: {} }, { n: 'Tom', exp: '2027-06-02', yf: false, st: {} }, { n: 'Ida', exp: '2029-09-20', yf: false, st: {} }];
+let people, who, pass, route, at, target;
+/* rules for full British citizen passports as GOV.UK gives them. Each one: last day, what, why. A list is worked out per person and route */
+function needs(p) {
+  const L = [], a = {}; route.forEach((c, i) => { a[c] = at[i]; }); const leave = at[0], last = at[route.length - 1], ok = months(last, 6), etaBy = a.ke && plus(leave, -14);
+  if (p.exp < ok) L.push({ id: 'pass', by: etaBy || plus(leave, -1), t: 'New passport', c: route.map(c => NAME[c]).join(' and '), w: `It has to run until ${say(ok, true)}, 6 months after you arrive. ${p.n}’s runs out on ${say(p.exp, true)}.${a.ke ? ' The permit for Kenya needs the new number, so have it before you apply.' : ''}`, late: 'Ask for an urgent passport today.' });
+  if (a.ke) L.push({ id: 'eta', by: etaBy, t: 'Travel permit (eTA)', c: 'Kenya', w: 'Apply online, at least 2 weeks before you leave. Kenya’s own health insurance is bought in the same form.', late: 'Less than 2 weeks are left. Apply today and ask the airline before you travel.' });
+  if (route.join() === 'ke,tz' && !p.yf) { const by = [plus(a.tz, -10), plus(leave, -1)].sort()[0]; L.push({ id: 'yf', by, t: 'Yellow fever vaccination', c: 'Tanzania', w: `Tanzania asks for the certificate because you come from Kenya. It counts from 10 days after the vaccination, then for life.`, late: `Vaccinated today, the certificate counts from ${say(plus(today, 10))}. Go to Tanzania first, or arrive later.` }); }
+  if (route.join() === 'ke,tz' && p.yf) L.push({ id: 'yfc', by: a.tz, carry: true, t: 'Yellow fever certificate', c: 'Tanzania', w: 'Tanzania asks for it because you come from Kenya. Take the paper with you.' });
+  if (a.tz) L.push({ id: 'visa', by: plus(leave, -1), t: 'Visa (e-visa)', c: 'Tanzania', w: 'Apply online before you travel. For one entry you can also get it at the main border posts.', late: 'Get it at the border: one entry only.' }, { id: 'ins', by: a.tz, t: 'Tanzania’s own travel insurance', c: 'Tanzania', w: 'You need it even with your own insurance. Buy it online before, or when you arrive.' }, { id: 'form', by: a.tz, t: 'Health form', c: 'Tanzania', w: 'Fill it in before you leave or when you arrive.' }, { id: 'back', by: a.tz, carry: true, t: 'Ticket home or onwards', c: 'Tanzania', w: 'Border control may ask to see it.' });
+  return L.sort((x, y) => (x.by > y.by) - (x.by < y.by));
+}
+const done = (p, x) => p.st[x.id] === 'have', open = p => needs(p).filter(x => !done(p, x)), late = x => x.by < today, list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
+const left = i => { const n = days(i); return n < 0 ? 'has passed' : n === 0 ? 'today' : n === 1 ? 'tomorrow' : `${n} days left`; };
+function first() {
+  const all = people.flatMap(p => needs(p).filter(x => !done(p, x) && p.st[x.id] !== 'sent' && !x.carry).map(x => ({ ...x, p }))).sort((x, y) => (x.by > y.by) - (x.by < y.by) || (y.id === 'pass') - (x.id === 'pass'));
+  if (!all.length) return `<div class="first"><span class="cal">${ui.icon('check')}</span><p><b>Everything is done or on its way</b><br><span class="ui-muted">Look again a week before you leave. Rules change.</span></p></div>`;
+  const x = all[0], n = all.filter(y => y.id === x.id && y.by === x.by).map(y => y.p.n), L = late(x);
+  return `<div class="first ${L ? 'is-late' : ''}"><span class="cal"><span>${M[x.by.slice(5, 7) - 1].slice(0, 3)}</span><strong>${+x.by.slice(8)}</strong></span><p><b>${L ? 'Too late for' : 'First'}: ${x.t[0].toLowerCase() + x.t.slice(1)} for ${esc(list(n))}</b><br><span class="ui-muted">${L ? x.late : `Last day ${say(x.by)}, ${left(x.by)}`}</span></p></div>`;
+}
+function draw(sel) {
+  const p = people[who], ls = needs(p), known = pass === 'uk';
+  $('#l1').textContent = `Arrive in ${NAME[route[0]]}`; $('#f2').hidden = route.length < 2; $('#l2').textContent = route[1] ? `Arrive in ${NAME[route[1]]}` : ''; const bad = route.length > 1 && at[1] <= at[0]; $('#e2').hidden = !bad; $('#d2').toggleAttribute('aria-invalid', false); if (bad) $('#d2').setAttribute('aria-invalid', 'true'); else $('#d2').removeAttribute('aria-invalid');
+  $('#foot').textContent = known ? 'Rules for full British citizen passports, shortened from GOV.UK, TravelHealthPro and CDC as they stood on 31 December 2026. Countries change them. Ask the embassy before you pay for anything, and a travel clinic about the vaccine. The travellers are invented.' : 'This example holds the rules for one passport only.';
+  if (!known) { $('#res').innerHTML = `<div class="ui-empty"><h3>We do not have the rules for this passport</h3><p>We will not guess. Ask the embassies of ${list(route.map(c => NAME[c]))}, or change the passport.</p><div class="ui-empty__actions"><button class="ui-btn" id="uk">Use a United Kingdom passport</button></div></div>`; return; }
+  if (bad) return;
+  $('#res').innerHTML = `${first()}<div class="ui-row" style="align-items:end"><div class="ui-tabs" role="tablist" aria-label="Travellers" style="flex:1;min-width:0">${people.map((q, i) => { const n = open(q).length; return `<button class="ui-tab" role="tab" id="t${i}" aria-controls="panel" aria-selected="${i === who}" data-value="${i}">${esc(q.n)} <span class="ui-tab__n">${n || 'ready'}</span></button>`; }).join('')}</div><button class="ui-btn ui-btn--ghost ui-btn--icon" id="add" aria-label="Add a traveller" data-ui-tip="Add a traveller">${ui.icon('user-plus')}</button></div>
+  <div id="panel" role="tabpanel" aria-labelledby="t${who}"><div class="facts"><span>Passport until ${say(p.exp, true)}. Yellow fever: ${p.yf ? 'certificate' : 'no certificate'}. ${route.includes('ke') ? '2 empty pages' : '1 empty page'} needed.</span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="edit">Change</button></div>
+  <ul class="list">${ls.map(x => { const s = p.st[x.id] || 'todo', L = late(x) && s === 'todo'; return `<li class="${L ? 'is-late' : ''} ${s === 'have' ? 'is-done' : ''}"><span class="when">${x.carry ? 'Take with you' : say(x.by)}<small>${s === 'have' ? 'done' : s === 'sent' ? (x.id === 'yf' ? 'booked' : 'waiting for an answer') : x.carry ? say(x.by) : left(x.by)}</small></span><span class="what"><b>${x.t}</b> <span class="c">for ${x.c}</span><p class="why">${L && x.late ? `<b>${x.late}</b> ` : ''}${x.w}</p></span><span class="ui-select ui-select--sm"><select data-st="${x.id}" aria-label="${x.t}: how far">${[['todo', 'To do'], ...(['eta', 'visa', 'pass'].includes(x.id) ? [['sent', 'Applied']] : x.id === 'yf' ? [['sent', 'Booked']] : []), ['have', 'Have it']].map(([v, n]) => `<option value="${v}" ${v === s ? 'selected' : ''}>${n}</option>`).join('')}</select></span></li>`; }).join('')}</ul></div>`;
+  if (sel) $(sel)?.focus({ preventScroll: true });
+}
+$('#pass').onchange = e => { pass = e.target.value; draw(); }; $('#route').onchange = e => { route = e.target.value.split(','); draw(); ui.say('The lists have changed'); };
+[1, 2].forEach(i => $('#b' + i).addEventListener('ui:change', e => { if (e.detail.value) { at[i - 1] = e.detail.value; draw(); } }));
+$('#res').addEventListener('ui:change', e => { if (e.target.closest('.ui-tabs') && e.detail.value !== undefined && +e.detail.value !== who) { who = +e.detail.value; draw('#t' + who); } });
+$('#res').addEventListener('change', e => { const id = e.target.dataset.st; if (!id) return; people[who].st[id] = e.target.value; if (id === 'yf' && e.target.value === 'have') ui.toast('Good. Take the certificate with you.'); draw(`[data-st="${id}"]`); });
+$('#res').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'uk') { pass = 'uk'; $('#pass').value = 'uk'; draw(); } if (b.id === 'edit' || b.id === 'add') { target = b.id === 'edit' ? who : -1; const p = people[target] || { n: '', exp: '', yf: false }; $('#who-h').textContent = target < 0 ? 'Add a traveller' : p.n; $('#wn').value = p.n; $('#wb').uiSet(p.exp); $('#wy').checked = p.yf; ui.open('who', b); } });
+$('#who').addEventListener('close', () => { if ($('#who').returnValue !== 'ok') return; const v = { n: $('#wn').value.trim(), exp: $('#wb').uiValue, yf: $('#wy').checked }; if (!v.exp) return ui.toast('Without the date on the passport we cannot check it', { kind: 'bad' }); if (target < 0) { people.push({ ...v, st: {} }); who = people.length - 1; } else Object.assign(people[target], v); draw(target < 0 ? '#t' + who : '#edit'); });
+document.addEventListener('ui:state', () => { const s = ui.state; people = START(); who = 1; pass = s === 'no-rules' ? 'in' : 'uk'; route = s === 'other-route' ? ['tz', 'ke'] : ['ke', 'tz']; at = s === 'too-late' ? ['2027-01-06', '2027-01-09'] : ['2027-02-06', '2027-02-14'];
+  if (s === 'applied') { people[1].st = { pass: 'have', eta: 'sent', yf: 'sent' }; people[0].st = { eta: 'have', visa: 'have' }; } if (s === 'all-done') { people.forEach(p => needs(p).forEach(x => { p.st[x.id] = 'have'; })); who = 0; }
+  $('#pass').value = pass; $('#route').value = route.join(); draw(); const set = () => { $('#b1').uiSet(at[0]); $('#b2').uiSet(at[1]); }; $('#d1').dataset.value = at[0]; $('#d2').dataset.value = at[1]; if (document.readyState === 'complete') set(); else addEventListener('load', set, { once: true }); });
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 A needle points into a named zone such as fast, on target or slow.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Values that are judged: reply time, stock on hand, satisfaction, temperature, credit score.

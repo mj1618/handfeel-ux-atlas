@@ -3,7 +3,7 @@
 
 Rows sit under day or letter headings that stay in view, with a list to jump by.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Agendas, contacts and histories that people enter by date or by name

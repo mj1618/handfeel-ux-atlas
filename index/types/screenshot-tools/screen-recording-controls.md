@@ -3,7 +3,7 @@
 
 A small floating bar with the time, pause, microphone, camera and Stop while you record.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Short films for colleagues and customers: showing a fault, a design or how something works.
@@ -80,3 +80,4 @@ The bar takes the full width at the bottom without the grip. The camera picture 
 - [Record the screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/record-the-screen.md) in File uploads: Press Record screen, show what happens, press Stop. The clip is attached, ready to watch and send.
 - [Trim handles on a film strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/film-strip-trimmer.md) in Video editors: Pull the two ends of a strip of small pictures to cut the start and the end.
 - [Step-by-step guide recorder](https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools/step-guide-recorder.md): Do the task once. Each press becomes a numbered step with a picture and a sentence.
+- Alternative to [Clickable demo from screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools/clickable-demo-from-screens.md): Join captured screens with places to press. Viewers click through alone, and you see where they stop.

@@ -3,7 +3,7 @@
 
 Make a link that shows the draft to anybody who has it, until a day you choose.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clients, lawyers, guest authors and managers without an account

@@ -3,7 +3,7 @@
 
 The recording is a list of named parts with pictures. Press one to play only that.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Long webinars, trainings and all-hands meetings that people watch in pieces, or send around in pieces
@@ -20,7 +20,7 @@ Rebuild it with the product's own components.
 2. Left: title, facts, "10 min in 8 parts"
 3. One row for each part: picture 168 px of its most telling moment, start, length, state (Seen, Playing, Paused), name, one line with the answer, and two quiet buttons at the right: Read, Copy link
 4. Right, 400 px, stays in view: the player, a switch "Stop after each part", Save, Share, two sentences about it, the next session as a link
-5. Player, the same in all six layouts: 16:9 picture with a large play button in the middle until the first play or the first move along the time line. Under it a time line cut into parts with small gaps, then play, back 10 s, forward 10 s, sound, time played and total, name of the part, captions, speed, full screen
+5. Player, the same on all pages that have one: 16:9 picture with a large play button in the middle until the first play or the first move along the time line. Under it a time line cut into parts with small gaps, then play, back 10 s, forward 10 s, sound, time played and total, name of the part, captions, speed, full screen
 
 ## Flow
 

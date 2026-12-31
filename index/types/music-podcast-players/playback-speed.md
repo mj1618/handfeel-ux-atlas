@@ -3,7 +3,7 @@
 
 Set the speed with buttons or a slider, skip the silence, and it is remembered for each show.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Podcasts, lessons, audiobooks and recorded meetings of more than ten minutes

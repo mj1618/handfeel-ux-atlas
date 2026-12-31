@@ -71,4 +71,5 @@ The picture stays at the top while the list scrolls below. A press on a number b
 
 - [Scrolling story product page](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/scrolling-story-product-page.md) in Product pages: Scroll through one reason at a time. The price and buy button stay on top.
 - [Hover zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom/hover-zoom.md): Point at the picture and a panel beside it shows that part enlarged.
+- Alternative to [Picture with named parts](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/picture-with-named-parts.md) in Images and captions: Names stand at the places they belong to: by a line, a number or a spot to press.
 - Alternative to [Turn a 3D model](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom/turn-a-3d-model.md): Drag to see it from any side, open it to look inside, change its colour, or follow named stops.

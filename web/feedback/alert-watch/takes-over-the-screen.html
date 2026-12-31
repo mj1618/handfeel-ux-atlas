@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alert that takes over the screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .ui-page { max-width: 760px; margin-inline: auto; gap: var(--sp-6); } .ui-page :is(h1, h2, p) { margin: 0; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+  .full { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: clamp(20px, 5vw, 56px); border: 0; background: var(--red); color: var(--paper); overflow: auto; } .full[open] { display: grid; grid-template-rows: 1fr auto; gap: 24px; justify-items: center; text-align: center; } .full::backdrop { background: var(--red); } .full :is(h1, p) { margin: 0; }
+  .in { align-self: center; display: grid; justify-items: center; gap: clamp(12px, 2.500vh, 24px); width: 100%; max-width: 860px; } .sign { position: relative; display: grid; place-items: center; width: 96px; height: 96px; } .sign > svg { width: 84px; height: 84px; } .sign::before { content: ""; position: absolute; inset: 0; border: 3px solid currentColor; border-radius: 50%; }
+  .full h1 { font-size: clamp(34px, 7vw, 76px); line-height: 1.08; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; outline: 0; } .full .what { font-size: clamp(18px, 2.200vw, 24px); line-height: 1.4; text-wrap: balance; } .round { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .big { width: min(100%, 520px); min-height: 96px; margin-top: 12px; border: 0; border-radius: 16px; background: var(--paper); color: var(--ink); font: inherit; font-size: 32px; line-height: 38px; font-weight: var(--fw-strong); cursor: pointer; } .big:hover { background: color-mix(in oklab, var(--paper) 90%, var(--ink)); } .full button:focus-visible { outline: 4px solid var(--paper); outline-offset: 4px; }
+  .pass { min-height: 48px; padding: 0 20px; border: 2px solid currentColor; border-radius: 12px; background: none; color: inherit; font: inherit; font-size: var(--fs-16); font-weight: var(--fw-medium); cursor: pointer; } .pass:hover { background: color-mix(in oklab, var(--paper) 16%, transparent); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 20px; font-size: var(--fs-16); line-height: 24px; font-variant-numeric: tabular-nums; } .snd { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  @media (prefers-reduced-motion: no-preference) { .is-ringing .sign::before { animation: ring 1.200s var(--ease-out) infinite; } @keyframes ring { to { transform: scale(1.7); opacity: 0; } } }
+  .have { display: grid; gap: 4px 16px; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 16px 20px; border: 2px solid var(--bad); border-radius: var(--r-lg); } .have[hidden] { display: none; } .have h2 { font-size: var(--fs-20); line-height: 28px; } .have.is-over { border: 1px solid var(--line-press); } .may { border-top: 1px solid var(--line); margin-top: 8px; } .may label { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; border-bottom: 1px solid var(--line); }
+  @media (max-width: 640px) { .have { grid-template-columns: minmax(0, 1fr); } .have .ui-row { margin-top: 10px; } .big { min-height: 112px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <h1 class="ui-title">Alarms that take over the screen</h1>
+  <section class="have" id="have" tabindex="-1" hidden></section>
+  <section><h2>These may take over</h2><p class="ui-muted">On every screen of the team, also when the phone is silent. All others wait in the list.</p><div class="may"><label><span>Smoke or fire</span><input class="ui-switch" type="checkbox" role="switch" checked></label><label><span>A person needs help (red button in the warehouse)</span><input class="ui-switch" type="checkbox" role="switch" checked></label><label><span>Card payments are failing</span><input class="ui-switch" type="checkbox" role="switch"></label></div></section>
+  <div class="ui-row ui-row--wrap"><button class="ui-btn" id="test">Send a test alarm</button><span class="ui-small ui-muted">Only on this screen. It says that it is a test.</span></div>
+</main>
+<dialog class="full" id="full" aria-labelledby="fh" aria-describedby="fw">
+  <div class="in"><span class="sign"><i data-ui-icon="alert"></i></span><p class="round" id="round"></p><h1 id="fh" tabindex="-1"></h1><p class="what" id="fw"></p><button class="big" id="take" type="button">I am on it</button><button class="pass" id="pass" type="button">I cannot. Call Joel Abara now</button></div>
+  <div class="foot"><span id="next"></span><button class="snd" id="snd" type="button"></button></div></dialog>
+<script>
+/* A danger colour that is the same in every theme */
+for (const [k, v] of Object.entries({ '--red': [168, 20, 36], '--paper': [255, 255, 255], '--ink': [60, 4, 12] })) document.documentElement.style.setProperty(k, `rgb(${v})`);
+const $ = (id) => document.getElementById(id), st = ui.state, EVERY = 30, TIMES = 3, F = $('full');
+let round = 1, left = EVERY, test = false, answered = true, sound = false, audio;
+/* Sound: two tones, three times. A browser plays nothing before the first press on the page. */
+function ring() { F.classList.add('is-ringing'); setTimeout(() => F.classList.remove('is-ringing'), 4800); if (!sound || window.hf?.paused) return; audio ??= new AudioContext(); audio.resume(); const t = audio.currentTime + .02; for (let i = 0; i < 6; i++) { const o = audio.createOscillator(), g = audio.createGain(); o.type = 'square'; o.frequency.value = i % 2 ? 740 : 988; g.gain.setValueAtTime(0, t + i * .35); g.gain.linearRampToValueAtTime(Math.min(.05 * round, .15), t + i * .35 + .02); g.gain.setValueAtTime(Math.min(.05 * round, .15), t + i * .35 + .28); g.gain.linearRampToValueAtTime(0, t + i * .35 + .33); o.connect(g).connect(audio.destination); o.start(t + i * .35); o.stop(t + i * .35 + .34); } }
+const NTH = ['', 'First', 'Second', 'Third'];
+function draw() {
+  $('round').textContent = test ? 'This is a test' : round > 1 ? `${NTH[round]} time. Nobody has answered yet` : 'Danger, 10:42 am'; $('fh').textContent = 'Smoke in the warehouse'; $('fw').textContent = 'Detector 4 at the loading bay. Get everybody out, then call the fire brigade.';
+  $('pass').hidden = test; $('pass').textContent = round >= TIMES ? 'Joel Abara is being called' : 'I cannot. Call Joel Abara now'; $('pass').disabled = round >= TIMES; tick();
+  $('snd').innerHTML = `${sound ? ui.icon('bell') + 'Sound is on' : ui.icon('bell-off') + 'Turn the sound on'}`; $('snd').setAttribute('aria-pressed', sound);
+}
+const tick = () => { $('next').textContent = round >= TIMES ? `Rings every ${EVERY} seconds until somebody answers.` : `Rings again in ${left} s${test ? '.' : `. After the third time Joel is called.`}`; };
+function start(o = {}) { test = !!o.test; round = o.round ?? 1; left = o.left ?? EVERY; answered = false; $('have').hidden = true; draw(); F.showModal(); $('fh').focus({ focusVisible: false }); ui.settle(F, 1000); ring(); }
+function end() { answered = true; if (F.open) F.close(); }
+function have(html, over) { $('have').hidden = false; $('have').className = `have${over ? ' is-over' : ''}`; $('have').innerHTML = html; $('have').focus({ focusVisible: false }); }
+const TAKEN = '<div><h2>You are on it: smoke in the warehouse</h2><p>Since 10:42 am. Everybody else sees your name. We ask you again in 10 minutes.</p></div><div class="ui-row"><button class="ui-btn ui-btn--primary" data-a="over">It is over</button><button class="ui-btn" data-a="pass">Pass it on</button></div>';
+const JOEL = '<div><h2>Joel Abara is on it: smoke in the warehouse</h2><p>He answered at 10:43 am. The alarm is quiet on all screens.</p></div>';
+$('take').onclick = () => { end(); if (test) { ui.toast('The test worked. Nobody else was told.'); $('test').focus(); return; } have(TAKEN); ui.settle($('have')); };
+$('pass').onclick = () => { end(); have('<div><h2>Calling Joel Abara: smoke in the warehouse</h2><p>If he does not answer in 30 seconds, the alarm comes back to everybody.</p></div>'); setTimeout(() => { if ($('have').textContent.includes('Calling')) have(JOEL); }, 3000); };
+$('have').onclick = (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'over') { have('<div><h2>Over: smoke in the warehouse</h2><p>10:42 to 10:58 am. You answered after 12 seconds.</p></div>', true); ui.say('The alarm is over'); } if (a === 'pass') $('pass').onclick(); };
+$('snd').onclick = () => { sound = !sound; draw(); if (sound) ring(); }; $('test').onclick = () => start({ test: true });
+/* Escape does not make a danger go away. A key that was meant for the text somebody was typing does not answer it either: the focus is on the heading. */
+F.addEventListener('cancel', (e) => e.preventDefault()); F.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); ui.say('Press I am on it, or pass it on.'); } }); F.addEventListener('close', () => { if (!answered) { F.showModal(); $('fh').focus(); } });
+setInterval(() => { if (answered || window.hf?.paused || ['second-time', 'nobody-answers'].includes(st) && !test) return; if (--left <= 0) { left = EVERY; if (round < TIMES && !test) round++; draw(); ring(); ui.say('Smoke in the warehouse. Nobody has answered yet.'); } else tick(); }, 1000);
+document.addEventListener('ui:state', () => { const v = ui.state; if (v === 'taken') have(TAKEN); else if (v === 'somebody-else') have(JOEL); else if (v === 'set-up') return; else if (v === 'second-time') start({ round: 2, left: 24 }); else if (v === 'nobody-answers') start({ round: 3 }); else start(); }, { once: true });
+</script>
+</body>
+</html>

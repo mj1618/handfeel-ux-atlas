@@ -3,7 +3,7 @@
 
 The cover of an issue beside its list of stories with page numbers, like a printed magazine.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/magazine-and-member-websites.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/magazine-and-member-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Magazines and journals that appear in issues with a theme.
@@ -75,3 +75,4 @@ The cover is small, with Older and Newer beside it. Minutes or the lock stand un
 
 - [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
 - [Newsletter archive with sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/newsletter-archive-with-sign-up.md) in Blog and news front pages: Read the latest issue in full beside the sign-up form, with past issues below.
+- Alternative to [Issue with pages as printed](https://mj1618.github.io/handfeel-ux-atlas/index/types/magazine-and-member-websites/pages-as-printed.md): Turn the printed pages, jump with the strip of all pages, and press a story to read it as text.

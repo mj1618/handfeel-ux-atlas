@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge conflict editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); margin: 0; } h1, h2, h3, p { margin: 0; } [hidden] { display: none !important; }
+.page { max-width: 1240px; margin: 0 auto; padding: 28px 32px 64px; } .hd { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 24px; } .hd > div:first-child { flex: 1 1 320px; min-width: 0; } .hd h1 { font-size: 20px; line-height: 28px; } .hd p { color: var(--text-muted); }
+.tools { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 0; margin-top: 8px; background: var(--surface); } .tools__end { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } #left { font-weight: 600; min-width: 92px; }
+.ui-tabs { margin-bottom: 0; }
+.grid { border: 1px solid var(--line-press); border-radius: var(--r-lg); margin-top: 16px; overflow: clip; font: 13px/20px var(--font-mono); }
+.r { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr); } .r > * { padding: 2px 14px; min-width: 0; } .r > * + * { border-left: 1px solid var(--line-press); } .r--h { font: 13px/20px var(--font-ui); border-bottom: 1px solid var(--line-press); background: var(--surface-2); } .r--h > * { padding: 10px 14px; } .r--h b { display: block; font-weight: 600; font-size: 14px; } .r--h span { color: var(--text-muted); }
+pre, .own { margin: 0; font: 13px/20px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; } .same pre { color: var(--text-muted); } .r:nth-child(2) > * { padding-top: 10px; } .r:last-child > * { padding-bottom: 10px; }
+.c > * { padding-block: 10px; } .c { border-block: 1px solid var(--line); scroll-margin: 140px; } .c + .c { border-top: 0; } .side { display: grid; gap: 8px; align-content: start; } .side .ui-btn { justify-self: start; font-family: var(--font-ui); } .side pre { padding: 6px 8px; margin: 0 -8px; border-radius: var(--r-sm); background: color-mix(in oklab, var(--accent) 9%, var(--surface)); } .side--main pre { background: color-mix(in oklab, var(--c3) 14%, var(--surface)); } .side.is-off pre { background: none; color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--line-field); }
+.res { display: grid; gap: 8px; align-content: start; } .own { display: block; box-sizing: border-box; width: 100%; min-height: 34px; padding: 6px 8px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); color: var(--text); resize: none; overflow: hidden; field-sizing: content; } .own:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; } .open .own { border: 1.500px dashed var(--warn); } .own::placeholder { font-family: var(--font-ui); color: var(--text-muted); }
+.res__f { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font: 13px/20px var(--font-ui); color: var(--text-muted); }
+.one .same { padding: 2px 14px; } .one .same:first-child { padding-top: 10px; } .one .same:last-child { padding-bottom: 10px; } .one .c { padding: 12px 14px; display: grid; gap: 10px; border-color: var(--line-press); } .one .c > * { padding: 0; } .one .side pre { margin: 0; } .one .lab { font: 13px/20px var(--font-ui); } .one .lab span { color: var(--text-muted); } .acts { display: flex; flex-wrap: wrap; gap: 8px; } .grid .ui-btn { font-family: var(--font-ui); } .one { max-width: 860px; }
+.gone { margin-top: 16px; } .fin { max-width: 560px; margin: 64px auto; } .fin h2 { font-size: 20px; line-height: 28px; display: flex; gap: 10px; align-items: center; } .fin h2 svg { color: var(--good); } .fin > * + * { margin-top: 12px; }
+@media (max-width: 860px) { .page { padding: 16px 16px 96px; } #view { display: none; } .tools__end { margin-left: 0; } .hd .ui-btn--primary { width: 100%; } .acts .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="page" id="page">
+  <header class="hd"><div><h1>Solve conflicts</h1><p>Free shipping from $150 <span class="ui-num">#482</span>. The same lines were changed in main.</p></div><button class="ui-btn ui-btn--primary" id="save">Save and go back</button></header>
+  <div class="tools"><b id="left" role="status"></b><span class="ui-btn-group" role="group" aria-label="Go to a conflict"><button class="ui-btn ui-btn--icon" id="prev" data-ui-tip="Conflict before" data-ui-tip-key="alt+up"><i data-ui-icon="arrow-up"></i></button><button class="ui-btn ui-btn--icon" id="next" data-ui-tip="Next open conflict" data-ui-tip-key="alt+down"><i data-ui-icon="arrow-down"></i></button></span><button class="ui-btn ui-btn--ghost" id="undo" disabled><i data-ui-icon="undo"></i>Undo</button>
+    <div class="tools__end"><span class="ui-segment" role="group" aria-label="View" id="view"><button aria-pressed="true" data-value="side">Side by side</button><button aria-pressed="false" data-value="text">In the text</button></span><button class="ui-btn" data-ui-menu="all">Take all from one side<i data-ui-icon="chevron-down sm"></i></button></div></div>
+  <div class="ui-tabs" role="tablist" aria-label="Files with conflicts" id="tabs"></div>
+  <div id="file"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="all" popover aria-label="Take all from one side"><button class="ui-menu__item" data-all="mine"><span class="ui-two"><span>All from this change</span><small>In this file, what is still open</small></span></button><button class="ui-menu__item" data-all="main"><span class="ui-two"><span>All from main</span><small>In this file, what is still open</small></span></button></div>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, narrow = matchMedia('(max-width: 860px)');
+const S = (t) => ({ t }), C = (mine, main) => ({ mine, main, pick: '', text: '' });
+const DATA = () => [
+  { path: 'src/settings/shop.ts', parts: [S("export const shop = {\n  currency: 'AUD',"), C('  shippingFee: 995,', '  shippingFee: 1095,'), C('  freeShippingFrom: 15000,', "  freeShippingFrom: null,\n  pickupFrom: ['Fitzroy', 'Brunswick'],"), S('  returnDays: 30,'), C("  freeShippingNote: 'Free from $150',", "  shippingNote: 'Sent within 2 days',"), S('};')] },
+  { path: 'src/shipping.ts', parts: [S("import { shop } from './settings/shop';\n"), C('export function shippingFor(cart: Cart) {', 'export function shippingFor(cart: Cart, pickup = false) {'), S('  if (cart.items.length === 0) return 0;'), C('  if (cart.total >= shop.freeShippingFrom) return 0;', '  if (pickup) return 0;'), S('  return shop.shippingFee;\n}')] },
+  { path: 'src/emails/old-receipt.ts', gone: true, choice: '' }];
+let F, at, view, past, saved, cur;
+const cs = (f) => f.gone ? (f.choice ? 0 : 1) : f.parts.filter((p) => 'mine' in p && !p.pick).length, total = () => F.reduce((n, f) => n + cs(f), 0), count = 6;
+const text = (p, k) => k === 'both' ? p.mine + '\n' + p.main : p[k];
+const WHO = { mine: ['This change', 'Priya, 5 commits'], main: ['Main', 'Malik, yesterday'] };
+const snap = () => { past.push(JSON.stringify(F)); $('undo').disabled = false; };
+const mode = () => narrow.matches ? 'text' : view;
+const own = (p, i) => `<textarea class="own" data-own="${i}" rows="${Math.max(1, p.text.split('\n').length)}" spellcheck="false" aria-label="Result of conflict ${no(i)}" placeholder="Choose a side, or type">${esc(p.text)}</textarea>`;
+const no = (i) => F[at].parts.slice(0, i + 1).filter((p) => 'mine' in p).length;
+const NAME = { mine: 'From this change', main: 'From main', both: 'Both, this change first', own: 'Your own words' };
+function side(p, i, k) { const on = p.pick === k || p.pick === 'both'; return `<div class="side side--${k} ${p.pick && !on && p.pick !== 'own' ? 'is-off' : ''}"><pre>${esc(p[k])}</pre><button class="ui-btn ui-btn--sm ui-btn--toggle" aria-pressed="${p.pick === k}" data-pick="${k}" data-i="${i}" aria-label="Use ${k === 'mine' ? 'this change' : 'main'} for conflict ${no(i)}">${p.pick === k ? ui.icon('check', 'sm') + 'Used' : 'Use this'}</button></div>`; }
+function file() {
+  const f = F[at], el = $('file');
+  if (f.gone) { el.innerHTML = `<div class="ui-card gone"><div class="ui-card__body"><h2 class="ui-title" style="font-size:16px">Deleted in one, changed in the other</h2><p class="ui-muted" style="margin:4px 0 16px">This change deletes ${esc(f.path)}. In main, Malik changed 2 lines of it yesterday.</p><div class="acts"><button class="ui-btn ui-btn--toggle" aria-pressed="${f.choice === 'delete'}" data-gone="delete">Delete the file</button><button class="ui-btn ui-btn--toggle" aria-pressed="${f.choice === 'keep'}" data-gone="keep">Keep it with Malik’s lines</button></div></div></div>`; return; }
+  if (mode() === 'side') el.innerHTML = `<div class="grid" role="group" aria-label="${f.path}"><div class="r r--h"><div><b>This change</b><span>${WHO.mine[1]}</span></div><div><b>Result</b><span>This is what will be saved</span></div><div><b>Main</b><span>${WHO.main[1]}</span></div></div>${f.parts.map((p, i) => 'mine' in p ? `<div class="r c ${p.pick ? '' : 'open'}" data-c="${i}" role="group" aria-label="Conflict ${no(i)}">${side(p, i, 'mine')}<div class="res">${own(p, i)}<div class="res__f"><span>${NAME[p.pick] ?? ''}</span>${p.pick === 'both' ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-pick="both" data-i="${i}">Use both</button>`}</div></div>${side(p, i, 'main')}</div>` : `<div class="r same"><pre>${esc(p.t)}</pre><pre>${esc(p.t)}</pre><pre>${esc(p.t)}</pre></div>`).join('')}</div>`;
+  else el.innerHTML = `<div class="grid one" role="group" aria-label="${f.path}">${f.parts.map((p, i) => 'mine' in p ? `<div class="c ${p.pick ? '' : 'open'}" data-c="${i}" role="group" aria-label="Conflict ${no(i)}">${p.pick ? `${own(p, i)}<div class="res__f"><span>${NAME[p.pick]}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-pick="" data-i="${i}">Choose again</button></div>` : `<div class="acts"><button class="ui-btn ui-btn--sm" data-pick="mine" data-i="${i}">Keep this change</button><button class="ui-btn ui-btn--sm" data-pick="main" data-i="${i}">Keep main</button><button class="ui-btn ui-btn--sm" data-pick="both" data-i="${i}">Keep both</button></div><div class="side"><p class="lab"><b>This change</b> <span>${WHO.mine[1]}</span></p><pre>${esc(p.mine)}</pre></div><div class="side side--main"><p class="lab"><b>Main</b> <span>${WHO.main[1]}</span></p><pre>${esc(p.main)}</pre></div>`}</div>` : `<div class="same"><pre>${esc(p.t)}</pre></div>`).join('')}</div>`;
+}
+function head() {
+  const n = total(); $('left').textContent = n ? `${n} of ${count} left` : 'All solved'; $('save').setAttribute('aria-disabled', n > 0); $('undo').disabled = !past.length;
+  [...$('tabs').children].forEach((b, i) => { const k = cs(F[i]); b.innerHTML = `${esc(F[i].path.split('/').pop())} ${k ? `<span class="ui-tab__n">${k}</span>` : ui.icon('check', 'sm') + '<span class="ui-sr">solved</span>'}`; });
+}
+function all() { file(); head(); }
+function go(dir) {
+  const open = []; F.forEach((f, fi) => f.gone ? !f.choice && open.push([fi, -1]) : f.parts.forEach((p, i) => 'mine' in p && !p.pick && open.push([fi, i])));
+  if (!open.length) { $('save').focus(); return; }
+  const key = ([f, i]) => f * 100 + i, now = key([at, cur ?? -2]);
+  const to = dir > 0 ? open.find((o) => key(o) > now) ?? open[0] : open.findLast((o) => key(o) < now) ?? open.at(-1);
+  if (to[0] !== at) { at = to[0]; $('tabs').children[at].click(); } cur = to[1];
+  const el = cur < 0 ? $('file') : $('file').querySelector(`[data-c="${cur}"]`); el.scrollIntoView({ block: 'center' }); el.querySelector('button').focus({ preventScroll: true });
+}
+$('tabs').innerHTML = DATA().map((f, i) => `<button class="ui-tab" role="tab" aria-controls="file" data-value="${i}"></button>`).join('');
+$('tabs').addEventListener('ui:change', (e) => { at = +e.detail.value; cur = null; file(); });
+$('view').addEventListener('ui:change', (e) => { view = e.detail.value; file(); }); narrow.addEventListener('change', () => F && !saved && file());
+$('next').onclick = () => go(1); $('prev').onclick = () => go(-1);
+document.addEventListener('keydown', (e) => { if (saved) return; if (ui.isKey(e, 'alt+down')) { e.preventDefault(); go(1); } if (ui.isKey(e, 'alt+up')) { e.preventDefault(); go(-1); } });
+$('undo').onclick = () => { F = JSON.parse(past.pop()); all(); if (!past.length) $('next').focus(); };
+$('file').addEventListener('focusin', (e) => { const c = e.target.closest('[data-c]'); if (c) cur = +c.dataset.c; });
+$('file').addEventListener('input', (e) => { const i = e.target.dataset.own; if (i === undefined) return; const p = F[at].parts[i]; if (!e.target.dataset.on) { e.target.dataset.on = 1; snap(); } p.text = e.target.value; p.pick = p.text.trim() ? 'own' : ''; e.target.rows = p.text.split('\n').length; const row = e.target.closest('.c'); row.classList.toggle('open', !p.pick); row.querySelector('.res__f span').textContent = NAME[p.pick] ?? ''; row.querySelectorAll('[aria-pressed]').forEach((b) => { b.setAttribute('aria-pressed', 'false'); b.textContent = 'Use this'; }); row.querySelectorAll('.is-off').forEach((x) => x.classList.remove('is-off')); head(); });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-pick]'), g = e.target.closest('[data-gone]'), a = e.target.closest('[data-all]');
+  if (b) { const i = +b.dataset.i, p = F[at].parts[i], k = b.dataset.pick; snap(); p.pick = p.pick === k ? '' : k; p.text = p.pick ? text(p, k) : ''; all(); const row = $('file').querySelector(`[data-c="${i}"]`); (row.querySelector(`[data-pick="${k}"]`) ?? row.querySelector('button')).focus({ preventScroll: true }); ui.say($('left').textContent); }
+  if (g) { snap(); F[at].choice = F[at].choice === g.dataset.gone ? '' : g.dataset.gone; all(); $('file').querySelector(`[data-gone="${g.dataset.gone}"]`).focus(); }
+  if (a) { const k = a.dataset.all, f = F[at]; let n = 0; snap(); if (f.gone) { if (!f.choice) { f.choice = k === 'mine' ? 'delete' : 'keep'; n = 1; } } else f.parts.forEach((p) => { if ('mine' in p && !p.pick) { p.pick = k; p.text = p[k]; n++; } }); if (!n) past.pop(); all(); ui.toast(n ? `${n} taken from ${k === 'mine' ? 'this change' : 'main'}` : 'Nothing is open in this file', n ? { action: 'Undo', onAction() { if (past.length) $('undo').click(); } } : {}); }
+});
+$('save').onclick = () => { if (total()) { cur = null; go(1); return ui.toast(`${total()} still to choose. Nothing is saved yet.`); } done(); };
+function done() { saved = true; ui.toast.clear(); $('page').innerHTML = `<div class="fin"><h2 tabindex="-1" id="ok">${ui.icon('check-circle')}Conflicts solved</h2><p>Saved as one commit in free-shipping: “Merge main, solve 6 conflicts”. Main itself is not changed yet.</p><p class="ui-muted">The 7 checks are running again, because the code is new.</p><div class="ui-row ui-row--wrap" style="margin-top:20px"><a class="ui-btn ui-btn--primary" href="#pr">Back to #482</a><button class="ui-btn" onclick="location.search=''">Take the solution back</button></div></div>`; $('ok').focus(); }
+document.addEventListener('ui:state', () => {
+  const s = ui.state; F = DATA(); at = s === 'deleted-file' ? 2 : 0; past = []; cur = null; view = s === 'in-the-text' ? 'text' : 'side';
+  const p = F[0].parts; if (s === 'default') { p[1].pick = 'mine'; p[1].text = p[1].mine; }
+  if (s === 'all-solved') F.forEach((f) => f.gone ? f.choice = 'delete' : f.parts.forEach((q, i) => { if ('mine' in q) { q.pick = i % 2 ? 'mine' : 'both'; q.text = text(q, q.pick); } }));
+  if (s === 'saved') return done();
+  [...$('view').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === view)); [...$('tabs').children].forEach((b, i) => { b.setAttribute('aria-selected', i === at); b.tabIndex = i === at ? 0 : -1; }); all();
+});
+</script>
+</body>
+</html>

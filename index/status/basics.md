@@ -288,12 +288,12 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Portion size picker `portion-field` | component | 28 | built | `health-diaries` | 1 of 3 | Say how much you ate |
 | Two at a time `this-or-that` | component | 28 | built | `prioritise-ideas` | 1 of 2 | Compare pairs until an order appears |
 | Watermark `watermark` | element | 28 | built | `file-viewers` | 1 of 2 | Repeats a name across content against leaks |
-| Point at the picture question `hotspot-question` | component | 27 | mapped |  | 0 of 6 | Answer by pressing a place on a picture |
+| Point at the picture question `hotspot-question` | component | 27 | built | `quizzes` | 1 of 6 | Answer by pressing a place on a picture |
 | Dose field `dose-field` | component | 26 | reviewed | `insulin-dose-calculator` | 0 of 2 | An amount, unit and how often, inside safe limits |
 | Hands-free questions `hands-free-form` | flow | 26 | built | `voice-input-fields` | 1 of 1 | Answer a form by voice, one question at a time |
 | Layout grid `layout-grid` | component | 26 | built | `keyboard-focus` | 1 of 1 | Set of links or chips moved with arrow keys |
 | Grid of numbers `matrix-input` | component | 26 | reviewed | `editable-grids` | 1 of 3 | Type a small table of numbers |
-| Two-part reading field `two-part-reading` | component | 26 | mapped |  | 0 of 2 | Two numbers read as one, such as 120 over 80 |
+| Two-part reading field `two-part-reading` | component | 26 | built | `number-fields` | 1 of 3 | Two numbers read as one, such as 120 over 80 |
 | Fill slider `vertical-fill-slider` | component | 26 | mapped |  | 0 of 2 | A tall bar you fill up or down, for light or sound |
 | Corner ribbon `corner-ribbon` | element | 24 | built | `price-displays` | 1 of 3 | A band across the corner of a card |
 | Large digit display `digit-display` | element | 24 | built | `numbers-as-text` | 1 of 3 | Figures in fixed cells that do not jump |

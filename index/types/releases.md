@@ -4,7 +4,7 @@
 Put a version out, try it with a few people and go back if it fails.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: deploy a project, import project, go live, publish, roll back, rollback, revert deployment, instant rollback, roll back dialog, rollback picker, go back to version, previous release, private beta, private beta invite, beta access, beta sign-up, beta programme, invite code, redeem code, access code, reference number, tester invite, early access, waitlist.
+8 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: deploy a project, import project, go live, publish, roll back, rollback, revert deployment, instant rollback, roll back dialog, rollback picker, go back to version, previous release, private beta, private beta invite, beta access, beta sign-up, beta programme, invite code, redeem code, access code, reference number, tester invite, early access, waitlist, release approval, release approval gate, manual gate, change approval, approve deploy, deployment approval, promote to production, required reviewers.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you choose who may try a new version: **Invite testers by email or link** (`tester-invite`). Addresses, a link with a limit and who really used it are in one list.
 - If people arrive with an invitation to something that is closed: **Invite code field and invite link** (`invite-code`). A code can be read out or typed on another device; its link needs no typing at all.
 - If more people want in than you can take, and you want to choose: **Ask for early access with a few questions** (`request-access`). Two or three questions sort them, and a date replaces an endless waiting list.
+- If a mistake is costly, or the rules ask for a second person before anything goes live: **Release approval gate** (`held-until-approved`). The version waits at a gate with its checks and names, and the last yes puts it live.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Roll back dialog with the differences | Team lead, support | What do I lose? | Open, choose, confirm | Go forward again | Good, longer | High: differences and data checks |
 | Invite testers by email or link | Product team | Who tries it, and do they? | Add addresses, send | Take out, end test | Good | Medium |
 | Ask for early access with a few questions | People from outside | Can I try it? | Two answers | Change or take off | Very good | Low, plus somebody who decides |
+| Release approval gate | Team, before it goes live | May this go out? | Read, say yes | Stop within 10 seconds, or back | Very good, also in chat | High: checks, rights, messages |
 
 ## Options
 
@@ -66,6 +68,11 @@ Paste addresses or share a link with a limit, then see who really uses the test 
 Three short questions instead of a code, and a date by which everybody gets an answer. Best for: Closed products that want the right testers: certain trades, sizes or devices. Avoid when: Nobody will read the answers: then only take the email address.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases/request-access.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/releases/previews/request-access.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/releases/previews/request-access-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/releases/request-access.html)
 
+### 8. Release approval gate (`held-until-approved`)
+
+The version waits with its checks, open problems and who still has to say yes, on the page or in chat. Best for: Payments, health, shops in high season: teams where a second person has to look before customers do. Avoid when: Versions go out many times a day and going back takes a minute: a gate only slows that down.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases/held-until-approved.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/releases/previews/held-until-approved.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/releases/previews/held-until-approved-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/releases/held-until-approved.html)
+
 ## Pitfalls
 
 - A red log and nothing else when a build fails. Say the missing setting and let people add it there.
@@ -79,9 +86,10 @@ Three short questions instead of a code, and a date by which everybody gets an a
 - A waiting list without a date. People ask support instead.
 - Testers who cannot get back to the normal version.
 - Counting invitations as testers. Show who really used it.
+- Asking for a yes without showing what is wrong with the version. People then press yes to everything.
 
 ## Often used with it
 
-[App builders by prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders.md), [Error pages and deployments](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking.md), [A/B tests and feature rollouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Plugins, modules and beta features](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Prompt libraries and playgrounds](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md), [Security weak spots](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities.md), [Servers and services](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md), [Software catalogues and service maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues.md)
+[App builders by prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders.md), [Error pages and deployments](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking.md), [A/B tests and feature rollouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Plugins, modules and beta features](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Release planning](https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Prompt libraries and playgrounds](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md), [Security weak spots](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities.md), [Servers and services](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md), [Software catalogues and service maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=releases. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.json

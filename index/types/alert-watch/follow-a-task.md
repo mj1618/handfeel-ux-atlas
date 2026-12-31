@@ -3,7 +3,7 @@
 
 A bell and the faces of who follows. Followers hear about changes, one person stays in charge.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tasks, orders, tickets and problems that one person handles and others want to hear about.

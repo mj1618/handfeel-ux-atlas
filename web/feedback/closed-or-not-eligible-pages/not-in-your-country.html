@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not available in your country</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: var(--w, 720px); margin-inline: auto; padding: 48px 24px 64px; display: grid; gap: 28px; }
+main > *, main section > *, .two > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty { display: none; }
+.g { display: grid; gap: 12px; align-content: start; } .g > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 640px) { main { padding: 24px 16px 48px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } .acts > .ui-btn:not(.ui-btn--link) { flex: 1 1 100%; } .ui-link { overflow-wrap: anywhere; } }
+/* This option */
+main { --w: 640px; gap: 32px; }
+.where { display: grid; gap: 6px; } .where .ui-select { max-width: 320px; }
+.tell { display: grid; gap: 12px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .tell form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; } .tell .ui-error { grid-column: 1 / -1; }
+.rows { border-top: 1px solid var(--line); } .rows > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: center; } .rows .q { grid-column: 1; } .rows .ui-btn { grid-column: 2; grid-row: 1 / 3; }
+@media (max-width: 640px) { .tell { padding: 16px; } .tell form { grid-template-columns: minmax(0, 1fr); } .where .ui-select { max-width: none; } }
+</style>
+</head>
+<body>
+<main>
+<div data-view="no" class="g" style="gap:32px">
+  <div class="g" style="gap:20px"><div><h1 tabindex="-1" id="h"></h1><p class="lead" id="lead"></p></div>
+    <div class="where"><label class="ui-label" for="land">Your country</label><span class="ui-select"><select id="land" aria-describedby="land-h" autocomplete="country"></select></span><p class="ui-help" id="land-h"></p></div></div>
+  <section class="tell" id="tell" aria-labelledby="tell-h"></section>
+  <section class="g" id="works"><h2 id="w-h"></h2><ul class="rows" id="list" role="list"></ul></section>
+</div>
+<div data-view="there" hidden class="g" style="gap:24px"><div><h1 tabindex="-1" id="t-h"></h1><p class="lead" id="t-lead"></p></div><div class="acts"><button class="ui-btn ui-btn--lg" type="button" id="back"><i data-ui-icon="arrow-left"></i>Back</button></div></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const day = (iso, long) => { const d = ui.date.fromIso(iso); return `${long ? ui.date.DAYS[d.getDay()] : ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${long ? ui.date.MONTHS[d.getMonth()] : ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+// One view at a time. After a press the heading of the new view gets the focus, and a double press does nothing.
+const view = (name, pressed) => { $$('[data-view]').forEach(v => { v.hidden = !v.dataset.view.split(' ').includes(name); }); if (pressed) { const v = $$('[data-view]').find(v => !v.hidden && v.querySelector('h1')); scrollTo(0, 0); v.querySelector('h1').focus(); ui.settle(v); } };
+const wrong = (input, text) => { const e = $(input.id + '-e'); input.toggleAttribute('aria-invalid', !!text); if (text) input.setAttribute('aria-invalid', 'true'); e.hidden = !text; if (text) e.lastElementChild.textContent = text; return !text; };
+// What each country gets. "opens": a month we can promise. "site": an own site there. Everything else has no plan yet.
+const COUNTRIES = ['Australia', 'Austria', 'Belgium', 'Brazil', 'Canada', 'Chile', 'Denmark', 'Fiji', 'Finland', 'France', 'Germany', 'India', 'Indonesia', 'Ireland', 'Italy', 'Japan', 'Malaysia', 'Mexico', 'Netherlands', 'New Zealand', 'Norway', 'Papua New Guinea', 'Philippines', 'Portugal', 'Singapore', 'South Africa', 'South Korea', 'Spain', 'Sweden', 'Switzerland', 'United Kingdom', 'United States', 'Vietnam'];
+const THE = { Netherlands: 'the Netherlands', Philippines: 'the Philippines', 'United Kingdom': 'the United Kingdom', 'United States': 'the United States' }, the = c => THE[c] || c;
+const PLAN = { Australia: { open: true }, 'New Zealand': { opens: 'June 2027', why: 'The course teaches Australian tax. A version for New Zealand is being written.' }, 'United Kingdom': { site: 'harrowcourses-uk.example' }, Ireland: { opens: 'September 2027', why: 'The course teaches Australian tax. A version for Ireland is being written.' } };
+const WORKS = [['Learn online', 'Free, 6 lessons of 20 minutes. Nothing in them depends on the country.', 'Start'], ['Invoice and quote templates', 'Free, in 14 currencies. Add your own tax rate.', 'Open'], ['Talk to a bookkeeper', '$60 for 45 minutes by video. For questions that are not about tax.', 'Choose a time']];
+let guess = 'New Zealand', land = guess, joined = {}, mail = '';
+$('land').innerHTML = COUNTRIES.map(c => `<option>${c}</option>`).join('') + '<option>Another country</option>';
+function draw() {
+  const p = PLAN[land] || {}, other = land === 'Another country', name = other ? 'your country' : the(land);
+  $('land').value = land;
+  $('land-h').textContent = land === guess ? 'We guessed it from your connection. If it is wrong, choose yours.' : `You chose this. Your connection looks like ${the(guess)}.`;
+  $('h').textContent = p.open ? 'The free course is open in Australia' : p.site ? `${name[0].toUpperCase() + name.slice(1)} has its own course` : p.opens ? `The free course is not open in ${name} yet` : `The free course is not available in ${name}`;
+  $('lead').textContent = p.open ? 'You can apply now. We ask for an Australian business number on the next page.' : p.site ? 'It is free as well, teaches UK tax and has its own dates. You apply there, not here.' : p.why || 'The course teaches Australian tax, so it is only for businesses in Australia. There is no plan for ' + (other ? 'other countries' : name) + ' yet.';
+  const got = joined[land], t = $('tell'); t.classList.toggle('is-plain', !!(p.open || p.site));
+  if (p.open) t.innerHTML = '<h2 id="tell-h">Next course starts on 12 January</h2><p class="q">Tuesday evenings in Fitzroy, or online. 5 places left.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-go="Question 1 of 5|You are in the application. We keep Australia as your country.">Apply for the free place</button></div>';
+  else if (p.site) t.innerHTML = `<h2 id="tell-h">Harrow Courses UK</h2><p class="q">${p.site}, opens in this window</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-go="Harrow Courses UK|This is ${p.site}. Your country is set to the United Kingdom.">Go to the UK site</button></div>`;
+  else if (got) t.innerHTML = `<h2 id="tell-h" tabindex="-1">We will write to you</h2><p>${p.opens ? `One email to <b>${esc(got)}</b> when the course opens in ${name}, planned for ${p.opens}.` : `One email to <b>${esc(got)}</b> if the course comes to ${name}.`} Nothing else.</p><div class="acts"><button class="ui-btn" type="button" id="off">Take me off the list</button></div>`;
+  else t.innerHTML = `<div class="g" style="gap:2px"><h2 id="tell-h">${p.opens ? `Opens in ${p.opens}` : `Want it in ${name}?`}</h2><p class="q">${p.opens ? 'That is the plan. We write to you if the date moves.' : 'We count the requests from each country and write to you if it opens.'}</p></div><form id="f" novalidate><div class="ui-field"><label class="ui-label" for="mail">Email</label><input class="ui-input" id="mail" type="email" autocomplete="email" aria-describedby="mail-e"></div><button class="ui-btn ui-btn--primary ui-btn--lg">${p.opens ? 'Tell me when it opens' : 'Ask for it'}</button><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></form>`;
+  if ($('mail')) $('mail').value = mail;
+  $('works').hidden = !!p.open; $('w-h').textContent = `What works in ${name} today`;
+  $('list').innerHTML = WORKS.map(w => `<li><span>${w[0]}</span><span class="q">${w[1]}</span><button class="ui-btn" type="button" data-go="${w[0]}|${w[1]}" aria-label="${w[2]}: ${w[0]}">${w[2]}</button></li>`).join('');
+}
+// The page changes under the box; the focus stays in it, so a wrong choice is put right with one more press.
+$('land').addEventListener('change', () => { if ($('mail')) mail = $('mail').value; land = $('land').value; draw(); ui.say($('h').textContent); });
+document.addEventListener('submit', e => { e.preventDefault(); const i = $('mail'), v = i.value.trim(); mail = v; if (!wrong(i, !v ? 'Write your email address' : /^\S+@\S+\.\S{2,}$/.test(v) ? '' : 'Write the whole address, such as name@company.example')) return i.focus(); joined[land] = v; draw(); $('tell-h').focus(); ui.settle($('tell')); });
+document.querySelector('main').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (e.target.closest('#off')) { delete joined[land]; draw(); $('mail').focus(); return ui.toast('You are off the list'); } if (!b) return; const [h, l] = b.dataset.go.split('|'); $('t-h').textContent = h; $('t-lead').textContent = l; view('there', true); });
+$('back').onclick = () => view('no', true);
+document.addEventListener('ui:state', () => { const s = ui.state; joined = {}; mail = ''; land = guess = 'New Zealand';
+  if (s === 'no-plan-yet') land = guess = 'Canada';
+  if (s === 'own-site-there') land = guess = 'United Kingdom';
+  if (s === 'wrong-guess') land = 'Australia';
+  if (s === 'on-the-list') joined[land] = 'imogen@pellrowe.example';
+  draw(); view('no'); });
+</script>
+</body>
+</html>

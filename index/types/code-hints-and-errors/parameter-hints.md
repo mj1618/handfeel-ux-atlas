@@ -3,7 +3,7 @@
 
 Inside the brackets, a small card says which value comes now and what it means.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Functions with several values in a fixed order, above all your own that nobody knows by heart.

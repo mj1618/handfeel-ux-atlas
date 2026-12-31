@@ -3,7 +3,7 @@
 
 Answer plain questions on the left and watch the contract write itself on the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Contracts and agreements for people who are not lawyers and want to know what they are signing.
@@ -85,4 +85,5 @@ One column. “See agreement” sits beside Next in a bar at the bottom and swap
 - [Fill in the blanks in the document](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers/fill-in-the-blanks.md): The template itself with yellow gaps: pick a contact, then fill in the rest one by one.
 - [Guided interview for a court form](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers/guided-interview.md): One plain question at a time. At the end the official form is filled in, with what to do next.
 - [Guided contract signing](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/guided-contract-signing.md) in Quotes and approvals by customers: Next takes you through a contract, from one place to initial or sign to the following one.
+- Alternative to [CV maker](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers/cv-maker.md): Write your facts once, tick what this job should see, and watch the page in the design you choose.
 - Alternative to [Lease builder with live document](https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home/lease-builder.md) in Letting a home: free units, viewings and lease: Fill in the terms on the left and watch the sentences of the lease change on the right.

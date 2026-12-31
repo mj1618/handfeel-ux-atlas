@@ -3,7 +3,7 @@
 
 Choose how you feel, such as funny or a good cry, and see a short grid that fits.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who know the feeling but not the title, and music for a moment of the day

@@ -3,7 +3,7 @@
   "name": "Closed, full or not eligible",
   "section": "feedback",
   "job": "Tell people that they cannot apply or sign up here, why, and what they can do instead.",
-  "summary": "Form closed, full with other dates, waiting list, late entry, not eligible, and a second look by a person.",
+  "summary": "Form closed, full, waiting list, late entry, not eligible, a second look by a person, or not in your country.",
   "usefulness": 34,
   "aka": [
     "form closed",
@@ -24,7 +24,17 @@
     "ineligible",
     "appeal a decision",
     "request a review",
-    "mandatory reconsideration"
+    "mandatory reconsideration",
+    "not available in your country",
+    "not available here",
+    "region not supported",
+    "unsupported region",
+    "country blocked",
+    "geo-block",
+    "geo-blocked",
+    "region locked",
+    "451 page",
+    "coming soon to your country"
   ],
   "tags": [
     "closed",
@@ -32,7 +42,8 @@
     "waitlist",
     "eligibility",
     "deadline",
-    "dead end"
+    "dead end",
+    "country"
   ],
   "decide": [
     {
@@ -64,6 +75,11 @@
       "if": "The no comes from records or a judgement that may be wrong",
       "use": "ask-for-a-second-look",
       "because": "They correct the one wrong fact, and a named person decides by a date."
+    },
+    {
+      "if": "The place is the reason: the service runs in some countries and not in others",
+      "use": "not-in-your-country",
+      "because": "The guess can be corrected on the spot, and people see what works for them today."
     }
   ],
   "compare": {
@@ -116,6 +132,13 @@
         "One fact, maybe proof",
         "A person checks each",
         "Slow, may stay a no"
+      ],
+      "not-in-your-country": [
+        "The country they are in",
+        "Something that works, or a date",
+        "One choice or one field",
+        "Dates and offers per country",
+        "The guess is wrong"
       ]
     }
   },
@@ -136,7 +159,8 @@
     "A closed page that people who did apply also land on. Give them a way to their own application.",
     "Promising a place on the waiting list with no word on how likely it is.",
     "No time zone or hour with a deadline that people meet at the last minute.",
-    "Old pages that still say “opens in March” in June. Tie the text to the date."
+    "Old pages that still say “opens in March” in June. Tie the text to the date.",
+    "Guessing the country and giving no way to correct it. Travellers and company networks are guessed wrong."
   ],
   "usedIn": [
     "form-builders",
@@ -204,6 +228,30 @@
       "url": "https://www.gov.uk/mandatory-reconsideration",
       "publisher": "GOV.UK",
       "howUsed": "Ask for the decision to be looked at again within a month, then a next step that is independent. Basis for ask-for-a-second-look.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Global availability",
+      "url": "https://stripe.com/global",
+      "publisher": "Stripe",
+      "howUsed": "A list of supported countries, and “Register interest” for the others. Basis for not-in-your-country.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How many countries and regions is Netflix available in?",
+      "url": "https://help.netflix.com/en/node/14164",
+      "publisher": "Netflix Help Centre",
+      "howUsed": "Names the places where the service is not available, in one short list.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "RFC 7725: An HTTP Status Code to Report Legal Obstacles",
+      "url": "https://www.rfc-editor.org/rfc/rfc7725.html",
+      "publisher": "IETF",
+      "howUsed": "451 is the answer when a law forbids it, with an explanation in the page of who demands it.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -811,6 +859,123 @@
         "any",
         "banking",
         "hr"
+      ]
+    },
+    {
+      "id": "not-in-your-country",
+      "name": "Not available in your country",
+      "usefulness": 36,
+      "idea": "Names the country it takes you to be in, lets you correct it, and says what works there and when it opens.",
+      "bestFor": "Shops, banks, courses and apps that start in some countries and add others",
+      "avoidWhen": "The country is only one of several rules: say it on the not eligible page",
+      "tradeoffs": {
+        "gains": [
+          "A wrong guess is put right with one choice",
+          "People leave with something that works, or a date",
+          "You see where the next country is wanted"
+        ],
+        "costs": [
+          "Somebody has to keep the date and the list for each country true",
+          "The guess from the connection is wrong for travellers and company networks"
+        ]
+      },
+      "seenIn": [
+        "Stripe lists the countries it supports and lets others register interest",
+        "Netflix names the few places where it is not available"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading with the service and the country: “The free course is not open in New Zealand yet”",
+          "One sentence with the reason",
+          "“Your country”: a list with the guessed country chosen, and under it how it was guessed",
+          "A box with the date, one email field and “Tell me when it opens”",
+          "“What works in New Zealand today”: up to three things, each with price or length and a button"
+        ],
+        "flow": [
+          "Try to sign up from a country where it is not open: this page comes instead of the form, before any question",
+          "Read the country in the heading. Wrong? Choose another in the list: heading, reason, box and list change at once, the focus stays in the list",
+          "Open there: the box turns into “Apply for the free place” and the application starts with that country",
+          "Own site there: the box names it and leads to it",
+          "Otherwise write your email: the box says which address gets one message, and when",
+          "Or start one of the things that work today"
+        ],
+        "behaviour": [
+          "The country comes from the account, then the delivery address, then the connection. The line under the list says which one it was",
+          "A choice made by hand wins over the guess and is remembered",
+          "Three kinds of answer: a planned month, no plan yet (“Ask for it”, counted for each country), or an own site there",
+          "A date is a month, and is only shown when it is really planned. When it moves, everybody on the list gets a message",
+          "The email typed so far stays when the country changes",
+          "What works today is chosen for each country. An empty list is left out together with its heading",
+          "A law that forbids it: say so and by whose order, without a date. The server answers 451, not 404",
+          "Nobody is sent to another site without a press"
+        ],
+        "states": [
+          "Default: planned, with a month",
+          "No plan yet: asks for a request instead",
+          "Own site there: the way to it",
+          "Wrong guess: open in the country that was chosen",
+          "On the list: the address, and Take me off the list",
+          "Email missing or half written: the message under the field"
+        ],
+        "keyboard": [
+          "Tab: country, email, button, the things that work",
+          "Letters or arrows in the list choose a country",
+          "Enter in the email field sends"
+        ],
+        "phone": "One column. The country list uses the phone’s own picker. The button stands under the email field at full width.",
+        "a11y": [
+          "The country is in the heading, so it is read first",
+          "The new heading is read out when the country changes, and the focus does not move",
+          "After joining, the focus goes to “We will write to you”"
+        ],
+        "copy": [
+          "“The free course is not open in New Zealand yet”, not “Service unavailable in your region”",
+          "“We guessed it from your connection. If it is wrong, choose yours.”",
+          "“There is no plan for Canada yet” when there is none. No “soon”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page. In an app shop the app is simply missing there, so the web page has to say why"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“The course is not open in New Zealand yet. Shall I tell you when it opens?”"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The sentence, the country with a button to change it, and a code to leave the email on the phone"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The one message on the day it opens, with a link into the form"
+        }
+      ],
+      "alternatives": [
+        "closed-or-not-eligible-pages/not-eligible-with-alternatives",
+        "closed-or-not-eligible-pages/waiting-list-email",
+        "error-pages/not-allowed-ask"
+      ],
+      "states": [
+        "default",
+        "no-plan-yet",
+        "own-site-there",
+        "wrong-guess",
+        "on-the-list"
+      ],
+      "height": 780,
+      "width": "container",
+      "apps": [
+        "any",
+        "commerce",
+        "banking",
+        "education"
       ]
     }
   ],

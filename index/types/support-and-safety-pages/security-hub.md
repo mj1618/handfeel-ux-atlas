@@ -3,7 +3,7 @@
 
 A number to call if you have paid, then report it, check a message, or learn the signs.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks, shops, couriers and any company whose name is used by scammers.
@@ -80,3 +80,4 @@ The call button fills the width. The three tasks stand under each other.
 - [Scam practice run](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/scam-practice.md): Fill in what strangers can find about you, and get the scam they could send.
 - [Search-first help centre](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/ask-first.md) in Help centres, articles and portals: One large search field on top; the best answer appears in full while you type.
 - Alternative to [Scam check before paying](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/scam-check-before-paying.md) in Sending and asking for money: Two questions before a risky payment, then advice that fits, and a button to hold it for a day.
+- Alternative to [Is this a scam? Check it](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/is-this-a-scam.md): Hand in the message, link, number or screenshot you got and hear how likely it is a scam, and why.

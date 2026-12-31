@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel art editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--line); min-width: 0; } .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .work { display: grid; grid-template-columns: 168px minmax(0, 1fr) 208px; } .side { padding: 16px; min-width: 0; } .side + .mid + .side { border-left: 1px solid var(--line); } .mid { padding: 20px; display: grid; place-items: center; background: var(--bg); min-width: 0; border-left: 1px solid var(--line); }
+  .side h2 { margin: 0 0 8px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); } .side h2:not(:first-child) { margin-top: 20px; }
+  .tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; } .tools .ui-btn { width: 100%; min-width: 0; padding: 0; }
+  .pal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; } .pal button { position: relative; aspect-ratio: 1; min-height: 32px; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-sm); background: var(--c); cursor: pointer; } .pal button[aria-pressed="true"] { outline: 2px solid var(--primary); outline-offset: 1px; box-shadow: inset 0 0 0 2px var(--surface); }
+  .art { display: block; width: min(100%, 512px); aspect-ratio: 1; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: crosshair; outline-offset: 3px; box-shadow: 0 0 0 1px var(--line-press); } .art:focus-visible { outline: 3px solid var(--accent); }
+  .real { display: flex; align-items: flex-end; gap: 16px; } .real figure { margin: 0; text-align: center; } .real canvas { display: block; margin: 0 auto 4px; image-rendering: pixelated; } .real figcaption { font-size: 12px; line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; } .frames button { width: 100%; padding: 6px 6px 2px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); cursor: pointer; font: 500 12px/18px var(--font-ui); } .frames button[aria-pressed="true"] { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); } .frames canvas { display: block; width: 100%; aspect-ratio: 1; image-rendering: pixelated; }
+  .acts { display: flex; gap: 4px; margin-top: 8px; } .acts #play { flex: 1; } .side .ui-choice { margin-top: 10px; }
+  .foot { padding: 10px 16px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 4px 20px; justify-content: space-between; min-height: 20px; }
+  @media (max-width: 900px) { .work { grid-template-columns: 148px minmax(0, 1fr) 168px; } .side { padding: 12px; } .mid { padding: 12px; } }
+  @media (max-width: 700px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-radius: 0; } .ed__top { padding: 8px 12px; } .work { display: flex; flex-direction: column; } .mid { border: 0; order: 1; padding: 12px; } .side { order: 2; padding: 12px; } .side + .mid + .side { order: 3; border: 0; border-top: 1px solid var(--line); } .art { width: min(100%, 52vh); } .tl { display: none; } .pal { grid-template-columns: repeat(8, 1fr); } .pal button { min-height: 36px; } .tools { margin-bottom: 10px; } .side h2:not(:first-child) { margin-top: 12px; } .tl + .tools + h2 { display: none; } .frames { grid-template-columns: repeat(4, minmax(0, 1fr)); } .keysline { display: none; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Pixel art editor</h1><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-key="mod+z" data-ui-tip-side="bottom"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom"><i data-ui-icon="redo"></i></button><button class="ui-btn ui-btn--primary" id="save">Save picture</button></header>
+  <div class="work">
+    <div class="side"><h2 class="tl">Tool</h2><div class="tools" id="tools" role="group" aria-label="Tool"></div><h2>Colour</h2><div class="pal" id="pal" role="group" aria-label="Colour"></div></div>
+    <div class="mid"><canvas class="art" id="art" tabindex="0" role="application" aria-label="Sheet of 16 by 16 squares" aria-describedby="keys"></canvas></div>
+    <div class="side"><h2>Real size</h2><div class="real" id="real"></div><h2>Frames</h2><ol class="frames" id="frames"></ol><div class="acts"><button class="ui-btn" id="play"></button><button class="ui-btn ui-btn--icon" id="add" data-ui-tip="Copy this frame"><i data-ui-icon="copy"></i></button><button class="ui-btn ui-btn--icon" id="gone" data-ui-tip="Delete this frame"><i data-ui-icon="trash"></i></button></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="before"><span>Show the frame before</span></label></div>
+  </div>
+  <div class="foot ui-small ui-muted"><span id="where" class="ui-num"></span><span class="keysline">Right-click takes a colour from the sheet</span></div>
+  <p class="ui-sr" id="keys">Arrow keys go from square to square, with Shift four at a time. Space colours a square. Digits choose a colour. B pencil, E eraser, G fill, I takes the colour. Comma and full stop go through the frames.</p>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), N = 16, FR = 8, art = $('#art'), g = art.getContext('2d');
+/* The picture keeps its own colours in every theme. One letter for each square; a dot is an empty one. */
+const PAL = { k: ['Dark', '#33302e'], w: ['White', '#fdfaf4'], r: ['Red', '#c8503a'], d: ['Dark red', '#8f3427'], y: ['Yellow', '#e2ab45'], g: ['Green', '#4f8a5b'], b: ['Blue', '#3f6d9e'], s: ['Grey', '#a9a6a0'] }, KEYS = Object.keys(PAL);
+const CUP = ['..kkkkkkkkkk....', '.krrrrrrrrrrk...', '.kwrrrrrrrrdkkk.', '.kwrrrrrrrrdk..k', '.kwrrrrrrrrdk..k', '.krrrrrrrrrdk..k', '.krrrrrrrrrdkkk.', '.krrrrrrrrddk...', '..kddddddddk....', '...kkkkkkkk.....'];
+const STEAM = [['....s...s.......', '...s...s........', '...s...s........', '....s...s.......', '....s...s.......'], ['...s...s........', '...s...s........', '....s...s.......', '....s...s.......', '...s...s........'], ['...s...s........', '....s...s.......', '....s...s.......', '...s...s........', '...s...s........'], ['....s...s.......', '....s...s.......', '...s...s........', '...s...s........', '....s...s.......']];
+const cup = (i) => [...['................'], ...STEAM[i], ...CUP].join('').split(''), blank = () => Array(N * N).fill('.');
+const TOOLS = { pencil: ['Pencil', 'b', '<path d="M4 16l1-4L14 3l3 3-9 9zM12 5l3 3"/>'], eraser: ['Eraser', 'e', '<path d="M8 16l-5-5 8-8 6 6-7 7zM7 7l6 6M8 16h9"/>'], fill: ['Fill', 'g', '<path d="M9 3l7 7-6 6-7-7zM3 9h12M17 13c1 2 1.500 3 0 4-1.500-1-1-2 0-4"/>'], pick: ['Take a colour', 'i', '<path d="M12.500 4.500a2.100 2.100 0 0 1 3 3l-2 2-3-3zM9.500 5.500l5 5M11 7l-7 7v2h2l7-7"/>'] };
+let S = { frames: [0, 1, 2, 3].map(cup), at: 1 }, tool = 'pencil', ink = 'r', cur = [7, 8], focus = false, over = null, act = null, past = [], next = [], playing = null, shown = 0, before = false;
+({ empty: () => { S = { frames: [blank()], at: 0 }; }, 'frame-before': () => { before = true; S.at = 2; }, playing: () => {}, filling: () => { tool = 'fill'; ink = 'b'; S.frames = S.frames.map((f) => f.map((c) => c === 'r' ? 'b' : c)); } }[ui.state] || (() => {}))();
+const px = () => S.frames[S.at], copy = (o) => JSON.parse(JSON.stringify(o)), keep = (w) => { past.push(w || copy(S)); if (past.length > 200) past.shift(); next = []; };
+const paint = (c, f, k) => { c.width = c.height = N * k; const x = c.getContext('2d'); f.forEach((p, i) => { if (p !== '.') { x.fillStyle = PAL[p][1]; x.fillRect(i % N * k, Math.floor(i / N) * k, k, k); } }); };
+function sheet() {
+  const f = playing ? S.frames[shown] : px(), w = Math.round(art.clientWidth * Math.min(2, devicePixelRatio || 1)); if (!w) return; if (art.width !== w) art.width = art.height = w; const u = w / N, e = (n) => Math.round(n * u);
+  for (let i = 0; i < N * N; i++) { const x = i % N, y = Math.floor(i / N), X = e(x), Y = e(y), W = e(x + 1) - X, H = e(y + 1) - Y; g.fillStyle = (x + y) % 2 ? '#f1efeb' : '#fbfaf8'; g.fillRect(X, Y, W, H); if (before && !playing && S.at) { const o = S.frames[S.at - 1][i]; if (o !== '.' && o !== f[i]) { g.globalAlpha = .28; g.fillStyle = PAL[o][1]; g.fillRect(X, Y, W, H); g.globalAlpha = 1; } } if (f[i] !== '.') { g.fillStyle = PAL[f[i]][1]; g.fillRect(X, Y, W, H); } }
+  if (!playing) { g.strokeStyle = 'rgba(51,48,46,.16)'; g.lineWidth = 1; g.beginPath(); for (let i = 1; i < N; i++) { g.moveTo(e(i) + .5, 0); g.lineTo(e(i) + .5, w); g.moveTo(0, e(i) + .5); g.lineTo(w, e(i) + .5); } g.stroke(); const c = over || (focus ? cur : null); if (c) { g.lineWidth = Math.max(2, w / 220); g.strokeStyle = '#fff'; g.strokeRect(e(c[0]) - 1, e(c[1]) - 1, u + 2, u + 2); g.strokeStyle = '#33302e'; g.strokeRect(e(c[0]) - 3, e(c[1]) - 3, u + 6, u + 6); } }
+  $('#real').querySelectorAll('canvas').forEach((c) => { paint(c, f, +c.dataset.k); }); const c = over || (focus ? cur : null); $('#where').textContent = playing ? `Frame ${shown + 1} of ${S.frames.length}` : c ? `Column ${c[0] + 1}, row ${c[1] + 1}` : `${N} × ${N} squares, frame ${S.at + 1} of ${S.frames.length}`;
+}
+function draw() {
+  sheet(); $('#undo').disabled = !past.length; $('#redo').disabled = !next.length; $('#gone').disabled = S.frames.length < 2; $('#add').disabled = S.frames.length >= FR; $('#before').disabled = S.frames.length < 2; $('#before').checked = before;
+  const L = $('#frames'); while (L.children.length > S.frames.length) L.lastChild.remove(); while (L.children.length < S.frames.length) L.insertAdjacentHTML('beforeend', `<li><button data-f="${L.children.length}"><canvas></canvas><span></span></button></li>`);
+  [...L.children].forEach((li, i) => { const b = li.firstChild; paint(b.firstChild, S.frames[i], 2); b.lastChild.textContent = i + 1; b.setAttribute('aria-label', `Frame ${i + 1}`); b.setAttribute('aria-pressed', i === (playing ? shown : S.at)); });
+  document.querySelectorAll('#tools button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tool === tool)); document.querySelectorAll('#pal button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === ink && tool !== 'eraser')); $('#play').innerHTML = `${ui.icon(playing ? 'pause' : 'play')}${playing ? 'Stop' : 'Play'}`; $('#play').disabled = S.frames.length < 2;
+}
+$('#tools').innerHTML = Object.entries(TOOLS).map(([k, [n, key, d]]) => `<button class="ui-btn ui-btn--icon ui-btn--toggle" data-tool="${k}" data-ui-tip="${n}" data-ui-tip-key="${key}"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none">${d}</svg></button>`).join('');
+$('#pal').innerHTML = KEYS.map((k, i) => `<button data-c="${k}" aria-label="${PAL[k][0]}, key ${i + 1}" style="--c:${PAL[k][1]}"></button>`).join(''); $('#real').innerHTML = [1, 2, 4].map((k) => `<figure><canvas data-k="${k}" style="width:${N * k}px;height:${N * k}px" role="img" aria-label="${k === 1 ? 'Real size' : `${k} times as large`}"></canvas><figcaption>${N * k} px</figcaption></figure>`).join('');
+const inside = ([x, y]) => x >= 0 && y >= 0 && x < N && y < N, col = () => tool === 'eraser' ? '.' : ink, put = (p, c) => { if (inside(p)) px()[p[1] * N + p[0]] = c; };
+/* all squares between two places, so that a quick hand leaves no holes */
+function line(a, b, c) { let [x, y] = a; const dx = Math.abs(b[0] - x), dy = -Math.abs(b[1] - y), sx = x < b[0] ? 1 : -1, sy = y < b[1] ? 1 : -1; let e = dx + dy; for (;;) { put([x, y], c); if (x === b[0] && y === b[1]) break; const t = 2 * e; if (t >= dy) { e += dy; x += sx; } if (t <= dx) { e += dx; y += sy; } } }
+function fill([x, y], c) { const f = px(), from = f[y * N + x]; if (from === c) return false; const todo = [[x, y]]; while (todo.length) { const p = todo.pop(); if (!inside(p) || f[p[1] * N + p[0]] !== from) continue; put(p, c); todo.push([p[0] + 1, p[1]], [p[0] - 1, p[1]], [p[0], p[1] + 1], [p[0], p[1] - 1]); } return true; }
+const take = ([x, y]) => { const c = px()[y * N + x]; if (c === '.') tool = 'eraser'; else { ink = c; tool = 'pencil'; } draw(); ui.say(c === '.' ? 'Eraser' : PAL[c][0]); };
+const once = (p) => { if (tool === 'pick') { take(p); return false; } const w = copy(S), f = px(), i = p[1] * N + p[0]; if (tool === 'fill') { if (!fill(p, ink)) return false; } else { const c = f[i] === col() ? '.' : col(); if (f[i] === c) return false; put(p, c); } keep(w); draw(); return true; };
+const cell = (e) => { const r = art.getBoundingClientRect(); return [Math.floor((e.clientX - r.left) / r.width * N), Math.floor((e.clientY - r.top) / r.height * N)]; };
+art.addEventListener('contextmenu', (e) => e.preventDefault());
+art.addEventListener('pointerdown', (e) => {
+  if (act) return; stop(); focus = false; const p = cell(e); if (!inside(p)) return; if (e.button === 2) { take(p); return; } if (e.button) return; e.preventDefault(); art.focus({ preventScroll: true }); focus = false; cur = p; if (tool === 'fill' || tool === 'pick') { once(p); return; }
+  art.setPointerCapture(e.pointerId); const w = copy(S), c = tool === 'pencil' && px()[p[1] * N + p[0]] === ink ? '.' : col(); /* pressing a square that has the colour already empties it */ act = { p: e.pointerId, w, c, last: p }; put(p, c); draw();
+});
+art.addEventListener('pointermove', (e) => { const p = cell(e); if (e.pointerType !== 'touch') over = inside(p) ? p : null; if (act?.p === e.pointerId) { for (const q of (e.getCoalescedEvents?.() || []).concat(e)) { const c = cell(q); line(act.last, c, act.c); act.last = c; } draw(); } else sheet(); });
+const up = (e) => { if (act?.p !== e.pointerId) return; const a = act; act = null; if (e.type === 'pointercancel') S = a.w; else if (JSON.stringify(S) !== JSON.stringify(a.w)) keep(a.w); draw(); }; art.addEventListener('pointerup', up); art.addEventListener('pointercancel', up); art.addEventListener('pointerleave', () => { over = null; sheet(); });
+art.addEventListener('focus', () => { focus = art.matches(':focus-visible'); sheet(); }); art.addEventListener('blur', () => { focus = false; sheet(); });
+const word = ([x, y]) => { const c = px()[y * N + x]; return `Column ${x + 1}, row ${y + 1}, ${c === '.' ? 'empty' : PAL[c][0].toLowerCase()}`; };
+document.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === 'Escape' && act) { S = act.w; act = null; draw(); return; } const t = e.target;
+  if (t === art) { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { e.preventDefault(); stop(); focus = true; over = null; const n = e.shiftKey ? 4 : 1; cur = [Math.max(0, Math.min(N - 1, cur[0] + d[0] * n)), Math.max(0, Math.min(N - 1, cur[1] + d[1] * n))]; sheet(); ui.say(word(cur)); return; } if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); stop(); focus = true; over = null; once(cur); sheet(); ui.say(word(cur)); return; } }
+  if (KEYS[+e.key - 1]) { ink = KEYS[+e.key - 1]; if (tool !== 'fill') tool = 'pencil'; draw(); ui.say(PAL[ink][0]); return; } const k = Object.keys(TOOLS).find((n) => TOOLS[n][1] === e.key.toLowerCase()); if (k) { tool = k; draw(); ui.say(TOOLS[k][0]); return; } if (e.key === ',' || e.key === '.') { stop(); go((S.at + (e.key === '.' ? 1 : -1) + S.frames.length) % S.frames.length); }
+});
+const go = (i) => { S.at = i; draw(); ui.say(`Frame ${i + 1} of ${S.frames.length}`); };
+$('#tools').onclick = (e) => { const b = e.target.closest('[data-tool]'); if (b) { tool = b.dataset.tool; draw(); } }; $('#pal').onclick = (e) => { const b = e.target.closest('[data-c]'); if (b) { ink = b.dataset.c; if (tool !== 'fill') tool = 'pencil'; draw(); } };
+$('#frames').onclick = (e) => { const b = e.target.closest('[data-f]'); if (b) { stop(); go(+b.dataset.f); } }; $('#add').onclick = () => { stop(); keep(); S.frames.splice(S.at + 1, 0, [...px()]); S.at++; draw(); ui.say(`Frame ${S.at + 1} added, a copy of the one before`); }; $('#gone').onclick = () => { stop(); keep(); S.frames.splice(S.at, 1); S.at = Math.min(S.at, S.frames.length - 1); draw(); ui.toast('Frame deleted', { action: 'Undo', onAction: () => step(past, next) }); };
+$('#before').onchange = (e) => { before = e.target.checked; stop(); draw(); };
+function stop() { if (!playing) return; clearInterval(playing); playing = null; S.at = Math.min(shown, S.frames.length - 1); draw(); } function play() { shown = S.at; playing = setInterval(() => { if (hf.paused) return; shown = (shown + 1) % S.frames.length; draw(); }, 250); draw(); } $('#play').onclick = () => (playing ? stop() : play());
+const step = (a, b) => { stop(); if (!a.length) return; b.push(copy(S)); S = a.pop(); draw(); }; $('#undo').onclick = () => step(past, next); $('#redo').onclick = () => step(next, past);
+/* all frames side by side, one square is one pixel */
+$('#save').onclick = () => { const n = S.frames.length, c = document.createElement('canvas'), x = c.getContext('2d'); c.width = N * n; c.height = N; S.frames.forEach((f, j) => { const o = document.createElement('canvas'); paint(o, f, 1); x.drawImage(o, j * N, 0); }); c.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'cup.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); ui.toast(`Saved, ${c.width} × ${N} px${n > 1 ? `, ${n} frames side by side` : ''}`, { kind: 'good' }); }); };
+new ResizeObserver(sheet).observe(art); draw(); if (ui.state === 'default') { over = [9, 9]; sheet(); } if (ui.state === 'playing') play();
+</script>
+</body>
+</html>

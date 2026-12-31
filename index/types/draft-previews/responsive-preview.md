@@ -3,7 +3,7 @@
 
 Press Phone, Tablet or Desktop, or drag the edge, to see the page at that width.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Page builders, theme editors, email editors and every tool where the layout can change
@@ -81,5 +81,5 @@ The switch fills the width. A phone page is shown at about 87%, a desktop page a
 - [Section-based page builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/section-builder.md) in Page builders and publishing: Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
 - [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
 - Alternative to [Theme settings with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/theme-settings-live-preview.md) in Website settings and menus: Colours, fonts and header at the left, your real website at the right. It changes as you choose.
+- Alternative to [Colour blindness preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews/as-others-see-the-colours.md): The page as people with other colour vision see it, and which colours can no longer be told apart.
 - Alternative to [Clickable prototype](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews/clickable-prototype.md): Drawn screens in a phone frame that you press through; places that work light up.
-- Alternative to [Changes for one screen width](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/changes-for-one-width.md) in Page builders and publishing: Desktop, tablet or phone is chosen at the top. What you change then counts for that width only, with a mark.

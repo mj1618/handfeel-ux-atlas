@@ -3,7 +3,7 @@
 
 Large temperature and one sentence on top, then the next 24 hours, then ten days.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The weather page of an app, a town, a hotel or a news site, for people with no special need.
@@ -88,4 +88,5 @@ One column. The sentence goes below the temperature, the three facts in one row,
 - [Weather cards (one per measure)](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/weather-cards.md): One card for rain, wind, UV or sunset, each with its answer; choose and order them yourself.
 - [Ten-day forecast (bars on one scale)](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/ten-day-list.md): One row per day; a bar from lowest to highest temperature, all on the same scale.
 - [Rain map (radar, map first)](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/rain-map.md): Play the rain across the map; a card says when it reaches your place and for how long.
+- Alternative to [Weather warnings by level and time](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/warnings-by-level-and-time.md): One row per warning, worst first: its level, a bar from start to end, and what to do.
 - Alternative to [Hourly graph (meteogram)](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts/hourly-graph.md): Temperature line, rain bars and wind arrows on one time line; point at an hour to read it.

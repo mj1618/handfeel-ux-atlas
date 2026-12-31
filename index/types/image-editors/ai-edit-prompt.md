@@ -3,7 +3,7 @@
 
 Write what should change. Three new versions appear beside the original.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketing pictures, listings with clutter, trying another colour or mood
@@ -82,4 +82,4 @@ Two by two below the field. Buttons stand in a bar at the bottom.
 - [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
 - Alternative to [AI product photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/product-in-a-scene.md) in AI generators: Start with a photo of your item and choose or describe a scene. Only what is around it changes.
 - Alternative to [Select one thing in a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/select-one-thing-in-a-photo.md): Click a thing, scribble over it or name it. Its outline is found and only that part changes.
-- Alternative to [Text to video](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music/text-to-video.md) in AI video and music makers: Describe a clip in one box. Then say what to change, and each change is a new version.
+- Alternative to [Expand the picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/expand-the-picture.md): Drag the edges outwards; the empty part is filled in, with three versions to choose from.

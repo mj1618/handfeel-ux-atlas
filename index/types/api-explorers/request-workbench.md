@@ -3,7 +3,7 @@
 
 Your saved requests on the left. Type any address and body, press Send, and read the answer.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Developers, testers and support engineers who send requests every day.
@@ -84,3 +84,4 @@ The list opens over the whole screen from a menu button. Address, Send, body and
 - [Request log with detail panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/request-log.md) in Logs, errors and traces: One line per request. Press one to see beside it what was sent, what came back and why.
 - [Database browsers](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md): Look into the tables of a database and change rows with care.
 - Alternative to [Sandbox with test scenarios](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers/test-scenarios.md): Pick the result you want to see, such as a declined card, and run the request that causes it.
+- Alternative to [Webhook tester with a live list](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers/see-what-arrives.md): Copy a test address and watch each message arrive. Open one, and send it on to your own code.

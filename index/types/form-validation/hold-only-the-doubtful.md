@@ -3,7 +3,7 @@
 
 Good rows are sent; the few that look wrong wait in a list for your answer.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md
 Rebuild it with the product's own components. 
 
 - Best for: Batches of invoices, payments, messages or imported rows where each stands alone.

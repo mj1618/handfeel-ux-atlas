@@ -3,7 +3,7 @@
 
 Delete words in the transcript and they are cut from the video.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Talks, lessons, interviews, screen recordings and calls, edited by people who are not film editors

@@ -3,7 +3,7 @@
  "name": "Releases, rollbacks and test versions",
  "section": "data-display",
  "job": "Put a version out, try it with a few people and go back if it fails.",
- "summary": "Deploy or publish, return to an earlier version, invite testers, and get in with a code.",
+ "summary": "Deploy or publish, hold for approval, return to an earlier version, invite testers, and get in with a code.",
  "usefulness": 36,
  "aka": [
   "deploy a project",
@@ -29,7 +29,15 @@
   "reference number",
   "tester invite",
   "early access",
-  "waitlist"
+  "waitlist",
+  "release approval",
+  "release approval gate",
+  "manual gate",
+  "change approval",
+  "approve deploy",
+  "deployment approval",
+  "promote to production",
+  "required reviewers"
  ],
  "tags": [
   "releases",
@@ -73,6 +81,11 @@
    "if": "More people want in than you can take, and you want to choose",
    "use": "request-access",
    "because": "Two or three questions sort them, and a date replaces an endless waiting list."
+  },
+  {
+   "if": "A mistake is costly, or the rules ask for a second person before anything goes live",
+   "use": "held-until-approved",
+   "because": "The version waits at a gate with its checks and names, and the last yes puts it live."
   }
  ],
  "compare": {
@@ -140,6 +153,14 @@
     "Change or take off",
     "Very good",
     "Low, plus somebody who decides"
+   ],
+   "held-until-approved": [
+    "Team, before it goes live",
+    "May this go out?",
+    "Read, say yes",
+    "Stop within 10 seconds, or back",
+    "Very good, also in chat",
+    "High: checks, rights, messages"
    ]
   }
  },
@@ -163,7 +184,8 @@
   "\"Invalid code\" for everything. Unknown, used and ended need different help.",
   "A waiting list without a date. People ask support instead.",
   "Testers who cannot get back to the normal version.",
-  "Counting invitations as testers. Show who really used it."
+  "Counting invitations as testers. Show who really used it.",
+  "Asking for a yes without showing what is wrong with the version. People then press yes to everything."
  ],
  "usedIn": [
   "app-builders"
@@ -174,7 +196,9 @@
   "change-history",
   "plugin-managers",
   "team-members",
-  "sign-up"
+  "sign-up",
+  "approvals",
+  "release-planning"
  ],
  "sources": [
   {
@@ -254,6 +278,30 @@
    "url": "https://github.com/alphagov/govuk-design-system/discussions/6228",
    "publisher": "GOV.UK Design System community",
    "howUsed": "Testers are found by email, by calls for people or through professional networks; keep the way back to the old service. Used for tester-invite and request-access.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Reviewing deployments",
+   "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/review-deployments",
+   "publisher": "GitHub",
+   "howUsed": "Approve and deploy or reject with a comment, no approval of your own, bypass with a reason",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Deployment approvals",
+   "url": "https://docs.gitlab.com/ci/environments/deployment_approvals/",
+   "publisher": "GitLab",
+   "howUsed": "Several rules, one approval per person, blocked until all are given",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Pipeline deployment approvals",
+   "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/approvals?view=azure-devops",
+   "publisher": "Microsoft",
+   "howUsed": "Checks that must be satisfied before a stage starts",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -593,7 +641,12 @@
     "rolled-back",
     "did-not-start"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "releases/held-until-approved",
+     "as": "alternative"
+    }
+   ],
    "path": "web/data-display/releases/version-list-roll-back.html",
    "preview": "web/data-display/releases/previews/version-list-roll-back.jpg",
    "previewSize": [
@@ -1046,6 +1099,134 @@
     578
    ],
    "previewPhone": "web/data-display/releases/previews/request-access-phone.jpg"
+  },
+  {
+   "origin": "sourced",
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "id": "held-until-approved",
+   "name": "Release approval gate",
+   "usefulness": 29,
+   "height": 720,
+   "idea": "The version waits with its checks, open problems and who still has to say yes, on the page or in chat.",
+   "bestFor": "Payments, health, shops in high season: teams where a second person has to look before customers do.",
+   "avoidWhen": "Versions go out many times a day and going back takes a minute: a gate only slows that down.",
+   "tradeoffs": {
+    "gains": [
+     "Everybody sees what it waits for, and for whom",
+     "The decision is made with checks and problems in view",
+     "A yes can be given from the message, without opening the page"
+    ],
+    "costs": [
+     "One absent person holds everybody up: name two for each role",
+     "People get used to pressing yes when it is asked too often"
+    ]
+   },
+   "seenIn": [
+    "GitHub Actions environments",
+    "GitLab protected environments",
+    "Azure Pipelines"
+   ],
+   "spec": {
+    "anatomy": [
+     "Title says what it waits for: \"Counter 4.19 waits for your yes\", then what is in it and what is live now",
+     "Five stages: Built, Tested, On the test site, Approval, Live",
+     "Left: checks. First those that must pass, then warnings and open problems, each with its limit or how bad it is",
+     "Right: \"Has to say yes: 2 of 3\", person, role, yes with time, or Remind",
+     "A box with the decision: what the yes will do, Approve and go live, Say no, When, Same in chat",
+     "In chat: a card with the same title, three lines of facts, Approve and go live, Say no"
+    ],
+    "flow": [
+     "A build passes its tests, and the people named get a message",
+     "Open the page, or read the card in chat",
+     "Look at the open problem",
+     "Press Approve and go live",
+     "Ten seconds with Stop, then it goes live",
+     "Or Say no with one sentence, which goes to the person who built it"
+    ],
+    "behaviour": [
+     "One yes is needed for each role, not for each person. One person counts once, even with two roles",
+     "Whoever built the version cannot say yes to it, and sees who can",
+     "While a check that must pass has failed, nobody can say yes. Skipping it needs the right to do so and a reason, which is kept in the list",
+     "A new build takes back every yes and asks again",
+     "The button says what it does: Approve when others are still missing, Approve and go live for the last one",
+     "When: at once, at a set time, or when the builder presses the button",
+     "A yes can be taken back until it goes live",
+     "Page and chat are the same thing: a yes in one changes the other within a second, and the card loses its buttons",
+     "The version before is kept, and one press brings it back",
+     "One reminder per person and hour"
+    ],
+    "states": [
+     "default: your yes is the last one missing",
+     "check-failed: held, run again or skip with a reason",
+     "message: the same in the team chat",
+     "live: with Back to 4.18",
+     "said-no: the reason, and the old version stays",
+     "own-release: you built it, so somebody else decides"
+    ],
+    "keyboard": [
+     "Tab to the buttons of the decision, Enter presses",
+     "After a yes the focus is on Stop",
+     "In Say no the focus starts in the reason"
+    ],
+    "phone": "The decision comes right below the stages, checks and people follow. Buttons are half the width each. Questions are sheets.",
+    "a11y": [
+     "The stages are a list, the present one has aria-current",
+     "The decision box is a polite live region",
+     "Every mark has words: passed, failed, yes with time"
+    ],
+    "copy": [
+     "\"Approve and go live\", not \"Approve\", when it is the last yes",
+     "\"4.18 stays live\" after every no",
+     "\"You built this version, so somebody else has to say yes\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "chat",
+     "ref": "",
+     "how": "The card with the facts and both buttons"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A notice that opens on the decision"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Name of the version, checks passed or not, Yes and No"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "The same facts, with a link to the page: no button that works without signing in"
+    }
+   ],
+   "alternatives": [
+    "release-planning/go-no-go-checklist",
+    "approvals/any-order-together",
+    "error-tracking/pipeline-graph",
+    "version-list-roll-back"
+   ],
+   "states": [
+    "default",
+    "check-failed",
+    "message",
+    "live",
+    "said-no",
+    "own-release"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/releases/held-until-approved.html",
+   "preview": "web/data-display/releases/previews/held-until-approved.jpg",
+   "previewSize": [
+    944,
+    655
+   ],
+   "previewPhone": "web/data-display/releases/previews/held-until-approved-phone.jpg"
   }
  ],
  "created": "2026-12-31",

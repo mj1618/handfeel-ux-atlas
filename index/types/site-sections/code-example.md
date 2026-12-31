@@ -69,4 +69,4 @@ Heading, command, then code. The code scrolls sideways inside its box, never the
 
 - [Code beside its result](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-sections/code-beside-result.md): Edit the code on the left and the real thing on the right changes while you type.
 - [Code blocks and snippets](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md): Let someone read, copy and adapt code.
-- [API explorers](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md): Try a request on the page and copy the code.
+- [API explorers](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md): Try a request on the page, copy the code, or see what another system sends you.

@@ -3,7 +3,7 @@
 
 One order in several parcels: each has its own date, progress and contents.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md
 Rebuild it with the product's own components. 
 
 - Best for: Orders that leave from different places or on different days: furniture, groceries, wholesale, spare parts.
@@ -90,6 +90,7 @@ Cards take the full width and the tracker in an open card runs down. The item li
 - [Two-part status badge](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels/several-parts-of-one-state.md) in Status badges and tags: Two statuses in one badge: payment on the left, delivery on the right.
 - [Shared event across timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/one-thing-many-histories.md) in Activity and timelines: One email or call shows on several records, with links to each of them.
 - Alternative to [Order grouped by parcel](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages/order-by-parcel.md) in Order detail pages: Each parcel is a block with its own arrival day, steps, items and tracking number.
+- Alternative to [Process flow with branches](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/process-with-branches.md): Steps as cards joined by lines: they split, run side by side and meet again, each with its state.
 
 ## Tested by agents, not by people
 

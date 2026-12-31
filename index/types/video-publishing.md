@@ -4,7 +4,7 @@
 Give a video or live stream a title, a picture and an audience, check it, and put it out.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: video upload, publish video, upload details, go live, live stream setup, broadcast studio, start a broadcast, schedule live stream, stream key, stream health, health check, go live check, copyright check, video thumbnail, choose thumbnail, thumbnail picker, thumbnail selector, poster frame, poster image, cover frame, video cover, custom thumbnail, upload thumbnail.
+9 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: video upload, publish video, upload details, go live, live stream setup, broadcast studio, start a broadcast, schedule live stream, stream key, stream health, health check, go live check, copyright check, video thumbnail, choose thumbnail, thumbnail picker, thumbnail selector, poster frame, poster image, cover frame, video cover, custom thumbnail, upload thumbnail, lower third, broadcast graphics, stream overlay, live graphics, name strip, scoreboard overlay, match overlay, stream alerts, on-screen graphics.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the stream has a date and people should come: **Schedule a live stream** (`schedule-live-stream`). There is a link to share at once, and a page that counts down.
 - If videos may contain music or clips of others: **Copyright check before publishing** (`copyright-check`). It shows the exact seconds and four ways out.
 - If a team sends from its own streaming software or camera desk: **Stream key and stream health** (`stream-key-and-health`). Address, key and a warning before viewers notice.
+- If viewers should see who speaks, the score or a question from the chat: **Names and scores over the live picture** (`names-and-scores-over-the-picture`). All is written before the start. On air it takes one press and leaves by itself.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Schedule a live stream | Live, on a date | Title, day and time | Nobody presses Go live | No | Good | Low: page, reminders |
 | Copyright check before publishing | Recorded video with music | The song that was found | Wrong match | No | Good | Very high: matching sound |
 | Stream key and stream health | Live from own software | Address and key | Key gets into wrong hands | In the software | Poor, desk work | High: live video in |
+| Names and scores over the live picture | Live, with names or a score | The picture and what is on it | Old name stays on | Named, not managed | Good: picture stays on top | High: layers in the live picture |
 
 ## Options
 
@@ -73,6 +75,11 @@ Shows which seconds belong to somebody else, and lets you swap, remove or cut th
 Copy an address and a key into your streaming software, wait for the picture, go live. Best for: Teams with their own streaming software, cameras or a sound desk: events, sport, churches. Avoid when: People only have a laptop. A key is one more thing to get wrong.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/stream-key-and-health.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/previews/stream-key-and-health.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/previews/stream-key-and-health-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/stream-key-and-health.html)
 
+### 9. Names and scores over the live picture (`names-and-scores-over-the-picture`)
+
+Name strips, a score and viewer messages, ready before the start. One press shows or removes them. Best for: Talks, matches, quizzes and church services: one person looks after what stands over the picture. Avoid when: One person talks for five minutes. A name in the title is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/names-and-scores-over-the-picture.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/previews/names-and-scores-over-the-picture.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/previews/names-and-scores-over-the-picture-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/names-and-scores-over-the-picture.html)
+
 ## Pitfalls
 
 - A Publish button that does nothing until the upload is done. Let people press it early and say when it goes out.
@@ -86,6 +93,8 @@ Copy an address and a key into your streaming software, wait for the picture, go
 - Showing the stream key openly on a screen that may be shared.
 - "Bitrate too low" without saying which setting to change.
 - A cover chosen at full size. In a list it is a hundred pixels wide: show it that small while choosing.
+- A name that stays on after the person has stopped speaking. Let it leave by itself.
+- Trying a text on air. Show it to the host first, with a clear sign that viewers do not see it.
 
 ## Often used with it
 

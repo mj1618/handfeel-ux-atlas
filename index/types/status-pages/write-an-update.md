@@ -3,7 +3,7 @@
 
 For the team: choose the stage, adapt the ready text, and see the page as readers will.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Whoever is on duty while something is broken, often not the person who repairs it.

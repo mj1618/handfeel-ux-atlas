@@ -395,8 +395,8 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Course comparison `course-comparison` | component | 27 | mapped |  | 0 of 2 | Puts a few degrees or courses side by side: fees, length, entry grades and jobs |
 | Coworking space website `coworking-website` | page | 27 | built | `coworking-and-storage-websites` | 3 of 3 | Whole site: desks, prices, tour, events |
 | Driving school website `driving-school-website` | page | 27 | mapped |  | 1 of 2 | Whole site: lessons, packages, prices, tests |
-| Financial adviser website `financial-adviser-website` | page | 27 | mapped |  | 0 of 2 | Whole site: services, approach, fees, meeting |
-| Related service prompt `intervention-banner` | component | 27 | mapped |  | 0 of 2 | Offers the next service that fits the page being read |
+| Financial adviser website `financial-adviser-website` | page | 27 | built | `adviser-websites` | 1 of 3 | Whole site: services, approach, fees, meeting |
+| Related service prompt `intervention-banner` | component | 27 | built | `banners` | 1 of 2 | Offers the next service that fits the page being read |
 | New here page `new-visitor-page` | page | 27 | built | `local-business-pages` | 1 of 3 | What to expect the first time at a gym, church, clinic or class |
 | Career guide page `occupation-guide-page` | page | 27 | mapped |  | 0 of 2 | What a job is like, what it pays, what to learn, and courses that lead to it |
 | Open day page `open-day-page` | page | 27 | built | `school-and-club-websites` | 2 of 3 | Dates to visit a school or place, with sign-up |
@@ -405,7 +405,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | New development website `property-developer-website` | page | 27 | mapped |  | 0 of 2 | One project: homes, plans, place, progress, enquiry |
 | Roofer website `roofer-website` | page | 27 | built | `trades-websites` | 2 of 3 | Repairs, new roofs, proof, inspection |
 | Tourist attraction website `tourist-attraction-website` | page | 27 | built | `leisure-and-attraction-websites` | 2 of 2 | What to see, tickets, times and the way there |
-| Skippable video ad `video-ad` | component | 27 | mapped |  | 0 of 3 | An ad before or inside a video, with skip and time left |
+| Skippable video ad `video-ad` | component | 27 | built | `advert-slots` | 1 of 4 | An ad before or inside a video, with skip and time left |
 | Appliance and phone repair website `appliance-repair-website` | page | 26 | built | `repair-bookings` | 2 of 2 | Brand, fault, price, booking |
 | Bookshop website `bookshop-website` | page | 26 | built | `book-toy-and-sports-shops` | 2 of 2 | Whole site: books, staff picks, events |
 | Car wash and detailing website `car-wash-website` | page | 26 | built | `services-pages` | 3 of 4 | Whole site: packages, prices, booking |
@@ -424,7 +424,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Sports shop website `sports-shop-website` | page | 26 | built | `book-toy-and-sports-shops` | 2 of 2 | Whole site: by sport, size help |
 | Tattoo studio website `tattoo-studio-website` | page | 26 | mapped |  | 1 of 3 | Whole site: artists, styles, enquiry with idea |
 | Toy and baby shop website `toy-baby-shop-website` | page | 26 | built | `book-toy-and-sports-shops` | 2 of 2 | Whole site: by age, safety, gift list |
-| Animal shelter website `animal-shelter-website` | page | 25 | mapped |  | 1 of 2 | Whole site: animals to adopt, give, volunteer |
+| Animal shelter website `animal-shelter-website` | page | 25 | built | `charity-websites` | 2 of 3 | Whole site: animals to adopt, give, volunteer |
 | Commercial art gallery website `art-gallery-website` | page | 25 | built | `cinema-and-theatre-websites` | 1 of 3 | Whole site: shows, artists, works, enquiry |
 | Campsite website `campsite-website` | page | 25 | mapped |  | 0 of 2 | Whole site: pitches, map, prices, booking |
 | Carpenter and joiner website `carpenter-website` | page | 25 | built | `trades-websites` | 1 of 3 | Whole site: work, wood, made to order |
@@ -436,13 +436,13 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Garden centre and plant shop website `garden-centre-website` | page | 25 | built | `garden-and-pet-shops` | 3 of 3 | Whole site: plants, care tips, delivery |
 | Laundry and dry cleaning website `laundry-website` | page | 25 | reviewed | `local-business-pages` | 2 of 2 | Pick-up, prices per piece, booking |
 | Martial arts and dance school website `martial-arts-website` | page | 25 | built | `class-and-studio-websites` | 2 of 3 | Whole site: styles, levels, timetable, trial |
-| Mortgage broker website `mortgage-broker-website` | page | 25 | mapped |  | 1 of 2 | Whole site: calculator, kinds of loan, first talk |
+| Mortgage broker website `mortgage-broker-website` | page | 25 | built | `adviser-websites` | 2 of 3 | Whole site: calculator, kinds of loan, first talk |
 | Night club and live venue website `nightclub-website` | page | 25 | built | `local-business-pages` | 1 of 3 | Whole site: line-up, tickets, tables, rules |
 | Optician website `optician-website` | page | 25 | built | `clinic-websites` | 2 of 3 | Whole site: eye tests, frames, booking |
 | Showreel section `showreel-section` | section | 25 | built | `videos-in-pages` | 1 of 1 | A fast film of past work, playing silently until opened |
 | Self storage website `storage-website` | page | 25 | built | `coworking-and-storage-websites` | 3 of 3 | Whole site: sizes, prices, access, reserve |
 | Swimming pool and leisure centre website `swimming-pool-website` | page | 25 | built | `leisure-and-attraction-websites` | 2 of 2 | Opening times per pool, lessons, prices, how busy |
-| Travel blog `travel-blog` | page | 25 | mapped |  | 0 of 3 | Whole site: places on a map, stories, tips |
+| Travel blog `travel-blog` | page | 25 | built | `blog-index-pages` | 1 of 4 | Whole site: places on a map, stories, tips |
 | Auction house website `auction-website` | page | 24 | mapped |  | 0 of 3 | Whole site: sales, lots, bids, results |
 | Shaped section divider `brand-divider-shape` | element | 24 | mapped |  | 0 of 10 | An edge that is not straight between two bands |
 | Car brand website `car-brand-website` | page | 24 | mapped |  | 0 of 2 | Models, build your own, test drive |
@@ -456,7 +456,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Pest control website `pest-control-website` | page | 24 | mapped |  | 0 of 1 | Find the pest, safety, price, call |
 | Planning alerts for my area `planning-alerts-by-area` | flow | 24 | mapped |  | 0 of 3 | Mail me when a new plan or public notice appears near an address |
 | Political campaign website `political-campaign-website` | page | 24 | mapped |  | 0 of 2 | Whole site: person, issues, events, give, volunteer |
-| Radio and TV station website `radio-tv-website` | page | 24 | mapped |  | 0 of 2 | Whole site: listen live, shows, hosts, schedule |
+| Radio and TV station website `radio-tv-website` | page | 24 | built | `streaming-homes` | 1 of 2 | Whole site: listen live, shows, hosts, schedule |
 | Research group and lab website `science-lab-website` | page | 24 | mapped |  | 0 of 2 | People, papers, projects and open places |
 | Security firm website `security-firm-website` | page | 24 | reviewed | `landing-pages` | 1 of 2 | Whole site: guards, alarms, quote |
 | Tag cloud `tag-cloud` | component | 24 | built | `pattern-charts` | 1 of 7 | Words sized by how often they are used |

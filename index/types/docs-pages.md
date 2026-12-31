@@ -3,8 +3,8 @@
 
 Find the exact piece I need, copy it, and get back to work.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: docs-pages/open-in-your-assistant, docs-pages/pages-that-know-the-reader.
-7 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: developer docs, API docs, API reference, technical documentation, product documentation, docs site, user manual, how-to guide, quickstart, tutorial page, command reference, how-to page, docs layout, tutorial with code, developer documentation, code walkthrough, cookbook, man page, documentation site, adaptive content, personalised docs, docs by plan, docs by role, conditional content, ask ChatGPT about this, copy page for AI, open in AI app, copy as Markdown, llms.txt, contextual menu.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: docs-pages/version-menu, docs-pages/open-in-your-assistant, docs-pages/error-code-pages, docs-pages/pages-that-know-the-reader.
+9 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: developer docs, API docs, API reference, technical documentation, product documentation, docs site, user manual, how-to guide, quickstart, tutorial page, command reference, how-to page, docs layout, tutorial with code, developer documentation, code walkthrough, cookbook, man page, documentation site, adaptive content, personalised docs, docs by plan, docs by role, conditional content, ask ChatGPT about this, copy page for AI, open in AI app, copy as Markdown, llms.txt, contextual menu, version switcher, version picker, API version picker, docs version dropdown, versioned docs, version selector, error code reference, error codes, error dictionary, error lookup, error code list, troubleshooting codes.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If first-time users must get something running before they will read anything: **Step-by-step tutorial with code pane** (`step-by-step-tutorial-with-code-pane`). There is always a complete file to run. Link it from the top of the docs, and link from it to the reference.
 - If readers are signed in, and plans or versions differ in what they can do: **Docs that adapt to the reader** (`pages-that-know-the-reader`). Nobody reads a part they cannot use, and examples run without editing. Add it to three columns.
 - If readers already ask an assistant, and paste your pages into it: **Open the page in your AI assistant** (`open-in-your-assistant`). It gets the right page as clean text. Add it to any of the other layouts.
+- If several versions are in use at the same time: **Version menu in the docs** (`version-menu`). People stay on the page and see what is different for them. Add it to any of the layouts.
+- If people arrive with a code from an error message: **Error code reference** (`error-code-pages`). They paste it and get the likely cause first. Link every message to its code.
 
 ## Compare
 
@@ -23,8 +25,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Three-column docs | Page tree, text and page contents | Page list or search | Hundreds of pages | Fair: order is there, no guidance | Two menus, but few presses | Medium: the tree needs care |
 | Two-column API reference | Explanation with its request beside it | Same place as the call | Dozens of calls | Poor: no order to follow | Code drops under the text | Low when generated from code |
+| Version menu in the docs | The version, and what differs | As in the layout around it | As many as the docs | Fair: they must know theirs | Versions in a sheet from below | High: every part has versions |
 | How-to page (task recipe) | The answer, then the code | Search, or folded lists below | One question a page | Poor: you must know the question | Best: answer without scrolling | High: many pages repeat facts |
 | Open the page in your AI assistant | A docs page, menu at title | Ask for it | As many as the docs | Good: ask in own words | Full-width button, menu from below | Low: text comes from pages |
+| Error code reference | A field for the message | Not here: finds codes | One page for each code | Good: starts from the message | One column, list or code | Medium: causes from support cases |
 | Docs that adapt to the reader | Text cut to your plan | Page list, without what you lack | Hundreds of pages | Good: nothing irrelevant | One column, account line on top | High: a rule for every part |
 | Single-page manual | Contents beside section 1 | Contents, or the exact word | About 15 to 20 sections | Fair: reads from top to bottom | Contents and find always at hand | Lowest: one file |
 | Step-by-step tutorial with code pane | Step 1 and the whole file | Link or search opens a drawer | One result in 4–7 steps | Best: guided to a result | Good: new lines inside each step | Highest: retest after every release |
@@ -41,27 +45,37 @@ All pages on the left, the text in the middle, this page's contents on the right
 The explanation on the left, the matching request and response on the right. Best for: APIs and tools with many calls, for people who know what they want and need the exact form. Avoid when: The subject is ideas, background or a first start, where there is no example for most paragraphs. In the test: Dense and fast when you know what you want. Nothing says where to start.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/two-column-api-reference.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/previews/two-column-api-reference.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/previews/two-column-api-reference-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/two-column-api-reference.html)
 
-### 3. How-to page (task recipe) (`task-recipe-page`)
+### 3. Version menu in the docs (`version-menu`)
+
+Choose the version you use. You stay on the same page, and what differs there is marked. Best for: APIs, libraries and programs of which several versions are in use at the same time. Avoid when: Everybody always has the newest version. A list of changes is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/version-menu.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/previews/version-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/previews/version-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/version-menu.html)
+
+### 4. How-to page (task recipe) (`task-recipe-page`)
 
 One question per page: the working answer first, the explanation below it. Best for: Questions that arrive from search engines, support replies and chat, and jobs people repeat with other values. Avoid when: People need to learn the subject or see everything that is possible. In the test: The quickest page there is when it is your question. For anything else it is a search box.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/task-recipe-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/previews/task-recipe-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/previews/task-recipe-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/task-recipe-page.html)
 
-### 4. Open the page in your AI assistant (`open-in-your-assistant`)
+### 5. Open the page in your AI assistant (`open-in-your-assistant`)
 
 A menu at the title sends the page to the reader’s own assistant, or copies it as plain text. Best for: Docs for developers and other readers who already work with an assistant. Avoid when: The docs are secret, or the page is short enough to read in a minute.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/open-in-your-assistant.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/previews/open-in-your-assistant.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/previews/open-in-your-assistant-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/open-in-your-assistant.html)
 
-### 5. Docs that adapt to the reader (`pages-that-know-the-reader`)
+### 6. Error code reference (`error-code-pages`)
+
+Paste a code or a whole error message: what it means, the usual causes in order, and each fix. Best for: APIs, programs and machines that show a code when something fails. Avoid when: Your messages can say what to do themselves. Then no code needs looking up.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/error-code-pages.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/previews/error-code-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/previews/error-code-pages-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/error-code-pages.html)
+
+### 7. Docs that adapt to the reader (`pages-that-know-the-reader`)
 
 Signed-in readers see only what their plan and version have, with their own key in the examples. Best for: Products with several plans, versions or roles, whose readers are usually signed in. Avoid when: Most readers are not customers yet, or everybody has the same product.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/pages-that-know-the-reader.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/previews/pages-that-know-the-reader.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/previews/pages-that-know-the-reader-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/pages-that-know-the-reader.html)
 
-### 6. Single-page manual (`single-page-manual`)
+### 8. Single-page manual (`single-page-manual`)
 
 The whole manual on one page, with a contents list and a search inside it. Best for: Small and middle-sized tools of up to about 20 parts, command references, house rules, anything read offline. Avoid when: There are hundreds of pages, or several kinds of reader who should not see each other's parts. In the test: Like a good booklet: one numbered list, one text, a finder that counts its hits.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/single-page-manual.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/previews/single-page-manual.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/previews/single-page-manual-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/single-page-manual.html)
 
-### 7. Step-by-step tutorial with code pane (`step-by-step-tutorial-with-code-pane`)
+### 9. Step-by-step tutorial with code pane (`step-by-step-tutorial-with-code-pane`)
 
 Steps on the left, the whole file on the right with the new lines marked. Best for: The first success with a tool, and results that take four to seven steps. Avoid when: People come to look up one fact, or their own set-up differs too much from the example. In the test: The only one that takes you by the hand. You always hold a file that runs.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/previews/step-by-step-tutorial-with-code-pane.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/previews/step-by-step-tutorial-with-code-pane-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/docs-pages/step-by-step-tutorial-with-code-pane.html)
@@ -84,6 +98,8 @@ Steps on the left, the whole file on the right with the new lines marked. Best f
 - The one value that matters runs off the edge of the code box on a phone. Give it a line of its own, and wrap error messages.
 - Parts left out for some readers without a word. Two colleagues then argue about what the page says: count and name what is hidden, and let everybody show it.
 - Copying the page for an assistant with menus, buttons and half the code in it. Make the text from the source of the page.
+- A missing page in the chosen version that ends in “not found”. Say when it came, and what comes closest.
+- An error page that repeats the message in other words. Name the causes, most common first, and the fix for each.
 
 ## Test results
 
@@ -112,6 +128,6 @@ Goals:
 
 ## Often used with it
 
-[Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md), [Text styles and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Light and dark mode switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md)
+[Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md), [Last updated and content freshness](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md), [Text styles and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Light and dark mode switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=docs-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.json

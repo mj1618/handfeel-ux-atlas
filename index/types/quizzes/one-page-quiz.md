@@ -3,7 +3,7 @@
 
 All questions stand on one page like a form. Hand in once, then see each one marked.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Short checks of up to ten questions after a lesson, a policy or a training video

@@ -3,7 +3,7 @@
 
 Drag the limit over the last 14 days and see how often it would have alerted you.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Setting up or correcting an alert on any number that is measured regularly
@@ -87,3 +87,4 @@ The sentence wraps, the chart is lower, and the result stands below it. The hand
 - [Anomaly insight card](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/speaks-when-it-shifts.md) in To-do cards and insights: Silent while figures are normal. When one shifts, a card shows how much, since when and why.
 - Alternative to [All alert rules in one list](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/all-alert-rules.md): Every rule with a switch, its last alert and how often it alerted in 30 days, noisiest first.
 - Alternative to [Uptime check set-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/watch-an-address.md): Type an address and test it at once, then choose how often it is checked and who is told.
+- Alternative to [Which alarms come most often (alarm history)](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/which-alarm-comes-most.md): Past alarms counted by cause, most first, with how long they lasted and who answered.

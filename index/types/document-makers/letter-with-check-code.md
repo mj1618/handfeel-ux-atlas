@@ -3,7 +3,7 @@
 
 The letter carries a code. Whoever gets it types the code and sees what it must say.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Proof of employment, income, study or insurance that a landlord, bank or office must be able to trust.

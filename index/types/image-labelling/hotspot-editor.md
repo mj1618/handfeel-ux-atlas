@@ -81,3 +81,4 @@ Picture on top over the full width, list below. Placing a dot brings its form ri
 - [Pinned annotations](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/on-the-exact-spot.md) in Comments and mentions: Click a spot on a picture or page to leave a numbered pin with a comment.
 - [Image annotation](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/annotate.md) in Image editors: Draw arrows, boxes and text on the photo, and cover what is private.
 - Alternative to [Drawing field](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling/drawing-field.md): A field in a form that takes a sketch, on a blank box or on top of a picture.
+- Alternative to [Point at the picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/point-at-the-picture.md) in Quizzes and tests: The answer is a place: press the spot, or put the names where they belong.

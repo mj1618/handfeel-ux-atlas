@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What can I borrow</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html { scroll-padding-top: 24px; }
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h1, h2, h3 { text-wrap: balance; }
+  h1, h2 { font-family: var(--font-display); font-weight: var(--fw-strong); } h1 { font-size: 44px; line-height: 50px; letter-spacing: -.028em; } h2 { font-size: 28px; line-height: 34px; letter-spacing: -.018em; } h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .wrap { width: min(1200px, 100% - 64px); margin-inline: auto; } .muted { color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .lead { font-size: 18px; line-height: 27px; color: var(--text-muted); }
+  .site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; gap: var(--sp-6); min-height: 64px; } .brand { font-size: var(--fs-16); font-weight: var(--fw-strong); margin-right: auto; }
+  .site nav { display: flex; gap: var(--sp-6); } .site a { color: var(--text); text-decoration: none; padding-block: 8px; } .site a:hover { text-decoration: underline; }
+  .pic { display: block; width: 100%; height: 100%; } section { margin-top: 72px; } .hd { margin-bottom: 20px; display: grid; gap: 4px; }
+  .hd.ui-spread { display: flex; align-items: center; } [data-booked]:empty { display: none; }
+  .foot { margin-top: 72px; border-top: 1px solid var(--line); padding-block: 28px 40px; } .foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 40px; justify-content: space-between; } .foot a { color: inherit; padding-block: 4px; }
+  .face { width: 56px; height: 56px; border-radius: 50%; overflow: clip; flex: none; } .face--lg { width: 88px; height: 88px; }
+  .lines > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 20px; padding: 14px 0; border-top: 1px solid var(--line); align-items: baseline; } .lines > li:last-child { border-bottom: 1px solid var(--line); }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; } .three li { display: grid; gap: 4px; align-content: start; line-height: 22px; } .three b { font-size: var(--fs-16); line-height: 24px; }
+  .people { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px 32px; } .people li { display: flex; gap: 16px; align-items: center; } .people li > div:last-child { display: grid; gap: 2px; line-height: 21px; justify-items: start; min-width: 0; }
+  .booked { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 12px 16px; border-radius: var(--r-md); background: color-mix(in oklab, var(--good) 11%, var(--surface)); margin-top: 20px; } .booked p { flex: 1 1 220px; } .booked .ui-icon { color: var(--good); flex: none; }
+  .slots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; } .slots legend { padding: 0; margin-bottom: 6px; font-weight: var(--fw-medium); } .slots label { position: relative; display: grid; place-items: center; min-height: 44px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; text-align: center; padding: 4px 8px; } .slots input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; } .slots label:hover { background: var(--wash-1); } .slots label:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); font-weight: var(--fw-strong); } .slots label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .about { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--r-md); background: var(--surface-2); } .about p { line-height: 20px; } .about .face { width: 48px; height: 48px; } #talk .ui-dialog__body { display: grid; gap: 20px; } .ticks { display: grid; gap: 10px; } .ticks li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; line-height: 21px; } .ticks .ui-icon { margin-top: 1px; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } h1 { font-size: 30px; line-height: 36px; } h2 { font-size: 24px; line-height: 30px; } .lead { font-size: 16px; line-height: 24px; } .site nav { display: none; } .site .wrap { gap: var(--sp-3); min-height: 56px; } section { margin-top: 48px; } .foot { margin-top: 48px; } .three { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+  @media (max-width: 640px) { .foot a, .site a { min-height: 44px; display: inline-flex; align-items: center; } }
+  main { padding-top: 40px; } .calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; align-items: start; margin-top: 28px; } .ask { display: grid; gap: 20px; } .ask .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; } .ask .ui-segment { display: flex; } .ask .ui-segment button { flex: 1; min-height: 34px; } .ask .ui-stepper { width: 132px; }
+  .ans { background: var(--surface-2); border-radius: var(--r-lg); padding: 28px 32px 32px; display: grid; gap: 18px; justify-items: start; } .ans .range { font-size: 46px; line-height: 52px; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin-top: 2px; } .ans .range span { white-space: nowrap; } .ans dl { width: 100%; } .ans dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; padding: 11px 0; border-top: 1px solid var(--line-press); } .ans dd { margin: 0; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .lim { display: flex; gap: 8px; line-height: 21px; } .lim .ui-icon { flex: none; margin-top: 1px; }
+  .path { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; } .path li { position: relative; padding: 28px 20px 0 0; line-height: 21px; } .path li::before { content: ''; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: var(--line-press); } .path li:last-child::before { right: auto; width: 16px; } .path li::after { content: ''; position: absolute; left: 0; top: 0; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: var(--surface); border: 2px solid var(--line-field); } .path .done::before { background: var(--accent); } .path .done::after { background: var(--accent); border-color: var(--accent); } .path .now::after { border: 5px solid var(--accent); } .path b { display: block; font-size: var(--fs-16); line-height: 22px; } .path em { font-style: normal; color: var(--accent); font-weight: var(--fw-medium); display: block; } .path p { color: var(--text-muted); margin-top: 4px; }
+  .kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; } .kinds li { display: grid; gap: 6px; align-content: start; padding-top: 16px; border-top: 1px solid var(--line-press); line-height: 22px; } .kinds strong { font-size: 24px; line-height: 30px; font-variant-numeric: tabular-nums; } .kinds strong small { font-size: var(--fs-14); font-weight: 400; color: var(--text-muted); }
+  .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; } .shot { border-radius: var(--r-lg); overflow: clip; aspect-ratio: 9 / 6; } .ex { margin-top: 32px; font-size: var(--fs-13); }
+  @media (max-width: 860px) { main { padding-top: 24px; } .calc, .duo, .kinds { grid-template-columns: minmax(0, 1fr); gap: 24px; } .calc { margin-top: 18px; } .ans { padding: 18px 16px; } .ans .range { font-size: 32px; line-height: 38px; } .ans .ui-btn { width: 100%; } .path { grid-template-columns: minmax(0, 1fr); } .path li { padding: 0 0 20px 30px; } .path li::before { left: 7px; right: auto; top: 3px; bottom: -3px; width: 2px; height: auto; } .path li:last-child::before { display: none; } .path li::after { top: 3px; } }
+</style>
+</head>
+<body>
+<header class="site" id="site"></header>
+<main class="wrap" id="top">
+  <div id="borrow"><h1 id="h">What can I borrow?</h1><p class="lead" id="ld" style="margin-top:8px">Five answers. No name, no email, no mark on your credit file.</p><div data-booked></div>
+  <div class="calc"><form class="ask" id="ask" novalidate>
+      <div class="ui-field"><span class="ui-label" id="wl">Who is buying</span><span class="ui-segment" role="group" aria-labelledby="wl" id="who"><button type="button" data-value="1" aria-pressed="true">Just me</button><button type="button" data-value="2" aria-pressed="false">Two of us</button></span></div>
+      <div class="two"><div class="ui-field"><label class="ui-label" for="inc" id="incl">Income a year, before tax</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="inc" inputmode="numeric" autocomplete="off"></div><p class="ui-error" id="inc-e" hidden></p></div>
+      <div class="ui-field" id="inc2f" hidden><label class="ui-label" for="inc2">Second income a year</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="inc2" inputmode="numeric" autocomplete="off"></div><p class="ui-error" id="inc2-e" hidden></p></div>
+      <div class="ui-field"><label class="ui-label" for="sav">Savings</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="sav" inputmode="numeric" autocomplete="off"></div><p class="ui-error" id="sav-e" hidden></p></div>
+      <div class="ui-field"><label class="ui-label" for="debt">Other loans and cards, a month</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="debt" inputmode="numeric" autocomplete="off"></div><p class="ui-error" id="debt-e" hidden></p></div>
+      <div class="ui-field"><label class="ui-label" for="kids">Children</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="kids" type="number" min="0" max="8" value="0"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div></div></form>
+    <div class="ans"><div><p id="t1">You can borrow about</p><p class="range" id="range"></p></div><p class="lim" id="lim"></p><dl id="facts"></dl><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-first id="b1">Talk it through with Lin</button><p class="ui-sr" role="status" id="live"></p></div></div></div>
+  <section id="first"><div class="hd"><h2 id="fh">Your first home, step by step</h2></div><ol class="path" id="path"></ol></section>
+  <section id="loans"><div class="hd"><h2>Three kinds of loan, on your sum</h2></div><ul class="kinds" id="kinds"></ul></section>
+  <section class="duo" id="cost"><div class="shot" id="shot"></div><div><h2 style="margin-bottom:14px">You pay us nothing. The lender does.</h2><p style="font-size:16px;line-height:25px" id="com"></p><p class="muted" style="margin-top:12px">We compare 24 lenders. For every loan we suggest you see what we get, and one that pays us less.</p></div></section>
+  <section id="people"><div class="hd"><h2>Who you will talk to</h2></div><ul class="people" id="pl"></ul></section>
+  <p class="muted ex">Example rates, costs and rules, not an offer of credit.</p>
+</main>
+<footer class="foot" id="foot"></footer>
+<script>
+let _g = 0;
+const svg = (w, h, body, name) => `<svg class="pic" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" ${name ? `role="img" aria-label="${name}"` : 'aria-hidden="true"'}>${body}</svg>`;
+const R = (x, y, w, h, f, r = 0, more = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${r}" ${more}/>`;
+const P = (d, f, more = '') => `<path d="${d}" fill="${f}" ${more}/>`;
+const C = (x, y, r, f, more = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${more}/>`;
+const L = (d, s, w = 2, more = '') => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${more}/>`;
+const G = (x, y, s, body) => `<g transform="translate(${x} ${y}) scale(${s})">${body}</g>`;
+const grad = (a, b) => { const id = `g${++_g}`; return [`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`, `url(#${id})`]; };
+const tree = (x, y, s, c = '#5f8a68') => G(x, y, s, R(-4, -40, 8, 40, '#6d5038') + C(0, -70, 38, c) + C(-22, -52, 24, c) + C(24, -54, 26, c) + C(-10, -82, 16, '#ffffff', 'opacity=".12"'));
+/* a person from the chest up, in a box 400 wide and 400 high */
+function bust(o) {
+  const { skin, hair, cut, top, collar = '#fbf8f2', shade = '#00000018' } = o, cap = 'M143 156c-6-52 18-84 57-84s63 32 57 84c-5-26-14-40-26-47-22 12-46 9-60 3-14 8-23 22-28 44Z', H = o.scarf;
+  let b = '';
+  if (cut === 'long') b += P('M132 282c-16-70-14-138 6-172 13-24 35-38 62-38s49 14 62 38c20 34 22 102 6 172-22 12-114 12-136 0Z', hair);
+  if (cut === 'bob') b += P('M134 214c-12-46-10-84 4-108 13-22 35-34 62-34s49 12 62 34c14 24 16 62 4 108-20 14-112 14-132 0Z', hair);
+  if (cut === 'round') b += C(200, 132, 84, hair) + C(140, 158, 34, hair) + C(260, 158, 34, hair);
+  if (cut === 'bun') b += C(200, 60, 28, hair);
+  if (H) b += P('M118 330c-14-110-4-262 82-266 86 4 96 156 82 266Z', H);
+  b += P('M30 412c4-84 52-108 126-124h88c74 16 122 40 126 124Z', top) + P('M172 214h56v66c0 26-56 26-56 0Z', skin) + P('M172 240c18 14 38 14 56 0v16c-16 16-40 16-56 0Z', shade);
+  b += H ? P('M140 196c16 54 104 54 120 0l34 122c-44 34-144 34-188 0Z', H) : P('M160 284l40 50 40-50 14 6-38 74h-32l-38-74Z', collar);
+  if (o.coat) b += P('M30 412c4-84 52-108 126-124l34 124Z', '#f6f8f8') + P('M370 412c-4-84-52-108-126-124l-34 124Z', '#f6f8f8') + L('M156 290l22 62-18 10 20 50M244 290l-22 62 18 10-20 50', '#cfd8da', 3);
+  if (o.steth) b += L('M150 292c-6 50 16 84 40 84s46-30 56-84', '#3d4a4f', 6) + L('M190 376v18', '#3d4a4f', 6) + C(262, 336, 10, '#3d4a4f') + C(262, 336, 5, '#c9ced0');
+  b += P('M146 150c0-42 22-66 54-66s54 24 54 66c0 46-24 82-54 82s-54-36-54-82Z', skin) + (H ? '' : C(145, 160, 10, skin) + C(255, 160, 10, skin));
+  if (o.beard) b += P('M147 162c2 48 24 74 53 74s51-26 53-74c-8 22-18 30-30 30-14-7-32-7-46 0-12 0-22-8-30-30Z', hair);
+  if (H) b += P('M138 176c-10-66 14-100 62-100s72 34 62 100c-6-54-26-76-62-76s-56 22-62 76Z', H);
+  else if (cut === 'short') b += P('M144 150c-8-50 14-80 58-80 42 0 62 28 54 80-5-20-10-30-17-37-26 5-54 3-76-6-10 9-15 24-19 43Z', hair);
+  else if (cut === 'thin') b += P('M143 158c-4-22-2-36 6-46-2 20 0 30-2 46ZM257 158c4-22 2-36-6-46 2 20 0 30 2 46Z', hair) + L('M160 92q40-22 80 0', hair, 5, 'opacity=".5"');
+  else b += P(cap, hair);
+  const ink = o.ink || '#33241c';
+  b += L('M166 141q10-7 20-2M214 139q10-5 20 2', hair === '#d9d6d0' ? '#9a958c' : ink, 4) + C(177, 157, 4.6, ink) + C(223, 157, 4.6, ink) + L('M200 160v18l-6 3', '#00000040', 3) + L('M182 198q18 16 36 0', o.beard ? '#fbf3ee' : '#8c4a3a', 4);
+  if (o.glasses) b += `<g fill="none" stroke="#3a4247" stroke-width="4"><rect x="159" y="143" width="35" height="28" rx="12"/><rect x="206" y="143" width="35" height="28" rx="12"/><path d="M194 154q6-4 12 0"/></g>`;
+  if (o.rings) b += C(144, 178, 4, '#e0b04f') + C(256, 178, 4, '#e0b04f');
+  return b;
+}
+const NAV = [['borrow', 'What can I borrow'], ['first', 'First home'], ['loans', 'Kinds of loan'], ['cost', 'What we are paid']];
+const PEOPLE = { mei: { id: 'mei', name: 'Lin Castellane', line: 'First homes' }, tariq: { id: 'tariq', name: 'Farid Osborne', line: 'Self-employed and second homes' }, sam: { id: 'sam', name: 'Peter Lindgren', line: 'Changing to a cheaper loan' } };
+const SITE = { name: 'Latchford Home Loans', phone: '(03) 5550 9073', street: '3 Station Parade, Eastbank', hours: 'Monday to Saturday, 9:00 am to 6:00 pm', minutes: 20, nav: NAV, bring: ['Two payslips, or your last tax return', 'What you have saved, and where', 'Loans and card limits, also unused ones'] };
+const portrait = (id) => svg(400, 400, R(0, 0, 400, 400, LOOK[id].bg) + bust(LOOK[id]));
+const LOOK = {
+  ruth: { skin: '#8a5a3c', hair: '#241a17', cut: 'bun', top: '#2f4f6f', bg: '#dce6ee', rings: 1 }, daniel: { skin: '#e2b08c', hair: '#5a3a28', cut: 'short', top: '#3f4a5a', beard: 1, bg: '#e9e6df' },
+  mei: { skin: '#efc9a8', hair: '#1f1b1d', cut: 'bob', top: '#a65f45', glasses: 1, bg: '#f3e6dc' }, sam: { skin: '#f0c7ae', hair: '#d9d6d0', cut: 'thin', top: '#3f6a68', glasses: 1, bg: '#dfebe6' },
+  ines: { skin: '#dcaa84', hair: '#3a2219', cut: 'long', top: '#7a4a6a', bg: '#f0e4ec' }, tariq: { skin: '#b07c55', hair: '#1f1917', cut: 'short', top: '#2f6f73', beard: 1, glasses: 1, bg: '#dcebe8' },
+  grace: { skin: '#6f4630', hair: '#1d1513', cut: 'round', top: '#b98a3c', bg: '#f2ead6', rings: 1 }, client: { skin: '#f0c9b0', hair: '#a8552f', cut: 'bob', top: '#5b7fa3', bg: '#e4e9f1' },
+};
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, icon = ui.icon;
+const SLOTS = [['Tue 29 Dec', '10:00 am'], ['Tue 29 Dec', '2:30 pm'], ['Wed 30 Dec', '9:30 am'], ['Mon 4 Jan', '11:00 am']];
+const steps = (list) => `<ul class="ticks">${list.map((t) => `<li>${icon('check')}<span>${t}</span></li>`).join('')}</ul>`;
+/* The first talk: one dialog for the whole site. It says with whom and about what, and keeps what was typed. */
+const talk = { person: null, about: '', typed: { name: '', phone: '' }, slot: 0, done: null };
+document.body.insertAdjacentHTML('beforeend', '<dialog class="ui-dialog ui-dialog--sheet" id="talk" aria-labelledby="tk"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="tk" tabindex="-1"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><form class="ui-dialog__body" id="tf" novalidate></form><div class="ui-dialog__foot" id="tfoot"></div></dialog>');
+const when = (i) => `${SLOTS[i][0]}, ${SLOTS[i][1]}`;
+function openTalk(person, about, { bring, by } = {}) {
+  Object.assign(talk, { person, about, bring: bring || SITE.bring });
+  $('#tk').textContent = `Free first talk, ${SITE.minutes} minutes`;
+  $('#tf').innerHTML = `<div class="about"><div class="face">${portrait(person.id)}</div><p><b>With ${person.name}</b><br>${esc(about)}</p></div>
+    <fieldset class="slots"><legend>When</legend>${SLOTS.map((s, i) => `<label><input type="radio" name="slot" value="${i}" ${i === talk.slot ? 'checked' : ''}><span>${s[0]}, <span class="num">${s[1]}</span></span></label>`).join('')}</fieldset>
+    <div class="ui-field"><label class="ui-label" for="tn">Your name</label><input class="ui-input ui-input--xl" id="tn" autocomplete="name" value="${esc(talk.typed.name)}"><p class="ui-error" id="tn-e" hidden></p></div>
+    <div class="ui-field"><label class="ui-label" for="tp">Phone number</label><input class="ui-input ui-input--xl" id="tp" type="tel" autocomplete="tel" value="${esc(talk.typed.phone)}" aria-describedby="tp-h"><p class="ui-help" id="tp-h">${person.name.split(' ')[0]} calls you on this number.</p><p class="ui-error" id="tp-e" hidden></p></div>`;
+  $('#tfoot').innerHTML = `<button class="ui-btn ui-btn--primary ui-btn--lg" type="submit" form="tf" id="tgo"></button>`;
+  const say = () => { talk.slot = +$('[name=slot]:checked').value; $('#tgo').textContent = `Book ${when(talk.slot)}`; };
+  say(); $$('[name=slot]').forEach((r) => r.onchange = say);
+  $$('#tf .ui-input').forEach((f) => f.oninput = () => { talk.typed[f.id === 'tn' ? 'name' : 'phone'] = f.value; if (f.getAttribute('aria-invalid')) flaw(f, ''); });
+  ui.open('talk', by);
+}
+function flaw(f, text) { const e = $(`#${f.id}-e`); e.hidden = !text; e.textContent = text; if (text) { f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-errormessage', e.id); } else f.removeAttribute('aria-invalid'); return !text; }
+$('#tf').onsubmit = (e) => {
+  e.preventDefault(); const n = $('#tn'), p = $('#tp');
+  const a = flaw(n, n.value.trim() ? '' : 'Write your name'), b = flaw(p, p.value.replace(/\D/g, '').length >= 8 ? '' : 'Write the whole number, with the area code');
+  if (!a) return n.focus(); if (!b) return p.focus();
+  book(); $('#tk').textContent = 'Your talk is booked';
+  $('#tf').innerHTML = `<div class="about"><div class="face">${portrait(talk.person.id)}</div><p><b>${when(talk.slot)}</b><br>${talk.person.name} calls ${esc(p.value)}</p></div><div><h3 style="margin-bottom:10px">Have ready</h3>${steps(talk.bring)}</div><p class="muted">You decide after the talk. Until then you owe nothing.</p>`;
+  $('#tfoot').innerHTML = `<button class="ui-btn ui-btn--primary ui-btn--lg" data-ui-close type="button">Done</button>`; $('#tk').focus(); ui.settle($('#tfoot'));
+};
+function book() { talk.done = { slot: talk.slot, person: talk.person, about: talk.about }; drawBooked(); }
+function drawBooked() {
+  const d = talk.done; $$('[data-booked]').forEach((el) => { el.innerHTML = d ? `<div class="booked">${icon('check-circle')}<p><b>First talk: ${when(d.slot)}</b> with ${d.person.name}</p><button class="ui-btn ui-btn--sm" type="button" data-cancel>Cancel it</button></div>` : ''; });
+  $$('[data-first]').forEach((b) => { b.hidden = !!d; });
+}
+document.addEventListener('click', (e) => { if (!e.target.closest('[data-cancel]')) return; const d = talk.done; talk.done = null; drawBooked(); ui.toast('First talk cancelled', { action: 'Undo', onAction() { talk.done = d; drawBooked(); } }); });
+$('#site').innerHTML = `<div class="wrap"><a class="brand" href="#top">${SITE.name}</a><nav aria-label="Main">${SITE.nav.map(([h, t]) => `<a href="#${h}">${t}</a>`).join('')}</nav><a class="num" href="tel:${SITE.phone.replace(/\D/g, '')}">${SITE.phone}</a></div>`;
+$('#foot').innerHTML = `<div class="wrap"><p>${SITE.name}, ${SITE.street}</p><p>${SITE.hours}</p><p><a class="num" href="tel:${SITE.phone.replace(/\D/g, '')}">${SITE.phone}</a></p></div>`;
+/* ---- this option ---- */
+const RATE = 6.1, TEST = 9.1, YEARS = 30, st = { who: 1, inc: 115000, inc2: 70000, sav: 120000, debt: 250, kids: 0 };
+const money = (n) => '$' + Math.round(n).toLocaleString('en-AU'), down = (n, s) => Math.floor(n / s) * s, near = (n) => Math.round(n / 10) * 10;
+const factor = (r) => { const m = r / 1200; return (1 - (1 + m) ** (-12 * YEARS)) / m; }, monthly = (loan, r = RATE) => near(loan / factor(r));
+/* What is left of the pay after living costs and other loans has to carry the loan at a rate three points higher. The low end keeps some of it back.
+   Then the savings: a tenth of the price plus 4% for costs has to be there, or the savings are the limit */
+function reckon() {
+  const pay = (x) => (x * (x > 120000 ? .7 : .76)) / 12, two = st.who === 2, left = pay(st.inc) + (two ? pay(st.inc2) : 0) - 1900 - (two ? 1100 : 0) - st.kids * 480 - st.debt;
+  const most = Math.max(0, left * factor(TEST)), bySav = Math.max(0, (st.sav / .14) * .9), hi = down(Math.min(most, bySav), 10000), lo = down(hi * .87, 10000);
+  return { left, hi, lo, limit: bySav < most ? 'savings' : 'income', price: down((hi + st.sav) / 1.04, 5000), share: hi ? Math.round((1 - hi / ((hi + st.sav) / 1.04)) * 100) : 0, short: Math.max(0, near(most / .9 * .14 - st.sav)), most: down(most, 10000) };
+}
+function draw() {
+  const r = reckon(), ok = r.hi >= 50000;
+  $('#t1').textContent = ok ? 'You can borrow about' : 'Right now'; $('#range').innerHTML = ok ? `<span>${money(r.lo)}</span> to <span>${money(r.hi)}</span>` : 'Not yet';
+  $('#lim').hidden = false; $('#lim').innerHTML = !ok ? ui.icon('info') + `<span>${r.left <= 0 || r.most < 50000 ? 'After living costs and other loans too little is left each month. Paying off a card or a car loan changes this most.' : 'The savings do not cover a tenth of a price and the costs of buying yet.'} We tell you what to do first, free.</span>` : r.limit === 'savings' ? ui.icon('info') + `<span>Your savings are the limit, not your income. With ${money(r.short)} more you could borrow ${money(r.most)}.</span>` : ''; if (ok && r.limit === 'income') $('#lim').hidden = true;
+  $('#facts').innerHTML = ok ? `<div><dt>You pay back</dt><dd>about ${money(monthly(r.lo))} to ${money(monthly(r.hi))} a month</dd></div><div><dt>With your savings, a home up to</dt><dd>${money(r.price)}</dd></div><div><dt>Reckoned with</dt><dd style="font-weight:400">${RATE}% over ${YEARS} years, tested at ${TEST}%</dd></div>` : '';
+  const at = !ok ? 0 : 1, P = [['Savings', ok ? `${money(st.sav)} covers the costs and ${r.share}% of the price` : r.most >= 50000 ? `About ${money(r.short)} to go` : 'Pay off the dearest loan first'], ['A yes from a lender', 'In writing, before you look. One to two weeks'], ['Look and offer', 'We check the price before you name yours'], ['Contract', 'Inspection, lawyer, and the loan made final'], ['Keys', 'About six weeks after the contract']];
+  $('#path').innerHTML = P.map(([t, d], i) => `<li class="${i < at ? 'done' : i === at ? 'now' : ''}" ${i === at ? 'aria-current="step"' : ''}><b>${t}</b>${i === at ? '<em>You are here</em>' : ''}<p>${d}</p></li>`).join('');
+  const L = ok ? r.hi : 400000; $('#kinds').innerHTML = [['Rate that can change', RATE, 'Pay back early whenever you like. The rate can go up.'], ['Fixed for three years', 6.35, 'The same sum each month. Leaving early costs money.'], ['Half and half', (RATE + 6.35) / 2, 'One half stays the same, one half can be paid back early.']].map(([t, x, d]) => `<li><h3>${t}</h3><strong>${money(monthly(L, x))} <small>a month</small></strong><p class="muted">${d}</p></li>`).join('');
+  $('#com').innerHTML = `On a loan of ${money(L)} a lender pays us about <b>${money(near(L * .0065))}</b> once, and then about <b>${money(near(L * .0015 / 12))}</b> a month for as long as you keep it.`;
+  $('#live').textContent = ok ? `You can borrow about ${money(r.lo)} to ${money(r.hi)}` : 'Not yet';
+}
+const F = { inc: [10000, 'Write your income for a whole year, before tax'], inc2: [0, 'Write a number, or 0'], sav: [0, 'Write a number, or 0'], debt: [0, 'Write a number, or 0'] }, num = (s) => (/\d/.test(s) ? +s.replace(/[^\d.]/g, '') : NaN);
+for (const id in F) { const f = $(`#${id}`); f.addEventListener('input', () => { const n = num(f.value); if (n >= F[id][0]) { st[id] = n; flaw(f, ''); draw(); } }); f.addEventListener('change', () => { const n = num(f.value); if (flaw(f, n >= F[id][0] ? '' : F[id][1])) ui.write(f, n.toLocaleString('en-AU')); }); }
+$('#who').addEventListener('ui:change', (e) => { st.who = +e.detail.value; sync(); draw(); }); $('#kids').addEventListener('input', () => { st.kids = Math.min(8, Math.max(0, parseInt($('#kids').value, 10) || 0)); draw(); }); $('#ask').onsubmit = (e) => e.preventDefault();
+function sync() { $('#inc2f').hidden = st.who === 1; $('#incl').textContent = st.who === 1 ? 'Income a year, before tax' : 'First income a year, before tax'; }
+$('#b1').onclick = () => { const r = reckon(); openTalk(PEOPLE.mei, r.hi >= 50000 ? `A loan of ${money(r.lo)} to ${money(r.hi)}` : 'Getting ready for a first loan', { by: $('#b1') }); };
+/* a street with a house for sale */
+const [ds, sky] = grad('#bfe0ea', '#f4efdf'), house = (x, w, wall, roof, door) => R(x, 300, w, 220, wall) + P(`M${x - 24} 304L${x + w / 2} 190L${x + w + 24} 304Z`, roof) + R(x + w / 2 - 28, 410, 56, 110, door, 4) + C(x + w / 2 + 16, 466, 4, '#f0d58a') + [x + 24, x + w - 74].map((a) => R(a, 340, 50, 56, '#fbf8f2', 3) + R(a + 5, 345, 40, 46, '#8fb8c6') + R(a + 23, 345, 4, 46, '#fbf8f2')).join('');
+$('#shot').innerHTML = svg(900, 600, ds + R(0, 0, 900, 600, sky) + C(760, 110, 44, '#ffe3a0') + R(0, 510, 900, 90, '#9dbb8c') + R(0, 556, 900, 44, '#c9ccc8') + tree(90, 520, 1.5) + house(170, 230, '#e9d9c2', '#a65f45', '#2f6f73') + house(500, 210, '#dfe6e8', '#5a6b73', '#b5553f') + tree(800, 522, 1.8, '#6f9a6a') + G(438, 430, 1, R(-4, 0, 8, 96, '#6d5038') + R(-46, -8, 92, 48, '#fbf8f2', 5, 'stroke="#2f6f73" stroke-width="4"') + `<text x="0" y="23" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="700" fill="#2f6f73">SOLD</text>`), 'Two houses on a street, one with a sold sign');
+$('#pl').innerHTML = Object.values(PEOPLE).map((p) => `<li><div class="face face--lg">${portrait(p.id)}</div><div><h3>${p.name}</h3><p class="muted">${p.line}</p></div></li>`).join('');
+Object.assign(st, { 'two-of-us': { who: 2, kids: 2, inc2: 70000 }, 'little-saved': { sav: 45000 }, 'not-yet': { inc: 48000, debt: 900, sav: 6000, kids: 1 } }[ui.state] || {});
+if (ui.state === 'first-home') { const f = $('#first'), h = document.createElement('h1'); h.textContent = $('#fh').textContent; $('#fh').replaceWith(h); h.after(Object.assign(document.createElement('p'), { className: 'lead', textContent: 'Five steps, about four months from the first talk to the keys.' })); f.style.marginTop = 0; $('#top').prepend(f); const b = document.createElement('h2'); b.textContent = $('#h').textContent; $('#h').replaceWith(b); $('#borrow').style.marginTop = '64px'; }
+$('#kids').value = st.kids; $$('#who button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === st.who)); for (const id in F) $(`#${id}`).value = st[id].toLocaleString('en-AU');
+if (ui.state === 'booked') { talk.person = PEOPLE.mei; talk.about = 'A loan'; book(); } sync(); draw();
+</script>
+</body>
+</html>

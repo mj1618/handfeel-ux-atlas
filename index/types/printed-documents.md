@@ -3,8 +3,8 @@
 
 Give somebody a page that is right on paper: complete, clear without the product, nothing cut off.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: printed-documents/calendar-sheet.
-8 options, most useful first. Usefulness 61 of 100, which is how likely a normal product needs this. Also called: print layout, print view, print stylesheet, print preview, save as PDF, PDF export, PDF template, invoice PDF, packing slip, delivery note, pick list, customer statement, label printing, barcode labels, certificate, print at home ticket, document template, page breaks, paged media, A4 and Letter, printed calendar, printable calendar, print calendar, wall planner, day sheet, print schedule, pocket planner, weekly planner.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: printed-documents/calendar-sheet, printed-documents/send-as-a-real-letter.
+9 options, most useful first. Usefulness 61 of 100, which is how likely a normal product needs this. Also called: print layout, print view, print stylesheet, print preview, save as PDF, PDF export, PDF template, invoice PDF, packing slip, delivery note, pick list, customer statement, label printing, barcode labels, certificate, print at home ticket, document template, page breaks, paged media, A4 and Letter, printed calendar, printable calendar, print calendar, wall planner, day sheet, print schedule, pocket planner, weekly planner, mail a letter, send a letter online, letter to post, letter preview, print and mail, postal mail, address window, window envelope.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If something has to be stuck on a product, shelf or parcel: **Label sheet** (`label-sheet`). It uses up half-empty label sheets and shows where each label lands.
 - If a stranger must be able to trust the paper: **Certificate with a check code** (`certificate-with-code`). A code on the page opens a public answer: valid, ended, withdrawn or already used.
 - If people want the month, the week or the day on the wall or in a pocket: **Calendar on paper** (`calendar-sheet`). It fits one sheet, leaves room to write, and says what did not fit.
+- If the page has to reach somebody by post, and nobody wants to print and stamp it: **Send it as a real letter** (`send-as-a-real-letter`). It is checked against the envelope, priced and posted, and you know the day it arrives.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Label sheet | Shelves, products, parcels | What is this, where to | 1 or 2 sheets | Sheet, first label, numbers | Print misses the label | Medium: exact millimetres |
 | Certificate with a check code | Employers, door staff | Is this real? | 1 page | Person | Copied or changed paper | Medium: public check page |
 | Calendar on paper | The team, or one person | What happens when? | 1 page, 2 when full | Span, calendars, room to write | Busy days are cut off | Medium: measuring what fits |
+| Send it as a real letter | Anyone who wants paper | Will it arrive, when, how much? | 1 to 16 pages | Address, colour, postage | Address misses the window | High: print and post partner |
 
 ## Options
 
@@ -73,6 +75,11 @@ One page with a name, a date and a code. Anybody can scan it and see if it is re
 A month, week or day on one sheet with room to write, or a week that folds into a pocket. Best for: Break rooms, vans, reception desks and people who plan with a pen. Avoid when: The plan changes several times a day. Paper is old after the first change.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/calendar-sheet.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/previews/calendar-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/previews/calendar-sheet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/calendar-sheet.html)
 
+### 9. Send it as a real letter (`send-as-a-real-letter`)
+
+Drop in a PDF, see it in the envelope, choose postage, and it is printed and posted for you. Best for: Reminders, contracts, notices and statements for people who do not read email, or where paper is asked for. Avoid when: The person has a printer beside them and one letter a month, or the document may only leave the house by hand.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/send-as-a-real-letter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/previews/send-as-a-real-letter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/previews/send-as-a-real-letter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/send-as-a-real-letter.html)
+
 ## Pitfalls
 
 - Printing the screen. Menus, buttons and grey grounds end up on paper. Hide everything except the page.
@@ -89,6 +96,7 @@ A month, week or day on one sheet with room to write, or a week that folds into 
 - Changing documents that were already sent when the template changes. Keep the file that went out.
 - A file called document.pdf. Name it by number and customer.
 - A preview that cannot be enlarged. On a phone a whole page is under half its size: a press should open that spot at real size.
+- A letter posted with the address half outside the window. Show it in the envelope before it is sent.
 
 ## Test results
 

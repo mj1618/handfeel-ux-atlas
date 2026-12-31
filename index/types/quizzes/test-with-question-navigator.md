@@ -3,7 +3,7 @@
 
 One question, beside it a numbered map of all: answered, open, marked. Hand in once.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tests that count: certificates, licences, courses, hiring, yearly compliance, 15 questions and more

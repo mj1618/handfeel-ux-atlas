@@ -3,7 +3,7 @@
 
 Photos by day, newest first. Drag over them to tick many, or tick a whole day.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any library of a person's own photos: the first screen, where they browse, pick and act on many.
@@ -83,4 +83,6 @@ Hold a photo for 0.4 s, feel a short buzz, then drag. Once selecting, a sideways
 - [Selection tray](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries/selection-tray.md): Chosen photos wait in a strip at the bottom, in order, while you look further.
 - [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md): Find the right picture, see if it may be used, and put it to work.
 - [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
+- Alternative to [Photo details with date, map and camera](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries/when-where-and-camera.md): A panel beside one photo shows when, where and with what; correct one, or all from that camera.
 - Alternative to [Memories slideshow](https://mj1618.github.io/handfeel-ux-atlas/index/types/journals/memories-slideshow.md) in Journals and memories: Photos of one time play by themselves, with date, a line from the journal and music.
+- Alternative to [Locked album](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries/locked-album.md): Chosen photos leave the library and search. They open only with your finger, face or a code.

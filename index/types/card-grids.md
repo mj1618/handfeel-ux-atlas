@@ -3,8 +3,8 @@
 
 Let people find and choose things they recognise by a picture or a few facts.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: card-grids/category-tabs-over-cards.
-7 options, most useful first. Usefulness 77 of 100, which is how likely a normal product needs this. Also called: card grid, card layout, card view, gallery grid, tile grid, product cards, thumbnail grid, grid list, bento, masonry, waterfall layout, pinterest layout, grid view, bento box, grid and list view, multi-select cards, category tabs, filterable gallery, filterable grid, tabbed cards, filter tabs, portfolio filter, category pills.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: card-grids/category-tabs-over-cards, card-grids/facts-open-under-the-row.
+8 options, most useful first. Usefulness 77 of 100, which is how likely a normal product needs this. Also called: card grid, card layout, card view, gallery grid, tile grid, product cards, thumbnail grid, grid list, bento, masonry, waterfall layout, pinterest layout, grid view, bento box, grid and list view, multi-select cards, category tabs, filterable gallery, filterable grid, tabbed cards, filter tabs, portfolio filter, category pills, expanding preview row, thumbnail grid with preview, inline preview, grid with a preview row, image search preview, expanding card.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people often do the same thing to many items: **Selectable cards** (`select-several`). Ticking pictures is quicker and safer than ticking names.
 - If a few different things of unequal importance share one page: **Bento grid** (`planned-mosaic`). Size says what matters before anybody reads. It is no place to look one item up.
 - If pictures have many shapes and must not be cropped: **Masonry grid** (`masonry-columns`). Each keeps its shape, and no gaps are left under the short ones.
+- If people look at many pictures one after the other and want a larger one with facts: **Facts open under the row (expanding preview)** (`facts-open-under-the-row`). The strip opens under the row, and an arrow key shows the next. Nobody goes back and forth.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Selectable cards | Opens, or selects | All the same | 20 to 500 | Weak: read every card | Clear, row by row | Medium: selection and undo |
 | Bento grid | Opens that topic or product | Set by importance | 4 to 9 | Poor, all differ | By size, then position | Medium: planned at each width |
 | Masonry grid | Shows it in full | Follow each picture | 20 and more | None, only names | Unclear, no rows | Medium: placing and resizing |
+| Facts open under the row (expanding preview) | Opens a strip under the row | All the same | 12 to 200 | Fair, one after the other | Clear, strip follows its row | Medium: place, scroll, resize |
 
 ## Options
 
@@ -66,6 +68,11 @@ A few tiles of different sizes; the biggest one matters most. Best for: Overview
 Uncropped pictures of any height fill columns without gaps. Best for: Photo libraries, mood boards, notes and inspiration, where the picture is the point. Avoid when: Order matters or facts are compared: rows do not line up. Take social-feeds/masonry-picture-feed when members post the pictures and people save them; this one when you only need the grid for your own pictures. In the test: Pleasant to look around in. Nothing is cropped, but the eye has no row to follow.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/masonry-columns.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/card-grids/previews/masonry-columns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/card-grids/previews/masonry-columns-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/lists/card-grids/masonry-columns.html)
 
+### 8. Facts open under the row (expanding preview) (`facts-open-under-the-row`)
+
+Press a picture and a wide strip opens under its row, with the large picture, facts and buttons. Best for: Looking through many pictures one after the other: products, photos, templates, plants, parts. Avoid when: People need the whole page of a thing, or a link to it. Then open the page.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/facts-open-under-the-row.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/card-grids/previews/facts-open-under-the-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/card-grids/previews/facts-open-under-the-row-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/lists/card-grids/facts-open-under-the-row.html)
+
 ## Pitfalls
 
 - Prices and buttons that sit at different heights because names have different lengths. Share rows across the cards.
@@ -83,6 +90,7 @@ Uncropped pictures of any height fill columns without gaps. Best for: Photo libr
 - A photo opened in full that has no address. The Back button then leaves the whole page.
 - Category tabs without numbers, or one that leads to nothing. People press it, see an empty page and think it is broken.
 - A chosen category that is lost after opening a card and going back, or that cannot be sent as a link.
+- A strip that opens under a row and pushes the pressed card away. Keep that card where it was, also when a strip above it closes.
 
 ## Test results
 

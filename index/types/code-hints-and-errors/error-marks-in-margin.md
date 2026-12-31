@@ -3,7 +3,7 @@
 
 An icon beside the line number, and a strip at the right that shows the whole file.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long files that are mostly read, viewers, and checks that know the line but not the word.

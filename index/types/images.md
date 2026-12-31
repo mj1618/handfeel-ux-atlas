@@ -4,7 +4,7 @@
 Show a picture that loads well, fits its place and says what it shows.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 89 of 100, which is how likely a normal product needs this. Also called: image, picture, photo, aspect ratio, responsive image, image placeholder, broken image, image fallback, object-fit, cover and contain, lazy image, figure, figcaption, caption, photo credit, image overlay, scrim, art direction, focal point, long description, complex image, described diagram, image description, text alternative, chart as table, accessible infographic, floor plan.
+8 options, most useful first. Usefulness 89 of 100, which is how likely a normal product needs this. Also called: image, picture, photo, aspect ratio, responsive image, image placeholder, broken image, image fallback, object-fit, cover and contain, lazy image, figure, figcaption, caption, photo credit, image overlay, scrim, art direction, focal point, long description, complex image, described diagram, image description, text alternative, chart as table, accessible infographic, floor plan, labelled illustration, annotated image, hotspot image.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the picture needs an explanation, a date or the name of its maker: **Image with caption and credit** (`image-with-caption`). The caption says what nobody can see: where, when and by whom.
 - If a category tile, a banner or a cover, with a few words: **Text over an image** (`text-over-image`). Picture and words take one place, and a dark fade or a box keeps the words readable.
 - If the picture explains something: a diagram, a plan, a chart: **Complex picture with a full text version** (`picture-with-full-text`). A caption only names it. Here everything it says is there in words or as a table, for everybody.
+- If one picture shows several parts, and people need the name of each: **Picture with named parts** (`picture-with-named-parts`). The name stands at its place. A caption below would send the eye back and forth.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Text over an image | No, words cover part | Colour behind, words readable | Check the lightest photo | Few words only | White words on white |
 | Image with caption and credit | Yes | Caption is there first | Write caption and credit | Caption below, full width | Caption repeats the picture |
 | Blurred until loaded | As the shape allows | Blurred copy, then sharp | Tiny copy, made once | Helps most on slow lines | Blur stays if it fails |
+| Picture with named parts | Yes | Grey box, names stay | High: mark every part | Numbers and a key | Text hidden behind spots |
 | Different crop per screen | On wide screens only | Box of that crop | Two or three crops | Best: main thing large | Crops nobody checked |
 | Complex picture with a full text version | Yes, and says it too | Text is there first | Write the whole text | Text below, picture small | Text gets out of date |
 
@@ -56,12 +58,17 @@ A line below or beside the picture explains it, and a quieter one names who made
 A tiny blurred copy stands there at once and turns into the sharp photo. Best for: Large photos in articles, on shop pages and in galleries, often opened on phones. Avoid when: Small thumbnails, icons, screenshots with text, and pictures that load at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/blurred-until-loaded.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/images/previews/blurred-until-loaded.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/images/previews/blurred-until-loaded-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/images/blurred-until-loaded.html)
 
-### 6. Different crop per screen (`crop-per-screen`)
+### 6. Picture with named parts (`picture-with-named-parts`)
+
+Names stand at the places they belong to: by a line, a number or a spot to press. Best for: Products, machines, rooms and maps where people ask “what is this part?”. Avoid when: The picture has one subject, or more than about ten parts.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/picture-with-named-parts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/images/previews/picture-with-named-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/images/previews/picture-with-named-parts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/images/picture-with-named-parts.html)
+
+### 7. Different crop per screen (`crop-per-screen`)
 
 Wide on a computer, close-up on a phone, so the main thing stays large. Best for: Banners, heroes and wide article photos with one main thing in them. Avoid when: The photo has no main thing, or it is already square.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/crop-per-screen.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/images/previews/crop-per-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/images/previews/crop-per-screen-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/images/crop-per-screen.html)
 
-### 7. Complex picture with a full text version (`picture-with-full-text`)
+### 8. Complex picture with a full text version (`picture-with-full-text`)
 
 A diagram, plan or chart with all it says in words or as a table, beside it or behind a button. Best for: Diagrams, floor plans, charts and infographics that people have to understand or act on. Avoid when: The picture only shows what something looks like. Then a short alt text and a caption are enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/picture-with-full-text.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/images/previews/picture-with-full-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/images/previews/picture-with-full-text-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/images/picture-with-full-text.html)

@@ -3,7 +3,7 @@
 
 When you leave the box, the number stands below, large and in groups, to compare.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Paying a new account, and phone numbers and emails taken down by staff for somebody else.

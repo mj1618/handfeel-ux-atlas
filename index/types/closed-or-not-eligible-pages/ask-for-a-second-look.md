@@ -3,7 +3,7 @@
 
 Every rule with the fact on record. Say which one is wrong, and a named person checks it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Decisions made by a computer or from old records: credit, benefits, accounts, admissions

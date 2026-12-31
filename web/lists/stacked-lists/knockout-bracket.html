@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tournament bracket</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  p, h1, h2, h3, ul { margin: 0; } ul { padding: 0; list-style: none; } [hidden] { display: none !important; }
+  .show { max-width: 1120px; width: 100%; margin-inline: auto; display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); } .bar .ui-select { min-width: 0; } #path { min-height: 22px; line-height: 22px; }
+  .pad { padding: var(--sp-4) var(--sp-5) var(--sp-5); } .note { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  /* Rounds stand side by side and share one height, so a match always sits halfway between the two that feed it */
+  .tree { display: grid; } .tree > * { min-width: 0; } .hd { font-size: var(--fs-13); line-height: 18px; padding-bottom: 8px; } .hd b { display: block; font-weight: var(--fw-strong); } .hd span { color: var(--text-muted); }
+  .round { display: grid; grid-auto-rows: minmax(0, 1fr); height: var(--h); } .round > li { display: grid; align-content: center; min-width: 0; }
+  .gap { height: var(--h); } .gap svg { display: block; width: 100%; height: 100%; overflow: visible; } .gap path { fill: none; stroke: var(--line-field); stroke-width: 1.5; vector-effect: non-scaling-stroke; } .gap path.on { stroke: var(--accent); stroke-width: 3; }
+  .m { position: relative; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); overflow: clip; } .m.is-on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .t { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; width: 100%; height: 28px; padding: 0 10px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .t + .t { border-top: 1px solid var(--line); } .t:hover:not(.is-open) { background: var(--wash-1); } .t:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .t > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .t b { font-variant-numeric: tabular-nums; font-weight: inherit; white-space: nowrap; } .t small { font-size: var(--fs-12); font-weight: var(--fw-regular); color: var(--text-muted); margin-right: 6px; }
+  .t.won { font-weight: var(--fw-strong); } .t.lost { color: var(--text-muted); } .t.is-open { color: var(--text-muted); cursor: default; } .t.is-me { background: color-mix(in oklab, var(--accent) 13%, var(--surface)); }
+  .when { font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); padding: 4px 2px 0; } .live { display: inline-flex; align-items: center; gap: 6px; color: var(--text); } .live::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--good); }
+  .cup { display: flex; align-items: center; gap: 8px; font-weight: var(--fw-strong); font-size: var(--fs-16); padding-bottom: 8px; } .cup .ui-icon { color: var(--accent); }
+  .lbl { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); margin: 4px 0 10px; } .low { margin-top: var(--sp-5); padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+  .scroll { overflow-x: auto; }
+  /* seven columns: names go on to a second line instead of being cut */
+  .is-sides { max-width: 1216px; } .is-sides .t { height: auto; min-height: 30px; padding: 4px 8px; gap: 4px; font-size: var(--fs-13); line-height: 15px; } .is-sides .t > span { white-space: normal; overflow: visible; overflow-wrap: anywhere; } .is-sides .t small { margin-right: 4px; }
+  /* one round at a time */
+  .list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--sp-4) var(--sp-5); max-width: 760px; } .list .t { height: 44px; font-size: var(--fs-16); padding: 0 14px; } .list .when { font-size: var(--fs-13); line-height: 18px; } .turn { max-width: 100%; overflow-x: auto; } .list li { min-width: 0; }
+  @media (max-width: 720px) { .ui-page { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .bar > * { flex: 1 1 100%; } .bar .ui-segment button { flex: 1; } .card { margin-inline: calc(var(--sp-4) * -1); border-inline: 0; border-radius: 0; } .pad { padding: var(--sp-4); } .turn { display: flex; } .turn button { flex: 1 0 auto; padding-inline: 8px; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="show">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Challenge Cup</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+<!-- handfeel:component:start -->
+  <div class="bar"><span class="ui-segment" id="view" role="group" aria-label="View"><button type="button" data-value="tree">Bracket</button><button type="button" data-value="sides">Two sides</button><button type="button" data-value="round">By round</button></span>
+    <span class="ui-select"><select id="who" aria-label="Follow a team"></select></span></div>
+  <p id="path" role="status"></p>
+  <div class="ui-card card" id="out"></div>
+<!-- handfeel:component:end -->
+  <p class="note" id="foot"></p>
+</div></main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+/* A match: two teams (or where they come from), goals, penalties, when. A round holds half as many as the one before, in the same order from top to bottom */
+const T = ['Carlow Rovers', 'Quarry Street', 'Ironbridge and District', 'Fernhill Town', 'Harbour Rangers', 'Oakleigh Hill', 'Brookvale United', 'Glenroy Albion', 'Dunmore City', 'Pinewood FC', 'Kingsmere Park', 'Millbrook Juniors', 'Ashford Athletic', 'Northgate Stars', 'Eastbank Wanderers', 'Lakeside Villa'];
+const RES = [[[3, 0], [1, 2], [2, 1], [0, 1], [4, 1], [1, 1, 3, 4], [2, 0], [1, 0]], [[2, 2, 5, 4], [3, 1], [2, 0], [0, 1]], [[1, 2], [0, 1]], [[2, 3]]];
+const ROUNDS = [['First round', 'Sat 5 Dec', '3:00 pm'], ['Quarter-finals', 'Sat 19 Dec', '3:00 pm'], ['Semi-finals', 'Sat 2 Jan', ['1:00 pm', '3:30 pm']], ['Final', 'Sat 16 Jan', '3:00 pm']], SHORT = ['First', 'Quarters', 'Semis', 'Final'];
+const played = { finished: 4, 'before-the-first-game': 0 }[S] ?? 2, live = S === 'live', KIND = ['first-round match', 'quarter-final', 'semi-final', 'final'];
+const winner = (m) => (!m.done ? null : m.a[1] === m.b[1] ? (m.a[2] > m.b[2] ? 0 : 1) : m.a[1] > m.b[1] ? 0 : 1), nameOf = (m, s) => (s ? m.b : m.a)[0];
+function build(teams, res, upTo) {
+  const out = []; let prev = null;
+  res.forEach((rr, r) => { out.push(rr.map((g, i) => { const side = (s) => { if (!r) return teams[i * 2 + s]; const p = prev[i * 2 + s], w = winner(p); return w === null ? null : nameOf(p, w); }; const done = r < upTo, on = live && r === 2 && i === 0, t = ROUNDS[r]; return { r, i, done, on, a: [side(0), done || on ? g[0] : null, g[2]], b: [side(1), done || on ? (on ? 0 : g[1]) : null, g[3]], from: r ? [prev[i * 2], prev[i * 2 + 1]] : null, day: t[1], time: Array.isArray(t[2]) ? t[2][i] : t[2] }; })); prev = out[r]; }); return out;
+}
+const CUP = build(T, RES, played); let me = S === 'nobody-followed' ? '' : 'Eastbank Wanderers', view = { 'two-sides': 'sides', 'by-round': 'round' }[S] || (innerWidth <= 720 && S !== 'losers-part' ? 'round' : 'tree'), at = Math.min(played, 3);
+const plays = (m) => m.a[0] === me || m.b[0] === me, mine = (m) => !!me && plays(m), through = (m) => mine(m) && winner(m) !== null && nameOf(m, winner(m)) === me;
+const wait = (m, s) => { const f = m.from?.[s]; return !f ? 'Not drawn yet' : f.a[0] && f.b[0] ? `Winner of ${f.a[0].split(' ')[0]} or ${f.b[0].split(' ')[0]}` : `Winner of ${KIND[f.r]} ${f.i + 1}`; };
+const side = (m, s) => { const x = s ? m.b : m.a, w = winner(m), pens = m.done && m.a[1] === m.b[1]; return x[0] ? `<button type="button" class="t ${w === null ? '' : w === s ? 'won' : 'lost'} ${x[0] === me ? 'is-me' : ''}" data-team="${esc(x[0])}" aria-pressed="${x[0] === me}"><span>${esc(x[0])}</span><b>${pens ? `<small>${x[2]} pens</small>` : ''}${x[1] ?? ''}${w === s ? '<span class="ui-sr"> won</span>' : ''}</b></button>` : `<div class="t is-open"><span>${esc(m.wait?.[s] || wait(m, s))}</span></div>`; };
+const match = (m, date) => `<div class="m ${mine(m) ? 'is-on' : ''}">${side(m, 0)}${side(m, 1)}</div>${m.on ? `<p class="when"><span class="live">62 minutes played</span></p>` : date || !m.done ? `<p class="when">${m.day || ''}${m.time ? `, ${m.time}` : ''}</p>` : ''}`;
+const round = (ms, h, label) => `<ul class="round" style="--h:${h}px" role="list" aria-label="${label}">${ms.map((m) => `<li>${match(m)}</li>`).join('')}</ul>`;
+/* Lines from round a to round b. Half as many: two meet. As many: straight on. flip draws them for the right-hand side */
+function lines(a, b, h, flip) {
+  const n = a.length, k = b.length, y = (i, c) => ((i + .5) / c) * 100, x = (v) => (flip ? 100 - v : v);
+  const P = a.map((m, i) => { const j = n === k ? i : Math.floor(i / 2); return [through(m) && mine(b[j]) || (through(m) && !b[j].a[0] && !b[j].b[0]) || (through(m) && !b[j].done) ? 'on' : '', n === k ? `M${x(0)} ${y(i, n)}H${x(100)}` : `M${x(0)} ${y(i, n)}H${x(50)}V${y(j, k)}H${x(100)}`]; }).sort((p, q) => p[0].length - q[0].length);
+  return `<div class="gap" style="--h:${h}px" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${P.map(([c, d]) => `<path class="${c}" d="${d}"/>`).join('')}</svg></div>`;
+}
+const head = (r) => `<div class="hd"><b>${ROUNDS[r][0]}</b><span>${ROUNDS[r][1]}</span></div>`;
+function tree(rounds, h, heads) { const parts = rounds.map((ms, r) => round(ms, h, heads[r])), line = rounds.slice(1).map((ms, r) => lines(rounds[r], ms, h)); return rounds.map((_, r) => parts[r] + (line[r] || '')).join(''); }
+const champion = () => { const f = CUP[3][0], w = winner(f); return w === null ? '' : `<p class="cup">${ui.icon('star')}${esc(nameOf(f, w))} won the cup</p>`; };
+function drawTree() {
+  const h = 8 * 70, col = 'minmax(170px, 1fr)', gap = '36px', c = `${col} ${gap} ${col} ${gap} ${col} ${gap} ${col}`;
+  $('out').innerHTML = `<div class="pad scroll" tabindex="0" role="region" aria-label="Bracket">${champion()}<div class="tree" style="grid-template-columns:${c};min-width:800px">${[0, 1, 2, 3].map((r) => head(r) + (r < 3 ? '<i></i>' : '')).join('')}${tree(CUP, h, ROUNDS.map((r) => r[0]))}</div></div>`;
+}
+function drawSides() {
+  const h = 4 * 98, L = [0, 1, 2].map((r) => CUP[r].slice(0, CUP[r].length / 2)), R = [0, 1, 2].map((r) => CUP[r].slice(CUP[r].length / 2)), f = [CUP[3][0]], col = 'minmax(128px, 1fr)', g = '18px';
+  const name = (r) => `<div class="hd"><b>${['First round', 'Quarters', 'Semi-final', 'Final'][r]}</b><span>${ROUNDS[r][1]}</span></div>`;
+  $('out').innerHTML = `<div class="pad scroll" tabindex="0" role="region" aria-label="Bracket with two sides">${champion()}<div class="tree" style="grid-template-columns:${[col, g, col, g, col, g, 'minmax(140px, 1.1fr)', g, col, g, col, g, col].join(' ')};min-width:1010px">${[0, 1, 2, 3, 2, 1, 0].map((r, i) => name(r) + (i < 6 ? '<i></i>' : '')).join('')}${L.map((ms, r) => round(ms, h, `Left side, ${ROUNDS[r][0]}`) + lines(ms, r < 2 ? L[r + 1] : f, h)).join('')}${round(f, h, 'Final')}${[2, 1, 0].map((r) => lines(R[r], r < 2 ? R[r + 1] : f, h, true) + round(R[r], h, `Right side, ${ROUNDS[r][0]}`)).join('')}</div></div>`;
+}
+function drawRound() {
+  $('out').innerHTML = `<div class="pad">${champion()}<div class="ui-segment turn" id="turn" role="group" aria-label="Round">${SHORT.map((t, r) => `<button type="button" data-value="${r}" aria-pressed="${r === at}">${t}</button>`).join('')}</div><p class="note" style="margin:14px 0 10px">${ROUNDS[at][0]}, ${ROUNDS[at][1]}</p><ul class="list" role="list">${CUP[at].map((m) => `<li>${match({ ...m, day: '' , time: m.time }, false).replace('<p class="when">, ', '<p class="when">')}${at < 3 ? `<p class="when">Winner goes to ${KIND[at + 1]}${at < 2 ? ` ${Math.floor(m.i / 2) + 1}` : ''}</p>` : ''}</li>`).join('')}</ul></div>`;
+}
+/* Two lives: who loses above drops into the lower part, and is out after a second defeat */
+function drawLosers() {
+  const g = (a, x, b, y, more = {}) => ({ r: 0, i: 0, done: x !== null, a: [a, x], b: [b, y], day: '', time: '', ...more }), h = 4 * 72;
+  const W = [[g('Carlow Rovers', 3, 'Ironbridge and District', 0), g('Harbour Rangers', 1, 'Glenroy Albion', 2), g('Dunmore City', 2, 'Kingsmere Park', 1), g('Ashford Athletic', 0, 'Eastbank Wanderers', 1)], [g('Carlow Rovers', 2, 'Glenroy Albion', 0), g('Dunmore City', 2, 'Eastbank Wanderers', 1)], [g('Carlow Rovers', null, 'Dunmore City', null, { day: 'Sat 2 Jan', time: '1:00 pm' })]];
+  const B = [[g('Ironbridge and District', 0, 'Harbour Rangers', 2), g('Kingsmere Park', 3, 'Ashford Athletic', 1)], [g('Harbour Rangers', 0, 'Eastbank Wanderers', 2), g('Kingsmere Park', 1, 'Glenroy Albion', 2)], [g('Eastbank Wanderers', null, 'Glenroy Albion', null, { day: 'Sat 2 Jan', time: '3:30 pm' })], [g(null, null, null, null, { wait: ['Winner of Eastbank or Glenroy', 'Loser of Carlow or Dunmore'], day: 'Sat 9 Jan', time: '3:00 pm' })]];
+  const F = g(null, null, null, null, { wait: ['Winner, upper part', 'Winner, lower part'], day: 'Sat 16 Jan', time: '3:00 pm' }), col = 'minmax(176px, 1fr)';
+  const block = (R, hh, names) => `<div class="tree" style="grid-template-columns:${R.map(() => col).join(' 32px ')}">${names.map((n, i) => `<div class="hd"><b>${n}</b></div>${i < names.length - 1 ? '<i></i>' : ''}`).join('')}${tree(R, hh, names)}</div>`;
+  $('out').innerHTML = `<div class="pad scroll" tabindex="0" role="region" aria-label="Bracket with a losers’ part"><div style="min-width:860px"><h2 class="lbl">Upper part: not beaten yet</h2>${block([...W, [F]], h, ['Round 1', 'Round 2', 'Upper final', 'Final'])}<div class="low"><h2 class="lbl">Lower part: one defeat, a second one is out</h2>${block(B, 2 * 78, ['Round 1', 'Round 2', 'Round 3', 'Lower final'])}</div></div></div>`;
+  $('lead').textContent = '8 teams, two lives each'; $('path').innerHTML = !me ? '' : { 'Eastbank Wanderers': '<b>Eastbank Wanderers</b> beat Ashford, lost to Dunmore City, and came back in the lower part. Next: Glenroy Albion, Sat 2 Jan, 3:30 pm.' }[me] || `<b>${esc(me)}</b>: follow the blue line from round 1.`;
+  $('foot').textContent = 'The winner of the lower part plays the winner of the upper part in the final.';
+}
+function tellPath() {
+  if (!me) return 'Press a team to follow it to the final.'; const ms = CUP.flat().filter(plays), opp = (m) => (m.a[0] === me ? m.b : m.a), own = (m) => (m.a[0] === me ? m.a : m.b), last = ms.at(-1);
+  const won = ms.filter(through).map((m) => `${opp(m)[0]} ${own(m)[1]}–${opp(m)[1]}${m.a[1] === m.b[1] ? ' on penalties' : ''}`), next = !last.done;
+  let t = `<b>${esc(me)}</b> ${won.length ? `beat ${esc(new Intl.ListFormat('en-AU').format(won))}.` : next ? 'has not played yet.' : ''}`;
+  if (next) t += last.on ? ` Playing ${esc(opp(last)[0])} now, ${own(last)[1]}–${opp(last)[1]}.` : opp(last)[0] ? ` Next: ${esc(opp(last)[0])} in the ${KIND[last.r]}, ${last.day}, ${last.time}.` : ` Next: the ${KIND[last.r]}, ${last.day}. ${esc(wait(last, last.a[0] === me ? 1 : 0))}.`;
+  else if (!through(last)) t += ` ${won.length ? 'Lost' : 'lost'} the ${KIND[last.r]} to ${esc(opp(last)[0])}, ${own(last)[1]}–${opp(last)[1]}${last.a[1] === last.b[1] ? ' on penalties' : ''}.`; else t += ' Won the cup.'; return t;
+}
+function draw() {
+  const lose = S === 'losers-part'; $('view').hidden = lose; for (const b of $('view').children) b.setAttribute('aria-pressed', b.dataset.value === view);
+  const names = lose ? ['Ashford Athletic', 'Carlow Rovers', 'Dunmore City', 'Eastbank Wanderers', 'Glenroy Albion', 'Harbour Rangers', 'Ironbridge and District', 'Kingsmere Park'] : [...T].sort(); $('who').innerHTML = `<option value="">Follow nobody</option>${names.map((n) => `<option ${n === me ? 'selected' : ''}>${esc(n)}</option>`).join('')}`;
+  $('lead').textContent = `16 teams, one defeat and you are out. ${played === 4 ? 'Played on Sat 16 Jan' : played ? 'Semi-finals on Sat 2 Jan' : 'Starts on Sat 5 Dec'}`; $('path').innerHTML = tellPath(); $('foot').textContent = 'Level after 90 minutes: penalties decide.';
+  document.querySelector('.show').classList.toggle('is-sides', !lose && view === 'sides');
+  lose ? drawLosers() : view === 'round' ? drawRound() : view === 'sides' ? drawSides() : drawTree();
+}
+$('view').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); }); $('who').addEventListener('change', () => { me = $('who').value; draw(); });
+$('out').addEventListener('ui:change', (e) => { if (!e.target.closest('#turn')) return; at = +e.detail.value; draw(); $('turn').children[at].focus({ preventScroll: true }); });
+$('out').addEventListener('click', (e) => { const b = e.target.closest('[data-team]'); if (!b) return; const n = b.dataset.team, k = [...$('out').querySelectorAll('[data-team]')].indexOf(b), box = $('out').querySelector('.scroll'), x = box?.scrollLeft; me = me === n ? '' : n; draw(); if (box) $('out').querySelector('.scroll').scrollLeft = x; $('out').querySelectorAll('[data-team]')[k]?.focus({ preventScroll: true }); });
+/* On a phone a swipe turns to the round before or after */
+let from = null; $('out').addEventListener('touchstart', (e) => { from = view === 'round' && e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+$('out').addEventListener('touchend', (e) => { if (!from) return; const t = e.changedTouches[0], x = t.clientX - from[0], y = t.clientY - from[1]; from = null; const to = at + (x < 0 ? 1 : -1); if (Math.abs(x) > 60 && Math.abs(x) > Math.abs(y) * 2 && to >= 0 && to < 4) { at = to; draw(); } }, { passive: true });
+draw();
+</script>
+</body>
+</html>

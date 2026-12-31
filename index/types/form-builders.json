@@ -3,7 +3,7 @@
  "name": "Form and field builders",
  "section": "forms",
  "job": "Let someone make a form, or add fields to records, without help and without losing answers.",
- "summary": "Question cards, drag and drop, a page you type on, pasted text, existing fields, a schema, logic map, publishing.",
+ "summary": "Question cards, drag and drop, typing on a page, pasted text, fields, schema, logic map, keyboard order, publishing.",
  "usefulness": 55,
  "aka": [
   "form builder",
@@ -40,7 +40,14 @@
   "generated form",
   "dynamic form",
   "form from a data shape",
-  "schema-driven form"
+  "schema-driven form",
+  "tab order",
+  "tab order editor",
+  "keyboard order",
+  "focus order editor",
+  "activation order",
+  "tabindex",
+  "reading order"
  ],
  "tags": [
   "forms",
@@ -52,7 +59,10 @@
   "preview",
   "publish",
   "embed",
-  "share link"
+  "share link",
+  "keyboard",
+  "accessibility",
+  "tab order"
  ],
  "decide": [
   {
@@ -99,6 +109,11 @@
    "if": "Developers have a description of the data and need many forms from it",
    "use": "form-from-a-schema",
    "because": "One field per property is there at once, and the layout is a separate, smaller file."
+  },
+  {
+   "if": "Fields stand side by side or were added late, and people fill the form in with the keyboard",
+   "use": "keyboard-order",
+   "because": "The jumps are marked on the form and repaired in one press. Add it to an editor with free layout."
   }
  ],
  "compare": {
@@ -182,6 +197,14 @@
     "None in the basic version",
     "Form good, code hard",
     "Low with a library"
+   ],
+   "keyboard-order": [
+    "Drag a list, or press fields",
+    "Easy, once Tab is known",
+    "Good, marks only the jumps",
+    "None",
+    "Two views with a switch",
+    "Medium"
    ]
   }
  },
@@ -210,7 +233,8 @@
   "Drafts written by AI that go straight into a published form, or replace existing questions with no way back.",
   "A closed form that shows an error. Say that it is closed and what people can do instead.",
   "An embedded form with its own scroll bar. Let it grow with its questions.",
-  "A generated form with property names as labels, in the order of the database."
+  "A generated form with property names as labels, in the order of the database.",
+  "Fields added later that go to the end of the keyboard order, behind the Send button."
  ],
  "usedIn": [
   "settings-pages",
@@ -233,7 +257,8 @@
   "form-responses",
   "form-sent-pages",
   "admin-panels",
-  "code-editors"
+  "code-editors",
+  "keyboard-focus"
  ],
  "sources": [
   {
@@ -417,6 +442,38 @@
    "url": "https://raw.githubusercontent.com/siemens/element/main/docs/architecture/dynamic-forms.md",
    "publisher": "Siemens",
    "howUsed": "Which kinds of field and which layouts a generated form needs",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Set the tab order for controls",
+   "url": "https://support.microsoft.com/en-us/office/set-the-tab-order-for-controls-2b37e49b-52d1-4f03-ae33-9e6d9c103c99",
+   "publisher": "Microsoft",
+   "howUsed": "A list to drag, and Auto Order from top to bottom and left to right.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Activation Order",
+   "url": "https://help.libreoffice.org/latest/en-US/text/shared/02/01170300.html",
+   "publisher": "LibreOffice",
+   "howUsed": "New fields go to the end; Move Up, Move Down and Automatic Sort.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Understanding Focus Order",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html",
+   "publisher": "W3C",
+   "howUsed": "The order must keep the meaning; it should support the order in which the page is read.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How to set up tab order in a PDF form",
+   "url": "https://acrobatusers.com/tutorials/how-do-i-set-up-tab-order-in-a-form/",
+   "publisher": "Acrobat Users",
+   "howUsed": "Show the numbers on the form, order by rows, columns or by hand, then press Tab through a preview.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -810,6 +867,10 @@
     },
     {
      "ref": "form-builders/form-from-fields",
+     "as": "alternative"
+    },
+    {
+     "ref": "form-builders/keyboard-order",
      "as": "alternative"
     }
    ],
@@ -1588,6 +1649,129 @@
     760
    ],
    "previewPhone": "web/forms/form-builders/previews/logic-flowchart-phone.jpg"
+  },
+  {
+   "id": "keyboard-order",
+   "name": "Tab order editor",
+   "usefulness": 33,
+   "idea": "Numbers on the form show where Tab goes next. Drag a list to change it, and walk through to test.",
+   "bestFor": "Forms with fields side by side or placed freely: PDF forms, back-office screens, forms that grew over years.",
+   "avoidWhen": "The form is one column. Let the order follow the layout and offer nothing to set.",
+   "tradeoffs": {
+    "gains": [
+     "The order is visible without pressing Tab ten times",
+     "Only the fields that are really out of place are marked, each with one press to repair",
+     "Testing happens on the real form"
+    ],
+    "costs": [
+     "One more thing to keep right after every change of the layout",
+     "People who never use Tab do not look for it",
+     "Lines and numbers cover part of the form"
+    ]
+   },
+   "seenIn": [
+    "Microsoft Access",
+    "LibreOffice",
+    "Adobe Acrobat"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Top: name of the form, saved or not, Undo, Save order",
+     "Middle: the form as people see it, with a number in a circle at each field",
+     "Where the keyboard jumps, a dashed line runs along the edge from one field to the next, and the number is amber",
+     "Above the form: Number by pressing, and Walk through",
+     "Right: the order as a list. A row has a handle, the number, the name, up and down",
+     "A row out of place says where it stands on the form and has a button: “Move to 4”",
+     "Above the list: how many are out of place, and Follow the layout"
+    ],
+    "flow": [
+     "Look: amber numbers and the line show the jumps",
+     "Repair one with Move to 4, drag it in the list, or use up and down",
+     "Or press Number by pressing and press the fields in the order you want. Stop at any time: the rest follow in their old order",
+     "Or Follow the layout: row by row, or column by column",
+     "Walk through: the form can be typed in, Tab goes in the new order, a line says “9 of 10: Phone” and names each jump",
+     "Save order"
+    ],
+    "behaviour": [
+     "Out of place = the fewest fields that would have to move so that keyboard and layout agree. One field at the wrong place gives one mark, not three",
+     "The layout is read row by row until somebody chooses column by column",
+     "A new field joins after the field it stands beside, not at the end",
+     "A group of radio buttons is one stop. Headings and plain text are none",
+     "No field can be taken out of the order. Who should not fill it in gets a read-only field",
+     "Pressing a field on the form marks it in the list, and the other way round",
+     "In Number by pressing, a second press on a numbered field takes back that number and all after it. The last field gets its number by itself",
+     "Jumps do not stop saving: the message says how many are left",
+     "The order is saved as the order in the page itself, not as tabindex numbers above 0"
+    ],
+    "states": [
+     "default: two fields out of place",
+     "selected: one field marked in both",
+     "numbering: three numbers given by pressing",
+     "walking: at a field where the order jumps",
+     "in-order: nothing out of place"
+    ],
+    "keyboard": [
+     "Up, Down, Home, End on a handle: move the row",
+     "Tab and Shift+Tab in the walk: next stop, one back",
+     "Escape: end the walk or the numbering",
+     "Command or Ctrl+Z: undo"
+    ],
+    "phone": "Form and list are two views behind a switch. The handle is 44 px high, up and down stay.",
+    "a11y": [
+     "Handles say the name and the place: “Move Phone, now 9 of 10”",
+     "Each move is announced",
+     "Out of place is said in words beside the colour",
+     "While setting the order, the fields themselves are inert and each has one button over it"
+    ],
+    "copy": [
+     "“Where Tab goes next”, before the words tab order",
+     "“On the form it follows Company”",
+     "“Keyboard and eye go the same way”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "List with up and down; test with the Next key above the keyboard"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Press the fields in order with a finger or pen"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "The same question for the arrow keys of a remote: where does Right go from here"
+    }
+   ],
+   "alternatives": [
+    "form-builders/drag-and-drop-builder",
+    "trees-reordering",
+    "keyboard-focus"
+   ],
+   "states": [
+    "default",
+    "selected",
+    "numbering",
+    "walking",
+    "in-order"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/forms/form-builders/keyboard-order.html",
+   "preview": "web/forms/form-builders/previews/keyboard-order.jpg",
+   "previewSize": [
+    1020,
+    731
+   ],
+   "previewPhone": "web/forms/form-builders/previews/keyboard-order-phone.jpg"
   }
  ],
  "created": "2026-12-28",

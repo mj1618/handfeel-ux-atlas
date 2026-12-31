@@ -3,7 +3,7 @@
 
 A host runs the questions on a big screen, and everybody answers on their own phone.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Training days, classes, all-hands and team calls, to wake people up and start a conversation

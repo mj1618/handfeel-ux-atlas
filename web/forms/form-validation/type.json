@@ -4,7 +4,7 @@
   "section": "forms",
   "usefulness": 90,
   "job": "Show people what is wrong in a form and how to fix it.",
-  "summary": "Inline errors, summaries, warnings, duplicate checks, drafts with gaps, and rules across fields.",
+  "summary": "Inline errors, summaries, warnings, duplicate checks, drafts with gaps, gaps with a reason, and rules across fields.",
   "aka": [
     "form errors",
     "inline validation",
@@ -32,13 +32,22 @@
     "warning that lets you go on",
     "validation vs warning",
     "overridable error",
-    "address warning"
+    "address warning",
+    "confirm missing",
+    "mark as missing",
+    "missing data reason",
+    "not available with reason",
+    "reason for missing value",
+    "not known",
+    "refused to answer",
+    "null flavour"
   ],
   "tags": [
     "form",
     "error",
     "warning",
-    "accessibility"
+    "accessibility",
+    "missing data"
   ],
   "decide": [
     {
@@ -80,6 +89,11 @@
       "if": "Many rows are sent at once and a few look wrong",
       "use": "hold-only-the-doubtful",
       "because": "The good rows go through and nobody waits for the odd ones."
+    },
+    {
+      "if": "A needed value sometimes does not exist, and others must know why",
+      "use": "say-why-it-is-empty",
+      "because": "A reason closes the gap for good. A draft only moves it to later."
     }
   ],
   "compare": {
@@ -146,6 +160,13 @@
         "Yes, Save works with gaps",
         "Yes",
         "Medium: rules per step"
+      ],
+      "say-why-it-is-empty": [
+        "On Save, for empty fields",
+        "In place of the field",
+        "Yes, after giving a reason",
+        "Yes",
+        "Medium: reasons in all reports"
       ]
     }
   },
@@ -173,7 +194,8 @@
     "Showing server problems in another place than all the others.",
     "Showing every record with one common word in its name as a possible duplicate. After a few of those nobody reads the list.",
     "An asterisk on every field that some later step needs. People type n/a to get past it.",
-    "Saving a likely duplicate without a word. Do not block it, but say once more what it matched and offer the way back."
+    "Saving a likely duplicate without a word. Do not block it, but say once more what it matched and offer the way back.",
+    "No way to say that a value does not exist. People type n/a, 0 or 01/01/1900, and it is counted as real."
   ],
   "usedIn": [
     "form-layouts",
@@ -193,7 +215,8 @@
     "saving-changes",
     "confirmations",
     "long-jobs",
-    "comboboxes"
+    "comboboxes",
+    "record-pages"
   ],
   "sources": [
     {
@@ -370,6 +393,14 @@
       "publisher": "Baymard Institute",
       "howUsed": "The difference between a rule that blocks and a warning that lets people go on, and why unusual but real answers need the second.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Declare and track missing data",
+      "url": "https://intercom.help/datacapt/en/articles/11940291-declare-and-track-missing-data",
+      "publisher": "Datacapt",
+      "howUsed": "A menu on the question, a reason with a comment, codes in the export (not done, unknown, not asked, asked but unknown), and a page that counts them.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1340,6 +1371,118 @@
         "commerce",
         "hr",
         "logistics"
+      ]
+    },
+    {
+      "id": "say-why-it-is-empty",
+      "name": "Empty with a reason",
+      "usefulness": 45,
+      "idea": "A required field may stay empty once you say why: not known, not asked yet, or did not want to say.",
+      "bestFor": "Records that others rely on later: patients, customers, inspections, studies, staff files.",
+      "avoidWhen": "The next step cannot work without the value, such as an address for a delivery.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody types n/a, 0000 or a dot to get past",
+          "A gap has an answer: everybody sees whether asking again makes sense",
+          "The form can be finished, not only parked"
+        ],
+        "costs": [
+          "Choosing a reason is easier than asking, so watch how often it happens",
+          "Lists, exports and reports must know the reasons",
+          "One more control at each field"
+        ]
+      },
+      "seenIn": [
+        "Datacapt"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Each required field has a quiet button at the right of its label: No answer",
+          "It opens a short menu: Not known, Not asked yet, Did not want to say, Another reason",
+          "The chosen reason stands in the place of the field, with who said it and when, and Enter it",
+          "An empty field that stops saving says “Enter the tax number, or say why it is empty”, with the same reasons as buttons right below",
+          "The saved record shows the reason where the value would be, with Add"
+        ],
+        "flow": [
+          "Fill in what is there",
+          "For the rest press No answer and choose, or press Save and choose from the buttons under each gap",
+          "Another reason asks for a few words in the same place",
+          "Enter it brings the field back, with what was typed before",
+          "Save. A line says how many fields have a reason, and what is on the list to ask"
+        ],
+        "behaviour": [
+          "Value and reason exclude each other. The reason is stored beside the field with its own code, never as text in the value",
+          "Each field allows only the reasons that make sense: a contact person cannot be refused",
+          "A field that is always needed, such as the company name, has no such button, and its message says so",
+          "Not asked yet puts the question on a list to ask. Did not want to say has no Add, so nobody asks again by habit",
+          "A wrong value is still wrong: reasons are offered only when the field is empty",
+          "Changing or taking back a reason is kept in the history of the record",
+          "Reports count each reason by itself. Many of one kind point to a bad question",
+          "Nothing is chosen in advance"
+        ],
+        "states": [
+          "default: one reason given, one gap still open",
+          "empty: a new form",
+          "choosing: the menu of reasons",
+          "other-reason: own words",
+          "missing: two gaps with their buttons",
+          "saved: the record with reasons in place of values"
+        ],
+        "keyboard": [
+          "Tab: No answer, then its field",
+          "Enter or Down: open the reasons; arrows and Enter choose",
+          "Enter in own words: keep it"
+        ],
+        "phone": "The menu comes up from the bottom. The buttons under a gap wrap into two rows.",
+        "a11y": [
+          "The button names its field: “No answer for Phone”",
+          "The reason is a group with the field’s label; the focus goes to Enter it",
+          "The message is tied to the field and the buttons follow it in the order of the page"
+        ],
+        "copy": [
+          "“Not known”, “Not asked yet”, “Did not want to say”: what happened, in the past",
+          "Never “N/A”: it says nothing about which of them it was",
+          "“Enter the phone number, or say why it is empty.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same, with the reasons in a sheet"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "At the bedside or on site: long press on a field opens the reasons"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“I do not have it” is taken as not known, and is said back"
+        }
+      ],
+      "alternatives": [
+        "form-validation/save-now-send-later",
+        "form-validation/warn-but-allow",
+        "form-validation/beside-each-field"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "choosing",
+        "other-reason",
+        "missing",
+        "saved"
+      ],
+      "height": 560,
+      "width": "container",
+      "apps": [
+        "health",
+        "crm",
+        "hr",
+        "any"
       ]
     }
   ],

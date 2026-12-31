@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who drew what</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); overflow: hidden; } .app { height: 100vh; height: 100dvh; min-height: 480px; display: flex; flex-direction: column; } .stage { position: relative; overflow: hidden; flex: 1; min-height: 0; min-width: 0; } .stage > .cv { position: absolute; inset: 0; } [hidden] { display: none !important; }
+.bar { display: flex; align-items: center; gap: 4px; padding: 6px 12px; min-height: 48px; border-bottom: 1px solid var(--line); box-sizing: border-box; } .bar h1 { margin: 0 auto 0 4px; min-width: 0; font-size: 14px; line-height: 20px; } .bar h1 small { display: block; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--text-muted); }
+.float { position: absolute; z-index: 5; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .float .sep { width: 1px; height: 20px; background: var(--line); margin: 0 4px; }
+.tool { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); cursor: pointer; padding: 0; } .tool:hover { background: var(--wash-1); } .tool[aria-pressed=true] { background: var(--primary); color: var(--on-primary); } .zoomer { position: absolute; right: 12px; bottom: 12px; z-index: 5; }
+.dotc { width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: none; display: grid; place-items: center; cursor: pointer; } .dotc::before { content: ''; width: 18px; height: 18px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 22%, transparent); } .dotc[aria-pressed=true] { box-shadow: 0 0 0 2px var(--accent); }
+@media (max-width: 640px) { .tool { width: 44px; height: 44px; } .dotc { width: 40px; height: 44px; } .dotc::before { width: 24px; height: 24px; } .zoomer [data-z=in], .zoomer [data-z=out] { display: none; } .zoom .ui-btn { min-height: 44px; min-width: 44px; } }
+/* the surface: a world that moves and zooms, and a layer on top that keeps its size */
+.cv { position: relative; overflow: hidden; background-color: var(--bg); touch-action: none; user-select: none; -webkit-user-select: none; outline: none; cursor: default; }
+.cv:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); } .cv.is-pan { cursor: grab; } .cv.is-moving { cursor: grabbing; } .cv.is-draw { cursor: crosshair; }
+.cv-dots { background-image: radial-gradient(circle, color-mix(in oklab, var(--text-muted) 38%, transparent) 1px, transparent 1.4px); }
+.cv-world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; } .cv-over { position: absolute; inset: 0; pointer-events: none; }
+.ob { position: absolute; left: 0; top: 0; box-sizing: border-box; outline: none; } .ob[hidden] { display: none; }
+.cv-sel { position: absolute; border: 1.5px solid var(--accent); border-radius: 1px; } .cv-sel.is-key { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); } .cv-box { position: absolute; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.cv-h { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; pointer-events: auto; } .cv-h::after { content: ''; position: absolute; inset: 9px; border: 1.5px solid var(--accent); border-radius: 2px; background: var(--surface); }
+.cv-h[data-h=nw], .cv-h[data-h=se] { cursor: nwse-resize; } .cv-h[data-h=ne], .cv-h[data-h=sw] { cursor: nesw-resize; }
+.cv-g { position: absolute; background: var(--bad); } .cv-gap { position: absolute; background: color-mix(in srgb, var(--bad) 16%, transparent); } .cv-n { position: absolute; transform: translate(-50%, -50%); padding: 0 5px; border-radius: 4px; background: var(--bad); color: var(--surface); font: 600 12px/18px var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cv-edit { position: absolute; margin: 0; border: 0; resize: none; background: none; color: inherit; font: inherit; outline: none; user-select: text; -webkit-user-select: text; }
+.zoom { display: inline-flex; align-items: center; padding: 2px; border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); } .zoom .ui-btn { font-variant-numeric: tabular-nums; } .zoom [data-z=full] { min-width: 58px; }
+.ob { font: 16px/22px var(--font-ui); color: var(--text); } .ob p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; } .ob.is-edit p { visibility: hidden; }
+.is-note { padding: 12px; background: var(--c); border-radius: 3px; box-shadow: var(--shadow); overflow: hidden; } .is-note small { position: absolute; left: 12px; bottom: 8px; font-size: 12px; line-height: 16px; color: var(--text); }
+.is-box { display: grid; place-items: center; padding: 8px; text-align: center; background: var(--surface); border: 2px solid var(--text); border-radius: 8px; } .is-text { font-weight: 600; font-size: 20px; line-height: 28px; }
+.is-area { border: 1.5px solid var(--line-press); border-radius: 12px; background: color-mix(in srgb, var(--surface) 72%, transparent); } .is-area p { position: absolute; left: 16px; top: 12px; font-weight: 600; font-size: 18px; line-height: 24px; }
+.cv-world svg { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; z-index: 200; pointer-events: none; } .cv-world svg path { fill: none; stroke: var(--text); stroke-width: 2; } .cv-world svg .hit { stroke: transparent; stroke-width: 18; pointer-events: stroke; } .cv-world svg .tip { fill: var(--text); stroke: none; } .cv-world svg .on { stroke: var(--accent); stroke-width: 3; }
+
+.main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 304px; } .side { border-left: 1px solid var(--line); min-height: 0; overflow-y: auto; background: var(--surface); padding: 12px 0; } .side h2 { margin: 0; padding: 4px 20px 8px; font-size: 14px; line-height: 20px; }
+.p { display: flex; align-items: center; gap: 10px; width: calc(100% - 16px); margin: 0 8px; min-height: 48px; padding: 4px 12px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; box-sizing: border-box; } .p:hover { background: var(--wash-1); } .p[aria-pressed=true] { background: var(--wash-accent); } .p .ui-two { flex: 1; min-width: 0; } .p b { font-weight: 500; } .p .ui-num { color: var(--text-muted); }
+.av { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--p); color: var(--surface); font: 600 11px/1 var(--font-ui); } .parts { list-style: none; margin: 2px 8px 10px 54px; padding: 0; border-left: 1px solid var(--line); } .parts button { display: block; width: 100%; padding: 6px 10px; border: 0; border-radius: 0 var(--r-md) var(--r-md) 0; background: none; color: var(--text); font: 13px/18px var(--font-ui); text-align: left; cursor: pointer; } .parts button:hover { background: var(--wash-1); } .parts small { display: block; font-size: 12px; line-height: 16px; color: var(--text-muted); }
+.tagp { position: absolute; z-index: 4; pointer-events: none; display: grid; place-items: center; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: var(--p); color: var(--surface); border: 2px solid var(--surface); font: 600 10px/1 var(--font-ui); }
+/* what the chosen person did not make steps back: paper and lines, still readable */
+.ob.is-back { background: color-mix(in oklab, var(--surface) 60%, var(--bg)) !important; box-shadow: none !important; border: 1px dashed var(--line-press); color: var(--text-muted); } .is-area.is-back, .is-text.is-back { border-color: transparent; } .is-area.is-back { border: 1px dashed var(--line-press); } .is-ink { padding: 0; } .is-ink svg { width: 100%; height: 100%; overflow: visible; display: block; } .is-ink path { fill: none; stroke: var(--text); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; } .is-ink.is-back { border: 0; background: none !important; } .is-ink.is-back path { stroke: var(--line-field); stroke-width: 2; }
+.edges { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; z-index: 400; } .edges path { fill: none; stroke: var(--text); stroke-width: 2.5; } .edges .tip { fill: var(--text); stroke: none; } .edges .is-back path { stroke: var(--line-field); stroke-width: 1.5; } .edges .is-back .tip { fill: var(--line-field); }
+.info { position: absolute; z-index: 6; width: 268px; padding: 12px 14px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); font-size: 13px; line-height: 20px; box-sizing: border-box; } .info ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .info li { display: flex; gap: 10px; } .info li > span:last-child { min-width: 0; } .info b { font-weight: 600; } .info time { display: block; color: var(--text-muted); font-size: 12px; line-height: 16px; } .info .ui-btn { margin: 8px 0 0 -8px; }
+@media (max-width: 760px) { body { overflow: auto; } .app { height: auto; min-height: 100dvh; } .main { display: block; } .stage { height: 56dvh; } .side { border: 0; border-top: 1px solid var(--line); overflow: visible; } .parts button { min-height: 44px; } .bar .ui-btn { min-width: 44px; min-height: 44px; } .bar .ui-segment button { min-height: 40px; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="bar"><h1>Spring sale plan</h1><button class="ui-btn ui-btn--ghost ui-btn--icon" id="un" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-tip-side="bottom"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="re" data-ui-tip="Redo" data-ui-tip-key="mod+shift+z" data-ui-tip-side="bottom"><i data-ui-icon="redo"></i></button></header>
+  <div class="main"><div class="stage"><div id="cv" role="application" aria-label="Whiteboard. Tab goes from part to part and says who added it."></div><div class="info" id="info" hidden></div><div class="zoomer" id="zoom"></div></div>
+    <section class="side" aria-labelledby="sh"><h2 id="sh">Who added what</h2><div id="people"></div></section></div>
+</main>
+<script>
+/* ---- lines and gaps that show while something is dragged (all sizes in the units of the surface) ---- */
+function guidesFor(m, others, near) {
+  const flip = (r) => ({ x: r.y, y: r.x, w: r.h, h: r.w }), out = { dx: 0, dy: 0, lines: [], gaps: [] };
+  const axis = (r, list) => {
+    const at = (q) => [q.x, q.x + q.w / 2, q.x + q.w], row = list.filter((q) => q.y < r.y + r.h && q.y + q.h > r.y).sort((a, b) => a.x - b.x);
+    const spaces = (q) => {
+      const l = [...row].filter((o) => o.x + o.w <= q.x + 1).pop(), n = row.find((o) => o.x >= q.x + q.w - 1), c = [];
+      const mid = (a, b) => (Math.max(a.y, b.y) + Math.min(a.y + a.h, b.y + b.h)) / 2, gap = (a, b) => ({ a: a.x + a.w, b: b.x, at: mid(a, b) });
+      if (l && n) c.push({ d: (l.x + l.w + n.x - q.w) / 2 - q.x, gaps: (z) => [gap(l, z), gap(z, n)] });
+      if (l) { const k = row.filter((o) => o.x + o.w <= l.x).pop(); if (k) c.push({ d: l.x + l.w + (l.x - k.x - k.w) - q.x, gaps: (z) => [gap(k, l), gap(l, z)] }); }
+      if (n) { const k = row.find((o) => o.x >= n.x + n.w); if (k) c.push({ d: n.x - (k.x - n.x - n.w) - q.w - q.x, gaps: (z) => [gap(z, n), gap(n, k)] }); }
+      return c;
+    };
+    let best = null; const see = (d) => { if (Math.abs(d) <= near && (best === null || Math.abs(d) < Math.abs(best))) best = d; };
+    for (const q of list) for (const a of at(r)) for (const b of at(q)) see(b - a); for (const c of spaces(r)) see(c.d);
+    if (best === null) return { d: 0, lines: [], gaps: [] };
+    const z = { ...r, x: r.x + best }, lines = new Map(); for (const q of list) for (const a of at(z)) for (const b of at(q)) if (Math.abs(a - b) < 0.6) { const k = Math.round(b), o = lines.get(k) || { p: b, a: z.y, b: z.y + z.h }; o.a = Math.min(o.a, q.y); o.b = Math.max(o.b, q.y + q.h); lines.set(k, o); }
+    return { d: best, lines: [...lines.values()], gaps: spaces(z).filter((c) => Math.abs(c.d) < 0.6).flatMap((c) => c.gaps(z)) };
+  };
+  const h = axis(m, others), v = axis(flip({ ...m, x: m.x + h.d }), others.map(flip)); out.dx = h.d; out.dy = v.d;
+  out.lines = [...h.lines.map((l) => ({ x: l.p, y: l.a, w: 0, h: l.b - l.a })), ...v.lines.map((l) => ({ x: l.a, y: l.p, w: l.b - l.a, h: 0 }))];
+  const seen = new Set(); out.gaps = [...h.gaps.map((g) => ({ way: 'h', ...g })), ...v.gaps.map((g) => ({ way: 'v', ...g }))].filter((g) => { const k = g.way + Math.round(g.a) + ',' + Math.round(g.b); return g.b - g.a > 1 && !seen.has(k) && seen.add(k); });
+  return out;
+}
+/* ---- the surface: pan, zoom, choose, move, size, undo ---- */
+function board(root, o) {
+  root.classList.add('cv'); root.tabIndex = 0; root.innerHTML = '<div class="cv-world"></div><div class="cv-over"></div>';
+  const world = root.firstChild, over = root.lastChild, els = new Map(), pts = new Map(), smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const B = { x: 0, y: 0, z: 1, objs: o.objs || [], sel: new Set(), tool: 'select', guides: null, world, over, undo: [], redo: [], min: o.min || 0.1, max: o.max || 4 };
+  let act = null, space = false, last = { t: 0 }, burst = 0, keyed = false, box = null;
+  const box0 = () => root.getBoundingClientRect(), get = (id) => B.objs.find((q) => q.id === id), chosen = () => B.objs.filter((q) => B.sel.has(q.id)), free = (q) => !q.locked && !q.hidden;
+  const around = (l) => { const x = Math.min(...l.map((q) => q.x)), y = Math.min(...l.map((q) => q.y)); return { x, y, w: Math.max(...l.map((q) => q.x + q.w)) - x, h: Math.max(...l.map((q) => q.y + q.h)) - y }; };
+  B.carried = () => [...new Set(chosen().filter(free).flatMap((q) => o.carry ? [q, ...o.carry(q)] : [q]))];
+  B.get = get; B.chosen = chosen; B.around = around;
+  B.point = (cx, cy) => { const r = box0(); return { x: (cx - r.left - B.x) / B.z, y: (cy - r.top - B.y) / B.z }; };
+  B.screen = (r) => ({ x: r.x * B.z + B.x, y: r.y * B.z + B.y, w: r.w * B.z, h: r.h * B.z });
+  const px = (e, r) => { e.style.left = r.x + 'px'; e.style.top = r.y + 'px'; e.style.width = r.w + 'px'; e.style.height = r.h + 'px'; };
+  const add = (cls, r, html = '') => { const e = document.createElement('div'); e.className = cls; e.innerHTML = html; px(e, r); over.append(e); return e; };
+  B.overlay = () => {
+    over.querySelectorAll('.cv-sel, .cv-h, .cv-g, .cv-gap, .cv-n, .cv-box').forEach((e) => e.remove()); const l = chosen().filter((q) => !q.hidden && els.has(q.id));
+    for (const q of l) add('cv-sel' + (keyed ? ' is-key' : ''), B.screen(q)); if (l.length > 1) add('cv-sel', B.screen(around(l)));
+    if (l.length === 1 && free(l[0]) && o.resize !== false && !o.readOnly && !act?.moved) { const r = B.screen(l[0]); for (const h of ['nw', 'ne', 'sw', 'se']) { const e = add('cv-h', { x: r.x + (h[1] === 'e' ? r.w : 0), y: r.y + (h[0] === 's' ? r.h : 0), w: 28, h: 28 }); e.dataset.h = h; } }
+    if (B.guides) { for (const g of B.guides.lines) { const r = B.screen(g); add('cv-g', { x: r.x, y: r.y, w: Math.max(1, r.w), h: Math.max(1, r.h) }); }
+      for (const g of B.guides.gaps) { const hz = g.way === 'h', r = B.screen(hz ? { x: g.a, y: g.at, w: g.b - g.a, h: 0 } : { x: g.at, y: g.a, w: 0, h: g.b - g.a }); add('cv-gap', hz ? { x: r.x, y: r.y - 9, w: r.w, h: 18 } : { x: r.x - 9, y: r.y, w: 18, h: r.h }); if (o.numbers !== false) { const n = add('cv-n', { x: r.x + r.w / 2, y: r.y + r.h / 2 }, String(Math.round(g.b - g.a))); n.style.width = n.style.height = ''; } } }
+    if (box) add('cv-box', box); o.after && o.after(B);
+  };
+  B.draw = () => {
+    B.objs.forEach((q, i) => { let e = els.get(q.id); if (!e) { e = document.createElement('div'); e.className = 'ob'; e.dataset.id = q.id; e.tabIndex = -1; e.setAttribute('role', 'button'); els.set(q.id, e); world.append(e); } e.style.cssText = `transform:translate(${q.x}px,${q.y}px)${q.turn ? ` rotate(${q.turn}deg)` : ''};width:${q.w}px;height:${q.h}px;z-index:${i + 1}`; e.hidden = !!q.hidden; e.setAttribute('aria-label', o.name ? o.name(q) : q.name); e.setAttribute('aria-pressed', B.sel.has(q.id)); e.tabIndex = q.locked ? -1 : 0; o.paint(q, e, B); });
+    for (const [id, e] of els) if (!get(id)) { e.remove(); els.delete(id); } for (const id of [...B.sel]) if (!get(id)) B.sel.delete(id); B.overlay();
+  };
+  B.el = (id) => els.get(id);
+  B.view = () => { world.style.transform = `translate(${B.x}px,${B.y}px) scale(${B.z})`; if (o.dots) { let s = 24 * B.z; while (s < 14) s *= 4; root.classList.add('cv-dots'); root.style.backgroundSize = `${s}px ${s}px`; root.style.backgroundPosition = `${B.x - s / 2}px ${B.y - s / 2}px`; } B.overlay(); o.onView && o.onView(B); };
+  B.zoomTo = (z, cx, cy) => { const r = box0(), sx = (cx ?? r.left + r.width / 2) - r.left, sy = (cy ?? r.top + r.height / 2) - r.top, n = Math.max(B.min, Math.min(B.max, z)); B.x = sx - (sx - B.x) * n / B.z; B.y = sy - (sy - B.y) * n / B.z; B.z = n; B.view(); };
+  B.fit = (r, pad = 32, top = 1, glide) => { r = r || around(B.objs.filter((q) => !q.hidden)); const b = box0(), P = typeof pad === 'number' ? [pad, pad, pad, pad] : pad, w = b.width - P[1] - P[3], h = b.height - P[0] - P[2], z = Math.max(B.min, Math.min(top, w / r.w, h / r.h)), to = { z, x: P[3] + (w - r.w * z) / 2 - r.x * z, y: P[0] + (h - r.h * z) / 2 - r.y * z }; if (!glide || !smooth) { Object.assign(B, to); return B.view(); } const from = { x: B.x, y: B.y, z: B.z }, t0 = performance.now(), run = B.run = {}; const f = (t) => { if (B.run !== run) return; const p = Math.min(1, (t - t0) / 320), e = 1 - (1 - p) ** 3, zz = from.z * (to.z / from.z) ** e, k = Math.abs(to.z - from.z) < 1e-4 ? e : (zz - from.z) / (to.z - from.z); B.z = zz; B.x = from.x + (to.x - from.x) * k; B.y = from.y + (to.y - from.y) * k; B.view(); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+  B.mark = () => { B.undo.push(JSON.stringify(B.objs)); if (B.undo.length > 100) B.undo.shift(); B.redo.length = 0; };
+  B.changed = () => { B.draw(); o.onChange && o.onChange(B); };
+  const step = (a, b) => { if (!a.length) return false; b.push(JSON.stringify(B.objs)); B.objs = JSON.parse(a.pop()); B.changed(); o.onSelect && o.onSelect(B); return true; };
+  B.back = () => step(B.undo, B.redo); B.forward = () => step(B.redo, B.undo);
+  B.choose = (ids, more) => { if (!more) B.sel.clear(); for (const id of ids) more && B.sel.has(id) ? B.sel.delete(id) : B.sel.add(id); for (const [id, e] of els) e.setAttribute('aria-pressed', B.sel.has(id)); B.overlay(); o.onSelect && o.onSelect(B); };
+  B.remove = () => { const l = chosen().filter(free); if (!l.length || o.readOnly) return; B.mark(); B.objs = B.objs.filter((q) => !l.includes(q)); B.sel.clear(); B.changed(); o.onSelect && o.onSelect(B); root.focus(); };
+  B.copy = () => { const l = chosen(); if (!l.length || o.readOnly) return; B.mark(); const n = l.map((q) => ({ ...JSON.parse(JSON.stringify(q)), id: 'n' + Math.random().toString(36).slice(2, 8), x: q.x + 24, y: q.y + 24, locked: false })); B.objs.push(...n); B.changed(); B.choose(n.map((q) => q.id)); };
+  B.edit = (q) => { if (!q || o.readOnly || q.locked || q.text === undefined || !o.edit) return; const e = els.get(q.id), was = q.text, t = document.createElement('textarea'); t.className = 'cv-edit'; t.value = q.text; t.setAttribute('aria-label', 'Text'); t.style.cssText = `inset:0;width:100%;height:100%;${o.edit(q) || ''}`; e.classList.add('is-edit'); e.append(t); t.focus(); t.select(); let done = false; const end = (keep) => { if (done) return; done = true; e.classList.remove('is-edit'); const v = t.value; t.remove(); if (keep && v !== was) { B.mark(); q.text = v; } B.changed(); if (o.edited) o.edited(q, was); }; t.onkeydown = (k) => { k.stopPropagation(); if (k.key === 'Escape' || ui.isKey(k, 'mod+enter')) { k.preventDefault(); end(true); els.get(q.id)?.focus(); } }; t.onblur = () => end(true); };
+  const bounds = () => { const list = chosen(); return around(list); };
+  const pan = (dx, dy) => { B.x += dx; B.y += dy; B.view(); };
+  root.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.cv-edit')) return; const live = document.activeElement; if (live && live.classList.contains('cv-edit')) live.blur();
+    B.run = null; keyed = false; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { root.setPointerCapture(e.pointerId); } catch { /* a finger that is already gone */ }
+    if (pts.size === 2) { if (act?.cancel) act.cancel(); const [a, b] = [...pts.values()]; act = { kind: 'pinch', d: Math.hypot(a.x - b.x, a.y - b.y), z: B.z, m: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } }; return; }
+    if (pts.size > 2) return; const p = B.point(e.clientX, e.clientY), h = e.target.closest('.cv-h'), el = e.target.closest('.ob'), q = el && get(el.dataset.id), touch = e.pointerType === 'touch', start = { x: e.clientX, y: e.clientY };
+    e.preventDefault(); (el || root).focus({ preventScroll: true });
+    if (e.button === 1 || space || B.tool === 'hand') { act = { kind: 'pan', start }; root.classList.add('is-moving'); return; } if (e.button) return;
+    if (h) { const t = chosen()[0]; act = { kind: 'size', h: h.dataset.h, q: t, r: { ...t }, p, snap: JSON.stringify(B.objs) }; return; }
+    if (o.down) { const c = o.down(p, e, q, B); if (c) { act = { kind: 'own', ...c }; return; } }
+    if (q && free(q) && (!touch || B.sel.has(q.id) || o.touchDrag)) { const was = B.sel.has(q.id); if (e.shiftKey) B.choose([q.id], true); else if (!was) B.choose([q.id]); const l = B.carried(); act = { kind: 'move', q, p, start, was, from: l.map((i) => ({ q: i, x: i.x, y: i.y })), b: l.length ? around(l) : null, snap: JSON.stringify(B.objs), cancel() { this.from.forEach((f) => { f.q.x = f.x; f.q.y = f.y; }); B.guides = null; B.draw(); } }; return; }
+    act = touch || o.empty === 'pan' ? { kind: 'pan', start, tap: q && free(q) ? q : null, clear: true } : { kind: 'box', start, more: e.shiftKey, was: new Set(B.sel) }; if (act.kind === 'pan') root.classList.add('is-moving');
+  });
+  root.addEventListener('pointermove', (e) => {
+    const was = pts.get(e.pointerId); if (!was) { o.hover && o.hover(e, B); return; } pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (!act) return;
+    if (act.kind === 'pinch') { const [a, b] = [...pts.values()]; if (!b) return; const m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; B.x += m.x - act.m.x; B.y += m.y - act.m.y; act.m = m; B.zoomTo(act.z * Math.hypot(a.x - b.x, a.y - b.y) / act.d, m.x, m.y); return; }
+    if (act.kind === 'own') { act.move && act.move(B.point(e.clientX, e.clientY), e); return; }
+    if (!act.moved && act.start && Math.hypot(e.clientX - act.start.x, e.clientY - act.start.y) < 4) return; act.moved = true; const p = B.point(e.clientX, e.clientY);
+    if (act.kind === 'pan') return pan(e.clientX - was.x, e.clientY - was.y);
+    if (act.kind === 'box') { const r = box0(), x = Math.min(e.clientX, act.start.x) - r.left, y = Math.min(e.clientY, act.start.y) - r.top; box = { x, y, w: Math.abs(e.clientX - act.start.x), h: Math.abs(e.clientY - act.start.y) }; const a = { x: (box.x - B.x) / B.z, y: (box.y - B.y) / B.z, w: box.w / B.z, h: box.h / B.z }; B.sel = new Set(act.more ? act.was : []); B.objs.filter((q) => free(q) && q.x < a.x + a.w && q.x + q.w > a.x && q.y < a.y + a.h && q.y + q.h > a.y).forEach((q) => B.sel.add(q.id)); return B.overlay(); }
+    if (act.kind === 'move' && act.b && !o.readOnly) {
+      let dx = p.x - act.p.x, dy = p.y - act.p.y; if (e.shiftKey) Math.abs(dx) > Math.abs(dy) ? dy = 0 : dx = 0;
+      if (o.guides) { const off = e.ctrlKey || e.metaKey, m = { ...act.b, x: act.b.x + dx, y: act.b.y + dy }, rest = B.objs.filter((q) => !q.hidden && !B.sel.has(q.id) && o.guides(q)), g = off ? null : guidesFor(m, [...rest, ...(o.extra ? o.extra() : [])], 6 / B.z); if (g) { dx += g.dx; dy += g.dy; } B.guides = g; }
+      act.from.forEach((f) => { f.q.x = Math.round(f.x + dx); f.q.y = Math.round(f.y + dy); }); B.draw(); o.moving && o.moving(B, p);
+    }
+    if (act.kind === 'size') { const { r, q, h } = act, dx = p.x - act.p.x, dy = p.y - act.p.y, min = 24; let w = Math.max(min, r.w + (h[1] === 'e' ? dx : -dx)), hh = Math.max(min, r.h + (h[0] === 's' ? dy : -dy)); if (e.shiftKey || q.keep) { const k = Math.max(w / r.w, hh / r.h); w = r.w * k; hh = r.h * k; } q.w = Math.round(w); q.h = Math.round(hh); q.x = Math.round(h[1] === 'e' ? r.x : r.x + r.w - w); q.y = Math.round(h[0] === 's' ? r.y : r.y + r.h - hh); act.moved = false; act.sized = true; B.draw(); }
+  });
+  const up = (e) => {
+    if (!pts.delete(e.pointerId) || !act) return; const a = act; if (a.kind === 'pinch') { if (!pts.size) act = null; return; } act = null; root.classList.remove('is-moving'); const stop = e.type === 'pointercancel';
+    if (a.kind === 'own') { a.up && a.up(B.point(e.clientX, e.clientY), e, stop); return; }
+    if (a.kind === 'box') { box = null; if (!a.moved) B.choose([]); else o.onSelect && o.onSelect(B); B.overlay(); return; }
+    if (a.kind === 'pan') { if (!a.moved && a.clear) B.choose(a.tap ? [a.tap.id] : []); twice(a.tap, e); return; }
+    if (a.kind === 'move') { B.guides = null; if (stop) return a.cancel(); if (a.moved && !o.readOnly) { B.undo.push(a.snap); B.redo.length = 0; B.changed(); o.dropped && o.dropped(B, B.point(e.clientX, e.clientY)); o.onSelect && o.onSelect(B); } else { if (a.was && !e.shiftKey && B.sel.size > 1) B.choose([a.q.id]); twice(a.q, e); } }
+    if (a.kind === 'size' && a.sized) { B.undo.push(a.snap); B.redo.length = 0; B.changed(); }
+  };
+  const twice = (q, e) => { const t = performance.now(); if (q && last.id === q.id && t - last.t < 400) { last = { t: 0 }; B.edit(q); } else last = { id: q?.id, t }; };
+  root.addEventListener('pointerup', up); root.addEventListener('pointercancel', up);
+  root.addEventListener('wheel', (e) => { if (e.target.closest('.cv-edit')) return; const zoom = e.ctrlKey || e.metaKey; if (!zoom && o.wheel === 'page') return; e.preventDefault(); B.run = null; if (zoom) return B.zoomTo(B.z * Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * 0.008), e.clientX, e.clientY); e.shiftKey && !e.deltaX ? pan(-e.deltaY, 0) : pan(-e.deltaX, -e.deltaY); }, { passive: false });
+  root.addEventListener('focusin', (e) => { const el = e.target.closest('.ob'); if (!el || !el.matches(':focus-visible') || act || e.target !== el) return; keyed = true; B.choose([el.dataset.id]); const r = B.screen(get(el.dataset.id)), b = box0(); let dx = 0, dy = 0; if (r.x < 16) dx = 16 - r.x; else if (r.x + r.w > b.width - 16) dx = Math.max(b.width - 16 - r.x - r.w, 16 - r.x); if (r.y < 16) dy = 16 - r.y; else if (r.y + r.h > b.height - 72) dy = Math.max(b.height - 72 - r.y - r.h, 16 - r.y); if (dx || dy) pan(dx, dy); });
+  root.addEventListener('scroll', () => { root.scrollTop = root.scrollLeft = 0; });
+  root.addEventListener('keydown', (e) => {
+    if (e.target.closest('textarea')) return; const key = e.key, go = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[key], done = () => { e.preventDefault(); e.stopPropagation(); };
+    if (key === ' ') { done(); if (!space) { space = true; root.classList.add('is-pan'); } return; }
+    if (go) { done(); const l = B.carried(); if (!l.length || o.readOnly) return pan(-go[0] * 60, -go[1] * 60); const n = e.shiftKey ? 10 : 1; if (performance.now() - burst > 700) B.mark(); burst = performance.now(); l.forEach((q) => { q.x += go[0] * n; q.y += go[1] * n; }); B.changed(); ui.say(`${Math.round(l[0].x)}, ${Math.round(l[0].y)}`); return; }
+    if (key === 'Enter' && B.sel.size === 1) { done(); return B.edit(chosen()[0]); } if ((key === 'Delete' || key === 'Backspace') && B.sel.size) { done(); return B.remove(); }
+    if (ui.isKey(e, 'mod+z')) { done(); return B.back(); } if (ui.isKey(e, 'mod+shift+z')) { done(); return B.forward(); } if (ui.isKey(e, 'mod+a')) { done(); return B.choose(B.objs.filter(free).map((q) => q.id)); } if (ui.isKey(e, 'mod+d')) { done(); return B.copy(); }
+    if (key === 'Escape') { if (B.sel.size) { done(); B.choose([]); root.focus(); } return; } if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (key === '+' || key === '=') { done(); B.zoomTo(B.z * 1.25); } else if (key === '-') { done(); B.zoomTo(B.z / 1.25); } else if (key === '0') { done(); B.zoomTo(1); } else if (key === '1' && e.target.closest('.cv')) { done(); (o.fit || B.fit)(); }
+  });
+  root.addEventListener('keyup', (e) => { if (e.key === ' ') { space = false; root.classList.remove('is-pan'); } }); root.addEventListener('blur', () => { space = false; root.classList.remove('is-pan'); }, true);
+  B.bar = (host) => { host.classList.add('zoom'); host.innerHTML = `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-z="out" data-ui-tip="Zoom out" data-ui-tip-key="-">${ui.icon('minus', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-z="full" data-ui-tip="Real size" data-ui-tip-key="0"><span>100%</span></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-z="in" data-ui-tip="Zoom in" data-ui-tip-key="+">${ui.icon('plus', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-z="fit" data-ui-tip="Show everything" data-ui-tip-key="1">${ui.icon('maximize', 'sm')}</button>`; host.onclick = (e) => { const b = e.target.closest('[data-z]'); if (b) ({ out: () => B.zoomTo(B.z / 1.25), in: () => B.zoomTo(B.z * 1.25), full: () => B.zoomTo(1), fit: () => (o.fit || B.fit)() })[b.dataset.z](); }; const v = o.onView; o.onView = (b) => { host.querySelector('[data-z=full] span').textContent = Math.round(b.z * 100) + '%'; v && v(b); }; };
+  B.draw(); return B;
+}
+const $ = (s) => document.querySelector(s), mix = (n, turn = 0, c = .085) => `light-dark(oklch(from var(--c${n}) .92 ${c} calc(h + ${turn})), oklch(from var(--c${n}) .38 .07 calc(h + ${turn})))`;
+const COL = { lemon: mix(4, 14), orange: mix(2, 6), blue: mix(1, 8, .05), green: mix(6), pink: mix(5, 10, .055) };
+const note = (id, x, y, text, color, by) => ({ id, type: 'note', x, y, w: 168, h: 128, text, color, by, to: [] }), area = (id, x, y, w, h, text) => ({ id, type: 'area', x, y, w, h, text, to: [] });
+
+const WHO = { Priya: ['Priya Raghunathan', 'PR', 1], Malik: ['Malik Osei', 'MO', 2], You: ['You', 'You', 6], Ana: ['Ana Ferreira', 'AF', 5, 'No longer on the team'], Guest: ['Guest with the link', 'G', 4, 'No account'] }, dye = (k) => `color-mix(in oklab, var(--c${WHO[k][2]}) 72%, var(--text))`;
+/* each part keeps who added it and what others did to it later. log: [who, what, when] */
+const add = (q, by, when, ...log) => ({ to: [], color: 'lemon', ...q, by, when, log }), N = (id, x, y, text, by, when, ...log) => add({ id, type: 'note', x, y, w: 168, h: 128, text }, by, when, ...log), A = (id, x, text, by, when) => add({ id, type: 'area', x, y: 0, w: 420, h: 480, text }, by, when);
+const pen = (p, n = 60) => 'M' + Array.from({ length: n + 1 }, (_, i) => p(i / n).map((v) => v.toFixed(1)).join()).join('L');
+const BOARD = [A('a1', 0, 'What sells in spring', 'Priya', '2026-12-17 09:02'), A('a2', 480, 'How people hear of it', 'Priya', '2026-12-17 09:03'), A('a3', 960, 'What could go wrong', 'Malik', '2026-12-18 14:20'),
+  add({ id: 't1', type: 'text', x: 0, y: -56, w: 480, h: 36, text: 'Spring sale, 16 to 29 March' }, 'Priya', '2026-12-17 09:01', ['You', 'Changed the text', '2026-12-28 08:40']),
+  N('1', 24, 60, 'Garden chairs, last year half of all sales', 'Priya', '2026-12-17 09:06'), N('2', 220, 60, 'Outdoor cushions as a set of two', 'You', '2026-12-17 09:10', ['Priya', 'Moved it', '2026-12-18 11:15']), N('3', 24, 212, 'Lamps: 20% off, not more', 'Malik', '2026-12-18 14:12', ['Priya', 'Changed the text', '2026-12-21 10:31'], ['You', 'Moved it', '2026-12-28 08:41']), N('4', 220, 212, 'Gift cards for late buyers', 'Priya', '2026-12-18 11:16'),
+  N('5', 504, 60, 'Email to past buyers on Monday', 'You', '2026-12-18 16:00'), N('6', 700, 60, 'Banner on the home page', 'Ana', '2026-12-17 09:12'), N('7', 504, 212, 'Two posts a week with real rooms', 'Ana', '2026-12-17 09:14', ['Malik', 'Changed the text', '2026-12-21 15:05']), N('10', 700, 212, 'Ask the local paper?', 'Guest', '2026-12-22 19:48'),
+  N('8', 984, 60, 'Chairs sold out by Wednesday', 'Malik', '2026-12-18 14:22'), N('9', 1180, 60, 'Courier is slow around the holiday', 'You', '2026-12-28 08:44'), add({ id: 'b1', type: 'box', x: 1000, y: 330, w: 180, h: 72, text: 'Order 80 more by 9 March' }, 'Malik', '2026-12-18 14:25'),
+  add({ id: 'i1', type: 'ink', x: 10, y: 46, w: 196, h: 156, text: undefined, name: 'Circle drawn by hand', d: pen((t) => { const a = t * 6.9 - 1.8; return [98 + Math.cos(a) * (92 + t * 5), 78 + Math.sin(a) * (70 + t * 6)]; }) }, 'Priya', '2026-12-21 10:33'), add({ id: 'i2', type: 'ink', x: 24, y: 364, w: 160, h: 60, name: 'Three waves drawn by hand', d: pen((t) => [t * 160, 30 + Math.sin(t * 19) * (22 - t * 12)]) }, 'Guest', '2026-12-22 19:50')];
+BOARD.find((q) => q.id === '8').to = ['b1']; BOARD.find((q) => q.id === '5').to = ['6'];
+const COLOUR = { 1: 'lemon', 2: 'lemon', 3: 'lemon', 4: 'lemon', 8: 'pink', 9: 'pink' }; BOARD.forEach((q) => { if (q.type === 'note') q.color = COLOUR[q.id] || 'blue'; });
+const KIND = { note: 'Note', box: 'Box', text: 'Heading', area: 'Area', ink: 'Drawing' }, TODAY = '2026-12-28', full = (k) => WHO[k][0], nameOf = (q) => q.name || q.text || KIND[q.type], plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const when = (s) => { const [d, t] = s.split(' '), [h, m] = t.split(':').map(Number), day = d === TODAY ? 'Today' : ui.date.fromIso(d).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }); return `${day}, ${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+let who = ''; const mine = (q) => !who || q.by === who, inside = (a) => B.objs.filter((q) => q !== a && q.type !== 'area' && q.x + q.w / 2 > a.x && q.x + q.w / 2 < a.x + a.w && q.y + q.h / 2 > a.y && q.y + q.h / 2 < a.y + a.h);
+const later = (q, what) => { const l = q.log.at(-1); if (l && l[0] === 'You' && l[1] === what) l[2] = TODAY + ' 09:30'; else q.log.push(['You', what, TODAY + ' 09:30']); };
+const O = { objs: JSON.parse(JSON.stringify(BOARD)), dots: true, resize: false, name: (q) => `${KIND[q.type]}: ${nameOf(q)}. Added by ${full(q.by)}`, carry: (q) => q.type === 'area' ? inside(q) : [],
+  paint(q, e) { const ed = e.classList.contains('is-edit'); e.className = `ob is-${q.type}${mine(q) ? '' : ' is-back'}${ed ? ' is-edit' : ''}`; if (q.type === 'note') e.style.setProperty('--c', COL[q.color]); if (q.type === 'area') e.style.zIndex = 0; if (ed) return; const h = q.type === 'ink' ? `<svg viewBox="0 0 ${q.w} ${q.h}" aria-hidden="true"><path d="${q.d}"/></svg>` : `<p${q.type === 'note' ? ' style="font-size:17px;line-height:22px"' : ''}>${ui.escape(q.text)}</p>`; if (e.dataset.h !== h) { e.innerHTML = h; e.dataset.h = h; } },
+  edit: (q) => q.type === 'area' ? 'left:16px;top:12px;height:28px;width:calc(100% - 32px);font-weight:600' : q.type === 'text' ? '' : 'padding:12px', edited: (q, was) => { if (q.text !== was) { later(q, 'Changed the text'); B.changed(); } info(); }, dropped: () => { B.carried().forEach((q) => later(q, 'Moved it')); people(); info(); },
+  after: () => { extras(); info(); }, onSelect: () => { info(); }, onChange: () => { $('#un').disabled = !B.undo.length; $('#re').disabled = !B.redo.length; people(); }, onView: () => { extras(); info(); } };
+const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'edges'); svg.setAttribute('aria-hidden', 'true');
+const edge = (q, t) => { const c = { x: q.x + q.w / 2, y: q.y + q.h / 2 }, dx = t.x - c.x, dy = t.y - c.y, k = Math.min(q.w / 2 / Math.max(1e-6, Math.abs(dx)), q.h / 2 / Math.max(1e-6, Math.abs(dy))); return { x: c.x + dx * k, y: c.y + dy * k }; };
+/* arrows belong to who drew the part they start from. In "Everybody" each part carries the initials of its maker */
+const extras = () => { if (typeof B === 'undefined') return; const mid = (q) => ({ x: q.x + q.w / 2, y: q.y + q.h / 2 }); svg.innerHTML = B.objs.flatMap((q) => q.to.map((t) => [q, B.get(t)])).filter((x) => x[1]).map(([a, b]) => { const p = edge(a, mid(b)), e = edge(b, mid(a)), g = Math.atan2(e.y - p.y, e.x - p.x), w = (r) => `${e.x - Math.cos(g + r) * 13},${e.y - Math.sin(g + r) * 13}`; return `<g class="${mine(a) ? '' : 'is-back'}"><path d="M${p.x},${p.y}L${e.x - Math.cos(g) * 8},${e.y - Math.sin(g) * 8}"/><path class="tip" d="M${e.x},${e.y}L${w(.42)}L${w(-.42)}Z"/></g>`; }).join('');
+  B.over.querySelectorAll('.tagp').forEach((e) => e.remove()); if (!who && B.z > .3) B.objs.forEach((q) => { const r = B.screen(q), e = document.createElement('div'); e.className = 'tagp'; e.style.cssText = `left:${r.x + (q.type === 'area' ? 0 : r.w - 6)}px;top:${r.y + (q.type === 'area' ? 0 : 6)}px;--p:${dye(q.by)}`; e.textContent = WHO[q.by][1]; B.over.append(e); }); };
+var B = board($('#cv'), O); B.world.append(svg); B.bar($('#zoom'));
+const face = (k) => `<span class="av" style="--p:${dye(k)}" aria-hidden="true">${WHO[k][1]}</span>`;
+function people() { if (typeof B === 'undefined') return; const had = document.activeElement?.closest?.('[data-who]')?.dataset.who, n = (k) => B.objs.filter((q) => q.by === k), order = Object.keys(WHO).filter((k) => n(k).length || k === 'You').sort((a, b) => n(b).length - n(a).length), last = (k) => B.objs.flatMap((q) => [...(q.by === k ? [q.when] : []), ...q.log.filter((l) => l[0] === k).map((l) => l[2])]).sort().at(-1);
+  $('#people').innerHTML = `<button class="p" data-who="" aria-pressed="${!who}"><i class="av" style="--p:var(--text-muted)">${ui.icon('users', 'sm')}</i><span class="ui-two"><b>Everybody</b></span><span class="ui-num">${B.objs.length}</span></button>` + order.map((k) => { const l = n(k), t = last(k); return `<button class="p" data-who="${k}" aria-pressed="${who === k}" aria-label="${full(k)}, ${plural(l.length, 'part')}">${face(k)}<span class="ui-two"><b>${full(k)}</b><small>${WHO[k][3] || (t ? 'Last here ' + when(t).replace('Today', 'today') : 'Nothing yet')}</small></span><span class="ui-num">${l.length}</span></button>${who === k ? `<ul class="parts">${l.sort((a, b) => a.when.localeCompare(b.when)).map((q) => `<li><button data-go="${q.id}">${ui.escape(nameOf(q))}<small>${when(q.when)}</small></button></li>`).join('')}</ul>` : ''}`; }).join(''); if (had !== undefined) $(`[data-who="${had}"]`)?.focus({ preventScroll: true }); }
+function info() { if (typeof B === 'undefined') return; const l = B.chosen(), q = l[0], e = $('#info'); e.hidden = l.length !== 1 || !!$('.cv-edit'); if (e.hidden) return; const li = (k, w, t) => `<li>${face(k)}<span><b>${full(k)}</b> ${w}<time>${when(t)}</time></span></li>`; e.innerHTML = `<ol>${li(q.by, 'added this', q.when)}${q.log.map(([k, w, t]) => li(k, w[0].toLowerCase() + w.slice(1), t)).join('')}</ol>${who === q.by ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-who="${q.by}">Show only ${q.by === 'You' ? 'yours' : full(q.by).split(' ')[0] + '’s'}</button>`}`;
+  const r = B.screen(q), s = $('.stage').getBoundingClientRect(), w = e.offsetWidth, h = e.offsetHeight, right = r.x + r.w + 16 + w < s.width - 8, left = r.x - 16 - w > 8; e.style.left = (right ? r.x + r.w + 16 : left ? r.x - 16 - w : Math.max(8, Math.min(s.width - w - 8, r.x))) + 'px'; e.style.top = Math.max(8, Math.min(s.height - h - 8, right || left ? r.y : r.y + r.h + 12)) + 'px'; }
+const show = (k) => { who = k; B.sel.clear(); B.draw(); people(); info(); const n = B.objs.filter(mine).length; ui.say(k ? `${full(k)}: ${plural(n, 'part')}` : 'Everybody'); };
+document.addEventListener('click', (e) => { const w = e.target.closest('[data-who]'), g = e.target.closest('[data-go]'); if (w) { show(w.dataset.who === who && w.closest('.side') ? '' : w.dataset.who); $(`.side [data-who="${who}"]`)?.focus({ preventScroll: true }); } if (g) { const q = B.get(g.dataset.go); B.choose([q.id]); B.fit(q, innerWidth < 760 ? 90 : [160, 320, 160, 160], 1, true); ui.say(O.name(q)); if (innerWidth < 760) scrollTo({ top: 0, behavior: 'smooth' }); } });
+$('#cv').addEventListener('keydown', (e) => { if (e.key.startsWith('Arrow') && B.sel.size && !e.target.closest('textarea')) queueMicrotask(() => { B.carried().forEach((q) => later(q, 'Moved it')); people(); info(); }); }, true);
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && who && !e.target.closest('textarea') && !B.sel.size) { show(''); } }); $('#un').onclick = B.back; $('#re').onclick = B.forward;
+const all = (g) => { const w = innerWidth < 760; B.fit(w ? { x: -10, y: -60, w: 440, h: 550 } : { x: -10, y: -60, w: 1400, h: 550 }, w ? [16, 12, 64, 12] : [28, 28, 64, 28], 1, g); }; O.fit = () => all(true);
+document.addEventListener('ui:state', () => { const s = ui.state; B.objs = JSON.parse(JSON.stringify(BOARD)); B.undo.length = B.redo.length = 0; B.sel.clear(); who = s === 'default' ? 'Priya' : s === 'left-the-team' ? 'Ana' : ''; B.changed(); all(); if (s === 'one-part') B.choose(['3']); }); addEventListener('resize', () => all());
+</script>
+</body>
+</html>

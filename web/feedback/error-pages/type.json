@@ -3,7 +3,7 @@
   "name": "Error and no-access pages",
   "section": "feedback",
   "job": "See why a page did not open, and carry on.",
-  "summary": "404, 500, no access, removed page, old browser, one failed section and maintenance, each with a way on.",
+  "summary": "404, 500, no access, removed page, old browser, a failed section, maintenance, and a light version in the rush.",
   "usefulness": 80,
   "aka": [
     "404 page",
@@ -39,7 +39,15 @@
     "wrong account",
     "switch account",
     "signed in with the wrong account",
-    "not you"
+    "not you",
+    "light version",
+    "congestion mode",
+    "rush hour mode",
+    "degraded mode",
+    "graceful degradation",
+    "essential functions only",
+    "simplified home under load",
+    "too many users"
   ],
   "tags": [
     "error",
@@ -53,7 +61,8 @@
     "offline",
     "410",
     "deleted",
-    "browser"
+    "browser",
+    "overload"
   ],
   "decide": [
     {
@@ -100,6 +109,11 @@
       "if": "The browser, device or screen cannot do what the page needs",
       "use": "unsupported-browser",
       "because": "It names what is missing and closes no more than that. Not tested yet."
+    },
+    {
+      "if": "Far more people than usual come at once, and the main job has to go on",
+      "use": "light-version-when-full",
+      "because": "It takes away the heavy parts instead of the people."
     }
   ],
   "compare": {
@@ -175,6 +189,14 @@
         "Yes, after the update",
         "Nothing typed yet",
         "Low: plain page, version list"
+      ],
+      "light-version-when-full": [
+        "Too many people at once",
+        "Main job, last few records",
+        "Do the main job now",
+        "Yes, asks before it changes",
+        "Not touched",
+        "High: second home, load switch"
       ]
     }
   },
@@ -203,7 +225,8 @@
     "A failed block with no way to report it. After the second failure, offer support in the block.",
     "A message about the last failure that still stands beside \"saved\". Clear it when it works.",
     "“Page not found” for something that somebody deleted on purpose. People then think their link is wrong and look for it.",
-    "Blocking a browser by its name. Test for the feature that is missing, or a newer browser is turned away."
+    "Blocking a browser by its name. Test for the feature that is missing, or a newer browser is turned away.",
+    "Taking parts away in a rush without a word. People think that their data is gone."
   ],
   "usedIn": [
     "app-shells",
@@ -364,6 +387,22 @@
       "url": "https://docs.granola.ai/help-center/sharing/sharing-notes",
       "publisher": "Granola",
       "howUsed": "A closed note names the email you are signed in with, with “Not you? Switch account” before the request for access.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "The home screen looks different from usual",
+      "url": "https://paypay.ne.jp/help/c0129/",
+      "publisher": "PayPay help centre",
+      "howUsed": "In a rush the home looks different, paying still works and only recent payments are listed. If more come, a home only for paying in shops may appear.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Design for graceful degradation",
+      "url": "https://docs.cloud.google.com/architecture/framework/reliability/graceful-degradation",
+      "publisher": "Google Cloud",
+      "howUsed": "Under high load a system goes on with less, and returns to full service when the load is manageable again.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1276,6 +1315,121 @@
       "width": "full",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "light-version-when-full",
+      "name": "Light version when too many are in",
+      "usefulness": 40,
+      "idea": "Everybody gets in: the main job works on a plain page, the rest is left out until a time it names.",
+      "bestFor": "Rush hours that you know: pay day, a sale, enrolment, the evening before a deadline",
+      "avoidWhen": "The main job itself is what is overloaded: people have to queue, or wait for the return time",
+      "tradeoffs": {
+        "gains": [
+          "Nobody is locked out",
+          "The one thing people came for still works",
+          "The rest does not take the servers down with it"
+        ],
+        "costs": [
+          "A second, plainer home to build and to try out before it is needed",
+          "You must decide beforehand what is left out",
+          "People miss a part and think that it is gone"
+        ]
+      },
+      "seenIn": [
+        "PayPay (Japan): a simpler home when very many people are in, and one only for paying when it gets worse"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Header with name and account, without the menu",
+          "One line over the full width: “Light version until about 2:30 pm.” and what works as always",
+          "The main action large: New invoice",
+          "The last 5 invoices as plain rows, without figures or charts",
+          "“Back at about 2:30 pm”: the parts that are left out, by name, as quiet buttons"
+        ],
+        "flow": [
+          "Open the app in the rush: the light home comes at once",
+          "Press New invoice, fill in customer and amount, press Send: it is sent as on any other day and stands on top of the list",
+          "Press Reports: a line below says when it is back and what happens until then, with Tell me when it is back",
+          "The rush is over: the line changes to “The full version is back.” with a button to change over",
+          "Press it: the full dashboard opens"
+        ],
+        "behaviour": [
+          "Switched on by load, for everybody or for a share of the people, and off again only after the load has stayed low for 10 minutes, so that it does not flicker",
+          "Two steps. First the home without charts, search in old records and reports. If even more come, only the main action",
+          "What is left out was decided and tested beforehand: heavy to work out and not urgent",
+          "The time is an estimate and says “about”. When it is reached and the rush is not over, the line gives a new one",
+          "It never changes over by itself while a form is open, and what was typed stays",
+          "Left out is not lost: every part says that its data is safe, and what still goes on",
+          "A left-out address opened from a link gives the same line, not an error"
+        ],
+        "states": [
+          "Default: light home",
+          "Only the main job: the last invoices are left out as well",
+          "A left-out part pressed: when it is back, and Tell me",
+          "Full version is back: the line with the button, a started invoice kept",
+          "Normal day: the full dashboard, for comparison",
+          "Amount missing: the message under the field"
+        ],
+        "keyboard": [
+          "Tab: New invoice, the parts left out",
+          "Enter in the form sends"
+        ],
+        "phone": "The same order. The main action fills the width and stands above the list. In the second step it is the only thing on the screen besides the line.",
+        "a11y": [
+          "The line on top is a status and is read out when it changes",
+          "Parts left out are real buttons with an answer, not grey text",
+          "The new heading gets the focus when the page changes"
+        ],
+        "copy": [
+          "“Light version until about 2:30 pm. Sending invoices works as always.”",
+          "Not “degraded mode” or “limited functionality”",
+          "“Older ones are safe. They show again with the full version.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The app shows a home made for the main job, with one line on top. It has to be in the app already: nobody can load it in the rush"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Only the one action, such as showing the code to pay"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "The two most used buttons in large type"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“I can send an invoice now. Reports are back at half past two.”"
+        }
+      ],
+      "alternatives": [
+        "error-pages/down-for-work",
+        "error-pages/one-part-failed",
+        "queues-check-in/waiting-room-before-a-sale",
+        "banners/ahead-of-time"
+      ],
+      "states": [
+        "default",
+        "only-the-main-job",
+        "left-out-part",
+        "full-version-is-back",
+        "normal-day"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any",
+        "banking",
+        "accounting",
+        "commerce"
       ]
     }
   ],

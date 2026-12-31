@@ -3,7 +3,7 @@
 
 All slides in one grid with sections; choose several and move them together.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Decks of 15 slides or more, putting a talk together from older ones, and the last check of the order.
@@ -80,3 +80,4 @@ Two columns. Select turns on choosing several by tapping. The bar at the bottom 
 - [Kanban board](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
 - [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md): Let people find, look at, sort out and get back the files of a team.
 - Alternative to [Slides with an owner and a status](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/slides-with-an-owner.md): Beside each slide stands who does it and whether it is to do, in progress or done.
+- Alternative to [Custom slide show (slides for one audience)](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/some-slides-for-one-audience.md): One deck, several named versions: each has its own choice of slides in its own order.

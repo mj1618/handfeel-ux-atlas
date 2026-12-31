@@ -84,3 +84,4 @@ Tabs are hidden there, so signs do not help. Supply the 180 px icon for the home
 - [Notification bell dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
 - [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
 - Alternative to [App icon for the home screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos/app-icon.md): One square picture that still works when the phone cuts it round, darkens it or makes it one colour.
+- Alternative to [App icon and favicon maker](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/all-icon-sizes-from-one.md) in Export in many sizes and formats: One picture becomes every icon size a site or app needs, seen in a tab and on a phone.

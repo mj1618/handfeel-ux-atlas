@@ -3,7 +3,7 @@
 
 One plain question at a time. At the end the official form is filled in, with what to do next.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Court, tax, visa and benefit forms that somebody fills in once, often under stress.

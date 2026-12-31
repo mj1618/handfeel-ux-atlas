@@ -3,7 +3,7 @@
 
 Do the task once. Each press becomes a numbered step with a picture and a sentence.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Handing over a routine, training new people, answering the same question again.
@@ -75,4 +75,5 @@ While recording the product fills the screen, with a dark bar at the bottom: 2 s
 - [Screen recording controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools/screen-recording-controls.md): A small floating bar with the time, pause, microphone, camera and Stop while you record.
 - [Screenshot markup editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools/screenshot-markup-editor.md): Draw arrows, boxes, numbers and text on the shot, and blur what is private.
 - [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
+- Alternative to [Clickable demo from screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools/clickable-demo-from-screens.md): Join captured screens with places to press. Viewers click through alone, and you see where they stop.
 - Alternative to [Exploratory testing session](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing/exploratory-session.md) in Testing a new version by hand and by picture: A question, a clock and one box for notes. Mark a note as a bug and it becomes a report.

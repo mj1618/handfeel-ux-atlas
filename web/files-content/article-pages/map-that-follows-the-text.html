@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Monday’s late parcels went, The Shopfront</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html { --read: ui-serif, "New York", "Iowan Old Style", Charter, "Bitstream Charter", Georgia, serif; } body { background: var(--surface); } [hidden] { display: none !important; } :where(h1, h2, h3, p, ol, figure) { margin: 0; }
+  .skip { position: absolute; left: 16px; top: -60px; z-index: 20; padding: 10px 14px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); } .skip:focus { top: 8px; }
+  .site { position: sticky; top: 0; z-index: 6; background: var(--surface); display: flex; align-items: center; gap: var(--sp-6); height: 60px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); } .brand { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--text); font-size: 17px; font-weight: 600; text-decoration: none; } .brand svg { width: 24px; height: 24px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; } .site nav { display: flex; gap: var(--sp-5); font-size: var(--fs-14); } .site nav a { padding: 8px 0; color: var(--text-muted); text-decoration: none; } .site nav a:hover, .site nav a[aria-current] { color: var(--text); }
+  /* Text left, map right. The map stays; the text moves */
+  .story { display: grid; grid-template-columns: minmax(320px, 440px) minmax(0, 1fr); } .steps { list-style: none; padding: 0 var(--sp-8); } .step { min-height: 88vh; display: grid; align-content: center; gap: 12px; padding: 40px 0; } .step.is-first { min-height: calc(100vh - 60px); } .step:last-child { min-height: 100vh; }
+  .step time, .kicker { color: var(--text-muted); font-size: var(--fs-14); font-weight: 500; font-variant-numeric: tabular-nums; } .kicker { color: var(--accent); }
+  h1 { font-family: var(--read); font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; font-weight: 600; letter-spacing: -.018em; text-wrap: balance; } h2 { font-family: var(--read); font-size: 27px; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; } h2:focus { outline: 0; }
+  .dek { color: var(--text-muted); font-size: 19px; line-height: 1.45; text-wrap: pretty; } .step p.t { font-family: var(--read); font-size: 19px; line-height: 1.6; text-wrap: pretty; } .by { color: var(--text-muted); font-size: var(--fs-14); }
+  .stick { position: sticky; top: 60px; height: calc(100vh - 60px); min-height: 420px; overflow: hidden; } .stick.is-big { position: fixed; inset: 0; z-index: 30; height: auto; }
+  /* The map: sea, land, a border, roads, and the way of the parcels */
+  #map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: color-mix(in oklab, var(--c1) 16%, var(--surface)); cursor: grab; touch-action: pan-y; outline: 0; } #map:active { cursor: grabbing; } .is-big #map { touch-action: none; } #map:focus-visible { box-shadow: inset 0 0 0 3px var(--accent); }
+  #map path { vector-effect: non-scaling-stroke; } .land { fill: color-mix(in oklab, var(--text) 3%, var(--surface)); stroke: color-mix(in oklab, var(--c1) 50%, var(--surface)); stroke-width: 1; } .border { fill: none; stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 5 4; } .road { fill: none; stroke: color-mix(in oklab, var(--text) 24%, var(--surface)); stroke-width: 2; } .way { fill: none; stroke: var(--accent); stroke-width: 4.5; stroke-linejoin: round; stroke-linecap: round; } .way.is-old { stroke: color-mix(in oklab, var(--accent) 45%, var(--surface)); }
+  .lab { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font-size: var(--fs-13); line-height: 18px; color: var(--text); will-change: transform; text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface), 0 0 5px var(--surface); } .lab::before { content: ""; position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--surface); border: 2px solid var(--text); } .lab span { position: absolute; left: 10px; top: -9px; } .lab.l span { left: auto; right: 10px; } .lab.b span { left: 0; right: auto; top: 6px; translate: -50% 0; } .lab.sea { color: var(--text); font-style: italic; } .lab.sea::before { display: none; } .lab.sea span { translate: -50% 0; left: 0; }
+  .lab.on { z-index: 2; } .lab.on::before { left: -8px; top: -8px; width: 16px; height: 16px; background: var(--primary); border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--primary); } .lab.on span { left: 16px; top: -14px; padding: 4px 10px; border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow); font-weight: 600; text-shadow: none; } .lab.on.l span { left: auto; right: 16px; } .lab.on.b span { left: 0; right: auto; top: 16px; translate: -50% 0; } .lab.on small { display: block; color: var(--text-muted); font-size: var(--fs-13); font-weight: 400; }
+  .float { position: absolute; z-index: 4; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); } .zoom { right: 16px; top: 16px; flex-direction: column; } .bar { left: 50%; bottom: 20px; translate: -50% 0; } .bar output { min-width: 84px; text-align: center; font-variant-numeric: tabular-nums; } .back { left: 50%; top: 16px; translate: -50% 0; padding: 0; } .back .ui-btn { box-shadow: none; white-space: nowrap; } .look { display: none; }
+  .note { position: absolute; right: 16px; bottom: 4px; z-index: 3; color: var(--text); font-size: 12px; line-height: 16px; }
+  .after { max-width: 660px; margin: 0 auto; padding: var(--sp-12) var(--sp-4) var(--sp-16); display: grid; gap: var(--sp-5); } .after p { font-family: var(--read); font-size: 19px; line-height: 1.6; } .after .src { font: var(--fs-13)/1.5 var(--font-ui); color: var(--text-muted); }
+  @media (max-width: 860px) {
+    .site { position: static; height: 56px; padding: 0 var(--sp-4); } .site nav { display: none; } .story { display: block; } .stick { top: 0; height: 48vh; min-height: 300px; border-bottom: 1px solid var(--line); z-index: 5; } .steps { padding: 0 var(--sp-4); } .step, .step.is-first { min-height: 62vh; padding: 28px 0; align-content: start; } .step:last-child { min-height: 52vh; } .step.is-first { min-height: 0; padding-bottom: 72px; } .step p.t { font-size: 18px; } h2 { font-size: 24px; } .dek { font-size: 18px; }
+    .story:not(.is-big) .zoom { display: none; } .look { display: flex; right: 8px; top: 8px; } .is-big .look { display: none; } .bar { bottom: 10px; } .note { display: none; } .is-big .bar { bottom: 28px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#after">Skip the map story</a>
+<header class="site"><a class="brand" href="#x" data-away><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-6h4v6"/></svg><span>The Shopfront</span></a><nav aria-label="Sections"><a href="#x" data-away aria-current="true">Delivery</a><a href="#x" data-away>Marketing</a><a href="#x" data-away>Payments</a><a href="#x" data-away>Tools</a></nav></header>
+<main>
+<article>
+<div class="story" id="story">
+  <div class="stick" id="stick" style="order:2">
+    <svg id="map" tabindex="0" role="application"><g id="world"></g></svg><div id="labs" aria-hidden="true"></div>
+    <div class="float zoom" role="group" aria-label="Zoom"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="in" data-ui-tip="Closer" data-ui-tip-side="left"><i data-ui-icon="plus"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="out" data-ui-tip="Further away" data-ui-tip-side="left"><i data-ui-icon="minus"></i></button></div>
+    <div class="float look"><button class="ui-btn ui-btn--ghost" id="look"><i data-ui-icon="maximize"></i>Look around</button></div>
+    <div class="float back" id="back" hidden><button class="ui-btn ui-btn--primary" id="back-b"><i data-ui-icon="undo"></i>Back to the story</button></div>
+    <div class="float bar" role="group" aria-label="Steps"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" data-ui-tip="Step before"><i data-ui-icon="chevron-left"></i></button><output id="where"></output><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" data-ui-tip="Next step"><i data-ui-icon="chevron-right"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="play" aria-label="Play the story"><i data-ui-icon="play"></i></button></div>
+    <p class="note">Simplified map: coast, main roads, towns</p>
+  </div>
+  <ol class="steps" id="steps">
+    <li class="step is-first"><p class="kicker">Delivery</p><h1>Where Monday’s late parcels went</h1><p class="dek">The last truck of the winter sale left Harrow Street’s warehouse at 8:05 pm, three hours late. Follow its 5,700 parcels through the night.</p><p class="by">By Hannah Cole, Wednesday 30 December 2026, 4 min to read</p></li>
+    <li class="step"><time>Monday, 8:05 pm</time><h2 tabindex="-1">Out of the warehouse in Fitzroy</h2><p class="t">The truck should have left at 5 pm, against the evening traffic. At 8:05 pm the streets are empty. It needs 25 minutes for the 17 kilometres to the sorting centre, half as long as usual.</p></li>
+    <li class="step"><time>Monday, 8:30 pm</time><h2 tabindex="-1">Sorted near the airport</h2><p class="t">At Tullamarine every parcel goes over a scanner. 2,900 stay in Melbourne. 1,500 go north and 1,300 go west. Two trucks have waited for them, and both leave at 10:10 pm.</p></li>
+    <li class="step"><time>Tuesday, 1:40 am</time><h2 tabindex="-1">North to Albury</h2><p class="t">The first truck takes the road to Sydney. It stops at Seymour and Wangaratta and reaches Albury, on the other side of the border, at 1:40 am. The vans there start at 6 am, so nobody has noticed the delay.</p></li>
+    <li class="step"><time>Tuesday, 1:55 am</time><h2 tabindex="-1">West to Warrnambool</h2><p class="t">The second truck leaves most of its load in Geelong. The last 210 parcels go on along the lakes to Warrnambool, 280 kilometres from the warehouse. No parcel of the evening travels further west.</p></li>
+    <li class="step"><time>Tuesday, 4:40 pm</time><h2 tabindex="-1">At the last door</h2><p class="t">At 4:40 pm a driver in Wodonga hands over the last of the 5,700 parcels. All of them came on Tuesday, as promised. The three hours were lost in the warehouse and won back on the road at night.</p></li>
+  </ol>
+</div>
+<section class="after" id="after" tabindex="-1"><h2>What the shop learned</h2><p>“The road was never the problem,” says Dana Whitlock, who runs the warehouse. For the next sale a second truck is booked at 7 pm.</p><p class="src">Times and numbers from the courier’s scans on 28 and 29 December 2026, given to us by Harrow Street.</p></section>
+</article>
+</main>
+<script>
+const $ = id => document.getElementById(id), svg = $('map'), stick = $('stick'), still = matchMedia('(prefers-reduced-motion: reduce)').matches || ui.state === 'reduced-motion', NS = 'http://www.w3.org/2000/svg';
+// Places as longitude, latitude. K squeezes a degree of longitude to its real width here.
+const K = .793, P = ([x, y]) => [x * K, -y];
+const COAST = [[138,-30],[138.6,-35.5],[139,-35.7],[139.85,-36.83],[139.75,-37.16],[140.3,-37.7],[140.67,-38.06],[140.965,-38.06],[141.2,-38.17],[141.4,-38.4],[141.54,-38.43],[141.62,-38.34],[141.9,-38.28],[142.24,-38.39],[142.48,-38.4],[142.75,-38.55],[142.99,-38.62],[143.15,-38.7],[143.51,-38.86],[143.67,-38.76],[143.98,-38.55],[144.1,-38.46],[144.33,-38.33],[144.5,-38.29],[144.61,-38.29],[144.66,-38.27],[144.72,-38.17],[144.65,-38.11],[144.5,-38.14],[144.43,-38.13],[144.37,-38.13],[144.45,-38.06],[144.56,-38],[144.65,-37.97],[144.79,-37.92],[144.86,-37.87],[144.9,-37.87],[144.93,-37.845],[144.97,-37.87],[145,-37.955],[145.08,-38],[145.12,-38.08],[145.11,-38.145],[145.07,-38.18],[145.03,-38.215],[144.98,-38.31],[144.9,-38.355],[144.82,-38.37],[144.74,-38.34],[144.65,-38.305],[144.8,-38.42],[144.885,-38.495],[145.02,-38.48],[145.13,-38.4],[145.19,-38.31],[145.27,-38.23],[145.38,-38.22],[145.5,-38.29],[145.42,-38.41],[145.37,-38.52],[145.48,-38.55],[145.6,-38.68],[145.72,-38.64],[145.92,-38.91],[146.08,-38.82],[146.2,-38.84],[146.32,-39.03],[146.42,-39.13],[146.47,-39.03],[146.42,-38.83],[146.3,-38.72],[146.47,-38.7],[146.7,-38.68],[146.98,-38.55],[147.19,-38.38],[147.6,-38.06],[147.98,-37.885],[148.53,-37.8],[148.73,-37.81],[149.27,-37.8],[149.76,-37.57],[149.975,-37.505],[149.9,-37.07],[150.05,-36.7],[150.2,-35.7],[150.48,-35.35],[150.8,-35.1],[150.9,-34.4],[151.3,-33.8],[152,-32.6],[153,-30]];
+const ISLES = [[[145.11,-38.51],[145.2,-38.44],[145.35,-38.47],[145.33,-38.53],[145.2,-38.53]], [[145.28,-38.37],[145.36,-38.32],[145.38,-38.4],[145.32,-38.4]], [[143.85,-39.6],[144.13,-39.65],[144.13,-40],[143.88,-40.12],[143.83,-39.9]]];
+const MURRAY = [[140.965,-34.02],[142.16,-34.18],[142.77,-34.58],[143.55,-35.34],[144.4,-35.75],[144.75,-36.12],[145.2,-35.85],[145.65,-35.91],[146,-36],[146.5,-35.97],[146.92,-36.1],[147.1,-36.02],[147.95,-36.05],[148.2,-36.8],[149.975,-37.505]], SOUTH_AU = [[140.965,-34.02],[140.965,-38.06]];
+const F = [144.98,-37.8], T = [144.88,-37.7], NORTH = [T,[144.96,-37.58],[145,-37.3],[145.14,-37.03],[145.6,-36.75],[145.98,-36.55],[146.32,-36.36],[146.6,-36.22],[146.89,-36.12],[146.92,-36.08]], WEST = [T,[144.8,-37.8],[144.66,-37.9],[144.45,-38.02],[144.36,-38.15],[144.05,-38.24],[143.58,-38.34],[143.15,-38.24],[142.8,-38.33],[142.48,-38.38]];
+const ROADS = [[...NORTH,[147.4,-35.7],[148,-35]], [...WEST,[142.24,-38.38],[141.6,-38.32]], [F,[144.7,-37.72],[144.3,-37.65],[143.85,-37.56],[142.93,-37.28],[142.2,-36.72],[141,-36.3]], [T,[144.55,-37.3],[144.28,-36.76],[143.9,-36],[143.55,-35.35]], [F,[145.3,-38],[145.93,-38.16],[146.54,-38.2],[147.07,-38.11],[147.62,-37.83],[147.98,-37.87],[148.45,-37.7],[149.5,-37.45],[149.9,-37.05]]];
+const WAYS = [[1, [F,[144.95,-37.78],[144.92,-37.74],T]], [3, NORTH], [4, WEST]];
+// name, place, from which scale it shows (pixels in a degree), words left of the dot
+const TOWNS = [['Melbourne',[144.96,-37.815],0,'b'],['Fitzroy',F,900],['Tullamarine',T,500],['Seymour',[145.14,-37.03],190],['Wangaratta',[146.32,-36.36],190],['Albury',[146.92,-36.08],0],['Wodonga',[146.89,-36.12],700,'b'],['Geelong',[144.36,-38.15],190,'b'],['Warrnambool',[142.48,-38.38],0,'b'],['Colac',[143.58,-38.34],220,'b'],['Ballarat',[143.85,-37.56],110,'l'],['Bendigo',[144.28,-36.76],110,'l'],['Traralgon',[146.54,-38.2],150],['Lakes Entrance',[147.98,-37.87],110],['Mildura',[142.16,-34.18],0],['Frankston',[145.12,-38.14],600],['Werribee',[144.66,-37.9],600,'l'],['Port Phillip',[144.87,-38.13],450,'sea'],['Bass Strait',[145,-39.35],0,'sea']];
+// Each step: the piece of map it needs (west, south, east, north), the pin with its words, and what a listener hears
+const STEPS = [
+  { box: [142.2,-38.9,147.3,-35.8], say: 'Map of Victoria with the warehouse in Melbourne and the ends of the two routes, Albury and Warrnambool' },
+  { box: [144.72,-37.98,145.16,-37.62], pin: 'Fitzroy', note: '5,700 parcels', say: 'Map of Melbourne. The route runs from Fitzroy north-west to Tullamarine' },
+  { box: [144.7,-37.88,145.08,-37.56], pin: 'Tullamarine', note: '2,900 stay, 2,800 go on', say: 'Map of the north-west of Melbourne with the sorting centre at Tullamarine' },
+  { box: [144.2,-38.05,147.5,-35.8], pin: 'Albury', note: '1,500 parcels, 315 km', say: 'The route runs north-east from Melbourne by Seymour and Wangaratta to Albury' },
+  { box: [142.1,-38.95,145.3,-37.4], pin: 'Warrnambool', note: '210 of 1,300 parcels', say: 'The route runs south-west from Melbourne by Geelong and Colac to Warrnambool' },
+  { box: [142.2,-38.9,147.6,-35.8], pin: 'Wodonga', note: 'Last door, 4:40 pm', say: 'All routes of the night: north to Albury, west to Warrnambool' }];
+const line = (pts, close) => 'M' + pts.map(p => P(p).map(n => n.toFixed(4)).join(' ')).join('L') + (close ? 'Z' : '');
+$('world').innerHTML = `<path class="land" d="${line(COAST, 1)}${ISLES.map(i => line(i, 1)).join('')}"/><path class="border" d="${line(MURRAY)}${line(SOUTH_AU)}"/><path class="road" d="${ROADS.map(r => line(r)).join('')}"/>` + WAYS.map((w, i) => `<path class="way" id="w${i}"/>`).join('');
+$('labs').innerHTML = TOWNS.map(([n, , , k]) => `<div class="lab ${k || ''}" data-n="${n}"><span>${n}</span></div>`).join(''); const labs = [...$('labs').children];
+let step = -1, cam = null, free = false, raf = 0, grown = [0, 0, 0], playing = 0, W = 1, H = 1;
+const measure = () => { W = stick.clientWidth; H = stick.clientHeight; }, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const fit = b => { const [x0, y1] = P([b[0], b[1]]), [x1, y0] = P([b[2], b[3]]), padX = Math.min(90, W * .13), z = Math.min((W - 2 * padX) / (x1 - x0), (H - 150) / (y1 - y0)); return { x: (x0 + x1) / 2, y: (y0 + y1) / 2 + 12 / z, z }; };
+const part = (pts, f) => { const q = pts.map(P), d = q.map((p, i) => i ? Math.hypot(p[0] - q[i - 1][0], p[1] - q[i - 1][1]) : 0); let left = d.reduce((a, b) => a + b) * f, out = 'M' + q[0].join(' '); for (let i = 1; i < q.length && left > 0; i++) { const r = Math.min(1, left / d[i]); out += `L${q[i - 1][0] + (q[i][0] - q[i - 1][0]) * r} ${q[i - 1][1] + (q[i][1] - q[i - 1][1]) * r}`; left -= d[i]; } return f > 0 ? out : ''; };
+function paint() {
+  $('world').setAttribute('transform', `translate(${W / 2 - cam.x * cam.z} ${H / 2 - cam.y * cam.z}) scale(${cam.z})`);
+  WAYS.forEach(([from, pts], i) => { $('w' + i).setAttribute('d', part(pts, grown[i])); $('w' + i).classList.toggle('is-old', step && step < 5 && step > from); });
+  const pin = STEPS[step]?.pin; TOWNS.forEach(([n, at, min], i) => { const [x, y] = P(at), on = n === pin, show = on || (cam.z >= min && !(n === 'Melbourne' && (cam.z > 900 || pin === 'Fitzroy')) && !(n === 'Albury' && pin === 'Wodonga')); labs[i].hidden = !show; if (on) { const sx = (x - cam.x) * cam.z + W / 2; labs[i].classList.toggle('l', sx > W - 190); } if (show) labs[i].style.transform = `translate(${(x - cam.x) * cam.z + W / 2}px, ${(y - cam.y) * cam.z + H / 2}px)`; });
+}
+// The camera rises a little on a long way and comes down again. With less motion it is simply there.
+function fly(to, grow, ms = 1500) {
+  cancelAnimationFrame(raf); const a = { ...cam }, g0 = [...grown], far = Math.hypot(to.x - a.x, to.y - a.y) * Math.min(a.z, to.z) / W, dip = Math.min(.8, far * .5), t0 = performance.now(); if (still || !cam) { cam = to; grown = grow; return paint(); }
+  const tick = now => { const t = clamp((now - t0) / ms, 0, 1), e = t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2, z = Math.exp(Math.log(a.z) + (Math.log(to.z) - Math.log(a.z)) * e - dip * Math.sin(Math.PI * e)); const m = Math.abs(to.z - a.z) < 1 ? e : (1 / a.z - 1 / (a.z + (to.z - a.z) * e)) / (1 / a.z - 1 / to.z); cam = { x: a.x + (to.x - a.x) * (dip > .3 ? e : m), y: a.y + (to.y - a.y) * (dip > .3 ? e : m), z }; grown = g0.map((g, i) => g + (grow[i] - g) * e); paint(); if (t < 1) raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick);
+}
+const drawn = i => WAYS.map(([from]) => !i || i >= from ? 1 : 0); // the start shows the whole way, then it is told piece by piece
+function show(i, now) {
+  if (i === step && !now) return; step = i; const s = STEPS[i]; labs.forEach(l => { const on = l.dataset.n === s.pin, was = l.classList.contains('on'); if (on !== was || on) { l.classList.toggle('on', on); l.firstChild.innerHTML = l.dataset.n + (on ? `<small>${s.note}</small>` : ''); } });
+  svg.setAttribute('aria-label', s.say + '. Arrow keys move the map, plus and minus zoom, Escape goes back to the story'); $('where').textContent = i ? `Step ${i} of 5` : 'Start'; $('prev').disabled = !i; $('next').disabled = i === 5; explore(false); measure(); const to = fit(s.box); if (now) { cancelAnimationFrame(raf); cam = to; grown = drawn(i); paint(); } else fly(to, drawn(i));
+}
+// While somebody looks around, the map is theirs. The button, Escape or reading on to another step gives it back to the story.
+function explore(on) { free = on; $('back').hidden = !on && !stick.classList.contains('is-big'); }
+const home = () => { big(false); explore(false); measure(); fly(fit(STEPS[step].box), drawn(step), 700); };
+const move = (dx, dy, k = 1, px = W / 2, py = H / 2) => { cancelAnimationFrame(raf); grown = drawn(step); stop(); const z = clamp(cam.z * k, 90, 2600), wx = cam.x + (px - W / 2) / cam.z, wy = cam.y + (py - H / 2) / cam.z; cam = { z, x: clamp(wx - (px - W / 2) / z - dx / z, 140 * K, 150.5 * K), y: clamp(wy - (py - H / 2) / z - dy / z, 34, 39.8) }; explore(true); paint(); };
+const big = on => { if (stick.classList.contains('is-big') === on) return; stick.classList.toggle('is-big', on); $('story').classList.toggle('is-big', on); document.documentElement.style.overflow = on ? 'hidden' : ''; measure(); paint(); };
+$('look').onclick = () => { stop(); big(true); explore(true); $('back-b').focus(); }; $('back-b').onclick = () => { const b = stick.classList.contains('is-big'); home(); (b ? $('look') : svg).focus({ preventScroll: true }); }; $('in').onclick = () => move(0, 0, 1.6); $('out').onclick = () => move(0, 0, 1 / 1.6);
+const touch = new Map(); let gap = 0;
+svg.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && !stick.classList.contains('is-big')) return; svg.setPointerCapture(e.pointerId); touch.set(e.pointerId, [e.clientX, e.clientY]); gap = 0; });
+svg.addEventListener('pointermove', e => { const was = touch.get(e.pointerId); if (!was) return; const now = [e.clientX, e.clientY], r = stick.getBoundingClientRect(); touch.set(e.pointerId, now); if (touch.size === 2) { const [a, b] = [...touch.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); move((now[0] - was[0]) / 2, (now[1] - was[1]) / 2, gap ? d / gap : 1, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top); gap = d; } else if (now[0] !== was[0] || now[1] !== was[1]) move(now[0] - was[0], now[1] - was[1]); });
+['pointerup', 'pointercancel'].forEach(t => svg.addEventListener(t, e => { touch.delete(e.pointerId); gap = 0; }));
+stick.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); const r = stick.getBoundingClientRect(); move(0, 0, Math.exp(-e.deltaY / 200), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+svg.addEventListener('keydown', e => { const d = { ArrowLeft: [80, 0], ArrowRight: [-80, 0], ArrowUp: [0, 80], ArrowDown: [0, -80] }[e.key]; if (d) { e.preventDefault(); move(...d); } else if (e.key === '+' || e.key === '=') move(0, 0, 1.4); else if (e.key === '-') move(0, 0, 1 / 1.4); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && (free || stick.classList.contains('is-big'))) $('back-b').click(); });
+// Reading decides the step: the one that covers the reading line, a little above the middle of the free space
+const parts = [...document.querySelectorAll('.step')], phone = () => innerWidth <= 860;
+const read = () => { if (stick.classList.contains('is-big')) return; const l = phone() ? stick.offsetHeight + (innerHeight - stick.offsetHeight) * .55 : innerHeight * .55; let i = 0; parts.forEach((p, n) => { if (p.getBoundingClientRect().top < l) i = n; }); show(i); };
+function go(i, now) { i = clamp(i, 0, 5); const p = parts[i], top = p.getBoundingClientRect().top + scrollY, h = phone() ? stick.offsetHeight : 0; const y = i === 0 ? 0 : phone() ? top - h : top - 60 - (innerHeight - 60 - p.offsetHeight) / 2; scrollTo({ top: y, behavior: still || now ? 'auto' : 'smooth' }); if (stick.classList.contains('is-big')) show(i); }
+$('prev').onclick = () => { stop(); go(step - 1); }; $('next').onclick = () => { stop(); go(step + 1); };
+const icon = on => { $('play').innerHTML = ui.icon(on ? 'pause' : 'play'); $('play').setAttribute('aria-label', on ? 'Stop playing' : 'Play the story'); };
+function stop() { if (!playing) return; clearInterval(playing); playing = 0; icon(false); }
+$('play').onclick = () => { if (playing) return stop(); go(step >= 5 ? 0 : step + 1); playing = setInterval(() => { if (step >= 5) return stop(); go(step + 1); }, 6500); icon(true); };
+['wheel', 'touchstart'].forEach(t => addEventListener(t, stop, { passive: true })); addEventListener('scroll', () => requestAnimationFrame(read), { passive: true }); addEventListener('resize', () => { if (step < 0) return; measure(); if (!free) { cancelAnimationFrame(raf); cam = fit(STEPS[step].box); grown = drawn(step); } paint(); });
+document.addEventListener('click', e => { const a = e.target.closest('[data-away]'); if (a) { e.preventDefault(); ui.toast(`${a.textContent.trim()} opens here`); } });
+document.addEventListener('ui:state', () => { const s = ui.state, i = { 'at-a-step': 3, 'looking-around': 4, 'reduced-motion': 4 }[s] || 0; measure(); requestAnimationFrame(() => { go(i, true); show(i, true); if (s === 'looking-around') { if (phone()) big(true); move(-120, 60, 1.7); } }); });
+</script>
+</body>
+</html>

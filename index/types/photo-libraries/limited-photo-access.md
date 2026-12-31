@@ -3,7 +3,7 @@
 
 The app asks which photos it may see: only the ones you choose, all, or none.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any app that needs somebody's photos for one job: prints, a report, a listing, a profile.
@@ -77,3 +77,4 @@ The same three answers as large buttons; the picker fills the screen, three phot
 - [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add or send files, see that they arrived, and fix the ones that did not.
 - [Profile picture and photo fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields.md): Put the right picture in place, from a file, the camera or nothing at all.
 - [Import from phone, camera or service](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries/import-from-device.md): Choose the source: what is new is already ticked, and one press brings it in.
+- Alternative to [Locked album](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries/locked-album.md): Chosen photos leave the library and search. They open only with your finger, face or a code.

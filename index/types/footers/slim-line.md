@@ -78,6 +78,7 @@ Two lines: status or phone number on the first, links on the second. Every link 
 - [Sidebar footer](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers/side-column.md): The footer links stand in the sidebar, in sight while the list keeps loading.
 - [Overall status with component list](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/overall-status-with-component-list.md) in Service status pages: One sentence says how things are; below it, a line for each service with its state.
 - Alternative to [Footer at the bottom of short pages (sticky footer)](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/footer-at-the-bottom.md) in Page layouts, grids and sections: On a short page the footer sits at the end of the window; a long page pushes it down.
+- Alternative to [Status mark in the footer](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/one-dot-in-the-footer.md) in Service status pages: One dot and a few words in the footer or help menu say whether everything works, and lead to the status page.
 
 ## Tested by agents, not by people
 

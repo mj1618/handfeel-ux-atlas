@@ -3,7 +3,7 @@
 
 Channels down the side, time along the top, and a line at now. Press a programme to watch it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Live television, sport and radio with fixed times
@@ -76,3 +76,4 @@ No grid. A list of channels, each with what is on, a bar, what is left, and what
 - [Event list by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages/events-list-by-day.md) in Event listing pages: A row of days with counts, and under it every event of each day in order of time.
 - [Rows with continue watching](https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes/rows-with-continue-watching.md): What you started comes first and large. Below it, rows that each say why they are there.
 - [Live stream pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-stream-pages.md): Watch something live and take part.
+- Alternative to [On air now: radio station website](https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes/on-air-now.md): Opens on who speaks right now: press Listen, see the song, what comes next and shows to hear again.

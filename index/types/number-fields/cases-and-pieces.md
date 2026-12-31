@@ -3,7 +3,7 @@
 
 One counter for full cases, one for single pieces, and the total below.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trade orders, stock counts and purchase orders, where goods come by the case and are also sold singly.

@@ -3,7 +3,7 @@
 
 Each failed try is a mark on a line. A person is called only after the last one.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Connections, emails, payments and imports that often work a few minutes later
@@ -83,3 +83,4 @@ The line of tries stands upright: one below the other, with the time beside each
 - [Partial success result](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
 - [Offline queue indicator](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/waiting-to-send.md) in Offline, sync and live presence: “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
 - Alternative to [Escalation policy editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-call-schedules/escalation-policy-editor.md) in On-call schedules and escalation: Steps from top to bottom with minutes between them, and a test that names real people.
+- Alternative to [Full-screen alert (takes over until answered)](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/takes-over-the-screen.md): A real danger fills the screen with sound and one large button, and rings until somebody answers.

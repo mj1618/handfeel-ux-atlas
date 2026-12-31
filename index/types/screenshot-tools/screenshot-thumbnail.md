@@ -3,7 +3,7 @@
 
 After a shot, a small picture waits in the corner: drag it, press an action, or ignore it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who take several shots a day and mostly send or save them.

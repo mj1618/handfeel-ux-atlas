@@ -4,7 +4,7 @@
 Find who changed the code and when, and switch to the version you want to work on.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: commit history, commit list, git log, git blame, git graph, branch picker, branch switcher, git branch select, branch name, branch label, file history, change list, commit timeline, create branch.
+9 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: commit history, commit list, git log, git blame, git graph, branch picker, branch switcher, git branch select, branch name, branch label, file history, change list, commit timeline, create branch, compare branches, compare releases, branch comparison, base and compare, what changed between versions.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people read code on the web and want to see another version: **Branch menu with search** (`branch-menu`). It stays in place, takes two presses and cannot change anything.
 - If people work in an editor and start a new branch several times a week: **Type a name to switch or create** (`switch-or-create-branch`). One field for both, without the mouse, and it asks what to do with unfinished changes.
 - If there are more than about 15 branches, or old ones pile up: **Branches page** (`branches-page`). It shows whose they are and how far off main, and clears merged ones in one press.
+- If somebody asks what is in one branch or release and not in another: **Compare two branches or releases** (`compare-two-versions`). Two sides are chosen, and commits and files between them stand on one page.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Blame: who changed each line | Who wrote this line, why? | Code with names beside it | One: press the line | Files up to 2,000 lines | Fair: name above the lines |
 | Commit graph | What came from which branch? | Lines that part and meet | One: press the commit | About 4 branches at once | Fair: narrow lines |
 | Branches page | Which branches can go? | Names, owners, distance to main | One: Switch or Delete | Hundreds, in three lists | Good: a block per branch |
+| Compare two branches or releases | What differs between these two? | Number of commits and files | 2 | Any two, long lists fold | Good, code scrolls sideways |
 
 ## Options
 
@@ -72,6 +74,11 @@ Commits drawn as dots on lines that part and meet, so you see what came from whi
 
 A table of all branches: whose, how far from main, and which ones can go. Best for: Teams with many branches, and tidying up. Avoid when: There are fewer than about ten branches.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-history-and-branches/branches-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-history-and-branches/previews/branches-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-history-and-branches/previews/branches-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-history-and-branches/branches-page.html)
+
+### 9. Compare two branches or releases (`compare-two-versions`)
+
+Choose two branches or releases and see the commits and files in one that the other does not have. Best for: Before a pull request, before a release, or when something broke between two releases. Avoid when: Only one file or one commit matters. Its own history is shorter.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-history-and-branches/compare-two-versions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-history-and-branches/previews/compare-two-versions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-history-and-branches/previews/compare-two-versions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-history-and-branches/compare-two-versions.html)
 
 ## Pitfalls
 

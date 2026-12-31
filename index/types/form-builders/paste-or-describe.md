@@ -3,7 +3,7 @@
 
 Paste your questions, or describe the form, and check the form it makes beside it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Moving from paper, email or an old tool, and getting past the empty page.

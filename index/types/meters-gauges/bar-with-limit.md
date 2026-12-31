@@ -3,7 +3,7 @@
 
 A bar fills towards a limit, words say how much is left, and it changes before it is full.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Storage, seats, budgets, credits and anything else that can run out.
@@ -90,4 +90,4 @@ The same at full width. The button moves below the line when both do not fit. In
 - [Number with a bar (data bar)](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells/number-with-a-bar.md) in Table cells: A bar behind or beside each number shows its size, so the column reads like a chart.
 - Alternative to [Gauge with zones](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/gauge-with-zones.md): A needle points into a named zone such as fast, on target or slow.
 - Alternative to [Counted segments](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/counted-pieces.md): Seven of ten as separate pieces; each is a real thing you can press to see.
-- Alternative to [Level mark](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/level-mark.md) in QR codes, barcodes, date tiles, icon tiles and level marks: Bars, a battery or a shape shows low, medium or high, with a word beside it.
+- Alternative to [Account health (several limits at once)](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/rules-to-stay-within.md): Several rules, each with its limit and the room left. The one to fix first is on top.

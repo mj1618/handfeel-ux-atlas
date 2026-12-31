@@ -3,7 +3,7 @@
 
 A box says how many things are left, one row for each, and holds the Merge button.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pull-requests.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pull-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The end of every pull request page.
@@ -79,3 +79,4 @@ Buttons stand under their row. Merge fills the width, the ways come up from the 
 - [Merge when ready (auto-merge)](https://mj1618.github.io/handfeel-ux-atlas/index/types/pull-requests/merge-when-ready.md): Press once now; the change goes in by itself when checks, approval and its turn are done.
 - [Pull request conversation](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/conversation-first.md) in Code review pages: Why the change is made, the talk about it, and a box that says what still blocks it.
 - Alternative to [Code changes on the task](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-tasks/code-changes-on-the-task.md) in Linked, parent and duplicate tasks: Pull requests, branches and tests that name the task show on it and move it on by themselves.
+- Alternative to [Merge conflict editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/pull-requests/solve-conflicts.md): Your lines, theirs and the result side by side. Press one side, both, or type your own.

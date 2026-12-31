@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play, step and shuttle controls</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .film { --night: oklch(0.19 0.012 265); --day: oklch(0.98 0.003 265); position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-lg); background: var(--night); color: var(--day); container: film / inline-size; }
+  .film__pic { display: block; width: 100%; height: 100%; }
+  .film__pic text { font-family: var(--font-ui); }
+  .film__play { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: 64px; height: 64px; padding: 0; border: 0; border-radius: 50%; background: var(--night); color: var(--day); cursor: pointer; }
+  .film__play svg { fill: currentColor; }
+  .film__play:focus-visible { outline: 3px solid var(--day); outline-offset: 3px; }
+  .film.is-on .film__play { opacity: 0; }
+  .film.is-on:hover .film__play, .film.is-on .film__play:focus-visible { opacity: 1; }
+  .film__cap { position: absolute; left: 0; right: 0; bottom: 5%; margin: 0; padding: 0 6%; text-align: center; font-weight: 600; font-size: clamp(13px, 3.1cqi, 24px); line-height: 1.4; pointer-events: none; }
+  .film__cap span { padding: 2px 8px; background: oklch(0.12 0 0 / .85); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+  body { padding: 24px; } main { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px 32px; align-items: start; }
+  .left { display: grid; gap: 12px; min-width: 0; } .film__play { display: none; }
+  .hud { position: absolute; left: 12px; top: 12px; display: flex; gap: 8px; } .hud span { padding: 4px 10px; border-radius: var(--r-sm); background: var(--night); color: var(--day); font-weight: 600; font-variant-numeric: tabular-nums; } .hud span[hidden] { display: none; } .hud .rec::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; background: oklch(0.66 0.21 27); }
+  .code { font-size: var(--fs-32); line-height: 40px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.01em; } .code small { color: var(--text-muted); font-size: var(--fs-14); font-weight: 400; letter-spacing: 0; }
+  .line { position: relative; height: 52px; touch-action: none; cursor: pointer; } .line__bar { position: absolute; left: 0; right: 0; top: 20px; height: 12px; border-radius: 6px; background: var(--line-press); } .line__part { position: absolute; top: 20px; height: 12px; background: var(--accent); } .line__part.is-off { background: color-mix(in oklab, var(--accent) 45%, var(--surface)); } .line__part[hidden] { display: none; } .line__voice { position: absolute; top: 36px; height: 6px; border-radius: 3px; background: var(--bad); }
+  .line__mark { position: absolute; top: -6px; width: 28px; height: 24px; margin-left: -14px; padding: 0; border: 0; background: none; cursor: pointer; } .line__mark::before { content: ""; position: absolute; left: 7px; bottom: 0; width: 14px; height: 18px; background: var(--text); clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%); } .line__mark:focus-visible::before { background: var(--accent); } .line__now { position: absolute; top: 12px; width: 4px; height: 28px; margin-left: -2px; border-radius: 2px; background: var(--text); box-shadow: 0 0 0 2px var(--bg); pointer-events: none; } .line:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; } .bar .ui-btn { min-width: 44px; } .bar .ui-btn[aria-pressed="true"] { background: var(--wash-accent); border-color: var(--accent); color: var(--accent); } .grp { display: flex; gap: 8px; } .bar .go { min-width: 64px; } .bar i.sep { width: 1px; height: 24px; background: var(--line); } .bar .rec svg { fill: var(--bad); color: var(--bad); }
+  .desk { display: grid; gap: 20px; justify-items: center; }
+  .wheel { position: relative; width: 256px; height: 256px; touch-action: none; user-select: none; -webkit-user-select: none; } .ring, .dial { position: absolute; border-radius: 50%; cursor: grab; } .ring:active, .dial:active { cursor: grabbing; } .ring:focus-visible, .dial:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .ring { inset: 0; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-press); } .ring svg { width: 100%; height: 100%; display: block; } .ring text { font: 600 11px var(--font-ui); fill: var(--text-muted); text-anchor: middle; } .ring .grip { stroke: var(--accent); stroke-width: 15; stroke-linecap: round; } .ring .tick { stroke: var(--line-field); stroke-width: 2; }
+  .dial { inset: 48px; background: var(--strong); box-shadow: 0 0 0 1px var(--line-press); } .dial::before { content: ""; position: absolute; left: 50%; top: 12px; width: 36px; height: 36px; margin-left: -18px; border-radius: 50%; background: color-mix(in oklab, var(--on-strong) 24%, var(--strong)); } .dial span { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; color: var(--on-strong); font-size: var(--fs-13); line-height: 18px; pointer-events: none; }
+  .keys { display: grid; grid-template-columns: repeat(3, 72px); gap: 8px; } .keys button { display: grid; justify-items: center; gap: 2px; padding: 10px 4px 8px; border: 1px solid var(--line-press); border-bottom-width: 3px; border-radius: var(--r-md); background: var(--surface); color: var(--text); font: 400 var(--fs-12)/16px var(--font-ui); cursor: pointer; } .keys b { font-size: 18px; line-height: 24px; } .keys button.is-down { background: var(--wash-accent); border-color: var(--accent); } .keys button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .desk p { margin: 0; text-align: center; }
+  @media (max-width: 859px) { body { padding: 0 16px 24px; } .left { grid-template-columns: minmax(0, 1fr); } .left > * { min-width: 0; } main { grid-template-columns: minmax(0, 1fr); } .film { margin: 0 -16px; border-radius: 0; overflow: hidden; } .keys, .only-desk { display: none; } .code { font-size: 26px; line-height: 32px; } .bar { gap: 8px; } .grp { flex: 1 1 100%; min-width: 0; gap: 5px; } .grp .ui-btn { flex: 1 1 0; min-width: 0; padding-inline: 0; } .bar i.sep { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">How to send an invoice</h1>
+  <section class="left">
+    <div class="film" id="film"><svg class="film__pic" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The recording"></svg><div class="hud"><span id="speed" hidden></span><span class="rec" id="rec-on" hidden>Recording your voice</span></div></div>
+    <div class="ui-spread"><div class="code" id="code"></div><div class="ui-row"><button class="ui-btn" id="mark" data-ui-tip="Mark this picture" data-ui-tip-key="m"><i data-ui-icon="pin"></i>Mark</button></div></div>
+    <div class="line" id="line" role="slider" tabindex="0" aria-label="Place in the recording" aria-valuemin="0"><span class="line__bar"></span><span class="line__part" hidden></span><span id="voices"></span><span id="marks"></span><span class="line__now"></span></div>
+    <div class="bar" role="group" aria-label="Play">
+      <span class="grp"><button class="ui-btn ui-btn--icon ui-btn--lg" data-a="home" data-ui-tip="To the start" data-ui-tip-key="home"></button><button class="ui-btn ui-btn--icon ui-btn--lg" data-a="prev" data-ui-tip="One picture back" data-ui-tip-key="left"></button><button class="ui-btn ui-btn--icon ui-btn--lg" data-a="rew" data-ui-tip="Backwards, again for faster" data-ui-tip-key="j"></button><button class="ui-btn ui-btn--primary ui-btn--icon ui-btn--lg go" data-a="play" aria-label="Play"></button><button class="ui-btn ui-btn--icon ui-btn--lg" data-a="ff" data-ui-tip="Forward, again for faster" data-ui-tip-key="l"></button><button class="ui-btn ui-btn--icon ui-btn--lg" data-a="next" data-ui-tip="One picture on" data-ui-tip-key="right"></button><button class="ui-btn ui-btn--icon ui-btn--lg" data-a="end" data-ui-tip="To the end" data-ui-tip-key="end"></button></span><i class="sep"></i>
+      <span class="grp"><button class="ui-btn ui-btn--lg" data-a="in" data-ui-tip="The loop starts here" data-ui-tip-key="i">In</button><button class="ui-btn ui-btn--lg" data-a="out" data-ui-tip="The loop ends here" data-ui-tip-key="o">Out</button><button class="ui-btn ui-btn--icon ui-btn--lg" data-a="loop" aria-pressed="false" data-ui-tip="Loop" data-ui-tip-key="p"></button><button class="ui-btn ui-btn--icon ui-btn--lg rec" data-a="rec" aria-pressed="false" data-ui-tip="Record your voice" data-ui-tip-key="r"></button></span></div>
+  </section>
+  <section class="desk" aria-label="Wheel and keys">
+    <div class="wheel" id="wheel"><div class="ring" role="slider" tabindex="0" aria-label="Shuttle, speed" aria-valuemin="-8" aria-valuemax="8" aria-valuenow="0"><svg viewBox="0 0 256 256" aria-hidden="true"></svg></div><div class="dial" role="slider" tabindex="0" aria-label="Jog, picture by picture" aria-valuemin="0"><span>Turn: one<br>picture at a time</span></div></div>
+    <p class="ui-small ui-muted">Outer ring: pull for speed, let go to stop</p>
+    <div class="keys"><button type="button" data-k="j"><b>J</b>Back</button><button type="button" data-k="k"><b>K</b>Stop</button><button type="button" data-k="l"><b>L</b>Forward</button></div>
+    <p class="ui-small ui-muted only-desk">Press J or L again to go faster</p>
+  </section>
+</main>
+<script>
+/* ---- the recording: what is said when, and a drawn picture for every moment ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const LEN = 84;
+const SAID = [[1.2, 3.4, 'Is it recording? Okay, yes.'], [6, 9.2, 'Hi everyone, this is how to send an invoice.'], [9.8, 13.4, 'It takes about a minute, and you can do it on your phone.'],
+  [14.2, 18.6, 'First, open Invoices and press New invoice at the top.'], [19.4, 23, 'Um, sorry, that is the wrong button.'], [27.2, 31.6, 'So, press New invoice, and pick the customer.'],
+  [32.2, 36.8, 'The address and the payment terms fill in by themselves.'], [37.6, 42, 'Then add what you sold, one line for each thing.'], [42.8, 46.4, 'Tax is added for you, so type the price without it.'],
+  [47.2, 51, 'Check the total at the bottom before you go on.'], [55.4, 58, 'If it looks right, press Review.'], [58.8, 63.2, 'You see the invoice exactly as the customer will see it.'],
+  [64, 67.6, 'Press Send, and it goes out by email.'], [68.4, 72.4, 'You get a note here when the customer opens it.'], [73.2, 76, 'That is all. Thank you for watching.'], [78, 81.6, 'Right, how do I stop this thing?']];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), r1 = v => Math.round(v * 10) / 10;
+const clock = (s, d = 1) => { s = d ? r1(s) : Math.floor(s + .001); const m = Math.floor(s / 60), r = s - m * 60; return m + ':' + (d ? r.toFixed(1).padStart(4, '0') : String(Math.floor(r)).padStart(2, '0')); };
+const talking = t => SAID.find(s => t >= s[0] && t < s[1]);
+let clipNo = 0;
+function person(t, x, y, k) {
+  const open = talking(t) ? 5 + 9 * Math.abs(Math.sin(t * 9)) : 2, nod = Math.sin(t * 1.7) * 4;
+  return `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-170 300c0-120 60-170 170-170s170 50 170 170z" fill="oklch(0.45 0.09 255)"/><path d="M-34 90h68v62q-34 32-68 0z" fill="oklch(0.62 0.07 50)"/><g transform="translate(0 ${nod})"><path d="M-92-6c-6-90 30-128 92-128s98 38 92 128c0 60 6 96 14 120H-106c8-24 14-60 14-120z" fill="oklch(0.27 0.03 40)"/><ellipse cy="10" rx="70" ry="88" fill="oklch(0.69 0.075 55)"/><path d="M-72 0c4-56 30-78 72-78s68 22 72 78c-20-34-50-46-84-46-26 0-48 16-60 46z" fill="oklch(0.27 0.03 40)"/><circle cx="-26" cy="8" r="6" fill="oklch(0.22 0.02 40)"/><circle cx="26" cy="8" r="6" fill="oklch(0.22 0.02 40)"/><ellipse cy="54" rx="19" ry="${open}" fill="oklch(0.42 0.1 25)"/></g></g>`;
+}
+function frame(t, big) {
+  const ink = 'oklch(0.3 0.02 265)', soft = 'oklch(0.86 0.008 265)', pale = 'oklch(0.94 0.005 265)', sheet = 'oklch(0.995 0 0)', lit = 'oklch(0.52 0.15 258)', fine = 'oklch(0.55 0.13 150)';
+  const bar = (x, y, w, h = 14, f = soft) => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${h}" rx="${Math.min(7, h / 2)}" fill="${f}"/>`;
+  const say = (x, y, s, w, f = ink) => big ? `<text x="${x}" y="${y}" font-size="${s}" font-weight="700" fill="${f}">${w}</text>` : bar(x, y - s * .7, w.length * s * .5, s * .7, f);
+  if (t < 14 || t >= 72.8) {
+    const title = t >= 6 && t < 14 ? say(110, 330, 62, 'How to send') + say(110, 408, 62, 'an invoice') : '';
+    return `<rect width="1280" height="720" fill="oklch(0.9 0.025 85)"/><rect y="560" width="1280" height="160" fill="oklch(0.82 0.035 75)"/><rect x="90" y="120" width="340" height="12" fill="oklch(0.6 0.05 60)"/>${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${110 + i * 40}" y="${46 + i % 3 * 10}" width="30" height="${74 - i % 3 * 10}" fill="oklch(${.5 + i * .05} .07 ${40 + i * 60})"/>`).join('')}${title}${person(t, title ? 890 : 640, 330, 1.45)}`;
+  }
+  let main;
+  const win = `<rect width="1280" height="720" fill="oklch(0.8 0.035 250)"/><rect x="70" y="50" width="1140" height="620" rx="16" fill="${sheet}"/><rect x="70" y="50" width="200" height="620" rx="16" fill="${pale}"/>${[0, 1, 2, 3, 4].map(i => bar(100, 120 + i * 44, 110 - i % 2 * 24, 14, i === 1 ? lit : soft)).join('')}`;
+  if (t < 27.2) main = say(310, 128, 38, 'Invoices') + `<rect x="960" y="92" width="210" height="50" rx="10" fill="${lit}"/>` + say(988, 125, 24, 'New invoice', sheet) + [0, 1, 2, 3, 4, 5].map(i => bar(310, 200 + i * 66, 240 - i % 3 * 40) + bar(640, 200 + i * 66, 120) + bar(1060 + i % 2 * 24, 200 + i * 66, 110 - i % 2 * 24, 14, ink)).join('');
+  else if (t < 55.4) { const n = clamp(Math.floor((t - 36) / 3), 0, 4), p = clamp((t - 29) / 2, 0, 1); main = say(310, 128, 38, 'New invoice') + `<rect x="310" y="160" width="400" height="54" rx="8" fill="${sheet}" stroke="${ink}" stroke-width="2"/>` + bar(330, 180, 220 * p, 14, ink) + (t > 32 ? bar(310, 236, 200) + bar(310, 260, 150) : '') + [...Array(n)].map((_, i) => bar(310, 330 + i * 52, 340 - i * 40) + bar(960, 330 + i * 52, 90, 14, ink)).join('') + (n ? say(700, 610, 34, 'Total $1,254.00') : ''); }
+  else main = `<rect x="430" y="80" width="520" height="560" fill="${sheet}" stroke="${soft}" stroke-width="3"/>` + say(470, 150, 34, 'Tax invoice') + bar(470, 180, 180) + bar(470, 204, 140) + [0, 1, 2, 3].map(i => bar(470, 290 + i * 50, 250 - i * 30) + bar(830, 290 + i * 50, 80, 14, ink)).join('') + say(700, 560, 30, '$1,254.00') + (t >= 65 ? `<circle cx="690" cy="360" r="86" fill="${fine}"/><path d="M652 362l28 28 50-56" fill="none" stroke="${sheet}" stroke-width="14"/>` : '');
+  const id = 'fc' + (++clipNo);
+  return win + main + `<clipPath id="${id}"><circle cx="1110" cy="570" r="96"/></clipPath><circle cx="1110" cy="570" r="102" fill="${sheet}"/><g clip-path="url(#${id})"><rect x="1010" y="470" width="200" height="200" fill="oklch(0.88 0.03 85)"/>${person(t, 1110, 570, .62)}</g>`;
+}
+
+/* ---- 25 pictures a second. Every place is a whole number of pictures. ---- */
+const FPS = 25, N = LEN * FPS - 1, STEPS = [1, 2, 4, 8];
+let f = 497, v = 0, inn = null, out = null, loop = false, rec = null, voices = [], marks = [147, 1180], acc = 0, last = 0, drawn = -1, ringA = 0, dialA = 0;
+const tc = n => `${Math.floor(n / FPS / 60)}:${String(Math.floor(n / FPS) % 60).padStart(2, '0')}.${String(n % FPS).padStart(2, '0')}`, pc = n => n / N * 100;
+const own = d => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="${d}" fill="currentColor" stroke="none"/></svg>`;
+const IC = { home: own('M4 4h2v12H4zM16 4v12L7 10z'), end: own('M14 4h2v12h-2zM4 4v12l9-6z'), prev: own('M13 4v12L6 10zM14.500 4h1.500v12h-1.500z'), next: own('M7 4v12l7-6zM4 4h1.500v12H4z'), rew: own('M10 4v12l-7-6zM17 4v12l-7-6z'), ff: own('M10 4v12l7-6zM3 4v12l7-6z'), loop: ui.icon('refresh'), rec: own('M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12z') };
+$$('[data-a]').forEach(b => { if (IC[b.dataset.a]) b.innerHTML = IC[b.dataset.a]; });
+const say = s => (s < 0 ? 'Back ' : 'Forward ') + Math.abs(s) + '×';
+function ring() { const a = ringA || [0, 34, 67, 0, 101, 0, 0, 0, 135][Math.abs(v)] * Math.sign(v), p = (d, r) => [128 + r * Math.sin(d * Math.PI / 180), 128 - r * Math.cos(d * Math.PI / 180)]; $('.ring svg').innerHTML = [-135, -101, -67, -34, 0, 34, 67, 101, 135].map((d, i) => { const [x, y] = p(d, 122), [x2, y2] = p(d, 114), [tx, ty] = p(d, 102); return `<path class="tick" d="M${x} ${y}L${x2} ${y2}"/><text x="${tx}" y="${ty + 4}">${['8×', '4×', '2×', '1×', '', '1×', '2×', '4×', '8×'][i]}</text>`; }).join('') + (() => { const [x, y] = p(a, 96), [x2, y2] = p(a, 116); return `<path class="grip" d="M${x} ${y}L${x2} ${y2}"/>`; })(); }
+function draw() {
+  if (drawn !== f) { $('.film__pic').innerHTML = frame(f / FPS, true); drawn = f; }
+  $('#code').innerHTML = `${tc(f)} <small>of ${tc(N)}</small>`; $('.line__now').style.left = pc(f) + '%';
+  const L = $('#line'); L.setAttribute('aria-valuemax', N); L.setAttribute('aria-valuenow', f); L.setAttribute('aria-valuetext', tc(f)); const d = $('.dial'); d.setAttribute('aria-valuemax', N); d.setAttribute('aria-valuenow', f); d.setAttribute('aria-valuetext', tc(f)); d.style.setProperty('rotate', `${dialA}deg`); $('.dial span').style.rotate = `${-dialA}deg`;
+  if (rec !== null) voicesDraw();
+}
+function voicesDraw() { $('#voices').innerHTML = [...voices, ...(rec === null ? [] : [[rec, f]])].map(([a, b]) => `<span class="line__voice" style="left:${pc(a)}%;width:${Math.max(.3, pc(b - a))}%"></span>`).join(''); }
+function face() {
+  const s = $('#speed'), run = v !== 0; s.hidden = !run || v === 1; s.textContent = say(v); const p = $('[data-a="play"]'); p.innerHTML = run ? own('M5.500 4H9v12H5.500zM11 4h3.500v12H11z') : own('M5 3.500v13L16.500 10z'); p.setAttribute('aria-label', run ? 'Stop' : 'Play');
+  $('[data-a="loop"]').setAttribute('aria-pressed', loop); $('[data-a="rec"]').setAttribute('aria-pressed', rec !== null); $('#rec-on').hidden = rec === null;
+  const a = inn ?? 0, b = out ?? N, q = $('.line__part'); q.hidden = inn === null && out === null && !loop; q.classList.toggle('is-off', !loop); q.style.left = pc(a) + '%'; q.style.width = pc(b - a) + '%';
+  $('[data-k="j"]').classList.toggle('is-down', v < 0); $('[data-k="l"]').classList.toggle('is-down', v > 0); const r = $('.ring'); r.setAttribute('aria-valuenow', v); r.setAttribute('aria-valuetext', v ? say(v) : 'Stopped'); ring();
+}
+function marksDraw() { $('#marks').innerHTML = marks.map((m, i) => `<button type="button" class="line__mark" style="left:${pc(m)}%" data-m="${i}" aria-label="Mark at ${tc(m)}"></button>`).join(''); }
+const to = n => { f = clamp(Math.round(n), 0, N); draw(); };
+function speed(s) { if (s === v) return; const was = v; if (rec !== null && s !== 1) stopRec(); v = s; if (v && !ringA) { if (v > 0 && f >= N) f = 0; } acc = 0; face(); if (!was && v) { last = performance.now(); requestAnimationFrame(tick); } }
+function tick(now) { if (!v) return; const d = Math.min(.1, (now - last) / 1000); last = now; if (!hf.paused) { acc += d * FPS * v; const n = Math.trunc(acc); if (n) { acc -= n; let x = f + n; const a = inn ?? 0, b = out ?? N; if (loop && v > 0 && f <= b && x >= b) x = a; else if (loop && v < 0 && f >= a && x <= a) x = b; if (x >= N || x <= 0) { to(x); speed(0); return; } to(x); } } requestAnimationFrame(tick); }
+const faster = d => { const i = STEPS.indexOf(Math.abs(v)); speed(Math.sign(v) === d ? d * STEPS[Math.min(3, i + 1)] : d); }, step = n => { speed(0); to(f + n); };
+const spin = n => { speed(0); dialA += n * 14.4; to(f + n); };
+function stopRec() { voices.push([rec, f]); const mine = voices.length - 1, at = rec; rec = null; voicesDraw(); face(); ui.toast(`Your voice, ${((f - at) / FPS).toFixed(1)} seconds, is under the film`, { action: 'Undo', onAction() { voices.splice(mine, 1); voicesDraw(); } }); }
+const act = { home: () => { speed(0); to(loop && f > (inn ?? 0) ? inn ?? 0 : 0); }, end: () => { speed(0); to(N); }, prev: () => step(-1), next: () => step(1), rew: () => faster(-1), ff: () => faster(1), play: () => speed(v ? 0 : 1),
+  in: () => { inn = f; if (out !== null && out <= inn) out = null; loop = true; face(); ui.say('Loop starts at ' + tc(f)); }, out: () => { if (f <= (inn ?? 0)) return ui.toast('The end has to come after the start'); out = f; loop = true; face(); ui.say('Loop ends at ' + tc(f)); }, loop: () => { loop = !loop; face(); if (loop && (f < (inn ?? 0) || f > (out ?? N))) to(inn ?? 0); },
+  rec: () => { if (rec !== null) { speed(0); if (rec !== null) stopRec(); return; } speed(0); loop = false; rec = f; speed(1); face(); } };
+document.addEventListener('click', e => { const a = e.target.closest('[data-a]'), k = e.target.closest('[data-k]'), m = e.target.closest('[data-m]'); if (a) act[a.dataset.a](); if (k) ({ j: act.rew, k: () => speed(0), l: act.ff })[k.dataset.k](); if (m) { speed(0); to(marks[+m.dataset.m]); } });
+function mark() { const i = marks.indexOf(f); if (i >= 0) { marks.splice(i, 1); ui.say('Mark taken off'); } else { marks.push(f); marks.sort((a, b) => a - b); ui.say('Marked ' + tc(f)); } marksDraw(); } $('#mark').onclick = mark;
+const near = d => { const m = d > 0 ? marks.find(x => x > f) : marks.findLast(x => x < f); if (m !== undefined) { speed(0); to(m); } };
+document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input, textarea, dialog')) return; const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, r = e.target.closest('.ring'), btn = e.target.closest('button');
+  if (r && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(k)) { e.preventDefault(); const L = [-8, -4, -2, -1, 0, 1, 2, 4, 8]; speed(L[clamp(L.indexOf(v) + (k === 'ArrowRight' || k === 'ArrowUp' ? 1 : -1), 0, 8)]); return; }
+  const go = { j: () => e.repeat || act.rew(), k: () => speed(0), l: () => e.repeat || act.ff(), ' ': () => !btn && act.play(), ArrowLeft: () => spin(e.shiftKey ? -10 : -1), ArrowRight: () => spin(e.shiftKey ? 10 : 1), ArrowUp: () => near(-1), ArrowDown: () => near(1), Home: act.home, End: act.end, i: act.in, o: act.out, p: act.loop, r: () => e.repeat || act.rec(), m: () => e.repeat || mark() }[k];
+  if (go && !(k === ' ' && btn)) { e.preventDefault(); go(); } });
+/* the line: press or drag */
+const L = $('#line'), at = e => { const r = L.getBoundingClientRect(); return (e.clientX - r.left) / r.width * N; }; L.addEventListener('pointerdown', e => { if (e.target.closest('[data-m]')) return; speed(0); L.setPointerCapture(e.pointerId); to(at(e)); L.onpointermove = x => to(at(x)); }); ['pointerup', 'pointercancel'].forEach(t => L.addEventListener(t, () => { L.onpointermove = null; }));
+/* the wheel: the inner part turns picture by picture, the ring springs back */
+const W = $('#wheel'), ang = e => { const r = W.getBoundingClientRect(); return Math.atan2(e.clientX - r.left - r.width / 2, -(e.clientY - r.top - r.height / 2)) * 180 / Math.PI; };
+$('.dial').addEventListener('pointerdown', e => { const d = e.currentTarget; d.setPointerCapture(e.pointerId); speed(0); let a = ang(e), rest = 0; d.onpointermove = x => { const b = ang(x); let q = b - a; if (q > 180) q -= 360; if (q < -180) q += 360; a = b; rest += q; dialA += q; const n = Math.trunc(rest / 14.4); rest -= n * 14.4; to(f + n); }; d.onpointerup = d.onpointercancel = () => { d.onpointermove = null; }; });
+$('.dial').addEventListener('wheel', e => { e.preventDefault(); spin(Math.sign(e.deltaY || e.deltaX)); }, { passive: false });
+$('.ring').addEventListener('pointerdown', e => { const r = e.currentTarget; r.setPointerCapture(e.pointerId); const set = x => { ringA = clamp(ang(x), -135, 135); const s = Math.abs(ringA) < 12 ? 0 : [1, 2, 4, 8][Math.min(3, Math.round(Math.abs(ringA) / 33.75) - 1 < 0 ? 0 : Math.round(Math.abs(ringA) / 33.75) - 1)]; speed(Math.sign(ringA) * s); ring(); }; set(e); r.onpointermove = set; r.onpointerup = r.onpointercancel = () => { r.onpointermove = null; ringA = 0; speed(0); ring(); }; });
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'fast-forward') v = 4; if (s === 'backwards') { v = -2; f = 1500; } if (s === 'loop') { inn = 800; out = 920; loop = true; f = 840; v = 1; } if (s === 'recording') { rec = 700; f = 840; v = 1; } if (s === 'at-the-end') f = N; ringA = 0; face(); marksDraw(); voicesDraw(); draw(); if (v) { last = performance.now(); requestAnimationFrame(tick); } });
+</script>
+</body>
+</html>

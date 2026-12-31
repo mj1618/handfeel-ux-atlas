@@ -3,7 +3,7 @@
 
 Beside each slide stands who does it and whether it is to do, in progress or done.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Decks that several people write together against a date: board meetings, pitches, quarterly reviews.

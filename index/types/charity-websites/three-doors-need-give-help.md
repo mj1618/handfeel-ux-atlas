@@ -3,7 +3,7 @@
 
 Three big pictures ask what brings you here. Each opens a short page for that person.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/charity-websites.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/charity-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Charities that serve, collect and depend on volunteers in equal parts
@@ -80,3 +80,4 @@ Doors are three wide rows with the picture at the left, all on the first screen.
 - [Donation appeal first](https://mj1618.github.io/handfeel-ux-atlas/index/types/charity-websites/donation-appeal-first.md): The need in one line, people at work, and a box to give an amount, all on the first screen.
 - Alternative to [Buy, sell, rent or let](https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites/buy-sell-rent-or-let.md) in Estate agent websites: Four picture doors. Each opens a short page for that person, with its own button and costs.
 - Alternative to [Get help first](https://mj1618.github.io/handfeel-ux-atlas/index/types/charity-websites/get-help-first.md): The page opens with where to get help today. Giving is a quiet link.
+- Alternative to [Animal shelter website: animals looking for a home](https://mj1618.github.io/handfeel-ux-atlas/index/types/charity-websites/animals-looking-for-a-home.md): Say how you live, see which animals would suit you and why, and ask to visit one.

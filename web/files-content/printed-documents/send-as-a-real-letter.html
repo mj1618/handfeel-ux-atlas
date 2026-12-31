@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send it as a real letter</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--bg); }
+h1, h2, p { margin: 0; } [hidden] { display: none !important; }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) 400px; min-height: 100dvh; }
+.left { min-width: 0; padding: 20px 32px 32px; } .right { background: var(--surface); border-left: 1px solid var(--line); padding: 24px 24px 32px; display: grid; gap: 24px; align-content: start; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 16px; } .top h1 { font-size: 16px; line-height: 24px; font-weight: 600; } .top .ui-segment { margin-left: auto; }
+.file { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; overflow-wrap: anywhere; }
+.ok { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 16px; font-size: 13px; line-height: 20px; } .ok svg { color: var(--good); flex: none; }
+.left > .ui-alert { margin-bottom: 16px; }
+.desk { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; overflow-x: auto; } .desk[data-v="real"] { justify-content: safe center; }
+/* Paper in its real size. On screen it is only scaled with zoom. */
+.ui-paper.sheet { zoom: var(--z, .5); flex: none; box-sizing: border-box; position: relative; width: 210mm; height: 297mm; max-width: none; margin: 0; padding: 0; border-radius: 0; font-size: 10.5pt; line-height: 1.45; overflow: hidden; }
+.sheet > * { position: absolute; } .us { left: 24.6mm; top: 14mm; display: flex; gap: 3.5mm; align-items: center; font-size: 13pt; font-weight: 600; } .us svg { width: 10mm; height: 10mm; }
+.from { right: 18mm; top: 14mm; text-align: right; font-size: 8.5pt; line-height: 1.45; color: var(--text-muted); }
+.addr { left: 27mm; top: 42mm; white-space: pre-line; line-height: 1.32; } .is-low .addr { left: 60mm; top: 58mm; }
+.win { left: 24.6mm; top: 39.5mm; width: 95.4mm; height: 26.8mm; border: .6mm dashed oklch(from var(--surface) .42 .11 150); border-radius: 1mm; box-sizing: border-box; } .is-low .win { border-color: oklch(from var(--surface) .48 .19 25); }
+.win span { position: absolute; left: 0; bottom: 100%; padding: .6mm 0; font-size: 8pt; line-height: 1.2; color: oklch(from var(--surface) .42 .11 150); white-space: nowrap; } .is-low .win span { color: oklch(from var(--surface) .48 .19 25); }
+.text { left: 24.6mm; right: 24mm; top: 92mm; } .text p { margin: 0 0 4mm; } .text h2 { font-size: 13pt; line-height: 1.3; margin: 0 0 5mm; } .p2 .text { top: 24mm; } .text table { width: 100%; border-collapse: collapse; margin: 0 0 6mm; } .text :is(th, td) { padding: 2mm 0; border-bottom: .2mm solid var(--line-field); text-align: left; font-weight: 400; } .text :is(th, td):last-child { text-align: right; font-variant-numeric: tabular-nums; } .text tr:last-child > * { font-weight: 600; border: 0; }
+.no { right: 18mm; bottom: 10mm; font-size: 8pt; color: var(--text-muted); } .bw { filter: grayscale(1); } .us svg { color: oklch(from var(--surface) .48 .14 250); } .late { color: oklch(from var(--surface) .5 .19 25); font-weight: 600; }
+.env { zoom: var(--z, .7); flex: none; position: relative; width: 220mm; height: 110mm; background: oklch(from var(--bg) .97 .006 90); color: oklch(from var(--bg) .3 .01 90); box-shadow: 0 1px 2px color-mix(in oklab, var(--text) 25%, transparent), 0 8px 24px color-mix(in oklab, var(--text) 10%, transparent); border-radius: 1mm; }
+.env > * { position: absolute; } .env .back { left: 29.6mm; top: 14mm; font-size: 8pt; } .hole { left: 29.6mm; top: 44.5mm; width: 95.4mm; height: 26.8mm; border-radius: 2mm; overflow: hidden; box-shadow: inset 0 0 0 .3mm oklch(from var(--bg) .72 .01 90); background: oklch(from var(--bg) 1 0 0); } .hole > .sheet { zoom: 1 !important; position: absolute !important; left: -24.6mm; top: -39.5mm; box-shadow: none; } .hole .win { display: none; }
+.stamp { right: 12mm; top: 12mm; width: 34mm; padding: 3mm; border: .4mm solid currentColor; font-size: 8pt; line-height: 1.4; text-align: center; }
+.small { display: none; } .cap { width: 100%; text-align: center; font-size: 13px; line-height: 20px; color: var(--text-muted); }
+.right fieldset { margin: 0; } .post .ui-choice__text { flex: 1; } .post .ui-choice { width: 100%; } .post .pr { margin-left: auto; font-variant-numeric: tabular-nums; }
+.sum { border-top: 1px solid var(--line-press); padding-top: 16px; display: grid; gap: 12px; } .sum .big { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; font-size: 20px; line-height: 28px; font-weight: 600; }
+.up { max-width: 640px; margin: 0 auto; padding: 48px 24px; display: grid; gap: 24px; } .up h1 { font-size: 24px; line-height: 32px; } .up .ui-list__row { width: 100%; }
+.sent { display: grid; gap: 20px; } .sent h2 { display: flex; gap: 8px; font-size: 20px; line-height: 28px; } .sent h2 svg { color: var(--good); flex: none; margin-top: 4px; }
+@media (max-width: 899px) { .desk[data-v="page"] .p2, .wide { display: none; } .small { display: block; } .is-sent .right { order: -1; border: 0; padding-bottom: 24px; } .app { grid-template-columns: minmax(0, 1fr); } .left { padding: 16px; } .top .ui-segment { margin-left: 0; width: 100%; } .top .ui-segment button { flex: 1; } .right { border: 0; border-top: 1px solid var(--line); padding: 24px 16px 112px; } .bar { position: fixed; z-index: 4; inset: auto 0 0; padding: 10px 16px; background: var(--surface); border-top: 1px solid var(--line); } .bar .ui-btn { width: 100%; min-height: 48px; } .up { padding: 24px 16px; } html { --bar-bottom: 72px; } }
+</style>
+</head>
+<body>
+<main class="up" id="up" hidden>
+  <h1>Send a letter</h1>
+  <label class="ui-drop" id="drop"><i data-ui-icon="upload"></i><b>Drop a PDF here</b><span>or choose a file, A4, up to 8 sheets of paper</span><input type="file" accept="application/pdf" aria-label="Choose a PDF"></label>
+  <div><p class="ui-label" style="margin-bottom:8px">Or take one of your documents</p><ul class="ui-list ui-list--flush" id="docs"></ul></div>
+</main>
+<div class="app" id="app">
+  <main class="left">
+    <div class="top"><h1 class="file"><span id="fn"></span></h1><button class="ui-btn ui-btn--sm" id="other">Other file</button>
+      <span class="ui-segment" role="group" aria-label="Show" id="view"><button aria-pressed="true" data-value="page">Letter</button><button aria-pressed="false" data-value="env">In the envelope</button><button aria-pressed="false" data-value="real">Real size</button></span></div>
+    <div id="msg"></div><div class="desk" id="desk" tabindex="0" role="region" aria-label="The letter"></div>
+  </main>
+  <section class="right" id="right" aria-label="How to send it"></section>
+</div>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, money = ui.money;
+const table = (h, rows) => `<h2>${h}</h2><table>${rows.map((x, i) => `<tr>${x.map((c) => i ? `<td>${c}</td>` : `<th>${c}</th>`).join('')}</tr>`).join('')}</table>`;
+const DOCS = {
+  reminder: { name: 'Reminder INV-2031.pdf', what: 'Reminder with a copy of the invoice', to: 'Harbour Bakery\nMs Ines Moreau\n12 Quay Street\nWilliamstown VIC 3016', pages: 2,
+    body: '<h2>Invoice INV-2031 is still open</h2><p>Dear Ms Moreau,</p><p>Our invoice of 9 November for $583.00 was <span class="late">due on 9 December</span>. We have not seen your payment yet. Perhaps it was missed over the holidays.</p><p>Please pay by 15 January 2027 with the reference INV-2031. A copy of the invoice is on the next page.</p><p>If you have already paid, thank you, and please ignore this letter. If something is wrong with the invoice, call us on (03) 5550 0148.</p>',
+    next: table('Copy of invoice INV-2031', [['Item', 'Amount'], ['First aid kit, workplace, 4', '356.00'], ['Fire blanket, 6', '174.00'], ['GST', '53.00'], ['Total', '$583.00']]) },
+  low: { name: 'Statement December.pdf', what: 'Account statement', to: 'Riverside Swim Centre\nAccounts\n240 Bridge Road\nRichmond VIC 3121', pages: 2, low: true,
+    body: '<h2>Your statement for December 2026</h2><p>Dear customer,</p><p>You have two open invoices, together $1,247.40. Nothing is late.</p><p>The next page lists every invoice and payment of this month. Please tell us within 14 days if something does not match your books.</p>',
+    next: table('December 2026', [['What', 'Amount'], ['Open on 1 December', '410.00'], ['Paid on 4 December', '−410.00'], ['INV-2038', '812.40'], ['INV-2044', '435.00'], ['Open on 28 December', '$1,247.40']]) },
+  long: { name: 'Safety handbook 2027.pdf', what: 'Handbook for one customer', to: 'Greenhill Primary School\nMr Dana Whitlock\n5 Hill Street\nKew VIC 3101', pages: 14,
+    body: '<h2>Your safety handbook for 2027</h2><p>Dear Mr Whitlock,</p><p>Here is the new handbook for your school. It replaces the one from 2026, so please throw the old one away.</p><p>New this year are the pages on the first aid room and on fire doors.</p>',
+    next: table('What is inside', [['Chapter', 'Page'], ['Who to call', '3'], ['First aid room', '5'], ['Fire doors and blankets', '8'], ['Checklists to copy', '11']]) } };
+const POST = { std: ['Standard', 'Arrives about Tue 5 January', 1.5], fast: ['Priority', 'Arrives about Thu 31 December', 3.1], reg: ['Registered', 'About Wed 6 January. Signed for, with a number', 7.3] };
+const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="currentColor"/><path d="M20 8v24M8 20h24" stroke="var(--surface)" stroke-width="7"/></svg>';
+const MAX = 8; let L, view = 'page';
+const sheets = () => L.both ? Math.ceil(L.pages / 2) : L.pages, price = () => .95 + .15 * (sheets() - 1) + L.pages * (L.colour ? .45 : .1) + POST[L.post][2];
+const badTo = () => !/\b\d{4}\s*$/.test(L.to.trim()), tooLong = () => sheets() > MAX;
+function page(n) {
+  const cls = `ui-paper sheet ${n > 1 ? 'p2' : ''} ${L.low ? 'is-low' : ''} ${L.colour ? '' : 'bw'}`;
+  if (n > 1) return `<article class="${cls}" aria-label="Page ${n} of ${L.pages}"><div class="text">${L.next}</div><div class="no">Page ${n} of ${L.pages}</div></article>`;
+  return `<article class="${cls}" aria-label="Page 1 of ${L.pages}"><div class="us">${LOGO}Brightwell Safety Supply</div><div class="from">48 Tennyson Road<br>Yarraville VIC 3013<br>(03) 5550 0148<br>accounts@brightwell.example</div>
+    <div class="addr">${esc(L.to)}</div><div class="win"><span>${L.low ? 'The window shows only this part' : 'Address window'}</span></div>
+    <div class="text"><p>28 December 2026</p>${L.body}<p>Kind regards,</p><p style="margin-top:12mm">Imogen Katz<br>Accounts</p></div><div class="no">Page 1 of ${L.pages}</div></article>`;
+}
+function desk() {
+  const d = $('desk'); d.dataset.v = view;
+  d.innerHTML = view === 'env' ? `<div class="env"><span class="back">If undelivered: 48 Tennyson Road, Yarraville VIC 3013</span><div class="hole">${page(1)}</div><span class="stamp">Postage paid<br><b>${POST[L.post][0]}</b></span></div><p class="cap">${L.low ? 'The postman would see half an address.' : 'This is what the postman sees.'}</p>` : page(1) + page(2) + (L.pages > 2 ? `<p class="cap wide">and ${L.pages - 2} more pages</p>` : '') + `<p class="cap small">and ${L.pages - 1} more ${L.pages > 2 ? 'pages' : 'page'}. Real size shows them.</p>`;
+  size();
+}
+function size() { const d = $('desk'), w = d.clientWidth; if (!w) return; const mm = 96 / 25.4, two = w > 700 && view === 'page'; const z = view === 'real' ? 1 : view === 'env' ? Math.min(1, (w - 4) / (220 * mm)) : Math.min(.62, (two ? (w - 24) / 2 - 2 : w - 4) / (210 * mm)); d.style.setProperty('--z', z.toFixed(3)); }
+function msg() {
+  $('msg').innerHTML = L.low ? `<div class="ui-alert ui-alert--bad">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The address does not sit in the window</p><p>It is 2 cm too low. We can move it. The rest of the letter stays as it is.</p></div><button class="ui-btn ui-btn--sm" data-a="move">Move the address</button></div>`
+    : tooLong() ? `<div class="ui-alert ui-alert--bad">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${sheets()} sheets are too many for the envelope</p><p>${MAX} fit. On both sides it would be ${Math.ceil(L.pages / 2)}.</p></div><button class="ui-btn ui-btn--sm" data-a="both">Print on both sides</button></div>`
+    : `<p class="ok">${ui.icon('check', 'sm')}<span>Checked: the address is in the window, and nothing is cut off.</span></p>`;
+}
+function right() {
+  if (L.sent) { $('right').innerHTML = `<div class="sent"><h2 tabindex="-1" id="done">${ui.icon('check-circle')}<span>Your letter is on its way to the printer</span></h2><ol class="ui-timeline"><li class="is-done"><span>Sent to the printer</span><time>Today, 2:40 pm</time></li><li class="is-now"><b>Printed and handed to the post</b><time>Today, after 4:00 pm</time></li><li class="is-next"><span>${POST[L.post][1]}</span></li></ol><p class="ui-small ui-muted">${money(price())} is on your December bill. A copy is kept with INV-2031.</p><div class="ui-row ui-row--wrap"><button class="ui-btn" data-a="new">Send another letter</button><button class="ui-btn ui-btn--danger-quiet" data-a="stop">Stop it before 4:00 pm</button></div></div>`; return; }
+  $('right').innerHTML = `<div class="ui-field"><label class="ui-label" for="to">To <span class="ui-label__hint">Read from the letter</span></label><textarea class="ui-textarea" id="to" rows="4" aria-describedby="to-e">${esc(L.to)}</textarea><p class="ui-error" id="to-e" hidden>${ui.icon('alert', 'sm')}<span>End with the suburb, state and postcode</span></p></div>
+    <fieldset class="ui-choices"><legend>Print</legend><span class="ui-segment" role="group" aria-label="Colour" id="col" style="justify-self:start"><button type="button" aria-pressed="${!L.colour}" data-value="bw">Black and white</button><button type="button" aria-pressed="${L.colour}" data-value="colour">Colour</button></span><label class="ui-choice"><input class="ui-check" type="checkbox" id="both" ${L.both ? 'checked' : ''}><span>On both sides</span></label></fieldset>
+    <div><p class="ui-label" id="pl" style="margin-bottom:8px">Postage</p><div class="ui-choices ui-choices--list post" role="radiogroup" aria-labelledby="pl">${Object.entries(POST).map(([k, p]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="post" value="${k}" ${k === L.post ? 'checked' : ''}><span class="ui-choice__text"><span>${p[0]}</span><span class="ui-small ui-muted">${p[1]}</span></span><span class="pr">${money(p[2])}</span></label>`).join('')}</div></div>
+    <div class="sum"><p class="big"><span>Total</span><span class="ui-num" id="tot"></span></p><p class="ui-small ui-muted" id="what"></p><div class="bar" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-a="send" id="send"></button></div></div>`;
+  total();
+}
+function total() { const n = sheets(); $('tot').textContent = money(price()); $('what').textContent = `${L.pages} pages on ${n} ${n === 1 ? 'sheet' : 'sheets'}, envelope and postage. Printed today if you send it before 4:00 pm.`; const stop = L.low || tooLong(); $('send').textContent = `Send letter for ${money(price())}`; $('send').setAttribute('aria-disabled', stop); }
+function all() { $('up').hidden = !!L; $('app').hidden = !L; if (!L) return; $('app').classList.toggle('is-sent', L.sent); $('fn').textContent = L.name; $('other').hidden = L.sent; msg(); desk(); right(); }
+const open = (k, more = {}) => { L = { ...DOCS[k], colour: false, both: DOCS[k].pages < 3, post: 'std', sent: false, ...more }; setView('page'); all(); };
+function setView(v) { view = v; [...$('view').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); }
+$('docs').innerHTML = Object.entries(DOCS).map(([k, d]) => `<li><button class="ui-list__row" data-doc="${k}">${ui.icon('file')}<span class="ui-two"><span>${d.name}</span><small>${d.what}, ${d.pages} pages</small></span><span class="ui-list__end">${ui.icon('chevron-right', 'sm')}</span></button></li>`).join('');
+$('view').addEventListener('ui:change', (e) => { view = e.detail.value; desk(); });
+$('drop').addEventListener('ui:files', (e) => { const f = e.detail.files[0]; if (!f) return; if (!/\.pdf$/i.test(f.name)) return ui.toast('Only PDF files can be posted. Save it as PDF first.', { kind: 'bad' }); open('reminder', { name: f.name }); });
+$('right').addEventListener('input', (e) => { if (e.target.id !== 'to') return; L.to = e.target.value; document.querySelectorAll('.addr').forEach((a) => { a.textContent = L.to; }); if (!badTo()) { $('to-e').hidden = true; e.target.removeAttribute('aria-invalid'); } });
+$('right').addEventListener('change', (e) => { if (e.target.id === 'both') { L.both = e.target.checked; msg(); total(); } if (e.target.name === 'post') { L.post = e.target.value; total(); if (view === 'env') desk(); } });
+$('right').addEventListener('ui:change', (e) => { if (e.target.closest('#col')) { L.colour = e.detail.value === 'colour'; desk(); total(); } });
+document.addEventListener('click', (e) => {
+  const d = e.target.closest('[data-doc]'); if (d) { open(d.dataset.doc); $('other').focus(); return; }
+  if (e.target.closest('#other')) { L = null; all(); $('docs').querySelector('button').focus(); return; }
+  const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
+  if (a === 'move') { L.low = false; msg(); desk(); total(); ui.say('The address is in the window now'); $('send').focus({ preventScroll: true }); }
+  if (a === 'both') { L.both = true; $('both').checked = true; msg(); total(); $('send').focus({ preventScroll: true }); }
+  if (a === 'send') { if (L.low || tooLong()) { $('msg').querySelector('button').focus(); return ui.say($('msg').textContent); } if (badTo()) { $('to-e').hidden = false; $('to').setAttribute('aria-invalid', 'true'); return $('to').focus(); } L.sent = true; all(); ui.settle($('right')); $('done').focus(); }
+  if (a === 'stop') { L.sent = false; all(); ui.toast('Stopped. Nothing was printed and you pay nothing.'); $('send').focus(); }
+  if (a === 'new') { L = null; all(); $('docs').querySelector('button').focus(); }
+});
+new ResizeObserver(size).observe($('desk'));
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'upload') { L = null; all(); } else if (s === 'in-the-envelope') { open('reminder'); setView('env'); desk(); } else if (s === 'outside-window') open('low'); else if (s === 'too-many-sheets') open('long'); else open('reminder', { sent: s === 'sent' }); });
+</script>
+</body>
+</html>

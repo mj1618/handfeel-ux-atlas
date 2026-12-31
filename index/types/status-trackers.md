@@ -3,8 +3,8 @@
 
 Show how far something is, what is happening now, and when it will be done.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: status-trackers/live-match-score.
-7 options, most useful first. Usefulness 73 of 100, which is how likely a normal product needs this. Also called: order tracking, order tracker, delivery tracker, shipment tracking, progress tracker, status tracker, stepper, milestones, approval status, where is my order, order status page, shipment tracker, approval workflow, delivery ETA, multi-parcel tracking, live score, scoreboard, score board, match score, score card, match tracker, live match widget.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: status-trackers/process-with-branches, status-trackers/live-match-score, status-trackers/match-page-with-line-up.
+9 options, most useful first. Usefulness 73 of 100, which is how likely a normal product needs this. Also called: order tracking, order tracker, delivery tracker, shipment tracking, progress tracker, status tracker, stepper, milestones, approval status, where is my order, order status page, shipment tracker, approval workflow, delivery ETA, multi-parcel tracking, live score, scoreboard, score board, match score, score card, match tracker, live match widget, match centre, match page, live match page, game page, live game page, esports match page, line-up, lineup, formation, play by play, box score, process flow, flow chart, process diagram, micro process flow, document flow, workflow run, branching workflow, pipeline graph.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If it arrives within the hour and you know the position: **Live delivery map** (`live-until-the-door`). Minutes and stops left tell people when to be at the door.
 - If one order comes in several deliveries: **Multi-parcel tracker** (`parts-travel-apart`). One line cannot be true for two boxes. Each needs its own date.
 - If two sides play and the score can change at any second: **Live match score** (`live-match-score`). There are no stages to walk through: score, minute and last event are the whole answer. Not tested yet.
+- If the process splits into parts that run side by side and meet again: **Process flow with branches** (`process-with-branches`). Lines show what waits for what, and the stuck part stands out. Not tested yet.
+- If people stay with one match and want line-ups and figures too: **Match page with events, line-up and stats** (`match-page-with-line-up`). Events, line-up and stats are one press apart under the same score. Not tested yet.
 
 ## Compare
 
@@ -27,7 +29,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Approval chain tracker | Whose turn, and likely finish | While waiting for a yes | Remind, or ask somebody else | Approvers, stand-ins, limits | Good, people down the page | Medium |
 | Live delivery map | Minutes until it arrives | The last hour | Change where to leave it | Live position and stop order | Very good, made for it | High: position, map, privacy |
 | Multi-parcel tracker | What is here, what follows | Between first and last box | See contents, report missing, write | Items for each parcel | Good, cards then item list | Medium |
+| Process flow with branches | Which branch holds it up | While parts run side by side | Open a step, chase it | Steps, and what follows what | Good, the flow runs down | High: lines, folding, both directions |
 | Live match score | Score, minute, last goal | During the match | Switch match, goal alerts, hide scores | Score and events within seconds | Good, card then list | Medium: live feed, corrections |
+| Match page with events, line-up and stats | Who plays, what happened, who leads | Before, during and after it | Switch tabs, open a player | Line-ups, events, team figures | Very good, three tabs | Medium: pitch and live feed |
 
 ## Options
 
@@ -61,10 +65,20 @@ Minutes left in large type, a moving van on a map, and how old its position is. 
 One order in several parcels: each has its own date, progress and contents. Best for: Orders that leave from different places or on different days: furniture, groceries, wholesale, spare parts. Avoid when: Everything comes in one delivery, even in several boxes: then one tracker with "9 boxes" is clearer. In the test: A bit of reading, but no chair gets lost.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/parts-travel-apart.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/status-trackers/previews/parts-travel-apart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/status-trackers/previews/parts-travel-apart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/status-trackers/parts-travel-apart.html)
 
-### 7. Live match score (`live-match-score`)
+### 7. Process flow with branches (`process-with-branches`)
+
+Steps as cards joined by lines: they split, run side by side and meet again, each with its state. Best for: Orders, claims, builds and approvals that split into parts, and staff who must find the part that holds everything up. Avoid when: Everything moves through the same stages in one line. Stages with dates are quicker to read.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/process-with-branches.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/status-trackers/previews/process-with-branches.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/status-trackers/previews/process-with-branches-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/status-trackers/process-with-branches.html)
+
+### 8. Live match score (`live-match-score`)
 
 Two teams, the score in large figures, the minute, and the last goals and cards below. Best for: Sports clubs, leagues, news sites and betting or fan apps while a match is on. Avoid when: The thing moves through known stages to an end. Then stages with dates say more than a score.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/live-match-score.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/status-trackers/previews/live-match-score.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/status-trackers/previews/live-match-score-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/status-trackers/live-match-score.html)
+
+### 9. Match page with events, line-up and stats (`match-page-with-line-up`)
+
+The score on top; below it the events, both teams on the pitch, and the figures of the match. Best for: Sports apps, club sites and leagues whose visitors follow one match for a while. Avoid when: People only want the result. Then a card or a row with the live score is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/match-page-with-line-up.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/status-trackers/previews/match-page-with-line-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/status-trackers/previews/match-page-with-line-up-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/status-trackers/match-page-with-line-up.html)
 
 ## Pitfalls
 
@@ -80,6 +94,7 @@ Two teams, the score in large figures, the minute, and the last goals and cards 
 - An approval chain without a finish date. Add up the usual times, or people do the sum themselves.
 - A tracker without a time of its own. "Updated 2:46 pm" tells people whether to believe it.
 - A live score without a word when the connection is lost. Stop the minute and say how old the score is.
+- A flow with more than about five branches drawn in full. Fold the finished ones, so the stuck one is seen.
 
 ## Test results
 
@@ -114,6 +129,6 @@ Goals:
 
 ## Often used with it
 
-[Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md), [Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Live charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-charts.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Cards and containers](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Step indicators and steppers](https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators.md), [Form sent and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md), [Order detail pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md)
+[Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md), [Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Live charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-charts.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Diagram editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md), [Cards and containers](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Step indicators and steppers](https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators.md), [Form sent and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md), [Order detail pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=status-trackers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.json

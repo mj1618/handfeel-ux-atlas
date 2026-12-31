@@ -3,7 +3,7 @@
 
 Tick where it will be shown. Size, format and crop follow, and you see each one.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketing people and small businesses who need one design in several places today.
@@ -76,3 +76,4 @@ Places in two columns, pictures below, the Export button at the bottom of the sc
 - [Focal point with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/focal-point.md) in Image editors: Put one point on what matters. Every shape of the photo is shown beside it.
 - [New document dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/new-document-dialog.md) in Design editor tools: Pick a ready size by its use, type your own, or start from a copied picture or template.
 - Alternative to [Export settings list](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/export-settings-list.md): Pick a thing in the design and list the sizes and formats you want of it.
+- Alternative to [Make a video smaller](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/smaller-file-with-estimate.md): Say how large the file may be, or slide the quality. See size, time and a sample first.

@@ -529,7 +529,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Win and loss report `win-and-loss-report` | page | 28 | built | `pipelines` | 1 of 1 | Results by reason and person |
 | Ad creative approval `ad-creative-approval` | screen | 27 | built | `ad-spending` | 1 of 1 | Each size, approve, reason |
 | Admission, discharge and transfer `admission-discharge-and-transfer` | flow | 27 | built | `admission-and-discharge` | 2 of 2 | Move a patient into, between and out of wards |
-| Anonymous report `anonymous-report` | flow | 27 | mapped |  | 0 of 0 | Report without a name and return with a code |
+| Anonymous report `anonymous-report` | flow | 27 | built | `claims-and-incidents` | 1 of 1 | Report without a name and return with a code |
 | Budget pacing bar `budget-pacing-bar` | component | 27 | built | `ad-spending` | 2 of 2 | Spent against plan today |
 | Business trip approval `business-trip-approval` | screen | 27 | built | `bills-expenses` | 1 of 1 | Ask for a work trip and see if it fits the rules |
 | Call recording review `call-recording-review` | screen | 27 | built | `meeting-notes` | 1 of 3 | Audio with transcript, topics and talk share |
@@ -544,18 +544,18 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Cost catalogue `cost-catalogue` | screen | 27 | built | `job-costing` | 1 of 1 | Items with units and current prices |
 | Crisis help screen `crisis-help-screen` | screen | 27 | mapped |  | 0 of 5 | Numbers and chat for danger right now |
 | Customer equipment record `customer-equipment-record` | screen | 27 | built | `equipment-service-plans` | 1 of 1 | Models, age and service history at an address |
-| CV builder `cv-builder` | flow | 27 | mapped |  | 0 of 2 | Sections, template and export |
+| CV builder `cv-builder` | flow | 27 | built | `document-makers` | 1 of 2 | Sections, template and export |
 | Days since counter `days-since-counter` | component | 27 | built | `time-since-counters` | 3 of 3 | Time since a last event, with money or health gained |
 | Dose builder `dose-builder` | component | 27 | built | `prescriptions` | 1 of 1 | How much, how, how often as pickable parts |
 | Emergency call strip `emergency-call-strip` | section | 27 | built | `trades-websites` | 1 of 1 | Promise of quick help with a number |
 | Exam builder with question bank `exam-builder-with-question-bank` | screen | 27 | built | `quiz-builders` | 1 of 1 | Pick questions by topic and level |
 | Failed delivery handling `failed-delivery-handling` | flow | 27 | reviewed | `logistics-screen` | 1 of 1 | Why, photo, what next |
 | Find by reference `find-by-reference` | component | 27 | reviewed | `my-bookings-pages` | 1 of 1 | Opens a case from its number |
-| Interactive demo builder `interactive-demo-builder` | screen | 27 | mapped |  | 0 of 0 | Screens with hotspots |
+| Interactive demo builder `interactive-demo-builder` | screen | 27 | built | `screenshot-tools` | 1 of 1 | Screens with hotspots |
 | KYC case review `kyc-case-review` | screen | 27 | built | `identity-checks` | 1 of 1 | Documents, owners and matches of a new customer |
 | Lab order form `lab-order-form` | flow | 27 | mapped |  | 0 of 1 | Choose tests, sample and urgency; print labels |
 | Lease builder and signing `lease-builder-and-signing` | flow | 27 | built | `letting-a-home` | 2 of 2 | Terms fill a lease for signing |
-| Match centre `match-centre` | screen | 27 | mapped |  | 0 of 2 | Score, events, stats, line-up |
+| Match centre `match-centre` | screen | 27 | built | `status-trackers` | 1 of 2 | Score, events, stats, line-up |
 | Owner portal `owner-portal` | page | 27 | reviewed | `property-screen` | 1 of 1 | Income, papers and approvals for owner |
 | Power dialler `power-dialler` | screen | 27 | reviewed | `crm-screen` | 1 of 5 | Call one after another with notes and results |
 | Suggest something to buy `purchase-suggestion` | flow | 27 | built | `library-catalogues` | 2 of 3 | Users propose an item to buy; staff accept, decline and tell them |
@@ -602,7 +602,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Departments and job titles `departments-and-job-titles` | page | 26 | mapped |  | 0 of 0 | Teams and positions |
 | Discharge planning checklist `discharge-planning-checklist` | section | 26 | built | `admission-and-discharge` | 2 of 2 | What must be done before the patient can leave |
 | Dispute and deduction case `dispute-and-deduction-case` | screen | 26 | built | `getting-paid` | 1 of 1 | Why a customer paid less, with proof and outcome |
-| Drawing viewer with pins `drawing-viewer-with-pins` | screen | 26 | mapped |  | 0 of 0 | Zoom a sheet, follow links to details, mark up |
+| Drawing viewer with pins `drawing-viewer-with-pins` | screen | 26 | built | `file-viewers` | 1 of 1 | Zoom a sheet, follow links to details, mark up |
 | Engagement letter signing `engagement-letter-signing` | flow | 26 | reviewed | `quotes` | 1 of 1 | Send terms, sign and pay deposit |
 | Engagement survey heat map `engagement-survey-heat-map` | screen | 26 | built | `form-responses` | 1 of 1 | Scores by team and question |
 | Exercise library `exercise-library` | screen | 26 | mapped |  | 0 of 3 | Movements to search by muscle and equipment |
@@ -667,13 +667,13 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Emergency medical card `emergency-medical-card` | screen | 25 | mapped |  | 0 of 1 | Blood type, allergies and contacts from the lock screen |
 | Growth chart `growth-chart` | component | 25 | built | `baby-trackers` | 1 of 3 | Child size against normal curves |
 | Heating schedule `heating-schedule` | component | 25 | mapped |  | 0 of 3 | Day blocks per room |
-| Medical image viewer `medical-image-viewer` | screen | 25 | mapped |  | 0 of 9 | Scroll slices, change contrast, zoom and measure |
+| Medical image viewer `medical-image-viewer` | screen | 25 | built | `file-viewers` | 1 of 9 | Scroll slices, change contrast, zoom and measure |
 | Move-in and move-out condition report `move-in-and-move-out-condition-report` | screen | 25 | built | `inspections` | 1 of 3 | Photos from start and end side by side |
 | Outage map `outage-map` | screen | 25 | mapped |  | 0 of 4 | Areas out, count, time back |
 | Public register search `public-register-search` | page | 25 | mapped |  | 0 of 0 | Looks up firms, licences or people |
-| Special consideration request `special-consideration-request` | flow | 25 | mapped |  | 0 of 3 | A student asks for more time or another exam because of illness or trouble |
-| Tax residency self-certification `tax-residency-self-certification` | flow | 25 | mapped |  | 0 of 3 | A customer states where they are taxed, with numbers per country |
-| Travel entry rules check `visa-check` | component | 25 | mapped |  | 1 of 3 | Do I need a visa, papers or a vaccine |
+| Special consideration request `special-consideration-request` | flow | 25 | built | `school-forms` | 1 of 3 | A student asks for more time or another exam because of illness or trouble |
+| Tax residency self-certification `tax-residency-self-certification` | flow | 25 | built | `household-and-work-questions` | 1 of 3 | A customer states where they are taxed, with numbers per country |
+| Travel entry rules check `visa-check` | component | 25 | reviewed | `checkers-calculators` | 2 of 3 | Do I need a visa, papers or a vaccine |
 | Workout picker `workout-picker` | screen | 25 | built | `workout-tracking` | 3 of 5 | Choose what exercise to start, with goal behind a small button |
 | 360 feedback report `360-feedback-report` | screen | 24 | built | `performance-reviews` | 1 of 4 | Self against others by skill |
 | AI answer visibility `ai-answer-visibility` | screen | 24 | mapped |  | 0 of 0 | Is the brand named in AI answers |

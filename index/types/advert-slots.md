@@ -4,7 +4,7 @@
 Give an advert a place that is clearly marked and never moves the page.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: advert slot, ad slot, ad unit, ad placement, banner ad, display ad, leaderboard, medium rectangle, half page ad, in-article ad, sidebar ad, skyscraper, sticky ad, anchor ad, house ad, native ad, sponsored item, sponsored post, promoted listing, sponsored product, sponsored results.
+8 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: advert slot, ad slot, ad unit, ad placement, banner ad, display ad, leaderboard, medium rectangle, half page ad, in-article ad, sidebar ad, skyscraper, sticky ad, anchor ad, house ad, native ad, sponsored item, sponsored post, promoted listing, sponsored product, sponsored results, video ad, pre-roll, mid-roll, skippable video ad, in-stream ad, bumper ad, skip ad button, companion banner.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people scroll through stories, posts or videos: **Sponsored item in a feed** (`sponsored-item-in-a-feed`). It is read like the rest, and the word Sponsored comes before its title.
 - If people search, and firms pay to be found first: **Sponsored results on top** (`sponsored-results-on-top`). One heading marks all of them, and one press hides them.
 - If sellers pay for a better place in a shop or marketplace: **Sponsored card in a product grid** (`sponsored-card-in-a-grid`). The paid card shows the same price and rating, so people can still compare.
+- If your main thing is video, and the films are longer than a few minutes: **Skippable video advert (pre-roll, mid-roll)** (`skippable-video-advert`). It pays best, and Skip after five seconds keeps people from leaving.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Sponsored results on top | Above the real results | Pushes results down | The same, edge to edge | Results start at the top | High, needs matching words |
 | Sticky advert at the edge | Bottom edge of the window | Always there until closed | Best fit, 107 px high | No bar at all | Low, usual sizes |
 | Advert slot that closes when empty | Anywhere in a long page | Only when there is one | The same | Closes out of sight | Medium, needs the closing rule |
+| Skippable video advert (pre-roll, mid-roll) | Before the film, or in a break | Yes, 5 to 30 seconds | Full width, big Skip | The film starts at once | High: player, timing, video |
 
 ## Options
 
@@ -66,6 +68,11 @@ A slim advert stays at the bottom of the window until you close it. Best for: Lo
 No advert, no gap: the place closes, but only while nobody can see it. Best for: Sites where many places stay unsold, or where many readers block adverts. Avoid when: Every place is always filled.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots/advert-slot-that-closes-when-empty.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/advert-slots/previews/advert-slot-that-closes-when-empty.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/advert-slots/previews/advert-slot-that-closes-when-empty-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/advert-slots/advert-slot-that-closes-when-empty.html)
 
+### 8. Skippable video advert (pre-roll, mid-roll) (`skippable-video-advert`)
+
+A short film plays before or inside your video, with the time left and a Skip button after 5 seconds. Best for: Sites whose main thing is video: courses, news, shows, how-to films of some length. Avoid when: The film is under two minutes, sells your own product, or helps somebody in trouble.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots/skippable-video-advert.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/advert-slots/previews/skippable-video-advert.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/advert-slots/previews/skippable-video-advert-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/advert-slots/skippable-video-advert.html)
+
 ## Pitfalls
 
 - An advert that arrives late and pushes the text down. Keep its full height from the start.
@@ -79,9 +86,11 @@ No advert, no gap: the place closes, but only while nobody can see it. Best for:
 - Paid places in a list sorted by price. The order is then wrong.
 - Your own important message in the shape of an advert. People skip it without reading.
 - Counting paid items in “9 results”.
+- A break in the middle of a short film. People leave. Keep breaks for long films, and say it five seconds before.
+- A Skip button that moves, comes late or sits beside the link to the advertiser. People press the wrong one and are angry with you.
 
 ## Often used with it
 
-[Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Blog and news front pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Shop categories: menu and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Text and content sections on marketing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections.md), [Promotion and sale sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections.md), [Selling something](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md), [Blocked by the browser](https://mj1618.github.io/handfeel-ux-atlas/index/types/blocked-by-the-browser.md)
+[Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Blog and news front pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Shop categories: menu and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Text and content sections on marketing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections.md), [Promotion and sale sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections.md), [Videos inside a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages.md), [Selling something](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md), [Blocked by the browser](https://mj1618.github.io/handfeel-ux-atlas/index/types/blocked-by-the-browser.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=advert-slots. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots.json

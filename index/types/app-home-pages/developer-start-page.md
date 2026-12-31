@@ -82,6 +82,6 @@ One column. The steps follow the example. In the list of calls the time taken is
 ## Also consider
 
 - [Set-up guide as home](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/set-up-guide-as-home.md): Shows the set-up steps that are left until the account is ready to use.
-- [API explorers](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md): Try a request on the page and copy the code.
+- [API explorers](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md): Try a request on the page, copy the code, or see what another system sends you.
 - [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
 - [API key manager](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/keys-shown-once.md) in Integrations, API keys and webhooks: Create a named key with limits, copy it once, and replace it without a gap.

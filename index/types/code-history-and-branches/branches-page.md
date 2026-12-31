@@ -3,7 +3,7 @@
 
 A table of all branches: whose, how far from main, and which ones can go.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-history-and-branches.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-history-and-branches.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams with many branches, and tidying up
@@ -76,3 +76,4 @@ Each branch is a block: name and Switch on top, then person and distance, then t
 - [Branch menu with search](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-history-and-branches/branch-menu.md): A button shows the branch; press it, type a few letters, and the same page shows the other one.
 - [Commit graph](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-history-and-branches/commit-graph.md): Commits drawn as dots on lines that part and meet, so you see what came from which branch.
 - Alternative to [Type a name to switch or create](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-history-and-branches/switch-or-create-branch.md): One field: a known name takes you there, a new name makes the branch.
+- Alternative to [Compare two branches or releases](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-history-and-branches/compare-two-versions.md): Choose two branches or releases and see the commits and files in one that the other does not have.

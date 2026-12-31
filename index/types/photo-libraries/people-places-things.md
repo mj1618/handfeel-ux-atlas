@@ -3,7 +3,7 @@
 
 Press a face, a place or a thing. Then add another to narrow it down.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Family and event photos, and people who would rather press than type.
@@ -76,3 +76,5 @@ Each row scrolls sideways and shows a cut-off item, so that is clear. The chips 
 - [Photo map](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries/photo-map.md): Each photo stands where it was taken; press a stack to zoom in on it.
 - [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
 - Alternative to [On this day card](https://mj1618.github.io/handfeel-ux-atlas/index/types/journals/on-this-day.md) in Journals and memories: A card on top of the journal shows what you wrote on this date in earlier years.
+- Alternative to [Face retouch](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/face-retouch.md) in Image editors: Each face is found; smooth skin, brighten eyes and whiten teeth per person, or all in one press.
+- Alternative to [People album: same person or not?](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries/is-this-the-same-person.md): Two faces side by side: same person or not? Until each person has one name.

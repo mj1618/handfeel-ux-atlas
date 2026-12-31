@@ -3,7 +3,7 @@
 
 All tags with their number of notes on the left. Press one to see its notes, then narrow down.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Notes that belong to a customer, a subject and a kind at once. Also for articles, contacts and files with tags.
@@ -87,4 +87,5 @@ The list comes first, with a Tags button beside New. It brings up the tags as a 
 - [Notes list and editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/list-and-note.md): All notes in a list on the left, newest first; the one you choose opens beside it, ready to edit.
 - [One field to search and create](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/search-or-create.md): Type: notes with those words show up. If yours is not there, Enter makes it.
 - [Daily notes with linked pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/daily-notes-with-links.md): One page per day, today on top. Type [[ to link a name, and its page collects every mention.
+- Alternative to [Map of linked notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/map-of-linked-notes.md): Notes are points, links are lines. Press a point to read it, and open its neighbours beside it.
 - Alternative to [Reading list with tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading/reading-list-with-tags.md) in Read later and saved things: Subjects on the left, saved articles on the right. An article can stand under several.

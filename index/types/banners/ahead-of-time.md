@@ -3,7 +3,7 @@
 
 Announces a date and time, then changes its words before, during and after the event.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md
 Rebuild it with the product's own components. 
 
 - Best for: Maintenance, a move to a new version, closing days and other changes with a start and an end.

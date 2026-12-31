@@ -3,7 +3,7 @@
 
 One switch closes the whole site or a part, with a message and a time when it opens again.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Stocktakes, moves, repairs and a site that is not ready yet
@@ -84,3 +84,4 @@ Switch, settings and message in one column. What visitors see is a tab of its ow
 - [Planned maintenance banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
 - [Site settings page](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/site-settings-page.md): A list of sections at the left that shows each present value, the fields at the right.
 - [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md): See why a page did not open, and carry on.
+- Alternative to [Urgent notice on every page](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/urgent-notice-on-every-page.md): Take a ready text, set an end time, and a second person agrees before it shows on every page.

@@ -3,7 +3,7 @@
 
 The page opens with where to get help today. Giving is a quiet link.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/charity-websites.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/charity-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Food banks, shelters, advice lines and clinics that people in need look up themselves

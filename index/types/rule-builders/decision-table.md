@@ -3,7 +3,7 @@
 
 Every rule is a table row; the first row that fits decides what happens.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Many rules over the same few fields: approval limits, shipping prices, commission, routing, tax.
@@ -86,9 +86,9 @@ Each rule is a block: number, what happens and the count in the first line, then
 - [Condition rows with live count](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/condition-rows.md): Field, comparison and value in rows, with the number and names that match beside them.
 - [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- Alternative to [Which rule goes first](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/which-rule-goes-first.md): Rules stand in order, and each one says how many it still gets to see.
 - Alternative to [Approval thresholds](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
 - Alternative to [Grid of two kinds with a fallback](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/grid-with-fallback.md): Customers down, items across, a rule where they meet. An empty cell shows the default it follows.
-- Alternative to [Routing rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/routing-rules.md) in Support inboxes and tickets: A list of rules decides who gets each new ticket: the first one that fits wins.
 
 ## Tested by agents, not by people
 

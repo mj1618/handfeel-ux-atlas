@@ -3,7 +3,7 @@
 
 A line on the drawing itself: drag its ends to turn and stretch the gradient.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Design tools and image editors, where the blend has to start and end at a place in the picture.

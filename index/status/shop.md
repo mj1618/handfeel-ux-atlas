@@ -357,7 +357,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Repair request `repair-booking` | flow | 27 | built | `repair-bookings` | 4 of 4 | Say what is broken, get a price and send or bring it |
 | Safety tips for meeting a stranger `safe-meeting-tips` | component | 27 | built | `seller-offers` | 1 of 2 | Short advice before a buyer and seller or two members meet in person |
 | Season pass and multi-visit card `season-pass` | component | 27 | built | `ticket-pickers` | 1 of 3 | Pays off after some visits; shows what is left |
-| Seller standards `seller-performance` | screen | 27 | mapped |  | 0 of 2 | How well you do against the rules of the marketplace |
+| Seller standards `seller-performance` | screen | 27 | built | `meters-gauges` | 1 of 2 | How well you do against the rules of the marketplace |
 | Till shift report `shift-sales-report` | page | 27 | reviewed | `point-of-sale` | 1 of 2 | Sales, refunds and ways to pay for one shift |
 | Repeat delivery setup for staff `subscription-plan-setup` | screen | 27 | mapped |  | 0 of 2 | Which products repeat, how often and for how much less |
 | Ticket or booking widget for another site `ticket-widget` | component | 27 | built | `booking-forms` | 1 of 4 | Sell inside somebody's page |

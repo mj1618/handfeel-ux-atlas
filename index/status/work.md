@@ -268,7 +268,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Responsibility chart `raci-chart` | component | 27 | built | `project-responsibilities` | 2 of 3 | Who does, decides, advises and hears, by task |
 | Risks, issues and decisions log `raid-log` | screen | 27 | built | `project-responsibilities` | 2 of 2 | One place for what may go wrong, what did, and what was decided |
 | Request board for a service team `request-tracker` | screen | 27 | reviewed | `kanban` | 1 of 2 | Requests from asked to delivered, seen by both sides |
-| Order in which rules apply `rule-priority` | element | 27 | mapped |  | 0 of 3 | Decide which rule goes first when several fit at once |
+| Order in which rules apply `rule-priority` | element | 27 | built | `rule-builders` | 1 of 3 | Decide which rule goes first when several fit at once |
 | Save the date `save-the-date` | page | 27 | built | `event-pages` | 1 of 2 | Early notice of a date before the real invitation |
 | Several services in one visit `several-services-in-one-visit` | flow | 27 | built | `treatment-bookings` | 2 of 2 | Treatments one after another with people |
 | Visit packs and credits `visit-packs-and-credits` | component | 27 | built | `treatment-bookings` | 4 of 4 | Prepaid visits, what is left and until when |

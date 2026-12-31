@@ -3,7 +3,7 @@
 
 A wavy line under the exact wrong word. Point at it or tap it to read why and fix it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every editor for code, formulas or templates. It is the way people know from text editors.
@@ -78,4 +78,5 @@ Tap an underlined word: the card opens under it with a 36 px button. Next proble
 - [Error text at the end of the line](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors/error-text-in-line.md): The reason stands in the same line, after the code, with a button that repairs it.
 - [Code problems panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors/problems-panel.md): All errors and warnings of every file in one list. Press one to go to its line.
 - [Underlined corrections](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/underlined-corrections.md) in Writing and filling-in help: Mistakes are underlined as you write; press one to see the fix and change or ignore it.
+- Alternative to [Quick fixes at a light bulb](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors/quick-fix-menu.md): A bulb beside the line opens a list of repairs and changes, with a preview of what each would do.
 - Alternative to [Error marks in the margin](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors/error-marks-in-margin.md): An icon beside the line number, and a strip at the right that shows the whole file.

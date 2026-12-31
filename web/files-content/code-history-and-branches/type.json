@@ -3,7 +3,7 @@
   "name": "Code history and branches",
   "section": "files-content",
   "job": "Find who changed the code and when, and switch to the version you want to work on.",
-  "summary": "Commits by day, with checks, for one file, per line or as a graph, and three ways to choose or make a branch.",
+  "summary": "Commits by day, with checks, by file, per line or as a graph, three ways to choose a branch, and comparing two.",
   "usefulness": 30,
   "aka": [
     "commit history",
@@ -19,7 +19,12 @@
     "file history",
     "change list",
     "commit timeline",
-    "create branch"
+    "create branch",
+    "compare branches",
+    "compare releases",
+    "branch comparison",
+    "base and compare",
+    "what changed between versions"
   ],
   "tags": [
     "git",
@@ -30,7 +35,8 @@
     "version control",
     "checks",
     "blame",
-    "diff"
+    "diff",
+    "compare"
   ],
   "decide": [
     {
@@ -72,6 +78,11 @@
       "if": "There are more than about 15 branches, or old ones pile up",
       "use": "branches-page",
       "because": "It shows whose they are and how far off main, and clears merged ones in one press."
+    },
+    {
+      "if": "Somebody asks what is in one branch or release and not in another",
+      "use": "compare-two-versions",
+      "because": "Two sides are chosen, and commits and files between them stand on one page."
     }
   ],
   "compare": {
@@ -138,6 +149,13 @@
         "One: Switch or Delete",
         "Hundreds, in three lists",
         "Good: a block per branch"
+      ],
+      "compare-two-versions": [
+        "What differs between these two?",
+        "Number of commits and files",
+        "2",
+        "Any two, long lists fold",
+        "Good, code scrolls sideways"
       ]
     }
   },
@@ -276,6 +294,24 @@
       "url": "https://elements.ai-sdk.dev/components/commit",
       "publisher": "AI Elements",
       "howUsed": "What a single commit shows: id, message, author, time, changed files",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Comparing commits",
+      "url": "https://docs.github.com/en/pull-requests/committing-changes-to-your-project/viewing-and-comparing-commits/comparing-commits",
+      "product": "GitHub",
+      "publisher": "GitHub",
+      "howUsed": "Branches, tags and commits compared with a base and a compare menu.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Compare revisions",
+      "url": "https://docs.gitlab.com/user/project/repository/compare_revisions/",
+      "product": "GitLab",
+      "publisher": "GitLab",
+      "howUsed": "Source and target, only incoming changes or also those of the target, and Swap revisions.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1055,6 +1091,111 @@
         "merged",
         "no-match",
         "only-main"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "compare-two-versions",
+      "name": "Compare two branches or releases",
+      "usefulness": 22,
+      "idea": "Choose two branches or releases and see the commits and files in one that the other does not have.",
+      "bestFor": "Before a pull request, before a release, or when something broke between two releases.",
+      "avoidWhen": "Only one file or one commit matters. Its own history is shorter.",
+      "tradeoffs": {
+        "gains": [
+          "Works for any two points, also without a pull request",
+          "Two releases give the release notes nearly for free",
+          "Says when nothing is missing"
+        ],
+        "costs": [
+          "Which side is which confuses people. Say it in words",
+          "What one side adds and every difference are two results, and people mix them up",
+          "Far apart sides give very long lists"
+        ]
+      },
+      "seenIn": [
+        "GitHub",
+        "GitLab"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "From and To, each a button that opens a list with a search, Branches and Releases",
+          "Swap between them",
+          "Switch: only what the right side adds, or every difference",
+          "One sentence: commits, people, files, lines",
+          "Notes: newer commits on the other side, files that both changed",
+          "Files with their changed lines, and Commits",
+          "Open a pull request, or Copy as release notes"
+        ],
+        "flow": [
+          "Choose the two sides. The result comes at once",
+          "Read the sentence",
+          "Open files, or go to Commits",
+          "Open a pull request between two branches, or copy the notes between two releases"
+        ],
+        "behaviour": [
+          "Only what it adds counts from the point where the two parted, so newer work on the other side does not look like deletions",
+          "Every difference sets one side against the other, both ways",
+          "A merge counts as a commit but its files are not counted twice",
+          "If one side adds nothing, the page offers to swap",
+          "Search looks in branches and releases together"
+        ],
+        "states": [
+          "Two branches",
+          "Two releases, commits first",
+          "Every difference, in two lists",
+          "Both sides changed the same file",
+          "Nothing to add"
+        ],
+        "keyboard": [
+          "Enter on a side opens the list with the focus in the search",
+          "Arrow down goes into the list, Enter chooses. Enter in the search takes the first",
+          "Escape closes and goes back to the button",
+          "Changed lines can be focused and scrolled"
+        ],
+        "phone": "From and To stand under each other with Swap beside them. Files fold, and code scrolls sideways inside its box.",
+        "a11y": [
+          "Each new result is announced as its sentence",
+          "Added and removed lines have a plus or a minus",
+          "The buttons say From or To with the chosen name"
+        ],
+        "copy": [
+          "\"3 commits by Priya, 3 files\"",
+          "\"main has 9 newer commits that are not shown here.\"",
+          "\"bank-import adds nothing. All its work is already in main.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The sides under each other"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Files at the left, changed lines at the right"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"What is new in 3.8?\" reads the titles of the commits"
+        }
+      ],
+      "alternatives": [
+        "branches-page"
+      ],
+      "states": [
+        "default",
+        "two-releases",
+        "every-difference",
+        "both-changed-a-file",
+        "nothing-to-add"
       ],
       "height": 800,
       "width": "full",

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Say why it is empty</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } p { margin: 0; } [hidden] { display: none !important; } h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } h1:focus { outline: 0; }
+  .wrap { max-width: 600px; margin: 0 auto; padding: 32px 24px 48px; display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); } .lead { margin-top: 4px; color: var(--text-muted); } .ui-fields { gap: 20px; }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 28px; } .head .ui-label { margin: 0; } .none { margin-right: -8px; font-weight: 400; color: var(--text-muted); }
+  .said { display: flex; align-items: center; gap: 4px 12px; min-height: var(--h-lg); padding: 3px 4px 3px 12px; border: 1px dashed var(--line-field); border-radius: var(--r-md); background: var(--surface-2); } .said > span { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; } .said b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .said .ui-btn { flex: none; }
+  .ways { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .other { display: flex; gap: 8px; } .other .ui-input { flex: 1; min-width: 0; }
+  .rec { margin: 0; border-top: 1px solid var(--line); } .rec > div { display: grid; grid-template-columns: 160px minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; min-height: 52px; padding: 6px 0; border-bottom: 1px solid var(--line); } .rec dt { color: var(--text-muted); } .rec dd { margin: 0; overflow-wrap: anywhere; } .rec dd i { font-style: normal; color: var(--text-muted); }
+  @media (max-width: 480px) { .wrap { padding: 20px 16px 40px; } .rec > div { grid-template-columns: minmax(0, 1fr) auto; } .rec dt { grid-column: 1 / -1; font-size: var(--fs-13); } .none { margin-right: 0; } #save { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="v-form"><div><h1 tabindex="-1" id="h1">New customer</h1><p class="lead">Fill in every field, or say why it is empty.</p></div>
+  <form class="ui-fields" id="f" novalidate></form><div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="save">Save customer</button></div></main>
+<main class="wrap" id="v-rec" hidden><div><h1 tabindex="-1" id="h2"></h1><p class="lead" id="sum"></p></div><dl class="rec" id="rec"></dl><div><button class="ui-btn ui-btn--lg" type="button" id="edit">Change customer</button></div></main>
+<div class="ui-menu ui-menu--sheet" id="why" popover aria-label="Why is it empty?"></div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, ME = 'Malik Osei, 28 Dec';
+  const WHY = { unknown: ['Not known', 'They do not know it either'], asked: ['Not asked yet', 'We put it on your list to ask'], refused: ['Did not want to say', 'Nobody asks again'], other: ['Another reason', ''] };
+  /* why: which reasons fit this field. Without it the field is always needed. */
+  const F = [{ id: 'company', l: 'Company name', add: 'Enter the company name. A customer cannot be saved without it.' }, { id: 'phone', l: 'Phone', n: 'the phone number', why: ['unknown', 'asked', 'refused', 'other'], check: (v) => (v.replace(/\D/g, '').length >= 8 ? '' : 'Enter at least 8 digits, with the area code.') }, { id: 'tax', l: 'Tax number', n: 'the tax number', why: ['unknown', 'asked', 'refused', 'other'], check: (v) => { const d = v.replace(/\s/g, ''); return /^\d{11}$/.test(d) ? '' : /\D/.test(d) ? 'Use digits only.' : `A tax number has 11 digits. This one has ${d.length}.`; } }, { id: 'person', l: 'Contact person', n: 'a contact person', why: ['unknown', 'asked', 'other'] }, { id: 'email', l: 'Email', n: 'the email', why: ['unknown', 'asked', 'refused', 'other'], check: (v) => (/^\S+@\S+\.\S+$/.test(v) ? '' : 'Write a full address, such as office@harbour.example.') }];
+  const by = (id) => F.find((f) => f.id === id), S = Object.fromEntries(F.map((f) => [f.id, { v: '', why: null, text: '', err: '' }])); let pick = null, asked = false;
+  $('f').innerHTML = F.map((f) => `<div class="ui-field" data-f="${f.id}"><div class="head"><label class="ui-label" for="${f.id}" id="${f.id}-l">${f.l}</label>${f.why ? `<button class="ui-btn ui-btn--ghost ui-btn--sm none" type="button" data-none="${f.id}" data-ui-menu="why" data-ui-align="end" aria-label="No answer for ${f.l}">No answer<svg class="ui-icon ui-icon--sm" aria-hidden="true" width="16" height="16"><use href="#i-chevron-down"/></svg></button>` : ''}</div><input class="ui-input" id="${f.id}" autocomplete="off"><div data-in></div></div>`).join('');
+  document.querySelectorAll('.none').forEach((b) => { b.querySelector('svg').outerHTML = ui.icon('chevron-down', 'sm'); });
+  const box = (id) => document.querySelector(`[data-f=${id}]`), reason = (s) => (s.why === 'other' ? s.text : WHY[s.why][0]);
+
+  /* The field stays in the page all the time, so typing, cursor and undo are safe. Only what stands below or in place of it changes. */
+  function paint(id) { const f = by(id), s = S[id], b = box(id), i = $(id), slot = b.querySelector('[data-in]'), n = b.querySelector('.none'); i.hidden = !!s.why; if (n) n.hidden = !!s.why; let h = '';
+    if (s.why === 'other' && !s.text) h = `<div class="other"><input class="ui-input" id="${id}-t" aria-label="Why is ${f.l} empty?" placeholder="Such as: new company, comes in January" autocomplete="off"><button class="ui-btn ui-btn--lg" type="button" data-keep="${id}">Keep</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" type="button" data-enter="${id}" aria-label="Cancel">${ui.icon('x')}</button></div>${s.err ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${esc(s.err)}</span></p>` : ''}`;
+    else if (s.why) h = `<div class="said" role="group" aria-labelledby="${id}-l"><span><b>${esc(reason(s))}</b><span class="ui-small ui-muted">${ME}</span></span><button class="ui-btn ui-btn--ghost" type="button" data-enter="${id}" aria-label="Enter ${f.l} after all">Enter it</button></div>`;
+    else if (s.err) h = `<p class="ui-error" id="${id}-e">${ui.icon('alert', 'sm')}<span>${esc(s.err)}</span></p>${f.why && !i.value.trim() ? `<div class="ways" role="group" aria-label="Why ${f.l} is empty">${f.why.map((w) => `<button class="ui-btn ui-btn--sm" type="button" data-way="${w}" data-for="${id}">${WHY[w][0]}</button>`).join('')}</div>` : ''}`;
+    if (slot.dataset.h !== h) { slot.dataset.h = h; slot.innerHTML = h; } if (s.err && !s.why) { i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', `${id}-e`); } else { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); } }
+  function set(id, w) { const s = S[id]; s.why = w; s.text = ''; s.err = ''; paint(id); if (w === 'other') $(`${id}-t`).focus(); else { box(id).querySelector('[data-enter]').focus(); ui.say(`${by(id).l}: ${WHY[w][0]}`); } }
+  function judge(id) { const f = by(id), v = $(id).value.trim(), s = S[id]; if (s.why) return s.why === 'other' && !s.text ? 'Write the reason in a few words.' : ''; return !v ? f.add ?? `Enter ${f.n}, or say why it is empty.` : f.check?.(v) ?? ''; }
+
+  document.addEventListener('click', (e) => { const n = e.target.closest('[data-none]'), w = e.target.closest('[data-way]'), x = e.target.closest('[data-enter]'), k = e.target.closest('[data-keep]');
+    if (w) set(w.dataset.for ?? pick, w.dataset.way); if (k) keep(k.dataset.keep); if (x) { const id = x.dataset.enter; S[id].why = null; S[id].err = ''; paint(id); $(id).focus(); } });
+  document.addEventListener('pointerdown', (e) => open(e.target.closest('[data-none]')), true); document.addEventListener('keydown', (e) => { if (['Enter', ' ', 'ArrowDown'].includes(e.key)) open(e.target.closest?.('[data-none]')); if (e.key === 'Enter' && e.target.id?.endsWith('-t')) { e.preventDefault(); keep(e.target.id.slice(0, -2)); } }, true);
+  function open(b) { if (!b) return; pick = b.dataset.none; $('why').innerHTML = `<div class="ui-menu__label">Why is it empty?</div>${by(pick).why.map((w) => `<button class="ui-menu__item" type="button" role="menuitem" data-way="${w}"><span class="ui-two"><span>${WHY[w][0]}</span>${WHY[w][1] ? `<small>${WHY[w][1]}</small>` : ''}</span></button>`).join('')}`; }
+  $('why').addEventListener('click', (e) => { if (e.target.closest('[data-way]')) ui.hide($('why')); }, true);
+  function keep(id) { const t = $(`${id}-t`).value.trim(), s = S[id]; if (!t) { s.err = 'Write the reason in a few words.'; paint(id); $(`${id}-t`).focus(); return; } s.text = t; s.err = ''; paint(id); box(id).querySelector('[data-enter]').focus(); }
+  $('f').addEventListener('input', (e) => { const s = S[e.target.id]; if (!s) return; if (s.err) { s.err = e.target.value.trim() ? judge(e.target.id) : ''; paint(e.target.id); } });
+  $('f').addEventListener('focusout', (e) => { const id = e.target.id; if (S[id] && e.target.value.trim()) setTimeout(() => { if (!S[id].why) { S[id].err = judge(id); paint(id); } }, 250); });
+  $('f').onsubmit = (e) => { e.preventDefault(); save(); }; $('save').onclick = () => save();
+  function save(quiet) { asked = true; F.forEach((f) => { S[f.id].err = judge(f.id); paint(f.id); }); const bad = F.find((f) => S[f.id].err); if (bad) { if (!quiet) ($(`${bad.id}-t`) ?? $(bad.id)).focus(); return; } record(quiet); }
+  function record(quiet) { const gaps = F.filter((f) => S[f.id].why), ask = gaps.filter((f) => S[f.id].why === 'asked'); $('h2').textContent = $('company').value.trim(); $('sum').textContent = `Saved. ${gaps.length ? `${gaps.length} ${gaps.length === 1 ? 'field has' : 'fields have'} a reason in place of a value.` : 'Every field is filled in.'}${ask.length ? ` On your list to ask: ${ask.map((f) => f.l.toLowerCase()).join(', ')}.` : ''}`;
+    $('rec').innerHTML = F.slice(1).map((f) => { const s = S[f.id]; return `<div><dt>${f.l}</dt><dd>${s.why ? `<i>${esc(reason(s))}</i> <span class="ui-small ui-muted">${ME}</span>` : esc($(f.id).value.trim())}</dd>${s.why && s.why !== 'refused' ? `<button class="ui-btn ui-btn--sm" type="button" data-add="${f.id}" aria-label="Add ${f.l}">Add</button>` : '<span></span>'}</div>`; }).join(''); $('v-form').hidden = true; $('v-rec').hidden = false; if (!quiet) { scrollTo(0, 0); $('h2').focus(); ui.settle($('v-rec')); } }
+  const back = (id) => { $('v-rec').hidden = true; $('v-form').hidden = false; $('h1').textContent = 'Change customer'; if (id) { S[id].why = null; paint(id); $(id).focus(); } else $('h1').focus(); };
+  $('edit').onclick = () => back(); $('rec').onclick = (e) => { const b = e.target.closest('[data-add]'); if (b) back(b.dataset.add); };
+
+  const st = ui.state; if (st !== 'empty') { $('company').value = 'Harbour Bakery'; $('person').value = 'Imogen Kaur'; $('email').value = 'imogen@harbour.example'; } if (['default', 'saved'].includes(st)) { S.phone.why = 'refused'; } if (st === 'saved') S.tax.why = 'asked'; if (st === 'other-reason') { S.tax.why = 'other'; S.phone.why = 'unknown'; }
+  F.forEach((f) => paint(f.id)); if (['default', 'missing', 'saved'].includes(st)) save(true);
+  if (st === 'choosing') addEventListener('load', () => { const b = document.querySelector('[data-none=phone]'); open(b); b.click(); });
+});
+</script>
+</body>
+</html>

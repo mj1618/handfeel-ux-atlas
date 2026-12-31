@@ -3,7 +3,7 @@
 
 Set a day and time, share the link now, and start it yourself when people are waiting.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Launches, webinars, classes and services that people should put in their calendar.

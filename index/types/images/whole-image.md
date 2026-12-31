@@ -3,7 +3,7 @@
 
 The picture gets smaller until all of it fits in the box. Nothing is cut off.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products on a plain background, logos, receipts, documents, drawings and screenshots

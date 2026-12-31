@@ -50,7 +50,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Content: articles, pages, media
 
-- Screens: content-screen, page-builders, site-settings, draft-previews, streaming-homes, music-libraries, journals, encyclopedia-pages
+- Screens: content-screen, page-builders, video-pages, site-settings, draft-previews, streaming-homes, music-libraries, journals
 - Parts: text-editors, share-dialogs, content-moderation, image-editors, media-players, design-editors, rulers-and-guides, meal-planners
 
 ## Health: patients, records, appointments
@@ -60,12 +60,12 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Education: courses, lessons, students
 
-- Screens: social-feeds, event-pages, page-builders, hiring, education-screen, course-home-pages, lesson-pages, encyclopedia-pages
-- Parts: share-dialogs, getting-paid, content-moderation, campaigns, media-players, quizzes, student-records, parent-portals
+- Screens: event-pages, page-builders, video-pages, hiring, education-screen, course-home-pages, lesson-pages, encyclopedia-pages
+- Parts: share-dialogs, content-moderation, campaigns, media-players, quizzes, course-builders, student-records, parent-portals
 
 ## Property: listings, tenants, viewings
 
-- Screens: project-home-pages, quotes, saved-items-pages, client-portal-pages, map-search-pages, listing-detail-pages, review-management, property-screen
+- Screens: project-home-pages, file-viewers, quotes, saved-items-pages, map-search-pages, listing-detail-pages, review-management, property-screen
 - Parts: getting-paid, inspections, job-sheets, place-facts-and-photos, price-history-and-advice, letting-a-home, equipment-service-plans, hotel-rates-and-rooms
 
 ## Logistics: shipments, routes, warehouse

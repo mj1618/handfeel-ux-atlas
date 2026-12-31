@@ -3,7 +3,7 @@
 
 Rules send each alert to the right team. Try one to see where it lands, and test every place.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, services and IT teams where several people or teams share the alerts

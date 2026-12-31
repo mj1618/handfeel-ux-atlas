@@ -72,4 +72,5 @@ Name on top, sound and buzz as two buttons below. The lists come up from the bot
 
 - [Notification matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/grid-of-kinds.md) in Notification preferences: A table: kinds of notifications down, channels across, a box where they meet.
 - [Alert sound list](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/alert-sound-list.md): A list of sounds. Press one: it plays and it is chosen.
+- Alternative to [Small sounds](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-feedback/small-sounds.md) in Press, hover and vibration feedback: A short sound for sent, failed and something new, always with a switch.
 - Alternative to [Record your own vibration](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/record-a-vibration.md): Tap a rhythm on a large field, feel it again, and save it under a name.

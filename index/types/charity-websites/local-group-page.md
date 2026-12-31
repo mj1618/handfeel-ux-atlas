@@ -3,7 +3,7 @@
 
 What is on in your suburb this week: food for you, hands needed, and who runs it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/charity-websites.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/charity-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Charities, churches and clubs with groups in many places

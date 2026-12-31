@@ -174,8 +174,8 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Turned table `transposed-table` | component | 28 | reviewed | `data-tables` `comparisons` | 2 of 2 | Records as columns and their facts as rows |
 | Value that flashes on change `value-flash` | element | 28 | reviewed | `data-tables` | 2 of 5 | A figure lights up briefly when it changes |
 | Weather page `weather-page` | screen | 28 | built | `weather-forecasts` | 5 of 5 | Now, the next hours and the days ahead |
-| Grid with a preview row `grid-with-a-preview-row` | component | 27 | mapped |  | 0 of 0 | Press a picture and facts open under its row |
-| Pinboard `bulletin-wall` | component | 26 | mapped |  | 0 of 3 | Cards placed freely on a wall |
+| Grid with a preview row `grid-with-a-preview-row` | component | 27 | built | `card-grids` | 1 of 1 | Press a picture and facts open under its row |
+| Pinboard `bulletin-wall` | component | 26 | built | `canvas-editors` | 1 of 4 | Cards placed freely on a wall |
 | Cell range picker `cell-range-picker` | component | 26 | mapped |  | 0 of 0 | Fill a field in a dialog by marking cells in the sheet behind it |
 | Large value viewer `cell-value-viewer` | component | 26 | mapped |  | 1 of 3 | Reads a long text, code or picture that is in one cell |
 | Column statistics `column-stats` | component | 26 | mapped |  | 0 of 5 | Small chart, gaps and typical values over each column |
@@ -185,7 +185,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Hourly forecast `hourly-forecast` | component | 26 | built | `stat-tiles` | 1 of 4 | The next hours with sky, warmth and rain |
 | Share of a list by state `item-ranges` | element | 26 | reviewed | `bar-share-charts` | 1 of 2 | A thin line over a list shows how many are in each state |
 | Personal document vault `personal-document-vault` | screen | 26 | mapped |  | 0 of 3 | Keeps own papers, notes and where things are in one locked place that trusted people can reach |
-| Process flow with states `process-flow` | component | 26 | mapped |  | 0 of 2 | Steps and branches of a process, with where it stands |
+| Process flow with states `process-flow` | component | 26 | built | `status-trackers` | 1 of 2 | Steps and branches of a process, with where it stands |
 | Locked cells `protected-range` | component | 26 | mapped |  | 0 of 3 | Shows and sets which cells or columns may not be changed. Hides in editable tables |
 | Split one record into two `split-record` | flow | 26 | mapped |  | 0 of 3 | One record holds two people or matters: choose what goes to the new one and what stays |
 | Apply a template to something that exists `apply-template-to-existing` | component | 25 | mapped |  | 0 of 3 | Put a template on a task, page or project already begun, without losing what is there |

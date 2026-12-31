@@ -81,8 +81,8 @@ Two versions, with their menus fixed at the top. The field name stands above eac
 - [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
 - [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
 - Alternative to [Version history](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/version-history.md) in Versions and suggested changes: Pick an earlier version from a list, see what changed, and restore all or one paragraph.
+- Alternative to [Last answers beside the new ones](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/last-answers-beside.md) in Form layouts: The old answer stands beside an empty field. Press Same, or type what is true now.
 - Alternative to [Before and after for each comment](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/before-and-after-check.md) in Comments and mentions: A new version comes back: each comment shows its spot before and after. Say right or not yet.
-- Alternative to [Code diff](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/code-diff.md) in Code blocks and snippets: Removed lines in red, added lines in green, in one column or side by side.
 
 ## Tested by agents, not by people
 

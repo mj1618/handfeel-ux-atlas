@@ -3,7 +3,7 @@
 
 Type what is in the picture, such as "dog at the beach" or a word on a receipt.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Libraries of thousands of photos, and finding papers people photographed: receipts, labels, notices.

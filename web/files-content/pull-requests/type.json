@@ -3,7 +3,7 @@
   "name": "Pull requests",
   "section": "files-content",
   "job": "See which code changes wait for you, what blocks them, and take them in.",
-  "summary": "Lists of open changes, the merge box with its checks, merging when ready, and AI summaries and remarks.",
+  "summary": "Lists of open changes, the merge box, merging when ready, solving conflicts, and AI summaries and remarks.",
   "usefulness": 33,
   "aka": [
     "pull request list",
@@ -20,7 +20,13 @@
     "AI code review",
     "AI change summary on a pull request",
     "review requests",
-    "PR inbox"
+    "PR inbox",
+    "merge conflict",
+    "merge conflict resolver",
+    "resolve conflicts",
+    "three-way merge",
+    "merge editor",
+    "ours and theirs"
   ],
   "tags": [
     "pull request",
@@ -60,6 +66,11 @@
       "if": "You want mistakes found before a person looks",
       "use": "ai-line-comments",
       "because": "Each remark stands at its line, with a correction that takes one press."
+    },
+    {
+      "if": "A change and main touched the same lines in several places",
+      "use": "solve-conflicts",
+      "because": "Each place gets its choice, a count says what is left, and the result can still be typed."
     }
   ],
   "compare": {
@@ -112,6 +123,13 @@
         "The first likely bug",
         "Use this change",
         "High: AI, commits"
+      ],
+      "solve-conflicts": [
+        "Which lines do we keep?",
+        "Files with conflicts",
+        "How many are left",
+        "Use this side",
+        "High: comparing, saving a commit"
       ]
     }
   },
@@ -132,7 +150,8 @@
     "Auto-merge that stops in silence. Tell the person who turned it on, and say which check failed.",
     "An AI summary that stays after new commits. Say from which version it is and offer to write it again.",
     "AI remarks that count as an approval. Say on the page that a person still has to look.",
-    "Twenty AI remarks on spelling. The likely bug has to be first, the rest must be easy to hide."
+    "Twenty AI remarks on spelling. The likely bug has to be first, the rest must be easy to hide.",
+    "Conflicts named “ours” and “theirs”. Nobody remembers which is which. Name the branch and the person."
   ],
   "usedIn": [
     "agent-work",
@@ -215,6 +234,30 @@
       "url": "https://docs.coderabbit.ai/pr-reviews/walkthroughs",
       "publisher": "CodeRabbit",
       "howUsed": "A plain summary, a table of changed files in groups and an estimate of the effort, on top of the talk.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Resolve merge conflicts",
+      "url": "https://code.visualstudio.com/docs/sourcecontrol/merge-conflicts",
+      "publisher": "Visual Studio Code",
+      "howUsed": "Buttons above each conflict in the text, and the editor with both sides, the result and a count of what is left.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Resolve conflicts",
+      "url": "https://www.jetbrains.com/help/idea/resolve-conflicts.html",
+      "publisher": "JetBrains",
+      "howUsed": "Result in the middle with one side left and right of it, taking all of one side, and typing in the result.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Resolving a merge conflict on GitHub",
+      "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-on-github",
+      "publisher": "GitHub",
+      "howUsed": "Files at the side, each marked as solved, then one commit. Limits of an editor in the browser.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -796,6 +839,108 @@
         "nothing-found"
       ],
       "height": 800,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "solve-conflicts",
+      "name": "Merge conflict editor",
+      "usefulness": 31,
+      "idea": "Your lines, theirs and the result side by side. Press one side, both, or type your own.",
+      "bestFor": "Several conflicts in one or more files, solved in the browser by the person who knows the change.",
+      "avoidWhen": "One line differs: the merge box can ask for it. Or whole files were rewritten on both sides: that needs the code editor and its tests.",
+      "tradeoffs": {
+        "gains": [
+          "Both sides and the result are in one view",
+          "A count says how much is left",
+          "Every choice can be undone, and the result can be typed"
+        ],
+        "costs": [
+          "Three columns need a wide window",
+          "Does not know if the result works: the checks have to run again"
+        ]
+      },
+      "seenIn": [
+        "Visual Studio Code",
+        "JetBrains IDEs",
+        "GitHub"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title with the pull request, and the button Save and go back",
+          "Bar that stays in view: “5 of 6 left”, arrows to the conflict before and after, Undo, Side by side or In the text, Take all from one side",
+          "A tab for each file with its number of open conflicts, or a check mark",
+          "Side by side: this change at the left, the result in the middle, main at the right; equal lines in grey",
+          "In each conflict: “Use this” under both sides, a text field in the middle, “Use both” under it",
+          "In the text: one column; each conflict has three buttons on top, then both versions with who and when"
+        ],
+        "flow": [
+          "Press the down arrow: the first open conflict comes to the middle of the screen",
+          "Press Use this, Use both, or type in the result",
+          "The count goes down. The arrow leads to the next open one, also in another file",
+          "At zero, Save makes one commit and goes back. The checks run again"
+        ],
+        "behaviour": [
+          "Both puts the lines of this change first, then main",
+          "A second press on the chosen side opens the conflict again",
+          "The side not taken is struck through, so it can still be read",
+          "Take all from one side fills only what is still open in this file, and can be undone in one step",
+          "A file deleted on one side and changed on the other gets a choice of its own: delete it, or keep it",
+          "Save with conflicts left goes to the next one and says how many are left",
+          "Nothing is written before Save. Main itself never changes here"
+        ],
+        "states": [
+          "Default: one of six solved",
+          "In the text: one column",
+          "Deleted file: delete or keep",
+          "All solved: Save is ready",
+          "Saved: one commit, checks run again"
+        ],
+        "keyboard": [
+          "Alt and down or up: next or previous open conflict",
+          "Enter: take the side that has the focus",
+          "Tab: this side, result, use both, other side"
+        ],
+        "phone": "Always In the text: one column, three wide buttons, both versions below each other, then the result as a field.",
+        "a11y": [
+          "Each conflict is a group with its number",
+          "The count is a live region",
+          "Buttons say which side and which conflict",
+          "Sides are told apart by heading and place, not only by colour"
+        ],
+        "copy": [
+          "“This change” and “Main”, with the person, instead of “ours” and “theirs”, which swap their meaning",
+          "“5 of 6 left”",
+          "“Use this”, “Use both”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "One conflict at a time with both versions and three buttons"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The three-way merge editor in a code editor"
+        }
+      ],
+      "alternatives": [
+        "pull-requests/merge-box",
+        "code-reviews/conversation-first"
+      ],
+      "states": [
+        "default",
+        "in-the-text",
+        "deleted-file",
+        "all-solved",
+        "saved"
+      ],
+      "height": 760,
       "width": "full",
       "apps": [
         "any"

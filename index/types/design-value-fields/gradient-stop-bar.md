@@ -3,7 +3,7 @@
 
 The gradient lies on a bar. Press it to add a colour, drag to move one, pull it off to remove.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product where people set a background, a brand gradient or a colour scale for a map or a chart.
@@ -85,3 +85,4 @@ Drawing on top at 170 px, then the bar over the whole width. Pins have a 36 by 4
 - [Freeform gradient with colour points](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/gradient-colour-points.md): Click anywhere on the picture to put a colour there; the colours melt into each other.
 - [Swatch palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/preset-swatches.md) in Colour pickers: A small grid of ready colours. Press one and it is chosen.
 - [Colour field with hex input and picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/full-picker.md) in Colour pickers: Type or paste a colour code, or press the square and drag to a colour.
+- Alternative to [Curve editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/curve-with-points.md): Pull points on a line and watch light, colour or speed change with it.

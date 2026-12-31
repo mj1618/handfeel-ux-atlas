@@ -77,5 +77,5 @@ Small cover beside the title, controls over the full width, text below, buy at f
 ## Also consider
 
 - [Look inside page turner](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-pages/look-inside-page-turner.md): Open the book on screen and turn its real pages, with contents, search and a Buy button.
-- [Music and podcast players](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.md): Listen to music or talk at your own speed, and decide what comes next.
+- [Music and podcast players](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.md): Play music, talk, radio or single sounds, and decide what you hear next.
 - [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md): Play sound or film, with controls, captions and a way back to where you stopped.

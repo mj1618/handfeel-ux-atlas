@@ -3,7 +3,7 @@
 
 Every change under its day: message, who and when. Press one to see what it changed.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-history-and-branches.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-history-and-branches.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any place that shows a code repository, and any “what is new since Monday” question

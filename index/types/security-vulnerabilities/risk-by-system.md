@@ -3,7 +3,7 @@
 
 A grid of systems and danger levels. Press a number to see those weak spots.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Several products or teams, and somebody who has to share out the work.
@@ -72,4 +72,4 @@ Each system is a block: its name and the person on one line, four numbers with t
 
 - [Security dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities/security-dashboard.md): Counts by danger on top, then what to fix first, what is late, and the trend.
 - [Risk heat map with arrows](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/risk-heat-map.md) in Risk registers and compliance checks: Each risk is a numbered dot on chance and harm; an arrow shows where it was last time.
-- [Servers and services](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md): Start a server, see whether it runs well, and act when it does not.
+- [Servers and services](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md): Start a server, see whether it and its work run well, and act when they do not.

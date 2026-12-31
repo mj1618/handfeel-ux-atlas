@@ -3,7 +3,7 @@
 
 Child, parents, papers, then a check page. You can send it while a paper is still missing.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A school or club that takes applications with papers
@@ -87,3 +87,4 @@ One column, 16 px text, the steps show only the current name. Next fills the row
 - [Task list form](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
 - [Document checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/document-checklist.md) in File uploads: A list of the documents you need, each with its own upload button and status.
 - [New patient form at the front desk](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/front-desk-registration.md) in Patient registration and requests: One page with everything, and a list of what is needed now and what can follow.
+- Alternative to [More time because of illness](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms/more-time-because-of-illness.md): Pick the work, say what happened, and see the new date before you send.

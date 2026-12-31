@@ -3,7 +3,7 @@
 
 Type an address and test it at once, then choose how often it is checked and who is told.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Websites, checkouts, sign-in pages and interfaces for other programs that have to be reachable
@@ -90,3 +90,5 @@ One column. Test stays beside the address. The four times share the width, and S
 - [Status page with connection check](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/status-page-with-connection-check.md) in Service status pages: Tests your connection and puts it beside the service status: is it you or them?
 - [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md): Connect other systems, see that they work, and repair them when they do not.
 - Alternative to [Who gets which alert (routing and test)](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/who-hears-what.md): Rules send each alert to the right team. Try one to see where it lands, and test every place.
+- Alternative to [Watch a web page for changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/page-watched-for-changes.md): Mark the part of a page that matters, then see old and new side by side when it changes.
+- Alternative to [Uptime monitor of one address](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/one-address-over-time.md) in Servers and services: Up since when, the time to answer from each region, and every outage with the answer that came back.

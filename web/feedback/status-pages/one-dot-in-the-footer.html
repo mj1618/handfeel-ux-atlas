@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status mark in the footer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); } [hidden] { display: none !important; } :where(h1, h2, p, ul, dl) { margin: 0; }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); display: grid; gap: var(--sp-8); grid-template-columns: minmax(0, 1fr); } .demo > * { min-width: 0; }
+  .cap { margin-bottom: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .pageend { padding: 0; overflow: hidden; } .rest { padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; gap: 10px; } .rest span { height: 10px; border-radius: 5px; background: var(--surface-2); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px var(--sp-6); padding: var(--sp-5) var(--sp-8); border-top: 1px solid var(--line-press); font-size: var(--fs-14); } .foot nav { display: flex; flex-wrap: wrap; gap: 0 var(--sp-5); align-items: center; } .foot nav a { padding: 8px 0; color: var(--text-muted); text-decoration: none; } .foot nav a:hover { color: var(--text); text-decoration: underline; }
+  /* The mark: a dot with its own shape for each state, and the words that say it */
+  .mark { display: inline-flex; align-items: center; gap: 10px; min-height: 36px; padding: 4px 12px; margin-left: -12px; border-radius: var(--r-md); color: var(--text); font-weight: var(--fw-medium); text-decoration: none; } .mark:hover { background: var(--wash-1); } .mark:hover span { text-decoration: underline; text-underline-offset: 3px; }
+  .dot { flex: none; width: 12px; height: 12px; } .dot circle, .dot path { fill: var(--_c); } .dot .o { fill: none; stroke: var(--_c); stroke-width: 2; } .is-ok { --_c: var(--good); } .is-part { --_c: var(--warn); } .is-down { --_c: var(--bad); } .is-work { --_c: var(--info); } .is-none { --_c: var(--text-muted); }
+  .foot .mark { font-size: 18px; line-height: 24px; } .foot .mark .dot { width: 14px; height: 14px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6); align-items: start; }
+  .kinds { list-style: none; padding: 6px 0; } .kinds li + li { border-top: 1px solid var(--line); } .kinds button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 8px var(--sp-4); border: 0; background: none; color: inherit; font: inherit; text-align: left; } .kinds button:hover { background: var(--wash-1); } .kinds button[aria-pressed="true"] { background: var(--wash-accent); } .kinds button span { flex: 1; min-width: 0; font-weight: var(--fw-medium); }
+  .menubox { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; padding: var(--sp-3); } .menubox .panel { width: 100%; max-width: 320px; padding: 6px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .panel .ui-menu__item { text-decoration: none; color: inherit; } .panel .last { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+  .helpb { position: relative; } .helpb .dot { position: absolute; right: 4px; top: 4px; width: 10px; height: 10px; }
+  .status { max-width: 640px; margin: 0 auto; padding: var(--sp-10) var(--sp-6); display: grid; gap: var(--sp-6); } .status h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); display: flex; gap: 12px; align-items: baseline; } .status h1:focus { outline: 0; } .status .dot { width: 16px; height: 16px; }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); gap: var(--sp-6); } .two { grid-template-columns: minmax(0, 1fr); } .rest, .foot { padding-inline: var(--sp-4); } .foot { display: grid; } .foot .mark { min-height: 44px; } .foot nav { order: 1; } .foot nav a { padding: 12px 0; } }
+</style>
+</head>
+<body>
+<main class="demo" id="demo">
+  <h1 class="ui-sr">Status mark in the footer</h1>
+  <section><h2 class="cap">At the foot of every page: one dot and a few words. Press it for the full status page</h2>
+    <div class="ui-card pageend"><div class="rest" aria-hidden="true"><span style="width:38%"></span><span style="width:92%"></span><span style="width:86%"></span><span style="width:64%"></span></div>
+      <footer class="foot"><a class="mark" id="mark" href="#status"></a><nav aria-label="Footer"><a href="#help">Help</a><a href="#prices">Prices</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><span class="ui-muted">© 2026 Harrow</span></nav></footer></div></section>
+  <div class="two">
+    <section><h2 class="cap">What it says. Choose one to see it above</h2><ul class="ui-card kinds" id="kinds" role="list"></ul></section>
+    <section><h2 class="cap">In the help menu, for apps without a footer</h2><div class="ui-card menubox"><button class="ui-btn ui-btn--ghost ui-btn--icon helpb" id="hb" aria-expanded="true" aria-controls="panel"><i data-ui-icon="help"></i><span id="hb-dot"></span></button>
+      <div class="panel" id="panel"><a class="ui-menu__item" href="#guides"><i data-ui-icon="file"></i><span>Guides</span></a><a class="ui-menu__item" href="#ask"><i data-ui-icon="chat"></i><span>Ask support</span></a><div class="last"><a class="ui-menu__item" id="mark2" href="#status"></a></div></div></div></section>
+  </div>
+</main>
+<main class="status" id="status" hidden><h1 tabindex="-1" id="s-h"></h1><p id="s-t"></p><p class="ui-muted ui-small" id="s-c"></p><div><button class="ui-btn" id="back"><i data-ui-icon="arrow-left"></i>Back</button></div></main>
+<script>
+const $ = id => document.getElementById(id);
+// Shape and colour and words: a full dot, a half dot, a cross, a ring. Nobody has to tell green from red.
+const DOT = { ok: '<circle cx="6" cy="6" r="5"/>', part: '<circle class="o" cx="6" cy="6" r="5"/><path d="M6 1a5 5 0 0 1 0 10z"/>', down: '<path d="M2.6 1 6 4.4 9.4 1 11 2.6 7.6 6 11 9.4 9.4 11 6 7.6 2.6 11 1 9.4 4.4 6 1 2.6z"/>', work: '<circle class="o" cx="6" cy="6" r="5"/><circle cx="6" cy="6" r="2"/>', none: '<circle class="o" cx="6" cy="6" r="5"/>' };
+const dot = k => `<svg class="dot is-${k}" viewBox="0 0 12 12" aria-hidden="true">${DOT[k]}</svg>`;
+const SAY = {
+  ok: ['Everything works', 'All 8 services work. The last problem was on 3 December and took 40 minutes.'],
+  part: ['Some card payments fail', 'About 1 in 5 card payments at the checkout fail since 2:05 pm. Payments by bank transfer work. Next update by 3:15 pm.'],
+  down: ['The checkout is down', 'Nobody can pay at the checkout since 2:05 pm. Baskets are kept. Next update by 3:15 pm.'],
+  work: ['Planned work until 3:30 am', 'Bank feeds pause from 2:00 to 3:30 am. Everything else works.'],
+  none: ['Status not known', 'We cannot reach the status service from here. Open status.harrow.example on another connection.'] };
+const KEY = { default: 'ok', problem: 'part', down: 'down', 'planned-work': 'work', 'cannot-check': 'none' };
+let now = 'ok';
+function show(k, say) { now = k; const t = SAY[k][0];
+  $('mark').innerHTML = `${dot(k)}<span>${t}</span>`; $('mark2').innerHTML = `${dot(k)}<span>${t}</span>`; $('hb-dot').innerHTML = k === 'part' || k === 'down' ? dot(k) : ''; $('hb').setAttribute('aria-label', 'Help' + ($('hb-dot').innerHTML ? ', ' + t.toLowerCase() : ''));
+  document.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); if (say) ui.say(t); }
+$('kinds').innerHTML = Object.keys(SAY).map(k => `<li><button type="button" data-k="${k}" aria-pressed="false">${dot(k)}<span>${SAY[k][0]}</span></button></li>`).join('');
+$('kinds').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) show(b.dataset.k, true); });
+$('hb').onclick = () => { const on = $('panel').hidden; $('panel').hidden = !on; $('hb').setAttribute('aria-expanded', on); };
+let from; const page = on => { $('status').hidden = !on; $('demo').hidden = on; if (on) { $('s-h').innerHTML = `${dot(now)}<span>${SAY[now][0]}</span>`; $('s-t').textContent = SAY[now][1]; $('s-c').textContent = now === 'none' ? 'Last answer 2:31 pm. We try again every minute.' : 'Checked 2:46 pm. The full page lists every service and all updates.'; scrollTo(0, 0); $('s-h').focus(); } else from?.focus(); };
+document.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); if (a.hash === '#status') { from = a; page(true); } else ui.toast(`${a.textContent.trim()} opens here`); }); $('back').onclick = () => page(false);
+document.addEventListener('ui:state', () => { $('status').hidden = true; $('demo').hidden = false; show(KEY[ui.state] || 'ok'); });
+</script>
+</body>
+</html>

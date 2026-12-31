@@ -3,7 +3,7 @@
 
 Slide from see-through to solid; a checkerboard shows what will be transparent.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Layers, fills, shadows, overlays on photos, and map layers.
@@ -81,3 +81,4 @@ The track is 28 px high in a 44 px strip. The number stays at its right. The dra
 - [Slider with number input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/slider-with-number.md) in Number, money and slider fields: Drag for a rough number or type the exact one; the result updates as you go.
 - [Drag a number to change it](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/drag-number-field.md): Pull a number sideways and the drawing follows; click it to type.
 - [Colour field with hex input and picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/full-picker.md) in Colour pickers: Type or paste a colour code, or press the square and drag to a colour.
+- Alternative to [Curve editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/curve-with-points.md): Pull points on a line and watch light, colour or speed change with it.

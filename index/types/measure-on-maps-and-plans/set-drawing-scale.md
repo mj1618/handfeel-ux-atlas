@@ -75,3 +75,4 @@ The plan is above, the panel below. The magnifier stands over the finger, or und
 
 - [Quantity takeoff](https://mj1618.github.io/handfeel-ux-atlas/index/types/measure-on-maps-and-plans/quantity-takeoff.md): Choose an item, mark it on the plan, and its quantity and price add up beside it.
 - [Position and size fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides/position-and-size-fields.md) in Rulers, guides, snapping and exact sizes: X, Y, width, height and angle as numbers: type them, or a sum such as 320 / 2.
+- Alternative to [Building drawings with linked sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/drawing-set-with-linked-sheets.md) in File viewers, galleries and players: Press a mark on the plan to open its detail sheet, pin a problem, lay the new version over the old.

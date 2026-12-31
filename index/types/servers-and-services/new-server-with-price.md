@@ -3,7 +3,7 @@
 
 Region, size and system on one page. The price beside them changes with every choice.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hosting products and internal tools whose users know memory, disk and regions
@@ -81,3 +81,4 @@ Price and Create stay in a bar at the bottom. Sizes show their parts in a second
 
 - [Ready-made sizes](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/ready-made-server.md): Choose what the server will run, such as a website or a shop. Size and software follow.
 - [Machine by the hour](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/machine-by-the-hour.md): Choose the kind of machine and the hours. See the most it can cost and when it stops by itself.
+- Alternative to [Virtual machines with start and stop](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/list-of-virtual-machines.md): A table of machines, each with Start or Stop. Above it, what they take from the host together.

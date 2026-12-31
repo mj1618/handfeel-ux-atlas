@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map of linked notes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; } body { overflow: hidden; background: var(--surface); }
+.app { position: relative; display: flex; height: 100vh; height: 100dvh; }
+.map { position: relative; flex: 1; min-width: 0; background: var(--surface-2); overflow: hidden; }
+#net { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; } #net.is-pan { cursor: grabbing; }
+.tools { position: absolute; z-index: 1; left: 16px; right: 16px; top: 16px; display: flex; flex-wrap: wrap; gap: 8px; pointer-events: none; } .tools > * { pointer-events: auto; } .tools .ui-control { width: 260px; background: var(--surface); } .tools .ui-btn--toggle:not([aria-pressed="true"]) { background: var(--surface); }
+.tools .hits { align-self: center; padding: 2px 8px; border-radius: var(--r-md); background: var(--surface); }
+.zoom { position: absolute; z-index: 1; left: 16px; bottom: 16px; background: var(--surface); border-radius: var(--r-md); }
+.ln { stroke: color-mix(in oklab, var(--text-muted) 45%, var(--surface-2)); stroke-width: 1.2; } .is-focus .ln { stroke: color-mix(in oklab, var(--text-muted) 18%, var(--surface-2)); } .is-focus .ln.is-near { stroke: var(--accent); stroke-width: 2; }
+.pt { cursor: pointer; outline: none; } .pt .dot { fill: var(--text-muted); stroke: var(--surface-2); stroke-width: 2; } .pt .hit { fill: transparent; }
+.labs text { font: 400 13px var(--font-ui); fill: var(--text); paint-order: stroke; stroke: var(--surface-2); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; } .labs .no-label { display: none; }
+.is-many .dot { fill: color-mix(in oklab, var(--text-muted) 45%, var(--surface-2)); } .pt:hover .dot { fill: var(--text); }
+.is-focus .pt:not(.is-near):not(:hover) .dot { fill: color-mix(in oklab, var(--text-muted) 32%, var(--surface-2)); } .is-focus .pt.is-near .dot { fill: var(--text); } .is-focus .pt.is-sel .dot { fill: var(--accent); } .labs .is-sel { font-weight: 600; font-size: 14px; } .pt.is-open:not(.is-sel) .dot { stroke: var(--accent); stroke-width: 3; }
+.pt:focus-visible .ring { stroke: var(--accent); } .ring { fill: none; stroke: transparent; stroke-width: 2; }
+.apart { font: 600 13px var(--font-ui); fill: var(--text-muted); text-anchor: middle; }
+.papers { display: flex; flex: none; max-width: 100%; }
+.paper { position: relative; box-sizing: border-box; width: 340px; flex: none; display: flex; flex-direction: column; border-left: 1px solid var(--line); background: var(--surface); }
+.paper header { display: flex; align-items: start; gap: 4px; padding: 16px 12px 4px 24px; } .paper h2 { flex: 1; min-width: 0; margin: 4px 0 0; font-size: var(--fs-20); line-height: 1.3; letter-spacing: -.01em; overflow-wrap: anywhere; outline: none; } .paper .back { display: none; }
+.inner { flex: 1; overflow: auto; padding: 4px 24px 32px; overflow-wrap: anywhere; } .inner p { margin: 0 0 10px; font-size: 16px; line-height: 1.6; } .inner h3 { margin: 24px 0 8px; padding-top: 14px; border-top: 1px solid var(--line); font-size: var(--fs-14); } .age { font-size: var(--fs-13) !important; color: var(--text-muted); }
+.pl { display: inline; padding: 0; border: 0; border-bottom: 1px solid color-mix(in oklab, var(--accent) 40%, transparent); background: none; color: var(--accent); font: inherit; font-weight: 500; text-align: left; cursor: pointer; } .pl:hover { border-bottom-color: currentColor; } .pl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; } .pl.is-open { background: var(--wash-accent); }
+.from { margin: 0 -12px; padding: 0; list-style: none; } .from button.fr { display: block; width: 100%; padding: 8px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .from button.fr:hover { background: var(--wash-1); } .from button.fr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .from small { display: block; margin-top: 2px; color: var(--text-muted); font-size: var(--fs-13); line-height: 1.45; } .from b { font-weight: 500; }
+.same { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; } .same span { flex: 1; min-width: 0; }
+.spine { width: 44px; flex: none; padding: 16px 0; border: 0; border-left: 1px solid var(--line); background: var(--surface); color: var(--text); font: 600 14px var(--font-ui); cursor: pointer; } .spine:hover { background: var(--wash-1); } .spine:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; } .spine span { writing-mode: vertical-rl; max-height: calc(100vh - 60px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.blank { position: absolute; inset: 0; display: grid; place-content: center; padding: 24px; background: var(--surface-2); }
+@media (max-width: 859px) {
+  .app { display: block; } .map { height: 100%; } .tools { left: 12px; right: 12px; top: 12px; } .tools .ui-control { width: auto; flex: 1 1 200px; } .has-paper .zoom { display: none; }
+  .papers { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 56%; } .paper { display: none; width: 100%; border: 0; border-radius: 16px 16px 0 0; box-shadow: var(--shadow); } .paper:last-child { display: flex; } .spine { display: none; } .paper .back { display: inline-flex; } .paper header { padding: 12px 8px 4px 16px; } .paper header:has(.back) { padding-left: 4px; } .paper h2 { margin-top: 8px; font-size: 18px; } .inner { padding: 4px 16px 32px; } .from { margin: 0 -12px; }
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <main class="map" id="map">
+    <div class="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Find a note" aria-label="Find a note on the map" autocomplete="off" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+      <button class="ui-btn ui-btn--lg ui-btn--toggle" id="lone" aria-pressed="false">Not linked <span class="ui-num" id="lonen"></span></button><span class="hits ui-small" id="hits" role="status" hidden></span></div>
+    <svg id="net" role="group" aria-label="Map of notes. Arrow keys go from note to note, Enter opens one"></svg>
+    <span class="ui-btn-group zoom" role="group" aria-label="Size of the map"><button class="ui-btn ui-btn--icon" id="zout" aria-label="Smaller"><i data-ui-icon="minus"></i></button><button class="ui-btn" id="zall">Whole map</button><button class="ui-btn ui-btn--icon" id="zin" aria-label="Larger"><i data-ui-icon="plus"></i></button></span>
+    <div class="blank" id="blank" hidden><div class="ui-empty"><h3>No links yet</h3><p>Type [[ in a note and choose another one. Each link becomes a line on this map.</p><div class="ui-empty__actions"><button class="ui-btn" id="showex">Show me with example notes</button></div></div></div>
+  </main>
+  <div class="papers" id="papers"></div>
+</div>
+<div class="ui-menu ui-menu--sheet" id="linkto" popover aria-label="Link to a note"><label class="ui-menu__search"><i data-ui-icon="search sm"></i><input type="search" placeholder="Find a note" aria-label="Find a note to link to"></label><div role="menu" aria-label="Notes" id="linklist"></div><p class="ui-menu__none" hidden>No note with that name</p></div>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+// ---- the notes of the other options, here with their links: [[Name]] ----
+const RAW = [
+  ['Bellbird Primary School', '28 December', 'Goods go in through the Wattle Street gate, not the front office. Ask for Dermot.\nNext order: 40 lunch bowls before term starts on 27 January. The bowls come from [[Orana Ceramics]], the order goes with the [[Spring order]].\n[[Courier times]] matter here: the gate is locked over lunch.'],
+  ['Orana Ceramics', '24 December', 'Call with Tomas. Bowls go up 6% in February, plates stay as they are.\nOrders placed before 31 January keep the old price, so the [[Spring order]] has to be ready. He can hold stock until March: tell the [[Stocktake]] people to leave room.'],
+  ['Spring order', '24 December', 'Place it before 31 January.\nWaiting for numbers from [[Marlow & Finch Interiors]] and [[Penrose Lane Café]]. Check the count from the [[Stocktake]] first. Pallet or boxes: see [[Freight prices compared]].'],
+  ['Stocktake', '28 December', 'Saturday 2 January. Shop closes at 1 pm, we start at 1.30. Count the back room first.\nLeave out the [[Returned lamps, batch 0388]]. Who does what is in [[Team meeting, 21 December]].'],
+  ['Penrose Lane Café', '23 December', '24 mugs and 12 side plates, all in chalk white. If the mugs survive a month of the dishwasher they order 120.\nDeliver before 7.30 am or after 3 pm, see [[Courier times]]. Stacked, not in single boxes: [[Packing fragile orders]].'],
+  ['Marlow & Finch Interiors', '18 December', 'Can we store their stock? Up to two pallets. Can we match a paint sample? Yes, from 50 pieces.\nDiscount on lamps is not decided. They want the same as in [[Trade terms]].'],
+  ['Okafor and Daughters', '2 December', '15% off from $500, 20% from $2,000. The rest as in [[Trade terms]].\nAlways talk to Chidera about orders and to Ngozi about money.'],
+  ['Trade terms', '2 December', 'Thirty days to pay. Discount from $500. [[Bellbird Primary School]] is the exception: they pay on the 20th of the month after.\nAsk about late payers: [[Questions for the accountant]].'],
+  ['Returns', '21 December', 'Refund without asking when it is under $50. The shop pays the postage.\nLamps are a special case: [[Returned lamps, batch 0388]].'],
+  ['Returned lamps, batch 0388', '14 December', 'Nine back so far, all with a loose switch. The supplier sends 30 new switches.\nDo not sell the last 14. They are on shelf C with a red sticker.'],
+  ['Freight prices compared', '27 December', 'Courier we use now $18.40, next day. Parcel post $14.10. Pallet share $62 for up to 20 boxes, Tuesdays only.\nPick-up times are in [[Courier times]].'],
+  ['Courier times', '20 December', 'Pick-up at 3 pm on weekdays. After that it goes the next day. Not between 12.30 and 1.30 for [[Bellbird Primary School]].\nFragile things need the sticker from [[Packing fragile orders]].'],
+  ['Packing fragile orders', '10 December', 'Two layers of paper, then the corner pieces, then the box. If it moves when you shake it, add paper.\nPlates stand on their edge, never flat.'],
+  ['Team meeting, 21 December', '21 December', 'Imogen takes the shop on 2 January, Malik the back room.\nNew rule for [[Returns]]. The [[Roster from 11 January]] is ready. We look for a [[Saturday assistant]].'],
+  ['Roster from 11 January', '21 December', 'Everybody checks their Saturdays by Friday. One gap left until we have the [[Saturday assistant]].'],
+  ['Saturday assistant', '12 November', 'From 9 to 5, every second Saturday. Can lift 15 kg and likes talking to people.'],
+  ['Questions for the accountant', '9 December', 'Can we claim the van for the days it is at my place?\nDoes the workshop rent go under Rent or Production? The new rent is in [[Meeting with the landlord]].'],
+  ['Meeting with the landlord', '3 December', 'New gutter before March, he pays. Rent stays the same until July. He wants a date for the sign over the door.'],
+  ['Photos to take again', '17 December', 'Large bowl beside a hand, for size. Side plates, stacked. Gift boxes, open.\nUse the names from [[What customers call our sizes]].'],
+  ['What customers call our sizes', '16 December', '“Cereal bowl” is our Medium. “Pasta bowl” is our Wide 24. Nobody has ever asked for a “Wide 24”.'],
+  ['Window for autumn', '5 November', 'One table laid for six, warm light, nothing hanging. Borrow the oak table from Marlow & Finch Interiors.'],
+  ['Card machine: when it says “No connection”', '30 November', 'Hold the green and yellow keys for five seconds. It restarts by itself and takes about a minute.'],
+  ['Alarm: what to do when it goes off', '19 November', 'Type the code within 30 seconds. The company rings the shop first, then my mobile.'],
+  ['Gift wrapping: what it costs us', '26 November', 'Paper $0.60, ribbon $0.35, card $0.20, four minutes of work. We charge $5 and that is about right.']];
+let over = null, N = [], E = [], open = [], sel = null, q = '', lone = false, V = { x: 0, y: 0, k: 1 }, apart = null, roving = 0;
+const byName = (n) => N.find((x) => x.name === n), linksIn = (t) => [...t.matchAll(/\[\[([^\]]+)\]\]/g)].map((m) => m[1]);
+const plural = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`, phone = matchMedia('(max-width: 859px)'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches || hf.preview;
+function edges() { const seen = new Set(); E = []; N.forEach((n) => { n.near = new Set(); }); for (const n of N) for (const t of new Set(linksIn(n.body))) { const m = byName(t); if (!m || m === n) continue; n.near.add(m); m.near.add(n); const key = [n.i, m.i].sort().join(); if (!seen.has(key)) { seen.add(key); E.push([n, m]); } } }
+const R = (n) => 5 + Math.sqrt(n.near.size) * 3.600;
+// ---- where the points stand: links pull, points push, always the same result. Notes without links stand apart, below ----
+function settle(warm) {
+  const L = N.filter((n) => n.near.size), many = N.length > 60, len = many ? 60 : 96, push = many ? 2600 : 9000; L.forEach((n, i) => { if (!warm || n.tx == null || n.wasLone) { const near = warm && [...n.near].find((m) => m.tx != null && !m.wasLone), a = i * 2.400, r = 26 * Math.sqrt(i + 1); n.tx = near ? near.tx + 60 : Math.cos(a) * r * 1.400; n.ty = near ? near.ty + 60 : Math.sin(a) * r; } n.wasLone = false; });
+  for (let s = 0, T = warm ? 160 : many ? 260 : 700; s < T; s++) { const c = 1 - s / T; for (const n of L) { n.fx = -n.tx * .009; n.fy = -n.ty * .022; }
+    for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i], b = L[j], dx = a.tx - b.tx, dy = (a.ty - b.ty) || .1, d2 = Math.max(80, dx * dx + dy * dy), f = push / d2 / Math.sqrt(d2); a.fx += dx * f; a.fy += dy * f; b.fx -= dx * f; b.fy -= dy * f; }
+    for (const [a, b] of E) { const dx = b.tx - a.tx, dy = b.ty - a.ty, d = Math.hypot(dx, dy) || 1, f = (d - len) * .05 / d; a.fx += dx * f; a.fy += dy * f; b.fx -= dx * f; b.fy -= dy * f; }
+    for (const n of L) { const m = Math.hypot(n.fx, n.fy), k = Math.min(1, 14 * c / (m || 1)); n.tx += n.fx * k; n.ty += n.fy * k; } }
+  const A = N.filter((n) => !n.near.size), xs = L.map((n) => n.tx), ys = L.map((n) => n.ty), cx = L.length ? (Math.min(...xs) + Math.max(...xs)) / 2 : 0, by = L.length ? Math.max(...ys) + 110 : 0, cols = Math.min(A.length, phone.matches ? 2 : 4), gap = 170;
+  A.forEach((n, i) => { const r = Math.floor(i / cols), inRow = Math.min(cols, A.length - r * cols); n.tx = cx + (i % cols - (inRow - 1) / 2) * gap; n.ty = by + r * 64; n.wasLone = true; }); apart = A.length ? { x: cx, y: by - 36 } : null;
+}
+const slide = () => { if (calm) { N.forEach((n) => { n.x = n.tx; n.y = n.ty; }); return paint(); } const from = N.map((n) => [n.x ?? n.tx, n.y ?? n.ty]), t0 = performance.now(), go = (t) => { const p = Math.min(1, Math.max(0, t - t0) / 420), e = 1 - (1 - p) ** 3; N.forEach((n, i) => { n.x = from[i][0] + (n.tx - from[i][0]) * e; n.y = from[i][1] + (n.ty - from[i][1]) * e; }); paint(); if (p < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); };
+// ---- drawing ----
+const net = $('net'), measure = document.createElement('canvas').getContext('2d'); measure.font = '500 13px system-ui, sans-serif';
+const lab = (s) => s.length > 26 ? s.slice(0, 25).trimEnd() + '…' : s;
+function build() {
+  net.innerHTML = `<g>${E.map(() => '<line class="ln"/>').join('')}</g><text class="apart">Not linked yet</text><g>${N.map((n) => `<g class="pt" role="button" tabindex="-1" data-i="${n.i}" aria-label="${esc(n.name)}, ${n.near.size ? plural(n.near.size, 'link') : 'not linked'}"><circle class="hit" r="22"/><circle class="ring" r="${R(n) + 5}"/><circle class="dot" r="${R(n)}"/></g>`).join('')}</g><g class="labs">${N.map((n) => `<text>${esc(lab(n.name))}</text>`).join('')}</g>`;
+  const g = net.querySelectorAll('.pt'), l = net.querySelectorAll('.ln'); N.forEach((n, i) => { n.el = g[i]; n.r = 0; n.t = net.querySelector('.labs').children[i]; n.dot = g[i].querySelector('.dot'); n.ring = g[i].querySelector('.ring'); n.w = measure.measureText(lab(n.name)).width + 14; }); E.forEach((e, i) => { e.el = l[i]; }); $('lonen').textContent = N.filter((n) => !n.near.size).length;
+}
+const lit = () => q ? new Set(N.filter((n) => ui.matches(`${n.name} ${n.body}`, q))) : lone ? new Set(N.filter((n) => !n.near.size)) : sel ? new Set([sel, ...sel.near]) : null;
+const small = () => Math.min(1, Math.max(.42, V.k * 1.100));   // far away the points shrink too
+const sx = (n) => n.x * V.k + V.x, sy = (n) => n.y * V.k + V.y;
+function paint() {
+  const on = lit(); net.classList.toggle('is-focus', !!on); net.classList.toggle('is-many', N.length > 60 && !on);
+  for (const e of E) { const [a, b] = e; e.el.setAttribute('x1', sx(a)); e.el.setAttribute('y1', sy(a)); e.el.setAttribute('x2', sx(b)); e.el.setAttribute('y2', sy(b)); e.el.classList.toggle('is-near', !!sel && !q && !lone && (a === sel || b === sel)); }
+  // names: the chosen note and its neighbours first, then those with most links; a name that would lie on another waits until you go closer
+  const f = small(), { w: W1, h: H1 } = area(), boxes = N.filter((n) => !on || on.has(n)).map((n) => { const r = R(n) * f; return [sx(n) - r, sy(n) - r, sx(n) + r, sy(n) + r, n]; }); if (apart) { const ax = apart.x * V.k + V.x, ay = apart.y * V.k + V.y; boxes.push([ax - 50, ay - 14, ax + 50, ay + 5, 0, 1]); }
+  const order = [...N].sort((a, b) => (b === sel) - (a === sel) || (b === over) - (a === over) || (on ? on.has(b) - on.has(a) : 0) || b.near.size - a.near.size || a.i - b.i);
+  for (const n of order) { const x = sx(n), y = sy(n), r = R(n) * f, w = n.w * (n === sel ? 1.080 : 1);
+    // below, above, right, left: the first place where the name lies on nothing
+    const spots = [[x - w / 2, y + r + 2, 0, r + 16, 'middle'], [x - w / 2, y - r - 20, 0, -r - 7, 'middle'], [x + r + 1, y - 9, r + 7, 4.500, 'start'], [x - r - 1 - w, y - 9, -r - 7, 4.500, 'end']].map(([l, t, ...at]) => [l, t, l + w, t + 18, n, at]);
+    const hub = N.length > 60 && !on && order.indexOf(n) < 10, spot = !on || on.has(n) || n === over ? spots.find((c) => c[0] > 0 && c[2] < W1 && c[1] > 0 && !boxes.some((b) => b[4] !== n && !(hub && !b[5]) && c[0] < b[2] && c[2] > b[0] && c[1] < b[3] && c[3] > b[1])) : null, show = !!spot || n === sel || n === over, put = spot || spots[0]; if (show) boxes.push(put);
+    const [lx, ly, side] = put[5]; n.t.setAttribute('x', lx); n.t.setAttribute('y', ly); n.t.setAttribute('text-anchor', side); if (n.r !== r) { n.r = r; n.dot.setAttribute('r', r); n.ring.setAttribute('r', r + 5); }
+    n.el.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`); n.t.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`); n.t.classList.toggle('no-label', !show); n.t.classList.toggle('is-sel', n === sel); n.el.classList.toggle('is-near', !!on && on.has(n)); n.el.classList.toggle('is-sel', n === sel && !q && !lone); n.el.classList.toggle('is-open', open.includes(n)); n.el.setAttribute('tabindex', n.i === roving ? 0 : -1); if (n === sel) n.el.setAttribute('aria-current', 'true'); else n.el.removeAttribute('aria-current'); }
+  const t = net.querySelector('.apart'); t.style.display = apart ? '' : 'none'; if (apart) { t.setAttribute('x', apart.x * V.k + V.x); t.setAttribute('y', apart.y * V.k + V.y); }
+}
+const area = () => { const r = $('map').getBoundingClientRect(), low = phone.matches && open.length ? .56 : 0; return { w: r.width, h: r.height * (1 - low) }; };
+const goTo = (v) => { if (calm) { V = v; return paint(); } const a = { ...V }, t0 = performance.now(), id = goTo.id = {}; const go = (t) => { if (goTo.id !== id) return; const p = Math.min(1, Math.max(0, t - t0) / 300), e = 1 - (1 - p) ** 3; V = { x: a.x + (v.x - a.x) * e, y: a.y + (v.y - a.y) * e, k: a.k + (v.k - a.k) * e }; paint(); if (p < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); };
+function fit(list = N, now) { const { w, h } = area(), xs = list.map((n) => n.tx), ys = list.map((n) => n.ty), x0 = Math.min(...xs) - 70, x1 = Math.max(...xs) + 70, y0 = Math.min(...ys) - 20, y1 = Math.max(...ys) + 40, top = 64, k = Math.min(1.600, Math.max(.2, Math.min(w / (x1 - x0), (h - top - 56) / (y1 - y0)))), v = { k, x: w / 2 - (x0 + x1) / 2 * k, y: top + (h - top - 56) / 2 - (y0 + y1) / 2 * k }; if (now) { V = v; paint(); } else goTo(v); }
+const showIt = (n) => { const { w, h } = area(), x = n.tx * V.k + V.x, y = n.ty * V.k + V.y; if (x < 90 || x > w - 90 || y < 90 || y > h - 70) goTo({ k: V.k, x: w / 2 - n.tx * V.k, y: (h + 40) / 2 - n.ty * V.k }); else paint(); };
+const zoom = (f, cx, cy) => { goTo.id = null; const { w, h } = area(); cx ??= w / 2; cy ??= h / 2; const k = Math.min(3, Math.max(.2, V.k * f)); V = { k, x: cx - (cx - V.x) * k / V.k, y: cy - (cy - V.y) * k / V.k }; paint(); };
+// ---- the open notes, side by side ----
+const line = (t) => t.split(/(\[\[[^\]]+\]\])/).map((x) => { if (!x.startsWith('[[')) return esc(x); const n = x.slice(2, -2); return `<button class="pl${open.some((o) => o.name === n) ? ' is-open' : ''}" data-go="${esc(n)}">${esc(n)}</button>`; }).join('');
+const clean = (t) => t.replace(/\[\[|\]\]/g, ''), sentence = (n, name) => { const s = clean(n.body.replace(/\n/g, ' ')).split(/(?<=[.!?”]) (?=[“A-Z])/); return (s.find((x) => x.includes(name)) || s[0] || '').trim(); };
+const wide = () => phone.matches ? 1 : innerWidth >= 1080 ? 2 : 1;
+function drawPapers(focus) {
+  const keep = [...document.querySelectorAll('.paper')].map((p) => [p.dataset.i, p.querySelector('.inner').scrollTop]);
+  $('papers').innerHTML = open.map((n, j) => { if (j < open.length - wide() && !phone.matches) return `<button class="spine" data-back="${j}" aria-label="Show ${esc(n.name)} again"><span>${esc(n.name)}</span></button>`;
+    const from = N.filter((m) => m !== n && linksIn(m.body).includes(n.name)), same = N.filter((m) => m !== n && !n.near.has(m) && (clean(n.body).includes(m.name) || clean(m.body).includes(n.name)));
+    return `<article class="paper" data-i="${n.i}" aria-label="${esc(n.name)}"><header>${j ? '<button class="ui-btn ui-btn--ghost ui-btn--icon back" data-x aria-label="Back to the note before"><i data-ui-icon="chevron-left"></i></button>' : ''}<h2 tabindex="-1">${esc(n.name)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-x="${j}" aria-label="Close ${esc(n.name)}"><i data-ui-icon="x"></i></button></header><div class="inner"><p class="age">Last changed ${n.at}</p>${n.body.split('\n').map((t) => `<p>${line(t)}</p>`).join('')}
+    <button class="ui-btn ui-btn--sm" data-ui-menu="linkto" data-from="${n.i}"><i data-ui-icon="link sm"></i>Link to a note</button>
+    <h3>${from.length ? `Linked from ${plural(from.length, 'note')}` : 'No note links here'}</h3>${from.length ? `<ul class="from">${from.map((m) => `<li><button class="fr" data-go="${esc(m.name)}"><b>${esc(m.name)}</b><small>${esc(sentence(m, n.name))}</small></button></li>`).join('')}</ul>` : ''}
+    ${same.length ? `<h3>Same name, not linked</h3>${same.map((m) => `<div class="same"><span>${esc(m.name)}</span><button class="ui-btn ui-btn--sm" data-tie="${m.i}" data-from="${n.i}">Link it</button></div>`).join('')}` : ''}</div></article>`; }).join('');
+  for (const [i, y] of keep) { const p = document.querySelector(`.paper[data-i="${i}"] .inner`); if (p) p.scrollTop = y; } $('app').classList.toggle('has-paper', !!open.length); if (focus) document.querySelector('.paper:last-child h2')?.focus({ preventScroll: true });
+}
+function show(list, focus = true) { const w0 = area().w; open = list; sel = open.at(-1) || null; if (sel) roving = sel.i; drawPapers(focus); V.x += (area().w - w0) / 2; if (sel) { lone = lone && !sel.near.size; $('lone').setAttribute('aria-pressed', lone); showIt(sel); ui.say(`${sel.name}, ${sel.near.size ? plural(sel.near.size, 'link') : 'not linked'}`); } else paint(); }
+const beside = (from, n) => { const at = open.indexOf(n); if (at >= 0) show(open.slice(0, at + 1)); else show([...open.slice(0, open.indexOf(from) + 1), n]); };
+$('papers').addEventListener('click', (e) => { const p = e.target.closest('.paper'), me = p && N[p.dataset.i], b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.go) beside(me, byName(b.dataset.go)); else if (b.dataset.back) show(open.slice(0, +b.dataset.back + 1)); else if ('x' in b.dataset) { const j = b.dataset.x === '' ? open.length - 1 : +b.dataset.x, was = open[j]; show(phone.matches && b.dataset.x !== '' ? [] : open.filter((_, k) => k !== j), true); if (!open.length) was.el.focus({ preventScroll: true }); } else if (b.dataset.tie) tie(me, N[b.dataset.tie]); });
+// ---- a new link: the line appears and the note moves in among the others ----
+function tie(a, b) { const says = clean(a.body).includes(b.name) ? [a, b] : clean(b.body).includes(a.name) ? [b, a] : null, [n, m] = says || [a, b], was = n.body; n.body = says && !linksIn(n.body).includes(m.name) ? n.body.replace(m.name, `[[${m.name}]]`) : `${n.body}\nSee also [[${m.name}]].`; redo(); ui.toast(`${a.name} is linked to ${b.name}`, { action: 'Undo', onAction: () => { n.body = was; redo(); } }); }
+function redo() { edges(); settle(true); build(); if (lone && !N.some((n) => !n.near.size)) lone = false; if (sel?.near.size) { lone = false; $('lone').setAttribute('aria-pressed', false); } slide(); drawPapers(true); if (sel) showIt(sel); }
+let from = null; $('papers').addEventListener('click', (e) => { const b = e.target.closest('[data-ui-menu]'); if (b) from = N[b.dataset.from]; }, true);
+$('linkto').addEventListener('beforetoggle', (e) => { if (e.newState !== 'open' || !sel) return; const me = from || sel; $('linklist').innerHTML = N.filter((n) => n !== me && !me.near.has(n)).sort((a, b) => b.near.size - a.near.size).slice(0, 60).map((n) => `<button class="ui-menu__item" role="menuitem" data-i="${n.i}"><span>${esc(n.name)}</span></button>`).join(''); });
+$('linklist').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; ui.hide($('linkto')); tie(from || sel, N[b.dataset.i]); });
+// ---- moving about ----
+const touch = new Map(); let grab = null, pinch = 0;
+const at = (e) => { const r = net.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+net.addEventListener('pointerdown', (e) => { if (e.button) return; const [x, y] = at(e); touch.set(e.pointerId, [x, y]); net.setPointerCapture(e.pointerId); goTo.id = null; const g = e.target.closest('.pt'); if (touch.size === 1) grab = { x, y, n: g && N[g.dataset.i], far: false }; else { grab = null; const [a, b] = [...touch.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+net.addEventListener('pointermove', (e) => { if (!touch.has(e.pointerId)) return; const [x, y] = at(e), was = touch.get(e.pointerId); touch.set(e.pointerId, [x, y]);
+  if (touch.size === 2) { const [a, b] = [...touch.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); V.x += (x - was[0]) / 2; V.y += (y - was[1]) / 2; zoom(d / (pinch || d), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch = d; return; }
+  if (!grab) return; if (!grab.far && Math.hypot(x - grab.x, y - grab.y) < 5) return; if (!grab.far) { grab.far = true; net.classList.add('is-pan'); }
+  if (grab.n) { grab.n.x = grab.n.tx = (x - V.x) / V.k; grab.n.y = grab.n.ty = (y - V.y) / V.k; } else { V.x += x - was[0]; V.y += y - was[1]; } paint(); });
+const up = (e) => { const g = grab; touch.delete(e.pointerId); net.classList.remove('is-pan'); grab = null; if (e.type === 'pointercancel' || !g || g.far) return; if (!g.n) { if (open.length || sel) show([], false); return; } q = $('q').value = ''; count(); if (e.shiftKey && open.length && !open.includes(g.n)) show([...open, g.n]); else show([g.n]); };
+net.addEventListener('pointerup', up); net.addEventListener('pointercancel', up);
+net.addEventListener('wheel', (e) => { e.preventDefault(); const [x, y] = at(e); zoom(Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * .005), x, y); }, { passive: false });
+$('zin').onclick = () => zoom(1.300); $('zout').onclick = () => zoom(1 / 1.300); $('zall').onclick = () => fit();
+net.addEventListener('focusin', (e) => { const g = e.target.closest('.pt'); if (g) roving = +g.dataset.i; });
+net.addEventListener('keydown', (e) => { const g = e.target.closest('.pt'); if (!g || e.ctrlKey || e.metaKey || e.altKey) return; const n = N[g.dataset.i], d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (d) { let best = null, score = 1e9; for (const m of N) { if (m === n) continue; const dx = m.x - n.x, dy = m.y - n.y, a = dx * d[0] + dy * d[1], o = Math.abs(dx * d[1]) + Math.abs(dy * d[0]); if (a > 0 && a + o * 2.500 < score) { score = a + o * 2.500; best = m; } } if (best) { roving = best.i; paint(); best.el.focus({ preventScroll: true }); showIt(best); } }
+  else if (e.key === 'Enter' || e.key === ' ') { e.shiftKey && open.length && !open.includes(n) ? show([...open, n]) : show([n]); } else if (e.key === '+' || e.key === '=') zoom(1.300); else if (e.key === '-') zoom(1 / 1.300); else if (e.key === '0') fit(); else return; e.preventDefault(); });
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape' || e.defaultPrevented || document.querySelector('.ui-menu:popover-open')) return; if (e.target === $('q') && q) { $('q').value = q = ''; count(); paint(); return; } if (open.length) { const was = open.at(-1); show(open.slice(0, -1)); if (!open.length) was.el.focus({ preventScroll: true }); } });
+const count = () => { const on = q && lit(); $('hits').hidden = !q; if (q) $('hits').textContent = on.size ? `${plural(on.size, 'note')}. Enter opens the first` : 'No note with these words'; };
+const first = () => { const h = [...lit()]; return h.find((n) => n.name.toLowerCase().startsWith(q.toLowerCase())) || h.find((n) => ui.matches(n.name, q)) || h[0]; };
+$('q').oninput = () => { q = $('q').value.trim(); lone = false; $('lone').setAttribute('aria-pressed', false); count(); paint(); const h = q ? [...lit()] : []; if (h.length && h.length < N.length) { const { w, h: hh } = area(); if (h.some((n) => sx(n) < 20 || sx(n) > w - 20 || sy(n) < 60 || sy(n) > hh - 20)) fit(); } };
+$('q').onkeydown = (e) => { if (e.key === 'Enter' && q && lit().size) { const n = first(); q = $('q').value = ''; $('q').dispatchEvent(new Event('input', { bubbles: true })); show([n]); } };
+$('lone').onclick = () => { lone = !lone; q = $('q').value = ''; count(); $('lone').setAttribute('aria-pressed', lone); if (lone) { show([], false); lone = true; $('lone').setAttribute('aria-pressed', true); const l = N.filter((n) => !n.near.size); if (l.length) fit(l); paint(); } else fit(); };
+net.addEventListener('pointerover', (e) => { const g = e.target.closest('.pt'), n = g ? N[g.dataset.i] : null; if (n !== over && !grab) { over = n; paint(); } });
+let W = innerWidth; addEventListener('resize', () => { if (innerWidth !== W) { W = innerWidth; drawPapers(); fit(); } });
+// ---- demo states ----
+function begin(raw, many) { N = raw.map(([name, at, body], i) => ({ i, name, at, body })); edges(); settle(); N.forEach((n) => { n.x = n.tx; n.y = n.ty; }); build(); $('blank').hidden = E.length > 0; fit(N, true); }
+const lots = () => { const a = RAW.map((r) => [...r]); let s = 7; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647; const kinds = ['Order for', 'Call with', 'Idea:', 'Invoice to', 'Visit to', 'Offer for']; for (let i = 0; i < 176; i++) { const to = a[Math.floor(rnd() ** 1.600 * (i < 30 ? 14 : a.length * .5))][0], also = rnd() > .75 ? a[Math.floor(rnd() * a.length)][0] : ''; a.push([`${kinds[i % 6]} ${['Hazel Street', 'Tran Office', 'the florist', 'Moss & Son', 'the library', 'Lee'][i * 7 % 6]} ${i + 1}`, `${i % 28 + 1} November`, rnd() > .94 ? 'Short note without a link.' : `Belongs to [[${to}]].${also ? ` See also [[${also}]].` : ''}`]); } return a; };
+const st = ui.state; if (st === 'many') begin(lots()); else if (st === 'no-links') begin(RAW.slice(20).map((r) => [...r])); else begin(RAW);
+const pick = (...x) => { show(x.map(byName), false); fit(N, true); };
+if (st === 'default') pick('Bellbird Primary School'); if (st === 'side-by-side') pick('Bellbird Primary School', 'Orana Ceramics', 'Spring order');
+if (st === 'not-linked') { show([byName('Window for autumn')], false); lone = true; $('lone').setAttribute('aria-pressed', true); fit(N, true); } if (st === 'search') { $('q').value = q = 'lamps'; count(); paint(); }
+$('showex').onclick = () => { begin(RAW); $('q').focus(); };
+</script>
+</body>
+</html>

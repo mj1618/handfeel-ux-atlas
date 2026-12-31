@@ -3,7 +3,7 @@
 
 A slim line on top says whose site it is, and opens to show how to check the address and the lock.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Councils, tax offices, courts, health services, and banks that are often imitated.

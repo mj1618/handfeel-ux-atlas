@@ -3,7 +3,7 @@
 
 One button switches the same items between picture cards and rows.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: Files, products, homes and projects that some people browse and others look up
@@ -85,6 +85,7 @@ Search and the toggle share the first line of the toolbar, and the toggle shows 
 - [Product list with specs](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
 - Alternative to [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages/table-board-and-calendar-switcher.md) in List pages (index pages): Show the same filtered records as a table, a board or a calendar.
 - Alternative to [File cards with a preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-lists/file-cards-with-preview.md) in File and document lists: A small picture of the first page or photo, with the name below.
+- Alternative to [Facts open under the row (expanding preview)](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/facts-open-under-the-row.md): Press a picture and a wide strip opens under its row, with the large picture, facts and buttons.
 
 ## Tested by agents, not by people
 

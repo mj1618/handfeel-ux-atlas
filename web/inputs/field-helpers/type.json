@@ -3,7 +3,7 @@
   "name": "Fields for hard-to-type things",
   "section": "inputs",
   "job": "Get a number, an address, details or a need right the first time, with little typing.",
-  "summary": "Autofill, contact details, confirm, serial number, split input, network address, help needed, scan and more.",
+  "summary": "Autofill, contact details, confirm, serial number, split input, scan a code, hold near a tag, help needed and more.",
   "usefulness": 52,
   "aka": [
     "confirm email",
@@ -40,7 +40,13 @@
     "IP input",
     "CIDR input",
     "subnet field",
-    "network address field"
+    "network address field",
+    "NFC tap prompt",
+    "tap to scan",
+    "hold near to scan",
+    "NFC scan sheet",
+    "NFC reader",
+    "read a tag"
   ],
   "tags": [
     "forms",
@@ -51,7 +57,8 @@
     "contact",
     "autofill",
     "accessibility",
-    "network"
+    "network",
+    "nfc"
   ],
   "decide": [
     {
@@ -108,6 +115,11 @@
       "if": "An address opens access or sets up a network",
       "use": "network-address-with-range",
       "because": "First, last and how many are read before it is saved. A wrong size is seen at once."
+    },
+    {
+      "if": "The thing carries a tag, and people stand in front of it with a phone",
+      "use": "hold-near-a-tag",
+      "because": "No aiming and no light needed. The sheet shows where to hold the phone and says when it is done."
     }
   ],
   "compare": {
@@ -183,6 +195,12 @@
         "None, a look at the range",
         "Nothing",
         "Good, the range as rows"
+      ],
+      "hold-near-a-tag": [
+        "Nearly all",
+        "Hold still for a second",
+        "A tag on each thing",
+        "Only there"
       ]
     }
   },
@@ -195,7 +213,8 @@
     "Counter \"9 of 16\" in the label or under the box",
     "Preferred way as radio buttons, or as a list when there are more than four",
     "Where the suggestion stands: under the field, in a strip above the keyboard, or in a sheet",
-    "The support question as part of a booking form, or in the profile"
+    "The support question as part of a booking form, or in the profile",
+    "A picture that shows where the reader sits in this very phone: top edge, or middle of the back"
   ],
   "pitfalls": [
     "Asking for everything twice. Keep it for the one answer whose mistake cannot be mended later.",
@@ -211,7 +230,8 @@
     "Boxes without the right autocomplete names, or one address cut into odd parts: autofill then fails or fills the wrong box.",
     "Asking for a diagnosis. Ask what would help, and say who sees the answer.",
     "Asking about help and then not arranging it. Name what happens next beside each answer.",
-    "Taking 10.24.18.7/16 without a word: it opens 65,536 addresses, not one."
+    "Taking 10.24.18.7/16 without a word: it opens 65,536 addresses, not one.",
+    "Saying \"tap the NFC tag\". People knock the phone against it and pull it away too early. Say \"hold near\", name the thing, and say when it is done."
   ],
   "usedIn": [
     "checkouts",
@@ -371,6 +391,22 @@
       "url": "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html",
       "publisher": "Amazon Web Services",
       "howUsed": "Five addresses in each network are kept back by the platform.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "NFC",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/nfc",
+      "publisher": "Apple",
+      "howUsed": "Scanning sheet, say \"hold near\" and \"scan\" instead of \"tap\", one short sentence that names the object, no technical words",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Web NFC API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_NFC_API",
+      "publisher": "MDN",
+      "howUsed": "A web page can read tags that hold a formatted message, in browsers that support it",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1530,6 +1566,131 @@
       "width": "container",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "hold-near-a-tag",
+      "name": "Hold near a tag (NFC scan)",
+      "usefulness": 24,
+      "idea": "A sheet shows where to hold the phone; the sticker is read without aiming, and the number is in the box.",
+      "bestFor": "Registering products, checking equipment in and out, loyalty and staff cards, on a phone and in poor light.",
+      "avoidWhen": "The things carry no tag, or people sit at a computer. A printed code costs nothing, a tag does.",
+      "tradeoffs": {
+        "gains": [
+          "No aiming, no camera, works in the dark and through a case",
+          "About a second for each thing",
+          "A tag still works when a printed label is scratched"
+        ],
+        "costs": [
+          "Every thing needs a tag",
+          "Few computers and not all browsers can read one, so typing has to stay",
+          "People do not know where in the phone the reader sits"
+        ]
+      },
+      "seenIn": [
+        "iOS apps that open the scanning sheet",
+        "Web pages in browsers with Web NFC"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Label, hint that names the thing and the sticker (\"Scan the round sticker on the mixer, or type the number under it\"), box, and a Scan button with a wave sign beside it",
+          "Sheet over the page: title \"Scan the mixer\", close",
+          "A drawing of the thing with its sticker marked, and of the phone with waves at the edge that reads",
+          "A thin progress bar",
+          "One large line that says what to do or what went wrong, and one quiet line of help",
+          "\"Type it instead\"",
+          "Afterwards under the box: \"Read from the sticker: Stand mixer 4.8 L\" and Scan again"
+        ],
+        "flow": [
+          "Press Scan. The sheet comes up and the phone is ready at once",
+          "Hold the phone near the sticker. The drawing moves there, the line changes to \"Keep it there\" and the bar fills in about a second",
+          "A short buzz, a tick on the sticker, \"Got it\" with the name of the thing",
+          "After 0.9 seconds the sheet closes by itself, the number is in the box and the main button has the focus",
+          "In the demo pressing and holding the drawing stands for holding the phone"
+        ],
+        "behaviour": [
+          "Taken away before it is read: \"Moved away too early. Hold it by the sticker until the phone buzzes.\" It goes on listening, no button to try again",
+          "Nothing for 12 seconds: \"Nothing read yet. Take off a thick case, or move the phone slowly over the sticker\"",
+          "Another kind of tag, such as a bank card: it says so, says that nothing was read from it, and goes on listening",
+          "NFC switched off: no sheet, but a note above the main button that says where to turn it on. The box has the focus",
+          "A device without a reader: no Scan button at all, and the hint says where the number is printed",
+          "The reader starts at the press on Scan, never on opening the page",
+          "Closing the sheet stops the reader and changes nothing in the box",
+          "The number read goes through the same check as a typed one: 16 characters"
+        ],
+        "states": [
+          "Default: the sheet is open and waits",
+          "Closed: box and Scan button",
+          "Keep still: the phone is near, the bar fills",
+          "Moved too early",
+          "Nothing yet, after 12 seconds",
+          "Another card",
+          "Read: number and name of the thing",
+          "Switched off",
+          "No reader: only the box"
+        ],
+        "keyboard": [
+          "Enter on Scan opens the sheet, Escape closes it, the focus goes back to Scan",
+          "In the demo: hold Space on the drawing",
+          "Enter in the box registers"
+        ],
+        "phone": "Made for it. The sheet comes from the bottom and leaves the top edge of the phone free, where the reader often is. The words stand above the hand.",
+        "a11y": [
+          "What to do and what went wrong stand in a status line that is read out",
+          "The drawing is hidden from screen readers; the words say the same",
+          "A buzz as well as a tick, so nobody has to look at the screen"
+        ],
+        "copy": [
+          "\"Hold near the round sticker\", not \"Tap the NFC tag\"",
+          "Name the thing: \"Scan the mixer\"",
+          "Say when it is over: \"Got it\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same sheet; on iPhones the system draws it and you write only the sentence."
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "A small card reader on the desk types the number into the box and ends with Enter."
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "A marked spot on the machine: hold the card there, no button to press first."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "The watch is the tag: hold it to the reader and feel a tap when it is read."
+        }
+      ],
+      "alternatives": [
+        "scan-into-field",
+        "serial-number-field",
+        "where-to-find-it"
+      ],
+      "states": [
+        "default",
+        "closed",
+        "keep-still",
+        "moved-too-early",
+        "nothing-yet",
+        "another-card",
+        "read",
+        "switched-off",
+        "no-reader"
+      ],
+      "height": 640,
+      "width": "container",
+      "apps": [
+        "any",
+        "logistics",
+        "commerce"
       ]
     }
   ],

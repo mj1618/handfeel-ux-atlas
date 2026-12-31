@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV maker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } p { margin: 0; } [hidden] { display: none !important; }
+  .frame { display: grid; grid-template-columns: minmax(340px, 5fr) minmax(0, 7fr); min-height: 100vh; }
+  .edit { padding: 24px 24px 64px 32px; display: grid; gap: 24px; align-content: start; grid-template-columns: minmax(0, 1fr); } h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); }
+  .which { display: grid; gap: 6px; } .which > div { display: flex; gap: 8px; } .which .ui-select { flex: 1; min-width: 0; }
+  .part h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .part > header { display: flex; justify-content: space-between; align-items: center; min-height: 36px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+  .rows { list-style: none; margin: 0; padding: 0; } .rows > li { border-bottom: 1px solid var(--line); }
+  .row { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 0; } .row label { flex: 1; min-width: 0; display: flex; gap: 12px; align-items: center; cursor: pointer; } .row .ui-two { min-width: 0; } .row .ui-check { flex: none; } li.is-out .ui-two > span { color: var(--text-muted); }
+  .open { padding: 4px 0 20px 32px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); } .open .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .open .pair > * { min-width: 0; }
+  .pts { display: grid; gap: 8px; } .pt { display: flex; gap: 10px; align-items: center; } .pt .ui-input { flex: 1; min-width: 0; } .foot { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; }
+  .see { background: var(--bg); border-left: 1px solid var(--line); } .see > div { position: sticky; top: 0; max-height: 100vh; overflow: auto; }
+  .bar { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 16px 24px 12px; display: grid; gap: 12px; } .bar .ui-spread { gap: 12px; } .fit { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; min-height: 32px; } .fit .ui-icon { flex: none; } .fit > span { display: flex; gap: 8px; align-items: center; } .fit.is-over > span { color: var(--warn); font-weight: var(--fw-medium); }
+  .pages { padding: 4px 24px 32px; display: grid; gap: 20px; justify-content: center; } .hold { position: relative; overflow: hidden; box-shadow: var(--shadow); }
+  /* the paper: real size, 96 dots to the inch, then scaled to the pane */
+  .a4 { box-sizing: border-box; width: 794px; height: 1123px; max-width: none; padding: 60px 64px; font-size: 15px; line-height: 22px; transform-origin: 0 0; background: var(--surface); color: var(--text); overflow: hidden; border: 0; border-radius: 0; box-shadow: none; }
+  .a4 h3 { margin: 0; font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -.01em; } .a4 .contact { margin: 4px 0 0; color: var(--text-muted); } .a4 .blk { padding-top: 14px; } .a4 h4 { margin: 8px 0 10px; padding-bottom: 4px; border-bottom: 1px solid var(--text); font-size: 15px; line-height: 20px; font-weight: 600; }
+  .a4 .e { display: flex; justify-content: space-between; gap: 16px; } .a4 .e span { color: var(--text-muted); white-space: nowrap; } .a4 ul { margin: 4px 0 0; padding-left: 18px; } .a4 li { margin: 0; overflow-wrap: anywhere; } .a4 p { overflow-wrap: anywhere; }
+  .a4--two { padding: 0; display: grid; grid-template-columns: 236px minmax(0, 1fr); } .a4--two .side { background: var(--surface-2); padding: 60px 24px 40px 32px; } .a4--two .body { padding: 46px 48px 40px 36px; } .a4--two h4 { border: 0; padding: 0; margin-bottom: 4px; } .a4--two .side h3 { font-size: 28px; line-height: 32px; margin-bottom: 20px; } .a4--two .side p { margin: 0 0 4px; overflow-wrap: anywhere; } .a4--two .side h4 { margin-top: 24px; }
+  .a4--compact { padding: 44px 52px; font-size: 12.5px; line-height: 16px; } .a4--compact h3 { font-size: 24px; line-height: 28px; } .a4--compact .blk { padding-top: 8px; } .a4--compact h4 { margin: 4px 0 6px; font-size: 13px; line-height: 16px; } .a4--compact ul { margin-top: 2px; }
+  .phone { display: none; }
+  @media (max-width: 860px) { html { --bar-bottom: 72px; } .frame { display: block; } .edit { padding: 20px 16px 96px; } .see { border: 0; min-height: 100vh; padding-bottom: 80px; } .see > div { position: static; max-height: none; } .bar { padding: 16px; position: static; } .pages { padding: 0 16px 24px; }
+    body:not(.is-see) .see { height: 0; min-height: 0; overflow: hidden; visibility: hidden; padding: 0; } body.is-see .edit { display: none; } .phone { position: fixed; inset: auto 0 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } .phone p { min-width: 0; } .open { padding-left: 0; } .open .pair { grid-template-columns: 1fr; } }
+  @media print { .edit, .bar, .phone { display: none !important; } .frame { display: block; } .see > div { position: static; max-height: none; } .pages { padding: 0; gap: 0; } .hold { box-shadow: none; width: 794px !important; height: 1123px !important; } .a4 { transform: none !important; } }
+</style>
+</head>
+<body>
+<div class="frame">
+  <main class="edit"><h1>Your CV</h1>
+    <div class="which"><label class="ui-label" for="cv">This CV is for</label><div><span class="ui-select"><select id="cv"></select></span><button class="ui-btn ui-btn--lg" type="button" data-ui-dialog="new">New CV</button></div><p class="ui-help" id="tick-h">Tick what this job should see. The rest stays here for the next one.</p></div>
+    <section class="part" aria-labelledby="t-work"><header><h2 id="t-work">Work</h2><button class="ui-btn ui-btn--sm" type="button" data-add="work"><i data-ui-icon="plus sm"></i>Add a job</button></header><ul class="rows" id="work"></ul></section>
+    <section class="part" aria-labelledby="t-edu"><header><h2 id="t-edu">Education</h2><button class="ui-btn ui-btn--sm" type="button" data-add="edu"><i data-ui-icon="plus sm"></i>Add a course</button></header><ul class="rows" id="edu"></ul></section>
+    <section class="part" aria-labelledby="t-skill"><header><h2 id="t-skill">Skills</h2></header><div class="chips" id="skill"></div><form id="skill-f" class="ui-row" style="margin-top:12px"><input class="ui-input" id="skill-n" aria-label="New skill" placeholder="Another skill" autocomplete="off"><button class="ui-btn ui-btn--lg">Add</button></form></section>
+    <section class="part" aria-labelledby="t-me"><header><h2 id="t-me">About you</h2></header><ul class="rows" id="me"></ul></section>
+  </main>
+  <section class="see" aria-label="The finished CV"><div><div class="bar"><div class="ui-spread"><span class="ui-segment" role="group" aria-label="Design" id="design"><button type="button" aria-pressed="true" data-value="classic">Classic</button><button type="button" aria-pressed="false" data-value="two">Two columns</button><button type="button" aria-pressed="false" data-value="compact">Compact</button></span><button class="ui-btn ui-btn--primary" type="button" id="pdf"><i data-ui-icon="download"></i>Download PDF</button></div><div class="fit" id="fit" role="status"></div></div><div class="pages" id="pages"></div></div></section>
+</div>
+<div class="phone"><p class="ui-small" id="fit2"></p><button class="ui-btn ui-btn--lg" type="button" id="flip">See the CV</button></div>
+<dialog class="ui-dialog ui-dialog--sm" id="new" aria-labelledby="new-t"><form id="new-f"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="new-t">New CV from the same facts</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="new-n">Which job is it for?</label><input class="ui-input" id="new-n" placeholder="Team leader, Okafor Accounting" autocomplete="off" autofocus><p class="ui-help">It starts with the same ticks as this one.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Make the CV</button></div></form></dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape; let uid = 0; const id = () => `x${++uid}`;
+  const entry = (t, at, when, pts) => ({ id: id(), t, at, when, pts: pts && pts.map((x) => ({ id: id(), t: x })) });
+  /* The facts: written once, used by every CV */
+  const facts = {
+    me: [{ id: id(), t: 'Office manager with nine years in small firms. I keep the books straight, the diary true and the kitchen stocked.', about: true }],
+    work: [
+      entry('Office manager', 'Pell and Rowe Architects', '2022 to now', ['Run the office for 34 people on two floors', 'Moved 1,200 supplier bills a year from paper to one system', 'Cut late payments from 1 in 5 to 1 in 40', 'Chose and trained two assistants', 'Planned two moves of the whole office, each over one weekend']),
+      entry('Bookkeeper', 'Harbour Bakery', '2019 to 2022', ['Weekly pay for 26 people, always on time', 'Monthly close in three days instead of nine', 'Answered the auditor alone, two years in a row', 'Set up online ordering for 60 cafés and shops']),
+      entry('Front desk and accounts assistant', 'Maple Street Dental', '2017 to 2019', ['Diary for four dentists', 'Took payments and matched them to the bank each evening', 'Wrote the desk handbook that is still in use']),
+      entry('Shop assistant', 'Juniper Café', '2015 to 2017', ['Opened and closed the till', 'Trained new weekend staff'])],
+    edu: [entry('Certificate in accounting', 'Northvale College', '2019'), entry('Diploma of business', 'Northvale College', '2016'), entry('First aid at work', 'Renewed every three years', '2025')],
+    skill: ['Bookkeeping', 'Payroll', 'Spreadsheets', 'Supplier contracts', 'Diary planning', 'Event planning', 'First aid', 'English', 'Hindi'].map((t) => ({ id: id(), t })),
+  };
+  const NAME = 'Priya Raghunathan', CONTACT = ['priya@priyar.example', '(03) 5550 0142', 'Northvale'];
+  const [w1, w2, w3, w4] = facts.work, off = (...x) => new Set(x);
+  /* A CV holds no facts, only what is left out, and the design */
+  const cvs = [{ name: 'Office manager, Lakeside Studio', design: 'classic', off: off(w4.id, w1.pts[1].id, w1.pts[4].id, w2.pts[3].id, facts.edu[1].id, facts.skill[1].id) }, { name: 'Bookkeeper, Okafor Accounting', design: 'two', off: off(w4.id, w1.pts[0].id, w1.pts[3].id, w1.pts[4].id, w3.pts[0].id, facts.edu[2].id, facts.skill[4].id, facts.skill[5].id, facts.skill[6].id) }, { name: 'Everything', design: 'classic', off: off() }];
+  let cv = cvs[0], open = null; const on = (x) => !cv.off.has(x.id);
+  const list = (k) => facts[k].filter(on);
+
+  /* --- paper --- */
+  const ent = (e) => `<div class="e"><b>${esc(e.t || 'Untitled')}</b><span>${esc(e.when)}</span></div><div>${esc(e.at)}</div>${e.pts?.some(on) ? `<ul>${e.pts.filter((p) => on(p) && p.t.trim()).map((p) => `<li>${esc(p.t)}</li>`).join('')}</ul>` : ''}`;
+  function blocks(d) { const out = []; const sec = (h, arr) => arr.forEach((x, i) => out.push([(i ? '' : `<h4>${h}</h4>`) + x[0], x[1]]));
+    if (list('me').length) out.push([`<p>${esc(facts.me[0].t)}</p>`, 'About you']); sec('Work', list('work').map((e) => [ent(e), e.t])); sec('Education', list('edu').map((e) => [ent(e), e.t])); if (d !== 'two' && list('skill').length) sec('Skills', [[`<p>${list('skill').map((s) => esc(s.t)).join(', ')}</p>`, 'Skills']]); return out; }
+  function pagesOf(d) {
+    const two = d === 'two', cls = `ui-paper a4 a4--${d}`, probe = document.createElement('div'); probe.className = cls; probe.setAttribute('aria-hidden', 'true'); probe.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;height:auto'; document.body.append(probe);
+    const head = `<h3>${NAME}</h3><p class="contact">${CONTACT.join('  |  ')}</p>`, side = `<div class="side"><h3>${NAME}</h3>${CONTACT.map((c) => `<p>${c}</p>`).join('')}${list('skill').length ? `<h4>Skills</h4>${list('skill').map((s) => `<p>${esc(s.t)}</p>`).join('')}` : ''}</div>`;
+    const wrap = (inner, first) => (two ? `${first ? side : '<div class="side"></div>'}<div class="body">${inner}</div>` : (first ? head : '') + inner), pages = [[]], html = blocks(d);
+    const tall = () => (two ? probe.querySelector('.body') : probe).scrollHeight;
+    for (const b of html) { const p = pages.at(-1); p.push(b); probe.innerHTML = wrap(p.map((x) => `<div class="blk">${x[0]}</div>`).join(''), pages.length === 1); if (tall() > 1123 && p.length > 1) { p.pop(); pages.push([b]); } }
+    let lines = 0; if (pages.length > 1) { probe.innerHTML = wrap(pages.slice(1).flat().map((x) => `<div class="blk">${x[0]}</div>`).join(''), false); const c = getComputedStyle(two ? probe.querySelector('.body') : probe); lines = Math.max(1, Math.round((tall() - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom)) / parseFloat(c.lineHeight))); }
+    probe.remove(); return { cls, n: pages.length, lines, html: pages.map((p, i) => wrap(p.map((x) => `<div class="blk">${x[0]}</div>`).join(''), !i)) };
+  }
+  let fix = null;
+  function paper() {
+    const r = pagesOf(cv.design), room = Math.max(240, Math.min(794, $('pages').clientWidth - parseFloat(getComputedStyle($('pages')).paddingLeft) * 2)), s = room / 794;
+    $('pages').innerHTML = r.html.map((h, i) => `<div class="hold" role="group" aria-label="Page ${i + 1} of ${r.n}" style="width:${794 * s}px;height:${1123 * s}px"><div class="${r.cls}" style="transform:scale(${s})">${h}</div></div>`).join('');
+    const over = r.n > 1; fix = null; if (over) { if (cv.design !== 'compact' && pagesOf('compact').n === 1) fix = { t: 'Use Compact, it fits', go: () => setDesign('compact') }; else { const last = list('work').at(-1); if (last && list('work').length > 1) fix = { t: `Leave out “${last.t}”`, go: () => { cv.off.add(last.id); all(); } }; } }
+    const text = over ? `${r.n} pages. ${r.lines} ${r.lines === 1 ? 'line runs' : 'lines run'} over the first` : 'Fits on 1 page', f = $('fit'), key = text + (fix?.t || ''); $('fit2').textContent = text;
+    if (f.dataset.key !== key) { f.dataset.key = key; f.classList.toggle('is-over', over); f.innerHTML = `<span>${ui.icon(over ? 'alert' : 'check', 'sm')}${text}</span>${fix ? `<button class="ui-btn ui-btn--sm" type="button" id="fixit">${esc(fix.t)}</button>` : ''}`; }
+  }
+  $('fit').onclick = (e) => { if (e.target.closest('#fixit') && fix) { fix.go(); document.querySelector('#design [aria-pressed=true]').focus(); } };
+  function setDesign(d) { cv.design = d; document.querySelectorAll('#design button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === d)); paper(); }
+  $('design').addEventListener('ui:change', (e) => { cv.design = e.detail.value; paper(); });
+
+  /* --- facts --- */
+  const sub = (e) => [e.at, e.when].filter(Boolean).join(', ') + (e.pts?.length && on(e) && e.pts.some((p) => !on(p)) ? `. ${e.pts.filter(on).length} of ${e.pts.length} points` : '');
+  const field = (e, k, l) => `<div class="ui-field"><label class="ui-label" for="${e.id}-${k}">${l}</label><input class="ui-input" id="${e.id}-${k}" data-e="${e.id}" data-k="${k}" value="${esc(e[k])}" autocomplete="off"></div>`;
+  function rows(k) { $(k).innerHTML = facts[k].map((e) => { const o = open === e.id;
+    return `<li class="${on(e) ? '' : 'is-out'}" data-row="${e.id}"><div class="row"><label><input class="ui-check" type="checkbox" data-tick="${e.id}" ${on(e) ? 'checked' : ''}><span class="ui-two ui-two--wrap"><span data-t>${esc(e.about ? e.t : e.t || 'Untitled')}</span>${e.about ? '' : `<small data-s>${esc(sub(e))}</small>`}</span></label><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-open="${e.id}" aria-expanded="${o}" aria-label="${o ? 'Close' : 'Change'} ${esc(e.about ? 'About you' : e.t || 'Untitled')}">${o ? 'Done' : 'Change'}</button></div>${o ? (e.about ? `<div class="open"><textarea class="ui-textarea" rows="3" data-e="${e.id}" data-k="t" id="${e.id}-t" aria-label="About you">${esc(e.t)}</textarea></div>` : `<div class="open">${field(e, 't', k === 'work' ? 'Job title' : 'Course')}<div class="pair">${field(e, 'at', k === 'work' ? 'Employer' : 'School')}${field(e, 'when', 'When')}</div>${e.pts ? `<div class="pts" role="group" aria-label="What you did">${e.pts.map((p) => `<div class="pt"><input class="ui-check" type="checkbox" data-tick="${p.id}" ${on(p) ? 'checked' : ''} aria-label="Show this point"><input class="ui-input" data-e="${p.id}" data-k="t" value="${esc(p.t)}" aria-label="Point"></div>`).join('')}</div>` : ''}<div class="foot">${e.pts ? `<button class="ui-btn ui-btn--sm" type="button" data-pt="${e.id}">${ui.icon('plus', 'sm')}Add a point</button>` : '<span></span>'}<button class="ui-btn ui-btn--danger-quiet ui-btn--sm" type="button" data-del="${e.id}">Delete from all CVs</button></div></div>`) : ''}</li>`; }).join(''); }
+  const skills = () => { $('skill').innerHTML = facts.skill.map((s) => `<button class="ui-btn ui-btn--toggle ui-btn--sm" type="button" aria-pressed="${on(s)}" data-skill="${s.id}">${on(s) ? ui.icon('check', 'sm') : ''}${esc(s.t)}</button>`).join(''); };
+  const every = () => [...facts.me, ...facts.work, ...facts.work.flatMap((e) => e.pts), ...facts.edu, ...facts.skill], find = (i) => every().find((x) => x.id === i), kindOf = (i) => ['me', 'work', 'edu'].find((k) => facts[k].some((e) => e.id === i || e.pts?.some((p) => p.id === i)));
+  function heads() { document.querySelectorAll('[data-row]').forEach((li) => { const e = find(li.dataset.row), t = li.querySelector('[data-t]'), s = li.querySelector('[data-s]'); li.classList.toggle('is-out', !on(e)); t.textContent = e.t || 'Untitled'; if (s) s.textContent = sub(e); }); }
+  const pick = () => { $('cv').innerHTML = cvs.map((c, i) => `<option value="${i}" ${c === cv ? 'selected' : ''}>${esc(c.name)}</option>`).join(''); };
+  function all() { ['work', 'edu', 'me'].forEach(rows); skills(); setDesign(cv.design); }
+  document.addEventListener('input', (e) => { const x = e.target.dataset?.e; if (x) { find(x)[e.target.dataset.k] = e.target.value; heads(); paper(); } });
+  document.addEventListener('change', (e) => { const x = e.target.dataset?.tick; if (x) { cv.off[e.target.checked ? 'delete' : 'add'](x); heads(); paper(); } });
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.open) { const was = open; open = open === d.open ? null : d.open; ['work', 'edu', 'me'].forEach(rows); if (open) $(`${open}-t`).focus(); else document.querySelector(`[data-open="${was}"]`).focus(); }
+    if (d.skill) { cv.off[cv.off.has(d.skill) ? 'delete' : 'add'](d.skill); skills(); paper(); document.querySelector(`[data-skill="${d.skill}"]`).focus(); }
+    if (d.add) { const n = entry('', '', '', d.add === 'work' ? [''] : null); facts[d.add].unshift(n); cvs.forEach((c) => { if (c !== cv) c.off.add(n.id); }); open = n.id; all(); $(`${n.id}-t`).focus(); }
+    if (d.pt) { const p = { id: id(), t: '' }, q = find(d.pt); q.pts.push(p); rows('work'); document.querySelector(`[data-e="${p.id}"]`).focus(); }
+    if (d.del) { const k = kindOf(d.del), i = facts[k].findIndex((x) => x.id === d.del), [gone] = facts[k].splice(i, 1); open = null; all(); (document.querySelector(`#${k} [data-open]`) ?? document.querySelector(`[data-add="${k}"]`)).focus(); ui.toast(`${gone.t || 'Entry'} deleted from ${cvs.length} CVs`, { action: 'Undo', onAction() { facts[k].splice(i, 0, gone); all(); } }); } });
+  $('skill-f').onsubmit = (e) => { e.preventDefault(); const t = $('skill-n').value.trim(); if (!t) return; const old = facts.skill.find((s) => s.t.toLowerCase() === t.toLowerCase()); if (old) cv.off.delete(old.id); else facts.skill.push({ id: id(), t }); $('skill-n').value = ''; skills(); paper(); };
+  $('cv').onchange = () => { cv = cvs[+$('cv').value]; open = null; all(); ui.say(`CV for ${cv.name}. ${$('fit2').textContent}`); };
+  $('new-f').onsubmit = (e) => { e.preventDefault(); const t = $('new-n').value.trim(); if (!t) { $('new-n').focus(); return; } cv = { name: t, design: cv.design, off: new Set(cv.off) }; cvs.unshift(cv); $('new-n').value = ''; ui.close('new'); pick(); all(); ui.toast('New CV made. Now tick what this job should see'); };
+  $('pdf').onclick = () => { if (window.self === window.top) print(); ui.toast(`CV Priya Raghunathan, ${cv.name}.pdf, ${$('fit2').textContent.startsWith('Fits') ? '1 page' : $('fit2').textContent.split('.')[0]}`); };
+  $('flip').onclick = () => { const s = document.body.classList.toggle('is-see'); $('flip').textContent = s ? 'Back to the facts' : 'See the CV'; paper(); scrollTo(0, 0); };
+  let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; paper(); } });
+
+  if (ui.state === 'other-job') cv = cvs[1]; if (ui.state === 'over-one-page') cv = cvs[2]; if (ui.state === 'editing') open = w1.id;
+  pick(); all(); if (ui.state === 'finished') document.body.classList.add('is-see'), $('flip').textContent = 'Back to the facts', paper();
+  document.fonts?.ready.then(paper);
+});
+</script>
+</body>
+</html>

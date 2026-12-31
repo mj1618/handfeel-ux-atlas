@@ -3,7 +3,7 @@
 
 Customers down, items across, a rule where they meet. An empty cell shows the default it follows.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Return periods, loan rules, prices, fees, delivery times and access by two kinds: customer and item, role and place, plan and country.

@@ -3,7 +3,7 @@
 
 Cards of one size, with picture, name and facts always in the same place.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: Products, projects, templates, courses and people that are chosen by sight

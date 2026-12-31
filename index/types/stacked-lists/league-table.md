@@ -3,7 +3,7 @@
 
 Teams by points with their last five results; thick lines mark who goes up or down.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sports leagues and clubs, office and school tournaments, sales teams who play each other: a season with points and an outcome
@@ -88,3 +88,4 @@ Short form: place, team, played, goal difference, points. "All columns" scrolls 
 - [Bump chart and ribbon chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/places-in-a-ranking.md) in Line charts and trends: Height is the place, so you see who overtook whom; switch to ribbons as wide as the amounts.
 - [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
 - [Live-updating table](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/live-rows.md) in Data tables: Figures change by themselves and are marked; rows only move when you press Sort again.
+- Alternative to [Tournament bracket (knockout)](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/knockout-bracket.md): Pairs meet, the winner moves one column on, and one press follows a team to the final.

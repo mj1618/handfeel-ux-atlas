@@ -3,7 +3,7 @@
   "name": "Security weak spots",
   "section": "data-display",
   "job": "See the known weak spots in your software and fix the most dangerous first.",
-  "summary": "Vulnerability list, fixes by update, security dashboard, score, risk by system, image scan, test report.",
+  "summary": "Vulnerability list, fixes by update, dashboard, score, risk by system, image scan, test report and parts list.",
   "usefulness": 30,
   "aka": [
     "vulnerabilities",
@@ -19,7 +19,16 @@
     "image layers",
     "penetration test report",
     "findings report",
-    "dependency alerts"
+    "dependency alerts",
+    "SBOM",
+    "software bill of materials",
+    "dependency list",
+    "dependency risks",
+    "open source licences",
+    "license compliance",
+    "open source parts",
+    "software parts list",
+    "dependency graph"
   ],
   "tags": [
     "security",
@@ -65,6 +74,11 @@
       "if": "People from outside tested your product and wrote down what they found",
       "use": "penetration-test-report",
       "because": "Each finding needs proof, a fix and a second test, which a table row cannot hold"
+    },
+    {
+      "if": "Lawyers or customers ask what is inside your product and under which licence",
+      "use": "parts-and-licences",
+      "because": "It lists every part, also the harmless ones, and gives the list away as a file."
     }
   ],
   "compare": {
@@ -124,6 +138,13 @@
         "Outside testers and their clients",
         "Hundreds of findings",
         "Small"
+      ],
+      "parts-and-licences": [
+        "How many parts are not allowed",
+        "One open source part",
+        "Licences, questions from customers",
+        "How dangerous a weak spot is",
+        "Medium: needs package and licence data"
       ]
     }
   },
@@ -158,7 +179,8 @@
     "security-settings",
     "table-filters",
     "drawers",
-    "approvals"
+    "approvals",
+    "contracts"
   ],
   "sources": [
     {
@@ -248,6 +270,30 @@
       "product": "",
       "publisher": "OWASP",
       "howUsed": "What a test report holds: a summary, then findings with danger, proof and how to fix them. Basis for penetration-test-report.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Exporting a software bill of materials for your repository",
+      "url": "https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/exporting-a-software-bill-of-materials-for-your-repository",
+      "publisher": "GitHub",
+      "howUsed": "What such a list holds, SPDX as the usual format, CycloneDX as the other",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Dependency list",
+      "url": "https://docs.gitlab.com/user/application_security/dependency_list/",
+      "publisher": "GitLab",
+      "howUsed": "Columns, sorting by licence, and the path by which a part came in",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "License approval policies",
+      "url": "https://docs.gitlab.com/user/compliance/license_approval_policies/",
+      "publisher": "GitLab",
+      "howUsed": "Rules that say which licences need approval",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -974,6 +1020,122 @@
       "width": "full",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "origin": "sourced",
+      "width": "full",
+      "apps": [
+        "any"
+      ],
+      "id": "parts-and-licences",
+      "name": "Software parts list with licences (SBOM)",
+      "usefulness": 28,
+      "height": 800,
+      "idea": "Every open source part you ship: who brought it in, its licence and age, and a list for customers.",
+      "bestFor": "Companies whose customers ask for a parts list, or that must not ship certain licences.",
+      "avoidWhen": "People only want to know what to fix today: start with the weak spots.",
+      "tradeoffs": {
+        "gains": [
+          "Answers a customer's question in a minute instead of a week",
+          "A licence problem is found before the product is sold",
+          "Shows parts nobody looks after any more"
+        ],
+        "costs": [
+          "Hundreds of rows, nearly all of them fine",
+          "Licence data has gaps, and somebody has to decide what is allowed"
+        ]
+      },
+      "seenIn": [
+        "GitHub dependency graph",
+        "GitLab dependency list"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title with the verdict: \"140 open source parts, 2 not allowed\", then how many you chose and how many came along",
+          "Buttons: Licence rules, Give list to a customer (filled)",
+          "Four figures that are also the filter: all parts, licence not allowed, ask first, no release for 2 years",
+          "Search, system, \"Only what we chose\"",
+          "Table: part with version, licence, brought in by, system, last release",
+          "Panel for one part: the licence in one plain sentence, what your rules say, how it got in, whether it is looked after, a field for a reason",
+          "Licence rules: each licence with one sentence, how many parts have it, and Allowed, Ask first or Not allowed",
+          "Give list: for which system and version, as SPDX, CycloneDX or a list to read, Copy link or Download"
+        ],
+        "flow": [
+          "Read how many are not allowed",
+          "Press that figure, open the part",
+          "See which part of yours brought it in",
+          "Ask the team to replace it, or allow it with a reason",
+          "When a customer asks: Give list to a customer, choose the version, download"
+        ],
+        "behaviour": [
+          "Not allowed first, then ask first, then your own choices before what came along, then by name",
+          "A badge only on licences that are not allowed (red) or need a question (amber). The rest is plain text",
+          "No licence found counts as not allowed",
+          "Brought in by names the part you chose, not every step between. The panel shows the way",
+          "Changing a rule changes the list at once",
+          "A reason is needed to allow a part. It stays with the part, for this part only, and can be taken back",
+          "A last release 24 months ago or more is amber",
+          "20 rows, then 40 more at a time",
+          "The list for a customer is made for a version that was shipped, not for today's code. It leaves out weak spots, and says so if a part in it breaks a rule",
+          "A link for a customer ends after 30 days"
+        ],
+        "states": [
+          "default: all parts, two not allowed",
+          "not-allowed: only those",
+          "part-open: one part in the panel",
+          "give: the list for a customer",
+          "old-parts: no release for 2 years",
+          "all-fine: nothing to look at, the list still works",
+          "one-not-read: a system that could not be read is named above the list"
+        ],
+        "keyboard": [
+          "/ goes to the search",
+          "Left and right move between the four figures",
+          "Enter on a name opens the panel, Escape closes it and returns to the row"
+        ],
+        "phone": "Rows turn into cards: name and version, licence at the right, brought in by, age. The four figures scroll sideways. The panel fills the screen.",
+        "a11y": [
+          "The figures are tabs with their number in the name",
+          "Each licence badge is text, the panel says in words that it is not allowed",
+          "After Show more the focus is on the first new row"
+        ],
+        "copy": [
+          "\"What contains it must be given away with its source code\", not \"Strong copyleft\"",
+          "\"Came with stylefold\", not \"Transitive dependency\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "The list to read, with the licence texts, for a contract"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "One command that writes the file and fails when a licence is not allowed"
+        },
+        {
+          "formFactor": "code review",
+          "ref": "",
+          "how": "A note on the change that adds a part with a licence you do not allow"
+        }
+      ],
+      "alternatives": [
+        "vulnerability-list",
+        "fixes-by-update",
+        "container-image-scan",
+        "risk-and-compliance"
+      ],
+      "states": [
+        "default",
+        "not-allowed",
+        "part-open",
+        "give",
+        "old-parts",
+        "all-fine",
+        "one-not-read"
       ]
     }
   ],

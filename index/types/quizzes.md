@@ -4,7 +4,7 @@
 Answer questions, find out what I know, and get better at the rest.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 40 of 100, which is how likely a normal product needs this. Also called: quiz player, exam, online test, test taking, assessment, knowledge check, multiple choice, practice test, flashcards, live quiz, compliance test, certification exam, question navigator, trivia, fill in the blanks, fill in the blank, gap fill, cloze, cloze test, drag the words, missing words, complete the sentence, placement test, level test, adaptive test, skill check, where to start, computerized adaptive testing, find your level.
+10 options, most useful first. Usefulness 40 of 100, which is how likely a normal product needs this. Also called: quiz player, exam, online test, test taking, assessment, knowledge check, multiple choice, practice test, flashcards, live quiz, compliance test, certification exam, question navigator, trivia, fill in the blanks, fill in the blank, gap fill, cloze, cloze test, drag the words, missing words, complete the sentence, placement test, level test, adaptive test, skill check, where to start, computerized adaptive testing, find your level, essay question, written answer feedback, click map question, hotspot question, diagram labelling, occluded image card, pin on image question.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you are not sure whether to show the answer after each question or at the end: **Quiz with instant feedback** (`instant-feedback-quiz`). For practice show it at once. Keep it back only when the result counts, and then use the full test.
 - If the exact word matters: languages, terms, steps of a procedure: **Fill the gaps** (`fill-the-gaps`). The answer stands in its sentence, and one text holds several small answers.
 - If people come with very different knowledge and should not all start at the beginning: **Test that finds your level** (`find-your-level`). Three to nine questions find the place to start, because each answer picks the next question.
+- If the answer is a text of several sentences, and people should get better at writing it: **Long answer with comments** (`long-answer-with-comments`). Comments stand on the words they are about, and the second version starts from them.
+- If people have to know where something is: a part of the body, a machine, a map or a screen: **Point at the picture** (`point-at-the-picture`). They show the place itself. A list of words would only test the name.
 
 ## Compare
 
@@ -28,8 +30,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Full test with question navigator | One, with a map of all | Later, in the result | Yes, until handed in | 15 to 100 questions | Good: the map is a sheet | Yes, made for it |
 | Fill the gaps | One text, several gaps | After Check, gap by gap | Yes, the missed ones | 3 to 10 gaps | Good: press the words | Can, best for practice |
 | Results with targeted practice | Only the missed ones | All at once, with reasons | No, but practise again | 3 to 5 per round | Good | Shows the one that counted |
+| Long answer with comments | One | After somebody has read it | Yes, a second version | 1 to 3 questions | Good: comments open from below | Later, set by a teacher |
 | Test that finds your level | One, picked by your answers | Never, only where to start | No | 3 to 9 questions | Best: one thumb | No, it gives a start |
 | Flashcards | One, without choices | When you ask for it | Undo the last rating | 5 to 20 cards a day | Best: one thumb | No, you judge yourself |
+| Point at the picture | One picture | After you press Check | Yes, until you check | 3 to 10 pictures | Good: numbers instead of lines | Either |
 | Live quiz with a host | One, set by the host | When the host shows it | Until time is up | 4 to 10 questions | Best: the phone is the pad | No, for the group |
 
 ## Options
@@ -59,17 +63,27 @@ The answer goes into the sentence: choose it, type it or drag it. Each gap is ma
 The result lists topics, weakest first. One button starts a short round on that topic. Best for: After any test that can be taken again: courses, certificates, compliance, licence practice. Avoid when: There are fewer than three questions for each topic, or the test decides once and for all.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/results-with-targeted-practice.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/previews/results-with-targeted-practice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/previews/results-with-targeted-practice-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/results-with-targeted-practice.html)
 
-### 6. Test that finds your level (`find-your-level`)
+### 6. Long answer with comments (`long-answer-with-comments`)
+
+Your text comes back with comments on the exact words, and you improve it there. Best for: Essays, open questions and written cases where people should write a better second version. Avoid when: One word or one tick is enough, or nobody has time to read the answers.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/long-answer-with-comments.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/previews/long-answer-with-comments.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/previews/long-answer-with-comments-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/long-answer-with-comments.html)
+
+### 7. Test that finds your level (`find-your-level`)
 
 Questions get harder or easier with each answer until it is clear where you should start. Best for: Language courses, software training and maths, where people arrive with very different knowledge. Avoid when: The result counts, or everybody has to be asked the same. Then use the full test.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/find-your-level.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/previews/find-your-level.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/previews/find-your-level-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/find-your-level.html)
 
-### 7. Flashcards (`flashcards`)
+### 8. Flashcards (`flashcards`)
 
 See a question, recall it, turn the card, say if you knew it. It returns when due. Best for: Facts that must stay for months: terms, vocabulary, rules, product knowledge, medical and legal facts. Avoid when: You need proof of what somebody knows, or the subject is about judging cases rather than recalling facts.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/flashcards.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/previews/flashcards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/previews/flashcards-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/flashcards.html)
 
-### 8. Live quiz with a host (`live-quiz`)
+### 9. Point at the picture (`point-at-the-picture`)
+
+The answer is a place: press the spot, or put the names where they belong. Best for: Anatomy, machines, maps, safety and software: knowing where something is. Avoid when: The words matter more than the place, or the picture cannot be described.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/point-at-the-picture.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/previews/point-at-the-picture.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/previews/point-at-the-picture-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/point-at-the-picture.html)
+
+### 10. Live quiz with a host (`live-quiz`)
 
 A host runs the questions on a big screen, and everybody answers on their own phone. Best for: Training days, classes, all-hands and team calls, to wake people up and start a conversation. Avoid when: People take part at different times, or the result is used to judge anybody.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/live-quiz.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/previews/live-quiz.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/previews/live-quiz-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/live-quiz.html)
@@ -92,6 +106,6 @@ A host runs the questions on a big screen, and everybody answers on their own ph
 
 ## Often used with it
 
-[Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md), [Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Step indicators and steppers](https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators.md), [Form sent and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md), [Surveys](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md), [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md)
+[Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md), [Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Images and captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md), [Step indicators and steppers](https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators.md), [Form sent and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md), [Surveys](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md), [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=quizzes. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.json

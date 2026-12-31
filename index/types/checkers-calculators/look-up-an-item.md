@@ -3,7 +3,7 @@
 
 Type one thing, such as a power bank, and read yes, no or only if for each kind of bag.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A long list of things under fixed rules: luggage, parcels, bins and recycling, expenses, food in pregnancy, what a policy covers.

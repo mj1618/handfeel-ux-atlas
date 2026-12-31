@@ -3,8 +3,8 @@
 
 Show people what is wrong in a form and how to fix it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-8 options, most useful first. Usefulness 90 of 100, which is how likely a normal product needs this. Also called: form errors, inline validation, error summary, field error, form feedback, error message, soft warning, cross-field validation, password requirements, held for review, password checklist, date range error, bulk send errors, duplicate detection, possible duplicates, similar records, save as draft, incomplete record, required to publish, stage required fields, non-blocking warning, validation warning, warning you may ignore, warning that lets you go on, validation vs warning, overridable error, address warning.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: form-validation/say-why-it-is-empty.
+9 options, most useful first. Usefulness 90 of 100, which is how likely a normal product needs this. Also called: form errors, inline validation, error summary, field error, form feedback, error message, soft warning, cross-field validation, password requirements, held for review, password checklist, date range error, bulk send errors, duplicate detection, possible duplicates, similar records, save as draft, incomplete record, required to publish, stage required fields, non-blocking warning, validation warning, warning you may ignore, warning that lets you go on, validation vs warning, overridable error, address warning, confirm missing, mark as missing, missing data reason, not available with reason, reason for missing value, not known, refused to answer, null flavour.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If answers come in over days, but one step needs them all: **Save as draft, required to send** (`save-now-send-later`). A gap holds back Send, never the work done so far.
 - If two answers must agree, such as start and end date: **Cross-field validation** (`rules-between-fields`). Neither is wrong alone, so one message belongs to both.
 - If many rows are sent at once and a few look wrong: **Partial submit with held rows** (`hold-only-the-doubtful`). The good rows go through and nobody waits for the odd ones.
+- If a needed value sometimes does not exist, and others must know why: **Empty with a reason** (`say-why-it-is-empty`). A reason closes the gap for good. A draft only moves it to later.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Save as draft, required to send | Tags at once, errors on Send | On labels and beside Send | Yes, Save works with gaps | Yes | Medium: rules per step |
 | Cross-field validation | When both are filled in | Between the two fields | No | Yes | Medium: repairs per rule |
 | Partial submit with held rows | While the batch runs | List above the table | Yes, for all others | For batches, not forms | High: status per row |
+| Empty with a reason | On Save, for empty fields | In place of the field | Yes, after giving a reason | Yes | Medium: reasons in all reports |
 
 ## Options
 
@@ -73,6 +75,11 @@ When two fields clash, one message joins both and offers ways to settle it. Best
 Good rows are sent; the few that look wrong wait in a list for your answer. Best for: Batches of invoices, payments, messages or imported rows where each stands alone. Avoid when: All must succeed together, such as the two halves of a transfer or a payroll file that is sent as one. In the test: The bulk is gone in seconds and only three clear questions are left.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/hold-only-the-doubtful.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-validation/previews/hold-only-the-doubtful.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-validation/previews/hold-only-the-doubtful-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-validation/hold-only-the-doubtful.html)
 
+### 9. Empty with a reason (`say-why-it-is-empty`)
+
+A required field may stay empty once you say why: not known, not asked yet, or did not want to say. Best for: Records that others rely on later: patients, customers, inspections, studies, staff files. Avoid when: The next step cannot work without the value, such as an address for a delivery.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/say-why-it-is-empty.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-validation/previews/say-why-it-is-empty.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-validation/previews/say-why-it-is-empty-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-validation/say-why-it-is-empty.html)
+
 ## Pitfalls
 
 - Checking while somebody is still typing the first time. An email is always wrong until its last letters.
@@ -89,6 +96,7 @@ Good rows are sent; the few that look wrong wait in a list for your answer. Best
 - Showing every record with one common word in its name as a possible duplicate. After a few of those nobody reads the list.
 - An asterisk on every field that some later step needs. People type n/a to get past it.
 - Saving a likely duplicate without a word. Do not block it, but say once more what it matched and offer the way back.
+- No way to say that a value does not exist. People type n/a, 0 or 01/01/1900, and it is counted as real.
 
 ## Test results
 
@@ -123,6 +131,6 @@ Goals:
 
 ## Often used with it
 
-[Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Pay runs and payslips](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md), [Selects](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Field labels, help text and required marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-labels.md)
+[Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Pay runs and payslips](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md), [Selects](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Field labels, help text and required marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-labels.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=form-validation. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.json

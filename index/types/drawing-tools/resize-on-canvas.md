@@ -3,7 +3,7 @@
 
 Hold Alt and drag: sideways for size, up for hardness. Or press the bracket keys.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who paint, retouch or mask for hours.

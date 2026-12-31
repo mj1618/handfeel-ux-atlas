@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather warnings by level and time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .wp { max-width: 1080px; margin: 0 auto; padding: 24px 32px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; } .wp :is(h1, h2, h3, p, ul) { margin: 0; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; } .top h1 { font-size: var(--fs-24); line-height: var(--lh-24); } .top__r { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .axis, .w__h { display: grid; grid-template-columns: 340px minmax(0, 1fr) 20px; gap: 0 20px; align-items: center; } .axis { font-size: var(--fs-13); color: var(--text-muted); } .axis ol { grid-column: 2; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; } .axis li { padding-left: 6px; white-space: nowrap; overflow: hidden; }
+  .list { border-bottom: 1px solid var(--line); } .w { border-top: 1px solid var(--line-press); } .w__h { width: 100%; min-height: 84px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .w__h:hover { background: var(--wash-1); } .w__h:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .w__h > .ui-icon { transition: rotate var(--dur-1); color: var(--text-muted); } .w__h[aria-expanded="true"] > .ui-icon { rotate: 180deg; }
+  .w__n { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 2px 14px; align-items: center; padding: 12px 0; } .w__n b { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); } .w__n small { grid-column: 2; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .w__n .up { display: block; color: var(--bad); font-weight: var(--fw-medium); }
+  .lv { grid-row: 1 / 3; display: grid; justify-items: center; gap: 2px; padding: 6px 4px; border-radius: var(--r-md); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-strong); } .lv svg { width: 26px; height: 24px; } .is-l1 { background: var(--lv1); color: var(--lv-ink); } .is-l2 { background: var(--lv2); color: var(--lv-ink); } .is-l3 { background: var(--lv3); color: var(--lv-paper); }
+  .trk { position: relative; align-self: stretch; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 7)); } .trk span { position: absolute; top: 50%; height: 26px; translate: 0 -50%; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; font-weight: var(--fw-medium); min-width: 4px; } .trk span:first-of-type { border-radius: 6px 0 0 6px; } .trk span:last-of-type { border-radius: 0 6px 6px 0; } .trk span:only-of-type { border-radius: 6px; } .trk u { position: absolute; inset-block: 0; width: 2px; background: var(--text); }
+  .more { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; padding: 4px 0 24px 92px; } .more h3 { font-size: var(--fs-14); font-weight: var(--fw-strong); margin-bottom: 4px; } .more ul { padding-left: 18px; } .more li { padding: 2px 0; } .more__p { grid-column: 1 / -1; font-size: var(--fs-13); color: var(--text-muted); }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); } .key i { display: inline-block; width: 14px; height: 14px; margin-right: 6px; border-radius: 3px; vertical-align: -2px; } .example { font-size: var(--fs-13); color: var(--text-muted); }
+  .cl { display: none; font-style: normal; } .cl i { font-style: normal; }
+  @media (max-width: 760px) { .wp { padding: 16px 16px 32px; } .top__r { width: 100%; } .top .ui-segment { flex: 1; } .top .ui-segment button { flex: 1; } .axis, .w__h { grid-template-columns: minmax(0, 1fr) 20px; } .axis { display: none; } .w__n { padding: 12px 0 6px; grid-template-columns: 68px minmax(0, 1fr); gap: 2px 12px; } .w__h > .trk { grid-column: 1 / -1; grid-row: 2; height: 40px; margin-bottom: 10px; } .trk span { height: 18px; top: 12px; font-size: 0; } .trk u { bottom: 16px; } .w__h > .ui-icon { grid-column: 2; grid-row: 1; } .cl { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); position: absolute; inset: auto 0 0; font-size: 12px; line-height: 14px; color: var(--text-muted); } .cl i { padding-left: 4px; } .more { grid-template-columns: minmax(0, 1fr); padding-left: 0; } }
+</style>
+</head>
+<body>
+<main class="wp"><header class="top"><div><h1 id="h"></h1><p class="ui-muted" id="lead"></p></div><div class="top__r"><span class="ui-segment" role="group" aria-label="Area" id="area"><button aria-pressed="true" data-value="mine">Harrow Bay</button><button aria-pressed="false" data-value="all">All areas</button></span><button class="ui-btn ui-btn--toggle" id="bell" data-ui-press aria-pressed="false"><i data-ui-icon="bell"></i>Tell me</button></div></header>
+  <div id="note"></div><div><div class="axis" id="axis" aria-hidden="true"><ol id="days"></ol></div><div class="list" id="list"></div><div class="ui-empty" id="none" hidden><i data-ui-icon="sun"></i><h2 class="ui-title">No warnings for Harrow Bay</h2><p>Checked today at 10:05 am. The next forecast comes at 4 pm.</p><div class="ui-empty__actions"><button class="ui-btn" id="others">See other areas</button></div></div></div>
+  <ul class="key" aria-label="What the levels mean"><li><i class="is-l1"></i><b>Yellow</b> be careful</li><li><i class="is-l2"></i><b>Amber</b> be ready to change plans</li><li><i class="is-l3"></i><b>Red</b> act now, danger to life</li></ul>
+  <p class="example">Example data for an invented town, not real warnings.</p></main>
+<script>
+/* The colours of the levels mean the same in every theme, so they do not come from the theme. */
+for (const [k, v] of Object.entries({ "--lv1": [250, 214, 80], "--lv2": [240, 150, 50], "--lv3": [186, 28, 44], "--lv-ink": [34, 22, 0], "--lv-paper": [255, 255, 255] })) document.documentElement.style.setProperty(k, `rgb(${v})`);
+const $ = (id) => document.getElementById(id), esc = ui.escape, st = ui.state, today = ui.date.today(), NOW = 10;
+/* Hours count from midnight today. seg: [from, to, level]. The level of a warning is its highest. */
+let W = [
+  { id: 'heat', area: 'Harrow Bay', kind: 'Extreme heat', seg: [[108, 131, 1], [131, 139, 3], [139, 146, 1]], up: 'Raised from Amber at 9:10 am', may: ['Up to 38°, and no cooler than 25° at night', 'Heat stroke, above all for old people and small children', 'Trains run slower, power may fail'], act: ['Stay inside or in the shade from 11 am to 7 pm', 'Look in on people who live alone', 'Move outdoor work to before 9 am'] },
+  { id: 'wind', area: 'Harrow Bay', kind: 'Strong wind', seg: [[130, 141, 2]], may: ['Gusts up to 75 km/h from the north', 'Branches and loose things fly about', 'Fires spread fast'], act: ['Tie down or bring in what stands outside', 'Light no fires and no barbecues', 'Park away from trees'] },
+  { id: 'storm', area: 'Harrow Bay', kind: 'Thunderstorms', seg: [[157, 161, 1]], may: ['Heavy rain in a short time, some hail', 'Water on low roads'], act: ['Plan outdoor things for the morning', 'Do not drive through water'] },
+  { id: 'rain', area: 'Pellrowe', kind: 'Heavy rain', seg: [[14, 21, 2]], may: ['Up to 60 mm in six hours', 'The river road may be closed'], act: ['Take the upper road this afternoon', 'Move cars and stock out of cellars'] },
+  { id: 'surf', area: 'Eastmere', kind: 'Dangerous surf', seg: [[6, 33, 1]], may: ['Waves up to 3 metres on the open beach'], act: ['Swim only inside the bay', 'Stay off the rocks'] }];
+if (st === 'got-worse') W[1] = { ...W[1], seg: [[126, 130, 1], [130, 134, 2], [134, 138, 3], [138, 142, 1]], up: 'Raised from Amber at 10:01 am' };
+let all = st === 'all-areas', open = new Set(['heat']); const LV = ['', 'Yellow', 'Amber', 'Red'];
+const peak = (w) => Math.max(...w.seg.map((s) => s[2])), clock = (h) => { const k = ((h % 24) + 24) % 24; return k === 0 ? 'midnight' : k === 12 ? 'noon' : `${k % 12} ${k < 12 ? 'am' : 'pm'}`; }, day = (h) => { const i = Math.floor(h / 24), d = ui.date.addDays(today, i); return i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : ui.date.DAYS[d.getDay()].slice(0, 3); };
+const span = (a, b) => Math.floor(a / 24) === Math.floor(b / 24) ? `${day(a)}, ${clock(a)} to ${clock(b)}` : `${day(a)} ${clock(a)} to ${day(b).toLowerCase() === 'tomorrow' ? 'tomorrow' : day(b)} ${clock(b)}`;
+const when = (w) => { const t = peak(w), s = w.seg.find((x) => x[2] === t), a = w.seg[0][0], b = w.seg.at(-1)[1]; return w.seg.length === 1 ? span(a, b) : `${LV[t]}: ${span(s[0], s[1])}`; };
+const sign = (n) => `<svg viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2.500 24.500 22h-23z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>${Array.from({ length: n }, (_, i) => `<path d="M${13 + (i - (n - 1) / 2) * 4} 12v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`).join('')}</svg>`;
+function draw() {
+  const l = (st === 'none' ? W.slice(3) : W).filter((w) => all || w.area === 'Harrow Bay').sort((a, b) => peak(b) - peak(a) || a.seg[0][0] - b.seg[0][0]), keep = document.activeElement?.dataset?.w;
+  $('h').textContent = all ? 'Weather warnings' : 'Warnings for Harrow Bay'; $('lead').textContent = l.length ? `${l.length} in the next seven days. ${st === 'offline' ? 'From 7:00 am.' : 'Updated today, 10:05 am.'}` : 'Nothing in the next seven days.';
+  $('none').hidden = l.length > 0; $('axis').hidden = $('list').hidden = !l.length; document.querySelector('.key').hidden = !l.length;
+  $('days').innerHTML = Array.from({ length: 7 }, (_, i) => `<li>${day(i * 24 + 1).replace('Tomorrow', 'Tue')}</li>`).join('');
+  $('list').innerHTML = l.map((w) => { const t = peak(w), o = open.has(w.id); return `<section class="w"><button class="w__h" type="button" data-w="${w.id}" aria-expanded="${o}" aria-controls="m-${w.id}"><span class="w__n"><span class="lv is-l${t}">${sign(t)}${LV[t]}</span><b>${esc(w.kind)}${all ? `, ${esc(w.area)}` : ''}</b><small>${when(w)}${w.up ? ` <span class="up">${w.up}</span>` : ''}</small></span><span class="trk" role="img" aria-label="${w.seg.map((s) => `${LV[s[2]]} ${span(s[0], s[1])}`).join(', then ')}">${w.seg.map((s) => `<span class="is-l${s[2]}" style="left:${s[0] / 1.68}%;width:${(s[1] - s[0]) / 1.68}%">${s[1] - s[0] > 14 ? LV[s[2]] : ''}</span>`).join('')}<u style="left:${NOW / 1.68}%"></u><em class="cl" aria-hidden="true">${Array.from({ length: 7 }, (_, i) => `<i>${i ? day(i * 24 + 1).replace('Tomorrow', 'Tue') : 'Now'}</i>`).join('')}</em></span>${ui.icon('chevron-down', 'sm')}</button>
+    <div class="more" id="m-${w.id}" ${o ? '' : 'hidden'}><div><h3>What it may do</h3><ul>${w.may.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>What to do</h3><ul>${w.act.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>${w.seg.length > 1 ? `<p class="more__p">${w.seg.map((s) => `${LV[s[2]]}: ${span(s[0], s[1])}`).join('. ')}.</p>` : ''}</div></section>`; }).join('');
+  if (keep) document.querySelector(`[data-w="${keep}"]`)?.focus({ preventScroll: true });
+}
+$('list').onclick = (e) => { const b = e.target.closest('[data-w]'); if (!b) return; const id = b.dataset.w, o = !open.has(id); o ? open.add(id) : open.delete(id); b.setAttribute('aria-expanded', o); $('m-' + id).hidden = !o; };
+const area = (v) => { all = v; document.querySelectorAll('#area button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.value === 'all') === v)); draw(); };
+$('area').addEventListener('ui:change', (e) => { all = e.detail.value === 'all'; draw(); }); $('others').onclick = () => { area(true); document.querySelector('[data-w]').focus(); };
+$('bell').addEventListener('click', () => setTimeout(() => ui.toast($('bell').getAttribute('aria-pressed') === 'true' ? 'We tell you about new warnings and when a level goes up in Harrow Bay.' : 'You get no messages about warnings.')));
+if (st === 'got-worse') { open = new Set(['wind']); $('note').innerHTML = `<div class="ui-alert ui-alert--bad"><i data-ui-icon="trend-up"></i><div class="ui-alert__body"><p class="ui-alert__title">Strong wind on Saturday is now Red</p><p>It was Amber until 10:01 am. The worst is expected from 2 to 6 pm.</p></div></div>`; }
+if (st === 'offline') $('note').innerHTML = `<div class="ui-alert ui-alert--warn"><i data-ui-icon="offline"></i><div class="ui-alert__body"><p class="ui-alert__title">No connection since 7:00 am</p><p>There may be newer warnings. In danger, listen to the radio.</p></div></div>`;
+$('note').hidden = !$('note').innerHTML; if (all) area(true); else draw();
+</script>
+</body>
+</html>

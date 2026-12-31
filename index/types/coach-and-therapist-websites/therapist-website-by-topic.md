@@ -72,6 +72,6 @@ One sentence under the other, all six on the first screen. On the topic page the
 ## Also consider
 
 - [Therapist website](https://mj1618.github.io/handfeel-ux-atlas/index/types/coach-and-therapist-websites/therapist-website.md): Who she is, what she helps with, and three times for a free first talk.
-- [Tell us what happened](https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites/tell-us-what-happened.md) in Websites for lawyers, accountants and consultants: One text box: write what happened, see who can help, by when, and what it costs.
+- [Tell us what happened](https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites/tell-us-what-happened.md) in Websites for lawyers, accountants and advisers: One text box: write what happened, see who can help, by when, and what it costs.
 - [What do you need today?](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/what-do-you-need-today.md) in Clinic, hospital, vet and pharmacy websites: Eight big buttons for what patients come for: book, prescription, results, sick note and more.
 - [Contact by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report without a name, come back with a code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } p { margin: 0; } [hidden] { display: none !important; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); text-wrap: balance; } h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 32px 24px 64px; }
+  .start { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; align-items: start; }
+  .main { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); } .main .ui-fields { gap: 20px; } .lead { margin-top: 4px; color: var(--text-muted); }
+  .back { display: grid; gap: 16px; padding-left: 32px; border-left: 1px solid var(--line); grid-template-columns: minmax(0, 1fr); } .back h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .back .ui-input, .code { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .one { max-width: 600px; display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+  .slip { padding: 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); display: grid; gap: 16px; } .code { font-size: 32px; line-height: 44px; font-weight: var(--fw-strong); display: flex; flex-wrap: wrap; gap: 0 20px; }
+  .slip .ui-dl { margin: 0; }
+  .talk { display: grid; gap: 12px; } .msg { padding: 12px 16px; border-radius: var(--r-md); background: var(--surface-2); max-width: 88%; justify-self: start; overflow-wrap: anywhere; } .msg.is-me { justify-self: end; background: var(--wash-accent); } .msg small { display: block; margin-bottom: 2px; font-size: var(--fs-13); color: var(--text-muted); }
+  .files { display: flex; flex-wrap: wrap; gap: 8px; } .files:empty { display: none; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 24px; font-weight: var(--fw-strong); }
+  @media (max-width: 860px) { .start { grid-template-columns: minmax(0, 1fr); gap: 32px; } .back { padding: 24px 0 0; border-left: 0; border-top: 1px solid var(--line); } }
+  @media (max-width: 480px) { .wrap { padding: 16px 16px 40px; } .code { font-size: 24px; line-height: 36px; gap: 0 14px; } .slip { padding: 16px; } .go { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>Harrow Street, speak up</span><button class="ui-btn ui-btn--sm" type="button" id="leave" data-ui-tip="Clears this page and opens the weather" data-ui-tip-side="bottom">Leave now</button></div>
+
+  <div class="start" id="v-start">
+    <main class="main"><div><h1 tabindex="-1" id="h-start">Report something without your name</h1><p class="lead">We do not ask who you are. You get a code to come back with.</p></div>
+      <form class="ui-fields" id="f" novalidate>
+        <div class="ui-field"><label class="ui-label" for="kind">What is it about?</label><span class="ui-select"><select id="kind"><option value="">Choose</option><option>Money or goods going missing</option><option>False invoices or records</option><option>Bullying or harassment</option><option>Unsafe work</option><option>Something else</option></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="what">What happened?</label><textarea class="ui-textarea" id="what" rows="5" aria-describedby="what-h"></textarea><p class="ui-help" id="what-h">Say where, when and who. Leave out what only you can know.</p>
+          <div class="ui-alert ui-alert--warn" id="trace" role="status" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" id="trace-t"></p><p>Whoever reads the report sees it.</p></div><button class="ui-btn ui-btn--sm" type="button" id="trace-out">Take it out</button></div></div>
+        <div class="ui-field"><label class="ui-label" for="file">Files <span class="ui-label__hint">Optional</span></label><label class="ui-drop ui-drop--sm"><i data-ui-icon="paperclip"></i><b>Add photos or papers</b><input type="file" multiple id="file" aria-describedby="file-h"></label><p class="ui-help" id="file-h">We remove the place, the author and the device name from every file.</p><div class="files" id="files"></div></div>
+      </form><div><button class="ui-btn ui-btn--primary ui-btn--xl go" type="button" id="send">Send and get my code</button></div></main>
+    <form class="back" id="b" novalidate><div><h2>Already sent a report?</h2><p class="ui-muted">See our questions, answer them, read the outcome.</p></div>
+      <div class="ui-field"><label class="ui-label" for="code">Your code</label><input class="ui-input" id="code" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="0000 0000 0000 0000"></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--lg" id="open">Open my report</button><button class="ui-btn ui-btn--link" type="button" id="sample">Use an example code</button></div></form>
+  </div>
+
+  <main class="one" id="v-code" hidden><div><h1 tabindex="-1" id="h-code">Your report is in. Write down this code</h1><p class="lead">It is the only way back. We cannot send it again, because we do not know who you are.</p></div>
+    <div class="slip"><div class="code" id="new" role="text"></div><div class="ui-row ui-row--wrap"><button class="ui-btn" type="button" id="copy"><i data-ui-icon="copy"></i>Copy</button><button class="ui-btn" type="button" id="print"><i data-ui-icon="printer"></i>Print</button></div></div>
+    <p><b>Come back on Monday 4 January.</b> By then somebody has read it, and may have a question for you.</p>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="kept" aria-describedby="kept-e"><span>I have kept the code</span></label><p class="ui-error" id="kept-e" hidden><i data-ui-icon="alert sm"></i><span>Keep the code first. Without it you cannot come back.</span></p>
+    <div><button class="ui-btn ui-btn--primary ui-btn--xl go" type="button" id="finish">Finish</button></div></main>
+
+  <main class="one" id="v-case" hidden><div><h1 tabindex="-1" id="h-case"></h1><p class="lead" id="case-l"></p></div>
+    <div id="out" class="ui-alert ui-alert--good" hidden><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">What we found</p><p>Two people signed for goods that never came. They no longer order goods, and every delivery is now counted by two people.</p></div></div>
+    <section class="talk" id="talk" aria-label="Report and messages"></section>
+    <form id="r" class="ui-stack" novalidate><div class="ui-field"><label class="ui-label" for="reply" id="reply-l">Your answer</label><textarea class="ui-textarea" id="reply" rows="3"></textarea></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" id="answer">Send answer</button><button class="ui-btn ui-btn--lg" type="button" id="shut">Close my report</button></div></form>
+    </main>
+
+  <main class="one" id="v-gone" hidden><div><h1 tabindex="-1" id="h-gone">Nothing is left on this page</h1><p class="lead">The report and the code are cleared from this browser. In the real thing you would now see the weather.</p></div><div><button class="ui-btn ui-btn--lg" type="button" id="restart">Back to the start</button></div></main>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const group = (d) => d.replace(/\D/g, '').slice(0, 16).replace(/(\d{4})(?=\d)/g, '$1 ');
+  const REPORT = 'Boxes of coffee are signed for on Tuesday evenings but never reach the stock room. The delivery slips from 8 and 15 December say 12 boxes. I counted 9 both times.';
+  const ASK = 'Thank you. Do you know who signed the slip on 15 December? “I do not know” helps too.';
+  /* What the business holds, by code. A code is never kept in the address or in the browser. */
+  const store = {
+    4827193655027714: { kind: 'Money or goods going missing', stage: 'question', log: [['me', 'You, Mon 21 December', REPORT], ['us', 'Case reader, today, 9:20 am', ASK]] },
+    9051442730861192: { kind: 'Money or goods going missing', stage: 'closed', log: [['me', 'You, Mon 21 December', REPORT], ['us', 'Case reader, Wed 23 December', ASK], ['me', 'You, Thu 24 December', 'It was the evening team. I did not see the name.']] },
+  };
+  let now = null, files = [], tries = 0;
+  const show = (v, quiet) => { ['start', 'code', 'case', 'gone'].forEach((x) => { $(`v-${x}`).hidden = x !== v; }); $('leave').hidden = v === 'gone'; if (!quiet) { scrollTo(0, 0); $(`h-${v}`).focus(); ui.settle($(`v-${v}`)); } };
+  function fault(input, text) { const id = `${input.id}-e`, f = input.closest('.ui-field'); let p = $(id); if (!text) { p?.remove(); input.removeAttribute('aria-invalid'); return false; }
+    if (!p) { p = document.createElement('p'); p.className = 'ui-error'; p.id = id; f.append(p); const had = input.getAttribute('aria-describedby') || ''; if (!had.includes(id)) input.setAttribute('aria-describedby', `${had} ${id}`.trim()); }
+    p.innerHTML = `${ui.icon('alert', 'sm')}<span>${text}</span>`; input.setAttribute('aria-invalid', 'true'); return true; }
+
+  /* Things in the text that point to the writer: email, phone, "my name is" */
+  const TRACES = [[/[^\s@]+@[^\s@]+\.[a-z]{2,}/i, 'an email address'], [/(?:\+?\d[\s-]?){8,}/, 'a phone number'], [/\b(?:my name is|this is)\s+[A-Z][\w'’-]+(?:\s+[A-Z][\w'’-]+)?/i, 'your name']];
+  const trace = () => { const t = $('what').value; for (const [re, name] of TRACES) { const m = t.match(re); if (m) return { m: m[0], name }; } return null; };
+  function look() { const t = trace(); $('trace').hidden = !t; if (t) { const s = `Your text has ${t.name} in it: ${t.m.trim()}`; if ($('trace-t').textContent !== s) $('trace-t').textContent = s; } }
+  $('what').addEventListener('input', () => { if ($('what').value.trim()) fault($('what'), ''); if (!trace()) look(); }); $('what').addEventListener('change', () => setTimeout(look, 200));
+  $('trace-out').onclick = () => { const t = trace(); if (t) ui.write($('what'), $('what').value.replace(t.m, t.m.endsWith(' ') ? '(left out) ' : '(left out)')); look(); $('what').focus(); };
+  $('kind').onchange = () => fault($('kind'), '');
+  $('file').onchange = () => { files.push(...[...$('file').files].map((_, i) => `File ${files.length + i + 1}`)); $('file').value = ''; drawFiles(); };
+  function drawFiles() { $('files').innerHTML = files.map((n, i) => `<span class="ui-token">${n}, cleaned<button type="button" data-i="${i}" aria-label="Remove ${n}">${ui.icon('x', 'sm')}</button></span>`).join(''); }
+  $('files').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) { files.splice(+b.dataset.i, 1); drawFiles(); $('file').focus(); } };
+
+  $('f').onsubmit = (e) => { e.preventDefault(); send(); }; $('send').onclick = send;
+  function send() {
+    const bad = [fault($('kind'), $('kind').value ? '' : 'Choose what it is about.') && $('kind'), fault($('what'), $('what').value.trim() ? '' : 'Write what happened. One sentence is enough.') && $('what')].filter(Boolean);
+    if (bad.length) { bad[0].focus(); return; } if ($('send').getAttribute('aria-busy')) return; $('send').setAttribute('aria-busy', 'true');
+    setTimeout(() => { $('send').removeAttribute('aria-busy'); const c = [...crypto.getRandomValues(new Uint8Array(16))].map((n) => n % 10).join(''); store[c] = { kind: $('kind').value, stage: 'new', log: [['me', 'You, just now', $('what').value.trim() + (files.length ? ` (${files.length} ${files.length === 1 ? 'file' : 'files'})` : '')]] }; code(c); }, 600);
+  }
+  function code(c, quiet) { $('new').innerHTML = group(c).split(' ').map((x) => `<span>${x}</span>`).join(''); $('new').setAttribute('aria-label', `Code: ${group(c)}`); $('copy').setAttribute('data-ui-copy', group(c)); $('kept').checked = false; $('kept-e').hidden = true; show('code', quiet); }
+  $('print').onclick = () => { if (window.self === window.top) print(); else ui.toast('The slip with the code goes to the printer'); };
+  $('kept').onchange = () => { $('kept-e').hidden = true; $('kept').removeAttribute('aria-invalid'); };
+  $('finish').onclick = () => { if (!$('kept').checked) { $('kept-e').hidden = false; $('kept').setAttribute('aria-invalid', 'true'); $('kept').focus(); return; } clear(); show('start'); ui.toast('Finished. This page has forgotten your report'); };
+  function clear() { now = null; files = []; drawFiles(); ['kind', 'what', 'code', 'reply'].forEach((k) => { $(k).value = ''; }); ['kind', 'what', 'code', 'reply'].forEach((k) => fault($(k), '')); look(); $('new').textContent = ''; $('copy').removeAttribute('data-ui-copy'); $('talk').textContent = ''; }
+
+  $('code').addEventListener('input', (e) => { if (e.inputType?.startsWith('history')) return; const i = $('code'), at = i.value.slice(0, i.selectionStart).replace(/\D/g, '').length, t = group(i.value); fault(i, ''); if (t !== i.value) { ui.write(i, t); let p = 0, n = 0; while (n < at && p < t.length) { if (/\d/.test(t[p])) n++; p++; } i.setSelectionRange(p, p); } });
+  $('sample').onclick = () => { ui.write($('code'), group('4827193655027714')); fault($('code'), ''); $('open').focus(); };
+  $('b').onsubmit = (e) => { e.preventDefault(); const d = $('code').value.replace(/\D/g, ''); let t = '';
+    if (!d) t = 'Enter the 16 digits from your slip.'; else if (d.length < 16) t = `The code has 16 digits. This one has ${d.length}.`; else if (!store[d]) t = ++tries > 2 ? 'No report has this code. If it is lost, send a new report and say when you sent the first.' : 'No report has this code. Compare it with your slip.';
+    if (fault($('code'), t)) { $('code').focus(); return; } tries = 0; now = store[d]; openCase(); };
+  function openCase(quiet) { const s = now.stage;
+    $('h-case').textContent = { new: 'Nobody has read it yet', question: 'We have a question for you', answered: 'Your answer is in', closed: 'We have looked into it' }[s];
+    $('case-l').textContent = { new: 'Come back on Monday 4 January. You can add something at any time.', question: `About your report: ${now.kind.toLowerCase()}. We still do not know who you are.`, answered: 'You need to do nothing now. Look again on Monday 4 January.', closed: 'Your report was closed today. You can still write to us until 28 March.' }[s];
+    $('out').hidden = s !== 'closed'; $('reply-l').textContent = s === 'question' ? 'Your answer' : 'Add something'; $('answer').textContent = s === 'question' ? 'Send answer' : 'Send'; $('answer').classList.toggle('ui-btn--primary', s === 'question');
+    $('talk').innerHTML = now.log.map(([w, who, t]) => `<div class="msg${w === 'me' ? ' is-me' : ''}"><small>${who}</small>${esc(t)}</div>`).join(''); show('case', quiet); }
+  $('reply').addEventListener('input', () => fault($('reply'), ''));
+  $('r').onsubmit = (e) => { e.preventDefault(); const t = $('reply').value.trim(); if (fault($('reply'), t ? '' : 'Write something first. “I do not know” is an answer.')) { $('reply').focus(); return; } now.log.push(['me', 'You, just now', t]); $('reply').value = ''; if (now.stage === 'question') now.stage = 'answered'; openCase(); };
+  $('shut').onclick = () => { clear(); show('start'); }; $('leave').onclick = () => { clear(); show('gone'); }; $('restart').onclick = () => show('start');
+
+  /* An open case closes itself when nobody touches it for 10 minutes */
+  let idle; const stir = () => { clearTimeout(idle); idle = setTimeout(() => { if (!$('v-case').hidden) { clear(); show('start'); ui.toast('Your report was closed after 10 minutes. Open it again with the code', { ms: 0 }); } }, 600000); }; ['pointerdown', 'keydown'].forEach((k) => document.addEventListener(k, stir)); stir();
+  if (ui.state === 'code') code('4827193655027714', true);
+  if (ui.state === 'question') { now = store[4827193655027714]; openCase(true); }
+  if (ui.state === 'outcome') { now = store[9051442730861192]; openCase(true); }
+  if (ui.state === 'gives-you-away') { $('kind').value = 'Money or goods going missing'; $('what').value = 'My name is Malik Osei. Boxes of coffee are signed for but never reach the stock room.'; look(); }
+  if (ui.state === 'wrong-code') { $('code').value = '4827 1936 5502 7741'; $('b').requestSubmit(); }
+});
+</script>
+</body>
+</html>

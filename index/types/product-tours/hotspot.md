@@ -79,5 +79,6 @@ The card comes up at the bottom of the screen and the dot stays in view. The dot
 - [Contextual hint](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/one-hint-when-needed.md): After you do something the slow way three times, one tip shows the faster way.
 - [Tooltip tour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/tooltip-tour.md): A small card points at one thing after another; press Next to go on.
 - [Help popover](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
+- Alternative to [Picture with named parts](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/picture-with-named-parts.md) in Images and captions: Names stand at the places they belong to: by a line, a number or a spot to press.
 - Alternative to [Feature announcement dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/announcement-dialog.md): One big piece of news in the middle of the screen, with a picture and one button.
 - Alternative to [Tip of the day](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/tip-now-and-then.md): A small card teaches one trick at the start of the day, while loading, or in an empty corner.

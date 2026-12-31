@@ -3,8 +3,8 @@
   "name": "Fields for design values",
   "section": "inputs",
   "usefulness": 34,
-  "job": "Set a size, angle, opacity or gradient while you watch the drawing change.",
-  "summary": "Numbers you drag, an angle dial, an opacity slider and three ways to edit a gradient.",
+  "job": "Set a size, angle, opacity, gradient or curve while you watch the drawing change.",
+  "summary": "Numbers you drag, an angle dial, an opacity slider, three ways to edit a gradient, and a curve.",
   "aka": [
     "scrubby input",
     "scrub number field",
@@ -35,7 +35,14 @@
     "mesh gradient",
     "freeform gradient",
     "inspector fields",
-    "property panel fields"
+    "property panel fields",
+    "curve widget",
+    "curve editor",
+    "easing editor",
+    "tone curve",
+    "easing curves",
+    "cubic-bezier editor",
+    "spring playground"
   ],
   "tags": [
     "design",
@@ -77,6 +84,11 @@
       "if": "People want a soft background of many colours and no straight blend",
       "use": "gradient-colour-points",
       "because": "Colours go where they click. No angle and no order to think about."
+    },
+    {
+      "if": "One value depends on another: light in a photo, speed over time",
+      "use": "curve-with-points",
+      "because": "A curve shows all values at once, and a point changes one part without the others."
     }
   ],
   "compare": {
@@ -136,6 +148,14 @@
         "Yes, by clicking",
         "Arrow keys",
         "High, needs a canvas"
+      ],
+      "curve-with-points": [
+        "A whole range at once",
+        "Yes, per point",
+        "A box, 250 px",
+        "Ready curves yes, points partly",
+        "All of it",
+        "High"
       ]
     }
   },
@@ -177,7 +197,8 @@
     "colour-pickers",
     "number-fields",
     "font-pickers",
-    "brand-kits"
+    "brand-kits",
+    "image-editors"
   ],
   "sources": [
     {
@@ -259,6 +280,38 @@
       "howUsed": "Known only from the extract in the search results, the page did not open: click in the object to add a colour, drag it, and widen its spread with a circle.",
       "accessed": "2026-12-31",
       "verified": false
+    },
+    {
+      "title": "Curves",
+      "url": "https://docs.gimp.org/2.10/en/gimp-tool-curves.html",
+      "publisher": "GIMP",
+      "howUsed": "Points to pull, arrow keys, number fields for one point and a reset",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Curve widget",
+      "url": "https://docs.blender.org/manual/en/latest/interface/controls/templates/curve.html",
+      "publisher": "Blender",
+      "howUsed": "One curve box used for many settings, with reset and limits",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "cubic-bezier()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/cubic-bezier",
+      "publisher": "MDN",
+      "howUsed": "Time stays between 0 and 1, the way may go beyond",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Inspect and modify CSS animations",
+      "url": "https://developer.chrome.com/docs/devtools/css/animations",
+      "publisher": "Google",
+      "howUsed": "An easing editor with handles and ready curves",
+      "accessed": "2026-12-31",
+      "verified": true
     }
   ],
   "variants": [
@@ -872,6 +925,107 @@
         "eight-points"
       ],
       "height": 580,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "curve-with-points",
+      "name": "Curve editor",
+      "usefulness": 30,
+      "idea": "Pull points on a line and watch light, colour or speed change with it.",
+      "bestFor": "Photo light and contrast, the speed of a movement, pressure of a pen",
+      "avoidWhen": "One number does it, such as brightness, or people are new to editing",
+      "tradeoffs": {
+        "gains": [
+          "One line sets dark, middle and light at once",
+          "The result is seen while you pull",
+          "Exact numbers and ready curves are there too"
+        ],
+        "costs": [
+          "Hard to understand the first time",
+          "Needs a box of about 250 px",
+          "A steep curve soon looks broken"
+        ]
+      },
+      "seenIn": [
+        "GIMP Curves",
+        "Blender curve widget",
+        "Chrome DevTools easing editor"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "A box with grid, a dashed line for “no change” and how much of each light the photo has",
+          "Round points on the curve; the chosen one is filled",
+          "Was and Becomes in percent, one step back, add, take away",
+          "Ready curves above the box",
+          "For speed: two handles, a ball that runs, and the text for the code"
+        ],
+        "flow": [
+          "Start with a ready curve or press the line: a new point stands there",
+          "Pull it; the photo changes with it",
+          "Type the exact number, or use the arrow keys",
+          "Pull a point out of the box to remove it"
+        ],
+        "behaviour": [
+          "The curve goes through every point and never swings past two neighbours",
+          "A point stays between its neighbours; the two ends only go up and down",
+          "Eight points at most",
+          "Out of the box by 36 px: the point fades and goes when you let go; pull back in and it stays",
+          "Speed: time stays between 0 and 1, the way may go past the end, so the ball swings over",
+          "Letting go of a handle plays the movement once"
+        ],
+        "states": [
+          "Default: contrast, second point chosen",
+          "Straight: no change",
+          "Eight points: no more can be added",
+          "Faded: dark parts lifted",
+          "Goes past: a handle above the box"
+        ],
+        "keyboard": [
+          "Tab goes from point to point",
+          "Arrows move by 1, with Shift by 10",
+          "Delete takes the point away, Ctrl+Z or ⌘Z brings it back"
+        ],
+        "phone": "The photo stands above the box. Points are 22 px with a larger area around them for the finger.",
+        "a11y": [
+          "Each point is a slider that says “25% becomes 15%”",
+          "Everything works without pulling: number fields and buttons",
+          "Nothing moves by itself; Play starts it"
+        ],
+        "copy": [
+          "“Dark parts” and “Light parts” at the ends of the box",
+          "Names say the result: “More contrast”, “Slows down”",
+          "Was and Becomes, not Input and Output"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Same box, larger points for finger and pen"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Photo on top, box below, ready curves first"
+        }
+      ],
+      "alternatives": [
+        "drag-number-field",
+        "gradient-stop-bar",
+        "opacity-slider"
+      ],
+      "states": [
+        "default",
+        "straight",
+        "eight-points",
+        "faded",
+        "goes-past"
+      ],
+      "height": 920,
       "width": "container",
       "apps": [
         "any"

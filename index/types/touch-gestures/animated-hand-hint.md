@@ -3,7 +3,7 @@
 
 A drawn hand makes the movement on the real thing, then it is your turn.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two or three gestures the product cannot do without, on the first visit
@@ -76,3 +76,4 @@ The three stand below each other. In a product: one, over the list itself.
 - [Words at the edge](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures/words-at-the-edge.md): A few words stand where the gesture starts, and go once you have done it twice.
 - [Interactive walkthrough](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/learn-by-doing.md) in Product tours, hints and what’s new: Each step waits until you do the real thing, and what you make is yours.
 - Alternative to [Long press](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures/long-press.md): Hold an item for half a second: a menu opens there, or it is selected.
+- Alternative to [List of finger shortcuts](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures/gesture-list-for-editors.md): All finger shortcuts on one sheet: press one to see it, then try it on the page.

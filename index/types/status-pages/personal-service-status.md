@@ -3,7 +3,7 @@
 
 Signed in, it says whether you are affected, and shows only the services you use.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Business customers of a large service who use some of its parts in some places, and lose money while it is broken.

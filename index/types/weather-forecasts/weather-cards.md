@@ -3,7 +3,7 @@
 
 One card for rain, wind, UV or sunset, each with its answer; choose and order them yourself.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Regular users with their own question, and start pages where weather is one of several blocks.

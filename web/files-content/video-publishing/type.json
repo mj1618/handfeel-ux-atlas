@@ -3,7 +3,7 @@
   "name": "Publishing a video or live stream",
   "section": "files-content",
   "job": "Give a video or live stream a title, a picture and an audience, check it, and put it out.",
-  "summary": "Upload with details, in steps, cover picture, copyright check, go live, studio, plan a stream, stream key.",
+  "summary": "Upload with details, in steps, cover, copyright check, go live, studio, names and scores, plan, stream key.",
   "usefulness": 35,
   "aka": [
     "video upload",
@@ -28,7 +28,16 @@
     "cover frame",
     "video cover",
     "custom thumbnail",
-    "upload thumbnail"
+    "upload thumbnail",
+    "lower third",
+    "broadcast graphics",
+    "stream overlay",
+    "live graphics",
+    "name strip",
+    "scoreboard overlay",
+    "match overlay",
+    "stream alerts",
+    "on-screen graphics"
   ],
   "tags": [
     "video",
@@ -37,7 +46,10 @@
     "upload",
     "publish",
     "thumbnail",
-    "picture"
+    "picture",
+    "overlay",
+    "score",
+    "graphics"
   ],
   "decide": [
     {
@@ -79,6 +91,11 @@
       "if": "A team sends from its own streaming software or camera desk",
       "use": "stream-key-and-health",
       "because": "Address, key and a warning before viewers notice."
+    },
+    {
+      "if": "Viewers should see who speaks, the score or a question from the chat",
+      "use": "names-and-scores-over-the-picture",
+      "because": "All is written before the start. On air it takes one press and leaves by itself."
     }
   ],
   "compare": {
@@ -154,6 +171,14 @@
         "In the software",
         "Poor, desk work",
         "High: live video in"
+      ],
+      "names-and-scores-over-the-picture": [
+        "Live, with names or a score",
+        "The picture and what is on it",
+        "Old name stays on",
+        "Named, not managed",
+        "Good: picture stays on top",
+        "High: layers in the live picture"
       ]
     }
   },
@@ -178,7 +203,9 @@
     "\"Copyright claim found\" without the seconds, the result and a way out.",
     "Showing the stream key openly on a screen that may be shared.",
     "\"Bitrate too low\" without saying which setting to change.",
-    "A cover chosen at full size. In a list it is a hundred pixels wide: show it that small while choosing."
+    "A cover chosen at full size. In a list it is a hundred pixels wide: show it that small while choosing.",
+    "A name that stays on after the person has stopped speaking. Let it leave by itself.",
+    "Trying a text on air. Show it to the host first, with a clear sign that viewers do not see it."
   ],
   "usedIn": [
     "live-stream-pages",
@@ -278,6 +305,22 @@
       "url": "https://support.google.com/youtube/answer/72431?hl=en",
       "publisher": "YouTube Help",
       "howUsed": "Suggested pictures or an own one, chosen in the details of the video.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "vMix features",
+      "url": "https://www.vmix.com/software/features.aspx",
+      "publisher": "vMix",
+      "howUsed": "Titles, scoreboards and tickers in overlay channels, each with its own place and way in, also from another screen.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Setting up your alerts",
+      "url": "https://streamlabs.com/content-hub/post/setting-up-your-streamlabs-alerts",
+      "publisher": "Streamlabs",
+      "howUsed": "Alerts that pop up by themselves for new followers, with how long they stay.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1149,6 +1192,119 @@
         "live",
         "picture-lost",
         "ended"
+      ]
+    },
+    {
+      "origin": "sourced",
+      "id": "names-and-scores-over-the-picture",
+      "name": "Names and scores over the live picture",
+      "usefulness": 27,
+      "idea": "Name strips, a score and viewer messages, ready before the start. One press shows or removes them.",
+      "bestFor": "Talks, matches, quizzes and church services: one person looks after what stands over the picture.",
+      "avoidWhen": "One person talks for five minutes. A name in the title is enough.",
+      "tradeoffs": {
+        "gains": [
+          "Viewers who come late know who speaks",
+          "Nothing is typed while on air",
+          "A name leaves by itself"
+        ],
+        "costs": [
+          "One more job during the show",
+          "Covers part of the picture"
+        ]
+      },
+      "seenIn": [
+        "vMix (titles and scoreboards)",
+        "Streamlabs (alerts)",
+        "StreamYard"
+      ],
+      "spec": {
+        "anatomy": [
+          "Top: name of the broadcast, red label Live with the time, Take everything off",
+          "Left: exactly what viewers see. Below in words: \"On air: Malik Osei, the score\"",
+          "Right, in groups: Names, Score, Messages from viewers, Alerts",
+          "A row: its number key, the text, Show or Take off. Rows on air are tinted",
+          "Score: minus, figure and plus for each side, always in view",
+          "Alerts: a switch \"New club members show by themselves\" and Try one",
+          "Places in the picture: names low at the side of the person, messages low over the width, score top left, alerts top right"
+        ],
+        "flow": [
+          "Before the start: write the names, check them in the picture",
+          "Press Show, or the number key: it comes in",
+          "A name goes after 8 seconds. The button counts down and takes it off earlier",
+          "Press a message from the chat to put it on",
+          "Press plus when somebody scores: the figure changes in the picture at once",
+          "Escape clears the picture"
+        ],
+        "behaviour": [
+          "Names and messages share the lower part, so a new one takes the place of the old one",
+          "The score and messages stay until they are taken off",
+          "Press a text to change it. It then stands in the picture with a dashed line, which only the host sees. Below it says what viewers still see",
+          "Messages over 90 letters are cut at a word, and the host is told to shorten them",
+          "An alert stays 5 seconds and never covers the score",
+          "Points cannot go below 0",
+          "Take everything off can be undone"
+        ],
+        "states": [
+          "default: a name and the score are on air",
+          "nothing-on",
+          "message: a question from a viewer is on air",
+          "editing: a name is tried out, only the host sees it",
+          "too-long: a message that has to be shortened",
+          "alert: a new member",
+          "before-live: viewers see nothing yet"
+        ],
+        "keyboard": [
+          "1 to 9: show or take off that row",
+          "Escape: everything off, or close the fields while typing"
+        ],
+        "phone": "The picture stays on top while the list scrolls. No number keys. Works well for a helper with a phone while somebody else has the studio.",
+        "a11y": [
+          "Show and Take off name what they act on",
+          "The line under the picture is a status region",
+          "On air is a word on the button, not only a tint"
+        ],
+        "copy": [
+          "Show and Take off, not Toggle or Trigger",
+          "A name with one short second line: \"Joiner, made the shelves\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A helper keeps the score on a phone, the studio shows it"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The list as large tiles beside the camera"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "A small keyboard with a picture on each key"
+        }
+      ],
+      "alternatives": [
+        "broadcast-studio",
+        "live-stream-pages/live-questions-by-votes",
+        "media-players/subtitles-and-captions"
+      ],
+      "states": [
+        "default",
+        "nothing-on",
+        "message",
+        "editing",
+        "too-long",
+        "alert",
+        "before-live"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "content",
+        "education"
       ]
     }
   ]

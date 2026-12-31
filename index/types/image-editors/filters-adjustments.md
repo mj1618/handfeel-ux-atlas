@@ -3,7 +3,7 @@
 
 Press a ready-made look, or move sliders for brightness, contrast, colour and warmth.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sellers, hosts and authors who take photos with a phone in poor light
@@ -79,3 +79,4 @@ The photo stays at the top while the tools scroll under it. Filters are one row 
 - [Batch edit photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/batch-edit.md): Set shape, background and light once for all photos, and check only the doubtful ones.
 - Alternative to [Select one thing in a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/select-one-thing-in-a-photo.md): Click a thing, scribble over it or name it. Its outline is found and only that part changes.
 - Alternative to [Old photo repair](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/old-photo-repair.md): One press mends scratches and adds colour; compare with the original and refuse any repair.
+- Alternative to [Face retouch](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/face-retouch.md): Each face is found; smooth skin, brighten eyes and whiten teeth per person, or all in one press.

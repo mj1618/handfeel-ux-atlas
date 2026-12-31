@@ -80,4 +80,4 @@ The lock screen is the main place. The card has a time line and three large butt
 
 - [Audio player](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/audio-player.md): Play button, time line and time. In a page, on one line in a list, or as a voice message.
 - [Ongoing activity bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/ongoing-activity-bar.md) in App shells: A slim bar keeps a call, timer or upload in reach on every page.
-- [Music and podcast players](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.md): Listen to music or talk at your own speed, and decide what comes next.
+- [Music and podcast players](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.md): Play music, talk, radio or single sounds, and decide what you hear next.

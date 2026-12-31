@@ -3,7 +3,7 @@
 
 Put up to four schools in order. Each says how far places went last year.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cities and districts where one office gives out all places

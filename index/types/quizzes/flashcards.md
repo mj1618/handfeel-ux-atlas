@@ -3,7 +3,7 @@
 
 See a question, recall it, turn the card, say if you knew it. It returns when due.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Facts that must stay for months: terms, vocabulary, rules, product knowledge, medical and legal facts

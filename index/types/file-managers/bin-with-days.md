@@ -3,7 +3,7 @@
 
 A list of deleted files with the days left, and Put back on every row.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
 Rebuild it with the product's own components. 
 
 - Best for: Every product where people delete files, records or pages that others may miss later

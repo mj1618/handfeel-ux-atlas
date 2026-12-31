@@ -3,7 +3,7 @@
 
 The heading says what you have to do now. Below, how far it is and which papers are in.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any application that takes weeks and needs something from people in between
@@ -81,4 +81,5 @@ Heading and button fill the first screen. Dates and papers follow, the buttons a
 - [Order detail pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md): Look up one past order: where it is, what it cost, and what can still be done.
 - [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
 - [Candidates and job offers](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md): Judge one applicant, meet them and make the offer
+- Alternative to [More time because of illness](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms/more-time-because-of-illness.md): Pick the work, say what happened, and see the new date before you send.
 - Alternative to [Status of the application](https://mj1618.github.io/handfeel-ux-atlas/index/types/wholesale-accounts/application-status.md) in Wholesale and trade accounts: The heading says when the answer comes, or the one thing you still have to send.

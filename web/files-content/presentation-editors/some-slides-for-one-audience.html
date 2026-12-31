@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Some slides for one audience</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The same slides in every option of this type: 16:9, always light, text in hundredths of the slide's width */
+  html, body { height: 100%; } body { margin: 0; }
+  .slide { position: relative; display: block; width: 100%; max-width: none; margin: 0; padding: 0; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--line); text-align: left; }
+  .slide.is-dark { background: #17332c; color: #f4f7f5; --text-muted: #c3d3cc; --mark: #f4b860; }
+  .slide { --mark: #1f6b57; }
+  .bx { position: absolute; font-size: calc(var(--s) * 1cqw); line-height: 1.2; overflow-wrap: anywhere; }
+  .bx-title { font-weight: 650; letter-spacing: -.015em; text-wrap: balance; }
+  .bx-sub { color: var(--text-muted); } .bx-text { line-height: 1.35; }
+  .bx-text ul { margin: 0; padding: 0; list-style: none; } .bx-text li { position: relative; padding-left: 1.1em; margin-bottom: .55em; } .bx-text li::before { content: ""; position: absolute; left: 0; top: .52em; width: .4em; height: .4em; border-radius: 50%; background: var(--mark); }
+  .bx-figure { font-weight: 650; letter-spacing: -.03em; line-height: 1; color: var(--mark); white-space: nowrap; }
+  .bars { display: flex; align-items: stretch; gap: 3cqw; height: 100%; } .bars > div { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; font-size: 1.9cqw; gap: .8cqw; }
+  .bars i { display: block; border-radius: .4cqw .4cqw 0 0; background: #b9cbc3; } .bars .is-top i { background: var(--mark); } .bars .is-top b { color: var(--mark); } .bars b { font-weight: 600; font-variant-numeric: tabular-nums; } .bars span { color: var(--text-muted); }
+  .show { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: #0d1110; border: 0; padding: 0; margin: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; }
+  .show:not([open]) { display: none; } .show .slide { width: min(100vw, calc(100dvh * 16 / 9)); border-radius: 0; box-shadow: none; } .show:focus { outline: 0; }
+  .show__bar { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .show__bar span { padding: 0 8px; }
+
+
+/* This option */
+  .cs { display: grid; grid-template: auto minmax(0, 1fr) / 248px minmax(0, 1fr); height: 100dvh; background: var(--bg); }
+  .top { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 8px 16px; border-bottom: 1px solid var(--line); background: var(--surface); } .top b { margin-right: auto; min-width: 0; }
+  .vers { overflow: auto; padding: 16px 12px; border-right: 1px solid var(--line); background: var(--surface); } .vers ul { display: grid; gap: 2px; margin: 0 0 12px; padding: 0; list-style: none; } .vers p { margin: 16px 12px 4px; }
+  .ver { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 4px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .ver span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; } .ver small { color: var(--text-muted); font-size: var(--fs-13); } .ver:hover { background: var(--wash-1); } .ver[aria-current] { background: var(--wash-accent); font-weight: 600; } .ver[aria-current] small { color: var(--text); }
+  .main { overflow: auto; padding: 20px 28px 64px; min-width: 0; } .hd1 { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; } .hd1 h1 { margin: 0 auto 0 0; overflow-wrap: anywhere; min-width: 0; } .main > p { margin: 0 0 16px; } h2 { margin: 28px 0 12px; font-size: var(--fs-16); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; } .card { position: relative; min-width: 0; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .card > button.pic { display: block; width: 100%; padding: 0; border: 0; border-radius: 6px; background: none; cursor: pointer; } .card > button.pic:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; } .card > button.pic:hover .slide { box-shadow: 0 0 0 2px var(--line-press); }
+  .cap { display: flex; align-items: center; gap: 6px; min-height: 40px; } .cap .no { min-width: 18px; font-weight: 600; } .cap .ttl { flex: 1; min-width: 0; font-size: var(--fs-13); } .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .card.is-drag { opacity: .4; } .card.drop-a::before, .card.drop-b::before { content: ""; position: absolute; top: 0; bottom: 40px; width: 4px; border-radius: 2px; background: var(--accent); } .card.drop-a::before { left: -12px; } .card.drop-b::before { right: -12px; }
+  .left .slide { filter: grayscale(1); } .left .cap .ttl { color: var(--text-muted); } .hollow { padding: 28px; border: 1px dashed var(--line-press); border-radius: var(--r-lg); text-align: center; }
+  @media (max-width: 860px) { .cs { grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); } .top { padding: 6px 12px 6px 16px; } .vers { display: flex; gap: 8px; align-items: center; overflow: auto hidden; padding: 8px 16px; border: 0; border-bottom: 1px solid var(--line); scrollbar-width: none; } .vers ul { display: flex; margin: 0; } .vers p { display: none; } .ver { width: auto; white-space: nowrap; min-height: 44px; } .vers > .ui-btn { flex: none; } .main { padding: 16px 16px 72px; } .cards { grid-template-columns: 1fr 1fr; gap: 12px; } .cap .ui-btn { margin-right: -6px; } }
+</style>
+</head>
+<body>
+<div class="cs"><header class="top"><b class="ui-truncate">Q4 sales review</b><button class="ui-btn ui-btn--primary" id="play"><i data-ui-icon="play"></i><span id="pw"></span></button></header>
+  <nav class="vers" aria-label="Versions of this presentation"><ul id="vers"></ul><button class="ui-btn ui-btn--ghost" id="new"><i data-ui-icon="plus"></i>New version</button></nav>
+  <main class="main" id="main"></main></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="mk"><form id="mf"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mt">New version</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="vn">Who is it for?</label><input class="ui-input" id="vn" autocomplete="off" autofocus aria-describedby="ve"><p class="ui-help" id="ve">Such as Suppliers, or 5 minutes</p></div><fieldset class="ui-choices" id="from"><legend>Start with</legend></fieldset></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="mok">Make version</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="ed"><form id="ef"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Change this slide</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div id="ep"></div><div class="ui-field"><label class="ui-label" for="et">Title</label><input class="ui-input" id="et" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="eb">Text</label><textarea class="ui-textarea" id="eb" rows="3"></textarea></div><p class="ui-small ui-muted" id="ew" style="margin:0"></p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save</button></div></form></dialog>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-do="edit"><i data-ui-icon="edit"></i><span>Change slide</span></button><button class="ui-menu__item" data-do="up"><i data-ui-icon="arrow-up"></i><span>Move earlier</span></button><button class="ui-menu__item" data-do="down"><i data-ui-icon="arrow-down"></i><span>Move later</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-do="out"><i data-ui-icon="minus"></i><span>Leave out of this version</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="vmenu" popover><button class="ui-menu__item" data-v="name"><i data-ui-icon="edit"></i><span>Rename</span></button><button class="ui-menu__item" data-v="copy"><i data-ui-icon="copy"></i><span>Make a copy</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-v="del"><i data-ui-icon="trash"></i><span>Delete version</span></button></div>
+<script>
+/* ---- The deck. The same eight slides in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const DECK = () => [
+  { id: 's1', kind: 'cover', title: 'Q4 sales review', body: ['Harrow Homewares, 28 December 2026'], notes: 'Welcome everyone. Fifteen minutes, then two decisions.' },
+  { id: 's2', kind: 'figure', title: 'Sales grew 16% to $824,000', figure: '$824,000', body: ['Up from $710,000 in the third quarter', '9,240 orders, $89 on average', 'Online shop 71%, stores 29%'], notes: 'The growth is all online. Stores stayed level.' },
+  { id: 's3', kind: 'chart', title: 'November was our best month yet', data: [['Jul', 228], ['Aug', 236], ['Sep', 246], ['Oct', 241], ['Nov', 302], ['Dec', 281]], body: ['Sales by month, in thousands of dollars'], notes: 'The sale week brought in $96,000 of the $302,000.' },
+  { id: 's4', kind: 'text', title: 'Three products made half the sales', body: ['Table lamps, $168,000', 'Linen sets, $141,000', 'Stoneware, $104,000'], notes: 'We ran out of lamps for six days in December.' },
+  { id: 's5', kind: 'figure', title: 'One order in nine arrived late', figure: '1 in 9', body: ['1,027 late orders, most of them in December', 'Packing took two days longer than usual', 'Late orders caused 4 of 10 refunds'], notes: 'This is the slide to talk about.' },
+  { id: 's6', kind: 'text', title: 'What we change in January', body: ['A second packing shift, Monday to Thursday', 'A second courier for Queensland and WA', 'Lamps ordered eight weeks ahead'], notes: 'The packing shift costs $6,200 a month.' },
+  { id: 's7', kind: 'figure', title: 'The goal for Q1 is $760,000', figure: '$760,000', body: ['Fewer than 1 late order in 30', 'Refunds below 2% of sales'], notes: 'Q1 is always quieter. Last year it was $655,000.' },
+  { id: 's8', kind: 'cover', title: 'Two decisions for today', body: ['1. Start the packing shift on 4 January', '2. Sign with the second courier'], notes: 'Ask for a yes or no on each.' },
+];
+/* A slide's content becomes boxes: x, y, w, h in % of the slide, s = letter size in % of its width */
+const fit = (text, size) => text.length > 110 ? size * .55 : text.length > 64 ? size * .7 : text.length > 40 ? size * .86 : size;
+function layout(s) {
+  const T = (y, size, h = 22) => ({ t: 'title', x: 7, y, w: 86, h, s: fit(s.title, size), text: s.title });
+  if (s.kind === 'cover') return [T(33, 7.2, 26), { t: 'sub', x: 7, y: 62, w: 80, h: 22, s: 2.9, text: s.body.join('\n') }];
+  if (s.kind === 'chart') return [T(9, 4.6, 14), { t: 'sub', x: 7, y: 23, w: 80, h: 7, s: 2.1, text: s.body[0] || '' }, { t: 'chart', x: 7, y: 35, w: 86, h: 56, s: 2, data: s.data }];
+  if (s.kind === 'figure') return [T(9, 4.6, 14), { t: 'figure', x: 7, y: 36, w: 40, h: 22, s: (s.figure || '').length > 9 ? 6 : 8.4, text: s.figure || '' }, { t: 'text', x: 52, y: 35, w: 41, h: 54, s: 2.7, text: s.body.join('\n') }];
+  const many = s.body.length > 5; return [T(9, 4.6, 14), { t: 'text', x: 7, y: 32, w: 82, h: 58, s: many ? 2.3 : 3.3, text: s.body.join('\n') }];
+}
+const inBox = (b) => b.t === 'chart' ? bars(b.data) : b.t === 'text' ? `<ul>${b.text.split('\n').map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : esc(b.text).replace(/\n/g, '<br>');
+const bars = (data) => { const top = Math.max(...data.map((d) => d[1]), 1); return `<div class="bars">${data.map(([n, v]) => `<div class="${v === top ? 'is-top' : ''}"><b>${v.toLocaleString('en-AU')}</b><i style="height:${v / top * 78}%"></i><span>${esc(n)}</span></div>`).join('')}</div>`; };
+const boxHtml = (b, i, extra = '') => `<div class="bx bx-${b.t}" data-b="${i}" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%;--s:${b.s}" ${extra}>${inBox(b)}</div>`;
+const slideHtml = (s, o = {}) => `<div class="slide ui-paper${s.kind === 'cover' ? ' is-dark' : ''}" ${o.hidden === false ? '' : 'aria-hidden="true"'}>${(s.boxes || layout(s)).map((b, i) => boxHtml(b, i)).join('')}</div>`;
+const words = (s) => [s.title, s.figure, ...s.body, ...(s.data || []).map((d) => d.join(' '))].filter(Boolean).join('. ');
+/* Present: the whole window, arrows, Escape. Returns to where it was started. */
+function present(slides, at = 0, done) {
+  const by = document.activeElement, d = document.createElement('dialog'); d.className = 'show'; d.setAttribute('aria-label', 'Presenting'); document.body.append(d);
+  let i = Math.max(0, at);
+  const draw = () => { d.innerHTML = slideHtml(slides[i]) + `<div class="show__bar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-s="-1" aria-label="Slide before" ${i ? '' : 'disabled'}>${icon('chevron-left')}</button><span class="ui-num">${i + 1} / ${slides.length}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-s="1" aria-label="Next slide" ${i < slides.length - 1 ? '' : 'disabled'}>${icon('chevron-right')}</button><button class="ui-btn ui-btn--ghost" data-x>End</button></div>`; ui.say(`Slide ${i + 1} of ${slides.length}. ${words(slides[i])}`); };
+  const go = (n) => { const to = Math.min(slides.length - 1, Math.max(0, i + n)); if (to !== i) { i = to; draw(); d.focus(); } };
+  d.tabIndex = -1; draw(); d.showModal(); d.focus();
+  d.onclick = (e) => { const b = e.target.closest('button'); if (b?.dataset.s) go(+b.dataset.s); else if (b) d.close(); else go(e.clientX < innerWidth / 3 ? -1 : 1); };
+  d.onkeydown = (e) => { const n = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[e.key] || (e.key === ' ' && e.target === d ? 1 : 0); if (n) { e.preventDefault(); go(n); } };
+  d.onclose = () => { d.remove(); by?.focus?.(); done?.(i); };
+}
+
+
+/* ---- This option: one deck, and lists of slides with a name. A version holds only which slides and in what order. ---- */
+let slides = DECK(), shows, cur, uid = 9, menuFor = null, renaming = false;
+const main = $('#main'), n = (k) => `${k} ${k === 1 ? 'slide' : 'slides'}`, V = () => shows.find((v) => v.id === cur), S = (id) => slides.find((s) => s.id === id), uses = (id) => shows.filter((v) => v.ids.includes(id)).map((v) => v.name);
+const and = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1));
+const START = () => [{ id: 'v1', name: 'Board', ids: ['s1', 's2', 's7', 's6', 's8'] }, { id: 'v2', name: 'Shop team', ids: ['s1', 's4', 's5', 's6'] }, { id: 'v3', name: 'Suppliers', ids: ['s4', 's6'] }];
+const keep = () => JSON.stringify({ slides, shows, cur }), back = (was) => { ({ slides, shows, cur } = JSON.parse(was)); draw(); }, undo = (text, was, kind) => ui.toast(text, { kind, action: 'Undo', onAction: () => back(was), ms: 10000 });
+function draw(focus) {
+  const v = V(); $('#vers').innerHTML = [{ id: 'all', name: 'All slides', ids: slides }, ...shows].map((x) => `<li><button type="button" class="ver" data-id="${x.id}" ${x.id === cur ? 'aria-current="true"' : ''}><span>${esc(x.name)}</span><small class="ui-num" aria-label="${n(x.ids.length)}">${x.ids.length}</small></button></li>`).join('');
+  const word = v ? `Present to ${v.name}` : 'Present all'; $('#pw').textContent = innerWidth < 500 ? 'Present' : word; $('#play').setAttribute('aria-label', word); $('#play').disabled = v && !v.ids.length;
+  const card = (s, i, kind) => `<li class="card" data-s="${s.id}" data-kind="${kind}"><button type="button" class="pic" aria-label="${kind === 'left' ? 'Left out: ' : `Slide ${i + 1}: `}${esc(s.title)}">${slideHtml(s)}</button><div class="cap">${kind === 'left' ? '' : `<span class="no ui-num">${i + 1}</span>`}<span class="ttl ui-truncate">${esc(s.title)}</span>${kind === 'in' ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="more" aria-label="More for ${esc(s.title)}">${icon('more')}</button>` : kind === 'left' ? `<button type="button" class="ui-btn ui-btn--sm" data-add="${s.id}" aria-label="Add ${esc(s.title)}">${icon('plus', 'sm')}Add</button>` : ''}</div>${kind === 'all' ? `<div class="tags">${uses(s.id).map((u) => `<span class="ui-badge">${esc(u)}</span>`).join('') || '<span class="ui-small ui-muted">In no version</span>'}</div>` : ''}</li>`;
+  if (!v) main.innerHTML = `<div class="hd1"><h1 class="ui-title">All slides</h1></div><p class="ui-muted">Change a slide here or in a version: it is the same slide everywhere.</p><ol class="cards">${slides.map((s, i) => card(s, i, 'all')).join('')}</ol>`;
+  else { const left = slides.filter((s) => !v.ids.includes(s.id)); main.innerHTML = `<div class="hd1"><h1 class="ui-title">${esc(v.name)}</h1><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-menu="vmenu" data-ui-align="end" aria-label="More for this version">${icon('more')}</button></div><p class="ui-muted">${v.ids.length ? `${n(v.ids.length)} in this order. ${matchMedia('(pointer: coarse)').matches ? 'Hold and drag' : 'Drag'} to change it.` : 'No slides yet.'}</p>${v.ids.length ? `<ol class="cards" id="in">${v.ids.map((id, i) => card(S(id), i, 'in')).join('')}</ol>` : '<div class="hollow">Add the slides this audience should see.</div>'}${left.length ? `<h2>Left out <span class="ui-muted" style="font-weight:400">${left.length}</span></h2><ul class="cards left">${left.map((s) => card(s, 0, 'left')).join('')}</ul>` : ''}`; }
+  if (focus) $(focus)?.focus({ preventScroll: true });
+}
+const pic = (id) => `[data-s="${id}"] .pic`;
+function move(id, to) { const v = V(), from = v.ids.indexOf(id); if (to < 0 || to >= v.ids.length || to === from) return; v.ids.splice(to, 0, v.ids.splice(from, 1)[0]); draw(pic(id)); ui.say(`Moved to place ${to + 1} of ${v.ids.length}`); }
+function out(id) { const v = V(), was = keep(), i = v.ids.indexOf(id); v.ids.splice(i, 1); draw(v.ids.length ? pic(v.ids[Math.min(i, v.ids.length - 1)]) : `[data-add="${id}"]`); undo(`Left out of ${v.name}. Other versions keep it.`, was); }
+function edit(id) { const s = S(id), u = uses(id); menuFor = id; $('#ep').innerHTML = slideHtml(s); $('#et').value = s.title; $('#eb').value = s.body.join('\n'); $('#ew').textContent = `Changes in all slides${u.length ? `, ${and(u)}` : ''}.`; ui.open('ed', $(pic(id))); $('#et').focus(); }
+$('#ef').addEventListener('input', () => { $('#ep').innerHTML = slideHtml({ ...S(menuFor), title: $('#et').value, body: $('#eb').value.split('\n') }); });
+$('#ef').onsubmit = (e) => { e.preventDefault(); const s = S(menuFor), was = keep(), t = $('#et').value.trim() || 'No title', b = $('#eb').value.split('\n').filter((l) => l.trim()), u = uses(s.id); ui.close('ed'); if (t === s.title && b.join() === s.body.join()) return; s.title = t; s.body = b; draw(); undo(`Changed in all slides${u.length ? `, ${and(u)}` : ''}`, was, 'good'); };
+/* Drag: with a finger after holding, with a mouse after 6 px */
+let dragging = false;
+main.addEventListener('pointerdown', (e) => { const c = e.target.closest('#in .card'); if (!c || e.button || e.target.closest('.cap .ui-btn')) return; const x = e.clientX, y = e.clientY, id = c.dataset.s; let live = false, to = null, hold = 0; const clear = () => $$('.card').forEach((k) => k.classList.remove('drop-a', 'drop-b'));
+  const start = () => { live = dragging = true; c.classList.add('is-drag'); }; if (e.pointerType === 'touch') hold = setTimeout(start, 350);
+  const mv = (m) => { const far = Math.hypot(m.clientX - x, m.clientY - y); if (!live) { if (e.pointerType === 'touch') { if (far > 8) clearTimeout(hold); return; } if (far < 6) return; start(); } const r = main.getBoundingClientRect(); if (m.clientY < r.top + 40) main.scrollBy(0, -12); if (m.clientY > r.bottom - 40) main.scrollBy(0, 12); clear();
+    const l = $$('#in .card').map((k) => [k, k.getBoundingClientRect()]).sort((a, b) => Math.hypot(a[1].x + a[1].width / 2 - m.clientX, a[1].y + a[1].height / 2 - m.clientY) - Math.hypot(b[1].x + b[1].width / 2 - m.clientX, b[1].y + b[1].height / 2 - m.clientY))[0], after = m.clientX > l[1].x + l[1].width / 2; l[0].classList.add(after ? 'drop-b' : 'drop-a'); const from = V().ids.indexOf(id), at = V().ids.indexOf(l[0].dataset.s) + (after ? 1 : 0); to = at > from ? at - 1 : at; };
+  const up = (m) => { clearTimeout(hold); removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); clear(); c.classList.remove('is-drag'); if (live) { if (m.type === 'pointerup' && to !== null) { const was = keep(), from = V().ids.indexOf(id); move(id, to); if (to !== from) undo('Order changed in this version only', was); } setTimeout(() => { dragging = false; }, 0); } };
+  addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); });
+main.addEventListener('touchmove', (e) => { if (dragging) e.preventDefault(); }, { passive: false }); main.addEventListener('contextmenu', (e) => { if (dragging) e.preventDefault(); });
+main.addEventListener('click', (e) => { if (dragging) return; const c = e.target.closest('.card'), add = e.target.closest('[data-add]'); if (add) { V().ids.push(add.dataset.add); draw(pic(add.dataset.add)); return ui.say(`Added as slide ${V().ids.length}`); } if (e.target.closest('[data-ui-menu="more"]')) { menuFor = c.dataset.s; const i = V().ids.indexOf(menuFor); $('[data-do="up"]').disabled = !i; $('[data-do="down"]').disabled = i === V().ids.length - 1; return; } if (e.target.closest('.pic')) edit(c.dataset.s); });
+main.addEventListener('keydown', (e) => { const c = e.target.closest('.card'); if (!c || !e.target.matches('.pic')) return; const v = V(), id = c.dataset.s, d = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key]; if (d) { e.preventDefault(); if (e.altKey && v && c.dataset.kind === 'in') return move(id, v.ids.indexOf(id) + d); const l = $$('.pic', main); l[l.indexOf(e.target) + d]?.focus(); } if ((e.key === 'Delete' || e.key === 'Backspace') && c.dataset.kind === 'in') { e.preventDefault(); out(id); } });
+$('#more').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; ui.hide($('#more')); const i = V().ids.indexOf(menuFor); if (d === 'edit') edit(menuFor); if (d === 'up') move(menuFor, i - 1); if (d === 'down') move(menuFor, i + 1); if (d === 'out') out(menuFor); });
+/* Versions */
+$('#vers').onclick = (e) => { const b = e.target.closest('[data-id]'); if (b) { cur = b.dataset.id; draw(`[data-id="${cur}"]`); main.scrollTo(0, 0); $(`[data-id="${cur}"]`).scrollIntoView({ block: 'nearest', inline: 'nearest' }); } };
+const make = (name) => { renaming = !!name; $('#mt').textContent = name ? 'Rename version' : 'New version'; $('#mok').textContent = name ? 'Save' : 'Make version'; $('#vn').value = name || ''; $('#vn').removeAttribute('aria-invalid'); say(''); $('#from').hidden = !!name; $('#from').innerHTML = '<legend>Start with</legend>' + [['all', 'All slides, then leave some out'], ['none', 'No slides, then add some'], ...(V() ? [[cur, `The slides of ${V().name}`]] : [])].map(([k, t], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="fr" value="${k}" ${i ? '' : 'checked'}><span>${esc(t)}</span></label>`).join(''); ui.open('mk', $('#new')); };
+const say = (t) => { $('#ve').className = t ? 'ui-error' : 'ui-help'; $('#ve').textContent = t || 'Such as Suppliers, or 5 minutes'; $('#vn').toggleAttribute('aria-invalid', false); if (t) $('#vn').setAttribute('aria-invalid', 'true'); };
+$('#new').onclick = () => make();
+$('#mf').onsubmit = (e) => { e.preventDefault(); const t = $('#vn').value.trim(); if (!t) { say('Give it a name.'); return $('#vn').focus(); } if (shows.some((v) => v.name.toLowerCase() === t.toLowerCase() && !(renaming && v.id === cur))) { say('There is a version with this name.'); return $('#vn').focus(); } if (renaming) V().name = t; else { const f = $('[name="fr"]:checked').value, ids = f === 'all' ? slides.map((s) => s.id) : f === 'none' ? [] : [...V().ids]; cur = 'v' + ++uid; shows.push({ id: cur, name: t, ids }); } ui.close('mk'); draw(); setTimeout(() => $(`[data-id="${cur}"]`)?.focus(), 0); };
+$('#vmenu').addEventListener('click', (e) => { const d = e.target.closest('[data-v]')?.dataset.v, v = V(); if (!d) return; ui.hide($('#vmenu')); if (d === 'name') make(v.name); if (d === 'copy') { let name = `${v.name} copy`, i = 2; while (shows.some((x) => x.name === name)) name = `${v.name} copy ${i++}`; cur = 'v' + ++uid; shows.push({ id: cur, name, ids: [...v.ids] }); draw(`[data-id="${cur}"]`); } if (d === 'del') { const was = keep(); shows = shows.filter((x) => x !== v); cur = 'all'; draw('[data-id="all"]'); undo(`${v.name} deleted. The slides stay.`, was); } });
+$('#play').onclick = () => present(V() ? V().ids.map(S) : slides);
+document.addEventListener('ui:state', () => { slides = DECK(); shows = START(); cur = 'v1'; const s = ui.state; if (s === 'all-slides') cur = 'all'; if (s === 'nothing-in-it-yet') { shows.push({ id: 'v4', name: 'New staff', ids: [] }); cur = 'v4'; } if (s === 'no-versions') { shows = []; cur = 'all'; } draw(); });
+addEventListener('resize', () => { const v = V(); $('#pw').textContent = innerWidth < 500 ? 'Present' : v ? `Present to ${v.name}` : 'Present all'; });
+</script>
+</body>
+</html>

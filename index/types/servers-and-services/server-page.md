@@ -3,7 +3,7 @@
 
 One sentence says how the machine is, with the button that helps. Charts of its load follow.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hosting panels and internal tools where people open one machine to check or repair it
@@ -84,4 +84,6 @@ Verdict and button across the full width, charts below each other at 96 px, then
 - [Service overview (golden signals)](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/service-overview.md): Load, errors and speed on one time line, with a mark for each change. Press a change to find it.
 - [Status cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/status-cards.md): One card per service and server, with its state, one figure and one action. Trouble comes first.
 - [Meter bar with a limit](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/bar-with-limit.md) in Meters and gauges: A bar fills towards a limit, words say how much is left, and it changes before it is full.
+- Alternative to [Uptime monitor of one address](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/one-address-over-time.md): Up since when, the time to answer from each region, and every outage with the answer that came back.
+- Alternative to [Virtual machines with start and stop](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/list-of-virtual-machines.md): A table of machines, each with Start or Stop. Above it, what they take from the host together.
 - Alternative to [Service page](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues/service-page.md) in Software catalogues and service maps: One page per service: what is wrong, who is on duty, the runbook, the latest changes.

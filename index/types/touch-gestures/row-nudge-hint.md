@@ -3,7 +3,7 @@
 
 The first row slides a little by itself and shows the button behind it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teaching a swipe on a list, without a word and without stopping anybody

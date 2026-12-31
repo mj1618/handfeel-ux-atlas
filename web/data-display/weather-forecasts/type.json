@@ -3,7 +3,7 @@
   "name": "Weather forecasts",
   "section": "data-display",
   "job": "Show what the weather will do in the next hours and days, so people can decide what to do and when.",
-  "summary": "Weather page, ten-day list, hourly graph, rain map, day columns, cards and a best time finder.",
+  "summary": "Weather page, ten-day list, hourly graph, warnings, rain map, day columns, cards and a best time finder.",
   "usefulness": 28,
   "aka": [
     "weather page",
@@ -25,7 +25,14 @@
     "weather widget",
     "weather cards",
     "UV index",
-    "best time to go"
+    "best time to go",
+    "weather warnings",
+    "weather warning list",
+    "severe weather alerts",
+    "severe weather",
+    "storm warning",
+    "heat warning",
+    "weather alerts"
   ],
   "tags": [
     "weather",
@@ -34,7 +41,8 @@
     "temperature",
     "wind",
     "map",
-    "time"
+    "time",
+    "warnings"
   ],
   "decide": [
     {
@@ -71,6 +79,11 @@
       "if": "People need a time slot for a job with limits",
       "use": "best-time",
       "because": "It turns ten days of figures into one answer with a button."
+    },
+    {
+      "if": "Weather can be dangerous, and people must know when and what to do",
+      "use": "warnings-by-level-and-time",
+      "because": "Level, hours and advice stand in one row, the worst on top."
     }
   ],
   "compare": {
@@ -138,6 +151,14 @@
         "One answer",
         "Good, limits folded",
         "Medium"
+      ],
+      "warnings-by-level-and-time": [
+        "Am I in danger, and when?",
+        "Seven days",
+        "Level by the hour, advice",
+        "Very fast: level first",
+        "Good, bars under titles",
+        "Low: official warnings feed"
       ]
     }
   },
@@ -159,7 +180,8 @@
     "Local time of the reader for a place in another time zone. Use the time of the place.",
     "Meaning only by colour on the rain map. Add light, steady, heavy in words.",
     "A warning that looks like an advert. Put it above the temperature and say from when to when.",
-    "Asking for the location before showing anything. Let people type a town."
+    "Asking for the location before showing anything. Let people type a town.",
+    "A warning with a level but without what to do. Say what may happen and what to do now."
   ],
   "usedIn": [
     "dashboards",
@@ -173,7 +195,8 @@
     "stat-tiles",
     "search-boxes",
     "trend-charts",
-    "notification-centres"
+    "notification-centres",
+    "alert-watch"
   ],
   "sources": [
     {
@@ -262,6 +285,22 @@
       "product": "US National Weather Service",
       "publisher": "NOAA",
       "howUsed": "Names of the levels: 1 to 2 low, 6 to 7 high, 8 to 10 very high, 11 and more extreme. Used for the words on the UV card.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Weather warnings guide",
+      "url": "https://www.metoffice.gov.uk/weather/guides/warnings",
+      "publisher": "Met Office",
+      "howUsed": "Yellow, amber and red from impact and likelihood together, up to seven days ahead, with advice in each warning.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Hazards map help",
+      "url": "https://www.weather.gov/help-map",
+      "publisher": "US National Weather Service",
+      "howUsed": "A zone can have several warnings at once; the map shows only the most serious one and the page lists all.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -518,6 +557,116 @@
         "seven-days",
         "loading",
         "error"
+      ]
+    },
+    {
+      "id": "warnings-by-level-and-time",
+      "name": "Weather warnings by level and time",
+      "usefulness": 26,
+      "idea": "One row per warning, worst first: its level, a bar from start to end, and what to do.",
+      "bestFor": "Weather services, councils, event and field work apps, and any page where a storm changes the plan",
+      "avoidWhen": "There is one warning now and then. A line above the forecast says it, see the weather page.",
+      "tradeoffs": {
+        "gains": [
+          "Level, time and advice are in one row",
+          "Bars on one time line show what overlaps",
+          "A level that went up is said in words"
+        ],
+        "costs": [
+          "Empty on most days",
+          "Needs an official source and quick updates"
+        ]
+      },
+      "seenIn": [
+        "Met Office",
+        "US National Weather Service"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title with the place, the number of warnings and the time of the last update",
+          "Choice between the own area and all areas, and \"Tell me\" for messages",
+          "Time line for seven days, with a line at now",
+          "A row per warning: level as a coloured field with a sign and the word, kind, when the highest level is reached, and a bar that changes colour with the level",
+          "Opened row: what it may do, what to do, and every level with its times",
+          "Key with the three levels in words"
+        ],
+        "flow": [
+          "Open the page: the worst warning is on top and open",
+          "Press a row: it opens or closes, several may be open",
+          "Press All areas: the names of the areas join the titles",
+          "Press Tell me: messages about new warnings and higher levels"
+        ],
+        "behaviour": [
+          "Sorted by the highest level, then by the start",
+          "The level of a warning is its highest one. The time in the row belongs to that level",
+          "Yellow, amber and red are the same in every theme. One, two or three strokes in the sign say the same without colour",
+          "A level that was raised says from what and when",
+          "Up to three lines each for effects and advice, the most important first",
+          "When there is no connection the time of the last data stands on top"
+        ],
+        "states": [
+          "Default: three warnings, the red one open",
+          "All areas: five warnings with area names",
+          "Got worse: a line on top names the new level and the old one",
+          "None: says when it was checked and leads to other areas",
+          "Offline: data from 7 am"
+        ],
+        "keyboard": [
+          "Tab: area, Tell me, then the rows",
+          "Enter or Space: opens or closes a row"
+        ],
+        "phone": "Each row puts its bar under the title, with the days written below it. Effects and advice stand under each other.",
+        "a11y": [
+          "Rows are buttons with aria-expanded",
+          "The bar is a picture with a name: \"Yellow Fri noon to Sat 11 am, then Red Sat, 11 am to 7 pm\"",
+          "The level is always written"
+        ],
+        "copy": [
+          "\"Red: Sat, 11 am to 7 pm\"",
+          "\"Raised from Amber at 9:10 am\"",
+          "Advice starts with a verb: \"Tie down or bring in what stands outside\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A message when a level goes up, and the same rows in the app"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Level, kind and hours, with a tap on the wrist for red"
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "Only warnings on the way, read aloud"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "A strip at the edge of the picture with level and area"
+        }
+      ],
+      "alternatives": [
+        "weather-page",
+        "rain-map",
+        "banners/must-act",
+        "alert-watch/takes-over-the-screen"
+      ],
+      "states": [
+        "default",
+        "all-areas",
+        "got-worse",
+        "none",
+        "offline"
+      ],
+      "height": 640,
+      "width": "container",
+      "apps": [
+        "any"
       ]
     },
     {

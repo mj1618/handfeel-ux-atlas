@@ -3,7 +3,7 @@
 
 Everything on one story at one address: where it stands, latest posts, background, dates and people.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A subject with news over months: a law on its way, an election, a merger, a long building project

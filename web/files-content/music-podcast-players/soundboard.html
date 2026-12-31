@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soundboard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .board { box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; max-width: 1040px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; padding: 24px 32px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; } .bar h1 { margin: 0 auto 0 0; font-size: var(--fs-20); font-weight: 600; } .vol { display: flex; align-items: center; gap: 8px; width: 140px; color: var(--text-muted); } .vol .ui-range { flex: 1; min-width: 0; }
+  .pads { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(120px, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; max-height: 600px; }
+  .pads.is-many { flex: none; max-height: none; } .pads.is-few { flex: none; }
+  .pads li { display: grid; min-width: 0; }
+  .pad { --p: 0; position: relative; display: flex; flex-direction: column; align-items: start; justify-content: space-between; min-width: 0; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; background: var(--surface-2); color: var(--text); font: inherit; text-align: left; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform var(--dur-1); }
+  .pad:hover { border-color: var(--text-muted); } .pad:active, .pad.is-down { transform: scale(.98); background: var(--wash-3); } .pad:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pad::before { content: ""; position: absolute; inset: 0; background: color-mix(in oklab, var(--accent) 22%, var(--surface)); transform: scaleX(var(--p)); transform-origin: 0 50%; }
+  .pad.is-on { background: var(--wash-accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .pad > * { position: relative; } .pad b { font-size: var(--fs-20); line-height: 26px; font-weight: 600; overflow-wrap: anywhere; } .pad .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .pad.is-on .row { color: var(--text); } .pad .row > span { display: inline-flex; align-items: center; gap: 6px; }
+  .pad.is-edit { border-style: dashed; } .pad.is-edit .set { display: inline-flex; } .set { display: none; color: var(--text); }
+  .add { background: none; } .add { align-items: center; justify-content: center; gap: 6px; border-style: dashed; color: var(--text-muted); text-align: center; } .add input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } .add:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #padpop { width: 300px; } .two { display: grid; gap: 14px; }
+  .hint { margin: 0; }
+  @media (max-width: 639px) {
+    .board { padding: 12px 16px 84px; gap: 12px; } .bar { gap: 8px; } .vol, .keyhint, .hint { display: none !important; } .pads { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(104px, 1fr); gap: 8px; max-height: none; } .pad { padding: 10px; } .pad.is-edit .row > .time { display: none; } .pad b { font-size: var(--fs-14); line-height: 18px; }
+    .bar .ui-segment { order: 3; width: 100%; display: flex; } .bar .ui-segment button { flex: 1; }
+    #stop { position: fixed; z-index: 3; left: 16px; right: 16px; bottom: 12px; height: 56px; } #padpop { width: auto; } .keyfield { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="board">
+  <div class="bar"><h1>Sounds for the show</h1><label class="vol"><span class="ui-sr">Volume of all sounds</span><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.500v5h3l4 3.500V4L6 7.500z"/><path d="M13 7.500a3.500 3.500 0 0 1 0 5M15.300 5a7 7 0 0 1 0 10"/></svg><input class="ui-range" id="vol" type="range" value="80"></label>
+    <span class="ui-segment" role="group" aria-label="When you press another pad" id="mode"><button aria-pressed="true" data-value="mix">Play over each other</button><button aria-pressed="false" data-value="one">One at a time</button></span>
+    <button class="ui-btn ui-btn--toggle" id="edit" aria-pressed="false">Change pads</button>
+    <button class="ui-btn ui-btn--primary" id="stop" disabled data-ui-foot>Stop all<kbd class="ui-kbd keyhint">Esc</kbd></button></div>
+  <p id="none" class="ui-muted" style="margin:0" hidden>No sounds yet. Add your first one from a file on this device: MP3, WAV or M4A.</p>
+  <ul class="pads" id="pads"></ul>
+  <p class="hint ui-small ui-muted" id="hint">Click a pad or press its key. Pads marked with a loop play until you press them again.</p>
+</main>
+<div class="ui-popover ui-popover--sheet" id="padpop" popover aria-label="Change this pad"><div class="two">
+  <div class="ui-field"><label class="ui-label" for="pname">Name</label><input class="ui-input" id="pname" maxlength="40" autocomplete="off"></div>
+  <div class="ui-field keyfield"><label class="ui-label" for="pkey">Key</label><input class="ui-input" id="pkey" readonly aria-describedby="pkeyh"><p class="ui-help" id="pkeyh">Click here and press a letter or number.</p></div>
+  <div class="ui-field"><label class="ui-label" for="ploud">Loudness</label><input class="ui-range" type="range" id="ploud" min="5"></div>
+  <div class="ui-field"><label class="ui-label" for="pagain">When you press it again</label><span class="ui-select"><select id="pagain"><option value="again">Start from the beginning</option><option value="stop">Stop</option></select></span></div>
+  <label class="ui-choice"><input class="ui-check" type="checkbox" id="ploop"><span>Repeat until it is stopped</span></label>
+  <div class="ui-spread"><button class="ui-btn" id="ptry">Try it</button><button class="ui-btn ui-btn--danger-quiet" id="pdel">Remove pad</button></div></div></div>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, text = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+const LOOP = '<svg class="ui-icon ui-icon--sm" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V7.500A2.500 2.500 0 0 1 6.500 5H16M13.800 2.800 16 5l-2.200 2.200M16 11v1.500a2.500 2.500 0 0 1-2.500 2.500H4M6.200 17.200 4 15l2.200-2.200"/></svg>';
+let id = 0; const pad = (name, key, len, kind, o = {}) => ({ id: 'p' + id++, name, key, len, kind, v: 80, again: 'again', loop: false, ...o });
+let pads = [pad('Opening music', 'Q', 8, 'tune', { again: 'stop' }), pad('Applause', 'W', 4.500, 'clap'), pad('Drum roll', 'E', 3, 'roll'), pad('Bell', 'R', 2, 'bell'), pad('Right answer', 'A', .9, 'yes'), pad('Wrong answer', 'S', .9, 'no'), pad('Laughter', 'D', 2.500, 'laugh'), pad('Whoosh', 'F', .8, 'whoosh'), pad('Music while people think', 'Z', 6, 'think', { loop: true, again: 'stop' }), pad('Countdown from five', 'X', 5, 'count', { again: 'stop' }), pad('Closing music', 'C', 9, 'end', { again: 'stop' })];
+/* every sound is made here, once, and kept ready so that a press is heard at once */
+const AC = window.AudioContext || window.webkitAudioContext, bufs = {}; let ac, master;
+const wake = () => { if (!ac && AC) { ac = new AC(); master = ac.createGain(); master.gain.value = $('vol').value / 100; master.connect(ac.destination); let i = 0; const next = () => { const p = pads[i++]; if (!p) return; if (!p.buf) bufs[p.kind] ??= make(p); setTimeout(next, 10); }; setTimeout(next, 60); } ac?.resume(); };
+const make = (p) => { const r = 22050, n = Math.floor(p.len * r), b = ac.createBuffer(1, n, r), a = b.getChannelData(0), TAU = Math.PI * 2, w = () => Math.random() * 2 - 1;
+  const tone = (at, d, f, v = .2, g = f) => { for (let i = 0, s = Math.floor(at * r), ph = 0; i < d * r && s + i < n; i++) { const q = i / r / d; ph += TAU * (f + (g - f) * q) / r; a[s + i] += (Math.sin(ph) + .3 * Math.sin(ph * 2)) * v * Math.min(1, i / 80) * (1 - q) ** 2; } };
+  const hit = (at, d, v) => { let l = 0; for (let i = 0, s = Math.floor(at * r); i < d * r && s + i < n; i++) { l += (w() - l) * .6; a[s + i] += l * v * Math.exp(-i / r / d * 6); } };
+  const tune = (notes, beat) => notes.forEach((m, i) => { if (m) { tone(i * beat, beat * 2.500, 220 * 2 ** (m / 12), .22); if (i % 4 === 0) tone(i * beat, beat * 4, 110 * 2 ** (m / 12), .2); } });
+  ({ tune: () => tune([3, 7, 10, 15, 14, 10, 7, 10, 8, 12, 15, 20, 19, 15, 12, 15, 3, 7, 10, 15, 19, 22, 19, 15, 27, 0, 22, 0, 27], .25), end: () => tune([15, 14, 10, 7, 12, 10, 8, 5, 10, 8, 7, 3, 5, 7, 10, 5, 8, 7, 3, 10, 3], .400), think: () => tune([3, 0, 10, 0, 7, 0, 10, 0, 5, 0, 12, 0, 8, 0, 12, 0], .375),
+    clap: () => { for (let i = 0; i < 260; i++) { const t = Math.random() * 4; hit(t, .05, .28 * Math.min(1, t * 3) * Math.min(1, (4.400 - t) / 1.500)); } }, roll: () => { for (let t = 0; t < 2.700; t += .045) hit(t, .06, .12 + t * .16); hit(2.700, .3, 1); tone(2.700, .3, 90, .6); }, bell: () => { tone(0, 2, 1180, .25); tone(0, 1.400, 2790, .1); }, yes: () => { tone(0, .3, 660); tone(.150, .7, 990); }, no: () => { tone(0, .4, 200, .4); tone(.35, .5, 150, .4); },
+    laugh: () => { for (let i = 0; i < 11; i++) tone(i * .2, .16, 340 - i * 9, .2, 220 - i * 6); }, whoosh: () => { let l = 0; for (let i = 0; i < n; i++) { const q = i / n; l += (w() - l) * (.04 + .4 * q); a[i] = l * Math.sin(Math.PI * q) * .8; } }, count: () => { for (let i = 0; i < 5; i++) tone(i, .3, i === 4 ? 1180 : 740, .3); } }[p.kind] || (() => {}))(); return b; };
+let run = [], one = false, editing = false, cur = null;   // run: what plays now, { p, at, len, src }
+const now = () => performance.now() / 1000;
+function fire(p) {
+  wake(); const mine = run.filter((x) => x.p === p); if (mine.length && p.again === 'stop') return halt(mine);
+  halt(one ? run : mine); const x = { p, at: now(), len: p.len };
+  if (ac) { try { x.src = ac.createBufferSource(); x.g = ac.createGain(); x.g.gain.value = (p.v / 100) ** 2; x.src.buffer = p.buf || (bufs[p.kind] ??= make(p)); x.src.loop = p.loop; x.src.connect(x.g).connect(master); x.src.start(); } catch { x.src = null; } }
+  run.push(x); paint();
+}
+function halt(xs) { for (const x of [...xs]) { if (x.src) { x.g.gain.setTargetAtTime(0, ac.currentTime, .02); x.src.stop(ac.currentTime + .12); } run = run.filter((y) => y !== x); } paint(); }
+const secs = (s) => s < 60 ? `${s < 10 ? s.toFixed(1) : Math.round(s)} s` : `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`, padEl = (p) => $('pads').querySelector(`[data-id="${p.id}"]`);
+function draw() {
+  $('pads').innerHTML = pads.map((p) => `<li><button class="pad${editing ? ' is-edit' : ''}" data-id="${p.id}"><b>${esc(p.name)}</b><span class="row"><span><kbd class="ui-kbd keyhint"${p.key ? '' : ' hidden'}>${esc(p.key)}</kbd><span class="set">Change</span></span><span class="time"></span></span></button></li>`).join('') + (pads.length < 24 && (editing || pads.length < 12) ? `<li><label class="pad add"><i data-ui-icon="plus"></i><span>Add a sound</span><input type="file" accept="audio/*" id="file" aria-label="Add a sound from a file"></label></li>` : '');
+  $('pads').classList.toggle('is-many', pads.length > 12); $('pads').classList.toggle('is-few', pads.length < 4); $('none').hidden = !!pads.length; $('hint').hidden = !pads.length;
+  paint();
+}
+function paint() {
+  const t = now(); run = run.filter((x) => x.p.loop || t - x.at < x.len);
+  for (const p of pads) { const el = padEl(p); if (!el) continue; const x = run.findLast((y) => y.p === p), on = !!x; if (el.classList.contains('is-on') !== on) { el.classList.toggle('is-on', on); el.setAttribute('aria-label', `${p.name}${on ? ', playing' : ''}${p.key ? `, key ${p.key}` : ''}`); }
+    const d = x ? (t - x.at) % x.len : 0; el.style.setProperty('--p', x ? (d / x.len).toFixed(3) : 0); const m = el.querySelector('.time'), w = p.loop ? 'loop' : x ? secs(Math.max(0, x.len - d)) : secs(p.len); if (m.dataset.w !== w + on) { m.dataset.w = w + on; m.innerHTML = p.loop ? `${LOOP}${on ? 'Playing' : 'Repeats'}` : w; } }
+  if ($('stop').disabled !== !run.length) $('stop').disabled = !run.length;
+}
+const loop = () => { if (run.length && !(window.hf && hf.paused)) paint(); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+const stopAll = () => { if (run.length) { halt(run); ui.say('All sounds stopped'); } };
+/* a pad answers when the finger goes down, not when it is lifted */
+$('pads').addEventListener('pointerdown', (e) => { const b = e.target.closest('[data-id]'); if (!b || e.button || editing) return; fire(pads.find((p) => p.id === b.dataset.id)); });
+$('pads').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (!b) return; const p = pads.find((x) => x.id === b.dataset.id); if (editing) open(p, b); else if (!e.detail) fire(p); });
+$('pads').addEventListener('change', async (e) => { const f = e.target.files?.[0]; if (!f) return; wake(); try { const buf = await ac.decodeAudioData(await f.arrayBuffer()); const free = [...'QWERASDFZXCVTGBYHN1234567890'].find((k) => !pads.some((p) => p.key === k)) || ''; const p = pad(f.name.replace(/\.[^.]+$/, '').slice(0, 40) || 'New sound', free, buf.duration, 'file', { buf, again: buf.duration > 5 ? 'stop' : 'again' }); pads.push(p); draw(); padEl(p).focus(); ui.say(`${p.name} added${free ? `, key ${free}` : ''}`); } catch { e.target.value = ''; ui.toast(`“${f.name}” is not a sound this browser can play. Use MP3, WAV or M4A.`, { kind: 'bad' }); } });
+$('stop').onclick = stopAll; $('vol').oninput = (e) => { if (master) master.gain.value = e.target.value / 100; };
+$('mode').addEventListener('ui:change', (e) => { one = e.detail.value === 'one'; if (one && run.length > 1) halt(run.slice(0, -1)); });
+const setEdit = (v) => { editing = v; $('edit').setAttribute('aria-pressed', v); text($('edit'), v ? 'Done' : 'Change pads'); text($('hint'), v ? 'Click a pad to change its name, key and loudness, or to remove it.' : 'Click a pad or press its key. Pads marked with a loop play until you press them again.'); draw(); };
+$('edit').onclick = () => setEdit(!editing);
+function open(p, b) { cur = p; $('pname').value = p.name; $('pkey').value = p.key || 'None'; $('ploud').value = p.v; $('pagain').value = p.again; $('ploop').checked = p.loop; ui.show($('padpop'), b); }
+const live = () => { const b = cur && padEl(cur); if (b) { text(b.querySelector('b'), cur.name); const k = b.querySelector('kbd'); text(k, cur.key); k.hidden = !cur.key; } paint(); };
+$('pname').oninput = (e) => { cur.name = e.target.value.trim() || 'Sound'; live(); }; $('ploud').oninput = (e) => { cur.v = +e.target.value; for (const x of run) if (x.p === cur && x.g) x.g.gain.value = (cur.v / 100) ** 2; }; $('pagain').onchange = (e) => { cur.again = e.target.value; };
+$('ploop').onchange = (e) => { halt(run.filter((x) => x.p === cur)); cur.loop = e.target.checked; if (cur.loop) $('pagain').value = cur.again = 'stop'; live(); }; $('ptry').onclick = () => fire(cur);
+$('pkey').addEventListener('keydown', (e) => { if (e.key.length !== 1 || !/[a-z0-9]/i.test(e.key) || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); const k = e.key.toUpperCase(), other = pads.find((p) => p !== cur && p.key === k); if (other) { other.key = cur.key; const o = padEl(other).querySelector('kbd'); text(o, other.key); o.hidden = !other.key; } text($('pkeyh'), other ? `${other.name} had ${k}. The two have changed keys.` : 'Click here and press a letter or number.'); cur.key = k; $('pkey').value = k; live(); });
+$('padpop').addEventListener('toggle', (e) => { if (e.newState === 'closed') text($('pkeyh'), 'Click here and press a letter or number.'); });
+$('pdel').onclick = () => { const p = cur, i = pads.indexOf(p); halt(run.filter((x) => x.p === p)); ui.hide($('padpop')); pads.splice(i, 1); draw(); ($('pads').querySelectorAll('[data-id]')[Math.max(0, i - 1)] || $('edit')).focus(); ui.toast(`${p.name} removed`, { action: 'Undo', onAction: () => { pads.splice(i, 0, p); draw(); } }); };
+document.addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('.ui-popover')) return; if (e.key === 'Escape') return stopAll(); if (e.repeat || editing || e.target.closest?.('select, textarea, input:not([type=range]):not([type=file])')) return; const p = pads.find((x) => x.key && x.key === e.key.toUpperCase()); if (!p) return; e.preventDefault(); padEl(p).classList.add('is-down'); fire(p); });
+document.addEventListener('keyup', () => document.querySelectorAll('.is-down').forEach((b) => b.classList.remove('is-down')));
+const st = ui.state; if (st === 'empty') pads = []; if (st === 'change-pads') editing = true;
+if (st === 'one-at-a-time') { one = true; $('mode').children[0].setAttribute('aria-pressed', 'false'); $('mode').children[1].setAttribute('aria-pressed', 'true'); }
+if (st === 'playing' || st === 'one-at-a-time') { const t = now(); run = (one ? [[8, 2]] : [[8, 2], [0, 3], [1, 1]]).map(([i, d]) => ({ p: pads[i], at: t - d, len: pads[i].len })); }
+if (st === 'many') pads = [...pads, ...['Door bell', 'Phone rings', 'Cash register', 'Train announcement', 'Rain outside the window', 'Sad trombone', 'Crowd counts down', 'Camera', 'Typing', 'Footsteps on the stairs', 'Dog barks', 'Fanfare'].map((n, i) => pad(n, 'TGBYHN123456'[i], [1, 2, .9, 5, 6, 2.500][i % 6], ['bell', 'yes', 'bell', 'tune', 'clap', 'no'][i % 6]))];
+setEdit(editing);
+</script>
+</body>
+</html>

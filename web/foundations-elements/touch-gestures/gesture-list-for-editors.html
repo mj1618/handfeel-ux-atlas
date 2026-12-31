@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List of finger shortcuts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, ul { margin: 0; }
+  .ed { max-width: 1120px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 32px; align-items: start; } .ed.is-closed { grid-template-columns: minmax(0, 1fr); } .ed.is-closed .help { display: none; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; } h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .sub { color: var(--text-muted); margin-bottom: 8px; }
+  .list { padding: 0; list-style: none; } .list li { border-top: 1px solid var(--line); } .g { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto 20px; gap: 0 12px; align-items: center; width: 100%; min-height: 64px; padding: 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .g:hover { background: var(--wash-1); } .g[aria-pressed="true"] { background: var(--wash-accent); }
+  .g svg.mv { width: 48px; height: 48px; } .mv circle { fill: var(--text); } .mv path { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .mv .ring { fill: none; stroke: var(--text); stroke-width: 1.5; } .g b { display: block; font-weight: var(--fw-strong); line-height: 20px; } .g span > small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .g .ui-kbd { white-space: nowrap; } .ok { color: var(--good); }
+  .pad { position: relative; height: 560px; overflow: hidden; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface-2); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: crosshair; } .pad:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .pad.is-pan { cursor: grab; }
+  .pad > svg { position: absolute; inset: 0; width: 100%; height: 100%; } .sheet { fill: var(--surface); stroke: var(--line); } .ink { fill: none; stroke: var(--text); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; } .ink.is-red { stroke: var(--bad); } .ink.is-new { stroke: var(--accent); }
+  .bar { position: absolute; z-index: 2; left: 12px; right: 12px; top: 12px; display: flex; gap: 4px; align-items: center; cursor: default; transition: opacity var(--dur-2), translate var(--dur-2); } .bar .ui-btn { background: var(--surface); } .bar .end { margin-left: auto; } .pad.is-bare .bar { opacity: 0; translate: 0 -20px; visibility: hidden; }
+  .say { position: absolute; z-index: 2; left: 50%; bottom: 16px; translate: -50% 0; max-width: calc(100% - 32px); width: max-content; padding: 9px 16px; border-radius: 24px; background: var(--strong); color: var(--on-strong); line-height: 20px; text-align: center; pointer-events: none; } .say:empty { display: none; }
+  .copy { position: absolute; z-index: 3; left: 50%; top: 40%; translate: -50% 0; display: flex; border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); }
+  .dot { position: absolute; z-index: 1; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: color-mix(in oklab, var(--accent) 45%, transparent); border: 2px solid var(--accent); pointer-events: none; }
+  @media (max-width: 860px) { .ed, .ed.is-closed { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px 16px 32px; } .pad { height: 300px; } .dot { width: 40px; height: 40px; margin: -20px 0 0 -20px; } .stick { position: sticky; top: 0; z-index: 4; order: -1; padding: 12px 0 8px; margin-top: -12px; background: var(--surface); } .is-closed .pad { height: 70vh; } .g { min-height: 68px; grid-template-columns: 48px minmax(0, 1fr) 20px; } .g .ui-kbd { display: none; } }
+</style>
+</head>
+<body>
+<main class="ed" id="ed">
+  <section class="help" id="help" aria-labelledby="h"><div class="head"><h1 id="h" tabindex="-1" style="outline:0">Finger shortcuts</h1><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="close" aria-label="Close the list"><i data-ui-icon="x"></i></button></div><p class="sub" id="sub" role="status"></p><ul class="list" id="list"></ul></section>
+  <div class="stick"><div class="pad" id="pad" tabindex="0" role="application" aria-label="Page to draw and try on"><svg aria-hidden="true"><g id="view"><rect class="sheet" width="640" height="440" rx="4"/><g id="ink"></g></g></svg>
+    <div class="bar" id="bar"><button class="ui-btn ui-btn--icon" type="button" data-do="undo" aria-label="Undo"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--icon" type="button" data-do="redo" aria-label="Redo"><i data-ui-icon="redo"></i></button><button class="ui-btn" type="button" data-do="fit" id="pc" aria-label="Show the whole page"></button><button class="ui-btn end" type="button" id="open" hidden><i data-ui-icon="help"></i>Finger shortcuts</button></div>
+    <div class="copy" id="copy" role="group" aria-label="Copy and paste" hidden><button class="ui-btn ui-btn--ghost" type="button" data-do="cut">Cut</button><button class="ui-btn ui-btn--ghost" type="button" data-do="copy">Copy</button><button class="ui-btn ui-btn--ghost" type="button" data-do="paste">Paste</button></div>
+    <p class="say" id="say" role="status"></p></div></div>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id), pad = $('pad'), touch = matchMedia('(pointer: coarse)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const dots = (...p) => p.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.5"/><circle class="ring" cx="${x}" cy="${y}" r="6.5"/>`).join('');
+  /* every shortcut: name, how in words, the key at a desk, drawing, fingers for "show me" (start, end in parts of the page) */
+  const G = [
+    { k: 'undo', n: 'Undo', how: 'Tap with two fingers', key: 'mod+z', d: dots([16, 26], [34, 20]), f: [[.44, .5], [.56, .46]] },
+    { k: 'redo', n: 'Redo', how: 'Tap with three fingers', key: 'mod+shift+z', d: dots([10, 29], [24, 20], [38, 27]), f: [[.38, .52], [.5, .46], [.62, .5]] },
+    { k: 'zoom', n: 'Zoom', how: 'Move two fingers apart or together', key: 'mod+', wheel: 1, d: `${dots([17, 31], [31, 17])}<path d="M10 38l-6 6M4 38v6h6M38 10l6-6M38 4h6v6"/>`, f: [[.45, .55, .32, .72], [.55, .45, .68, .28]] },
+    { k: 'move', n: 'Move the page', how: 'Slide two fingers together', key: 'Space', drag: 1, d: `${dots([12, 17], [12, 34])}<path d="M26 25h16M36 19l6 6-6 6"/>`, f: [[.36, .42, .6, .42], [.36, .58, .6, .58]] },
+    { k: 'line', n: 'Straight line', how: 'Draw, then hold still for a moment', key: 'shift', drag: 1, d: `<path d="M8 38C14 24 22 32 32 16"/>${dots([35, 13])}`, f: [[.3, .7, .68, .36]] },
+    { k: 'menu', n: 'Cut, copy, paste', how: 'Swipe down with three fingers', key: 'mod+c', d: `${dots([10, 14], [24, 11], [38, 14])}<path d="M24 24v16M18 34l6 6 6-6"/>`, f: [[.38, .3, .38, .58], [.5, .26, .5, .54], [.62, .3, .62, .58]] },
+    { k: 'bare', n: 'Hide the tools', how: 'Tap with four fingers', key: 'f', d: dots([8, 32], [18, 20], [31, 19], [40, 31]), f: [[.32, .54], [.44, .45], [.56, .44], [.68, .52]] } ];
+  /* a small floor plan with remarks: the page people draw on */
+  const START = [['', 'M60 370V70H580V370H400M330 370H60'], ['', 'M90 100H250V160H90z'], ['', 'M430 150a48 48 0 1 0 96 0a48 48 0 1 0-96 0'], ['', 'M330 370C330 330 362 302 400 302V370'], ['is-red', 'M290 236C340 214 372 196 416 176M398 168L418 175 408 194']];
+  let ink, back, v, tried, chosen, clip = null, saidT = 0, run = [], stop = 0;
+  const say = (t, ms = 2600) => { clearTimeout(saidT); $('say').textContent = t; if (ms) saidT = setTimeout(() => prompt(), ms); }, prompt = () => { const g = G.find((x) => x.k === chosen); $('say').textContent = !g || $('ed').classList.contains('is-closed') ? '' : touch ? `Now you: ${g.how.toLowerCase()}` : `On a screen: ${g.how.toLowerCase()}`; };
+  function paint() { $('ink').innerHTML = ink.map(([c, p]) => `<path class="ink ${c}" d="${p}"/>`).join(''); $('view').setAttribute('transform', `translate(${v.x} ${v.y}) scale(${v.s})`); $('pc').textContent = `${Math.round(v.s / fit().s * 100)}%`; pad.querySelector('[data-do=undo]').disabled = !ink.length; pad.querySelector('[data-do=redo]').disabled = !back.length; }
+  const fit = () => { const w = pad.clientWidth, h = pad.clientHeight, s = Math.min((w - 32) / 640, (h - 88) / 440); return { s, x: (w - 640 * s) / 2, y: (h - 440 * s) / 2 + 12 }; };
+  function done(k) { if (!tried.has(k)) { tried.add(k); list(); } }
+  function list() { const f = document.activeElement?.dataset?.g; $('sub').textContent = tried.size === G.length ? 'You have tried all seven.' : tried.size ? `${tried.size} of ${G.length} tried. Press one to see it.` : 'Press one to see it, then try it on the page.'; $('list').innerHTML = G.map((g) => `<li><button class="g" type="button" data-g="${g.k}" aria-pressed="${chosen === g.k}"><svg class="mv" viewBox="0 0 48 48" aria-hidden="true">${g.d}</svg><span><b>${g.n}</b><small>${g.how}</small></span><kbd class="ui-kbd">${ui.keyText(g.key).replace(/\+$/, '')}${g.wheel ? ' wheel' : g.drag ? ' drag' : ''}</kbd>${tried.has(g.k) ? `<i class="ok">${ui.icon('check')}<span class="ui-sr">tried</span></i>` : '<i></i>'}</button></li>`).join(''); if (f) document.querySelector(`[data-g="${f}"]`)?.focus(); }
+  /* what each one does: the same for fingers, keys, buttons and "show me" */
+  const act = {
+    undo() { if (!ink.length) return say('Nothing left to undo'); back.push(ink.pop()); paint(); say('Undone: one line'); }, redo() { if (!back.length) return say('Nothing to redo'); ink.push(back.pop()); paint(); say('Redone: one line'); },
+    bare() { const b = pad.classList.toggle('is-bare'); say(b ? 'Tools hidden. The same again brings them back' : 'Tools are back'); }, menu() { $('copy').hidden = false; say('Works on the last line you drew'); }, fit() { v = fit(); paint(); },
+    copy() { clip = ink.at(-1) || null; $('copy').hidden = true; say(clip ? 'Copied: the last line' : 'Nothing to copy'); }, cut() { clip = ink.at(-1) || null; if (clip) { back = []; ink.pop(); } paint(); $('copy').hidden = true; say(clip ? 'Cut: the last line' : 'Nothing to cut'); },
+    paste() { $('copy').hidden = true; if (!clip) return say('Nothing copied yet'); clip = [clip[0], shift(clip[1], 24)]; ink.push([...clip]); back = []; paint(); say('Pasted'); } };
+  /* moves a path by n to the right and down; handles the letters used here */
+  function shift(d, n) { return d.replace(/([MLC])([^A-Za-z]+)/g, (_, c, a) => { return c + a.trim().replace(/-?[\d.]+/g, (x) => Math.round((+x + n) * 10) / 10); }).replace(/([HV])([\d.-]+)/g, (_, c, a) => c + (+a + n)); }
+  const zoomAt = (px, py, s) => { const min = fit().s * .5, k = Math.max(min, Math.min(min * 16, s)) / v.s; v = { s: v.s * k, x: px - (px - v.x) * k, y: py - (py - v.y) * k }; };
+  const at = (e) => { const r = pad.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, page = ([x, y]) => [Math.round((x - v.x) / v.s * 10) / 10, Math.round((y - v.y) / v.s * 10) / 10];
+  /* fingers. One draws; the moment a second lands, the line that had begun is taken away again */
+  const P = new Map(); let max = 0, t0 = 0, went = 0, pen = null, hold = 0, g0 = null, space = false;
+  const mid = () => { const a = [...P.values()]; return [a.reduce((s, p) => s + p[0], 0) / a.length, a.reduce((s, p) => s + p[1], 0) / a.length]; }, gap = () => { const [a, b] = [...P.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
+  const straight = () => { if (!pen || pen.pts.length < 2) return; const a = pen.pts[0], b = pen.pts.at(-1); if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 30) return; pen.line = true; pen.pts = [a, b]; draw(); say('Straight. Keep holding to turn it'); done('line'); };
+  const draw = () => { const [a, ...r] = pen.pts; pen.item[1] = `M${a}${r.length ? 'L' + r.join('L') : `L${a}`}`; $('ink').lastElementChild?.setAttribute('d', pen.item[1]); };
+  pad.addEventListener('pointerdown', (e) => { if (e.target.closest('.bar, .copy') || e.button) return; halt(); $('copy').hidden = true; pad.setPointerCapture(e.pointerId); if (!P.size) { max = 0; t0 = e.timeStamp; went = 0; } P.set(e.pointerId, at(e)); max = Math.max(max, P.size);
+    if (P.size === 1 && !space) { pen = { pts: [page(at(e))], item: ['is-new', ''], shift: e.shiftKey, was: at(e) }; ink.push(pen.item); $('ink').insertAdjacentHTML('beforeend', '<path class="ink is-new"/>'); draw(); } else if (pen) { ink.pop(); pen = null; clearTimeout(hold); paint(); } g0 = { m: mid(), d: P.size === 2 ? gap() : 0, m0: mid(), d0: P.size === 2 ? gap() : 0 }; });
+  pad.addEventListener('pointermove', (e) => { if (!P.has(e.pointerId)) return; const old = P.get(e.pointerId), now = at(e); P.set(e.pointerId, now);
+    if (P.size === 1 && max === 1 && space) { v.x += now[0] - old[0]; v.y += now[1] - old[1]; paint(); went += 1; return; }
+    if (pen) { const p = page(now); if (pen.line || pen.shift) pen.pts = [pen.pts[0], p]; else pen.pts.push(p); if (pen.shift && Math.hypot(now[0] - pen.was[0], now[1] - pen.was[1]) > 30) pen.line = true; draw(); if (!pen.line && Math.hypot(now[0] - pen.was[0], now[1] - pen.was[1]) > 5) { pen.was = now; clearTimeout(hold); hold = setTimeout(straight, 550); } return; }
+    const m = mid(); went = Math.max(went, Math.hypot(m[0] - g0.m0[0], m[1] - g0.m0[1]), P.size === 2 && max === 2 ? Math.abs(gap() - g0.d0) : 0); if (P.size === 2 && max === 2 && went > 12) { const d = gap(); v.x += m[0] - g0.m[0]; v.y += m[1] - g0.m[1]; zoomAt(m[0], m[1], v.s * d / g0.d); g0.m = m; g0.d = d; paint(); } if (P.size === 3) g0.m = m; });
+  const up = (e) => { if (!P.has(e.pointerId)) return; const n = P.size; P.delete(e.pointerId); clearTimeout(hold); const off = e.type === 'pointercancel';
+    if (pen) { const tiny = pen.pts.length < 3 && !pen.line; if (off || tiny) ink.pop(); else { back = []; if (pen.line && pen.shift) done('line'); } pen = null; paint(); return; }
+    if (n === max && max === 3 && !off && g0.m[1] - g0.m0[1] > 50) { act.menu(); done('menu'); max = 0; } if (P.size || off) return; const short = e.timeStamp - t0 < 450 && went < 14;
+    if (max === 2 && short) { act.undo(); done('undo'); } else if (max === 3 && short) { act.redo(); done('redo'); } else if (max === 4 && short) { act.bare(); done('bare'); } else if (max === 2 && went > 12) { const z = Math.abs(g0.d / g0.d0 - 1) > .15; done(z ? 'zoom' : 'move'); say(z ? `Zoomed to ${$('pc').textContent}` : 'Page moved'); } else if (space && went) done('move'); max = 0; };
+  pad.addEventListener('pointerup', up); pad.addEventListener('pointercancel', up); pad.addEventListener('contextmenu', (e) => e.preventDefault());
+  pad.addEventListener('wheel', (e) => { e.preventDefault(); if (e.ctrlKey || e.metaKey) { const p = at(e); zoomAt(p[0], p[1], v.s * Math.exp(-e.deltaY * .01)); paint(); done('zoom'); } else { v.x -= e.deltaX; v.y -= e.deltaY; paint(); } }, { passive: false });
+  addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z')) { e.preventDefault(); act.undo(); done('undo'); } else if (ui.isKey(e, 'mod+shift+z')) { e.preventDefault(); act.redo(); done('redo'); } else if (ui.isKey(e, 'mod+c') && !String(getSelection())) { act.copy(); done('menu'); } else if (ui.isKey(e, 'mod+x')) act.cut(); else if (ui.isKey(e, 'mod+v')) act.paste(); else if (e.key === 'f' && document.activeElement === pad && !e.metaKey && !e.ctrlKey) { act.bare(); done('bare'); } else if (e.key === 'Escape') { if (!$('copy').hidden) $('copy').hidden = true; else halt(); } else if (e.key === ' ' && document.activeElement === pad) { e.preventDefault(); space = true; pad.classList.add('is-pan'); } });
+  addEventListener('keyup', (e) => { if (e.key === ' ') { space = false; pad.classList.remove('is-pan'); } });
+  /* show me: dots do it once, then the page goes back to how it was */
+  function halt() { stop += 1; run.forEach((x) => x.remove()); run = []; }
+  async function demo(g, still) { halt(); const me = stop, w = pad.clientWidth, h = pad.clientHeight; if (!still) pad.classList.remove('is-bare'); $('copy').hidden = true; $('say').textContent = g.how; const wait = (ms) => new Promise((r) => setTimeout(r, ms)); run = g.f.map(([x, y]) => { const d = document.createElement('span'); d.className = 'dot'; d.style.left = `${x * w}px`; d.style.top = `${y * h}px`; pad.append(d); return d; }); if (still) return;
+    const moves = g.f[0].length > 2, keep = JSON.stringify([ink, back, v]), pts = g.f[0], tmp = g.k === 'line'; if (g.k === 'redo' && !back.length) { back.push(ink.pop()); paint(); }
+    if (!calm) run.forEach((d) => d.animate([{ scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 220, easing: 'ease-out' })); await wait(420); if (me !== stop) return;
+    if (moves) { const T = calm ? 1 : 24, s0 = { ...v }; let item = null; if (tmp) { item = ['is-new', '']; ink.push(item); paint(); } for (let i = 1; i <= T; i++) { const t = i / T, k = t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2; run.forEach((d, j) => { const [a, b, c, e] = g.f[j]; d.style.left = `${(a + (c - a) * k) * w}px`; d.style.top = `${(b + (e - b) * k) * h}px`; }); if (g.k === 'zoom') { v = { ...s0 }; zoomAt(w / 2, h / 2, s0.s * (1 + .9 * k)); paint(); } if (g.k === 'move') { v = { ...s0, x: s0.x + (pts[2] - pts[0]) * w * k }; paint(); } if (tmp) { const wob = [Math.sin(k * 9) * 12, Math.cos(k * 7) * 10]; (item.p ||= []).push(page([(pts[0] + (pts[2] - pts[0]) * k) * w + (t < 1 ? wob[0] : 0), (pts[1] + (pts[3] - pts[1]) * k) * h + (t < 1 ? wob[1] : 0)])); item[1] = `M${item.p.join('L')}`; paint(); } await wait(26); if (me !== stop) { if (tmp && ink.includes(item)) { ink.splice(ink.indexOf(item), 1); paint(); } return; } }
+      if (tmp) { await wait(500); if (me !== stop) { ink.splice(ink.indexOf(item), 1); paint(); return; } item[1] = `M${item.p[0]}L${item.p.at(-1)}`; paint(); } if (g.k === 'menu') $('copy').hidden = false; } else { run.forEach((d) => d.animate([{ scale: 1 }, { scale: .7 }, { scale: 1 }], 260)); act[g.k](); clearTimeout(saidT); $('say').textContent = `${g.how}: ${g.n.toLowerCase()}`; }
+    await wait(1500); if (me !== stop) return; halt(); [ink, back, v] = JSON.parse(keep); $('copy').hidden = true; pad.classList.remove('is-bare'); paint(); prompt(); }
+  $('list').addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (!b) return; chosen = b.dataset.g; list(); demo(G.find((g) => g.k === chosen)); });
+  pad.addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; halt(); act[d](); if (['cut', 'copy', 'paste'].includes(d)) pad.focus({ focusVisible: false }); });
+  const shut = (c, focus) => { $('ed').classList.toggle('is-closed', c); $('open').hidden = !c; v = fit(); paint(); prompt(); if (focus) (c ? $('open') : $('h')).focus({ preventScroll: true }); }; $('close').onclick = () => { halt(); shut(true, 1); }; $('open').onclick = () => shut(false, 1);
+  let wide = 0; new ResizeObserver(() => { if (ink && pad.clientWidth !== wide) { wide = pad.clientWidth; v = fit(); paint(); } }).observe(pad);
+  document.addEventListener('ui:state', () => { const s = ui.state; ink = START.map((x) => [...x]); back = []; v = fit(); tried = new Set(s === 'all-tried' ? G.map((g) => g.k) : s === 'some-tried' ? ['undo', 'zoom', 'move'] : []); chosen = s === 'default' ? 'undo' : null; pad.classList.remove('is-bare'); $('copy').hidden = true; halt(); list(); shut(s === 'closed'); $('say').textContent = ''; if (s === 'default') demo(G[0], true); if (s === 'copy-menu') { chosen = 'menu'; list(); act.menu(); } });
+}
+</script>
+</body>
+</html>

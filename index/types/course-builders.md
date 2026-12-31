@@ -4,7 +4,7 @@
 Put lessons in order, fill them, and open them to learners when they are ready.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: course builder, course editor, course authoring, curriculum builder, course outline, lesson editor, LMS authoring, modules and lessons, drip content, prerequisites, training builder, syllabus builder, course map.
+6 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: course builder, course editor, course authoring, curriculum builder, course outline, lesson editor, LMS authoring, modules and lessons, drip content, prerequisites, training builder, syllabus builder, course map, lesson planner, lesson plan editor, lesson planning, session planner, training agenda, run sheet.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the material already exists as videos, documents and slides: **Bulk upload files into lessons** (`bulk-upload-lessons`). A folder becomes a row of named drafts in a minute.
 - If sections open over weeks, or only after earlier ones are finished: **Drip schedule and prerequisites** (`drip-schedule`). The rules and their effect on a given day are on the same page.
 - If the course must prove that people can do something, as in staff training or schools: **Course map by learning outcomes** (`course-map-by-outcomes`). It shows what is taught but never checked, before anybody takes the course.
+- If one live lesson has to fit into its hour: **Lesson plan in steps with minutes** (`plan-one-lesson`). Each step has minutes, and start times and the sum follow at once.
 
 ## Compare
 
@@ -21,6 +22,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Course outline with sections and lessons | Order, names, state | Throughout | Yes, on one page | No, only details | Looks finished while lessons are empty | Good; moving through the menu |
 | Outline beside the lesson editor | One lesson at a time | Writing | As a list at the side | Yes | Lost in details | List, then lesson |
+| Lesson plan in steps with minutes | The steps of one lesson | Before a live lesson | No | Yes, with activities | Too much for the time | Good, one card per step |
 | Drip schedule and prerequisites | When sections open | Before publishing | By section | No | Learners locked out | Good, one section per block |
 | Bulk upload files into lessons | Many files at once | At the start | Only the new part | With whole files | Many thin lessons | Works, folders are rare there |
 | Course map by learning outcomes | Purpose and checks | Before writing, and when revising | By outcome | No, makes empty drafts | Feels like paperwork | Reads well, as cards |
@@ -37,17 +39,22 @@ Sections and lessons in one list. Type to add, drag to move, publish what is rea
 The outline stays at the left. The lesson you pick is edited at the right. Best for: Authors who write texts, questions and pages inside the product. Avoid when: Lessons are mostly one video each. Then the outline alone is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/outline-with-lesson-editor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/outline-with-lesson-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/outline-with-lesson-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/outline-with-lesson-editor.html)
 
-### 3. Drip schedule and prerequisites (`drip-schedule`)
+### 3. Lesson plan in steps with minutes (`plan-one-lesson`)
+
+One line for each step of a lesson, with minutes, what you do, what they do and what is needed. Best for: Trainers and teachers who prepare a live lesson, a workshop or a class of fixed length. Avoid when: Learners go through the course alone at their own speed. Then there is no clock to plan for.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/plan-one-lesson.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/plan-one-lesson.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/plan-one-lesson-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/plan-one-lesson.html)
+
+### 4. Drip schedule and prerequisites (`drip-schedule`)
 
 Each section opens at once, on a date, after some days, or after the one before it. Best for: Cohorts, memberships and staff training over several weeks. Avoid when: People need everything at once, such as reference material.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/drip-schedule.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/drip-schedule.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/drip-schedule-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/drip-schedule.html)
 
-### 4. Bulk upload files into lessons (`bulk-upload-lessons`)
+### 5. Bulk upload files into lessons (`bulk-upload-lessons`)
 
 Drop a folder. Each file becomes a draft lesson with a clean name, in the right order. Best for: Moving an existing course over: recorded videos, slides, handbooks. Avoid when: The material has to be rewritten anyway.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/bulk-upload-lessons.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/bulk-upload-lessons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/bulk-upload-lessons-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/bulk-upload-lessons.html)
 
-### 5. Course map by learning outcomes (`course-map-by-outcomes`)
+### 6. Course map by learning outcomes (`course-map-by-outcomes`)
 
 Start from what people should be able to do. Each needs a lesson and a check. Best for: Schools, compliance and staff training, and courses that lead to a certificate. Avoid when: Short courses for fun, or a single workshop.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/course-map-by-outcomes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/course-map-by-outcomes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/course-map-by-outcomes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/course-map-by-outcomes.html)

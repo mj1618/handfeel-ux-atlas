@@ -3,7 +3,7 @@
 
 Chosen photos wait in a strip at the bottom, in order, while you look further.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Choosing for an album, a photo book, a slide show or a post, from many days or albums.

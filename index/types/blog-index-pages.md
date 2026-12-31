@@ -3,8 +3,8 @@
 
 See what is new and pick something worth reading.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: blog-index-pages/one-running-story.
-7 options, most useful first. Usefulness 64 of 100, which is how likely a normal product needs this. Also called: blog home, blog index, blog listing page, post list, article list, news page, magazine home page, news front page, resource centre, content hub, newsletter archive, insights page, hub page, topical event page, topic page, story page.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: blog-index-pages/stories-on-a-map, blog-index-pages/one-running-story.
+8 options, most useful first. Usefulness 64 of 100, which is how likely a normal product needs this. Also called: blog home, blog index, blog listing page, post list, article list, news page, magazine home page, news front page, resource centre, content hub, newsletter archive, insights page, hub page, topical event page, topic page, story page, travel blog, travel journal, story map, posts on a map, trip map.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the email is the product and the page has to win subscribers: **Newsletter archive with sign-up** (`newsletter-archive-with-sign-up`). People read a whole issue beside the form, which is better proof than a promise about it.
 - If several new stories a day, and an editor who ranks them: **News front page** (`newspaper-front-page`). Size shows what matters. Without daily editing the sizes soon mean nothing.
 - If one subject keeps moving for months: a new law, an election, a building project: **Topic page for one running story** (`one-running-story`). People find where it stands, the newest post, the background and the next date at one address.
+- If every post belongs to a place: travel, customer visits, local news, projects: **Stories on a map** (`stories-on-a-map`). People look where they know or want to go, and a trip can be read from stop to stop.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Blog with category sections | Three newest, then topics | 6 | 3 presses | Open its topic, or search | Yes, but plain | Three picks per topic | 30 to 500 |
 | Newsletter archive with sign-up | One whole issue, sign-up form | 1 issue | By search only, no topics | Search only | Made for it | One issue a month | 5 to 300 issues |
 | News front page | The top story | 11, in three sizes | 2 presses | Search only | Lead needs one | Every day | 500 or more |
+| Stories on a map | A map with pins | 8 beside the map | Not its job | Not its job | Needs the map, list stays | A place for each post | 10 to 200 with places |
 | Topic page for one running story | Where it stands today | 6 | Not its job | From the start, oldest first | Made for it | One sentence per change | 5 to 50 on one story |
 
 ## Options
@@ -61,7 +63,12 @@ Read the latest issue in full beside the sign-up form, with past issues below. B
 Stories in different sizes, placed by an editor: the biggest matters most. Best for: Newsrooms, universities and large companies with several new stories a day and somebody to place them. Avoid when: Nobody places stories every day, or there are fewer than about five new ones a week. In the test: Lively and ranked. The eye knows where to start.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/newspaper-front-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/blog-index-pages/previews/newspaper-front-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/blog-index-pages/previews/newspaper-front-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/blog-index-pages/newspaper-front-page.html)
 
-### 7. Topic page for one running story (`one-running-story`)
+### 7. Stories on a map (`stories-on-a-map`)
+
+Each post is a pin at its place, with the same posts as a list, by country or as a trip in chapters. Best for: Travel blogs, customer stories, local news and projects where the place is why somebody reads. Avoid when: Most posts have no place, or nearly all are in one town. Then a list by topic finds more.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/stories-on-a-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/blog-index-pages/previews/stories-on-a-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/blog-index-pages/previews/stories-on-a-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/blog-index-pages/stories-on-a-map.html)
+
+### 8. Topic page for one running story (`one-running-story`)
 
 Everything on one story at one address: where it stands, latest posts, background, dates and people. Best for: A subject with news over months: a law on its way, an election, a merger, a long building project. Avoid when: There are fewer than about five posts, or the posts share a topic but no story. Then it is an ordinary topic list.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/one-running-story.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/blog-index-pages/previews/one-running-story.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/blog-index-pages/previews/one-running-story-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/blog-index-pages/one-running-story.html)

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cite this page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); } [hidden] { display: none !important; }
+  .demo { max-width: 780px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); } :where(.demo) :where(p, h1, h2, h3) { margin: 0; }
+  .art { padding: var(--sp-8); overflow-wrap: anywhere; } .art h1 { font-size: 28px; line-height: 36px; letter-spacing: -.01em; } .art > p { margin-top: var(--sp-2); }
+  .open { margin: var(--sp-4) 0 0 -10px; }
+  .box { margin-top: var(--sp-3); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .box > * { padding: var(--sp-5); } .box > * + * { border-top: 1px solid var(--line); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; } .head h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .ref { display: grid; gap: var(--sp-3); } .ref h3 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .full { font-size: 18px; line-height: 30px; padding-left: 28px; text-indent: -28px; user-select: all; } .line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; justify-content: space-between; } .line p { user-select: all; font-size: var(--fs-16); }
+  .files { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; } .files .ui-row { flex-wrap: wrap; } .files > div:first-child { flex: 1 1 220px; }
+  @media (max-width: 640px) { .demo { padding: 0; } .art { padding: var(--sp-5) var(--sp-4); border-radius: 0; border-inline: 0; } .art h1 { font-size: 24px; line-height: 32px; } .box > * { padding: var(--sp-4); } .head .ui-segment { width: 100%; } .ref > .ui-btn, .files .ui-row, .files .ui-btn { flex: 1; } .full { font-size: 17px; line-height: 28px; } }
+</style>
+</head>
+<body>
+<main class="demo"><article class="ui-card art">
+  <h1>How to get invoices paid on time</h1><p class="ui-muted" id="by"></p>
+  <button class="ui-btn ui-btn--ghost ui-btn--fold open" id="open" aria-controls="box"><i data-ui-icon="quote"></i>Cite this page</button>
+  <section class="box" id="box" aria-labelledby="box-h">
+    <div class="head"><h2 id="box-h">Cite this page</h2><span class="ui-segment" role="group" aria-label="Style" id="styles"></span></div>
+    <div class="ref"><h3>For the list at the end</h3><p class="full" id="full"></p><div><button class="ui-btn ui-btn--primary" id="copy"><i data-ui-icon="copy"></i><span>Copy reference</span></button></div></div>
+    <div class="ref"><h3>In your text</h3><div class="line"><p id="short"></p><button class="ui-btn ui-btn--sm" id="copy2"><span>Copy</span></button></div></div>
+    <div class="files"><div><p>For a reference manager</p><p class="ui-small ui-muted">Most of them read both files</p></div><div class="ui-row"><button class="ui-btn" data-file="ris"><i data-ui-icon="download"></i>RIS</button><button class="ui-btn" data-file="bib"><i data-ui-icon="download"></i>BibTeX</button></div></div>
+  </section>
+</article></main>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape, M = ui.date.MONTHS, MLA = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
+const PAGE = { title: 'How to get invoices paid on time', caps: 'How to Get Invoices Paid on Time', site: 'Harrow Street', url: 'https://harrowstreet.example/guides/paid-on-time' };
+const NAMES = { one: [['Raghunathan', 'Priya']], two: [['Raghunathan', 'Priya'], ['Osei', 'Malik']], none: [] };
+let who = NAMES.one, when = '2026-12-14', style = 'apa', day = ui.date.today();
+const D = () => { const d = ui.date.fromIso(when); return { y: d.getFullYear(), m: d.getMonth(), d: d.getDate() }; }, T = () => ({ y: day.getFullYear(), m: day.getMonth(), d: day.getDate() }), i = t => `<i>${esc(t)}</i>`;
+const first = n => `${n[0]}, ${n[1][0]}.`, inv = () => who.length ? who[0].join(', ') + (who[1] ? `, and ${who[1][1]} ${who[1][0]}` : '') : '';
+// One line for each style: the reference, and the short form for the text. Without an author the title moves to the front.
+const STYLES = {
+  apa: ['APA', () => { const d = D(), w = who.map(first).join(', & '); return w ? `${w} (${d.y}, ${M[d.m]} ${d.d}). ${i(PAGE.title)}. ${PAGE.site}. ${PAGE.url}` : `${i(PAGE.title)}. (${d.y}, ${M[d.m]} ${d.d}). ${PAGE.site}. ${PAGE.url}`; }, () => `(${who.length ? who.map(n => n[0]).join(' & ') : `“${PAGE.caps},”`}${who.length ? ',' : ''} ${D().y})`],
+  mla: ['MLA', () => { const d = D(), t = T(); return `${who.length ? inv() + '. ' : ''}“${PAGE.caps}.” ${i(PAGE.site)}, ${d.d} ${MLA[d.m]} ${d.y}, ${PAGE.url.replace('https://', '')}. Accessed ${t.d} ${MLA[t.m]} ${t.y}.`; }, () => `(${who.length ? who.map(n => n[0]).join(' and ') : '“How to Get”'})`],
+  chicago: ['Chicago', () => { const d = D(); return `${who.length ? inv() : PAGE.site}. “${PAGE.caps}.” ${who.length ? PAGE.site + ', ' : ''}${M[d.m]} ${d.d}, ${d.y}. ${PAGE.url}.`; }, () => `(${who.length ? who.map(n => n[0]).join(' and ') : PAGE.site} ${D().y})`],
+  harvard: ['Harvard', () => { const d = D(), t = T(); return `${who.length ? who.map(first).join(' and ') : PAGE.site} (${d.y}) ${i(PAGE.title)}. ${who.length ? PAGE.site + '. ' : ''}Available at: ${PAGE.url} (Accessed: ${t.d} ${M[t.m]} ${t.y}).`; }, () => `(${who.length ? who.map(n => n[0]).join(' and ') : PAGE.site}, ${D().y})`] };
+const FILES = {
+  ris: () => { const d = D(), p = n => String(n).padStart(2, '0'); return ['TY  - ELEC', ...who.map(n => `AU  - ${n.join(', ')}`), `TI  - ${PAGE.title}`, `PB  - ${PAGE.site}`, `PY  - ${d.y}`, `DA  - ${d.y}/${p(d.m + 1)}/${p(d.d)}`, `UR  - ${PAGE.url}`, `Y2  - ${ui.date.iso(day).replaceAll('-', '/')}`, 'ER  - ', ''].join('\r\n'); },
+  bib: () => { const d = D(); return `@misc{${who.length ? who[0][0].toLowerCase() : 'harrowstreet'}${d.y}invoices,\n${who.length ? `  author = {${who.map(n => n.join(', ')).join(' and ')}},\n` : ''}  title = {${PAGE.title}},\n  publisher = {${PAGE.site}},\n  year = {${d.y}},\n  month = {${d.m + 1}},\n  url = {${PAGE.url}},\n  urldate = {${ui.date.iso(day)}}\n}\n`; } };
+function draw() { const s = STYLES[style]; $('full').innerHTML = s[1]().replaceAll('/guides/', '/<wbr>guides/'); $('short').innerHTML = s[2](); const d = D(); $('by').textContent = `${who.length ? who.map(n => n[1] + ' ' + n[0]).join(' and ') : 'Harrow Street'}, ${d.d} ${M[d.m]} ${d.y}`; document.querySelectorAll('#styles button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === style)); }
+$('styles').innerHTML = Object.entries(STYLES).map(([k, s]) => `<button data-value="${k}" aria-pressed="${k === style}">${s[0]}</button>`).join('');
+$('styles').addEventListener('ui:change', e => { style = e.detail.value; draw(); ui.say($('full').textContent); });
+// The italics go along: Word gets the formatted text, a plain field gets the words.
+async function put(el, b, label) { const html = el.innerHTML.replaceAll('<wbr>', ''), text = el.textContent; try { await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([text], { type: 'text/plain' }) })]); } catch { const r = document.createRange(); r.selectNodeContents(el); getSelection().removeAllRanges(); getSelection().addRange(r); if (!document.execCommand('copy')) { ui.say('Selected. Press the copy keys'); return ui.toast('It is selected. Copy it with ' + ui.keyText('mod+c')); } getSelection().removeAllRanges(); } done(b, label); }
+function done(b, label) { const s = b.querySelector('span'); clearTimeout(b.t); s.textContent = 'Copied'; ui.say('Copied'); b.t = setTimeout(() => s.textContent = label, 2000); }
+$('copy').onclick = () => put($('full'), $('copy'), 'Copy reference'); $('copy2').onclick = () => put($('short'), $('copy2'), 'Copy');
+document.querySelectorAll('[data-file]').forEach(b => b.onclick = () => { const k = b.dataset.file, a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([FILES[k]()], { type: k === 'ris' ? 'application/x-research-info-systems' : 'application/x-bibtex' })); a.download = `paid-on-time.${k}`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); ui.toast(`paid-on-time.${k} saved. Open it with your reference manager`); });
+const show = on => { $('box').hidden = !on; $('open').setAttribute('aria-expanded', on); }; $('open').onclick = () => show($('box').hidden);
+document.addEventListener('ui:state', () => { const s = ui.state; who = s === 'two-authors' ? NAMES.two : s === 'no-author' ? NAMES.none : NAMES.one; style = s === 'two-authors' ? 'mla' : 'apa'; draw(); show(s !== 'closed'); if (s === 'copied') done($('copy'), 'Copied'); });
+</script>
+</body>
+</html>

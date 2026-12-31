@@ -3,7 +3,7 @@
 
 The template itself with yellow gaps: pick a contact, then fill in the rest one by one.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that send the same agreement or letter often: agencies, HR, property managers, law firms.
@@ -83,3 +83,4 @@ The box comes up from the bottom above the keyboard. The bar with the count and 
 - [Questionnaire with live document](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers/questionnaire-live-document.md): Answer plain questions on the left and watch the contract write itself on the right.
 - [Message and email templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates.md): Change the words of messages the product sends by itself, without breaking them.
 - [Text snippets and quick notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.md): Write the same thing once, and catch a thought in a second.
+- Alternative to [CV maker](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers/cv-maker.md): Write your facts once, tick what this job should see, and watch the page in the design you choose.

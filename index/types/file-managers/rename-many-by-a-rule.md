@@ -3,7 +3,7 @@
 
 Set a rule, see old and new name side by side, and clashes are marked before anything changes.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Photos from a camera, scans, exports, product pictures named after a pattern

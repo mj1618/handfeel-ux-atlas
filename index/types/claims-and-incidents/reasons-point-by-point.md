@@ -3,7 +3,7 @@
 
 Write one reason at a time, each with its own proof, then order the list and send it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Objections, appeals and complaints with more than one point, where somebody has to answer each of them.

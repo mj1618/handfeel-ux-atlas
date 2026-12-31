@@ -74,3 +74,4 @@ This is where it lives. Shown at 48 to 60 px on the home screen, at 24 to 32 px 
 
 - [Browser tab icon (favicon)](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos/browser-tab-icon.md): The small icon in the browser tab, with a dot or sign when something is new.
 - [Logo: full and short version](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos/logo-long-and-short.md): Mark and name where there is room, the mark alone where there is not.
+- Alternative to [App icon and favicon maker](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/all-icon-sizes-from-one.md) in Export in many sizes and formats: One picture becomes every icon size a site or app needs, seen in a tab and on a phone.

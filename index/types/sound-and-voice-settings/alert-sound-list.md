@@ -74,4 +74,5 @@ The same list, rows 52 px high.
 
 - [A sound for each event](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/sound-for-each-event.md): One row for each event with its sound and its buzz. Two alike are pointed out.
 - [Notification switch list](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/switch-list.md) in Notification preferences: One switch for each kind of notification, and all go to the same places.
+- Alternative to [Small sounds](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-feedback/small-sounds.md) in Press, hover and vibration feedback: A short sound for sent, failed and something new, always with a switch.
 - Alternative to [Record your own vibration](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/record-a-vibration.md): Tap a rhythm on a large field, feel it again, and save it under a name.

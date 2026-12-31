@@ -3,7 +3,7 @@
  "name": "Card grids",
  "section": "lists",
  "job": "Let people find and choose things they recognise by a picture or a few facts.",
- "summary": "Even cards, category tabs, cards with actions, grid or list, selectable cards, bento and masonry.",
+ "summary": "Even cards, category tabs, cards with actions, facts under the row, grid or list, selectable, bento and masonry.",
  "usefulness": 77,
  "aka": [
   "card grid",
@@ -28,14 +28,21 @@
   "tabbed cards",
   "filter tabs",
   "portfolio filter",
-  "category pills"
+  "category pills",
+  "expanding preview row",
+  "thumbnail grid with preview",
+  "inline preview",
+  "grid with a preview row",
+  "image search preview",
+  "expanding card"
  ],
  "tags": [
   "cards",
   "pictures",
   "subgrid",
   "selection",
-  "responsive"
+  "responsive",
+  "preview"
  ],
  "decide": [
   {
@@ -72,6 +79,11 @@
    "if": "Pictures have many shapes and must not be cropped",
    "use": "masonry-columns",
    "because": "Each keeps its shape, and no gaps are left under the short ones."
+  },
+  {
+   "if": "People look at many pictures one after the other and want a larger one with facts",
+   "use": "facts-open-under-the-row",
+   "because": "The strip opens under the row, and an arrow key shows the next. Nobody goes back and forth."
   }
  ],
  "compare": {
@@ -139,6 +151,14 @@
     "None, only names",
     "Unclear, no rows",
     "Medium: placing and resizing"
+   ],
+   "facts-open-under-the-row": [
+    "Opens a strip under the row",
+    "All the same",
+    "12 to 200",
+    "Fair, one after the other",
+    "Clear, strip follows its row",
+    "Medium: place, scroll, resize"
    ]
   }
  },
@@ -168,7 +188,8 @@
   "A broken picture icon. Show a quiet plate that says No picture.",
   "A photo opened in full that has no address. The Back button then leaves the whole page.",
   "Category tabs without numbers, or one that leads to nothing. People press it, see an empty page and think it is broken.",
-  "A chosen category that is lost after opening a card and going back, or that cannot be sent as a link."
+  "A chosen category that is lost after opening a card and going back, or that cannot be sent as a link.",
+  "A strip that opens under a row and pushes the pressed card away. Keep that card where it was, also when a strip above it closes."
  ],
  "usedIn": [
   "storefront-screen",
@@ -303,6 +324,14 @@
    "publisher": "Android Developers",
    "howUsed": "Filter chips with a clear chosen state, the other usual look for the same row.",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Thumbnail Grid with Expanding Preview",
+   "url": "https://github.com/codrops/ThumbnailGridExpandingPreview",
+   "publisher": "Codrops",
+   "howUsed": "The strip under the row with a large picture, and how it moves when a card in another row is pressed",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -867,6 +896,10 @@
     {
      "ref": "file-lists/file-cards-with-preview",
      "as": "alternative"
+    },
+    {
+     "ref": "card-grids/facts-open-under-the-row",
+     "as": "alternative"
     }
    ],
    "origin": "sourced",
@@ -1296,6 +1329,130 @@
     820
    ],
    "previewPhone": "web/lists/card-grids/previews/masonry-columns-phone.jpg"
+  },
+  {
+   "id": "facts-open-under-the-row",
+   "name": "Facts open under the row (expanding preview)",
+   "usefulness": 27,
+   "idea": "Press a picture and a wide strip opens under its row, with the large picture, facts and buttons.",
+   "bestFor": "Looking through many pictures one after the other: products, photos, templates, plants, parts.",
+   "avoidWhen": "People need the whole page of a thing, or a link to it. Then open the page.",
+   "tradeoffs": {
+    "gains": [
+     "The grid stays, so the next picture is one press or one arrow key away",
+     "A large picture and facts without leaving the page",
+     "The point shows which card the strip belongs to"
+    ],
+    "costs": [
+     "The rows below move down",
+     "The strip has to be placed again whenever the number of columns changes",
+     "On a phone it fills most of the screen"
+    ]
+   },
+   "seenIn": [
+    "Google Images, in its earlier form",
+    "The Codrops demo \"Thumbnail Grid with Expanding Preview\""
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Even grid of cards: picture, name, price",
+     "The strip: as wide as the grid, straight under the row of the pressed card, with a small point at the middle of that card",
+     "In the strip: large picture on the left; name, price and stock, four facts, two buttons on the right; before, next and close in the corner",
+     "The open card has a frame in the accent colour, the same as the strip"
+    ],
+    "flow": [
+     "Press a card. The strip opens under its row and the page scrolls only as far as the strip needs",
+     "Press another card in the same row: the content and the point change, nothing moves",
+     "Press a card in another row: the strip goes there. The pressed card stays under the pointer",
+     "Arrow keys or before and next go through all cards, also over the end of a row",
+     "Press the same card, the cross or Escape: it closes"
+    ],
+    "behaviour": [
+     "Only one strip is open",
+     "When a strip above goes away, the page scrolls by the same height, so that the pressed card does not move",
+     "Then it scrolls down until the end of the strip is in view, but never so far that the card leaves the screen",
+     "The strip stands after the last card of the row. When the window changes its width, the row is found again",
+     "First and last card: before or next is off",
+     "The content fades in within 200 ms, the height does not move slowly. With reduced motion nothing fades",
+     "Long names wrap in the strip and end after two lines on the card"
+    ],
+    "states": [
+     "Default: the third card is open",
+     "Closed",
+     "Another row",
+     "Last one: next is off",
+     "Long name",
+     "No picture: a quiet plate in both places"
+    ],
+    "keyboard": [
+     "Enter on a card opens the strip and puts the focus on its heading",
+     "Left and Right: card before and next",
+     "Tab: through the buttons of the strip",
+     "Escape: close, focus back on the card"
+    ],
+    "phone": "Two columns; the strip has the full width: picture, name, facts, buttons, then before, next and close at the bottom near the thumb. A swipe goes to the next.",
+    "a11y": [
+     "Each card is a button with aria-expanded and aria-controls",
+     "The strip is named after its heading",
+     "It stands in the list right after the row, so the reading order fits what is seen"
+    ],
+    "copy": [
+     "The facts have short labels: Made of, Size, Sold in 30 days",
+     "The main button names the next step: \"Edit product\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The strip between two rows, or a sheet from the bottom that is swiped to the next."
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Three columns; the strip shows picture and facts side by side."
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "The row that has the focus grows and shows the facts under it; right goes on."
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "The space bar opens a quick look at the chosen file, arrow keys change it."
+    }
+   ],
+   "alternatives": [
+    "even-grid",
+    "grid-or-list",
+    "dialogs",
+    "list-and-detail"
+   ],
+   "states": [
+    "default",
+    "closed",
+    "another-row",
+    "last-one",
+    "long-name",
+    "no-picture"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "any",
+    "commerce",
+    "content"
+   ],
+   "linkedFrom": [],
+   "path": "web/lists/card-grids/facts-open-under-the-row.html",
+   "preview": "web/lists/card-grids/previews/facts-open-under-the-row.jpg",
+   "previewSize": [
+    1200,
+    860
+   ],
+   "previewPhone": "web/lists/card-grids/previews/facts-open-under-the-row-phone.jpg"
   }
  ],
  "created": "2026-12-28",

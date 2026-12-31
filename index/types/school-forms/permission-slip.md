@@ -3,7 +3,7 @@
 
 The trip on one side, "Can Leo go?" on the other. Yes opens health, payment and signature.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trips, photos, swimming, medicine at school: one child, one yes or no

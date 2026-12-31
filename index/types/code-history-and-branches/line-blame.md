@@ -3,7 +3,7 @@
 
 Beside every line stands who last changed it and why; press it to see the change.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-history-and-branches.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-history-and-branches.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Odd lines nobody understands, and code older than the team

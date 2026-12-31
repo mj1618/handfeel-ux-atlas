@@ -3,7 +3,7 @@
 
 Tick the sizes you need; text, photo and button are arranged anew in each one.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A sale, an event or a job advert that goes out as post, story, email header, banner and poster

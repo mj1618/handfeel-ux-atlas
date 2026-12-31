@@ -3,8 +3,8 @@
 
 Let someone scan a list, spot the right item, and open it or deal with it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: stacked-lists/first-few-then-all, stacked-lists/action-list, stacked-lists/media-rows, stacked-lists/leaderboard, stacked-lists/league-table.
-9 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: stacked list, list view, list group, resource list, list item, two-line list, contact list, grouped list, sticky section headers, A to Z list, agenda list, news feed, activity feed, new posts button, swipe actions, swipe to delete, swipeable list, action list, task list, list of tasks, navigation list, show all, show more list, view all, collapsed list, preview list, media list, media object, song list, track list, playlist, video list, thumbnail list, product list with pictures, leaderboard, ranking, ranked list, ranking list, ranking table, top list, top ten, top X, high scores, high score list, scores board, ranking cards, bar list, podium, league table, standings, league standings, group stage tables, sports table, ladder, promotion and relegation, medal table, medal count, league table and fixtures, form guide.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: stacked-lists/first-few-then-all, stacked-lists/action-list, stacked-lists/media-rows, stacked-lists/leaderboard, stacked-lists/league-table, stacked-lists/knockout-bracket.
+10 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: stacked list, list view, list group, resource list, list item, two-line list, contact list, grouped list, sticky section headers, A to Z list, agenda list, news feed, activity feed, new posts button, swipe actions, swipe to delete, swipeable list, action list, task list, list of tasks, navigation list, show all, show more list, view all, collapsed list, preview list, media list, media object, song list, track list, playlist, video list, thumbnail list, product list with pictures, leaderboard, ranking, ranked list, ranking list, ranking table, top list, top ten, top X, high scores, high score list, scores board, ranking cards, bar list, podium, league table, standings, league standings, group stage tables, sports table, ladder, promotion and relegation, medal table, medal count, league table and fixtures, form guide, tournament bracket, knockout bracket, knockout chart, knockout tree, playoffs, elimination bracket, single elimination bracket, double elimination bracket, losers bracket, tournament tree, knockout draw, bracket.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the order itself is the news: best sellers, sales people, players, by a score: **Leaderboard** (`leaderboard`). Rank, movement and score stand in fixed places, and everybody finds their own row at once.
 - If you are unsure: **Two-line list** (`two-line-rows`). Headings or swiping can be added later without teaching people a new list.
 - If teams play each other, and certain places mean something: up, play-offs, down: **League table with zones** (`league-table`). The lines show at once who is safe and who is not, and the last five results say which way it goes.
+- If pairs meet and only the winner goes on: **Tournament bracket (knockout)** (`knockout-bracket`). It shows who meets whom until the final, and one press follows a name.
 
 ## Compare
 
@@ -33,6 +34,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Swipe actions list | 5 to 40, cleared daily | Read down | Yes, in one move | About 9 rows | Best here | Large |
 | Leaderboard | 5 to 100, short at first | Your own row is always there | No, only read | 8 rows, two short forms | Same row, without the bar | Medium: ties, periods |
 | League table with zones | 8 to 24 teams, or small groups | Your team stays tinted | Press a team, nothing else | 12 rows and 4 zones | Points first, more on request | Medium: order rules, history |
+| Tournament bracket (knockout) | 4 to 32 names | Press a name to follow it | No, only follow | 15 matches in 4 rounds | One round at a time | Medium: lines, three views |
 
 ## Options
 
@@ -81,6 +83,11 @@ People in order of their score: the top five, then your own place with its neigh
 Teams by points with their last five results; thick lines mark who goes up or down. Best for: Sports leagues and clubs, office and school tournaments, sales teams who play each other: a season with points and an outcome. Avoid when: There is one score and no games (a leaderboard), or people compare many figures their own way (a sortable table).
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/league-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/stacked-lists/previews/league-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/stacked-lists/previews/league-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/lists/stacked-lists/league-table.html)
 
+### 10. Tournament bracket (knockout) (`knockout-bracket`)
+
+Pairs meet, the winner moves one column on, and one press follows a team to the final. Best for: Cups, playoffs, knockout rounds after a group stage, votes between pairs. 4 to 32 names. Avoid when: Everybody plays everybody: that is a league table. Or more than 64 names: show one quarter at a time.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/knockout-bracket.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/stacked-lists/previews/knockout-bracket.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/stacked-lists/previews/knockout-bracket-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/lists/stacked-lists/knockout-bracket.html)
+
 ## Pitfalls
 
 - The fact at the end changes from row to row (a date here, a status there), so the eye cannot run down it.
@@ -102,6 +109,7 @@ Teams by points with their last five results; thick lines mark who goes up or do
 - A ranking that shows only the top ten. Most people are not in it, and learn nothing about their own place.
 - Zones in a league table shown only by a colour at the edge. Write what the line means.
 - A live table that looks final. Mark the games being played and the places that may still change.
+- A bracket shrunk until it fits a phone. Show one round at a time and say where the winner goes.
 
 ## Test results
 

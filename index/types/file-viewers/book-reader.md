@@ -3,7 +3,7 @@
 
 Text set in pages that fit the screen, with your own letter size and your place kept.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Books, manuals, course texts, long leaflets such as those for medicines
@@ -90,4 +90,5 @@ One page, bars that go away with a tap in the middle, and the left and right thi
 - [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/paper-with-pages.md): Pages scroll one under another; small pages, contents and search results sit at the side.
 - [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
 - [Reading comfort and accessibility reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md): Make text and colours easier to read, keep it that way, and fix what stops people.
+- Alternative to [Issue with pages as printed](https://mj1618.github.io/handfeel-ux-atlas/index/types/magazine-and-member-websites/pages-as-printed.md) in Magazine and membership websites: Turn the printed pages, jump with the strip of all pages, and press a story to read it as text.
 - Alternative to [Virtual shelf browse](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues/virtual-shelf-browse.md) in Library catalogue, card and wishes: Covers stand in shelf order; go left or right to see what is next to a book.

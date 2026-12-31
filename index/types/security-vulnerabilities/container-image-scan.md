@@ -3,7 +3,7 @@
 
 The layers of an image with their weak spots, base image apart from what you added.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that build and ship container images.
@@ -75,3 +75,4 @@ Layers first, packages below them, and a press on a layer scrolls to them. The b
 - [Fixes grouped by update](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities/fixes-by-update.md): Tick updates and see how many weak spots they fix together.
 - [Vulnerabilities list](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities/vulnerability-list.md): A table of weak spots, worst first, each with the version that fixes it.
 - [Releases, rollbacks and test versions](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md): Put a version out, try it with a few people and go back if it fails.
+- Alternative to [Software parts list with licences (SBOM)](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities/parts-and-licences.md): Every open source part you ship: who brought it in, its licence and age, and a list for customers.

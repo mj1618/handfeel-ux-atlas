@@ -3,7 +3,7 @@
 
 Choose the source: what is new is already ticked, and one press brings it in.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Desktop libraries, and web apps that read a camera card or copy a whole library from another service.

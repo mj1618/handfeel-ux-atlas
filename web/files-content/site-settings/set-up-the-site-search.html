@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up the site search</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p { margin: 0; } [hidden] { display: none !important; }
+.two { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 48px; align-items: start; } .set { min-width: 0; } .pane { padding-top: 20px; display: grid; gap: 24px; }
+.w { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 150px) 76px; gap: 4px 14px; align-items: center; min-height: 44px; } .w label small { display: block; font-size: 13px; line-height: 20px; color: var(--text-muted); } .w output { font-size: 13px; color: var(--text-muted); text-align: right; } .pane h2 { font-size: 14px; line-height: 20px; font-weight: 600; margin-bottom: 8px; }
+.what { display: grid; } .what label { display: flex; gap: 12px; align-items: center; min-height: 40px; } .what label span { flex: 1; } .what small { color: var(--text-muted); font-size: 13px; }
+.syn { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .syn li { display: flex; gap: 4px; } .syn .ui-input { flex: 1; min-width: 0; } .tip { display: grid; gap: 0; border-top: 1px solid var(--line); } .tip div { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.pins { list-style: none; margin: 0; padding: 0; } .pins li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); } .pins small { display: block; color: var(--text-muted); font-size: 13px; }
+.try { min-width: 0; padding: 20px 24px 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); position: sticky; top: 24px; } .quick { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 10px 0 20px; font-size: 13px; color: var(--text-muted); }
+.cols { display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; } .cols h2 { font-size: 14px; line-height: 20px; font-weight: 600; padding-bottom: 8px; border-bottom: 1px solid var(--line-press); } .cols h2 span { font-weight: 400; color: var(--text-muted); } .cols > * { min-width: 0; }
+.hit { list-style: none; margin: 0; padding: 0; } .hit li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 8px; align-items: center; min-height: 56px; padding: 6px 0; border-bottom: 1px solid var(--line); } .hit b { font-weight: 500; display: block; overflow-wrap: anywhere; } .hit small { display: block; font-size: 13px; line-height: 18px; color: var(--text-muted); } .hit .n { color: var(--text-muted); font-size: 13px; font-variant-numeric: tabular-nums; } .hit .up { color: var(--good); } .none { padding: 16px 0; color: var(--text-muted); }
+.sw { display: none; }
+@media (max-width: 960px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } .try { position: static; order: -1; padding: 16px; } }
+@media (max-width: 640px) { .cols { grid-template-columns: minmax(0, 1fr); } .sw { display: flex; margin-bottom: 12px; } .sw button { flex: 1; } .cols.is-new .old, .cols.is-old .new { display: none; } .w { grid-template-columns: minmax(0, 1fr) minmax(0, 120px) 66px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Site search</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="undoall">Discard</button><button class="ui-btn ui-btn--primary" id="pub">Publish</button></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="two">
+    <section class="set" aria-label="Settings"><div class="ui-tabs" role="tablist" aria-label="Search settings" id="tabs"><button class="ui-tab" role="tab" aria-controls="pane" data-value="count">What counts</button><button class="ui-tab" role="tab" aria-controls="pane" data-value="same">Same meaning <span class="ui-tab__n" id="ns"></span></button><button class="ui-tab" role="tab" aria-controls="pane" data-value="top">On top <span class="ui-tab__n" id="np"></span></button></div><div class="pane" id="pane"></div></section>
+    <section class="try" aria-label="Try a search"><div class="ui-field"><label class="ui-label" for="q">Try a search</label><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+      <div class="quick"><span>Often searched</span><button class="ui-btn ui-btn--sm" data-q="couch">couch</button><button class="ui-btn ui-btn--sm" data-q="lamp">lamp</button><button class="ui-btn ui-btn--sm" data-q="delivery">delivery</button><button class="ui-btn ui-btn--sm" data-q="wool">wool</button></div>
+      <span class="ui-segment sw" role="group" aria-label="Which results" id="sw"><button aria-pressed="false" data-value="old">Now</button><button aria-pressed="true" data-value="new">With your changes</button></span>
+      <div class="cols is-new" id="cols"><div class="old"><h2>Now on the website <span id="no"></span></h2><ol class="hit" id="old"></ol></div><div class="new"><h2>With your changes <span id="nn"></span></h2><ol class="hit" id="new"></ol></div></div><p class="ui-sr" role="status" id="say"></p></section>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const I = (id, kind, title, cat, text, tags = '') => ({ id, kind, title, cat, text, tags });
+const ITEMS = [
+  I('s1', 'Product', 'Marlow two-seat sofa', 'Sofas', 'Oak frame, wool cover, made to be repaired', 'green small'), I('s2', 'Product', 'Marlow corner sofa', 'Sofas', 'Seats five, wool cover', 'large'), I('s3', 'Product', 'Alder sofa bed', 'Sofas', 'Opens to a double bed', 'guest'), I('l1', 'Product', 'Linen table lamp', 'Lighting', 'Linen shade, oak foot', 'light'), I('l2', 'Product', 'Tall reading lamp', 'Lighting', 'Stands beside a chair or a sofa', 'light floor'), I('t1', 'Product', 'Oak side table', 'Tables', 'Fits a lamp and a cup', 'small'), I('r1', 'Product', 'Woven wool rug', 'Rugs', 'Hand woven, 170 by 240 cm', 'carpet'),
+  I('p1', 'Page', 'Delivery and returns', 'Help', 'When your order arrives and how to send it back', 'shipping'), I('p2', 'Page', 'Looking after wood and wool', 'Help', 'Clean, oil and repair your furniture', 'care'), I('q1', 'Question', 'Do you carry it up the stairs?', 'Delivery', 'Yes, to the room you choose', ''), I('q2', 'Question', 'When will my order arrive?', 'Delivery', 'Small items 2 to 4 days, sofas 5 to 7 weeks', 'shipping'), I('j1', 'Article', 'How to clean a couch without water', 'Journal', 'Three ways that spare the wool. Good light and a brush help, and so does a lamp', ''), I('j2', 'Article', 'A visit to the lamp maker', 'Journal', 'How the linen lamp is made. The lamp maker shows each lamp', '')];
+const KINDS = [['Product', 'Products', 128], ['Page', 'Pages', 14], ['Question', 'Questions and answers', 22], ['Article', 'Journal', 41]];
+const FIELDS = [['title', 'Name', 'Marlow two-seat sofa'], ['cat', 'Category', 'Sofas'], ['text', 'Description', 'Oak frame, wool cover'], ['tags', 'Hidden words', 'Only you see them']], LEVEL = ['Not at all', 'A little', 'Normal', 'A lot', 'Most'];
+const LIVE = () => ({ w: { title: 2, cat: 2, text: 2, tags: 0 }, on: { Product: true, Page: true, Question: false, Article: true }, syn: [], pins: [] });
+let live, now, tab, seq = 0;
+const copy = (o) => JSON.parse(JSON.stringify(o)), changes = () => Object.keys(now.w).filter((k) => now.w[k] !== live.w[k]).length + Object.keys(now.on).filter((k) => now.on[k] !== live.on[k]).length + diff(now.syn.map((s) => s.t), live.syn.map((s) => s.t)) + diff(now.pins.map((p) => p.q + p.id), live.pins.map((p) => p.q + p.id));
+const diff = (a, b) => Math.max(a.filter((x) => x && !b.includes(x)).length, b.filter((x) => x && !a.includes(x)).length);
+const words = (t) => t.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean), stem = (x) => x.length > 3 ? x.replace(/s$/, '') : x;
+function find(q, set) {
+  const ws = words(q); if (!ws.length) return [];
+  const alt = (w) => { const out = [w]; set.syn.forEach((s) => { const g = s.t.toLowerCase().split(',').map((x) => x.trim()).filter(Boolean); if (g.some((x) => stem(x) === stem(w))) out.push(...g.filter((x) => x !== w)); }); return out.map(stem); };
+  const pin = set.pins.filter((p) => p.q === q.trim().toLowerCase()).map((p) => p.id);
+  return ITEMS.filter((i) => set.on[i.kind] || pin.includes(i.id)).map((i) => { let score = 0, all = true, via = ''; for (const w of ws) { let best = 0; alt(w).forEach((a, k) => { let s = 0; for (const [f] of FIELDS) { const n = words(i[f]).filter((x) => stem(x) === a || (a.length > 2 && x.startsWith(a))).length; s += Math.min(n, 3) * set.w[f] ** 1.6; } if (k) s *= .9; if (s > best) { best = s; via = k ? a : ''; } }); if (!best) all = false; score += best; } const p = pin.indexOf(i.id); return { i, via, pin: p >= 0, score: p >= 0 ? 1e6 - p : all ? score : 0 }; }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score);
+}
+function results() {
+  const q = $('q').value, a = find(q, live), b = find(q, now), many = (n) => `${n} ${n === 1 ? 'result' : 'results'}`; $('no').textContent = q.trim() ? many(a.length) : ''; $('nn').textContent = q.trim() ? many(b.length) : '';
+  const none = (t) => `<li style="display:block" class="none">${q.trim() ? t : 'Type a word to see what visitors get.'}</li>`;
+  $('old').innerHTML = a.map((r, n) => `<li><span class="n">${n + 1}</span><span><b>${esc(r.i.title)}</b><small>${r.i.kind}</small></span></li>`).join('') || none(`Nothing found for “${esc(q)}”. That is what visitors see today.`);
+  $('new').innerHTML = b.map((r, n) => { const was = a.findIndex((x) => x.i.id === r.i.id), m = was < 0 ? 'New' : was > n ? `Up ${was - n}` : was < n ? `Down ${n - was}` : ''; return `<li><span class="n">${n + 1}</span><span><b>${esc(r.i.title)}</b><small>${r.i.kind}${m ? `, <span class="${m[0] === 'D' ? '' : 'up'}">${m.toLowerCase()}</span>` : ''}${r.pin ? ', fixed on top' : r.via ? `, because of “${esc(r.via)}”` : ''}</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--toggle" data-pin="${r.i.id}" aria-pressed="${r.pin}" aria-label="Fix ${esc(r.i.title)} on top">${ui.icon('pin', 'sm')}</button></li>`; }).join('') || none(`Nothing found for “${esc(q)}”. Add a word with the same meaning.`);
+  const n = changes(); $('pub').setAttribute('aria-disabled', !n); $('undoall').disabled = !n; $('lead').textContent = n ? `${n} ${n === 1 ? 'change is' : 'changes are'} not on the website yet.` : 'Everything here is on the website.'; $('ns').textContent = now.syn.filter((s) => s.t.trim()).length || ''; $('np').textContent = now.pins.length || '';
+}
+let t; const tell = () => { clearTimeout(t); t = setTimeout(() => { $('say').textContent = `${$('nn').textContent} with your changes, ${$('no').textContent} now`; }, 600); };
+const PANE = {
+  count: () => `<div><h2>What counts most</h2>${FIELDS.map(([k, n, ex]) => `<div class="w"><label for="w-${k}">${n}<small>${ex}</small></label><input class="ui-range" type="range" min="0" max="4" id="w-${k}" data-w="${k}" value="${now.w[k]}" aria-valuetext="${LEVEL[now.w[k]]}"><output>${LEVEL[now.w[k]]}</output></div>`).join('')}</div><div class="what"><h2>What is searched</h2>${KINDS.map(([k, n, c]) => `<label><span>${n} <small>${c}</small></span><input class="ui-switch" type="checkbox" role="switch" data-on="${k}" ${now.on[k] ? 'checked' : ''}></label>`).join('')}</div>`,
+  same: () => `<div><h2>These words mean the same</h2><ul class="syn">${now.syn.map((s) => `<li><input class="ui-input" data-syn="${s.id}" value="${esc(s.t)}" placeholder="couch, sofa" aria-label="Words with the same meaning, with commas"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-rm="${s.id}" aria-label="Remove ${esc(s.t) || 'this line'}">${ui.icon('x', 'sm')}</button></li>`).join('')}</ul><button class="ui-btn" data-a="syn" style="margin-top:12px">${ui.icon('plus')}Add words</button></div>${tips().length ? `<div><h2>Searched, nothing found</h2><div class="tip">${tips().map(([w, n, g]) => `<div><span>${w} <span class="ui-muted ui-small">${n} times this month</span></span><button class="ui-btn ui-btn--sm" data-tip="${w}">Same as ${g}</button></div>`).join('')}</div></div>` : ''}`,
+  top: () => `<div><h2>Always first</h2>${now.pins.length ? `<ul class="pins">${now.pins.map((p, n) => `<li><span>${esc(ITEMS.find((i) => i.id === p.id).title)}<small>for “${esc(p.q)}”</small></span><button class="ui-btn ui-btn--sm" data-unpin="${n}">Let go</button></li>`).join('')}</ul>` : '<p class="ui-muted">Nothing yet.</p>'}<p class="ui-help" style="margin-top:12px">Try a search, then press the pin beside a result. It stays first for exactly these words.</p></div>` };
+const tips = () => [['settee', 41, 'sofa'], ['carpet', 33, 'rug'], ['shipping', 27, 'delivery']].filter(([w]) => !now.syn.some((s) => words(s.t).includes(w)));
+const pane = () => { $('pane').innerHTML = PANE[tab](); }, both = () => { pane(); results(); };
+const join = (w, g) => { const s = now.syn.find((x) => words(x.t).includes(g)); if (s) s.t = s.t.replace(/[\s,]*$/, '') + ', ' + w; else now.syn.push({ id: ++seq, t: `${w}, ${g}` }); };
+$('tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; pane(); }); $('q').addEventListener('input', () => { results(); tell(); }); $('sw').addEventListener('ui:change', (e) => { $('cols').className = 'cols is-' + e.detail.value; });
+$('pane').addEventListener('input', (e) => { const d = e.target.dataset; if (d.w) { now.w[d.w] = +e.target.value; e.target.setAttribute('aria-valuetext', LEVEL[e.target.value]); e.target.nextElementSibling.textContent = LEVEL[e.target.value]; results(); tell(); } if (d.syn) { now.syn.find((s) => s.id === +d.syn).t = e.target.value; results(); tell(); } });
+$('pane').addEventListener('change', (e) => { const k = e.target.dataset.on; if (k) { now.on[k] = e.target.checked; results(); tell(); } });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset, q = $('q').value.trim().toLowerCase();
+  if (d.q) { $('q').value = d.q; $('q').dispatchEvent(new Event('input', { bubbles: true })); }
+  if (d.pin) { const n = now.pins.findIndex((p) => p.q === q && p.id === d.pin), title = ITEMS.find((i) => i.id === d.pin).title; if (n >= 0) now.pins.splice(n, 1); else now.pins.unshift({ q, id: d.pin }); both(); $('new').querySelector(`[data-pin="${d.pin}"]`)?.focus({ preventScroll: true }); ui.say(n >= 0 ? `${title} is no longer fixed` : `${title} is first for ${q}`); }
+  if (d.unpin) { const [was] = now.pins.splice(+d.unpin, 1); both(); $('tabs').querySelector('[aria-selected=true]').focus(); ui.toast('No longer fixed on top', { action: 'Undo', onAction() { now.pins.push(was); both(); } }); }
+  if (d.rm) { const n = now.syn.findIndex((s) => s.id === +d.rm), [was] = now.syn.splice(n, 1); both(); $('pane').querySelector('[data-a=syn]').focus(); if (was.t.trim()) ui.toast('Words removed', { action: 'Undo', onAction() { now.syn.splice(n, 0, was); both(); } }); }
+  if (d.a === 'syn') { now.syn.push({ id: ++seq, t: '' }); pane(); [...$('pane').querySelectorAll('[data-syn]')].at(-1).focus(); }
+  if (d.tip) { join(d.tip, tips().find((x) => x[0] === d.tip)[2]); $('q').value = d.tip; both(); tell(); ($('pane').querySelector('[data-tip]') ?? $('pane').querySelector('[data-a=syn]')).focus({ preventScroll: true }); }
+  if (b.id === 'pub') { if (!changes()) return; const was = live; now.syn = now.syn.filter((s) => s.t.trim()); live = copy(now); both(); ui.toast('Published. Visitors search this way now.', { kind: 'good', action: 'Undo', onAction() { live = was; both(); } }); }
+  if (b.id === 'undoall') { const was = now; now = copy(live); both(); $('q').focus(); ui.toast('Changes discarded', { action: 'Undo', onAction() { now = was; both(); } }); }
+});
+document.addEventListener('ui:state', () => { const s = ui.state; live = LIVE(); now = LIVE(); seq = 0; now.w = { title: 4, cat: 3, text: 1, tags: 1 }; tab = 'count'; let q = 'couch'; now.syn = [{ id: ++seq, t: 'couch, sofa' }];
+  if (s === 'same-meaning') tab = 'same'; if (s === 'fixed-on-top') { tab = 'top'; q = 'lamp'; now.pins = [{ q: 'lamp', id: 'l2' }]; } if (s === 'nothing-found') { tab = 'same'; q = 'settee'; } if (s === 'published') live = copy(now); if (s === 'more-to-search') { q = 'delivery'; now.on.Question = true; }
+  $('q').value = q; [...$('tabs').children].forEach((b) => { const on = b.dataset.value === tab; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; }); both(); });
+</script>
+</body>
+</html>

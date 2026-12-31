@@ -4,7 +4,7 @@
 Get one design, picture or film out in every size and format you need.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: export presets, export settings, multiple sizes, export list, slices, slice tool, share to, export for social, social media sizes, magic resize, platform export presets, render queue, export queue, media encoder, render jobs, batch export, remote rendering.
+8 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: export presets, export settings, multiple sizes, export list, slices, slice tool, share to, export for social, social media sizes, magic resize, platform export presets, render queue, export queue, media encoder, render jobs, batch export, remote rendering, favicon generator, app icon generator, icon set, favicon maker, video compressor, compress video, video converter, transcoder, target file size, export quality.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one export takes minutes and people line up several: **Render queue** (`render-queue`). They see what is next, what failed and why, and keep working.
 - If one flat picture holds many parts: **Slices on the canvas** (`slices-on-the-canvas`). Frames cut it up without layers.
 - If films block the computer for half an hour: **Render on another computer** (`render-on-another-computer`). Time and price of each machine stand side by side.
+- If a film is too large to send or upload: **Make a video smaller** (`smaller-file-with-estimate`). People know the limit, not the settings, and see the loss before they wait.
+- If a site or app needs its icons: **App icon and favicon maker** (`all-icon-sizes-from-one`). One picture gives the whole set, and the small sizes are checked by eye.
 
 ## Compare
 
@@ -22,8 +24,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|
 | Export settings list | Size, name and format | Yes | All of one thing | Names and weights | Works, better large |
 | Export for social platforms | Places | No | One per place | Yes, each picture | Good |
+| Make a video smaller | File size or quality | No | One film | Yes, five seconds | Good |
 | One crop per shape | Four crops | No | Many per crop | The crops only | Good |
 | Render queue | Order | No, presets | One after the other | No | Good for watching |
+| App icon and favicon maker | One picture | No | The whole set | Yes, in tab and phone | Good |
 | Slices on the canvas | Frames on a sheet | A little | All frames | Small pictures | Hard for exact edges |
 | Render on another computer | The machine | No | One film | No | Good |
 
@@ -39,22 +43,32 @@ Pick a thing in the design and list the sizes and formats you want of it. Best f
 Tick where it will be shown. Size, format and crop follow, and you see each one. Best for: Marketing people and small businesses who need one design in several places today. Avoid when: The place is unknown or odd, such as a print shop with its own sheet: give a size field.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/export-for-platform.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/export-presets/previews/export-for-platform.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/export-presets/previews/export-for-platform-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/export-presets/export-for-platform.html)
 
-### 3. One crop per shape (`crop-by-shape`)
+### 3. Make a video smaller (`smaller-file-with-estimate`)
+
+Say how large the file may be, or slide the quality. See size, time and a sample first. Best for: Sending or uploading a film where the size is limited, saving space, video compressors and converters. Avoid when: The place decides everything: let people tick the place instead.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/smaller-file-with-estimate.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/export-presets/previews/smaller-file-with-estimate.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/export-presets/previews/smaller-file-with-estimate-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/export-presets/smaller-file-with-estimate.html)
+
+### 4. One crop per shape (`crop-by-shape`)
 
 Set four crops: wide, square, upright, full height. Every place takes the one it fits. Best for: Photos and shops with many places: 4 decisions instead of 9 or 20. Avoid when: Each place needs its own words or layout: use the list of platforms.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/crop-by-shape.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/export-presets/previews/crop-by-shape.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/export-presets/previews/crop-by-shape-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/export-presets/crop-by-shape.html)
 
-### 4. Render queue (`render-queue`)
+### 5. Render queue (`render-queue`)
 
 Exports waiting, being made, ready or failed, in one list that you can reorder. Best for: Films, large pictures and long reports, when one export takes longer than a minute. Avoid when: Every export is ready in a few seconds: a busy button is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/render-queue.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/export-presets/previews/render-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/export-presets/previews/render-queue-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/export-presets/render-queue.html)
 
-### 5. Slices on the canvas (`slices-on-the-canvas`)
+### 6. App icon and favicon maker (`all-icon-sizes-from-one`)
+
+One picture becomes every icon size a site or app needs, seen in a tab and on a phone. Best for: Website builders, brand kits and small teams that put a new site or app online. Avoid when: Only one size is missing: add a row to an ordinary export list.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/all-icon-sizes-from-one.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/export-presets/previews/all-icon-sizes-from-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/export-presets/previews/all-icon-sizes-from-one-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/export-presets/all-icon-sizes-from-one.html)
+
+### 7. Slices on the canvas (`slices-on-the-canvas`)
 
 Drag frames over a sheet. Each frame becomes its own file. Best for: One picture that holds many parts: icon sheets, game graphics, scans, finished layouts. Avoid when: The parts are separate layers already: give each its own export list.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/slices-on-the-canvas.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/export-presets/previews/slices-on-the-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/export-presets/previews/slices-on-the-canvas-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/export-presets/slices-on-the-canvas.html)
 
-### 6. Render on another computer (`render-on-another-computer`)
+### 8. Render on another computer (`render-on-another-computer`)
 
 Choose who makes the film: this computer, the studio one, or a service, with time and price. Best for: Studios and teams with long films and a strong machine or a paid service. Avoid when: Exports take a minute: the choice costs more than it saves.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/render-on-another-computer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/export-presets/previews/render-on-another-computer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/export-presets/previews/render-on-another-computer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/export-presets/render-on-another-computer.html)
@@ -70,9 +84,11 @@ Choose who makes the film: this computer, the studio one, or a service, with tim
 - One failed export that stops the ten behind it, or says only “Error”.
 - Drawing the queue again every second, so that the button moves away under the pointer.
 - Calling a render failed because a computer did not answer once.
+- An icon that is only checked large. At 16 px words and thin lines disappear.
+- A quality slider without the size and time it leads to.
 
 ## Often used with it
 
-[Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [Video editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md), [Brand kits](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Publishing a video or live stream](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md), [Text, captions and watermarks on photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-on-photos.md)
+[Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [Video editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md), [Brand kits](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Publishing a video or live stream](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md), [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md), [Free tool pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages.md), [Text, captions and watermarks on photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-on-photos.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=export-presets. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.json

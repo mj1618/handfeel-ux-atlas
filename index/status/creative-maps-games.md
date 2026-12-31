@@ -190,14 +190,14 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Boolean shape operations `boolean-shape-operations` | component | 26 | built | `shape-editing` | 3 of 3 | Join, cut or overlap shapes into one |
 | Bubble map `bubble-map` | component | 26 | reviewed | `maps` | 1 of 4 | Circles sized by amount on places |
 | Character select `character-select` | screen | 26 | built | `game-setup-screens` | 2 of 3 | Choose who to play |
-| Colour blindness preview `colour-blindness-preview` | component | 26 | mapped |  | 0 of 0 | See the work as others may see it |
+| Colour blindness preview `colour-blindness-preview` | component | 26 | built | `draft-previews` | 1 of 1 | See the work as others may see it |
 | Key and button remapping `control-remapping` | component | 26 | built | `game-setup-screens` | 2 of 5 | Choose which key or button does what |
 | Design feedback from an AI `design-feedback-from-an-ai` | screen | 26 | mapped |  | 0 of 0 | Notes on a screen about what may not work |
 | Dialogue box `dialogue-box` | component | 26 | mapped |  | 0 of 3 | What a figure says, line by line |
 | Drawing scale setter `drawing-scale-setter` | component | 26 | built | `measure-on-maps-and-plans` | 1 of 1 | Say how long one line really is, so measuring works |
-| Background to draw over `drawing-underlay` | component | 26 | mapped |  | 0 of 2 | Put a PDF plan or a captured piece of map under the drawing, to trace or mark up |
+| Background to draw over `drawing-underlay` | component | 26 | built | `canvas-editors` | 1 of 3 | Put a PDF plan or a captured piece of map under the drawing, to trace or mark up |
 | Element search sidebar `element-search-sidebar` | component | 26 | built | `design-editors` | 1 of 4 | Find ready pictures, shapes and stickers and drag them in |
-| Expand the picture `expand-the-picture` | component | 26 | mapped |  | 0 of 0 | Drag the edges out and have the rest filled in |
+| Expand the picture `expand-the-picture` | component | 26 | built | `image-editors` | 1 of 1 | Drag the edges out and have the rest filled in |
 | Family locator map `family-locator-map` | page | 26 | mapped |  | 0 of 2 | Where each member is, with time |
 | Fill settings `fill-settings` | component | 26 | mapped |  | 0 of 2 | Colour, gradient, picture or pattern inside a shape |
 | Font pairing tool `font-pairing-tool` | component | 26 | built | `font-pickers` | 1 of 1 | Fonts for heading and text shown together |
@@ -205,11 +205,11 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Game HUD `game-hud` | screen | 26 | mapped |  | 0 of 3 | Health, map and goal over play |
 | Game landing page `game-landing-page` | page | 26 | built | `music-and-game-websites` | 1 of 1 | Film, platforms and buy or wish list |
 | Game store page `game-store-page` | page | 26 | mapped |  | 0 of 0 | Trailer, system needs, add-ons and reviews |
-| Icon set and favicon maker `icon-set-and-favicon-maker` | component | 26 | mapped |  | 0 of 0 | One picture becomes all sizes an app or site needs |
+| Icon set and favicon maker `icon-set-and-favicon-maker` | component | 26 | built | `export-presets` | 1 of 1 | One picture becomes all sizes an app or site needs |
 | Isochrone map `isochrone-map` | component | 26 | reviewed | `map-search-pages` `transit-reach-meetup-map` | 1 of 3 | How far you get in a set time |
 | Isolation mode `isolation-mode` | component | 26 | built | `selection-tools` | 1 of 3 | Work inside one group while the rest steps back |
 | Last operation panel `last-operation-panel` | component | 26 | built | `side-panels` | 1 of 1 | Change the numbers of what was just done |
-| Macro recorder and actions panel `macro-recorder-and-actions-panel` | component | 26 | mapped |  | 0 of 2 | Record steps and play them on other files |
+| Macro recorder and actions panel `macro-recorder-and-actions-panel` | component | 26 | built | `image-editors` | 1 of 2 | Record steps and play them on other files |
 | Magnifier loupe `magnifier-loupe` | component | 26 | reviewed | `focus-ring-loupe-peaking` `product-zoom` | 1 of 2 | A round enlarged view under the pointer |
 | Map time slider `map-time-slider` | component | 26 | built | `map-layers` | 1 of 3 | Watch the map change over time |
 | Map without a position `map-without-a-position` | component | 26 | reviewed | `device-permission-prompts` | 1 of 3 | What a map shows when it may not know where you are, or finds nothing |
@@ -218,7 +218,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Paragraph panel `paragraph-panel` | component | 26 | mapped |  | 0 of 0 | Alignment, indents, spacing and hyphens |
 | Parking finder `parking-finder` | page | 26 | built | `parking-and-charging` | 1 of 2 | Free or paid places with price |
 | Path node editing `path-node-editing` | component | 26 | built | `shape-editing` | 1 of 3 | Move the points and handles of an outline |
-| People album `people-album` | page | 26 | mapped |  | 0 of 2 | Pictures grouped by face, to name or join |
+| People album `people-album` | page | 26 | built | `photo-libraries` | 1 of 3 | Pictures grouped by face, to name or join |
 | Prototype link editor `prototype-link-editor` | component | 26 | mapped |  | 0 of 0 | Drag from a part to the screen it opens |
 | Quantity takeoff `quantity-takeoff` | screen | 26 | built | `measure-on-maps-and-plans` | 2 of 5 | Count and measure on a plan to price a job |
 | Results screen `results-screen` | screen | 26 | mapped |  | 0 of 3 | Score, stars and what next |
@@ -228,18 +228,18 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Select everything alike `select-same` | component | 26 | built | `selection-tools` | 2 of 2 | Pick all objects that share a colour, line, size or kind with this one |
 | Selection tools for pixels `selection-tools-for-pixels` | component | 26 | built | `selection-tools` | 4 of 4 | Ways to mark a part of a picture |
 | Shape snapping `shape-snapping` | component | 26 | built | `shape-editing` | 2 of 2 | A rough shape becomes a clean one |
-| Slide layout picker `slide-layout-picker` | component | 26 | mapped |  | 0 of 0 | Choose how a slide is divided |
+| Slide layout picker `slide-layout-picker` | component | 26 | built | `presentation-editors` | 1 of 1 | Choose how a slide is divided |
 | Slide sorter `slide-sorter` | component | 26 | built | `presentation-editors` | 1 of 1 | All slides small, to reorder |
-| Soundboard `soundboard` | component | 26 | mapped |  | 0 of 0 | Buttons that each play a sound |
-| Soundscape and mood player `soundscape-and-mood-player` | component | 26 | mapped |  | 0 of 3 | Mix calm sounds and set a sleep timer |
+| Soundboard `soundboard` | component | 26 | built | `music-podcast-players` | 1 of 1 | Buttons that each play a sound |
+| Soundscape and mood player `soundscape-and-mood-player` | component | 26 | built | `music-podcast-players` | 1 of 3 | Mix calm sounds and set a sleep timer |
 | Split and delete clip `split-and-delete-clip` | component | 26 | built | `video-editors` | 1 of 1 | Cut where the line stands and throw a part away |
-| Story map `story-map` | screen | 26 | mapped |  | 0 of 3 | The map changes while a text is read |
+| Story map `story-map` | screen | 26 | built | `article-pages` | 1 of 3 | The map changes while a text is read |
 | Stroke settings `stroke-settings` | component | 26 | mapped |  | 0 of 0 | Width, dashes, ends and corners of a line |
-| Template video maker `template-video-maker` | screen | 26 | mapped |  | 0 of 0 | Put your own photos into a ready film |
+| Template video maker `template-video-maker` | screen | 26 | built | `video-editors` | 1 of 1 | Put your own photos into a ready film |
 | Title editor `title-editor` | component | 26 | mapped |  | 0 of 0 | Words over a film: templates, place, time |
-| Touch gesture help for editors `touch-gesture-help-for-editors` | component | 26 | mapped |  | 0 of 0 | Shows the finger shortcuts of a drawing app |
-| Two-finger move and turn `two-finger-move-and-turn` | component | 26 | mapped |  | 0 of 0 | Size and turn an item with two fingers |
-| Video compress and export settings `video-compress-and-export-settings` | component | 26 | mapped |  | 0 of 0 | Size, quality and time before exporting |
+| Touch gesture help for editors `touch-gesture-help-for-editors` | component | 26 | built | `touch-gestures` | 1 of 1 | Shows the finger shortcuts of a drawing app |
+| Two-finger move and turn `two-finger-move-and-turn` | component | 26 | built | `design-editors` | 1 of 1 | Size and turn an item with two fingers |
+| Video compress and export settings `video-compress-and-export-settings` | component | 26 | built | `export-presets` | 1 of 1 | Size, quality and time before exporting |
 | Achievement toast `achievement-toast` | component | 25 | mapped |  | 0 of 0 | You unlocked something |
 | Adjustment layer `adjustment-layer` | component | 25 | mapped |  | 0 of 0 | A change that sits in the stack and can be switched off |
 | Area picker on a map `area-picker-on-a-map` | component | 25 | mapped |  | 0 of 2 | Choose one or several regions by pressing them |
@@ -249,16 +249,16 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Caption style picker `caption-style-picker` | component | 25 | mapped |  | 0 of 0 | Looks for the words on a film |
 | Crossword grid `crossword-grid` | component | 25 | mapped |  | 0 of 2 | Squares, clues and checking |
 | Difficulty select `difficulty-select` | component | 25 | built | `game-setup-screens` | 2 of 3 | How hard it should be |
-| Drawing attribution `drawing-attribution` | component | 25 | mapped |  | 0 of 0 | Shows who added each part |
-| Eraser modes `eraser-modes` | component | 25 | mapped |  | 0 of 0 | Rub out whole lines or only parts |
+| Drawing attribution `drawing-attribution` | component | 25 | built | `canvas-editors` | 1 of 1 | Shows who added each part |
+| Eraser modes `eraser-modes` | component | 25 | built | `drawing-tools` | 1 of 1 | Rub out whole lines or only parts |
 | Filler word remover `filler-word-remover` | component | 25 | built | `video-editors` | 1 of 1 | Finds pauses and ums and cuts the ones you agree to |
 | First run setup for games `first-run-setup-for-games` | flow | 25 | built | `game-setup-screens` | 1 of 1 | Language, sight, sound and controls before the start |
 | Game launcher library `game-launcher-library` | screen | 25 | reviewed | `app-shells-on-console` | 0 of 2 | Your games: play, install, update |
 | Game over screen `game-over-screen` | screen | 25 | mapped |  | 0 of 2 | Try again or leave |
 | Graphic equaliser `graphic-equaliser` | component | 25 | mapped |  | 0 of 4 | A row of sliders, one per range of tone |
-| Graphing calculator `graphing-calculator` | screen | 25 | mapped |  | 0 of 3 | Type equations, see curves |
+| Graphing calculator `graphing-calculator` | screen | 25 | built | `checkers-calculators` | 1 of 3 | Type equations, see curves |
 | Guitar tablature view `guitar-tablature-view` | component | 25 | mapped |  | 0 of 0 | Numbers on string lines |
-| Hidden or locked album `hidden-or-locked-album` | page | 25 | mapped |  | 0 of 0 | Private pictures behind a check |
+| Hidden or locked album `hidden-or-locked-album` | page | 25 | built | `photo-libraries` | 1 of 1 | Private pictures behind a check |
 | Illustrated map `illustrated-map` | component | 25 | mapped |  | 0 of 0 | A drawn map with places to press |
 | Indoor map `indoor-map` | component | 25 | mapped |  | 0 of 2 | Floors, rooms and the way inside a building |
 | Inspect panel for handoff `inspect-panel-for-handoff` | component | 25 | mapped |  | 0 of 0 | Sizes, colours and code of a chosen part, for developers |
@@ -274,15 +274,15 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Mini game in a page `mini-game-in-a-page` | component | 25 | mapped |  | 0 of 3 | A small game to play in place |
 | Music score editor `music-score-editor` | screen | 25 | mapped |  | 0 of 3 | Write notes on a staff |
 | OpenType feature picker `opentype-feature-picker` | component | 25 | mapped |  | 0 of 0 | Turn on other letter forms and joined letters |
-| Outline view `outline-view` | component | 25 | mapped |  | 0 of 0 | Show only the lines of a drawing to find hidden parts |
+| Outline view `outline-view` | component | 25 | built | `canvas-editors` | 1 of 1 | Show only the lines of a drawing to find hidden parts |
 | Page layout editor `page-layout-editor` | screen | 25 | mapped |  | 0 of 0 | Frames of words and pictures over facing pages |
-| Paper template picker `paper-template-picker` | component | 25 | mapped |  | 0 of 0 | Lined, squared, planner or music paper for a note page |
+| Paper template picker `paper-template-picker` | component | 25 | built | `notes-apps` | 1 of 1 | Lined, squared, planner or music paper for a note page |
 | Parameter HUD `parameter-hud` | component | 25 | built | `side-panels` | 1 of 1 | A few key settings in a small panel near the thing |
-| Pattern editor `pattern-editor` | component | 25 | mapped |  | 0 of 2 | Design a tile and see it repeat |
-| Photo calendar maker `photo-calendar-maker` | flow | 25 | mapped |  | 0 of 0 | A printed calendar with an own picture for each month |
-| Pixel art editor `pixel-art-editor` | component | 25 | mapped |  | 0 of 2 | Colour squares one by one |
+| Pattern editor `pattern-editor` | component | 25 | built | `design-editors` | 1 of 2 | Design a tile and see it repeat |
+| Photo calendar maker `photo-calendar-maker` | flow | 25 | built | `logo-and-card-makers` | 1 of 1 | A printed calendar with an own picture for each month |
+| Pixel art editor `pixel-art-editor` | component | 25 | built | `drawing-tools` | 1 of 2 | Colour squares one by one |
 | Plan markup with pins `plan-markup-with-pins` | screen | 25 | mapped |  | 0 of 0 | Faults and tasks pinned to a floor plan |
-| Portrait retouch `portrait-retouch` | component | 25 | mapped |  | 0 of 3 | Skin, eyes and shape of a face |
+| Portrait retouch `portrait-retouch` | component | 25 | built | `image-editors` | 1 of 3 | Skin, eyes and shape of a face |
 | Price map `price-map` | page | 25 | reviewed | `maps` | 1 of 1 | What homes or rents cost by area |
 | Resize constraints control `resize-constraints-control` | component | 25 | mapped |  | 0 of 2 | Say which edges stay put when the frame changes size |
 | Room layout planner `room-layout-planner` | screen | 25 | built | `venue-hire` | 1 of 1 | How many chairs and tables fit an event |
@@ -291,7 +291,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Score display `score-display` | component | 25 | mapped |  | 0 of 0 | The score now and the best |
 | Screenshot mockup maker `screenshot-mockup-maker` | component | 25 | mapped |  | 0 of 0 | Puts a screenshot or code in a nice frame |
 | Shape primitives `shape-primitives` | component | 25 | mapped |  | 0 of 0 | Lines, boxes and circles drawn as interface parts |
-| Slide transitions and builds panel `slide-transitions-and-builds-panel` | component | 25 | mapped |  | 0 of 0 | In what order things appear |
+| Slide transitions and builds panel `slide-transitions-and-builds-panel` | component | 25 | built | `presentation-editors` | 1 of 1 | In what order things appear |
 | Splittable editor areas `splittable-editor-areas` | layout | 25 | built | `windows-and-panels` | 1 of 3 | Divide the window into parts, each with its own view |
 | Star, flag and colour label `star-flag-and-colour-label` | component | 25 | mapped |  | 0 of 0 | Mark pictures fast with keys |
 | Step sequencer `step-sequencer` | component | 25 | reviewed | `hold-step-parameter-lock` `loop-ring-canvas` | 0 of 4 | Make a beat on a grid of buttons |
@@ -299,15 +299,15 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Suggest a map correction `suggest-a-map-correction` | component | 25 | built | `map-corrections` | 5 of 5 | Say that a place moved, closed or has other hours |
 | Territory map `territory-map` | component | 25 | mapped |  | 0 of 6 | Split a region among people and balance it |
 | Timer for a session `timer-for-a-session` | component | 25 | built | `countdowns` | 1 of 1 | A shared clock everyone on the board sees |
-| Tournament bracket `tournament-bracket` | component | 25 | mapped |  | 0 of 10 | Who meets whom until the final |
+| Tournament bracket `tournament-bracket` | component | 25 | built | `stacked-lists` | 2 of 12 | Who meets whom until the final |
 | Trail finder `trail-finder` | page | 25 | mapped |  | 0 of 2 | Trails by length, climb and need |
-| Transport controls `transport-controls` | component | 25 | mapped |  | 0 of 3 | Play, stop, record, loop and jump |
+| Transport controls `transport-controls` | component | 25 | built | `video-editors` | 1 of 3 | Play, stop, record, loop and jump |
 | Voice-over recording on timeline `voice-over-recording-on-timeline` | component | 25 | mapped |  | 0 of 0 | Speak while the film plays |
 | Where I parked `where-i-parked` | component | 25 | built | `parking-and-charging` | 1 of 1 | Saves the spot with photo and level |
 | Wireframe kit canvas `wireframe-kit-canvas` | component | 25 | mapped |  | 0 of 0 | Plain grey boxes to sketch a screen |
 | XP bar `xp-bar` | component | 25 | built | `badges-and-streaks` | 1 of 4 | Points towards the next level |
-| Black and white conversion `black-and-white-conversion` | component | 24 | mapped |  | 0 of 3 | Turn a photo to greys and choose how light each colour becomes |
-| Curve editor `curve-editor` | component | 24 | mapped |  | 0 of 0 | Bend a line to set a response |
+| Black and white conversion `black-and-white-conversion` | component | 24 | built | `image-editors` | 1 of 3 | Turn a photo to greys and choose how light each colour becomes |
+| Curve editor `curve-editor` | component | 24 | built | `design-value-fields` | 1 of 1 | Bend a line to set a response |
 | Default style for new objects `default-style-for-new-objects` | element | 24 | mapped |  | 0 of 1 | Colour, line and text settings chosen with nothing selected count for all that is drawn next |
 | Elevation profile `elevation-profile` | component | 24 | mapped |  | 0 of 3 | Height along a route, joined to the map |
 | Package a project with its files `package-project-files` | flow | 24 | mapped |  | 0 of 3 | Gathers a project and every file it uses in one folder or archive, to hand over or keep |

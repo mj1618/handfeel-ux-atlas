@@ -3,7 +3,7 @@
 
 Every earlier version has its own Roll back button. One press and it is live.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams on call who must be back on a good version within seconds.
@@ -76,3 +76,4 @@ Number and text, the button below them at the left.
 - [Roll back dialog with the differences](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases/roll-back-dialog.md): Choose a version and see beside it what goes away, what stays and what needs care.
 - [Deployment list with the live version on top](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking/deployment-list.md) in Error pages and deployments: What is live now stands large on top with Roll back; every earlier version is below.
 - [Restore previous version](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/restore-previous-version.md) in Change history and audit logs: Pick a version from a list, see the record as it was, and restore all or some fields.
+- Alternative to [Release approval gate](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases/held-until-approved.md): The version waits with its checks, open problems and who still has to say yes, on the page or in chat.

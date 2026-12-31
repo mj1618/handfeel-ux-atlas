@@ -3,7 +3,7 @@
 
 The player and its facts on the left, a list of what to watch next on the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Libraries where people watch one thing after another: webinars, product tutorials, a video channel, training clips
@@ -18,7 +18,7 @@ Rebuild it with the product's own components.
 
 1. Site header, 56 px
 2. Left, all the width that is over: the player, as high as the window allows without pushing the title out of sight
-3. Player, the same in all six layouts: 16:9 picture with a large play button in the middle until the first play or the first move along the time line. Under it a time line cut into parts with small gaps, then play, back 10 s, forward 10 s, sound, time played and total, name of the part, captions, speed, full screen
+3. Player, the same on all pages that have one: 16:9 picture with a large play button in the middle until the first play or the first move along the time line. Under it a time line cut into parts with small gaps, then play, back 10 s, forward 10 s, sound, time played and total, name of the part, captions, speed, full screen
 4. Title, one line of facts (series and number, guest, date), Save and Share at the right end
 5. Two or three sentences about it
 6. Parts, open: the time and name of each in two columns. Transcript, closed: everything that is said

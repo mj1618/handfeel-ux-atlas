@@ -3,7 +3,7 @@
 
 A button shows the branch; press it, type a few letters, and the same page shows the other one.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-history-and-branches.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-history-and-branches.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every page that shows files or commits of one branch

@@ -3,7 +3,7 @@
 
 A bar at the bottom: area, window or full screen, picture or film, then Capture.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A capture tool inside a product, a desktop app or a browser extension, for people who do not know the shortcuts.

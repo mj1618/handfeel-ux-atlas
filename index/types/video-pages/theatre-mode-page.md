@@ -3,7 +3,7 @@
 
 The video fills the whole width on a dark ground. Everything else is below it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Films, product launches, demos with small print on the screen, and evenings
@@ -21,7 +21,7 @@ Rebuild it with the product's own components.
 3. Controls over the lower edge of the picture on a dark fade
 4. In the last 64 px, on the light page: title, facts, Save and Share. They show that there is more below
 5. Below: two sentences, parts as pictures in four columns, the transcript in a fold, the next sessions, up to four
-6. Player, the same in all six layouts: 16:9 picture with a large play button in the middle until the first play or the first move along the time line. Under it a time line cut into parts with small gaps, then play, back 10 s, forward 10 s, sound, time played and total, name of the part, captions, speed, full screen
+6. Player, the same on all pages that have one: 16:9 picture with a large play button in the middle until the first play or the first move along the time line. Under it a time line cut into parts with small gaps, then play, back 10 s, forward 10 s, sound, time played and total, name of the part, captions, speed, full screen
 
 ## Flow
 

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold the phone near a tag</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } p, h2 { margin: 0; } [hidden] { display: none !important; }
+.stage { max-width: 480px; margin: 0 auto; padding: 48px 32px; } .form { display: grid; gap: 20px; align-content: start; min-width: 0; } .form > .ui-btn { justify-self: start; }
+.say { display: flex; gap: 6px; font-size: var(--fs-13); line-height: 20px; } .say .ui-icon { flex: none; margin-top: 2px; } .say span { min-width: 0; overflow-wrap: anywhere; } .is-good .ui-icon { color: var(--good); }
+.code .ui-input { font-family: var(--font-mono); font-size: var(--fs-16); flex: 1; min-width: 0; }
+.got { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 10px; }
+/* the sheet: a drawing says where to hold the phone, and moves with what happens */
+#near { width: min(420px, 100vw - 32px); } .sheet { display: grid; justify-items: center; gap: 12px; text-align: center; } .sheet h2 { font-size: var(--fs-20); line-height: 28px; } .sheet > p { max-width: 34ch; min-height: 44px; line-height: 22px; text-wrap: balance; }
+.scene { position: relative; display: block; width: 100%; border: 0; padding: 0; border-radius: var(--r-lg); background: var(--surface-2); color: var(--text); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } .scene:active { cursor: grabbing; } .scene:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .scene svg { display: block; width: 100%; height: auto; }
+.thing { fill: var(--surface); stroke: var(--line-field); stroke-width: 2; stroke-linejoin: round; } .dark { fill: var(--text); } .scr { fill: var(--surface); } .tag { fill: var(--accent); } .tag-i { fill: none; stroke: var(--on-accent); stroke-width: 2; stroke-linecap: round; }
+.phone { transition: transform 260ms var(--ease-out); transform: translate(226px, 74px) rotate(-14deg); } .is-near .phone { transform: translate(170px, 96px) rotate(-22deg); }
+.wave { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; opacity: .9; } .wave path { animation: beat 1.8s infinite var(--ease-out); } .wave path:nth-child(2) { animation-delay: .2s; } .wave path:nth-child(3) { animation-delay: .4s; } @keyframes beat { 0%, 70%, 100% { opacity: .25; } 30% { opacity: 1; } }
+.is-near .wave, .is-read .wave, .is-other .wave { display: none; } .tick { display: none; } .is-read .tick { display: block; } .tick circle { fill: var(--good); } .tick path { fill: none; stroke: var(--surface); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.bar { width: 100%; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; } .bar i { display: block; height: 100%; width: 0; background: var(--accent); } .is-near .bar i { width: 100%; transition: width 1200ms linear; } .is-read .bar i { width: 100%; background: var(--good); }
+.demo { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); min-height: 0 !important; }
+@media (prefers-reduced-motion: reduce) { .wave path { animation: none; opacity: 1; } }
+@media (max-width: 640px) { .stage { padding: 24px 16px 48px; } .form > .ui-btn { --_h: var(--h-xl); justify-self: stretch; } #near { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage"><form class="form" novalidate aria-label="Register a mixer">
+  <div class="ui-field code"><label class="ui-label" for="s">Serial number</label><p class="ui-help" id="s-h"></p>
+    <div class="ui-row"><input class="ui-input" id="s" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-describedby="s-h s-e"><button type="button" class="ui-btn ui-btn--lg" id="scan" aria-haspopup="dialog"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 7.5a5 5 0 0 1 0 5M8.6 5a9 9 0 0 1 0 10M12.2 2.8a13 13 0 0 1 0 14.4"/></svg>Scan</button></div>
+    <p class="ui-error" id="s-e" hidden></p>
+    <div class="got" id="got" hidden></div></div>
+  <div class="ui-alert ui-alert--warn" id="off" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Reading stickers is switched off on this phone</p><p>Turn on NFC in the phone’s settings and scan again, or type the number.</p></div></div>
+  <button class="ui-btn ui-btn--primary ui-btn--lg">Register mixer</button><p class="say is-good" id="done" role="status" hidden></p>
+</form></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="near" aria-labelledby="nt"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><span class="ui-dialog__title">Scan the mixer</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body sheet" id="sheet">
+    <button type="button" class="scene" id="scene" autofocus aria-label="Hold the phone near the sticker: press and hold" aria-describedby="nt nl"><svg viewBox="0 0 340 216" aria-hidden="true">
+      <path class="thing" d="M34 196h132a10 10 0 0 0 0-20h-16l-8-66h26a18 18 0 0 0 18-18V66a26 26 0 0 0-26-26H62a34 34 0 0 0-34 34v12c0 16 10 24 22 26l-8 64h-8a10 10 0 0 0 0 20z"/><path class="thing" d="M166 110h14v18h-14zM152 128h42l-6 34a10 10 0 0 1-10 8h-10a10 10 0 0 1-10-8z"/>
+      <circle class="tag" cx="120" cy="76" r="19"/><path class="tag-i" d="M113 71a8 8 0 0 1 0 10M119 67.500a14 14 0 0 1 0 17M125 64a20 20 0 0 1 0 24"/>
+      <g class="phone"><g class="wave"><path d="M20 -10q12 -8 24 0"/><path d="M13 -20q19 -12 38 0"/><path d="M6 -30q26 -16 52 0"/></g><rect class="dark" width="64" height="124" rx="11"/><rect class="scr" x="5" y="6" width="54" height="112" rx="6"/><rect class="dark" x="24" y="10" width="16" height="4" rx="2"/></g>
+      <g class="tick" transform="translate(120 76)"><circle r="24"/><path d="M-10 1l7 7 14-15"/></g></svg></button>
+    <div class="bar"><i></i></div>
+    <h2 id="nt"></h2><p id="nl" role="status"></p><p class="demo" id="demo">In this demo, press and hold the picture.</p>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" id="type">Type it instead</button></div>
+</dialog>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), s = $('#s'), sheet = $('#sheet'), scene = $('#scene'), near = $('#near');
+const NO = 'HT7K 2048 9QXM 223F'; let step = 'wait', timer = 0, idle = 0;
+/* What the sheet says. The picture, the bar and the words always change together */
+const SAY = {
+  wait: ['Hold near the round sticker', 'Bring the top of the phone within 2 cm. No need to touch it.'],
+  near: ['Keep it there', 'Reading, about a second.'],
+  early: ['Moved away too early', 'Hold it by the sticker until the phone buzzes.'],
+  slow: ['Nothing read yet', 'Take off a thick case, or move the phone slowly over the sticker.'],
+  other: ['That is not our sticker', 'It may be a bank card or a travel card. Nothing was read from it.'],
+  read: ['Got it', 'Stand mixer 4.8 L'] };
+function show(k) { step = k; sheet.className = 'ui-dialog__body sheet' + (k === 'near' ? ' is-near' : k === 'read' ? ' is-read' : ''); $('#nt').textContent = SAY[k][0]; $('#nl').textContent = SAY[k][1]; $('#demo').hidden = k === 'read'; clearTimeout(idle); if (k === 'wait') idle = setTimeout(() => show('slow'), 12000); }
+const wrong = (t) => { const e = $('#s-e'); e.hidden = !t; e.innerHTML = t ? ui.icon('alert', 'sm') + '<span>' + t + '</span>' : ''; t ? s.setAttribute('aria-invalid', 'true') : s.removeAttribute('aria-invalid'); return t; };
+const flaw = (v) => { const n = v.replace(/[^a-z0-9]/gi, '').length; return !n ? 'Scan or type the serial number.' : n !== 16 ? `Serial numbers have 16 characters. This has ${n}.` : ''; };
+function hold() { if (['near', 'read'].includes(step)) return; clearTimeout(timer); show('near'); timer = setTimeout(() => (ui.state === 'another-card' && !hold.told ? (hold.told = true, show('other')) : read()), 1250); }
+function leave() { if (step === 'near') { clearTimeout(timer); show('early'); } }
+function read() { show('read'); navigator.vibrate?.(40); timer = setTimeout(() => { if (near.open) ui.close('near'); fill(); }, 900); }
+function fill(focus = true) { ui.write(s, NO); wrong(''); $('#got').innerHTML = `<p class="say is-good">${ui.icon('check-circle', 'sm')}<span>Read from the sticker: Stand mixer 4.8 L</span></p><button type="button" class="ui-btn ui-btn--sm" id="again">Scan again</button>`; $('#got').hidden = false; $('#done').hidden = true; if (focus) { const b = $('.form > .ui-btn'); setTimeout(() => { b.focus({ focusVisible: false }); ui.settle(b); }, 30); } }
+function start() { clearTimeout(timer); $('#off').hidden = true; if (ui.state === 'switched-off') { $('#off').hidden = false; ui.say('Reading stickers is switched off on this phone'); return s.focus(); } show('wait'); ui.open('near'); }
+$('#scan').onclick = start; $('#got').onclick = (e) => { if (e.target.closest('#again')) start(); };
+scene.addEventListener('pointerdown', (e) => { if (e.button) return; try { scene.setPointerCapture(e.pointerId); } catch {} hold(); });
+for (const t of ['pointerup', 'pointercancel']) scene.addEventListener(t, leave); scene.addEventListener('contextmenu', (e) => e.preventDefault());
+scene.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) hold(); } }); scene.addEventListener('keyup', leave); scene.addEventListener('blur', leave);
+$('#type').onclick = () => { ui.close('near'); setTimeout(() => s.focus(), 30); };
+near.addEventListener('close', () => { clearTimeout(timer); clearTimeout(idle); if (step === 'read' && !s.value) fill(); });
+s.addEventListener('input', () => { $('#got').hidden = $('#done').hidden = true; if (s.hasAttribute('aria-invalid')) wrong(flaw(s.value)); });
+$('form').addEventListener('submit', (e) => { e.preventDefault(); if (wrong(flaw(s.value))) return s.focus(); $('#done').innerHTML = ui.icon('check-circle', 'sm') + `<span>Registered ${ui.escape(s.value.trim())}</span>`; $('#done').hidden = false; $('#got').hidden = true; });
+document.addEventListener('ui:state', () => { const k = ui.state; clearTimeout(timer); clearTimeout(idle); if (near.open) near.close(); s.value = ''; wrong(''); hold.told = false; for (const i of ['got', 'done', 'off']) $('#' + i).hidden = true;
+  const none = k === 'no-reader'; $('#scan').hidden = none; $('#s-h').textContent = none ? 'It is on the label under the mixer. This device cannot read the round sticker; a phone can.' : 'Scan the round sticker on the mixer, or type the number under it.';
+  if (k === 'closed' || none) return; if (k === 'read') return fill(false); if (k === 'switched-off') { $('#off').hidden = false; return; }
+  ui.open('near'); show({ 'keep-still': 'near', 'moved-too-early': 'early', 'another-card': 'other', 'nothing-yet': 'slow' }[k] || 'wait'); if (k === 'another-card') hold.told = true; });
+</script>
+</body>
+</html>

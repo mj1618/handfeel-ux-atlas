@@ -194,24 +194,24 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Placement test `placement-test` | flow | 28 | built | `quizzes` | 1 of 5 | Find the right level to start from, in a few minutes |
 | Private details warning `private-data-warning` | component | 28 | built | `prompt-checks` | 2 of 4 | Notice card or identity numbers typed into open text |
 | Reduced distraction mode `reduced-distraction` | component | 28 | reviewed | `app-shells` | 1 of 1 | Hides extras so people can focus |
-| Confirm that a value is missing `confirm-value-missing` | element | 27 | mapped |  | 0 of 1 | A required field may stay empty once someone says so and gives the reason |
+| Confirm that a value is missing `confirm-value-missing` | element | 27 | built | `form-validation` | 1 of 1 | A required field may stay empty once someone says so and gives the reason |
 | Unit converter `unit-converter` | component | 27 | built | `free-tool-pages` | 1 of 1 | Change one measure into another |
 | Computer sign-in screen `computer-sign-in` | screen | 26 | mapped |  | 0 of 3 | Choose a person and get into the computer |
 | Questions on a field `field-queries` | section | 26 | built | `problem-reports` | 2 of 3 | Ask and settle a doubt about one answer in a form |
 | Book a set-up call `kickoff-call-step` | flow | 26 | reviewed | `calls-to-action` | 1 of 4 | Offer help from a person during set-up |
-| What changed since last time `previous-answer-compare` | component | 26 | mapped |  | 1 of 2 | Show last answers beside the new ones in a yearly or repeated form |
+| What changed since last time `previous-answer-compare` | component | 26 | built | `form-layouts` | 2 of 3 | Show last answers beside the new ones in a yearly or repeated form |
 | One question at a time over weeks `progressive-profiling` | component | 26 | mapped |  | 0 of 2 | Ask for a detail only when it is of use, not at sign-up |
 | Trusted recovery contacts `recovery-contact` | flow | 26 | built | `account-recovery` | 1 of 4 | Name people who can help you back in or take over later |
 | Call script with form `scripted-call-form` | screen | 26 | built | `call-centre` | 1 of 4 | Say the right words and note the answers during a call |
 | Prove your profile photo is you `selfie-badge` | flow | 26 | built | `identity-checks` | 1 of 4 | Copy a pose to earn a verified mark on a profile |
 | Take back a sent form `recall-submitted-form` | flow | 25 | mapped |  | 0 of 1 | Recall what was sent while the other side has not received it yet, to change and send again |
 | Connect a crypto wallet `wallet-connect` | flow | 25 | built | `sign-in` | 1 of 3 | Sign in or act with a wallet, and see to what it is linked |
-| Register a business `company-registration` | flow | 24 | mapped |  | 2 of 3 | Check a name, give owners and address, found a firm |
+| Register a business `company-registration` | flow | 24 | built | `document-makers` | 3 of 4 | Check a name, give owners and address, found a firm |
 | Withdraw from a contract `contract-withdrawal` | flow | 24 | mapped |  | 0 of 2 | Undo an online order or contract within the legal time |
 | Personal data request `data-rights-request` | flow | 24 | reviewed | `privacy-choices` | 2 of 3 | Ask to see, correct or delete personal data |
 | Try it with a demo account `demo-sign-in` | flow | 24 | reviewed | `sign-in` `first-run` | 2 of 3 | Look at a real product without signing up |
 | New device set-up `device-setup-assistant` | flow | 24 | mapped |  | 0 of 4 | Language, network, account and choices when a device is first switched on |
-| NFC tap prompt `nfc-tap-prompt` | component | 24 | mapped |  | 0 of 0 | Hold the phone near a tag |
+| NFC tap prompt `nfc-tap-prompt` | component | 24 | built | `field-helpers` | 1 of 1 | Hold the phone near a tag |
 | This or that question `pairwise-question` | component | 24 | built | `ratings` | 1 of 7 | Show two at a time to find out what people prefer |
 | Passport and travel paper details `passport-details` | flow | 24 | built | `traveller-details` | 2 of 4 | Enter number, dates and nationality of a travel paper |
 | Apply to sell or teach `seller-application` | flow | 24 | reviewed | `sign-up` | 1 of 2 | Apply for a place on a marketplace, and learn what is missing |

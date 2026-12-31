@@ -3,7 +3,7 @@
 
 Picture, name, two sentences on why they know, and more from them, after the text.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Expert articles, guest posts, company blogs, health and money topics
@@ -78,5 +78,6 @@ Picture 64 px with name and role beside it, the sentences below at full width, p
 
 - [Contact card](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/person-card.md) in People and avatars: Picture, name, role and every way to reach one person, always in view.
 - [Byline and details line](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/byline-and-details-line.md) in Text styles and lists: Who, when, how long and how big in one quiet line that drops its last facts first.
+- Alternative to [Credits by role](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/credits-by-role.md): Names everybody who had a part, grouped by what they did. One line at first, all of them on request.
 - Alternative to [Author page, newest first](https://mj1618.github.io/handfeel-ux-atlas/index/types/author-pages/author-page-newest-first.md) in Author pages: Who they are in one sentence, a Follow button, then everything they wrote, newest first.
 - Alternative to [Author background page](https://mj1618.github.io/handfeel-ux-atlas/index/types/author-pages/author-background-page.md) in Author pages: What they write about, how they know it, who pays them and how to reach them, before the articles.

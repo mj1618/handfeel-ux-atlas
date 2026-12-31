@@ -3,7 +3,7 @@
 
 Guests wait off stage; press a scene or a person to change what viewers see.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Webinars, interviews, product shows and town halls run in the browser.
@@ -82,3 +82,4 @@ Stage on top at full width, then your buttons, the people, and the scenes in two
 - [Go live with preview and checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/go-live-with-checks.md): See and hear yourself first, with ticks for camera, sound and connection, then go live.
 - [Stream key and stream health](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/stream-key-and-health.md): Copy an address and a key into your streaming software, wait for the picture, go live.
 - [Waiting room, people, screen sharing and webinar controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls.md): Run an online meeting without surprises.
+- Alternative to [Names and scores over the live picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/names-and-scores-over-the-picture.md): Name strips, a score and viewer messages, ready before the start. One press shows or removes them.

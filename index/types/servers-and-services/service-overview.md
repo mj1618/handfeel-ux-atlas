@@ -3,7 +3,7 @@
 
 Load, errors and speed on one time line, with a mark for each change. Press a change to find it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that release often and are on duty for a service
@@ -85,5 +85,6 @@ Charts below each other at 96 px. The verdict and Roll back fill the first scree
 - [Error pages and deployments](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking.md): See one fault, find what caused it, and get a good version live again.
 - [Releases, rollbacks and test versions](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md): Put a version out, try it with a few people and go back if it fails.
 - [Incident timeline page](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/incident-timeline-page.md) in Service status pages: One problem fills the page: the latest news, what still works, and every update by time.
+- Alternative to [Uptime monitor of one address](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/one-address-over-time.md): Up since when, the time to answer from each region, and every outage with the answer that came back.
 - Alternative to [Service map with health](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues/service-map.md) in Software catalogues and service maps: All services as boxes from customers to databases. Lines show who needs whom, red shows what fails.
 - Alternative to [Service page](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues/service-page.md) in Software catalogues and service maps: One page per service: what is wrong, who is on duty, the runbook, the latest changes.

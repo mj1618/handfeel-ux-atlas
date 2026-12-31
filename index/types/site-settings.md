@@ -4,7 +4,7 @@
 Set a website's name, look, address, pages, menu, notices and code, and what search shows.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-12 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: site settings, website settings, storefront settings, portal settings, theme settings, menu management, menu builder, navigation editor, navigation builder, SEO settings, meta tags, meta description, search preview, snippet preview, open graph, social preview, link preview card, site pages, pages and routes, URL redirects, site creation wizard, consent management, cookie banner settings, cookie scanner, GDPR settings, consent and privacy law settings, maintenance mode, site offline, under maintenance switch, coming soon switch, read-only switch, redirect manager, 301 redirects, broken links, 404 log, custom code, custom CSS, custom CSS and JS, header and footer code, script injection, code injection, embed code box, FAQ editor, FAQ admin, FAQ manager, FAQ builder, frequently asked questions editor, knowledge gaps, failed searches.
+14 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: site settings, website settings, storefront settings, portal settings, theme settings, menu management, menu builder, navigation editor, navigation builder, SEO settings, meta tags, meta description, search preview, snippet preview, open graph, social preview, link preview card, site pages, pages and routes, URL redirects, site creation wizard, consent management, cookie banner settings, cookie scanner, GDPR settings, consent and privacy law settings, maintenance mode, site offline, under maintenance switch, coming soon switch, read-only switch, redirect manager, 301 redirects, broken links, 404 log, custom code, custom CSS, custom CSS and JS, header and footer code, script injection, code injection, embed code box, FAQ editor, FAQ admin, FAQ manager, FAQ builder, frequently asked questions editor, knowledge gaps, failed searches, emergency banner, emergency banner control, publish an alert, crisis notice, site-wide alert, product recall notice, two-person approval, site search settings, search index setup, search relevance tuning, synonyms, search weights, pin a result, promoted results, product boosts, zero results.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the site or its checkout has to rest for some hours: **Close the site for a while** (`close-for-a-while`). Visitors read why and until when, your team still gets in, and it opens by itself.
 - If customers want something your settings do not offer: **Your own code** (`your-own-code`). Code runs in a preview first, every version can come back, and one switch turns it off.
 - If customers keep asking the same things, and you keep the answers yourself: **Question and answer editor** (`question-and-answer-editor`). It shows what people searched in vain, and a new answer is one press away.
+- If every visitor must know something in the next minutes: **Urgent notice on every page** (`urgent-notice-on-every-page`). The words are ready, a second person looks at them, and it ends by itself.
+- If visitors search and find the wrong thing, or nothing: **Set up the site search** (`set-up-the-site-search`). You see the results now and after your change next to each other, before anybody else does.
 
 ## Compare
 
@@ -32,12 +34,14 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Drag and nest menu editor | Order and levels of links | Strip on top | Adds several links at once | Works, handle and menu | High: nested dragging |
 | Pages list with addresses | Address, state, menu link | Link to the page | Finds and sorts them | Rows become cards | Medium: redirects |
 | SEO table of all pages | Titles and descriptions | No, only a check | Yes, all of them | Works, long to scroll | Medium |
+| Set up the site search | Order and words of the search | Yes, old and new results | Yes, whole site | Results first, settings below | High: search with a draft |
 | Edit the menu on the website | One link at a time | Yes, the real header | No | Menu as a list | Medium |
 | Cookie notice setup | Cookies, words, rules by country | Yes, for each country | Yes, scans every page | Settings or notice, one switch | High: scan and hold back |
 | Old addresses to new ones | Where old addresses lead | The way is drawn, not opened | Yes, sure ones in one press | Rows become blocks | Medium: log and matching |
 | Question and answer editor | Questions, answers, their order | Yes, the page in a window | Yes, all questions in groups | Searches first, one column | Medium |
 | Close the site for a while | Open or closed, message, time | Yes, for visitors and team | Whole site or a part | Works, preview is a tab | Medium: a guard for every page |
 | Your own code | Look and behaviour, by code | Yes, the code really runs | Runs on every page | Only for a small repair | High: safe preview and versions |
+| Urgent notice on every page | One notice on top | Yes, on the real page | Yes, every page at once | Form or notice, one switch | Medium: second person, end time |
 
 ## Options
 
@@ -71,35 +75,45 @@ All pages with address and state. A panel changes the address and keeps old link
 Every page with its title and description in one table. Filter what is missing, type, press Enter. Best for: Sites of 20 pages and more, after a move or when somebody takes over. Avoid when: There are fewer than ten pages, or each page has an author who does it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/seo-table-all-pages.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/previews/seo-table-all-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/previews/seo-table-all-pages-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/seo-table-all-pages.html)
 
-### 7. Edit the menu on the website (`edit-menu-in-place`)
+### 7. Set up the site search (`set-up-the-site-search`)
+
+Say what counts most, which words mean the same and what stays on top, and compare the results. Best for: Shops and sites with more than about 50 products or pages, where people search with words you do not use. Avoid when: The site has ten pages. Everybody finds them in the menu.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/set-up-the-site-search.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/previews/set-up-the-site-search.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/previews/set-up-the-site-search-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/set-up-the-site-search.html)
+
+### 8. Edit the menu on the website (`edit-menu-in-place`)
 
 Press a link in the real header to change its words, target or place. A plus adds one. Best for: Small sites whose owners change a link a few times a year. Avoid when: Menus with three levels, or menus that appear in several places.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/edit-menu-in-place.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/previews/edit-menu-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/previews/edit-menu-in-place-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/edit-menu-in-place.html)
 
-### 8. Cookie notice setup (`cookie-notice-setup`)
+### 9. Cookie notice setup (`cookie-notice-setup`)
 
 The cookies found on your site, sorted by purpose, beside the notice as each country sees it. Best for: Websites and shops with visit counters, adverts, chat or videos from others. Avoid when: The site sets only cookies that it needs. Then no notice is needed, only a line in the privacy policy.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/cookie-notice-setup.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/previews/cookie-notice-setup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/previews/cookie-notice-setup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/cookie-notice-setup.html)
 
-### 9. Old addresses to new ones (`old-addresses-to-new`)
+### 10. Old addresses to new ones (`old-addresses-to-new`)
 
 Addresses visitors did not find, each with a page offered to send it on to. Best for: After a move to a new website, and for any site with many pages, products or printed addresses. Avoid when: You only rename a page now and then: let the pages list keep the old link.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/old-addresses-to-new.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/previews/old-addresses-to-new.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/previews/old-addresses-to-new-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/old-addresses-to-new.html)
 
-### 10. Question and answer editor (`question-and-answer-editor`)
+### 11. Question and answer editor (`question-and-answer-editor`)
 
 Questions stand in groups. Open one to write, drag it to another place, and see what people searched in vain. Best for: Shops, clinics and services with 5 to 60 questions that somebody without training keeps up to date. Avoid when: A help centre with long articles, pictures and several writers. It needs an article editor and reviews.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/question-and-answer-editor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/previews/question-and-answer-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/previews/question-and-answer-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/question-and-answer-editor.html)
 
-### 11. Close the site for a while (`close-for-a-while`)
+### 12. Close the site for a while (`close-for-a-while`)
 
 One switch closes the whole site or a part, with a message and a time when it opens again. Best for: Stocktakes, moves, repairs and a site that is not ready yet. Avoid when: Everything keeps working and people only need to know: use a banner.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/close-for-a-while.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/previews/close-for-a-while.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/previews/close-for-a-while-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/close-for-a-while.html)
 
-### 12. Your own code (`your-own-code`)
+### 13. Your own code (`your-own-code`)
 
 One code box for each place on the site, and a preview that runs it before it goes live. Best for: Website builders, shops and portals whose customers add a visit counter, a chat or small changes to the look. Avoid when: The same wish comes up often: make it a setting, so nobody needs code.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/your-own-code.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/previews/your-own-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/previews/your-own-code-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/your-own-code.html)
+
+### 14. Urgent notice on every page (`urgent-notice-on-every-page`)
+
+Take a ready text, set an end time, and a second person agrees before it shows on every page. Best for: Recalls, sudden closures, false messages in your name, payments that fail: anything every visitor must know now. Avoid when: It is an offer or news. That belongs in a normal banner, or people stop reading the urgent one.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/urgent-notice-on-every-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/previews/urgent-notice-on-every-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/previews/urgent-notice-on-every-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/site-settings/urgent-notice-on-every-page.html)
 
 ## Pitfalls
 
@@ -118,6 +132,8 @@ One code box for each place on the site, and a preview that runs it before it go
 - A Reject button that is smaller or further away than Accept. Give both the same weight.
 - Sending an old address to another old address. Each step costs time, and two of them can form a circle.
 - Questions written from what the firm wants to say. Start from what visitors searched and did not find.
+- An urgent notice for a sale. The next real one is not read.
+- Tuning the search for one word and not looking at the others. Try five frequent searches before you publish.
 
 ## Often used with it
 

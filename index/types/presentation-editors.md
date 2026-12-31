@@ -4,7 +4,7 @@
 Make slides, put them in order, and let others go through them.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: slide editor, presentation maker, slide deck, slides viewer, deck builder, slide library, presentation viewer, slide deck embed, slides from a page, pitch deck editor, slide status, assign slides, slide assignee, deck collaboration, slide owner, presentation workflow, presenter view, speaker view, speaker notes, second screen control, presentation remote, clicker, audience screen, presentation timer.
+12 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: slide editor, presentation maker, slide deck, slides viewer, deck builder, slide library, presentation viewer, slide deck embed, slides from a page, pitch deck editor, slide status, assign slides, slide assignee, deck collaboration, slide owner, presentation workflow, presenter view, speaker view, speaker notes, second screen control, presentation remote, clicker, audience screen, presentation timer, slide layout, slide templates, change layout, custom slide show, custom show, slide subset, deck versions, presentation mode for a document, present a page, doc to slides, document as slides, animation order, build order, animation pane, slide builds, slide transitions.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the deck is sent around and read alone, often on a phone: **Scrolling slides** (`scrolling-deck`). Scrolling needs no explaining, and text becomes readable size on a phone.
 - If several people write one deck against a date: **Slides with an owner and a status** (`slides-with-an-owner`). Who does what, and what is missing, stands beside every slide.
 - If somebody stands in front of people and speaks: **Presenter view** (`presenter-view`). Notes, next slide and time are on the speaker's screen only.
+- If slides should look tidy without anybody moving boxes: **Slide layout picker** (`layout-for-one-slide`). One press divides the slide in another way, and the words move along.
+- If the same deck is shown to different people, each with other slides: **Custom slide show (slides for one audience)** (`some-slides-for-one-audience`). One deck with named versions, so a correction arrives in all of them.
+- If the text is already written as a page and should be shown in a meeting: **Present a document as slides** (`page-shown-as-slides`). The page is cut at its headings. There is no second file to look after.
+- If points on one slide should come one after another: **Animation order on a slide** (`order-of-appearance`). One list shows what comes on which press, and Play shows it at once.
 
 ## Compare
 
@@ -24,11 +28,15 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|
 | Slide editor with thumbnails | One large slide | Full: every box | Drag in the strip | Small fixes only | High |
 | Presenter view | Nothing: you speak | None, only size of notes | Jump, no new order | Best: it is the remote | Medium: windows in step |
+| Slide layout picker | One slide, by its layout | Some: pick a layout | Not here: the strip | Good: pictures below | Medium: places and content apart |
 | Card deck editor (cards that grow) | A page of cards | Some: pick blocks | Move cards one by one | Good | Medium to high |
 | Slide viewer with arrows | Reading, slide by slide | None | None | Small text | Low |
 | Slide sorter (grid of all slides) | All slides at once | None | Best: many at once | Good, by tapping | Medium |
 | Slides with an owner and a status | Slides, shared out in a team | Some: change the words | In the strip, as usual | Good: read and set status | Medium, on top of an editor |
+| Custom slide show (slides for one audience) | Which slides, per audience | None | Per version, by dragging | Fair: use the menu | Medium |
 | Outline to slides (write first) | The text | Little: pick a layout | Move lines or titles | Good, it is typing | Medium |
+| Present a document as slides | A written page | Hardly any | Move the text itself | Good: reads like cards | Low to medium: the cutting |
+| Animation order on a slide | The parts of one slide | Only how parts come in | Parts of a slide, not slides | Fair: slide above list | Medium: playing and stepping |
 | Scrolling slides | Reading, all in one | None | None | Best: text at reading size | Low |
 
 ## Options
@@ -43,32 +51,52 @@ Small slides at the left, one large slide you change by pressing on it. Best for
 The speaker sees notes, the next slide and the time. The audience screen shows only the slide. Best for: Talks in a room or a video call, with notes to read and a fixed time. Avoid when: The deck is sent around and read alone. Then nobody presents, and a viewer is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/presenter-view.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/previews/presenter-view.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/previews/presenter-view-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/presenter-view.html)
 
-### 3. Card deck editor (cards that grow) (`card-deck-editor`)
+### 3. Slide layout picker (`layout-for-one-slide`)
+
+Small pictures show ways to divide the slide. Press one, and your words move into it. Best for: Slide tools for people who are not designers, and decks that must look alike. Avoid when: Every slide is drawn freely, or there is only one layout anyway.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/layout-for-one-slide.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/previews/layout-for-one-slide.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/previews/layout-for-one-slide-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/layout-for-one-slide.html)
+
+### 4. Card deck editor (cards that grow) (`card-deck-editor`)
 
 Write on cards below each other; each card grows as tall as its content. Best for: Decks that are sent as a link and read: updates, proposals, handovers, course pages. Avoid when: The deck must be printed or handed on as fixed 16:9 slides.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/card-deck-editor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/previews/card-deck-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/previews/card-deck-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/card-deck-editor.html)
 
-### 4. Slide viewer with arrows (`slide-viewer`)
+### 5. Slide viewer with arrows (`slide-viewer`)
 
 One slide at a time with arrows, a counter, all slides and full screen. Best for: A deck inside an article, a help page, a course or a message. Avoid when: People should read all of it on a phone. The text becomes too small.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/slide-viewer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/previews/slide-viewer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/previews/slide-viewer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/slide-viewer.html)
 
-### 5. Slide sorter (grid of all slides) (`slide-sorter`)
+### 6. Slide sorter (grid of all slides) (`slide-sorter`)
 
 All slides in one grid with sections; choose several and move them together. Best for: Decks of 15 slides or more, putting a talk together from older ones, and the last check of the order. Avoid when: The deck has a handful of slides. The strip in the editor is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/slide-sorter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/previews/slide-sorter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/previews/slide-sorter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/slide-sorter.html)
 
-### 6. Slides with an owner and a status (`slides-with-an-owner`)
+### 7. Slides with an owner and a status (`slides-with-an-owner`)
 
 Beside each slide stands who does it and whether it is to do, in progress or done. Best for: Decks that several people write together against a date: board meetings, pitches, quarterly reviews. Avoid when: One person makes the deck, or it has five slides. Then it is only more to keep up to date.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/slides-with-an-owner.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/previews/slides-with-an-owner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/previews/slides-with-an-owner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/slides-with-an-owner.html)
 
-### 7. Outline to slides (write first) (`outline-editor`)
+### 8. Custom slide show (slides for one audience) (`some-slides-for-one-audience`)
+
+One deck, several named versions: each has its own choice of slides in its own order. Best for: Sales, training and reports shown to different people: the same facts, not the same slides. Avoid when: The versions say different things on the same slide. Then copies are honest.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/some-slides-for-one-audience.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/previews/some-slides-for-one-audience.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/previews/some-slides-for-one-audience-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/some-slides-for-one-audience.html)
+
+### 9. Outline to slides (write first) (`outline-editor`)
 
 Write titles and points on the left; finished slides appear on the right. Best for: Talks, reports and lessons by people who think in words, and first drafts made fast. Avoid when: Slides are mostly pictures, or must follow an exact design.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/outline-editor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/previews/outline-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/previews/outline-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/outline-editor.html)
 
-### 8. Scrolling slides (`scrolling-deck`)
+### 10. Present a document as slides (`page-shown-as-slides`)
+
+Your written page is shown full screen, one part after another. No deck is made. Best for: Team pages, meeting notes and reports that are read before and shown in the meeting. Avoid when: The slides need pictures and few words, or a look of their own.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/page-shown-as-slides.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/previews/page-shown-as-slides.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/previews/page-shown-as-slides-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/page-shown-as-slides.html)
+
+### 11. Animation order on a slide (`order-of-appearance`)
+
+A list of what comes in on this slide: on which press, how and how fast, with Play to see it. Best for: Talks where points should come one after another, and lessons that build up a picture. Avoid when: Decks that are sent and read. There everything should be there at once.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/order-of-appearance.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/previews/order-of-appearance.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/previews/order-of-appearance-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/order-of-appearance.html)
+
+### 12. Scrolling slides (`scrolling-deck`)
 
 All slides below each other with the speaker’s words; on a phone they turn into text. Best for: Decks sent after a meeting, read alone, searched or printed, and read on phones. Avoid when: Somebody presents live, or the order of steps is a surprise.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/scrolling-deck.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/previews/scrolling-deck.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/previews/scrolling-deck-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/presentation-editors/scrolling-deck.html)
@@ -84,9 +112,11 @@ All slides below each other with the speaker’s words; on a phone they turn int
 - Left and right arrow keys that also turn slides while somebody types.
 - A slide shown as a picture with no words behind it. Screen readers and search then find nothing.
 - Shrinking a slide to phone width and calling it readable.
+- Losing words or a chart because another layout has no room for them. Keep them and say so.
+- Copying the whole deck for each audience. After two weeks nobody knows which copy has the right figure.
 
 ## Often used with it
 
-[Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Course builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Brand kits](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits.md), [Diagram editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md), [Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [AI generators](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md), [Fields for design values](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields.md), [Table borders and styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-borders-and-styles.md)
+[Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Course builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Brand kits](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits.md), [Diagram editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md), [Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [AI generators](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md), [Fields for design values](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields.md), [Table borders and styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-borders-and-styles.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=presentation-editors. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.json

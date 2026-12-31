@@ -4,7 +4,7 @@
 Let a reader see what a text gives, who wrote it and how long it takes, and take it along.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: article header, article intro, post header, featured image, hero image, standfirst, summary box, key information, key takeaways, key points, TL;DR, TLDR, abstract, at a glance, AI summary of an article, author bio, author box, about the author, about the writer, author block, reading time, minutes read, min read, time to read, time left, print version, printer friendly, print button, print this page, print stylesheet, print CSS, listen to article, audio article, audio version, text to speech, TTS, read aloud, read along, word highlighting, narration, page tools, page actions, share and print, utility list, copy link button, save for later, bookmark article, share buttons.
+11 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: article header, article intro, post header, featured image, hero image, standfirst, summary box, key information, key takeaways, key points, TL;DR, TLDR, abstract, at a glance, AI summary of an article, author bio, author box, about the author, about the writer, author block, reading time, minutes read, min read, time to read, time left, print version, printer friendly, print button, print this page, print stylesheet, print CSS, listen to article, audio article, audio version, text to speech, TTS, read aloud, read along, word highlighting, narration, page tools, page actions, share and print, utility list, copy link button, save for later, bookmark article, share buttons, credits, contributors, contributor credits, credits and thanks, acknowledgements, contributor roles, who made this, rolling credits, cite this, citation, citation export, how to cite, reference generator, BibTeX, RIS file, APA MLA Chicago Harvard, highlight text, text highlighting, highlight to share, highlight and note, notes on a text, quote and share, highlights and bookmarks, select and mark, selection toolbar, link to highlight, text fragment link, clippings.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people want to hear it on the way, with the phone in the pocket: **Listen to this article (audio player)** (`listen-player-bar`). A player that goes on while they do something else.
 - If people want to read and hear at the same time, or learn a language: **Read aloud with word highlight** (`read-aloud-with-word-highlight`). The word is marked and any sentence can be heard again.
 - If people send the page on, print it or come back to it: **Page tools (copy link, share, save, print)** (`page-tools-row`). Copy link, share, save and print stand together where people look for them, before and after reading.
+- If several people made it: text, figures, pictures, translation, checking: **Credits by role** (`credits-by-role`). Everybody is named for what they did, and the page stays short.
+- If readers name the page as a source in papers, reports or theses: **Cite this page** (`cite-this-page`). They get author, date and title in the right order, not only the address.
+- If people work with the text and need single sentences later: **Mark a passage to keep or share** (`mark-a-passage`). They keep the sentence with its source instead of the whole page.
 
 ## Compare
 
@@ -28,7 +31,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Reading time | How long does it take? | Beside the date, and on top | None | Under a minute |
 | Author box | Who says so? | After the last paragraph | None after the first | No named author |
 | Print-friendly page | Can I take it along? | A button, then paper | None once set up | Nothing to use offline |
+| Mark a passage to keep or share | Can I keep this sentence? | On the selected words | None | Short pages, nothing to quote |
+| Credits by role | Who had a part in it? | After the last paragraph | Names and roles, once | One author, no helpers |
 | Listen to this article (audio player) | Can I hear it instead? | Below the title, bar below | A recording, or a voice | Tables, steps, prices |
+| Cite this page | How do I cite it? | Under the title, or page tools | None, from author and date | Shops, app pages, short news |
 | Read aloud with word highlight | Can you read it with me? | Bar above the text | None | No voice for the language |
 
 ## Options
@@ -63,12 +69,27 @@ Picture, name, two sentences on why they know, and more from them, after the tex
 On paper only the text remains, with link addresses, boxes to tick and where it came from. Best for: Instructions, checklists, recipes, tickets, policies: anything used away from the screen. Avoid when: The paper itself is the product, such as an invoice. Make a PDF for that.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/print-friendly-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/print-friendly-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/print-friendly-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/print-friendly-page.html)
 
-### 7. Listen to this article (audio player) (`listen-player-bar`)
+### 7. Mark a passage to keep or share (`mark-a-passage`)
+
+Select words and a small bar offers keep, quote or a link to them. What you kept stands in one list. Best for: Long texts that people work with: guides, research, course books, policies, transcripts. Avoid when: Short news and product pages: saving the whole page is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/mark-a-passage.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/mark-a-passage.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/mark-a-passage-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/mark-a-passage.html)
+
+### 8. Credits by role (`credits-by-role`)
+
+Names everybody who had a part, grouped by what they did. One line at first, all of them on request. Best for: Reports, courses, translated pages, podcasts, films and open projects made by several people. Avoid when: One person wrote it: the author box says more about them.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/credits-by-role.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/credits-by-role.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/credits-by-role-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/credits-by-role.html)
+
+### 9. Listen to this article (audio player) (`listen-player-bar`)
 
 Press Listen and a player reads the article to you; a small bar stays while you scroll away. Best for: Long articles, news and courses, heard on the way or while doing something else. Avoid when: The text changes often or is made to be scanned: tables, steps, prices.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/listen-player-bar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/listen-player-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/listen-player-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/listen-player-bar.html)
 
-### 8. Read aloud with word highlight (`read-aloud-with-word-highlight`)
+### 10. Cite this page (`cite-this-page`)
+
+Gives the full reference in the style you need, ready to copy, or as a file for a reference manager. Best for: Research, statistics, reports, encyclopedias, museum and government pages. Avoid when: Nobody writes papers about it: Copy link in the page tools is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/cite-this-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/cite-this-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/cite-this-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/cite-this-page.html)
+
+### 11. Read aloud with word highlight (`read-aloud-with-word-highlight`)
 
 The computer reads and marks each word; press any sentence to hear it from there. Best for: Learning a language, dyslexia, tired eyes, checking your own text. Avoid when: People want to put the phone away. Give them the audio player.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/read-aloud-with-word-highlight.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/read-aloud-with-word-highlight.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/read-aloud-with-word-highlight-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/read-aloud-with-word-highlight.html)
@@ -86,9 +107,10 @@ The computer reads and marks each word; press any sentence to hear it from there
 - Sound that starts by itself
 - A text that jumps back while you scroll on your own
 - A recording that says something else than the changed text
+- A bar that opens while somebody is still selecting, and jumps under the pointer
 
 ## Often used with it
 
-[Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md), [Blog and news front pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Text styles and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md), [Names, IDs and terms in text](https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text.md), [Images and captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Scroll areas, sticky parts and back to top](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md), [Health topic pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages.md), [Read later and saved things](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading.md), [Author pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/author-pages.md), [Embedded content and consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds.md), [Encyclopedia and artwork pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages.md)
+[Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md), [Blog and news front pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Text styles and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md), [Names, IDs and terms in text](https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text.md), [Images and captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Scroll areas, sticky parts and back to top](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md), [Author pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/author-pages.md), [Notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md), [Health topic pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages.md), [Read later and saved things](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading.md), [Embedded content and consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds.md), [Encyclopedia and artwork pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=article-parts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.json

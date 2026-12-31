@@ -68,4 +68,4 @@ Result on top, code below, then the things to try. Those are the main way there,
 
 - [Code example section](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-sections/code-example.md): One command to copy, and ten lines of code with a tab for each language.
 - [Code blocks and snippets](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md): Let someone read, copy and adapt code.
-- [API explorers](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md): Try a request on the page and copy the code.
+- [API explorers](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md): Try a request on the page, copy the code, or see what another system sends you.

@@ -3,7 +3,7 @@
 
 Highlight, draw, type, stamp and measure on the page, and fill in its form fields.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Papers that come back with remarks or answers: reports, contracts, plans, application forms
@@ -99,4 +99,4 @@ Pages fit the width, two fingers zoom. The tools are a row of icons at the botto
 - [Guided contract signing](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/guided-contract-signing.md) in Quotes and approvals by customers: Next takes you through a contract, from one place to initial or sign to the following one.
 - [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md): Say something about one thing, get an answer, and close the matter.
 - Alternative to [Arrange, merge and split PDF pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/arrange-pdf-pages.md): All pages as small pictures: drag to reorder, turn, delete, add a file or split.
-- Alternative to [Auto count](https://mj1618.github.io/handfeel-ux-atlas/index/types/measure-on-maps-and-plans/auto-count.md) in Measure on maps and plans: Press one symbol, and all like it are found. You only check the doubtful ones.
+- Alternative to [Building drawings with linked sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/drawing-set-with-linked-sheets.md): Press a mark on the plan to open its detail sheet, pin a problem, lay the new version over the old.

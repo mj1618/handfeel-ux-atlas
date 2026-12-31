@@ -3,7 +3,7 @@
 
 Files land unsorted in a tray; look at each one, give it a name and folder, and the next opens.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Offices with scans, receipts and email attachments: bookkeeping, law, property, health, trades

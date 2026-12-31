@@ -3,7 +3,7 @@
 
 One field: a known name takes you there, a new name makes the branch.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-history-and-branches.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-history-and-branches.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors and desktop tools, where people have their own copy of the code

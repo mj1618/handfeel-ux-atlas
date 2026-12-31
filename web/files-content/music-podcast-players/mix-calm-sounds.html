@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calm sound mixer with sleep timer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .mix { box-sizing: border-box; max-width: 960px; margin: 0 auto; padding: 48px 32px 40px; }
+  .top { display: flex; align-items: center; gap: 20px; }
+  #play { flex: none; width: 64px; height: 64px; padding: 0; border-radius: 50%; } #play .ui-icon { width: 28px; height: 28px; }
+  .top h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: 600; overflow-wrap: anywhere; } .top p { margin: 2px 0 0; color: var(--text-muted); font-variant-numeric: tabular-nums; } .words { flex: 1; min-width: 0; }
+  .ends { display: flex; align-items: center; gap: 8px; }
+  #timer { font-variant-numeric: tabular-nums; }
+  .mixes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 28px 0 20px; }
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .tile { display: grid; border-radius: var(--r-lg); background: var(--surface-2); box-shadow: inset 0 0 0 1px transparent; transition: background var(--dur-2), box-shadow var(--dur-2); }
+  .tile.is-on { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); }
+  .tile button { display: grid; justify-items: center; gap: 8px; padding: 24px 12px 8px; border: 0; border-radius: var(--r-lg); background: none; color: var(--text-muted); font: inherit; cursor: pointer; } .tile button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tile button svg { width: 48px; height: 48px; } .tile button b { font-weight: 500; color: var(--text); } .tile.is-on button { color: var(--accent); } .tile.is-on b { font-weight: 600; }
+  .loud { padding: 0 20px 16px; } .loud .ui-range { width: 100%; }
+  .tile:not(.is-on) .ui-range { --primary: var(--line-field); }
+  .none { margin: 16px 0 0; }
+  @media (max-width: 859px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 639px) {
+    .mix { padding: 20px 16px 120px; } .top { flex-wrap: wrap; gap: 12px 16px; } .ends { width: 100%; } .ends .ui-btn { flex: 1; } .mixes { margin: 20px 0 16px; }
+    .tiles { grid-template-columns: minmax(0, 1fr); gap: 8px; } .tile { grid-template-columns: 132px minmax(0, 1fr); align-items: center; } .tile button { grid-template-columns: 32px minmax(0, 1fr); justify-items: start; align-items: center; gap: 12px; min-height: 60px; padding: 8px 4px 8px 14px; text-align: left; } .tile button svg { width: 32px; height: 32px; } .loud { padding: 0 16px 0 4px; }
+  }
+</style>
+</head>
+<body>
+<main class="mix">
+  <div class="top"><button class="ui-btn ui-btn--primary ui-btn--icon" id="play"></button>
+    <div class="words"><h1 id="name"></h1><p id="say" role="status"></p></div>
+    <div class="ends"><button class="ui-btn ui-btn--lg" id="more" hidden>Keep playing</button><button class="ui-btn ui-btn--lg" id="timer" data-ui-menu="times" data-ui-align="end"><i data-ui-icon="moon"></i><span id="timert"></span></button></div></div>
+  <div class="mixes" role="group" aria-label="Saved mixes"><span id="chips" style="display:contents"></span><button class="ui-btn ui-btn--ghost" id="save" data-ui-popover="savepop"><i data-ui-icon="plus sm"></i>Save this mix</button><button class="ui-btn ui-btn--ghost" id="drop" hidden></button></div>
+  <ul class="tiles" id="tiles"></ul>
+  <p class="none ui-muted" id="none" hidden>Nothing is on. Press a sound, then another, and set how loud each one is.</p>
+</main>
+<div class="ui-menu ui-menu--sheet" id="times" popover><div class="ui-menu__label">Fade out and stop</div></div>
+<div class="ui-popover ui-popover--sheet" id="savepop" popover aria-label="Save this mix"><form id="saveform"><div class="ui-field"><label class="ui-label" for="mixname">Name of the mix</label><input class="ui-input" id="mixname" maxlength="40" autocomplete="off"><p class="ui-help">Keeps the sounds and how loud each one is.</p><p class="ui-error" id="mixerr" hidden></p></div><button class="ui-btn ui-btn--primary" style="margin-top:12px">Save mix</button></form></div>
+<script>
+const $ = (id) => document.getElementById(id), text = (el, s) => { if (el.textContent !== s) el.textContent = s; }, esc = ui.escape;
+const big = (d) => `<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const own = (d) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true">${d}</svg>`, PLAY = own('<path d="M6 3.500v13l10.500-6.500z" fill="currentColor"/>'), STOP = own('<rect x="4.500" y="4.500" width="11" height="11" rx="1.500" fill="currentColor"/>');
+const S = [
+  ['rain', 'Rain', '<path d="M14 26a8 8 0 0 1 1-16 11 11 0 0 1 21 3 6.500 6.500 0 0 1-1 13z"/><path d="M16 32l-2 6M25 32l-2 6M34 32l-2 6"/>'],
+  ['fire', 'Fire', '<path d="M24 6c2 8 12 12 12 23a12 12 0 0 1-24 0c0-5 3-8 5-11 1 3 2 4 4 5 1-6 0-11 3-17z"/><path d="M24 41c-3-1-5-3-5-6s3-4 5-7c2 3 5 4 5 7s-2 5-5 6z"/>'],
+  ['wind', 'Wind', '<path d="M6 18h22a5 5 0 1 0-5-5M6 25h31a5 5 0 1 1-5 5M6 32h16a4.500 4.500 0 1 1-4.500 4.500"/>'],
+  ['waves', 'Waves', '<path d="M5 18c5-6 8-6 13 0s8 6 13 0 8-6 12-1M5 28c5-6 8-6 13 0s8 6 13 0 8-6 12-1M5 38c5-6 8-6 13 0s8 6 13 0 8-6 12-1"/>'],
+  ['stream', 'Stream', '<path d="M18 5c-8 8 12 12 4 20S10 34 14 43M30 5c-8 8 12 12 4 20s-10 9-6 18"/>'],
+  ['birds', 'Birds', '<path d="M8 30c8 0 9-14 18-14a7 7 0 0 1 7 6l7 2-7 3c-1 8-7 12-14 12-6 0-9-4-11-9zM22 39v5M27 38v5"/><path d="M27 22h.1"/>'],
+  ['cafe', 'Café', '<path d="M9 19h25v10a10 10 0 0 1-10 10h-5A10 10 0 0 1 9 29zM34 22h3a5 5 0 0 1 0 10h-4M16 6c-2 3 2 4 0 7M26 6c-2 3 2 4 0 7M7 43h30"/>'],
+  ['fan', 'Fan', '<circle cx="24" cy="21" r="16"/><circle cx="24" cy="21" r="2.500"/><path d="M24 18c-5-4-3-10 2-10 3 4 1 7-2 10zM27 22c6-2 10 2 8 7-5 1-8-3-8-7zM21 22c-1 6-6 8-10 4 1-5 6-6 10-4zM24 37v6M16 43h16"/>']
+].map(([id, name, d]) => ({ id, name, d, on: false, v: 50 }));
+const by = (id) => S.find((s) => s.id === id), T0 = performance.now(), secs = () => 22 * 3600 + 41 * 60 + (performance.now() - T0) / 1000;
+const oclock = (t) => { const m = Math.floor(t / 60) % 1440, h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+let mixes = [{ name: 'Rain on the roof', set: { rain: 70, fire: 35, wind: 20 } }, { name: 'Campfire', set: { fire: 75, wind: 25, stream: 20 } }, { name: 'By the sea', set: { waves: 70, wind: 30, birds: 15 } }, { name: 'Busy café', set: { cafe: 65, rain: 30 } }];
+let on = false, endAt = 0, len = 0, ended = 0, lift = 1; const FADE = 60;
+const setOf = () => Object.fromEntries(S.filter((s) => s.on).map((s) => [s.id, s.v])), same = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
+/* every sound is made here: ten seconds of noise in a loop whose ends melt into each other */
+const AC = window.AudioContext || window.webkitAudioContext, live = {}; let ac, master;
+const make = (id) => { const r = 22050, n = r * 10, x = r, a = new Float32Array(n + x), t = (i) => i / r; let l = 0, h = 0, k = 0; const w = () => Math.random() * 2 - 1, TAU = Math.PI * 2;
+  for (let i = 0; i < a.length; i++) { const z = w(), sl = Math.sin(TAU * t(i) / 10); l += (z - l) * ({ rain: .5, fire: .02, wind: .03 + .02 * sl, waves: .12, stream: .2, cafe: .06, fan: .04 }[id] || .1); h += (l - h) * .02; const band = l - h;
+    a[i] = id === 'rain' ? (z - l) * .3 + band * .15 : id === 'fire' ? l * .9 : id === 'wind' ? l * (1.3 + .8 * sl) : id === 'waves' ? band * (.15 + .9 * Math.sin(Math.PI * t(i) / 5) ** 4) : id === 'stream' ? band * (.5 + .3 * Math.sin(TAU * t(i) * 1.7) * Math.sin(TAU * t(i) * 2.3)) : id === 'cafe' ? band * (.7 + .5 * Math.sin(TAU * t(i) * 3.1) * Math.sin(TAU * t(i) * 1.300)) : id === 'fan' ? l * 1.100 + Math.sin(TAU * 110 * t(i)) * .03 : 0; }
+  const put = (at, d, f) => { for (let i = 0, s = Math.floor(at * r); i < d * r && s + i < n; i++) a[s + i] += f(i / r); };
+  if (id === 'fire') for (k = 0; k < 60; k++) { const v = Math.random() ** 3 * .8; put(Math.random() * 9.800, .02, (q) => w() * v * Math.exp(-q * 260)); }
+  if (id === 'rain') for (k = 0; k < 90; k++) { const f = 900 + Math.random() * 1600; put(Math.random() * 9.800, .04, (q) => Math.sin(TAU * f * q) * .06 * Math.exp(-q * 120)); }
+  if (id === 'cafe') for (k = 0; k < 6; k++) { const f = 2100 + Math.random() * 900; put(Math.random() * 9, .3, (q) => Math.sin(TAU * f * q) * .05 * Math.exp(-q * 18)); }
+  if (id === 'birds') for (k = 0; k < 9; k++) { const at = k * 1.050 + Math.random() * .5, f = 2300 + Math.random() * 1500; for (let j = 0; j < 3; j++) put(at + j * .13, .09, (q) => Math.sin(TAU * (f + 900 * Math.sin(q * 34)) * q) * .16 * Math.sin(Math.PI * q / .09)); }
+  const b = ac.createBuffer(1, n, r), c = b.getChannelData(0); for (let i = 0; i < n; i++) c[i] = i < x ? a[i] * Math.sqrt(i / x) + a[n + i] * Math.sqrt(1 - i / x) : a[i]; return b; };
+function sound() { if (on && !ac && AC && navigator.userActivation?.hasBeenActive) { ac = new AC(); master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination); } if (!ac) return; if (on) ac.resume();
+  for (const s of S) { if (s.on && on && !live[s.id]) { const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = make(s.id); src.loop = true; g.gain.value = 0; src.connect(g).connect(master); src.start(); live[s.id] = g; } live[s.id]?.gain.setTargetAtTime(s.on ? (s.v / 100) ** 2 : 0, ac.currentTime, .15); } level(); }
+const level = () => { if (ac) master.gain.setTargetAtTime(on ? lift : 0, ac.currentTime, .25); };
+
+$('play').innerHTML = PLAY;
+$('tiles').innerHTML = S.map((s) => `<li class="tile" data-id="${s.id}"><button aria-pressed="false">${big(s.d)}<b>${s.name}</b></button><div class="loud"><input class="ui-range" type="range" min="0" max="100" value="${s.v}" aria-label="${s.name}, loudness"></div></li>`).join('');
+const TIMES = [['No timer', 0], ['15 minutes', 15], ['30 minutes', 30], ['45 minutes', 45], ['1 hour', 60], ['2 hours', 120], ['8 hours', 480]];
+const drawTimes = () => { $('times').querySelectorAll('.ui-menu__item').forEach((b) => b.remove()); $('times').insertAdjacentHTML('beforeend', TIMES.map(([w, m]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${m === len}" data-m="${m}">${ui.icon('check')}<span>${w}</span>${m ? `<span class="ui-menu__end">${oclock(secs() + m * 60)}</span>` : ''}</button>`).join('')); };
+function paint() {
+  const names = S.filter((s) => s.on), set = setOf(), hit = mixes.find((m) => same(m.set, set)), left = endAt ? endAt - performance.now() / 1000 : 0, fading = on && endAt && left <= FADE;
+  text($('name'), hit?.name || (names.length ? names.map((s) => s.name).join(', ').replace(/, ([^,]+)$/, ' and $1') : 'Calm sounds'));
+  text($('say'), !names.length ? 'Choose what you want to hear' : fading ? `Fading out, silent in ${Math.max(1, Math.ceil(left))} seconds` : on ? `Playing${endAt ? `, fades out at ${oclock(secs() + left)}` : ' until you stop it'}` : ended ? `Stopped by the timer at ${oclock(ended)}` : `Stopped${len ? `. Plays for ${TIMES.find((t) => t[1] === len)[0]}` : ''}`);
+  $('say').setAttribute('aria-live', fading ? 'off' : 'polite'); const m = Math.ceil(left / 60); text($('timert'), !len ? 'Sleep timer' : !on ? TIMES.find((t) => t[1] === len)[0] : fading ? 'Fading out' : m > 90 ? `${Math.floor(m / 60)} h ${m % 60} min left` : `${m} min left`); $('more').hidden = !fading;
+  $('play').disabled = !names.length; const f = String(on); if ($('play').dataset.f !== f) { $('play').dataset.f = f; $('play').innerHTML = on ? STOP : PLAY; $('play').setAttribute('aria-label', on ? 'Stop all sounds' : 'Play'); }
+  for (const li of $('tiles').children) { const s = by(li.dataset.id), r = li.querySelector('input'); li.classList.toggle('is-on', s.on); li.firstElementChild.setAttribute('aria-pressed', s.on); if (+r.value !== s.v) r.value = s.v; r.setAttribute('aria-valuetext', s.on ? `${s.v} percent` : `${s.v} percent, off`); }
+  $('none').hidden = !!names.length; $('save').hidden = !names.length || !!hit; const own = hit?.own; $('drop').hidden = !own; if (own) text($('drop'), `Remove “${hit.name}”`);
+  const c = mixes.map((x) => x.name + (x === hit)).join('|'); if ($('chips').dataset.c !== c) { $('chips').dataset.c = c; const had = $('chips').contains(document.activeElement) && document.activeElement.dataset.i; $('chips').innerHTML = mixes.map((x, i) => `<button class="ui-btn ui-btn--toggle" data-i="${i}" aria-pressed="${x === hit}">${esc(x.name)}</button>`).join(''); if (had) $('chips').querySelector(`[data-i="${had}"]`)?.focus(); }
+}
+const start = () => { on = true; ended = 0; lift = 1; endAt = len ? performance.now() / 1000 + len * 60 : 0; }, stop = () => { on = false; endAt = 0; };
+$('play').onclick = () => { on ? stop() : start(); sound(); paint(); };
+/* a press on a sound plays it at once, also when all was stopped */
+$('tiles').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const s = by(b.closest('li').dataset.id); s.on = !s.on; if (s.on && s.v < 5) s.v = 50; if (s.on && !on) { if (ended || !S.some((o) => o !== s && o.on)) start(); } if (!S.some((o) => o.on)) stop(); sound(); paint(); });
+$('tiles').addEventListener('input', (e) => { const s = by(e.target.closest('li').dataset.id); s.v = +e.target.value; s.on = s.v > 0; if (s.on && !on && !S.some((o) => o !== s && o.on)) start(); if (!S.some((o) => o.on)) stop(); sound(); paint(); });
+$('chips').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const m = mixes[b.dataset.i], was = setOf(); if (same(m.set, was) && on) return; for (const s of S) { s.on = s.id in m.set; if (s.on) s.v = m.set[s.id]; } if (!on) start(); sound(); paint(); };
+$('times').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') drawTimes(); });
+$('times').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (!b) return; len = +b.dataset.m; lift = 1; endAt = on && len ? performance.now() / 1000 + len * 60 : 0; ui.hide($('times')); level(); paint(); });
+$('more').onclick = () => { if (len) endAt = performance.now() / 1000 + len * 60; lift = 1; level(); paint(); $('timer').focus(); ui.say(`Playing for another ${len} minutes`); };
+$('saveform').onsubmit = (e) => { e.preventDefault(); const n = $('mixname').value.trim(), bad = !n ? 'Give the mix a name' : mixes.some((m) => m.name.toLowerCase() === n.toLowerCase()) ? 'You already have a mix with this name. Choose another' : ''; $('mixerr').hidden = !bad; $('mixerr').textContent = bad; if (bad) { $('mixname').setAttribute('aria-invalid', 'true'); return $('mixname').focus(); } mixes.push({ name: n, set: setOf(), own: 1 }); ui.hide($('savepop')); paint(); $('chips').lastElementChild.focus(); ui.say(`${n} saved`); };
+$('savepop').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') { $('mixname').value = ''; $('mixerr').hidden = true; $('mixname').removeAttribute('aria-invalid'); } });
+$('drop').onclick = () => { const i = mixes.findIndex((m) => same(m.set, setOf())), [m] = mixes.splice(i, 1); paint(); $('save').focus(); ui.toast(`${m.name} removed`, { action: 'Undo', onAction: () => { mixes.splice(i, 0, m); paint(); } }); };
+document.addEventListener('keydown', (e) => { if (e.key !== ' ' || e.defaultPrevented || e.target.closest?.('button, input, .ui-menu, .ui-popover')) return; e.preventDefault(); if (!$('play').disabled) $('play').click(); });
+setInterval(() => { if (on && endAt) { const left = endAt - performance.now() / 1000; if (left <= 0) { stop(); ended = secs(); sound(); } else if (left < FADE) { lift = (left / FADE) ** 1.500; level(); } } paint(); }, 250);
+const use = (m) => { for (const s of S) { s.on = s.id in m; if (s.on) s.v = m[s.id]; } };
+({ playing() { use(mixes[0].set); len = 30; start(); }, fading() { use(mixes[0].set); len = 30; on = true; endAt = performance.now() / 1000 + 24; }, 'own-mix'() { use({ rain: 55, cafe: 40, fan: 20 }); }, 'nothing-on'() {}, 'timer-ended'() { use(mixes[0].set); len = 30; ended = secs() - 240; } }[ui.state] || (() => { use(mixes[0].set); len = 30; }))();
+paint();
+</script>
+</body>
+</html>

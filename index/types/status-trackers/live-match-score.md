@@ -3,7 +3,7 @@
 
 Two teams, the score in large figures, the minute, and the last goals and cards below.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sports clubs, leagues, news sites and betting or fan apps while a match is on
@@ -86,3 +86,4 @@ The card comes first with smaller crests, long team names wrap under them, then 
 - [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md): See where your flight or car is now, whether it is late, and what to do next.
 - [Live updates page (live blog)](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/live-updates-page.md) in Article and blog post pages: Short entries with times, newest first, below a strip with the latest facts.
 - [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md): Show how long is left, and what happens then.
+- Alternative to [Match page with events, line-up and stats](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/match-page-with-line-up.md): The score on top; below it the events, both teams on the pitch, and the figures of the match.

@@ -3,7 +3,7 @@
 
 Clips and captions are blocks on a time line. Drag, split or delete them.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Films made of several pieces, and captions that must fit the picture exactly
@@ -80,4 +80,6 @@ Starts zoomed in four times. The panel with the words stands under the time line
 
 - [Caption list beside the video](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/caption-list.md): All captions as a list of lines with times. Correct the words while the video shows them.
 - [Cut on the sound wave](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/sound-wave-cutter.md): Drag across the wave to remove any piece. Long silences go with one press.
+- Alternative to [Video template with your photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/photos-into-a-ready-film.md): The film with its music and cuts is finished. Fill the numbered places with your photos.
+- Alternative to [Play, step and shuttle controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/keys-and-shuttle-wheel.md): Go back, stop and forward with J, K and L, faster each press, or turn a wheel picture by picture.
 - Alternative to [Storyboard to video](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music/storyboard.md) in AI video and music makers: Plan a film as a row of scenes. Change one, and only that scene is made again.

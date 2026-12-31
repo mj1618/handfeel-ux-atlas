@@ -3,7 +3,7 @@
 
 A name, a quiet second line and a fact at the end. Press the row to open it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Orders, people, files and other records that are recognised by name, on any screen

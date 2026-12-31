@@ -3,7 +3,7 @@
 
 Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
 Rebuild it with the product's own components. 
 
 - Best for: Grids of photos: products, listings, job photos, attachments that are pictures.

@@ -3,7 +3,7 @@
 
 Signed-in readers see only what their plan and version have, with their own key in the examples.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with several plans, versions or roles, whose readers are usually signed in.
@@ -81,3 +81,4 @@ One column. The line under the title stays, with Change below it. The page list 
 - [Three-column docs](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/three-column-docs.md): All pages on the left, the text in the middle, this page's contents on the right.
 - [Two-column API reference](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/two-column-api-reference.md): The explanation on the left, the matching request and response on the right.
 - [Help centre by product or audience](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/help-centre-by-product-or-audience.md) in Help centres, articles and portals: First pick your product or your role; then you see only the articles that fit.
+- Alternative to [Version menu in the docs](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/version-menu.md): Choose the version you use. You stay on the same page, and what differs there is marked.

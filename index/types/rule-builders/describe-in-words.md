@@ -3,7 +3,7 @@
 
 Type the rule in your own words and check how each phrase was understood.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with many fields, where people know what they want and not what it is called. A start for any other builder.

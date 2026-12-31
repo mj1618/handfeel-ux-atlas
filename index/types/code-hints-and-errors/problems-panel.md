@@ -3,7 +3,7 @@
 
 All errors and warnings of every file in one list. Press one to go to its line.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Projects with more than one file, and checks that run over everything before publishing.

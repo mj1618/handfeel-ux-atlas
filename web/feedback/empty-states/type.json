@@ -3,7 +3,7 @@
   "name": "Empty states",
   "section": "feedback",
   "job": "Tell people why nothing is here, and what to do next.",
-  "summary": "What to show when a page, list or card has no content: first use, no results, found elsewhere, all done or waiting.",
+  "summary": "Empty pages, lists and cards: first use, no results, found elsewhere, all done, waiting, or a blank canvas.",
   "usefulness": 93,
   "aka": [
     "blank slate",
@@ -25,7 +25,14 @@
     "search other folders",
     "found in archive",
     "results in trash",
-    "search all accounts"
+    "search all accounts",
+    "empty canvas hint",
+    "start here hint",
+    "blank canvas",
+    "placeholder guide",
+    "canvas welcome screen",
+    "arrows to the tools",
+    "empty whiteboard"
   ],
   "tags": [
     "empty",
@@ -35,7 +42,8 @@
     "onboarding",
     "sample data",
     "queue",
-    "connection"
+    "connection",
+    "canvas"
   ],
   "decide": [
     {
@@ -72,6 +80,11 @@
       "if": "Something is connected, but its data is not here yet",
       "use": "waiting-for-data",
       "because": "It says when to expect data, and a test shows that it works."
+    },
+    {
+      "if": "The empty thing is a page to draw, build or write on",
+      "use": "hints-on-the-empty-canvas",
+      "because": "It shows the tools in their real place, and is gone as soon as somebody starts."
     }
   ],
   "compare": {
@@ -131,6 +144,13 @@
         "None, it arrives itself",
         "No, a timeline",
         "Medium: real status checks"
+      ],
+      "hints-on-the-empty-canvas": [
+        "Nothing drawn yet",
+        "Draw, or drop a ready piece",
+        "1, anywhere on the page",
+        "No, words and arrows",
+        "Medium: arrows for each size"
       ]
     }
   },
@@ -155,7 +175,8 @@
     "Two or three equal buttons, when most people need one.",
     "Sample data without a clear mark. It ends up in a screenshot or a report.",
     "Jokes and confetti. They wear off, and are wrong when somebody has a problem.",
-    "A picture and a big button in every small card. Use one line of text there."
+    "A picture and a big button in every small card. Use one line of text there.",
+    "Hints on a canvas that catch the first press, or that end up in the exported picture."
   ],
   "usedIn": [
     "data-tables",
@@ -164,7 +185,8 @@
     "search-boxes",
     "support-inboxes",
     "notification-centres",
-    "integrations"
+    "integrations",
+    "canvas-editors"
   ],
   "goesWith": [
     "loading",
@@ -176,7 +198,8 @@
     "imports-exports",
     "setup-checklists",
     "first-run",
-    "toasts"
+    "toasts",
+    "canvas-editors"
   ],
   "sources": [
     {
@@ -305,6 +328,14 @@
       "publisher": "Microsoft",
       "howUsed": "Quotes the Outlook message for a folder without matches: it says so, and shows results from all folders instead.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "WelcomeScreen",
+      "url": "https://docs.excalidraw.com/docs/@excalidraw/excalidraw/api/children-components/welcome-screen",
+      "publisher": "Excalidraw",
+      "howUsed": "Hints for the menu, the toolbar and help, and quick actions in the middle. All of it disappears when somebody picks a tool or puts something on the canvas.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1078,6 +1109,123 @@
         "analytics",
         "accounting",
         "logistics"
+      ]
+    },
+    {
+      "id": "hints-on-the-empty-canvas",
+      "name": "Hints on an empty canvas",
+      "usefulness": 52,
+      "idea": "Faint words and arrows on a blank page point to the real tools and vanish with your first stroke.",
+      "bestFor": "Whiteboards, drawing and diagram tools, page builders, form and flow editors",
+      "avoidWhen": "The empty thing is a list or a table: a message with one button in the middle is clearer",
+      "tradeoffs": {
+        "gains": [
+          "People see the tools where they really are",
+          "No tour to click through, nothing to close",
+          "The page is free from the first press"
+        ],
+        "costs": [
+          "Holds three hints, not a manual",
+          "The arrows have to be placed again for each screen size",
+          "Somebody who starts at once never reads them"
+        ]
+      },
+      "seenIn": [
+        "Excalidraw (welcome screen with hints)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The empty page over the whole window, with the real tools around it, all working",
+          "In the middle one line in a light weight: “Draw or write anywhere on this page”",
+          "Under it “Or start with” and three ready pieces: A flow chart, A week plan, Three notes",
+          "Up to three hints, each a few words and a thin curved arrow that ends at the tool it means: menu, tools, help",
+          "A help button at the edge that brings the hints back"
+        ],
+        "flow": [
+          "Open a new board: the pen is already chosen, the hints are there",
+          "Press anywhere: in the same moment the hints fade in 180 ms and the line starts under the pointer",
+          "Or choose a tool first. The hints stay, because nothing is on the page yet",
+          "Or press a ready piece: it lands in the middle as ordinary boxes and notes, and can be moved and changed",
+          "Press the help button: the arrows come back, also over a page that is in use, and go with the next mark"
+        ],
+        "behaviour": [
+          "Words and arrows take no presses: what is under them can be reached. Only the ready pieces are buttons",
+          "Gone with the first mark, not with the first movement of the pointer",
+          "Undo back to an empty page does not bring them back in the same visit. Opening an empty board does",
+          "The line in the middle and the ready pieces never lie over content",
+          "A ready piece is one step: one Undo takes all of it away",
+          "The hint ends at the tool itself and follows it when the window changes size. In a low or narrow window the ones without room are left out",
+          "Not part of the board: never in an exported picture, never seen by others who draw on the same board"
+        ],
+        "states": [
+          "Default: empty, with hints",
+          "First stroke: hints gone",
+          "Ready piece: a flow chart to change",
+          "Hints again: arrows over a page in use, without the middle",
+          "May only look: no tools and no arrows, who can draw, and Ask to edit"
+        ],
+        "keyboard": [
+          "V, P, R, N, T: select, draw, box, note, text",
+          "Enter on the board: puts the chosen thing in the middle and starts writing",
+          "Arrow keys: move the chosen thing",
+          "Delete: takes it away",
+          "Ctrl or Cmd+Z, with Shift to redo"
+        ],
+        "phone": "The tools stand at the bottom, so the one arrow points down. The line says “Draw anywhere with your finger”. The hints for menu and help are left out.",
+        "a11y": [
+          "The hints describe the board, so they are read once when it gets the focus",
+          "Text in the muted colour with full contrast, never paler",
+          "With less motion the hints go without fading",
+          "Everything the pointer can put on the board can also be put there with Enter"
+        ],
+        "copy": [
+          "Say what to do, not what the tool is: “Pick a tool and start”",
+          "Under eight words for each hint",
+          "May only look: “Nothing here yet. Imogen can draw on this board, you can only look”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "One line and one arrow down to the tools at the thumb"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same hints, with “Draw with your pencil” when there is one"
+        },
+        {
+          "formFactor": "vr",
+          "ref": "",
+          "how": "The words float beside the real tools at arm’s length and go with the first stroke"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "Not for drawing: a code to open the board on a phone or tablet"
+        }
+      ],
+      "alternatives": [
+        "empty-states/pick-a-way-to-start",
+        "empty-states/first-use-one-step",
+        "canvas-editors/whiteboard",
+        "first-run"
+      ],
+      "states": [
+        "default",
+        "first-stroke",
+        "ready-piece",
+        "hints-again",
+        "may-only-look"
+      ],
+      "height": 640,
+      "width": "full",
+      "apps": [
+        "any",
+        "projects",
+        "content"
       ]
     }
   ],

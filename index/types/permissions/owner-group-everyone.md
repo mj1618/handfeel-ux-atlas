@@ -84,4 +84,4 @@ The same table with narrower columns. The usual settings wrap, and the command w
 
 - [Permission matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/grid-of-rights.md): Permissions down, roles across. Press a cell to change it.
 - [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md): Let people find, look at, sort out and get back the files of a team.
-- [API explorers](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md): Try a request on the page and copy the code.
+- [API explorers](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md): Try a request on the page, copy the code, or see what another system sends you.

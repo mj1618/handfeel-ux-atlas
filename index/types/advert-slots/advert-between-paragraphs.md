@@ -3,7 +3,7 @@
 
 An advert between two paragraphs, in a place whose height is kept from the start.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Articles, guides and recipes on any screen, with one to three adverts
@@ -80,3 +80,4 @@ The place is 300 by 250 px, in the middle, with the same label. The wide sizes a
 - [Advert slot that closes when empty](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots/advert-slot-that-closes-when-empty.md): No advert, no gap: the place closes, but only while nobody can see it.
 - [Sponsored item in a feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots/sponsored-item-in-a-feed.md): A paid item in the same row as the others, with Sponsored before its title.
 - Alternative to [Sticky advert at the edge](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots/sticky-advert-at-the-edge.md): A slim advert stays at the bottom of the window until you close it.
+- Alternative to [Skippable video advert (pre-roll, mid-roll)](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots/skippable-video-advert.md): A short film plays before or inside your video, with the time left and a Skip button after 5 seconds.

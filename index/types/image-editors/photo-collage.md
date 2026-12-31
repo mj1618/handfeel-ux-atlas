@@ -3,7 +3,7 @@
 
 Several photos in one frame: pick a layout, drag the borders, drag one photo onto another.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Social posts, listings, reports before and after, invitations, albums
@@ -84,3 +84,4 @@ The collage stays on top while the tools scroll below. A finger drags borders an
 
 - [One design in many sizes](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/one-design-many-sizes.md): Tick the sizes you need; text, photo and button are arranged anew in each one.
 - [Image gallery with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/image-gallery-with-thumbnails.md) in File viewers, galleries and players: One large picture in the page with small ones below it; press a small one to swap.
+- Alternative to [Photo calendar maker](https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers/photo-calendar.md) in Logo, card, flyer and invitation makers: Your photos fill twelve months in one press; swap any month and put birthdays on their days.

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App icon and favicon maker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p { margin: 0; } [hidden] { display: none !important; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 64px; display: grid; gap: var(--sp-8); } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; }
+.top { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: var(--sp-8); align-items: start; }
+.set { display: grid; gap: var(--sp-5); min-width: 0; } .src { display: flex; align-items: center; gap: var(--sp-4); } .src > div { display: grid; gap: var(--sp-2); justify-items: start; min-width: 0; }
+.src__pic { flex: none; width: 104px; height: 104px; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .src__pic svg { display: block; width: 100%; height: 100%; }
+.src.is-over .src__pic { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sw { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .sw label { position: relative; display: block; width: 36px; height: 36px; } .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .sw span { display: grid; place-items: center; width: 100%; height: 100%; box-sizing: border-box; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--c); }
+.sw input:checked + span { outline: 2px solid var(--accent); outline-offset: 2px; } .sw input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
+.sw .none span { background: linear-gradient(to top right, transparent 47%, var(--line-field) 47% 53%, transparent 53%), var(--surface); }
+/* where the icon will be seen */
+.see { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 1px; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--line); }
+.see > section { background: var(--surface); padding: var(--sp-5); display: grid; gap: var(--sp-4); align-content: start; min-width: 0; } .see h2 { font-size: var(--fs-14); line-height: 20px; } .see > .phone { grid-row: 1 / span 2; grid-column: 2; }
+.tabs { display: grid; gap: var(--sp-3); } .win { border-radius: var(--r-md) var(--r-md) 0 0; padding: 8px 8px 0; background: var(--frame); color: var(--ink); display: flex; align-items: flex-end; gap: 2px; overflow: hidden; } .win > span { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 8px 12px 9px; font-size: var(--fs-12); line-height: 16px; border-radius: 8px 8px 0 0; } .win > .on { flex: 1.5 1 0; background: var(--tab); font-weight: var(--fw-medium); } .win svg { flex: none; width: 16px; height: 16px; } .win i { flex: none; width: 14px; height: 14px; border-radius: 50%; background: color-mix(in oklab, var(--ink) 30%, var(--frame)); }
+.day { --frame: oklch(0.89 0.006 250); --tab: oklch(1 0 0); --ink: oklch(0.28 0.01 250); } .night { --frame: oklch(0.2 0.006 250); --tab: oklch(0.32 0.008 250); --ink: oklch(0.95 0.004 250); }
+.home { border-radius: 24px; padding: 28px 16px 24px; background: linear-gradient(160deg, oklch(0.42 0.05 210), oklch(0.33 0.055 250)); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 4px; justify-items: center; } .home div { display: grid; gap: 6px; justify-items: center; min-width: 0; width: 100%; font-size: var(--fs-12); line-height: 16px; color: oklch(1 0 0); } .home b { font-weight: var(--fw-medium); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .home .app { width: 60px; height: 60px; border-radius: var(--cut); overflow: hidden; background: oklch(1 0 0 / .24); } .home .app svg { display: block; width: 100%; height: 100%; }
+.tiny { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-5); } .tiny div { display: grid; gap: 8px; justify-items: center; font-size: var(--fs-12); color: var(--text-muted); } .tiny svg { display: block; }
+.warn { grid-column: 1 / -1; }
+.out { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8); align-items: start; } .out > section { min-width: 0; display: grid; gap: var(--sp-3); }
+.group { display: flex; align-items: center; gap: 10px; min-height: 40px; font-weight: var(--fw-strong); border-bottom: 1px solid var(--line-press); cursor: pointer; } .group small { margin-left: auto; font-size: var(--fs-13); font-weight: 400; color: var(--text-muted); }
+.files { list-style: none; margin: 0 0 var(--sp-4); padding: 0; } .files li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); } .files svg.th { width: 28px; height: 28px; } .files .ui-num { font-size: var(--fs-13); color: var(--text-muted); } .files .ui-icon { justify-self: center; color: var(--text-muted); } .files.is-off { color: var(--text-muted); }
+.ui-code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 860px) { .top, .out { grid-template-columns: minmax(0, 1fr); } .top { gap: var(--sp-6); } }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-6); } .head h1 { font-size: 22px; } .head .ui-btn { position: fixed; z-index: 5; left: 16px; right: 16px; bottom: 16px; box-shadow: var(--shadow); } .see { grid-template-columns: minmax(0, 1fr); } .see > .phone { grid-row: auto; grid-column: 1; } .see { grid-template-rows: none; } .see > section { padding: var(--sp-4); } .warn { order: -1; } .sw label { width: 44px; height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><h1>App icon and favicon</h1><button class="ui-btn ui-btn--primary" type="button" id="go"></button></header>
+  <div class="top">
+    <form class="set" id="set" aria-label="Your icon">
+      <div class="src" id="src"><div class="src__pic" id="pic"></div><div><b id="picname" style="overflow-wrap:anywhere"></b><button class="ui-btn ui-btn--sm" type="button" data-ui-menu="pics">Change picture</button></div></div>
+      <div class="ui-field"><span class="ui-label" id="gl">Ground</span><div class="sw" id="ground" role="radiogroup" aria-labelledby="gl"></div></div>
+      <div class="ui-field"><label class="ui-label" for="room">Room around it <output class="ui-label__hint" id="roomv"></output></label><input class="ui-range" type="range" id="room" min="0" max="30" step="2"></div>
+      <div class="ui-field"><label class="ui-label" for="name">Name under the icon</label><input class="ui-input" id="name" maxlength="30" autocomplete="off" aria-describedby="name-h"><p class="ui-help" id="name-h"></p></div>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" id="letter"><span class="ui-choice__text"><span>One letter up to 32 px</span><span class="ui-small ui-muted">For pictures with fine detail or words</span></span></label>
+    </form>
+    <div class="see">
+      <section aria-label="In a browser tab"><h2>Browser tab</h2><div class="tabs"><div class="win day"><span class="on"><span data-i="tab"></span><span class="ui-truncate" data-n></span></span><span><i></i><span class="ui-truncate">Calendar</span></span></div><div class="win night"><span class="on"><span data-i="tab"></span><span class="ui-truncate" data-n></span></span><span><i></i><span class="ui-truncate">Calendar</span></span></div></div></section>
+      <section aria-label="Very small"><h2>Small sizes</h2><div class="tiny" id="tiny"></div></section>
+      <section class="phone" aria-label="On a phone"><div class="ui-spread"><h2>Phone</h2><span class="ui-segment" role="group" aria-label="Shape of the icon" id="shape"><button type="button" aria-pressed="true" data-value="ios">iPhone</button><button type="button" aria-pressed="false" data-value="android">Android</button></span></div><div class="home" id="home"></div></section>
+      <section class="warn" id="warn" hidden></section>
+    </div>
+  </div>
+  <div class="out">
+    <section aria-label="Files"><h2 class="ui-heading">What you get</h2><div id="files"></div></section>
+    <section aria-label="Code"><h2 class="ui-heading">Add to your website</h2><p class="ui-small ui-muted">Put the files in the top folder of the site, and these lines in the head of every page.</p><div class="ui-code"><div class="ui-code__head">HTML<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-ui-copy="#lines">Copy</button></div><pre id="lines" tabindex="0" aria-label="Lines for the head of the page"></pre></div></section>
+  </div>
+</main>
+<input type="file" id="file" accept="image/*" hidden aria-label="Choose a picture">
+<div class="ui-menu ui-menu--sheet" id="pics" popover><button class="ui-menu__item" data-act="file"><i data-ui-icon="upload"></i><span>Choose a file</span></button><div class="ui-menu__sep"></div><div class="ui-menu__label">Used before</div><button class="ui-menu__item" data-act="chair"><span>armchair.svg</span></button><button class="ui-menu__item" data-act="word"><span>harrow-wordmark.svg</span></button><button class="ui-menu__item" data-act="photo"><span>chair-old.png, 96 px</span></button></div>
+<script>
+{
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const INK = { seat: 'oklch(0.57 0.115 45)', deep: 'oklch(0.48 0.105 42)', wood: 'oklch(0.4 0.05 55)' };
+  const CHAIR = `<path d="M98 290l-18 92M302 290l18 92" stroke="${INK.wood}" stroke-width="16" stroke-linecap="round"/><rect x="66" y="26" width="268" height="260" rx="84" fill="${INK.deep}"/><path d="M200 60v130M140 78v112M260 78v112" stroke="${INK.seat}" stroke-width="5" stroke-linecap="round"/><rect x="62" y="262" width="276" height="52" rx="20" fill="${INK.deep}"/><rect x="84" y="196" width="232" height="82" rx="32" fill="${INK.seat}"/><rect x="26" y="150" width="78" height="160" rx="36" fill="${INK.seat}"/><rect x="296" y="150" width="78" height="160" rx="36" fill="${INK.seat}"/>`;
+  const GROUNDS = [['Cream', 'oklch(0.93 0.028 85)', 0], ['White', 'oklch(1 0 0)', 0], ['Green', 'oklch(0.36 0.065 160)', 1], ['Dark brown', 'oklch(0.29 0.04 45)', 1], ['No ground, see-through', '', 0]];
+  const WHITE = GROUNDS[1][1], FILES = [
+    ['web', 'favicon.ico', '16 and 32 px', 'Browser tabs, older browsers', 'small'], ['web', 'icon.svg', 'Any size', 'Browser tabs, bookmarks', 'tab'], ['web', 'apple-touch-icon.png', '180 px', 'iPhone and iPad home screen', 'full'], ['web', 'icon-192.png', '192 px', 'Android home screen', 'plain'], ['web', 'icon-512.png', '512 px', 'Start screen of a web app', 'plain'], ['web', 'icon-mask.png', '512 px', 'Android, cut to a circle or square', 'mask'], ['web', 'site.webmanifest', '', 'Names the icons for phones', ''],
+    ['store', 'app-store-1024.png', '1024 px', 'App for iPhone and iPad', 'full'], ['store', 'play-store-512.png', '512 px', 'App for Android', 'full']];
+  let s;
+  /* Every picture lives in a box of 400 x 400. A wide or tall one is put in the middle. */
+  function mark(letter) {
+    const ink = GROUNDS[s.ground][2] ? 'oklch(0.98 0.01 90)' : 'oklch(0.29 0.04 45)', L = esc((s.name.trim()[0] || 'H').toUpperCase());
+    if (letter) return `<text x="200" y="338" text-anchor="middle" font-size="390" font-weight="800" font-family="Georgia, serif" fill="${ink}">${L}</text>`;
+    if (s.pic === 'chair') return CHAIR;
+    if (s.pic === 'word') return `<g fill="${ink}" text-anchor="middle" font-family="Georgia, serif"><text x="200" y="222" font-size="104" font-weight="700" textLength="392" lengthAdjust="spacingAndGlyphs">Harrow</text><text x="200" y="272" font-size="33" textLength="384" lengthAdjust="spacing">chairs and lamps</text></g>`;
+    return `<image href="${s.src}" width="400" height="400" preserveAspectRatio="xMidYMid meet"/>`;
+  }
+  /* kind: small, tab, plain keep a see-through ground; full gets white, because a phone would make it black; mask gets room for the circle */
+  function icon(kind, px, more = '') {
+    const letter = s.letter && (kind === 'small' || kind === 'tab'), ground = GROUNDS[s.ground][1] || (kind === 'full' || kind === 'mask' ? WHITE : ''), room = kind === 'mask' ? Math.max(20, s.room) : letter ? 6 : s.room, k = (512 * (1 - room / 50)) / 400, at = 512 * room / 100;
+    return `<svg ${more} width="${px}" height="${px}" viewBox="0 0 512 512" aria-hidden="true">${ground ? `<rect width="512" height="512" rx="${kind === 'small' || kind === 'tab' || kind === 'plain' ? 90 : 0}" fill="${ground}"/>` : ''}<g transform="translate(${at} ${at}) scale(${k})">${mark(letter)}</g></svg>`;
+  }
+  const vector = () => s.pic !== 'photo' && s.pic !== 'own' || s.svg, list = () => FILES.filter((f) => s[f[0]] && (f[1] !== 'icon.svg' || vector()));
+  function draw() {
+    const n = list().length, name = s.name.trim() || 'Your site', hard = s.pic === 'word' && !s.letter, blur = !vector() && s.px < 512, off = s.w && s.h && Math.max(s.w, s.h) / Math.min(s.w, s.h) > 1.05;
+    $('pic').innerHTML = icon('full', 104); $('picname').textContent = s.file; $('roomv').textContent = s.room + '%'; $('letter').checked = s.letter;
+    document.querySelectorAll('[data-i]').forEach((e) => { e.innerHTML = icon('tab', 16); e.style.display = 'flex'; }); document.querySelectorAll('[data-n]').forEach((e) => { e.textContent = name; });
+    $('tiny').innerHTML = [16, 24, 32, 48, 64].map((p) => `<div>${icon(p <= 32 ? 'small' : 'plain', p)}${p} px</div>`).join('');
+    $('home').style.setProperty('--cut', s.shape === 'ios' ? '14px' : '50%'); $('home').innerHTML = [0, 0, 0, 0, 1, 0, 0, 0, 0].map((me, i) => `<div>${me ? `<span class="app">${icon(s.shape === 'ios' ? 'full' : 'mask', 60)}</span><b>${esc(name)}</b>` : `<span class="app"></span>`}</div>`).join('');
+    $('name-h').textContent = s.name.trim().length > 12 ? 'Phones cut names after about 12 letters.' : 'Up to about 12 letters fit.';
+    const small = FILES.filter((f) => /^(\d+) px$/.test(f[2]) && parseInt(f[2]) > s.px && s[f[0]]).length;
+    const w = hard ? ['The words cannot be read at 16 px.', 'letter', 'Use one letter there'] : blur ? [`This picture is ${s.px} px wide. ${small} ${small === 1 ? 'file is' : 'files are'} larger and will look blurred.`, 'file', 'Choose a larger one'] : off ? [`This picture is not square (${s.w} × ${s.h}). It stands in the middle, with room above and below.`] : null;
+    $('warn').hidden = !w; const html = w ? `<div class="ui-alert ui-alert--${blur || hard ? 'warn' : 'info'}"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p>${w[0]}</p></div>${w[1] ? `<button class="ui-btn ui-btn--sm" type="button" data-fix="${w[1]}">${w[2]}</button>` : ''}</div>` : ''; if ($('warn').dataset.was !== html) { $('warn').innerHTML = html; $('warn').dataset.was = html; if (w) ui.say(w[0]); }
+    /* The tick boxes stay the same elements, so the focus is never lost. */
+    for (const g of ['web', 'store']) { const ul = $('ul-' + g), fs = FILES.filter((f) => f[0] === g && (f[1] !== 'icon.svg' || vector())); ul.classList.toggle('is-off', !s[g]); $('n-' + g).textContent = `${fs.length} files`; $('in-' + g).checked = s[g];
+      ul.innerHTML = fs.map((f) => `<li>${s.done && s[g] ? ui.icon('check') : f[4] ? icon(f[4], 28, 'class="th"') : ui.icon('file')}<span class="ui-two ui-two--wrap"><span>${f[1]}</span><small>${f[3]}</small></span><span class="ui-num">${f[2]}</span></li>`).join(''); }
+    const top = '/'; $('lines').textContent = `<link rel="icon" href="${top}favicon.ico" sizes="32x32">\n${vector() ? `<link rel="icon" href="${top}icon.svg" type="image/svg+xml">\n` : ''}<link rel="apple-touch-icon" href="${top}apple-touch-icon.png">\n<link rel="manifest" href="${top}site.webmanifest">`;
+    const b = $('go'), t = `Download ${n} files`; b.disabled = !n; b.textContent = n ? t : 'Download';
+  }
+  $('files').innerHTML = [['web', 'Website'], ['store', 'App stores']].map(([k, t]) => `<label class="group"><input class="ui-check" type="checkbox" id="in-${k}">${t}<small id="n-${k}"></small></label><ul class="files" id="ul-${k}"></ul>`).join('');
+  $('ground').innerHTML = GROUNDS.map(([n, c], i) => `<label class="${c ? '' : 'none'}" style="--c:${c}"><input type="radio" name="ground" value="${i}" aria-label="${n}"><span></span></label>`).join('');
+  const touch = () => { s.done = false; draw(); };
+  $('set').addEventListener('input', (e) => { const t = e.target; if (t.name === 'ground') s.ground = +t.value; else if (t.id === 'room') s.room = +t.value; else if (t.id === 'name') s.name = t.value; else if (t.id === 'letter') s.letter = t.checked; touch(); }); $('set').onsubmit = (e) => e.preventDefault();
+  $('shape').addEventListener('ui:change', (e) => { s.shape = e.detail.value; draw(); });
+  $('files').addEventListener('change', (e) => { s[e.target.id.slice(3)] = e.target.checked; touch(); });
+  $('warn').addEventListener('click', (e) => { const f = e.target.closest('[data-fix]')?.dataset.fix; if (f === 'letter') { s.letter = true; touch(); $('letter').focus(); } if (f === 'file') $('file').click(); });
+  function small() { const c = document.createElement('canvas'); c.width = c.height = 96; const x = c.getContext('2d'), im = new Image(); im.onload = () => { x.drawImage(im, 0, 0, 96, 96); s.src = c.toDataURL(); draw(); }; im.src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 400 400">${CHAIR}</svg>`); }
+  function take(k) { Object.assign(s, { pic: k, svg: false, w: 0, h: 0, px: 96, done: false, letter: false, file: { chair: 'armchair.svg', word: 'harrow-wordmark.svg', photo: 'chair-old.png' }[k] }); s.src = ''; if (k === 'photo') small(); draw(); }
+  function read(f) { if (!f) return; if (!f.type.startsWith('image/')) { ui.toast(`${f.name} is not a picture. Use SVG, PNG or JPG.`, { kind: 'bad' }); return; } const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { Object.assign(s, { pic: 'own', src: r.result, svg: f.type === 'image/svg+xml', w: im.naturalWidth, h: im.naturalHeight, px: Math.max(im.naturalWidth, im.naturalHeight), file: f.name, letter: false, done: false }); draw(); }; im.onerror = () => ui.toast(`${f.name} cannot be opened. Try another copy.`, { kind: 'bad' }); im.src = r.result; }; r.readAsDataURL(f); }
+  $('pics').addEventListener('click', (e) => { const a = e.target.closest('[data-act]')?.dataset.act; if (!a) return; if (a === 'file') $('file').click(); else take(a); });
+  $('file').onchange = (e) => { read(e.target.files[0]); e.target.value = ''; };
+  for (const t of ['dragover', 'dragleave', 'drop']) document.addEventListener(t, (e) => { e.preventDefault(); $('src').classList.toggle('is-over', t === 'dragover'); if (t === 'drop') read(e.dataTransfer.files[0]); });
+  $('go').onclick = () => { const b = $('go'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); s.done = true; draw(); ui.toast('harrow-icons.zip saved to Downloads', { kind: 'good' }); }, 900); };
+  document.addEventListener('ui:state', () => { const k = ui.state; ui.toast.clear(); s = { pic: 'chair', file: 'armchair.svg', ground: 0, room: 12, name: 'Harrow', letter: false, shape: 'ios', web: true, store: false, done: false, src: '', px: 96 };
+    if (k === 'hard-to-read') take('word'); if (k === 'one-letter') { take('word'); s.letter = true; } if (k === 'small-picture') take('photo'); if (k === 'see-through') { s.ground = 4; s.shape = 'android'; } if (k === 'saved') s.done = true;
+    $('name').value = s.name; $('room').value = s.room; document.querySelector(`[name=ground][value="${s.ground}"]`).checked = true; document.querySelectorAll('#shape button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === s.shape)); draw(); });
+}
+</script>
+</body>
+</html>

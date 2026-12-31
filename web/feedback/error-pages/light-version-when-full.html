@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light version when too many are in, Harrow Accounts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; }
+  h1, h2, p, ul { margin: 0; } p { text-wrap: pretty; } :is(h1, h2):focus { outline: 0; }
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .top { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); font-weight: var(--fw-strong); } .top__me { margin-left: auto; font-weight: var(--fw-regular); }
+  /* The one line that says so, until when, and nothing else */
+  .light { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 12px var(--sp-6); border-bottom: 1px solid var(--line); background: color-mix(in oklab, var(--warn) 12%, var(--surface)); } .light p { flex: 1 1 300px; min-width: 0; } .light.is-back { background: var(--surface-2); }
+  main { width: min(720px, 100% - 64px); margin: 0 auto; padding: var(--sp-8) 0 var(--sp-16); display: grid; gap: var(--sp-8); grid-template-columns: minmax(0, 1fr); } main > * { min-width: 0; }
+  .main-job { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .flat { padding: 0; list-style: none; border-top: 1px solid var(--line); } .flat > li { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 0; border-bottom: 1px solid var(--line); } .flat .ui-two { flex: 1; min-width: 0; } .flat .ui-num { font-weight: var(--fw-medium); }
+  .part { display: grid; gap: 12px; } .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .later { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; } .later .ui-btn { color: var(--text-muted); } .answer { display: grid; gap: 10px; padding: 16px; border-radius: var(--r-md); background: var(--surface-2); justify-items: start; }
+  form.new { display: grid; gap: 20px; max-width: 440px; } .acts { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+  .full { display: grid; gap: var(--sp-6); } .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-8); }
+  @media (max-width: 640px) { .top, .light { padding-inline: var(--sp-4); } .top__me span:last-child { display: none; } main { width: calc(100% - 32px); padding: var(--sp-6) 0 var(--sp-12); gap: var(--sp-6); } h1 { font-size: 22px; line-height: 28px; } .main-job .ui-btn, .acts .ui-btn { flex: 1 1 100%; } .cols { grid-template-columns: minmax(0, 1fr); } .light .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<header class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span>Harrow Accounts<span class="top__me ui-row"><span class="ui-avatar ui-avatar--xs ui-avatar--2" aria-hidden="true">PN</span><span>Priya Nair</span></span></header>
+<div class="light" id="light" role="status"><p id="light-t"></p><button class="ui-btn ui-btn--sm" id="switch" hidden>Show the full version</button></div>
+<main>
+  <section data-view="home" class="g">
+    <div class="main-job"><h1 tabindex="-1">Invoices</h1><button class="ui-btn ui-btn--primary ui-btn--lg" id="new"><i data-ui-icon="plus"></i>New invoice</button></div>
+  </section>
+  <section data-view="home" class="part" id="last"><h2>Your last 5 invoices</h2><ul class="flat" id="list" role="list"></ul><p class="fine">Older ones are safe. They show again with the full version.</p></section>
+  <section data-view="home" class="part" id="left"><h2 id="left-t"></h2><ul class="later" id="later" role="list"></ul><div class="answer" id="answer" hidden></div></section>
+
+  <section data-view="write" class="part" hidden><h1 tabindex="-1">New invoice</h1>
+    <form class="new" id="f" novalidate><div class="ui-field"><label class="ui-label" for="cu">Customer</label><span class="ui-select"><select id="cu"><option>Harbour Bakery</option><option>Bellbird Primary School</option><option>Okafor and Daughters</option><option>Riverside Property Management and Maintenance Group</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="am">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="am" inputmode="decimal" autocomplete="off" aria-describedby="am-e"></div><p class="ui-error" id="am-e" hidden><i data-ui-icon="alert sm"></i><span>Enter an amount, such as 450.00</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="tx">What for <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="tx" rows="2"></textarea></div>
+      <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Send invoice</button><button class="ui-btn ui-btn--lg" type="button" id="leave">Cancel</button></div></form></section>
+
+  <section data-view="full" class="full" hidden><div class="main-job"><h1 tabindex="-1">Dashboard</h1><button class="ui-btn ui-btn--primary" data-new>New invoice</button></div>
+    <dl class="ui-stats"><div class="ui-stat"><dt>Customers owe you</dt><dd>$14,453.60</dd></div><div class="ui-stat"><dt>Bills to pay</dt><dd>$2,910.55</dd></div><div class="ui-stat"><dt>In the bank</dt><dd>$48,210.66</dd></div></dl>
+    <figure class="ui-chart" style="margin:0" data-ui-chart='{"type":"bar","format":"money","height":180,"labels":["Aug","Sep","Oct","Nov","Dec"],"series":[{"name":"Sales","values":[21800,22400,24100,26900,31200]}]}'><figcaption>Sales by month</figcaption></figure>
+    <div class="part"><h2>Invoices</h2><ul class="flat" id="list-full" role="list"></ul></div></section>
+</main>
+<script>
+const $ = id => document.getElementById(id), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape, UNTIL = '2:30 pm';
+const FIVE = [['INV-2048', 'Okafor and Daughters', 386.1, 'Sent today'], ['INV-2047', 'Riverside Property Management and Maintenance Group', 7425, 'Sent 22 December'], ['INV-2046', 'Harbour Bakery', 1240, 'Sent 18 December'], ['INV-2045', 'Bellbird Primary School', 4290, 'Overdue since 23 December', true], ['INV-2041', 'Harbour Bakery', 682, 'Paid 12 December']];
+// Everything that is heavy to work out waits. Each says what still happens in the meantime.
+const LATER = { Reports: 'Reports take the most work to put together.', 'Bank matching': 'Payments still come in and are kept. They are matched when the full version is back.', 'Older invoices': 'Nothing is lost. 1,199 older invoices show again with the full version.', 'Sales chart': 'The figures are still counted.' };
+let list, mode, view, asked;
+const rows = l => l.map(([n, who, sum, is, bad]) => `<li><span class="ui-two"><span>${esc(who)}</span><small>${n}, ${bad ? `<span style="color:var(--bad)">${is}</span>` : is}</small></span><span class="ui-num">${ui.money(sum)}</span></li>`).join('');
+function draw(focus) {
+  const only = mode === 'only', back = mode === 'back';
+  $$('[data-view]').forEach(v => v.hidden = v.dataset.view !== view); $('last').hidden = view !== 'home' || only; $('list').innerHTML = rows(list.slice(0, 5)); $('list-full').innerHTML = rows(list.slice(0, 5));
+  $('light').hidden = view === 'full'; $('light').classList.toggle('is-back', back); $('switch').hidden = !back;
+  $('light-t').innerHTML = back ? '<b>The full version is back.</b> ' + (view === 'write' ? 'Finish your invoice first if you like.' : 'It opens when you are ready.') : `<b>Light version until about ${UNTIL}.</b> ${only ? 'Even more people are in now, so for a while you can only send invoices.' : 'Very many people are working here at the moment. Sending invoices works as always.'}`;
+  $('left-t').textContent = back ? 'Works again in the full version' : `Back at about ${UNTIL}`;
+  $('later').innerHTML = [...Object.keys(LATER), ...(only ? ['Last invoices'] : [])].map(k => `<li><button class="ui-btn" type="button" data-later="${k}" aria-expanded="false" aria-controls="answer">${k}</button></li>`).join(''); $('answer').hidden = true;
+  if (focus) { const v = $$('[data-view]').find(v => !v.hidden); scrollTo(0, 0); v.querySelector('h1').focus(); ui.settle(v); }
+}
+const go = v => { view = v; draw(true); };
+$('new').onclick = () => { go('write'); $('am').focus(); }; $('leave').onclick = () => go('home'); $('switch').onclick = () => { mode = 'normal'; go('full'); }; document.querySelector('[data-new]').onclick = () => go('write');
+const amount = () => +$('am').value.replace(/[$,\s]/g, '');
+// The error goes while typing: if it went when the field is left, the button would move away under the press.
+$('am').addEventListener('input', () => { if (amount() > 0) { $('am-e').hidden = true; $('am').removeAttribute('aria-invalid'); } }); $('am').addEventListener('change', () => { if (amount() > 0) ui.write($('am'), ui.money(amount(), '')); });
+$('f').addEventListener('submit', e => { e.preventDefault(); if ($('go').getAttribute('aria-busy')) return; const v = amount(), bad = !(v > 0); $('am-e').hidden = !bad; if (bad) { $('am').setAttribute('aria-invalid', 'true'); return $('am').focus(); } $('am').removeAttribute('aria-invalid'); $('go').setAttribute('aria-busy', 'true');
+  setTimeout(() => { $('go').removeAttribute('aria-busy'); const n = 'INV-' + (2048 + ++sent); list.unshift([n, $('cu').value, v, 'Sent just now']); $('f').reset(); go(mode === 'normal' ? 'full' : 'home'); ui.toast(`${n} for ${ui.money(v)} sent`, { kind: 'good' }); }, 700); });
+let sent = 0;
+$('later').addEventListener('click', e => { const b = e.target.closest('[data-later]'); if (!b) return; const k = b.dataset.later, open = b.getAttribute('aria-expanded') === 'true'; $$('[data-later]').forEach(x => x.setAttribute('aria-expanded', 'false')); $('answer').hidden = open; if (open) return; b.setAttribute('aria-expanded', 'true');
+  if (mode === 'back') $('answer').innerHTML = `<p>${esc(k)} works again. Show the full version to open it.</p>`; else $('answer').innerHTML = `<p><b>${esc(k)}: back at about ${UNTIL}.</b> ${LATER[k] || 'They are safe, and show again soon.'}</p>${asked ? '<p class="fine">You get a message when the full version is back.</p>' : '<button class="ui-btn ui-btn--sm" type="button" id="tell">Tell me when it is back</button>'}`; });
+$('answer').addEventListener('click', e => { if (e.target.closest('#tell')) { asked = true; e.target.closest('#tell').outerHTML = '<p class="fine" tabindex="-1" id="told">You get a message when the full version is back.</p>'; $('told').focus(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; list = FIVE.slice(); sent = 0; asked = false; mode = s === 'only-the-main-job' ? 'only' : s === 'full-version-is-back' ? 'back' : s === 'normal-day' ? 'normal' : 'light'; view = s === 'normal-day' ? 'full' : 'home'; draw(); if (s === 'left-out-part') document.querySelector('[data-later="Reports"]').click(); if (s === 'full-version-is-back') { view = 'write'; draw(); $('am').value = '1,850.00'; $('tx').value = 'Shelving for the back room'; } });
+</script>
+</body>
+</html>

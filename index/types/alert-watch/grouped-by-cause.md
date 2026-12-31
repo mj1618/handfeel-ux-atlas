@@ -3,7 +3,7 @@
 
 Fourteen alerts become one problem, with its signs listed by time and the first marked.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products where parts depend on each other, so one failure sets off many checks
@@ -84,3 +84,4 @@ The line in time stays at the left edge, with the time above each sign. The two 
 - [Incident timeline page](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/incident-timeline-page.md) in Service status pages: One problem fills the page: the latest news, what still works, and every update by time.
 - [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/sync-errors-by-reason.md) in Integrations, API keys and webhooks: Records that did not arrive, grouped by cause. Fix the cause once and send them all.
 - Alternative to [Grouped error list](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/grouped-errors.md) in Logs, errors and traces: The same fault is one line, with how many people it hit, since when, and who has it.
+- Alternative to [Which alarms come most often (alarm history)](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/which-alarm-comes-most.md): Past alarms counted by cause, most first, with how long they lasted and who answered.

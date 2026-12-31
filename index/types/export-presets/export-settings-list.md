@@ -3,7 +3,7 @@
 
 Pick a thing in the design and list the sizes and formats you want of it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Design tools, icon and logo libraries, and anybody who hands the same files over again and again.
@@ -80,3 +80,4 @@ The design stands on top, the list below it. The Export button sticks to the bot
 - [Slices on the canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/slices-on-the-canvas.md): Drag frames over a sheet. Each frame becomes its own file.
 - [Export for social platforms](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/export-for-platform.md): Tick where it will be shown. Size, format and crop follow, and you see each one.
 - [Logo download](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits/logo-download.md) in Brand kits: Say where the logo goes and what is behind it, and get the one right file.
+- Alternative to [App icon and favicon maker](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/all-icon-sizes-from-one.md): One picture becomes every icon size a site or app needs, seen in a tab and on a phone.

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The next service that fits</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; background: var(--surface); } .in { width: 100%; max-width: 1064px; margin-inline: auto; padding-inline: 32px; } :is(h1, h2, h3, p) { margin: 0; }
+  .site { border-bottom: 1px solid var(--line); } .site .in { display: flex; align-items: center; gap: 20px; min-height: 60px; } .site__name { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); } .site nav { margin-left: auto; display: flex; gap: 4px 20px; } .site nav a { display: inline-flex; align-items: center; min-height: 32px; } .site nav a[aria-current] { font-weight: var(--fw-strong); text-decoration: none; }
+  .art { display: grid; gap: 14px; padding-block: 32px 40px; max-width: 712px; font-size: var(--fs-16); line-height: 26px; } .art.in { max-width: 1064px; } .art > * { max-width: 660px; } .art h1 { font-size: 32px; line-height: 40px; outline: 0; } .art h2 { font-size: var(--fs-20); line-height: 28px; padding-top: 12px; } .art ul { margin: 0; padding-left: 22px; } .art .lead { color: var(--text-muted); } .art .ui-btn { justify-self: start; }
+  /* Fixed to the bottom of the window while the text is read, and comes to rest at the end of the text: it never lies on the footer. */
+  .next { position: sticky; bottom: 0; z-index: 3; background: var(--strong); color: var(--on-strong); } .next[hidden] { display: none; } .next .in { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 8px 16px; align-items: center; padding-block: 16px; } .next h2 { font-size: var(--fs-16); line-height: 24px; outline: 0; } .next p { font-size: var(--fs-14); } .next .ui-icon { flex: none; } .next .go { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: var(--r-md); background: var(--on-strong); color: var(--strong); font-weight: var(--fw-strong); text-decoration: none; text-align: center; } .next .go:hover { background: color-mix(in oklab, var(--on-strong) 88%, var(--strong)); } .next .no { min-height: 40px; padding: 0 8px; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .next :is(a, button):focus-visible { outline: 3px solid var(--on-strong); outline-offset: 2px; }
+  .next.is-end { position: static; background: none; color: var(--text); } .next.is-end .in { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 0 40px; } .next.is-end .in > * { max-width: 660px; } .next.is-end .in > .ui-icon { display: none; } .next.is-end .say { border-top: 4px solid var(--accent); padding-top: 16px; } .next.is-end h2 { font-size: var(--fs-20); line-height: 28px; } .next.is-end p { font-size: var(--fs-16); line-height: 24px; padding-top: 4px; } .next.is-end .go { justify-self: start; min-height: 44px; margin-top: 8px; background: var(--surface); color: var(--text); border: 1px solid var(--line-press); } .next.is-end .go:hover { background: var(--wash-1); } .next.is-end .no { justify-self: start; padding: 0; } .next.is-end :is(a, button):focus-visible { outline-color: var(--accent); }
+  .foot { border-top: 1px solid var(--line); padding-block: 24px 40px; font-size: var(--fs-13); color: var(--text-muted); } .foot .in { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; }
+  @media (max-width: 760px) { .in { padding-inline: 16px; } .site .in { flex-wrap: wrap; padding-block: 12px 4px; gap: 0 20px; } .site nav { margin: 0; width: 100%; gap: 0 20px; } .site nav a { min-height: 44px; } .art { padding-block: 20px 28px; } .art h1 { font-size: 26px; line-height: 32px; } .next:not(.is-end) .in { grid-template-columns: minmax(0, 1fr) auto; padding-block: 12px; gap: 10px 12px; } .next:not(.is-end) .in > .ui-icon { display: none; } .next:not(.is-end) .say { grid-column: 1 / -1; } .next .go { min-height: 44px; } .next .no { min-height: 44px; } .next .go { justify-content: center; } .next.is-end .go { justify-self: stretch; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="in"><span class="site__name"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span><span>Northlight City Council</span></span><nav aria-label="Pages" id="nav"></nav></div></header>
+<main id="main"><article class="art in" id="art"></article><section class="next" id="next" aria-labelledby="nh"></section></main>
+<footer class="foot"><div class="in"><span>Northlight City Council</span><span id="undo"></span></div></footer>
+<script>
+/* Each page knows one service that people need next. The offer follows from the page, not from what somebody did before. */
+const $ = (id) => document.getElementById(id), st = ui.state;
+const P = {
+  food: { n: 'Food business', h: 'Register a food business', lead: 'You need this before you sell food for the first time: in a café, from a van or from home.', body: '<h2>Before you start</h2><p>Have these ready. It takes about 15 minutes.</p><ul><li>The address where you make the food</li><li>What you will sell, in a few words</li><li>The day you want to open</li></ul><button class="ui-btn ui-btn--primary ui-btn--lg">Start registration</button><h2>What happens then</h2><p>We write to you within five working days. Somebody from the food team visits the kitchen before you open and tells you what is still missing.</p><p>You keep your number as long as you stay at the same address. Tell us when you move, or when somebody else takes over the business.</p><h2>If you sell at markets</h2><p>One registration is enough for all markets in the city. Bring a copy, because the market office asks for it on the first day.</p>', next: ['Will guests sit outside?', 'Tables on the footpath need a permit of their own. It takes about 5 minutes.', 'Apply for a permit'] },
+  waste: { n: 'Waste', h: 'Collection days for waste', lead: 'We collect household waste every week and paper every second week.', body: '<h2>Your day</h2><p>It depends on your street. The bins have to be out by 6 am.</p><ul><li>North of the river: Tuesday</li><li>South of the river: Thursday</li><li>City centre: Monday and Friday</li></ul><h2>Between Christmas and New Year</h2><p>Every collection is one day later than usual. From 4 January the usual days are back.</p><h2>If a bin was not emptied</h2><p>Leave it out until the next evening. We come back for bins that were missed.</p>', next: ['Something too big for the bin?', 'We collect old furniture and fridges from your door, twice a year for nothing.', 'Book a collection'] },
+  parking: { n: 'Parking', h: 'Parking for residents', lead: 'With a permit you may park in your own zone at any time.', body: '<h2>What it costs</h2><p>$48 a year for the first car of a household and $96 for the second.</p><h2>How to get it</h2><p>Your car has to be registered at your address. We look this up, and you get the permit by email on the same day.</p><h2>Visitors</h2><p>Each household gets 20 day tickets a year for guests.</p>', next: st === 'nothing-fits' ? null : ['Is your permit about to end?', 'Renew it before the last day, and you keep your zone.', 'Renew a permit'] } };
+if (st === 'about-you') P.food.next = ['Your outdoor seating permit ends on 31 January', 'Renew it now, and the tables can stay. Nothing else has changed.', 'Renew the permit'];
+let page = st === 'other-page' ? 'waste' : st === 'nothing-fits' ? 'parking' : 'food', end = st === 'end-of-page', gone = new Set(st === 'hidden' ? ['food'] : []);
+function draw(focus) {
+  const p = P[page]; $('nav').innerHTML = Object.entries(P).map(([k, x]) => `<a class="ui-link" href="#${k}" data-p="${k}" ${k === page ? 'aria-current="page"' : ''}>${x.n}</a>`).join('');
+  $('art').innerHTML = `<h1 tabindex="-1" id="t">${p.h}</h1><p class="lead">${p.lead}</p>${p.body}`; offer(); if (focus) { scrollTo(0, 0); $('t').focus({ focusVisible: false }); }
+}
+function offer() {
+  const n = P[page].next, show = n && !gone.has(page); $('next').hidden = !show; $('next').className = `next ${end ? 'is-end' : ''}`; $('undo').innerHTML = n && !show ? '<button class="ui-btn ui-btn--ghost ui-btn--sm" id="again">Show the hidden suggestion</button>' : '';
+  $('next').innerHTML = show ? `<div class="in">${ui.icon(st === 'about-you' ? 'calendar' : 'arrow-right')}<div class="say"><h2 id="nh" tabindex="-1">${n[0]}</h2><p>${n[1]}</p></div><a class="go" href="#go">${n[2]}</a><button class="no" type="button" id="no">Hide this</button></div>` : '';
+  document.documentElement.style.setProperty('--bar-bottom', show && !end ? `${$('next').offsetHeight}px` : '0px');
+}
+$('nav').onclick = (e) => { const a = e.target.closest('[data-p]'); if (!a) return; e.preventDefault(); page = a.dataset.p; draw(true); };
+$('next').onclick = (e) => { if (e.target.closest('#no')) { gone.add(page); offer(); ui.say('Hidden. You can show it again at the foot of the page.'); $('t').focus({ focusVisible: false, preventScroll: true }); } if (e.target.closest('.go')) { e.preventDefault(); ui.toast(`This opens: ${P[page].next[2]}.`); } };
+$('undo').onclick = (e) => { if (e.target.closest('#again')) { gone.delete(page); offer(); $('nh').focus({ focusVisible: false }); } };
+$('art').onclick = (e) => { if (e.target.closest('.ui-btn')) ui.toast('This opens the form.'); };
+draw(); addEventListener('resize', () => { if (!$('next').hidden && !end) document.documentElement.style.setProperty('--bar-bottom', `${$('next').offsetHeight}px`); });
+</script>
+</body>
+</html>

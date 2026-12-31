@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a video smaller</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, p { margin: 0; } [hidden] { display: none !important; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 48px; display: grid; gap: var(--sp-6); }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } .head .ui-select { flex: 0 1 380px; min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 336px; gap: var(--sp-10); align-items: start; }
+.left { display: grid; gap: var(--sp-4); min-width: 0; }
+.stage { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-md); overflow: hidden; background: var(--surface-2); touch-action: pan-y; } .stage canvas { display: block; width: 100%; height: 100%; }
+.stage .tag { position: absolute; top: 12px; padding: 4px 10px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); } .tag.l { left: 12px; } .tag.r { right: 12px; }
+.cut { position: absolute; inset: 0 auto 0 var(--at); width: 2px; margin-left: -1px; background: var(--strong); pointer-events: none; } .cut::after { content: ""; position: absolute; top: 50%; left: 50%; width: 36px; height: 36px; margin: -18px; border-radius: 50%; background: var(--strong); } .cut svg { position: absolute; z-index: 1; top: 50%; left: 50%; margin: -10px; color: var(--on-strong); }
+.stage input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; } .stage:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wait { position: absolute; inset: auto 0 0; padding: 12px; display: flex; justify-content: center; } .wait span { display: flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); }
+.seek { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; }
+.side { display: grid; gap: var(--sp-5); min-width: 0; }
+.est { display: grid; gap: 2px; padding-bottom: var(--sp-5); border-bottom: 1px solid var(--line); } .est .big { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .est .big small { font-size: var(--fs-16); font-weight: 400; letter-spacing: 0; color: var(--text-muted); } .est ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; } .est li { display: flex; gap: 8px; align-items: flex-start; line-height: 20px; } .est li svg { flex: none; } .est li.warn { color: var(--warn); }
+.quick { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: 2px; } .quick button { flex: 1; }
+.ends { display: flex; justify-content: space-between; color: var(--text-muted); font-size: var(--fs-13); }
+.side .ui-segment { display: flex; } .side .ui-segment button { flex: 1; }
+.run { display: grid; gap: var(--sp-4); } .run .ui-btn { justify-self: start; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-4); } .head h1 { font-size: 22px; } .head .ui-select { flex-basis: 100%; } .foot { position: fixed; z-index: 4; left: 0; right: 0; bottom: 0; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><h1>Make a video smaller</h1><span class="ui-select"><select id="film" aria-label="Video"></select></span></header>
+  <div class="two">
+    <section class="left" aria-label="Sample">
+      <div class="stage" id="stage"><canvas id="cv" width="1280" height="720" role="img" aria-label="Picture from the video"></canvas><div class="cut" id="cut" hidden><i data-ui-icon="up-down" style="rotate:90deg"></i></div><span class="tag l" id="tl"></span><span class="tag r" id="tr" hidden></span><input type="range" id="split" min="2" max="98" value="50" aria-label="Line between original and smaller" hidden><div class="wait" id="wait" hidden><span><span class="ui-spinner ui-spinner--sm"></span>Making 5 seconds with these settings</span></div></div>
+      <div class="seek"><button class="ui-btn" type="button" id="try"></button><input class="ui-range" type="range" id="pos" min="0" max="100" aria-label="Where the sample starts"><span class="ui-num ui-small ui-muted" id="posv"></span></div>
+    </section>
+    <section class="side" aria-label="Size">
+      <div class="est" id="est"></div>
+      <form class="side" id="form">
+        <span class="ui-segment" role="group" aria-label="Decide by" id="mode"><button type="button" aria-pressed="true" data-value="size">File size</button><button type="button" aria-pressed="false" data-value="quality">Quality</button></span>
+        <div class="ui-field" data-for="size"><label class="ui-label" for="max">Not larger than</label><div class="ui-control"><input class="ui-input ui-input--num" id="max" inputmode="decimal" autocomplete="off" aria-describedby="max-e"><span class="ui-control__affix">MB</span></div><div class="quick" role="group" aria-label="Usual limits"><button class="ui-btn ui-btn--sm" type="button" data-max="10">10 MB</button><button class="ui-btn ui-btn--sm" type="button" data-max="25">25 MB</button><button class="ui-btn ui-btn--sm" type="button" data-max="100">100 MB</button></div><p class="ui-error" id="max-e" role="alert" hidden></p></div>
+        <div class="ui-field" data-for="quality"><label class="ui-label" for="q">Quality</label><input class="ui-range" type="range" id="q" min="0" max="100" step="5"><div class="ends" aria-hidden="true"><span>Small file</span><span>Best picture</span></div></div>
+        <div class="ui-field"><label class="ui-label" for="h">Picture size</label><span class="ui-select"><select id="h"></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="kind">Plays on</label><span class="ui-select"><select id="kind"><option value="old">Every device (H.264)</option><option value="new">Newer devices, 40% smaller (H.265)</option></select></span></div>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" id="sound"><span>Keep the sound</span></label>
+      </form>
+      <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" id="go">Make it smaller</button></div>
+      <div class="run" id="run" hidden></div>
+    </section>
+  </div>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id), esc = ui.escape, cv = $('cv'), cx = cv.getContext('2d');
+  const INK = { wall: 'oklch(0.93 0.028 85)', floor: 'oklch(0.84 0.045 72)', seat: 'oklch(0.57 0.115 45)', deep: 'oklch(0.48 0.105 42)', wood: 'oklch(0.4 0.05 55)', brass: 'oklch(0.66 0.09 82)', shade: 'oklch(0.98 0.03 95)', text: 'oklch(0.29 0.04 45)', leaf: 'oklch(0.5 0.08 150)', badge: 'oklch(0.36 0.065 160)', pale: 'oklch(0.98 0.01 90)' };
+  /* each thing is drawn in its own box: chair 400 x 400, lamp 200 x 560, table 260 x 340, badge 260 x 260 */
+  const THINGS = {
+    chair: `<path d="M98 290l-18 92M302 290l18 92" stroke="${INK.wood}" stroke-width="16" stroke-linecap="round"/><rect x="66" y="26" width="268" height="260" rx="84" fill="${INK.deep}"/><path d="M200 60v130M140 78v112M260 78v112" stroke="${INK.seat}" stroke-width="5" stroke-linecap="round"/><rect x="62" y="262" width="276" height="52" rx="20" fill="${INK.deep}"/><rect x="84" y="196" width="232" height="82" rx="32" fill="${INK.seat}"/><rect x="26" y="150" width="78" height="160" rx="36" fill="${INK.seat}"/><rect x="296" y="150" width="78" height="160" rx="36" fill="${INK.seat}"/>`,
+    lamp: `<path d="M100 130v410" stroke="${INK.brass}" stroke-width="10"/><ellipse cx="100" cy="544" rx="58" ry="12" fill="${INK.wood}"/><path d="M58 14h84l46 132H12z" fill="${INK.shade}" stroke="${INK.brass}" stroke-width="6" stroke-linejoin="round"/>`,
+    table: `<path d="M130 190v136M130 320l-62 12M130 320l62 12" stroke="${INK.wood}" stroke-width="12" stroke-linecap="round"/><rect x="18" y="176" width="224" height="20" rx="10" fill="${INK.wood}"/><path d="M96 126h68l-10 50h-48z" fill="${INK.pale}"/><path d="M130 128c-6-50-40-70-66-72 0 40 24 66 66 72zM130 128c2-60 30-92 62-104 8 50-16 90-62 104zM130 128c-14-44-12-86 4-116 18 34 18 80-4 116z" fill="${INK.leaf}"/>`,
+    badge: `<circle cx="130" cy="130" r="122" fill="${INK.badge}"/><text x="130" y="140" text-anchor="middle" font-size="84" fill="${INK.pale}">30%</text><text x="130" y="186" text-anchor="middle" font-size="42" fill="${INK.pale}">off</text>`
+  };
+  const put = (name, x, y, k) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(4)})">${THINGS[name]}</g>`;
+  /* the January sale design at any size: headline and chair find their place by the shape. move = where a person dragged the chair, in parts of the width and height */
+  function design(w, h, move = {}) {
+    const r = w / h, dx = (move.x || 0) * w, dy = (move.y || 0) * h, z = move.z || 1;
+    let fs, tx, ty, cs, cx, base;
+    if (r > 1.25) { fs = Math.min(w * .1, h * .25); tx = w * .07; ty = h * .5 - fs * .55; cs = h * .8; cx = w * (r > 2.6 ? .74 : .7); base = h * .92; }
+    else if (r > .9) { fs = w * .15; tx = w * .08; ty = h * .19; cs = w * .52; cx = w * .62; base = h * .94; }
+    else { fs = w * .185; tx = w * .09; ty = h * (r < .65 ? .25 : .19); cs = w * (r < .65 ? .7 : .6); cx = w * .54; base = h * (r < .65 ? .8 : .93); }
+    const k = cs / 400 * z, floor = base - cs * .16;
+    return `<rect width="${w}" height="${h}" fill="${INK.wall}"/><rect y="${floor.toFixed(1)}" width="${w}" height="${(h - floor).toFixed(1)}" fill="${INK.floor}"/>${put('lamp', cx + cs * .3 + dx, base - cs * 1.13 * z + dy - cs * .06, k * .82)}${put('chair', cx - 200 * k + dx, base - 390 * k + dy, k)}<g fill="${INK.text}" font-size="${fs.toFixed(1)}"><text x="${tx}" y="${ty.toFixed(1)}">January</text><text x="${tx}" y="${(ty + fs * .95).toFixed(1)}">sale</text><text x="${tx}" y="${(ty + fs * 1.5).toFixed(1)}" font-size="${(fs * (r < .9 ? .21 : .25)).toFixed(1)}" style="font-weight:600;letter-spacing:0">Up to 30% off chairs and lamps</text></g>`;
+  }
+
+  /* Three scenes of the film, drawn once and wider than the screen, so that the camera can move over them */
+  const W = 1600, H = 720, room = (parts, wall = INK.wall, floor = INK.floor) => `<rect width="${W}" height="${H}" fill="${wall}"/><rect y="560" width="${W}" height="${H - 560}" fill="${floor}"/>${parts}`;
+  const SCENES = [design(W, H), room(put('lamp', 120, 130, .95) + put('table', 420, 330, .98) + put('chair', 720, 250, 1.05) + put('lamp', 1240, 60, 1.05), INK.pale), room(put('chair', 420, 40, 1.72) + put('table', 1180, 260, 1.2), INK.wall, INK.wood)];
+  const FILMS = [['January sale film', 72, 184, 2160], ['Showroom tour with Noor and Malik, all rooms', 400, 1240, 2160], ['How to put the armchair together', 125, 9, 720]];
+  const HS = { 2160: ['4K', 12000, 2.6], 1080: ['Full HD', 3200, .95], 720: ['HD', 1500, .55], 480: ['Small', 700, .34] };
+  let s, sharp = [], soft = null, raf = 0, timer = 0, made = 0;
+  const film = () => FILMS[s.film], mb = (n) => (n >= 1000 ? `${(n / 1000).toFixed(1)} GB` : n >= 10 ? `${Math.round(n)} MB` : `${n.toFixed(1)} MB`), clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+  const span = (t) => (t < 55 ? `${Math.max(5, Math.round(t / 5) * 5)} seconds` : `${Math.round(t / 60)} ${Math.round(t / 60) === 1 ? 'minute' : 'minutes'}`);
+  /* All figures come from one place: how much room a second of film gets, and how much its picture size needs. */
+  function plan() {
+    const [, secs, was, top] = film(), gain = s.kind === 'new' ? .6 : 1, snd = s.sound ? 128 : 0, sizes = Object.keys(HS).map(Number).filter((h) => h <= top).sort((a, b) => b - a), need = (h) => HS[h][1] * gain;
+    let h = +s.h, rate, size, max = parseFloat(String(s.max).replace(',', '.'));
+    if (s.mode === 'size') { rate = (max * .96 * 8000) / secs - snd; h = h || sizes.find((x) => rate >= need(x) * .8) || sizes.at(-1); size = max * .96; }
+    else { h = h || Math.min(1080, top); rate = need(h) * 2 ** ((s.q - 50) / 22); size = ((rate + snd) * secs) / 8000; }
+    const good = rate / need(h), least = Math.ceil((((need(480) * .3 + snd) * secs) / 8000) / .96);
+    return { h, rate, size, was, max, good, least, secs, sizes, time: secs * HS[h][2] * (s.kind === 'new' ? 2.4 : 1), bad: s.mode !== 'size' ? '' : !(max > 0) ? 'empty' : max < least ? 'least' : '', more: size >= was,
+      word: good >= 1.5 && h >= Math.min(1080, top) ? 'Looks like the original' : good >= .78 ? 'Hard to tell from the original' : good >= .45 ? 'A little soft when things move' : 'Blocks and blur when things move' };
+  }
+  function draw() {
+    const p = plan(), busy = s.st !== 'set', done = s.st === 'done', err = $('max-e'), msg = p.bad === 'empty' ? 'Enter a size, such as 25' : p.bad === 'least' ? `${clock(p.secs)} of film does not fit into ${p.max} MB. Allow at least ${p.least} MB.` : '';
+    document.querySelectorAll('[data-for]').forEach((e) => { e.hidden = e.dataset.for !== s.mode; }); $('form').hidden = $('go').parentNode.hidden = busy; $('run').hidden = !busy; $('film').disabled = s.st === 'run';
+    err.hidden = !msg; if (err.textContent !== msg) err.innerHTML = msg ? `${ui.icon('alert', 'sm')}<span>${msg}</span>` : ''; $('max').setAttribute('aria-invalid', !!msg);
+    const opt = [['', `Choose for me: ${p.h === film()[3] ? 'as it is' : HS[p.h][0] + ', ' + p.h + ' lines'}`], ...p.sizes.map((h) => [h, `${HS[h][0]}, ${h} lines${h === film()[3] ? ', as it is' : ''}`])], html = opt.map(([v, t]) => `<option value="${v}">${t}</option>`).join(''); if ($('h').dataset.was !== html) { $('h').innerHTML = html; $('h').dataset.was = html; } $('h').value = s.h;
+    const about = s.mode === 'quality' && !done && !soft ? 'about ' : '', li = (i, t, c = '') => `<li class="${c}">${ui.icon(i)}<span>${t}</span></li>`;
+    $('est').innerHTML = p.bad ? `<p class="big">–</p><p class="ui-muted">Now ${mb(p.was)}</p>` : p.more && !done ? `<p class="big">${mb(p.was)}</p><p class="ui-muted">This video is already smaller than that.</p><ul>${li('info', s.mode === 'size' ? `It fits into ${p.max} MB as it is.` : 'Lower the quality to save space.')}</ul>` :
+      `<p class="big">${about ? `<small>${about}</small>` : ''}${mb(p.size)}</p><p class="ui-muted">instead of ${mb(p.was)}, ${Math.round((1 - p.size / p.was) * 100)}% smaller</p>${s.st === 'set' ? `<ul>${li('clock', `Ready in about ${span(p.time)}`)}${li('eye', p.word, p.good < .45 ? 'warn' : '')}</ul>` : ''}`;
+    $('go').disabled = !!p.bad || p.more; $('try').disabled = !!p.bad || p.more || s.st === 'run'; $('try').toggleAttribute('aria-busy', !!s.busy); if (s.busy) $('try').setAttribute('aria-busy', 'true'); const t = s.play ? 'Stop' : soft ? 'Play 5 seconds' : 'Try 5 seconds'; if ($('try').textContent !== t) $('try').textContent = t;
+    const at = Math.min(p.secs - 5, (s.pos / 100) * p.secs); $('posv').textContent = `from ${clock(at)}`; $('pos').setAttribute('aria-valuetext', `from ${clock(at)}`);
+    if (busy) $('run').innerHTML = done ? `<button class="ui-btn ui-btn--primary ui-btn--lg" data-act="get">${ui.icon('download')}Download</button><p class="ui-small ui-muted">The original stays as it is.</p><button class="ui-btn" data-act="again">Try another size</button>` : `<progress class="ui-progress ui-progress--thick" id="bar" max="100" value="${s.pct}" aria-label="Making the video smaller"></progress><p id="left" class="ui-num"></p><button class="ui-btn" data-act="stop">Cancel</button>`;
+    if (s.st === 'run') left(); paint();
+  }
+  function left() { const p = plan(); $('bar').value = s.pct; $('left').textContent = `${Math.floor(s.pct)}%, ${span(p.time * (1 - s.pct / 100))} left`; }
+  /* Left of the line the original, right of it the same moment, really packed smaller */
+  function paint() {
+    const n = Math.min(2, Math.floor(s.pos / 34)), a = sharp[n], k = s.play ? s.t : (s.pos % 34) / 34 * .6, x = k * (W - 1280), at = +$('split').value, show = soft && soft.n === n; if (!a) return;
+    cx.drawImage(a, x, 0, 1280, 720, 0, 0, 1280, 720);
+    if (show) { const c = 1280 * at / 100, f = soft.im.width / W; cx.drawImage(soft.im, (x + c) * f, 0, (1280 - c) * f, 720 * f, c, 0, 1280 - c, 720); }
+    $('cut').hidden = $('split').hidden = $('tr').hidden = !show; $('cut').style.setProperty('--at', at + '%'); $('tl').textContent = `Original, ${mb(film()[2])}`; $('tr').textContent = `Smaller, ${mb(plan().size)}`; $('wait').hidden = !s.busy;
+  }
+  function sample(ms = 1100) {
+    const p = plan(), id = ++made, n = Math.min(2, Math.floor(s.pos / 34)); if (p.bad || p.more) { soft = null; s.busy = false; draw(); return; } s.busy = true; stop(); draw();
+    clearTimeout(timer); timer = setTimeout(() => { const f = Math.min(1, p.h / 720), c = document.createElement('canvas'); c.width = W * f; c.height = H * f; c.getContext('2d').drawImage(sharp[n], 0, 0, c.width, c.height);
+      const im = new Image(); im.onload = () => { if (id !== made) return; soft = { im, n }; s.busy = false; draw(); ui.say(`Sample ready. ${p.word}`); }; im.src = c.toDataURL('image/jpeg', Math.min(.92, Math.max(.02, p.good * .3 - .06))); }, ms);
+  }
+  function stop() { cancelAnimationFrame(raf); s.play = false; }
+  function play() { s.play = true; s.t = 0; const from = performance.now(); draw(); (function step(now) { s.t = Math.min(1, Math.max(0, (now - from) / 5000)); if (s.t >= 1 || !s.play) { stop(); draw(); return; } paint(); raf = requestAnimationFrame(step); })(from); }
+  /* A sample that is on show follows every change */
+  function changed() { const had = soft || s.busy; soft = null; if (had) sample(700); else draw(); }
+  $('form').addEventListener('input', (e) => { const t = e.target; if (t.id === 'max') s.max = t.value; else if (t.id === 'q') s.q = +t.value; else if (t.id === 'sound') s.sound = t.checked; else if (t.id === 'h' || t.id === 'kind') s[t.id] = t.value; changed(); }); $('form').onsubmit = (e) => e.preventDefault();
+  $('form').addEventListener('click', (e) => { const b = e.target.closest('[data-max]'); if (b) { s.max = b.dataset.max; ui.write($('max'), s.max); changed(); } }); $('mode').addEventListener('ui:change', (e) => { s.mode = e.detail.value; changed(); });
+  $('film').onchange = (e) => { s.film = +e.target.value; s.st = 'set'; s.h = ''; soft = null; stop(); draw(); }; $('split').oninput = paint; $('pos').oninput = (e) => { s.pos = +e.target.value; stop(); if (soft && soft.n !== Math.min(2, Math.floor(s.pos / 34))) soft = null; draw(); };
+  $('try').onclick = () => { if (s.play) { stop(); draw(); } else if (soft) play(); else sample(); };
+  $('go').onclick = () => { stop(); Object.assign(s, { st: 'run', pct: 0 }); draw(); document.querySelector('[data-act="stop"]').focus(); };
+  setInterval(() => { if (!s || s.st !== 'run' || hf.paused || s.hold) return; s.pct += 1.6; if (s.pct >= 100) { s.st = 'done'; draw(); document.querySelector('[data-act="get"]').focus(); ui.say(`Ready. ${mb(plan().size)}`); } else left(); }, 120);
+  $('run').addEventListener('click', (e) => { const a = e.target.closest('[data-act]')?.dataset.act; if (a === 'get') ui.toast(`${film()[0]}, small.mp4 saved to Downloads`, { kind: 'good' }); if (a === 'again' || a === 'stop') { s.st = 'set'; draw(); $('go').focus(); if (a === 'stop') ui.toast('Stopped. Nothing was saved.'); } });
+  $('film').innerHTML = FILMS.map(([n, t, m], i) => `<option value="${i}">${esc(n)}, ${clock(t)}, ${mb(m)}</option>`).join('');
+  const ready = Promise.all(SCENES.map((g) => new Promise((ok) => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(im, 0, 0); ok(c); }; im.src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="700">${g}</svg>`); }))).then((a) => { sharp = a; });
+  document.addEventListener('ui:state', () => { const k = ui.state; clearTimeout(timer); made++; cancelAnimationFrame(raf); soft = null; ui.toast.clear(); s = { film: 0, mode: 'size', max: '25', q: 50, h: '', kind: 'old', sound: true, pos: 8, st: 'set', pct: 0, t: 0 };
+    if (k === 'quality') s.mode = 'quality'; if (k === 'too-small') s.max = '2'; if (k === 'low') s.max = '4'; if (k === 'already-small') s.film = 2; if (k === 'working') Object.assign(s, { st: 'run', pct: 38, hold: true }); if (k === 'done') s.st = 'done';
+    $('film').value = s.film; $('max').value = s.max; $('q').value = s.q; $('kind').value = s.kind; $('sound').checked = s.sound; $('pos').value = s.pos; document.querySelectorAll('#mode button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === s.mode)); draw(); ready.then(() => { if (k === 'sample' || k === 'low') sample(0); else draw(); }); });
+}
+</script>
+</body>
+</html>

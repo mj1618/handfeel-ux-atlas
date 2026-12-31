@@ -4,7 +4,7 @@
 Draw an exact outline or a painted stroke, with the pen or brush that suits it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: pen tool, bezier tool, path drawing, vector editing, vector drawing canvas, clipping path, brush picker, brush presets, brush settings, brush slider, brush cursor, size ring, bracket keys, spline, pencil tool, path tool, vector pen, curvature tool, spline tool, spiro, b-spline, lasso drawing, side sliders, brush hud, pop-up palette, radial menu, pie menu.
+9 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: pen tool, bezier tool, path drawing, vector editing, vector drawing canvas, clipping path, brush picker, brush presets, brush settings, brush slider, brush cursor, size ring, bracket keys, spline, pencil tool, path tool, vector pen, curvature tool, spline tool, spiro, b-spline, lasso drawing, side sliders, brush hud, pop-up palette, radial menu, pie menu, eraser, stroke eraser, pixel eraser, segment eraser, object eraser, rubber, eraser modes, pixel art, pixel editor, pixel art editor, sprite editor, icon editor, onion skinning, favicon editor.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If everybody has to find size and hardness: **Brush size and hardness sliders** (`size-and-hardness-sliders`). Both stay in sight and show the brush at its real size.
 - If people change size every few strokes: **Resize the brush on the canvas** (`resize-on-canvas`). The eye and the pen stay on the picture.
 - If people go back and forth between a few brushes and colours: **Brush pop-up at the pen** (`brush-popup`). Eight brushes open where the pen already is.
+- If people draw or write, and make mistakes: **Eraser: whole line or only a part** (`whole-line-or-part-eraser`). One touch takes a wrong line, and the other way mends its end.
+- If the picture is tiny and every single dot counts: **Pixel art editor** (`pixel-by-pixel`). Squares cannot be blurred, and the real size stands beside them.
 
 ## Compare
 
@@ -27,7 +29,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Resize the brush on the canvas | Size and soft edge | Must be told once | Very fast | Needs a visible button | Medium |
 | Curvature pen | Outline, by clicking | Easy: click along the edge | Medium, more points | Good | Medium |
 | Freehand pencil | Outline, in one movement | None | Fast, then corrections | Very good | High: fitting the curve |
+| Eraser: whole line or only a part | What goes again | None: both ways are shown | Fast for whole lines | Very good for whole lines | Medium: cutting lines |
 | Brush pop-up at the pen | Brush and colour | Must be told once | Very fast | Good: hold a finger | Medium |
+| Pixel art editor | Every single square | None | Slow, square by square | Good up to 16 squares | Medium |
 
 ## Options
 
@@ -61,10 +65,20 @@ Click along the edge and the line bends by itself. There are no handles. Best fo
 Draw the outline in one movement, smooth it afterwards, and draw over any part again. Best for: Stylus and touch, organic shapes, and people who have never used a pen tool. Avoid when: The outline is made of straight lines and exact corners, or people only have a mouse and little patience.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/freehand-pencil.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/previews/freehand-pencil.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/previews/freehand-pencil-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/freehand-pencil.html)
 
-### 7. Brush pop-up at the pen (`brush-popup`)
+### 7. Eraser: whole line or only a part (`whole-line-or-part-eraser`)
+
+Touch a line and all of it goes, or rub out only what lies under the eraser. Best for: Every sheet people write or draw on: notes, sketches, whiteboards, marks on a photo. Avoid when: The picture is made of painted pixels. Then there are no lines, and only the part way works.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/whole-line-or-part-eraser.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/previews/whole-line-or-part-eraser.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/previews/whole-line-or-part-eraser-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/whole-line-or-part-eraser.html)
+
+### 8. Brush pop-up at the pen (`brush-popup`)
 
 Right-click or hold a finger: eight brushes and six colours open in a ring around the pen. Best for: Large screens and tablets, and people who go back and forth between a few brushes. Avoid when: There are many brushes and none is a favourite, or the right button already has a menu.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/brush-popup.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/previews/brush-popup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/previews/brush-popup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/brush-popup.html)
+
+### 9. Pixel art editor (`pixel-by-pixel`)
+
+Colour single squares from a small palette, see the real size beside it, and step through frames. Best for: Small icons, game figures, favicons, badges and short loops. Avoid when: The picture will be shown at many sizes. Draw it with lines.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/pixel-by-pixel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/previews/pixel-by-pixel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/previews/pixel-by-pixel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/drawing-tools/pixel-by-pixel.html)
 
 ## Pitfalls
 
@@ -78,9 +92,11 @@ Right-click or hold a finger: eight brushes and six colours open in a ring aroun
 - A changed size that alters strokes already on the sheet. It counts from the next mark.
 - Undo that takes back a whole outline. One step is one point.
 - Shortcuts without a visible way to the same thing. Touch and new people never find them.
+- An eraser that takes whole lines without a warning. Mark the line before it goes.
+- A pixel sheet without its real size. What looks clear at 500 px is a blot at 16.
 
 ## Often used with it
 
-[Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Logo, card, flyer and invitation makers](https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers.md), [Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [Colour pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Selection tools for pictures and drawings](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools.md), [Shape editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing.md)
+[Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Logo, card, flyer and invitation makers](https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers.md), [Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [Colour pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Touch gestures](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures.md), [Selection tools for pictures and drawings](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools.md), [Shape editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=drawing-tools. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.json

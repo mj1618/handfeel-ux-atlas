@@ -3,7 +3,7 @@
 
 A large cover, the song under it and the controls. The queue opens beside or behind it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Music, where people start something and glance at it now and then
@@ -89,5 +89,5 @@ Cover over the width with 24 px at each side, the controls in the lower half. Up
 - [Podcast player with chapters](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players/podcast-player.md): For talk: chapters to jump to, 15 seconds back, 30 on, speed, a sleep timer and what comes next.
 - [Audio player](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/audio-player.md) in Audio and video players: Play button, time line and time. In a page, on one line in a list, or as a voice message.
 - Alternative to [Up next queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/play-queue/up-next-queue.md) in Play queue: what plays next: The song that plays, then your own songs, then the rest of the list. Drag to change the order.
+- Alternative to [Live radio with saved stations](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players/live-radio-stations.md): Press a saved station and it plays at once, live. Go back up to 30 minutes, then return to live.
 - Alternative to [New release first](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites/new-release-page.md) in Band and video game websites: A large cover and "Play the album". Vinyl, CD and download stand beside it with their prices.
-- Alternative to [Shuffle and repeat buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/play-queue/shuffle-repeat.md) in Play queue: what plays next: Two buttons beside play. One mixes the order, the other repeats the list or the song.

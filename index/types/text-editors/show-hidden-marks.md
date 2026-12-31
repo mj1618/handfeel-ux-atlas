@@ -3,7 +3,7 @@
 
 A ¶ button shows spaces, tabs, line ends and page breaks as faint signs while you write.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long documents, text pasted from elsewhere, translations and templates, where a gap or a jump has to be explained

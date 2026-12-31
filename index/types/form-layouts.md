@@ -3,8 +3,8 @@
 
 Let someone fill in or change a record, however long the form is.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: form-layouts/why-we-ask, form-layouts/form-below-the-table.
-12 options, most useful first. Usefulness 94 of 100, which is how likely a normal product needs this. Also called: form page, create form, edit form, new record page, stacked form, two column form, quick create, side panel form, prefilled form, data entry screen, back-office form, two-column edit page, form with side navigation, form sections, record type picker, request type form, issue template chooser, choose a type first, type chooser, why we ask, privacy note on a form, trust note, reason for asking, data use hint, just-in-time privacy notice, establish trust, form with privacy panel, form below the grid, master detail form, bottom panel form, edit form under the table, crud bottom editor, split view form.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: form-layouts/why-we-ask, form-layouts/last-answers-beside, form-layouts/form-below-the-table.
+13 options, most useful first. Usefulness 94 of 100, which is how likely a normal product needs this. Also called: form page, create form, edit form, new record page, stacked form, two column form, quick create, side panel form, prefilled form, data entry screen, back-office form, two-column edit page, form with side navigation, form sections, record type picker, request type form, issue template chooser, choose a type first, type chooser, why we ask, privacy note on a form, trust note, reason for asking, data use hint, just-in-time privacy notice, establish trust, form with privacy panel, form below the grid, master detail form, bottom panel form, edit form under the table, crud bottom editor, split view form, compare with last year, last year's answers, previous answers, changes since last submission, same as last time, what changed since last time, yearly review form, renewal form, dependent interviewing.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If trained people type in dozens of records a day on a computer: **Dense data entry** (`dense-entry`). Enter goes through every field and saves, and the next record is ready.
 - If strangers are asked for a phone number, a budget or another private thing: **Form that says why it asks** (`why-we-ask`). One honest line under the field answers the doubt before they leave or invent a number.
 - If somebody corrects records in a wide table and compares columns while doing it: **Form below the table** (`form-below-the-table`). All columns stay in view, and the form is wide enough for most fields in two rows. With few columns, put the form beside the list.
+- If the same form comes back every year or visit, and changes matter: **Last answers beside the new ones** (`last-answers-beside`). The old answer helps, but nobody can send it on by accident. Each question gets a Same or a new answer.
 
 ## Compare
 
@@ -36,6 +37,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Long form with section navigation | 30 to 100 | A lot at once | Slow | Sections and their state | Section menu in a sheet |
 | Prefilled form to check | Any, few are doubtful | Very easy | Good | Where each answer came from | Same layout |
 | Form that says why it asks | 3 to 10 | Very easy, answers their doubts | Slow | What happens with the answers | Panel moves below the form |
+| Last answers beside the new ones | 5 to 40, asked again | Very easy | Good, one press if unchanged | The last answers | Old answer above the field |
 | Form below the table | 6 to 20 short ones | Easy | Best for wide tables | The table with all columns | Form covers the table |
 | Dense data entry | 10 to 25 short ones | Hard, needs training | Best for typing in | The whole record | Works, but slow |
 
@@ -91,12 +93,17 @@ The form is already filled in. You only check the few doubtful answers. Best for
 A line under a field says why you ask. More shows who sees it and how long it is kept. Best for: Public forms that ask for a phone number, a budget, a birth date or an ID: enquiries, checkouts, applications. Avoid when: Staff fill in records they know, or no field raises a question. A reason under every field is noise.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/why-we-ask.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/why-we-ask.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/why-we-ask-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/why-we-ask.html)
 
-### 11. Form below the table (`form-below-the-table`)
+### 11. Last answers beside the new ones (`last-answers-beside`)
+
+The old answer stands beside an empty field. Press Same, or type what is true now. Best for: Yearly reviews, renewals, audits, inspections and tax papers, where a changed answer must not slip through. Avoid when: Little ever changes and a wrong old answer does no harm. Then fill the form in and let people check it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/last-answers-beside.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/last-answers-beside.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/last-answers-beside-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/last-answers-beside.html)
+
+### 12. Form below the table (`form-below-the-table`)
 
 Press a row and its form opens under the table, at full width. All columns stay in view. Best for: Wide tables with short fields, where people compare columns while they correct: stock, prices, bookings, ledgers. Avoid when: The screen is low, as on a small laptop, or the form has long texts. Then a panel at the side shows more of both.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/form-below-the-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/form-below-the-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/form-below-the-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/form-below-the-table.html)
 
-### 12. Dense data entry (`dense-entry`)
+### 13. Dense data entry (`dense-entry`)
 
 The whole record on one screen, filled with the keyboard only. Enter moves on. Best for: Back offices that key in dozens of records a day from paper or by phone. Avoid when: Anybody uses it less than daily, or on a phone. In the test: A wall of boxes at first. After one record the hands stay on the keys.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/dense-entry.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/dense-entry.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/dense-entry-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/dense-entry.html)
@@ -118,6 +125,7 @@ The whole record on one screen, filled with the keyboard only. Enter moves on. B
 - Losing answers when the type is changed. Keep what both types ask, name what is put aside, and offer the way back.
 - Types named after departments or systems. People choose by what they want to have in the end.
 - “We value your privacy” in place of a reason. Say what the answer is used for, who sees it and when it goes.
+- Old answers filled in on a yearly form. People press on, and last year’s mistakes are confirmed as new.
 
 ## Test results
 

@@ -3,7 +3,7 @@
 
 Two plain sentences on what changes, then three places to look at first.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pull-requests.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pull-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Changes of 3 to 50 files, and reviewers who do not know this part of the code.

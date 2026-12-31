@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webhook tester with a live list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; }
+  .wt { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100vh; min-height: 600px; }
+  .bar { display: grid; gap: 6px; padding: 16px 20px; border-bottom: 1px solid var(--line); } .bar h1 { font-size: var(--fs-16); line-height: 24px; }
+  .bar__row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .bar__row .ui-control { flex: 1 1 300px; max-width: 620px; } .bar input { font-family: var(--font-mono); font-size: 13px; }
+  .two { display: grid; grid-template-columns: 320px minmax(0, 1fr); min-height: 0; } .side { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); background: var(--bg); }
+  .live { display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 20px; min-height: 40px; font-size: var(--fs-13); color: var(--text-muted); } .live b { color: var(--text); font-weight: var(--fw-medium); flex: 1; }
+  .live i { width: 8px; height: 8px; border-radius: 50%; background: var(--good); flex: none; } .live.is-off i { background: var(--text-muted); }
+  .list { flex: 1; overflow-y: auto; margin: 0; padding: 0 8px 12px; list-style: none; }
+  .msg { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; width: 100%; padding: 8px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; line-height: 20px; text-align: left; cursor: pointer; } .msg:hover { background: var(--wash-1); } .msg[aria-current="true"] { background: var(--wash-3); }
+  .msg b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .msg time, .msg small { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .msg small.is-bad { color: var(--bad); }
+  @keyframes come { from { background: var(--wash-accent); } } .msg.is-new { animation: come 2.4s var(--ease-out); } .msg.is-new b::after { content: "New"; margin-left: 8px; font-size: var(--fs-12); color: var(--accent); }
+  .one { min-width: 0; overflow-y: auto; padding: 20px 24px 28px; display: grid; gap: 20px; align-content: start; } .one h2 { font-size: var(--fs-20); line-height: 28px; overflow-wrap: anywhere; } .one h2:focus { outline: none; } .one h3 { font-size: var(--fs-16); line-height: 24px; }
+  .ok { display: inline-flex; gap: 6px; align-items: center; } .ok .ui-icon { color: var(--good); flex: none; } .ok.is-bad .ui-icon { color: var(--bad); }
+  .on { display: grid; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line-press); } .on__row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; } .on__row .ui-field { flex: 1 1 280px; } .on__row input { font-family: var(--font-mono); font-size: 13px; }
+  .ans { font-size: var(--fs-14); line-height: 20px; } .ans:empty { display: none; } .ans pre { margin: 6px 0 0; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); font: 13px/20px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .ui-code pre { max-height: 300px; overflow: auto; } .t-s { color: color-mix(in oklab, var(--accent-2) 82%, var(--text)); }
+  .wait { grid-column: 1 / -1; display: grid; justify-items: center; align-content: start; gap: 12px; padding: 64px 20px; text-align: center; } .wait .ui-code { width: min(620px, 100%); text-align: left; margin-top: 12px; } .wait h2 { font-size: var(--fs-20); line-height: 28px; } .wait pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  #back { display: none; }
+  @media (max-width: 860px) { .wt { display: block; height: auto; } .bar { padding: 12px 16px; } .bar__row .ui-control { flex-basis: 100%; } .bar__row > .ui-btn { flex: 1; } .two { display: block; } .side { border: 0; background: none; } .live { padding-inline: 16px 8px; } .msg[aria-current="true"] { background: none; } .msg { min-height: 56px; border-radius: 0; border-top: 1px solid var(--line); padding: 8px; } .one { display: none; padding: 12px 16px 28px; } .is-open .one { display: grid; } .is-open .side { display: none; } #back { display: inline-flex; justify-self: start; } .on__row .ui-btn { width: 100%; } .on__row input { font-size: 16px; } .wait { padding: 32px 16px; } }
+  @media (prefers-reduced-motion: reduce) { .msg.is-new { animation: none; } }
+</style>
+</head>
+<body>
+<main class="wt">
+  <header class="bar"><h1>Your test address</h1><div class="bar__row"><div class="ui-control"><input class="ui-input" id="addr" readonly aria-label="Your test address" value="https://in.harrow.example/t/7kq2-mw9d"></div><button class="ui-btn ui-btn--lg" id="copy" data-ui-copy="#addr"><i data-ui-icon="copy"></i>Copy</button><button class="ui-btn ui-btn--lg" data-ui-menu="samples">Send a sample<i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn ui-btn--lg" data-ui-popover="set" data-ui-align="end">Settings</button></div><p class="ui-small ui-muted" id="rule">Paste it where the other system asks for a webhook address. Everything sent to it shows up here.</p></header>
+  <div class="two" id="two">
+    <section class="side" id="side" aria-label="Messages that arrived"><p class="live" id="live"><i></i><b id="livet" aria-live="polite"></b><button class="ui-btn ui-btn--ghost ui-btn--sm" id="clear">Clear</button></p><ul class="list" id="list"></ul></section>
+    <section class="one" id="one" aria-label="The chosen message"></section>
+    <section class="wait" id="wait" hidden></section>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="samples" popover><div class="ui-menu__label">Send a sample to this address</div><button class="ui-menu__item" data-s="invoice.paid"><span>invoice.paid</span></button><button class="ui-menu__item" data-s="invoice.created"><span>invoice.created</span></button><button class="ui-menu__item" data-s="invoice.overdue"><span>invoice.overdue</span></button><button class="ui-menu__item" data-s="customer.created"><span>customer.created</span></button></div>
+<div class="ui-popover ui-popover--sheet" id="set" popover style="width:300px"><div class="ui-stack"><div class="ui-field"><label class="ui-label" for="reply">This address answers with</label><span class="ui-select"><select id="reply"><option value="200">200 OK</option><option value="500">500 Server error</option><option value="slow">200 OK, after 30 seconds</option></select></span><p class="ui-help">Choose an error to see if the other system tries again.</p></div><p class="ui-small ui-muted">Messages stay for 7 days. Anybody with the address can send to it, so use test data only.</p><button class="ui-btn" id="fresh">Get a new address</button></div></div>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const BODY = {
+  'invoice.paid': (n) => ({ event: 'invoice.paid', id: 'evt_' + n, invoice: { id: 'inv_2046', customer: 'cus_2841', total: 528, paid: 528, method: 'bank_transfer' } }),
+  'invoice.created': (n) => ({ event: 'invoice.created', id: 'evt_' + n, invoice: { id: 'inv_2047', customer: 'cus_1926', total: 2145, due: '2027-01-21' } }),
+  'invoice.overdue': (n) => ({ event: 'invoice.overdue', id: 'evt_' + n, invoice: { id: 'inv_2031', customer: 'cus_0417', total: 242, days_late: 5 } }),
+  'customer.created': (n) => ({ event: 'customer.created', id: 'evt_' + n, customer: { id: 'cus_3107', name: 'Northgate Community Health Partnership', email: 'accounts@northgate.example' } }) };
+let all, cur, no, open, ended, auto, reply, target, outcome, tab, timer, running = 0;
+const clock = (s) => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return `${h > 12 ? h - 12 : h}:${String(m).padStart(2, '0')}:${String(s % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+let now = 9 * 3600 + 41 * 60 + 8;
+function make(ev, o = {}) { no++; now += o.gap ?? 7; const body = JSON.stringify(BODY[ev](90400 + no), null, 2); return { no, ev, at: clock(now), body, sample: !!o.sample, tries: [], fresh: !!o.fresh, code: reply === '500' ? 500 : 200, bad: !!o.bad }; }
+const row = (m) => { const t = m.tries.at(-1); return `<li><button class="msg${m.fresh ? ' is-new' : ''}" data-no="${m.no}"${m === cur ? ' aria-current="true"' : ''}><b>${m.ev}</b><time>${m.at}</time><small class="${t && !t.ok ? 'is-bad' : ''}">${t ? (t.ok ? 'Your code took it' : t.code ? 'Your code answered ' + t.code : 'Your code did not answer') : m.sample ? 'Sample' : 'From Harrow Invoicing'}</small></button></li>`; };
+function list() { $('list').innerHTML = all.map(row).join(''); $('livet').textContent = ended ? 'This address has ended' : `${all.length} arrived, listening`; $('live').classList.toggle('is-off', ended); $('clear').hidden = !all.length; $('side').hidden = !all.length; $('one').hidden = !all.length; $('wait').hidden = !!all.length; if (!all.length) wait(); }
+function wait() { const a = $('addr').value; $('wait').innerHTML = `<span class="ui-spinner" role="img" aria-label="Listening"></span><h2>Waiting for the first message</h2><p class="ui-muted" style="max-width:52ch">Paste the address above into the other system, or try it from your terminal:</p><div class="ui-code"><div class="ui-code__head">Terminal<button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="#curl">Copy</button></div><pre id="curl" tabindex="0"><code>curl -d '{"hello":"world"}' ${a}</code></pre></div>`; }
+const paint = (json) => json.split(/("[^"\n]*"(?!:))/).map((x, i) => (i % 2 ? `<span class="t-s">${esc(x)}</span>` : esc(x))).join('');
+const heads = (m) => `POST /t/7kq2-mw9d\ncontent-type: application/json\ncontent-length: ${m.body.length}\nuser-agent: Harrow-Webhooks/2\nx-harrow-event: ${m.ev}\nx-harrow-signature: t=1798411268,v1=5f0c${m.no}9ae2b7d1`;
+function answer(m) { const t = m.tries.at(-1); if (!t) return ''; const words = t.ok ? `Your code answered 200 in ${t.ms} ms` : t.code ? `Your code answered ${t.code} in ${t.ms} ms` : 'Nothing answered at this address'; return `<p class="ok${t.ok ? '' : ' is-bad'}">${ui.icon(t.ok ? 'check-circle' : 'x-circle', 'sm')}<span><b>${words}</b>${m.tries.length > 1 ? `, try ${m.tries.length}` : ''}</span></p>${t.ok ? '' : `<pre>${esc(t.text)}</pre>`}`; }
+function show(m, focus) { cur = m; m.fresh = false; const el = $('one');
+  el.innerHTML = `<button class="ui-btn ui-btn--ghost" id="back">${ui.icon('arrow-left')}All messages</button><div><h2 id="mt" tabindex="-1">${m.ev}</h2><p class="ui-muted">Arrived ${m.at}, ${m.body.length} bytes. This address answered ${m.code}.</p><p class="ok${m.bad ? ' is-bad' : ''}" style="margin-top:4px">${ui.icon(m.bad ? 'x-circle' : 'check-circle', 'sm')}<span>${m.bad ? 'The signature does not fit: wrong secret' : 'The signature fits'}</span></p></div>
+  <div class="ui-code"><div class="ui-code__head"><span class="ui-segment" role="group" aria-label="Show" id="seg"><button aria-pressed="${tab === 'body'}" data-value="body">Body</button><button aria-pressed="${tab === 'heads'}" data-value="heads">Headers</button></span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="#raw">Copy</button></div><pre id="raw" tabindex="0" role="region" aria-label="Content of the message"><code></code></pre></div>
+  <section class="on"><h3>Send it on to your own code</h3><div class="on__row"><div class="ui-field"><label class="ui-label" for="to">Address of your code</label><input class="ui-input" id="to" value="${esc(target)}" autocomplete="off" autocapitalize="off" spellcheck="false"></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">${m.tries.length ? 'Send again' : 'Send on'}</button></div><div class="ans" id="ans" aria-live="polite">${answer(m)}</div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="auto"${auto ? ' checked' : ''}><span>Send on every new message by itself</span></label></section>`;
+  raw(); $('two').classList.toggle('is-open', open); document.querySelectorAll('.msg').forEach((b) => { b.toggleAttribute('aria-current', false); if (+b.dataset.no === m.no) { b.setAttribute('aria-current', 'true'); b.classList.remove('is-new'); } });
+  if (focus && open) $('mt').focus(); }
+const raw = () => { $('raw').firstChild.innerHTML = tab === 'body' ? paint(cur.body) : esc(heads(cur)); };
+/** What the person's own code says. The demo has no such code, so the outcome is set by the state and gets better at the second try. */
+function result(m) { const bad = outcome === 'refuses' && !m.tries.length, none = outcome === 'silent' && !m.tries.length; return none ? { ok: false, text: 'Connection refused. Is your app running, and on this port?' } : bad ? { ok: false, code: 500, ms: 84, text: `Customer ${JSON.parse(m.body).invoice?.customer ?? 'cus_3107'} not found\n  at handlePaid (webhooks.js:31)` } : { ok: true, ms: 38 + m.no % 9 }; }
+function send(m) { const b = $('go'); if (m === cur) b?.setAttribute('aria-busy', 'true'); const mine = running; setTimeout(() => { if (mine !== running) return; m.tries.push(result(m)); const r = document.querySelector(`[data-no="${m.no}"]`); if (r) { const f = document.activeElement === r; r.parentElement.outerHTML = row(m); if (f) document.querySelector(`[data-no="${m.no}"]`).focus(); } if (m === cur) { $('ans').innerHTML = answer(m); $('go').removeAttribute('aria-busy'); $('go').textContent = 'Send again'; } }, 700); }
+function arrive(ev, o) { const first = !all.length, m = make(ev, { fresh: true, ...o }), keep = document.activeElement?.dataset?.no; all.unshift(m); if (first) cur = m; list(); if (keep) document.querySelector(`[data-no="${keep}"]`)?.focus(); if (first) show(m); ui.say(`${ev} arrived`); if (auto) send(m); }
+$('list').onclick = (e) => { const b = e.target.closest('[data-no]'); if (b) { open = matchMedia('(max-width: 860px)').matches; show(all.find((m) => m.no === +b.dataset.no), true); } };
+$('one').addEventListener('click', (e) => { if (e.target.closest('#back')) { open = false; $('two').classList.remove('is-open'); document.querySelector(`[data-no="${cur.no}"]`)?.focus(); } if (e.target.closest('#go') && $('go').getAttribute('aria-busy') !== 'true') send(cur); });
+$('one').addEventListener('ui:change', (e) => { if (e.target.closest('#seg')) { tab = e.detail.value; raw(); } });
+$('one').addEventListener('change', (e) => { if (e.target.id === 'auto') { auto = e.target.checked; ui.toast(auto ? 'New messages go on to your code' : 'New messages stay here'); } if (e.target.id === 'to') target = e.target.value.trim(); });
+$('one').addEventListener('keydown', (e) => { if (e.target.id === 'to' && e.key === 'Enter') { target = e.target.value.trim(); $('go').click(); } });
+$('samples').onclick = (e) => { const b = e.target.closest('[data-s]'); if (!b) return; ui.hide($('samples')); if (ended) return ui.toast('This address has ended. Get a new one first', { kind: 'bad' }); setTimeout(() => arrive(b.dataset.s, { sample: true }), 500); };
+$('reply').onchange = (e) => { reply = e.target.value; };
+$('clear').onclick = () => { const was = all; all = []; list(); $('copy').focus(); ui.toast('List cleared', { action: 'Undo', onAction() { all = was; list(); show(all[0]); } }); };
+function renew() { running++; clearTimeout(timer); ended = false; all = []; $('addr').value = 'https://in.harrow.example/t/' + Math.random().toString(36).slice(2, 6) + '-' + Math.random().toString(36).slice(2, 6); rule(); list(); }
+$('fresh').onclick = () => { ui.hide($('set')); renew(); $('copy').focus(); ui.toast('New address. The old one no longer takes messages'); };
+const rule = () => { $('rule').innerHTML = ended ? 'This address ended on 27 December. What arrived can still be read. <button class="ui-link" id="again" style="border:0;background:none;padding:0;font:inherit;cursor:pointer">Get a new address</button>' : 'Paste it where the other system asks for a webhook address. Everything sent to it shows up here.'; };
+$('rule').onclick = (e) => { if (e.target.id === 'again') { renew(); $('copy').focus(); } };
+document.addEventListener('ui:state', () => { const s = ui.state; running++; clearTimeout(timer); no = 0; now = 9 * 3600 + 22 * 60 + 50; open = false; auto = false; reply = '200'; tab = 'body'; ended = s === 'ended'; target = 'http://localhost:3000/webhooks'; outcome = s === 'your-code-refuses' ? 'refuses' : s === 'nothing-answers' ? 'silent' : 'takes'; all = [];
+  if (s !== 'waiting') { for (const [ev, gap] of [['customer.created', 40], ['invoice.created', 74], ['invoice.created', 511], ['invoice.paid', 463]]) all.unshift(make(ev, { gap })); all[1].bad = s === 'default'; if (outcome === 'takes') [1, 2, 3].forEach((i) => all[i].tries.push({ ok: true, ms: 41 })); if (outcome !== 'takes') all[0].tries.push(result(all[0])); }
+  rule(); list(); if (all.length) show(all[0]);
+  if (s === 'default' || s === 'waiting') { const mine = running; timer = setTimeout(() => { if (mine === running && !window.hf?.paused) arrive('invoice.overdue'); }, s === 'waiting' ? 12000 : 6000); } });
+</script>
+</body>
+</html>

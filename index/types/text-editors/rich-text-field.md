@@ -3,7 +3,7 @@
 
 A text box with five buttons on top: bold, italic, two lists and link.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Descriptions, answers, notes and instructions inside a form, up to a few paragraphs.

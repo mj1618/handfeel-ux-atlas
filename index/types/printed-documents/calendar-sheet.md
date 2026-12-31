@@ -3,7 +3,7 @@
 
 A month, week or day on one sheet with room to write, or a week that folds into a pocket.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Break rooms, vans, reception desks and people who plan with a pen.
@@ -83,3 +83,4 @@ The settings are folded away above the page, so the paper is in view at once. Pr
 - [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md): See what is on which day, find a gap, and move things.
 - [Pick list to tick off](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/pick-list.md): Place first, large quantities, a box to tick and room to write, in the order you walk.
 - [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room, vehicle or machine, takes each piece of work and when, without booking anybody twice
+- Alternative to [Photo calendar maker](https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers/photo-calendar.md) in Logo, card, flyer and invitation makers: Your photos fill twelve months in one press; swap any month and put birthdays on their days.

@@ -3,7 +3,7 @@
   "name": "Design editor tools",
   "section": "files-content",
   "job": "Place, line up and write things on a canvas.",
-  "summary": "Selection box, align, auto layout, flip, copies in rows, text and letter settings, page sizes, asset library.",
+  "summary": "Selection box, two fingers, align, auto layout, flip, copies, seamless pattern, text, page sizes, asset library.",
   "usefulness": 38,
   "aka": [
     "transform handles",
@@ -33,7 +33,24 @@
     "type settings",
     "font size leading tracking",
     "kerning",
-    "line spacing"
+    "line spacing",
+    "two-finger transform",
+    "pinch to resize",
+    "pinch and rotate",
+    "two-finger rotate",
+    "rotation gesture",
+    "pinch zoom",
+    "natural pinch",
+    "multi-touch transform",
+    "seamless pattern",
+    "pattern editor",
+    "tile editor",
+    "repeating tile",
+    "tessellation",
+    "half-drop",
+    "brick repeat",
+    "wrap around mode",
+    "tiled mode"
   ],
   "tags": [
     "canvas",
@@ -43,7 +60,10 @@
     "handles",
     "align",
     "text",
-    "assets"
+    "assets",
+    "touch",
+    "gesture",
+    "pattern"
   ],
   "decide": [
     {
@@ -95,6 +115,16 @@
       "if": "The same thing is needed many times at an even distance",
       "use": "repeat-along-a-grid-or-line",
       "because": "Number and gap stay changeable, and all copies follow the original."
+    },
+    {
+      "if": "People work with fingers, on a phone, a tablet or a wall screen",
+      "use": "two-finger-transform",
+      "because": "One movement sizes, turns and moves, and small things need no small grips."
+    },
+    {
+      "if": "A picture has to fill any area without a seam, such as wrapping paper or a background",
+      "use": "tile-that-repeats",
+      "because": "People see all edges while they draw."
     }
   ],
   "compare": {
@@ -186,6 +216,22 @@
         "Everything",
         "Good",
         "Medium to high"
+      ],
+      "two-finger-transform": [
+        "Moves, sizes, turns together",
+        "Under the fingers",
+        "Size and angle, by buttons",
+        "Everything, by keys and buttons",
+        "Best: made for it",
+        "Medium"
+      ],
+      "tile-that-repeats": [
+        "Makes a seamless pattern",
+        "One tile and its copies",
+        "No",
+        "Everything",
+        "Good",
+        "Medium"
       ]
     }
   },
@@ -202,7 +248,9 @@
     "Drop a picture on an old one to replace it",
     "Used lately as a first row in the library",
     "Flip buttons beside the turn field, or in the menu Arrange",
-    "Line height in per cent, in points or as a plain number"
+    "Line height in per cent, in points or as a plain number",
+    "A buzz, a line or a short stop when a thing is level",
+    "Pattern copies paler, in grey, or in full colour"
   ],
   "pitfalls": [
     "Handles that get tiny when the page is zoomed out. Keep them the same size on the screen.",
@@ -220,7 +268,10 @@
     "Dragging as the only way. Every drag needs a press, a number or a key that does the same.",
     "A flip that reverses the writing on a label. Flip its place, and leave the letters readable.",
     "A field that shows the setting of the first word when the chosen words differ. Say Mixed.",
-    "Copies that stay as they were when the original changes, without a word. Keep them linked, or say that they are separate now."
+    "Copies that stay as they were when the original changes, without a word. Keep them linked, or say that they are separate now.",
+    "Two fingers that tilt a picture when people only want it larger. Let the turn begin after a few degrees.",
+    "Two fingers as the only way to size or turn. Put the same on buttons.",
+    "Repeating finished tiles as pictures: things at the edge are cut off or lie in the wrong order. Repeat each thing instead."
   ],
   "usedIn": [
     "canvas-editors",
@@ -372,6 +423,46 @@
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric",
       "publisher": "MDN",
       "howUsed": "Digits of one width and fractions, and that the font has to have them.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Resize, rotate, and flip objects in Keynote on iPhone",
+      "url": "https://support.apple.com/guide/keynote-iphone/resize-rotate-and-flip-objects-tanc0606ae81/ios",
+      "publisher": "Apple",
+      "howUsed": "Choose, put two fingers on it and turn the hand; one finger may go on afterwards; a guide shows the angle; buttons as another way. Basis for two-finger-transform.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Pinch to rotate",
+      "url": "https://motion.dev/examples/js-pinch-rotate",
+      "publisher": "Motion",
+      "howUsed": "A photo that follows two fingers, with the angle shown beside it.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Guidelines for rotation",
+      "url": "https://learn.microsoft.com/en-us/windows/apps/develop/input/guidelines-for-rotation",
+      "publisher": "Microsoft",
+      "howUsed": "The turn happens round the middle of the two fingers, or the thing slips away; free turning for layout, catching at right angles for viewing.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Tiled Mode",
+      "url": "https://aseprite.org/docs/tiled-mode/",
+      "publisher": "Aseprite",
+      "howUsed": "A view that repeats the picture on all sides while it is drawn. Basis for tile-that-repeats.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "View Menu: Wrap Around Mode",
+      "url": "https://docs.krita.org/en/reference_manual/main_menu/view_menu.html",
+      "publisher": "Krita Foundation",
+      "howUsed": "Shows the picture as if it were tiled, for textures that repeat.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1235,6 +1326,114 @@
       ]
     },
     {
+      "id": "two-finger-transform",
+      "name": "Move, size and turn with two fingers",
+      "usefulness": 35,
+      "idea": "Put two fingers on a thing: spread to size it, twist to turn it, slide to move it, all at once.",
+      "bestFor": "Phones, tablets and wall screens: stickers, photos and text on a page.",
+      "avoidWhen": "People work with a mouse, or sizes have to be exact. Use the box with handles.",
+      "tradeoffs": {
+        "gains": [
+          "One movement in place of three grips",
+          "Works on things smaller than a finger, because the fingers may land beside them",
+          "Nothing covers the picture: no handles needed"
+        ],
+        "costs": [
+          "Cannot be seen, so it has to be said once",
+          "Needs two fingers: buttons must do the same",
+          "Exact numbers are hard to hit"
+        ]
+      },
+      "seenIn": [
+        "Keynote on iPhone",
+        "Motion (example)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Page with the things on it. The chosen one has a thin frame and no handles",
+          "While two fingers are down: a mark under each, a dotted line between them, and a label above with size and angle",
+          "Foot: one sentence of help, Smaller and Larger with the size in per cent, Turn left and Turn right with the angle, Undo"
+        ],
+        "flow": [
+          "Tap a thing to choose it. One finger moves it",
+          "Put a second finger down, on the thing or anywhere beside it",
+          "Spread or pinch: larger or smaller. Twist: it turns. Slide both: it moves. All three at the same time",
+          "Lift one finger: the other goes on moving it, without a jump",
+          "Lift both: one step in Undo"
+        ],
+        "behaviour": [
+          "What was between the fingers stays between them. Size is the new distance divided by the old one, the angle is the turn of the line between them, and the thing moves with the middle of the two",
+          "Turning begins only after 6 degrees of twist, and is counted from there. A plain pinch therefore never tilts a picture",
+          "It catches at every 45 degrees when closer than 4. At 0 and 90 a red line and a red frame show that it is level, with a short buzz where the phone can",
+          "Proportions always stay. The smallest width is 16 px, the largest three times the page",
+          "Each time a finger is added or lifted, the measuring starts afresh from there",
+          "A third finger is ignored",
+          "Nothing chosen: the same two fingers zoom the page, up to 6 times, and a button brings back the whole page",
+          "A trackpad does it too: pinch for size, and twist where the browser reports it",
+          "A mouse has one pointer: here two drawn fingers stand in for the hand. A product would show the box with handles instead"
+        ],
+        "states": [
+          "Default: a picture being turned",
+          "Smaller than a finger: a small badge with both fingers beside it",
+          "Caught level: red line and frame, 0 degrees",
+          "Page zoomed: nothing chosen",
+          "Before touching: only the frame"
+        ],
+        "keyboard": [
+          "Tab: next thing. Arrow keys: move it by 8 px, with Shift by 40",
+          "+ and -: size in steps of 10 per cent. [ and ]: turn by 5 degrees. 0: level",
+          "Escape: put back what is being changed, or choose nothing",
+          "Cmd or Ctrl + Z: undo"
+        ],
+        "phone": "This is the phone form. The help and the buttons stand below the page, near the thumb. The page itself does not scroll or zoom while a finger is on the sheet.",
+        "a11y": [
+          "Everything two fingers do is also there as single presses: size, angle and moving",
+          "Size and angle are read out after each change",
+          "The frame and the label say it, not only the colour"
+        ],
+        "copy": [
+          "“Two fingers move, size and turn it. They may land beside it.”",
+          "Say what happens when nothing is chosen: “two fingers now zoom the page”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same, with one finger of each hand for large things"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "design-editors/selection-box-with-handles",
+          "how": "The box with handles; on a trackpad pinch and twist as well"
+        },
+        {
+          "formFactor": "spatial",
+          "ref": "",
+          "how": "Pinch with both hands and pull them apart, or turn them like a wheel"
+        }
+      ],
+      "alternatives": [
+        "design-editors/selection-box-with-handles",
+        "image-editors/crop-rotate-resize"
+      ],
+      "states": [
+        "default",
+        "smaller-than-a-finger",
+        "caught-level",
+        "page-zoomed",
+        "before-touching"
+      ],
+      "height": 640,
+      "width": "full",
+      "apps": [
+        "content",
+        "commerce",
+        "education"
+      ]
+    },
+    {
       "id": "spacing-handles",
       "name": "Spacing handles (smart selection)",
       "usefulness": 34,
@@ -1425,6 +1624,110 @@
         "one-left-out",
         "draw-a-line",
         "separate"
+      ],
+      "height": 640,
+      "width": "full",
+      "apps": [
+        "content",
+        "commerce"
+      ]
+    },
+    {
+      "id": "tile-that-repeats",
+      "name": "Seamless pattern editor",
+      "usefulness": 26,
+      "idea": "Draw on one tile while its copies change around it. What crosses an edge comes in at the other side.",
+      "bestFor": "Wrapping paper, fabric, wallpaper, page backgrounds and packaging.",
+      "avoidWhen": "You only need finished things in even rows. Repeat them along a grid.",
+      "tradeoffs": {
+        "gains": [
+          "No seams: edges always meet",
+          "Gaps and stripes in the pattern show at once, not after saving",
+          "One tile is all there is to draw and to store"
+        ],
+        "costs": [
+          "Copies around the tile distract some people while drawing",
+          "One size of repeat for the whole pattern"
+        ]
+      },
+      "seenIn": [
+        "Aseprite",
+        "Krita"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Bar on top: Move or Draw. With Move the pictures to add, with Draw the colours. Undo, Redo, and the main button Save tile",
+          "Sheet: the tile in the middle with a firm frame, its copies all round, paler, with thin dashed edges",
+          "On the chosen picture: Smaller, Larger, Turn, Delete",
+          "Foot: how it repeats (Straight, Half across, Half down), the ground colour, and the switch Whole pattern"
+        ],
+        "flow": [
+          "Press a picture: it lands where most room is",
+          "Drag it. All copies move along, also while dragging",
+          "Pull it over an edge: the rest shows at the opposite edge",
+          "Draw lines the same way, across edges too",
+          "Try Half across or Half down, so that rows do not look like soldiers",
+          "Turn on Whole pattern to see it without frames, from further away",
+          "Save the tile"
+        ],
+        "behaviour": [
+          "Every thing is stored once, with its middle on the tile. All copies are that one thing drawn again, so there is nothing to join",
+          "A copy can be dragged as well: it moves the original",
+          "A thing whose middle leaves the tile is counted from the opposite side. On the sheet nothing jumps",
+          "Each thing is repeated for itself, in the order of the layers. So what lies on top is on top at every edge",
+          "Half across moves every second row by half a tile, Half down every second column. Things stay where they are on the tile",
+          "A shifted pattern is saved two tiles long, so that any program can repeat it straight. The message says the size",
+          "A new picture goes to the emptiest place, measured over the edges",
+          "Whole pattern is for looking. Choosing a tool or adding a picture leaves it",
+          "Pictures from 12 to 90 per cent of the tile"
+        ],
+        "states": [
+          "Default: three pictures, one across the edge",
+          "Half down",
+          "Drawing over the edge",
+          "Whole pattern",
+          "Empty: “Draw here, or add a picture. Cross an edge and it comes in at the other side.”"
+        ],
+        "keyboard": [
+          "Tab: next picture on the tile. Arrow keys: move it, with Shift further",
+          "+ and -: size. R: turn by 15 degrees. Delete: remove",
+          "With Draw: arrow keys move the pen, Space puts it down and lifts it",
+          "Cmd or Ctrl + Z, with Shift: undo and redo"
+        ],
+        "phone": "The tile takes a little over half the width, so that copies show on both sides. Pictures and colours stand in a row of their own under the tools.",
+        "a11y": [
+          "Only the pictures on the tile can be focused, not their copies",
+          "Each picture has its name; adding and deleting are read out",
+          "The tile has a firm frame, not only a paler surrounding"
+        ],
+        "copy": [
+          "“Half across” and “Half down”, not “brick” and “half-drop”; put those words in the help",
+          "“Tile saved, 600 × 1200 px. It holds the shift.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same with a stylus: draw on the tile, two fingers zoom the pattern"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same, with finished pictures rather than drawing"
+        }
+      ],
+      "alternatives": [
+        "design-editors/repeat-along-a-grid-or-line",
+        "drawing-tools/pixel-by-pixel"
+      ],
+      "states": [
+        "default",
+        "half-down",
+        "drawing-over-the-edge",
+        "whole-pattern",
+        "empty"
       ],
       "height": 640,
       "width": "full",

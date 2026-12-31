@@ -3,7 +3,7 @@
 
 Questions stand in groups. Open one to write, drag it to another place, and see what people searched in vain.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, clinics and services with 5 to 60 questions that somebody without training keeps up to date.
@@ -82,3 +82,4 @@ The searches come first, two of them, then the groups. An open question takes th
 - [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
 - [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
 - [Block editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/block-editor.md) in Text and block editors: Every paragraph, list point and picture is a block you can add with /, move or change.
+- Alternative to [Set up the site search](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/set-up-the-site-search.md): Say what counts most, which words mean the same and what stays on top, and compare the results.

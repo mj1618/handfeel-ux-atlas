@@ -3,7 +3,7 @@
 
 Everything that is said stands beside the video. Search it, press a sentence, hear it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Meetings, interviews, sales calls, webinars and lectures, where people look for one thing that was said
@@ -18,7 +18,7 @@ Rebuild it with the product's own components.
 
 1. Site header, 56 px. Below it two panes that fill the window, each with its own scroll
 2. Left, about 54%: player, title, facts, Save and Share, two sentences, the next session as one small row
-3. Player, the same in all six layouts: 16:9 picture with a large play button in the middle until the first play or the first move along the time line. Under it a time line cut into parts with small gaps, then play, back 10 s, forward 10 s, sound, time played and total, name of the part, captions, speed, full screen
+3. Player, the same on all pages that have one: 16:9 picture with a large play button in the middle until the first play or the first move along the time line. Under it a time line cut into parts with small gaps, then play, back 10 s, forward 10 s, sound, time played and total, name of the part, captions, speed, full screen
 4. Right, about 46%: heading Transcript and a search field that stays
 5. First line of the text: who wrote it and who corrected it
 6. Then the name of each part as a heading that can be pressed to play it, and paragraphs: time at the left, name of the speaker when it changes, sentences

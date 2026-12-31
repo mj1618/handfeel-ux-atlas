@@ -3,7 +3,7 @@
 
 Everything on the canvas as a list, top one first: hide, lock, name, group and reorder.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Design, map and image editors where things overlap.
@@ -74,6 +74,6 @@ The list stands under the canvas and takes half the height. Rows are 48 px high,
 - [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/nested-drag.md) in Trees and reordering: Drag up or down to change the order, and right to put a row inside the one above.
 - [Page tree with publish state](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/page-tree.md) in Page builders and publishing: All pages of the site in their order, each marked live, draft or hidden. Drag one to move it.
 - [Numbered position input](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/type-the-position.md) in Trees and reordering: Every row has its number in a field. Type another number to send it there.
+- Alternative to [Outline view](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/outline-view.md): The drawing as bare lines without colours, so that parts nobody can see are found and chosen.
 - Alternative to [Isolation mode](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools/isolation-mode.md) in Selection tools for pictures and drawings: Double-click a group to work inside it. The rest fades and cannot be touched.
 - Alternative to [Select same](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools/select-same.md) in Selection tools for pictures and drawings: Choose one shape, then pick from a list what the others must share with it.
-- Alternative to [Non-destructive boolean](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing/non-destructive-boolean.md) in Shape editing: The parts stay in a list. Move, size or switch any of them and the shape follows.

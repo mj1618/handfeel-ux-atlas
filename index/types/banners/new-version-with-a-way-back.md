@@ -3,7 +3,7 @@
 
 A line under the header says the version is new, asks for feedback and leads back to the old one.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A redesign that runs beside the old version for weeks, and services in a public test.

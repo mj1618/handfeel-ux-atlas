@@ -3,7 +3,7 @@
 
 Your own playlists and albums stay in view. The six you play most lately are one press away.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Music, podcasts and audio books, where people play the same things again and again
@@ -76,3 +76,4 @@ Tiles in two columns on top, the library below them, a small player at the botto
 - [Audio player](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/audio-player.md) in Audio and video players: Play button, time line and time. In a page, on one line in a list, or as a voice message.
 - [My list first](https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes/my-list-first.md): The start page is your own list: what leaves soon on top, and when each one would end.
 - Alternative to [Album cover grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries/album-cover-grid.md) in Music libraries and playlists: Your albums as large covers. Press one to open it, or its round button to play it.
+- Alternative to [On air now: radio station website](https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes/on-air-now.md): Opens on who speaks right now: press Listen, see the song, what comes next and shows to hear again.

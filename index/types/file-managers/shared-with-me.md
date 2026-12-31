@@ -3,7 +3,7 @@
 
 What others gave you, newest first or by person, with a panel of facts about each file.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams and clients who send each other files that stay with their owner: suppliers, freelancers, other departments

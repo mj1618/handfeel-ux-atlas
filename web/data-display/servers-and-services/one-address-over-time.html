@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uptime of one address</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p, ul, ol { margin: 0; } .ui-page { margin-inline: auto; gap: 28px; } section > h2, .sh h2 { font-size: var(--fs-16); line-height: 24px; } h1 { overflow-wrap: anywhere; }
+  .say h2 { font-size: var(--fs-24); line-height: 32px; } .say h2:focus { outline: none; } .say p { color: var(--text-muted); max-width: 66ch; } .say.is-bad h2 { color: var(--bad); }
+  .sh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 8px; } .up small { display: block; font-size: var(--fs-13); line-height: 20px; font-weight: 400; color: var(--text-muted); }
+  .dot { display: inline-flex; gap: 8px; align-items: center; } .dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--good); flex: none; } .dot.is-bad::before { background: var(--bad); } .dot.is-bad { color: var(--bad); font-weight: var(--fw-medium); } .dot.is-off::before { background: var(--text-muted); }
+  .outs { border-top: 1px solid var(--line-press); } .out { border-bottom: 1px solid var(--line); } .out summary { display: grid; grid-template-columns: 190px 90px minmax(0, 1fr) 20px; gap: 4px 20px; align-items: center; min-height: 48px; padding: 6px 0; cursor: pointer; list-style: none; border-radius: var(--r-md); } .out summary::-webkit-details-marker { display: none; } .out summary:hover { background: var(--wash-1); } .out b { font-variant-numeric: tabular-nums; } .out summary > .ui-icon { color: var(--text-muted); transition: transform var(--dur-2); } .out[open] summary > .ui-icon { transform: rotate(180deg); } .out__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 32px; padding: 4px 0 20px; } .out__in h3 { font-size: var(--fs-14); line-height: 20px; margin-bottom: 8px; } .out__in pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .out summary { grid-template-columns: minmax(0, 1fr) auto 20px; padding: 10px 0; } .out summary span:nth-child(3) { grid-column: 1 / 3; grid-row: 2; color: var(--text-muted); } .out summary > .ui-icon { grid-column: 3; grid-row: 1; } .out__in { grid-template-columns: minmax(0, 1fr); } .ui-pagehead__actions { width: 100%; } .ui-pagehead__actions .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x" id="crumb">Checked addresses</a></li><li aria-current="page">Online shop</li></ol></nav><div class="ui-pagehead__title"><h1>shop.harrow.example</h1><span id="st"></span></div><div class="ui-pagehead__actions"><button class="ui-btn" id="now">Check now</button><button class="ui-btn" id="pause">Pause</button></div></header>
+  <section class="say" id="say" aria-live="polite"><h2 id="t" tabindex="-1"></h2><p id="why"></p></section>
+  <dl class="ui-stats up" id="up"></dl>
+  <section><div class="sh"><h2>Time to answer</h2><span class="ui-segment" role="group" aria-label="Period" id="per"><button aria-pressed="true" data-value="24">24 hours</button><button aria-pressed="false" data-value="7">7 days</button><button aria-pressed="false" data-value="30">30 days</button></span></div><figure class="ui-chart" id="ch" aria-label="Time to answer by region"></figure></section>
+  <section><h2 style="margin-bottom:8px">By region</h2><div class="ui-tablewrap"><table class="ui-table ui-table--compact ui-table--reflow"><thead><tr><th>Checked from</th><th>Now</th><th class="is-num">Usual answer</th><th class="is-num">Slowest 5 in 100</th><th><span class="ui-sr">In the chart</span></th></tr></thead><tbody id="reg"></tbody></table></div></section>
+  <section><h2 style="margin-bottom:8px" id="ot"></h2><div class="outs" id="outs"></div></section>
+  <p class="ui-small ui-muted">Checked every minute from 4 places. It counts as down when 2 places get no good answer twice in a row. Example data.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const REG = [['Sydney', 142, 210], ['Singapore', 218, 330], ['Frankfurt', 391, 540], ['Virginia', 304, 460]];
+const OUT = [{ at: '22 December, 10:01 am', len: '4 min', got: '503 Service unavailable', where: 'All 4 places', body: 'HTTP/1.1 503 Service Unavailable\nretry-after: 60\n\nWe are updating the shop.', log: [['Sydney: 503', '10:01:12 am'], ['Frankfurt: 503, so it counts as down', '10:01:40 am'], ['Malik got a message', '10:01:41 am'], ['Up again, all places', '10:05:12 am']] }, { at: '9 December, 2:05 am', len: '26 min', got: 'The certificate had run out', where: 'All 4 places', body: 'certificate expired on 9 December 2026, 2:00 am\nissued for: shop.harrow.example', log: [['Virginia: certificate refused', '2:05:03 am'], ['Sydney: the same, so it counts as down', '2:05:31 am'], ['Malik was called', '2:10:31 am'], ['Up again, new certificate', '2:31:03 am']] }, { at: '1 December, 7:48 pm', len: '8 min', got: 'No answer within 10 seconds', where: 'Sydney and Singapore', body: 'connected in 31 ms\nno answer after 10,000 ms', log: [['Singapore: no answer', '7:48:20 pm'], ['Sydney: no answer, so it counts as down', '7:48:55 pm'], ['Up again, all places', '7:56:20 pm']] }, { at: '14 November, 6:12 am', len: '33 min', got: 'The name was not found', where: 'All 4 places', body: 'no address found for shop.harrow.example', log: [['Frankfurt: name not found', '6:12:09 am'], ['Virginia: the same, so it counts as down', '6:12:44 am'], ['Up again, all places', '6:45:09 am']] }];
+let s, per, hide, off, tmr;
+/* The same figures every time: a wave with a little noise from a fixed row of numbers */
+const wob = (i, k) => Math.sin(i * 1.7 + k * 2.3) * .06 + Math.sin(i * .55 + k) * .09 + ((i * 7919 + k * 104729) % 97) / 97 * .08;
+function series() { const first = s === 'first-day', N = per === '24' ? 24 : per === '7' ? 28 : 30, d = ui.date.today(); const labels = Array.from({ length: N }, (_, i) => { if (per === '24') { const h = (15 + i) % 24; return `${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}`; } const x = ui.date.addDays(d, per === '7' ? Math.floor(i / 4) - 6 : i - 29); return `${x.getDate()} ${ui.date.MONTHS[x.getMonth()].slice(0, 3)}`; });
+  // what was not measured is left out: the line ends, it does not fall to 0
+  const from = first ? Math.max(0, N - (per === '24' ? 4 : 1)) : 0, to = s === 'down' && per === '24' ? N - 1 : N;
+  return { labels: labels.slice(from, to), series: REG.map(([n, ms], k) => ({ name: n, colour: k + 1, values: labels.map((_, i) => Math.round(ms * (1 + wob(i, k)) * (s === 'one-region' && k === 1 && per === '24' && i > N - 4 ? 2.6 : 1) * (per === '24' && i > 4 && i < 8 ? 1.15 : 1))).slice(from, to) })).filter((_, k) => !hide.has(k)) }; }
+function chart() { ui.chart($('ch'), { type: 'line', format: 'number', height: 200, ...series() }); }
+const bad = (k) => s === 'down' || (s === 'one-region' && k === 1);
+function draw() { const el = $('say'); el.classList.toggle('is-bad', s === 'down' && !off); $('st').innerHTML = off ? '<span class="ui-badge">Paused</span>' : s === 'down' ? '<span class="ui-badge ui-badge--bad">Down</span>' : s === 'one-region' ? '<span class="ui-badge ui-badge--warn">Slow from Singapore</span>' : '<span class="ui-badge ui-badge--good">Up</span>';
+  $('t').textContent = off ? 'Nobody checks this address' : s === 'down' ? 'Down for 3 minutes' : s === 'first-day' ? 'Up since the first check, 3 hours ago' : 'Up for 6 days and 4 hours';
+  $('why').textContent = off ? 'Paused by you, just now. Nobody is told when it goes down.' : s === 'down' ? 'Since 2:11 pm, from all 4 places. The shop answers 502 Bad gateway. Malik was called at 2:12 pm.' : s === 'one-region' ? 'Only Singapore is slow, since 12 pm. The shop itself is probably fine, the way to it is not.' : 'Last checked 20 seconds ago from Sydney: 200 OK in 138 ms.';
+  const first = s === 'first-day', F = first ? [['24 hours', '100%', 'In the first 3 hours'], ['7 days', 'Not yet', 'From 4 January'], ['30 days', 'Not yet', 'From 27 January'], ['90 days', 'Not yet', 'From 28 March']] : s === 'down' ? [['24 hours', '99.79%', 'Down 3 min'], ['7 days', '99.93%', 'Down 7 min'], ['30 days', '99.90%', 'Down 41 min'], ['90 days', '99.94%', 'Down 1 h 14 min']] : [['24 hours', '100%', 'Never down'], ['7 days', '99.96%', 'Down 4 min'], ['30 days', '99.91%', 'Down 38 min'], ['90 days', '99.94%', 'Down 1 h 11 min']];
+  $('up').innerHTML = F.map(([a, b, c]) => `<div class="ui-stat"><dt>Last ${a}</dt><dd>${b}<small>${c}</small></dd></div>`).join('');
+  $('reg').innerHTML = REG.map(([n, ms, p], k) => `<tr><td data-m="title" class="ui-strong" style="font-weight:500">${n}</td><td data-m="status"><span class="dot${off ? ' is-off' : bad(k) ? ' is-bad' : ''}">${off ? 'Not checked' : s === 'down' ? '502 Bad gateway' : bad(k) ? '200 OK, slow: 612 ms' : `200 OK in ${ms - 4} ms`}</span></td><td class="is-num" data-m="end">${ms} ms</td><td class="is-num">${p} ms</td><td class="is-num" data-m="status-end"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-k="${k}" aria-label="${hide.has(k) ? 'Show' : 'Hide'} ${n} in the chart">${hide.has(k) ? 'Show' : 'Hide'}</button></td></tr>`).join('');
+  const now = s === 'down' ? [{ at: 'Today, 2:11 pm', len: '3 min', got: '502 Bad gateway', where: 'All 4 places', live: 1, body: 'HTTP/1.1 502 Bad Gateway\nserver: web-2\n\nupstream did not answer', log: [['Sydney: 502', '2:11:02 pm'], ['Virginia: 502, so it counts as down', '2:11:34 pm'], ['Malik was called', '2:12:34 pm']] }] : [], list = first ? [] : [...now, ...OUT];
+  $('ot').textContent = list.length ? `${list.length} outages in 90 days` : 'No outages yet';
+  $('outs').innerHTML = list.map((o, i) => `<details class="out"${o.live ? ' open' : ''}><summary><span>${o.at}</span><b>${o.len}${o.live ? ' so far' : ''}</b><span>${o.got}</span>${ui.icon('chevron-down', 'sm')}</summary><div class="out__in"><div><h3>What came back, from ${o.where.toLowerCase().replace('sydney', 'Sydney').replace('singapore', 'Singapore')}</h3><div class="ui-code"><pre tabindex="0" role="region" aria-label="Answer"><code>${ui.escape(o.body)}</code></pre></div></div><div><h3>What happened</h3><ol class="ui-timeline">${o.log.map(([a, b], j) => `<li class="${o.live && j === o.log.length - 1 ? 'is-now' : 'is-done'}"><span>${a}</span><time>${b}</time></li>`).join('')}</ol></div></div></details>`).join('') || '<p class="ui-muted" style="padding:12px 0">When it goes down, the time, the length and the answer are kept here.</p>';
+  $('pause').textContent = off ? 'Start checking' : 'Pause'; $('now').disabled = off; chart(); }
+$('per').addEventListener('ui:change', (e) => { per = e.detail.value; chart(); });
+$('reg').onclick = (e) => { const b = e.target.closest('[data-k]'); if (!b) return; const k = +b.dataset.k; if (hide.has(k)) hide.delete(k); else if (hide.size === REG.length - 1) return ui.toast('One place stays in the chart'); else hide.add(k); b.textContent = hide.has(k) ? 'Show' : 'Hide'; b.setAttribute('aria-label', `${b.textContent} ${REG[k][0]} in the chart`); chart(); };
+$('now').onclick = () => { const b = $('now'); if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); tmr = setTimeout(() => { b.removeAttribute('aria-busy'); if (s === 'down') ui.toast('Still down: 502 from all 4 places', { kind: 'bad' }); else { $('why').textContent = 'Checked just now from all 4 places: 200 OK, the slowest in 387 ms.'; ui.toast('Up from all 4 places', { kind: 'good' }); } }, 1100); };
+$('pause').onclick = () => { off = !off; draw(); if (off) ui.toast('Checks are paused', { action: 'Undo', onAction() { off = false; draw(); } }); };
+$('crumb').onclick = (e) => { e.preventDefault(); ui.toast('This opens the list of checked addresses'); };
+document.addEventListener('ui:state', () => { s = ui.state; per = '24'; hide = new Set(); off = s === 'paused'; clearTimeout(tmr); $('now').removeAttribute('aria-busy'); $('per').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === 0)); draw(); });
+</script>
+</body>
+</html>

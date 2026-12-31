@@ -82,6 +82,7 @@ Boxes, pad and Save fill the first screen; average and list follow. The phone’
 - tablet: The same pad at a reception, with a name first.
 - watch: Crown for each number, starting at the last reading.
 - voice: "My blood pressure is 134 over 84, pulse 71", read back before saving.
+- Equivalent to [Two-part reading (120 over 80)](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/two-part-reading.md) in Number, money and slider fields: Two joined boxes hold one reading; the cursor moves on by itself and both are checked together.
 
 ## Also consider
 

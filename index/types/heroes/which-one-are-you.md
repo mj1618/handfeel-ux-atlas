@@ -79,7 +79,7 @@ Cards become three rows with an arrow at the right, all on the first screen toge
 - [Audience split home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/audience-split-home-page.md) in Landing pages: Visitors pick their group first, and each group gets its own page and button.
 - [Text-only hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes/words-first.md): One very large sentence, a line under it and one button. No picture at all.
 - [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md): Let someone answer from a few options, with all of them in view.
-- Alternative to [Accountant website with prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites/accountant-website-with-prices.md) in Websites for lawyers, accountants and consultants: Say what you run, your sales and your staff; three monthly prices change at once and one fits.
+- Alternative to [Accountant website with prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites/accountant-website-with-prices.md) in Websites for lawyers, accountants and advisers: Say what you run, your sales and your staff; three monthly prices change at once and one fits.
 - Alternative to [Switch by kind of visitor (Private / Business)](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/who-are-you-switch.md) in Navbars: Private or Business: one press changes the whole menu, the prices and the pages.
 - Alternative to [Testimonial tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/testimonial-tabs.md) in Testimonials and social proof: Press the customer most like you; one large quote and one figure change below.
 

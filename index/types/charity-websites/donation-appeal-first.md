@@ -3,7 +3,7 @@
 
 The need in one line, people at work, and a box to give an amount, all on the first screen.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/charity-websites.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/charity-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Charities whose visitors mostly come to give: appeals, adverts, news

@@ -3,8 +3,8 @@
 
 Find out whose side a problem is on and when it will work again, or tell people about it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: status-pages/write-an-update, status-pages/known-problems.
-9 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: system status, status page, uptime page, incident page, service health, outage page, health dashboard, is it down, maintenance page, status page editor, post an incident update, incident updates, manage incidents, incident templates, incident communication, known issues, known problems, known bugs, known issues list, workarounds, bug list, fixed in version.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: status-pages/one-dot-in-the-footer, status-pages/write-an-update, status-pages/known-problems.
+10 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: system status, status page, uptime page, incident page, service health, outage page, health dashboard, is it down, maintenance page, status page editor, post an incident update, incident updates, manage incidents, incident templates, incident communication, known issues, known problems, known bugs, known issues list, workarounds, bug list, fixed in version, status mark, system status mark, site status, all systems normal, all systems operational, status badge, status dot, status in the footer, status indicator.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,12 +18,14 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If work is planned most months and customers must plan around it: **Planned maintenance calendar** (`planned-maintenance-calendar`). What stops and what to do before is open on arrival, and goes into their own calendar. Keep it beside a status page.
 - If your own team has to tell people what is going on, in a hurry: **Write a status update (editor)** (`write-an-update`). The stage brings a ready text, and the preview shows what customers will read before 312 emails go out.
 - If small faults stay for weeks and support answers the same question every day: **Known problems with a way around** (`known-problems`). People find the way around themselves, and see which version mends it. Not tested yet.
+- If you have a status page, and people should find it and often not need it: **Status mark in the footer** (`one-dot-in-the-footer`). One dot on every page answers most of the question.
 
 ## Compare
 
 | Option | "Is it down?" answered by | Says what to do meanwhile | Shows past reliability | With 5 regions | Needs | Effort during an incident |
 |---|---|---|---|---|---|---|
 | Overall status with component list | The first line | One line in the box | List of last problems | In words, per service | Nothing | Set states, write updates |
+| Status mark in the footer | Three words, on every page | No, one press away | No | One line for all | A status page to lead to | None, it follows the page |
 | Incident timeline page | The title, for one problem | Yes, beside the updates | One line, opens to five | In words | A person writing | Highest: news every 30 minutes |
 | Write a status update (editor) | Not for readers: the team writes it | Part of the ready texts | No | Named in the text | Your own team, signed in | It cuts it to two minutes |
 | Uptime history page | One line on top | One line on top | Best: every day | One line for all | Daily measurements | None, fills itself |
@@ -40,42 +42,47 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 One sentence says how things are; below it, a line for each service with its state. Best for: Nearly every service: the public page that the footer, the help menu and every message link to. Avoid when: You have only one service, or the same services differ from region to region most of the time. In the test: One box answers the call before you scroll. Everything else waits below in plain lists.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/overall-status-with-component-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/overall-status-with-component-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/overall-status-with-component-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/overall-status-with-component-list.html)
 
-### 2. Incident timeline page (`incident-timeline-page`)
+### 2. Status mark in the footer (`one-dot-in-the-footer`)
+
+One dot and a few words in the footer or help menu say whether everything works, and lead to the status page. Best for: Every product that has a status page: the way to it, and often the whole answer. Avoid when: Something is broken for most people: say it in a banner on top, nobody looks into the footer.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/one-dot-in-the-footer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/one-dot-in-the-footer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/one-dot-in-the-footer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/one-dot-in-the-footer.html)
+
+### 3. Incident timeline page (`incident-timeline-page`)
 
 One problem fills the page: the latest news, what still works, and every update by time. Best for: The hours in which something is broken, and the link in every email, banner and support answer about it. Avoid when: Nothing is wrong, or nobody can write an update at least every half hour. In the test: Made for the hour something is broken: news on the left, what to tell buyers on the right.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/incident-timeline-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/incident-timeline-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/incident-timeline-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/incident-timeline-page.html)
 
-### 3. Write a status update (editor) (`write-an-update`)
+### 4. Write a status update (editor) (`write-an-update`)
 
 For the team: choose the stage, adapt the ready text, and see the page as readers will. Best for: Whoever is on duty while something is broken, often not the person who repairs it. Avoid when: The state is set by checks alone and nobody writes. Then there is nothing to edit, but also no explanation.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/write-an-update.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/write-an-update.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/write-an-update-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/write-an-update.html)
 
-### 4. Uptime history page (`uptime-history-page`)
+### 5. Uptime history page (`uptime-history-page`)
 
 Each service has a row of 90 daily bars; press a day to read what went wrong. Best for: Buyers, auditors and customers with a contract who want to know how reliable you are. Avoid when: It is the first page people reach during a problem, or you have measured for less than about a month. In the test: On a computer the record needs no press: two red bars and the total lost time. Today is a box on top.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/uptime-history-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/uptime-history-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/uptime-history-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/uptime-history-page.html)
 
-### 5. Known problems with a way around (`known-problems`)
+### 6. Known problems with a way around (`known-problems`)
 
 A list of small faults: who meets each one, what to do until then, and which version mends it. Best for: Software with versions, where some faults stay for weeks and customers can work around them. Avoid when: Something is down now. That needs an incident page with news every half hour.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/known-problems.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/known-problems.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/known-problems-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/known-problems.html)
 
-### 6. Status page with connection check (`status-page-with-connection-check`)
+### 7. Status page with connection check (`status-page-with-connection-check`)
 
 Tests your connection and puts it beside the service status: is it you or them?. Best for: Products used behind office firewalls, VPNs or weak networks, where many reports turn out to be local. Avoid when: Nearly all trouble is on your own side, or you cannot say what to do when a check fails. In the test: Says "It is us, not you" and shows the proof for both sides. Nothing else answers that question.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/status-page-with-connection-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/status-page-with-connection-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/status-page-with-connection-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/status-page-with-connection-check.html)
 
-### 7. Personal service status (`personal-service-status`)
+### 8. Personal service status (`personal-service-status`)
 
 Signed in, it says whether you are affected, and shows only the services you use. Best for: Business customers of a large service who use some of its parts in some places, and lose money while it is broken. Avoid when: Visitors have no account, or you cannot tell which customers a problem touches. In the test: Speaks about your own shop: how many payments failed, and which buyers to write to.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/personal-service-status.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/personal-service-status.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/personal-service-status-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/personal-service-status.html)
 
-### 8. Service status by region (`service-by-region-grid`)
+### 9. Service status by region (`service-by-region-grid`)
 
 A table with services down and regions across; only cells with trouble have colour. Best for: Services that run separately in 3 to 10 regions, sites or data centres. Avoid when: Problems nearly always hit every region at once, or most visitors come on a phone. In the test: Two coloured cells among ticks: where it is broken needs no reading. The rest is one press deeper.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/service-by-region-grid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/service-by-region-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/service-by-region-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/service-by-region-grid.html)
 
-### 9. Planned maintenance calendar (`planned-maintenance-calendar`)
+### 10. Planned maintenance calendar (`planned-maintenance-calendar`)
 
 Coming work in a month calendar, with what stops, how long, and Add to calendar. Best for: Customers who plan around it: shops with sales, banks, clinics, teams in several time zones. Avoid when: You have planned work less than about once a month, or can do it without stopping anything. In the test: Best for the night of the sale, but a roundabout place to learn why paying fails now.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/planned-maintenance-calendar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/planned-maintenance-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/planned-maintenance-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/planned-maintenance-calendar.html)
@@ -95,6 +102,7 @@ Coming work in a month calendar, with what stops, how long, and Add to calendar.
 - A "Follow this problem" button that signs people up for everything. Offer only this problem, until it is solved, and choose it for them.
 - Redrawing the whole page at every check or press. It folds up the update somebody is reading. Change only the part that is new.
 - A list of known problems that nobody tidies. Move an entry to Mended on the day the version comes out, and say who already has it.
+- A mark in the footer that stays green because it asks the servers that are down. Show “Status not known” when no answer comes.
 
 ## Test results
 
@@ -127,6 +135,6 @@ Goals:
 
 ## Often used with it
 
-[Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Last updated and content freshness](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.md), [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md), [Error pages and deployments](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking.md), [Push messages and announcements](https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns.md), [Radar, Sankey, Venn, diverging and state charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md), [Emergency and public works pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md)
+[Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Last updated and content freshness](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.md), [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md), [Error pages and deployments](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking.md), [Push messages and announcements](https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns.md), [Radar, Sankey, Venn, diverging and state charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md), [Emergency and public works pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=status-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.json

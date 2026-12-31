@@ -3,7 +3,7 @@
 
 Days in a row as one big number, the last seven days as dots, and today's button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Habits of a few minutes a day: learning, writing, a daily check.
@@ -83,5 +83,6 @@ The same card over the full width. Days are 44 px high. The calendar starts clos
 
 - [Weekly goal streak](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/weekly-goal-streak.md): Pick how many days a week; a ring fills up and whole weeks count in a row.
 - [Habit tracker with a week of ticks](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/habit-tracker.md) in Habit and fitness trackers: A row per habit with the last 7 days; press the large circle to tick today.
+- Alternative to [Goals for today (daily quests)](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/small-goals-for-today.md): Three small jobs for today, each with a progress bar, and a chest that opens when all are done.
 - Alternative to [Days since counter](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters/days-since-counter.md) in Days since, fasting and habit counters: One large number counts the days since the last one, with what you have saved below.
 - Alternative to [Habit page with run, share and calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters/habit-page.md) in Days since, fasting and habit counters: One habit: today’s button, days in a row, share done, and a calendar you can correct.

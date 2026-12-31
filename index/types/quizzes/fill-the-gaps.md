@@ -3,7 +3,7 @@
 
 The answer goes into the sentence: choose it, type it or drag it. Each gap is marked alone.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Languages, terms, rules and procedures, where the right word in its place shows that somebody understood.
@@ -88,3 +88,5 @@ The lines stand further apart, so that a thumb hits one gap. Pressing a word is 
 - [Quiz with instant feedback](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/instant-feedback-quiz.md): One question at a time. Press Check and see at once if you were right, and why.
 - [Flashcards](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/flashcards.md): See a question, recall it, turn the card, say if you knew it. It returns when due.
 - [Quiz on one page](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/one-page-quiz.md): All questions stand on one page like a form. Hand in once, then see each one marked.
+- Alternative to [Long answer with comments](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/long-answer-with-comments.md): Your text comes back with comments on the exact words, and you improve it there.
+- Alternative to [Point at the picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/point-at-the-picture.md): The answer is a place: press the spot, or put the names where they belong.
