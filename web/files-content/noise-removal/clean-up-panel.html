@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio clean-up panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { padding: 24px; background: var(--bg); } h1, h2, h3, p { margin: 0; } [hidden] { display: none !important; }
+.ed { max-width: 900px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+.ed__top { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--line); min-width: 0; } .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.ed__foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding: 12px 20px; border-top: 1px solid var(--line); }
+.wave { position: relative; min-width: 0; } .wave canvas { display: block; width: 100%; height: 100%; } .wave > i { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; margin-left: -1px; background: var(--accent); pointer-events: none; } .wave > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .wave:has(> input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-sm); }
+.key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .key i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; } .ui-range { min-width: 0; } output { font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-radius: 0; } .ed__top, .ed__foot { padding-inline: 16px; } .ed__foot { position: sticky; bottom: 0; z-index: 2; background: var(--surface); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+.top { padding: 20px 24px 16px; } .top .wave { height: 104px; } .bar { display: flex; align-items: center; gap: 8px; padding: 0 24px 4px; } .bar h2 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: 600; }
+.row { display: grid; grid-template-columns: 210px minmax(0, 1fr) 48px 112px; gap: 4px 20px; align-items: center; padding: 14px 24px; border-top: 1px solid var(--line); } .bar + .row { border-top: 0; } .row label { display: grid; font-size: var(--fs-14); line-height: 20px; font-weight: 500; } .row small { font-size: var(--fs-13); font-weight: 400; color: var(--text-muted); } .row output { text-align: right; } .row .ui-btn { justify-self: end; } .row.is-none label { color: var(--text-muted); }
+@media (max-width: 640px) { .top { padding: 16px; } .top .wave { height: 84px; } .bar { padding: 0 16px 4px; } .row { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 16px; } .row label { grid-area: 1 / 1; } .row .ui-btn { grid-area: 1 / 2; } .row input { grid-area: 2 / 1; } .row output { grid-area: 2 / 2; min-width: 52px; } .row.is-none .ui-btn, .row.is-none input, .row.is-none output { display: none; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Customer interview</h1><button class="ui-btn ui-btn--primary" id="save" type="button">Save a copy</button></header>
+  <div class="top"><div class="wave" id="wave"><canvas aria-hidden="true"></canvas><i></i><input type="range" min="0" step="0.1" value="0" aria-label="Place in the recording"></div></div>
+  <div class="bar"><h2>Take out</h2><button class="ui-btn ui-btn--sm" id="reset" type="button">Reset</button><button class="ui-btn ui-btn--sm" id="auto" type="button"><i data-ui-icon="sparkle sm"></i>Suggested</button></div>
+  <div id="rows"></div>
+  <footer class="ed__foot" data-ui-foot><button class="ui-btn ui-btn--lg" id="play" type="button"></button><span class="ui-segment" role="group" aria-label="Compare" id="ab"><button type="button" data-value="before" aria-pressed="false">Before</button><button type="button" data-value="after" aria-pressed="true">After</button></span></footer>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], clamp = (v, a, b) => Math.min(b, Math.max(a, v)), st = ui.state || 'default';
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), RATE = 22050, rand = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const clock = (t) => { const s = Math.max(0, Math.floor(t)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+/* Every sound is worked out here, so nothing is loaded. A voice made of tones: one syllable after the other, with a melody when there are notes. */
+const VOWEL = { a: [730, 1090, 2440], e: [530, 1840, 2480], i: [340, 2150, 2900], o: [540, 900, 2400], u: [330, 880, 2240], y: [340, 2100, 2800] };
+function speak(out, t0, len, text, seed = 3, notes) {
+  const rnd = rand(seed), syl = text.toLowerCase().match(/[^aeiouy]*[aeiouy]+(?:[^aeiouy ]*(?= |$))?/g) || ['a'], one = len / syl.length, y = [[0, 0], [0, 0], [0, 0]]; let ph = 0, hp = 0;
+  syl.forEach((s, n) => {
+    const v = VOWEL[(s.match(/[aeiouy]/) || ['a'])[0]], hiss = /^[ ,.]*(s|f|th|h|c|ch)/.test(s) ? .28 : .07, stop = /[,.]/.test(s) ? .3 : 0, loud = .75 + rnd() * .4, from = Math.floor((t0 + n * one) * RATE), size = Math.floor(one * RATE), note = notes?.[n % notes.length];
+    const r = v.map((f, i) => { const R = Math.exp(-Math.PI * [80, 110, 170][i] / RATE); return [2 * R * Math.cos(2 * Math.PI * f / RATE), -R * R, (1 - R) * [1, .6, .4][i]]; });
+    for (let i = 0; i < size && from + i < out.length; i++) {
+      const p = i / size, f0 = note ? note * (1 + .012 * Math.sin(i / RATE * 34)) : 178 * (1.12 - .24 * (n + p) / syl.length + .05 * Math.sin(p * 3.1 + n)); ph = (ph + f0 / RATE) % 1;
+      const a = Math.max(stop, hiss * .6), body = p < stop ? 0 : Math.sin(Math.PI * clamp((p - a) / (1 - a), 0, 1)) ** (note ? .3 : .55), src = (ph < .55 ? Math.sin(Math.PI * ph / .55) ** 2 - .3 : -.3) * body, air = rnd() - .5; let sum = 0;
+      r.forEach((c, k) => { const q = y[k], z = src * c[2] * 9 + c[0] * q[0] + c[1] * q[1]; q[1] = q[0]; q[0] = z; sum += z; });
+      out[from + i] += loud * (sum * .3 + (p > stop && p < stop + hiss ? (air - hp) * .12 * Math.sin(Math.PI * (p - stop) / hiss) : 0)); hp = air;
+    }
+  });
+}
+const level = (d, top) => { let m = 0; for (const v of d) m = Math.max(m, Math.abs(v)); for (let i = 0; i < d.length; i++) d[i] *= top / (m || 1); return d; }, make = (secs, fn) => { const d = new Float32Array(Math.floor(secs * RATE)); fn(d); return d; }, each = (d, fn) => { for (let i = 0; i < d.length; i++) d[i] += fn(i / RATE, i); };
+const voiceOf = (secs, lines, notes) => make(secs, (d) => { lines.forEach(([t, l, s], i) => speak(d, t, l, s, i + 3, notes)); level(d, 2.2); for (let i = 0; i < d.length; i++) d[i] = Math.tanh(d[i]); level(d, .6); });
+/* The interview: three sentences, with quiet moments before and between them */
+const SAID = [[1.5, 2.5, 'We pack every order by hand.'], [4.8, 2.8, 'Most of them leave the shop the same day.'], [8.4, 2.8, 'And if something is wrong, just call us.']], LONG = 12;
+const talking = (a, b) => SAID.find(([t, l]) => b > t + .02 && a < t + l - .02);
+const NOISE = {
+  room: () => make(LONG, (d) => { const r = rand(5); let a = 0; each(d, () => (a += (r() - .5 - a) * .12) * .62); }),
+  hiss: () => make(LONG, (d) => { const r = rand(8); let p = 0; each(d, () => { const w = r() - .5, v = w - p; p = w; return v * .085; }); }),
+  traffic: () => make(LONG, (d) => { const r = rand(12); let a = 0; const swell = (t, c, w) => Math.exp(-(((t - c) / w) ** 2)); each(d, (t) => { a += (r() - .5 - a) * .05; return a * 2.1 * (swell(t, 3.4, 1.1) + swell(t, 10, 1.2)) + Math.sin(t * 2 * Math.PI * 62) * .07 * (swell(t, 3.4, 1) + swell(t, 10, 1)); }); }),
+  music: () => make(LONG, (d) => { const ch = [[262, 330, 392], [220, 262, 330], [175, 220, 262], [196, 247, 294]]; each(d, (t) => { const b = t % .5, c = ch[Math.floor(t / 1.5) % 4], n = c[Math.floor(t / .5) % 3]; return .075 * Math.exp(-b * 5) * (Math.sin(t * 6.2832 * n * 2) + .4 * Math.sin(t * 6.2832 * n * 4)) + .02 * c.reduce((s, f) => s + Math.sin(t * 6.2832 * f), 0); }); }),
+  beeps: () => make(LONG, (d) => each(d, (t) => { const b = t - 6.2; return b > 0 && b < 3 && b % .6 < .26 ? .11 * Math.sin(t * 6.2832 * 1040) : 0; })),
+  echo: (v) => make(LONG, (d) => [[.061, .42], [.097, .34], [.151, .27], [.223, .2], [.31, .14]].forEach(([s, g]) => { const k = Math.floor(s * RATE); for (let i = k; i < d.length; i++) d[i] += v[i - k] * g; })),
+};
+/* The loudest value per bar, so a wave is drawn quickly at any size */
+const peaks = (d, n) => Array.from({ length: n }, (_, i) => { let m = 0; const a = Math.floor(i * d.length / n), b = Math.floor((i + 1) * d.length / n); for (let k = a; k < b; k += 7) { const v = Math.abs(d[k]); if (v > m) m = v; } return m; });
+/* bars(canvas, [[peaks, gain, colour], ...]): the layers stand on top of each other, the first inside */
+function bars(cv, list, scale = 1) { const w = cv.clientWidth, h = cv.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!w || !h) return; if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); } const g = cv.getContext('2d'), n = Math.floor(w / 4); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h);
+  for (let i = 0; i < n; i++) { let sum = 0; const tops = list.map(([p, gain, tone]) => { const a = Math.floor(i * p.length / n), b = Math.max(a + 1, Math.floor((i + 1) * p.length / n)); sum += Math.max(...p.slice(a, b)) * gain; return [sum, tone]; }); tops.reverse().forEach(([v, tone], k) => { const y = clamp(v * scale * h, k === tops.length - 1 ? 2 : 0, h); if (!y) return; g.fillStyle = tone; g.fillRect(i * 4 + .5, (h - y) / 2, 3, y); }); } }
+/* All layers run in step in a loop; only how loud each one is changes. The hand follows the clock, also where a browser plays no sound. */
+const mix = { layers: {}, g: {}, long: LONG, on: false, pos: 0, ctx: null, nodes: {}, thin: 0,
+  now() { return this.on ? (this.pos + (performance.now() - this.t0) / 1000) % this.long : this.pos; },
+  play() { if (this.on) return; try { this.ctx ||= new AudioContext(); if (this.ctx.state === 'suspended') this.ctx.resume(); } catch { this.ctx = null; } const c = this.ctx; this.on = true; this.t0 = performance.now(); if (c) for (const [k, d] of Object.entries(this.layers)) { const s = c.createBufferSource(), v = c.createGain(), f = c.createBiquadFilter(); s.buffer = this.buf(k, d); s.loop = true; f.type = 'highshelf'; f.frequency.value = 1500; f.gain.value = k === 'voice' ? this.thin : 0; v.gain.value = this.g[k] ?? 1; s.connect(f).connect(v).connect(c.destination); s.start(0, this.pos); this.nodes[k] = [s, v, f]; } const step = () => { if (!this.on) return; this.tick?.(this.now()); this.raf = requestAnimationFrame(step); }; step(); this.change?.(); },
+  bufs: {}, buf(k, d) { return (this.bufs[k] ||= (() => { const b = this.ctx.createBuffer(1, d.length, RATE); b.copyToChannel(d, 0); return b; })()); },
+  stop() { if (!this.on) return; this.pos = this.now(); this.on = false; cancelAnimationFrame(this.raf); Object.values(this.nodes).forEach(([s]) => { try { s.stop(); } catch { /* not started */ } }); this.nodes = {}; this.change?.(); },
+  seek(t) { const on = this.on; if (on) { const c = this.change; this.change = null; this.stop(); this.pos = t; this.play(); this.change = c; } else this.pos = t; this.tick?.(t); },
+  set(all, thin = 0) { Object.assign(this.g, all); this.thin = thin; const c = this.ctx; for (const [k, [, v, f]] of Object.entries(this.nodes)) { v.gain.setTargetAtTime(this.g[k] ?? 1, c.currentTime, .03); if (k === 'voice') f.gain.setTargetAtTime(thin, c.currentTime, .03); } } };
+const playLook = (word = 'Play') => { const b = $('#play'); b.innerHTML = `${ui.icon(mix.on ? 'pause' : 'play')}<span>${mix.on ? 'Pause' : word}</span>`; }, head = (el) => { const i = $(':scope > i', el), r = $(':scope > input', el); return (t) => { i.style.left = `${t / mix.long * 100}%`; if (r && document.activeElement !== r) r.value = t; if (r) r.setAttribute('aria-valuetext', clock(t)); }; };
+const seekable = (el) => { const r = $(':scope > input', el); r.max = mix.long; r.addEventListener('input', () => mix.seek(clamp(+r.value, 0, mix.long - .05))); };
+const press = (id, v) => $$(`${id} button`).forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === String(v))), dB = (v) => 10 ** (v / 20), mute = (a, b) => `color-mix(in oklab, ${css(a)} ${b}%, ${css('--surface')})`;
+const redraw = (fn, ...els) => { const o = new ResizeObserver(fn); els.forEach((e) => o.observe(e)); window.hf?.on?.('theme', () => setTimeout(fn, 30)); };
+/* Space plays and pauses, unless a control has the focus that needs it */
+document.addEventListener('keydown', (e) => { if (e.key === ' ' && !e.target.closest('button, input:not([type=range]), select, [role=slider], dialog, [popover]') && $('#play')?.offsetParent) { e.preventDefault(); $('#play').click(); } });
+/* ---- this option ---- */
+mix.layers.voice = voiceOf(LONG, SAID); mix.layers.room = NOISE.room(); mix.layers.echo = NOISE.echo(mix.layers.voice); mix.layers.hiss = NOISE.hiss();
+const KINDS = [['room', 'Background noise', 'Strong', 70], ['echo', 'Echo', 'Some', 50], ['hiss', 'Hiss', 'A little', 40], ['hum', 'Hum', 'None found', 0]], BEST = Object.fromEntries(KINDS.map((k) => [k[0], k[3]])), clean = st === 'nothing-found';
+if (clean) ['room', 'echo', 'hiss'].forEach((k) => { mix.layers[k].fill(0); });
+let v = { ...BEST }, after = true, solo = ''; const PK = Object.fromEntries(Object.entries(mix.layers).map(([k, d]) => [k, peaks(d, 360)])), hand = head($('#wave')), none = (k) => k === 'hum' || clean;
+$('#rows').innerHTML = KINDS.map(([k, n, f]) => `<div class="row ${none(k) ? 'is-none' : ''}" data-k="${k}"><label for="r-${k}">${n}<small>${none(k) ? 'None found' : f}</small></label><input class="ui-range" type="range" id="r-${k}" min="0" max="100" value="0" ${none(k) ? 'disabled' : ''}><output></output><button class="ui-btn ui-btn--sm ui-btn--toggle" type="button" aria-pressed="false" aria-label="Hear only the ${n.toLowerCase()}" ${none(k) ? 'disabled' : ''}>Hear only it</button></div>`).join('');
+const gain = (k) => (none(k) || !after || !v[k] ? 1 : v[k] === 100 ? .004 : dB(-v[k] * .4));
+function paint() { const tone = mute('--accent', 55); bars($('#wave canvas'), solo ? [[PK[solo], 1, tone]] : [[PK.voice, 1, css('--text')], ...['room', 'echo', 'hiss'].map((k) => [PK[k], gain(k) * (k === 'echo' ? .5 : 1), tone]), ...['room', 'echo', 'hiss'].map((k) => [PK[k], (1 - gain(k)) * (k === 'echo' ? .5 : 1), mute('--accent', 26)])], 1.05); }
+function draw() { const g = {}; Object.keys(mix.layers).forEach((k) => { g[k] = solo ? (k === solo ? 1.6 : 0) : k === 'voice' ? 1 : gain(k); }); mix.set(g); $$('.row').forEach((r) => { const k = r.dataset.k, i = $('input', r), n = none(k) ? 0 : v[k]; if (+i.value !== n) i.value = n; $('output', r).textContent = none(k) ? '' : n ? `${n}%` : 'Off'; $('button', r).setAttribute('aria-pressed', solo === k); }); press('#ab', after ? 'after' : 'before'); const same = KINDS.every(([k]) => none(k) || v[k] === BEST[k]), off = KINDS.every(([k]) => none(k) || !v[k]); $('#auto').disabled = same || clean; $('#reset').disabled = off || clean; $('#save').disabled = off || clean; paint(); }
+$('#rows').addEventListener('input', (e) => { const k = e.target.closest('.row').dataset.k; v[k] = +e.target.value; after = true; solo = ''; draw(); });
+$('#rows').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const k = b.closest('.row').dataset.k; solo = solo === k ? '' : k; draw(); if (solo) mix.play(); });
+$('#auto').onclick = () => { v = { ...BEST }; after = true; solo = ''; draw(); ui.say('Suggested amounts set'); }; $('#reset').onclick = () => { const was = { ...v }; Object.keys(v).forEach((k) => { v[k] = 0; }); solo = ''; draw(); ui.toast('All set to off', { action: 'Undo', onAction() { v = was; draw(); } }); };
+$('#ab').addEventListener('ui:change', (e) => { after = e.detail.value === 'after'; solo = ''; draw(); }); mix.change = () => { if (!mix.on && solo) { solo = ''; draw(); } playLook(); }; mix.tick = hand; seekable($('#wave')); $('#play').onclick = () => (mix.on ? mix.stop() : mix.play()); $('#save').onclick = () => { mix.stop(); ui.toast('Saved as “Customer interview, cleaned”. The original is unchanged.'); };
+if (st === 'as-recorded') Object.keys(v).forEach((k) => { v[k] = 0; }); if (st === 'only-the-echo') solo = 'echo'; playLook(); hand(0); draw(); redraw(paint, $('#wave'));
+</script>
+</body>
+</html>

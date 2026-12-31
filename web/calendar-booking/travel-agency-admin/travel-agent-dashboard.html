@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel agent dashboard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+body { background: var(--surface); }
+h1, h2, h3, p { margin: 0; }
+.late { color: var(--bad); }
+.fig { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.quiet { color: var(--text-muted); }
+
+/* This option */
+.up { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; margin-top: 12px; }
+.up > * { min-width: 0; }
+.todo .ui-list__row { min-height: 64px; }
+.todo .ui-list__end .ui-btn { min-width: 116px; }
+.what { flex: 1; min-width: 0; }
+.what b { font-weight: var(--fw-strong); }
+.what p { color: var(--text-muted); font-size: var(--fs-13); }
+.trip { all: unset; cursor: pointer; padding: 4px 0; font-weight: var(--fw-medium); }
+.trip:hover { text-decoration: underline; }
+.trip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+@media (max-width: 900px) { .up { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+@media (max-width: 560px) {
+  .todo .ui-list__row { flex-wrap: wrap; padding-block: 12px; }
+  .todo .ui-list__end { width: 100%; } .todo .ui-list__end .ui-btn { flex: 1; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1 id="head">9 things to do today</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" id="new">New trip</button></div>
+  </header>
+  <section aria-label="To do">
+    <div class="ui-figs" role="tablist" aria-label="Kind of work" id="figs"></div>
+    <div class="up"><div class="todo" id="todo"></div><div id="gbox"><div class="ui-heading" style="margin-top:12px"><h2>Guides today</h2></div><ul class="ui-list ui-list--flush" id="guides"></ul></div></div>
+  </section>
+  <div id="lower">
+    <section><div class="ui-heading"><h2>Trips away now and leaving next</h2></div><div id="trips"></div></section>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="write" aria-labelledby="wh"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="wh"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="wb"></div><div class="ui-dialog__foot" id="wf"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="make" aria-labelledby="mh"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mh">New trip</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><form id="mf"><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="m1">Who is travelling?</label><input class="ui-input" id="m1" placeholder="Marchetti family" autofocus></div><div class="ui-field"><label class="ui-label" for="m2">Where to?</label><input class="ui-input" id="m2" placeholder="Lisbon and Porto"></div><p class="ui-error" id="me" hidden></p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Make trip</button></div></form></dialog>
+<div class="ui-menu ui-menu--sheet" id="free" popover></div>
+
+<script>
+/* ---- The same data in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, date: D } = ui;
+const usd = (n) => ui.money(Math.round(n)).replace(/\.00$/, '');
+const day = (iso, year = false) => D.text(D.fromIso(iso), year);
+const week = (iso) => `${D.fromIso(iso).toLocaleDateString('en-AU', { weekday: 'short' })} ${day(iso)}`;
+const own = (d) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const KIND = {
+  flight: ['Flights', own('<path d="M10 2.5c.9 0 1.4.9 1.4 2v3.2l6 3.6v1.6l-6-1.7v3.3l1.9 1.5v1.2L10 16.3l-3.3.9v-1.2l1.9-1.5v-3.3l-6 1.7v-1.6l6-3.6V4.5c0-1.1.5-2 1.4-2z"/>')],
+  stay: ['Stays', own('<path d="M2.5 15.5v-10M2.5 12.5h15v3M17.5 12.5v-1.5a2.5 2.5 0 0 0-2.5-2.5H9v4"/><circle cx="5.8" cy="9.5" r="1.4"/>')],
+  tour: ['Tours', icon('flag')],
+  ride: ['Trains and transfers', own('<rect x="4.5" y="3" width="11" height="11" rx="2.5"/><path d="M4.5 9.5h11M7 14l-1.5 3M13 14l1.5 3"/><path d="M7.5 11.8h.01M12.5 11.8h.01"/>')],
+};
+/* One family, one trip. Net prices in euros are turned into dollars at the rate of the trip */
+const RATE = 1.65;
+const TRIP = { name: 'Portugal by train', who: 'Marchetti family', lead: 'Helena Marchetti', mail: 'helena@marchetti.example', people: 4, from: '2027-04-10', to: '2027-04-18', nights: 8, budget: 16500 };
+const DAYS = [['2027-04-10', 'Lisbon'], ['2027-04-11', 'Lisbon'], ['2027-04-12', 'Lisbon'], ['2027-04-13', 'Porto'], ['2027-04-14', 'Porto'], ['2027-04-15', 'Lagos'], ['2027-04-16', 'Lagos'], ['2027-04-17', 'Lagos'], ['2027-04-18', 'Home']];
+/* net: price of one; qty: how many; per: what one is; mk: markup in percent */
+const ITEMS = [
+  { id: 'f1', kind: 'flight', day: 0, at: '6:40 am', name: 'Flights Sydney to Lisbon, back from Faro', net: 2180, cur: 'AUD', qty: 4, per: 'person', mk: 5 },
+  { id: 'r1', kind: 'ride', day: 0, at: '3:30 pm', name: 'Car from the airport', net: 48, cur: 'EUR', qty: 1, per: 'car', mk: 15 },
+  { id: 's1', kind: 'stay', day: 0, nights: 3, name: 'Casa do Largo, family room', net: 248, cur: 'EUR', qty: 3, per: 'night', mk: 18 },
+  { id: 't1', kind: 'tour', day: 1, at: '10:00 am', name: 'Old town walk with a guide', net: 180, cur: 'EUR', qty: 1, per: 'group', mk: 25 },
+  { id: 't2', kind: 'tour', day: 2, at: '9:00 am', name: 'Day in Sintra with a guide', net: 380, cur: 'EUR', qty: 1, per: 'group', mk: 25 },
+  { id: 'r2', kind: 'ride', day: 3, at: '9:39 am', name: 'Train Lisbon to Porto', net: 26, cur: 'EUR', qty: 4, per: 'person', mk: 15 },
+  { id: 's2', kind: 'stay', day: 3, nights: 2, name: 'Hotel Ribeira Nova, two rooms', net: 224, cur: 'EUR', qty: 2, per: 'night', mk: 18 },
+  { id: 't3', kind: 'tour', day: 4, at: '2:00 pm', name: 'Tile painting workshop', net: 38, cur: 'EUR', qty: 4, per: 'person', mk: 25 },
+  { id: 'r3', kind: 'ride', day: 5, at: '11:20 am', name: 'Flight Porto to Faro, car to Lagos', net: 72, cur: 'EUR', qty: 4, per: 'person', mk: 15 },
+  { id: 's3', kind: 'stay', day: 5, nights: 3, name: 'Quinta da Praia, garden suite', net: 262, cur: 'EUR', qty: 3, per: 'night', mk: 18 },
+  { id: 't4', kind: 'tour', day: 7, at: '10:30 am', name: 'Boat to the sea caves', net: 45, cur: 'EUR', qty: 4, per: 'person', mk: 25 },
+  { id: 'r4', kind: 'ride', day: 8, at: '8:00 am', name: 'Car to Faro airport', net: 80, cur: 'EUR', qty: 1, per: 'car', mk: 15 },
+];
+const cost = (i, rate = RATE) => i.net * i.qty * (i.cur === 'EUR' ? rate : 1);
+const price = (i, rate = RATE) => cost(i, rate) * (1 + i.mk / 100);
+const GUIDES = [
+  { id: 'ines', name: 'Inês Carvalho', av: 1, langs: ['English', 'French'], base: 'Lisbon', phone: '+351 210 555 014' },
+  { id: 'rui', name: 'Rui Tavares', av: 2, langs: ['English', 'German'], base: 'Porto', phone: '+351 220 555 031' },
+  { id: 'marta', name: 'Marta Figueira', av: 3, langs: ['English', 'Spanish'], base: 'Lisbon', phone: '+351 210 555 088' },
+  { id: 'diogo', name: 'Diogo Almeida-Santos', av: 4, langs: ['English'], base: 'Lagos', phone: '+351 282 555 046' },
+  { id: 'nuria', name: 'Núria Casals', av: 5, langs: ['English', 'French', 'Spanish'], base: 'Seville', phone: '+34 955 550 127' },
+  { id: 'tomas', name: 'Tomás Reyes', av: 6, langs: ['German', 'Spanish'], base: 'Seville', phone: '+34 955 550 163' },
+];
+const initials = (n) => n.split(/[\s-]+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+
+/* ---- This option ---- */
+const TODO = [
+  { id: 1, kind: 'guide', who: 'Seville and Córdoba, 14 people', line: 'Starts tomorrow and has no guide', late: true, btn: 'Choose guide', trip: 2, busy: 'Seville and Córdoba from tomorrow' },
+  { id: 2, kind: 'enquiry', who: 'Tobias Lindqvist-Reyes', line: 'Andalusia for a 60th birthday, 6 people', when: 'Waiting 2 days', late: true, btn: 'Answer', said: 'Hello, my father turns 60 in May and we would like a week in Andalusia for six of us. Horses, good food, not too much driving. Is that something you do?', text: 'Hello Tobias,\n\nA week in Andalusia for six is something we do often, and May is a lovely month for it. May I call you today or tomorrow to hear which days suit you and what you would like to spend?\n\nKind regards,\nLindgate Travel' },
+  { id: 3, kind: 'pay', who: 'Whitford party', line: 'Porto and the Douro, leaves 16 Jan', when: '$6,480 is 5 days late', late: true, btn: 'Remind', text: 'Hello Joy,\n\nThe rest of the payment for your trip to Porto, $6,480, was due on 23 December. You leave on 16 January, and we send the tickets as soon as it is here.\n\nPay here: pay.lindgate.example/whitford\n\nKind regards,\nLindgate Travel' },
+  { id: 4, kind: 'offer', who: 'Yusuf and Amal Haddad', line: 'Morocco by train, $11,240', when: 'Offer ends today', btn: 'Follow up', text: 'Hello Amal,\n\nOur offer for Morocco by train holds until tonight. After that we have to ask the hotels again. Shall I keep the rooms for you, or would you like to change something first?\n\nKind regards,\nLindgate Travel' },
+  { id: 5, kind: 'enquiry', who: 'Helena Marchetti', line: 'Portugal by train, 2 adults and 2 children', when: 'Today, 8:12 am', btn: 'Answer', said: 'Hi, we are two adults and two children (9 and 12) and would like to see Portugal by train in the April holidays, 10 to 18 April. Beach at the end please. We have about $16,500.', text: 'Hello Helena,\n\nPortugal by train works very well with children, and with the beach at the end. I will send you a plan with a price by tomorrow evening.\n\nKind regards,\nLindgate Travel' },
+  { id: 6, kind: 'enquiry', who: 'Ruth Abernathy', line: 'Walking week in Madeira, alone', when: 'Today, 7:40 am', btn: 'Answer', said: 'I would like to walk the levadas in March, about a week, with my luggage carried from place to place. I travel alone.', text: 'Hello Ruth,\n\nWe can plan that for you, with your luggage carried ahead each day. Which week in March suits you best?\n\nKind regards,\nLindgate Travel' },
+  { id: 9, kind: 'guide', who: 'Lisbon for families, 12 people', line: 'Starts Mon 4 Jan and has no guide', btn: 'Choose guide', trip: 3 },
+  { id: 7, kind: 'offer', who: 'Priyanka Devarajan', line: 'Long weekend in Lisbon, $2,890', when: 'Offer ends Wednesday', btn: 'Follow up', text: 'Hello Priyanka,\n\nHave you had time to look at the weekend in Lisbon? The offer holds until Wednesday.\n\nKind regards,\nLindgate Travel' },
+  { id: 8, kind: 'pay', who: 'Okafor and Daughters', line: 'Staff trip to Madrid, leaves 5 Feb', when: '$9,150 due Thursday', btn: 'Remind', text: 'Hello Chidi,\n\nThe rest of the payment for the staff trip to Madrid, $9,150, is due on Thursday, 31 December.\n\nPay here: pay.lindgate.example/okafor\n\nKind regards,\nLindgate Travel' },
+];
+const TABS = [['all', 'All'], ['enquiry', 'New enquiries'], ['offer', 'Offers ending'], ['pay', 'Payments due'], ['guide', 'Tours without a guide']];
+const TRIPS = [
+  { name: 'Lisbon and Sintra, small group', from: '2026-12-26', to: '2026-12-31', n: 11, guide: 'Inês Carvalho', money: 'Paid', away: true, tel: '+61 2 5550 0114' },
+  { name: 'Prasad and Nowak honeymoon', from: '2026-12-27', to: '2027-01-06', n: 2, guide: '', money: 'Paid', away: true, tel: '+61 2 5550 0178' },
+  { name: 'Seville and Córdoba, small group', from: '2026-12-29', to: '2027-01-03', n: 14, guide: null, money: 'Paid', tour: true, tel: '+61 2 5550 0131' },
+  { name: 'Lisbon for families, small group', from: '2027-01-04', to: '2027-01-06', n: 12, guide: null, money: 'Paid', tel: '+61 2 5550 0166' },
+  { name: 'Porto and the Douro, Whitford party', from: '2027-01-16', to: '2027-01-24', n: 5, guide: 'Rui Tavares', money: '$6,480 late', late: true, tel: '+61 2 5550 0190' },
+  { name: 'Algarve on foot, small group', from: '2027-01-03', to: '2027-01-07', n: 9, guide: 'Diogo Almeida-Santos', money: 'Paid', tel: '+61 2 5550 0102' },
+];
+const NOW = { ines: ['Lisbon and Sintra', false], rui: ['Free until 2 Jan', true], marta: ['Free until 9 Jan', true], diogo: ['Free until 3 Jan', true], nuria: ['Free from today', true], tomas: ['On holiday until 4 Jan', false] };
+const FIT = { 1: { nuria: 'Lives in Seville, speaks English', marta: 'Lives in Lisbon, speaks English' }, 9: { ines: 'Lives in Lisbon, speaks French', nuria: 'Lives in Seville, speaks French' } };
+let tab = 'all', more = false, list = ui.state === 'all-done' || ui.state === 'new-agency' ? [] : [...TODO];
+
+function draw() {
+  const n = (k) => list.filter((t) => k === 'all' || t.kind === k).length;
+  $('#head').textContent = list.length ? `${list.length} ${list.length === 1 ? 'thing' : 'things'} to do today` : ui.state === 'new-agency' ? 'Welcome to Lindgate Travel' : 'Nothing left to do today';
+  if (!$('#figs').children.length) $('#figs').innerHTML = TABS.map(([k, t]) => `<button class="ui-fig" role="tab" data-value="${k}" aria-controls="todo" aria-selected="${k === tab}"><b></b><span>${t}</span></button>`).join('');
+  $$('#figs .ui-fig').forEach((b) => { $('b', b).textContent = n(b.dataset.value); });
+  const rows = list.filter((t) => tab === 'all' || t.kind === tab);
+  const cut = !more && rows.length > 6 ? 5 : rows.length;
+  $('#todo').innerHTML = rows.length ? `<ul class="ui-list ui-list--flush">${rows.slice(0, cut).map((t) => `<li><div class="ui-list__row"><div class="what"><b>${esc(t.who)}</b><p>${t.when ? `<span class="${t.late ? 'late' : ''}">${t.when}</span>. ` : ''}${t.when ? esc(t.line) : `<span class="${t.late ? 'late' : ''}">${esc(t.line)}</span>`}</p></div><span class="ui-list__end"><button class="ui-btn ${t === list[0] ? 'ui-btn--primary' : ''}" data-do="${t.id}" ${t.kind === 'guide' ? 'aria-haspopup="menu"' : ''} aria-label="${t.btn}: ${esc(t.who)}">${t.btn}</button></span></div></li>`).join('')}</ul>${cut < rows.length ? `<button class="ui-btn ui-btn--ghost" id="more" style="margin-top:8px">Show ${rows.length - cut} more</button>` : ''}`
+    : `<p class="quiet" style="padding:20px 0">${ui.state === 'new-agency' ? 'New enquiries, offers that end and late payments turn up here.' : 'Done. New work turns up here by itself.'}</p>`;
+}
+function drawTrips() {
+  if (ui.state === 'new-agency') { $('#lower').innerHTML = `<div class="ui-empty"><i data-ui-art="calendar"></i><h3>No trips yet</h3><p>Make the first one, or put the enquiry form on your website and wait for a message.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" onclick="ui.open('make', this)">New trip</button></div></div>`; $('#new').hidden = true; $('#gbox').hidden = true; return; }
+  const next = TRIPS.map((t, i) => [t, i]).sort((a, b) => a[0].from < b[0].from ? -1 : 1);
+  const row = (t, i) => `<tr><td data-m="title"><button class="trip" data-trip="${i}">${esc(t.name)}</button></td><td data-m="meta" class="fig">${day(t.from)} to ${day(t.to)}</td><td class="is-num">${t.n}</td><td data-m="meta-end">${t.guide === null ? '<span class="late">No guide</span>' : esc(t.guide || 'No guide needed')}</td><td data-m="end" class="is-num"><span class="${t.late ? 'late' : 'quiet'}">${t.money}</span></td></tr>`;
+  $('#trips').innerHTML = `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Trip</th><th>Dates</th><th class="is-num">People</th><th>Guide</th><th class="is-num">Payment</th></tr></thead><tbody><tr class="ui-table__group"><td colspan="5"><b>Away now</b> 13 people</td></tr>${TRIPS.map((t, i) => t.away ? row(t, i) : '').join('')}<tr class="ui-table__group"><td colspan="5"><b>Leaving next</b></td></tr>${next.map(([t, i]) => t.away ? '' : row(t, i)).join('')}</tbody></table></div>`;
+  $('#guides').innerHTML = GUIDES.map((g) => `<li><div class="ui-list__row"><span class="ui-avatar ui-avatar--${g.av}">${initials(g.name)}</span><span class="ui-two"><span>${esc(g.name)}</span><small>${NOW[g.id][0]}</small></span></div></li>`).join('');
+}
+function done(t, words, undo) {
+  const at = list.indexOf(t); if (at < 0) return;
+  list.splice(at, 1); draw(); ui.settle($('#todo'));
+  ($$('[data-do]')[Math.min(at, $$('[data-do]').length - 1)] || $('#new')).focus();
+  ui.toast(words, { action: 'Undo', onAction() { list.splice(at, 0, t); if (undo) undo(); draw(); } });
+}
+$('#figs').addEventListener('ui:change', (e) => { tab = e.detail.value; draw(); });
+$('#todo').onclick = (e) => {
+  if (e.target.closest('#more')) { more = true; draw(); $$('[data-do]')[5].focus(); return; }
+  const b = e.target.closest('[data-do]'); if (!b) return;
+  const t = list.find((x) => x.id == b.dataset.do);
+  if (t.kind === 'guide') {
+    $('#free').innerHTML = `<div class="ui-menu__label">Free ${day(TRIPS[t.trip].from)} to ${day(TRIPS[t.trip].to)}</div>${Object.keys(FIT[t.id]).map((id) => { const g = GUIDES.find((x) => x.id === id); return `<button class="ui-menu__item" data-g="${id}"><span class="ui-two"><span>${esc(g.name)}</span><small>${FIT[t.id][id]}</small></span></button>`; }).join('')}`;
+    $('#free').onclick = (ev) => {
+      const g = ev.target.closest('[data-g]'); if (!g) return;
+      const who = GUIDES.find((x) => x.id === g.dataset.g), old = NOW[who.id];
+      ui.hide($('#free')); const trip = TRIPS[t.trip]; trip.guide = who.name; if (t.busy) NOW[who.id] = [t.busy, false]; drawTrips();
+      done(t, `${who.name} leads ${trip.name.split(',')[0]}`, () => { trip.guide = null; NOW[who.id] = old; drawTrips(); });
+    };
+    ui.open('free', b); return;
+  }
+  $('#wh').textContent = `${t.btn === 'Remind' ? 'Remind' : t.btn === 'Answer' ? 'Answer' : 'Follow up with'} ${t.who}`;
+  $('#wb').innerHTML = `${t.said ? `<div><p class="ui-small quiet">${t.when}</p><p style="margin-top:4px">${esc(t.said)}</p></div>` : `<p class="quiet">${esc(t.line)}. ${t.when}.</p>`}<div class="ui-field"><label class="ui-label" for="msg">Your message</label><textarea class="ui-textarea" id="msg" rows="11">${esc(t.text)}</textarea><p class="ui-error" id="merr" hidden>Write a message first</p></div>`;
+  $('#wf').innerHTML = `${t.kind === 'enquiry' ? '<button class="ui-btn is-start" id="plan">Plan the trip</button>' : ''}<button class="ui-btn ui-btn--primary" id="send">Send</button>`;
+  $('#send').onclick = () => { if (!$('#msg').value.trim()) { $('#merr').hidden = false; $('#msg').setAttribute('aria-invalid', 'true'); $('#msg').focus(); return; } ui.close('write'); done(t, `Sent to ${t.who}`); };
+  if ($('#plan')) $('#plan').onclick = () => { ui.close('write'); done(t, `Draft trip made for ${t.who}`); };
+  ui.open('write', b);
+};
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-trip]'); if (!b) return;
+  const t = TRIPS[b.dataset.trip];
+  $('#wh').textContent = t.name;
+  $('#wb').innerHTML = `<dl class="ui-dl"><dt>Dates</dt><dd>${day(t.from)} to ${day(t.to)}</dd><dt>People</dt><dd>${t.n}</dd><dt>Guide</dt><dd>${t.guide === null ? '<span class="late">Nobody yet</span>' : esc(t.guide || 'Not needed')}</dd><dt>Payment</dt><dd class="${t.late ? 'late' : ''}">${t.money}</dd><dt>Phone on the trip</dt><dd class="fig">${t.tel}</dd></dl>`;
+  $('#wf').innerHTML = '<button class="ui-btn" data-ui-close>Close</button>';
+  ui.open('write', b);
+});
+$('#new').onclick = (e) => ui.open('make', e.currentTarget);
+$('#mf').onsubmit = (e) => {
+  e.preventDefault(); const a = $('#m1').value.trim(), b = $('#m2').value.trim();
+  if (!a || !b) { $('#me').hidden = false; $('#me').textContent = a ? 'Say where the trip goes' : 'Say who is travelling'; $(a ? '#m2' : '#m1').focus(); return; }
+  $('#me').hidden = true; ui.close('make'); ui.toast(`Draft made: ${b} for ${a}`, { kind: 'good' }); e.target.reset();
+};
+draw(); drawTrips();
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose one of a few amounts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); border: 0; margin: 0; padding: 0; }
+.offer { position: relative; display: block; padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); cursor: pointer; }
+.offer:hover { background: var(--wash-1); }
+.offer:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--surface); }
+.offer .ui-radio { position: absolute; top: var(--sp-5); right: var(--sp-5); }
+.offer__sum { display: block; font-size: var(--fs-32); line-height: 1.15; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.offer__why { display: block; min-height: 2.9em; margin-top: var(--sp-1); }
+.offer dl { margin: var(--sp-4) 0 0; display: grid; gap: var(--sp-2); }
+.offer dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-3); }
+.offer dt { color: var(--text-muted); } .offer dd { margin: 0; font-variant-numeric: tabular-nums; }
+.offer dl div:first-child dd { font-weight: var(--fw-strong); }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-5); }
+.go p { flex: 1 1 260px; margin: 0; }
+.done { max-width: 560px; }
+@media (max-width: 760px) {
+  .offers { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+  .offer { padding: var(--sp-4); } .offer .ui-radio { top: var(--sp-4); right: var(--sp-4); }
+  .offer__sum { font-size: var(--fs-24); } .offer__why { min-height: 0; padding-right: var(--sp-8); }
+  .offer:not(:has(:checked)) dl div:nth-child(n+3) { display: none; }
+  .go .ui-btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div data-ui-when="default review" class="ui-stack ui-stack--lg">
+    <header class="ui-pagehead">
+      <div class="ui-pagehead__title"><h1>Get up to $35,000 for Marlow Home</h1></div>
+      <p class="ui-pagehead__lead">One fee, fixed today. You pay it back with a share of each day’s sales.</p>
+    </header>
+    <fieldset class="offers" id="offers"><legend class="ui-sr">Amount</legend></fieldset>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="next" data-ui-dialog="review">Review $10,000</button>
+      <p class="ui-small ui-muted">Nothing is agreed yet. The offer is open until 27 January.</p></div>
+  </div>
+  <div data-ui-when="accepted" hidden class="done ui-stack ui-stack--lg">
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1" id="ok-h"></h1></div>
+      <p class="ui-pagehead__lead">It should reach your account ending 4471 on Wednesday 30 December.</p></header>
+    <ol class="ui-timeline"><li class="is-done"><span>You accepted</span><time>Today</time></li><li class="is-now"><b>Money sent to your bank</b><time>By Wed 30 December</time></li><li class="is-next"><span id="ok-first"></span><time>From Thu 31 December</time></li><li class="is-next"><span id="ok-last"></span><time id="ok-when"></time></li></ol>
+    <div class="ui-row ui-row--wrap"><button class="ui-btn" id="undo">Cancel the advance</button><span class="ui-small ui-muted">Possible until the money is sent, today at 5 pm.</span></div>
+  </div>
+  <div data-ui-when="no-offer" hidden class="done ui-stack ui-stack--lg">
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>No offer for you yet</h1></div><p class="ui-pagehead__lead">We look again every night. You do not need to apply, and this does not touch your credit file.</p></header>
+    <dl class="ui-dl ui-dl--rows"><div><dt>6 months of sales here</dt><dd>4 so far</dd></div><div><dt>$5,000 or more in sales a month</dt><dd>$6,240, enough</dd></div><div><dt>Business and bank details confirmed</dt><dd>Done</dd></div></dl>
+    <p>With steady sales, the earliest day is <b>1 March 2027</b>. <button class="ui-btn" id="tell">Email me when there is an offer</button></p>
+  </div>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Rates and fees are examples, not an offer.</footer>
+<dialog class="ui-dialog ui-dialog--sheet" id="review" aria-labelledby="rv-h"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rv-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack">
+    <dl class="ui-totals" id="rv-sum"></dl>
+    <ul class="ui-stack ui-stack--sm" id="rv-facts" style="margin:0;padding-left:var(--sp-5)"></ul>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="agree" aria-describedby="agree-e"><span>I have read the <a class="ui-link" href="#agreement" id="agr">agreement</a> and may sign for Marlow Home</span></label>
+    <p class="ui-error" id="agree-e" hidden><i data-ui-icon="alert sm"></i><span>Tick this first</span></p>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Back</button><button class="ui-btn ui-btn--primary" id="accept"></button></div>
+</dialog>
+<script>
+const $ = s => document.querySelector(s), day = 1300;
+const m = n => ui.money(n).replace('.00', ''), long = d => d.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+const offers = [
+  { get: 10000, fee: 900, share: 8, why: 'Covers your usual stock order, about $9,600' },
+  { get: 20000, fee: 2200, share: 10, why: 'Two stock orders, or one and a season of ads' },
+  { get: 35000, fee: 4550, share: 14, why: 'The most we can offer today' }];
+offers.forEach(o => { o.back = o.get + o.fee; o.days = Math.ceil(o.back / (day * o.share / 100)); o.months = Math.max(1, Math.round(o.days / 30.4 * 2) / 2); });
+const yearly = o => { const p = day * o.share / 100, n = o.back / p; let a = 1e-6, b = .02; for (let i = 0; i < 60; i++) { const r = (a + b) / 2; p * (1 - (1 + r) ** -n) / r > o.get ? a = r : b = r; } return Math.round(a * 365 * 100); };
+const mon = o => `about ${String(o.months).replace('.5', '½')} months`;
+let o = offers[0];
+$('#offers').insertAdjacentHTML('beforeend', offers.map((x, i) => `<label class="offer"><input class="ui-radio ui-radio--lg" type="radio" name="offer" value="${i}" ${i ? '' : 'checked'}>
+  <b class="offer__sum">${m(x.get)}</b><span class="offer__why ui-small ui-muted">${x.why}</span>
+  <dl><div><dt>Fee</dt><dd>${m(x.fee)}</dd></div><div><dt>You pay back</dt><dd>${m(x.back)}</dd></div><div><dt>Share of sales</dt><dd>${x.share}%</dd></div><div><dt>Paid back in</dt><dd>${mon(x)}</dd></div></dl></label>`).join(''));
+function draw() {
+  $('#next').textContent = `Review ${m(o.get)}`;
+  $('#rv-h').textContent = `Take ${m(o.get)}?`;
+  $('#rv-sum').innerHTML = `<dt>You get</dt><dd>${ui.money(o.get)}</dd><dt>Fee</dt><dd>${ui.money(o.fee)}</dd><div class="ui-totals__sum"><dt>You pay back</dt><dd>${ui.money(o.back)}</dd></div>`;
+  $('#rv-facts').innerHTML = `<li><b>${o.share}% of every day’s sales</b> until it is paid. On a normal day that is ${m(day * o.share / 100)}. No sales, no payment.</li><li><b>Paid back in ${mon(o)}</b> if sales stay as they are. At least 30% within 6 months.</li><li>For this time it costs as much as a loan at <b>about ${yearly(o)}% a year</b>. Paying early does not lower the fee.</li>`;
+  $('#accept').textContent = `Take ${m(o.get)}`;
+  $('#ok-h').textContent = `${m(o.get)} is on its way`;
+  $('#ok-first').textContent = `${o.share}% of each day’s sales goes to paying it back`;
+  $('#ok-last').textContent = `All ${m(o.back)} paid back`;
+  $('#ok-when').textContent = `About ${long(ui.date.addDays(ui.date.today(), 3 + o.days)).replace(/^\d+ /, '')}`;
+}
+draw();
+$('#offers').addEventListener('change', e => { o = offers[e.target.value]; draw(); });
+$('#agree').addEventListener('change', e => { if (e.target.checked) { $('#agree-e').hidden = true; e.target.removeAttribute('aria-invalid'); } });
+$('#agr').onclick = e => { e.preventDefault(); ui.toast('The agreement opens as a PDF here'); };
+$('#accept').onclick = () => {
+  if (!$('#agree').checked) { $('#agree-e').hidden = false; $('#agree').setAttribute('aria-invalid', 'true'); $('#agree').focus(); return; }
+  $('#accept').setAttribute('aria-busy', 'true');
+  setTimeout(() => { $('#accept').removeAttribute('aria-busy'); ui.close('review'); ui.setState('accepted'); setTimeout(() => $('#ok-h').focus(), 50); }, 700);
+};
+$('#undo').onclick = () => { $('#agree').checked = false; ui.setState('default'); $('#next').focus(); ui.toast('Cancelled. No money was sent.'); };
+$('#tell').onclick = e => { e.target.textContent = 'We will email you'; e.target.setAttribute('aria-disabled', 'true'); e.target.classList.add('ui-btn--done'); };
+addEventListener('load', () => { if (ui.state === 'review') ui.open('review'); });
+</script>
+</body>
+</html>

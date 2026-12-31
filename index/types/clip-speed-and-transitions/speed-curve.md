@@ -75,3 +75,4 @@ Curve right under the film, ready-made curves below it. Points are drawn small w
 
 - [Speed ramp in parts on the clip](https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions/speed-ramp-parts.md): The clip is split into parts, each with its speed. Pull a part longer and it plays slower.
 - [Speed buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions/speed-buttons.md): One speed for the whole clip: press 0.5×, 1× or 2×, or type how long it should last.
+- Alternative to [Beat markers that cuts snap to](https://mj1618.github.io/handfeel-ux-atlas/index/types/automatic-video-cuts/beat-markers-cuts-snap-to.md) in Automatic video cuts: The program marks the beats in the music. Drag a cut near one and it sticks.

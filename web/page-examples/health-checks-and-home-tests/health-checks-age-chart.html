@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health checks on an age chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; } [hidden] { display: none !important; }
+h1 { font-size: 28px; line-height: 34px; font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; } .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+.pg { max-width: 760px; margin: 0 auto; padding: 32px 24px; display: grid; gap: 24px; } .pg > * { min-width: 0; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .end { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+@media (max-width: 640px) { h1 { font-size: 24px; line-height: 30px; } .pg { padding: 20px 16px 24px; gap: 20px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+.pg { max-width: 1000px; } .hd { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .hd h1 { font-size: 32px; line-height: 40px; } .ch { --nm: 180px; display: grid; } .rw { display: grid; grid-template-columns: var(--nm) minmax(0, 1fr); align-items: center; min-height: 44px; } .tr { position: relative; height: 44px; background: linear-gradient(var(--line), var(--line)) 0 100% / 100% 1px no-repeat; } .tr::after { content: ""; position: absolute; inset: 0 auto 0 calc(var(--x) * 1%); width: 2px; margin-left: -1px; background: var(--text); }
+.br { position: absolute; z-index: 1; top: 8px; bottom: 9px; border-radius: 6px; background: var(--surface-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 27px; padding: 0 10px; white-space: nowrap; overflow: hidden; } .on .br.hit { background: var(--primary); color: var(--on-primary); font-weight: var(--fw-medium); } .br.ask { background: none; border: 1px dashed var(--line-press); line-height: 25px; } .on .br.ask.hit { background: var(--wash-accent); color: var(--text); border-color: var(--accent); } .rw:not(.on) .nm { color: var(--text-muted); } .rw.on .nm { font-weight: var(--fw-strong); }
+.ax { position: relative; height: 24px; font-size: var(--fs-13); color: var(--text-muted); } .ax span { position: absolute; transform: translateX(-50%); } .ax span:first-child { transform: none; } .ax span:last-child { transform: translateX(-100%); } .sl { position: relative; } .sl input { width: calc(100% + 20px); margin: 0 -10px; display: block; } .nx { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 16px; } .key { display: inline-block; width: 28px; height: 14px; border-radius: 4px; border: 1px dashed var(--line-press); vertical-align: -2px; margin-right: 6px; }
+@media (max-width: 640px) { .hd h1 { font-size: 26px; line-height: 32px; } .rw { grid-template-columns: minmax(0, 1fr); } .rw .nm { font-size: var(--fs-13); padding-top: 6px; } .tr { height: 34px; } .br { top: 2px; bottom: 6px; line-height: 26px; padding: 0 8px; } .br.ask { line-height: 24px; } .sl .nm { display: none; } }
+</style>
+</head>
+<body>
+<main class="pg"><header class="hd"><h1 id="h" aria-live="polite"></h1><div class="ui-segment" role="group" aria-label="Sex at birth" id="sex"><button aria-pressed="true" data-value="f">Female</button><button aria-pressed="false" data-value="m">Male</button></div></header>
+  <div class="ch" id="ch"><div class="rw sl"><label class="nm" for="age"><b>Your age</b></label><input class="ui-range" type="range" id="age" min="18" max="90" value="52" aria-label="Your age"></div><div id="rows" role="list"></div><div class="rw"><span></span><div class="ax" id="ax" aria-hidden="true"></div></div></div>
+  <div class="nx"><p id="next"></p><button class="ui-btn" id="rem"><i data-ui-icon="bell"></i>Remind me</button></div>
+  <p class="end"><span class="key" aria-hidden="true"></span>Talk to a doctor first. For people without symptoms, in Australia. General information, not medical advice.</p></main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon } = ui, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+/* Who should have which check. from and to are ages, ask is when to talk to a doctor about it, every is in years */
+const CHECKS = [
+  { id: 'bowel', n: 'Bowel cancer test', how: 'A free kit you use at home', act: 'Order the kit', from: 50, to: 74, ask: [[45, 49]], every: 2 },
+  { id: 'heart', n: 'Heart health check', how: 'Blood pressure, cholesterol and blood sugar, 20 minutes at your doctor', act: 'Book', from: 45, to: 79, every: 0 },
+  { id: 'breast', n: 'Breast X-ray', how: 'At a breast screening clinic', act: 'Book', from: 50, to: 74, ask: [[40, 49], [75, 90]], every: 2, sex: 'f' },
+  { id: 'cervix', n: 'Cervical screening', how: 'A swab at your doctor', act: 'Book', from: 25, to: 74, every: 5, sex: 'f' },
+  { id: 'lung', n: 'Lung scan', how: 'If you smoked 20 a day for 30 years', act: 'Ask your doctor', from: 50, to: 70, every: 2, smoke: true },
+  { id: 'bp', n: 'Blood pressure', how: 'At your doctor or pharmacy', act: 'Book', from: 18, to: 90, every: (a) => (a < 40 ? 2 : 1) },
+  { id: 'teeth', n: 'Teeth', how: 'Check and clean at the dentist', act: 'Book', from: 18, to: 90, every: 1 },
+  { id: 'eyes', n: 'Eyes', how: 'At an optometrist', act: 'Book', from: 18, to: 90, every: (a) => (a > 65 ? 1 : 2) }];
+const years = (c, a) => (typeof c.every === 'function' ? c.every(a) : c.every), often = (c, a) => { const y = years(c, a); return y === 0 ? 'Ask how often' : y === 1 ? 'Every year' : `Every ${y} years`; };
+/* ---- this option ---- */
+const s = ui.state, lo = 18, hi = 90, pc = (a) => (a - lo) / (hi - lo) * 100; let sex = s === 'male-70' ? 'm' : 'f', age = { 'age-24': 24, 'male-70': 70, 'age-45': 45 }[s] || 52;
+$('#ax').innerHTML = [18, 30, 40, 50, 60, 70, 80, 90].map((a) => `<span style="left:${pc(a)}%">${a}</span>`).join('');
+/* A check whose rhythm changes with age is drawn as two bars */
+const parts = (c) => [...(c.ask || []).map(([a, b]) => [a, b, 1]), ...(c.id === 'bp' ? [[18, 39, 0], [40, 90, 0]] : c.id === 'eyes' ? [[18, 65, 0], [66, 90, 0]] : [[c.from, c.to, 0]])];
+const rows = () => { $('#rows').innerHTML = CHECKS.filter((c) => !c.sex || c.sex === sex).map((c) => `<div class="rw" role="listitem" data-c="${c.id}"><span class="nm">${c.n}</span><div class="tr">${parts(c).map(([a, b, q]) => `<span class="br ${q ? 'ask' : ''}" data-a="${a}" data-b="${b}" style="left:${pc(a)}%;width:calc(${pc(Math.min(b + 1, hi)) - pc(a)}% - 2px)" title="${a} to ${b}">${q ? (b - a > 8 ? 'Ask' : '') : c.id === 'lung' ? 'Smokers' : c.id === 'heart' ? 'Ask how often' : often(c, a)}</span>`).join('')}</div></div>`).join(''); };
+const draw = () => { $('#ch').style.setProperty('--x', pc(age)); let n = 0; $$('#rows .rw').forEach((r) => { let on = false; $$('.br', r).forEach((b) => { const hit = age >= +b.dataset.a && age <= +b.dataset.b; b.classList.toggle('hit', hit); if (hit) { on = true; if (!b.classList.contains('ask') && r.dataset.c !== 'lung') n++; } }); r.classList.toggle('on', on); });
+  $('#h').textContent = `At ${age}: ${n} checks`; $('#age').setAttribute('aria-valuetext', `${age} years, ${n} checks`);
+  const ev = CHECKS.filter((c) => !c.sex || c.sex === sex).flatMap((c) => [[c.from, `${c.n} starts`], [c.to < hi ? c.to + 1 : 999, `${c.n} ends`]]).filter(([a]) => a > age && a < 999).sort((x, y) => x[0] - y[0]); const f = ev.filter((e) => e[0] === ev[0]?.[0]); $('#next').innerHTML = f.length ? `<b>Next change at ${f[0][0]}</b><br><span class="ui-muted">${f.map((e) => e[1]).join('. ')}</span>` : '<b>No more changes</b><br><span class="ui-muted">Talk with your doctor about what is still useful</span>'; $('#rem').hidden = !f.length; $('#rem').dataset.y = f.length ? 2026 + f[0][0] - age : ''; };
+$('#age').value = age; $('#age').addEventListener('input', (e) => { age = +e.target.value; draw(); }); $('#sex').addEventListener('ui:change', (e) => { sex = e.detail.value; rows(); draw(); }); $$('#sex button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === sex));
+$('#rows').addEventListener('click', (e) => { const t = e.target.closest('.tr'); if (!t) return; const r = t.getBoundingClientRect(); age = Math.round(lo + (e.clientX - r.left) / r.width * (hi - lo)); $('#age').value = age; $('#age').dispatchEvent(new Event('input', { bubbles: true })); });
+$('#rem').addEventListener('click', () => ui.toast(`We write to you in ${$('#rem').dataset.y}`)); rows(); draw();
+</script>
+</body>
+</html>

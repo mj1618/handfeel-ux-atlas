@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-03-08">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leave a course, with what it costs by date</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+main { box-sizing: border-box; max-width: 960px; margin: 0 auto; padding: 40px 24px 88px; display: flex; flex-direction: column; gap: 24px; } p, h1, h2 { margin: 0; }
+  .pick { max-width: 420px; } h1 { font-size: 32px; line-height: 1.2; font-weight: 600; letter-spacing: -.02em; overflow-wrap: anywhere; } .lead { margin-top: 8px; font-size: 16px; line-height: 1.5; }
+  .when { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; } .when li { padding: 16px 20px 20px; border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; gap: 4px; } .when li + li { border-left: 0; } .when li:first-child { border-radius: var(--r-lg) 0 0 var(--r-lg); } .when li:last-child { border-radius: 0 var(--r-lg) var(--r-lg) 0; }
+  .when .now { outline: 2px solid var(--accent); outline-offset: -1px; z-index: 1; } .when .past { background: var(--surface-2); } .when b { font-size: 24px; line-height: 1.25; font-weight: 600; font-variant-numeric: tabular-nums; } .past b, .past span { color: var(--text-muted); } .tag { min-height: 20px; font-size: var(--fs-13); font-weight: 600; color: var(--accent); } .day { font-weight: 600; }
+  .end { font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 719px) { main { padding: 24px 16px 88px; } h1 { font-size: 24px; } .when { grid-template-columns: 1fr; } .when li, .when li + li { border: 1px solid var(--line); border-radius: 0 !important; margin-top: -1px; padding: 12px 16px; } .when li:not(.now) .tag { display: none; } .acts .ui-btn { flex: 1 1 100%; } }
+  [tabindex="-1"]:focus-visible { outline: none; } /* takes the focus only so that it is read out */
+</style>
+</head>
+<body>
+<main>
+  <div id="ask" class="ui-stack ui-stack--lg">
+    <div class="ui-field pick"><label class="ui-label" for="c">Course to leave</label><span class="ui-select"><select id="c"></select></span></div>
+    <div><h1 id="h"></h1><p class="lead" id="lead"></p></div>
+    <ol class="when" id="when" aria-label="What it costs, by date"></ol>
+    <div class="ui-row ui-row--wrap acts" id="acts"></div>
+  </div>
+  <div id="done" class="ui-stack ui-stack--lg" hidden><div><h1 id="dh" tabindex="-1"></h1><p class="lead" id="dl"></p></div><dl class="ui-dl ui-dl--rows" id="dd"></dl><div class="ui-row ui-row--wrap acts"><button class="ui-btn ui-btn--lg" id="back" type="button"><i data-ui-icon="undo"></i>Take my place back</button></div></div>
+  <p class="end">Example college. Its dates, prices and rules are invented.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="late" data-ui-strict><form id="lf"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Ask to leave late</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p>The student office decides within 5 working days. You stay in the course until then.</p><div class="ui-field"><label class="ui-label" for="why">What happened?</label><textarea class="ui-textarea" id="why" autofocus aria-describedby="whye"></textarea><p class="ui-error" id="whye" hidden><i data-ui-icon="alert sm"></i><span>Write a sentence about what happened</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send request</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), D = ui.date, day = iso => D.fromIso(iso);
+const C = [{ id: 'STA110', n: 'Business Statistics', fee: 1320, free: '2027-03-19', w: '2027-04-23' }, { id: 'ACC201', n: 'Financial Accounting', fee: 1480, free: '2027-03-19', w: '2027-04-23' }, { id: 'MKT105', n: 'Marketing Basics', fee: 1320, free: '2027-03-19', w: '2027-04-23' }, { id: 'SKL100', n: 'Study Skills, short course', fee: 390, free: '2027-03-10', w: '2027-03-19' }];
+const txt = d => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`, money = n => ui.money(n).replace('.00', '');
+let today, sent = false;
+$('#c').innerHTML = C.map(c => `<option value="${c.id}">${c.n}</option>`).join('');
+const cur = () => C.find(c => c.id === $('#c').value), phase = c => today <= day(c.free) ? 0 : today <= day(c.w) ? 1 : 2, left = iso => Math.round((day(iso) - today) / 864e5);
+function face() {
+  const c = cur(), p = phase(c), n = left(p ? c.w : c.free), days = n === 0 ? 'Today is the last day.' : `${n} day${n > 1 ? 's' : ''} left to decide.`;
+  $('#h').textContent = [`Leave by ${txt(day(c.free))} and pay nothing`, `Leaving now costs ${money(c.fee)}`, `The last day to leave was ${txt(day(c.w))}`][p];
+  $('#lead').textContent = [`All ${money(c.fee)} comes back, and the course never shows on your record. ${days}`, `The free days ended on ${txt(day(c.free))}. Until ${txt(day(c.w))} you can still leave without a fail. ${days}`, 'If you stop now, it counts as a fail. If something serious happened, ask to leave late.'][p];
+  const cells = [[`Until ${txt(day(c.free))}`, `${money(c.fee)} back`, 'Not on your record'], [`Until ${txt(day(c.w))}`, 'No money back', '“Withdrawn” on your record. Your average stays the same.'], [`After ${txt(day(c.w))}`, 'No money back', '“Fail” on your record. It lowers your average.']];
+  $('#when').innerHTML = cells.map(([d, b, s], i) => `<li class="${i === p ? 'now' : i < p ? 'past' : ''}"${i === p ? ' aria-current="step"' : ''}><span class="tag">${i === p ? `Today, ${txt(today)}` : i < p ? 'Over' : ''}</span><span class="day">${d}</span><b>${b}</b><span>${s}</span></li>`).join('');
+  $('#acts').innerHTML = p === 2 ? (sent ? '<div class="ui-alert ui-alert--good" role="status"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Request sent</p><p>You stay in the course until the student office answers, by Mon 10 May.</p></div></div>' : '<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-ui-dialog="late">Ask to leave late</button>') : `<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--wrap" id="go" type="button">${p ? 'Leave without money back' : `Leave ${c.n.split(',')[0]}`}</button>`;
+}
+function done(on) { $('#ask').hidden = on; $('#done').hidden = !on; if (!on) return; const c = cur(), p = phase(c); $('#dh').textContent = `You have left ${c.n.split(',')[0]}`; $('#dl').textContent = 'Changed your mind? Your place is held until midnight tonight.'; $('#dd').innerHTML = [['Money back', p ? 'None' : `${money(c.fee)} to the card ending 4471, by ${txt(D.addDays(today, 7))}`], ['Your record', p ? 'Withdrawn' : 'Nothing is shown'], ['Confirmation', 'Sent to priya@harrow.example']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join(''); }
+$('#c').onchange = () => { sent = false; face(); }; $('#acts').onclick = e => { if (e.target.closest('#go')) { done(true); ui.settle($('#done')); $('#dh').focus(); } };
+$('#back').onclick = () => { done(false); face(); ui.settle($('#acts')); $('#c').focus(); ui.toast(`You are back in ${cur().n.split(',')[0]}`, { kind: 'good' }); };
+$('#lf').onsubmit = e => { e.preventDefault(); const bad = $('#why').value.trim().length < 5; $('#whye').hidden = !bad; bad ? $('#why').setAttribute('aria-invalid', 'true') : $('#why').removeAttribute('aria-invalid'); if (bad) return $('#why').focus(); sent = true; ui.close('late'); face(); };
+function state() { const s = ui.state; today = s === 'costs-now' ? day('2027-03-29') : s === 'too-late' ? day('2027-05-03') : D.today(); sent = false; $('#c').value = 'STA110'; face(); done(s === 'left'); }
+document.addEventListener('ui:state', state); state();
+</script>
+</body>
+</html>

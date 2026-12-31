@@ -80,3 +80,5 @@ Press Pointer, then move a finger over the slide. The line fades when the finger
 - [Presenter view](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/presenter-view.md): The speaker sees notes, the next slide and the time. The audience screen shows only the slide.
 - [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md): Know that your work is safe and that nobody else is changing the same thing.
 - [Pen and brush tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md): Draw an exact outline or a painted stroke, with the pen or brush that suits it.
+- Alternative to [Draw on the live screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/giving-a-talk/draw-on-the-live-screen.md) in Practise, give and hand out a talk: Press Draw and circle, underline or point with an arrow on the slide while you talk.
+- Alternative to [Spotlight and magnifier](https://mj1618.github.io/handfeel-ux-atlas/index/types/giving-a-talk/spotlight.md) in Practise, give and hand out a talk: All goes dark except a circle around the pointer, or one row of a table.

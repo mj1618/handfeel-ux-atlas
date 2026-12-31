@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare ways to cover a cash gap</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.head h1 { font-size: var(--fs-24); line-height: 1.25; margin: 0; } .head p { margin: var(--sp-1) 0 0; }
+.plot { width: 100%; height: 220px; display: block; overflow: visible; }
+.plot text { font: 12px var(--font-ui); fill: var(--text-muted); }
+.plot .pt { font-weight: 600; font-size: 13px; fill: var(--text); }
+.zero { stroke: var(--text); stroke-width: 1; } .old { fill: none; stroke: var(--line-field); stroke-width: 1.5; stroke-dasharray: 4 4; } .new { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.short { fill: color-mix(in oklab, var(--bad) 22%, var(--surface)); }
+.ways { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.ways label { display: grid; grid-template-columns: auto minmax(0, 1fr) 120px 110px; gap: var(--sp-1) var(--sp-4); align-items: center; padding: var(--sp-3) var(--sp-2); border-bottom: 1px solid var(--line); cursor: pointer; }
+.ways label:hover { background: var(--wash-1); } .ways label:has(:checked) { background: var(--wash-accent); }
+.ways .cost { text-align: right; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .ways .adds { text-align: right; font-variant-numeric: tabular-nums; }
+.bar { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); background: var(--bg); padding: var(--sp-3) 0; }
+.bar p { margin: 0; } #back { margin-top: var(--sp-5); }
+@media (max-width: 640px) { .plot { height: 170px; } .ways label { grid-template-columns: auto minmax(0, 1fr) auto; } .ways .adds { grid-column: 2; text-align: left; grid-row: 2; } .ways .cost { grid-column: 3; grid-row: 1; } .colh { display: none !important; } .bar .ui-btn { width: 100%; } .bar { border-top: 1px solid var(--line); margin-inline: calc(-1 * var(--sp-4)); padding-inline: var(--sp-4); } }
+.colh { display: grid; grid-template-columns: minmax(0, 1fr) 120px 110px; gap: var(--sp-4); padding: 0 var(--sp-2) var(--sp-2); } .colh span:not(:first-child) { text-align: right; }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:960px;margin-inline:auto">
+  <div class="ui-stack ui-stack--lg">
+    <header class="head"><h1 id="h" role="status"></h1><p class="ui-muted" id="sub"></p></header>
+    <svg class="plot" id="plot" role="img"></svg>
+    <section id="choose"><div class="ui-heading"><h2 id="wh">Ways to cover it, cheapest first</h2></div>
+      <div class="colh ui-small ui-muted" aria-hidden="true"><span></span><span>Brings</span><span>Costs you</span></div>
+      <ul class="ways" id="ways"></ul>
+      <div class="bar"><p id="total" class="ui-small"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div></section>
+    <section id="after" hidden><div class="ui-heading"><h2 id="ah" tabindex="-1">What happens now</h2></div><ol class="ui-timeline" id="tl"></ol><button class="ui-btn" id="back">Change the plan</button></section>
+  </div>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Rates and fees are examples, not an offer.</footer>
+<script>
+const $ = s => document.querySelector(s), today = ui.date.today(), N = 56, m = n => ui.money(Math.round(n)).replace('.00', '');
+const at = iso => Math.round((ui.date.fromIso(iso) - today) / 864e5), D = (i, o = { weekday: 'long', day: 'numeric', month: 'long' }) => ui.date.addDays(today, i).toLocaleDateString('en-AU', o);
+const fixed = [['2027-01-01', -4200], ['2027-01-08', -5200], ['2027-01-15', 2940], ['2027-01-21', -16200], ['2027-01-22', -5200], ['2027-01-22', 3260], ['2027-01-29', 5780], ['2027-02-01', -4200], ['2027-02-05', -5200], ['2027-02-12', 8400], ['2027-02-19', -5200]].map(([d, v]) => [at(d), v]);
+const ways = [
+  { id: 'ask', t: 'Ask Halden Hotels to pay by 15 January', s: 'Four weeks early. They have to say yes', adds: 8400, cost: 0, ev: [[at('2027-01-15'), 8400], [at('2027-02-12'), -8400]], btn: 'Ask Halden Hotels', then: ['Halden Hotels gets your question', 'Today', 'If they say no, you see it here and can pick another way', 'By 4 January'] },
+  { id: 'later', t: 'Pay the stock order on 19 February', s: 'Instead of 21 January. Weaver & Loom has to say yes', adds: 16200, cost: 0, ev: [[at('2027-01-21'), 16200], [at('2027-02-19'), -16200]], btn: 'Ask Weaver & Loom', then: ['Weaver & Loom gets your question', 'Today', 'If they say no, you see it here and can pick another way', 'By 4 January'] },
+  { id: 'invoice', t: 'Get the Halden Hotels invoice paid today', s: 'You pay it back if they do not pay by 14 March', adds: 8106, cost: 294, ev: [[0, 8106], [at('2027-02-12'), -8400]], btn: 'Get $8,106 today', then: ['$8,106 reaches your account', 'Today by 6 pm', 'Halden Hotels pays the invoice as usual', '12 February'] },
+  { id: 'advance', t: 'Take an advance on your sales', s: '8% of each day’s sales until about April', adds: 10000, cost: 900, ev: [[2, 10000]], daily: -104, btn: 'Take $10,000', then: ['$10,000 reaches your account', '30 December', '8% of each day’s sales pays it back', 'From 31 December'] }];
+const on = new Set(ui.state === 'covered' || ui.state === 'started' ? ['invoice'] : []), none = ui.state === 'no-gap';
+function line(set) { let b = none ? 13500 : 5000; const out = [], picked = ways.filter(w => set.has(w.id)); for (let i = 0; i <= N; i++) { if (i) b += 600; fixed.forEach(([d, v]) => { if (d === i) b += v; }); picked.forEach(w => { w.ev.forEach(([d, v]) => { if (d === i) b += v; }); if (w.daily && i > 2) b += w.daily; }); out.push(b); } return out; }
+$('#ways').innerHTML = ways.map(w => `<li><label><input class="ui-check" type="checkbox" value="${w.id}" ${on.has(w.id) ? 'checked' : ''}><span class="ui-two ui-two--wrap"><span>${w.t}</span><small>${w.s}</small></span><span class="adds">+${m(w.adds)}</span><span class="cost">${w.cost ? m(w.cost) : 'Free'}</span></label></li>`).join('');
+let info;
+function draw() {
+  const old = line(new Set()), now = line(on), low = Math.min(...now), li = now.indexOf(low), r = $('#plot').getBoundingClientRect(), W = r.width || 800, H = r.height || 220, b = 22;
+  const hi = Math.max(...old, ...now, ...line(new Set(['later']))) , lo = Math.min(...old, 0) - 2500, X = i => i / N * W, Y = v => 8 + (hi - v) / (hi - lo) * (H - b - 8), P = a => a.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join('');
+  const neg = `M0 ${Y(0)}` + now.map((v, i) => `L${X(i).toFixed(1)} ${Y(Math.min(0, v)).toFixed(1)}`).join('') + `L${W} ${Y(0)}Z`;
+  const ticks = [0, 14, 28, 42].map(i => `<text x="${X(i)}" y="${H - 2}">${D(i, { day: 'numeric', month: 'short' })}</text>`).join('');
+  const right = X(li) > W * .72;
+  $('#plot').setAttribute('viewBox', `0 0 ${W} ${H}`);
+  $('#plot').innerHTML = `<path class="short" d="${neg}"/><line class="zero" x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}"/><text x="${W}" y="${Y(0) - 5}" text-anchor="end">$0</text>${on.size ? `<path class="old" d="${P(old)}"/>` : ''}<path class="new" d="${P(now)}"/><circle cx="${X(li)}" cy="${Y(low)}" r="5" fill="var(${low < 0 ? '--bad' : '--accent'})"/><text class="pt" x="${X(li) + (right ? -10 : 10)}" y="${Y(low) + 5}" text-anchor="${right ? 'end' : 'start'}">${m(low)}</text>${ticks}`;
+  $('#plot').setAttribute('aria-label', `Bank balance for the next 8 weeks. Lowest: ${m(low)} on ${D(li)}.`);
+  const n = on.size, cost = ways.filter(w => on.has(w.id)).reduce((a, w) => a + w.cost, 0); info = { low, n, cost };
+  const set = (e, t) => { if (e.textContent !== t) e.textContent = t; };
+  set($('#h'), low < 0 ? `You will be ${m(-low)} short on ${D(li)}` : none && !n ? 'No gap in the next 8 weeks' : `Covered. The lowest point is ${m(low)}`);
+  set($('#sub'), low < 0 ? 'Rent, wages and the stock order fall in the same weeks.' : none && !n ? `The lowest point is ${m(low)}, on ${D(li)}. You do not need to borrow.` : `On ${D(li)}, if sales stay as they are.`);
+  set($('#total'), !n ? 'Tick one to see what it does to the line' : low < 0 ? `Still ${m(-low)} short. Add another` : cost ? `Costs you ${m(cost)} in all` : 'Costs you nothing');
+  set($('#go'), !n ? 'Choose a way' : n === 1 ? ways.find(w => on.has(w.id)).btn : `Do these ${n}`); $('#go').disabled = !n;
+}
+$('#ways').addEventListener('change', e => { const v = e.target.value; e.target.checked ? on.add(v) : on.delete(v);
+  const clash = { ask: 'invoice', invoice: 'ask' }[v]; if (e.target.checked && clash && on.has(clash)) { on.delete(clash); $(`[value=${clash}]`).checked = false; ui.toast('Both use the same invoice, so only one can be chosen'); } draw(); });
+function start() { $('#choose').hidden = true; $('#after').hidden = false; $('#tl').innerHTML = ways.filter(w => on.has(w.id)).map(w => `<li class="is-now"><b>${w.then[0]}</b><time>${w.then[1]}</time></li><li class="is-next"><span>${w.then[2]}</span><time>${w.then[3]}</time></li>`).join(''); if (ways.some(w => on.has(w.id) && !w.cost)) { $('#h').textContent = 'Asked. The gap closes if they say yes'; } }
+$('#go').onclick = () => { start(); $('#ah').focus(); };
+$('#back').onclick = () => { $('#choose').hidden = false; $('#after').hidden = true; draw(); $('#ways input').focus(); };
+if (none) $('#choose').hidden = true;
+draw(); addEventListener('resize', () => { const t = $('#h').textContent; draw(); if (!$('#after').hidden) $('#h').textContent = t; });
+if (ui.state === 'started') start();
+</script>
+</body>
+</html>

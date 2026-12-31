@@ -75,3 +75,4 @@ Cards become rows of full width with "2/3" and a 44 px minus at the right. The t
 
 - [Skill tree with branches](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/skill-tree-with-branches.md): Skills hang on lines. What is lit you have, what has a ring you can learn now.
 - [Plans and prices setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup.md): Tell the billing system what is sold and how it is charged.
+- Alternative to [Ability with charges](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-game-controls/cooldown-charges.md) in Touch controls and ability buttons: Dots show how many uses are left, and a ring around the button fills up the next one.

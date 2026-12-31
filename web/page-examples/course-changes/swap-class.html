@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-03-08">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swap one class for another in one step</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+main { box-sizing: border-box; max-width: 1040px; margin: 0 auto; padding: 40px 24px 88px; display: flex; flex-direction: column; gap: 24px; } p, h1, h2 { margin: 0; } h1 { font-size: 24px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; align-items: start; } .ui-choices--list .ui-choice { align-items: flex-start; } .r { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; width: 100%; } .r > :nth-child(even) { text-align: right; } .ui-choice > .r { flex: 1; min-width: 0; } .r b { overflow-wrap: anywhere; } .no { color: var(--text-muted); }
+  .sum { position: sticky; top: 24px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); display: flex; flex-direction: column; gap: 16px; } .sum h2 { font-size: var(--fs-13); font-weight: 400; color: var(--text-muted); } .sum b { font-size: 16px; } .arrow { color: var(--text-muted); } .end { font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 859px) { main { padding: 24px 16px 230px; } .two { grid-template-columns: minmax(0, 1fr); } .sum { position: fixed; z-index: 2; left: 0; right: 0; bottom: 0; top: auto; border-radius: 0; border-width: 1px 0 0; padding: 12px 16px 16px; gap: 8px; } .sum .arrow { display: none; } .sum .hide { display: none; } }
+  [tabindex="-1"]:focus-visible { outline: none; } /* takes the focus only so that it is read out */
+</style>
+</head>
+<body>
+<main>
+  <div id="ask" class="ui-stack ui-stack--lg">
+    <h1>Swap a class</h1>
+    <div class="ui-alert ui-alert--bad" id="fail" role="alert" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The last place in that class has just gone</p><p>Nothing changed. You still have <span id="still"></span>.</p></div></div>
+    <div class="two"><div class="ui-stack">
+      <div class="ui-field"><label class="ui-label" for="out">Class you have now</label><span class="ui-select"><select id="out"></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="find">Class you want instead</label><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Course, code or day"></div></div>
+      <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Classes you can take instead" id="list"></div><p id="none" hidden></p></div>
+      <section class="sum" id="sum" aria-label="Your swap" data-ui-foot></section></div>
+  </div>
+  <div id="done" class="ui-stack ui-stack--lg" hidden><div class="ui-stack ui-stack--sm"><h1 id="dh" tabindex="-1"></h1><p id="dl"></p></div><div><button class="ui-btn" id="again" type="button"></button></div></div>
+  <p class="end">Example college. Its classes, prices and rules are invented.</p>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), money = n => ui.money(n).replace('.00', '');
+/* A class is a day, a start and an end. A clash is worked out against every class except the one that goes. */
+const MINE = [{ id: 'm1', c: 'STA110', n: 'Business Statistics', d: 'Tue', a: 10, b: 12, fee: 1320 }, { id: 'm2', c: 'ACC201', n: 'Financial Accounting', d: 'Mon', a: 13, b: 15, fee: 1480 }, { id: 'm3', c: 'MKT105', n: 'Marketing Basics', d: 'Thu', a: 9, b: 11, fee: 1320 }];
+const POOL = [{ id: 'p1', c: 'STA110', n: 'Business Statistics', d: 'Thu', a: 14, b: 16, fee: 1320, free: 3 }, { id: 'p2', c: 'STA110', n: 'Business Statistics', d: 'Wed', a: 18, b: 20, fee: 1320, free: 0, wait: 4 }, { id: 'p3', c: 'DAT115', n: 'Data for Business', d: 'Wed', a: 9, b: 11, fee: 1480, free: 12 }, { id: 'p4', c: 'ECO102', n: 'Economics for Managers', d: 'Mon', a: 14, b: 16, fee: 1320, free: 8 }, { id: 'p5', c: 'MKT105', n: 'Marketing Basics', d: 'Fri', a: 10, b: 12, fee: 1320, free: 1 }, { id: 'p6', c: 'LAW120', n: 'Business Law and Ethics', d: 'Tue', a: 11, b: 13, fee: 1480, free: 6 }, { id: 'p7', c: 'ACC201', n: 'Financial Accounting', d: 'Fri', a: 14, b: 16, fee: 1480, free: 5 }];
+const LONG = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday' }, h = n => (n > 12 ? n - 12 : n) + (n < 12 ? ' am' : ' pm'), at = c => `${LONG[c.d]} ${h(c.a)} to ${h(c.b)}`;
+let mine, pool, pick, taken = null, last;
+const out = () => mine.find(c => c.id === $('#out').value), clash = c => mine.find(m => m !== out() && m.d === c.d && m.a < c.b && c.a < m.b), twice = c => mine.find(m => m !== out() && m.c === c.c);
+function fill(id) { $('#out').innerHTML = mine.map(c => `<option value="${c.id}">${c.n}, ${at(c)}</option>`).join(''); $('#out').value = id; }
+/* Other times of the same course come first, then classes that fit, then full ones, then what cannot be taken and why. */
+function list() {
+  const o = out(), q = $('#find').value, l = pool.filter(c => !mine.includes(c) && ui.matches(`${c.n} ${c.c} ${LONG[c.d]}`, q)).map(c => ({ c, no: twice(c) ? 'You already take this course' : clash(c) ? `Clashes with ${clash(c).n}` : '' })).sort((x, y) => !!x.no - !!y.no || (y.c.c === o.c) - (x.c.c === o.c) || !!y.c.free - !!x.c.free);
+  if (!l.some(x => x.c === pick && !x.no)) pick = null;
+  $('#list').innerHTML = l.map(({ c, no }) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="in" value="${c.id}"${no ? ' disabled' : ''}${c === pick ? ' checked' : ''}><span class="r ${no ? 'no' : ''}"><b>${c.n}</b><span>${no ? '' : c.free ? `${c.free} place${c.free > 1 ? 's' : ''}` : 'Full'}</span><span class="${no ? '' : 'ui-muted'}">${at(c)}</span><span class="ui-muted">${no || !(c.fee - o.fee) ? '' : `${c.fee > o.fee ? '+' : '−'}${money(Math.abs(c.fee - o.fee))}`}</span>${no ? `<span class="ui-small" style="grid-column:1/-1;text-align:left">${no}</span>` : ''}</span></label>`).join('');
+  $('#none').hidden = !!l.length; $('#none').textContent = l.length ? '' : `No class matches “${q}”. Try a course name or a day.`; sum();
+}
+function sum() {
+  const o = out(), c = pick, d = c ? c.fee - o.fee : 0;
+  $('#sum').innerHTML = `<div class="hide"><h2>You give up</h2><b>${o.n}</b><br>${at(o)}</div><div class="hide arrow">${ui.icon('arrow-down')}</div><div><h2>You get</h2>${c ? `<b>${c.n}</b><br>${at(c)}` : '<span class="ui-muted">Choose a class</span>'}</div>${c ? `<p>${c.free ? (d ? (d > 0 ? `You pay ${money(d)} more.` : `${money(-d)} comes back.`) : 'Same price.') : `${c.wait} people are waiting before you. You keep ${LONG[o.d]} until a place is yours.`}</p>` : ''}<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go" type="button"${c ? '' : ' disabled'}>${c && !c.free ? 'Wait and keep my class' : 'Swap classes'}</button>`;
+}
+$('#out').onchange = () => { $('#fail').hidden = true; list(); }; $('#find').oninput = list;
+$('#list').onchange = e => { pick = pool.find(c => c.id === e.target.value); $('#fail').hidden = true; sum(); };
+function finish(o, c) {
+  last = [o, c]; $('#ask').hidden = true; $('#done').hidden = false; ui.settle($('#done'));
+  $('#dh').textContent = c.free ? `You are now in ${c.n}, ${LONG[c.d]}` : `You are number ${c.wait + 1} in line for ${LONG[c.d]}`; $('#dl').textContent = c.free ? `${at(c)}, from this week. Your place on ${LONG[o.d]} was given up only after this one was yours.` : `You still have ${o.n}, ${at(o)}. If a place comes up, we swap for you and email priya@harrow.example.`; $('#again').textContent = c.free ? `Swap back to ${LONG[o.d]}` : 'Stop waiting'; $('#dh').focus();
+}
+$('#sum').onclick = e => {
+  const b = e.target.closest('#go'); if (!b || b.disabled || b.getAttribute('aria-busy')) return; const o = out(), c = pick; b.setAttribute('aria-busy', 'true');
+  setTimeout(() => { if (c.id === taken) { taken = null; c.free = 0; c.wait = 1; pick = null; $('#still').textContent = `${o.n}, ${at(o)}`; $('#fail').hidden = false; list(); scrollTo(0, 0); return; } if (c.free) { mine[mine.indexOf(o)] = c; o.free = 1; if (!pool.includes(o)) pool.unshift(o); } finish(o, c); }, 700);
+};
+$('#again').onclick = () => { const [o, c] = last; if (c.free) mine[mine.indexOf(c)] = o; pick = null; $('#done').hidden = true; $('#ask').hidden = false; fill(o.id); list(); ui.settle($('#ask')); $('#out').focus(); ui.toast(c.free ? `You are back in ${LONG[o.d]}` : 'You are no longer in line', { kind: 'good' }); };
+function state() { const s = ui.state; mine = MINE.map(c => ({ ...c })); pool = POOL.map(c => ({ ...c })); $('#find').value = s === 'nothing-found' ? 'pottery' : ''; $('#fail').hidden = true; $('#ask').hidden = false; $('#done').hidden = true; taken = null; fill('m1'); pick = s === 'full-class' ? pool[1] : s === 'nothing-chosen' || s === 'nothing-found' ? null : pool[0]; if (s === 'place-gone') { pool[0].free = 0; pool[0].wait = 1; pick = null; $('#still').textContent = `${mine[0].n}, ${at(mine[0])}`; $('#fail').hidden = false; } list(); if (s === 'swapped') { const o = mine[0]; mine[0] = pool[0]; o.free = 1; pool.unshift(o); finish(o, mine[0]); } if (s === 'default') taken = 'p5'; }
+document.addEventListener('ui:state', state); state();
+</script>
+</body>
+</html>

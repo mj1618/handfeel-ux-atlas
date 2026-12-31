@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rehearse timings</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+body { margin: 0; background: var(--bg); } h1, h2, h3, p, ul, ol { margin: 0; } p { text-wrap: pretty; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+/* a slide: every size is a part of its width, so the same slide works large and small */
+.slide { container-type: inline-size; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--line); border-radius: 4px; text-align: left; }
+.slide .in { position: absolute; inset: 0; padding: 6cqw 7cqw; display: flex; flex-direction: column; gap: 3cqw; }
+.slide .st { font-size: 5cqw; line-height: 1.15; font-weight: 650; letter-spacing: -.015em; text-wrap: balance; }
+.slide ul { list-style: none; padding: 0; display: grid; gap: 1.6cqw; font-size: 3cqw; line-height: 1.3; }
+.slide .big { font-size: 13cqw; line-height: 1; font-weight: 650; letter-spacing: -.03em; color: var(--accent); }
+.slide.is-cover .in { justify-content: center; } .slide.is-cover .st { font-size: 7.5cqw; }
+.slide .bars { flex: 1; min-height: 0; display: flex; gap: 3cqw; align-items: stretch; font-size: 2.4cqw; line-height: 1.3; text-align: center; font-variant-numeric: tabular-nums; }
+.slide .bars > span { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: .6cqw; } .slide .bars i { display: block; border-radius: .5cqw .5cqw 0 0; background: color-mix(in oklab, var(--accent) 28%, var(--surface)); } .slide .bars .top i { background: var(--accent); } .slide .bars .top b { color: var(--accent); }
+/* this option */
+.run { box-sizing: border-box; min-height: 100vh; min-height: 100dvh; max-width: 1360px; margin: 0 auto; padding: 28px 32px; display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: 20px 36px; align-content: center; }
+.side { display: flex; flex-direction: column; gap: 24px; } .lab { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.now { font-size: 72px; line-height: 76px; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .run.is-paused .now { color: var(--text-muted); }
+.tot { font-size: var(--fs-16); line-height: 24px; font-variant-numeric: tabular-nums; margin-bottom: 8px; } .tot b { font-weight: 600; } .over { color: var(--bad); }
+.notes { font-size: var(--fs-16); line-height: 26px; } .side .ctl { display: flex; gap: 8px; flex-wrap: wrap; } .go { margin-top: auto; }
+.page { max-width: 860px; margin: 0 auto; padding: 40px 32px 56px; } .lead { color: var(--text-muted); margin-top: 4px; }
+.start { max-width: 420px; margin: 0 auto; padding: 72px 24px; display: grid; gap: 20px; } .start .ui-stepper { width: 160px; }
+.times { list-style: none; padding: 0; margin: 24px 0; } .times li { display: grid; grid-template-columns: 24px minmax(0, 1fr) minmax(0, 220px) 84px; gap: 4px 16px; align-items: center; min-height: 48px; border-top: 1px solid var(--line); } .times .n { color: var(--text-muted); } .times i { display: block; height: 10px; border-radius: 3px; background: color-mix(in oklab, var(--text) 22%, var(--surface)); min-width: 2px; } .times .long i { background: var(--accent); } .times .long .t { font-weight: 600; } .times .ui-input { text-align: right; font-variant-numeric: tabular-nums; }
+.act { display: flex; gap: 8px; flex-wrap: wrap; }
+.wide { max-width: 1120px; } .kept { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 20px; } .kept button { display: block; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: 6px; } .kept button:hover .slide { box-shadow: 0 0 0 2px var(--line-field); } .kept button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; } .kept .cap { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .kept .cap b { color: var(--text); font-size: var(--fs-16); font-variant-numeric: tabular-nums; }
+.headrow { display: flex; justify-content: space-between; align-items: end; gap: 16px 24px; flex-wrap: wrap; }
+@media (max-width: 860px) { .run { grid-template-columns: minmax(0, 1fr); padding: 0 0 96px; gap: 20px; align-content: start; } .run .slide { border-radius: 0; } .side { padding: 0 16px; gap: 16px; } .now { font-size: 60px; line-height: 62px; } .go { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } .page { padding: 24px 16px 40px; } .kept { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; } .times li { grid-template-columns: 20px minmax(0, 1fr) 84px; padding: 8px 0; } .times .barcell { grid-column: 2; grid-row: 2; } .times .ui-input { grid-column: 3; grid-row: 1 / 3; } }
+</style>
+</head>
+<body>
+<main id="run" class="run" hidden>
+  <div id="stage" aria-live="polite"></div>
+  <div class="side">
+    <div><p class="lab">This slide</p><p class="now" id="now" role="timer" aria-label="Time on this slide">0:00</p></div>
+    <div><p class="tot" id="tot"></p><progress class="ui-progress" id="prog" max="900" value="0" aria-label="Part of your time used"></progress></div>
+    <p class="notes" id="notes"></p>
+    <div class="ctl"><button class="ui-btn" id="pause" data-ui-key="p">Pause</button><button class="ui-btn" id="again" data-ui-key="r"><i data-ui-icon="undo"></i>Slide again</button></div>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="next"></button></div>
+  </div>
+</main>
+<main id="page" hidden></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const DECK = [
+  { k: 'cover', t: 'Q4 sales review', b: ['Harrow Homewares, 28 December 2026'], n: 'Welcome everyone. Fifteen minutes, then two decisions.' },
+  { k: 'figure', t: 'Sales grew 16% to $824,000', f: '$824,000', b: ['Up from $710,000 in the third quarter', '9,240 orders, $89 on average'], n: 'The growth is all online. Stores stayed level.' },
+  { k: 'chart', t: 'November was our best month yet', d: [['Jul', 228], ['Aug', 236], ['Sep', 246], ['Oct', 241], ['Nov', 302], ['Dec', 281]], n: 'The sale week brought in $96,000 of the $302,000.' },
+  { k: 'text', t: 'Three products made half the sales', b: ['Table lamps, $168,000', 'Linen sets, $141,000', 'Stoneware, $104,000'], n: 'We ran out of lamps for six days in December.' },
+  { k: 'figure', t: 'One order in nine arrived late', f: '1 in 9', b: ['1,027 late orders, most of them in December', 'Packing took two days longer than usual'], n: 'This is the slide to talk about. Pause after the number.' },
+  { k: 'text', t: 'What we change in January', b: ['A second packing shift, Monday to Thursday', 'A second courier for Queensland and WA', 'Lamps ordered eight weeks ahead'], n: 'The packing shift costs $6,200 a month.' },
+  { k: 'figure', t: 'The goal for Q1 is $760,000', f: '$760,000', b: ['Fewer than 1 late order in 30', 'Refunds below 2% of sales'], n: 'Q1 is always quieter. Last year it was $655,000.' },
+  { k: 'cover', t: 'Two decisions for today', b: ['1. Start the packing shift on 4 January', '2. Sign with the second courier'], n: 'Ask for a yes or no on each.' }];
+const slide = (i) => { const d = DECK[i], li = d.b ? `<ul>${d.b.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''; return `<div class="slide is-${d.k}"><div class="in"><div class="st">${esc(d.t)}</div>${d.f ? `<div class="big">${d.f}</div>` : ''}${d.d ? `<div class="bars" role="img" aria-label="Sales by month in thousands of dollars: ${d.d.map((x) => x.join(' ')).join(', ')}">${d.d.map(([m, v]) => `<span${v > 300 ? ' class="top"' : ''}><b>${v}</b><i style="height:${Math.round(v / 302 * 72)}%"></i>${m}</span>`).join('')}</div>` : ''}${li}</div></div>`; };
+const clock = (s) => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+const run = $('#run'), page = $('#page');
+let at = 0, times = Array(8).fill(null), slot = 900, going = false, last = 0, only = false, auto = false, before = null;
+const sum = () => times.reduce((a, b) => a + (b || 0), 0);
+const tick = () => { const t = performance.now(); if (going && !window.hf?.paused) times[at] = (times[at] || 0) + (t - last) / 1000; last = t; if (!run.hidden) face(); };
+const put = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+const face = () => { put($('#now'), clock(Math.floor(times[at] || 0))); const s = Math.floor(sum()), o = s > slot; $('#tot').innerHTML = `<b>${clock(s)}</b> of ${clock(slot)}${o ? ` <span class="over">${clock(s - slot)} over</span>` : ''}`; $('#prog').value = Math.min(s, slot); $('#prog').max = slot; $('#prog').classList.toggle('ui-progress--bad', o); };
+setInterval(tick, 200);
+const setGoing = (v) => { going = v; last = performance.now(); run.classList.toggle('is-paused', !v); $('#pause').innerHTML = v ? ui.icon('pause') + 'Pause' : ui.icon('play') + 'Go on'; };
+const show = (i) => { at = i; $('#stage').innerHTML = slide(i) + `<p class="ui-sr">Slide ${i + 1} of 8</p>`; $('#notes').textContent = DECK[i].n; $('#next').textContent = only ? 'Done with this slide' : i < 7 ? 'Next slide' : 'Finish'; if (times[i] == null) times[i] = 0; face(); };
+const view = (html, cls = '') => { ui.toast.clear(); going = false; run.hidden = true; page.hidden = false; page.className = 'page ' + cls; page.innerHTML = html; window.scrollTo(0, 0); $('h1', page)?.focus(); };
+const rehearse = (i, one) => { only = one; before = [...times]; page.hidden = true; run.hidden = false; if (one) times[i] = 0; else times = Array(8).fill(null); show(i); setGoing(true); $('#next').focus(); ui.settle(run); };
+const next = () => { tick(); if (only) { only = false; kept(); ui.toast(`Slide ${at + 1} now takes ${clock(times[at])}`, { action: 'Undo', onAction() { times = before; kept(); } }); } else if (at < 7) show(at + 1); else result(); };
+const read = (t) => { const m = t.trim().match(/^(?:(\d{1,2})[:.])?(\d{1,3})$/); return m ? (+m[1] || 0) * 60 + +m[2] : null; };
+const verdict = () => { const s = Math.round(sum()), d = s - slot; return Math.abs(d) < 30 ? `${clock(s)}, just right` : d > 0 ? `${clock(s)}, that is ${clock(d)} too long` : `${clock(s)}, ${clock(-d)} to spare`; };
+const lead = () => { const miss = times.filter((t) => t == null).length, m = Math.max(...times.map((t) => t || 0)), i = times.indexOf(m); return miss ? `You stopped early. ${miss} ${miss === 1 ? 'slide has' : 'slides have'} no time yet.` : `You have ${clock(slot)}. Slide ${i + 1} took longest.`; };
+const bars = () => { const m = Math.max(1, ...times.map((t) => t || 0)); $$('.times li').forEach((li, i) => { li.classList.toggle('long', times[i] === m); $('i', li).style.width = (times[i] || 0) / m * 100 + '%'; }); $('h1', page).textContent = verdict(); $('.lead', page).textContent = lead(); };
+function result() {
+  view(`<h1 tabindex="-1"></h1><p class="lead" role="status"></p><ol class="times">${DECK.map((d, i) => `<li><span class="n ui-num">${i + 1}</span><span class="t">${esc(d.t)}</span><span class="barcell"><i></i></span><input class="ui-input ui-input--sm" inputmode="numeric" aria-label="Time for slide ${i + 1}, minutes and seconds" value="${times[i] == null ? '' : clock(times[i])}" placeholder="0:00"></li>`).join('')}</ol><div class="act"><button class="ui-btn ui-btn--primary" id="keep">Keep these timings</button><button class="ui-btn" id="re">Rehearse again</button><button class="ui-btn ui-btn--ghost" id="drop">Throw away</button></div>`);
+  bars();
+  $$('.times input').forEach((f, i) => { f.onchange = () => { const v = read(f.value); if (v == null && f.value.trim()) { f.setAttribute('aria-invalid', 'true'); f.title = 'Write it like 1:30'; ui.say('Write it like 1:30'); $('.lead', page).textContent = 'Write a time like 1:30.'; return; } f.removeAttribute('aria-invalid'); f.title = ''; times[i] = v; if (v != null) ui.write(f, clock(v)); bars(); }; });
+  $('#keep').onclick = () => { kept(); }; $('#re').onclick = () => rehearse(0); $('#drop').onclick = () => { const old = [...times]; start(); ui.toast('Timings thrown away', { action: 'Undo', onAction() { times = old; result(); } }); };
+}
+function kept() {
+  view(`<div class="headrow"><div><h1 tabindex="-1">Your talk takes ${clock(sum())}</h1><p class="lead">Press a slide to rehearse only that one.</p></div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="auto" ${auto ? 'checked' : ''}><span>Slides change by themselves</span></label></div><ol class="kept">${DECK.map((d, i) => `<li><button type="button" data-i="${i}" aria-label="Slide ${i + 1}, ${esc(d.t)}, ${times[i] == null ? 'no time yet' : clock(times[i])}. Rehearse it again"><span aria-hidden="true">${slide(i)}<span class="cap"><span>${i + 1}</span><b>${times[i] == null ? 'No time' : clock(times[i])}</b></span></span></button></li>`).join('')}</ol><div class="act" style="margin-top:28px"><button class="ui-btn ui-btn--primary" id="re">Rehearse all again</button><button class="ui-btn" id="list">Change the times</button></div>`, 'wide');
+  $$('.kept button').forEach((b) => { b.onclick = () => rehearse(+b.dataset.i, true); }); $('#re').onclick = () => rehearse(0); $('#list').onclick = result; $('#auto').onchange = (e) => { auto = e.target.checked; ui.say(auto ? 'Each slide moves on when its time is over' : 'You change the slides yourself'); };
+}
+function start() {
+  times = Array(8).fill(null);
+  view(`<h1 tabindex="-1">Rehearse your talk</h1><p>Speak out loud and change the slides as you will on the day. The time for each slide is noted.</p><div class="ui-field"><label class="ui-label" for="mins">Minutes you have</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="mins" type="number" min="1" max="180" value="${Math.round(slot / 60)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div><button class="ui-btn ui-btn--primary ui-btn--xl" id="begin">Start the clock</button>`, 'start');
+  page.className = 'start'; $('#begin').onclick = () => { slot = Math.min(180, Math.max(1, +$('#mins').value || 15)) * 60; rehearse(0); };
+}
+$('#next').onclick = next;
+$('#pause').onclick = () => { tick(); setGoing(!going); ui.say(going ? 'The clock runs' : 'The clock stands still'); };
+$('#again').onclick = () => { const old = times[at]; times[at] = 0; setGoing(true); face(); ui.toast(`Slide ${at + 1} starts again at 0:00`, { action: 'Undo', onAction() { times[at] = old; face(); } }); };
+document.addEventListener('keydown', (e) => { if (run.hidden || e.target.closest?.('button') && (e.key === ' ' || e.key === 'Enter')) return; if (e.metaKey || e.ctrlKey || e.altKey) return; if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); next(); } else if (['ArrowLeft', 'PageUp'].includes(e.key) && at && !only) { e.preventDefault(); tick(); show(at - 1); } else if (e.key === 'Escape') { tick(); only ? (times = before, only = false, kept()) : result(); } });
+const DONE = [38, 112, 131, 104, 258, 142, 97, 71];
+if (ui.state === 'before-the-start') start();
+else if (ui.state === 'result') { times = [...DONE]; result(); }
+else if (ui.state === 'timings-kept') { times = [...DONE]; kept(); }
+else { times = [38, 112, 131, 104, ui.state === 'over-time' ? 560 : 48, null, null, null]; run.hidden = false; show(4); setGoing(ui.state !== 'paused'); }
+</script>
+</body>
+</html>

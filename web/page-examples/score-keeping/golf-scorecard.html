@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golf scorecard, one hole at a time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; } button { touch-action: manipulation; }
+  main { box-sizing: border-box; max-width: 760px; min-height: 100dvh; margin: 0 auto; padding: 24px 24px 88px; display: flex; flex-direction: column; gap: 12px; }
+  .hole { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; text-align: center; } .hole h1 { margin: 0; font-size: 40px; line-height: 1.1; font-weight: 600; letter-spacing: -.02em; } .hole p { margin: 4px 0 0; font-size: 16px; color: var(--text-muted); } .hole .ui-btn { width: 48px; height: 48px; }
+  .pl { padding: 12px 0; border-top: 1px solid var(--line); } .pl__h { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; font-size: 16px; } .pl__h b { min-width: 0; overflow-wrap: anywhere; font-weight: 600; } .pl__h span { flex: none; font-variant-numeric: tabular-nums; }
+  .sc { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .s { min-width: 0; height: 52px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: 20px; line-height: 1.1; font-weight: 500; font-variant-numeric: tabular-nums; cursor: pointer; } .s small { font-size: var(--fs-12); font-weight: 400; color: var(--text-muted); } .s:hover { background: var(--wash-1); } .s:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .s[aria-pressed=true] { background: var(--strong); border-color: var(--text); color: var(--on-strong); } .s[aria-pressed=true] small { color: inherit; }
+  .next { height: 56px; font-size: 16px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .card th, .card td { height: 36px; padding: 2px 4px; text-align: center; border-top: 1px solid var(--line); font-weight: 400; } .card thead th { border: 0; font-weight: 600; font-size: var(--fs-13); overflow-wrap: anywhere; vertical-align: bottom; } .card tbody th { width: 84px; text-align: left; white-space: nowrap; } .card tbody th small { color: var(--text-muted); margin-left: 6px; } .card .sum > * { font-weight: 600; border-top-color: var(--line-press); } .card button { min-width: 44px; height: 32px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; border-radius: var(--r-sm); } .card button:hover { background: var(--wash-1); } .card button:focus-visible { outline: 2px solid var(--accent); }
+  .m { display: inline-grid; place-items: center; width: 26px; height: 26px; } .m.under { border: 1.5px solid currentColor; border-radius: 50%; } .m.over { border: 1.5px solid currentColor; } .key { display: flex; gap: 20px; align-items: center; } .key .m { width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; }
+  @media (max-width: 639px) { main { padding: 16px 16px 88px; gap: 16px; } .sc { gap: 4px; } .card tbody th { width: 66px; } .card tbody th small { margin-left: 0; } @media (pointer: coarse) { .card button { height: 44px; } } }
+  [tabindex="-1"]:focus-visible { outline: none; } /* takes the focus only so that it is read out */
+</style>
+</head>
+<body>
+<main>
+  <div class="ui-spread"><span class="ui-segment" role="group" aria-label="View" id="view"><button type="button" aria-pressed="true" data-value="hole">Hole</button><button type="button" aria-pressed="false" data-value="card">Whole card</button></span><span class="ui-muted">Merri Creek, 18 holes</span></div>
+  <section id="hole" class="ui-stack">
+    <div class="hole"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" type="button" aria-label="Hole before"><i data-ui-icon="chevron-left"></i></button><div><h1 id="h" tabindex="-1"></h1><p id="par"></p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" id="fwd" type="button" aria-label="Hole after"><i data-ui-icon="chevron-right"></i></button></div>
+    <div id="pls"></div><p class="ui-small" id="miss" role="status" hidden></p>
+    <button class="ui-btn ui-btn--primary ui-btn--block next" id="next" type="button"></button>
+  </section>
+  <section id="card" class="ui-stack" hidden><h1 class="ui-title" id="ch" tabindex="-1"></h1><div class="card"><table><thead><tr id="chead"></tr></thead><tbody id="cbody"></tbody></table></div><p class="key ui-small ui-muted"><span><span class="m under"></span>Under par</span><span><span class="m over"></span>Over par</span></p></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const P = ['Theo Nakamura-Fitzgerald', 'Imogen Hart', 'Malik Osei', 'Rosa Delgado'], PAR = [4, 5, 3, 4, 4, 3, 4, 5, 4, 4, 3, 5, 4, 4, 3, 4, 4, 5], M = [352, 468, 148, 331, 376, 162, 340, 455, 318, 365, 139, 482, 347, 329, 171, 358, 390, 476];
+const GOT = [[4, 6, 3, 5, 4, 3], [5, 5, 4, 5, 6, 3], [4, 4, 3, 4, 5, 4], [6, 6, 4, 5, 5, 4]], REST = [[5, 5, 4, 4, 3, 6, 4, 5, 3, 5, 4, 5], [5, 6, 5, 4, 4, 5, 5, 4, 3, 4, 5, 6], [4, 5, 4, 3, 3, 5, 4, 4, 2, 4, 5, 5], [5, 6, 5, 5, 4, 6, 5, 5, 4, 5, 5, 7]];
+let s, at = 6;
+const sum = (p, a = 0, b = 18) => s[p].slice(a, b).reduce((x, y) => x + (y || 0), 0), played = p => s[p].filter(Boolean).length, rel = p => s[p].reduce((x, y, i) => x + (y ? y - PAR[i] : 0), 0), relText = n => n === 0 ? 'level par' : (n > 0 ? '+' : '−') + Math.abs(n);
+$('#pls').innerHTML = P.map((n, p) => `<div class="pl" role="group" aria-label="${n}"><div class="pl__h"><b>${n}</b><span></span></div><div class="sc">${Array.from({ length: 7 }, (_, k) => `<button class="s" type="button" data-p="${p}" data-k="${k}"><span></span><small></small></button>`).join('')}</div></div>`).join('');
+/* Seven buttons: two under par to three over, and the last goes on counting. A hole-in-one on a par 3 is the first. */
+function face() {
+  $('#h').textContent = `Hole ${at + 1}`; $('#par').textContent = `Par ${PAR[at]}, ${M[at]} metres`; $('#prev').disabled = at === 0; $('#fwd').disabled = at === 17;
+  $$('.pl').forEach((el, p) => {
+    const v = s[p][at], hi = PAR[at] + 4; $('.pl__h span', el).textContent = played(p) ? `${sum(p)} strokes, ${relText(rel(p))}` : 'No holes yet';
+    $$('.s', el).forEach((b, k) => { const n = PAR[at] - 2 + k, last = k === 6, on = last ? v >= hi : v === n; $('span', b).textContent = last ? (on ? v : hi + '+') : n; $('small', b).textContent = n === PAR[at] ? 'par' : ''; b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', last ? (on ? `${v} strokes, press for one more` : `${hi} or more strokes`) : `${n} stroke${n > 1 ? 's' : ''}${n === PAR[at] ? ', par' : ''}`); });
+  });
+  const miss = P.filter((_, p) => !s[p][at]), some = miss.length && miss.length < P.length; $('#miss').hidden = !some; $('#miss').textContent = some ? `No score yet: ${miss.join(', ')}` : ''; $('#next').textContent = at === 17 ? 'Show the whole card' : `Go to hole ${at + 2}`;
+}
+function card() {
+  $('#chead').innerHTML = '<th scope="col"><span class="ui-sr">Hole</span></th>' + P.map(n => `<th scope="col">${n.split(' ')[0]}</th>`).join(''); const row = i => `<tr><th scope="row"><button type="button" data-h="${i}" aria-label="Open hole ${i + 1}">${i + 1}</button><small>${PAR[i]}</small></th>${P.map((_, p) => { const v = s[p][i], d = v - PAR[i]; return `<td>${v ? `<span class="m ${d < 0 ? 'under' : d > 0 ? 'over' : ''}">${v}</span>` : ''}</td>`; }).join('')}</tr>`;
+  const line = (t, a, b) => `<tr class="sum"><th scope="row">${t}</th>${P.map((_, p) => `<td>${sum(p, a, b) || ''}</td>`).join('')}</tr>`, h = [...Array(18).keys()];
+  $('#cbody').innerHTML = h.slice(0, 9).map(row).join('') + line('Out', 0, 9) + h.slice(9).map(row).join('') + line('In', 9, 18) + line('Total', 0, 18) + `<tr class="sum"><th scope="row">To par</th>${P.map((_, p) => `<td>${played(p) ? (rel(p) ? relText(rel(p)) : '0') : ''}</td>`).join('')}</tr>`;
+  const all = P.every((_, p) => played(p) === 18), o = P.map((n, p) => ({ n, r: rel(p), t: sum(p) })).sort((a, b) => a.r - b.r), w = o.filter(x => x.r === o[0].r); $('#ch').textContent = !o[0].t ? 'No scores yet' : w.length > 1 ? `${w.map(x => x.n.split(' ')[0]).join(' and ')} ${all ? 'share the win' : 'lead'}` : all ? `${o[0].n} wins with ${o[0].t}` : `${o[0].n} leads, ${relText(o[0].r)}`;
+}
+function show(v) { $('#hole').hidden = v !== 'hole'; $('#card').hidden = v !== 'card'; $$('#view button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === v)); v === 'card' ? card() : face(); }
+function open(i) { at = i; show('hole'); ui.settle($('#pls')); $('#h').focus({ preventScroll: true }); scrollTo(0, 0); }
+$('#pls').onclick = e => { const b = e.target.closest('.s'); if (!b) return; const p = +b.dataset.p, k = +b.dataset.k, n = PAR[at] - 2 + k, v = s[p][at]; s[p][at] = k === 6 ? (v >= n ? Math.min(v + 1, 20) : n) : v === n ? null : n; face(); ui.say(s[p][at] ? `${P[p]} ${s[p][at]}` : `${P[p]} has no score`); };
+$('#prev').onclick = () => open(at - 1); $('#fwd').onclick = () => open(at + 1); $('#next').onclick = () => { if (at === 17) { show('card'); ui.settle($('#card')); $('#ch').focus(); } else open(at + 1); };
+$('#view').addEventListener('ui:change', e => show(e.detail.value)); $('#cbody').onclick = e => { const b = e.target.closest('[data-h]'); if (b) open(+b.dataset.h); };
+function state() { const k = ui.state; s = P.map((_, p) => k === 'start' ? Array(18).fill(null) : [...GOT[p], ...(k === 'finished' ? REST[p] : Array(12).fill(null))]); at = k === 'start' ? 0 : k === 'finished' ? 17 : 6; if (k === 'default') { s[0][6] = 4; s[1][6] = 6; } show(k === 'finished' || k === 'whole-card' ? 'card' : 'hole'); }
+document.addEventListener('ui:state', state); state();
+</script>
+</body>
+</html>

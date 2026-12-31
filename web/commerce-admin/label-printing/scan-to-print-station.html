@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan an item, print its label</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* a label drawn in millimetres: --mm is how many pixels one is */
+  .lab { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); max-width: none; margin: 0; width: calc(var(--w) * var(--mm)); height: calc(var(--h) * var(--mm)); padding: calc(1.6 * var(--mm)) calc(1 * var(--mm)); border-radius: calc(1.5 * var(--mm)); overflow: hidden; font-size: calc(3.1 * var(--mm)); line-height: 1.15; text-align: left; }
+  .lab .bar { display: block; height: 100%; min-height: 0; width: calc(var(--n) * .25 * var(--mm)); margin: 0 auto; } .lab .num { text-align: center; font-family: var(--font-mono); font-size: .8em; line-height: 1.3; }
+  .shop { grid-template-rows: auto minmax(0, 1fr) auto; } .shop .hd { display: flex; justify-content: space-between; align-items: flex-start; gap: calc(2 * var(--mm)); padding: 0 calc(1 * var(--mm)) calc(1 * var(--mm)); } .shop .nm { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-width: 0; } .shop .pr { font-size: 1.55em; font-weight: 700; line-height: 1; white-space: nowrap; }
+  .tray { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: var(--sp-3) var(--sp-4); border: 1px dashed var(--line-field); border-radius: var(--r-lg); } .tray p { margin: 0 var(--sp-2) 0 0; font-size: 13px; color: var(--text-muted); }
+  body { background: var(--surface); }
+  .app { display: grid; grid-template-columns: minmax(0, 1fr) 340px; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--sp-5) var(--sp-8); max-width: 1200px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; padding: var(--sp-6) var(--sp-8); }
+  .top { grid-column: 1 / -1; display: flex; align-items: end; gap: var(--sp-4); } .top .ui-field { flex: 1; max-width: 520px; } .top .ui-control { height: 52px; } .top .ui-input { font-size: 20px; } .top p { margin: 0 0 8px; }
+  .big { display: grid; align-content: center; justify-items: center; gap: var(--sp-5); min-height: 380px; padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); text-align: center; } .big h1 { margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; } .big p { margin: 0; font-size: 18px; } .big .ui-btn { height: 52px; font-size: 16px; } .big.no { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); } .big.no h1 { color: var(--bad); }
+  .more { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .log h2 { margin: 0 0 4px; font-size: 16px; } .log { min-width: 0; } .log .ui-list { max-height: 440px; overflow: auto; } .tray { grid-column: 1 / -1; }
+  @media (prefers-reduced-motion: no-preference) { .out { animation: out .35s var(--ease-out); } @keyframes out { from { translate: 0 -24px; clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } } }
+  @media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: var(--sp-4); padding: var(--sp-4); } .top { flex-direction: column; align-items: stretch; gap: 4px; } .big { min-height: 330px; padding: var(--sp-4); } .big h1 { font-size: 26px; } .tray { order: 1; } .log { order: 2; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="top"><div class="ui-field"><label class="ui-label" for="scan">Scan an item or type its code</label><div class="ui-control"><i data-ui-icon="barcode"></i><input class="ui-input" id="scan" autocomplete="off" autofocus></div></div><p class="ui-small ui-muted" id="hint">Each scan prints one label</p></div>
+  <section class="big" id="big" role="status"></section>
+  <aside class="log"><h2>Printed today</h2><ul class="ui-list ui-list--flush" id="log"></ul></aside>
+  <div class="tray" id="tray"><p>No scanner here? Press what you would scan.</p></div>
+</main>
+<script>
+/* ---------- Real Code 128 bars: a phone can scan them off the screen ---------- */
+const C128 = '212222222122222221121223121322131222122213122312132212221213221312231212112232122132122231113222123122123221223211221132221231213212223112312131311222321122321221312212322112322211212123212321232121111323131123131321112313132113132311211313231113231311112133112331132131113123113321133121313121211331231131213113213311213131311123311321331121312113312311332111314111221411431111111224111422121124121421141122141221112214112412122114122411142112142211241211221114413111241112134111111242121142121241114212124112124211411212421112421211212141214121412121111143111341131141114113114311411113411311113141114131311141411131211412211214211232';
+const modules = text => 11 * text.length + 55;
+function bars(text) { const v = [104, ...[...text].map(c => c.charCodeAt(0) - 32)]; v.push(v.reduce((s, x, i) => s + x * (i || 1), 0) % 103); let x = 10, d = ''; for (const w of [...v.map(k => C128.slice(k * 6, k * 6 + 6)), '2331112']) [...w].forEach((n, i) => { if (i % 2 === 0) d += `M${x} 0h${n}v10h-${n}z`; x += +n; }); return `<svg class="bar" style="--n:${x + 10}" viewBox="0 0 ${x + 10} 10" preserveAspectRatio="none" role="img" aria-label="Barcode ${ui.escape(text)}" shape-rendering="crispEdges"><path fill="currentColor" d="${d}"/></svg>`; }
+/* ---------- One invented shop, the same in every shop option ---------- */
+const ITEMS = [
+  { id: 'mug', n: 'Stoneware mug 350 ml, oat', price: 26, code: 'PH10517', maker: '9351880014823', got: 24 },
+  { id: 'towel', n: 'Linen tea towel, sage', price: 18, code: 'PH10482', maker: '9351880011204', got: 12 },
+  { id: 'board', n: 'Oak chopping board, large', price: 89, code: 'PH10233', maker: '9351880009317', got: 6 },
+  { id: 'candle', n: 'Beeswax candles, set of two', price: 22, code: 'PH10611', maker: '9351880016605', got: 10 },
+  { id: 'throw', n: 'Wool throw 130 × 180 cm, charcoal herringbone', price: 189, code: 'THROW-CHR-1318', maker: '9351880012775', got: 4 },
+];
+const cash = n => `$${n.toFixed(2)}`;
+const SIZES = { s: [38, 25, 'Small, 38 × 25 mm'], m: [57, 32, 'Standard, 57 × 32 mm'], l: [80, 40, 'Shelf edge, 80 × 40 mm'] };
+const label = (it, size = 'm', o = {}, mm = 6) => { const [w, h] = SIZES[size]; return `<div class="lab shop ui-paper" style="--w:${w};--h:${h};--mm:${mm}px" role="group" aria-label="Label: ${ui.escape(it.n)}"><div class="hd">${o.name === false ? '<span></span>' : `<span class="nm">${ui.escape(it.n)}</span>`}${o.price === false ? '' : `<span class="pr">${cash(it.price)}</span>`}</div>${it.code ? bars(it.code) : '<span></span>'}<div class="num">${it.code || 'No barcode'}</div></div>`; };
+/* ---------- Sound: made here, nothing is loaded. Silent until somebody presses something ---------- */
+let ac, voiceOn = false;
+const audio = () => { try { ac = ac || new AudioContext(); if (ac.state === 'suspended') ac.resume(); } catch { ac = null; } return ac; };
+function tone(f, len = .15, vol = .12, at = 0, type = 'sine') { if (!ac) return; const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len); }
+function speak(text) { if (!voiceOn || !window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-AU'; u.rate = window.voiceRate || 1; speechSynthesis.speak(u); }
+const hush = () => window.speechSynthesis && speechSynthesis.cancel();
+const mmss = s => { s = Math.max(0, Math.ceil(s - .001)); return `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; };
+const $ = id => document.getElementById(id), S = { small: 38 };
+let log, view, cur, count, lastScan, out;
+const clock = (m = 0) => { const t = 14 * 60 + 41 + m; return `${(t / 60 | 0) % 12 || 12}:${String(t % 60).padStart(2, '0')} pm`; };
+function seed() { const s = ui.state; log = [{ it: ITEMS[1], n: 1, at: clock(-1) }, { it: ITEMS[2], n: 2, at: clock(-2) }, { it: ITEMS[3], n: 1, at: clock(-6) }]; cur = ITEMS[0]; count = 1; lastScan = {}; out = s === 'roll-empty'; if (s === 'waiting') { view = 'wait'; log = []; } else if (s === 'unknown') { view = 'unknown'; cur = '9351880099990'; } else if (out) view = 'out'; else { view = 'done'; log.unshift({ it: cur, n: 1, at: clock() }); } draw(); }
+const px = () => Math.max(4, Math.min(8.4, (Math.min(innerWidth, 1200) - (innerWidth < 860 ? 70 : 480)) / 57));
+function draw(fresh) {
+  const b = $('big'); b.className = `big ${view === 'unknown' || view === 'out' ? 'no' : ''}`;
+  b.innerHTML = view === 'wait' ? `<i data-ui-art="box"></i><h1>Scan the first item</h1>` : view === 'unknown' ? `<h1>Nothing printed</h1><p>No item has the code <b class="ui-num">${ui.escape(cur)}</b></p><div class="more"><button class="ui-btn" id="link">Find the item by name</button></div>` : view === 'out' ? `<h1>The roll is empty</h1><p>${cur.n} still needs its label.</p><div class="more"><button class="ui-btn ui-btn--primary" id="loaded">New roll is in, print it</button></div>` : `<div class="${fresh ? 'out' : ''}">${label(cur, 'm', {}, px().toFixed(2))}</div><h1>${view === 'twice' ? 'Scanned twice, printed once' : count > 1 ? `${count} labels printed` : 'Label printed'}</h1><div class="more"><button class="ui-btn" id="one">${ui.icon('plus')}One more</button><button class="ui-btn" id="lot">Print ${cur.got}, as arrived</button></div>`;
+  $('one') && ($('one').onclick = () => more(1)); $('lot') && ($('lot').onclick = () => { const n = cur.got - count; if (n > 0) more(n); else ui.toast(`${count} are already printed`, { replace: true }); back(); }); $('loaded') && ($('loaded').onclick = () => { out = false; print(cur); back(); });
+  $('link') && ($('link').onclick = () => { b.innerHTML = `<h1>Which item is it?</h1><p>The code will belong to it from now on.</p><div class="more">${ITEMS.map(x => `<button class="ui-btn ui-btn--wrap" data-pick="${x.id}">${x.n}</button>`).join('')}</div>`; b.className = 'big'; const c = cur; b.querySelectorAll('[data-pick]').forEach(p => p.onclick = () => { const it = ITEMS.find(x => x.id === p.dataset.pick); it.also = c; print(it); ui.toast(`${c} now means ${it.n}`, { action: 'Undo', onAction() { delete it.also; } }); back(); }); b.querySelector('button').focus({ focusVisible: false }); });
+  $('log').innerHTML = log.map((l, k) => `<li class="ui-list__row"><span class="ui-two ui-list__main"><span>${l.it.n}</span><small>${l.n} label${l.n > 1 ? 's' : ''}, ${l.at}</small></span><span class="ui-list__end"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-re="${k}" aria-label="Print again: ${l.it.n}">Again</button></span></li>`).join('') || '<li class="ui-small ui-muted" style="padding:12px 0">Nothing yet</li>';
+}
+const back = () => $('scan').focus({ focusVisible: false });
+function print(it, n = 1) { if (out) { cur = it; view = 'out'; tone(180, .4, .18, 0, 'square'); return draw(); } cur = it; count = n; view = 'done'; log.unshift({ it, n, at: clock() }); tone(880, .1); draw(1); ui.say(`${it.n}: printed`); }
+function more(n) { if (out) return; count += n; const l = log.find(x => x.it === cur); l.n += n; view = 'done'; tone(880, .1); draw(1); back(); }
+function scanned(code) {
+  code = code.trim(); if (!code) return; const it = ITEMS.find(x => [x.code.toLowerCase(), x.maker, x.also].includes(code.toLowerCase())), now = performance.now();
+  if (!it) { cur = code; view = 'unknown'; tone(180, .4, .18, 0, 'square'); return draw(); } const twice = lastScan.id === it.id && now - lastScan.t < 1200; lastScan = { id: it.id, t: now }; if (twice) { view = 'twice'; draw(); return; } print(it);
+}
+$('scan').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); audio(); scanned(e.target.value); e.target.value = ''; } if (e.key === '+') { e.preventDefault(); if (['done', 'twice'].includes(view)) more(1); } });
+$('log').onclick = e => { const b = e.target.closest('[data-re]'); if (b) { audio(); print(log[+b.dataset.re].it); back(); } };
+$('tray').insertAdjacentHTML('beforeend', ITEMS.slice(0, 4).map(x => `<button class="ui-btn ui-btn--sm" data-scan="${x.maker}">${x.n.split(/,| \d/)[0]}</button>`).join('') + '<button class="ui-btn ui-btn--sm" data-scan="9351880099990">Unknown item</button>');
+$('tray').onclick = e => { const b = e.target.closest('[data-scan]'); if (b) { audio(); scanned(b.dataset.scan); } };
+addEventListener('resize', () => ['done', 'twice'].includes(view) && draw());
+document.addEventListener('ui:state', seed); seed();
+</script>
+</body>
+</html>

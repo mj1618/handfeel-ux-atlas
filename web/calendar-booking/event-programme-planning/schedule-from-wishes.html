@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meeting schedule made from wishes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  main { max-width: 1320px; margin: 0 auto; padding: 24px 32px 40px; }
+  .top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 20px; } .top > div:first-child { flex: 1 1 320px; min-width: 0; } .top h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .top p { margin: 4px 0 0; color: var(--text-muted); }
+  .wrap { margin-top: 16px; overflow-x: auto; } table { width: 100%; border-collapse: collapse; table-layout: fixed; min-width: 940px; } th, td { padding: 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; font-weight: var(--fw-regular); } thead th { height: 40px; padding: 0 8px; font-size: var(--fs-13); font-weight: var(--fw-medium); vertical-align: bottom; padding-bottom: 8px; } thead th:first-child, tbody th { width: 188px; position: sticky; left: 0; background: var(--bg); z-index: 1; }
+  .name { display: block; width: 100%; padding: 8px 8px 8px 0; border: 0; background: none; font: inherit; color: var(--text); text-align: left; cursor: pointer; border-radius: var(--r-sm); } .name b { display: block; } .name small { color: var(--text-muted); font-size: var(--fs-13); } .name:hover b { text-decoration: underline; } .name:focus-visible, .cell:focus-visible, .wish:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .cell, .wish { display: block; width: calc(100% - 4px); margin: 2px; min-height: 48px; padding: 5px 8px; border: 0; border-radius: var(--r-md); background: none; font: inherit; font-size: var(--fs-13); line-height: 18px; color: var(--text); text-align: left; cursor: pointer; overflow: hidden; } .cell b { display: block; font-weight: var(--fw-regular); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cell small { font-size: var(--fs-12); color: var(--text-muted); display: flex; gap: 4px; align-items: center; } .cell small .ui-icon { width: 13px; height: 13px; } .cell:hover, .wish:hover { background: var(--wash-2); } .cell.is-must { background: var(--wash-accent); } .cell.is-must b { font-weight: var(--fw-strong); } .cell.is-new { box-shadow: inset 0 0 0 2px var(--accent); } .none { padding-left: 10px; color: var(--text-muted); font-size: var(--fs-13); }
+  .wish { text-align: center; min-height: 44px; } .wish[data-v="2"] { background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); } .wish[data-v="1"] { background: var(--wash-accent); } .wish[data-v="-1"] { color: var(--text-muted); text-decoration: line-through; } .wish[data-v="0"] { color: transparent; } .wish[data-v="0"]:hover, .wish[data-v="0"]:focus-visible { color: var(--text-muted); } 
+  .open { margin-top: 24px; max-width: 720px; } .open h2 { margin: 0 0 4px; font-size: var(--fs-16); } .open ul { list-style: none; margin: 0; padding: 0; } .open li { padding: 8px 0; border-bottom: 1px solid var(--line); } .open small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .pop { width: 300px; } .pop h2 { margin: 0; font-size: var(--fs-16); } .pop p { margin: 4px 0 0; } .pop .ui-choice { margin-top: 12px; } .pop .ui-btn { margin-top: 12px; }
+  .phone { display: none; } .phone ul { list-style: none; margin: 12px 0 0; padding: 0; } .phone li { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; border-bottom: 1px solid var(--line); min-height: 54px; } .phone .wish { text-align: left; } .phone li.w { grid-template-columns: minmax(0, 1fr) 88px; } .phone .wish { text-align: center; }
+  @media (max-width: 859px) { main { padding: 16px; } .top .ui-btn { flex: 1; } .wrap { display: none; } .phone { display: block; margin-top: 16px; } .top h1 { font-size: var(--fs-20); line-height: var(--lh-20); } }
+</style>
+</head>
+<body>
+<main>
+  <header class="top"><div><h1 id="h"></h1><p id="sub"></p></div><button class="ui-btn" id="again" type="button"><i data-ui-icon="refresh"></i>Make again</button><button class="ui-btn ui-btn--primary" id="send" type="button">Send schedules</button></header>
+  <div class="ui-segment" role="group" aria-label="Show" id="view"><button type="button" data-value="wishes" aria-pressed="false">Wishes</button><button type="button" data-value="schedule" aria-pressed="true">Schedule</button></div>
+  <div class="wrap" id="wrap" tabindex="-1"></div>
+  <div class="phone"><div class="ui-field"><label class="ui-label" for="buyer">Buyer</label><span class="ui-select"><select id="buyer"></select></span></div><ul id="plist"></ul></div>
+  <section class="open" id="open"></section>
+</main>
+<div class="ui-popover ui-popover--sheet pop" id="pop" popover></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const SLOTS = ['11:00', '11:20', '11:40', '12:00', '13:30', '13:50', '14:10', '14:30'];
+const BUY = [['Grace Lindqvist', 'Lindqvist & Daughters'], ['Malik Osei', 'Osei Hardware'], ['Priya Raghunathan', 'Pell & Rowe'], ['Hannah Birch', 'Birch Home'], ['Oliver Tan', 'Tan Brothers'], ['Sofia Marino', 'Casa Marino'], ['Ruth Abel', 'Abel Garden Stores'], ['Theo Lambert', 'Lambert Outfitters']];
+const SELL = ['Postwell', 'Shiftwise', 'Clearline', 'Kerr Stock', 'Harbour', 'Tillwise', 'Brightline', 'Oakfield', 'Loomery', 'Papertrail'];
+/* rows: buyers. 2 must, 1 like, 0 nothing said, -1 no */
+const W0 = ['2 1 1 0 1 2 1 0 2 1', '1 2 0 2 1 1 0 1 -1 1', '2 0 1 1 2 1 1 1 0 0', '1 2 1 0 1 0 2 1 1 1', '0 1 2 1 0 2 1 0 1 1', '2 1 0 2 1 1 2 1 1 -1', '1 0 1 2 1 1 0 2 1 1', '2 1 1 1 0 1 1 0 2 1'].map(r => r.split(' ').map(Number));
+/* what suppliers say about buyers */
+const B0 = ['1 1 0 1 1 1 0 0 1 1', '1 1 0 1 0 1 0 1 0 0', '1 0 1 0 1 0 1 1 0 0', '0 1 1 0 1 0 1 1 0 1', '0 1 1 1 0 1 0 0 1 1', '1 0 0 1 1 1 1 0 1 0', '1 0 1 1 0 0 0 1 1 1', '1 1 0 1 0 1 1 0 1 1'].map(r => r.split(' ').map(Number));
+const FROM = { 5: 6 }; /* Sofia Marino arrives for the last two times */
+let gone = 0, W, plan, lock, away, view, fresh, sent, dirty, who = 0;
+const score = (b, s) => W[b][s] < 0 || away.has('s' + s) || away.has('b' + b) ? -1 : W[b][s] * 10 + (W[b][s] || B0[b][s] ? B0[b][s] * 5 : 0);
+function rnd(seed) { let x = seed; return () => (x = (x * 1103515245 + 12345) % 2147483648) / 2147483648; }
+/* fill the free slots: best pairs first, many tries, keep the one that places the most must-meets */
+function make(keep) {
+  let best = null, top = -1;
+  for (let n = 0; n < 160; n++) { const r = rnd(n * 97 + 3), p = keep.map(row => [...row]), pairs = []; for (let b = 0; b < 8; b++) for (let s = 0; s < 10; s++) { const v = score(b, s); if (v > 0 && !p[b].includes(s)) pairs.push([v + r() * 6, b, s]); }
+    pairs.sort((a, b) => b[0] - a[0]); let sum = 0;
+    for (const [v, b, s] of pairs) { const f = SLOTS.map((_, i) => i).filter(i => i >= (FROM[b] || 0) && p[b][i] === null && !p.some(row => row[i] === s)); if (!f.length) continue; p[b][f[Math.floor(r() * f.length)]] = s; sum += v > 19 ? v * 4 : v; }
+    if (sum > top) { top = sum; best = p; } }
+  return best; }
+const blank = () => BUY.map(() => SLOTS.map(() => null)), key = (b, i) => `${b}-${i}`;
+const count = () => { let must = 0, got = 0, all = 0; W.forEach((r, b) => r.forEach((v, s) => { if (v === 2 && !away.has('b' + b) && !away.has('s' + s)) { must++; if (plan[b].includes(s)) got++; } })); plan.forEach(r => r.forEach(s => { if (s !== null) all++; })); return { must, got, all }; };
+const why = (b, s) => W[b][s] === 2 ? B0[b][s] ? 'Must for the buyer, and the supplier wants it too' : 'Must for the buyer' : W[b][s] === 1 ? B0[b][s] ? 'Both would like it' : 'The buyer would like it' : 'The supplier asked for it';
+const cell = (b, i) => { const s = plan[b][i]; if (s === null) return `<span class="none">${away.has('b' + b) ? '' : i < (FROM[b] || 0) ? '–<span class="ui-sr">Not there yet</span>' : 'Free'}</span>`; return `<button type="button" class="cell${W[b][s] === 2 ? ' is-must' : ''}${fresh.has(key(b, i)) ? ' is-new' : ''}" data-cell="${b}-${i}"><b>${SELL[s]}</b><small>${lock.has(key(b, i)) ? ui.icon('lock') + '<span class="ui-sr">Fixed, </span>' : ''}Table ${s + 1}</small></button>`; };
+const WORD = { 2: 'Must', 1: 'Like', 0: 'Add', '-1': 'No' }, wish = (b, s) => `<button type="button" class="wish" data-wish="${b}-${s}" data-v="${W[b][s]}" aria-label="${BUY[b][0]}, ${SELL[s]}: ${W[b][s] ? WORD[W[b][s]] : 'nothing said'}">${WORD[W[b][s]]}</button>`;
+function draw() {
+  const c = count(), sched = view === 'schedule', a = document.activeElement?.dataset || {}, back = a.cell ? `[data-cell="${a.cell}"]` : a.wish ? `[data-wish="${a.wish}"]` : a.name ? `[data-name="${a.name}"]` : '';
+  $('#h').textContent = sched ? c.got === c.must ? `All ${c.must} must-meets have a time` : `${c.got} of ${c.must} must-meets have a time` : 'Who wants to meet whom'; $('#sub').textContent = sched ? `${c.all} meetings of 20 minutes. ${sent ? 'Sent to everybody.' : 'Nobody has seen this yet.'}` : 'Press a wish to change it: must, like, no, nothing.';
+  $('#again').hidden = false; $('#again').className = 'ui-btn' + (dirty ? ' ui-btn--primary' : ''); $('#send').hidden = dirty || !sched; $('#send').textContent = sent ? 'Send changes' : 'Send schedules'; $('#send').disabled = sent && !fresh.size && !gone;
+  $$('#view button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === view));
+  const names = b => `<th scope="row"><button type="button" class="name" data-name="${b}"><b>${BUY[b][0]}</b><small>${away.has('b' + b) ? 'Not coming' : BUY[b][1]}</small></button></th>`;
+  $('#wrap').innerHTML = `<table><thead><tr><th scope="col">Buyer</th>${(sched ? SLOTS : SELL).map(t => `<th scope="col"${sched ? '' : ' style="text-align:center"'}>${t}</th>`).join('')}</tr></thead><tbody>${BUY.map((_, b) => `<tr>${names(b)}${(sched ? SLOTS : SELL).map((_, i) => `<td>${sched ? cell(b, i) : wish(b, i)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  $('#buyer').innerHTML = BUY.map((x, b) => `<option value="${b}" ${b === who ? 'selected' : ''}>${x[0]}, ${esc(x[1])}</option>`).join('');
+  $('#plist').innerHTML = sched ? SLOTS.map((t, i) => `<li><span class="ui-num">${t}</span>${cell(who, i)}</li>`).join('') : SELL.map((n, s) => `<li class="w"><span>${n}</span>${wish(who, s)}</li>`).join('');
+  const left = []; W.forEach((r, b) => r.forEach((v, s) => { if (v === 2 && !away.has('b' + b) && !plan[b].includes(s)) left.push([b, s]); }));
+  $('#open').hidden = !sched || !left.length; $('#open').innerHTML = `<h2>Without a time</h2><ul>${left.map(([b, s]) => `<li>${BUY[b][0]} and ${SELL[s]}<small>${FROM[b] && plan[b].slice(FROM[b]).every(x => x !== null) ? `${BUY[b][0].split(' ')[0]} is only there from ${SLOTS[FROM[b]]}, and those times are full` : away.has('s' + s) ? `${SELL[s]} is not coming` : plan.filter(r => r.includes(s)).length === SLOTS.length ? `${SELL[s]} has no free time left` : SLOTS.some((_, i) => i >= (FROM[b] || 0) && plan[b][i] === null && !plan.some(r => r[i] === s)) ? 'Both are free. Make the schedule again to place it.' : 'They are never free at the same time'}</small></li>`).join('')}</ul>`;
+  if (back) $(matchMedia('(max-width: 859px)').matches ? '#plist ' + back : back)?.focus({ preventScroll: true });
+}
+function remake(text) { const was = plan.map(r => [...r]), keep = blank(); if (sent || text) { plan.forEach((r, b) => r.forEach((s, i) => { if (s !== null && score(b, s) >= 0 && !away.has('b' + b)) keep[b][i] = s; })); } else lock.forEach(k => { const [b, i] = k.split('-'); keep[b][i] = plan[b][i]; });
+  /* change as little as possible: keep what stands, unless starting afresh places more must-meets */
+  if (sent || text) plan = make(keep); else { const calm = plan.map((r, b) => r.map((x, i) => x !== null && (score(b, x) > 0 || lock.has(key(b, i))) ? x : null)), a = make(calm), z = make(keep); plan = a; const n = count().got; plan = z; if (count().got <= n) plan = a; }
+  fresh = new Set(); plan.forEach((r, b) => r.forEach((s, i) => { if (s !== null && s !== was[b][i]) fresh.add(key(b, i)); })); dirty = false; view = 'schedule'; draw(); const c = count(); ui.say(`${c.got} of ${c.must} must-meets have a time`); return plan.flat().filter((s, n) => s !== was.flat()[n]).length; }
+$('#again').onclick = () => { const old = [plan, new Set(lock), fresh, W.map(r => [...r])]; const n = remake(); ui.toast(n ? `${n} ${n === 1 ? 'time' : 'times'} changed, all others stayed` : 'This is already the best schedule for these wishes', n ? { action: 'Undo', onAction() { [plan, lock, fresh, W] = old; draw(); } } : {}); };
+$('#send').onclick = () => { const n = fresh.size; ui.toast(sent ? 'The new times went only to the people they concern' : `${count().all} meetings sent to 8 buyers and 10 suppliers`, { kind: 'good' }); sent = true; fresh = new Set(); gone = 0; draw(); };
+$('#view').addEventListener('ui:change', e => { view = e.detail.value; draw(); }); $('#buyer').onchange = e => { who = +e.target.value; draw(); };
+document.addEventListener('click', e => {
+  const w = e.target.closest('[data-wish]'), c = e.target.closest('[data-cell]'), n = e.target.closest('[data-name]'), pop = $('#pop');
+  if (c || n) from = c ? `[data-cell="${c.dataset.cell}"]` : `[data-name="${n.dataset.name}"]`;
+  if (w) { const [b, s] = w.dataset.wish.split('-'); W[b][s] = { 0: 2, 2: 1, 1: -1, '-1': 0 }[W[b][s]]; dirty = true; draw(); }
+  if (c) { const [b, i] = c.dataset.cell.split('-').map(Number), s = plan[b][i], k = key(b, i); pop.innerHTML = `<h2>${BUY[b][0]} and ${SELL[s]}</h2><p class="ui-num">${SLOTS[i]}, table ${s + 1}</p><p class="ui-muted">${why(b, s)}</p><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" ${lock.has(k) ? 'checked' : ''}><span>Fix this time</span></label><button class="ui-btn" type="button">Take out</button>`;
+    $('input', pop).onchange = e => { e.target.checked ? lock.add(k) : lock.delete(k); draw(); }; $('.ui-btn', pop).onclick = () => { ui.hide(pop); const had = lock.has(k); lock.delete(k); plan[b][i] = null; draw(); ui.toast('Taken out. Both are free then.', { action: 'Undo', onAction() { plan[b][i] = s; if (had) lock.add(k); draw(); } }); }; ui.show(pop, c, { align: 'start' }); }
+  if (n) { const b = +n.dataset.name, out = away.has('b' + b); pop.innerHTML = `<h2>${BUY[b][0]}</h2><p class="ui-muted">${esc(BUY[b][1])}</p><p>${out ? 'Marked as not coming.' : `${plan[b].filter(x => x !== null).length} meetings`}</p><button class="ui-btn" type="button">${out ? 'Is coming after all' : 'Is not coming'}</button>`;
+    $('.ui-btn', pop).onclick = () => { ui.hide(pop); const old = [plan.map(r => [...r]), new Set(fresh)]; gone = 1; out ? away.delete('b' + b) : away.add('b' + b); lock.forEach(k => { if (k.startsWith(b + '-') && !out) lock.delete(k); }); const k = remake(true); const others = [...fresh].filter(x => !x.startsWith(b + '-')).length; ui.toast(out ? `${BUY[b][0]} is back, with ${k} meetings` : `${others} gaps filled. Nobody else’s times moved.`, { action: 'Undo', onAction() { out ? away.add('b' + b) : away.delete('b' + b); [plan, fresh] = old; draw(); } }); }; ui.show(pop, n, { align: 'start' }); }
+});
+let from = ''; $('#pop').addEventListener('toggle', e => { if (e.newState === 'closed') setTimeout(() => { if ((!document.activeElement || document.activeElement === document.body)) $$(from).find(x => x.offsetParent)?.focus({ preventScroll: true }); }, 30); });
+document.addEventListener('ui:state', () => { W = W0.map(r => [...r]); lock = new Set(); away = new Set(); fresh = new Set(); sent = false; dirty = false; who = 0; view = 'schedule'; plan = make(blank()); const s = ui.state, i = plan[0].findIndex(x => x === 0); if (i >= 0) lock.add(key(0, i));
+  if (s === 'wishes') view = 'wishes'; if (s === 'sent') sent = true; if (s === 'somebody-ill') { sent = true; away.add('b2'); gone = 1; who = 0; remake(true); } draw(); });
+</script>
+</body>
+</html>

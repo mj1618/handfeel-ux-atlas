@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run of show on a timeline</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  main { max-width: 1440px; margin: 0 auto; padding: 20px 32px 32px; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 16px; } .top h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-variant-numeric: tabular-nums; } .top p { margin: 0 auto 0 0; } .top p.is-over { color: var(--bad); font-weight: var(--fw-medium); }
+  .frame { display: grid; grid-template-columns: 96px minmax(0, 1fr); border-top: 1px solid var(--line); }
+  .labels > div { display: flex; align-items: center; font-weight: var(--fw-medium); border-bottom: 1px solid var(--line); height: var(--h); } .labels > div:first-child { height: 32px; }
+  .view { position: relative; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; cursor: grab; scrollbar-width: thin; } .view.is-drag { cursor: grabbing; user-select: none; } .view:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .long { position: relative; } .axis { position: relative; height: 32px; border-bottom: 1px solid var(--line); } .axis span { position: absolute; top: 6px; padding-left: 6px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); border-left: 1px solid var(--line); height: 26px; font-variant-numeric: tabular-nums; }
+  .lane { position: relative; height: var(--h); border-bottom: 1px solid var(--line); } .frame { --h: 72px; }
+  .b { position: absolute; top: 6px; bottom: 6px; padding: 0; text-align: left; font: inherit; font-size: var(--fs-13); line-height: 18px; color: var(--text); border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); cursor: pointer; overflow: clip; } .b:hover { background: var(--wash-1); } .b:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; z-index: 3; } .b span { position: sticky; left: 0; display: block; width: max-content; max-width: min(100%, 300px); padding: 4px 8px; white-space: normal; } .b span { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; padding-bottom: 0; overflow-wrap: anywhere; } .b[data-lane=show]:not(.is-short) span { display: block; } .b[data-lane=show]:not(.is-short) span > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; } .is-short small { display: none !important; }
+  .b small { font-size: var(--fs-13); color: var(--text-muted); display: block; }
+  .b[data-lane=show] { font-size: var(--fs-14); line-height: 20px; } .b[data-lane=show] b { font-weight: var(--fw-strong); } .b.is-now { background: var(--wash-accent); border-color: var(--accent); } .b.is-now small { color: var(--text); } .b.is-past { background: none; border-color: var(--line); color: var(--text-muted); } .b.is-thin span { visibility: hidden; }
+  .edge { position: absolute; z-index: 4; top: 6px; bottom: 6px; width: 14px; margin-left: -12px; cursor: ew-resize; touch-action: none; } .edge::after { content: ""; position: absolute; left: 6px; top: calc(50% - 10px); width: 3px; height: 20px; border-radius: 2px; background: var(--line-field); } .edge:hover::after { background: var(--accent); }
+  .line { position: absolute; z-index: 5; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--bad); pointer-events: none; } .line b { position: absolute; top: 4px; left: 0; padding: 2px 8px; border-radius: 0 var(--r-sm) var(--r-sm) 0; background: var(--bad); color: var(--surface); font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; }
+  .under { display: flex; min-height: 40px; margin-top: 12px; gap: 8px; align-items: center; } .under #back { margin-left: auto; }
+  .pop { width: 300px; } .pop h2 { margin: 0; font-size: var(--fs-16); } .pop p { margin: 4px 0 0; } .pop .ui-row { margin-top: 12px; }
+  @media (max-width: 859px) { html { --bar-bottom: 76px; } main { padding: 16px 0 96px; } .top, .under { padding: 0 16px; } .top h1 { flex: 1 0 100%; font-size: var(--fs-20); line-height: var(--lh-20); } .top #next { position: fixed; z-index: 6; left: 16px; right: 16px; bottom: 12px; min-height: 48px; } .frame { grid-template-columns: minmax(0, 1fr); --h: 92px; position: relative; } .labels { position: absolute; z-index: 4; pointer-events: none; left: 0; top: 0; } .labels > div { align-items: flex-start; padding: 4px 16px; border: 0; font-size: var(--fs-12); color: var(--text-muted); } .b { top: 26px; } .edge { display: none; } .under { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="top"><h1 id="title"></h1><p id="over"></p><button class="ui-btn ui-btn--primary" id="next" type="button">Next cue</button></header>
+  <div class="frame"><div class="labels" id="labels"></div><div class="view" id="view" tabindex="0" role="group" aria-label="Timeline, scroll sideways"><div class="long" id="long"></div></div></div>
+  <div class="under"><div class="ui-segment" role="group" aria-label="How much to show" id="zoom"><button type="button" data-value="12" aria-pressed="false">12 min</button><button type="button" data-value="30" aria-pressed="true">30 min</button><button type="button" data-value="125" aria-pressed="false">Whole show</button></div><button class="ui-btn" id="back" type="button" hidden><i data-ui-icon="clock"></i>Back to now</button></div>
+</main>
+<div class="ui-popover ui-popover--sheet pop" id="pop" popover></div>
+<script>
+/* ---- the show: what happens, for how long, and what each crew does. Times in seconds. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const two = n => String(n).padStart(2, '0'), hm = s => { s = Math.round(s); return `${Math.floor(s / 3600)}:${two(Math.floor(s / 60) % 60)}`; }, hms = s => { s = Math.floor(s); return `${hm(s - s % 60)}:${two(s % 60)}`; }, ms = s => { s = Math.abs(Math.round(s)); return s >= 3600 ? `${Math.floor(s / 3600)}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}` : `${Math.floor(s / 60)}:${two(s % 60)}`; };
+const words = s => { s = Math.abs(Math.round(s)); const m = Math.floor(s / 60), r = s % 60; return [m && `${m} min`, r && `${r} s`].filter(Boolean).join(' ') || '0 min'; };
+const M = 60, START = 9 * 3600;
+const CUES = [
+  { id: 'video', title: 'Welcome video', who: 'Nobody on stage', len: 3 * M, crew: { sound: [[0, 'Play video sound']], light: [[0, 'Hall dark']], screens: [[0, 'Start the welcome video']] } },
+  { id: 'hello', title: 'Welcome', who: 'Grace Lindqvist', len: 5 * M, crew: { sound: [[-10, 'Open microphone 1, Grace']], light: [[0, 'Stage warm, hall 30%']], screens: [[0, 'Name card: Grace Lindqvist']], stage: [[-60, 'Grace ready at the left stair']] } },
+  { id: 'talk', title: 'Opening talk: what changed in retail', who: 'Priya Raghunathan', len: 25 * M, min: 22 * M, crew: { sound: [[-15, 'Open headset 2, Priya']], light: [[0, 'Stage full']], screens: [[0, 'Priya’s slides'], [12 * M, 'Play the clip in slide 14']], stage: [[-120, 'Priya to the left stair, headset on']] } },
+  { id: 'questions', title: 'Questions from the room', who: 'Priya and Grace', len: 8 * M, min: 5 * M, crew: { sound: [[0, 'Open hand microphones 4 and 5']], light: [[0, 'Hall up to 70%']], screens: [[0, 'Question slide']], stage: [[-30, 'Two runners into the hall']] } },
+  { id: 'change', title: 'Changeover', who: 'Stage crew', len: 3 * M, crew: { sound: [[0, 'Close all microphones, play music']], light: [[0, 'Stage dim']], screens: [[0, 'Sponsor loop']], stage: [[0, 'Four chairs on, lectern off'], [90, 'Panel to the left stair']] } },
+  { id: 'panel', title: 'Panel: opening a second shop', who: 'Malik, Hannah, Oliver, Grace', len: 30 * M, min: 25 * M, crew: { sound: [[-20, 'Open headsets 1 to 4']], light: [[0, 'Stage full, hall 30%']], screens: [[0, 'Name cards: panel']], stage: [[25 * M, 'Trophy on the side table']] } },
+  { id: 'award', title: 'Award: shop of the year', who: 'Grace Lindqvist', len: 14 * M, min: 10 * M, crew: { sound: [[0, 'Fanfare, then hand microphone 4']], light: [[0, 'Spot on the lectern']], screens: [[0, 'Award film'], [8 * M, 'Photo of the winner']], stage: [[0, 'Lectern on, chairs back']] } },
+  { id: 'bye', title: 'Where to go next', who: 'Grace Lindqvist', len: 2 * M, crew: { sound: [[0, 'Only microphone 1']], light: [[0, 'Hall up to 70%']], screens: [[0, 'Rooms and times']], stage: [[60, 'Open the hall doors']] } },
+  { id: 'coffee', title: 'Coffee in the foyer', who: 'Catering', len: 30 * M, min: 25 * M, crew: { sound: [[0, 'Break music']], light: [[0, 'Hall full']], screens: [[0, 'Programme of the day']], stage: [[2 * M, 'Clear the stage']] } }];
+const PLAN = []; CUES.reduce((t, c) => (PLAN.push(t), t + c.len), START); const PLANEND = START + CUES.reduce((a, c) => a + c.len, 0);
+const CREW = { sound: 'Sound', light: 'Light', screens: 'Screens', stage: 'Stage crew' };
+/* the clock runs in real time from the moment the demo opens */
+let run, t0, base, shift = 0; const now = () => base + (performance.now() - t0) / 1000 + shift;
+function begin(clock, live, began) { base = clock; t0 = performance.now(); shift = 0; run = { live, began: CUES.map((_, i) => i < live ? PLAN[i] : null), len: CUES.map(c => c.len) }; if (live >= 0 && live < CUES.length) run.began[live] = began ?? PLAN[live]; }
+/* when each cue starts, as things stand */
+function expected() { const n = now(), out = []; let t = run.live < 0 ? Math.max(START, n) : 0; CUES.forEach((c, i) => { if (i < run.live) { out.push(run.began[i]); return; } if (i === run.live) { out.push(run.began[i]); t = Math.max(n, run.began[i] + run.len[i]); return; } out.push(t); t += run.len[i]; }); out.end = t; return out; }
+const drift = () => { const e = expected(); return Math.round((run.live >= CUES.length - 1 ? run.began[CUES.length - 1] ?? e[CUES.length - 1] : e[CUES.length - 1]) - PLAN[CUES.length - 1]); };
+function go(i) { const was = JSON.stringify(run); const n = now(); for (let k = Math.max(0, run.live + 1); k < i; k++) run.began[k] = run.began[k] ?? n; for (let k = i + 1; k < CUES.length; k++) run.began[k] = null; run.live = i; if (i < CUES.length) run.began[i] = n; return () => { run = JSON.parse(was); }; }
+const overText = d => Math.abs(d) < 5 ? 'On time' : d > 0 ? `${ms(d)} over` : `${ms(d)} under`;
+const LANES = { show: 'On stage', ...CREW }, view = $('#view'), long = $('#long'); let zoom = 30, follow = true, last = '', drag = null, auto = 0;
+const FROM = START - 5 * M, w = () => view.clientWidth / (zoom * M), x = s => (s - FROM) * w();
+$('#labels').innerHTML = '<div></div>' + Object.values(LANES).map(l => `<div>${l}</div>`).join('');
+function blocks() { const e = expected(), out = CUES.map((c, i) => ({ lane: 'show', id: 'show' + i, i, a: e[i], b: i < CUES.length - 1 ? e[i + 1] : e.end, t: c.title, who: c.who }));
+  /* what a crew sets stays until its next cue */
+  for (const k in CREW) { const l = []; CUES.forEach((c, i) => (c.crew[k] || []).forEach(([o, t]) => l.push({ lane: k, i, o, a: e[i] + o, t }))); l.sort((a, b) => a.a - b.a).forEach((q, n) => { q.id = k + n; q.b = k === 'stage' ? q.a + 4 * M : l[n + 1]?.a ?? e.end; if (k === 'stage' && l[n + 1]) q.b = Math.min(q.b, l[n + 1].a); out.push(q); }); }
+  return out; }
+function draw() {
+  const n = now(), bl = blocks(), end = Math.max(PLANEND, expected().end) + 5 * M, step = zoom > 60 ? (view.clientWidth < 600 ? 30 : 10) * M : zoom > 20 ? 5 * M : 2 * M, had = document.activeElement?.dataset?.b;
+  long.style.width = x(end) + 'px'; const ticks = []; for (let t = Math.ceil(FROM / step) * step; t < end; t += step) ticks.push(`<span style="left:${x(t)}px">${hm(t)}</span>`);
+  long.innerHTML = `<div class="axis" aria-hidden="true">${ticks.join('')}</div>` + Object.keys(LANES).map(k => `<div class="lane" role="group" aria-label="${LANES[k]}">${bl.filter(b => b.lane === k).map(b => { const wide = (b.b - b.a) * w(), live = n >= b.a && n < b.b; return `<button type="button" class="b${live ? ' is-now' : b.b <= n ? ' is-past' : ''}${wide < 64 ? ' is-thin' : wide < 150 ? ' is-short' : ''}" data-b="${b.id}" data-lane="${k}" style="left:${x(b.a)}px;width:${Math.max(6, wide - 2)}px" aria-label="${esc(`${b.t}, ${hms(b.a)}${live ? ', now' : ''}`)}"><span>${k === 'show' ? `<b>${esc(b.t)}</b><small>${esc(b.who)}</small>` : esc(b.t)}</span></button>${k === 'show' && b.b > n && b.i >= run.live && wide > 60 ? `<i class="edge" data-edge="${b.i}" style="left:${x(b.b)}px"></i>` : ''}`; }).join('')}</div>`).join('') + '<div class="line" id="line"><b></b></div>';
+  if (had) $(`[data-b="${had}"]`)?.focus({ preventScroll: true }); move(); }
+function centre() { auto = performance.now(); view.scrollLeft = zoom > 60 ? 0 : x(now()) - view.clientWidth * (view.clientWidth < 600 ? .25 : .3); }
+function move() { const n = now(), i = run.live, l = $('#line'); if (l) { l.style.left = x(n) + 'px'; $('b', l).textContent = hms(n); } if (follow) centre();
+  const left = i < 0 ? START - n : run.began[i] + run.len[i] - n, d = drift(); $('#title').textContent = i >= CUES.length ? 'The show has ended' : i < 0 ? `The show starts in ${ms(left)}` : `${CUES[i].title}: ${left < 0 ? ms(left) + ' over' : ms(Math.ceil(left)) + ' left'}`; $('#over').textContent = Math.abs(d) < 5 ? 'On time' : `The show is ${overText(d)}`; $('#over').className = d >= 60 ? 'is-over' : 'ui-muted'; }
+function tick() { if (drag) return; const n = now(), key = [run.live, run.len, blocks().map(b => (n >= b.a) + (n >= b.b)).join(''), run.live >= 0 && now() > run.began[run.live] + run.len[run.live] ? Math.floor(n) : ''].join('|'); if (key !== last && !$('#long :active')) { last = key; draw(); } else move(); $('#back').hidden = follow; }
+view.addEventListener('scroll', () => { if (performance.now() - auto > 150) { follow = false; $('#back').hidden = false; } });
+$('#back').onclick = () => { follow = true; centre(); $('#back').hidden = true; view.focus({ preventScroll: true }); };
+$('#zoom').addEventListener('ui:change', e => { zoom = +e.detail.value; follow = true; draw(); $('#back').hidden = true; });
+const label = () => { const i = run.live; $('#next').textContent = i < 0 ? 'Start the show' : i === CUES.length - 1 ? 'End the show' : 'Next cue'; $('#next').hidden = i >= CUES.length; };
+$('#next').onclick = () => { const back = go(run.live + 1); label(); last = ''; follow = true; tick(); ui.settle($('.top'), 400); ui.toast(CUES[run.live] ? `Live: ${CUES[run.live].title}` : 'The show has ended', { action: 'Undo', onAction() { back(); label(); last = ''; tick(); } }); };
+function longer(i, s) { const min = i === run.live ? now() - run.began[i] + 5 : 60; run.len[i] = Math.max(min, run.len[i] + s); last = ''; }
+long.addEventListener('pointerdown', e => { const g = e.target.closest('[data-edge]'); if (g) { const i = +g.dataset.edge; drag = { i, x: e.clientX, len: run.len[i] }; e.preventDefault(); g.setPointerCapture?.(e.pointerId); } else if (e.pointerType === 'mouse' && !e.button) drag = { pan: view.scrollLeft, x: e.clientX }; });
+document.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (drag.pan !== undefined) { if (Math.abs(dx) > 4) { drag.on = true; view.classList.add('is-drag'); follow = false; view.scrollLeft = drag.pan - dx; } return; } const step = zoom > 60 ? 60 : 30, l = Math.max(drag.i === run.live ? now() - run.began[drag.i] + 5 : 60, drag.len + Math.round(dx / w() / step) * step); if (l !== run.len[drag.i]) { run.len[drag.i] = l; follow = false; draw(); $('#title').textContent = `${CUES[drag.i].title}: ${words(l)}`; } });
+document.addEventListener('pointerup', () => { if (!drag) return; const d = drag; drag = null; view.classList.remove('is-drag'); if (d.pan !== undefined) { if (d.on) long.dataset.quiet = performance.now(); } else if (run.len[d.i] !== d.len) { last = ''; tick(); const n = run.len[d.i]; ui.toast(`${CUES[d.i].title} is now ${words(n)}. Everything after it moves along.`, { action: 'Undo', onAction() { run.len[d.i] = d.len; last = ''; tick(); } }); } });
+long.addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b || performance.now() - (long.dataset.quiet || 0) < 80) return; const q = blocks().find(z => z.id === b.dataset.b), pop = $('#pop'), show = q.lane === 'show', can = show && q.i >= run.live;
+  const fill = () => { const z = blocks().find(y => y.id === q.id); pop.innerHTML = `<h2>${esc(z.t)}</h2><p class="ui-num">${hms(z.a)}${show ? ` to ${hms(z.b)}, ${words(z.b - z.a)}` : ''}</p><p class="ui-muted">${show ? esc(z.who) : `${LANES[z.lane]}, ${z.o < 0 ? `${words(z.o)} before` : z.o ? `${words(z.o)} into` : 'with'} “${esc(CUES[z.i].title)}”`}</p>${can ? '<div class="ui-row"><button class="ui-btn" type="button" data-l="-60">1 min shorter</button><button class="ui-btn" type="button" data-l="60">1 min longer</button></div>' : ''}`; };
+  fill(); pop.onclick = v => { const l = v.target.closest('[data-l]'); if (!l) return; longer(q.i, +l.dataset.l); tick(); fill(); $(`[data-l="${l.dataset.l}"]`, pop).focus(); }; from = q.id; ui.show(pop, b, { align: 'start' }); });
+let from = ''; $('#pop').addEventListener('toggle', e => { if (e.newState === 'closed') setTimeout(() => { if ((!document.activeElement || document.activeElement === document.body)) $(`[data-b="${from}"]`)?.focus({ preventScroll: true }); }, 30); });
+long.addEventListener('keydown', e => { const b = e.target.closest('[data-b]'); if (!b || !e.key.startsWith('Arrow')) return; e.preventDefault(); const lane = $$('.b', b.parentNode), i = lane.indexOf(b); let to; if (e.key === 'ArrowRight') to = lane[i + 1]; if (e.key === 'ArrowLeft') to = lane[i - 1];
+  if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { const ls = $$('.lane'), l = ls[ls.indexOf(b.parentNode) + (e.key === 'ArrowDown' ? 1 : -1)]; if (l) to = $$('.b', l).filter(y => y.offsetLeft <= b.offsetLeft + 2).pop() || $('.b', l); }
+  if (to) { follow = false; to.focus({ preventScroll: true }); view.scrollLeft = Math.max(0, to.offsetLeft - 60); $('#back').hidden = false; } });
+document.addEventListener('ui:state', () => { const s = ui.state; last = ''; follow = true; zoom = s === 'whole-show' ? 125 : innerWidth < 860 ? 12 : 30; $$('#zoom button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.value === zoom));
+  if (s === 'before-the-show') begin(START - 100, -1); else if (s === 'late') begin(9 * 3600 + 36 * M + 20, 2, PLAN[2] + 80); else begin(9 * 3600 + 28 * M + 12, 2, PLAN[2]); label(); tick(); });
+addEventListener('resize', () => { if (!run) return; last = ''; tick(); }); setInterval(() => run && tick(), 250);
+</script>
+</body>
+</html>

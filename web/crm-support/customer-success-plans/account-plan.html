@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account plan on one page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; text-wrap: pretty; }
+h1:focus, h2:focus, [tabindex="-1"]:focus { outline: 0; }
+.pg { max-width: 1160px; margin-inline: auto; gap: 0; padding-block: var(--sp-6) var(--sp-16); }
+.hd { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .hd > div:first-child { flex: 1 1 420px; min-width: 0; }
+.hd h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; } .hd .who { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .hd .lead { color: var(--text-muted); margin-top: 4px; max-width: 70ch; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .late { color: var(--bad); font-weight: var(--fw-medium); }
+.rows { margin: 0; padding: 0; list-style: none; } .rows > li + li { border-top: 1px solid var(--line); }
+.done h1, .done h2 { margin: 0; }
+.fm { display: grid; gap: var(--sp-4); min-width: 0; }
+@media (max-width: 640px) { .pg { padding-top: var(--sp-4); } .hd h1 { font-size: 22px; line-height: 28px; } .hd__do { width: 100%; } .hd__do .ui-btn { flex: 1; } }
+.aim { margin-top: var(--sp-5); padding: 18px 20px; border-radius: var(--r-lg); border: 1px solid var(--line-press); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px var(--sp-6); align-items: center; } .aim h2 { margin: 0; font-size: 22px; line-height: 30px; letter-spacing: -.014em; text-wrap: balance; } .aim .ui-progress { grid-column: 1 / -1; } .aim__l { display: flex; justify-content: space-between; grid-column: 1 / -1; font-size: var(--fs-13); }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8) var(--sp-12); margin-top: var(--sp-8); } .blk { min-width: 0; } .blk > .ui-heading { min-height: 32px; margin-bottom: 4px; } .blk > .ui-heading h2 { font-size: var(--fs-16); }
+.ln { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; min-height: 56px; padding: 6px 0; } .ln .ui-select { width: 158px; } .ln .amt { font-variant-numeric: tabular-nums; font-weight: var(--fw-medium); text-align: right; } .ln .ui-two--wrap small { text-wrap: pretty; } .ln > .ui-icon { color: var(--text-muted); } .is-gap .ui-two small { color: var(--warn); } .ln .ui-two > .is-x { text-decoration: line-through; color: var(--text-muted); }
+.say { display: flex; gap: 8px; margin-top: 8px; } .say .ui-input { flex: 1; min-width: 0; }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } } @media (max-width: 640px) { .aim { padding: 14px 16px; grid-template-columns: minmax(0, 1fr); } .aim .ui-btn { justify-self: start; } .aim h2 { font-size: 20px; line-height: 27px; } .ln .ui-select { width: 136px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page pg" id="app"></main>
+<dialog class="ui-dialog" id="aim"><form><div class="ui-dialog__head"><h2 class="ui-dialog__title">What is the aim for this customer?</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body fm"><div class="ui-field"><label class="ui-label" for="a1">Worth a year</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="a1" inputmode="numeric" autocomplete="off" autofocus></div><p class="ui-help">Now <span id="a0"></span></p><p class="ui-error" id="ae" hidden><i data-ui-icon="alert sm"></i><span>Type an amount above what they pay now.</span></p></div><div class="ui-field"><label class="ui-label" for="a2">By helping them to</label><input class="ui-input" id="a2" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="a3">By</label><span class="ui-select"><select id="a3"><option>June 2027</option><option>December 2027</option><option>June 2028</option></select></span></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary">Save aim</button></div></form></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, toast, money, state, escape: h } = ui, D = ui.date;
+const is = (...s) => s.includes(state), dollars = (n) => money(n).replace(/\.00$/, '');
+const NOW = '2026-12-28';
+const day = (iso, year) => { const d = D.fromIso(iso); return `${'Sun Mon Tue Wed Thu Fri Sat'.split(' ')[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${year ? ` ${d.getFullYear()}` : ''}`; };
+const days = (a, b = NOW) => Math.round((D.fromIso(a) - D.fromIso(b)) / 864e5), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+/* customer: Northline Logistics. Us: Rosterly, staff rosters and timesheets */
+const PEOPLE = { dana: ['Dana Whitfield', 'DW', 5, 'Head of operations'], marcus: ['Marcus Oyelaran', 'MO', 2, 'Payroll manager'], priya: ['Priya Raman', 'PR', 3, 'IT lead'], joel: ['Joel Hartigan', 'JH', 6, 'Finance director'], mel: ['Mel Costa', 'MC', 1, 'Manager, Sunshine depot'], imogen: ['Imogen Kerr', 'IK', 4, 'Rosterly, account lead'], tom: ['Tom Adler', 'TA', 1, 'Rosterly, set-up'] };
+const OURS = ['imogen', 'tom'], first = (p) => PEOPLE[p][0].split(' ')[0];
+const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const options = (on, list = Object.keys(PEOPLE)) => list.map((p) => `<option value="${p}"${p === on ? ' selected' : ''}>${PEOPLE[p][0]}</option>`).join('');
+const jump = () => { const t = $('h1'); t.tabIndex = -1; t.focus({ preventScroll: true }); scrollTo(0, 0); };
+
+const PAYS = 71040, FEEL = ['For us', 'Neutral', 'Against us', 'Never spoken to'], app = $('#app');
+let aim = is('empty') ? null : { to: 90000, why: 'run all six depots on one roster', by: 'December 2027' };
+const people = is('empty') ? [] : [['dana', 'Decides on operations', 0, 'imogen', 'Spoke Tue 22 Dec'], ['marcus', 'Uses it every day', 0, 'tom', 'Spoke Fri 11 Dec'], ['priya', 'Checks security', 1, 'tom', 'Spoke Thu 19 Nov'], ['joel', 'Signs the contract', 3, 'imogen', '']].map(([p, role, feel, by, last]) => ({ p, role, feel, by, last }));
+if (is('nobody-missing')) Object.assign(people[3], { feel: 1, last: 'Spoke Mon 21 Dec' });
+const open = is('empty') ? [] : [['Reports for the drivers', 'Dana asked for them in October', 7800], ['Reports for the warehouse', '210 people, a spreadsheet today', 6300], ['Leave for the drivers', '260 people, on paper forms today', 4680]].map(([t, why, v]) => ({ t, why, v, on: false }));
+let todo = is('empty') ? [] : [['Show Dana a report with her own depots', 'tom', '2027-01-08'], ['Review of the year with Dana and Marcus', 'imogen', '2027-01-14']].map(([t, who, by]) => ({ t, who, by }));
+if (is('nobody-missing')) { open[0].on = true; todo.push({ t: 'Offer reports for the drivers', who: 'imogen', by: '2027-01-22' }); }
+const add = (t, who = 'imogen') => { const s = { t, who, by: plus(NOW, 14) }; todo.push(s); todo.sort((a, b) => a.by < b.by ? -1 : 1); return s; };
+const draw = () => {
+  if (!aim) { app.innerHTML = `<header class="hd"><div><p class="who">Account plan</p><h1>Northline Logistics</h1></div></header><div class="ui-empty" style="margin-top:24px"><i data-ui-art="chart"></i><h3>Start with one aim</h3><p>They pay ${dollars(PAYS)} a year. People, white space and next steps follow from what you aim for.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-aim>Set the aim</button></div></div>`; $('[data-aim]').onclick = (e) => editAim(e.currentTarget); return; }
+  const gap = aim.to - PAYS, on = open.filter((o) => o.on).reduce((a, o) => a + o.v, 0), room = open.reduce((a, o) => a + o.v, 0);
+  app.innerHTML = `<header class="hd"><div><p class="who">Account plan</p><h1>Northline Logistics</h1></div></header>
+  <section class="aim" aria-label="Aim"><h2>From ${dollars(PAYS)} to ${dollars(aim.to)} a year by ${aim.by}, by helping them ${h(aim.why)}</h2><button class="ui-btn" data-aim>Change aim</button><progress class="ui-progress ui-progress--thick" max="${gap}" value="${Math.min(on, gap)}" aria-label="Covered by this plan"></progress><p class="aim__l"><span><b>${dollars(on)}</b> of the ${dollars(gap)} has a next step</span></p></section>
+  <div class="grid"><section class="blk"><div class="ui-heading"><h2>People</h2></div><ul class="rows">${people.map((m, i) => `<li class="ln${m.feel === 3 ? ' is-gap' : ''}">${face(m.p)}<span class="ui-two ui-two--wrap"><span>${PEOPLE[m.p][0]}, ${PEOPLE[m.p][3].toLowerCase().replace('it ', 'IT ')}</span><small>${m.role}. ${m.feel === 3 ? 'Nobody has spoken to him' : `${m.last}, ${first(m.by)}`}</small></span><span class="ui-select ui-select--sm"><select data-feel="${i}" aria-label="How ${PEOPLE[m.p][0]} feels about us">${FEEL.map((f, k) => `<option${k === m.feel ? ' selected' : ''}>${f}</option>`).join('')}</select></span></li>`).join('') || '<li class="ln"><span></span><span class="quiet">Add the person who signs first.</span></li>'}</ul></section>
+  <section class="blk"><div class="ui-heading"><h2>White space <span class="quiet">${dollars(room)} a year they do not buy yet</span></h2></div><ul class="rows">${open.map((o, i) => `<li class="ln"><span class="amt" style="min-width:64px">${dollars(o.v)}</span><span class="ui-two ui-two--wrap"><span>${h(o.t)}</span><small>${h(o.why)}</small></span>${o.on ? `<button class="ui-btn ui-btn--sm ui-btn--done" aria-disabled="true">${icon('check', 'sm')}Planned</button>` : `<button class="ui-btn ui-btn--sm" data-open="${i}" aria-label="Plan ${h(o.t)}">Plan it</button>`}</li>`).join('')}</ul></section>
+  <section class="blk" style="grid-column:1/-1"><div class="ui-heading"><h2>Next steps</h2></div><ul class="rows">${todo.map((s, i) => `<li class="ln"><input class="ui-check" type="checkbox" data-do="${i}" aria-label="${h(s.t)}: done"><span class="ui-two ui-two--wrap"><span>${h(s.t)}</span><small>${PEOPLE[s.who][0]}</small></span><span class="quiet ui-num">${day(s.by)}</span></li>`).join('') || '<li class="ln"><span></span><span class="quiet">No next step yet.</span></li>'}</ul><form class="say"><input class="ui-input" id="new" aria-label="New next step" placeholder="Add a next step" autocomplete="off"><button class="ui-btn ui-btn--lg">Add</button></form></section></div>`;
+  $('[data-aim]').onclick = (e) => editAim(e.currentTarget);
+  $$('[data-feel]').forEach((s) => s.onchange = () => { const m = people[s.dataset.feel]; m.feel = s.selectedIndex; if (m.feel !== 3) m.last = 'Spoke today'; draw(); $(`[data-feel="${s.dataset.feel}"]`).focus(); toast(`${first(m.p)}: ${FEEL[m.feel].toLowerCase()}`, { replace: true }); });
+  $$('[data-open]').forEach((b) => b.onclick = () => { const o = open[b.dataset.open]; o.on = true; const s = add(`Offer ${o.t[0].toLowerCase()}${o.t.slice(1)}`); draw(); toast(`Next step for Imogen by ${day(s.by)}`, { kind: 'good', action: 'Undo', onAction() { o.on = false; todo = todo.filter((x) => x !== s); draw(); } }); ($('[data-open]') || $('#new')).focus({ preventScroll: true }); ui.settle($$('.blk')[1]); });
+  $$('[data-do]').forEach((c) => c.onchange = () => { const s = todo[c.dataset.do]; todo = todo.filter((x) => x !== s); draw(); $('#new').focus({ preventScroll: true }); toast(`Done: ${s.t}`, { action: 'Undo', onAction() { todo.push(s); todo.sort((a, b) => a.by < b.by ? -1 : 1); draw(); } }); });
+  $('.say').onsubmit = (e) => { e.preventDefault(); const t = $('#new').value.trim(); if (!t) return $('#new').focus(); add(t); draw(); $('#new').focus(); toast('Added for Imogen, in two weeks', { replace: true }); };
+};
+const editAim = (b) => { $('#a0').textContent = `${dollars(PAYS)} a year`; $('#a1').value = aim ? aim.to.toLocaleString('en-AU') : ''; $('#a2').value = aim?.why || ''; $('#a3').value = aim?.by || 'December 2027'; $('#ae').hidden = true; ui.open('aim', b); };
+$('#aim form').onsubmit = (e) => { e.preventDefault(); const n = Number($('#a1').value.replace(/[$,\s]/g, '')); const bad = !(n > PAYS); $('#ae').hidden = !bad; $('#a1').setAttribute('aria-invalid', bad); if (bad) return $('#a1').focus(); if (!$('#a2').value.trim()) return $('#a2').focus(); if (!aim) { people.push({ p: 'joel', role: 'Signs the contract', feel: 3, by: 'imogen', last: '' }); open.push({ t: 'Reports for the drivers', why: 'Dana asked for them in October', v: 7800, on: false }); } aim = { to: n, why: $('#a2').value.trim(), by: $('#a3').value }; ui.close('aim'); draw(); toast('Aim saved', { kind: 'good', replace: true }); };
+draw();
+}
+</script>
+</body>
+</html>

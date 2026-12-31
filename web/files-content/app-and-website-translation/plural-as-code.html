@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plural written as code (ICU)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+body { margin: 0; background: var(--surface); } h1, h2, h3, p, ul, ol { margin: 0; } main ul, main ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+.wrap { width: min(var(--w, 1080px), 100% - 64px); margin-inline: auto; } main { padding-block: 32px 56px; }
+.bar { border-bottom: 1px solid var(--line); } .bar .wrap { display: flex; align-items: center; gap: 4px 12px; min-height: 56px; } .bar h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .bar p { color: var(--text-muted); } .bar .pos { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.lg { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); margin-bottom: 6px; }
+.ph { font-family: var(--font-mono); font-size: .86em; padding: 1px 5px; border-radius: 4px; background: var(--wash-2); white-space: nowrap; }
+@media (max-width: 860px) { .wrap { width: calc(100% - 32px); } main { padding-block: 20px 40px; } .bar .lang { display: none; } }
+/* this option */
+.wrap { --w: 1040px; } .two { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 48px; align-items: start; } .code { font-family: var(--font-mono); font-size: 15px; line-height: 26px; padding: 14px 16px; min-height: 212px; white-space: pre-wrap; overflow-wrap: anywhere; resize: vertical; width: 100%; box-sizing: border-box; } pre { margin: 0 0 24px; font-family: var(--font-mono); font-size: 14px; line-height: 24px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-muted); }
+.st { display: flex; gap: 8px 12px; align-items: center; flex-wrap: wrap; min-height: 36px; margin-top: 10px; } .st p { display: flex; gap: 8px; align-items: start; } .st.bad p { color: var(--bad); } .st .ui-icon { flex: none; margin-top: 1px; } .st.good .ui-icon { color: var(--good); }
+.pv { width: 100%; border-collapse: collapse; } .pv td, .pv th { padding: 11px 0; border-top: 1px solid var(--line); text-align: left; font-weight: 400; vertical-align: baseline; } .pv tr:first-child > * { border-top: 0; } .pv th { width: 64px; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; } .pv td:nth-child(2) { font-size: 18px; line-height: 26px; } .pv td:last-child { text-align: right; font-family: var(--font-mono); font-size: var(--fs-13); color: var(--text-muted); padding-left: 12px; } .pv .none { color: var(--bad); } .pv .is-here > * { background: var(--wash-accent); } .act { margin-top: 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><h1>Harrow shop app</h1><p class="lang">English to Polish</p></div></header>
+<main class="wrap"><div class="two"><section><span class="lg">English</span><pre>{count, plural, one {# item} other {# items}} in your cart</pre><label class="lg" for="c">Polish</label><textarea class="ui-textarea code" id="c" spellcheck="false" autocapitalize="off" aria-describedby="st"></textarea><div class="st" id="st" role="status"></div><div class="act"><button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Save</button><span class="ui-small ui-muted" id="note" role="status"></span></div></section>
+<section aria-labelledby="ph"><h2 class="lg" id="ph">What people see</h2><table class="pv"><tbody id="pv"></tbody></table></section></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+/* {name} in a text stands for something the app fills in */
+const show = (t) => esc(t).replace(/\{\w+\}/g, '<span class="ph">$&</span>');
+const GOOD = `{count, plural,
+  one {# produkt}
+  few {# produkty}
+  many {# produktów}
+  other {# produktu}
+} w koszyku`, NEED = ['one', 'few', 'many', 'other'], ALL = ['zero', 'one', 'two', 'few', 'many', 'other'], TRY = [0, 1, 2, 5, 22, 100, 1.5];
+const START = { 'form-missing': GOOD.replace('  many {# produktów}\n', ''), 'bracket-missing': GOOD.replace('produkty}', 'produkty'), 'unknown-form': GOOD.replace('few', 'some') }[ui.state] || GOOD;
+const pr = new Intl.PluralRules('pl'), num = (n) => new Intl.NumberFormat('pl').format(n), c = $('#c');
+/* reads: text {name, plural, form {text} =0 {text}} text. Gives parts, or the first mistake with its place */
+const parse = (s) => { let i = 0; const err = (say, at) => { throw { say, at: at ?? i }; }, ws = () => { while (/\s/.test(s[i] || '')) i++; };
+  const text = (inside, k, o) => { const out = []; let t = ''; while (i < s.length) { if (s[i] === '}') { if (inside) break; err('This } has no { before it'); } if (s[i] === '{') { if (inside && !/^\{\s*\w/.test(s.slice(i))) err(`The { after ${k} is not closed`, o); if (t) out.push(t); t = ''; out.push(arg()); } else t += s[i++]; } if (t) out.push(t); return out; };
+  const arg = () => { const from = i++; ws(); const name = (s.slice(i).match(/^\w+/) || [''])[0]; if (!name) err('A name is missing after {', from); if (name !== 'count') err(`The app knows only count, not ${name}`, i); i += name.length; ws(); if (s[i] === '}') { i++; return { name }; } if (s[i] !== ',') err(i >= s.length ? 'A } is missing at the end' : 'A comma is missing after count'); i++; ws(); if (!/^plural\b/.test(s.slice(i))) err('Write plural here'); i += 6; ws(); if (s[i] !== ',') err('A comma is missing after plural'); i++; const forms = {}, at = {}; for (;;) { ws(); if (i >= s.length) err('A } is missing at the end', from); if (s[i] === '}') { i++; break; } const k = (s.slice(i).match(/^(=\d+|\w+)/) || [''])[0]; if (!k) err('The name of a form is missing'); if (k[0] !== '=' && !ALL.includes(k)) err(`“${k}” is not a form. Polish has one, few, many and other`); if (k[0] !== '=' && !NEED.includes(k)) err(`Polish has no form “${k}”`); if (forms[k]) err(`“${k}” stands here twice`); at[k] = i; i += k.length; ws(); if (s[i] !== '{') err(`A { is missing after ${k}`); const o = i++; forms[k] = text(true, k, o); if (s[i] !== '}') err(`The { after ${k} is not closed`, o); i++; } return { name, forms, end: i - 1, at }; };
+  return text(false); };
+const say = (parts, n, m = n) => { let used = null, gap = false; const go = (p) => p.map((x) => { if (typeof x === 'string') return x.replace(/#/g, num(n)); if (!x.forms) return num(n); const k = x.forms['=' + n] ? '=' + n : x.forms[pr.select(n)] ? pr.select(n) : null; if (!k) { gap = pr.select(n); return ''; } used = k; return go(x.forms[k]); }).join(''); const t = go(parts); return { t, used, gap }; };
+const place = (at) => { const a = c.value.slice(0, at).split('\n'); return `Line ${a.length}: `; };
+let last = null, now = null;
+const read = () => { const s = c.value; now = null; if (!s.trim()) return { say: 'Nothing written yet', at: 0 }; let p; try { p = parse(s); } catch (e) { if (!e.say) throw e; return e; } now = p; const a = p.find((x) => x.forms); if (!a) return { say: 'Write {count, plural, …} so the word can change with the number', at: 0, soft: true }; const miss = NEED.filter((k) => !a.forms[k]); if (miss.length) return { say: `${miss.length === 1 ? 'The form' : 'The forms'} ${miss.join(', ')} ${miss.length === 1 ? 'is' : 'are'} missing`, miss, a, soft: true }; last = p; const bare = NEED.filter((k) => !a.forms[k].some((x) => typeof x !== 'string' || x.replace(/[#\s]/g, ''))); if (bare.length) return { say: `No word yet in ${bare.join(', ')}`, at: a.at[bare[0]], word: true }; return null; };
+const table = () => { const p = now || last, pos = c.selectionStart, a = p?.find((x) => x.forms); let here = null; if (now && a) here = Object.entries(a.at).filter(([, v]) => v <= pos).sort((x, y) => y[1] - x[1])[0]?.[0]; if (a && pos > a.end) here = null; $('#ph').textContent = now || !p ? 'What people see' : 'What people see, from before the mistake'; $('#pv').innerHTML = TRY.map((n) => { const r = p ? say(p, n) : { t: '', gap: pr.select(n) }; return `<tr class="${here && r.used === here ? 'is-here' : ''}"><th scope="row">${num(n)}</th><td lang="pl"${r.gap ? ' class="none"' : ''}>${r.gap ? `<span lang="en">No text, “${r.gap}” is missing</span>` : esc(r.t)}</td><td>${r.used || r.gap || ''}</td></tr>`; }).join(''); };
+let bad = null; const tell = (calm) => { bad = read(); const st = $('#st'), html = !bad ? `<p>${ui.icon('check-circle')}<span>All 4 Polish forms are there.</span></p>` : `<p>${ui.icon('alert')}<span>${bad.at != null && c.value.trim() && !bad.soft ? place(bad.at) : ''}${esc(bad.say)}</span></p>${bad.miss ? `<button class="ui-btn ui-btn--sm" type="button" id="add">Add ${bad.miss.length === 1 ? 'it' : 'them'}</button>` : bad.at != null && c.value.trim() && !bad.soft ? '<button class="ui-btn ui-btn--sm" type="button" id="go">Show the place</button>' : `<button class="ui-btn ui-btn--sm" type="button" id="new">Write the frame for me</button>`}`; if (!calm || !bad) { if (st.dataset.h !== html) { st.innerHTML = html; st.dataset.h = html; } st.className = `st ${bad ? 'bad' : 'good'}`; if (bad) c.setAttribute('aria-invalid', 'true'); else c.removeAttribute('aria-invalid'); } table(); };
+let wait = 0; c.oninput = () => { $('#note').textContent = ''; tell(true); clearTimeout(wait); wait = setTimeout(() => tell(), 700); }; document.addEventListener('selectionchange', () => { if (document.activeElement === c) table(); });
+$('#st').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'go') { c.focus(); c.setSelectionRange(bad.at, bad.at + 1); } if (b.id === 'new') { ui.write(c, NEED.reduce((t, k) => t + `  ${k} {# }\n`, '{count, plural,\n') + '}'); c.focus(); const p = c.value.indexOf('{# }') + 3; c.setSelectionRange(p, p); tell(); } if (b.id === 'add') { const { a, miss } = bad, s = c.value; let k = a.end; while (/[ \t\n]/.test(s[k - 1])) k--; const ins = miss.map((m) => `\n  ${m} {# }`).join(''); ui.write(c, s.slice(0, k) + ins + '\n' + s.slice(a.end)); c.focus(); const p = k + ins.indexOf('{# }') + 3; c.setSelectionRange(p, p); tell(); } };
+$('#save').onclick = () => { tell(); if (bad) { $('#note').textContent = 'Not saved. The app could not show this text.'; c.focus(); if (bad.at != null) c.setSelectionRange(bad.at, bad.at + 1); } else $('#note').textContent = 'Saved.'; };
+c.value = START; last = parse(GOOD); tell();
+</script>
+</body>
+</html>

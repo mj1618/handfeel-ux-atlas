@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checks beside the text</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+body { margin: 0; background: var(--surface); } h1, h2, h3, p, ul, ol { margin: 0; } main ul, main ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+.wrap { width: min(var(--w, 1080px), 100% - 64px); margin-inline: auto; } main { padding-block: 32px 56px; }
+.bar { border-bottom: 1px solid var(--line); } .bar .wrap { display: flex; align-items: center; gap: 4px 12px; min-height: 56px; } .bar h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .bar p { color: var(--text-muted); } .bar .pos { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.lg { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); margin-bottom: 6px; }
+.ph { font-family: var(--font-mono); font-size: .86em; padding: 1px 5px; border-radius: 4px; background: var(--wash-2); white-space: nowrap; }
+@media (max-width: 860px) { .wrap { width: calc(100% - 32px); } main { padding-block: 20px 40px; } .bar .lang { display: none; } }
+.src { font-size: 22px; line-height: 32px; letter-spacing: -.005em; margin-bottom: 24px; overflow-wrap: anywhere; } textarea.big { font-size: 18px; line-height: 28px; padding: 12px 14px; min-height: 86px; resize: vertical; }
+.act { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+@media (max-width: 860px) { .src { font-size: 20px; line-height: 28px; margin-bottom: 16px; } }
+/* this option */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 0 56px; align-items: start; } h2 { font-size: var(--fs-16); line-height: 24px; } .len { float: right; } .over { color: var(--bad); font-weight: 600; }
+.chk { margin-top: 8px; } .chk li { padding: 14px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 2px 10px; } .chk .ui-icon { margin-top: 2px; } .chk .bad > .ui-icon { color: var(--bad); } .chk b { font-weight: 600; } .chk p { grid-column: 2; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .chk .b { grid-column: 2; display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; } .chk .off { color: var(--text-muted); } .chk .off b { font-weight: 400; } .ok { display: flex; gap: 10px; align-items: center; margin-top: 12px; } .ok .ui-icon { color: var(--good); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><h1>Harrow shop app</h1><p class="lang">English to Polish</p><div class="pos"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Text before"><i data-ui-icon="chevron-left"></i></button><span class="ui-num" id="pos"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="Next text"><i data-ui-icon="chevron-right"></i></button></div></div></header>
+<main class="wrap"><div class="two"><section><span class="lg">English</span><p class="src" id="src" tabindex="-1"></p><label class="lg" for="f">Polish <span class="len ui-num" id="len"></span></label><textarea class="ui-textarea big" id="f" lang="pl" spellcheck="false" aria-describedby="sum"></textarea><div class="act"><button class="ui-btn ui-btn--primary ui-btn--lg" id="save" data-ui-tip="Save and go to the next text" data-ui-tip-key="mod+enter"></button><span class="ui-small ui-muted" id="note" role="status"></span></div></section>
+<section aria-label="Checks"><h2 id="sum" role="status"></h2><div id="list"></div></section></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+/* {name} in a text stands for something the app fills in */
+const show = (t) => esc(t).replace(/\{\w+\}/g, '<span class="ph">$&</span>');
+/* the checks: each looks at the English (e), the Polish (p) and the longest it may be (max), and says what is wrong and, if it can, the text put right */
+const holes = (t) => t.match(/\{\w+\}/g) || [], mark = (t) => (t.trim().match(/(\.\.\.|[.!?:…])$/) || [''])[0], bare = (t) => t.trim().replace(/[\s.!?:…]+$/, '');
+const called = (m) => ({ '.': 'full stop', '?': 'question mark', '!': 'exclamation mark', ':': 'colon' })[m] || m;
+const CHECKS = [
+  { id: 'hole', name: 'Lost placeholder', test: (e, p) => { const miss = holes(e).filter((h) => !holes(p).includes(h)), odd = holes(p).filter((h) => !holes(e).includes(h)); if (odd.length) return { say: `${odd[0]} is not in the English`, why: miss.length ? `The app only knows ${miss[0]}.` : 'The app would show it as it is.', fix: miss.length ? p.replace(odd[0], miss[0]) : p.replace(odd[0], '').replace(/ {2,}/g, ' ').trim(), act: miss.length ? `Change to ${miss[0]}` : 'Take it out' }; if (miss.length) return { say: `${miss[0]} is missing`, why: 'The app puts a real value there.', ins: miss[0], act: `Insert ${miss[0]}` }; } },
+  { id: 'end', name: 'Wrong end mark', test: (e, p) => { const a = mark(e), b = mark(p); if (a === b) return; return a ? { say: b ? `Ends with ${b} instead of ${a}` : `No ${called(a)} at the end`, why: 'The English and the Polish should end alike.', fix: bare(p) + a, act: b ? `Change to ${a}` : `Add the ${called(a)}` } : { say: `Has a ${called(b)} at the end`, why: 'The English has none.', fix: bare(p), act: 'Take it out' }; } },
+  { id: 'long', name: 'Too long', test: (e, p, max) => max && p.length > max ? { say: `${p.length - max} letters too long`, why: `There is room for ${max} on the button.` } : null },
+  { id: 'same', name: 'Same as English', test: (e, p) => p.trim().toLowerCase() === e.trim().toLowerCase() ? { say: 'Same as the English', why: 'Fine if the word is the same in Polish.' } : null },
+  { id: 'space', name: 'Double space', test: (e, p) => / {2,}/.test(p) ? { say: 'Two spaces in a row', why: 'It shows as a gap.', fix: p.replace(/ {2,}/g, ' '), act: 'Take one out' } : null }];
+const test = (e, p, max) => p.trim() ? CHECKS.map((c) => { const r = c.test(e, p, max); return r && { ...r, id: c.id, name: c.name }; }).filter(Boolean) : [];
+const TEXTS = [
+  { e: 'Invoice {number} was sent to {email}.', p: 'Faktura {number} została wysłana.' },
+  { e: 'Send invoice', p: 'Wyślij fakturę do klienta', max: 18 },
+  { e: 'Delete this order?', p: 'Usunąć to zamówienie.' },
+  { e: 'Status', p: 'Status' },
+  { e: 'Refund {amount} to the customer', p: 'Zwróć  klientowi {kwota}' },
+  { e: 'Your changes are saved.', p: '' },
+  { e: 'Download as PDF', p: 'Pobierz jako PDF' }];
+TEXTS.forEach((t) => { t.off = new Set(); });
+let at = ({ 'several-at-once': 4, 'nothing-written': 5, 'all-pass': 6, dismissed: 3 })[ui.state] || 0; if (ui.state === 'dismissed') TEXTS[3].off.add('same');
+let seen = '', wait = 0; const f = $('#f'), T = () => TEXTS[at];
+const put = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+/* settled = you stopped typing or left the field. While you type a fault may go, but no new one appears */
+const look = (settled) => {
+  const all = test(T().e, f.value, T().max), old = seen.split('|'), use = settled ? all : all.filter((r) => old.includes(r.id)), open = use.filter((r) => !T().off.has(r.id)), off = use.filter((r) => T().off.has(r.id));
+  $('#len').innerHTML = T().max ? `<span class="${f.value.length > T().max ? 'over' : ''}">${f.value.length} of ${T().max} letters</span>` : '';
+  put($('#save'), open.length ? `Save with ${open.length} open ${open.length === 1 ? 'check' : 'checks'}` : 'Save and next'); $('#save').disabled = !f.value.trim();
+  put($('#sum'), !f.value.trim() ? 'Nothing to check yet' : open.length ? `${open.length} ${open.length === 1 ? 'thing' : 'things'} to check` : 'All checks pass');
+  const sig = use.map((r) => r.id + r.say + T().off.has(r.id)).join() + !f.value.trim() + !open.length; seen = use.map((r) => r.id).join('|'); if (sig === $('#list').dataset.sig) return; $('#list').dataset.sig = sig;
+  $('#list').innerHTML = !f.value.trim() ? '<p class="ui-muted" style="margin-top:8px">Checks start when you write.</p>' : (open.length ? '' : `<p class="ok">${ui.icon('check-circle')}Placeholders, end mark, length and spaces are right.</p>`) + `<ul class="chk">${open.map((r) => `<li class="bad">${ui.icon('alert')}<b>${esc(r.say)}</b><p>${esc(r.why)}</p><span class="b">${r.act ? `<button class="ui-btn ui-btn--sm" type="button" data-fix="${r.id}">${esc(r.act)}</button>` : ''}<button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-off="${r.id}" aria-label="Dismiss: ${esc(r.say)}">Dismiss</button></span></li>`).join('')}${off.map((r) => `<li class="off">${ui.icon('minus')}<b>Dismissed: ${esc(r.say.charAt(0).toLowerCase() + r.say.slice(1))}</b><span class="b"><button class="ui-btn ui-btn--sm" type="button" data-on="${r.id}">Check it again</button></span></li>`).join('')}</ul>`;
+};
+const open = (i, focus) => { at = i; seen = ''; clearTimeout(wait); $('#src').innerHTML = show(T().e); f.value = T().p; $('#pos').textContent = `${i + 1} of ${TEXTS.length}`; $('#prev').disabled = !i; $('#next').disabled = i === TEXTS.length - 1; $('#note').textContent = ''; look(true); if (focus) f.focus(); };
+f.oninput = () => { T().p = f.value; $('#note').textContent = ''; look(false); clearTimeout(wait); wait = setTimeout(() => look(true), 700); }; f.onblur = () => setTimeout(() => look(true), 250);
+$('#list').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const { fix, off, on } = b.dataset, r = test(T().e, f.value, T().max).find((x) => x.id === (fix || off || on));
+  if (fix && r) { if (r.ins) { const m = f.value.match(/[\s.!?…:]*$/)[0], a = f.value.slice(0, f.value.length - m.length); ui.write(f, `${a} ${r.ins}${m.trim()}`); T().p = f.value; look(true); f.focus(); const s = a.length + 1; f.setSelectionRange(s, s + r.ins.length); $('#note').textContent = 'It stands at the end. Move it if it belongs elsewhere.'; return; } ui.write(f, r.fix); T().p = f.value; }
+  if (off) { T().off.add(off); ui.say('Dismissed for this text'); } if (on) T().off.delete(on); look(true); const n = $('#list button') ; (off ? $(`[data-on="${off}"]`) : on ? $(`[data-off="${on}"]`) : n || $('#save'))?.focus(); };
+const save = () => { if ($('#save').disabled) return; look(true); const n = test(T().e, f.value, T().max).filter((r) => !T().off.has(r.id)).length; if (at < TEXTS.length - 1) { open(at + 1, true); $('#note').textContent = n ? `Saved. ${n} open ${n === 1 ? 'check stays' : 'checks stay'} in the list.` : 'Saved.'; } else $('#note').textContent = 'Saved. That was the last text.'; };
+$('#save').onclick = save; $('#prev').onclick = () => open(at - 1, true); $('#next').onclick = () => open(at + 1, true); document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); save(); } });
+open(at);
+</script>
+</body>
+</html>

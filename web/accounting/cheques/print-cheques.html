@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print cheques from a list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; text-wrap: pretty; }
+h1:focus, [tabindex="-1"]:focus { outline: 0; }
+.pg { padding-block: var(--sp-6) var(--sp-16); }
+.pg h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.chq { container: chq / inline-size; } .chq > .ui-paper { max-width: none; margin: 0; padding: 0; border: 1px solid var(--line-field); border-radius: 4px; box-shadow: none; background: color-mix(in oklab, var(--info) 6%, var(--surface)); color: var(--text); display: grid; grid-template-columns: 218px minmax(0, 1fr); }
+.chq__stub { padding: 18px 16px; border-right: 1.5px dashed var(--line-field); display: grid; align-content: start; gap: 10px; font-size: var(--fs-13); line-height: 18px; min-width: 0; } .chq__stub b { font-size: var(--fs-14); } .chq__stub dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; } .chq__stub dt { color: var(--text-muted); } .chq__stub dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .chq__stub .sum { padding-top: 6px; border-top: 1px solid var(--line-field); font-weight: var(--fw-strong); color: var(--text); }
+.chq__face { padding: 18px 24px 14px; display: grid; grid-template-columns: minmax(0, 1fr) 208px; gap: 12px 24px; min-width: 0; align-items: end; } .chq__bank { align-self: start; } .chq__bank b { display: block; font-size: var(--fs-16); } .chq__bank small { font-size: var(--fs-13); color: var(--text-muted); }
+.chq__no { grid-column: 1 / -1; font-family: var(--font-mono); font-size: var(--fs-14); letter-spacing: .14em; white-space: nowrap; overflow: hidden; } .chq__line { display: flex; align-items: end; gap: 10px; min-width: 0; } .chq__line > span:first-child { font-size: var(--fs-13); color: var(--text-muted); padding-bottom: 5px; }
+.chq__words { min-height: 68px; align-self: stretch; font-size: var(--fs-16); line-height: 33px; margin: 0; overflow: hidden; position: relative; background: repeating-linear-gradient(transparent 0 32px, var(--line-field) 32px 33px); } .chq__words i { position: relative; } .chq__words i::after { content: ""; position: absolute; left: calc(100% + 8px); top: 50%; width: 1200px; height: 2px; background: var(--text); }
+.chq__sign { border-top: 1px solid var(--line-field); font-size: var(--fs-12); color: var(--text-muted); padding-top: 4px; margin-top: 30px; } .chq__cross { font-size: var(--fs-13); font-weight: var(--fw-strong); border-block: 1.5px solid var(--text); padding: 1px 8px; justify-self: start; transform: rotate(-4deg); }
+@container chq (max-width: 700px) { .chq > .ui-paper { grid-template-columns: minmax(0, 1fr); } .chq__stub { border-right: 0; border-top: 1.5px dashed var(--line-field); order: 2; } .chq__face { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; gap: 10px; } .chq__sign { margin-top: 26px; } .chq__no { font-size: var(--fs-12); letter-spacing: .08em; } }
+.pg { max-width: 1160px; margin-inline: auto; } .hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.bar { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3) var(--sp-6); margin-top: var(--sp-5); } .bar .ui-field { width: 190px; } .bar .ui-error, .bar .ui-help { white-space: normal; } .bar__end { margin-left: auto; }
+.tb { margin-top: var(--sp-5); } .tb tr[data-id] { cursor: pointer; } .tb tr.is-seen td { background: var(--wash-2); } .no { font-variant-numeric: tabular-nums; font-weight: var(--fw-medium); }
+.see { margin-top: var(--sp-8); display: grid; gap: var(--sp-3); } .see h2 { margin: 0; font-size: var(--fs-16); } .see .chq__val { font-size: var(--fs-16); line-height: 24px; border-bottom: 1px solid var(--line-field); min-height: 26px; flex: 1; overflow-wrap: anywhere; } .see .chq__amt { border: 1px solid var(--line-field); background: var(--surface); padding: 8px 12px; font-size: var(--fs-20); font-weight: var(--fw-strong); text-align: right; font-variant-numeric: tabular-nums; border-radius: 3px; align-self: start; }
+.ok { margin: 0; padding: 0; list-style: none; } .ok li + li { border-top: 1px solid var(--line); } .ok .ui-choice { min-height: 52px; align-items: center; } .ok .ui-choice__text { flex: 1; }
+.void { margin-top: var(--sp-5); } .align { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+.sheet { position: relative; aspect-ratio: 2.4; background: var(--surface-2); border-radius: var(--r-lg); overflow: hidden; margin-bottom: var(--sp-4); } .sheet > * { position: absolute; inset: 14%; border: 1.5px dashed var(--line-field); border-radius: 3px; } .sheet > div + div { border: 1.5px solid var(--accent); }
+@media (max-width: 720px) { .tb tr.is-seen td { background: none; } }
+@media (max-width: 640px) { .pg { padding-top: var(--sp-4); padding-bottom: 96px; } .bar__end { margin: 0; width: 100%; } .bar .ui-field { width: 100%; } #print { position: fixed; z-index: 5; inset: auto 16px 12px; } .tb { margin-inline: -16px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page pg"><header class="hd"><h1 tabindex="-1" id="ttl">Print cheques</h1><button class="ui-btn ui-btn--primary ui-btn--lg" id="print"><i data-ui-icon="printer"></i><span></span></button></header><div id="body"></div></main>
+<dialog class="ui-dialog" id="did" data-ui-strict><div class="ui-dialog__head"><h2 class="ui-dialog__title">Which ones printed right?</h2></div><div class="ui-dialog__body"><p class="quiet">Untick a cheque that jammed or is crooked. Its number becomes void and the payment goes back on the list.</p><ul class="ok"></ul></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" id="fin"></button></div></dialog>
+<dialog class="ui-dialog" id="ali"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Line up the print</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p>Print a test on plain paper and hold it against a cheque in front of a light.</p><div class="sheet" aria-hidden="true" style="margin-top:16px"><div></div><div></div></div><div class="align"><div class="ui-field"><label class="ui-label" for="ax">Right, mm</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Move left"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="ax" type="number" min="-15" max="15" value="0"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="Move right"><i data-ui-icon="plus sm"></i></button></div></div><div class="ui-field"><label class="ui-label" for="ay">Down, mm</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Move up"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="ay" type="number" min="-15" max="15" value="0"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="Move down"><i data-ui-icon="plus sm"></i></button></div></div></div></div><div class="ui-dialog__foot"><button class="ui-btn" id="test">Print a test</button><button class="ui-btn ui-btn--primary" data-ui-close="save">Save</button></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, toast, money, state, escape: h } = ui, D = ui.date;
+const is = (...s) => s.includes(state);
+/* 1284.5 -> One thousand two hundred and eighty-four dollars and fifty cents */
+const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '), TENS = '- - twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+const under1000 = (n) => { const a = Math.floor(n / 100), b = n % 100, t = b < 20 ? ONES[b] : TENS[Math.floor(b / 10)] + (b % 10 ? `-${ONES[b % 10]}` : ''); return a ? `${ONES[a]} hundred${b ? ` and ${t}` : ''}` : t; };
+const whole = (n) => { if (!n) return 'zero'; const out = []; for (const [size, name] of [[1e6, ' million'], [1e3, ' thousand'], [1, '']]) { const part = Math.floor(n / size); n %= size; if (part) out.push((size === 1 && out.length && part < 100 ? 'and ' : '') + under1000(part) + name); } return out.join(' '); };
+const inWords = (amount, style = 'words') => {
+  const all = Math.round(amount * 100), d = Math.floor(all / 100), c = all % 100, unit = d === 1 ? 'dollar' : 'dollars';
+  const cents = `${style === 'words' ? whole(c) : c} ${c === 1 ? 'cent' : 'cents'}`;
+  const text = style === 'hundredths' ? `${whole(d)} and ${String(c).padStart(2, '0')}/100 dollars` : !d ? cents : c ? `${whole(d)} ${unit} and ${cents}` : `${whole(d)} ${unit} only`;
+  return text[0].toUpperCase() + text.slice(1);
+};
+const readAmount = (text) => { const t = String(text).replace(/[$\s,]/g, ''); return !t ? null : /^(\d{1,9}(\.\d{0,2})?|\.\d{1,2})$/.test(t) ? Number(t) : NaN; };
+const DAY = (d, long) => `${long ? '' : `${'Sun Mon Tue Wed Thu Fri Sat'.split(' ')[d.getDay()]} `}${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, long ? 20 : 3)}${long ? ` ${d.getFullYear()}` : ''}`;
+
+let rows = [['Pemberton Electrical Contractors', 'Invoice 2071', '2026-12-29', 1284.5], ['Brightwater City Council', 'Rates, third quarter', '2026-12-31', 2176.35], ['Marlow and Sons Plumbing', 'Invoice 5582', '2027-01-04', 845], ['The Trustee for the Nguyen-Abercrombie Family Trust', 'Rent for January', '2027-01-04', 4400], ['Hannah Whitlock', 'Refund of bond', '2027-01-08', 360]].map(([to, what, due, amount], id) => ({ id, to, what, due, amount, on: id < 4 }));
+let first = is('number-used') ? '100479' : '100482', seen = 0; const LAST = 100481; const voids = is('one-spoiled') ? [100484] : [];
+if (is('one-spoiled')) { rows = rows.filter((r) => r.id === 2 || r.id === 4); first = '100486'; seen = 2; rows[0].on = true; } if (is('nothing-to-print')) rows = [];
+let used = is('one-spoiled') ? 100485 : LAST;
+const picked = () => rows.filter((r) => r.on), numberOf = (r) => Number(first) + picked().indexOf(r), bad = () => !/^\d{4,8}$/.test(first) ? 'Type the number on the top cheque in the printer.' : Number(first) <= used ? `${first} is used already. The next free one is ${used + 1}.` : '';
+const btn = () => { const p = picked(), b = $('#print'), t = p.length ? `Print ${p.length} ${p.length === 1 ? 'cheque' : 'cheques'}, ${money(p.reduce((a, r) => a + r.amount, 0))}` : 'Choose a payment'; if ($('span', b).textContent !== t) $('span', b).textContent = t; b.disabled = !p.length; b.hidden = !rows.length; };
+const sample = (r) => `<div class="chq"><div class="ui-paper"><div class="chq__stub"><b class="ui-num">${r.on && !bad() ? numberOf(r) : 'No number yet'}</b><dl><dt>Date</dt><dd>${DAY(D.today())}</dd><dt>To</dt><dd>${h(r.to)}</dd><dt>For</dt><dd>${h(r.what)}</dd><dt class="sum">Amount</dt><dd class="sum">${money(r.amount, '')}</dd></dl></div><div class="chq__face"><div class="chq__bank"><b>Coastal Bank</b><small>Ashgrove Property Services</small></div><div class="chq__line"><span>Date</span><span class="chq__val">${DAY(D.today(), true)}</span></div><div class="chq__line" style="grid-column:1/-1"><span>Pay</span><span class="chq__val">${h(r.to)}</span></div><p class="chq__words"><i style="font-style:normal">${inWords(r.amount)}</i></p><div class="chq__amt">${money(r.amount)}</div><span class="chq__cross">Not negotiable</span><div class="chq__sign">For Ashgrove Property Services</div><div class="chq__no" aria-hidden="true">${r.on && !bad() ? numberOf(r) : '------'} 000-000 0000 2208</div></div></div></div>`;
+const draw = () => {
+  if (!rows.length) { $('#body').innerHTML = `<div class="ui-empty"><i data-ui-art="done"></i><h3>Nothing left to print</h3><p>Bills you pay by cheque turn up here.${voids.length ? ` Void: ${voids.join(', ')}.` : ''}</p></div>`; btn(); return; }
+  $('#body').innerHTML = `<div class="bar"><div class="ui-field"><label class="ui-label" for="first">First number in the printer</label><input class="ui-input" id="first" inputmode="numeric" autocomplete="off" value="${first}" aria-describedby="fe"></div><div class="bar__end"><button class="ui-btn" data-ui-dialog="ali">Line up the print</button></div></div><p class="ui-error" id="fe" hidden style="margin-top:8px">${icon('alert', 'sm')}<span></span></p>
+    <div class="ui-tablewrap tb"><table class="ui-table ui-table--reflow"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" id="all" aria-label="Choose all"></th><th>Cheque</th><th>Pay to</th><th>Due</th><th class="is-num">Amount</th></tr></thead><tbody>${rows.map((r) => `<tr data-id="${r.id}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox"${r.on ? ' checked' : ''} aria-label="Print the cheque to ${h(r.to)}"></td><td data-m="meta" class="no"></td><td data-m="title"><button class="ui-link ui-link--quiet" data-see style="text-align:left;font:inherit"><span class="ui-two ui-two--wrap"><span>${h(r.to)}</span><small>${h(r.what)}</small></span></button></td><td data-m="meta-end">${DAY(D.fromIso(r.due))}</td><td class="is-num" data-m="end">${money(r.amount)}</td></tr>`).join('')}</tbody></table></div>
+    ${voids.length ? `<p class="quiet void">Void: ${voids.join(', ')}. Write VOID across the paper and keep it.</p>` : ''}<section class="see" aria-live="polite"><h2></h2><div id="see"></div></section>`;
+  $('#first').oninput = (e) => { first = e.target.value.trim(); mark(); }; $('#all').onchange = (e) => { rows.forEach((r) => r.on = e.target.checked); mark(); };
+  $$('tr[data-id]').forEach((tr) => { const r = rows.find((x) => x.id === +tr.dataset.id); $('input', tr).onchange = (e) => { r.on = e.target.checked; mark(); }; tr.onclick = (e) => { if (e.target.closest('input')) return; seen = r.id; mark(); }; });
+  mark();
+};
+const mark = () => {
+  const e = bad(); $('#fe').hidden = !e; $('#fe span').textContent = e; $('#first').setAttribute('aria-invalid', !!e);
+  const all = $('#all'), n = picked().length; all.checked = n === rows.length; all.indeterminate = n > 0 && n < rows.length;
+  $$('tr[data-id]').forEach((tr) => { const r = rows.find((x) => x.id === +tr.dataset.id); $('input', tr).checked = r.on; $('.no', tr).textContent = r.on ? (e ? '?' : numberOf(r)) : 'Later'; $('.no', tr).style.color = r.on ? '' : 'var(--text-muted)'; tr.classList.toggle('is-seen', r.id === seen); });
+  const r = rows.find((x) => x.id === seen) || rows[0]; seen = r.id; $('.see h2').textContent = `How it prints: ${r.to}`; $('#see').innerHTML = sample(r); btn();
+};
+$('#print').onclick = () => { if (bad()) { $('#first').focus(); return; } $('.ok').innerHTML = picked().map((r) => `<li><label class="ui-choice"><input class="ui-check ui-check--lg" type="checkbox" checked value="${r.id}"><span class="ui-choice__text"><span class="no">${numberOf(r)}</span><span class="ui-small ui-muted">${h(r.to)}</span></span><span class="ui-num">${money(r.amount)}</span></label></li>`).join(''); fin(); if (!navigator.webdriver && parent === window) print(); ui.open('did', $('#print')); };
+const fin = () => { const off = $$('.ok input').filter((i) => !i.checked).length; $('#fin').textContent = off ? `Void ${off}, save the rest` : 'All printed right'; };
+$('.ok').onchange = fin; $('#did').addEventListener('cancel', (e) => e.preventDefault());
+$('#fin').onclick = () => { const p = picked(), start = Number(first), gone = [], back = []; $$('.ok input').forEach((i, k) => { const r = p[k]; if (i.checked) gone.push(r); else { voids.push(start + k); back.push(r); } }); rows = rows.filter((r) => !gone.includes(r)); used = start + p.length - 1; first = String(used + 1); ui.close('did'); draw(); $('#ttl').focus(); toast(`${gone.length} saved as paid${back.length ? `, ${back.length} back on the list` : ''}`, { kind: 'good' }); };
+$('#ali').addEventListener('input', () => { $('.sheet > div + div').style.transform = `translate(${$('#ax').value * 3}px, ${$('#ay').value * 3}px)`; });
+$('#ali').addEventListener('ui:change', () => { $('.sheet > div + div').style.transform = `translate(${$('#ax').value * 3}px, ${$('#ay').value * 3}px)`; });
+$('#test').onclick = () => toast('Test page sent. No number is used.'); $('#ali').addEventListener('close', () => { if ($('#ali').returnValue === 'save') toast('Saved for this printer', { kind: 'good' }); });
+draw();
+}
+</script>
+</body>
+</html>

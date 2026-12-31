@@ -75,3 +75,4 @@ The camera goes from edge to edge, the shutter right below it, then the last pho
 
 - [Pose outline with self-timer](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos/pose-outline-with-timer.md): Step into an outline; it counts down and takes front, side and back by itself.
 - [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md): Make a photo, or several, fit for its place without leaving the app.
+- Alternative to [Composition grid and level](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls/grid-and-level.md) in Camera controls: Lines over the picture, and a level that turns green when the camera is straight.

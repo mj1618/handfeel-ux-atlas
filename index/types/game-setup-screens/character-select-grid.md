@@ -75,3 +75,4 @@ Figure and bars on top, tiles in five per row below, start button across the bot
 
 - [Hero select by role](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/character-select-by-role.md): Figures stand under Front, Attack and Support, and the headline says what your team still needs.
 - [Level select grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/level-grid.md) in Game screens: Numbered tiles with stars. The next level is already chosen, so one press on Play goes on.
+- Alternative to [Party lobby: figures in a row](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies/party-figures.md) in Game lobbies and matchmaking: Friends stand side by side as figures. The leader picks the game and finds a match.

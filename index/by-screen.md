@@ -45,6 +45,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - standalone-web-apps (Web apps without the browser around them; PWA window): back-and-history, share-dialogs
 - workout-tracking (Start, follow and finish a workout; run tracker): maps, year-in-review, social-posts
 - browser-warning-pages (Connection error and unsafe site warnings; this site can't be reached): in-between-pages, saving-changes, blocked-by-the-browser, sync-presence
+- game-maps (world map; minimap): pan-and-zoom, touch-game-controls, skill-trees-and-game-shops
 
 ## Settings
 
@@ -174,6 +175,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - design-system-sites (component docs; component library site): component-previews, design-tokens-and-styles, colour-pickers
 - page-layout-and-typesetting (desktop publishing; DTP): font-pickers, page-setup, rulers-and-guides, paragraph-formatting, printed-documents, export-presets, design-tokens-and-styles, trees-reordering
 - encyclopedia-pages (reference entry; species page): pan-and-zoom, library-catalogues, sync-presence
+- giving-a-talk (Practise, give and hand out a talk; rehearse timings): printed-documents, page-setup, export-presets, video-recording
 - licence-and-certificate-checks (verify a document; license lookup): search-boxes, identity-checks, connect-and-verify, signature-requests, status-labels, imports-exports
 
 ## Forms
@@ -247,6 +249,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - venue-hire (Venue hire, linked bookings and event tickets; hall booking): repeat-rules, ticket-pickers, seat-maps, discounts, food-menus, comparisons
 - online-events (virtual event platform; virtual stage lobby): polls, message-threads
 - phone-keys (Unlocking with your phone; mobile key): maps, device-permission-prompts, payment-fields, small-marks
+- travel-agency-admin (travel agent dashboard; tour operator software): pipelines, lead-handling, team-schedulers, traveller-details
 
 ## Shop admin
 

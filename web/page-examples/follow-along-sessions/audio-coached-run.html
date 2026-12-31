@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio-coached run</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .app { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-10); max-width: 1120px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; padding: var(--sp-8); align-content: center; align-items: center; }
+  .now { display: grid; gap: var(--sp-6); min-width: 0; } .now h1 { margin: 0; font-size: 56px; font-weight: 600; line-height: 1.05; letter-spacing: -.025em; } .left { margin: 0; font-size: 160px; font-weight: 600; line-height: .95; letter-spacing: -.05em; font-variant-numeric: tabular-nums; } .then { margin: 0; font-size: 20px; color: var(--text-muted); }
+  .coach { display: flex; align-items: flex-start; gap: var(--sp-3); min-height: 60px; } .coach p { margin: 0; font-size: 22px; line-height: 1.35; } .coach small { display: block; font-size: 14px; color: var(--text-muted); } .coach .ui-btn { flex: none; }
+  .figs { display: flex; gap: var(--sp-10); margin: 0; } .figs dt { font-size: 14px; color: var(--text-muted); } .figs dd { margin: 0; font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .act { display: flex; gap: var(--sp-3); align-items: center; } .act .ui-btn { height: 60px; font-size: 18px; } #go { width: 200px; } .hold { position: relative; overflow: hidden; touch-action: none; user-select: none; } .hold i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--wash-3); } .hold.on i { width: 100%; transition: width 1s linear; } .hold span { position: relative; }
+  .plan h2 { margin: 0 0 var(--sp-3); font-size: 16px; } .plan ol { list-style: none; margin: 0 0 var(--sp-5); padding: 0; } .plan li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 7px 10px; border-radius: var(--r-md); font-variant-numeric: tabular-nums; } .plan li i { width: 12px; border-radius: 4px; background: var(--line-field); height: 12px; } .plan li.q i { height: 26px; background: var(--accent-2); } .plan li.was { color: var(--text-muted); } .plan li[aria-current] { background: var(--wash-accent); font-weight: 600; }
+  .bal { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 14px; }
+  .sum { max-width: 960px; min-height: 100vh; margin: 0 auto; padding: var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8); align-content: center; align-items: start; } .sum h1 { margin: 0; font-size: 40px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; } .map { display: block; width: 100%; border-radius: var(--r-lg); background: color-mix(in oklab, var(--c6) 14%, var(--surface)); } .map .st { stroke: var(--surface); stroke-width: 9; fill: none; } .map .wa { fill: color-mix(in oklab, var(--c1) 30%, var(--surface)); } .map .rt { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linejoin: round; } .map .fq { stroke: var(--accent-2); } .key { display: flex; gap: var(--sp-5); margin: 8px 0 0; font-size: 14px; } .key span::before { content: ""; display: inline-block; width: 18px; height: 5px; margin-right: 8px; border-radius: 3px; vertical-align: middle; background: var(--accent); } .key .f::before { background: var(--accent-2); }
+  @media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); align-content: start; padding: var(--sp-5) var(--sp-4) 110px; gap: var(--sp-8); } .now { gap: var(--sp-5); } .now h1 { font-size: 40px; } .left { font-size: 128px; } .coach p { font-size: 18px; } .figs { gap: 0; justify-content: space-between; } .figs dd { font-size: 24px; } .act { position: fixed; z-index: 2; left: 0; right: 0; bottom: 0; padding: var(--sp-3) var(--sp-4) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); } #go { flex: 1; } .sum { grid-template-columns: minmax(0, 1fr); padding: var(--sp-5) var(--sp-4); gap: var(--sp-6); } .sum h1 { font-size: 32px; } }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+/* ---------- Sound: made here, nothing is loaded. Silent until somebody presses something ---------- */
+let ac, voiceOn = false;
+const audio = () => { try { ac = ac || new AudioContext(); if (ac.state === 'suspended') ac.resume(); } catch { ac = null; } return ac; };
+function tone(f, len = .15, vol = .12, at = 0, type = 'sine') { if (!ac) return; const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len); }
+function speak(text) { if (!voiceOn || !window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-AU'; u.rate = window.voiceRate || 1; speechSynthesis.speak(u); }
+const hush = () => window.speechSynthesis && speechSynthesis.cancel();
+const mmss = s => { s = Math.max(0, Math.ceil(s - .001)); return `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; };
+const $ = id => document.getElementById(id);
+const quick = n => ({ n: 'Run quick', p: `Quick ${n}`, d: 60, q: 1, pace: 282, s: [[0, n === 4 ? 'Last quick one. Go.' : 'One minute quick. Go.'], [8, 'Quick, but you could still say a few words.'], [30, 'Halfway. Drop your shoulders.'], [50, 'Ten seconds. Hold it.']] });
+const slow = { n: 'Jog easy', p: 'Easy', d: 90, pace: 395, s: [[0, 'Easy now. Let your breath come back.'], [45, 'Slower than you think. That is right.'], [80, 'Ten seconds, then quick again.']] };
+const PLAN = [{ n: 'Jog easy', p: 'Warm up', d: 360, pace: 400, s: [[0, 'Start slower than you want to.'], [180, 'Three minutes done. Stay easy.'], [350, 'In ten seconds we run quick for one minute.']] }, quick(1), slow, quick(2), slow, quick(3), slow, quick(4), { n: 'Jog slowly', p: 'Cool down', d: 300, pace: 420, s: [[0, 'That was the last one. Jog slowly home.'], [240, 'One more minute, then walk.']] }];
+const at = k => PLAN.slice(0, k).reduce((a, x) => a + x.d, 0), ALL = at(PLAN.length);
+let left = 0, i, t, km, playing, said, end, gps, last, bal = 60, posted;
+function seed() { const s = ui.state; i = 3; t = 36; km = 1.47; playing = s !== 'paused'; gps = s !== 'no-gps'; end = s === 'finished'; left = 0; posted = false; said = lineAt(); hush(); if (end) km = 3.15; draw(); }
+const lineAt = () => PLAN[i].s.filter(x => x[0] <= t).at(-1)[1];
+const pace = () => { const p = PLAN[i].pace + Math.round(4 * Math.sin(t / 5)); return `${p / 60 | 0}:${String(p % 60).padStart(2, '0')}`; };
+const FACE = '<span class="ui-avatar ui-avatar--lg ui-avatar--3">TO</span>';
+function draw() {
+  if (end) return summary();
+  $('app').innerHTML = `<div class="app"><section class="now" aria-label="Now"><div><h1 id="what"></h1><p class="left" id="left" role="timer"></p><p class="then" id="then"></p></div>
+  <div class="coach">${FACE}<p><small>Tomas, your coach</small><span id="line" aria-live="polite"></span></p><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" id="again" data-ui-key="r" aria-label="Say it again" data-ui-tip="Say it again"><i data-ui-icon="undo"></i></button></div>
+  <dl class="figs"><div><dt>${gps ? 'Distance' : 'Distance, about'}</dt><dd><span id="km"></span> km</dd></div><div><dt>Pace per km</dt><dd id="pace"></dd></div><div><dt>Time</dt><dd id="time"></dd></div></dl>${gps ? '' : '<p class="ui-small" style="margin:0">No GPS here. Distance is counted from your steps. The coach goes by time and carries on.</p>'}
+  <div class="act"><button class="ui-btn ui-btn--primary" id="go"></button><button class="ui-btn hold" id="stop"><i></i><span>Hold to finish</span></button></div></section>
+  <aside class="plan"><h2>4 quick minutes in a ${Math.round(ALL / 60)}-minute run</h2><ol id="plan"></ol><div class="bal"><label for="bal">Music</label><input class="ui-range" id="bal" type="range" min="0" max="100" value="${bal}" aria-label="Balance between music and coach" aria-valuetext="Coach louder"><span>Coach</span></div></aside></div>`;
+  $('go').onclick = toggle; $('again').onclick = () => { audio(); voiceOn = true; speak(said); ui.say(said); $('line').animate?.([{ color: 'var(--accent)' }, {}], 900); };
+  $('bal').oninput = e => { bal = +e.target.value; e.target.setAttribute('aria-valuetext', bal > 55 ? 'Coach louder' : bal < 45 ? 'Music louder' : 'The same'); }; $('bal').onchange = () => { audio(); voiceOn = true; speak('This loud?'); };
+  const h = $('stop'); let hold; const down = () => { if (hold) return; h.classList.add('on'); hold = setTimeout(() => { hold = 0; finish(); }, 1000); }, up = tell => { if (!hold) return; clearTimeout(hold); hold = 0; h.classList.remove('on'); if (tell) ui.toast('Hold for one second to finish', { replace: true }); };
+  h.addEventListener('pointerdown', down); h.addEventListener('pointerup', () => up(1)); h.addEventListener('pointerleave', () => up()); h.addEventListener('pointercancel', () => up()); h.addEventListener('keydown', e => { if ([' ', 'Enter'].includes(e.key)) { e.preventDefault(); if (!e.repeat) down(); } }); h.addEventListener('keyup', e => [' ', 'Enter'].includes(e.key) && up(1)); h.addEventListener('blur', () => up()); h.addEventListener('contextmenu', e => e.preventDefault());
+  full();
+}
+function finish() { left = at(i) + t; playing = false; end = true; hush(); draw(); $('sumh').focus(); }
+function toggle() { playing = !playing; audio(); voiceOn = true; speak(playing ? 'And on we go.' : 'Paused. Press again when you are ready.'); full(); }
+function full() {
+  const p = PLAN[i], n = PLAN[i + 1]; $('what').textContent = playing ? p.n : 'Paused'; $('then').textContent = n ? `Then ${n.q ? '1 minute quick' : n.p === 'Easy' ? '90 seconds easy' : 'cool down for 5 minutes'}` : 'Then you are done'; $('go').innerHTML = playing ? `${ui.icon('pause')}<span>Pause</span>` : `${ui.icon('play')}<span>Go on</span>`;
+  $('plan').innerHTML = PLAN.map((x, k) => `<li class="${x.q ? 'q' : ''} ${k < i ? 'was' : ''}" ${k === i ? 'aria-current="step"' : ''}><i></i><span>${x.p}${k < i ? '<span class="ui-sr">, done</span>' : ''}</span><span>${mmss(x.d)}</span></li>`).join(''); tick(0);
+}
+function tick(dt) {
+  if (end) return; if (playing) { t += dt; km += dt / PLAN[i].pace; if (t >= PLAN[i].d) { if (i === PLAN.length - 1) { t = PLAN[i].d; return finish(); } i++; t = 0; tone(PLAN[i].q ? 880 : 440, .4, .14); full(); } const l = lineAt(); if (l !== said) { said = l; speak(l); } }
+  const set = (id, x) => { if ($(id).textContent !== x) $(id).textContent = x; }; set('left', mmss(PLAN[i].d - t)); set('line', said); set('km', km.toFixed(2)); set('pace', playing ? pace() : '–'); set('time', mmss(at(i) + t));
+}
+function summary() {
+  const all = ui.state === 'finished' && !left, secs = all ? ALL : left || ALL, qs = ['4:46', '4:42', '4:41', '4:38'].slice(0, all || secs >= ALL ? 4 : PLAN.slice(0, i + 1).filter(x => x.q).length);
+  $('app').innerHTML = `<div class="sum"><div class="ui-stack ui-stack--lg"><div><h1 id="sumh" tabindex="-1" style="outline:0">${km.toFixed(2)} km in ${mmss(secs)}</h1><p class="ui-muted" style="margin:6px 0 0">With Tomas, Monday 28 December</p></div>
+  <table class="ui-table ui-table--compact"><thead><tr><th>Quick minute</th><th class="is-num">Pace per km</th></tr></thead><tbody>${qs.map((x, k) => `<tr><td>${k + 1}</td><td class="is-num">${x}</td></tr>`).join('')}</tbody></table>
+  <div class="ui-comment"><span class="ui-avatar ui-avatar--3">TO</span><div class="ui-comment__head"><b>Tomas</b><time>your coach</time></div><p class="ui-comment__body">${qs.length === 4 ? 'Each one a little faster than the last. That is how it should look. Rest tomorrow.' : 'Stopping early is fine. What you ran counts.'}</p></div>
+  <form class="ui-stack ui-stack--sm" id="post"><div class="ui-field"><label class="ui-label" for="words">Post to Tuesday runners <span class="ui-label__hint">14 people</span></label><textarea class="ui-textarea" id="words" rows="2" placeholder="How did it go?"></textarea></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="hide" checked><span>Hide the start and end of the route</span></label><div class="ui-row"><button class="ui-btn ui-btn--primary">Post run</button><button class="ui-btn" type="button" id="keep">Keep it to myself</button></div></form></div>
+  <div><svg class="map" viewBox="0 0 400 400" role="img" aria-label="Map of the run: one loop around the lake"><path class="wa" d="M150 170c40-26 96-8 112 36s-30 66-66 58-88-66-46-94z"/><path class="st" d="M0 330H400M0 90 400 60M60 0V400M340 0V400M0 220H60M340 200H400M200 0V84M120 330V400"/><path class="rt" d="M200 330C216 312 222 304 236 300C300 292 318 262 306 226C302 204 300 196 286 184C262 160 236 168 214 150C200 138 190 132 176 120C150 96 118 104 104 134C98 150 96 160 96 176C92 214 110 244 142 262C160 276 176 300 200 330"/><path class="rt fq" pathLength="315" stroke-dasharray="${qs.length ? '0 90 ' + qs.map((x, k) => k ? '22.8 21.3' : '21.3').join(' ') + ' 400' : '0 400'}" d="M200 330C216 312 222 304 236 300C300 292 318 262 306 226C302 204 300 196 286 184C262 160 236 168 214 150C200 138 190 132 176 120C150 96 118 104 104 134C98 150 96 160 96 176C92 214 110 244 142 262C160 276 176 300 200 330"/><g id="blur"></g></svg><p class="key"><span>Easy</span><span class="f">Quick</span></p></div></div>`;
+  const blur = () => { $('blur').innerHTML = $('hide').checked ? '<circle cx="200" cy="326" r="42" fill="var(--surface)" stroke="var(--line-field)"/><text x="200" y="331" text-anchor="middle" font-size="14" fill="var(--text)">Hidden</text>' : '<circle cx="200" cy="330" r="9" fill="var(--surface)" stroke="var(--accent)" stroke-width="5"/>'; }; blur(); $('hide').onchange = blur;
+  const over = msg => { $('post').innerHTML = `<p class="ui-status ui-status--done" role="status">${msg}</p><div><button class="ui-btn" type="button" id="re">Run it again</button></div>`; $('re').onclick = () => { end = false; i = 0; t = 0; km = 0; said = lineAt(); playing = true; audio(); voiceOn = true; draw(); speak(said); }; $('re').focus({ focusVisible: false }); ui.settle($('post')); };
+  $('post').onsubmit = e => { e.preventDefault(); over('Posted to Tuesday runners'); }; $('keep').onclick = () => over('Saved, only you can see it');
+}
+function loop(now) { const dt = last ? Math.min(1.5, (now - last) / 1000) : 0; last = now; if (!hf.paused) tick(dt); requestAnimationFrame(loop); }
+document.addEventListener('keydown', e => { if (e.key === ' ' && !end && !e.target.closest('button,input,textarea')) { e.preventDefault(); toggle(); } });
+document.addEventListener('ui:state', seed); seed(); requestAnimationFrame(loop);
+</script>
+</body>
+</html>

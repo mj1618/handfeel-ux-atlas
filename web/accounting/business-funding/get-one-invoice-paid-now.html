@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get one invoice paid now</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); border: 0; margin: 0; padding: 0; min-width: 0; }
+.way { position: relative; display: grid; gap: var(--sp-1); align-content: start; padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; min-width: 0; }
+.way:hover { background: var(--wash-1); } .way:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--surface); }
+.way input { position: absolute; right: var(--sp-5); top: var(--sp-5); }
+.way b { font-size: var(--fs-32); line-height: 1.2; font-variant-numeric: tabular-nums; } .way__t { font-weight: var(--fw-strong); padding-right: var(--sp-8); }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-2) var(--sp-6); }
+.lines { border-top: 1px solid var(--line); padding-top: var(--sp-5); }
+.fold > summary { cursor: pointer; } 
+@media (max-width: 640px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .way { padding: var(--sp-4); } .way input { right: var(--sp-4); top: var(--sp-4); } .way b { font-size: var(--fs-24); } #go { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#invoices">Invoices</a></li><li aria-current="page">INV-2051</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Halden Hotels owes $8,400</h1></div><p class="ui-pagehead__lead" id="lead">Sent 14 December, due 12 February.</p></header>
+  <section id="offer" class="ui-stack" aria-labelledby="q"><h2 class="ui-title" id="q" style="margin:0">When do you want the money?</h2>
+    <fieldset class="two" id="ways"><legend class="ui-sr">When do you want the money?</legend>
+      <label class="way"><input class="ui-radio ui-radio--lg" type="radio" name="w" value="wait" checked><span class="way__t">Wait for Halden Hotels</span><b>$8,400</b><span>Around 16 February</span><span class="ui-muted">No fee. They usually pay 4 days late.</span></label>
+      <label class="way"><input class="ui-radio ui-radio--lg" type="radio" name="w" value="now"><span class="way__t">Get it today</span><b>$8,106</b><span>Today by 6 pm</span><span class="ui-muted">Fee $294, that is 3.5%.</span></label></fieldset>
+    <div id="more" hidden class="ui-stack"><ul style="margin:0;padding-left:var(--sp-5)" class="ui-stack ui-stack--sm"><li>Halden Hotels pays as before and is not told.</li><li><b>If they have not paid by 14 March, you pay the $8,106 back.</b> You keep the invoice.</li></ul><div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Get $8,106 today</button></div></div></section>
+  <section id="no" hidden class="ui-alert"><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">This invoice cannot be paid early</p><p>Halden Hotels has another invoice that is 34 days late. Once INV-1987 is paid, you can get this one early.</p></div><button class="ui-btn ui-btn--sm" id="see">See INV-1987</button></section>
+  <section id="track" hidden class="ui-stack"><h2 class="ui-title" id="t-h" tabindex="-1" style="margin:0"></h2><ol class="ui-timeline" id="tl"></ol><div class="ui-row ui-row--wrap" id="t-act"></div></section>
+  <section class="lines"><div class="ui-tablewrap"><table class="ui-table"><thead><tr><th>Item</th><th class="is-num">Amount</th></tr></thead><tbody><tr><td>Bath towels, 120</td><td class="is-num">4,680.00</td></tr><tr><td>Linen robes, 24</td><td class="is-num">2,956.36</td></tr><tr><td>GST</td><td class="is-num">763.64</td></tr><tr><td><b>Total</b></td><td class="is-num"><b>$8,400.00</b></td></tr></tbody></table></div></section>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Rates and fees are examples, not an offer.</footer>
+<script>
+const $ = s => document.querySelector(s);
+const step = (c, t, w) => `<li class="${c}">${c === 'is-now' ? '<b>' + t + '</b>' : '<span>' + t + '</span>'}<time>${w}</time></li>`;
+function show(s) {
+  $('#offer').hidden = !!s; $('#no').hidden = s !== 'no'; $('#track').hidden = !s || s === 'no'; if (!s || s === 'no') return;
+  const first = step('is-done', '$8,106 to your account ending 4471', s === 'funded' ? 'Today by 6 pm' : '28 December');
+  if (s === 'funded') { $('#t-h').textContent = 'You get $8,106 today'; $('#tl').innerHTML = first + step('is-now', 'Halden Hotels pays $8,400', 'Due 12 February') + step('is-next', 'Closed. Nothing for you to do', ''); $('#t-act').innerHTML = '<button class="ui-btn" id="undo">Cancel, I will wait</button><span class="ui-small ui-muted">Until the money is sent at 5 pm</span>'; $('#undo').onclick = () => { show(''); $('#ways input').checked = true; $('#more').hidden = true; $('#ways input').focus(); ui.toast('Cancelled. There is no fee.'); }; }
+  if (s === 'late') { $('#lead').textContent = 'Due 12 February, 16 days late.'; $('#t-h').textContent = 'Halden Hotels has not paid. You pay $8,106 back on 14 March'; $('#tl').innerHTML = first + step('is-now', 'Halden Hotels pays $8,400', '16 days late') + step('is-next', '$8,106 taken from your account if they still have not paid', '14 March'); $('#t-act').innerHTML = '<button class="ui-btn ui-btn--primary" id="rem">Remind Halden Hotels</button>'; $('#rem').onclick = e => { e.target.textContent = 'Reminder sent'; e.target.className = 'ui-btn ui-btn--done'; e.target.setAttribute('aria-disabled', 'true'); }; }
+  if (s === 'closed') { $('#lead').textContent = 'Paid 15 February.'; $('#t-h').textContent = 'Paid and closed'; $('#tl').innerHTML = first + step('is-done', 'Halden Hotels paid $8,400', '15 February') + step('is-done', 'Closed. The fee was $294', '15 February'); $('#t-act').innerHTML = ''; }
+}
+const now = on => { $('#more').hidden = !on; };
+$('#ways').addEventListener('change', e => now(e.target.value === 'now'));
+$('#go').onclick = e => { const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); show('funded'); $('#t-h').focus(); }, 700); };
+$('#see').onclick = () => ui.toast('INV-1987 opens here');
+const st = ui.state; if (st === 'today-chosen') { document.querySelector('[value=now]').checked = true; now(true); }
+if (st === 'funded') show('funded'); if (st === 'customer-late') show('late'); if (st === 'closed') show('closed'); if (st === 'not-possible') show('no');
+</script>
+</body>
+</html>

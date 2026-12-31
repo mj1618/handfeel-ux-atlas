@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress bar by state</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+body { margin: 0; background: var(--surface); } h1, h2, h3, p, ul, ol { margin: 0; } main ul, main ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+.wrap { width: min(var(--w, 1080px), 100% - 64px); margin-inline: auto; } main { padding-block: 32px 56px; }
+.bar { border-bottom: 1px solid var(--line); } .bar .wrap { display: flex; align-items: center; gap: 4px 12px; min-height: 56px; } .bar h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .bar p { color: var(--text-muted); } .bar .pos { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.lg { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); margin-bottom: 6px; }
+.ph { font-family: var(--font-mono); font-size: .86em; padding: 1px 5px; border-radius: 4px; background: var(--wash-2); white-space: nowrap; }
+@media (max-width: 860px) { .wrap { width: calc(100% - 32px); } main { padding-block: 20px 40px; } .bar .lang { display: none; } }
+/* this option */
+:root { --e: var(--surface-2); --n: var(--warn); --t: color-mix(in oklab, var(--accent) 27%, var(--surface)); --a: var(--accent); } .wrap { --w: 960px; }
+.s-e { --k: var(--e); } .s-n { --k: var(--n); } .s-t { --k: var(--t); } .s-a { --k: var(--a); }
+.key { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: var(--fs-13); color: var(--text-muted); margin-bottom: 12px !important; } .key li { display: flex; align-items: center; gap: 8px; } .key i { width: 12px; height: 12px; border-radius: 3px; background: var(--k); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 30%, transparent); }
+.lgs > li { padding: 18px 0; border-top: 1px solid var(--line); } .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; } .hd h2 { font-size: var(--fs-16); line-height: 24px; } .hd span { font-variant-numeric: tabular-nums; } .hd .fin { color: var(--text-muted); }
+.pb { display: flex; gap: 2px; height: 36px; } .pb button { flex: var(--v) 1 0; min-width: 28px; padding: 0 4px; border: 0; background: var(--k); color: var(--text); font: 600 var(--fs-13)/1 var(--font-ui); font-variant-numeric: tabular-nums; cursor: pointer; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 14%, transparent); } .pb button:first-child { border-radius: 6px 0 0 6px; } .pb button:last-child { border-radius: 0 6px 6px 0; } .pb button:only-child { border-radius: 6px; } .pb .s-a { color: var(--on-accent); } .pb .s-n { color: var(--surface); } .pb button:hover { filter: brightness(.95); } .pb button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; z-index: 1; } .pb button[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); z-index: 1; }
+.box { margin-top: 16px; } .box header { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .box h3 { font-size: var(--fs-14); line-height: 20px; } .box li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 4px 20px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); min-height: 36px; } .box form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; } .box .why { color: var(--text-muted); font-size: var(--fs-13); display: block; }
+@media (max-width: 760px) { .box li { grid-template-columns: minmax(0, 1fr); } .pb { height: 44px; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><h1>Harrow shop app</h1><p class="lang">20 texts, 5 languages</p></div></header>
+<main class="wrap"><ul class="key" id="key" aria-label="What the colours mean"></ul><ul class="lgs" id="lgs"></ul></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+/* {name} in a text stands for something the app fills in */
+const show = (t) => esc(t).replace(/\{\w+\}/g, '<span class="ph">$&</span>');
+const S = { a: 'Approved', t: 'Translated', n: 'Needs editing', e: 'Empty' }, ORDER = ['a', 't', 'n', 'e'];
+const EN = ['Orders', 'New order', 'Send invoice', 'Sign out', 'Save', 'Cancel', 'Customers', 'Products', 'Settings', 'Search', 'No orders yet', 'Delete this order?', 'Download as PDF', 'Your changes are saved.', 'Payment is due on {date}.', 'Refund {amount} to the customer', 'Add a delivery address', 'Search by name or number', 'Invoice {number} was sent to {email}.', 'You have no right to see this page.'];
+const L = { Polish: ['pl', 'aaaaaaaaaaattttnntee', ['Zamówienia', 'Nowe zamówienie', 'Wyślij fakturę', 'Wyloguj się', 'Zapisz', 'Anuluj', 'Klienci', 'Produkty', 'Ustawienia', 'Szukaj', 'Nie ma jeszcze zamówień', 'Usunąć to zamówienie?', 'Pobierz jako PDF', 'Zmiany zostały zapisane.', 'Termin płatności: {date}.', 'Zwróć {amount} klientowi', 'Dodaj adres', 'Szukaj po nazwie lub numerze']],
+  German: ['de', 'aaaaaaaaaaaaaaaaaaaa', ['Bestellungen', 'Neue Bestellung', 'Rechnung senden', 'Abmelden', 'Speichern', 'Abbrechen', 'Kunden', 'Produkte', 'Einstellungen', 'Suchen', 'Noch keine Bestellungen', 'Diese Bestellung löschen?', 'Als PDF herunterladen', 'Ihre Änderungen sind gespeichert.', 'Die Zahlung ist am {date} fällig.', 'Dem Kunden {amount} erstatten', 'Lieferadresse hinzufügen', 'Nach Name oder Nummer suchen', 'Rechnung {number} wurde an {email} gesendet.', 'Sie dürfen diese Seite nicht sehen.']],
+  French: ['fr', 'aaaaaaaaaaaaaatttnnt', ['Commandes', 'Nouvelle commande', 'Envoyer la facture', 'Se déconnecter', 'Enregistrer', 'Annuler', 'Clients', 'Produits', 'Paramètres', 'Rechercher', 'Pas encore de commandes', 'Supprimer cette commande ?', 'Télécharger en PDF', 'Vos modifications sont enregistrées.', 'Le paiement est dû le {date}.', 'Rembourser {amount} au client', 'Ajouter une adresse de livraison', 'Chercher par nom', 'La facture {number} a été envoyée.', 'Vous n’avez pas accès à cette page.']],
+  Spanish: ['es', 'aaaatttttteeeeeeeeee', ['Pedidos', 'Nuevo pedido', 'Enviar factura', 'Cerrar sesión', 'Guardar', 'Cancelar', 'Clientes', 'Productos', 'Ajustes', 'Buscar']],
+  Japanese: ['ja', 'eeeeeeeeeeeeeeeeeeee', []] };
+const D = Object.entries(L).map(([n, [c, s, p]]) => ({ n, c, x: EN.map((e, i) => ({ e, p: p[i] || '', s: s[i] })) })); if (ui.state === 'all-ready') D.forEach((l) => l.x.forEach((t) => { t.s = 'a'; }));
+$('#key').innerHTML = ORDER.map((s) => `<li class="s-${s}"><i></i>${S[s]}</li>`).join('');
+let on = ui.state === 'default' || ui.state === 'segment-open' ? ['Polish', 'n'] : ui.state === 'empty-texts-open' ? ['Spanish', 'e'] : null, kept = null; if (ui.state === 'default') on = null;
+const left = (l) => l.x.filter((t) => t.s === 'e' || t.s === 'n').length, check = (l) => l.x.filter((t) => t.s === 't').length;
+const says = (l) => left(l) ? `<b>${left(l)} to do</b>` : check(l) ? `<b>${check(l)} to approve</b>` : '<span class="fin">Ready</span>';
+const box = (l, s) => { const list = kept || l.x.filter((t) => t.s === s); kept = list; return `<div class="box" id="box"><header><h3>${S[s]} in ${l.n}</h3><button class="ui-btn ui-btn--ghost ui-btn--icon" data-x aria-label="Close the list">${ui.icon('x')}</button></header><ul>${list.map((t) => { const i = l.x.indexOf(t); return `<li><span>${show(t.e)}</span>${(s === 'e' || s === 'n') && t.s === s ? `<form data-i="${i}"><input class="ui-input" lang="${l.c}" spellcheck="false" aria-label="${l.n} for ${esc(t.e)}" value="${esc(t.p)}" placeholder="${l.n}"><button class="ui-btn ui-btn--lg">Save</button></form>` : `<span class="ui-spread"><span lang="${l.c}">${show(t.p)}</span>${s === 't' && t.s === 't' ? `<button class="ui-btn ui-btn--sm" data-ok="${i}" aria-label="Approve ${esc(t.p)}">Approve</button>` : t.s !== s ? `<span class="ui-small ui-muted">${S[t.s]}</span>` : ''}</span>`}</li>`; }).join('')}</ul></div>`; };
+/* the bar and the words change alone, so a field you write in is not drawn again */
+const bar = (l) => ORDER.map((s) => { const n = l.x.filter((t) => t.s === s).length, o = on && on[0] === l.n && on[1] === s; return n || o ? `<button class="s-${s}" style="--v:${n}" data-l="${l.n}" data-s="${s}" aria-expanded="${!!o}" aria-label="${n} ${S[s].toLowerCase()} in ${l.n}">${n}</button>` : ''; }).join('');
+$('#lgs').innerHTML = D.map((l) => `<li data-n="${l.n}"><div class="hd"><h2>${l.n}</h2><span></span></div><div class="pb" role="group" aria-label="${l.n} by state"></div><div class="hold"></div></li>`).join('');
+const li = (n) => $(`[data-n="${n}"]`), refresh = (l) => { $('.hd span', li(l.n)).outerHTML = `<span>${says(l)}</span>`; $('.pb', li(l.n)).innerHTML = bar(l); };
+const fold = () => { D.forEach((l) => { $('.hold', li(l.n)).innerHTML = on && on[0] === l.n ? box(l, on[1]) : ''; }); };
+const all = () => { D.forEach(refresh); fold(); }; const shut = () => { const [n, s] = on; on = null; kept = null; all(); ($(`[data-l="${n}"][data-s="${s}"]`) || $(`[data-l="${n}"]`))?.focus(); };
+$('#lgs').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.l) { if (on && on[0] === b.dataset.l && on[1] === b.dataset.s) return shut(); on = [b.dataset.l, b.dataset.s]; kept = null; all(); $(`[data-l="${on[0]}"][data-s="${on[1]}"]`).focus(); } else if ('x' in b.dataset) shut(); else if (b.dataset.ok) { const l = D.find((x) => x.n === on[0]); l.x[+b.dataset.ok].s = 'a'; refresh(l); const r = b.closest('li'); b.outerHTML = '<span class="ui-small ui-muted">Approved</span>'; ui.say('Approved'); (r.nextElementSibling?.querySelector('button') || $('[data-x]')).focus(); } };
+$('#lgs').addEventListener('submit', (e) => { e.preventDefault(); const l = D.find((x) => x.n === on[0]), t = l.x[+e.target.dataset.i], f = $('input', e.target); if (!f.value.trim()) { f.setAttribute('aria-invalid', 'true'); f.placeholder = 'Write the translation first'; f.focus(); return; } t.p = f.value.trim(); t.s = 't'; refresh(l); const r = e.target.closest('li'); e.target.outerHTML = `<span class="ui-spread"><span lang="${l.c}">${show(t.p)}</span><span class="ui-small ui-muted">Translated</span></span>`; ui.say('Saved as translated'); (r.nextElementSibling?.querySelector('input') || $('[data-x]')).focus(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && on) shut(); }); all();
+</script>
+</body>
+</html>

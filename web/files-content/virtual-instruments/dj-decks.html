@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJ decks</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+main { max-width: 1240px; margin: 0 auto; padding: var(--sp-6); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin-bottom: var(--sp-5); }
+.bar .end { margin-left: auto; }
+.oct { display: inline-flex; align-items: center; gap: var(--sp-1); }
+.oct output { min-width: 78px; text-align: center; font-variant-numeric: tabular-nums; }
+.playable { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
+@media (max-width: 639px) { main { padding: var(--sp-4); } }
+.fade { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3); max-width: 460px; margin: var(--sp-5) auto 0; font-weight: var(--fw-strong); }
+.fade .ui-range { height: 44px; }
+.fade .ui-range, .tempo .ui-range { --v: 0% !important; }
+.dhead { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 var(--sp-2); align-items: center; }
+.dhead b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--primary); color: var(--on-primary); font-size: var(--fs-13); } .deck:last-child .dhead b { background: var(--accent-2); color: var(--on-accent-2); }
+.dhead .ui-btn { justify-content: flex-start; min-width: 0; max-width: 100%; }
+.dhead .ui-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.big { font-size: var(--fs-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+main { max-width: 1080px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8); }
+.deck { min-width: 0; }
+.rec { all: unset; display: block; position: relative; width: min(100%, 340px); aspect-ratio: 1; margin: var(--sp-4) auto; border-radius: 50%; touch-action: none; cursor: grab; }
+.rec:active { cursor: grabbing; } .rec:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.rec svg { width: 100%; height: 100%; display: block; }
+.disc { fill: color-mix(in oklab, CanvasText 86%, Canvas); color-scheme: light; } .gr { fill: none; stroke: color-mix(in oklab, CanvasText 62%, Canvas); stroke-width: 1; color-scheme: light; } .lab { fill: var(--primary); } .deck:last-child .lab { fill: var(--accent-2); } .dot { fill: Canvas; color-scheme: light; }
+.strip { position: relative; height: 36px; display: block; width: 100%; cursor: pointer; touch-action: none; border-radius: 4px; background: var(--surface-2); }
+.strip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.info { display: flex; justify-content: space-between; align-items: baseline; margin: var(--sp-1) 0 0; gap: var(--sp-2); }
+.info .late { color: var(--bad); }
+.btns { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: var(--sp-2); margin-top: var(--sp-3); }
+.btns .ui-btn { min-width: 0; padding-inline: var(--sp-2); }
+.tempo { display: grid; grid-template-columns: auto minmax(0, 1fr) 64px; gap: var(--sp-3); align-items: center; margin-top: var(--sp-3); font-size: var(--fs-13); }
+.tempo output { text-align: right; font-variant-numeric: tabular-nums; }
+.nosong { fill: var(--surface-2); }
+@media (max-width: 639px) { .info:has(.late) [data-left] { display: none; } .info .late { font-size: inherit; } .deck .dhead { min-height: 64px; align-content: start; } .two { gap: var(--sp-4); } .big { font-size: var(--fs-16); grid-column: 1 / -1; } .tempo { grid-template-columns: 1fr auto; } .tempo .ui-range { grid-column: 1 / -1; grid-row: 2; height: 40px; } .btns { grid-template-columns: 1fr 1fr; } .btns [data-play] { grid-column: 1 / -1; grid-row: 1; } .rec { margin: var(--sp-3) auto; } }
+</style>
+</head>
+<body>
+<main>
+<h1 class="ui-sr">DJ decks</h1>
+  <div class="two" id="two"></div>
+  <div class="fade"><span aria-hidden="true">A</span><input class="ui-range" type="range" id="x" min="0" max="100" value="50" aria-label="Slider between the songs"><span aria-hidden="true">B</span></div>
+</main>
+<script>
+/* ---- a small sound maker the instruments share: everything you hear is made here, no files are loaded ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const PHONE = matchMedia('(max-width: 639px)'), NOTES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'], noteName = (m) => NOTES[m % 12] + (Math.floor(m / 12) - 1), black = (m) => [1, 3, 6, 8, 10].includes(m % 12);
+const A = { ctx: null,
+  /* a browser only lets sound start with a press or a key, so this is called from both */
+  on() { if (!A.ctx) { try { const c = A.ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }), m = c.createDynamicsCompressor(), g = A.master = c.createGain(); g.gain.value = 0.55; g.connect(m); m.connect(c.destination); const n = c.createBuffer(1, c.sampleRate, c.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; A.noise = n; } catch { return false; } } if (A.ctx.state === 'suspended') A.ctx.resume(); return true; },
+  osc(type, f, t, stop, to, vol = 1, det = 0) { const c = A.ctx, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.detune.value = det; g.gain.value = vol; o.connect(g); g.connect(to); o.start(t); if (stop) o.stop(stop); return o; },
+  hiss(type, f, t, stop, to, vol = 1, q = 1) { const c = A.ctx, s = c.createBufferSource(), b = c.createBiquadFilter(), g = c.createGain(); s.buffer = A.noise; s.loop = true; b.type = type; b.frequency.value = f; b.Q.value = q; g.gain.value = vol; s.connect(b); b.connect(g); g.connect(to); s.start(t, Math.random()); s.stop(stop); },
+  /* a held note; gives back how to let it go. vel is 0 to 1 */
+  note(m, vel = 0.7, sound = 'Piano', out, at) {
+    if (!A.on()) return () => {}; const c = A.ctx, t = at ?? c.currentTime, f = 440 * 2 ** ((m - 69) / 12), g = c.createGain(), b = c.createBiquadFilter(), v = 0.05 + vel ** 1.5 * 0.42; b.type = 'lowpass'; b.connect(g); g.connect(out || A.master); g.gain.setValueAtTime(0.0001, t);
+    const S = { 'Piano': [['triangle', 1, 1], ['sine', 2, 0.35], ['sine', 3, 0.12], ['triangle', 1, 0.5, 4]], 'Electric piano': [['sine', 1, 1], ['sine', 2, 0.18], ['sine', 7, 0.07]], 'Organ': [['sine', 1, 0.7], ['sine', 2, 0.5], ['sine', 3, 0.3], ['sine', 0.5, 0.4]], 'Strings': [['sawtooth', 1, 0.3, -7], ['sawtooth', 1, 0.3, 7]], 'Bass': [['triangle', 1, 1], ['square', 1, 0.1]] }[sound] || [];
+    const os = S.map(([w, k, a, d]) => A.osc(w, f * k, t, 0, b, a, d)), held = sound === 'Organ' || sound === 'Strings';
+    b.frequency.setValueAtTime(held ? 2600 : 900 + vel * 4200, t); if (!held) b.frequency.exponentialRampToValueAtTime(700, t + 1.4);
+    const up = sound === 'Strings' ? 0.12 : 0.006; g.gain.linearRampToValueAtTime(v, t + up); const life = held ? 0 : 5.5 - (m - 36) * 0.045; if (!held) g.gain.setTargetAtTime(0.0001, t + up, life / 4); if (!held) os.forEach((o) => o.stop(t + life + 1));
+    let gone = false; return (when) => { if (gone) return; gone = true; const e = Math.max(when ?? c.currentTime, t + 0.03), r = sound === 'Strings' ? 0.12 : 0.06; g.gain.cancelScheduledValues(e); g.gain.setTargetAtTime(0.0001, e, r); os.forEach((o) => { try { o.stop(e + r * 8); } catch {} }); };
+  },
+  /* one drum hit */
+  hit(what, vel = 0.8, out, at) {
+    if (!A.on()) return () => {}; const c = A.ctx, t = at ?? c.currentTime, g = c.createGain(), v = 0.12 + vel ** 1.4 * 0.88; g.connect(out || A.master); const fall = (p, d) => { g.gain.setValueAtTime(p * v, t); g.gain.exponentialRampToValueAtTime(0.0007, t + d); return g; }, tone = (a, z, d, p, w = 'sine') => { A.osc(w, a, t, t + d + 0.05, g).frequency.exponentialRampToValueAtTime(z, t + d * 0.4); fall(p, d); }, h = (ty, f, d, p, q) => { A.hiss(ty, f, t, t + d + 0.05, g, 1, q); fall(p, d); };
+    ({ kick: () => tone(150, 44, 0.42, 1.1), kick2: () => tone(210, 38, 0.8, 1.1), snare: () => { A.osc('triangle', 190, t, t + 0.2, g, 0.6); h('highpass', 1500, 0.22, 0.75); }, rim: () => { A.osc('square', 820, t, t + 0.05, g, 0.4); h('bandpass', 2400, 0.05, 0.8, 3); }, clap: () => { A.hiss('bandpass', 1500, t, t + 0.3, g, 1.6); [0, 0.013, 0.026].forEach((x) => { g.gain.setValueAtTime(0.7 * v, t + x); g.gain.setValueAtTime(0.12 * v, t + x + 0.008); }); g.gain.setValueAtTime(0.7 * v, t + 0.036); g.gain.exponentialRampToValueAtTime(0.0007, t + 0.26); }, hat: () => h('highpass', 7600, 0.07, 0.42), open: () => h('highpass', 7000, 0.5, 0.4), low: () => tone(120, 70, 0.5, 0.9), mid: () => tone(170, 100, 0.42, 0.9), high: () => tone(235, 140, 0.36, 0.85), crash: () => { A.osc('square', 412, t, t + 1.5, g, 0.04); h('highpass', 4800, 1.5, 0.5); }, ride: () => { A.osc('square', 616, t, t + 0.9, g, 0.05); h('bandpass', 7800, 0.9, 0.4, 2); }, bell: () => { A.osc('square', 562, t, t + 0.3, g, 0.4); A.osc('square', 845, t, t + 0.3, g, 0.3); fall(0.4, 0.32); }, shaker: () => h('bandpass', 5400, 0.1, 0.5), block: () => tone(920, 880, 0.09, 0.7, 'triangle'), tamb: () => h('bandpass', 9000, 0.22, 0.6, 3),
+      yes: () => { [660, 880, 1320].forEach((f, i) => A.osc('triangle', f, t + i * 0.08, t + 0.6, g, 0.4)); fall(0.6, 0.6); }, no: () => { A.osc('sawtooth', 130, t, t + 0.55, g, 0.5); A.osc('sawtooth', 138, t, t + 0.55, g, 0.5); g.gain.setValueAtTime(0.4 * v, t); g.gain.setValueAtTime(0.4 * v, t + 0.45); g.gain.linearRampToValueAtTime(0.0001, t + 0.55); }, bellring: () => { [1046, 2093, 3140].forEach((f, i) => A.osc('sine', f, t, t + 1.4, g, 0.5 / (i + 1))); fall(0.6, 1.4); }, applause: () => { A.hiss('bandpass', 1900, t, t + 2.4, g, 1, 0.6); g.gain.setValueAtTime(0.02, t); for (let i = 1; i < 60; i++) g.gain.linearRampToValueAtTime(v * (0.16 + Math.random() * 0.2) * (i < 8 ? i / 8 : i > 40 ? (60 - i) / 20 : 1) + 0.0001, t + i * 0.04); }, whoosh: () => { A.hiss('bandpass', 700, t, t + 0.7, g, 1, 0.8); g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.6 * v, t + 0.35); g.gain.linearRampToValueAtTime(0.0001, t + 0.7); }, pop: () => tone(320, 900, 0.1, 0.8), roll: () => { A.hiss('highpass', 1300, t, t + 1.5, g, 1); for (let i = 0; i < 36; i++) { g.gain.setValueAtTime(v * (0.2 + i / 90), t + i * 0.04); g.gain.linearRampToValueAtTime(v * 0.06, t + i * 0.04 + 0.03); } g.gain.linearRampToValueAtTime(0.0001, t + 1.5); }, tick: () => tone(1500, 1400, 0.04, 0.5, 'square') }[what] || (() => {}))();
+    return () => { g.gain.cancelScheduledValues(c.currentTime); g.gain.setTargetAtTime(0.0001, c.currentTime, 0.02); };
+  } };
+const typing = (e) => e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input:not([type=range]):not([type=checkbox]):not([type=radio]), textarea, select, .ui-menu, .ui-popover, dialog');
+/* ---- four songs, made here from beats, bass and chords, and a deck that plays one of them at any speed ---- */
+const SONGS = [
+  { name: 'Late Bus', bpm: 118, beats: 256, roots: [45, 41, 48, 43], minor: [1, 0, 0, 0] },
+  { name: 'Paper Boats', bpm: 124, beats: 288, roots: [38, 45, 36, 43], minor: [1, 1, 0, 0] },
+  { name: 'Open Window', bpm: 100, beats: 192, roots: [43, 38, 40, 36], minor: [0, 0, 1, 0] },
+  { name: 'Good Morning, Tuesday Evening in the Rain', bpm: 128, beats: 320, roots: [40, 36, 43, 38], minor: [1, 0, 0, 0] }];
+/* the parts of a song: only drums, all, a quiet break, all, drums again */
+const part = (s, b) => { const p = b / s.beats; return b < 0 || b >= s.beats ? '' : p < 0.12 ? 'drums' : p < 0.42 ? 'all' : p < 0.54 ? 'break' : p < 0.88 ? 'all' : 'drums'; };
+const noise = (n) => { const x = Math.sin(n * 91.7 + 3.1) * 43758.5; return x - Math.floor(x); };
+/* how high the wave is at a beat: the drum hits stand out so that two songs can be lined up by eye */
+const level = (s, b) => { const p = part(s, b); if (!p) return [0, 0]; const f = b - Math.floor(b), n = Math.floor(b) % 4, kick = p === 'break' ? 0 : Math.exp(-f * 7) * (n === 0 ? 1 : 0.86), snare = p !== 'break' && n % 2 ? Math.exp(-f * 10) * 0.35 : 0, bed = { drums: 0.12, all: 0.36, break: 0.42 }[p] * (0.7 + 0.3 * noise(Math.floor(b * 12) + s.bpm)); return [Math.min(1, kick + snare), bed]; };
+function deck(o) {
+  const D = { song: null, pos: 0, on: false, tempo: 0, bend: 0, cue: 0, gain: 1, sync: false, ...o }; let t0 = 0, p0 = 0, next = 0, tm = 0; const now = () => (A.ctx && A.ctx.state === 'running' ? A.ctx.currentTime : performance.now() / 1000);
+  let clockIsAudio = false; const time = () => (clockIsAudio ? A.ctx.currentTime : performance.now() / 1000);
+  D.bpm = () => (D.song ? D.song.bpm * (1 + D.tempo / 100) : 0); D.rate = () => D.bpm() * (1 + D.bend) / 60; D.at = () => (D.on ? p0 + (time() - t0) * D.rate() : D.pos);
+  D.left = () => (D.song ? Math.max(0, D.song.beats - D.at()) / (D.bpm() / 60) : 0);
+  const anchor = () => { D.pos = D.at(); const a = !!A.ctx && A.ctx.state === 'running'; p0 = D.pos; clockIsAudio = a; t0 = time(); };
+  const out = () => { if (!D.node && A.on()) { D.node = A.ctx.createGain(); D.node.connect(A.master); D.node.gain.value = D.gain; } return D.node; }; D.level = (g) => { D.gain = g; if (D.node) D.node.gain.setTargetAtTime(g, A.ctx.currentTime, 0.015); };
+  const cut = () => { if (D.node) { const n = D.node, t = A.ctx.currentTime; n.gain.cancelScheduledValues(t); n.gain.setTargetAtTime(0, t, 0.008); setTimeout(() => n.disconnect(), 200); D.node = null; } };
+  function step(s16, at) { const s = D.song, b = s16 / 4, p = part(s, b), n = s16 % 16, bar = Math.floor(b / 4) % 4, root = s.roots[bar], len = 0.25 / D.rate(); if (!p) return; const O = out(); if (!O) return;
+    if (p !== 'break') { if (n % 4 === 0) A.hit('kick', 0.85, O, at); if (n === 4 || n === 12) A.hit(s.bpm > 120 ? 'clap' : 'snare', 0.5, O, at); if (n % 4 === 2) A.hit('hat', 0.55, O, at); } else if (n % 4 === 2) A.hit('shaker', 0.4, O, at);
+    if (p === 'all' && [0, 3, 6, 10, 14].includes(n)) A.note(root, 0.62, 'Bass', O, at)(at + len * 1.7); if (p !== 'drums' && (n === 0 || (p === 'all' && n === 6))) [12, s.minor[bar] ? 15 : 16, 19].forEach((x) => A.note(root + x, 0.36, 'Electric piano', O, at)(at + len * (n ? 3 : 5))); }
+  const run = () => { if (!D.on) return; if (!clockIsAudio && A.ctx?.state === 'running') anchor(); if (clockIsAudio) { const p = D.at(), r = D.rate(); if (next < p * 4 - 1) next = Math.ceil(p * 4); while (next / 4 < p + 0.11 * r) { if (next >= 0) step(next, Math.max(A.ctx.currentTime, t0 + (next / 4 - p0) / r)); next++; } } if (D.at() >= D.song.beats) { D.pos = D.song.beats; D.on = false; clearInterval(tm); D.onend?.(); } };
+  D.play = () => { if (!D.song || D.on) return; A.on(); if (D.pos >= D.song.beats) D.pos = 0; const p = D.pos; anchor(); p0 = p; D.on = true; next = Math.ceil(p * 4 - 0.02); clearInterval(tm); tm = setInterval(run, 25); run(); };
+  D.stop = () => { if (!D.on) return; D.pos = D.at(); D.on = false; clearInterval(tm); cut(); };
+  D.go = (b) => { const w = D.on; if (w) { D.on = false; cut(); } D.pos = clamp(b, 0, D.song?.beats || 0); if (w) { anchor(); D.on = true; next = Math.ceil(D.pos * 4 - 0.02); run(); } };
+  D.set = (f) => { if (D.on) { anchor(); f(); next = Math.max(next, Math.ceil(p0 * 4 - 0.02)); } else f(); };
+  D.load = (s) => { D.stop(); D.song = s; D.pos = 0; D.cue = 0; D.set(() => { D.tempo = 0; D.bend = 0; }); };
+  return D;
+}
+/* same speed as the other deck, and the beats on top of each other. More than 12 % would sound wrong, so then it says no */
+function match(D, M) { if (!D.song || !M.song) return 'Load a song on both sides first'; const t = (M.bpm() / D.song.bpm - 1) * 100; if (Math.abs(t) > 12) return `${D.song.name} would have to change by ${Math.abs(t).toFixed(0)} %. That is too far to sound right`; D.set(() => { D.tempo = t; }); lineUp(D, M); return ''; }
+const gap = (D, M) => { const x = ((D.at() - M.at()) % 1 + 1) % 1; return x > 0.5 ? x - 1 : x; }; /* in beats: above 0, D is ahead */
+function lineUp(D, M) { const g = gap(D, M); if (Math.abs(g) > 0.002) D.go(Math.max(0, D.at() - g) + (D.at() - g < 0 ? 1 : 0)); }
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`, pct = (t) => `${t > 0.04 ? '+' : t < -0.04 ? '−' : ''}${Math.abs(t).toFixed(1)} %`;
+const PAUSE = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3" height="12" rx=".5"/><rect x="12" y="4" width="3" height="12" rx=".5"/></svg>';
+const ink = {}; const probe = document.createElement('i'); probe.hidden = true; document.body.append(probe); const col = (c) => (ink[c] ??= (probe.style.color = '', probe.style.color = c, getComputedStyle(probe).color)), mix = (a, p, b = 'var(--surface)') => col(`color-mix(in oklab, ${a} ${p}%, ${b})`); hf.on('theme', () => { for (const k in ink) delete ink[k]; });
+function canvas(cv) { const R = devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight; if (cv.width !== Math.round(w * R) || cv.height !== Math.round(h * R)) { cv.width = Math.round(w * R); cv.height = Math.round(h * R); } const g = cv.getContext('2d'); g.setTransform(R, 0, 0, R, 0, 0); g.clearRect(0, 0, w, h); return [g, w, h]; }
+/* the slider between the songs: in the middle both are at full, towards an end the other one fades out */
+const between = (x) => { const v = x / 100; return [v <= 0.5 ? 1 : Math.cos((v - 0.5) * Math.PI), v >= 0.5 ? 1 : Math.sin(v * Math.PI)]; };
+/* Cue as on real decks. While playing: back to the cue point. Standing elsewhere: set it here. Standing on it: plays while held */
+function cueButton(b, D, after) { let held = false; const dn = () => { if (!D.song) return; if (D.on) { D.go(D.cue); D.stop(); D.pos = D.cue; } else if (Math.abs(D.pos - D.cue) > 0.01) { D.cue = D.pos; ui.say('Cue point set'); } else { held = true; D.play(); } after(); }, up = () => { if (!held) return; held = false; D.stop(); D.pos = D.cue; after(); };
+  b.addEventListener('pointerdown', (e) => { if (!e.button) { try { b.setPointerCapture(e.pointerId); } catch {} dn(); } }); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); dn(); } else if (e.key === ' ') e.preventDefault(); }); b.addEventListener('keyup', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); up(); } }); b.addEventListener('blur', up); b.addEventListener('contextmenu', (e) => e.preventDefault()); return { dn, up }; }
+/* ---- this option ---- */
+const D = [deck({ id: 'A' }), deck({ id: 'B' })], two = $('#two'), still = matchMedia('(prefers-reduced-motion: reduce)');
+D[0].load(SONGS[0]); if (ui.state !== 'empty-deck') D[1].load(SONGS[1]); D[0].pos = ui.state === 'nearly-over' ? 226 : 72; if (D[1].song) D[1].pos = 0; if (ui.state === 'in-sync') { match(D[1], D[0]); D[1].sync = true; }
+two.innerHTML = D.map((d) => `<section class="deck" aria-label="Deck ${d.id}" data-d="${d.id}"><div class="dhead"><b>${d.id}</b><button class="ui-btn ui-btn--ghost" data-ui-menu="m${d.id}" aria-label="Song on deck ${d.id}"><span data-name></span><i data-ui-icon="chevron-down sm"></i></button><span class="big" data-bpm></span></div>
+<div class="rec" role="slider" tabindex="0" aria-label="Record ${d.id}, turn to move in the song" aria-valuemin="0"><svg viewBox="0 0 200 200" aria-hidden="true"><g data-turn><circle class="disc" cx="100" cy="100" r="99"/>${[90, 80, 70, 60, 50].map((r) => `<circle class="gr" cx="100" cy="100" r="${r}"/>`).join('')}<g data-lab><circle class="lab" cx="100" cy="100" r="34"/><rect class="dot" x="98" y="4" width="4" height="26" rx="2"/><circle class="dot" cx="100" cy="100" r="4"/></g></g></svg></div>
+<canvas class="strip" role="slider" tabindex="0" aria-label="Whole song ${d.id}" aria-valuemin="0"></canvas><p class="info"><span class="ui-num" data-left></span><span class="ui-small ui-muted" data-end></span></p>
+<div class="btns"><button class="ui-btn ui-btn--lg" data-cue data-ui-tip="Back to the start point. Hold to try it">Cue</button><button class="ui-btn ui-btn--lg" data-play></button><button class="ui-btn ui-btn--lg ui-btn--toggle" data-sync aria-pressed="false" data-ui-tip="Same speed, beats together">Sync</button></div>
+<div class="tempo"><label for="t${d.id}">Tempo</label><input class="ui-range" type="range" id="t${d.id}" min="-12" max="12" step="0.1" value="0"><output></output></div><div class="ui-menu" id="m${d.id}" popover aria-label="Songs for deck ${d.id}"></div></section>`).join('');
+const TURN = 60 / (100 / 3), el = D.map((d, i) => two.children[i]), text = (n, s) => { if (n.textContent !== s) n.textContent = s; };
+function see(d, i) {
+  const e = el[i], s = d.song, p = d.at(), sec = s ? p / (d.bpm() / 60) : 0; text($('[data-name]', e), s ? s.name : 'Choose a song'); text($('[data-bpm]', e), s ? `${d.bpm().toFixed(1)} BPM` : ''); $('[data-lab]', e).style.display = s ? '' : 'none'; const turn = s ? (p / (s.bpm / 60) / TURN * 360) % 360 : 0; if (!still.matches || !d.on) $('[data-turn]', e).setAttribute('transform', `rotate(${turn.toFixed(1)} 100 100)`);
+  const left = d.left(), late = s && left < 20 && left > 0; text($('[data-left]', e), s ? `${clock(sec)} of ${clock(s.beats / (d.bpm() / 60))}` : 'No song'); const en = $('[data-end]', e); text(en, late ? `${Math.ceil(left)} seconds left` : ''); en.className = late ? 'ui-small late' : 'ui-small';
+  const key = `${d.on}`, b = $('[data-play]', e); if (b.dataset.k !== key) { b.dataset.k = key; b.classList.toggle('ui-btn--primary', d.on); b.innerHTML = `${d.on ? PAUSE : ui.icon('play')}<span>${d.on ? 'Pause' : 'Play'}</span>`; } $$('button:not([data-ui-menu]):not(.ui-menu button), .ui-range', e).forEach((x) => { if (x.disabled !== !s) x.disabled = !s; }); const y = $('[data-sync]', e); if (y.getAttribute('aria-pressed') !== String(d.sync)) y.setAttribute('aria-pressed', d.sync);
+  const r = $('.tempo .ui-range', e); if (Math.abs(r.value - d.tempo) > 0.06) r.value = d.tempo; text($('.tempo output', e), pct(d.tempo)); for (const q of [$('.rec', e), $('.strip', e)]) { q.setAttribute('aria-valuemax', s ? s.beats : 0); q.setAttribute('aria-valuenow', Math.round(p)); q.setAttribute('aria-valuetext', s ? `${clock(sec)}, ${{ drums: 'only drums', all: 'everything plays', break: 'quiet part' }[part(s, p)] || 'end'}` : 'no song'); }
+  const [g, w, h] = canvas($('.strip', e)); if (s) { const c = i ? 'var(--accent-2)' : 'var(--accent)'; for (let x = 0; x < w; x += 3) { const b0 = x / w * s.beats, q = part(s, b0), l = ({ drums: 0.45, all: 0.85, break: 0.35 }[q] || 0) * (0.75 + 0.25 * noise(x)) * h; g.fillStyle = b0 < p ? mix(c, 30) : mix(c, 85); g.fillRect(x, (h - l) / 2, 2, l); } g.fillStyle = col('var(--text)'); g.fillRect(p / s.beats * w - 1, 0, 2, h); if (d.cue > 0) { g.fillStyle = col('var(--text)'); g.beginPath(); const cx = d.cue / s.beats * w; g.moveTo(cx - 5, 0); g.lineTo(cx + 5, 0); g.lineTo(cx, 7); g.fill(); } }
+}
+let raf = 0; const all = () => D.forEach(see), loop = () => { all(); raf = D.some((d) => d.on) ? requestAnimationFrame(loop) : 0; }, go = () => { if (!raf) loop(); else all(); };
+const fade = () => between(+$('#x').value).forEach((v, i) => D[i].level(v)); $('#x').addEventListener('input', fade); fade(); $('#x').addEventListener('dblclick', () => { $('#x').value = 50; fade(); });
+D.forEach((d, i) => {
+  const e = el[i], o = D[1 - i]; d.onend = go; const play = () => { if (!d.song) return; if (d.on) d.stop(); else { d.play(); if (d.sync && o.on) lineUp(d, o); } go(); }; $('[data-play]', e).onclick = play; d.toggle = play; d.hot = cueButton($('[data-cue]', e), d, go);
+  const sync = () => { if (d.sync) { d.sync = false; return go(); } const no = match(d, o); if (no) return ui.toast(no, { kind: 'warn' }); d.sync = true; o.sync = false; go(); }; $('[data-sync]', e).onclick = sync;
+  $('.tempo .ui-range', e).addEventListener('input', (ev) => { d.sync = false; d.set(() => { d.tempo = +ev.target.value; }); if (o.sync) { const no = match(o, d); if (no) { o.sync = false; ui.toast(no, { kind: 'warn' }); } } go(); }); $('.tempo .ui-range', e).addEventListener('dblclick', () => { d.sync = false; d.set(() => { d.tempo = 0; }); go(); });
+  /* the record is held while a finger is on it: turn it on or back, let go and it plays on from there */
+  const rec = $('.rec', e); let h = null; const ang = (ev) => { const r = rec.getBoundingClientRect(); return Math.atan2(ev.clientY - r.top - r.height / 2, ev.clientX - r.left - r.width / 2); };
+  rec.addEventListener('pointerdown', (ev) => { if (!d.song || ev.button) return; ev.preventDefault(); rec.focus({ preventScroll: true }); try { rec.setPointerCapture(ev.pointerId); } catch {} h = { a: ang(ev), was: d.on, id: ev.pointerId, last: 0 }; d.stop(); go(); });
+  rec.addEventListener('pointermove', (ev) => { if (!h || ev.pointerId !== h.id) return; const a = ang(ev); let q = a - h.a; if (q > Math.PI) q -= 2 * Math.PI; if (q < -Math.PI) q += 2 * Math.PI; h.a = a; d.pos = clamp(d.pos + q / (2 * Math.PI) * TURN * d.song.bpm / 60, 0, d.song.beats); if (h.was && Math.abs(q) > 0.02 && performance.now() - h.last > 35 && A.on()) { h.last = performance.now(); const t = A.ctx.currentTime, g = A.ctx.createGain(); g.gain.value = d.gain * Math.min(0.3, Math.abs(q)); g.connect(A.master); A.hiss('bandpass', 500 + Math.min(2600, Math.abs(q) * 9000), t, t + 0.05, g, 1, 2); } go(); });
+  const up = () => { if (!h) return; const w = h.was; h = null; if (w) { d.play(); if (d.sync && o.on) lineUp(d, o); } go(); }; rec.addEventListener('pointerup', up); rec.addEventListener('pointercancel', up);
+  const cv = $('.strip', e); let on = false; const jump = (ev) => { const r = cv.getBoundingClientRect(); d.go(clamp((ev.clientX - r.left) / r.width, 0, 1) * d.song.beats); if (d.sync && o.on && d.on) lineUp(d, o); go(); }; cv.addEventListener('pointerdown', (ev) => { if (!d.song || ev.button) return; on = true; cv.setPointerCapture(ev.pointerId); jump(ev); }); cv.addEventListener('pointermove', (ev) => on && jump(ev)); ['pointerup', 'pointercancel'].forEach((n) => cv.addEventListener(n, () => { on = false; }));
+  [rec, cv].forEach((q, k) => q.addEventListener('keydown', (ev) => { const m = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[ev.key]; if (!d.song) return; if (m) { ev.preventDefault(); ev.stopPropagation(); d.go(d.at() + m * (k ? 16 : ev.shiftKey ? 0.05 : 1)); go(); } else if (ev.key === 'Home') { ev.preventDefault(); d.go(0); go(); } }));
+  const M = $(`#m${d.id}`); const items = () => { M.innerHTML = SONGS.map((s, n) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${s === d.song}" data-n="${n}"><i data-ui-icon="check"></i><span>${s.name}</span><span class="ui-menu__end ui-num">${s.bpm}</span></button>`).join(''); }; items(); M.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; if (d.on) return ui.toast(`Deck ${d.id} is playing. Pause it first`, { kind: 'warn' }); d.load(SONGS[b.dataset.n]); d.sync = false; $$('button', M).forEach((x) => x.setAttribute('aria-checked', x === b)); go(); });
+});
+addEventListener('keydown', (e) => { if (e.repeat || typing(e)) return; const f = { KeyA: () => D[0].toggle(), KeyL: () => D[1].toggle(), KeyQ: () => D[0].hot.dn(), KeyP: () => D[1].hot.dn() }[e.code]; if (f) { e.preventDefault(); f(); } else if (e.key.startsWith('Arrow') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && (e.target === document.body || e.target.closest('button'))) { e.preventDefault(); $('#x').value = +$('#x').value + (e.key === 'ArrowLeft' ? -5 : 5); fade(); } });
+addEventListener('keyup', (e) => { if (e.code === 'KeyQ') D[0].hot.up(); if (e.code === 'KeyP') D[1].hot.up(); }); hf.on('pause', () => { D.forEach((d) => d.stop()); go(); }); hf.on('theme', () => setTimeout(all, 50)); new ResizeObserver(all).observe(two); go();
+</script>
+</body>
+</html>

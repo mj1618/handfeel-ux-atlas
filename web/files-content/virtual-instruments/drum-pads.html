@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drum pads</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+main { max-width: 1240px; margin: 0 auto; padding: var(--sp-6); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin-bottom: var(--sp-5); }
+.bar .end { margin-left: auto; }
+.oct { display: inline-flex; align-items: center; gap: var(--sp-1); }
+.oct output { min-width: 78px; text-align: center; font-variant-numeric: tabular-nums; }
+.playable { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
+@media (max-width: 639px) { main { padding: var(--sp-4); } }
+main { max-width: 760px; }
+.pads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); }
+.pad { all: unset; position: relative; box-sizing: border-box; height: 112px; border-radius: var(--r-lg); background: color-mix(in oklab, var(--accent) calc(var(--v, 0) * 70%), var(--surface-2)); border: 1px solid var(--line-press); cursor: pointer; padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between; transition: background 260ms var(--ease-out); min-width: 0; }
+.pad.is-hit { transition: none; }
+.pad b { font-size: var(--fs-14); line-height: 1.25; font-weight: var(--fw-strong); overflow-wrap: break-word; pointer-events: none; }
+.pad kbd { font: inherit; font-size: var(--fs-13); color: var(--text); pointer-events: none; }
+.pad:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pads.few .pad { height: 172px; }
+@media (max-width: 639px) { .pads { gap: 6px; } .pad { height: 96px; padding: 8px 6px; border-radius: 8px; } .pad b { font-size: var(--fs-12); } .pad kbd { display: none; } .pads.few { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pads.few .pad { height: 104px; } .bar .rep { flex-basis: 100%; margin: 0; } }
+@media (prefers-reduced-motion: reduce) { .pad { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+<h1 class="ui-sr">Drum pads</h1>
+  <div class="bar">
+    <button class="ui-btn" data-ui-menu="kit" aria-label="Sounds"><span data-ui-label>Studio drums</span><i data-ui-icon="chevron-down sm"></i></button>
+    <button class="ui-btn ui-btn--toggle" id="full" data-ui-press aria-pressed="false" data-ui-tip="Otherwise the middle of a pad is loud and its edge is soft">Always loud</button>
+    <span class="ui-row rep end"><span class="ui-small ui-muted" id="rl">Repeat while held</span><span class="ui-segment" role="group" aria-labelledby="rl" id="rep"><button aria-pressed="true" data-value="0">Off</button><button aria-pressed="false" data-value="1">1/4</button><button aria-pressed="false" data-value="2">1/8</button><button aria-pressed="false" data-value="4">1/16</button></span></span>
+  </div>
+  <div class="ui-menu" id="kit" popover aria-label="Sounds"></div>
+  <div class="pads playable" id="pads" role="group" aria-label="Pads"></div>
+</main>
+<script>
+/* ---- a small sound maker the instruments share: everything you hear is made here, no files are loaded ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const PHONE = matchMedia('(max-width: 639px)'), NOTES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'], noteName = (m) => NOTES[m % 12] + (Math.floor(m / 12) - 1), black = (m) => [1, 3, 6, 8, 10].includes(m % 12);
+const A = { ctx: null,
+  /* a browser only lets sound start with a press or a key, so this is called from both */
+  on() { if (!A.ctx) { try { const c = A.ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }), m = c.createDynamicsCompressor(), g = A.master = c.createGain(); g.gain.value = 0.55; g.connect(m); m.connect(c.destination); const n = c.createBuffer(1, c.sampleRate, c.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; A.noise = n; } catch { return false; } } if (A.ctx.state === 'suspended') A.ctx.resume(); return true; },
+  osc(type, f, t, stop, to, vol = 1, det = 0) { const c = A.ctx, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.detune.value = det; g.gain.value = vol; o.connect(g); g.connect(to); o.start(t); if (stop) o.stop(stop); return o; },
+  hiss(type, f, t, stop, to, vol = 1, q = 1) { const c = A.ctx, s = c.createBufferSource(), b = c.createBiquadFilter(), g = c.createGain(); s.buffer = A.noise; s.loop = true; b.type = type; b.frequency.value = f; b.Q.value = q; g.gain.value = vol; s.connect(b); b.connect(g); g.connect(to); s.start(t, Math.random()); s.stop(stop); },
+  /* a held note; gives back how to let it go. vel is 0 to 1 */
+  note(m, vel = 0.7, sound = 'Piano', out, at) {
+    if (!A.on()) return () => {}; const c = A.ctx, t = at ?? c.currentTime, f = 440 * 2 ** ((m - 69) / 12), g = c.createGain(), b = c.createBiquadFilter(), v = 0.05 + vel ** 1.5 * 0.42; b.type = 'lowpass'; b.connect(g); g.connect(out || A.master); g.gain.setValueAtTime(0.0001, t);
+    const S = { 'Piano': [['triangle', 1, 1], ['sine', 2, 0.35], ['sine', 3, 0.12], ['triangle', 1, 0.5, 4]], 'Electric piano': [['sine', 1, 1], ['sine', 2, 0.18], ['sine', 7, 0.07]], 'Organ': [['sine', 1, 0.7], ['sine', 2, 0.5], ['sine', 3, 0.3], ['sine', 0.5, 0.4]], 'Strings': [['sawtooth', 1, 0.3, -7], ['sawtooth', 1, 0.3, 7]], 'Bass': [['triangle', 1, 1], ['square', 1, 0.1]] }[sound] || [];
+    const os = S.map(([w, k, a, d]) => A.osc(w, f * k, t, 0, b, a, d)), held = sound === 'Organ' || sound === 'Strings';
+    b.frequency.setValueAtTime(held ? 2600 : 900 + vel * 4200, t); if (!held) b.frequency.exponentialRampToValueAtTime(700, t + 1.4);
+    const up = sound === 'Strings' ? 0.12 : 0.006; g.gain.linearRampToValueAtTime(v, t + up); const life = held ? 0 : 5.5 - (m - 36) * 0.045; if (!held) g.gain.setTargetAtTime(0.0001, t + up, life / 4); if (!held) os.forEach((o) => o.stop(t + life + 1));
+    let gone = false; return (when) => { if (gone) return; gone = true; const e = Math.max(when ?? c.currentTime, t + 0.03), r = sound === 'Strings' ? 0.12 : 0.06; g.gain.cancelScheduledValues(e); g.gain.setTargetAtTime(0.0001, e, r); os.forEach((o) => { try { o.stop(e + r * 8); } catch {} }); };
+  },
+  /* one drum hit */
+  hit(what, vel = 0.8, out, at) {
+    if (!A.on()) return () => {}; const c = A.ctx, t = at ?? c.currentTime, g = c.createGain(), v = 0.12 + vel ** 1.4 * 0.88; g.connect(out || A.master); const fall = (p, d) => { g.gain.setValueAtTime(p * v, t); g.gain.exponentialRampToValueAtTime(0.0007, t + d); return g; }, tone = (a, z, d, p, w = 'sine') => { A.osc(w, a, t, t + d + 0.05, g).frequency.exponentialRampToValueAtTime(z, t + d * 0.4); fall(p, d); }, h = (ty, f, d, p, q) => { A.hiss(ty, f, t, t + d + 0.05, g, 1, q); fall(p, d); };
+    ({ kick: () => tone(150, 44, 0.42, 1.1), kick2: () => tone(210, 38, 0.8, 1.1), snare: () => { A.osc('triangle', 190, t, t + 0.2, g, 0.6); h('highpass', 1500, 0.22, 0.75); }, rim: () => { A.osc('square', 820, t, t + 0.05, g, 0.4); h('bandpass', 2400, 0.05, 0.8, 3); }, clap: () => { A.hiss('bandpass', 1500, t, t + 0.3, g, 1.6); [0, 0.013, 0.026].forEach((x) => { g.gain.setValueAtTime(0.7 * v, t + x); g.gain.setValueAtTime(0.12 * v, t + x + 0.008); }); g.gain.setValueAtTime(0.7 * v, t + 0.036); g.gain.exponentialRampToValueAtTime(0.0007, t + 0.26); }, hat: () => h('highpass', 7600, 0.07, 0.42), open: () => h('highpass', 7000, 0.5, 0.4), low: () => tone(120, 70, 0.5, 0.9), mid: () => tone(170, 100, 0.42, 0.9), high: () => tone(235, 140, 0.36, 0.85), crash: () => { A.osc('square', 412, t, t + 1.5, g, 0.04); h('highpass', 4800, 1.5, 0.5); }, ride: () => { A.osc('square', 616, t, t + 0.9, g, 0.05); h('bandpass', 7800, 0.9, 0.4, 2); }, bell: () => { A.osc('square', 562, t, t + 0.3, g, 0.4); A.osc('square', 845, t, t + 0.3, g, 0.3); fall(0.4, 0.32); }, shaker: () => h('bandpass', 5400, 0.1, 0.5), block: () => tone(920, 880, 0.09, 0.7, 'triangle'), tamb: () => h('bandpass', 9000, 0.22, 0.6, 3),
+      yes: () => { [660, 880, 1320].forEach((f, i) => A.osc('triangle', f, t + i * 0.08, t + 0.6, g, 0.4)); fall(0.6, 0.6); }, no: () => { A.osc('sawtooth', 130, t, t + 0.55, g, 0.5); A.osc('sawtooth', 138, t, t + 0.55, g, 0.5); g.gain.setValueAtTime(0.4 * v, t); g.gain.setValueAtTime(0.4 * v, t + 0.45); g.gain.linearRampToValueAtTime(0.0001, t + 0.55); }, bellring: () => { [1046, 2093, 3140].forEach((f, i) => A.osc('sine', f, t, t + 1.4, g, 0.5 / (i + 1))); fall(0.6, 1.4); }, applause: () => { A.hiss('bandpass', 1900, t, t + 2.4, g, 1, 0.6); g.gain.setValueAtTime(0.02, t); for (let i = 1; i < 60; i++) g.gain.linearRampToValueAtTime(v * (0.16 + Math.random() * 0.2) * (i < 8 ? i / 8 : i > 40 ? (60 - i) / 20 : 1) + 0.0001, t + i * 0.04); }, whoosh: () => { A.hiss('bandpass', 700, t, t + 0.7, g, 1, 0.8); g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.6 * v, t + 0.35); g.gain.linearRampToValueAtTime(0.0001, t + 0.7); }, pop: () => tone(320, 900, 0.1, 0.8), roll: () => { A.hiss('highpass', 1300, t, t + 1.5, g, 1); for (let i = 0; i < 36; i++) { g.gain.setValueAtTime(v * (0.2 + i / 90), t + i * 0.04); g.gain.linearRampToValueAtTime(v * 0.06, t + i * 0.04 + 0.03); } g.gain.linearRampToValueAtTime(0.0001, t + 1.5); }, tick: () => tone(1500, 1400, 0.04, 0.5, 'square') }[what] || (() => {}))();
+    return () => { g.gain.cancelScheduledValues(c.currentTime); g.gain.setTargetAtTime(0.0001, c.currentTime, 0.02); };
+  } };
+const typing = (e) => e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input:not([type=range]):not([type=checkbox]):not([type=radio]), textarea, select, .ui-menu, .ui-popover, dialog');
+/* ---- this option ---- */
+const KITS = {
+  'Studio drums': [['Crash', 'crash'], ['Ride', 'ride'], ['Ride bell', 'bell'], ['Tambourine', 'tamb'], ['High tom', 'high'], ['Middle tom', 'mid'], ['Low tom', 'low'], ['Open hi-hat', 'open'], ['Snare', 'snare'], ['Snare rim', 'rim'], ['Clap', 'clap'], ['Closed hi-hat', 'hat'], ['Kick', 'kick'], ['Kick, soft', 'kick', 0.45], ['Shaker', 'shaker'], ['Wood block', 'block']],
+  'Electronic drums': [['Crash', 'crash'], ['Ride', 'ride'], ['Cowbell', 'bell'], ['Pop', 'pop'], ['High tom', 'high'], ['Middle tom', 'mid'], ['Low tom', 'low'], ['Open hat', 'open'], ['Snare', 'snare'], ['Rim', 'rim'], ['Clap', 'clap'], ['Closed hat', 'hat'], ['Deep kick', 'kick2'], ['Short kick', 'kick'], ['Shaker', 'shaker'], ['Block', 'block']],
+  'Sound effects': [['Applause', 'applause'], ['Drum roll', 'roll'], ['Right answer', 'yes'], ['Wrong answer', 'no'], ['Bell', 'bellring'], ['Whoosh', 'whoosh'], ['Pop', 'pop'], ['Crash', 'crash']] };
+const KEYS = '1234qwerasdfzxcv', pads = $('#pads'), by = new Map(), held = new Map(), ring = new Map(); let kit = ui.state === 'sound-effects' ? 'Sound effects' : 'Studio drums', rep = ui.state === 'repeat-on' ? 2 : 0;
+const build = () => { quiet(); const l = KITS[kit]; pads.classList.toggle('few', l.length < 9); pads.innerHTML = l.map(([n], i) => `<button type="button" class="pad" data-i="${i}" tabindex="${i ? -1 : 0}" aria-label="${n}"><b>${n}</b><kbd>${KEYS[i].toUpperCase()}</kbd></button>`).join(''); };
+const flash = (i, v) => { const b = pads.children[i]; if (!b) return; b.style.setProperty('--v', v); b.classList.add('is-hit'); setTimeout(() => { b.classList.remove('is-hit'); if (!held.size || ![...held.values()].some((h) => h.i === i && !h.tm)) b.style.setProperty('--v', 0); }, 90); };
+function hit(i, vel) { const p = KITS[kit][i]; if (!p) return; const v = $('#full').getAttribute('aria-pressed') === 'true' ? 1 : vel, id = p[1]; if (id === 'hat') ring.get('open')?.(); if (kit === 'Sound effects') ring.get(id)?.(); ring.set(id, A.hit(id, v * (p[2] || 1))); flash(i, v); }
+/* the first hit comes at once; the repeats keep to one common beat of 110 a minute, whatever is pressed */
+function press(who, i, vel) { free(who); hit(i, vel); const h = { i, vel }; held.set(who, h); if (rep && kit !== 'Sound effects') { const d = 60000 / 110 / rep, go = () => { h.tm = setTimeout(() => { hit(h.i, h.vel * 0.9); go(); }, d - (performance.now() % d) || d); }; const first = d - (performance.now() % d); h.tm = setTimeout(() => { if (first > d * 0.4) hit(h.i, h.vel * 0.9); go(); }, first); } }
+function free(who) { const h = held.get(who); if (!h) return; clearTimeout(h.tm); held.delete(who); if (pads.children[h.i] && !pads.children[h.i].classList.contains('is-hit')) pads.children[h.i].style.setProperty('--v', 0); }
+function quiet() { for (const w of [...held.keys()]) free(w); by.clear(); }
+const at = (e) => { const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.pad'); return b && pads.contains(b) ? b : null; }, force = (e, b) => { const r = b.getBoundingClientRect(), d = Math.max(Math.abs(e.clientX - r.left - r.width / 2) / r.width, Math.abs(e.clientY - r.top - r.height / 2) / r.height) * 2; return clamp(1.12 - d * 0.75, 0.35, 1); };
+pads.addEventListener('pointerdown', (e) => { const b = at(e); if (!b || e.button) return; e.preventDefault(); b.focus({ preventScroll: true }); try { pads.setPointerCapture(e.pointerId); } catch {} by.set(e.pointerId, b); press('p' + e.pointerId, +b.dataset.i, force(e, b)); });
+pads.addEventListener('pointermove', (e) => { if (!by.has(e.pointerId)) return; const b = at(e); if (b === by.get(e.pointerId)) return; by.set(e.pointerId, b); b ? press('p' + e.pointerId, +b.dataset.i, force(e, b)) : free('p' + e.pointerId); });
+const up = (e) => { if (by.has(e.pointerId)) { by.delete(e.pointerId); free('p' + e.pointerId); } }; pads.addEventListener('pointerup', up); pads.addEventListener('pointercancel', up); pads.addEventListener('contextmenu', (e) => e.preventDefault());
+pads.addEventListener('keydown', (e) => { const b = e.target.closest('.pad'); if (!b) return; const i = +b.dataset.i, c = getComputedStyle(pads).gridTemplateColumns.split(' ').length, d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -c, ArrowDown: c }[e.key]; if (d) { e.preventDefault(); const q = pads.children[i + d]; if (q) { b.tabIndex = -1; q.tabIndex = 0; q.focus(); } } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) press('enter', i, 0.8); } });
+pads.addEventListener('keyup', (e) => { if (e.key === 'Enter' || e.key === ' ') free('enter'); }); pads.addEventListener('focusout', () => free('enter')); pads.addEventListener('click', (e) => { const b = e.target.closest('.pad'); if (b && !e.detail && !e.pointerType) hit(+b.dataset.i, 0.8); });
+const key = (e) => KEYS.indexOf((e.code || '').replace(/^(Key|Digit)/, '').toLowerCase());
+addEventListener('keydown', (e) => { if (e.repeat || typing(e) || !/^(Key|Digit)/.test(e.code)) return; const i = key(e); if (i >= 0 && KITS[kit][i]) { e.preventDefault(); press(e.code, i, e.shiftKey ? 1 : 0.75); } }); addEventListener('keyup', (e) => free(e.code)); addEventListener('blur', quiet); hf.on('pause', quiet);
+$$('#rep button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === rep)); $('#rep').addEventListener('ui:change', (e) => { rep = +e.detail.value; });
+const seeRep = () => { $('.rep').hidden = kit === 'Sound effects'; }; $('[data-ui-menu=kit] [data-ui-label]').textContent = kit; $('#kit').innerHTML = Object.keys(KITS).map((s) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${s === kit}"><i data-ui-icon="check"></i><span>${s}</span></button>`).join(''); $('#kit').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { kit = b.innerText.trim(); build(); seeRep(); } });
+build(); seeRep();
+</script>
+</body>
+</html>

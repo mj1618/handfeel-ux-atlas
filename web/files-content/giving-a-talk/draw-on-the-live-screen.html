@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw on the live screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+body { margin: 0; background: var(--bg); } h1, h2, h3, p, ul, ol { margin: 0; } p { text-wrap: pretty; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+/* a slide: every size is a part of its width, so the same slide works large and small */
+.slide { container-type: inline-size; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--line); border-radius: 4px; text-align: left; }
+.slide .in { position: absolute; inset: 0; padding: 6cqw 7cqw; display: flex; flex-direction: column; gap: 3cqw; }
+.slide .st { font-size: 5cqw; line-height: 1.15; font-weight: 650; letter-spacing: -.015em; text-wrap: balance; }
+.slide ul { list-style: none; padding: 0; display: grid; gap: 1.6cqw; font-size: 3cqw; line-height: 1.3; }
+.slide .big { font-size: 13cqw; line-height: 1; font-weight: 650; letter-spacing: -.03em; color: var(--accent); }
+.slide.is-cover .in { justify-content: center; } .slide.is-cover .st { font-size: 7.5cqw; }
+.slide .bars { flex: 1; min-height: 0; display: flex; gap: 3cqw; align-items: stretch; font-size: 2.4cqw; line-height: 1.3; text-align: center; font-variant-numeric: tabular-nums; }
+.slide .bars > span { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: .6cqw; } .slide .bars i { display: block; border-radius: .5cqw .5cqw 0 0; background: color-mix(in oklab, var(--accent) 28%, var(--surface)); } .slide .bars .top i { background: var(--accent); } .slide .bars .top b { color: var(--accent); }
+/* this option */
+.room { box-sizing: border-box; min-height: 100vh; min-height: 100dvh; max-width: 1120px; margin: 0 auto; padding: 20px 32px; display: grid; gap: 16px; align-content: center; }
+.stage { position: relative; outline: 0; user-select: none; -webkit-user-select: none; border-radius: 4px; } .stage.is-on { cursor: crosshair; touch-action: none; } .stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.stage svg.ink { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; border-radius: 4px; } .ink path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 9; } .ink .hl { stroke-width: 44; stroke-linecap: butt; opacity: .38; } .blank { position: absolute; inset: 0; background: var(--surface); box-shadow: 0 0 0 1px var(--line); border-radius: 4px; }
+.k-red { stroke: var(--bad); --k: var(--bad); } .k-blue { stroke: var(--info); --k: var(--info); } .k-green { stroke: var(--good); --k: var(--good); } .k-black { stroke: var(--text); --k: var(--text); }
+.cur { fill: none; stroke: var(--text); stroke-width: 3; }
+.bar { display: flex; align-items: center; justify-content: center; gap: 8px 16px; flex-wrap: wrap; } .set { display: flex; gap: 4px; align-items: center; } .bar .ui-btn[aria-pressed="true"] { background: var(--wash-accent); color: var(--accent); }
+.dots label { position: relative; display: grid; place-items: center; width: 36px; height: 36px; cursor: pointer; } .dots input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .dots i { width: 20px; height: 20px; border-radius: 50%; background: var(--k); } .dots :checked + i { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); } .dots :focus-visible + i { outline: 2px solid var(--accent); outline-offset: 6px; }
+.count { min-width: 48px; text-align: center; }
+@media (max-width: 860px) { .room { padding: 0 0 20px; align-content: start; gap: 12px; } .stage { border-radius: 0; } .bar { padding: 0 12px; gap: 8px; } .dots label { width: 44px; height: 44px; } #tools { width: 100%; justify-content: space-between; } #tools .ui-btn { flex: 1; padding-inline: 4px; flex-direction: column; height: auto; min-height: 56px; gap: 2px; font-size: var(--fs-13); } }
+</style>
+</head>
+<body>
+<main class="room">
+  <div class="stage" id="stage" tabindex="0" role="application"></div>
+  <div class="bar" id="off"><div class="set"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Slide before"><i data-ui-icon="chevron-left"></i></button><span class="ui-num count" id="count"></span><button class="ui-btn ui-btn--icon" id="next" aria-label="Next slide"><i data-ui-icon="chevron-right"></i></button></div><button class="ui-btn ui-btn--primary" id="start" data-ui-tip="Draw on the slide" data-ui-tip-key="d"><i data-ui-icon="edit"></i>Draw</button></div>
+  <div class="bar" id="on" role="toolbar" aria-label="Drawing">
+    <div class="set" id="tools" role="group" aria-label="Tool"></div>
+    <div class="set dots" id="dots" role="radiogroup" aria-label="Colour"></div>
+    <div class="set"><button class="ui-btn ui-btn--icon" id="undo" data-ui-tip="Take back" data-ui-tip-key="mod+z"><i data-ui-icon="undo"></i></button><button class="ui-btn" id="clear" data-ui-tip="Rub out everything" data-ui-tip-key="e">Clear</button><button class="ui-btn" id="blank" aria-pressed="false" data-ui-tip="An empty page to draw on" data-ui-tip-key="w">Blank page</button></div>
+    <button class="ui-btn ui-btn--primary" id="stop">Done</button>
+  </div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const DECK = [
+  { k: 'cover', t: 'Q4 sales review', b: ['Harrow Homewares, 28 December 2026'], n: 'Welcome everyone. Fifteen minutes, then two decisions.' },
+  { k: 'figure', t: 'Sales grew 16% to $824,000', f: '$824,000', b: ['Up from $710,000 in the third quarter', '9,240 orders, $89 on average'], n: 'The growth is all online. Stores stayed level.' },
+  { k: 'chart', t: 'November was our best month yet', d: [['Jul', 228], ['Aug', 236], ['Sep', 246], ['Oct', 241], ['Nov', 302], ['Dec', 281]], n: 'The sale week brought in $96,000 of the $302,000.' },
+  { k: 'text', t: 'Three products made half the sales', b: ['Table lamps, $168,000', 'Linen sets, $141,000', 'Stoneware, $104,000'], n: 'We ran out of lamps for six days in December.' },
+  { k: 'figure', t: 'One order in nine arrived late', f: '1 in 9', b: ['1,027 late orders, most of them in December', 'Packing took two days longer than usual'], n: 'This is the slide to talk about. Pause after the number.' },
+  { k: 'text', t: 'What we change in January', b: ['A second packing shift, Monday to Thursday', 'A second courier for Queensland and WA', 'Lamps ordered eight weeks ahead'], n: 'The packing shift costs $6,200 a month.' },
+  { k: 'figure', t: 'The goal for Q1 is $760,000', f: '$760,000', b: ['Fewer than 1 late order in 30', 'Refunds below 2% of sales'], n: 'Q1 is always quieter. Last year it was $655,000.' },
+  { k: 'cover', t: 'Two decisions for today', b: ['1. Start the packing shift on 4 January', '2. Sign with the second courier'], n: 'Ask for a yes or no on each.' }];
+const slide = (i) => { const d = DECK[i], li = d.b ? `<ul>${d.b.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''; return `<div class="slide is-${d.k}"><div class="in"><div class="st">${esc(d.t)}</div>${d.f ? `<div class="big">${d.f}</div>` : ''}${d.d ? `<div class="bars" role="img" aria-label="Sales by month in thousands of dollars: ${d.d.map((x) => x.join(' ')).join(', ')}">${d.d.map(([m, v]) => `<span${v > 300 ? ' class="top"' : ''}><b>${v}</b><i style="height:${Math.round(v / 302 * 72)}%"></i>${m}</span>`).join('')}</div>` : ''}${li}</div></div>`; };
+const TOOLS = [['pen', 'Pen', 'p', 'M4 16l1-4L14 3l3 3-9 9-4 1z'], ['hl', 'Highlighter', 'h', 'M3 17h9M6 13l-1-3 8-7 4 4-7 8-4-2z'], ['arrow', 'Arrow', 'a', 'M4 16L16 4M8 4h8v8'], ['box', 'Box', 'b', 'M3.500 5h13v10h-13z']];
+const COL = [['red', 'Red'], ['blue', 'Blue'], ['green', 'Green'], ['black', 'Black']];
+let at = 2, tool = 'pen', col = 'red', on = true, blank = false, cur = null, live = null, held = false;
+const marks = {}, key = () => blank ? 'blank' : at, list = () => marks[key()] ||= [];
+$('#tools').innerHTML = TOOLS.map(([id, n, k, d]) => `<button class="ui-btn ui-btn--ghost" type="button" data-tool="${id}" aria-pressed="false" data-ui-tip="${n}" data-ui-tip-key="${k}"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round" stroke-linecap="round"><path d="${d}"/></svg>${n}</button>`).join('');
+$('#dots').innerHTML = COL.map(([id, n]) => `<label class="k-${id}"><input type="radio" name="col" value="${id}" aria-label="${n}" ${id === col ? 'checked' : ''}><i></i></label>`).join('');
+const line = (p) => { if (p.length < 3) return `M${p[0]}L${p.at(-1)}`; let d = `M${p[0]}`; for (let i = 1; i < p.length - 1; i++) d += `Q${p[i]} ${(p[i][0] + p[i + 1][0]) / 2} ${(p[i][1] + p[i + 1][1]) / 2}`; return d + `L${p.at(-1)}`; };
+const path = (m) => { const [a, b] = [m.p[0], m.p.at(-1)]; if (m.t === 'box') return `M${a[0]} ${a[1]}H${b[0]}V${b[1]}H${a[0]}Z`; if (m.t === 'arrow') { const g = Math.atan2(b[1] - a[1], b[0] - a[0]), h = (o) => `${b[0] - 46 * Math.cos(g + o)} ${b[1] - 46 * Math.sin(g + o)}`; return `M${a}L${b}M${h(.5)}L${b}L${h(-.5)}`; } return line(m.p); };
+const ink = () => { const svg = $('.ink'); svg.innerHTML = [...list(), live].filter(Boolean).map((m) => `<path class="k-${m.c} ${m.t}" d="${path(m)}"/>`).join('') + (cur ? `<circle class="cur" cx="${cur[0]}" cy="${cur[1]}" r="${held ? 10 : 18}"/>` : ''); const n = list().length; $('#undo').disabled = !n && !gone; $('#clear').disabled = !n; };
+let gone = null;
+const draw = () => { $('#stage').innerHTML = slide(at) + (blank ? '<div class="blank"></div>' : '') + '<svg class="ink" viewBox="0 0 1600 900" aria-hidden="true"></svg>'; $('#stage').setAttribute('aria-label', blank ? 'Blank page' : `Slide ${at + 1} of 8, ${DECK[at].t}`); $('#count').textContent = `${at + 1} of 8`; $('#prev').disabled = !at; $('#next').disabled = at === 7; ink(); };
+const mode = (v) => { on = v; cur = null; live = null; held = false; if (!v) blank = false; $('#stage').classList.toggle('is-on', v); $('#on').hidden = !v; $('#off').hidden = v; $('#blank').setAttribute('aria-pressed', blank); draw(); ui.say(v ? 'Drawing is on' : 'Drawing is off. Your marks stay on the slide'); };
+const setTool = (t) => { tool = t; $$('[data-tool]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tool === t)); };
+const go = (i) => { if (i < 0 || i > 7) return; at = i; gone = null; blank = false; $('#blank').setAttribute('aria-pressed', false); draw(); ui.say(`Slide ${i + 1}, ${DECK[i].t}`); };
+const undo = () => { if (gone) { marks[key()] = gone; gone = null; } else list().pop(); ink(); };
+const clear = () => { if (!list().length) return; gone = list(); marks[key()] = []; ink(); ui.say('Everything rubbed out'); };
+const pt = (e) => { const r = $('#stage').getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * 1600), Math.round((e.clientY - r.top) / r.height * 900)]; };
+const begin = (p) => { gone = null; live = { t: tool, c: col, p: [p] }; };
+const more = (p, straight) => { if (straight && (tool === 'pen' || tool === 'hl')) { const a = live.p[0], h = Math.abs(p[0] - a[0]) > Math.abs(p[1] - a[1]); live.p = [a, h ? [p[0], a[1]] : [a[0], p[1]]]; } else if (tool === 'arrow' || tool === 'box') live.p = [live.p[0], p]; else live.p.push(p); ink(); };
+const end = () => { if (live && live.p.length > 1) { const a = live.p[0], b = live.p.at(-1); if (tool === 'pen' || tool === 'hl' || Math.hypot(a[0] - b[0], a[1] - b[1]) > 20) list().push(live); } live = null; ink(); };
+const st = $('#stage');
+st.addEventListener('pointerdown', (e) => { if (!on || e.button || !e.isPrimary) return; st.setPointerCapture(e.pointerId); cur = null; begin(pt(e)); });
+st.addEventListener('pointermove', (e) => { if (live && !held && e.isPrimary) (e.getCoalescedEvents?.() || [e]).forEach((x, i, all) => i === all.length - 1 || tool === 'pen' || tool === 'hl' ? more(pt(x), e.shiftKey) : 0); });
+st.addEventListener('pointerup', () => { if (!held) end(); }); st.addEventListener('pointercancel', () => { live = null; ink(); });
+$('#start').onclick = () => { mode(true); st.focus(); }; $('#stop').onclick = () => { mode(false); $('#start').focus(); };
+$('#prev').onclick = () => go(at - 1); $('#next').onclick = () => go(at + 1); $('#undo').onclick = undo; $('#clear').onclick = clear;
+const flip = () => { if (!on) mode(true); blank = !blank; gone = null; $('#blank').setAttribute('aria-pressed', blank); draw(); }; $('#blank').onclick = flip;
+$('#tools').onclick = (e) => { const b = e.target.closest('[data-tool]'); if (b) setTool(b.dataset.tool); }; $('#dots').onchange = (e) => { col = e.target.value; };
+document.addEventListener('keydown', (e) => {
+  if (ui.isKey(e, 'mod+z') && on) { e.preventDefault(); undo(); return; } if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase(), t = TOOLS.find((x) => x[2] === k), radio = e.target.matches?.('input');
+  if (t) { if (!on) mode(true); setTool(t[0]); } else if (k === 'd') on ? $('#stop').click() : $('#start').click(); else if (k === 'e' && on) clear(); else if (k === 'w') flip(); else if (k === 'escape' && on) $('#stop').click();
+  else if (/^arrow/.test(k) && !radio && (e.target === st || e.target === document.body || !on)) {
+    const d = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1] }[k]; e.preventDefault();
+    if (!on) { if (d[0]) go(at + d[0]); return; } const s = e.shiftKey ? 80 : 20, c = cur || [800, 450]; cur = [Math.min(1590, Math.max(10, c[0] + d[0] * s)), Math.min(890, Math.max(10, c[1] + d[1] * s))]; if (held) more([...cur]); else ink();
+  } else if (k === ' ' && on && e.target === st) { e.preventDefault(); cur ||= [800, 450]; if (held) { held = false; end(); } else { held = true; begin([...cur]); ink(); } ui.say(held ? 'Pen down. Move with the arrow keys' : 'Pen up'); }
+});
+const ring = Array.from({ length: 41 }, (_, i) => { const a = -2 + i / 40 * 6.6; return [Math.round(1145 + 138 * Math.cos(a) + i * .4), Math.round(505 + 300 * Math.sin(a) + i * .3)]; });
+marks[2] = [{ t: 'pen', c: 'red', p: ring }]; if (ui.state !== 'one-mark') marks[2].push({ t: 'hl', c: 'green', p: [[108, 146], [625, 146]] });
+if (ui.state === 'blank-page') { blank = true; marks.blank = [{ t: 'box', c: 'black', p: [[180, 330], [560, 570]] }, { t: 'arrow', c: 'black', p: [[600, 450], [980, 450]] }, { t: 'box', c: 'red', p: [[1020, 330], [1400, 570]] }]; }
+setTool('pen'); mode(ui.state !== 'not-drawing'); st.classList.toggle('is-on', on);
+</script>
+</body>
+</html>

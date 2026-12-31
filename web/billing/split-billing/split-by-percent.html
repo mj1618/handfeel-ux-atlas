@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split a bill by percent</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.payers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-4); }
+.payer { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-3); align-content: start; min-width: 0; }
+.payer__top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.payer__top h2 { margin: 0; font-size: var(--fs-16); min-width: 0; overflow-wrap: anywhere; }
+.pct { width: 92px; flex: none; }
+.sum { font-size: var(--fs-32); line-height: 1.15; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; margin: 0; }
+.payer p { margin: 0; }
+.share { display: flex; height: 10px; gap: 2px; border-radius: 5px; overflow: hidden; background: var(--surface-2); }
+.share span { background: var(--c1); } .share span:nth-child(2) { background: var(--c2); } .share span:nth-child(3) { background: var(--c3); }
+.act { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+@media (max-width: 640px) { .payers { gap: var(--sp-3); } .payer { padding: var(--sp-4); gap: var(--sp-2); } .sum { font-size: var(--fs-24); } .act .ui-btn { width: 100%; } }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: var(--sp-2); background: var(--c1); } .dot--2 { background: var(--c2); } .dot--3 { background: var(--c3); }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1040px;margin-inline:auto">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>December bill for Noah Whitlock</h1></div><p class="ui-pagehead__lead"><b class="ui-num">$707.50</b> of after-school care, shared by percent.</p></header>
+  <div class="ui-stack">
+    <div class="payers" id="payers"></div>
+    <div class="share" id="share" aria-hidden="true"></div>
+    <p class="ui-error" id="err" role="alert" hidden></p>
+    <div class="act"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send"></button><button class="ui-btn ui-btn--ghost" id="add"><i data-ui-icon="user-plus"></i>Add a payer</button><span class="ui-small ui-muted" id="note">Every new bill is split this way. Bills already sent stay as they are.</span></div>
+  </div>
+  <section><div class="ui-heading"><h2>What is on it</h2></div><div class="ui-tablewrap"><table class="ui-table ui-table--compact" id="t"></table></div></section>
+</main>
+<script>
+const $ = s => document.querySelector(s), c$ = c => ui.money(c / 100);
+const lines = [['After-school care, 14 afternoons', 33600], ['Vacation care, 3 days', 20400], ['Meals, 17', 11050], ['Aquarium excursion, 22 Dec', 4200], ['Late pick-up, 9 Dec', 1500]], total = 70750;
+let P = [{ n: 'Dana Whitlock', p: 60, old: 0 }, { n: 'Marcus Reyes', p: 40, old: 11820 }], sent = false;
+const st = ui.state; if (st === 'three-payers' || st === 'not-100') P = [{ n: 'Dana Whitlock', p: 50, old: 0 }, { n: 'Marcus Reyes', p: st === 'not-100' ? 25 : 30, old: 11820 }, { n: 'June Whitlock, grandmother', p: 20, old: 0 }]; if (st === 'sent') sent = true;
+const split = (sum, ps) => { const raw = ps.map(p => sum * p / 100), out = raw.map(Math.floor); if (Math.abs(ps.reduce((a, b) => a + b, 0) - 100) < .001) { let r = sum - out.reduce((a, b) => a + b, 0); raw.map((x, i) => [x - out[i], i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).slice(0, r).forEach(([, i]) => out[i]++); } return out; };
+function build() {
+  $('#payers').innerHTML = P.map((x, i) => `<section class="payer" aria-label="${ui.escape(x.n)}"><div class="payer__top"><h2><i class="dot dot--${i + 1}" aria-hidden="true"></i>${ui.escape(x.n)}</h2><div class="ui-control pct"><input class="ui-input ui-input--num" inputmode="decimal" data-i="${i}" value="${x.p}" aria-label="Percent paid by ${ui.escape(x.n)}" ${sent ? 'readonly' : ''}><span class="ui-control__affix">%</span></div></div><p class="sum" data-sum="${i}"></p><p class="ui-small" data-sub="${i}"></p></section>`).join('');
+  $('#add').hidden = sent || P.length > 2; draw();
+}
+function draw() {
+  const ps = P.map(x => x.p), tot = Math.round(ps.reduce((a, b) => a + b, 0) * 100) / 100, per = lines.map(l => split(l[1], ps)), sums = P.map((_, i) => per.reduce((a, r) => a + r[i], 0));
+  P.forEach((x, i) => { document.querySelector(`[data-sum="${i}"]`).textContent = c$(sums[i]); document.querySelector(`[data-sub="${i}"]`).innerHTML = sent ? `<span class="ui-status ui-status--part">Sent today, due 8 January</span>${x.old ? `<br>With November: owes ${c$(sums[i] + x.old)}` : ''}` : x.old ? `Also owes <b>${c$(x.old)}</b> from November` : '<span class="ui-muted">Nothing owed from before</span>'; });
+  $('#share').innerHTML = ps.map(p => `<span style="width:${p}%"></span>`).join('');
+  const off = Math.round((100 - tot) * 100) / 100, e = $('#err'), t = off ? off > 0 ? `${off}% is missing: nobody pays ${c$(total - sums.reduce((a, b) => a + b, 0))}` : `${-off}% too much: the shares add up to ${tot}%` : '';
+  e.hidden = !t; if (e.textContent !== t) e.textContent = t;
+  $('#send').disabled = !!off; $('#send').textContent = sent ? 'Take the bills back' : `Send ${P.length === 2 ? 'both' : 'all ' + P.length} bills`; $('#send').className = 'ui-btn ui-btn--lg' + (sent ? '' : ' ui-btn--primary');
+  $('#note').textContent = sent ? 'Each payer got only their own bill.' : 'Every new bill is split this way. Bills already sent stay as they are.';
+  $('#t').innerHTML = `<thead><tr><th>Item</th>${P.map(x => `<th class="is-num">${ui.escape(x.n.split(' ')[0])}</th>`).join('')}<th class="is-num">Total</th></tr></thead><tbody>${lines.map((l, i) => `<tr><td style="white-space:normal">${l[0]}</td>${per[i].map(v => `<td class="is-num">${(v / 100).toFixed(2)}</td>`).join('')}<td class="is-num">${(l[1] / 100).toFixed(2)}</td></tr>`).join('')}</tbody>`;
+}
+$('#payers').addEventListener('input', e => { const i = +e.target.dataset.i, v = parseFloat(e.target.value.replace(',', '.')); P[i].p = v >= 0 ? Math.min(100, Math.round(v * 100) / 100) : 0;
+  if (P.length === 2) { const o = 1 - i; P[o].p = Math.round((100 - P[i].p) * 100) / 100; document.querySelector(`[data-i="${o}"]`).value = P[o].p; } draw(); });
+$('#payers').addEventListener('change', e => { const v = String(P[e.target.dataset.i].p); if (e.target.value !== v) ui.write(e.target, v); });
+$('#add').onclick = () => { P.push({ n: 'June Whitlock, grandmother', p: 0, old: 0 }); build(); const f = document.querySelector('[data-i="2"]'); f.focus(); f.select(); };
+$('#send').onclick = () => { sent = !sent; build(); ui.toast(sent ? `${P.length} bills sent` : 'Bills taken back. Nobody can open them now.'); };
+build();
+</script>
+</body>
+</html>

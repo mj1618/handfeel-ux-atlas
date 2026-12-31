@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find your health checks with a few questions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; } [hidden] { display: none !important; }
+h1 { font-size: 28px; line-height: 34px; font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; } .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+.pg { max-width: 760px; margin: 0 auto; padding: 32px 24px; display: grid; gap: 24px; } .pg > * { min-width: 0; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .end { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+@media (max-width: 640px) { h1 { font-size: 24px; line-height: 30px; } .pg { padding: 20px 16px 24px; gap: 20px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+.pg { max-width: 640px; } #f { display: grid; gap: 28px; } .q { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; min-width: 0; } .q legend, .q > label { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); padding: 0; margin-bottom: 10px; } .q > label { margin: 0; } #age { width: 110px; font-size: 20px; } .pills { display: flex; flex-wrap: wrap; gap: 8px; } .pills label { position: relative; } .pills input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; } .pills span { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line-press); border-radius: 22px; } .pills input:checked + span { background: var(--wash-accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: var(--fw-medium); } .pills input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.you { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; } .r { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; padding: 18px 0; border-top: 1px solid var(--line); align-items: center; } .r b { display: block; font-size: 18px; line-height: 26px; } .r .had { display: flex; gap: 8px; align-items: center; grid-column: 1 / -1; font-size: var(--fs-13); color: var(--text-muted); } .r .had .ui-select { width: 200px; } .late .r { padding: 12px 0; } .late .r b { font-size: var(--fs-14); line-height: 20px; } #out { display: grid; gap: 28px; } .no summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; font-weight: var(--fw-medium); } .no summary::-webkit-details-marker { display: none; } .no li { padding: 6px 0; }
+@media (max-width: 640px) { #go { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="pg">
+  <form id="f" novalidate><h1>Find the health checks you need</h1>
+    <div class="q"><label for="age">How old are you?</label><input class="ui-input ui-input--xl" id="age" inputmode="numeric" maxlength="3" autocomplete="off" aria-describedby="age-e"><p class="ui-error" id="age-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <fieldset class="q"><legend>Sex at birth</legend><div class="pills"><label><input type="radio" name="sex" value="f"><span>Female</span></label><label><input type="radio" name="sex" value="m"><span>Male</span></label></div><p class="ui-error" id="sex-e" hidden><i data-ui-icon="alert sm"></i><span>Choose one. Some checks are only for one of them</span></p></fieldset>
+    <fieldset class="q"><legend>Do you smoke?</legend><div class="pills"><label><input type="radio" name="smoke" value="0" checked><span>No, or stopped over 10 years ago</span></label><label><input type="radio" name="smoke" value="1"><span>Yes, or stopped since</span></label></div></fieldset>
+    <fieldset class="q" id="pq" hidden><legend>About 20 a day for 30 years or more?</legend><div class="pills"><label><input type="radio" name="pack" value="0" checked><span>No</span></label><label><input type="radio" name="pack" value="1"><span>Yes, or as much in all</span></label></div></fieldset>
+    <fieldset class="q"><legend>Does any of this apply?</legend><div class="ui-choices"><label class="ui-choice"><input class="ui-check" type="checkbox" name="r" value="dia"><span>I have diabetes</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" name="r" value="fn"><span>I am Aboriginal or Torres Strait Islander</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" name="r" value="fam"><span>A parent, brother or sister had bowel cancer</span></label></div></fieldset>
+    <div><button class="ui-btn ui-btn--primary ui-btn--xl" id="go">Show my checks</button></div></form>
+  <section id="res" hidden><div id="out"></div></section>
+  <p class="end">For people without symptoms, in Australia. General information, not medical advice.</p>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon } = ui, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+/* Who should have which check. from and to are ages, ask is when to talk to a doctor about it, every is in years */
+const CHECKS = [
+  { id: 'bowel', n: 'Bowel cancer test', how: 'A free kit you use at home', act: 'Order the kit', from: 50, to: 74, ask: [[45, 49]], every: 2 },
+  { id: 'heart', n: 'Heart health check', how: 'Blood pressure, cholesterol and blood sugar, 20 minutes at your doctor', act: 'Book', from: 45, to: 79, every: 0 },
+  { id: 'breast', n: 'Breast X-ray', how: 'At a breast screening clinic', act: 'Book', from: 50, to: 74, ask: [[40, 49], [75, 90]], every: 2, sex: 'f' },
+  { id: 'cervix', n: 'Cervical screening', how: 'A swab at your doctor', act: 'Book', from: 25, to: 74, every: 5, sex: 'f' },
+  { id: 'lung', n: 'Lung scan', how: 'If you smoked 20 a day for 30 years', act: 'Ask your doctor', from: 50, to: 70, every: 2, smoke: true },
+  { id: 'bp', n: 'Blood pressure', how: 'At your doctor or pharmacy', act: 'Book', from: 18, to: 90, every: (a) => (a < 40 ? 2 : 1) },
+  { id: 'teeth', n: 'Teeth', how: 'Check and clean at the dentist', act: 'Book', from: 18, to: 90, every: 1 },
+  { id: 'eyes', n: 'Eyes', how: 'At an optometrist', act: 'Book', from: 18, to: 90, every: (a) => (a > 65 ? 1 : 2) }];
+const years = (c, a) => (typeof c.every === 'function' ? c.every(a) : c.every), often = (c, a) => { const y = years(c, a); return y === 0 ? 'Ask how often' : y === 1 ? 'Every year' : `Every ${y} years`; };
+/* ---- this option ---- */
+const s = ui.state, NOW = 2026, had = {}, val = (n) => $(`[name=${n}]:checked`)?.value, risk = (v) => !!$(`[name=r][value=${v}]`).checked; let A = {};
+const err = (id, t) => { const e = $(`#${id}-e`); e.hidden = !t; if (t && id === 'age') $('span', e).textContent = t; if (id === 'age') { if (t) $('#age').setAttribute('aria-invalid', 'true'); else $('#age').removeAttribute('aria-invalid'); } };
+$('#f').addEventListener('change', () => { $('#pq').hidden = val('smoke') !== '1'; if (val('sex')) err('sex'); });
+const sort = () => { const due = [], later = [], no = [], a = A.age; for (const c of CHECKS) { let from = c.from, why = `Because you are ${a}`; if (c.id === 'heart') { if (A.fn) from = 30; else if (A.dia) from = 35; if (from < 45 && a < 45) why = A.fn ? 'From 30 for Aboriginal and Torres Strait Islander people' : 'From 35 with diabetes'; }
+  if (c.sex && c.sex !== A.sex) { continue; } if (c.id === 'lung') { if (!A.pack) { if (a >= 50 && a <= 70) no.push([c, 'Only after heavy smoking']); continue; } why = 'Because of your age and smoking'; } if (c.id === 'bowel' && A.fam) { due.push([c, 'It runs in your family: you may need it earlier and more often', 'Ask your doctor']); continue; }
+  if (a > c.to) { no.push([c, `Not advised for all after ${c.to}. Ask if you want it`]); continue; } if (a < from) { const early = (c.ask || []).some(([x, y]) => a >= x && a <= y); if (early) no.push([c, `For all from ${from}. You can ask for it now`]); else later.push([c, `From ${from}, in ${NOW + from - a}`]); continue; }
+  const y = years(c, a) || 1, last = had[c.id]; if (last && last + y > NOW) later.push([c, `Again in ${last + y}`, last]); else due.push([c, last ? `Last one in ${last}, it is time again` : why]); } return { due, later, no }; };
+const sel = (c) => `<label class="had">Last one <span class="ui-select ui-select--sm"><select data-h="${c.id}" aria-label="When was your last: ${c.n}">${['Not yet, or not sure', ...Array.from({ length: 7 }, (_, i) => NOW - i)].map((y, i) => `<option value="${i ? y : ''}" ${had[c.id] === y ? 'selected' : ''}>${y}</option>`).join('')}</select></span></label>`;
+const draw = () => { const { due, later, no } = sort(), n = due.length; $('#out').innerHTML = `<div><h1 tabindex="-1">${n ? `${n} ${n === 1 ? 'check is' : 'checks are'} due` : 'You are up to date'}</h1><p class="you ui-muted"><span>${A.age}, ${A.sex === 'f' ? 'female' : 'male'}${A.smoke ? ', smoking' : ''}</span><button class="ui-link" type="button" id="ch">Change answers</button></p></div>${n ? `<ul>${due.map(([c, w, act]) => `<li class="r"><div><b>${c.n}</b><span class="ui-muted">${w}</span></div><button class="ui-btn" data-b="${c.id}">${act || c.act}</button>${sel(c)}</li>`).join('')}</ul>` : ''}${later.length ? `<section class="late"><h2>Later</h2><ul>${later.map(([c, w, l]) => `<li class="r"><div><b>${c.n}</b><span class="ui-muted ui-num">${w}</span></div>${l ? `<button class="ui-btn ui-btn--ghost" data-un="${c.id}" aria-label="Change: ${c.n}">Change</button>` : ''}</li>`).join('')}</ul></section>` : ''}${no.length ? `<details class="no"><summary>${icon('chevron-down', 'sm')}Not needed now (${no.length})</summary><ul>${no.map(([c, w]) => `<li><b>${c.n}</b><br><span class="ui-muted">${w}</span></li>`).join('')}</ul></details>` : ''}`; };
+const show = (quiet) => { A = { age: +$('#age').value, sex: val('sex'), smoke: val('smoke') === '1', pack: val('smoke') === '1' && val('pack') === '1', dia: risk('dia'), fn: risk('fn'), fam: risk('fam') }; draw(); $('#f').hidden = true; $('#res').hidden = false; if (!quiet) { scrollTo(0, 0); $('#out h1').focus(); ui.settle($('#res')); } };
+$('#f').addEventListener('submit', (e) => { e.preventDefault(); const t = $('#age').value.trim(), n = +t, bad = !/^\d+$/.test(t) ? 'Type your age in years, such as 52' : n < 18 ? 'These checks are for adults. For children, ask your child’s doctor' : n > 110 ? 'Check the number' : ''; err('age', bad); err('sex', val('sex') ? '' : 'x'); if (bad) return $('#age').focus(); if (!val('sex')) return $('[name=sex]').focus(); show(); });
+$('#out').addEventListener('click', (e) => { if (e.target.closest('#ch')) { $('#res').hidden = true; $('#f').hidden = false; $('#age').focus(); return; } const un = e.target.closest('[data-un]'); if (un) { const id = un.dataset.un; delete had[id]; draw(); $(`[data-h=${id}]`)?.focus(); return; } const b = e.target.closest('[data-b]'); if (b) { const c = CHECKS.find((x) => x.id === b.dataset.b); ui.toast(c.id === 'bowel' && !A.fam ? 'Kit ordered. It comes within a week' : 'We call you tomorrow to find a time'); b.classList.add('ui-btn--done'); b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${icon('check')}${c.id === 'bowel' && !A.fam ? 'Ordered' : 'Asked for'}`; b.removeAttribute('data-b'); } });
+$('#out').addEventListener('change', (e) => { const id = e.target.dataset.h; if (!id) return; had[id] = +e.target.value || undefined; draw(); const again = $(`[data-h=${id}]`); if (again) again.focus(); else $('#out h1').focus(); const c = CHECKS.find((x) => x.id === id); ui.say(`${c.n} moved. ${$('#out h1').textContent}`); });
+const fill = (a, x) => { $('#age').value = a; $(`[name=sex][value=${x}]`).checked = true; };
+if (s === 'results') { fill(52, 'f'); had.teeth = 2026; had.eyes = 2025; had.bp = 2026; had.cervix = 2023; show(true); } if (s === 'higher-risk') { fill(56, 'm'); $('[name=smoke][value="1"]').checked = true; $('[name=pack][value="1"]').checked = true; $('[name=r][value=fam]').checked = true; $('#pq').hidden = false; show(true); } if (s === 'up-to-date') { fill(33, 'f'); Object.assign(had, { cervix: 2024, bp: 2025, teeth: 2026, eyes: 2026 }); show(true); } if (s === 'answers-missing') { err('age', 'Type your age in years, such as 52'); err('sex', 'x'); }
+</script>
+</body>
+</html>

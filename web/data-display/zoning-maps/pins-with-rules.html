@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map of allowed places: pins with times and rules</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the map ---- */
+  html, body { height: 100%; } body { margin: 0; }
+  .stage { position: relative; height: 100dvh; min-height: 520px; overflow: hidden; isolation: isolate; }
+  .map { --sea: color-mix(in oklab, oklch(from var(--c1) l .1 235) 24%, var(--surface)); --town: color-mix(in oklab, var(--text) 6%, var(--surface)); --house: color-mix(in oklab, var(--text) 13%, var(--surface)); --park: color-mix(in oklab, oklch(from var(--c6) l .14 145) 26%, var(--surface)); --sand: color-mix(in oklab, oklch(from var(--c4) .8 .1 85) 30%, var(--surface));
+    --road: light-dark(var(--surface), color-mix(in oklab, var(--text) 20%, var(--surface))); --seam: color-mix(in oklab, var(--text) 24%, var(--surface));
+    position: absolute; inset: 0; overflow: hidden; background: var(--road); cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }
+  .map.is-held { cursor: grabbing; } .map:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .map > svg { position: absolute; inset: 0; width: 100%; height: 100%; } .map svg :is(path, circle) { vector-effect: non-scaling-stroke; }
+  .m-sea { fill: var(--sea); } .m-sand { fill: var(--sand); } .m-park { fill: var(--park); } .m-square { fill: color-mix(in oklab, var(--text) 9%, var(--surface)); }
+  .m-plot { fill: var(--town); stroke: var(--seam); stroke-width: 1px; } .m-plot.is-park { fill: var(--park); } .m-plot.is-square { fill: color-mix(in oklab, var(--text) 3%, var(--surface)); } .m-house { fill: var(--house); pointer-events: none; }
+  .m-text { pointer-events: none; } .m-text text { font: 500 calc(12px * var(--u, 1))/1 var(--font-ui); fill: var(--text); stroke: var(--road); stroke-width: calc(3px * var(--u, 1)); stroke-linejoin: round; paint-order: stroke; text-anchor: middle; dominant-baseline: central; } .m-text .is-place { font-weight: 600; font-size: calc(13px * var(--u, 1)); } .m-text .is-no { display: none; font-size: calc(11px * var(--u, 1)); stroke: none; } [data-zoom="near"] .m-text .is-no { display: block; }
+  .m-pins { position: absolute; inset: 0; pointer-events: none; } .m-pins > * { position: absolute; left: 0; top: 0; pointer-events: auto; }
+  .m-ctl { position: absolute; z-index: 5; right: var(--sp-3); bottom: calc(var(--sp-3) + var(--low, 0px)); display: grid; border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); } .m-ctl .ui-btn + .ui-btn { border-top: 1px solid var(--line); }
+  .card { background: var(--surface-float); border-radius: var(--r-lg); box-shadow: var(--shadow); } .card :is(h1, h2, h3, p, ul, dl) { margin: 0; }
+  .note { font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+  @media (max-width: 699px) { .m-ctl .ui-btn { min-width: 44px; min-height: 44px; } }
+  .find { position: absolute; z-index: 7; left: var(--sp-3); top: var(--sp-3); width: 368px; } .find .ui-control { border-color: transparent; } .find .ui-listbox { max-height: 300px; overflow: auto; border-top: 1px solid var(--line); } .find .ui-listbox[hidden] { display: none; } .find__none { padding: 10px 14px 12px; border-top: 1px solid var(--line); font-size: var(--fs-13); }
+  .facts { position: absolute; z-index: 6; left: var(--sp-3); top: calc(var(--sp-3) + 56px); width: 368px; max-height: calc(100% - 80px); box-sizing: border-box; overflow: auto; overscroll-behavior: contain; padding: var(--sp-5); } .facts[hidden] { display: none; } .facts:focus { outline: none; }
+  .facts h1, .facts h2.is-title { font-size: var(--fs-24); line-height: 30px; font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: anywhere; }
+  @media (max-width: 699px) {
+    .find { right: var(--sp-3); width: auto; } .facts { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 54%; border-radius: var(--r-lg) var(--r-lg) 0 0; padding: var(--sp-4); }
+  }
+  /* ---- this option ---- */
+  .top { position: absolute; z-index: 6; left: var(--sp-3); top: var(--sp-3); width: 368px; box-sizing: border-box; padding: var(--sp-4) var(--sp-5); } .top h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .top__say { margin-top: 2px !important; } .when { display: grid; grid-template-columns: 1fr auto; gap: 4px var(--sp-3); align-items: center; margin-top: var(--sp-3); } .when .ui-range { grid-column: 1 / -1; } .when output { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; text-align: right; min-width: 74px; } .ends { grid-column: 1 / -1; display: flex; justify-content: space-between; font-size: var(--fs-12); color: var(--text-muted); } #now { margin-top: var(--sp-2); }
+  .pin { padding: 0; border: 0; background: none; cursor: pointer; display: grid; justify-items: center; translate: -50% -100%; color: var(--text); font: 600 var(--fs-13)/18px var(--font-ui); } .pin b { display: grid; place-items: center; width: 40px; height: 40px; box-sizing: border-box; border-radius: 50% 50% 50% 4px; rotate: -45deg; background: var(--good); color: var(--surface); box-shadow: 0 0 0 2px var(--surface), 0 2px 5px 1px color-mix(in oklab, var(--text) 35%, transparent); } .pin b > svg { rotate: 45deg; } .pin::after { content: ""; height: 9px; }
+  .pin small { order: -1; margin-bottom: 5px; padding: 1px 7px; border-radius: var(--r-sm); background: var(--surface-float); box-shadow: var(--shadow); font: 500 var(--fs-12)/18px var(--font-ui); white-space: nowrap; } .pin.is-shut b { width: 28px; height: 28px; background: var(--surface); color: var(--text); box-shadow: 0 0 0 1.5px var(--text), 0 2px 4px color-mix(in oklab, var(--text) 25%, transparent); } .pin.is-shut::after { height: 6px; }
+  .pin.is-on { z-index: 4; } .pin.is-on b { background: var(--text); color: var(--surface); } .pin:hover { z-index: 3; } .pin:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-md); z-index: 5; }
+  .pop { position: absolute; z-index: 8; width: 320px; box-sizing: border-box; padding: var(--sp-4) var(--sp-5); } .pop[hidden] { display: none; } .pop:focus { outline: none; } .pop h2 { font-size: var(--fs-16); line-height: 24px; padding-right: 32px; } .pop__x { position: absolute; right: 8px; top: 8px; } .pop__now { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); margin-top: 2px !important; } .is-ok { color: var(--good); } .rules { list-style: none; padding: 0; margin-top: var(--sp-3) !important; display: grid; gap: 7px; } .rules li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; } .rules .ui-icon { color: var(--text-muted); }
+  .top .note { margin-top: var(--sp-3); }
+  @media (max-width: 699px) { .top { right: var(--sp-3); width: auto; padding: var(--sp-3) var(--sp-4); } .top .note { display: none; } .pop { left: 0 !important; right: 0; top: auto !important; bottom: 0; width: auto; border-radius: var(--r-lg) var(--r-lg) 0 0; padding-bottom: var(--sp-5); } .pop__x { right: 6px; top: 6px; } .ends { display: none; } }
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <div class="map" id="map" aria-label="Map of Bellbird Bay with the places for street music. Tab goes from place to place, arrow keys move the map, plus and minus zoom."></div>
+  <section class="top card" aria-label="When"><h1>Where you may play music</h1><p class="top__say" id="say"></p>
+    <div class="when"><span class="ui-select"><select id="day" aria-label="Day"></select></span><output id="clock"></output><input class="ui-range" type="range" id="time" min="420" max="1380" step="10" aria-label="Time"><span class="ends"><span>7 am</span><span>11 pm</span></span></div><button class="ui-btn ui-btn--sm" id="now" hidden>Back to now</button><p class="note">Invented town and rules. Ask your own council.</p></section>
+  <section class="pop card" id="pop" tabindex="-1" aria-label="Rules for this place" hidden></section>
+</main>
+<script>
+/* ---- the town: blocks between streets, cut into plots. One unit is 0.4 metres. ---- */
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const COLS = [190, 210, 180, 200, 214, 200, 214, 200, 210, 200, 190], ROWS = [130, 130, 130, 136, 140, 136, 124], GAP = 26, TURN = -6 * Math.PI / 180;
+const DOWN = ['Elm Street', 'Fern Street', 'Church Lane', 'Station Road', 'Albert Street', 'Queen Street', 'Dock Road', 'East Street', 'Coral Street', 'Bay Street'];
+const ACROSS = ['Summit Road', 'Ridge Road', 'Chapel Road', 'North Street', 'Mill Street', 'Market Street', 'Harbour Street', 'The Esplanade'];
+const starts = (list, mid) => { let at = 0; const s = list.map((n) => { const a = at; at += n + GAP; return a; }), o = s[mid] + list[mid] / 2; return s.map((n) => n - o); };
+const U = starts(COLS, 5), V = starts(ROWS, 5);
+const at = (u, v) => [u * Math.cos(TURN) - v * Math.sin(TURN), u * Math.sin(TURN) + v * Math.cos(TURN)];
+const poly = (list) => 'M' + list.map((p) => p.map((n) => n.toFixed(1)).join(' ')).join('L') + 'Z';
+const box = (u, v, w, h) => [at(u, v), at(u + w, v), at(u + w, v + h), at(u, v + h)];
+const downAt = (c) => U[c] + COLS[c] + GAP / 2, acrossAt = (r) => (r ? V[r - 1] + ROWS[r - 1] + GAP / 2 : V[0] - GAP / 2); // the middle of a street
+const KIND = {}; const put = (kind, ...cells) => cells.forEach((c) => { KIND[c] = kind; });
+put('shop', '5,4', '6,4', '4,5', '6,5'); put('office', '7,4', '7,5'); put('works', '8,4', '9,4', '10,4', '8,5', '9,5', '10,5', '8,6', '9,6', '10,6'); put('mixed', '5,3', '3,4', '3,5', '3,6', '4,6', '7,6');
+put('school', '6,3'); put('health', '4,4'); put('library', '7,2'); put('square', '5,5'); put('park', '5,6', '6,6', '2,2');
+const ZONE_OF = { home: 'H', mixed: 'M', shop: 'TC', office: 'TC', works: 'W', school: 'C', health: 'C', library: 'C', square: 'P', park: 'P' };
+const WHOLE = { school: 'Bellbird Bay Primary School', health: 'Health centre', library: 'Library', square: 'Market Square', park: 'Bandstand Park' };
+const OWNERS = ['Harbour Street Holdings Pty Ltd', 'Pellrowe Property', 'Okafor Retail Group', 'Tidewater Trust', 'North and Daughters Pty Ltd'];
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const PLOTS = [];
+for (let r = 0; r < ROWS.length; r++) for (let c = 0; c < COLS.length; c++) {
+  const kind = KIND[`${c},${r}`] ?? 'home', w = COLS[c], h = ROWS[r];
+  const add = (u, v, pw, ph, side) => {
+    const d = kind === 'works' ? .72 : kind === 'home' ? .44 : .64, bw = pw * (kind === 'home' ? .62 : kind === 'shop' ? .9 : .78), bh = ph * d;
+    PLOTS.push({ i: PLOTS.length, kind, zone: ZONE_OF[kind], c, r, side, u: u + pw / 2, v: v + ph / 2, mid: at(u + pw / 2, v + ph / 2), shape: box(u, v, pw, ph), area: Math.round(pw * ph * .16), wide: pw,
+      house: kind === 'park' || kind === 'square' ? null : box(u + (pw - bw) / 2, side === 'down' ? v + ph - bh - 5 : v + 5, bw, bh), street: ACROSS[side === 'down' ? r + 1 : r] });
+  };
+  if (WHOLE[kind]) { add(U[c], V[r], w, h, 'down'); continue; }
+  for (const side of ['up', 'down']) {
+    const n = { home: 5, mixed: 4, shop: 5, office: 2, works: 2 }[kind], cuts = Array.from({ length: n }, () => .8 + rnd() * .5), sum = cuts.reduce((a, b) => a + b); let u = U[c];
+    for (const k of cuts) { const pw = w * k / sum; add(u, side === 'up' ? V[r] : V[r] + h / 2, pw, h / 2, side); u += pw; }
+  }
+}
+for (const s of ACROSS) for (const side of ['up', 'down']) PLOTS.filter((p) => p.street === s && p.side === side).sort((a, b) => a.u - b.u).forEach((p, n) => { p.no = n * 2 + (side === 'up' ? 2 : 1); });
+const RATE = { home: 1900, mixed: 2600, shop: 5200, office: 4300, works: 1100 }, USE = { home: 'House', mixed: 'Shop with flats', shop: 'Shop', office: 'Offices', works: 'Warehouse', school: 'School', health: 'Health centre', library: 'Library', square: 'Public square', park: 'Park' };
+for (const p of PLOTS) {
+  p.addr = `${p.no} ${p.street}`; p.name = WHOLE[p.kind] ?? p.addr; p.use = USE[p.kind]; p.id = `BB-${String(p.r + 1)}${String(p.c + 1).padStart(2, '0')}-${String(p.i % 97 + 101)}`;
+  p.value = RATE[p.kind] ? Math.round(p.area * RATE[p.kind] * (.85 + rnd() * .3) / 5000) * 5000 : null;
+  p.owner = RATE[p.kind] ? (p.kind === 'home' ? null : OWNERS[Math.floor(rnd() * OWNERS.length)]) : 'Bellbird Bay Council';
+  p.built = 1902 + Math.floor(rnd() * 115); p.sold = 2004 + Math.floor(rnd() * 22);
+}
+const money = (n) => (n >= 1e6 ? `$${(n / 1e6).toFixed(2)} million` : `$${n.toLocaleString('en-AU')}`), square = (n) => `${n.toLocaleString('en-AU')} m²`;
+
+/* ---- drawing it ---- */
+const deg = TURN * 180 / Math.PI;
+const label = (text, u, v, turn = 0, cls = '') => { const [x, y] = at(u, v); return `<text class="${cls}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(deg + turn).toFixed(1)})">${text}</text>`; };
+function townSvg({ plot = () => '', over = '', numbers = false, houses = true } = {}) {
+  const low = acrossAt(7) + 15;
+  const names = ACROSS.slice(1).map((n, r) => [1.6, 4, 7.6, 9.6].map((c) => label(n, U[Math.floor(c)] + COLS[Math.floor(c)] * .5, acrossAt(r + 1))).join('')).join('') + DOWN.map((n, c) => (c === 5 ? [0, 2, 4] : [0, 2, 4, 6]).map((r) => label(n, downAt(c), V[r] + ROWS[r] / 2, 90)).join('')).join('');
+  return `<svg aria-hidden="true"><path class="m-sand" d="${poly(box(-2000, low, 4000, 60))}"/><path class="m-sea" d="${poly(box(-2000, low + 34, 4000, 900))}"/>
+    <g>${PLOTS.map((p) => `<path class="m-plot is-${p.kind} ${plot(p)}" data-i="${p.i}" d="${poly(p.shape)}"/>`).join('')}</g>
+    ${houses ? `<path class="m-house" d="${PLOTS.map((p) => (p.house ? poly(p.house) : '')).join('')}"/>` : ''}<g id="over">${over}</g>
+    <g class="m-text">${names}${PLOTS.filter((p) => WHOLE[p.kind] && !(p.kind === 'park' && p.c === 6)).map((p) => label(WHOLE[p.kind].replace('Bellbird Bay ', ''), p.kind === 'park' && p.c === 5 ? downAt(5) : p.u, p.v, 0, 'is-place')).join('')}${numbers ? PLOTS.filter((p) => !WHOLE[p.kind]).map((p) => label(p.no, p.u, p.v, 0, 'is-no')).join('') : ''}${label('Bellbird Bay', 60, low + 90, 0, 'is-place')}</g></svg>`;
+}
+/* ---- moving it: drag, wheel, pinch, keys and buttons ---- */
+function makeMap(el, { svg, k = 1, centre = [0, 0], press = () => {}, arrow, pad = () => ({}) }) {
+  el.innerHTML = `${svg}<div class="m-pins"></div><div class="m-ctl"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-z="1.5" aria-label="Zoom in"><i data-ui-icon="plus"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-z="${1 / 1.5}" aria-label="Zoom out"><i data-ui-icon="minus"></i></button></div>`;
+  el.tabIndex = 0; el.setAttribute('role', 'application');
+  const pic = $('svg', el), pins = $('.m-pins', el), view = { x: centre[0], y: centre[1], k }, held = new Map(); let run = 0;
+  const calm = () => hf.preview || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function paint() {
+    const w = el.clientWidth, h = el.clientHeight; if (!w) return;
+    view.k = Math.min(4, Math.max(w / 2150, h / 1130, .62, view.k));
+    const hw = w / 2 / view.k, hh = h / 2 / view.k; view.x = Math.min(1080 - hw, Math.max(-1080 + hw, view.x)); view.y = Math.min(620 - hh, Math.max(-520 + hh, view.y));
+    pic.setAttribute('viewBox', `${view.x - hw} ${view.y - hh} ${hw * 2} ${hh * 2}`); pic.style.setProperty('--u', 1 / view.k); el.dataset.zoom = view.k > 1.7 ? 'near' : 'far';
+    for (const p of pins.children) p.style.transform = `translate(${(p.dataset.x - view.x) * view.k + w / 2}px, ${(p.dataset.y - view.y) * view.k + h / 2}px)`;
+  }
+  function go(x, y, k2, quick) {
+    const p = { left: 0, right: 0, top: 0, bottom: 0, ...pad() }, to = { k: k2, x: x + (p.right - p.left) / 2 / k2, y: y + (p.bottom - p.top) / 2 / k2 }, from = { ...view }, t0 = performance.now(), mine = ++run;
+    if (quick || calm()) { Object.assign(view, to); return paint(); }
+    const step = (t) => { if (mine !== run) return; const q = Math.min(1, (t - t0) / 320), e = 1 - (1 - q) ** 3; for (const n of ['x', 'y', 'k']) view[n] = from[n] + (to[n] - from[n]) * e; paint(); if (q < 1) requestAnimationFrame(step); }; requestAnimationFrame(step);
+  }
+  const zoom = (f, px = el.clientWidth / 2, py = el.clientHeight / 2) => { run++; const wx = view.x + (px - el.clientWidth / 2) / view.k, wy = view.y + (py - el.clientHeight / 2) / view.k; view.k = Math.min(4, Math.max(.62, view.k * f)); view.x = wx - (px - el.clientWidth / 2) / view.k; view.y = wy - (py - el.clientHeight / 2) / view.k; paint(); };
+  const world = (e) => { const b = el.getBoundingClientRect(); return [view.x + (e.clientX - b.left - b.width / 2) / view.k, view.y + (e.clientY - b.top - b.height / 2) / view.k]; };
+  let moved = 0, hit = null, wide = 0;
+  el.addEventListener('pointerdown', (e) => { if (e.button || e.target.closest('button, .m-ctl, .m-pins > *')) return; run++; if (!held.size) { moved = 0; hit = e.target.closest('[data-i]'); } held.set(e.pointerId, [e.clientX, e.clientY]); el.setPointerCapture(e.pointerId); wide = 0; });
+  el.addEventListener('pointermove', (e) => {
+    const was = held.get(e.pointerId); if (!was) return; const dx = e.clientX - was[0], dy = e.clientY - was[1]; held.set(e.pointerId, [e.clientX, e.clientY]); moved += Math.hypot(dx, dy);
+    if (held.size > 1) { const [a, b] = [...held.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), r = el.getBoundingClientRect(); if (wide) zoom(d / wide, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top); wide = d; return; }
+    if (moved < 6) return; el.classList.add('is-held'); view.x -= dx / view.k; view.y -= dy / view.k; paint();
+  });
+  const up = (e) => { if (!held.delete(e.pointerId)) return; el.classList.remove('is-held'); if (!held.size && moved < 6 && e.type === 'pointerup') press(hit ? PLOTS[hit.dataset.i] : null, world(e), e); };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  el.addEventListener('wheel', (e) => { e.preventDefault(); const b = el.getBoundingClientRect(); zoom(Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) / 260), e.clientX - b.left, e.clientY - b.top); }, { passive: false });
+  el.addEventListener('click', (e) => { const z = e.target.closest('[data-z]'); if (z) zoom(+z.dataset.z); });
+  el.addEventListener('keydown', (e) => {
+    if (e.target !== el || e.ctrlKey || e.metaKey || e.altKey) return; const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (d) { e.preventDefault(); if (arrow && !e.shiftKey) return arrow(...d); run++; view.x += d[0] * 80 / view.k; view.y += d[1] * 80 / view.k; paint(); }
+    if (e.key === '+' || e.key === '=') zoom(1.4); if (e.key === '-') zoom(1 / 1.4);
+  });
+  new ResizeObserver(paint).observe(el);
+  const shown = ([x, y], edge = 70) => { const p = { left: 0, right: 0, top: 0, bottom: 0, ...pad() }, px = (x - view.x) * view.k + el.clientWidth / 2, py = (y - view.y) * view.k + el.clientHeight / 2; return px > p.left + edge && px < el.clientWidth - p.right - edge && py > p.top + edge && py < el.clientHeight - p.bottom - edge; };
+  /* Tab to a pin out of sight: the map goes there, and the frame itself never scrolls */
+  el.addEventListener('scroll', () => { el.scrollLeft = 0; el.scrollTop = 0; });
+  pins.addEventListener('focusin', (e) => { const p = e.target.closest('[data-x]'); if (p && e.target.matches(':focus-visible') && !shown([+p.dataset.x, +p.dataset.y], 30)) go(+p.dataset.x, +p.dataset.y, view.k); });
+  paint();
+  return { view, pins, paint, go, zoom, svg: pic, keep(p) { if (!shown(p)) go(...p, view.k); } };
+}
+const nextPlot = (from, dx, dy) => { let best = null, low = 1e9; for (const p of PLOTS) { const a = (p.u - from.u) * (dx || 0) + (p.v - from.v) * (dy || 0), b = Math.abs(dx ? p.v - from.v : p.u - from.u); if (a > 6 && a + b * 2.2 < low) { low = a + b * 2.2; best = p; } } return best ?? from; };
+const narrow = matchMedia('(max-width: 699px)');
+/* ---- find an address ---- */
+function addressSearch(pick) {
+  const input = $('#find'), list = $('#hits'), none = $('#none'), close = () => { list.hidden = true; none.hidden = true; input.setAttribute('aria-expanded', 'false'); };
+  const nav = ui.listbox(input, list, { first: true, pick(o) { const p = PLOTS[o.dataset.i]; ui.write(input, p.name); close(); pick(p); } });
+  input.addEventListener('input', () => {
+    const q = input.value.trim(); if (!q) return close();
+    const found = PLOTS.filter((p) => ui.matches(`${p.name} ${p.addr} ${p.id}`, q)).sort((a, b) => a.name.length - b.name.length || a.no - b.no).slice(0, 6);
+    list.innerHTML = found.map((p) => `<div class="ui-option" role="option" data-i="${p.i}"><i data-ui-icon="map-pin"></i><span class="ui-option__text">${ui.mark(p.name, q)}</span><span class="ui-option__end">${p.use}</span></div>`).join('');
+    list.hidden = !found.length; none.hidden = !!found.length; input.setAttribute('aria-expanded', String(!!found.length)); nav.refresh(); if (!found.length) ui.say(none.textContent);
+  });
+  input.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (!list.hidden || !none.hidden)) { e.preventDefault(); close(); } });
+  document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.find')) close(); });
+  return { close };
+}
+const flat = ([x, y]) => [x * Math.cos(TURN) + y * Math.sin(TURN), -x * Math.sin(TURN) + y * Math.cos(TURN)];
+/** What lies at a point that is no plot. */
+function groundAt(xy) {
+  const [u, v] = flat(xy), low = acrossAt(7) + 15; if (v > low + 34) return 'The bay'; if (v > low) return 'The beach';
+  for (let c = 0; c < DOWN.length; c++) if (Math.abs(u - downAt(c)) <= GAP / 2) return DOWN[c];
+  let best = 0; ACROSS.forEach((s, r) => { if (Math.abs(v - acrossAt(r)) < Math.abs(v - acrossAt(best))) best = r; }); return ACROSS[best];
+}
+/* ---- where street music is allowed: the same places for the map with pins, the shaded areas and the list ---- */
+const DAY = 1440, NOW = { day: 1, min: 14 * 60 + 10 }; // Monday 28 December 2026, 2:10 pm
+const [ALL, WEEK, MONSAT] = [[0, 1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5, 6]];
+const across = (r, a, b, off = 0) => ({ from: at(downAt(a), acrossAt(r) + off), to: at(downAt(b), acrossAt(r) + off) }), down = (c, a, b) => ({ from: at(downAt(c), acrossAt(a)), to: at(downAt(c), acrossAt(b)) });
+const spot = (u, v) => ({ from: at(u - 18, v), to: at(u + 18, v) });
+const SPOTS = [
+  { id: 'north', name: 'Market Square, north side', street: 'Market Square', part: 'North side, by the clock', line: spot(-28, -44), hours: [[ALL, 9, 21]], loud: true, stay: 2 },
+  { id: 'steps', name: 'Market Square, by the steps', street: 'Market Square', part: 'By the steps', line: spot(48, 42), hours: [[[5, 6], 17, 23]], loud: true, stay: 1 },
+  { id: 'market', name: 'Market Street, outside the bank', street: 'Market Street', part: 'Queen Street to Dock Road', side: 'South side', line: across(5, 5, 6), hours: [[ALL, 10, 18]], loud: false, stay: 1 },
+  { id: 'harbour', name: 'Harbour Street, by the bakery', street: 'Harbour Street', part: 'Queen Street to Dock Road', side: 'North side', line: across(6, 5, 6), hours: [[WEEK, 12, 14]], loud: false, stay: 1 },
+  { id: 'station', name: 'Station Road, station entrance', street: 'Station Road', part: 'Market Street to Harbour Street', side: 'East side', line: down(3, 5, 6), hours: [[WEEK, 7, 9], [WEEK, 16, 19]], loud: false, stay: 1 },
+  { id: 'park', name: 'Bandstand Park', street: 'Bandstand Park', part: 'On the bandstand', line: spot(-10, 146), hours: [[[0, 6], 10, 20]], loud: true, stay: 3 },
+  { id: 'west', name: 'The Esplanade, by the pier', street: 'The Esplanade', part: 'Station Road to Albert Street', side: 'Beach side', line: across(7, 3, 4, 6), hours: [[ALL, 8, 22]], loud: true, stay: 2 },
+  { id: 'east', name: 'The Esplanade, by the playground', street: 'The Esplanade', part: 'Queen Street to Dock Road', side: 'Beach side', line: across(7, 5, 6, 6), hours: [[ALL, 8, 20]], loud: false, stay: 2 },
+  { id: 'dock', name: 'Dock Road, outside the market hall', street: 'Dock Road', part: 'Mill Street to Market Street', side: 'West side', line: down(6, 4, 5), hours: [[MONSAT, 10, 17]], loud: false, stay: 1 },
+  { id: 'queen', name: 'Queen Street, outside the theatre', street: 'Queen Street', part: 'Mill Street to Market Street', side: 'Both sides', line: down(5, 4, 5), hours: [[ALL, 11, 21]], loud: false, stay: 1, closed: 'Closed for road works until 11 January' },
+  { id: 'mill', name: 'Mill Street', street: 'Mill Street', part: 'Station Road to Albert Street', side: 'Both sides', line: across(4, 3, 4), never: 'Too close to the health centre' },
+  { id: 'school', name: 'North Street', street: 'North Street', part: 'Queen Street to Dock Road', side: 'Both sides', line: across(3, 5, 6), never: 'Too close to the school' }];
+for (const s of SPOTS) s.mid = [(s.line.from[0] + s.line.to[0]) / 2, (s.line.from[1] + s.line.to[1]) / 2];
+const clock = (m) => { m %= DAY; const h = Math.floor(m / 60), r = m % 60; return h === 12 && !r ? 'noon' : `${h % 12 || 12}${r ? `:${String(r).padStart(2, '0')}` : ''} ${h < 12 ? 'am' : 'pm'}`; };
+const DAYS7 = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+/** open: until when; otherwise the next time it opens within a week */
+function whenOpen(s, day, min) {
+  if (s.never) return { never: true, text: 'Never' }; if (s.closed) return { closed: true, text: s.closed };
+  for (const [days, a, b] of s.hours) if (days.includes(day) && min >= a * 60 && min < b * 60) return { open: true, text: `until ${clock(b * 60)}` };
+  for (let n = 0; n < 8; n++) { const d = (day + n) % 7, h = s.hours.filter(([days, a]) => days.includes(d) && (n || a * 60 > min)).sort((x, y) => x[1] - y[1])[0]; if (h) return { open: false, today: !n, text: `from ${clock(h[1] * 60)}${n === 0 ? '' : n === 1 && day === NOW.day ? ' tomorrow' : ` on ${DAYS7[d]}`}` }; }
+}
+const daysText = (d) => (d.length === 7 ? 'Every day' : d === WEEK ? 'Monday to Friday' : d === MONSAT ? 'Monday to Saturday' : d.map((n) => DAYS7[n]).join(' and ').replace('Sunday and Saturday', 'Saturday and Sunday'));
+const hoursText = (s) => (s.never ? 'Not allowed' : s.hours.map(([d, a, b], i) => `${i && s.hours[i - 1][0] === d ? '' : `${daysText(d)}, `}${clock(a * 60)} to ${clock(b * 60)}`).join(' and '));
+const NOTE_ICON = (size = 20) => `<svg class="ui-icon" style="width:${size}px;height:${size}px" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M8 14.5V4.6l8-1.6v9.7"/><circle cx="6" cy="14.6" r="2.2" fill="currentColor"/><circle cx="14" cy="12.8" r="2.2" fill="currentColor"/></svg>`;
+const DISCLAIM = '<p class="note">Invented town and rules. Ask your own council before you play.</p>';
+
+/* ---- this option ---- */
+const PLACES = SPOTS.filter((s) => !s.never); let day = NOW.day, min = NOW.min, open = null, all = PLACES;
+$('#day').innerHTML = [1, 2, 3, 4, 5, 6, 0].map((d) => `<option value="${d}">${d === 1 ? 'Today, Monday' : d === 2 ? 'Tomorrow' : DAYS7[d]}</option>`).join('');
+const map = makeMap($('#map'), { svg: townSvg(), k: narrow.matches ? .8 : 1.12, centre: [84, 70], pad: () => (narrow.matches ? { top: $('.top').offsetHeight + 40, bottom: open ? $('#pop').offsetHeight : 0 } : { left: 384 }), press() { shut(); } });
+const paint = map.paint; const follow = () => { if (!open || narrow.matches) return; const el = $('#pop'), b = $(`[data-id="${open.id}"]`).getBoundingClientRect(), w = innerWidth, h = $('#stage').offsetHeight, r = b.right + 14 + 320 < w - 56; el.style.left = `${Math.max(12, r ? b.right + 14 : b.left - 334)}px`; el.style.top = `${Math.max(12, Math.min(h - el.offsetHeight - 12, b.top - 40))}px`; };
+new MutationObserver(follow).observe(map.svg, { attributes: true, attributeFilter: ['viewBox'] });
+function draw() {
+  const n = all.filter((s) => whenOpen(s, day, min).open).length, now = day === NOW.day && min === NOW.min;
+  $('#say').innerHTML = !all.length ? 'No places have been set yet.' : n ? `<b>${n} of ${all.length} places</b> ${now ? 'are open now' : `are open ${day === NOW.day ? 'at' : `on ${DAYS7[day]} at`} ${clock(min)}`}` : `<b>Nowhere</b> ${day === NOW.day ? 'at' : `on ${DAYS7[day]} at`} ${clock(min)}. Move the time to see more.`;
+  $('#clock').textContent = now ? 'Now' : clock(min); $('#time').setAttribute('aria-valuetext', clock(min)); $('#now').hidden = now; $('#day').value = String(day); if (+$('#time').value !== min) $('#time').value = min;
+  if (map.pins.children.length !== all.length) { map.pins.innerHTML = all.map((s) => `<button class="pin" data-id="${s.id}" data-x="${s.mid[0]}" data-y="${s.mid[1]}"></button>`).join(''); map.paint(); }
+  for (const b of map.pins.children) { const s = all.find((o) => o.id === b.dataset.id), w = whenOpen(s, day, min), key = `${w.open}${w.text}`; b.classList.toggle('is-on', s === open); if (b.dataset.key === key) continue; b.dataset.key = key; b.classList.toggle('is-shut', !w.open); b.innerHTML = `<b>${w.open ? NOTE_ICON(22) : ui.icon(w.closed ? 'x' : 'clock', 'sm')}</b><small>${w.closed ? 'Closed' : w.text.replace(/ (on|tomorrow).*/, (t) => (t === ' tomorrow' ? ' Tue' : t.replace(/^ on (...).*/, ' $1')))}</small>`; b.setAttribute('aria-label', `${s.name}, ${w.open ? 'allowed' : 'not now'}, ${w.text}`); }
+  if (open) card();
+}
+function card() {
+  const s = open, w = whenOpen(s, day, min), now = day === NOW.day && min === NOW.min; const el = $('#pop');
+  el.innerHTML = `<h2>${s.name}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon pop__x" id="x" aria-label="Close"><i data-ui-icon="x"></i></button><p class="pop__now ${w.open ? 'is-ok' : ''}">${w.closed ? w.text : w.open ? `Allowed ${now ? 'now' : `at ${clock(min)}`}, ${w.text}` : `Not ${now ? 'now' : `at ${clock(min)}`}. Open ${w.text}`}</p><ul class="rules"><li><i data-ui-icon="clock"></i><span>${hoursText(s)}</span></li><li>${NOTE_ICON()}<span>${s.loud ? 'Amplifier allowed' : 'No amplifier'}</span></li><li><i data-ui-icon="refresh"></i><span>${s.stay} hour${s.stay > 1 ? 's' : ''} at most, then let somebody else play</span></li><li><i data-ui-icon="user"></i><span>Bring your busking permit</span></li></ul>`;
+  el.hidden = false; $('#map').style.setProperty('--low', narrow.matches ? `${el.offsetHeight}px` : '0px'); follow();
+}
+function show(s) { open = s; draw(); if (narrow.matches) map.keep(s.mid); else if (s) map.go(...s.mid, map.view.k); follow(); $('#pop').focus({ preventScroll: true }); }
+function shut(back) { if (!open) return; const id = open.id; open = null; $('#pop').hidden = true; $('#map').style.setProperty('--low', '0px'); draw(); if (back) $(`[data-id="${id}"]`).focus(); }
+map.pins.onclick = (e) => { const b = e.target.closest('.pin'); if (b) (open?.id === b.dataset.id ? shut(true) : show(all.find((s) => s.id === b.dataset.id))); };
+$('#pop').addEventListener('click', (e) => { if (e.target.closest('#x')) shut(true); }); document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(true); });
+$('#time').oninput = () => { min = +$('#time').value; draw(); }; $('#time').onchange = () => ui.say($('#say').textContent); $('#day').onchange = () => { day = +$('#day').value; draw(); ui.say($('#say').textContent); }; $('#now').onclick = () => { day = NOW.day; min = NOW.min; draw(); $('#time').focus(); };
+document.addEventListener('ui:state', () => { const s = ui.state; day = s === 'saturday-evening' ? 6 : NOW.day; min = s === 'saturday-evening' ? 19 * 60 : s === 'nothing-open' ? 23 * 60 : NOW.min; all = s === 'no-places' ? [] : PLACES; open = null; $('#pop').hidden = true; draw(); if (s === 'default' || s === 'closed-place') { open = PLACES.find((p) => p.id === (s === 'default' ? 'east' : 'queen')); draw(); if (narrow.matches) map.go(...open.mid, .9, true); else follow(); } });
+</script>
+</body>
+</html>

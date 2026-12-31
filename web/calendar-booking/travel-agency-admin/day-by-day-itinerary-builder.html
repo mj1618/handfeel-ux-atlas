@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day-by-day itinerary builder with cost and margin</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+body { background: var(--surface); }
+h1, h2, h3, p { margin: 0; }
+.late { color: var(--bad); }
+.fig { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.quiet { color: var(--text-muted); }
+
+/* This option */
+.wrap { max-width: 1160px; margin: 0 auto; padding: 28px 32px 56px; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 48px; align-items: start; }
+h1 { font-size: 24px; line-height: 1.25; font-weight: var(--fw-strong); }
+.days { margin-top: 20px; }
+.day { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; padding: 14px 0 10px; border-top: 1px solid var(--line); }
+.day.is-over { background: var(--wash-accent); }
+.day h2 { font-size: var(--fs-14); font-weight: var(--fw-strong); line-height: 32px; }
+.day h2 + p { font-size: var(--fs-13); color: var(--text-muted); }
+.items { list-style: none; margin: 0; padding: 0; }
+.it { display: grid; grid-template-columns: 24px 20px minmax(0, 1fr) auto 32px; gap: 0 10px; align-items: center; min-height: 36px; border-radius: var(--r-md); margin: 0 -6px; padding: 0 6px; }
+.it:hover { background: var(--wash-1); }
+.it.is-up { visibility: hidden; }
+.grip { all: unset; cursor: grab; color: var(--text-muted); display: grid; place-items: center; touch-action: none; min-height: 32px; border-radius: 4px; }
+.grip:focus-visible, .open:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.open { all: unset; cursor: pointer; min-width: 0; overflow-wrap: anywhere; padding: 6px 0; border-radius: 4px; }
+.open small { font-size: var(--fs-13); color: var(--text-muted); }
+.night { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; font-size: var(--fs-13); color: var(--text-muted); }
+.night.none { color: var(--bad); }
+.night > span { padding-left: 24px; }
+.side { position: sticky; top: 28px; display: grid; gap: 16px; }
+.big { font-size: 32px; line-height: 1.15; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.ghost { position: fixed; z-index: 50; pointer-events: none; background: var(--surface-float); box-shadow: var(--shadow); border-radius: var(--r-md); padding: 8px 14px; max-width: 320px; }
+.bar { display: none; }
+.pv li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.pv { list-style: none; margin: 0; padding: 0; } .pv p + p { margin-top: 2px; }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 110px; } .side { display: none; }
+  .day { grid-template-columns: minmax(0, 1fr); gap: 4px; } .day header { display: flex; align-items: baseline; gap: 10px; }
+  .it { grid-template-columns: 24px 20px minmax(0, 1fr) auto 40px; gap: 0 8px; min-height: 48px; }
+  .night > span { padding-left: 32px; }
+  .bar { display: flex; position: fixed; inset: auto 0 0; background: var(--surface); border-top: 1px solid var(--line); padding: 10px 16px; gap: 12px; align-items: center; justify-content: space-between; }
+  .bar .sum { all: unset; cursor: pointer; min-height: 44px; display: grid; align-content: center; } .bar .sum:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .bar b { font-size: var(--fs-16); font-variant-numeric: tabular-nums; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main>
+    <h1 id="head">Portugal by train, Marchetti family</h1>
+    <p class="quiet" id="lead" style="margin-top:4px"></p>
+    <div class="days" id="days"></div>
+  </main>
+  <aside class="side" aria-label="Price"><div id="sum"></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-send>Send offer</button><button class="ui-btn ui-btn--block" data-preview>See it as the family sees it</button></aside>
+</div>
+<div class="bar" data-ui-foot><button class="sum" id="more"></button><button class="ui-btn ui-btn--primary" data-send>Send offer</button></div>
+<div class="ui-popover ui-popover--sheet" id="add" popover style="width:380px;max-width:100%"><div class="ui-stack ui-stack--sm"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" role="combobox" aria-expanded="true" aria-controls="lib" aria-label="Find a stay, tour or transfer" placeholder="Find a stay, tour or transfer" autocomplete="off"></div><div class="ui-listbox" role="listbox" id="lib" aria-label="Your suppliers"></div></div></div>
+<div class="ui-menu ui-menu--sheet" id="move" popover></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="edit" aria-labelledby="eh"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="eh"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="eb"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" id="del">Remove</button><button class="ui-btn ui-btn--primary" id="keep">Save</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="cost" aria-labelledby="ch"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ch">Price and margin</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div id="sum2"></div><button class="ui-btn ui-btn--block" data-preview style="margin-top:16px">See it as the family sees it</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="pv" aria-labelledby="ph"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ph">Portugal by train</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="pb"></div></dialog>
+<dialog class="ui-dialog" id="send" data-ui-strict aria-labelledby="sh"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sh"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div id="warn"></div><div class="ui-field"><label class="ui-label" for="to">To</label><input class="ui-input" id="to" type="email" value="helena@marchetti.example"><p class="ui-error" id="toe" hidden>Add an email address, such as name@company.example</p></div><div class="ui-field"><label class="ui-label" for="until">The offer holds until</label><div class="ui-control" data-ui-date><input class="ui-input" id="until" data-value="2027-01-04" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-field"><label class="ui-label" for="msg">Message</label><textarea class="ui-textarea" id="msg" rows="5">Hello Helena,
+
+here is your trip: three cities by train, and three days at the beach to finish. The painting workshop is on Wednesday.</textarea></div><p class="ui-small quiet">Cost and margin are not shown to the family.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="go">Send offer</button></div></dialog>
+
+<script>
+/* ---- The same data in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, date: D } = ui;
+const usd = (n) => ui.money(Math.round(n)).replace(/\.00$/, '');
+const day = (iso, year = false) => D.text(D.fromIso(iso), year);
+const week = (iso) => `${D.fromIso(iso).toLocaleDateString('en-AU', { weekday: 'short' })} ${day(iso)}`;
+const own = (d) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const KIND = {
+  flight: ['Flights', own('<path d="M10 2.5c.9 0 1.4.9 1.4 2v3.2l6 3.6v1.6l-6-1.7v3.3l1.9 1.5v1.2L10 16.3l-3.3.9v-1.2l1.9-1.5v-3.3l-6 1.7v-1.6l6-3.6V4.5c0-1.1.5-2 1.4-2z"/>')],
+  stay: ['Stays', own('<path d="M2.5 15.5v-10M2.5 12.5h15v3M17.5 12.5v-1.5a2.5 2.5 0 0 0-2.5-2.5H9v4"/><circle cx="5.8" cy="9.5" r="1.4"/>')],
+  tour: ['Tours', icon('flag')],
+  ride: ['Trains and transfers', own('<rect x="4.5" y="3" width="11" height="11" rx="2.5"/><path d="M4.5 9.5h11M7 14l-1.5 3M13 14l1.5 3"/><path d="M7.5 11.8h.01M12.5 11.8h.01"/>')],
+};
+/* One family, one trip. Net prices in euros are turned into dollars at the rate of the trip */
+const RATE = 1.65;
+const TRIP = { name: 'Portugal by train', who: 'Marchetti family', lead: 'Helena Marchetti', mail: 'helena@marchetti.example', people: 4, from: '2027-04-10', to: '2027-04-18', nights: 8, budget: 16500 };
+const DAYS = [['2027-04-10', 'Lisbon'], ['2027-04-11', 'Lisbon'], ['2027-04-12', 'Lisbon'], ['2027-04-13', 'Porto'], ['2027-04-14', 'Porto'], ['2027-04-15', 'Lagos'], ['2027-04-16', 'Lagos'], ['2027-04-17', 'Lagos'], ['2027-04-18', 'Home']];
+/* net: price of one; qty: how many; per: what one is; mk: markup in percent */
+const ITEMS = [
+  { id: 'f1', kind: 'flight', day: 0, at: '6:40 am', name: 'Flights Sydney to Lisbon, back from Faro', net: 2180, cur: 'AUD', qty: 4, per: 'person', mk: 5 },
+  { id: 'r1', kind: 'ride', day: 0, at: '3:30 pm', name: 'Car from the airport', net: 48, cur: 'EUR', qty: 1, per: 'car', mk: 15 },
+  { id: 's1', kind: 'stay', day: 0, nights: 3, name: 'Casa do Largo, family room', net: 248, cur: 'EUR', qty: 3, per: 'night', mk: 18 },
+  { id: 't1', kind: 'tour', day: 1, at: '10:00 am', name: 'Old town walk with a guide', net: 180, cur: 'EUR', qty: 1, per: 'group', mk: 25 },
+  { id: 't2', kind: 'tour', day: 2, at: '9:00 am', name: 'Day in Sintra with a guide', net: 380, cur: 'EUR', qty: 1, per: 'group', mk: 25 },
+  { id: 'r2', kind: 'ride', day: 3, at: '9:39 am', name: 'Train Lisbon to Porto', net: 26, cur: 'EUR', qty: 4, per: 'person', mk: 15 },
+  { id: 's2', kind: 'stay', day: 3, nights: 2, name: 'Hotel Ribeira Nova, two rooms', net: 224, cur: 'EUR', qty: 2, per: 'night', mk: 18 },
+  { id: 't3', kind: 'tour', day: 4, at: '2:00 pm', name: 'Tile painting workshop', net: 38, cur: 'EUR', qty: 4, per: 'person', mk: 25 },
+  { id: 'r3', kind: 'ride', day: 5, at: '11:20 am', name: 'Flight Porto to Faro, car to Lagos', net: 72, cur: 'EUR', qty: 4, per: 'person', mk: 15 },
+  { id: 's3', kind: 'stay', day: 5, nights: 3, name: 'Quinta da Praia, garden suite', net: 262, cur: 'EUR', qty: 3, per: 'night', mk: 18 },
+  { id: 't4', kind: 'tour', day: 7, at: '10:30 am', name: 'Boat to the sea caves', net: 45, cur: 'EUR', qty: 4, per: 'person', mk: 25 },
+  { id: 'r4', kind: 'ride', day: 8, at: '8:00 am', name: 'Car to Faro airport', net: 80, cur: 'EUR', qty: 1, per: 'car', mk: 15 },
+];
+const cost = (i, rate = RATE) => i.net * i.qty * (i.cur === 'EUR' ? rate : 1);
+const price = (i, rate = RATE) => cost(i, rate) * (1 + i.mk / 100);
+const GUIDES = [
+  { id: 'ines', name: 'Inês Carvalho', av: 1, langs: ['English', 'French'], base: 'Lisbon', phone: '+351 210 555 014' },
+  { id: 'rui', name: 'Rui Tavares', av: 2, langs: ['English', 'German'], base: 'Porto', phone: '+351 220 555 031' },
+  { id: 'marta', name: 'Marta Figueira', av: 3, langs: ['English', 'Spanish'], base: 'Lisbon', phone: '+351 210 555 088' },
+  { id: 'diogo', name: 'Diogo Almeida-Santos', av: 4, langs: ['English'], base: 'Lagos', phone: '+351 282 555 046' },
+  { id: 'nuria', name: 'Núria Casals', av: 5, langs: ['English', 'French', 'Spanish'], base: 'Seville', phone: '+34 955 550 127' },
+  { id: 'tomas', name: 'Tomás Reyes', av: 6, langs: ['German', 'Spanish'], base: 'Seville', phone: '+34 955 550 163' },
+];
+const initials = (n) => n.split(/[\s-]+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+
+/* ---- This option ---- */
+const LIB = [
+  { kind: 'stay', place: 'Lisbon', name: 'Casa do Largo, family room', net: 248, per: 'night', mk: 18 },
+  { kind: 'stay', place: 'Lisbon', name: 'Pensão Miradouro, two rooms', net: 172, per: 'night', mk: 18 },
+  { kind: 'stay', place: 'Porto', name: 'Hotel Ribeira Nova, two rooms', net: 224, per: 'night', mk: 18 },
+  { kind: 'stay', place: 'Lagos', name: 'Quinta da Praia, garden suite', net: 262, per: 'night', mk: 18 },
+  { kind: 'tour', place: 'Lisbon', name: 'Evening of fado with dinner', net: 58, per: 'person', mk: 25, at: '8:00 pm' },
+  { kind: 'tour', place: 'Lisbon', name: 'Oceanarium tickets', net: 22, per: 'person', mk: 25, at: '10:00 am' },
+  { kind: 'tour', place: 'Porto', name: 'Boat under the six bridges', net: 18, per: 'person', mk: 25, at: '4:00 pm' },
+  { kind: 'tour', place: 'Porto', name: 'Day in the Douro valley', net: 110, per: 'person', mk: 25, at: '8:30 am' },
+  { kind: 'tour', place: 'Lagos', name: 'Surf lesson for beginners', net: 42, per: 'person', mk: 25, at: '10:00 am' },
+  { kind: 'tour', place: 'Lagos', name: 'Bicycles for a day', net: 16, per: 'person', mk: 25, at: '9:00 am' },
+  { kind: 'ride', place: '', name: 'Car with driver, half a day', net: 160, per: 'car', mk: 15, at: '2:00 pm' },
+];
+let items = ITEMS.map((i) => ({ ...i })), sent = ui.state === 'sent', addDay = 0, editing = null, uid = 1;
+if (ui.state === 'no-bed') items = items.filter((i) => i.id !== 's2');
+if (ui.state === 'over-budget') items.push({ ...LIB[7], id: 'x1', cur: 'EUR', qty: 4, day: 4 }, { ...LIB[4], id: 'x2', cur: 'EUR', qty: 4, day: 1 });
+if (ui.state === 'empty') items = [];
+const mins = (t) => { if (!t) return 1500; const m = t.match(/(\d+):(\d+) (am|pm)/); return (m[1] % 12 + (m[3] === 'pm' ? 12 : 0)) * 60 + +m[2]; };
+const bed = (d) => items.find((i) => i.kind === 'stay' && d >= i.day && d < i.day + i.nights);
+const total = () => items.reduce((s, i) => s + price(i), 0), costs = () => items.reduce((s, i) => s + cost(i), 0);
+const gaps = () => DAYS.map((_, d) => d).filter((d) => d < 8 && !bed(d));
+
+function draw(focus) {
+  $('#lead').innerHTML = sent ? `<span class="ui-status ui-status--part">Offer sent today</span> to Helena, holds until ${day('2027-01-04')}` : '10 to 18 April 2027, 2 adults and 2 children';
+  $('#days').innerHTML = DAYS.map(([iso, place], d) => {
+    const own = items.filter((i) => i.day === d).sort((a, b) => mins(a.at) - mins(b.at)), b = bed(d);
+    return `<section class="day" data-day="${d}" aria-label="Day ${d + 1}, ${place}"><header><h2>Day ${d + 1}</h2><p>${week(iso)}<br>${place}</p></header><div><ul class="items">${own.map((i) => `<li class="it" data-id="${i.id}"><button class="grip" data-grip aria-label="Move ${esc(i.name)}" aria-haspopup="menu">${icon('grip', 'sm')}</button><span class="quiet" style="display:grid">${KIND[i.kind][1]}</span><button class="open" data-open>${i.at ? `<small class="fig">${i.at}</small> ` : ''}${esc(i.name)}${i.nights ? ` <small>${i.nights} ${i.nights === 1 ? 'night' : 'nights'}</small>` : ''}</button><span class="fig quiet">${usd(price(i))}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-rm aria-label="Remove ${esc(i.name)}">${icon('x', 'sm')}</button></li>`).join('')}</ul>
+      <div class="night ${d < 8 && !b ? 'none' : ''}"><span>${d === 8 ? '' : b ? (b.day === d ? '' : `Night at ${esc(b.name.split(',')[0])}`) : 'No bed for this night'}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-add="${d}" aria-label="Add to day ${d + 1}">${icon('plus', 'sm')}Add</button></div></div></section>`;
+  }).join('');
+  const t = total(), c = costs(), left = TRIP.budget - t;
+  $('#sum').innerHTML = $('#sum2').innerHTML = `<p class="quiet">Price for 4 people</p><p class="big">${usd(t)}</p><p class="${left < 0 ? 'late' : 'quiet'}" style="margin-top:4px">${left < 0 ? `${usd(-left)} over their budget` : `${usd(left)} under their budget`}</p><dl class="ui-dl" style="margin-top:16px"><dt>Each</dt><dd class="ui-num">${usd(t / 4)}</dd><dt>You pay</dt><dd class="ui-num">${usd(c)}</dd><dt>Your margin</dt><dd class="ui-num"><b>${usd(t - c)}</b></dd><dt>Of the price</dt><dd class="ui-num">${t ? ((t - c) / t * 100).toFixed(1) : '0.0'}%</dd></dl>`;
+  $('#more').innerHTML = `<b>${usd(t)}</b><span class="ui-small ${left < 0 ? 'late' : 'quiet'}">${left < 0 ? `${usd(-left)} over budget` : `Margin ${usd(t - c)}`}</span>`;
+  $$('[data-send]').forEach((b) => { b.textContent = sent ? 'Send again' : 'Send offer'; b.disabled = !items.length; });
+  if (focus) { const el = $(focus); if (el) el.focus(); }
+}
+const undoable = (words, act, focus) => { const old = items.map((i) => ({ ...i })); act(); draw(focus); ui.toast(words, { action: 'Undo', onAction() { items = old; draw(); } }); };
+const name = (i) => i.name.split(',')[0];
+function moveTo(i, d) {
+  if (i.nights) d = Math.min(d, 7);
+  if (d === i.day || d < 0 || d > 8) return;
+  undoable(`${name(i)} is now on day ${d + 1}`, () => { i.day = d; if (i.nights) i.nights = i.qty = Math.min(i.nights, 8 - d); }, `[data-id="${i.id}"] [data-grip]`);
+}
+/* Drag by the grip; a press on the grip opens the list of days */
+let drag = null;
+$('#days').onpointerdown = (e) => {
+  const g = e.target.closest('[data-grip]'); if (!g || e.button) return;
+  drag = { li: g.closest('.it'), x: e.clientX, y: e.clientY, g, on: false }; g.setPointerCapture(e.pointerId);
+};
+$('#days').onpointermove = (e) => {
+  if (!drag) return;
+  if (!drag.on) { if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return; drag.on = true; drag.ghost = document.createElement('div'); drag.ghost.className = 'ghost'; drag.ghost.textContent = items.find((i) => i.id === drag.li.dataset.id).name; document.body.append(drag.ghost); drag.li.classList.add('is-up'); }
+  drag.ghost.style.transform = `translate(${Math.min(e.clientX + 10, innerWidth - 200)}px, ${e.clientY - 18}px)`; drag.ghost.style.left = drag.ghost.style.top = 0;
+  drag.over = $$('.day').find((s) => { const r = s.getBoundingClientRect(); return e.clientY >= r.top && e.clientY < r.bottom; });
+  $$('.day').forEach((s) => s.classList.toggle('is-over', s === drag.over));
+  if (e.clientY > innerHeight - 60) scrollBy(0, 12); else if (e.clientY < 60) scrollBy(0, -12);
+};
+const drop = (e) => {
+  if (!drag) return; const d = drag; drag = null; if (!d.on) return;
+  d.ghost.remove(); d.li.classList.remove('is-up'); $$('.day').forEach((s) => s.classList.remove('is-over')); d.g.dataset.dragged = 1; setTimeout(() => delete d.g.dataset.dragged, 50);
+  if (e.type === 'pointerup' && d.over) moveTo(items.find((i) => i.id === d.li.dataset.id), +d.over.dataset.day);
+};
+$('#days').onpointerup = drop; $('#days').onpointercancel = drop;
+$('#days').onkeydown = (e) => { const g = e.target.closest('[data-grip]'); if (!g || !e.altKey || !['ArrowUp', 'ArrowDown'].includes(e.key)) return; e.preventDefault(); const i = items.find((x) => x.id === g.closest('.it').dataset.id); moveTo(i, i.day + (e.key === 'ArrowDown' ? 1 : -1)); };
+
+const field = (id, label, v, extra = '') => `<div class="ui-field is-half is-keep"><label class="ui-label" for="${id}">${label}</label><input class="ui-input" id="${id}" value="${esc(String(v))}" ${extra}></div>`;
+$('#days').onclick = (e) => {
+  const li = e.target.closest('.it'), i = li && items.find((x) => x.id === li.dataset.id);
+  if (e.target.closest('[data-rm]')) { const at = $$('.it').indexOf(li); undoable(`${name(i)} removed`, () => { items = items.filter((x) => x !== i); }); const n = $$('.it [data-open]'); (n[Math.min(at, n.length - 1)] || $('[data-add]')).focus(); return; }
+  const g = e.target.closest('[data-grip]');
+  if (g) {
+    if (g.dataset.dragged) return;
+    $('#move').innerHTML = `<div class="ui-menu__label">Move to</div>${DAYS.map(([iso, p], d) => i.nights && d > 7 ? '' : `<button class="ui-menu__item" role="menuitemradio" aria-checked="${d === i.day}" data-to="${d}">${icon('check')}<span>Day ${d + 1}, ${p}</span><span class="ui-menu__end">${day(iso)}</span></button>`).join('')}`;
+    $('#move').onclick = (ev) => { const b = ev.target.closest('[data-to]'); if (b) { ui.hide($('#move')); moveTo(i, +b.dataset.to); } };
+    ui.open('move', g); return;
+  }
+  const a = e.target.closest('[data-add]');
+  if (a) { addDay = +a.dataset.add; $('#find').value = ''; lib(); nav.refresh(); ui.open('add', a); return; }
+  if (e.target.closest('[data-open]')) {
+    editing = i; $('#eh').textContent = name(i);
+    $('#eb').innerHTML = `<div class="ui-fields"><div class="ui-field"><label class="ui-label" for="e1">Name on the offer</label><input class="ui-input" id="e1" value="${esc(i.name)}"></div>${i.nights ? '' : field('e2', 'Time', i.at || '')}${field('e4', i.nights ? 'Nights' : i.per === 'person' ? 'People' : 'How many', i.qty, 'inputmode="numeric"')}${field('e3', `Net price each, ${i.cur}`, i.net, 'inputmode="decimal"')}${field('e5', 'Markup, %', i.mk, 'inputmode="decimal"')}</div><dl class="ui-dl" id="es" style="margin-top:20px"></dl><p class="ui-error" id="ee" hidden>Write numbers only, such as 248 or 18.5</p>`;
+    const live = () => { const t = { ...i, net: +$('#e3').value, qty: +$('#e4').value, mk: +$('#e5').value }; const ok = [t.net, t.qty, t.mk].every((n) => n >= 0 && isFinite(n)); if (ok) $('#es').innerHTML = `<dt>You pay</dt><dd class="ui-num">${usd(cost(t))}</dd><dt>Your margin</dt><dd class="ui-num">${usd(price(t) - cost(t))}</dd><dt>Price on the offer</dt><dd class="ui-num"><b>${usd(price(t))}</b></dd>`; $('#ee').hidden = ok; return ok && t; };
+    $('#eb').oninput = live; live(); $('#keep').onclick = () => { const t = live(); if (!t) return; const n = $('#e1').value.trim(); if (!n) { $('#e1').focus(); return; } if (i.nights) t.nights = t.qty = Math.max(1, Math.min(8 - i.day, Math.round(t.qty))); ui.close('edit'); undoable('Saved', () => Object.assign(i, t, { name: n, at: $('#e2') ? $('#e2').value.trim().replace(/^(\d+)(am|pm)$/i, '$1:00 $2') : i.at }), `[data-id="${i.id}"] [data-open]`); };
+    ui.open('edit', e.target);
+  }
+};
+$('#del').onclick = () => { const i = editing; ui.close('edit'); undoable(`${name(i)} removed`, () => { items = items.filter((x) => x !== i); }); };
+$('#eb').onkeydown = (e) => { if (e.key === 'Enter') $('#keep').click(); };
+function lib() {
+  const place = DAYS[addDay][1], q = $('#find').value;
+  const hit = LIB.map((l, n) => [l, n]).filter(([l]) => ui.matches(`${l.name} ${l.place} ${KIND[l.kind][0]}`, q) && (q || !l.place || l.place === place)).sort((a, b) => ((b[0].kind === 'stay') - (a[0].kind === 'stay')) * (bed(addDay) ? -1 : 1));
+  $('#lib').innerHTML = hit.length ? `<div class="ui-listbox__label">${q ? 'Your suppliers' : `In ${place === 'Home' ? 'your list' : place}`}</div>${hit.map(([l, n]) => `<div class="ui-option" role="option" data-n="${n}">${KIND[l.kind][1]}<span class="ui-two ui-two--wrap"><span>${ui.mark(l.name, q)}</span><small>€${l.net} a ${l.per}</small></span></div>`).join('')}` : `<div class="ui-option" role="option" data-n="new"><span>Add “${esc(q)}” with your own price</span></div>`;
+}
+const nav = ui.listbox($('#find'), $('#lib'), { first: true, pick(o) {
+  const own = o.dataset.n === 'new', l = own ? { kind: 'tour', name: $('#find').value.trim(), net: 0, per: 'group', mk: 25 } : LIB[o.dataset.n];
+  if (!l.name) return;
+  let nights = 1; while (l.kind === 'stay' && addDay + nights < 8 && !bed(addDay + nights) && DAYS[addDay + nights][1] === l.place) nights++;
+  const i = { ...l, id: `n${uid++}`, cur: 'EUR', day: Math.min(addDay, l.kind === 'stay' ? 7 : 8), qty: l.kind === 'stay' ? nights : l.per === 'person' ? 4 : 1, nights: l.kind === 'stay' ? nights : undefined };
+  ui.hide($('#add')); undoable(`${name(i)} added to day ${i.day + 1}`, () => items.push(i), `[data-id="${i.id}"] [data-open]`); if (own) $(`[data-id="${i.id}"] [data-open]`).click();
+} });
+$('#find').oninput = () => { lib(); nav.refresh(); };
+$('#more').onclick = (e) => ui.open('cost', e.currentTarget);
+$$('[data-preview]').forEach((b) => { b.onclick = () => {
+  if ($('#cost').open) ui.close('cost');
+  $('#pb').innerHTML = `<p class="quiet">For the Marchetti family, 10 to 18 April 2027</p><ol class="pv" style="margin-top:16px">${DAYS.map(([iso, p], d) => `<li><span class="quiet">${week(iso)}</span><div><b>${p === 'Home' ? 'Flight home' : p}</b>${items.filter((i) => i.day === d && i.kind !== 'stay').sort((a, b) => mins(a.at) - mins(b.at)).map((i) => `<p>${esc(i.name)}${i.at ? `, ${i.at}` : ''}</p>`).join('')}${bed(d) ? `<p class="quiet">Night at ${esc(name(bed(d)))}</p>` : ''}</div></li>`).join('')}</ol><dl class="ui-totals" style="margin-top:16px"><div class="ui-totals__sum"><dt>For all four</dt><dd>${usd(total())}</dd></div></dl>`;
+  ui.open('pv', b);
+}; });
+$$('[data-send]').forEach((b) => { b.onclick = () => {
+  const g = gaps(), over = total() - TRIP.budget;
+  $('#sh').textContent = `Send the offer for ${usd(total())}`;
+  $('#warn').innerHTML = g.length || over > 0 ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body">${g.length ? `<p>No bed on ${g.length === 1 ? `day ${g[0] + 1}` : `days ${g.map((d) => d + 1).join(', ')}`}.</p>` : ''}${over > 0 ? `<p>${usd(over)} more than the family wants to spend.</p>` : ''}</div></div>` : '';
+  ui.open('send', b);
+}; });
+$('#go').onclick = () => {
+  const ok = /^\S+@\S+\.\S+$/.test($('#to').value.trim()); $('#toe').hidden = ok; $('#to').setAttribute('aria-invalid', String(!ok));
+  if (!ok) { $('#to').focus(); return; } if ($('#until').getAttribute('aria-invalid') === 'true') { $('#until').focus(); return; }
+  ui.close('send'); sent = true; draw(); ui.toast('Offer sent to Helena Marchetti', { kind: 'good' });
+};
+draw();
+</script>
+</body>
+</html>

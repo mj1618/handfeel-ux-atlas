@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chord strips</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+main { max-width: 1240px; margin: 0 auto; padding: var(--sp-6); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin-bottom: var(--sp-5); }
+.bar .end { margin-left: auto; }
+.oct { display: inline-flex; align-items: center; gap: var(--sp-1); }
+.oct output { min-width: 78px; text-align: center; font-variant-numeric: tabular-nums; }
+.playable { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
+@media (max-width: 639px) { main { padding: var(--sp-4); } }
+.strips { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--sp-2); }
+.strip { display: flex; flex-direction: column; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+.strip h2 { margin: 0; text-align: center; font-size: var(--fs-20); line-height: 48px; font-weight: var(--fw-strong); white-space: nowrap; }
+.strip.is-on h2 { background: var(--primary); color: var(--on-primary); }
+.seg { all: unset; box-sizing: border-box; height: 48px; border-top: 1px solid var(--line); cursor: pointer; background: color-mix(in oklab, var(--accent) var(--p), var(--surface)); display: grid; place-items: center; }
+.seg.bass { height: 40px; background: var(--surface-2); }
+.seg.bass.first { border-top: 3px solid var(--line-press); font-size: var(--fs-13); }
+.seg.is-down { background: color-mix(in oklab, var(--accent) 62%, var(--surface)); }
+.seg:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.hint { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-6); margin-top: var(--sp-4); font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 639px) { .strips { gap: 3px; } .strip { border-radius: 6px; } .strip h2 { font-size: var(--fs-13); line-height: 44px; } .seg { height: 56px; } .seg.bass { height: 48px; } }
+</style>
+</head>
+<body>
+<main>
+<h1 class="ui-sr">Chord strips</h1>
+  <div class="bar">
+    <button class="ui-btn" data-ui-menu="key" aria-label="Key"><span data-ui-label>C major</span><i data-ui-icon="chevron-down sm"></i></button>
+    <button class="ui-btn" data-ui-menu="snd" aria-label="Sound"><span data-ui-label>Piano</span><i data-ui-icon="chevron-down sm"></i></button>
+    <span class="ui-segment" role="group" aria-label="Play along" id="pat"><button aria-pressed="true" data-value="off">By hand</button><button aria-pressed="false" data-value="beat">Beat</button><button aria-pressed="false" data-value="broken">Note by note</button></span>
+    <button class="ui-btn" id="stop" hidden><i data-ui-icon="stop"></i>Stop</button>
+  </div>
+  <div class="ui-menu" id="key" popover aria-label="Key"></div><div class="ui-menu" id="snd" popover aria-label="Sound"></div>
+  <div class="strips playable" id="st"></div>
+  <p class="hint"><span>Above: the chord, higher up is higher</span><span>Below the line: bass notes</span><span id="kh">Keys 1 to 8 play chords, Q to I the bass</span></p>
+</main>
+<script>
+/* ---- a small sound maker the instruments share: everything you hear is made here, no files are loaded ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const PHONE = matchMedia('(max-width: 639px)'), NOTES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'], noteName = (m) => NOTES[m % 12] + (Math.floor(m / 12) - 1), black = (m) => [1, 3, 6, 8, 10].includes(m % 12);
+const A = { ctx: null,
+  /* a browser only lets sound start with a press or a key, so this is called from both */
+  on() { if (!A.ctx) { try { const c = A.ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }), m = c.createDynamicsCompressor(), g = A.master = c.createGain(); g.gain.value = 0.55; g.connect(m); m.connect(c.destination); const n = c.createBuffer(1, c.sampleRate, c.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; A.noise = n; } catch { return false; } } if (A.ctx.state === 'suspended') A.ctx.resume(); return true; },
+  osc(type, f, t, stop, to, vol = 1, det = 0) { const c = A.ctx, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.detune.value = det; g.gain.value = vol; o.connect(g); g.connect(to); o.start(t); if (stop) o.stop(stop); return o; },
+  hiss(type, f, t, stop, to, vol = 1, q = 1) { const c = A.ctx, s = c.createBufferSource(), b = c.createBiquadFilter(), g = c.createGain(); s.buffer = A.noise; s.loop = true; b.type = type; b.frequency.value = f; b.Q.value = q; g.gain.value = vol; s.connect(b); b.connect(g); g.connect(to); s.start(t, Math.random()); s.stop(stop); },
+  /* a held note; gives back how to let it go. vel is 0 to 1 */
+  note(m, vel = 0.7, sound = 'Piano', out, at) {
+    if (!A.on()) return () => {}; const c = A.ctx, t = at ?? c.currentTime, f = 440 * 2 ** ((m - 69) / 12), g = c.createGain(), b = c.createBiquadFilter(), v = 0.05 + vel ** 1.5 * 0.42; b.type = 'lowpass'; b.connect(g); g.connect(out || A.master); g.gain.setValueAtTime(0.0001, t);
+    const S = { 'Piano': [['triangle', 1, 1], ['sine', 2, 0.35], ['sine', 3, 0.12], ['triangle', 1, 0.5, 4]], 'Electric piano': [['sine', 1, 1], ['sine', 2, 0.18], ['sine', 7, 0.07]], 'Organ': [['sine', 1, 0.7], ['sine', 2, 0.5], ['sine', 3, 0.3], ['sine', 0.5, 0.4]], 'Strings': [['sawtooth', 1, 0.3, -7], ['sawtooth', 1, 0.3, 7]], 'Bass': [['triangle', 1, 1], ['square', 1, 0.1]] }[sound] || [];
+    const os = S.map(([w, k, a, d]) => A.osc(w, f * k, t, 0, b, a, d)), held = sound === 'Organ' || sound === 'Strings';
+    b.frequency.setValueAtTime(held ? 2600 : 900 + vel * 4200, t); if (!held) b.frequency.exponentialRampToValueAtTime(700, t + 1.4);
+    const up = sound === 'Strings' ? 0.12 : 0.006; g.gain.linearRampToValueAtTime(v, t + up); const life = held ? 0 : 5.5 - (m - 36) * 0.045; if (!held) g.gain.setTargetAtTime(0.0001, t + up, life / 4); if (!held) os.forEach((o) => o.stop(t + life + 1));
+    let gone = false; return (when) => { if (gone) return; gone = true; const e = Math.max(when ?? c.currentTime, t + 0.03), r = sound === 'Strings' ? 0.12 : 0.06; g.gain.cancelScheduledValues(e); g.gain.setTargetAtTime(0.0001, e, r); os.forEach((o) => { try { o.stop(e + r * 8); } catch {} }); };
+  },
+  /* one drum hit */
+  hit(what, vel = 0.8, out, at) {
+    if (!A.on()) return () => {}; const c = A.ctx, t = at ?? c.currentTime, g = c.createGain(), v = 0.12 + vel ** 1.4 * 0.88; g.connect(out || A.master); const fall = (p, d) => { g.gain.setValueAtTime(p * v, t); g.gain.exponentialRampToValueAtTime(0.0007, t + d); return g; }, tone = (a, z, d, p, w = 'sine') => { A.osc(w, a, t, t + d + 0.05, g).frequency.exponentialRampToValueAtTime(z, t + d * 0.4); fall(p, d); }, h = (ty, f, d, p, q) => { A.hiss(ty, f, t, t + d + 0.05, g, 1, q); fall(p, d); };
+    ({ kick: () => tone(150, 44, 0.42, 1.1), kick2: () => tone(210, 38, 0.8, 1.1), snare: () => { A.osc('triangle', 190, t, t + 0.2, g, 0.6); h('highpass', 1500, 0.22, 0.75); }, rim: () => { A.osc('square', 820, t, t + 0.05, g, 0.4); h('bandpass', 2400, 0.05, 0.8, 3); }, clap: () => { A.hiss('bandpass', 1500, t, t + 0.3, g, 1.6); [0, 0.013, 0.026].forEach((x) => { g.gain.setValueAtTime(0.7 * v, t + x); g.gain.setValueAtTime(0.12 * v, t + x + 0.008); }); g.gain.setValueAtTime(0.7 * v, t + 0.036); g.gain.exponentialRampToValueAtTime(0.0007, t + 0.26); }, hat: () => h('highpass', 7600, 0.07, 0.42), open: () => h('highpass', 7000, 0.5, 0.4), low: () => tone(120, 70, 0.5, 0.9), mid: () => tone(170, 100, 0.42, 0.9), high: () => tone(235, 140, 0.36, 0.85), crash: () => { A.osc('square', 412, t, t + 1.5, g, 0.04); h('highpass', 4800, 1.5, 0.5); }, ride: () => { A.osc('square', 616, t, t + 0.9, g, 0.05); h('bandpass', 7800, 0.9, 0.4, 2); }, bell: () => { A.osc('square', 562, t, t + 0.3, g, 0.4); A.osc('square', 845, t, t + 0.3, g, 0.3); fall(0.4, 0.32); }, shaker: () => h('bandpass', 5400, 0.1, 0.5), block: () => tone(920, 880, 0.09, 0.7, 'triangle'), tamb: () => h('bandpass', 9000, 0.22, 0.6, 3),
+      yes: () => { [660, 880, 1320].forEach((f, i) => A.osc('triangle', f, t + i * 0.08, t + 0.6, g, 0.4)); fall(0.6, 0.6); }, no: () => { A.osc('sawtooth', 130, t, t + 0.55, g, 0.5); A.osc('sawtooth', 138, t, t + 0.55, g, 0.5); g.gain.setValueAtTime(0.4 * v, t); g.gain.setValueAtTime(0.4 * v, t + 0.45); g.gain.linearRampToValueAtTime(0.0001, t + 0.55); }, bellring: () => { [1046, 2093, 3140].forEach((f, i) => A.osc('sine', f, t, t + 1.4, g, 0.5 / (i + 1))); fall(0.6, 1.4); }, applause: () => { A.hiss('bandpass', 1900, t, t + 2.4, g, 1, 0.6); g.gain.setValueAtTime(0.02, t); for (let i = 1; i < 60; i++) g.gain.linearRampToValueAtTime(v * (0.16 + Math.random() * 0.2) * (i < 8 ? i / 8 : i > 40 ? (60 - i) / 20 : 1) + 0.0001, t + i * 0.04); }, whoosh: () => { A.hiss('bandpass', 700, t, t + 0.7, g, 1, 0.8); g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.6 * v, t + 0.35); g.gain.linearRampToValueAtTime(0.0001, t + 0.7); }, pop: () => tone(320, 900, 0.1, 0.8), roll: () => { A.hiss('highpass', 1300, t, t + 1.5, g, 1); for (let i = 0; i < 36; i++) { g.gain.setValueAtTime(v * (0.2 + i / 90), t + i * 0.04); g.gain.linearRampToValueAtTime(v * 0.06, t + i * 0.04 + 0.03); } g.gain.linearRampToValueAtTime(0.0001, t + 1.5); }, tick: () => tone(1500, 1400, 0.04, 0.5, 'square') }[what] || (() => {}))();
+    return () => { g.gain.cancelScheduledValues(c.currentTime); g.gain.setTargetAtTime(0.0001, c.currentTime, 0.02); };
+  } };
+const typing = (e) => e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input:not([type=range]):not([type=checkbox]):not([type=radio]), textarea, select, .ui-menu, .ui-popover, dialog');
+/* ---- this option ---- */
+const KEYS = { 'C major': 0, 'G major': 7, 'D major': 2, 'A major': 9, 'F major': 5, 'B♭ major': 10, 'A minor': 9.5, 'E minor': 4.5, 'D minor': 2.5 }, FLAT = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
+const DEG = { major: [[0, ''], [2, 'm'], [4, 'm'], [5, ''], [7, ''], [9, 'm'], [10, ''], [11, 'dim']], minor: [[0, 'm'], [3, ''], [5, 'm'], [7, 'm'], [7, ''], [8, ''], [10, ''], [2, 'dim']] }, TRI = { '': [0, 4, 7], m: [0, 3, 7], dim: [0, 3, 6] };
+let key = ui.state === 'minor-key' ? 'A minor' : 'C major', sound = 'Piano', pat = ui.state === 'plays-along' ? 'beat' : 'off', S = [], loop = null; const st = $('#st'), by = new Map();
+const names = (n) => (['F major', 'B♭ major', 'D minor'].includes(key) ? FLAT : NOTES)[n % 12];
+function build() {
+  halt(); const v = KEYS[key], root = Math.floor(v), mode = key.endsWith('minor') ? 'minor' : 'major';
+  S = DEG[mode].map(([d, q]) => { const r = (root + d) % 12, t = TRI[q], name = (d === 10 && mode === 'major' ? FLAT[r] : names(r)) + q; let base = 48 + r; if (base > 55) base -= 12; const tones = []; for (let o = 0; o < 4; o++) for (const x of t) tones.push(base + 12 * o + x); return { name, up: [4, 3, 2, 1, 0].map((i) => tones.slice(i + 1, i + 5)), low: [base - 12 + 12, base - 12 + t[2], base - 12], root: base - 12 }; });
+  st.innerHTML = S.map((c, i) => `<div class="strip" role="group" aria-label="${c.name.replace('♭', ' flat').replace('♯', ' sharp').replace(/m$/, ' minor').replace('dim', ' diminished')}"><h2>${c.name}</h2>${[0, 1, 2, 3, 4].map((k) => `<button type="button" class="seg" data-s="${i}.${k}" style="--p:${22 - k * 4}%" tabindex="${i || k !== 2 ? -1 : 0}" aria-label="Chord, ${['highest', 'higher', 'middle', 'lower', 'lowest'][k]}"></button>`).join('')}${[5, 6, 7].map((k) => `<button type="button" class="seg bass${k === 5 ? ' first' : ''}" data-s="${i}.${k}" tabindex="-1" aria-label="Bass, ${['octave', 'fifth', 'root'][k - 5]}">${k === 5 ? 'Bass' : ''}</button>`).join('')}</div>`).join('');
+}
+const seg = (i, k) => $(`[data-s="${i}.${k}"]`, st), notes = (i, k) => (k < 5 ? S[i].up[k] : [S[i].low[k - 5]]), sounding = new Map();
+const mark = () => $$('.strip', st).forEach((e, i) => e.classList.toggle('is-on', loop?.i === i || [...sounding.values()].some((x) => x.i === i)));
+function press(who, i, k, vel = 0.7) { free(who); if (pat !== 'off' && k < 5) { loop && loop.i === i && loop.k === k ? halt() : along(i, k); return; } const off = notes(i, k).map((n, q) => A.note(n, vel * (k < 5 ? 0.72 : 1), sound, null, A.on() ? A.ctx.currentTime + q * 0.012 : 0)); seg(i, k).classList.add('is-down'); sounding.set(who, { i, k, off }); mark(); }
+function free(who) { const s = sounding.get(who); if (!s) return; sounding.delete(who); s.off.forEach((f) => f()); if (![...sounding.values()].some((x) => x.i === s.i && x.k === s.k)) seg(s.i, s.k)?.classList.remove('is-down'); mark(); }
+/* plays along at 92 beats a minute. A new strip waits for the next half beat, so the change is always in time */
+function along(i, k) { $('#stop').hidden = false; $$('.seg.is-down', st).forEach((e) => e.classList.remove('is-down')); seg(i, k).classList.add('is-down'); if (loop) { loop.i = i; loop.k = k; mark(); return; } if (!A.on()) return; loop = { i, k, n: 0, t: A.ctx.currentTime + 0.05 }; loop.tm = setInterval(tick, 25); tick(); mark(); }
+function tick() { const L = loop, d = 60 / 92 / 2; while (L && L.t < A.ctx.currentTime + 0.1) { const c = S[L.i], up = c.up[L.k], e = L.n % 8; if (e === 0 || (pat === 'beat' && e === 5)) A.note(c.root, 0.75, sound, null, L.t)(L.t + d * 2.6); if (pat === 'beat') { if ([0, 2, 3, 6].includes(e)) up.forEach((n) => A.note(n, e === 0 ? 0.55 : 0.42, sound, null, L.t)(L.t + d * 0.9)); } else A.note(up[[0, 1, 2, 3, 2, 1, 2, 1][e]], 0.55, sound, null, L.t)(L.t + d * 1.6); L.n++; L.t += d; } }
+function halt() { if (loop) { clearInterval(loop.tm); loop = null; } $('#stop').hidden = true; $$('.seg.is-down', st).forEach((e) => e.classList.remove('is-down')); for (const w of [...sounding.keys()]) free(w); if (S.length && st.children.length) mark(); }
+const at = (e) => { const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.seg'); return b && st.contains(b) ? b.dataset.s : null; };
+st.addEventListener('pointerdown', (e) => { const s = at(e); if (!s || e.button) return; e.preventDefault(); const [i, k] = s.split('.').map(Number); seg(i, k).focus({ preventScroll: true }); try { st.setPointerCapture(e.pointerId); } catch {} by.set(e.pointerId, s); press('p' + e.pointerId, i, k); });
+st.addEventListener('pointermove', (e) => { if (!by.has(e.pointerId)) return; const s = at(e); if (s === by.get(e.pointerId)) return; by.set(e.pointerId, s); if (s) { const [i, k] = s.split('.').map(Number); if (pat === 'off' || k > 4 || !loop || loop.i !== i || loop.k !== k) press('p' + e.pointerId, i, k); } else free('p' + e.pointerId); });
+const up = (e) => { if (by.delete(e.pointerId)) free('p' + e.pointerId); }; st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up); st.addEventListener('contextmenu', (e) => e.preventDefault());
+st.addEventListener('keydown', (e) => { const b = e.target.closest('.seg'); if (!b) return; let [i, k] = b.dataset.s.split('.').map(Number); const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (m) { e.preventDefault(); i = clamp(i + m[0], 0, 7); k = clamp(k + m[1], 0, 7); b.tabIndex = -1; seg(i, k).tabIndex = 0; seg(i, k).focus(); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) press('enter', i, k); } });
+st.addEventListener('keyup', (e) => { if (e.key === 'Enter' || e.key === ' ') free('enter'); }); st.addEventListener('focusout', () => free('enter'));
+st.addEventListener('click', (e) => { const b = e.target.closest('.seg'); if (b && !e.detail && !e.pointerType) { const [i, k] = b.dataset.s.split('.').map(Number); press('sr', i, k); setTimeout(() => free('sr'), 700); } });
+const code = (e) => { const n = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8'].indexOf(e.code), q = ['KeyQ', 'KeyW', 'KeyE', 'KeyR', 'KeyT', 'KeyY', 'KeyU', 'KeyI'].indexOf(e.code); return n >= 0 ? [n, 2] : q >= 0 ? [q, 7] : null; };
+addEventListener('keydown', (e) => { const c = code(e); if (!c || e.repeat || typing(e)) return; e.preventDefault(); press(e.code, ...c); }); addEventListener('keyup', (e) => free(e.code)); addEventListener('blur', halt); hf.on('pause', halt);
+$('#stop').onclick = () => { halt(); $('#pat [aria-pressed=true]').focus(); }; $$('#pat button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === pat)); $('#pat').addEventListener('ui:change', (e) => { pat = e.detail.value; if (pat === 'off') halt(); });
+const radio = (id, l, now, f) => { $(id).innerHTML = l.map((s) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${s === now}"><i data-ui-icon="check"></i><span>${s}</span></button>`).join(''); $(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) f(b.innerText.trim()); }); };
+$('[data-ui-menu=key] [data-ui-label]').textContent = key; radio('#key', Object.keys(KEYS), key, (k) => { key = k; build(); }); radio('#snd', ['Piano', 'Electric piano', 'Organ', 'Strings'], sound, (s) => { halt(); sound = s; }); if (PHONE.matches) $('#kh').hidden = true;
+build();
+</script>
+</body>
+</html>

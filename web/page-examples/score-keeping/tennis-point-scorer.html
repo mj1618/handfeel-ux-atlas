@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tennis score, point by point</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; } button { touch-action: manipulation; }
+  main { box-sizing: border-box; max-width: 960px; min-height: 100dvh; margin: 0 auto; padding: 32px 24px 88px; display: flex; flex-direction: column; gap: 24px; }
+  .call { text-align: center; } .call b { display: block; font-size: clamp(56px, 13vw, 120px); line-height: 1; font-weight: 600; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .call span { display: block; margin-top: 8px; font-size: 20px; line-height: 1.35; }
+  .who { flex: 1; min-height: 170px; max-height: 260px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .p { min-width: 0; padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+  .p:hover:enabled { background: var(--wash-1); } .p:active:enabled { background: var(--wash-3); } .p:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .p:disabled { cursor: default; border-color: var(--line); }
+  .p small { font-size: 16px; color: var(--text-muted); } .p b { font-size: clamp(20px, 3.4vw, 28px); line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+  .sets { width: 100%; border-collapse: collapse; font-size: 20px; } .sets th, .sets td { padding: 10px 0; border-top: 1px solid var(--line); font-weight: 400; text-align: center; width: 48px; font-variant-numeric: tabular-nums; } .sets thead th { border: 0; padding: 0 0 6px; font-size: var(--fs-13); color: var(--text-muted); }
+  .sets th[scope=row] { width: auto; text-align: left; overflow-wrap: anywhere; } .sets .now { font-weight: 600; } .sets .lost { color: var(--text-muted); } .sets sup { font-size: 12px; } .ball { display: inline-block; width: 10px; height: 10px; margin-left: 8px; border-radius: 50%; background: var(--accent); }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+  @media (max-width: 639px) { main { padding: 20px 16px 88px; gap: 20px; } .who { gap: 8px; } .sets { font-size: 16px; } .sets th, .sets td { width: 40px; } .foot .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Tennis score, best of three sets</h1>
+  <div class="call" role="status"><b id="call"></b><span id="say"></span></div>
+  <div class="who" id="who">
+    <button class="p" type="button" data-p="0" aria-keyshortcuts="ArrowLeft"><small>Point to</small><b>Ailsa McKinnon</b></button>
+    <button class="p" type="button" data-p="1" aria-keyshortcuts="ArrowRight"><small>Point to</small><b>Rosa Delgado</b></button>
+  </div>
+  <div class="foot"><button class="ui-btn ui-btn--xl" id="undo" type="button" data-ui-key="backspace"><i data-ui-icon="undo"></i>Undo</button><button class="ui-btn ui-btn--xl" id="fault" type="button" data-ui-key="f"></button><button class="ui-btn ui-btn--xl ui-btn--primary" id="again" type="button" hidden>New match</button></div>
+  <table class="sets"><thead><tr><th scope="col"><span class="ui-sr">Player</span></th><th scope="col">Set 1</th><th scope="col">Set 2</th><th scope="col">Set 3</th></tr></thead><tbody id="sets"></tbody></table>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], NAMES = ['Ailsa McKinnon', 'Rosa Delgado'], first = i => NAMES[i].split(' ')[0], PT = ['0', '15', '30', '40'];
+/* The match is a list: 0 or 1 won the point, 'f' was a fault. The score is worked out from the start each time, so undo goes back over games and sets. */
+let log = [];
+function play(list) {
+  const m = { pts: [0, 0], games: [0, 0], sets: [], won: [0, 0], serve: 0, tb: false, tbFirst: 0, fault: false, over: null, just: '' };
+  const point = w => {
+    m.just = ''; m.fault = false; m.pts[w]++; const l = 1 - w, a = m.pts[w], b = m.pts[l];
+    if (m.tb) { const n = m.pts[0] + m.pts[1]; if (a >= 7 && a - b >= 2) { m.games[w]++; set(w, b); m.serve = 1 - m.tbFirst; return; } m.serve = (m.tbFirst + Math.ceil(n / 2)) % 2; if (n % 6 === 0) m.just = 'Change ends'; return; }
+    if (a >= 4 && a - b >= 2) { m.games[w]++; m.pts = [0, 0]; m.serve = 1 - m.serve; m.just = `Game ${first(w)}`; const [g, h] = [m.games[w], m.games[l]]; if (g === 7 || (g === 6 && h <= 4)) return set(w); if ((g + h) % 2) m.just += ', change ends'; if (g === 6 && h === 6) { m.tb = true; m.tbFirst = m.serve; m.just += ', tiebreak'; } }
+  };
+  const set = (w, tb) => { const odd = (m.games[0] + m.games[1]) % 2; m.sets.push({ g: [...m.games], tb, w }); m.won[w]++; m.games = [0, 0]; m.pts = [0, 0]; m.tb = false; m.just = `Game and set ${first(w)}${odd ? ', change ends' : ''}`; if (m.won[w] === 2) m.over = w; };
+  for (const e of list) { if (m.over !== null) break; if (e === 'f') { if (m.fault) { const s = m.serve; point(1 - s); m.just = m.just || 'Double fault'; } else { m.fault = true; m.just = ''; } } else point(e); }
+  return m;
+}
+const game = w => [w, w, w, w], games = s => [...s].flatMap(c => game(+c));
+const S1 = games('0101010100'), START = { default: [...S1, ...games('10110'), 0, 1, 0], start: [], deuce: [...S1, ...games('10110'), 0, 1, 0, 1, 0, 1, 1], tiebreak: [...S1, ...games('101010101010'), 0, 1, 1, 0, 1, 1, 0], 'match-won': [...S1, ...games('0101010100')] };
+function face() {
+  const m = play(log), s = m.serve, r = 1 - s, [a, b] = [m.pts[s], m.pts[r]], over = m.over !== null; let call;
+  if (over) call = `${m.won[m.over]}–${m.won[1 - m.over]}`; else if (m.tb) call = `${a}–${b}`; else if (a >= 3 && b >= 3) call = a === b ? 'Deuce' : `Advantage`; else call = a === b && a ? `${PT[a]} all` : `${PT[a]}–${PT[b]}`;
+  const adv = !m.tb && a >= 3 && b >= 3 && a !== b ? NAMES[a > b ? s : r] : '';
+  const next = over ? [] : [0, 1].map(w => { const n = play([...log, w]); return n.over === w ? 'Match point' : n.sets.length > m.sets.length ? 'Set point' : w !== s && (n.games[w] > m.games[w]) ? 'Break point' : ''; }), big = next?.findIndex(Boolean);
+  const side = (a + b) % 2 ? 'left' : 'right';
+  $('#call').textContent = call; $('#say').innerHTML = over ? `${NAMES[m.over]} wins the match` : [adv && `<strong>${adv}</strong>`, m.fault ? `Second serve, ${first(s)} from the ${side}` : `${first(s)} serves from the ${side}`, big > -1 && `<strong>${next[big]} ${first(big)}</strong>`].filter(Boolean).join('. ') + (m.just ? `<br><span class="ui-muted">${m.just}</span>` : '');
+  $$('.p').forEach(x => x.disabled = over); $('#undo').disabled = !log.length; $('#fault').hidden = over; $('#again').hidden = !over; const f = m.fault ? 'Double fault' : 'Fault'; if ($('#fault').textContent !== f) $('#fault').textContent = f;
+  $('#sets').innerHTML = [0, 1].map(i => `<tr><th scope="row">${NAMES[i]}${!over && s === i ? '<span class="ball" role="img" aria-label="Serves"></span>' : ''}</th>${[0, 1, 2].map(k => { const t = m.sets[k]; if (t) return `<td class="${t.w === i ? 'now' : 'lost'}">${t.g[i]}${t.tb !== undefined && t.w !== i ? `<sup>${t.tb}</sup>` : ''}</td>`; return `<td class="now">${!over && k === m.sets.length ? m.games[i] : ''}</td>`; }).join('')}</tr>`).join('');
+  return m;
+}
+function put(e) { const was = play(log); if (was.over !== null) return; log.push(e); const m = face(); if (m.over !== null) { ui.settle($('#again')); $('#again').focus({ preventScroll: true }); } }
+$$('.p').forEach(b => b.onclick = () => put(+b.dataset.p)); $('#fault').onclick = () => put('f'); $('#undo').onclick = () => { log.pop(); face(); };
+$('#again').onclick = () => { const old = log; log = []; face(); ui.settle($('#who')); $('.p').focus(); ui.toast('New match started', { action: 'Undo', ms: 10000, onAction() { log = old; face(); } }); };
+addEventListener('keydown', e => { if (e.repeat || e.metaKey || e.ctrlKey) return; const i = { ArrowLeft: 0, ArrowRight: 1 }[e.key]; if (i !== undefined) { e.preventDefault(); put(i); } });
+const state = () => { log = [...(START[ui.state] || START.default)]; face(); }; document.addEventListener('ui:state', state); state();
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amount slider with share of sales</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: var(--sp-10); align-items: start; }
+.sumline { display: flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-32); font-weight: var(--fw-strong); }
+.sumline .ui-control { height: 60px; width: 220px; max-width: 100%; }
+.sumline #typed { font-size: var(--fs-32); font-weight: var(--fw-strong); height: 58px; text-align: left; padding-left: 0; }
+.sumline .ui-control__affix { font-size: var(--fs-32); color: var(--text); }
+.ends { display: flex; justify-content: space-between; margin-top: var(--sp-1); }
+.out { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-6); display: grid; gap: var(--sp-5); }
+.out h2 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-medium); color: var(--text-muted); }
+.cost { margin: 0; font-size: 40px; line-height: 1.1; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.day { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--surface-2); gap: 2px; }
+.day span { background: var(--accent); min-width: 4px; } 
+.q { display: grid; gap: var(--sp-3); border: 0; margin: 0; padding: 0; min-width: 0; } .q > legend, .q > .ui-label { font-size: var(--fs-16); font-weight: var(--fw-strong); padding: 0; margin-bottom: var(--sp-2); }
+.q .ui-segment { justify-self: start; max-width: 100%; }
+.out .ui-dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-3); } .out .ui-dl dd { text-align: right; }
+@media (max-width: 860px) { .calc { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .out { padding: var(--sp-4); gap: var(--sp-4); } .out .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div data-ui-when="default largest slow-sales" class="ui-stack ui-stack--lg">
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>How much do you need?</h1></div></header>
+    <div class="calc">
+      <div class="ui-stack" style="gap:var(--sp-8)">
+        <div class="q">
+          <div class="sumline"><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input" id="typed" inputmode="numeric" aria-label="Amount in dollars" value="12,000"></div></div>
+          <div><input class="ui-range" type="range" id="amount" min="2000" max="35000" step="500" value="12000" aria-label="Amount">
+          <div class="ends ui-small ui-muted"><span>$2,000</span><span>$35,000</span></div></div>
+          <p class="ui-error" id="typed-e" hidden></p>
+        </div>
+        <fieldset class="q"><legend>Share of sales that pays it back</legend>
+          <span class="ui-segment" role="group" aria-label="Share of sales" id="share"><button aria-pressed="false" data-value="6">6%</button><button aria-pressed="true" data-value="10">10%</button><button aria-pressed="false" data-value="14">14%</button><button aria-pressed="false" data-value="18">18%</button></span>
+          <div><div class="day" aria-hidden="true"><span id="bar"></span></div></div>
+          <p class="ui-small" style="margin:0" id="dayline"></p>
+        </fieldset>
+        <fieldset class="q"><legend>If my sales</legend>
+          <span class="ui-segment" role="group" aria-label="If my sales" id="sales"><button aria-pressed="true" data-value="1">Stay the same</button><button aria-pressed="false" data-value="0.67">Fall by a third</button></span></fieldset>
+      </div>
+      <section class="out" aria-label="What it costs">
+        <div><h2>It costs you</h2><p class="cost" id="cost"></p></div>
+        <dl class="ui-dl ui-dl--rows"><div><dt>You pay back</dt><dd class="ui-num" id="back"></dd></div><div><dt>Done around</dt><dd id="end"></dd></div><div><dt>As a yearly rate</dt><dd class="ui-num" id="year"></dd></div></dl>
+        <button class="ui-btn ui-btn--primary ui-btn--lg" id="take" data-ui-dialog="sure"></button>
+      </section>
+    </div>
+  </div>
+  <div data-ui-when="accepted" hidden class="ui-stack ui-stack--lg" style="max-width:560px">
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1" id="ok-h"></h1></div><p class="ui-pagehead__lead">It should reach your account ending 4471 on Wednesday 30 December.</p></header>
+    <dl class="ui-dl ui-dl--rows"><div><dt>You pay back</dt><dd id="ok-back"></dd></div><div><dt>From each day’s sales</dt><dd id="ok-share"></dd></div><div><dt>Done around</dt><dd id="ok-end"></dd></div></dl>
+    <div><button class="ui-btn" id="undo">Cancel the advance</button></div>
+  </div>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Rates and fees are examples, not an offer.</footer>
+<dialog class="ui-dialog ui-dialog--sheet" id="sure" aria-labelledby="s-h"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="s-h"></h2></div>
+  <div class="ui-dialog__body"><p id="s-t"></p><p>The fee is fixed: paying early does not lower it. The amount cannot be changed afterwards.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Back</button><button class="ui-btn ui-btn--primary" id="yes"></button></div></dialog>
+<script>
+const $ = s => document.querySelector(s), day = 1300, m = n => ui.money(Math.round(n)).replace('.00', '');
+let amount = 12000, share = 10, factor = 1;
+function calc() {
+  const slow = (18 - share) / 4, fee = Math.round(amount * (.06 + slow * .018 + amount / 35000 * .03) / 10) * 10, back = amount + fee;
+  const p = day * factor * share / 100, n = back / p; let a = 1e-6, b = .03;
+  for (let i = 0; i < 60; i++) { const r = (a + b) / 2; p * (1 - (1 + r) ** -n) / r > amount ? a = r : b = r; }
+  return { fee, back, p, n, year: Math.round(a * 36500), end: ui.date.addDays(ui.date.today(), 3 + Math.ceil(n)).toLocaleDateString('en-AU', { month: 'long', year: 'numeric' }) };
+}
+function draw(from) {
+  const c = calc();
+  if (from !== 'typed') $('#typed').value = amount.toLocaleString('en-AU');
+  if (from !== 'range') $('#amount').value = amount;
+  $('#amount').setAttribute('aria-valuetext', m(amount));
+  $('#cost').textContent = m(c.fee); $('#back').textContent = m(c.back); $('#end').textContent = c.end; $('#year').textContent = `about ${c.year}%`;
+  $('#bar').style.width = share + '%';
+  $('#dayline').innerHTML = `On a day with ${m(day * factor)} in sales, <b>${m(c.p)}</b> goes back and you keep ${m(day * factor - c.p)}.`;
+  $('#take').textContent = $('#yes').textContent = `Take ${m(amount)}`;
+  $('#s-h').textContent = `Take ${m(amount)} for a fee of ${m(c.fee)}?`;
+  $('#s-t').textContent = `You pay back ${m(c.back)}: ${share}% of each day’s sales from 31 December, until about ${c.end}.`;
+  $('#ok-h').textContent = `${m(amount)} is on its way`; $('#ok-back').textContent = m(c.back); $('#ok-share').textContent = share + '%'; $('#ok-end').textContent = c.end;
+}
+$('#amount').addEventListener('input', e => { amount = +e.target.value; bad(''); draw('range'); });
+const bad = t => { $('#typed-e').hidden = !t; $('#typed-e').textContent = t; t ? $('#typed').setAttribute('aria-invalid', 'true') : $('#typed').removeAttribute('aria-invalid'); $('#take').disabled = !!t; };
+const read = () => +$('#typed').value.replace(/[^\d.]/g, '');
+$('#typed').addEventListener('input', () => { const n = read(); if (n >= 2000 && n <= 35000) { amount = Math.round(n); bad(''); draw('typed'); } else $('#take').disabled = true; });
+$('#typed').addEventListener('change', () => { const n = read(); if (n < 2000) bad('The smallest advance is $2,000'); else if (n > 35000) bad('The most we can offer today is $35,000'); else ui.write($('#typed'), amount.toLocaleString('en-AU')); });
+$('#share').addEventListener('ui:change', e => { share = +e.detail.value; draw(); });
+$('#sales').addEventListener('ui:change', e => { factor = +e.detail.value; draw(); });
+$('#yes').onclick = () => { ui.close('sure'); ui.setState('accepted'); setTimeout(() => $('#ok-h').focus(), 50); };
+$('#undo').onclick = () => { ui.setState('default'); $('#take').focus(); ui.toast('Cancelled. No money was sent.'); };
+const press = (g, v) => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value == v));
+if (ui.state === 'largest') { amount = 35000; share = 14; press($('#share'), 14); }
+if (ui.state === 'slow-sales') { factor = .67; press($('#sales'), .67); }
+draw();
+</script>
+</body>
+</html>

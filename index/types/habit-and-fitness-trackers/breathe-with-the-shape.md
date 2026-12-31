@@ -83,3 +83,4 @@ Shape on top, settings below, Start fixed at the bottom. In a session only the s
 
 - [Workout with one exercise at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/one-exercise-at-a-time.md): The current set fills the screen; one big button, then the rest counts down.
 - [Home exercises with feedback](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/home-exercises.md): Watch the movement, tick each set, then say how much it hurt.
+- Alternative to [Guided meditation player](https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions/guided-meditation-player.md) in Follow-along workouts and meditation: A voice leads with long silences; one large button, the time left, and the screen goes dark.

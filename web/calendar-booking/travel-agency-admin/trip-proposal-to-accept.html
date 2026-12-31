@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip proposal with options to accept online</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+body { background: var(--surface); }
+h1, h2, h3, p { margin: 0; }
+.late { color: var(--bad); }
+.fig { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.quiet { color: var(--text-muted); }
+
+/* This option */
+.pp { max-width: 1040px; margin: 0 auto; padding: 40px 32px 140px; display: grid; gap: 40px; }
+.pp header p { max-width: 60ch; }
+h1 { font-size: 32px; line-height: 1.2; font-weight: var(--fw-strong); text-wrap: balance; }
+h2 { font-size: var(--fs-20); font-weight: var(--fw-strong); margin-bottom: 14px; }
+.vs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.v { position: relative; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px; display: grid; grid-template-rows: auto auto 1fr; gap: 10px; cursor: pointer; }
+.v:hover { border-color: var(--line-field); }
+.v:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.v:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.v .nm { display: flex; gap: 10px; align-items: center; font-weight: var(--fw-strong); font-size: var(--fs-16); }
+.v .pr { font-size: 24px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; line-height: 1.2; } .v .pr small { display: block; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+.v ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; align-content: start; } .v li b { font-weight: var(--fw-strong); }
+.ex { list-style: none; margin: 0; padding: 0; } .ex label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); cursor: pointer; } .ex li:first-child label { border-top: 0; }
+.pl { list-style: none; margin: 0; padding: 0; } .pl li { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 0; border-top: 1px solid var(--line); align-items: start; } .pl li:first-child { border-top: 0; }
+.pl .q { grid-column: 2 / -1; } .pl .ask { margin: -4px 0; }
+.foot { position: fixed; inset: auto 0 0; background: var(--surface); border-top: 1px solid var(--line); z-index: 5; } .foot > div { max-width: 1040px; margin: 0 auto; padding: 14px 32px; display: flex; gap: 12px 24px; align-items: center; justify-content: space-between; }
+.foot b { font-size: var(--fs-20); font-variant-numeric: tabular-nums; } .foot p { font-size: var(--fs-13); }
+@media (max-width: 760px) {
+  .pp { padding: 24px 16px 130px; gap: 32px; } h1 { font-size: 24px; } .vs { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .v { padding: 14px 16px; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: none; } .v ul { grid-column: 1 / -1; } .v .pr { font-size: var(--fs-16); text-align: right; }
+  .pl li { grid-template-columns: minmax(0, 1fr) auto; } .pl li > div:nth-child(2) { grid-column: 1; } .pl li > .ask { grid-column: 2; grid-row: 1; } .pl .q { grid-column: 1 / -1; }
+  .foot > div { padding: 10px 16px; }
+}
+</style>
+</head>
+<body>
+<main class="pp" id="pp">
+  <header><h1 id="h">Portugal by train, for the Marchetti family</h1><p class="quiet" id="sub" style="margin-top:8px"></p><div id="note" style="margin-top:16px"></div></header>
+  <section><h2 id="vh">Choose your trip</h2><div class="vs" role="radiogroup" aria-labelledby="vh" id="vs"></div></section>
+  <section><h2>Add if you like</h2><ul class="ex" id="ex"></ul></section>
+  <section><h2>Day by day</h2><ol class="pl" id="pl"></ol></section>
+</main>
+<div class="foot" id="foot" data-ui-foot><div><div><b id="t1"></b><p class="quiet" id="t2"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="acc"></button></div></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="ok" aria-labelledby="oh"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="oh" style="margin:0">Accept this trip</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><form id="of" novalidate><div class="ui-dialog__body ui-stack"><dl class="ui-totals" id="os"></dl><div class="ui-field"><label class="ui-label" for="on">Your full name</label><input class="ui-input" id="on" autocomplete="name"><p class="ui-error" id="one" hidden>Type your name to accept</p></div><p class="ui-small quiet">We book when the deposit has arrived. Until 10 February you can cancel and lose only the deposit.</p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Not yet</button><button class="ui-btn ui-btn--primary">Accept the trip</button></div></form></dialog>
+
+<script>
+/* ---- The same data in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, date: D } = ui;
+const usd = (n) => ui.money(Math.round(n)).replace(/\.00$/, '');
+const day = (iso, year = false) => D.text(D.fromIso(iso), year);
+const week = (iso) => `${D.fromIso(iso).toLocaleDateString('en-AU', { weekday: 'short' })} ${day(iso)}`;
+const own = (d) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const KIND = {
+  flight: ['Flights', own('<path d="M10 2.5c.9 0 1.4.9 1.4 2v3.2l6 3.6v1.6l-6-1.7v3.3l1.9 1.5v1.2L10 16.3l-3.3.9v-1.2l1.9-1.5v-3.3l-6 1.7v-1.6l6-3.6V4.5c0-1.1.5-2 1.4-2z"/>')],
+  stay: ['Stays', own('<path d="M2.5 15.5v-10M2.5 12.5h15v3M17.5 12.5v-1.5a2.5 2.5 0 0 0-2.5-2.5H9v4"/><circle cx="5.8" cy="9.5" r="1.4"/>')],
+  tour: ['Tours', icon('flag')],
+  ride: ['Trains and transfers', own('<rect x="4.5" y="3" width="11" height="11" rx="2.5"/><path d="M4.5 9.5h11M7 14l-1.5 3M13 14l1.5 3"/><path d="M7.5 11.8h.01M12.5 11.8h.01"/>')],
+};
+/* One family, one trip. Net prices in euros are turned into dollars at the rate of the trip */
+const RATE = 1.65;
+const TRIP = { name: 'Portugal by train', who: 'Marchetti family', lead: 'Helena Marchetti', mail: 'helena@marchetti.example', people: 4, from: '2027-04-10', to: '2027-04-18', nights: 8, budget: 16500 };
+const DAYS = [['2027-04-10', 'Lisbon'], ['2027-04-11', 'Lisbon'], ['2027-04-12', 'Lisbon'], ['2027-04-13', 'Porto'], ['2027-04-14', 'Porto'], ['2027-04-15', 'Lagos'], ['2027-04-16', 'Lagos'], ['2027-04-17', 'Lagos'], ['2027-04-18', 'Home']];
+/* net: price of one; qty: how many; per: what one is; mk: markup in percent */
+const ITEMS = [
+  { id: 'f1', kind: 'flight', day: 0, at: '6:40 am', name: 'Flights Sydney to Lisbon, back from Faro', net: 2180, cur: 'AUD', qty: 4, per: 'person', mk: 5 },
+  { id: 'r1', kind: 'ride', day: 0, at: '3:30 pm', name: 'Car from the airport', net: 48, cur: 'EUR', qty: 1, per: 'car', mk: 15 },
+  { id: 's1', kind: 'stay', day: 0, nights: 3, name: 'Casa do Largo, family room', net: 248, cur: 'EUR', qty: 3, per: 'night', mk: 18 },
+  { id: 't1', kind: 'tour', day: 1, at: '10:00 am', name: 'Old town walk with a guide', net: 180, cur: 'EUR', qty: 1, per: 'group', mk: 25 },
+  { id: 't2', kind: 'tour', day: 2, at: '9:00 am', name: 'Day in Sintra with a guide', net: 380, cur: 'EUR', qty: 1, per: 'group', mk: 25 },
+  { id: 'r2', kind: 'ride', day: 3, at: '9:39 am', name: 'Train Lisbon to Porto', net: 26, cur: 'EUR', qty: 4, per: 'person', mk: 15 },
+  { id: 's2', kind: 'stay', day: 3, nights: 2, name: 'Hotel Ribeira Nova, two rooms', net: 224, cur: 'EUR', qty: 2, per: 'night', mk: 18 },
+  { id: 't3', kind: 'tour', day: 4, at: '2:00 pm', name: 'Tile painting workshop', net: 38, cur: 'EUR', qty: 4, per: 'person', mk: 25 },
+  { id: 'r3', kind: 'ride', day: 5, at: '11:20 am', name: 'Flight Porto to Faro, car to Lagos', net: 72, cur: 'EUR', qty: 4, per: 'person', mk: 15 },
+  { id: 's3', kind: 'stay', day: 5, nights: 3, name: 'Quinta da Praia, garden suite', net: 262, cur: 'EUR', qty: 3, per: 'night', mk: 18 },
+  { id: 't4', kind: 'tour', day: 7, at: '10:30 am', name: 'Boat to the sea caves', net: 45, cur: 'EUR', qty: 4, per: 'person', mk: 25 },
+  { id: 'r4', kind: 'ride', day: 8, at: '8:00 am', name: 'Car to Faro airport', net: 80, cur: 'EUR', qty: 1, per: 'car', mk: 15 },
+];
+const cost = (i, rate = RATE) => i.net * i.qty * (i.cur === 'EUR' ? rate : 1);
+const price = (i, rate = RATE) => cost(i, rate) * (1 + i.mk / 100);
+const GUIDES = [
+  { id: 'ines', name: 'Inês Carvalho', av: 1, langs: ['English', 'French'], base: 'Lisbon', phone: '+351 210 555 014' },
+  { id: 'rui', name: 'Rui Tavares', av: 2, langs: ['English', 'German'], base: 'Porto', phone: '+351 220 555 031' },
+  { id: 'marta', name: 'Marta Figueira', av: 3, langs: ['English', 'Spanish'], base: 'Lisbon', phone: '+351 210 555 088' },
+  { id: 'diogo', name: 'Diogo Almeida-Santos', av: 4, langs: ['English'], base: 'Lagos', phone: '+351 282 555 046' },
+  { id: 'nuria', name: 'Núria Casals', av: 5, langs: ['English', 'French', 'Spanish'], base: 'Seville', phone: '+34 955 550 127' },
+  { id: 'tomas', name: 'Tomás Reyes', av: 6, langs: ['German', 'Spanish'], base: 'Seville', phone: '+34 955 550 163' },
+];
+const initials = (n) => n.split(/[\s-]+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+
+/* ---- This option ---- */
+const VER = [
+  { id: 'train', name: 'By train', sum: 15834, has: ['<b>8 nights</b> in Lisbon, Porto and Lagos', '<b>Family hotels</b> in the old towns', 'Day in Sintra with a guide'], beds: ['Casa do Largo', 'Hotel Ribeira Nova', 'Quinta da Praia'] },
+  { id: 'more', name: 'Nicer hotels', sum: 18260, has: ['<b>8 nights</b> in Lisbon, Porto and Lagos', '<b>Hotels with a pool</b> and larger rooms', 'Day in Sintra with a guide'], beds: ['Palácio da Graça', 'Casa das Pontes', 'Quinta da Praia, sea villa'] },
+  { id: 'short', name: 'Six nights', sum: 13480, has: ['<b>6 nights</b> in Lisbon and Lagos', '<b>Family hotels</b> in the old towns', 'Day in Sintra with a guide'], beds: ['Casa do Largo', '', 'Quinta da Praia'] },
+];
+const EX = [['surf', 'Surf lesson for beginners', 'Lagos, 2 hours, all four of you', 346], ['fado', 'Evening of fado with dinner', 'Lisbon, children are welcome', 479], ['ins', 'Travel insurance', 'Illness, delay and lost bags', 312]];
+const PLAN = {
+  long: [[0, 'Lisbon', 'You land at 3:30 pm. A car takes you to the hotel.', 0], [1, 'Lisbon', 'Old town walk with your guide in the morning.', 0], [2, 'Sintra', 'Palaces and gardens with your guide, all day.', 0], [3, 'Porto', 'Train at 9:39 am, three hours along the coast.', 1], [4, 'Porto', 'Tile painting workshop at 2 pm. You keep the tiles.', 1], [5, 'Lagos', 'Short flight to the south, then the beach.', 2], [6, 'Lagos', 'A free day.', 2], [7, 'Lagos', 'Boat to the sea caves at 10:30 am.', 2], [8, 'Home', 'A car takes you to Faro airport at 8 am.', null]],
+  short: [[0, 'Lisbon', 'You land at 3:30 pm. A car takes you to the hotel.', 0], [1, 'Lisbon', 'Old town walk with your guide in the morning.', 0], [2, 'Sintra', 'Palaces and gardens with your guide, all day.', 0], [3, 'Lagos', 'Train to the south, then the beach.', 2], [4, 'Lagos', 'A free day.', 2], [5, 'Lagos', 'Boat to the sea caves at 10:30 am.', 2], [6, 'Home', 'A car takes you to Faro airport at 8 am.', null]],
+};
+let ver = 'train', asked = {}, open = null, state = ui.state;
+const extra = new Set();
+if (state === 'question') asked[4] = 'Can a cousin who lives in Porto join the workshop?';
+const v = () => VER.find((x) => x.id === ver), total = () => v().sum + EX.reduce((s, e) => s + (extra.has(e[0]) ? e[3] : 0), 0), dep = () => Math.round(total() * 0.2 / 10) * 10;
+function head() {
+  const n = v().id === 'short' ? 16 : 18;
+  $('#sub').textContent = `10 to ${n} April 2027, 2 adults and 2 children. Planned for you by Lindgate Travel.`;
+  $('#t1').textContent = usd(total()); $('#t2').textContent = `for all four, ${usd(total() / 4)} each`;
+  const b = $('#acc'); b.textContent = state === 'expired' ? 'Ask for a new price' : 'Accept and pay deposit';
+  $('#note').innerHTML = state === 'expired' ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">This offer ended on 27 December</p><p>The hotels may still have your rooms. Ask us, and we check today.</p></div></div>` : `<p>We hold the rooms until <b>Monday, 4 January</b>.</p>`;
+}
+function plan() {
+  $('#pl').innerHTML = PLAN[ver === 'short' ? 'short' : 'long'].map(([d, place, text, bed], i) => `<li><div><b>${place}</b><p class="quiet ui-small">${week(DAYS[d][0])}</p></div><div><p>${text}</p>${bed != null ? `<p class="quiet ui-small">Night at ${v().beds[bed]}</p>` : ''}</div>${asked[i] || open === i ? '<span></span>' : `<button class="ui-btn ui-btn--ghost ui-btn--sm ask" data-ask="${i}" aria-label="Ask about ${place}, ${week(DAYS[d][0])}">Ask</button>`}${asked[i] ? `<p class="q ui-small"><b>You asked:</b> ${esc(asked[i])} <span class="quiet">We answer by email today.</span></p>` : ''}${open === i ? `<form class="q ui-stack ui-stack--sm" data-form="${i}"><label class="ui-label" for="qt">Your question about this day</label><textarea class="ui-textarea" id="qt" rows="2"></textarea><div class="ui-row"><button class="ui-btn">Send question</button><button class="ui-btn ui-btn--ghost" type="button" data-no>Cancel</button></div></form>` : ''}</li>`).join('');
+}
+$('#vs').innerHTML = VER.map((x) => `<label class="v"><span class="nm"><input class="ui-radio" type="radio" name="v" value="${x.id}" ${x.id === ver ? 'checked' : ''}>${x.name}</span><span class="pr">${usd(x.sum)}<small>${usd(x.sum / 4)} each</small></span><ul>${x.has.map((h) => `<li>${h}</li>`).join('')}</ul></label>`).join('');
+$('#ex').innerHTML = EX.map(([id, n, s, p]) => `<li><label><input class="ui-check" type="checkbox" value="${id}"><span class="ui-two ui-two--wrap"><span>${n}</span><small>${s}</small></span><span class="fig">+ ${usd(p)}</span></label></li>`).join('');
+$('#vs').onchange = (e) => { ver = e.target.value; open = null; asked = {}; head(); plan(); ui.say(`${v().name}, ${usd(total())}`); };
+$('#ex').onchange = (e) => { extra[e.target.checked ? 'add' : 'delete'](e.target.value); head(); ui.say(usd(total())); };
+$('#pl').onclick = (e) => { const a = e.target.closest('[data-ask]'); if (a) { open = +a.dataset.ask; plan(); $('#qt').focus(); } if (e.target.closest('[data-no]')) { const i = open; open = null; plan(); $(`[data-ask="${i}"]`).focus(); } };
+$('#pl').onsubmit = (e) => { e.preventDefault(); const t = $('#qt').value.trim(); if (!t) { $('#qt').focus(); return; } const i = open; asked[i] = t; open = null; plan(); ui.toast('Question sent to Lindgate Travel', { kind: 'good' }); const n = $$('.ask')[Math.min(i, $$('.ask').length - 1)]; if (n) n.focus({ preventScroll: true }); };
+$('#acc').onclick = (e) => {
+  if (state === 'expired') { e.currentTarget.setAttribute('aria-disabled', 'true'); e.currentTarget.className = 'ui-btn ui-btn--done ui-btn--lg'; e.currentTarget.textContent = 'We answer today'; $('#t2').textContent = 'the price of the old offer'; return; }
+  $('#os').innerHTML = `<dt>${v().name}</dt><dd>${usd(v().sum)}</dd>${EX.filter((x) => extra.has(x[0])).map((x) => `<dt>${x[1]}</dt><dd>${usd(x[3])}</dd>`).join('')}<div class="ui-totals__sum"><dt>For all four</dt><dd>${usd(total())}</dd></div><dt>Deposit now</dt><dd>${usd(dep())}</dd><dt>The rest by 10 March</dt><dd>${usd(total() - dep())}</dd>`;
+  ui.open('ok', e.currentTarget);
+};
+$('#of').onsubmit = (e) => { e.preventDefault(); const n = $('#on').value.trim(); $('#one').hidden = !!n; $('#on').setAttribute('aria-invalid', String(!n)); if (!n) { $('#on').focus(); return; } ui.close('ok'); accepted(n); };
+function accepted(n) {
+  $('#foot').hidden = true;
+  $('#pp').innerHTML = `<header><h1 id="h" tabindex="-1">You are going to Portugal</h1><p style="margin-top:8px">${v().name}, ${usd(total())} for all four. Accepted by ${esc(n)} today.</p></header><section><h2>What happens now</h2><ol class="ui-timeline"><li class="is-done"><span>Trip accepted</span><time>Today</time></li><li class="is-now"><b>Pay the deposit of ${usd(dep())}</b><time>By Monday, 4 January</time><div style="margin-top:10px"><button class="ui-btn ui-btn--primary" id="pay">Pay ${usd(dep())}</button></div></li><li class="is-next"><span>We book everything and send you the tickets</span></li><li class="is-next"><span>Pay the rest, ${usd(total() - dep())}</span><time>By 10 March</time></li></ol></section>`;
+  $('#pay').onclick = (e) => { const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); b.className = 'ui-btn ui-btn--done'; b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${icon('check')}Deposit paid`; }, 900); };
+  scrollTo(0, 0); if (state !== 'accepted') $('#h').focus();
+}
+head(); plan(); if (state === 'accepted') accepted('Helena Marchetti');
+</script>
+</body>
+</html>

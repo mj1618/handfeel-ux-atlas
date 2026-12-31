@@ -568,10 +568,10 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Progress to a degree `degree-progress` | screen | 23 | built | `school-reports` | 1 of 5 | Which courses are still missing |
 | Merge reviewed copies `merge-reviewed-copies` | flow | 23 | built | `versions-suggestions` | 1 of 1 | Bring the changes of several people's copies of a file into one |
 | Neighbourhood alert or request `neighbourhood-post` | flow | 23 | built | `post-composers` | 1 of 2 | Ask or warn people who live close by |
-| Rehearse timings `rehearse-slide-timings` | flow | 23 | mapped |  | 0 of 0 | Run through the talk while the time for each slide is recorded |
+| Rehearse timings `rehearse-slide-timings` | flow | 23 | built | `giving-a-talk` | 2 of 2 | Run through the talk while the time for each slide is recorded |
 | Sleep timer `sleep-timer` | component | 23 | built | `music-podcast-players` | 1 of 1 | Stop playing after a while or at the end of a part |
 | Speaking practice `speaking-practice` | component | 23 | built | `vocabulary-and-pronunciation` | 4 of 4 | Say it and see how close it was |
-| Translation quality checks `translation-checks` | component | 23 | mapped |  | 0 of 3 | Flags lost placeholders, wrong marks and odd lengths, each can be waived |
+| Translation quality checks `translation-checks` | component | 23 | built | `app-and-website-translation` | 2 of 3 | Flags lost placeholders, wrong marks and odd lengths, each can be waived |
 | Push-to-talk channel `walkie-talkie` | screen | 23 | built | `voice-rooms` | 1 of 4 | Hold to speak to a group, release to listen |
 | Word cloud of answers `word-cloud-answers` | component | 23 | built | `polls` | 1 of 1 | Collect one word from everyone and show them together |
 | Aftercare guide `aftercare-guide` | page | 22 | built | `health-topic-pages` | 1 of 4 | What to do and avoid hour by hour and day by day after a treatment, with warning signs |
@@ -587,25 +587,25 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Front page curation `front-page-curation` | screen | 22 | built | `page-builders` | 1 of 6 | Put stories in slots by weight, pin them, set times and see how each does |
 | Give an article to a friend `gift-article-link` | component | 22 | built | `share-dialogs` | 1 of 2 | A subscriber opens one text for somebody else |
 | Teaching timeline `history-timeline` | component | 22 | reviewed | `timelines` | 0 of 0 | See events of history in order |
-| Draw and zoom on the live screen `live-drawing` | component | 22 | mapped |  | 0 of 0 | Marks or enlarges the screen during a talk |
+| Draw and zoom on the live screen `live-drawing` | component | 22 | built | `giving-a-talk` | 3 of 3 | Marks or enlarges the screen during a talk |
 | Mail server settings `mail-server-settings` | component | 22 | built | `connect-and-verify` | 1 of 2 | Fill in or detect the incoming and outgoing server, port, lock and sign-in kind |
 | Member flair `member-flair` | element | 22 | built | `community-groups` | 1 of 3 | Small label beside a name that a member picks or is given in one community |
 | Move posts to another thread `move-posts-between-threads` | flow | 22 | built | `moderator-tools` | 1 of 2 | Picks posts that left the subject and moves them to a new or existing thread |
 | Official warning to a member `official-warning-to-a-member` | flow | 22 | built | `moderator-tools` | 1 of 2 | Tells a member what they did wrong and counts it, before harder steps |
 | Photo slideshow on a screen `photo-frame-slideshow` | screen | 22 | built | `journals` | 1 of 1 | Pictures of the family on a display at rest |
 | Similarity report `plagiarism-report` | screen | 22 | built | `ai-content-checks` | 1 of 1 | See which passages match another source |
-| Plural forms field `plural-forms-field` | component | 22 | mapped |  | 0 of 2 | One text box for each plural form a language has |
+| Plural forms field `plural-forms-field` | component | 22 | built | `app-and-website-translation` | 2 of 2 | One text box for each plural form a language has |
 | Release calendar `publication-calendar` | page | 22 | built | `investor-pages` | 1 of 1 | When the next figures or issues come out |
 | Reading log and goals `reading-tracker` | component | 22 | built | `book-and-film-lists` | 1 of 2 | Pages, minutes and books this year |
 | Reusable topic manager `reusable-topic-manager` | screen | 22 | built | `page-builders` | 1 of 1 | Parts used in many papers |
 | Shortcode block `shortcode-block` | component | 22 | mapped |  | 0 of 0 | Puts a coded part in a page |
-| Handout layout `slide-handout-layout` | screen | 22 | mapped |  | 0 of 0 | Several slides on one printed page, with room for notes |
+| Handout layout `slide-handout-layout` | screen | 22 | built | `giving-a-talk` | 1 of 1 | Several slides on one printed page, with room for notes |
 | Photograph a problem `solve-by-photo` | flow | 22 | built | `ai-tutors` | 1 of 3 | Take a picture of an exercise and get the steps |
 | Song recognition `song-recognition` | flow | 22 | built | `music-libraries` | 1 of 2 | Find out what is playing |
 | Student portfolio `student-portfolio` | page | 22 | built | `school-reports` | 1 of 1 | Work collected over time |
 | Take over a colleague's draft `take-over-a-colleagues-draft` | flow | 22 | built | `work-handovers` | 1 of 2 | Find what others left unfinished, complete and send it, while the first writer stays the author |
 | Textbook chapter `textbook-page` | layout | 22 | reviewed | `lesson-pages` | 1 of 1 | Text, figures, boxes and tasks of a chapter |
-| Translation state of a text `translation-state-of-a-text` | element | 22 | mapped |  | 0 of 3 | Shows if one text is empty, needs a look, is translated or approved |
+| Translation state of a text `translation-state-of-a-text` | element | 22 | built | `app-and-website-translation` | 3 of 3 | Shows if one text is empty, needs a look, is translated or approved |
 | Word list with strength `vocabulary-list` | screen | 22 | built | `vocabulary-and-pronunciation` | 2 of 2 | Words you learned and which are fading |
 | Worksheet maker `worksheet-maker` | screen | 22 | built | `quiz-builders` | 1 of 3 | Choose kind, level and number of tasks and get a sheet with answers to print |
 | Call for contributions `write-for-us` | page | 22 | built | `magazine-and-member-websites` | 1 of 1 | What to send and how it is judged |

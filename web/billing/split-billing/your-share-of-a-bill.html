@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your share of a bill</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.due { font-size: 48px; line-height: 1.05; font-weight: var(--fw-strong); margin: 0; font-variant-numeric: tabular-nums; }
+.pay { display: grid; gap: var(--sp-3); } .pay p { margin: 0; } .pay .ui-btn--lg { justify-self: start; min-width: 220px; }
+.li { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.li li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--sp-1) var(--sp-3); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+.li .ui-num { text-align: right; }
+@media (max-width: 640px) { .pay .ui-btn--lg { width: 100%; } .due { font-size: 40px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:640px;margin-inline:auto">
+  <section class="pay" id="pay"><div><h1 class="ui-title" id="h" tabindex="-1" style="margin:0 0 var(--sp-2)"></h1><p class="due" id="due"></p></div><p id="how"></p><div id="act"></div></section>
+  <section><div class="ui-heading"><h2>Your part of each cost</h2></div><ul class="li" id="li"></ul></section>
+  <p class="ui-small ui-muted" id="priv" style="margin:0"></p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="ask" aria-labelledby="a-h"><button class="ui-sheet__grip" type="button"></button><form id="askf"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="a-h"></h2></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="q">Your question</label><textarea class="ui-textarea" id="q" autofocus></textarea><p class="ui-error" id="q-e" hidden>Write what looks wrong</p></div><p class="ui-small ui-muted">Goes to Bellbird After School Care only. This cost waits until they answer, and you can pay the rest.</p></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send question</button></div></form></dialog>
+<script>
+const $ = s => document.querySelector(s), c$ = c => ui.money(c / 100), st = ui.state, hide = st === 'total-hidden';
+const L = [['After-school care, 14 afternoons', 33600, 13440], ['Vacation care, 3 days', 20400, 8160], ['Meals, 17', 11050, 4420], ['Aquarium excursion, 22 December', 4200, 1680], ['Late pick-up, 9 December', 1500, 600]].map(([t, a, m]) => ({ t, a, m, q: false }));
+let paid = st === 'paid', late = st === 'late', cur = null; if (st === 'question') L[4].q = true;
+function draw() {
+  const held = L.filter(x => x.q).reduce((a, x) => a + x.m, 0), v = 28300 - held + (late ? 11820 : 0);
+  $('#h').textContent = paid ? 'Paid, thank you' : 'You pay'; $('#due').textContent = c$(v);
+  $('#how').innerHTML = paid ? `Today with the card ending 2210. The receipt is in your email.` : (late ? `<b>${c$(11820)} from November is late.</b> The rest is due Friday 8 January.` : `Due <b>Friday 8 January</b>, for Noah’s care in December.`) + (held ? ` ${c$(held)} waits for an answer.` : '');
+  $('#act').innerHTML = paid ? `<button class="ui-btn" id="rc">${ui.icon('download')}Receipt</button>` : `<button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Pay ${c$(v)}</button>`;
+  const go = $('#go'); if (go) go.onclick = () => { go.setAttribute('aria-busy', 'true'); setTimeout(() => { paid = true; draw(); $('#h').focus(); }, 800); }; const rc = $('#rc'); if (rc) rc.onclick = () => ui.toast('receipt-december.pdf saved');
+  $('#li').innerHTML = (late ? '<li><span>Left from November</span><b class="ui-num">$118.20</b><span></span></li>' : '') + L.map((x, i) => `<li><span class="ui-two ui-two--wrap"><span>${x.t}</span><small>${x.q ? 'Question sent. You do not pay this yet' : hide ? 'Your part' : `40% of ${c$(x.a)}`}</small></span><span class="ui-num">${c$(x.m)}</span>${paid || x.q ? '<span></span>' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-q="${i}" aria-label="Ask about ${x.t}" data-ui-tip="Ask about this">${ui.icon('help')}</button>`}</li>`).join('');
+  $('#priv').textContent = hide ? 'You see only your own part. What others pay is private.' : 'The other payer pays 60% and gets their own bill. You do not see each other’s payments, and you never owe their part.';
+}
+$('#li').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b) { cur = +b.dataset.q; $('#a-h').textContent = `Ask about ${L[cur].t}`; $('#q').value = ''; $('#q-e').hidden = true; $('#q').removeAttribute('aria-invalid'); ui.open('ask', b); } });
+$('#askf').onsubmit = e => { e.preventDefault(); if (!$('#q').value.trim()) { $('#q-e').hidden = false; $('#q').setAttribute('aria-invalid', 'true'); $('#q').focus(); return; } const i = cur; L[i].q = true; ui.close('ask'); draw(); ui.toast('Question sent', { action: 'Undo', onAction() { L[i].q = false; draw(); } }); };
+draw();
+</script>
+</body>
+</html>

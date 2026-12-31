@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotlight and magnifier</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; } body { margin: 0; background: var(--bg); } h1, h2, p { margin: 0; }
+.room { box-sizing: border-box; min-height: 100vh; min-height: 100dvh; max-width: 1120px; margin: 0 auto; padding: 20px 32px; display: grid; gap: 16px; align-content: center; }
+.stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface); box-shadow: 0 0 0 1px var(--line); border-radius: 4px; outline: 0; user-select: none; -webkit-user-select: none; } .stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+/* the screen that is shown: small print, as in real life. All sizes are a part of its width */
+.scr { container-type: inline-size; position: absolute; inset: 0; transform-origin: 0 0; background: var(--surface); } .scr .in { padding: 3cqw 4cqw; font-size: 1.3cqw; line-height: 1.5; font-variant-numeric: tabular-nums; } .scr .hd { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.6cqw; } .scr .hd b { font-size: 2.2cqw; line-height: 1.3; font-weight: 650; } .scr table { width: 100%; border-collapse: collapse; } .scr th, .scr td { padding: .72cqw .8cqw; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; } .scr th { color: var(--text-muted); } .scr .r { text-align: right; } .scr .late { font-weight: 650; color: var(--bad); }
+.bar { display: flex; align-items: center; justify-content: center; gap: 8px 16px; flex-wrap: wrap; } .set { display: flex; gap: 4px; align-items: center; }
+@media (max-width: 860px) { .room { padding: 0 0 20px; align-content: start; gap: 12px; } .stage { border-radius: 0; } .bar { padding: 0 12px; } }
+/* this option */
+.stage.is-on { cursor: none; touch-action: none; } .dim { position: absolute; inset: 0; background: var(--scrim); background: color-mix(in oklab, black 68%, transparent); pointer-events: none; }
+.lens { position: absolute; inset: 0; pointer-events: none; } .rim { position: absolute; pointer-events: none; box-shadow: 0 0 0 2px color-mix(in oklab, var(--text) 45%, var(--surface)); }
+.size { display: flex; align-items: center; gap: 10px; } .size .ui-range { width: 130px; } .tip { flex-basis: 100%; text-align: center; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+@media (hover: none), (max-width: 860px) { .mouse { display: none; } } @media (min-width: 861px) and (hover: hover) { .touch { display: none; } }
+</style>
+</head>
+<body>
+<main class="room">
+  <div class="stage" id="stage" tabindex="0" role="application" aria-label="The screen everybody sees"><div class="scr"></div><div id="over" aria-hidden="true"><div class="dim" id="dim"></div><div class="lens" id="lens"><div class="scr" id="big"></div></div><div class="rim" id="rim"></div></div></div>
+  <div class="bar"><span class="ui-segment" role="group" aria-label="Shape" id="shape"><button aria-pressed="true" data-value="circle">Circle</button><button aria-pressed="false" data-value="row">Row</button></span>
+    <label class="size"><span>Size</span><input class="ui-range" type="range" id="size" min="8" max="40" value="18"></label>
+    <button class="ui-btn ui-btn--toggle" id="mag" data-ui-press aria-pressed="false" data-ui-tip="Twice as large inside" data-ui-tip-key="m"><i data-ui-icon="search"></i>Magnify</button>
+    <button class="ui-btn ui-btn--primary" id="sw" data-ui-tip-key="s"></button>
+    <p class="tip mouse">Move the mouse. The wheel changes the size, a click holds it still.</p><p class="tip touch">Move the light with your finger.</p></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+/* the screen on the projector: a report in letters nobody reads from the back row */
+const ROWS = [['Victoria', 'Melbourne', 3120, 148, '1.2', '2.1', '$1,840'], ['New South Wales', 'Melbourne', 2410, 211, '1.4', '3.0', '$2,960'], ['Queensland', 'Melbourne', 1180, 302, '3.6', '5.8', '$4,410'], ['Western Australia', 'Melbourne', 690, 187, '3.4', '6.2', '$2,730'], ['South Australia', 'Melbourne', 640, 61, '1.3', '2.4', '$820'], ['Tasmania', 'Hobart', 410, 38, '1.1', '2.9', '$540'], ['ACT', 'Melbourne', 390, 29, '1.2', '2.2', '$390'], ['Northern Territory', 'Melbourne', 120, 34, '3.1', '7.0', '$610'], ['New Zealand', 'Auckland', 280, 17, '1.0', '3.3', '$260']];
+const screen = () => `<div class="in"><div class="hd"><b>Late orders by state</b><span>Harrow Homewares, 1 October to 28 December 2026</span></div><table><thead><tr><th>Sent to</th><th>Sent from</th><th class="r">Orders</th><th class="r">Late</th><th class="r">Share</th><th class="r">Days to pack</th><th class="r">Days on the road</th><th class="r">Refunds</th></tr></thead><tbody>${ROWS.map((r) => { const p = r[3] / r[2] * 100, l = p > 20 ? ' late' : ''; return `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="r">${r[2].toLocaleString('en-AU')}</td><td class="r">${r[3]}</td><td class="r${l}">${Math.round(p)}%</td><td class="r">${r[4]}</td><td class="r">${r[5]}</td><td class="r">${r[6]}</td></tr>`; }).join('')}<tr><td><b>All</b></td><td></td><td class="r"><b>9,240</b></td><td class="r"><b>1,027</b></td><td class="r"><b>11%</b></td><td class="r"><b>1.8</b></td><td class="r"><b>3.4</b></td><td class="r"><b>$14,560</b></td></tr></tbody></table></div>`;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), st = $('#stage'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+$$('.scr').forEach((s) => { s.innerHTML = screen(); });
+/* x, y = middle of the light; size = its radius, as a part of the width in percent */
+let on = true, x = .53, y = .38, size = 15, shape = 'circle', mag = false;
+const put = () => {
+  $('#over').hidden = !on; st.classList.toggle('is-on', on); $('#sw').textContent = on ? 'Spotlight off' : 'Spotlight on'; if (!on) return;
+  const w = st.clientWidth, h = st.clientHeight, r = size / 100 * w, px = x * w, py = y * h, row = shape === 'row', hy = r * (mag ? .4 : .24);
+  const hole = row ? `inset(${Math.max(0, py - hy)}px 0 ${Math.max(0, h - py - hy)}px 0)` : `circle(${r}px at ${px}px ${py}px)`;
+  const cut = row ? `linear-gradient(#000 ${py - hy}px, transparent ${py - hy}px, transparent ${py + hy}px, #000 ${py + hy}px)` : `radial-gradient(circle at ${px}px ${py}px, transparent ${r - 1}px, #000 ${r}px)`;
+  $('#dim').style.maskImage = $('#dim').style.webkitMaskImage = cut; $('#lens').hidden = !mag; $('#lens').style.clipPath = hole;
+  const k = 2, ox = row ? Math.min(.5, 1 - .5 / 1) * 0 + x * w * (1 - k) : px * (1 - k); $('#big').style.transform = `translate(${ox}px, ${py * (1 - k)}px) scale(${k})`;
+  Object.assign($('#rim').style, row ? { left: 0, top: py - hy + 'px', width: w + 'px', height: 2 * hy + 'px', borderRadius: 0 } : { left: px - r + 'px', top: py - r + 'px', width: 2 * r + 'px', height: 2 * r + 'px', borderRadius: '50%' });
+};
+const resize = (v) => { size = clamp(v, 8, 40); $('#size').value = size; put(); }, flip = () => { on = !on; hold(false); put(); ui.say(on ? 'Spotlight on' : 'Spotlight off'); };
+const move = (e) => { const r = st.getBoundingClientRect(); x = clamp((e.clientX - r.left) / r.width, 0, 1); y = clamp((e.clientY - r.top) / r.height, 0, 1); put(); };
+let held = false; const hold = (v) => { held = v; st.style.cursor = v ? 'default' : ''; $('.tip.mouse').textContent = v ? 'The light stands still. Click again to move it.' : 'Move the mouse. The wheel changes the size, a click holds it still.'; };
+st.addEventListener('pointermove', (e) => { if (on && !held) move(e); }); st.addEventListener('pointerdown', (e) => { if (!on || e.button) return; if (e.pointerType === 'mouse') { if (held) { hold(false); move(e); } else { move(e); hold(true); } } else { held = false; st.setPointerCapture(e.pointerId); move(e); } });
+st.addEventListener('wheel', (e) => { if (!on) return; e.preventDefault(); resize(size - e.deltaY * .02); }, { passive: false });
+$('#size').oninput = (e) => { size = +e.target.value; if (!on) on = true; put(); }; $('#shape').addEventListener('ui:change', (e) => { shape = e.detail.value; on = true; put(); }); $('#sw').onclick = flip;
+const magnify = (v) => { mag = v; $('#mag').setAttribute('aria-pressed', v); if (v) on = true; put(); }; $('#mag').addEventListener('click', () => queueMicrotask(() => setTimeout(() => magnify($('#mag').getAttribute('aria-pressed') === 'true'))));
+document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key, own = e.target.matches?.('input, .ui-segment button'); if (k === 's') flip(); else if (k === 'm') magnify(!mag); else if (k === 'Escape' && on) flip(); else if (!on) return; else if (k === '+' || k === '=') resize(size + 3); else if (k === '-') resize(size - 3); else if (/^Arrow/.test(k) && !own) { e.preventDefault(); const s = e.shiftKey ? .1 : .03; x = clamp(x + (k === 'ArrowRight' ? s : k === 'ArrowLeft' ? -s : 0), 0, 1); y = clamp(y + (k === 'ArrowDown' ? s : k === 'ArrowUp' ? -s : 0) * 16 / 9, 0, 1); put(); } });
+addEventListener('resize', put);
+if (ui.state === 'magnified') mag = true; if (ui.state === 'row') { shape = 'row'; y = .362; } if (ui.state === 'off') on = false;
+$$('#shape button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === shape)); $('#mag').setAttribute('aria-pressed', mag); put(); addEventListener('load', put);
+</script>
+</body>
+</html>

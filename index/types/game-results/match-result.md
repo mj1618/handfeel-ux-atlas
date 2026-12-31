@@ -73,3 +73,4 @@ Place, rank box, then the table. Race again and Leave stay fixed at the bottom.
 
 - [Points and levels (XP)](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/points-and-levels.md) in Badges, ranks and streaks: Everything useful gives points; a bar shows how many are left to the next level.
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- Alternative to [Tournament match lobby](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies/tournament-match-lobby.md) in Game lobbies and matchmaking: Two teams check in, take out maps in turns, play and report the score.

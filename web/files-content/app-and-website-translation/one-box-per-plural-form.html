@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One box per plural form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+body { margin: 0; background: var(--surface); } h1, h2, h3, p, ul, ol { margin: 0; } main ul, main ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+.wrap { width: min(var(--w, 1080px), 100% - 64px); margin-inline: auto; } main { padding-block: 32px 56px; }
+.bar { border-bottom: 1px solid var(--line); } .bar .wrap { display: flex; align-items: center; gap: 4px 12px; min-height: 56px; } .bar h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .bar p { color: var(--text-muted); } .bar .pos { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.lg { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); margin-bottom: 6px; }
+.ph { font-family: var(--font-mono); font-size: .86em; padding: 1px 5px; border-radius: 4px; background: var(--wash-2); white-space: nowrap; }
+@media (max-width: 860px) { .wrap { width: calc(100% - 32px); } main { padding-block: 20px 40px; } .bar .lang { display: none; } }
+/* this option */
+.wrap { --w: 820px; } .head { display: flex; justify-content: space-between; align-items: end; gap: 16px 32px; flex-wrap: wrap; margin-bottom: 28px; } .src p { font-size: 20px; line-height: 30px; } .src small { color: var(--text-muted); font-size: var(--fs-13); display: inline-block; min-width: 72px; }
+.forms > li { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 4px 24px; padding: 14px 0; border-top: 1px solid var(--line); } .forms label { padding-top: 6px; } .forms label b { display: block; font-size: 20px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; } .forms label small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .forms .ui-input { font-size: 18px; height: 48px; } .out { min-height: 20px; margin-top: 6px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .out .ui-error { margin: 0; } .forms li.is-hit { background: linear-gradient(90deg, transparent, var(--wash-accent) 24px calc(100% - 24px), transparent); }
+.try { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; margin-top: 8px; padding-top: 24px; border-top: 1px solid var(--line-field); } .try .ui-input { width: 96px; } .try output { font-size: 20px; line-height: 28px; font-weight: 600; } .act { display: flex; gap: 8px; align-items: center; margin-top: 28px; flex-wrap: wrap; }
+@media (max-width: 640px) { .forms > li { grid-template-columns: minmax(0, 1fr); } .forms label { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 0; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><h1>Harrow shop app</h1><p class="lang">Text with a number</p></div></header>
+<main class="wrap"><div class="head"><div class="src"><span class="lg">English</span><p><small>1</small>{count} item in your cart</p><p><small>0, 2, 3 …</small>{count} items in your cart</p></div><span class="ui-segment" role="group" aria-label="Translate to" id="lang"></span></div>
+<ul class="forms" id="forms"></ul><div class="try"><label for="n">Try a number</label><input class="ui-input ui-input--num" id="n" inputmode="decimal" value="22"><output for="n" id="res" data-own></output></div>
+<div class="act"><button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Save</button><span class="ui-small ui-muted" id="note" role="status"></span></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+/* {name} in a text stands for something the app fills in */
+const show = (t) => esc(t).replace(/\{\w+\}/g, '<span class="ph">$&</span>');
+const src = $('.src'); $$('p', src).forEach((p) => { p.innerHTML = p.innerHTML.replace('{count}', '<span class="ph">{count}</span>'); });
+/* the forms and their numbers come from the browser's own plural rules, not from a list */
+const LANG = { pl: ['Polish', { one: '{count} produkt w koszyku', few: '{count} produkty w koszyku', many: '{count} produktów w koszyku', other: '{count} produktu w koszyku' }], de: ['German', { one: '{count} Artikel im Warenkorb', other: '{count} Artikel im Warenkorb' }], ja: ['Japanese', { other: 'カートに{count}点の商品' }], ar: ['Arabic', { zero: 'لا توجد منتجات في السلة', one: 'منتج واحد في السلة', two: 'منتجان في السلة', few: '{count} منتجات في السلة', many: '{count} منتجًا في السلة', other: '{count} منتج في السلة' }] };
+const NAME = { zero: 'None', one: 'One', two: 'Two', few: 'A few', many: 'Many', other: 'All others' }, SORT = ['zero', 'one', 'two', 'few', 'many', 'other'];
+const forms = (l) => { const pr = new Intl.PluralRules(l), cats = pr.resolvedOptions().pluralCategories.slice().sort((a, b) => SORT.indexOf(a) - SORT.indexOf(b)), ex = Object.fromEntries(cats.map((c) => [c, []])); for (let i = 0; i <= 125; i++) ex[pr.select(i)]?.push(i); for (const x of [.5, 1.5, 2.5]) if (!ex[pr.select(x)].length || ex[pr.select(x)][0] % 1) ex[pr.select(x)].push(x); return cats.map((c) => ({ c, ex: ex[c] })).filter((f) => f.ex.length); };
+const num = (n) => new Intl.NumberFormat(l, { numberingSystem: 'latn' }).format(n);
+let l = ({ 'six-forms': 'ar', 'one-form': 'ja' })[ui.state] || 'pl'; if (ui.state === 'form-missing') LANG.pl[1].many = '';
+const val = () => LANG[l][1], fill = (t, n) => t.replaceAll('{count}', num(n));
+$('#lang').innerHTML = Object.entries(LANG).map(([k, v]) => `<button aria-pressed="${k === l}" data-value="${k}">${v[0]}</button>`).join('');
+let F = [];
+const draw = () => { F = forms(l); $('#forms').innerHTML = F.map(({ c, ex }) => { const s = ex.slice(0, 4).map(num).join(ex[0] % 1 ? '; ' : ', ') + (ex.length > 4 ? ' …' : ''); return `<li data-c="${c}"><label for="f-${c}"><b>${F.length === 1 ? 'Every number' : s}</b><small>${ex[0] % 1 ? 'Fractions' : F.length === 1 ? 'One form is enough' : NAME[c]}</small></label><div><input class="ui-input" id="f-${c}" lang="${l}" dir="${l === "ar" ? "rtl" : "ltr"}" spellcheck="false" autocomplete="off" value="${esc(val()[c] || '')}" aria-describedby="o-${c}"><div class="out" id="o-${c}"></div></div></li>`; }).join(''); F.forEach((f) => tell(f)); hit(); $('#note').textContent = ''; };
+/* under each box: how it looks with a real number, or what is wrong */
+const tell = ({ c, ex }) => { const v = (val()[c] || '').trim(), o = $(`#o-${c}`), i = $(`#f-${c}`), n = ex.find((x) => x > 4) ?? ex.at(-1); let bad = '', soft = ''; if (!v) bad = `Without it the app shows nothing for ${ex.slice(0, 3).map(num).join(', ')}.`; else if (!v.includes('{count}') && ex.length > 1) bad = '{count} is missing. This form is used for more than one number.'; else if (v.includes('{') && /\{(?!count\})/.test(v)) bad = 'Only {count} can be filled in here.'; else soft = `Shown as: ${fill(v, n)}`; i.toggleAttribute('aria-invalid', false); if (bad && (v || touched.has(c) || ui.state === 'form-missing')) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); const html = bad ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${esc(bad)}</span></p>` : `<span dir="auto">${esc(soft)}</span>`; if (o.innerHTML !== html) o.innerHTML = html; return !bad; };
+const touched = new Set();
+const hit = () => { const t = $('#n').value.trim().replace(',', '.'), n = Number(t), ok = t !== '' && Number.isFinite(n) && n >= 0, c = ok ? new Intl.PluralRules(l).select(n) : null; $$('#forms li').forEach((x) => x.classList.toggle('is-hit', x.dataset.c === c)); $('#res').textContent = ok ? (val()[c] ? fill(val()[c], n) : 'Nothing is shown') : 'Write a number, such as 5'; $('#res').lang = ok ? l : 'en'; };
+$('#forms').oninput = (e) => { const c = e.target.id.slice(2); val()[c] = e.target.value; tell(F.find((f) => f.c === c)); hit(); $('#note').textContent = ''; }; $('#forms').onfocusout = (e) => { const c = e.target.id?.slice(2); if (c) { touched.add(c); tell(F.find((f) => f.c === c)); } };
+$('#n').oninput = hit; $('#lang').addEventListener('ui:change', (e) => { l = e.detail.value; touched.clear(); draw(); });
+$('#save').onclick = () => { F.forEach((f) => touched.add(f.c)); const bad = F.filter((f) => !tell(f)); if (bad.length) { $('#note').textContent = `${bad.length} of ${F.length} forms ${bad.length === 1 ? 'is' : 'are'} not right yet.`; $(`#f-${bad[0].c}`).focus(); } else $('#note').textContent = `Saved. ${F.length === 1 ? 'The one form is' : `All ${F.length} forms are`} there.`; };
+draw();
+</script>
+</body>
+</html>

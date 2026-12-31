@@ -79,3 +79,4 @@ Same order, camera at full width, field and button below it at full width. The n
 - [Scan text into a field](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture/scan-text-into-field.md): A scan button in the field opens the camera there; press Insert to take what it reads.
 - [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
 - [Take a photo with the camera](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/take-a-photo.md) in Profile picture and photo fields: Opens the camera inside the field, with a frame to aim, then Retake or Use this photo.
+- Alternative to [Zoom buttons and dial](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls/zoom-buttons-and-dial.md) in Camera controls: Press .5, 1 or 3 to jump closer. Drag over them and a dial sets it exactly.

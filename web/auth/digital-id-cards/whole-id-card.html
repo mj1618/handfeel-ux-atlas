@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital ID card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul { margin: 0; } ul { padding: 0; list-style: none; } [hidden] { display: none !important; }
+h1, h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; } h1:focus, h2:focus { outline: 0; } .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+.stage { max-width: 568px; margin: 0 auto; padding: 40px 24px; display: grid; gap: 20px; } .stage > * { min-width: 0; } .acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.two { max-width: 1040px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; } .col { display: grid; gap: 20px; min-width: 0; }
+.card { position: relative; overflow: clip; border-radius: 20px; background: var(--k1); color: var(--ink); box-shadow: 0 0 0 1px oklch(0 0 0 / .14); } .card > * { position: relative; } .card dt, .card .lab { font-size: var(--fs-12); line-height: 16px; color: var(--ink-2); font-weight: 400; } .card dd { font-weight: var(--fw-strong); }
+.face { display: block; width: 100%; height: auto; border-radius: 8px; } .plate { background: oklch(1 0 0); color: oklch(.15 0 0); border-radius: 12px; } .plate svg { display: block; width: 100%; height: auto; }
+.say { display: flex; gap: 8px; justify-content: center; align-items: center; min-height: 24px; text-align: center; color: var(--text-muted); } .say.good { color: var(--good); } .say.bad { color: var(--bad); } .say.warn { color: var(--warn); } .say .ui-icon { flex: none; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 24px; max-width: 480px; } }
+@media (max-width: 640px) { .stage { padding: 16px 16px 24px; gap: 16px; } .acts .ui-btn { flex: 1 1 auto; } .card { border-radius: 16px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+.stage { max-width: 688px; }
+.idc { --k1: oklch(.95 .025 195); --ink: oklch(.24 .03 220); --ink-2: oklch(.42 .04 215); } .flip { perspective: 1600px; display: grid; } .flip > .card { grid-area: 1 / 1; backface-visibility: hidden; transition: transform .45s var(--ease-out), visibility 0s .22s; min-height: 100%; } .flip > .card[inert] { visibility: hidden; } .flip > .front[inert] { transform: rotateY(-180deg); } .flip > .back[inert] { transform: rotateY(180deg); }
+.waves { position: absolute !important; inset: 0; width: 200%; height: 100%; animation: drift 14s linear infinite; } @keyframes drift { to { transform: translateX(-50%); } } .paused .waves { animation-play-state: paused; }
+.idc header { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 12px 20px; background: oklch(.36 .065 205); color: oklch(1 0 0); } .idc header b { font-size: var(--fs-16); }
+.in { display: grid; grid-template-columns: minmax(96px, 30%) minmax(0, 1fr); gap: 20px; padding: 20px; } .in h1 { font-size: 30px; line-height: 36px; margin-bottom: 12px; } .in dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .back .in { grid-template-columns: minmax(0, 1fr); } .back .in dl { gap: 16px 20px; }
+.live { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 10px 20px; background: oklch(.44 .11 155); color: oklch(1 0 0); } .live b { display: inline-flex; gap: 6px; align-items: center; } .off .live { background: oklch(.45 .15 27); } .off .waves { animation: none; } .off .face { filter: grayscale(1); }
+.lock { min-height: 320px; display: grid; align-content: center; justify-items: center; gap: 16px; padding: 32px 20px; text-align: center; } .lock form { display: grid; gap: 12px; justify-items: center; } .lock .ui-input { background: oklch(1 0 0); color: oklch(.2 0 0); width: 150px; } .lock .ui-label { color: var(--ink); } .lock .ui-error { justify-content: center; }
+#code .plate { max-width: 300px; margin: 0 auto; } #code .ui-dialog__body { display: grid; gap: 12px; text-align: center; }
+@media (max-width: 640px) { .in { padding: 16px; gap: 16px; } .in h1 { font-size: 20px; line-height: 26px; } .idc header, .live { padding-inline: 16px; } .in dl { gap: 8px 12px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="flip" id="flip">
+    <article class="card idc front" id="front" aria-label="Digital ID, front"><svg class="waves" viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="oklch(.55 .09 200 / .22)" stroke-width="1.2" id="wv"></g></svg>
+      <header><b>Digital ID</b><span>Residents Office</span></header>
+      <div class="in"><div id="pic"></div><div><h1 id="nm">Elena Marsh</h1><dl><div><dt>Born</dt><dd>9 Mar 1988</dd></div><div><dt>Valid until</dt><dd id="until">30 Nov 2031</dd></div><div><dt>Card number</dt><dd class="ui-num">4471 0826</dd></div></dl></div></div>
+      <div class="live"><b id="ok"></b><span class="ui-num" id="now"></span></div></article>
+    <article class="card idc back" id="back" aria-label="Digital ID, back" inert><header><b>Digital ID</b><span>Back of the card</span></header>
+      <div class="in"><dl><div><dt>Address</dt><dd>14 Wattle Street, Fernhill 3401</dd></div><div><dt>Citizen of</dt><dd>Australia</dd></div><div><dt>Issued</dt><dd>1 December 2021</dd></div><div><dt>Issued by</dt><dd>Residents Office, Fernhill</dd></div></dl></div></article>
+  </div>
+  <article class="card idc lock" id="lock" hidden><i data-ui-icon="lock"></i><h1 tabindex="-1">Unlock to show your ID</h1><form id="pf" novalidate><div class="ui-field"><label class="ui-label" for="pin">PIN</label><input class="ui-input ui-input--code" id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="pin-h pin-e"><p class="ui-error" id="pin-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><button class="ui-btn ui-btn--primary ui-btn--lg">Unlock</button><p class="lab" id="pin-h">Any 4 digits work here, except 0000</p></form></article>
+  <p class="say" id="net" hidden></p>
+  <div class="acts" id="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="scan"><i data-ui-icon="barcode"></i>Show code to scan</button><button class="ui-btn ui-btn--lg" id="turn" aria-pressed="false"><i data-ui-icon="refresh"></i>Turn over</button></div>
+  <div class="acts" id="renew" hidden><button class="ui-btn ui-btn--primary ui-btn--lg" id="rn">Renew this card</button></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="code"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Scan to check this ID</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="plate" id="q"></div><p class="ui-num" id="left"></p></div></dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon } = ui, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+const LOOKS = [['.76 .07 58', '.68 .07 55', '.27 .03 50', 1], ['.85 .04 60', '.77 .05 55', '.45 .07 65', 0], ['.8 .06 60', '.72 .06 58', '.38 .06 50', 1]];
+const face = (look, label) => { const [skin, neck, hair, long] = LOOKS[look]; return `<svg class="face" viewBox="0 0 100 124" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}><rect width="100" height="124" fill="oklch(.9 .02 230)"/><path d="M8 130c2-26 20-34 42-34s40 8 42 34z" fill="oklch(.42 .06 255)"/><path d="M41 84h18v16c0 6-18 6-18 0z" fill="oklch(${neck})"/><path d="${long ? 'M22 60c-6-38 12-50 29-50s34 12 28 50c-1 14-4 24-8 30H29c-4-6-6-16-7-30z' : 'M27 56c-6-34 8-42 24-42s29 8 23 42z'}" fill="oklch(${hair})"/><ellipse cx="50" cy="58" rx="22" ry="29" fill="oklch(${skin})"/><path d="M27 50c4-18 12-23 24-23s20 6 22 23c-6-8-14-12-22-13-8 1-18 5-24 13z" fill="oklch(${hair})"/><path d="M37 51q5-3 9 0M54 51q5-3 9 0" fill="none" stroke="oklch(.3 .03 50)" stroke-width="2" stroke-linecap="round"/><circle cx="42" cy="58" r="2.4" fill="oklch(.25 .02 50)"/><circle cx="58" cy="58" r="2.4" fill="oklch(.25 .02 50)"/><path d="M50 59l-2 9h4" fill="none" stroke="oklch(.58 .07 50)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 75q7 5 14 0" fill="none" stroke="oklch(.5 .11 25)" stroke-width="2.4" stroke-linecap="round"/></svg>`; };
+/* The clock starts at 2:14 pm on the demo's day and runs */
+const t0 = Date.now(), START = 14 * 3600 + 14 * 60 + 8, secs = () => START + Math.floor((Date.now() - t0) / 1000), clock = (s = secs()) => `${Math.floor(s / 3600) % 12 || 12}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')} ${s % 86400 < 43200 ? 'am' : 'pm'}`;
+const every = (fn) => { fn(); setInterval(() => { if (!(window.hf && hf.paused)) fn(); }, 1000); };
+/* Text to QR code: bytes, error correction level M or H, versions 1 to 9 */
+const qr = (text, high) => { /* high: level H, for a code with a logo on it */
+  const data = [...new TextEncoder().encode(text)], EC = high ? [0, 17, 28, 22, 16, 22, 28, 26, 26, 24] : [0, 10, 16, 26, 18, 24, 16, 18, 22, 22], BL = high ? [0, 1, 1, 2, 4, 4, 4, 5, 6, 8] : [0, 1, 1, 1, 2, 2, 4, 4, 4, 5], ALL = [0, 26, 44, 70, 100, 134, 172, 196, 242, 292];
+  let v = 1; while (v < 10 && data.length + 2 > ALL[v] - EC[v] * BL[v]) v++; if (v > 9) return null;
+  const cap = ALL[v] - EC[v] * BL[v], n = 17 + 4 * v, bits = [], put = (x, len) => { for (let i = len; i--;) bits.push(x >> i & 1); };
+  put(4, 4); put(data.length, 8); data.forEach((b) => put(b, 8)); put(0, Math.min(4, cap * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+  for (let i = 0; bits.length < cap * 8; i++) put(i % 2 ? 17 : 236, 8);
+  const bytes = Array.from({ length: cap }, (_, i) => parseInt(bits.slice(i * 8, i * 8 + 8).join(''), 2));
+  const mul = (a, b) => { let r = 0; for (; b; b >>= 1) { if (b & 1) r ^= a; a = a << 1 ^ (a > 127 ? 285 : 0); } return r; };
+  let gen = [1], root = 1; for (let i = 0; i < EC[v]; i++) { const next = [...gen, 0]; gen.forEach((g, j) => { next[j + 1] ^= mul(g, root); }); gen = next; root = mul(root, 2); }
+  const parts = [], fix = [], short = Math.floor(cap / BL[v]); let at = 0;
+  for (let b = 0; b < BL[v]; b++) { const len = short + (b >= BL[v] - cap % BL[v] ? 1 : 0), part = bytes.slice(at, at += len), rest = [...part, ...Array(EC[v]).fill(0)]; part.forEach((_, i) => { const f = rest[i]; if (f) gen.forEach((g, j) => { rest[i + j] ^= mul(g, f); }); }); parts.push(part); fix.push(rest.slice(len)); }
+  const out = []; for (const [set, len] of [[parts, short + 1], [fix, EC[v]]]) for (let i = 0; i < len; i++) set.forEach((p) => { if (i < p.length) out.push(p[i]); });
+  const m = Array.from({ length: n }, () => Array(n).fill(null)), set = (x, y, on) => { if (m[y] && x >= 0 && x < n) m[y][x] = on ? 1 : 0; };
+  for (const [a, b] of [[3, 3], [n - 4, 3], [3, n - 4]]) for (let y = -4; y < 5; y++) for (let x = -4; x < 5; x++) { const d = Math.max(Math.abs(x), Math.abs(y)); set(a + x, b + y, d !== 2 && d < 4); }
+  const mid = v < 2 ? [] : v < 7 ? [6, n - 7] : [6, (n - 1) / 2, n - 7];
+  for (const a of mid) for (const b of mid) if (m[b][a] === null) for (let y = -2; y < 3; y++) for (let x = -2; x < 3; x++) set(a + x, b + y, Math.max(Math.abs(x), Math.abs(y)) !== 1);
+  for (let i = 8; i < n - 8; i++) { set(i, 6, i % 2 === 0); set(6, i, i % 2 === 0); }
+  if (v > 6) { let r = v; for (let i = 0; i < 12; i++) r = r << 1 ^ (r >> 11) * 7973; const w = v << 12 | r; for (let i = 0; i < 18; i++) { set(n - 11 + i % 3, Math.floor(i / 3), w >> i & 1); set(Math.floor(i / 3), n - 11 + i % 3, w >> i & 1); } }
+  let r = (high ? 2 : 0) << 3; for (let i = 0; i < 10; i++) r = r << 1 ^ (r >> 9) * 1335; const f = ((high ? 2 : 0) << 13 | r) ^ 21522, bit = (i) => f >> i & 1;
+  for (let i = 0; i < 6; i++) set(8, i, bit(i)); set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8)); for (let i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+  for (let i = 0; i < 8; i++) set(n - 1 - i, 8, bit(i)); for (let i = 8; i < 15; i++) set(8, n - 15 + i, bit(i)); set(8, n - 8, 1);
+  let k = 0; for (let right = n - 1; right > 0; right -= 2) { if (right === 6) right = 5; for (let s = 0; s < n; s++) for (let j = 0; j < 2; j++) { const x = right - j, y = (right + 1 & 2) ? s : n - 1 - s, up = !(right + 1 & 2); const yy = up ? n - 1 - s : s; if (m[yy][x] === null) { m[yy][x] = (out[k >> 3] >> (7 - (k & 7)) & 1) ^ ((x + yy) % 2 === 0 ? 1 : 0); k++; } } }
+  return m;
+};
+/* Four empty squares around the code belong to it: without them many cameras do not see it */
+const qrSvg = (text, label) => { const m = qr(text), s = m.length + 8; let d = ''; m.forEach((r, y) => r.forEach((c, x) => { if (c) d += `M${x + 4} ${y + 4}h1v1h-1z`; })); return `<svg viewBox="0 0 ${s} ${s}" shape-rendering="crispEdges" role="img" aria-label="${esc(label)}"><path d="${d}" fill="currentColor"/></svg>`; };
+/* ---- this option ---- */
+const s = ui.state, off = s === 'expired', offline = s === 'offline';
+if (s === 'long-name') $('#nm').textContent = 'Maria-Alejandra Fitzgerald-Papadimitriou';
+$('#pic').innerHTML = face(0, `Photo of ${$('#nm').textContent}`);
+$('#wv').innerHTML = Array.from({ length: 15 }, (_, i) => `<path d="M0 ${i * 15 - 5}q50 ${18 + i} 100 0${' t100 0'.repeat(7)}"/>`).join('');
+$('#ok').innerHTML = off ? `${icon('x-circle', 'sm')}Expired` : `${icon('check-circle', 'sm')}Valid now`;
+every(() => { $('#now').textContent = off ? 'Ended 30 Nov 2026' : `Mon 28 Dec, ${clock()}`; document.body.classList.toggle('paused', !!(window.hf && hf.paused)); });
+const flip = (to) => { $('#front').inert = to; $('#back').inert = !to; $('#turn').setAttribute('aria-pressed', to); $('#turn').lastChild.textContent = to ? 'Turn back' : 'Turn over'; ui.say(to ? 'Back of the card' : 'Front of the card'); };
+$('#turn').addEventListener('click', () => flip(!$('#front').inert));
+let end = 0; const fresh = () => { end = secs() + 30; $('#q').innerHTML = qrSvg(`id.example/v?c=44710826&t=${secs()}`, 'Code to check this ID'); };
+setInterval(() => { if (!$('#code').open) return; if (secs() >= end) fresh(); $('#left').textContent = `New code in ${end - secs()} s`; }, 250);
+$('#scan').addEventListener('click', (e) => { fresh(); ui.open('code', e.currentTarget); });
+const lock = (on) => { $('#flip').hidden = on; $('#acts').hidden = on; $('#lock').hidden = !on; };
+let wrong = 0; $('#pf').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#pin').value, bad = !/^\d{4}$/.test(v) ? 'Type all 4 digits' : v === '0000' ? (++wrong < 3 ? `Wrong PIN. ${3 - wrong} ${wrong === 2 ? 'try' : 'tries'} left` : 'Locked. Try again in 5 minutes') : ''; if (bad) { $('#pin-e span').textContent = bad; $('#pin-e').hidden = false; $('#pin').setAttribute('aria-invalid', 'true'); $('#pin').select(); if (wrong > 2) $$('#pf input, #pf button').forEach((b) => { b.disabled = true; }); return; } lock(false); ui.settle($('#acts')); $('#turn').focus(); });
+$('#rn').addEventListener('click', () => ui.toast('The renewal form opens here: new photo, then a fee.'));
+if (s === 'back') flip(true); if (s === 'locked') lock(true);
+if (offline) { $('#net').hidden = false; $('#net').innerHTML = `${icon('info', 'sm')}No internet. The card still works, last updated today, 6:02 am.`; }
+if (off) { $('#front').classList.add('off'); $('#until').textContent = '30 Nov 2026'; $('#acts').hidden = true; $('#renew').hidden = false; }
+</script>
+</body>
+</html>

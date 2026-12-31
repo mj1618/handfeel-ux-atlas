@@ -81,3 +81,4 @@ The path runs from the bottom to the top and scrolls. The card is a sheet at the
 - [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
 - Alternative to [Title screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/title-screen.md): The name of the game and one line: press any key. The press opens the menu with Continue on top.
 - Alternative to [Game over with run summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/game-over-summary.md) in Game scores and results: Says what ended the run, shows how far you came, and offers a new run.
+- Alternative to [Full-screen world map](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps/full-screen-world-map.md) in Game maps and waypoints: Press M: the whole world, with you, your goal and the places you know. Press a place to go there.

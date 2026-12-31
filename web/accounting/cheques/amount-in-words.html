@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amount in words under the field</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; text-wrap: pretty; }
+h1:focus, [tabindex="-1"]:focus { outline: 0; }
+.pg { padding-block: var(--sp-6) var(--sp-16); }
+.pg h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.pg { max-width: 1080px; margin-inline: auto; gap: 0; } .big { display: grid; gap: 10px; max-width: 760px; }
+.big .ui-label { font-size: var(--fs-16); } .big .ui-control { height: 76px; padding-inline: 18px; align-items: center; } .big .ui-control > :is(.ui-input.ui-input--num.ui-input, .ui-control__affix) { font-size: 40px; line-height: 48px; height: 60px; font-weight: var(--fw-strong); color: var(--text); } .big .ui-control > .ui-control__affix { display: flex; align-items: center; }
+.read { min-height: 60px; font-size: 22px; line-height: 30px; text-wrap: balance; } .read.is-none { color: var(--text-muted); }
+.sty { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: var(--sp-2); }
+.kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-8); margin-top: var(--sp-10); padding-top: var(--sp-8); border-top: 1px solid var(--line); } .kind { display: grid; align-content: start; gap: 6px; min-width: 0; } .kind h2 { margin: 0 0 4px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); } .kind .read { min-height: 40px; font-size: var(--fs-14); line-height: 20px; text-wrap: pretty; }
+.warn { display: flex; gap: 6px; color: var(--warn); font-size: var(--fs-13); line-height: 20px; } .warn .ui-icon { flex: none; margin-top: 2px; } .fix { justify-self: start; }
+@media (max-width: 860px) { .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); } } @media (max-width: 560px) { .kinds { grid-template-columns: minmax(0, 1fr); } .big .ui-control { height: 64px; } .big .ui-control > :is(.ui-input.ui-input--num.ui-input, .ui-control__affix) { font-size: 32px; height: 52px; } .read { font-size: 20px; line-height: 28px; } .pg { padding-top: var(--sp-4); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page pg"><h1 class="ui-sr">Amount in words</h1><div class="big" data-amt><label class="ui-label" for="a0">Amount to pay</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="a0" inputmode="decimal" autocomplete="off" placeholder="0.00"></div><p class="read"></p><div class="sty"><span class="quiet">Cents as</span><span class="ui-segment" role="group" aria-label="Write cents as"><button aria-pressed="true" data-value="words">fifty cents</button><button aria-pressed="false" data-value="digits">50 cents</button><button aria-pressed="false" data-value="hundredths">50/100</button></span></div></div><div class="kinds"></div></main>
+<!-- handfeel:component:end -->
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, toast, money, state, escape: h } = ui, D = ui.date;
+const is = (...s) => s.includes(state);
+/* 1284.5 -> One thousand two hundred and eighty-four dollars and fifty cents */
+const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '), TENS = '- - twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+const under1000 = (n) => { const a = Math.floor(n / 100), b = n % 100, t = b < 20 ? ONES[b] : TENS[Math.floor(b / 10)] + (b % 10 ? `-${ONES[b % 10]}` : ''); return a ? `${ONES[a]} hundred${b ? ` and ${t}` : ''}` : t; };
+const whole = (n) => { if (!n) return 'zero'; const out = []; for (const [size, name] of [[1e6, ' million'], [1e3, ' thousand'], [1, '']]) { const part = Math.floor(n / size); n %= size; if (part) out.push((size === 1 && out.length && part < 100 ? 'and ' : '') + under1000(part) + name); } return out.join(' '); };
+const inWords = (amount, style = 'words') => {
+  const all = Math.round(amount * 100), d = Math.floor(all / 100), c = all % 100, unit = d === 1 ? 'dollar' : 'dollars';
+  const cents = `${style === 'words' ? whole(c) : c} ${c === 1 ? 'cent' : 'cents'}`;
+  const text = style === 'hundredths' ? `${whole(d)} and ${String(c).padStart(2, '0')}/100 dollars` : !d ? cents : c ? `${whole(d)} ${unit} and ${cents}` : `${whole(d)} ${unit} only`;
+  return text[0].toUpperCase() + text.slice(1);
+};
+const readAmount = (text) => { const t = String(text).replace(/[$\s,]/g, ''); return !t ? null : /^(\d{1,9}(\.\d{0,2})?|\.\d{1,2})$/.test(t) ? Number(t) : NaN; };
+
+let style = 'words'; const all = [];
+/* one field and its words. usual: what this payee normally gets. max: the most that may be paid at once */
+const wire = (box, { value = '', usual = 0, max = 999999999.99, empty = 'The amount in words appears here' } = {}) => {
+  const input = $('input', box), read = $('.read', box); let said, late;
+  read.id = `${input.id}-w`; input.setAttribute('aria-describedby', read.id);
+  const more = document.createElement('div'); more.id = `${input.id}-m`; read.after(more); let shown = '';
+  const show = (left) => {
+    const n = readAmount(input.value), bad = Number.isNaN(n), none = n === null, over = n > max, odd = usual && n >= usual * 5;
+    const text = none ? empty : bad ? 'Cannot be read as an amount' : inWords(n, style);
+    if (read.textContent !== text) read.textContent = text; read.classList.toggle('is-none', none || bad);
+    const wrong = (bad && left) || over; input.setAttribute('aria-invalid', !!wrong);
+    const msg = over ? `<p class="ui-error">${icon('alert', 'sm')}<span>At most ${money(max)} at once</span></p>` : bad && left ? `<p class="ui-error">${icon('alert', 'sm')}<span>Use digits and one point, like 1284.50</span></p>` : odd ? `<p class="warn">${icon('alert', 'sm')}<span>Last time it was ${money(usual)}</span></p>` : '';
+    if (msg !== shown) more.innerHTML = shown = msg;
+    clearTimeout(late); if (document.activeElement === input && text !== said) late = setTimeout(() => { said = text; ui.say(text); }, 700);
+  };
+  input.addEventListener('input', () => show(false)); input.addEventListener('change', () => { const n = readAmount(input.value); if (n !== null && !Number.isNaN(n)) ui.write(input, money(n, '')); setTimeout(() => show(true), 200); });
+  input.value = value; show(true); all.push(show);
+};
+wire($('.big'), { value: is('empty') ? '' : is('over-the-limit') ? '128,450.00' : is('cannot-be-read') ? '12.84.50' : is('ten-times-more') ? '12,845.00' : '1,284.50', max: is('over-the-limit') ? 50000 : undefined, usual: is('ten-times-more') ? 1284.5 : 0 });
+const KINDS = [['Empty', {}], ['Whole dollars', { value: '360.00' }], ['A long amount', { value: '4,617,358.92' }], ['Only cents', { value: '0.85' }], ['Much more than last time', { value: '8,450.00', usual: 845 }], ['Over the limit', { value: '62,000.00', max: 50000 }]];
+KINDS.forEach(([t, o], i) => { const el = document.createElement('section'); el.className = 'kind'; el.innerHTML = `<h2 id="k${i}">${t}</h2><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="a${i + 1}" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-label="Amount, example: ${t.toLowerCase()}"></div><p class="read"></p>`; $('.kinds').append(el); wire(el, o); });
+$('.ui-segment').addEventListener('ui:change', (e) => { style = e.detail.value; all.forEach((s) => s(true)); });
+}
+</script>
+</body>
+</html>

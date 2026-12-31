@@ -85,3 +85,4 @@ First the list. A person opens in its place with All people to go back. The butt
 - [Networking tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/online-events/networking-tables.md): Round tables with topics and faces; press a free seat to join that video talk.
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
 - [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md): Find out who somebody is, what they do, who they report to and how to reach them.
+- Alternative to [Request and accept a meeting](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning/request-and-accept.md) in Event programme planning: Ask a person for one of the times you both have free. After the yes you both get a table.

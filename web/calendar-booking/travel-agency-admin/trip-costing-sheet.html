@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip costing sheet with markup</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+body { background: var(--surface); }
+h1, h2, h3, p { margin: 0; }
+.late { color: var(--bad); }
+.fig { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.quiet { color: var(--text-muted); }
+
+/* This option */
+.pg { max-width: 1240px; margin: 0 auto; padding: 28px 32px 56px; }
+.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; }
+h1 { font-size: 24px; line-height: 1.25; font-weight: var(--fw-strong); }
+h2 { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+.top .ui-field { width: 150px; }
+.sheet { min-width: 0; }
+.ln { display: grid; grid-template-columns: minmax(160px, 1fr) 116px 64px 88px 78px 88px; gap: 0 12px; align-items: center; min-height: 40px; border-bottom: 1px solid var(--line); }
+.ln > :nth-child(n+4) { text-align: right; }
+.hd { font-size: var(--fs-13); color: var(--text-muted); border-bottom-color: var(--line-press); min-height: 32px; } .hd > :nth-child(n+2) { text-align: right; }
+.gp { font-weight: var(--fw-strong); border-bottom: 0; padding-top: 14px; }
+.gp .fig { font-weight: var(--fw-strong); }
+.nm { min-width: 0; padding: 8px 0; overflow-wrap: anywhere; } .nm small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .nm small.old { color: var(--warn); }
+.f { display: flex; align-items: center; justify-content: flex-end; gap: 4px; color: var(--text-muted); font-size: var(--fs-13); }
+.f input { width: 88px; } .q input { width: 60px; } .f input.ui-input { text-align: right; }
+.both { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; margin-top: 16px; align-items: start; }
+.low { position: sticky; top: 28px; display: grid; gap: 32px; }
+.pbar { display: none; }
+.sums { display: grid; gap: 10px; margin: 0; } .sums div { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .sums dt { color: var(--text-muted); } .sums dd { margin: 0; font-variant-numeric: tabular-nums; }
+.sums .end { border-top: 1px solid var(--line-press); padding-top: 12px; } .sums .end dt { color: var(--text); font-weight: var(--fw-strong); }
+.sums .end input { width: 148px; font-size: var(--fs-20); font-weight: var(--fw-strong); text-align: right; }
+.sz { width: 100%; border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; } .sz th { font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); } .sz th, .sz td { text-align: right; padding: 9px 0; border-bottom: 1px solid var(--line); } .sz th:first-child, .sz td:first-child { text-align: left; } .sz .now td { font-weight: var(--fw-strong); }
+.lab { display: none; }
+@media (max-width: 860px) {
+  .pg { padding: 20px 16px 110px; } .both { grid-template-columns: minmax(0, 1fr); gap: 24px; } .low { position: static; order: 2; }
+  .pbar { display: flex; justify-content: space-between; align-items: center; position: fixed; inset: auto 0 0; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .hd { display: none; } .ln { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 12px; padding: 10px 0 12px; } .gp { padding-bottom: 0; }
+  .ln .nm { grid-column: 1 / 3; } .ln .pr { grid-column: 3; grid-row: 1; font-weight: var(--fw-strong); } .ln .co { display: none; } .gp .pr { grid-column: 3; } .gp > span:not(.nm):not(.pr) { display: none; }
+  .f { display: grid; justify-content: stretch; gap: 2px; text-align: left; } .f input, .q input { width: 100%; } .f > span:not(.lab) { display: none; } .lab { display: block; }
+}
+</style>
+</head>
+<body>
+<main class="pg">
+  <div class="top"><div><h1>What the Portugal trip costs</h1><p class="quiet" style="margin-top:4px">Marchetti family, 4 people, 10 to 18 April 2027</p></div>
+    <div class="ui-field"><label class="ui-label" for="rate">1 euro in dollars</label><input class="ui-input ui-input--num" id="rate" inputmode="decimal" value="1.65"></div></div>
+  <div id="old" style="margin-top:16px"></div>
+  <div class="both">
+  <div class="sheet" id="sheet"></div>
+  <div class="low">
+    <section aria-label="Price"><dl class="sums"><div><dt>You pay</dt><dd id="s1"></dd></div><div><dt>Markup</dt><dd id="s2"></dd></div><div id="adj"><dt>Rounded by you</dt><dd id="s3"></dd></div><div class="end"><dt><label for="final">Price for 4 people</label></dt><dd><input class="ui-input ui-input--num" id="final" inputmode="decimal"></dd></div><div><dt>Each</dt><dd id="s4"></dd></div><div><dt>Your margin</dt><dd id="s5"></dd></div></dl><p class="ui-small late" id="loss" style="margin-top:8px" hidden></p>
+      <div class="ui-row ui-row--wrap" style="margin-top:16px"><button class="ui-btn ui-btn--primary" id="save">Use this price in the offer</button><button class="ui-btn" id="reset" hidden>Back to the sum</button></div></section>
+    <section><h2>If more people come</h2><p class="quiet ui-small" style="margin-top:2px">Cars and guides cost the same for everybody, so each pays less.</p><table class="sz"><thead><tr><th>People</th><th>Price each</th><th>Your margin</th></tr></thead><tbody id="sizes"></tbody></table></section>
+  </div>
+  </div>
+</main>
+<div class="pbar" data-ui-foot><b id="b1"></b><span id="b2" class="quiet"></span></div>
+
+<script>
+/* ---- The same data in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, date: D } = ui;
+const usd = (n) => ui.money(Math.round(n)).replace(/\.00$/, '');
+const day = (iso, year = false) => D.text(D.fromIso(iso), year);
+const week = (iso) => `${D.fromIso(iso).toLocaleDateString('en-AU', { weekday: 'short' })} ${day(iso)}`;
+const own = (d) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const KIND = {
+  flight: ['Flights', own('<path d="M10 2.5c.9 0 1.4.9 1.4 2v3.2l6 3.6v1.6l-6-1.7v3.3l1.9 1.5v1.2L10 16.3l-3.3.9v-1.2l1.9-1.5v-3.3l-6 1.7v-1.6l6-3.6V4.5c0-1.1.5-2 1.4-2z"/>')],
+  stay: ['Stays', own('<path d="M2.5 15.5v-10M2.5 12.5h15v3M17.5 12.5v-1.5a2.5 2.5 0 0 0-2.5-2.5H9v4"/><circle cx="5.8" cy="9.5" r="1.4"/>')],
+  tour: ['Tours', icon('flag')],
+  ride: ['Trains and transfers', own('<rect x="4.5" y="3" width="11" height="11" rx="2.5"/><path d="M4.5 9.5h11M7 14l-1.5 3M13 14l1.5 3"/><path d="M7.5 11.8h.01M12.5 11.8h.01"/>')],
+};
+/* One family, one trip. Net prices in euros are turned into dollars at the rate of the trip */
+const RATE = 1.65;
+const TRIP = { name: 'Portugal by train', who: 'Marchetti family', lead: 'Helena Marchetti', mail: 'helena@marchetti.example', people: 4, from: '2027-04-10', to: '2027-04-18', nights: 8, budget: 16500 };
+const DAYS = [['2027-04-10', 'Lisbon'], ['2027-04-11', 'Lisbon'], ['2027-04-12', 'Lisbon'], ['2027-04-13', 'Porto'], ['2027-04-14', 'Porto'], ['2027-04-15', 'Lagos'], ['2027-04-16', 'Lagos'], ['2027-04-17', 'Lagos'], ['2027-04-18', 'Home']];
+/* net: price of one; qty: how many; per: what one is; mk: markup in percent */
+const ITEMS = [
+  { id: 'f1', kind: 'flight', day: 0, at: '6:40 am', name: 'Flights Sydney to Lisbon, back from Faro', net: 2180, cur: 'AUD', qty: 4, per: 'person', mk: 5 },
+  { id: 'r1', kind: 'ride', day: 0, at: '3:30 pm', name: 'Car from the airport', net: 48, cur: 'EUR', qty: 1, per: 'car', mk: 15 },
+  { id: 's1', kind: 'stay', day: 0, nights: 3, name: 'Casa do Largo, family room', net: 248, cur: 'EUR', qty: 3, per: 'night', mk: 18 },
+  { id: 't1', kind: 'tour', day: 1, at: '10:00 am', name: 'Old town walk with a guide', net: 180, cur: 'EUR', qty: 1, per: 'group', mk: 25 },
+  { id: 't2', kind: 'tour', day: 2, at: '9:00 am', name: 'Day in Sintra with a guide', net: 380, cur: 'EUR', qty: 1, per: 'group', mk: 25 },
+  { id: 'r2', kind: 'ride', day: 3, at: '9:39 am', name: 'Train Lisbon to Porto', net: 26, cur: 'EUR', qty: 4, per: 'person', mk: 15 },
+  { id: 's2', kind: 'stay', day: 3, nights: 2, name: 'Hotel Ribeira Nova, two rooms', net: 224, cur: 'EUR', qty: 2, per: 'night', mk: 18 },
+  { id: 't3', kind: 'tour', day: 4, at: '2:00 pm', name: 'Tile painting workshop', net: 38, cur: 'EUR', qty: 4, per: 'person', mk: 25 },
+  { id: 'r3', kind: 'ride', day: 5, at: '11:20 am', name: 'Flight Porto to Faro, car to Lagos', net: 72, cur: 'EUR', qty: 4, per: 'person', mk: 15 },
+  { id: 's3', kind: 'stay', day: 5, nights: 3, name: 'Quinta da Praia, garden suite', net: 262, cur: 'EUR', qty: 3, per: 'night', mk: 18 },
+  { id: 't4', kind: 'tour', day: 7, at: '10:30 am', name: 'Boat to the sea caves', net: 45, cur: 'EUR', qty: 4, per: 'person', mk: 25 },
+  { id: 'r4', kind: 'ride', day: 8, at: '8:00 am', name: 'Car to Faro airport', net: 80, cur: 'EUR', qty: 1, per: 'car', mk: 15 },
+];
+const cost = (i, rate = RATE) => i.net * i.qty * (i.cur === 'EUR' ? rate : 1);
+const price = (i, rate = RATE) => cost(i, rate) * (1 + i.mk / 100);
+const GUIDES = [
+  { id: 'ines', name: 'Inês Carvalho', av: 1, langs: ['English', 'French'], base: 'Lisbon', phone: '+351 210 555 014' },
+  { id: 'rui', name: 'Rui Tavares', av: 2, langs: ['English', 'German'], base: 'Porto', phone: '+351 220 555 031' },
+  { id: 'marta', name: 'Marta Figueira', av: 3, langs: ['English', 'Spanish'], base: 'Lisbon', phone: '+351 210 555 088' },
+  { id: 'diogo', name: 'Diogo Almeida-Santos', av: 4, langs: ['English'], base: 'Lagos', phone: '+351 282 555 046' },
+  { id: 'nuria', name: 'Núria Casals', av: 5, langs: ['English', 'French', 'Spanish'], base: 'Seville', phone: '+34 955 550 127' },
+  { id: 'tomas', name: 'Tomás Reyes', av: 6, langs: ['German', 'Spanish'], base: 'Seville', phone: '+34 955 550 163' },
+];
+const initials = (n) => n.split(/[\s-]+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+
+/* ---- This option ---- */
+let rate = RATE, fixed = null;
+const items = ITEMS.map((i) => ({ ...i }));
+const OLD = ui.state === 'old-rates' ? { s3: 'Price of 2026', t4: 'Price of 2026' } : {};
+if (ui.state === 'rounded') fixed = 15990;
+if (ui.state === 'loss') fixed = 14100;
+const two = (n) => ui.money(n, '');
+const num = (t) => { const n = parseFloat(String(t).replace(/[^\d.-]/g, '')); return isFinite(n) && n >= 0 ? n : null; };
+const sumOf = (l, fn) => l.reduce((s, i) => s + fn(i, rate), 0);
+const WHEN = (i) => i.nights ? `${day(DAYS[i.day][0])}, ${i.nights} nights` : i.id === 'f1' ? '10 and 18 Apr' : day(DAYS[i.day][0]);
+$('#sheet').innerHTML = `<div class="ln hd"><span>Service</span><span>Net price</span><span>Number</span><span>You pay, $</span><span>Markup, %</span><span>Price, $</span></div>${Object.entries(KIND).map(([k, [t]]) => `<div class="ln gp" data-g="${k}"><span class="nm">${t}</span><span></span><span></span><span class="fig gc"></span><span class="fig"></span><span class="fig pr"></span></div>${items.filter((i) => i.kind === k).map((i) => `<div class="ln" data-id="${i.id}"><span class="nm">${esc(i.name)}<small class="${OLD[i.id] ? 'old' : ''}">${OLD[i.id] ? `${OLD[i.id]}, not confirmed` : WHEN(i)}</small></span>
+  <span class="f"><span class="lab">Net, ${i.cur}</span><span>${i.cur === 'EUR' ? '€' : '$'}</span><input class="ui-input ui-input--sm ui-input--num" data-f="net" inputmode="decimal" value="${two(i.net)}" aria-label="Net price of ${esc(i.name)}, a ${i.per}, in ${i.cur === 'EUR' ? 'euros' : 'dollars'}"></span>
+  <span class="f q"><span class="lab">${i.per === 'person' ? 'People' : i.per === 'night' ? 'Nights' : 'Number'}</span><input class="ui-input ui-input--sm ui-input--num" data-f="qty" inputmode="numeric" value="${i.qty}" aria-label="Number of ${esc(i.name)}, by ${i.per}"></span>
+  <span class="fig co"></span><span class="f q"><span class="lab">Markup, %</span><input class="ui-input ui-input--sm ui-input--num" data-f="mk" inputmode="decimal" value="${i.mk}" aria-label="Markup on ${esc(i.name)}, percent"></span><span class="fig pr"></span></div>`).join('')}`).join('')}`;
+function calc() {
+  items.forEach((i) => { const r = $(`[data-id="${i.id}"]`); $('.co', r).textContent = two(cost(i, rate)); $('.pr', r).textContent = two(price(i, rate)); });
+  Object.keys(KIND).forEach((k) => { const l = items.filter((i) => i.kind === k), g = $(`[data-g="${k}"]`); $('.gc', g).textContent = two(sumOf(l, cost)); $('.pr', g).textContent = two(sumOf(l, price)); });
+  const c = sumOf(items, cost), p = sumOf(items, price), t = fixed ?? p, m = t - c;
+  $('#s1').textContent = ui.money(c); $('#s2').textContent = ui.money(p - c); $('#adj').hidden = fixed == null; $('#adj').style.display = fixed == null ? 'none' : ''; $('#s3').textContent = ui.money(t - p);
+  if (document.activeElement !== $('#final')) $('#final').value = ui.money(t);
+  $('#s4').textContent = ui.money(t / 4); $('#s5').innerHTML = `<b>${ui.money(m)}</b> <span class="${m < 0 ? 'late' : 'quiet'}">${(m / t * 100).toFixed(1)}%</span>`;
+  $('#b1').textContent = `Price ${ui.money(t)}`; $('#b2').textContent = `Margin ${ui.money(m)}`;
+  $('#loss').hidden = m >= 0; $('#loss').textContent = m < 0 ? `You lose ${ui.money(-m)} at this price.` : ''; $('#reset').hidden = fixed == null;
+  const extra = t / p;
+  $('#sizes').innerHTML = [4, 6, 8, 10].map((n) => { let cc = 0, pp = 0; items.forEach((i) => { const many = i.per === 'person' ? n / 4 : i.per === 'night' ? n / 4 : Math.ceil(n / (i.per === 'car' ? 4 : 10)); cc += cost(i, rate) * many; pp += price(i, rate) * many; }); pp *= extra; return `<tr class="${n === 4 ? 'now' : ''}"><td>${n}${n === 4 ? ' (now)' : ''}</td><td>${usd(pp / n)}</td><td>${usd(pp - cc)}</td></tr>`; }).join('');
+}
+$('#sheet').addEventListener('change', (e) => {
+  const f = e.target.dataset.f; if (!f) return; const i = items.find((x) => x.id === e.target.closest('.ln').dataset.id), n = num(e.target.value);
+  e.target.setAttribute('aria-invalid', String(n == null)); if (n == null) { ui.toast('Write a number, such as 248', { kind: 'bad' }); return; }
+  i[f] = f === 'qty' ? Math.round(n) : n; ui.write(e.target, f === 'net' ? two(n) : String(i[f])); calc();
+});
+$('#sheet').onkeydown = (e) => {
+  const f = e.target.dataset.f; if (!f || !['Enter', 'ArrowDown', 'ArrowUp'].includes(e.key)) return; e.preventDefault();
+  const col = $$(`[data-f="${f}"]`), n = col[col.indexOf(e.target) + (e.key === 'ArrowUp' || e.shiftKey ? -1 : 1)]; if (n) { n.focus(); n.select(); } else e.target.blur();
+};
+$('#rate').onchange = (e) => { const n = num(e.target.value); if (!n) { e.target.value = rate; return; } rate = n; ui.write(e.target, String(n)); calc(); };
+$('#final').onchange = (e) => { const n = num(e.target.value); if (!n) { e.target.value = ui.money(fixed ?? sumOf(items, price)); return; } fixed = Math.abs(n - sumOf(items, price)) < 0.005 ? null : n; e.target.blur(); ui.write(e.target, ui.money(n)); calc(); };
+$('#final').onkeydown = (e) => { if (e.key === 'Enter') e.target.blur(); };
+$('#reset').onclick = () => { fixed = null; calc(); $('#final').focus(); };
+$('#save').onclick = () => ui.toast(`The offer now says ${ui.money(fixed ?? sumOf(items, price))}`, { kind: 'good' });
+if (Object.keys(OLD).length) $('#old').innerHTML = `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">2 prices are from 2026</p><p>Ask Quinta da Praia and the boat company before you send the offer.</p></div><button class="ui-btn ui-btn--sm" id="raise">Add 5% to both</button></div>`;
+if ($('#raise')) $('#raise').onclick = () => { ['s3', 't4'].forEach((id) => { const i = items.find((x) => x.id === id); i.net = Math.round(i.net * 105) / 100; $(`[data-id="${id}"] [data-f="net"]`).value = two(i.net); const s = $(`[data-id="${id}"] small`); s.className = ''; s.textContent = '5% added, to be confirmed'; }); $('#old').innerHTML = ''; calc(); $('[data-id="s3"] [data-f="net"]').focus(); };
+calc();
+</script>
+</body>
+</html>

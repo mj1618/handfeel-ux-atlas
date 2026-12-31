@@ -72,6 +72,6 @@ Companies down, topics across; darker means reading more than usual. Press a top
 
 ## Often used with it
 
-[Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Sales signals: whom to contact now](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals.md), [Customer, company and lead lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md)
+[Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Sales signals: whom to contact now](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals.md), [Customer, company and lead lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [Account and success plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-success-plans.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=target-accounts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/target-accounts.json

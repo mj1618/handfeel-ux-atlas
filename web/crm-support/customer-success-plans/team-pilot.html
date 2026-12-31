@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilot with one real team</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; text-wrap: pretty; }
+h1:focus, h2:focus, [tabindex="-1"]:focus { outline: 0; }
+.pg { max-width: 1160px; margin-inline: auto; gap: 0; padding-block: var(--sp-6) var(--sp-16); }
+.hd { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .hd > div:first-child { flex: 1 1 420px; min-width: 0; }
+.hd h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; } .hd .who { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .hd .lead { color: var(--text-muted); margin-top: 4px; max-width: 70ch; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .late { color: var(--bad); font-weight: var(--fw-medium); }
+.rows { margin: 0; padding: 0; list-style: none; } .rows > li + li { border-top: 1px solid var(--line); }
+.done h1, .done h2 { margin: 0; }
+.fm { display: grid; gap: var(--sp-4); min-width: 0; }
+@media (max-width: 640px) { .pg { padding-top: var(--sp-4); } .hd h1 { font-size: 22px; line-height: 28px; } .hd__do { width: 100%; } .hd__do .ui-btn { flex: 1; } }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-12); margin-top: var(--sp-6); } .fig { display: grid; gap: 8px; } .fig b { font-size: 40px; line-height: 44px; letter-spacing: -.024em; font-variant-numeric: tabular-nums; } .fig b small { font-size: var(--fs-20); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); } .fig p { display: flex; justify-content: space-between; gap: 12px; font-size: var(--fs-13); color: var(--text-muted); } .fig .ui-progress { width: 100%; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3); margin-top: var(--sp-8); } .tb { margin-top: var(--sp-2); }
+.dots { display: inline-flex; gap: 4px; vertical-align: middle; } .dots i { width: 12px; height: 12px; border-radius: 3px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-field); } .dots .on { background: var(--primary); box-shadow: none; } .says { font-size: var(--fs-13); color: var(--text-muted); display: block; text-wrap: pretty; }
+#over .ui-choices { display: grid; gap: var(--sp-3); }
+@media (max-width: 640px) { .two { gap: var(--sp-5); } .fig b { font-size: 32px; line-height: 36px; } .fig b small { font-size: var(--fs-16); } .fig p { display: grid; gap: 0; } .bar .ui-tabs { margin-inline: -16px; width: calc(100% + 32px); } .bar > .ui-btn { width: 100%; } .tb { margin-inline: -16px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page pg"><div id="top"></div><div id="rest"><div class="bar"><div class="ui-tabs" role="tablist" aria-label="People in the pilot" id="tabs"></div><button class="ui-btn" id="ask"></button></div><div class="ui-tablewrap tb" id="tb"><table class="ui-table ui-table--reflow"><thead><tr><th>Person</th><th>Used last week</th><th>Would keep it</th><th class="is-num"><span class="ui-sr">Action</span></th></tr></thead><tbody></tbody></table></div></div></main>
+<dialog class="ui-dialog" id="over"><form><div class="ui-dialog__head"><h2 class="ui-dialog__title">How does the pilot end?</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body fm"><p id="sum"></p><div class="ui-choices" role="radiogroup" aria-label="Decision"></div><p class="ui-error" id="oe" hidden><i data-ui-icon="alert sm"></i><span>Choose one.</span></p></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary">Tell the team</button></div></form></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, toast, money, state, escape: h } = ui, D = ui.date;
+const is = (...s) => s.includes(state), dollars = (n) => money(n).replace(/\.00$/, '');
+const NOW = '2026-12-28';
+const day = (iso, year) => { const d = D.fromIso(iso); return `${'Sun Mon Tue Wed Thu Fri Sat'.split(' ')[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${year ? ` ${d.getFullYear()}` : ''}`; };
+const days = (a, b = NOW) => Math.round((D.fromIso(a) - D.fromIso(b)) / 864e5), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+/* customer: Northline Logistics. Us: Rosterly, staff rosters and timesheets */
+const PEOPLE = { dana: ['Dana Whitfield', 'DW', 5, 'Head of operations'], marcus: ['Marcus Oyelaran', 'MO', 2, 'Payroll manager'], priya: ['Priya Raman', 'PR', 3, 'IT lead'], joel: ['Joel Hartigan', 'JH', 6, 'Finance director'], mel: ['Mel Costa', 'MC', 1, 'Manager, Sunshine depot'], imogen: ['Imogen Kerr', 'IK', 4, 'Rosterly, account lead'], tom: ['Tom Adler', 'TA', 1, 'Rosterly, set-up'] };
+const OURS = ['imogen', 'tom'], first = (p) => PEOPLE[p][0].split(' ')[0];
+const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const options = (on, list = Object.keys(PEOPLE)) => list.map((p) => `<option value="${p}"${p === on ? ' selected' : ''}>${PEOPLE[p][0]}</option>`).join('');
+const jump = () => { const t = $('h1'); t.tabIndex = -1; t.focus({ preventScroll: true }); scrollTo(0, 0); };
+
+const N = 'Mel Costa|Aaron Fitzgerald|Bich Tran|Callum Reid|Deepa Nair|Elena Petrova|Farid Haddad|Grace Okonkwo|Hamish Boyd|Ines Carvalho|Jack Molloy|Kavita Desai|Liam O’Sullivan|Mina Park|Noah Papadopoulos|Olga Ivanova|Pete Dunstan|Quyen Le|Rosa Mendez|Sam Whitaker|Tariq Aziz|Uma Fernandes|Victor Lindqvist|Wendy Alexandropoulos-Montgomery'.split('|');
+const USED = [5, 5, 4, 0, 5, 3, 4, 5, 1, 5, 4, 5, 0, 5, 3, 4, 0, 5, 4, 3, 5, 0, 4, 5], KEEP = 'y y y - y y n y - y y y n y - y n y y - y - n y'.split(' '), SAY = { 0: 'Monday planning takes ten minutes now', 2: 'I see my shifts on the bus', 6: 'The app logs me out every day', 12: 'My phone is too old for it', 16: 'I would rather look at the board', 22: 'Swaps take too long to be approved', 11: 'No more calls on my day off' };
+const FIRST = is('first-week'), GOAL = is('goals-reached'), END = is('pilot-ended');
+const team = N.map((name, i) => ({ name, i, used: FIRST ? (i % 3 ? 0 : 2) : USED[i], keep: FIRST ? '-' : GOAL && KEEP[i] === '-' ? 'y' : KEEP[i], say: FIRST ? '' : SAY[i], did: '' })); if (GOAL) team[3].used = 4;
+const G = { used: 20, keep: 16 }; let tab = 'all', over = END ? 'on' : '';
+const SETS = { all: ['Everybody', () => true], idle: ['Not using it', (p) => !p.used], quiet: ['Not said yet', (p) => p.keep === '-'], against: ['Would not keep it', (p) => p.keep === 'n'] };
+const count = (k) => team.filter(SETS[k][1]).length, ENDS = { on: ['Go on with Altona', 'Next depot from Mon 18 January, 31 people'], fix: ['Fix first, two more weeks', 'Same team, ends Fri 29 January'], stop: ['Stop', 'Back to the old way from Mon 18 January'] };
+const top = () => {
+  const used = team.filter((p) => p.used).length, keep = team.filter((p) => p.keep === 'y').length;
+  $('#top').innerHTML = `<header class="hd"><div><p class="who">Rosterly pilot, Northline Logistics</p><h1>${over ? { on: 'Pilot ended: Altona is next', fix: 'Pilot goes on until Fri 29 January', stop: 'Pilot stopped' }[over] : 'Sunshine depot, 24 people'}</h1><p class="lead">${over ? `${{ on: 'Altona starts on Mon 18 January. Sunshine keeps its rosters.', fix: 'The team knows what is being fixed.', stop: 'The team goes back to the old way on Mon 18 January.' }[over]}` : FIRST ? 'Week 1 of 6. We ask who would keep it in week 3.' : `Week 4 of 6, ends Fri 15 January.`}</p></div><div class="hd__do ui-row">${over ? '<button class="ui-btn" id="re">Change the decision</button>' : `<button class="ui-btn${used >= G.used && keep >= G.keep ? ' ui-btn--primary' : ''}" id="end">End the pilot</button>`}</div></header>
+  <div class="two">${[['use it every week', used, G.used], ['would keep it', keep, G.keep]].map(([t, n, g]) => `<div class="fig"><span>${t[0].toUpperCase() + t.slice(1)}</span><b>${n} <small>of ${team.length}</small></b><progress class="ui-progress ui-progress--thick" max="${team.length}" value="${n}" aria-label="${n} of ${team.length} ${t}"></progress><p><span>Goal ${g}</span><span>${n >= g ? 'Reached' : `${g - n} to go`}</span></p></div>`).join('')}</div>`;
+  if ($('#end')) $('#end').onclick = (e) => ending(e.currentTarget); if ($('#re')) $('#re').onclick = (e) => ending(e.currentTarget);
+};
+const ending = (by) => { const used = team.filter((p) => p.used).length, keep = team.filter((p) => p.keep === 'y').length; $('#sum').textContent = `${used} of 24 use it (goal ${G.used}). ${keep} would keep it (goal ${G.keep}).`; $('#over .ui-choices').innerHTML = Object.entries(ENDS).map(([k, [t, s]]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="e" value="${k}"${k === over ? ' checked' : ''}><span class="ui-choice__text"><b>${t}</b><span class="ui-small ui-muted">${s}</span></span></label>`).join(''); $('#oe').hidden = true; ui.open('over', by); };
+$('#over form').onsubmit = (e) => { e.preventDefault(); const v = e.target.e.value; $('#oe').hidden = !!v; if (!v) return; over = v; ui.close('over'); top(); rows(); jump(); toast('24 people are told by email', { kind: 'good' }); };
+const FACE = (p) => `<span class="ui-avatar ui-avatar--sm ui-avatar--${p.i % 6 + 1}" aria-hidden="true">${p.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>`;
+const rows = () => {
+  const list = team.filter(SETS[tab][1]).sort((a, b) => tab === 'all' ? (a.used ? 1 : 0) - (b.used ? 1 : 0) || (a.keep === '-' ? 0 : 1) - (b.keep === '-' ? 0 : 1) || a.i - b.i : a.i - b.i);
+  $('#tb tbody').innerHTML = list.map((p) => `<tr><td data-m="title"><span class="ui-person">${FACE(p)}<span class="ui-two ui-two--wrap"><span>${h(p.name)}</span>${p.say ? `<small>“${h(p.say)}”</small>` : ''}</span></span></td><td data-m="meta"><span class="dots" role="img" aria-label="${many(p.used, 'day')}">${[0, 1, 2, 3, 4].map((d) => `<i class="${d < p.used ? 'on' : ''}"></i>`).join('')}</span> <span class="quiet">${p.used ? many(p.used, 'day') : 'Not at all'}</span></td><td data-m="meta-end">${p.keep === 'y' ? 'Yes' : p.keep === 'n' ? 'No' : '<span class="quiet">Not said</span>'}</td><td class="is-num" data-m="end">${p.did ? `<span class="quiet">${p.did}</span>` : over ? '' : !p.used ? `<button class="ui-btn ui-btn--sm" data-p="${p.i}" aria-label="Offer help to ${h(p.name)}">Offer help</button>` : p.keep === '-' && !FIRST ? `<button class="ui-btn ui-btn--sm" data-p="${p.i}" aria-label="Ask ${h(p.name)}">Ask</button>` : ''}</td></tr>`).join('') || `<tr><td colspan="4" data-m="title"><span class="quiet">Nobody.</span></td></tr>`;
+  $$('[data-p]').forEach((b) => b.onclick = () => { const p = team[b.dataset.p]; p.did = p.used ? 'Asked today' : 'Mel calls today'; const i = $$('[data-p]').indexOf(b); rows(); ($$('[data-p]')[i] || $('#ask')).focus({ preventScroll: true }); toast(`${p.name}: ${p.did.toLowerCase()}`, { action: 'Undo', onAction() { p.did = ''; rows(); } }); });
+  const q = team.filter((p) => p.keep === '-' && !p.did); $('#ask').hidden = FIRST || !!over || !q.length; $('#ask').textContent = `Ask the ${q.length} who have not said`;
+};
+$('#tabs').innerHTML = Object.entries(SETS).map(([k, [t]]) => `<button class="ui-tab" role="tab" aria-controls="tb" data-value="${k}">${t} <span class="ui-tab__n">${count(k)}</span></button>`).join('');
+$('#tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; rows(); });
+$('#ask').onclick = () => { const q = team.filter((p) => p.keep === '-' && !p.did); q.forEach((p) => p.did = 'Asked today'); rows(); $('[role=tab][aria-selected=true]').focus({ preventScroll: true }); toast(`Asked ${many(q.length, 'person', 'people')}: “Would you keep it?”`, { kind: 'good', action: 'Undo', onAction() { q.forEach((p) => p.did = ''); rows(); } }); };
+top(); rows();
+}
+</script>
+</body>
+</html>

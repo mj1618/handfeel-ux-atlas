@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handout layout (slides per page)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+body { margin: 0; background: var(--bg); } h1, h2, h3, p, ul, ol { margin: 0; } p { text-wrap: pretty; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+/* a slide: every size is a part of its width, so the same slide works large and small */
+.slide { container-type: inline-size; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--line); border-radius: 4px; text-align: left; }
+.slide .in { position: absolute; inset: 0; padding: 6cqw 7cqw; display: flex; flex-direction: column; gap: 3cqw; }
+.slide .st { font-size: 5cqw; line-height: 1.15; font-weight: 650; letter-spacing: -.015em; text-wrap: balance; }
+.slide ul { list-style: none; padding: 0; display: grid; gap: 1.6cqw; font-size: 3cqw; line-height: 1.3; }
+.slide .big { font-size: 13cqw; line-height: 1; font-weight: 650; letter-spacing: -.03em; color: var(--accent); }
+.slide.is-cover .in { justify-content: center; } .slide.is-cover .st { font-size: 7.5cqw; }
+.slide .bars { flex: 1; min-height: 0; display: flex; gap: 3cqw; align-items: stretch; font-size: 2.4cqw; line-height: 1.3; text-align: center; font-variant-numeric: tabular-nums; }
+.slide .bars > span { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: .6cqw; } .slide .bars i { display: block; border-radius: .5cqw .5cqw 0 0; background: color-mix(in oklab, var(--accent) 28%, var(--surface)); } .slide .bars .top i { background: var(--accent); } .slide .bars .top b { color: var(--accent); }
+/* this option */
+.wrap { display: grid; grid-template-columns: 320px minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; } .set { background: var(--surface); border-right: 1px solid var(--line); padding: 28px 24px; display: grid; gap: 24px; align-content: start; } h1 { font-size: var(--fs-20); line-height: 28px; }
+.lay { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 8px; border: 0; padding: 0; margin: 0; min-width: 0; } .lay legend { font-size: var(--fs-13); font-weight: var(--fw-medium); padding: 0; margin-bottom: 8px; }
+.lay label { position: relative; display: grid; grid-template-rows: 1fr auto; gap: 6px; justify-items: center; padding: 10px 4px 8px; border-radius: var(--r-md); cursor: pointer; text-align: center; font-size: var(--fs-13); line-height: 18px; } .lay label:hover { background: var(--wash-1); } .lay input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .lay label:has(:checked) { background: var(--wash-accent); box-shadow: 0 0 0 2px var(--accent); font-weight: 600; } .lay label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; }
+.ic { align-self: center; width: 54px; height: 76px; background: var(--surface); box-shadow: 0 0 0 1px var(--line-field); padding: 6px; display: grid; gap: 4px; box-sizing: border-box; align-content: start; } .ic b { background: color-mix(in oklab, var(--text) 45%, var(--surface)); border-radius: 1px; min-height: 0; } .ic u { background: repeating-linear-gradient(var(--line-field) 0 1px, transparent 1px 4px); }
+.opts { display: grid; gap: 4px; } .sum { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; margin-top: 8px; }
+.desk { padding: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 420px)); gap: 28px; justify-content: center; align-content: start; } .desk .cap { font-size: var(--fs-13); color: var(--text-muted); text-align: center; margin-top: 8px; }
+.sheet { container-type: inline-size; aspect-ratio: 210 / 297; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 1px 6px color-mix(in oklab, var(--text) 10%, transparent); padding: 0; } .sheet .pg { box-sizing: border-box; width: 100%; height: 141.4cqw; padding: 6cqw 7cqw 5cqw; display: flex; flex-direction: column; gap: 3.5cqw; } .sheet .hd, .sheet .ft { display: flex; justify-content: space-between; font-size: 2cqw; line-height: 1.4; } .grid { flex: 1; min-height: 0; display: grid; gap: 4cqw; align-content: space-between; } .cell { min-width: 0; } .cell .slide { border-radius: 0; box-shadow: 0 0 0 1px var(--line-field); } .cell .no { font-size: 1.9cqw; line-height: 1.5; text-align: center; margin-top: .8cqw; }
+.g1 { align-content: start; gap: 5cqw; } .g1 .words { font-size: 2.7cqw; line-height: 1.55; } .g2 { justify-content: center; grid-template-columns: 84%; align-content: space-evenly; } .g3 .cell { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0 4cqw; } .g3 .no { grid-column: 1; } .lines { grid-column: 2; background: repeating-linear-gradient(transparent 0 3.35cqw, var(--line-field) 3.35cqw calc(3.35cqw + 1px)); grid-row: 1 / 3; min-height: 36.900cqw; } .g4, .g6 { grid-template-columns: 1fr 1fr; } .g4 { gap: 2cqw 5cqw; padding-inline: 3cqw; } .g9 { grid-template-columns: repeat(3, 1fr); gap: 1.2cqw 3cqw; padding-inline: 5cqw; }
+.sheet.is-bw .slide { filter: grayscale(1); } .sheet { --ink: color-mix(in oklab, var(--accent) 35%, var(--text)); } .sheet .big, .sheet .bars .top b { color: var(--ink) !important; } .sheet .bars .top i { background: var(--ink) !important; } .land .sheet { aspect-ratio: 297 / 210; } .land .pg { height: 70.7cqw; padding: 4cqw 5cqw 3cqw; gap: 2.4cqw; } .land .hd, .land .ft { font-size: 1.5cqw; } .land .no { font-size: 1.4cqw; margin-top: .5cqw; } .desk.land { grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 620px)); }
+.foot { position: sticky; bottom: 0; } .err { color: var(--bad); }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding-bottom: 76px; } .set { border-right: 0; border-bottom: 1px solid var(--line); padding: 20px 16px; gap: 20px; } .lay { display: flex; overflow-x: auto; padding: 4px; margin: -4px; } .lay legend { float: left; } .lay label { flex: 0 0 88px; } .desk { padding: 20px 16px; } .foot { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); z-index: 2; } .opts label { min-height: 44px; } }
+@media print { body, .wrap, .desk { background: none; display: block; padding: 0; } .set, .cap { display: none !important; } .sheet { width: 210mm; box-shadow: none; break-after: page; } .land .sheet { width: 297mm; } }
+</style>
+</head>
+<body>
+<style id="paper"></style>
+<main class="wrap">
+  <form class="set" id="set"><h1>Print a handout</h1>
+    <fieldset class="lay" id="lay"><legend class="ui-sr">Slides on each page</legend></fieldset>
+    <div class="ui-field"><label class="ui-label" for="which">Slides <span class="ui-label__hint">All, or such as 1, 3-5</span></label><input class="ui-input" id="which" value="All" aria-describedby="werr"><p class="ui-error" id="werr" hidden></p></div>
+    <div class="opts"><label class="ui-choice"><input class="ui-check" type="checkbox" id="num" checked><span>Slide numbers</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="bw"><span>Black and white</span></label></div>
+    <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="print"></button></div>
+  </form>
+  <section class="desk" id="desk" aria-label="What comes out of the printer"></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const DECK = [
+  { k: 'cover', t: 'Q4 sales review', b: ['Harrow Homewares, 28 December 2026'], n: 'Welcome everyone. Fifteen minutes, then two decisions.' },
+  { k: 'figure', t: 'Sales grew 16% to $824,000', f: '$824,000', b: ['Up from $710,000 in the third quarter', '9,240 orders, $89 on average'], n: 'The growth is all online. Stores stayed level.' },
+  { k: 'chart', t: 'November was our best month yet', d: [['Jul', 228], ['Aug', 236], ['Sep', 246], ['Oct', 241], ['Nov', 302], ['Dec', 281]], n: 'The sale week brought in $96,000 of the $302,000.' },
+  { k: 'text', t: 'Three products made half the sales', b: ['Table lamps, $168,000', 'Linen sets, $141,000', 'Stoneware, $104,000'], n: 'We ran out of lamps for six days in December.' },
+  { k: 'figure', t: 'One order in nine arrived late', f: '1 in 9', b: ['1,027 late orders, most of them in December', 'Packing took two days longer than usual'], n: 'This is the slide to talk about. Pause after the number.' },
+  { k: 'text', t: 'What we change in January', b: ['A second packing shift, Monday to Thursday', 'A second courier for Queensland and WA', 'Lamps ordered eight weeks ahead'], n: 'The packing shift costs $6,200 a month.' },
+  { k: 'figure', t: 'The goal for Q1 is $760,000', f: '$760,000', b: ['Fewer than 1 late order in 30', 'Refunds below 2% of sales'], n: 'Q1 is always quieter. Last year it was $655,000.' },
+  { k: 'cover', t: 'Two decisions for today', b: ['1. Start the packing shift on 4 January', '2. Sign with the second courier'], n: 'Ask for a yes or no on each.' }];
+const slide = (i) => { const d = DECK[i], li = d.b ? `<ul>${d.b.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''; return `<div class="slide is-${d.k}"><div class="in"><div class="st">${esc(d.t)}</div>${d.f ? `<div class="big">${d.f}</div>` : ''}${d.d ? `<div class="bars" role="img" aria-label="Sales by month in thousands of dollars: ${d.d.map((x) => x.join(' ')).join(', ')}">${d.d.map(([m, v]) => `<span${v > 300 ? ' class="top"' : ''}><b>${v}</b><i style="height:${Math.round(v / 302 * 72)}%"></i>${m}</span>`).join('')}</div>` : ''}${li}</div></div>`; };
+const LAY = [[1, 'With notes', '<b style="height:24px"></b><u style="height:32px"></u>', ''], [2, '2', '<b style="height:28px"></b><b style="height:28px"></b>', ''], [3, '3 and lines', '<b></b><u></u><b></b><u></u><b></b><u></u>', 'grid-template-columns:1fr 1fr;grid-auto-rows:16px'], [4, '4', '<b></b>'.repeat(4), 'width:76px;height:54px;grid-template-columns:1fr 1fr;grid-auto-rows:19px'], [6, '6', '<b></b>'.repeat(6), 'grid-template-columns:1fr 1fr;grid-auto-rows:16px'], [9, '9', '<b></b>'.repeat(9), 'width:76px;height:54px;grid-template-columns:repeat(3,1fr);grid-auto-rows:11px']];
+const NOTES = ['Thank you for coming. We have fifteen minutes and two decisions to make at the end.', 'All of the growth came from the online shop, which now makes 71% of our sales. The stores stayed level.', 'The sale week from 23 November brought in $96,000 of the $302,000. December was still our second best month.', 'Lamps alone made one dollar in five. We ran out of them for six days in December, and we want to avoid that next year.', 'Most late orders were packed late, not driven late. Packing took two days longer than usual in the four weeks before Christmas.', 'The extra shift costs $6,200 a month. We think it pays for itself through fewer refunds.', 'The first quarter is always quieter. Last year it was $655,000, so this is 16% more.', 'We need a yes or a no on each of these two today.'];
+let per = ({ 'with-notes': 1, 'nine-on-a-page': 9 })[ui.state] || 3, picked = DECK.map((_, i) => i);
+$('#lay').innerHTML += LAY.map(([n, t, ic, s]) => `<label><input type="radio" name="per" value="${n}" ${n === per ? 'checked' : ''} aria-label="${n === 1 ? '1 slide with your notes' : n === 3 ? '3 slides with lines to write on' : n + ' slides'}"><span class="ic" style="${s}" aria-hidden="true">${ic}</span><span aria-hidden="true">${t}</span></label>`).join('');
+const cell = (i) => `<div class="cell">${slide(i)}${$('#num').checked ? `<p class="no">${i + 1}</p>` : ''}${per === 3 ? '<div class="lines"></div>' : ''}${per === 1 ? '' : ''}</div>${per === 1 ? `<p class="words">${esc(NOTES[i])}</p>` : ''}`;
+const read = (t) => { t = t.trim().toLowerCase(); if (!t || t === 'all') return DECK.map((_, i) => i); const out = []; for (const p of t.split(/[,;\s]+(?=\d)/)) { const m = p.trim().match(/^(\d+)(?:\s*(?:-|–|to)\s*(\d+))?,?$/); if (!m) return null; const a = +m[1], b = +(m[2] || m[1]); if (!a || a > b || b > 8) return null; for (let i = a; i <= b; i++) if (!out.includes(i - 1)) out.push(i - 1); } return out; };
+const draw = () => { const pages = []; for (let i = 0; i < picked.length; i += per) pages.push(picked.slice(i, i + per)); const n = pages.length; const land = per === 4 || per === 9; $('#desk').classList.toggle('land', land); $('#paper').textContent = `@page { size: A4 ${land ? 'landscape' : 'portrait'}; margin: 0; }`; $('#desk').innerHTML = pages.map((p, k) => `<figure style="margin:0"><div class="ui-paper sheet${$('#bw').checked ? ' is-bw' : ''}" style="padding:0;max-width:none;min-height:0"><div class="pg"><div class="hd"><span>Q4 sales review</span><span>28 December 2026</span></div><div class="grid g${per}">${p.map(cell).join('')}</div><div class="ft"><span>Harrow Homewares</span><span>${k + 1}</span></div></div></div><figcaption class="cap">Page ${k + 1} of ${n}</figcaption></figure>`).join(''); const t = `Print ${n} ${n === 1 ? 'page' : 'pages'}`; if ($('#print').textContent !== t) $('#print').textContent = t; };
+$('#lay').onchange = (e) => { per = +e.target.value; draw(); ui.say($('#print').textContent.replace('Print ', '')); }; $('#num').onchange = $('#bw').onchange = draw;
+const check = () => { const v = read($('#which').value), er = $('#werr'); $('#which').toggleAttribute('aria-invalid', !v); if (!v) { $('#which').setAttribute('aria-invalid', 'true'); er.innerHTML = `${ui.icon('alert', 'sm')}<span>There are 8 slides. Write 2, 4-6 or All.</span>`; er.hidden = false; return false; } er.hidden = true; if (v.join() !== picked.join()) { picked = v; draw(); } return true; };
+$('#which').onchange = check; $('#set').onsubmit = (e) => { e.preventDefault(); if (check()) window.print(); else $('#which').focus(); };
+if (ui.state === 'black-and-white') $('#bw').checked = true; if (ui.state === 'some-slides') { $('#which').value = '2, 5-7'; picked = [1, 4, 5, 6]; } if (ui.state === 'slide-not-found') { $('#which').value = '7-12'; check(); }
+draw(); { const lay = $('#lay'), on = $(':checked', lay).closest('label').getBoundingClientRect(), box = lay.getBoundingClientRect(); lay.scrollLeft += on.left - box.left - box.width / 2 + on.width / 2; }
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI as second marker: you mark first, then see only where it differs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+body { background: var(--surface); }
+h1, h2, h3, p { margin: 0; }
+.quiet { color: var(--text-muted); } .late { color: var(--bad); }
+.fig { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.letter { display: grid; gap: 12px; font-size: 15px; line-height: 1.65; }
+.letter mark { background: none; color: inherit; font-weight: inherit; text-decoration: none; box-shadow: none; border: 0; }
+
+/* This option */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 24px; border-bottom: 1px solid var(--line); flex-wrap: wrap; } .top h1 { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 500px; height: calc(100dvh - 61px); }
+.txt { overflow: auto; padding: 28px 40px 48px; } .txt > div { max-width: 60ch; margin: 0 auto; }
+.letter mark.is-on { background: var(--wash-accent); border-bottom: 2px solid var(--accent); }
+.side { border-left: 1px solid var(--line); overflow: auto; padding: 20px 24px 28px; }
+.side h2 { font-size: var(--fs-20); font-weight: var(--fw-strong); text-wrap: balance; }
+.c { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; gap: 8px; } .c h3 { font-size: var(--fs-14); font-weight: var(--fw-strong); }
+.c .ui-segment { width: 100%; } .c .ui-segment button { flex: 1; padding-inline: 4px; }
+.c .say { font-size: var(--fs-13); color: var(--text-muted); min-height: 20px; }
+.same { grid-template-columns: 90px minmax(0, 1fr) auto; align-items: baseline; }
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .vs div { padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--r-md); } .vs small { font-size: var(--fs-13); color: var(--text-muted); display: block; } .vs b { font-size: var(--fs-16); }
+.go { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px; } .go b { font-size: var(--fs-20); font-variant-numeric: tabular-nums; }
+.pat { max-width: 720px; margin: 0 auto; padding: 32px; } .pat h2 { font-size: 24px; line-height: 1.25; font-weight: var(--fw-strong); text-wrap: balance; }
+@media (max-width: 1000px) { .two { display: block; height: auto; } .txt { overflow: visible; padding: 20px 16px; } .side { border-left: 0; border-top: 1px solid var(--line); padding: 20px 16px 110px; overflow: visible; } .go { position: fixed; inset: auto 0 0; background: var(--surface); border-top: 1px solid var(--line); padding: 10px 16px; margin: 0; z-index: 4; } .top { padding: 10px 16px; } .pat { padding: 20px 16px; } }
+</style>
+</head>
+<body>
+<header class="top"><h1 id="name"></h1><span class="quiet" id="pos"></span></header>
+<div id="view"></div>
+
+<script>
+/* ---- The same data in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+/* One piece of work in one class: Year 9 English, 22 students */
+const WORK = 'Letter to the council: should High Street be closed to cars?';
+const LEVELS = ['Not yet', 'Partly', 'Good', 'Excellent'];
+/* x: how much it counts; say: what each level looks like, lowest first */
+const CRIT = [
+  { id: 'o', name: 'Opinion', x: 1, say: ['No opinion, or it is hard to find', 'There is an opinion, but it changes on the way', 'One clear opinion from start to end', 'A clear opinion and a request the council can act on'] },
+  { id: 'r', name: 'Reasons', x: 2, say: ['No reasons, or only “because I think so”', 'One or two reasons without an example', 'Three reasons, most with an example', 'Three reasons with facts, and an answer to the other side'] },
+  { id: 's', name: 'Order', x: 1, say: ['Ideas come as they come', 'Paragraphs, but some hold several ideas', 'One idea in each paragraph', 'Each paragraph leads to the next'] },
+  { id: 'l', name: 'Language', x: 1, say: ['Mistakes make it hard to understand', 'Many mistakes, or not the tone of a letter', 'Few mistakes, polite tone', 'Almost no mistakes, and words that persuade'] },
+];
+/* In the letters, [r1|words] marks a place that shows something about a criterion */
+const LETTERS = {
+  leila: { name: 'Leila Haddad-Moreau', av: 1, last: 15, text: ['Dear Councillors,', '[o1|High Street should be closed to cars between ten and four.] I walk there every day after school, and I think it would be better for everybody.', 'First, [r1|my uncle’s bakery sells more on market days, when no cars are allowed]. People stop, look and buy. [r2|We counted in class: 212 people walked past in one hour, and only 31 cars stopped.]', 'Some shop owners say that customers need to park close by. That is true for heavy things, [r3|but the car park in Mill Lane is three minutes away and half empty].', '[s1|Also buses are good.] [l1|Their are] more of them now than before.', '[o2|So please try it for one summer] and ask the shops again in September.', 'Yours faithfully,\nLeila'],
+    ai: { o: [4, 'Says what she wants in the first line and ends with one clear request.', ['o1', 'o2']], r: [4, 'Three reasons, one with numbers of her own, and she answers the shop owners.', ['r1', 'r2', 'r3']], s: [2, 'The paragraph about buses does not belong to the one before or after it.', ['s1'], 'It could also be a fourth reason that was not finished.'], l: [3, 'Polite tone. One mix-up of “their” and “there”.', ['l1']] },
+    note: 'You counted the people in the street yourself, and that is the strongest part of your letter. Next time, finish the thought about the buses or leave it out.' },
+  jonas: { name: 'Jonas Petrov', av: 2, last: 13, text: ['Dear Council,', '[o1|Cars should stay in High Street, but maybe not all the time.] My grandmother has a bad knee and [r1|she can not walk from the car park to the chemist]. If you close the street she has to ask somebody to go for her.', '[r2|Everybody knows that shops need cars.] If people can not park they will go to the big shopping centre, [s1|and then the shops close and nobody is happy].', '[o2|Maybe you could close it on Sundays.] [l1|I dont think that would hurt anyone.]', 'Thank you for reading,\nJonas'],
+    ai: { o: [2, 'Starts by keeping the cars and ends by closing the street on Sundays.', ['o1', 'o2'], 'You may also read it as a fair compromise.'], r: [2, 'The reason about his grandmother is good. “Everybody knows” is not a reason.', ['r1', 'r2']], s: [3, 'One idea in each paragraph, and an ending.', ['s1']], l: [3, 'Polite. An apostrophe is missing in “dont”.', ['l1']] },
+    note: 'The part about your grandmother shows the council a real person. Give your second reason a fact too, and say in one line what you want them to do.' },
+  aisha: { name: 'Aisha Ramanathan', av: 3, last: 17, text: ['Dear Councillors,', '[o1|I am writing to ask you to keep High Street open for buses and bicycles only.]', '[r1|My mother drives bus 14 and is late every afternoon because of parked cars.] [r2|The timetable says six minutes for High Street; last week it took eleven.] For people who need a car, [r3|the eight parking places for disabled drivers could stay in Church Lane].', '[s1|If the bus is on time, more people take it, and then even fewer cars come.]', '[o2|Please test it from March to May.]', 'Yours faithfully,\nAisha'],
+    ai: { o: [4, 'One request, said at the start and again at the end with dates.', ['o1', 'o2']], r: [4, 'Reasons with times she checked, and a thought for people who need a car.', ['r1', 'r2', 'r3']], s: [4, 'Each paragraph follows from the one before.', ['s1']], l: [4, 'No mistakes found, and the tone fits.', []] },
+    note: 'Everything a council needs is in this letter: what, why, and when. The minutes you compared make it hard to say no.' },
+};
+const ORDER = ['leila', 'jonas', 'aisha'];
+const FULL = CRIT.reduce((n, c) => n + 4 * c.x, 0);
+const sum = (m) => CRIT.reduce((n, c) => n + (m[c.id] || 0) * c.x, 0);
+const words = (s) => s.text.join(' ').replace(/\[\w+\|/g, '').split(/\s+/).length;
+/* Draws a letter; q(key, words) gives the markup of a marked place */
+const letter = (s, q = (k, w) => w) => `<div class="letter">${s.text.map((p) => `<p>${esc(p).replace(/\n/g, '<br>').replace(/\[(\w+)\|(.*?)\]/g, (_, k, w) => q(k, w))}</p>`).join('')}</div>`;
+const quote = (s, k) => (s.text.join(' ').match(new RegExp(`\\[${k}\\|(.*?)\\]`)) || [])[1];
+const initials = (n) => n.split(/[\s-]+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+const first = (s) => s.name.split(' ')[0];
+
+/* ---- This option ---- */
+let at = 0, step = 'mark';
+const mine = [{}, {}, {}], solved = [{}, {}, {}];
+const set0 = { default: { o: 4, r: 3, s: 3, l: 3 }, same: { o: 4, r: 4, s: 2, l: 3 } }[ui.state];
+if (set0) { mine[0] = { ...set0 }; step = 'compare'; }
+const S = () => LETTERS[ORDER[at]], M = () => mine[at], AI = (id) => S().ai[id][0];
+let diff = [];
+const find = () => { diff = CRIT.filter((c) => M()[c.id] !== AI(c.id)).map((c) => ({ id: c.id, mine: M()[c.id] })); };
+if (step === 'compare') find();
+const openD = () => diff.filter((d) => !solved[at][d.id]);
+function draw() {
+  const s = S(); $('#name').textContent = s.name; $('#pos').textContent = `Letter to the council, ${at + 1} of 22`;
+  const cur = step === 'compare' && openD()[0], keys = cur ? S().ai[cur.id][2] : [];
+  $('#view').innerHTML = `<div class="two"><section class="txt" tabindex="0" aria-label="The letter"><div>${letter(s, (k, w) => `<mark class="${keys.includes(k) ? 'is-on' : ''}">${w}</mark>`)}</div></section><main class="side">${step === 'mark' ? marking() : comparing()}</main></div>`;
+}
+const marking = () => `<h2>Your marks</h2><p class="quiet" style="margin-top:4px">The AI has read the letter too. You see its marks after yours.</p>${CRIT.map((c) => `<section class="c"><h3 id="h${c.id}">${c.name} <span class="quiet" style="font-weight:400">of ${c.x * 4}</span></h3><div class="ui-segment" role="group" aria-labelledby="h${c.id}" data-c="${c.id}">${LEVELS.map((l, i) => `<button aria-pressed="${M()[c.id] === i + 1}" data-value="${i + 1}">${l}</button>`).join('')}</div><p class="say">${M()[c.id] ? esc(c.say[M()[c.id] - 1]) : ''}</p></section>`).join('')}<div class="go" data-ui-foot><b id="tot">${sum(M())} of ${FULL}</b><button class="ui-btn ui-btn--primary" id="cmp">Compare</button></div>`;
+function comparing() {
+  const o = openD(), s = S();
+  return `<h2 id="ch" tabindex="-1">${!diff.length ? 'Same marks for all four' : o.length ? `${o.length === 1 ? 'One mark is' : `${o.length} marks are`} different` : 'All settled'}</h2>${CRIT.map((c) => {
+    const d = diff.find((x) => x.id === c.id), ai = s.ai[c.id];
+    if (d && !solved[at][c.id]) return `<section class="c" data-d="${c.id}"><h3>${c.name}</h3><div class="vs"><div><small>You</small><b>${LEVELS[d.mine - 1]}</b> <span class="fig quiet">${d.mine * c.x}</span></div><div><small>AI</small><b>${LEVELS[ai[0] - 1]}</b> <span class="fig quiet">${ai[0] * c.x}</span></div></div><p>${esc(ai[1])}${ai[3] ? ` <span class="quiet">${esc(ai[3])}</span>` : ''}</p><div class="ui-row ui-row--wrap"><button class="ui-btn" data-keep="${c.id}">Keep ${LEVELS[d.mine - 1].toLowerCase()}</button><button class="ui-btn" data-take="${c.id}">Change to ${LEVELS[ai[0] - 1].toLowerCase()}</button></div></section>`;
+    return `<section class="c same"><h3>${c.name}</h3><span>${LEVELS[M()[c.id] - 1]} <span class="quiet">${!d ? 'both' : solved[at][c.id] === 'keep' ? 'you kept yours' : 'you changed it'}</span></span><span class="fig quiet">${M()[c.id] * c.x} of ${c.x * 4}</span></section>`;
+  }).join('')}<div class="go" data-ui-foot><b>${sum(M())} of ${FULL}</b><button class="ui-btn ${o.length ? '' : 'ui-btn--primary'}" id="next" ${o.length ? 'aria-disabled="true"' : ''}>Save and next student</button></div>`;
+}
+$('#view').addEventListener('ui:change', (e) => { const g = e.target.closest('[data-c]'); if (!g) return; const c = CRIT.find((x) => x.id === g.dataset.c); M()[c.id] = +e.detail.value; $('.say', g.parentElement).textContent = c.say[e.detail.value - 1]; $('#tot').textContent = `${sum(M())} of ${FULL}`; });
+$('#view').onclick = (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'cmp') { const o = CRIT.find((c) => !M()[c.id]); if (o) { ui.toast(`Mark ${o.name} first`, { kind: 'bad' }); $(`[data-c="${o.id}"] button`).focus(); return; } find(); step = 'compare'; draw(); $('#ch').focus({ preventScroll: true }); if (innerWidth <= 1000) $('.side').scrollIntoView(); ui.settle($('.side')); return; }
+  const id = b.dataset.keep || b.dataset.take;
+  if (id) { solved[at][id] = b.dataset.keep ? 'keep' : 'take'; if (b.dataset.take) M()[id] = AI(id); draw(); const n = $('[data-keep]'); (n || $('#next')).focus({ preventScroll: true }); ui.settle($('.side'), 300); return; }
+  if (b.id === 'next') { if (openD().length) { ui.toast('Decide the different marks first'); $('[data-keep]').focus(); return; } ui.toast(`${S().name}: ${sum(M())} of ${FULL}`, { kind: 'good' }); if (at < 2) { at++; step = 'mark'; draw(); scrollTo(0, 0); $('.ui-segment button').focus({ preventScroll: true }); } else pattern(); }
+  if (b.id === 'again') { at = 0; step = 'compare'; mine[0] = { o: 4, r: 4, s: 3, l: 3 }; solved[0] = {}; find(); draw(); scrollTo(0, 0); $('#ch').focus({ preventScroll: true }); }
+  if (b.id === 'cont') { at = 1; step = 'mark'; draw(); scrollTo(0, 0); }
+};
+function pattern() {
+  $('#name').textContent = 'Letter to the council, 9B'; $('#pos').textContent = '9 of 22 marked';
+  $('#view').innerHTML = `<main class="pat"><h2>You give more points for Order than the AI does</h2><p style="margin-top:8px">In 6 of 9 letters you marked Order one level higher. That can be right. Decide once how you see it, and go on the same way.</p><ul class="ui-list ui-list--flush" style="margin-top:20px">${[['Leila Haddad-Moreau', 'Good', 'Partly'], ['Chidi Okafor', 'Excellent', 'Good'], ['Daniel Novak', 'Good', 'Partly'], ['Finn Gallagher', 'Good', 'Partly'], ['Hugo Marchetti', 'Good', 'Partly'], ['Ruben Castellanos', 'Excellent', 'Good']].map(([n, a, b]) => `<li><div class="ui-list__row"><span class="ui-two"><span>${esc(n)}</span><small>You ${a.toLowerCase()}, AI ${b.toLowerCase()}</small></span></div></li>`).join('')}</ul><div class="ui-row ui-row--wrap" style="margin-top:24px"><button class="ui-btn ui-btn--primary" id="cont">Go on marking</button><button class="ui-btn" id="again">Look at Leila’s letter again</button></div></main>`;
+}
+if (ui.state === 'pattern') pattern(); else draw();
+</script>
+</body>
+</html>

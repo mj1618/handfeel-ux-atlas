@@ -84,6 +84,6 @@ The clip on top, Drop and Keep at the bottom under the thumb, the list further d
 
 - [Clip from chosen lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/clip-from-chosen-lines.md): Mark lines in the text of a long recording and get a short clip of them with captions.
 - [Type the start and end time](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/start-and-end-times.md): Type when the clip starts and ends, or press "Set to here" while you watch.
+- Alternative to [Scene detection](https://mj1618.github.io/handfeel-ux-atlas/index/types/automatic-video-cuts/scene-detection.md) in Automatic video cuts: A long film becomes a grid of its scenes. One slider sets how many, then cut with one press.
 - Alternative to [Split into parts](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing/split-into-parts.md) in Sound editing: The recording is split at its pauses. Name each part, untick what you do not need, save files.
-- Alternative to [Video template with your photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/photos-into-a-ready-film.md): The film with its music and cuts is finished. Fill the numbered places with your photos.
-- Alternative to [Footage browser with film strips](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/footage-list-by-film-strip.md): All recordings as strips. Move over one to look through it, mark the good part, add it to the film.
+- Alternative to [B-roll suggestions, approved one by one](https://mj1618.github.io/handfeel-ux-atlas/index/types/automatic-video-cuts/b-roll-one-by-one.md) in Automatic video cuts: Shows each suggested picture over the talk as it would look. Press use it, or skip.

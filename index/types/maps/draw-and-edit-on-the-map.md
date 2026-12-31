@@ -84,3 +84,4 @@ The map stays in the upper half, facts and list below. Corners are 44 px to touc
 - [Route planner with stops](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/stops-in-order.md): Stops are a numbered list. Move one, and the line on the map and every time follow.
 - [Map layers panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers/map-layers-panel.md) in Map layers and map styles: A list with a tick for each kind of thing. Its sign in the list is its sign on the map.
 - [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md): Let someone give a correct address with little typing.
+- Alternative to [Draw a route freehand](https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers/draw-freehand.md) in Route makers and recorded tracks: Draw a rough line with a finger or the mouse. It moves on to the nearest roads and paths.

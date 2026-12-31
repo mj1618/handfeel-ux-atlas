@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State as a coloured edge</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+body { margin: 0; background: var(--surface); } h1, h2, h3, p, ul, ol { margin: 0; } main ul, main ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+.wrap { width: min(var(--w, 1080px), 100% - 64px); margin-inline: auto; } main { padding-block: 32px 56px; }
+.bar { border-bottom: 1px solid var(--line); } .bar .wrap { display: flex; align-items: center; gap: 4px 12px; min-height: 56px; } .bar h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .bar p { color: var(--text-muted); } .bar .pos { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.lg { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); margin-bottom: 6px; }
+.ph { font-family: var(--font-mono); font-size: .86em; padding: 1px 5px; border-radius: 4px; background: var(--wash-2); white-space: nowrap; }
+@media (max-width: 860px) { .wrap { width: calc(100% - 32px); } main { padding-block: 20px 40px; } .bar .lang { display: none; } }
+/* this option */
+:root { --e: var(--line-field); --n: var(--warn); --t: var(--info); --a: var(--good); } .wrap { --w: 960px; }
+.rows { margin-top: 12px; } .rows li { display: grid; grid-template-columns: 6px minmax(0, 1fr) minmax(0, 1.15fr) 148px; gap: 0 20px; align-items: center; min-height: 60px; border-bottom: 1px solid var(--line); } .edge { align-self: stretch; margin-block: 3px; border-radius: 3px; background: var(--k); } .s-e .edge { background: none; box-shadow: inset 0 0 0 1.500px var(--k); } .s-e { --k: var(--e); } .s-n { --k: var(--n); } .s-t { --k: var(--t); } .s-a { --k: var(--a); }
+.pl { display: block; width: 100%; box-sizing: border-box; text-align: left; font: inherit; font-size: var(--fs-16); line-height: 24px; color: inherit; background: none; border: 1px solid transparent; border-radius: var(--r-md); padding: 8px 10px; margin-left: -10px; cursor: text; overflow-wrap: anywhere; } .pl:hover { border-color: var(--line-press); } .pl:focus-visible { outline: 2px solid var(--accent); } .s-e .pl { color: var(--text-muted); } .en { overflow-wrap: anywhere; } .en small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.stb { justify-self: end; } .ed { padding: 10px 0; display: grid; gap: 8px; } .ed .ui-row { flex-wrap: wrap; } .sw { width: 6px; height: 18px; border-radius: 3px; background: var(--k); flex: none; } .s-e.sw { background: none; box-shadow: inset 0 0 0 1.500px var(--k); }
+@media (max-width: 760px) { .rows li { grid-template-columns: 6px minmax(0, 1fr) auto; gap: 0 12px; padding: 10px 0; } .edge { grid-row: 1 / 3; margin-block: 0; } .en { align-self: center; font-size: var(--fs-13); color: var(--text-muted); } .pl, .ed { grid-column: 2 / 4; grid-row: 2; } .stb { grid-column: 3; grid-row: 1; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><h1>Harrow shop app</h1><p class="lang">English to Polish</p></div></header>
+<main class="wrap"><div class="ui-tabs" role="tablist" aria-label="State" id="tabs"></div><p class="ui-small ui-muted" id="who" hidden style="margin-top:16px">You can translate. Marta approves.</p><ul class="rows" id="rows" tabindex="-1" aria-label="Texts"></ul><p class="ui-muted" id="none" hidden style="padding:40px 0"></p></main>
+<div class="ui-menu" id="menu" popover aria-label="State"></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+/* {name} in a text stands for something the app fills in */
+const show = (t) => esc(t).replace(/\{\w+\}/g, '<span class="ph">$&</span>');
+const S = { e: 'Empty', n: 'Needs editing', t: 'Translated', a: 'Approved' }, ORDER = ['e', 'n', 't', 'a'];
+const R = [
+  ['Orders', 'Zamówienia', 'a'], ['New order', 'Nowe zamówienie', 'a'], ['Invoice {number} was sent to {email}.', 'Faktura {number} została wysłana na adres {email}.', 't'], ['Payment is due on {date}.', 'Zapłać do {date}.', 'n', 'The English changed'], ['Send invoice', 'Wyślij fakturę', 'a'], ['No orders yet', 'Nie ma jeszcze zamówień', 't'], ['Refund {amount} to the customer', 'Zwróć {amount} klientowi', 'n', 'Marta is not sure'], ['Search by name or number', '', 'e'], ['Your changes are saved.', 'Zmiany zostały zapisane.', 't'], ['Delete this order?', 'Usunąć to zamówienie?', 'a'], ['Download as PDF', 'Pobierz jako PDF', 't'], ['Add a delivery address', '', 'e'], ['Sign out', 'Wyloguj się', 'a']].map(([e, p, s, why]) => ({ e, p, s, why })); if (ui.state === 'all-approved') R.forEach((r) => { r.p ||= r.e === 'Search by name or number' ? 'Szukaj po nazwie lub numerze' : 'Dodaj adres dostawy'; r.s = 'a'; r.why = ''; });
+let filter = ({ 'needs-editing': 'n' })[ui.state] || 'all', editing = null, keep = new Set(), of = null; const reader = ui.state !== 'no-right-to-approve';
+$('#who').hidden = reader;
+$('#tabs').innerHTML = ['all', ...ORDER].map((s) => `<button class="ui-tab" role="tab" aria-controls="rows" data-value="${s}" aria-selected="${s === filter}">${s === 'all' ? 'All' : `<span class="sw s-${s}" aria-hidden="true"></span>${S[s]}`} <span class="ui-tab__n"></span></button>`).join('');
+const row = (r) => { const i = R.indexOf(r); return `<li class="s-${r.s}" data-i="${i}"><span class="edge" aria-hidden="true"></span><p class="en">${show(r.e)}${r.why && r.s === 'n' ? `<small>${esc(r.why)}</small>` : ''}</p>${editing === r ? `<form class="ed"><textarea class="ui-textarea" rows="2" lang="pl" spellcheck="false" aria-label="Polish for ${esc(r.e)}">${esc(r.p)}</textarea><div class="ui-row"><button class="ui-btn ui-btn--primary">Save</button><button class="ui-btn" type="button" data-c>Cancel</button></div></form>` : `<button class="pl" type="button" ${r.p ? 'lang="pl"' : ''} aria-label="${r.p ? `Change: ${esc(r.p)}` : `Translate: ${esc(r.e)}`}">${r.p ? show(r.p) : 'Write the Polish'}</button>`}<button class="ui-btn ui-btn--ghost ui-btn--sm stb" type="button" data-s aria-haspopup="menu" aria-label="${S[r.s]}. Change the state of ${esc(r.e)}">${S[r.s]}${ui.icon('chevron-down', 'sm')}</button></li>`; };
+const draw = () => { $$('#tabs [role=tab]').forEach((b) => { const v = b.dataset.value; $('.ui-tab__n', b).textContent = v === 'all' ? R.length : R.filter((r) => r.s === v).length; }); const l = R.filter((r) => filter === 'all' || r.s === filter || keep.has(r)); $('#rows').innerHTML = l.map(row).join(''); $('#none').hidden = !!l.length; $('#none').textContent = l.length ? '' : ({ e: 'No text is empty.', n: 'No text needs editing.', t: 'No text waits for approval.', a: 'Nothing is approved yet.' })[filter]; };
+const back = (r, s) => $(`[data-i="${R.indexOf(r)}"] ${s}`)?.focus();
+/* a row that changes its state stays where it is until you choose a tab again */
+const set = (r, s, msg) => { const old = { ...r }; keep.add(r); r.s = s; if (s === 'e') r.p = ''; if (s === 'n') r.why = 'You were not sure'; draw(); if (msg !== false) ui.toast(`${S[s]}: ${r.p || r.e}`, { action: 'Undo', onAction() { Object.assign(r, old); draw(); back(r, '[data-s]'); } }); };
+$('#tabs').addEventListener('ui:change', (e) => { filter = e.detail.value; keep.clear(); editing = null; draw(); });
+$('#rows').onclick = (e) => { const li = e.target.closest('li'), b = e.target.closest('button'); if (!li || !b) return; const r = R[+li.dataset.i]; if (b.matches('.pl')) { editing = r; draw(); const f = $('.ed textarea'); f.focus(); f.setSelectionRange(f.value.length, f.value.length); } else if ('c' in b.dataset) { editing = null; draw(); back(r, '.pl'); } else if ('s' in b.dataset) { of = r; $('#menu').innerHTML = ORDER.map((s) => { const no = s === 'e' ? !r.p : s === 'a' ? !r.p || !reader : !r.p; return `<button class="ui-menu__item" role="menuitemradio" aria-checked="${r.s === s}" data-v="${s}" ${no && r.s !== s ? 'aria-disabled="true" disabled' : ''}>${ui.icon('check')}<span class="ui-row"><span class="sw s-${s}" aria-hidden="true"></span>${s === 'e' && r.p ? 'Empty (delete the text)' : S[s]}</span></button>`; }).join('') + (!r.p ? '<p class="ui-small ui-muted" style="padding:6px 12px;margin:0">Write the Polish first.</p>' : !reader ? '<p class="ui-small ui-muted" style="padding:6px 12px;margin:0">Only Marta can approve.</p>' : ''); ui.show($('#menu'), b, { align: 'end' }); setTimeout(() => $('#menu [aria-checked="true"]')?.focus()); } };
+$('#menu').onclick = (e) => { const b = e.target.closest('[data-v]'); if (!b || b.disabled) return; const r = of; ui.hide($('#menu')); if (b.dataset.v !== r.s) set(r, b.dataset.v); setTimeout(() => back(r, '[data-s]')); };
+const save = () => { const r = editing, v = $('.ed textarea').value.trim(); editing = null; if (v !== r.p) { r.p = v; set(r, v ? 't' : 'e', false); ui.say(`Saved. ${S[r.s]}`); } else draw(); back(r, '.pl'); };
+$('#rows').addEventListener('submit', (e) => { e.preventDefault(); save(); }); $('#rows').addEventListener('keydown', (e) => { if (!editing) return; if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); save(); } if (e.key === 'Escape') { const r = editing; editing = null; draw(); back(r, '.pl'); } });
+draw();
+</script>
+</body>
+</html>

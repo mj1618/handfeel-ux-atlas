@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Needs editing tick box</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+body { margin: 0; background: var(--surface); } h1, h2, h3, p, ul, ol { margin: 0; } main ul, main ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+.wrap { width: min(var(--w, 1080px), 100% - 64px); margin-inline: auto; } main { padding-block: 32px 56px; }
+.bar { border-bottom: 1px solid var(--line); } .bar .wrap { display: flex; align-items: center; gap: 4px 12px; min-height: 56px; } .bar h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .bar p { color: var(--text-muted); } .bar .pos { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.lg { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); margin-bottom: 6px; }
+.ph { font-family: var(--font-mono); font-size: .86em; padding: 1px 5px; border-radius: 4px; background: var(--wash-2); white-space: nowrap; }
+@media (max-width: 860px) { .wrap { width: calc(100% - 32px); } main { padding-block: 20px 40px; } .bar .lang { display: none; } }
+.src { font-size: 22px; line-height: 32px; letter-spacing: -.005em; margin-bottom: 24px; overflow-wrap: anywhere; } textarea.big { font-size: 18px; line-height: 28px; padding: 12px 14px; min-height: 86px; resize: vertical; }
+.act { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+@media (max-width: 860px) { .src { font-size: 20px; line-height: 28px; margin-bottom: 16px; } }
+/* this option */
+.wrap { --w: 720px; } main { padding-block: 40px 56px; } .diff del { color: var(--text-muted); text-decoration-thickness: 1px; } .diff ins { text-decoration: none; background: color-mix(in oklab, var(--good) 20%, var(--surface)); border-radius: 3px; padding: 0 2px; }
+.need { margin-top: 12px; padding: 14px 16px; border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--line); display: block; } .need.is-on { background: color-mix(in oklab, var(--warn) 14%, var(--surface)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--warn) 55%, var(--surface)); } .need .ui-choice { align-items: start; } .need b { font-size: var(--fs-16); line-height: 24px; font-weight: 600; } .need small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .need.is-on small { color: var(--text); }
+.st { margin-left: auto; } .done { padding-top: 40px; display: grid; gap: 12px; justify-items: start; } .done h2 { font-size: var(--fs-24); line-height: 32px; } .only { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><h1>Harrow shop app</h1><p class="lang">English to Polish</p><div class="pos"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Text before"><i data-ui-icon="chevron-left"></i></button><span class="ui-num" id="pos"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="Next text"><i data-ui-icon="chevron-right"></i></button></div></div></header>
+<main class="wrap"><div id="ed"><span class="lg">English</span><p class="src" id="src"></p><label class="lg" for="f">Polish</label><textarea class="ui-textarea big" id="f" lang="pl" spellcheck="false"></textarea>
+<div class="need" id="need"><label class="ui-choice"><input class="ui-check ui-check--lg" type="checkbox" id="box" aria-describedby="why"><span><b>Needs editing</b><small id="why"></small></span></label></div>
+<div class="act"><button class="ui-btn ui-btn--primary ui-btn--lg" id="save" data-ui-tip="Save and go to the next text" data-ui-tip-key="mod+enter">Save and next</button><button class="ui-btn ui-btn--lg" id="unlock" hidden>Change it anyway</button><span class="ui-small ui-muted" id="note" role="status"></span></div>
+<div class="only"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="only"><span id="onlyt"></span></label></div></div>
+<div class="done" id="done" hidden><h2 tabindex="-1">No text needs editing</h2><p class="ui-muted">Anything you tick from now on turns up here.</p><button class="ui-btn ui-btn--primary" id="all">Show all texts</button></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+/* {name} in a text stands for something the app fills in */
+const show = (t) => esc(t).replace(/\{\w+\}/g, '<span class="ph">$&</span>');
+const TEXTS = [
+  { e: 'Payment is due on {date}.', old: 'Pay by {date}.', p: 'Zapłać do {date}.', need: true, why: 'The English changed on 22 December. Does the Polish still fit?' },
+  { e: 'Refund {amount} to the customer', p: 'Zwróć {amount} klientowi', need: true, why: 'Marta, 18 December: “klient” or “kupujący”?' },
+  { e: 'Search by name or number', p: '' },
+  { e: 'Your changes are saved.', p: 'Zmiany zostały zapisane.' },
+  { e: 'Sign out', p: 'Wyloguj się', ok: true }];
+let at = ({ 'nothing-written': 2, 'not-ticked': 3, approved: 4 })[ui.state] || 0, only = false, touched = false;
+const f = $('#f'), box = $('#box'), T = () => TEXTS[at], list = () => TEXTS.map((t, i) => i).filter((i) => !only || TEXTS[i].need || i === at);
+const put = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+const face = () => { const t = T(), on = box.checked, empty = !f.value.trim(), lock = t.ok && !t.open; $('#need').classList.toggle('is-on', on); $('#need').hidden = lock; box.disabled = empty;
+  put($('#why'), empty ? 'Write a translation first. An empty text shows up as empty anyway.' : on ? (t.need && !touched ? t.why : 'It comes back in the list. Until then the app shows the English.') : 'Tick it if you are not sure.');
+  f.readOnly = lock; $('#unlock').hidden = !lock; $('#save').disabled = empty; put($('#save'), lock ? 'Next text' : 'Save and next'); const n = TEXTS.filter((x) => x.need).length; put($('#onlyt'), `Only texts that need editing (${n})`); };
+const words = (a, b) => { const A = a.split(' '), B = b.split(' '), k = B.filter((w) => A.includes(w)); return A.filter((w) => !k.includes(w)).map((w) => `<del>${show(w)}</del>`).join(' ') + ' ' + B.map((w) => k.includes(w) ? show(w) : `<ins>${show(w)}</ins>`).join(' '); };
+const open = (i, focus) => { at = i; touched = false; const t = T(); $('#ed').hidden = false; $('#done').hidden = true; $('.pos').hidden = false; $('#src').innerHTML = t.old && t.need ? words(t.old, t.e) : show(t.e); $('#src').className = 'src' + (t.old && t.need ? ' diff' : ''); f.value = t.p; box.checked = !!t.need; const l = list(), k = l.indexOf(i); $('#pos').textContent = `${k + 1} of ${l.length}`; $('#prev').disabled = k <= 0; $('#next').disabled = k >= l.length - 1; put($('#note'), t.ok && !t.open ? 'Approved by Marta on 12 December.' : ''); face(); if (focus) f.focus(); };
+const empty = () => { $('#ed').hidden = true; $('.pos').hidden = true; $('#done').hidden = false; $('#done h2').focus(); };
+/* changing the words is the answer to "needs editing", so the tick goes out. Tick it again and it stays */
+f.oninput = () => { if (box.checked && !touched) { box.checked = false; put($('#note'), 'Tick taken out, because you changed the text.'); } touched = true; face(); };
+box.onchange = () => { touched = true; put($('#note'), ''); face(); };
+const step = (d) => { const l = list(), k = l.indexOf(at) + d; if (l[k] != null) open(l[k], true); };
+const save = () => { const t = T(); if (!f.value.trim()) return; const lock = t.ok && !t.open; if (!lock) { t.p = f.value; if (box.checked && !t.need) t.why = 'You were not sure, 28 December.'; t.need = box.checked; if (!t.need) t.old = null; } const l = TEXTS.map((x, i) => i).filter((i) => i !== at && (!only || TEXTS[i].need)), n = l.find((i) => i > at) ?? (only ? l[0] : null), msg = lock ? '' : t.need ? 'Saved. It still needs editing.' : 'Saved.'; if (n == null) { if (only) return empty(); face(); put($('#note'), `${msg} That was the last text.`.trim()); return; } open(n, true); if (!T().ok) put($('#note'), msg); };
+$('#save').onclick = save; $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1); $('#unlock').onclick = () => { T().open = true; face(); put($('#note'), 'If you save a change, Marta has to approve it again.'); f.focus(); };
+$('#only').onchange = (e) => { only = e.target.checked; if (only && !TEXTS.some((t) => t.need)) return empty(); if (only && !T().need) open(TEXTS.findIndex((t) => t.need)); else open(at); };
+$('#all').onclick = () => { only = false; $('#only').checked = false; open(0, true); };
+document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); save(); } if (ui.isKey(e, 'mod+y') && !box.disabled && !$('#need').hidden) { e.preventDefault(); box.checked = !box.checked; box.onchange(); } });
+if (ui.state === 'none-left') { TEXTS.forEach((t) => { t.need = false; }); only = true; $('#only').checked = true; empty(); } else open(at); face();
+</script>
+</body>
+</html>

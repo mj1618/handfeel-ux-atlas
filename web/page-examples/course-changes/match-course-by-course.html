@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-03-08">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match earlier courses to the new degree</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+main { box-sizing: border-box; max-width: 1040px; margin: 0 auto; padding: 40px 24px 88px; display: flex; flex-direction: column; gap: 24px; } p, h1 { margin: 0; } h1 { font-size: 32px; line-height: 1.2; font-weight: 600; letter-spacing: -.02em; } .lead { margin: 8px 0 12px; font-size: 16px; }
+  .rows { list-style: none; margin: 0; padding: 0; } .row { display: grid; grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1.05fr) 64px; gap: 8px 20px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); } .row.head { border: 0; padding: 0 0 8px; font-size: var(--fs-13); color: var(--text-muted); } .row .c { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; } .doc { grid-column: 3 / -1; min-height: 28px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: var(--fs-13); } .doc .ui-error { margin: 0; } .no { grid-column: 3 / 4; } .arr { color: var(--text-muted); } .end { font-size: var(--fs-13); color: var(--text-muted); } .ui-btn input { position: absolute; width: 1px; height: 1px; opacity: 0; } .ui-btn:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 719px) { main { padding: 24px 16px 88px; } h1 { font-size: 24px; } .row { grid-template-columns: 20px minmax(0, 1fr) 32px; gap: 8px; } .row.head { display: none; } .row > .ui-two { grid-column: 1 / -1; } .doc { grid-column: 2 / -1; } .no { grid-column: 2 / 3; } .acts .ui-btn { flex: 1 1 100%; } }
+  [tabindex="-1"]:focus-visible { outline: none; } /* takes the focus only so that it is read out */
+</style>
+</head>
+<body>
+<main>
+  <div id="ask" class="ui-stack ui-stack--lg">
+    <div><div role="status"><h1 id="h"></h1><p class="lead" id="lead"></p></div><progress class="ui-progress ui-progress--thick" id="pr" max="144" aria-label="Credits of your degree already done"></progress></div>
+    <ol class="rows" id="rows"></ol>
+    <div class="ui-row ui-row--wrap acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send" type="button"></button><button class="ui-btn ui-btn--lg" type="button" data-ui-dialog="add"><i data-ui-icon="plus"></i>Add an earlier course</button></div>
+  </div>
+  <div id="done" class="ui-stack" hidden><h1 id="dh" tabindex="-1"></h1><p class="lead" id="dl"></p><div><button class="ui-btn" id="undo" type="button"><i data-ui-icon="undo"></i>Take the request back</button></div></div>
+  <p class="end">Example college. Its degree, limits and dates are invented.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="add"><form id="af"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add an earlier course</h2></div><div class="ui-dialog__body"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="an">Course</label><input class="ui-input" id="an" autocomplete="off" required autofocus></div><div class="ui-field is-half is-keep"><label class="ui-label" for="ay">Year finished</label><input class="ui-input" id="ay" inputmode="numeric" maxlength="4" required pattern="(19|20)[0-9]{2}" title="Four digits, such as 2024"></div><div class="ui-field is-half is-keep"><label class="ui-label" for="am">Mark</label><input class="ui-input" id="am" inputmode="numeric" maxlength="3" required pattern="[0-9]{1,3}" title="A number up to 100"></div></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add course</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+/* The places in the degree that earlier study may fill. Each can be used once. */
+const REQ = [['acc', 'Accounting Basics'], ['sta', 'Business Statistics'], ['mkt', 'Marketing Basics'], ['eco', 'Economics for Managers'], ['law', 'Business Law and Ethics'], ['fr1', 'Free choice 1'], ['fr2', 'Free choice 2']], CR = 6, FULL = 144, MAX = 36, OLD = 2017;
+const PAST = [{ id: 1, n: 'Introduction to Accounting', y: 2024, m: 71, as: 'acc', sure: true }, { id: 2, n: 'Principles of Marketing', y: 2024, m: 66, as: 'mkt', sure: true }, { id: 3, n: 'Business Mathematics', y: 2025, m: 58, as: 'sta', doc: '' }, { id: 4, n: 'Web Design', y: 2025, m: 80, as: 'fr1', sure: true }, { id: 5, n: 'Workplace Communication', y: 2013, m: 74, as: '' }];
+let past, tried = false;
+const block = p => p.y < OLD ? `Finished in ${p.y}. Only study since ${OLD} counts.` : p.m < 50 ? 'Not passed, so it cannot count' : '', used = p => p.as && !block(p), needs = p => used(p) && !p.sure && !p.as.startsWith('fr') && !p.doc, total = () => Math.min(MAX, past.filter(used).length * CR);
+function draw() { $('#rows').innerHTML = `<li class="row head" aria-hidden="true"><span>What you passed</span><span></span><span>Counts as</span><span class="c">Credits</span></li>` + past.map(p => `<li class="row" data-id="${p.id}"><span class="ui-two ui-two--wrap"><span><b>${ui.escape(p.n)}</b></span><small>Northside Institute, ${p.y}, mark ${p.m}</small></span><span class="arr">${ui.icon('arrow-right')}</span>${block(p) ? `<span class="no ui-muted">${block(p)}</span>` : `<span class="ui-select"><select aria-label="${ui.escape(p.n)} counts as"></select></span>`}<span class="c"></span><div class="doc"></div></li>`).join(''); face(); }
+/* Only the options, the credits and the line below change, never the menu itself: the focus stays in it. */
+function face() {
+  past.forEach(p => {
+    const el = $(`[data-id="${p.id}"]`), s = $('select', el), doc = $('.doc', el); $('.c', el).textContent = used(p) ? CR : '0';
+    if (s) { const html = '<option value="">Do not use it</option>' + REQ.map(([k, n]) => { const by = past.find(x => x !== p && x.as === k && !block(x)); return `<option value="${k}"${by ? ' disabled' : ''}>${n}${by ? ' (taken)' : ''}</option>`; }).join(''); if (s.dataset.h !== html) { s.innerHTML = html; s.dataset.h = html; } s.value = p.as; }
+    const d = needs(p) ? `n${tried}` : used(p) && p.doc ? p.doc : ''; if (doc.dataset.d !== d) { doc.dataset.d = d; doc.innerHTML = needs(p) ? `<label class="ui-btn ui-btn--sm">${ui.icon('upload', 'sm')}Add course outline<input type="file" accept=".pdf,.doc,.docx,image/*"></label>${tried ? `<span class="ui-error">${ui.icon('alert', 'sm')}<span>Needed for this match</span></span>` : '<span class="ui-muted">Needed for this match</span>'}` : d ? `${ui.icon('check', 'sm')}<span>${ui.escape(p.doc)}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-rm>Remove</button>` : ''; } doc.hidden = !d;
+  });
+  const t = total(), over = past.filter(used).length * CR > MAX; $('#h').textContent = t ? `${t} of ${FULL} credits already done` : 'No credits yet'; $('#lead').textContent = over ? `${MAX} is the most you can bring in.` : t >= 24 ? 'You could finish one semester sooner.' : t ? `${24 - t} more and you finish one semester sooner.` : 'Choose what each course counts as.'; $('#pr').value = t; $('#send').textContent = t ? `Ask for ${t} credits` : 'Ask for credit'; $('#send').disabled = !t;
+}
+const of = e => past.find(p => p.id === +e.target.closest('.row')?.dataset.id);
+$('#rows').addEventListener('change', e => { const p = of(e); if (!p) return; if (e.target.matches('select')) { p.as = e.target.value; p.sure = PAST.some(x => x.id === p.id && x.sure && x.as === p.as); } else if (e.target.files?.[0]) p.doc = e.target.files[0].name; face(); });
+$('#rows').addEventListener('click', e => { if (!e.target.closest('[data-rm]')) return; const p = of(e); p.doc = ''; face(); $(`[data-id="${p.id}"] input`)?.focus(); });
+$('#send').onclick = () => { const miss = past.find(needs); if (miss) { tried = true; face(); const i = $(`[data-id="${miss.id}"] input`); i.focus(); i.closest('.row').scrollIntoView({ block: 'nearest' }); ui.say(`${miss.n} needs its course outline`); return; } done(true); ui.settle($('#done')); $('#dh').focus(); scrollTo(0, 0); };
+$('#af').onsubmit = e => { e.preventDefault(); past.push({ id: Math.max(...past.map(p => p.id)) + 1, n: $('#an').value.trim(), y: +$('#ay').value, m: Math.min(100, +$('#am').value), as: '', doc: '' }); draw(); ui.close('add'); e.target.reset(); setTimeout(() => $('#rows li:last-child select')?.focus(), 50); };
+function done(on) { $('#ask').hidden = on; $('#done').hidden = !on; $('#dh').textContent = `You asked for ${total()} credits`; $('#dl').textContent = 'The course office answers by Mon 22 March. Until then, do not sign up for the courses you matched.'; }
+$('#undo').onclick = () => { done(false); $('#send').focus(); };
+function state() { const s = ui.state; past = PAST.map(p => ({ ...p })); tried = false; if (s === 'outline-missing') tried = true; if (s === 'nothing-matched') past.forEach(p => { p.as = ''; }); if (s === 'over-the-limit') { past.push(...[['Microeconomics', 'eco'], ['Commercial Law', 'law'], ['Managing People', 'fr2']].map(([n, as], i) => ({ id: 6 + i, n, y: 2025, m: 70, as, sure: true }))); past[2].doc = 'business-maths-outline.pdf'; } if (s === 'sent') past[2].doc = 'business-maths-outline.pdf'; draw(); done(s === 'sent'); }
+document.addEventListener('ui:state', state); state();
+</script>
+</body>
+</html>

@@ -83,3 +83,5 @@ The graph is 300 px high. A second finger on the graph sets the width. The field
 
 - [Graphic equaliser](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing/graphic-equaliser.md): Ten sliders from bass to treble. Push one up to make that range louder.
 - [Equaliser presets with bass and treble](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing/equaliser-presets.md): Press a ready sound such as Clear voice and hear it at once. Bass and treble for the rest.
+- Alternative to [Learn the noise from a quiet moment](https://mj1618.github.io/handfeel-ux-atlas/index/types/noise-removal/learn-the-noise.md) in Noise removal and splitting a song: Select a second of pure noise. That same noise is then lowered everywhere.
+- Alternative to [Channel fader with level meter](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels/channel-fader.md) in Sound levels and mixers: An upright fader for each sound, with its meter beside it. Double-click goes back to 0.

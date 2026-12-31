@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose what to show from your ID</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul { margin: 0; } ul { padding: 0; list-style: none; } [hidden] { display: none !important; }
+h1, h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; } h1:focus, h2:focus { outline: 0; } .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+.stage { max-width: 568px; margin: 0 auto; padding: 40px 24px; display: grid; gap: 20px; } .stage > * { min-width: 0; } .acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.two { max-width: 1040px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; } .col { display: grid; gap: 20px; min-width: 0; }
+.card { position: relative; overflow: clip; border-radius: 20px; background: var(--k1); color: var(--ink); box-shadow: 0 0 0 1px oklch(0 0 0 / .14); } .card > * { position: relative; } .card dt, .card .lab { font-size: var(--fs-12); line-height: 16px; color: var(--ink-2); font-weight: 400; } .card dd { font-weight: var(--fw-strong); }
+.face { display: block; width: 100%; height: auto; border-radius: 8px; } .plate { background: oklch(1 0 0); color: oklch(.15 0 0); border-radius: 12px; } .plate svg { display: block; width: 100%; height: auto; }
+.say { display: flex; gap: 8px; justify-content: center; align-items: center; min-height: 24px; text-align: center; color: var(--text-muted); } .say.good { color: var(--good); } .say.bad { color: var(--bad); } .say.warn { color: var(--warn); } .say .ui-icon { flex: none; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 24px; max-width: 480px; } }
+@media (max-width: 640px) { .stage { padding: 16px 16px 24px; gap: 16px; } .acts .ui-btn { flex: 1 1 auto; } .card { border-radius: 16px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+.idc { --k1: oklch(.95 .025 195); --ink: oklch(.24 .03 220); --ink-2: oklch(.42 .04 215); } .see { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 20px; padding: 24px; align-items: center; min-height: 210px; } .see h2 { font-size: 30px; line-height: 36px; } .see dl { display: grid; gap: 8px; margin-top: 12px; } .see .yes { display: flex; gap: 8px; align-items: center; } .see .yes .ui-icon { width: 32px; height: 32px; color: oklch(.5 .13 155); flex: none; }
+.hid { display: flex; gap: 8px; align-items: flex-start; } .hid .ui-icon { flex: none; margin-top: 2px; } .cap { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); margin-bottom: 12px; }
+.big { max-width: 640px; } .big .see { grid-template-columns: minmax(0, 200px) minmax(0, 1fr); padding: 32px; gap: 32px; } .big .see h2 { font-size: 40px; line-height: 46px; } .tick { padding: 12px 32px; background: oklch(.36 .065 205); color: oklch(1 0 0); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; } #choose .ui-btn { justify-self: start; }
+@media (max-width: 640px) { .see { grid-template-columns: 88px minmax(0, 1fr); padding: 16px; min-height: 150px; gap: 16px; } .see h2 { font-size: 22px; line-height: 28px; } .see dl { margin-top: 8px; gap: 4px; } .big .see { grid-template-columns: minmax(0, 1fr); padding: 24px 16px; justify-items: center; text-align: center; } .big .face { width: 190px; } .big .see h2 { font-size: 34px; line-height: 40px; } .big .yes { justify-content: center; } .tick { padding-inline: 16px; } #choose .ui-btn { justify-self: stretch; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="stage two" id="choose"><form class="col" id="f"><h1>What do they need to know?</h1>
+    <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="What to show" id="opts"></div>
+    <button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></form>
+    <div aria-live="polite"><p class="cap">They will see</p><article class="card idc" id="pre"></article><p class="fine hid" style="margin-top:12px"><i data-ui-icon="eye-off sm"></i><span id="hid"></span></p></div></section>
+  <section class="stage big" id="show" hidden><article class="card idc"><div id="full"></div><p class="tick"><span>From a Residents Office ID</span><span class="ui-num" id="now"></span></p></article><p class="say" id="left"></p><div class="acts"><button class="ui-btn ui-btn--lg" id="done">Done</button></div></section>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon } = ui, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+const LOOKS = [['.76 .07 58', '.68 .07 55', '.27 .03 50', 1], ['.85 .04 60', '.77 .05 55', '.45 .07 65', 0], ['.8 .06 60', '.72 .06 58', '.38 .06 50', 1]];
+const face = (look, label) => { const [skin, neck, hair, long] = LOOKS[look]; return `<svg class="face" viewBox="0 0 100 124" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}><rect width="100" height="124" fill="oklch(.9 .02 230)"/><path d="M8 130c2-26 20-34 42-34s40 8 42 34z" fill="oklch(.42 .06 255)"/><path d="M41 84h18v16c0 6-18 6-18 0z" fill="oklch(${neck})"/><path d="${long ? 'M22 60c-6-38 12-50 29-50s34 12 28 50c-1 14-4 24-8 30H29c-4-6-6-16-7-30z' : 'M27 56c-6-34 8-42 24-42s29 8 23 42z'}" fill="oklch(${hair})"/><ellipse cx="50" cy="58" rx="22" ry="29" fill="oklch(${skin})"/><path d="M27 50c4-18 12-23 24-23s20 6 22 23c-6-8-14-12-22-13-8 1-18 5-24 13z" fill="oklch(${hair})"/><path d="M37 51q5-3 9 0M54 51q5-3 9 0" fill="none" stroke="oklch(.3 .03 50)" stroke-width="2" stroke-linecap="round"/><circle cx="42" cy="58" r="2.4" fill="oklch(.25 .02 50)"/><circle cx="58" cy="58" r="2.4" fill="oklch(.25 .02 50)"/><path d="M50 59l-2 9h4" fill="none" stroke="oklch(.58 .07 50)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 75q7 5 14 0" fill="none" stroke="oklch(.5 .11 25)" stroke-width="2.4" stroke-linecap="round"/></svg>`; };
+/* The clock starts at 2:14 pm on the demo's day and runs */
+const t0 = Date.now(), START = 14 * 3600 + 14 * 60 + 8, secs = () => START + Math.floor((Date.now() - t0) / 1000), clock = (s = secs()) => `${Math.floor(s / 3600) % 12 || 12}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')} ${s % 86400 < 43200 ? 'am' : 'pm'}`;
+const every = (fn) => { fn(); setInterval(() => { if (!(window.hf && hf.paused)) fn(); }, 1000); };
+/* ---- this option ---- */
+const s = ui.state, young = s === 'under-18', who = young ? 'Jonas Marsh' : 'Elena Marsh', look = young ? 1 : 0;
+const W = { age: { t: 'I am over 18', d: 'Alcohol, clubs, films', h: young ? 'Under 18' : 'Over 18', hid: 'Hidden: name, date of birth, address, card number' }, name: { t: 'Who I am', d: 'Parcels, visitor desks, tickets', h: who, hid: 'Hidden: date of birth, address, card number' }, live: { t: 'Where I live', d: 'Library, residents’ parking', h: who, dl: [['Address', '14 Wattle Street, Fernhill 3401']], hid: 'Hidden: date of birth, card number' }, all: { t: 'The whole card', d: 'Police, banks, renting a car', h: who, dl: [['Born', young ? '2 June 2010' : '9 March 1988'], ['Address', '14 Wattle Street, Fernhill 3401'], ['Card number', '4471 0826']], hid: 'Nothing is hidden' } };
+let pick = ({ 'whole-card': 'all', 'name-shown': 'name' })[s] || 'age';
+$('#opts').innerHTML = Object.entries(W).map(([k, w]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="${k}" ${k === pick ? 'checked' : ''}><span class="ui-choice__text"><span>${w.t}</span><span class="ui-small ui-muted">${w.d}</span></span></label>`).join('');
+const view = (w) => `<div class="see">${face(look, `Photo of ${pick === 'age' ? 'the card holder' : who}`)}<div><h2 class="yes" tabindex="-1">${pick === 'age' && !young ? icon('check-circle') : ''}<span>${w.h}</span></h2>${w.dl ? `<dl>${w.dl.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>` : ''}</div></div>`;
+const draw = () => { const w = W[pick]; $('#pre').innerHTML = view(w); $('#hid').textContent = w.hid; $('#go').textContent = pick === 'age' ? (young ? 'Show my age group' : 'Show “Over 18”') : pick === 'all' ? 'Show the whole card' : pick === 'live' ? 'Show name and address' : 'Show name and photo'; };
+let end = 0; const show = (quiet) => { $('#full').innerHTML = view(W[pick]); $('#choose').hidden = true; $('#show').hidden = false; end = secs() + 60; tick(); if (!quiet) { $('#show h2').focus(); ui.settle($('#show')); } };
+const hide = (why) => { if ($('#show').hidden) return; $('#show').hidden = true; $('#choose').hidden = false; $('#go').focus(); ui.settle($('#choose')); if (why) ui.toast(why); };
+const tick = () => { $('#now').textContent = `Mon 28 Dec, ${clock()}`; if (!$('#show').hidden) { const n = end - secs(); if (n <= 0) hide('Put away after a minute'); else $('#left').textContent = `Goes away in ${n} s`; } };
+$('#opts').addEventListener('change', (e) => { pick = e.target.value; draw(); }); $('#f').addEventListener('submit', (e) => { e.preventDefault(); show(); }); $('#done').addEventListener('click', () => hide()); document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+draw(); every(tick); if (s === 'over-18-shown' || s === 'name-shown') show(true);
+</script>
+</body>
+</html>

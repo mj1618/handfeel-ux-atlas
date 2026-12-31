@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run of show table with a live row</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  main { max-width: 1320px; margin: 0 auto; padding: 0 32px 40px; }
+  .live { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 4px 28px; align-items: center; padding: 20px 0 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .big { font-size: 56px; line-height: 60px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.02em; min-width: 200px; } .big.is-over { color: var(--bad); }
+  .live h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .live p { margin: 2px 0 0; color: var(--text-muted); }
+  .drift { text-align: right; } .drift b { display: block; font-size: var(--fs-20); line-height: var(--lh-20); font-variant-numeric: tabular-nums; } .drift.is-over b { color: var(--bad); } .drift .ui-btn { margin-right: -8px; }
+  .do { display: flex; gap: 8px; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; } th { text-align: left; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); padding: 12px 12px 8px 0; } td { padding: 10px 12px 10px 0; border-top: 1px solid var(--line); vertical-align: top; font-size: var(--fs-13); line-height: 18px; overflow-wrap: anywhere; } td.what { font-size: var(--fs-14); line-height: 20px; } td b { display: block; font-weight: var(--fw-strong); } td small { font-size: var(--fs-13); color: var(--text-muted); } .crew span { display: block; } .crew span + span { margin-top: 4px; } .crew small { white-space: nowrap; }
+  .big small { font-size: var(--fs-16); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); margin-left: 6px; } .big.is-over small { color: inherit; }
+  .t { font-variant-numeric: tabular-nums; font-size: var(--fs-14); } .t s { display: block; color: var(--text-muted); font-size: var(--fs-13); } th:first-child, td:first-child { padding-left: 8px; }
+  tr.is-done td, tr.is-done td small { color: var(--text-muted); } tr.is-done b { font-weight: var(--fw-regular); }
+  tr.is-live td { background: var(--wash-accent); border-top-color: var(--accent); border-bottom: 1px solid var(--accent); padding-top: 14px; padding-bottom: 14px; } tr.is-live td:first-child { border-radius: var(--r-md) 0 0 var(--r-md); } tr.is-live td:last-child { border-radius: 0 var(--r-md) var(--r-md) 0; }
+  .num { width: 32px; height: 32px; margin: -6px 0; border: 1px solid transparent; border-radius: var(--r-md); background: none; font: inherit; color: inherit; cursor: pointer; font-variant-numeric: tabular-nums; } .num:hover { border-color: var(--line-press); background: var(--surface); } .num:focus-visible { outline: 2px solid var(--accent); } .is-live .num { background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); }
+  .bar { height: 4px; border-radius: 2px; background: var(--wash-3); margin-top: 6px; overflow: hidden; } .bar i { display: block; height: 100%; background: var(--accent); }
+  .win { width: 340px; } .win h2 { margin: 0 0 4px; font-size: var(--fs-16); } .win p { margin: 0 0 8px; color: var(--text-muted); } .win div.r { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--line); } .win small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 859px) { html { --bar-bottom: 76px; } main { padding: 0 16px 96px; } .live { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 12px 0; } .big { font-size: 44px; line-height: 48px; min-width: 0; order: 1; } .drift { order: 2; } .live > div.now { order: 3; grid-column: 1 / -1; } .live h1 { font-size: var(--fs-16); } .do { position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } .do .next { flex: 1; } .do .ui-btn { min-height: 48px; }
+    table, tbody { display: block; } thead { display: none; } tr { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; border-top: 1px solid var(--line); padding: 10px 0; } td, td:first-child { padding: 0; border: 0; } tr.is-live { background: var(--wash-accent); border-radius: var(--r-md); margin: 0 -8px; padding: 12px 8px; border: 0; } tr.is-live td { background: none; border: 0; padding: 0; } .c-n { grid-area: 1 / 1; } .what { grid-area: 1 / 2; } .c-t { grid-area: 1 / 3; text-align: right; } .c-l { grid-column: 2; } .crew { display: none; } .is-live .crew:not(:empty), .is-next .crew:not(:empty) { display: grid; grid-template-columns: 76px minmax(0, 1fr); grid-column: 2 / -1; margin-top: 4px; } .crew::before { content: attr(data-l); color: var(--text-muted); } .crew span { grid-column: 2; } .crew span + span { margin: 0; } .num { width: 32px; margin: -6px 0 0 -8px; min-height: 40px; } .c-l .bar { width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="live"><div class="big" id="big" role="timer" aria-label="Time left" aria-live="off"></div><div class="now"><h1 id="title"></h1><p id="then"></p></div>
+    <div class="drift" id="drift"><b id="over"></b><button class="ui-btn ui-btn--ghost ui-btn--sm" id="winb" type="button" data-ui-popover="win">Win time back</button><span class="ui-small ui-muted" id="ends"></span></div>
+    <div class="do"><button class="ui-btn ui-btn--lg" id="less" type="button" aria-label="One minute less for this cue">−1 min</button><button class="ui-btn ui-btn--lg" id="more" type="button" aria-label="One minute more for this cue">+1 min</button><button class="ui-btn ui-btn--primary ui-btn--lg next" id="next" type="button">Next cue</button></div></header>
+  <table><colgroup><col style="width:52px"><col style="width:76px"><col style="width:112px"><col style="width:25%"><col><col><col><col></colgroup><thead><tr><th scope="col">Cue</th><th scope="col">Start</th><th scope="col">Length</th><th scope="col">What happens</th><th scope="col">Sound</th><th scope="col">Light</th><th scope="col">Screens</th><th scope="col">Stage crew</th></tr></thead><tbody id="rows"></tbody></table>
+</main>
+<div class="ui-popover ui-popover--sheet win" id="win" popover></div>
+<script>
+/* ---- the show: what happens, for how long, and what each crew does. Times in seconds. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const two = n => String(n).padStart(2, '0'), hm = s => { s = Math.round(s); return `${Math.floor(s / 3600)}:${two(Math.floor(s / 60) % 60)}`; }, hms = s => { s = Math.floor(s); return `${hm(s - s % 60)}:${two(s % 60)}`; }, ms = s => { s = Math.abs(Math.round(s)); return s >= 3600 ? `${Math.floor(s / 3600)}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}` : `${Math.floor(s / 60)}:${two(s % 60)}`; };
+const words = s => { s = Math.abs(Math.round(s)); const m = Math.floor(s / 60), r = s % 60; return [m && `${m} min`, r && `${r} s`].filter(Boolean).join(' ') || '0 min'; };
+const M = 60, START = 9 * 3600;
+const CUES = [
+  { id: 'video', title: 'Welcome video', who: 'Nobody on stage', len: 3 * M, crew: { sound: [[0, 'Play video sound']], light: [[0, 'Hall dark']], screens: [[0, 'Start the welcome video']] } },
+  { id: 'hello', title: 'Welcome', who: 'Grace Lindqvist', len: 5 * M, crew: { sound: [[-10, 'Open microphone 1, Grace']], light: [[0, 'Stage warm, hall 30%']], screens: [[0, 'Name card: Grace Lindqvist']], stage: [[-60, 'Grace ready at the left stair']] } },
+  { id: 'talk', title: 'Opening talk: what changed in retail', who: 'Priya Raghunathan', len: 25 * M, min: 22 * M, crew: { sound: [[-15, 'Open headset 2, Priya']], light: [[0, 'Stage full']], screens: [[0, 'Priya’s slides'], [12 * M, 'Play the clip in slide 14']], stage: [[-120, 'Priya to the left stair, headset on']] } },
+  { id: 'questions', title: 'Questions from the room', who: 'Priya and Grace', len: 8 * M, min: 5 * M, crew: { sound: [[0, 'Open hand microphones 4 and 5']], light: [[0, 'Hall up to 70%']], screens: [[0, 'Question slide']], stage: [[-30, 'Two runners into the hall']] } },
+  { id: 'change', title: 'Changeover', who: 'Stage crew', len: 3 * M, crew: { sound: [[0, 'Close all microphones, play music']], light: [[0, 'Stage dim']], screens: [[0, 'Sponsor loop']], stage: [[0, 'Four chairs on, lectern off'], [90, 'Panel to the left stair']] } },
+  { id: 'panel', title: 'Panel: opening a second shop', who: 'Malik, Hannah, Oliver, Grace', len: 30 * M, min: 25 * M, crew: { sound: [[-20, 'Open headsets 1 to 4']], light: [[0, 'Stage full, hall 30%']], screens: [[0, 'Name cards: panel']], stage: [[25 * M, 'Trophy on the side table']] } },
+  { id: 'award', title: 'Award: shop of the year', who: 'Grace Lindqvist', len: 14 * M, min: 10 * M, crew: { sound: [[0, 'Fanfare, then hand microphone 4']], light: [[0, 'Spot on the lectern']], screens: [[0, 'Award film'], [8 * M, 'Photo of the winner']], stage: [[0, 'Lectern on, chairs back']] } },
+  { id: 'bye', title: 'Where to go next', who: 'Grace Lindqvist', len: 2 * M, crew: { sound: [[0, 'Only microphone 1']], light: [[0, 'Hall up to 70%']], screens: [[0, 'Rooms and times']], stage: [[60, 'Open the hall doors']] } },
+  { id: 'coffee', title: 'Coffee in the foyer', who: 'Catering', len: 30 * M, min: 25 * M, crew: { sound: [[0, 'Break music']], light: [[0, 'Hall full']], screens: [[0, 'Programme of the day']], stage: [[2 * M, 'Clear the stage']] } }];
+const PLAN = []; CUES.reduce((t, c) => (PLAN.push(t), t + c.len), START); const PLANEND = START + CUES.reduce((a, c) => a + c.len, 0);
+const CREW = { sound: 'Sound', light: 'Light', screens: 'Screens', stage: 'Stage crew' };
+/* the clock runs in real time from the moment the demo opens */
+let run, t0, base, shift = 0; const now = () => base + (performance.now() - t0) / 1000 + shift;
+function begin(clock, live, began) { base = clock; t0 = performance.now(); shift = 0; run = { live, began: CUES.map((_, i) => i < live ? PLAN[i] : null), len: CUES.map(c => c.len) }; if (live >= 0 && live < CUES.length) run.began[live] = began ?? PLAN[live]; }
+/* when each cue starts, as things stand */
+function expected() { const n = now(), out = []; let t = run.live < 0 ? Math.max(START, n) : 0; CUES.forEach((c, i) => { if (i < run.live) { out.push(run.began[i]); return; } if (i === run.live) { out.push(run.began[i]); t = Math.max(n, run.began[i] + run.len[i]); return; } out.push(t); t += run.len[i]; }); out.end = t; return out; }
+const drift = () => { const e = expected(); return Math.round((run.live >= CUES.length - 1 ? run.began[CUES.length - 1] ?? e[CUES.length - 1] : e[CUES.length - 1]) - PLAN[CUES.length - 1]); };
+function go(i) { const was = JSON.stringify(run); const n = now(); for (let k = Math.max(0, run.live + 1); k < i; k++) run.began[k] = run.began[k] ?? n; for (let k = i + 1; k < CUES.length; k++) run.began[k] = null; run.live = i; if (i < CUES.length) run.began[i] = n; return () => { run = JSON.parse(was); }; }
+const overText = d => Math.abs(d) < 5 ? 'On time' : d > 0 ? `${ms(d)} over` : `${ms(d)} under`;
+const crew = (c, k) => (c.crew[k] || []).map(([o, t]) => `<span>${esc(t)}${o ? ` <small>${o < 0 ? ms(o) + ' before' : 'after ' + ms(o)}</small>` : ''}</span>`).join('');
+let last = '';
+function rows() {
+  const e = expected(), had = document.activeElement?.dataset?.go;
+  $('#rows').innerHTML = CUES.map((c, i) => { const cl = i < run.live ? 'is-done' : i === run.live ? 'is-live' : i === run.live + 1 ? 'is-next' : '', moved = Math.abs(e[i] - PLAN[i]) >= 30;
+    return `<tr class="${cl}"${i === run.live ? ' aria-current="step"' : ''}><td class="c-n"><button type="button" class="num" data-go="${i}" aria-label="${i === run.live ? `Cue ${i + 1} is live` : `Go to cue ${i + 1}, ${esc(c.title)}`}">${i + 1}</button></td><td class="t c-t">${moved ? `<s><span class="ui-sr">planned </span>${hm(PLAN[i])}</s>` : ''}<span data-e="${i}">${hm(e[i])}</span></td><td class="t c-l">${i === run.live ? '<span id="left"></span><div class="bar"><i id="bar"></i></div>' : ms(i < run.live ? (run.began[i + 1] ?? run.began[i] + run.len[i]) - run.began[i] : run.len[i])}</td><td class="what"><b>${esc(c.title)}</b><small>${esc(c.who)}</small></td>${Object.keys(CREW).map(k => crew(c, k) ? `<td class="crew" data-l="${CREW[k]}">${crew(c, k)}</td>` : '<td class="crew"></td>').join('')}</tr>`; }).join('');
+  if (had) $(`[data-go="${had}"]`)?.focus({ preventScroll: true });
+}
+function tick() {
+  const i = run.live, n = now(), d = drift(), e = expected(), end = i >= CUES.length; if (end) { frozen(); return; }
+  const left = i < 0 ? START - n : run.began[i] + run.len[i] - n, over = left < 0;
+  $('#big').innerHTML = `${ms(over ? -Math.floor(left) : Math.ceil(left))}<small>${over ? 'over' : i < 0 ? 'to go' : 'left'}</small>`; $('#big').classList.toggle('is-over', over);
+  $('#title').textContent = i < 0 ? 'The show has not started' : CUES[i].title;
+  $('#then').textContent = i < CUES.length - 1 ? `Then “${CUES[i + 1].title}”, ${CUES[i + 1].who}` : 'The last cue';
+  $('#drift').classList.toggle('is-over', d >= 60); $('#over').textContent = overText(d); $('#winb').hidden = d < 60; $('#ends').hidden = d >= 60; $('#ends').textContent = `Coffee at ${hm(e[CUES.length - 1])}`;
+  if ($('#left')) { $('#left').textContent = over ? `${ms(-left)} over` : `${ms(Math.ceil(left))} left`; $('#bar').style.width = Math.min(100, (n - run.began[i]) / run.len[i] * 100) + '%'; }
+  const key = [i, run.len, e.map(x => Math.abs(x - PLAN[Math.max(0, e.indexOf(x))]) < 30 ? 0 : hm(x))].join(); if (key !== last && !$('#rows :active')) { last = key; rows(); $('#left') && tick(); }
+}
+function frozen() { const d = Math.round(run.end - PLANEND); $('#big').textContent = 'Done'; $('#big').classList.remove('is-over'); $('#title').textContent = `The show ended at ${hm(run.end)}`; $('#then').textContent = 'The real lengths stay in the table.'; $('#over').textContent = overText(d); $('#winb').hidden = true; $('#ends').hidden = false; $('#ends').textContent = `Planned end ${hm(PLANEND)}`; $('#drift').classList.toggle('is-over', d >= 60); buttons(); if (last !== 'end') { last = 'end'; rows(); } }
+function buttons() { const i = run.live, end = i >= CUES.length; $('#next').textContent = i < 0 ? 'Start the show' : i === CUES.length - 1 ? 'End the show' : 'Next cue'; $('#next').hidden = end; $('#less').hidden = $('#more').hidden = end || i < 0; }
+function jump(i, text) { if (i >= CUES.length) run.end = now(); const back = go(i); buttons(); last = ''; tick(); ui.settle($('.do'), 400); const c = CUES[i]; ui.toast(text || (c ? `Cue ${i + 1} is live: ${c.title}` : 'The show has ended'), { action: 'Undo', onAction() { back(); buttons(); last = ''; tick(); }, at: 'top center' }); }
+$('#next').onclick = () => jump(run.live + 1);
+document.addEventListener('keydown', e => { if (e.key === ' ' && !e.repeat && !e.target.closest('button, input, [popover]') && run.live < CUES.length) { e.preventDefault(); $('#next').click(); } });
+$('#less').onclick = () => { if (run.len[run.live] > 60) run.len[run.live] -= 60; tick(); ui.say(`${words(run.len[run.live])} for this cue`); }; $('#more').onclick = () => { run.len[run.live] += 60; tick(); ui.say(`${words(run.len[run.live])} for this cue`); };
+$('#rows').onclick = e => { const b = e.target.closest('[data-go]'); if (b && +b.dataset.go !== run.live) jump(+b.dataset.go); };
+$('#win').addEventListener('beforetoggle', e => { if (e.newState === 'open') win(); });
+function win() { const d = drift(), can = CUES.map((c, i) => ({ c, i, s: i > run.live && c.min && i < CUES.length - 1 ? run.len[i] - c.min : 0 })).filter(x => x.s > 0);
+  $('#win').innerHTML = `<h2>${d >= 60 ? `${words(Math.ceil(d / 60) * 60)} to win back` : 'Back on time'}</h2><p>${can.length ? 'These can be shorter.' : 'Nothing left can be shorter. Coffee starts later.'}</p>` + can.map(x => { const take = Math.min(x.s, Math.max(60, Math.ceil(d / 60) * 60)); return `<div class="r"><span>${esc(x.c.title)}<small>${words(run.len[x.i])}, at least ${words(x.c.min)}</small></span>${d >= 60 ? `<button class="ui-btn ui-btn--sm" type="button" data-take="${x.i}" data-s="${take}" aria-label="Take ${words(take)} from ${esc(x.c.title)}">−${words(take)}</button>` : ''}</div>`; }).join(''); }
+$('#win').onclick = e => { const b = e.target.closest('[data-take]'); if (!b) return; const i = +b.dataset.take, s = +b.dataset.s; run.len[i] -= s; tick(); const done = drift() < 60; if (done) ui.hide($('#win')); else win(); ui.toast(`${CUES[i].title} is now ${words(run.len[i])}`, { action: 'Undo', onAction() { run.len[i] += s; tick(); }, at: 'top center' }); };
+document.addEventListener('ui:state', () => { const s = ui.state; last = '';
+  if (s === 'before-the-show') begin(START - 252, -1); else if (s === 'late') begin(9 * 3600 + 37 * M + 48, 2, PLAN[2] + 80); else if (s === 'ended') { begin(PLANEND + 200, CUES.length); run.began = PLAN.map((p, i) => p + [0, 12, 40, 190, 230, 250, 160, 130, 95][i]); run.end = PLANEND + 95; } else begin(9 * 3600 + 28 * M + 12, 2, PLAN[2] + 80);
+  buttons(); tick(); });
+setInterval(() => run && tick(), 250);
+</script>
+</body>
+</html>

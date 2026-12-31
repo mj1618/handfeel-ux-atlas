@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map with floors</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture of the game. All colours come from the tokens. */
+.gw { --v: oklch(from var(--c6) .68 .16 h); --ink: oklch(from var(--text) .22 .02 h); --paper: oklch(from var(--surface) .985 .004 h);
+  --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --sea: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 46%, var(--surface));
+  --land: color-mix(in oklab, var(--v) 46%, var(--surface)); --wood: color-mix(in oklab, var(--v) 64%, var(--surface)); --sand: color-mix(in oklab, oklch(from var(--c4) .84 .14 h) 34%, var(--surface));
+  --road: color-mix(in oklab, oklch(from var(--c4) .84 .14 h) 22%, var(--surface)); --leaf: color-mix(in oklab, var(--v) 82%, var(--text)); --stone: color-mix(in oklab, var(--text) 45%, var(--sky)); --wall: color-mix(in oklab, var(--surface) 82%, var(--sky));
+  --roof: oklch(from var(--c2) .6 .15 h); --gold: oklch(from var(--c4) .84 .15 h); --you: var(--accent); }
+.mv { position: relative; height: 100dvh; min-height: 480px; overflow: hidden; background: var(--sea); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; outline-offset: -4px; }
+.mv.drag { cursor: grabbing; }
+.mv > svg.map { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pins { position: absolute; inset: 0; pointer-events: none; }
+.pins > * { position: absolute; left: 0; top: 0; pointer-events: auto; }
+.over { position: absolute; background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow); cursor: auto; }
+.tools { position: absolute; right: var(--sp-4); bottom: var(--sp-4); display: grid; gap: var(--sp-2); box-shadow: none; background: none; }
+.tools .ui-btn { width: 44px; height: 44px; box-shadow: var(--shadow); background: var(--surface-float, var(--surface)); }
+.you { width: 0; height: 0; } .you svg { position: absolute; width: 60px; height: 60px; left: -30px; top: -30px; }
+.you::before { content: ""; position: absolute; left: -44px; top: -44px; width: 88px; height: 88px; border-radius: 50%; background: color-mix(in oklab, var(--you) 24%, transparent); }
+@media (prefers-reduced-motion: no-preference) { .you::before { animation: pulse 2.4s infinite var(--ease-out); } @keyframes pulse { 0% { transform: scale(.4); opacity: 1; } 80%, 100% { transform: scale(1.3); opacity: 0; } } }
+.halo { color: var(--text); font-weight: 600; text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface), 0 0 2px var(--surface), 1px 1px 1px var(--surface), -1px -1px 1px var(--surface), 1px -1px 1px var(--surface), -1px 1px 1px var(--surface); }
+@media (max-width: 640px) { .tools { right: var(--sp-3); bottom: var(--sp-3); } }
+.mv { background: var(--surface-2); }
+.rm { fill: var(--surface); } .rw { fill: none; stroke: var(--text); stroke-width: 9; stroke-linejoin: round; } .ru { fill: var(--surface-2); stroke: var(--text-muted); stroke-width: 2.5; stroke-dasharray: 8 7; }
+.wt { fill: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 40%, var(--surface)); } .way { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 13; }
+.fl { position: absolute; right: var(--sp-5); top: 50%; transform: translateY(-50%); display: grid; padding: var(--sp-2); gap: var(--sp-1); width: 210px; }
+.fl button { display: grid; grid-template-columns: 1fr 32px; align-items: center; min-height: 56px; padding: 0 var(--sp-2) 0 var(--sp-4); border: 0; border-radius: var(--r-md); background: none; font: 500 var(--fs-16)/1.2 var(--font-ui); color: var(--text); text-align: left; cursor: pointer; }
+.fl button:hover { background: var(--wash-1); } .fl button[aria-current=true] { background: var(--primary); color: var(--on-primary); }
+.fl .mk { display: grid; place-items: center; width: 32px; height: 32px; } .fl .mk svg { width: 30px; height: 30px; }
+.nm { width: 0; height: 0; } .nm span { position: absolute; transform: translate(-50%, -50%); font: 500 var(--fs-14)/1.2 var(--font-ui); color: var(--text-muted); white-space: nowrap; }
+.st { width: 0; height: 0; } .st button { position: absolute; transform: translate(-50%, -50%); width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 2px solid var(--text); border-radius: var(--r-md); background: var(--surface); color: var(--text); cursor: pointer; }
+.st button svg { width: 26px; height: 26px; } .st.go { z-index: 3; } .st.go button { width: auto; height: 48px; display: flex; gap: var(--sp-2); padding: 0 var(--sp-4) 0 var(--sp-3); background: var(--primary); border-color: var(--primary); color: var(--on-primary); font: 600 var(--fs-16)/1 var(--font-ui); white-space: nowrap; }
+.gm { width: 0; height: 0; } .gm svg { position: absolute; left: -28px; top: -28px; width: 56px; }
+.lk { width: 0; height: 0; z-index: 2; } .lk span { position: absolute; transform: translate(-50%, -50%); display: flex; gap: var(--sp-2); align-items: center; padding: var(--sp-2) var(--sp-3); border-radius: var(--r-md); background: var(--surface); border: 2px solid var(--warn); color: var(--text); font: 600 var(--fs-14)/1.2 var(--font-ui); white-space: nowrap; } .lk svg { color: var(--warn); }
+.ttl { left: var(--sp-5); top: var(--sp-5); padding: var(--sp-3) var(--sp-4); } .ttl h1 { margin: 0; font-size: var(--fs-20); line-height: 1.3; } .ttl p { margin: 0; }
+@media (max-width: 640px) { .fl { right: var(--sp-3); top: auto; bottom: var(--sp-3); transform: none; left: var(--sp-3); width: auto; grid-auto-flow: column; grid-auto-columns: 1fr; } .fl button { grid-template-columns: 1fr; justify-items: center; align-content: center; min-height: 72px; padding: var(--sp-1); font-size: var(--fs-14); text-align: center; } .fl .mk { height: 28px; order: -1; } .fl .mk svg { width: 26px; } .ttl { left: var(--sp-3); top: var(--sp-3); right: var(--sp-3); } }
+</style>
+</head>
+<body>
+<main><section class="gw mv" id="mv" tabindex="0" aria-label="Map of the old mine. Page up and page down change the floor.">
+  <svg class="map" aria-hidden="true"><g class="cam"><g id="art"></g></g></svg><div class="pins" id="pins"></div>
+  <div class="over ttl"><h1>Old mine</h1><p id="tip"></p></div>
+  <div class="over fl" id="fl" role="group" aria-label="Floors"></div></section></main>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const still = matchMedia('(prefers-reduced-motion: reduce)'), RAD = Math.PI / 180, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const turn = (a) => ((a % 360) + 540) % 360 - 180, rnd = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
+/* small pictures as paths, 1 unit = 1 metre, standing on 0,0 */
+const SPR = {
+  tree: [['stone', 'M-.5 0v-4h1v4z'], ['leaf', 'M-3.6-6.4a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0-7.2 0z']],
+  pine: [['stone', 'M-.4 0v-2h.8v2z'], ['leaf', 'M-3-1.6L0-10.5 3-1.6z']],
+  house: [['wall', 'M-6 0v-6H6v6z'], ['roof', 'M-7.4-6L0-11.4 7.4-6z'], ['ink', 'M-1.2 0v-3.6h2.4V0zM-4.4-2.4v-2h2v2zM2.4-2.4v-2h2v2z']],
+  harbour: [['ink', 'M9-1h.8v-15h-.8z'], ['wall', 'M10.2-15.4L17-4h-6.8z'], ['roof', 'M4-2h15l-3 4H7z'], ['wall', 'M-12 0v-6H0v6z'], ['roof', 'M-13.4-6L-6-11.4 1.4-6z'], ['ink', 'M-7.2 0v-3.6h2.4V0z']],
+  mill: [['wall', 'M-5 0l1.8-15h6.4L5 0z'], ['roof', 'M-3.8-15a3.8 3.8 0 0 1 7.6 0z'], ['ink', 'M-1.2 0v-3.4h2.4V0z'], ['stone', 'M-.5-16l3.4-10 3.4 1.2L2.6-15zM.6-15.4l10 3.4-1.2 3.4L-.4-12.4zM.5-15l-3.4 10-3.4-1.2L-2.6-16zM-.6-15.6l-10-3.4 1.2-3.4L.4-18.6z']],
+  tower: [['wall', 'M-4 0v-19h8V0z'], ['roof', 'M-6-19L0-26l6 7z'], ['ink', 'M-1.2 0v-3.6h2.4V0zM-1-11v-3h2v3z']],
+  light: [['wall', 'M-4.6 0L-3-24h6L4.6 0z'], ['roof', 'M-4.2-6l.4-5h7.6l.4 5zM-3.4-16l.3-4h6.2l.3 4z'], ['gold', 'M-2.4-24v-5h4.8v5z'], ['roof', 'M-3.6-29L0-33l3.6 4z'], ['ink', 'M-1.2 0v-3.6h2.4V0z']],
+  mine: [['stone', 'M-14 0l4-9 6-4 7 1 6 5 5 7z'], ['ink', 'M-4.5 0v-5a4.5 4.5 0 0 1 9 0v5z'], ['road', 'M-5.6 0v-6h1.4v6zM4.2 0v-6h1.4v6zM-6.2-6h12.4v-1.5h-12.4z']],
+  bridge: [['wall', 'M-13 0v-3q13-7 26 0v3h-5q-8-7-16 0z'], ['stone', 'M-13-3q13-7 26 0v1.2q-13-7-26 0z']],
+  post: [['stone', 'M-.3 0v-4h.6v4z'], ['road', 'M-2-4.4h3.4l1 .9-1 .9H-2z']],
+  rock: [['stone', 'M-2 0l.6-1.7L.4-2.2 2-.9 2.3 0z']],
+  chest: [['roof', 'M-1.8 0v-1.5h3.6V0z'], ['gold', 'M-1.8-1.5a1.8 1.2 0 0 1 3.6 0zM-.3-.5v-1.1h.6v1.1z']],
+};
+/* the sign of the goal, the same everywhere: a gold diamond with a star */
+const GOAL = '<svg viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0-17L17 0 0 17-17 0z" fill="var(--gold)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><path d="M0-8l2.4 5 5.4.7-4 3.8 1 5.4L0 4.3-4.8 6.9l1-5.4-4-3.8 5.4-.7z" fill="var(--ink)"/></svg>';
+const YOU = '<svg viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0-16L12 13 0 7-12 13z" fill="var(--you)" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/></svg>';
+function hold(b, down, up) { b.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); b.setPointerCapture(e.pointerId); b.classList.add('on'); down(e); }); for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(t, () => { if (b.classList.contains('on')) { b.classList.remove('on'); up(); } }); b.addEventListener('contextmenu', (e) => e.preventDefault()); }
+/* ---- pan and zoom. Everything in .pins keeps its size; el.at = {x, y} says where it stands ---- */
+function mapView(el, { box, min = .5, max = 4, inset = () => [0, 0, 0, 0], onPick, onMove }) {
+  const cam = $('.cam', el), pins = $('.pins', el), V = { x: 0, y: 0, k: 1 }; let anim = 0;
+  const mid = () => { const [t, r, b, l] = inset(); return [l + (el.clientWidth - l - r) / 2, t + (el.clientHeight - t - b) / 2]; };
+  V.draw = () => { V.k = clamp(V.k, min, max); V.x = clamp(V.x, box[0], box[2]); V.y = clamp(V.y, box[1], box[3]); const [mx, my] = mid(), ox = mx - V.x * V.k, oy = my - V.y * V.k; cam.setAttribute('transform', `translate(${ox.toFixed(2)} ${oy.toFixed(2)}) scale(${V.k.toFixed(4)})`); for (const p of pins.children) if (p.at) p.style.transform = `translate(${(ox + p.at.x * V.k).toFixed(1)}px, ${(oy + p.at.y * V.k).toFixed(1)}px)`; onMove?.(V); };
+  V.toWorld = (px, py) => { const [mx, my] = mid(); return { x: V.x + (px - mx) / V.k, y: V.y + (py - my) / V.k }; };
+  V.go = (x, y, k = V.k, ms = 380) => { cancelAnimationFrame(anim); const a = { ...V }, t0 = performance.now(); k = clamp(k, min, max); if (still.matches || !ms) { Object.assign(V, { x, y, k }); return V.draw(); } const step = (now) => { const t = clamp((now - t0) / ms, 0, 1), e = 1 - (1 - t) ** 3; V.x = a.x + (x - a.x) * e; V.y = a.y + (y - a.y) * e; V.k = a.k * (k / a.k) ** e; V.draw(); if (t < 1) anim = requestAnimationFrame(step); }; anim = requestAnimationFrame(step); };
+  V.fit = (P, ms = 0, most = 1.6) => { const [t, r, b, l] = inset(), xs = P.map((p) => p.x), ys = P.map((p) => p.y), w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys); V.go((Math.max(...xs) + Math.min(...xs)) / 2, (Math.max(...ys) + Math.min(...ys)) / 2, Math.min(most, (el.clientWidth - l - r - 90) / Math.max(w, 1), (el.clientHeight - t - b - 110) / Math.max(h, 1)), ms); };
+  V.zoom = (f, px, py, ms = 0) => { const k = clamp(V.k * f, min, max); if (px == null) return V.go(V.x, V.y, k, 200); const w = V.toWorld(px, py), [mx, my] = mid(); V.go(w.x - (px - mx) / k, w.y - (py - my) / k, k, ms); };
+  const F = new Map(); let moved = 0, gap = 0;
+  const xy = (e) => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  el.addEventListener('pointerdown', (e) => { if (e.button || e.target.closest('button, a, .over')) return; cancelAnimationFrame(anim); el.setPointerCapture(e.pointerId); F.set(e.pointerId, xy(e)); if (F.size === 1) moved = 0; gap = 0; });
+  el.addEventListener('pointermove', (e) => { const o = F.get(e.pointerId); if (!o) return; const n = xy(e); moved += Math.hypot(n[0] - o[0], n[1] - o[1]); F.set(e.pointerId, n);
+    if (F.size === 1 && moved > 6) { V.x -= (n[0] - o[0]) / V.k; V.y -= (n[1] - o[1]) / V.k; V.draw(); el.classList.add('drag'); }
+    if (F.size === 2) { const [a, b] = [...F.values()], g = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) V.zoom(g / gap, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); gap = g; moved = 99; } });
+  for (const t of ['pointerup', 'pointercancel']) el.addEventListener(t, (e) => { if (!F.delete(e.pointerId)) return; el.classList.remove('drag'); gap = 0; if (t === 'pointerup' && moved < 7 && !F.size) onPick?.(V.toWorld(...xy(e))); });
+  el.addEventListener('wheel', (e) => { if (e.target.closest('.scroll')) return; e.preventDefault(); V.zoom(Math.exp(-clamp(e.deltaY, -60, 60) * .006), ...xy(e)); }, { passive: false });
+  el.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d && !e.target.closest('.over')) { e.preventDefault(); V.go(V.x + d[0] * 110 / V.k, V.y + d[1] * 110 / V.k, V.k, 160); } if (e.key === '+' || e.key === '=') V.zoom(1.4); if (e.key === '-') V.zoom(1 / 1.4); if (e.key === 'Enter' && e.target === el) onPick?.({ x: V.x, y: V.y }); });
+  new ResizeObserver(() => V.draw()).observe(el); return V;
+}
+/* rooms and corridors as [x, y, w, h, name]; stairs stand on the same spot on both floors */
+const A = [420, 262], B = [165, 250], D = [640, 372];
+const FLOORS = [
+  { n: 'Entrance', rooms: [[310, 180, 220, 150, 'Hall'], [70, 195, 170, 120, 'Store'], [600, 205, 160, 110, 'Gate']], ways: [[230, 235, 90, 36], [520, 240, 90, 36]], stairs: [[...A, 1]] },
+  { n: 'Level 1', rooms: [[330, 195, 190, 135, 'Workshop'], [70, 185, 190, 130, 'Pump room'], [590, 70, 160, 120, 'Rope store']], ways: [[250, 232, 90, 36], [510, 228, 180, 36], [654, 180, 36, 84]], stairs: [[...A, 0], [...B, 2]] },
+  { n: 'Level 2', rooms: [[70, 185, 190, 130, 'Flooded room', 'wt'], [340, 200, 170, 100, 'Rail hall'], [560, 300, 170, 140, 'Crusher'], [340, 40, 170, 100, '', 'ru']], ways: [[250, 232, 100, 36], [500, 232, 160, 36], [624, 232, 36, 80]], stairs: [[...B, 1], [...D, 3]] },
+  { n: 'Level 3', rooms: [[550, 300, 190, 150, 'Deep gallery'], [100, 310, 200, 130, 'Oil store'], [340, 90, 170, 110, '', 'ru']], ways: [[290, 356, 270, 36]], stairs: [[...D, 2]] }];
+const LEG = [null, { from: [470, 290], p: [[470, 290], [440, 250], [235, 250]], to: 2 }, { p: [[195, 250], [642, 250], [642, 335]], to: 3 }, { p: [[600, 374], [240, 374]] }], GOALP = { x: 200, y: 374 }, STAIR = (up) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${up ? '<path d="M3 20h5v-4.5h4.5V11H17V6.5h4"/><path d="M5 9V3M2.5 5.5L5 3l2.5 2.5"/>' : '<path d="M3 5h4v4.5h4.5V14H16v4.5h5"/><path d="M19 4v7M16.5 8.5L19 11l2.5-2.5"/>'}</svg>`;
+let floor = 1, mine = 1, goal = 3, locked = false; const mv = $('#mv'), pins = $('#pins');
+const view = mapView(mv, { box: [60, 40, 770, 450], min: .45, max: 3, inset: () => innerWidth <= 640 ? [96, 0, 104, 0] : [80, 230, 20, 0] });
+const put = (c, x, y, h) => { const d = document.createElement('div'); d.className = c; d.at = { x, y }; d.innerHTML = h; pins.append(d); return d; };
+function draw() {
+  const f = FLOORS[floor], rect = ([x, y, w, h], c) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`, known = f.rooms.filter((r) => r[5] !== 'ru'), leg = goal >= 0 && !(locked && floor === 3) && LEG[floor];
+  $('#art').innerHTML = f.rooms.filter((r) => r[5] === 'ru').map((r) => rect(r, 'ru')).join('') + [...known, ...f.ways].map((r) => rect(r, 'rw')).join('') + [...known, ...f.ways].map((r) => rect(r, 'rm')).join('') + known.filter((r) => r[5]).map((r) => rect(r, r[5])).join('') + (leg ? `<path class="way" d="M${leg.p.map((q) => q.join(' ')).join('L')}"/>` : '');
+  pins.replaceChildren(); for (const [x, y, w, h, n] of f.rooms) put('nm', x + w / 2, y + h - 18, `<span>${n || 'Not seen yet'}</span>`);
+  for (const [x, y, to] of f.stairs) { const go = leg && leg.to === to; put(`st${go ? ' go' : ''}`, x, y, `<button type="button" data-to="${to}" aria-label="Stairs ${to < floor ? 'up' : 'down'} to ${FLOORS[to].n}">${STAIR(to < floor)}${go ? `<span>${to < floor ? 'Up' : 'Down'} to ${FLOORS[to].n.toLowerCase()}</span>` : ''}</button>`); }
+  if (locked && floor === 3) put('lk', 425, 374, `<span>${ui.icon('lock')}Locked. The key is in the rope store</span>`);
+  if (floor === mine) { const d = put('you', 470, 290, YOU); d.setAttribute('aria-hidden', 'true'); $('svg', d).style.transform = 'rotate(-60deg)'; }
+  if (floor === goal) put('gm', GOALP.x, GOALP.y, GOAL);
+  $$('#fl button').forEach((b, i) => { b.setAttribute('aria-current', i === floor); const m = [i === mine && 'you are here', i === goal && 'your goal'].filter(Boolean); $('.mk', b).innerHTML = i === mine ? YOU.replace('var(--you)', i === floor ? 'var(--on-primary)' : 'var(--you)').replace('stroke="var(--surface)"', 'stroke="none"') : i === goal ? GOAL : ''; b.setAttribute('aria-label', [FLOORS[i].n, ...m].join(', ')); });
+  const n = goal - mine; $('#tip').textContent = goal < 0 ? 'You have been on every level' : `Fetch the lamp oil: ${Math.abs(n)} ${Math.abs(n) === 1 ? 'level' : 'levels'} ${n > 0 ? 'down' : 'up'}`; view.draw();
+}
+function show(i) { i = clamp(i, 0, 3); if (i === floor) return; const d = i > floor ? 1 : -1; floor = i; draw(); if (innerWidth <= 640) fit(); if (!still.matches) for (const el of [$('#art'), pins]) el.animate([{ transform: `translateY(${d * 28}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 200, easing: 'ease-out' }); ui.say(`${FLOORS[i].n}${i === mine ? ', you are here' : ''}${i === goal ? ', your goal is here' : ''}`); }
+$('#fl').innerHTML = FLOORS.map((f, i) => `<button type="button" data-f="${i}"><span>${f.n}</span><span class="mk"></span></button>`).join('');
+$('#fl').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(+b.dataset.f); });
+pins.addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (!b) return; const was = floor; show(+b.dataset.to); ($(`[data-to="${was}"]`, pins) || mv).focus({ preventScroll: true }); });
+document.addEventListener('keydown', (e) => { if (e.key === 'PageDown') { e.preventDefault(); show(floor + 1); } if (e.key === 'PageUp') { e.preventDefault(); show(floor - 1); } if (e.key === 'h') show(mine); });
+const fit = () => { const leg = goal >= 0 && LEG[floor], ph = innerWidth <= 640; view.fit(ph && leg ? [...leg.p, ...(floor === 3 ? [[130, 374], [710, 374]] : FLOORS[floor].stairs.filter((q) => q[2] === leg.to).map(([x, y]) => [x + (x < 300 ? -60 : 60), y]))].map(([x, y]) => ({ x, y })) : [{ x: 65, y: 60 }, { x: 765, y: 430 }], 0, ph ? .8 : 1.5); }; document.addEventListener('ui:state', () => { const s = ui.state; mine = 1; goal = 3; locked = s === 'locked-door'; floor = s === 'goal-floor' || locked ? 3 : 1; if (s === 'no-goal') goal = -1; draw(); requestAnimationFrame(fit); }); addEventListener('resize', fit);
+</script>
+</body>
+</html>

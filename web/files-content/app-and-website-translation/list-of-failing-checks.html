@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List of failing checks</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+body { margin: 0; background: var(--surface); } h1, h2, h3, p, ul, ol { margin: 0; } main ul, main ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+.wrap { width: min(var(--w, 1080px), 100% - 64px); margin-inline: auto; } main { padding-block: 32px 56px; }
+.bar { border-bottom: 1px solid var(--line); } .bar .wrap { display: flex; align-items: center; gap: 4px 12px; min-height: 56px; } .bar h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .bar p { color: var(--text-muted); } .bar .pos { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.lg { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); margin-bottom: 6px; }
+.ph { font-family: var(--font-mono); font-size: .86em; padding: 1px 5px; border-radius: 4px; background: var(--wash-2); white-space: nowrap; }
+@media (max-width: 860px) { .wrap { width: calc(100% - 32px); } main { padding-block: 20px 40px; } .bar .lang { display: none; } }
+/* this option */
+.wrap { --w: 960px; } .top { display: flex; justify-content: space-between; align-items: end; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 28px; } .top h2 { font-size: var(--fs-24); line-height: 32px; } .top p { color: var(--text-muted); margin-top: 4px; }
+.grp { margin-bottom: 32px; } .grp header { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; margin-bottom: 4px; } .grp h3 { font-size: var(--fs-16); line-height: 24px; } .grp h3 span { font-weight: 400; color: var(--text-muted); margin-left: 6px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); min-height: 48px; } .row .en { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .row .pl { font-size: var(--fs-16); line-height: 26px; overflow-wrap: anywhere; } .row .b { display: flex; gap: 8px; align-items: center; } .row mark { background: color-mix(in oklab, var(--bad) 16%, var(--surface)); color: inherit; border-radius: 3px; padding: 1px 2px; text-decoration: none; font-weight: inherit; } .row mark.gap { white-space: pre; padding: 1px 0; } .row .miss { border: 1px dashed var(--bad); border-radius: 4px; color: var(--bad); padding: 0 5px; font-size: .86em; margin-left: 5px; white-space: nowrap; }
+.row.is-done .pl { color: var(--text-muted); } .row .res { font-size: var(--fs-13); color: var(--text-muted); display: inline-flex; gap: 6px; align-items: center; } .ed { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; margin-top: 4px; } .ed .ui-error { grid-column: 1 / -1; }
+@media (max-width: 700px) { .row { grid-template-columns: minmax(0, 1fr); gap: 8px; } .ed { grid-template-columns: 1fr 1fr; } .ed .ui-input { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><h1>Harrow shop app</h1><p class="lang">English to Polish</p></div></header>
+<main class="wrap"><div class="top"><div><h2 id="h" tabindex="-1" role="status"></h2><p id="sub"></p></div><button class="ui-btn ui-btn--toggle" id="old" aria-pressed="false" hidden></button></div><div id="list"></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+/* {name} in a text stands for something the app fills in */
+const show = (t) => esc(t).replace(/\{\w+\}/g, '<span class="ph">$&</span>');
+/* the checks: each looks at the English (e), the Polish (p) and the longest it may be (max), and says what is wrong and, if it can, the text put right */
+const holes = (t) => t.match(/\{\w+\}/g) || [], mark = (t) => (t.trim().match(/(\.\.\.|[.!?:…])$/) || [''])[0], bare = (t) => t.trim().replace(/[\s.!?:…]+$/, '');
+const called = (m) => ({ '.': 'full stop', '?': 'question mark', '!': 'exclamation mark', ':': 'colon' })[m] || m;
+const CHECKS = [
+  { id: 'hole', name: 'Lost placeholder', test: (e, p) => { const miss = holes(e).filter((h) => !holes(p).includes(h)), odd = holes(p).filter((h) => !holes(e).includes(h)); if (odd.length) return { say: `${odd[0]} is not in the English`, why: miss.length ? `The app only knows ${miss[0]}.` : 'The app would show it as it is.', fix: miss.length ? p.replace(odd[0], miss[0]) : p.replace(odd[0], '').replace(/ {2,}/g, ' ').trim(), act: miss.length ? `Change to ${miss[0]}` : 'Take it out' }; if (miss.length) return { say: `${miss[0]} is missing`, why: 'The app puts a real value there.', ins: miss[0], act: `Insert ${miss[0]}` }; } },
+  { id: 'end', name: 'Wrong end mark', test: (e, p) => { const a = mark(e), b = mark(p); if (a === b) return; return a ? { say: b ? `Ends with ${b} instead of ${a}` : `No ${called(a)} at the end`, why: 'The English and the Polish should end alike.', fix: bare(p) + a, act: b ? `Change to ${a}` : `Add the ${called(a)}` } : { say: `Has a ${called(b)} at the end`, why: 'The English has none.', fix: bare(p), act: 'Take it out' }; } },
+  { id: 'long', name: 'Too long', test: (e, p, max) => max && p.length > max ? { say: `${p.length - max} letters too long`, why: `There is room for ${max} on the button.` } : null },
+  { id: 'same', name: 'Same as English', test: (e, p) => p.trim().toLowerCase() === e.trim().toLowerCase() ? { say: 'Same as the English', why: 'Fine if the word is the same in Polish.' } : null },
+  { id: 'space', name: 'Double space', test: (e, p) => / {2,}/.test(p) ? { say: 'Two spaces in a row', why: 'It shows as a gap.', fix: p.replace(/ {2,}/g, ' '), act: 'Take one out' } : null }];
+const test = (e, p, max) => p.trim() ? CHECKS.map((c) => { const r = c.test(e, p, max); return r && { ...r, id: c.id, name: c.name }; }).filter(Boolean) : [];
+let TEXTS = [
+  { e: 'Invoice {number} was sent to {email}.', p: 'Faktura {number} została wysłana.' },
+  { e: 'Refund {amount} to the customer', p: 'Zwróć klientowi {kwota}' },
+  { e: 'Delete this order?', p: 'Usunąć to zamówienie.' },
+  { e: 'Your changes are saved.', p: 'Zmiany zostały zapisane' },
+  { e: 'Payment is due on {date}.', p: 'Termin płatności: {date}' },
+  { e: 'Send invoice', p: 'Wyślij fakturę do klienta', max: 18 },
+  { e: 'Status', p: 'Status' }, { e: 'Export', p: 'Export' },
+  { e: 'No orders yet', p: 'Nie ma  jeszcze zamówień' }];
+/* a row = one text with one failing check. Rows stay where they are until the page is opened again */
+let rows = [], past = false, editing = null;
+const make = () => { rows = TEXTS.flatMap((t) => test(t.e, t.p, t.max).map((r) => ({ t, id: r.id, was: t.p }))); };
+const now = (r) => test(r.t.e, r.t.p, r.t.max).find((x) => x.id === r.id), isOpen = (r) => !r.off && !!now(r);
+/* the fault is marked where it is */
+const faulty = (r) => { const c = now(r), p = r.t.p; if (!c || r.off) return show(p); if (r.id === 'hole') { const odd = holes(p).find((h) => !holes(r.t.e).includes(h)); return odd ? show(p).replace(`<span class="ph">${odd}</span>`, `<mark class="ph">${odd}</mark>`) : show(p) + `<span class="miss">${esc(c.ins)}</span>`; } if (r.id === 'end') { const m = mark(p); return m ? show(p.slice(0, -m.length)) + `<mark>${m}</mark>` : show(p) + `<span class="miss" style="margin-left:2px">${mark(r.t.e)}</span>`; } if (r.id === 'long') return show(p.slice(0, r.t.max)) + `<mark>${show(p.slice(r.t.max))}</mark>`; if (r.id === 'same') return `<mark>${show(p)}</mark>`; return show(p).replace(/ {2,}/, '<mark class="gap">$&</mark>'); };
+const rowHtml = (r) => { const i = rows.indexOf(r), c = now(r), open = isOpen(r), n = esc(r.t.e);
+  if (editing === r) return `<li class="row" data-i="${i}"><div><p class="en">${show(r.t.e)}</p><form class="ed"><input class="ui-input" lang="pl" spellcheck="false" aria-label="Polish for ${n}" value="${esc(r.t.p)}"><button class="ui-btn ui-btn--primary ui-btn--lg">Save</button><button class="ui-btn ui-btn--lg" type="button" data-do="cancel">Cancel</button><p class="ui-error" hidden></p></form></div></li>`;
+  return `<li class="row${open ? '' : ' is-done'}" data-i="${i}"><div><p class="en">${show(r.t.e)}</p><p class="pl" lang="pl">${faulty(r)}</p></div><div class="b">${open ? `${c.fix ? `<button class="ui-btn" data-do="fix">${esc(c.act)}</button>` : `<button class="ui-btn" data-do="edit" aria-label="Edit ${n}">Edit</button>`}<button class="ui-btn ui-btn--ghost" data-do="off" aria-label="Dismiss for ${n}">Dismiss</button>` : `<span class="res">${r.off ? '' : ui.icon('check', 'sm')}${r.off ? 'Dismissed' + (typeof r.off === 'string' ? ' ' + r.off : '') : 'Fixed'}</span><button class="ui-btn ui-btn--ghost" data-do="undo" aria-label="${r.off ? 'Check again' : 'Undo'}: ${n}">${r.off ? 'Check again' : 'Undo'}</button>`}</div></li>`; };
+const head = () => { const n = rows.filter(isOpen).length, d = rows.filter((r) => r.off).length; $('#h').textContent = n ? `${n} ${n === 1 ? 'text' : 'texts'} to check` : 'Nothing left to check'; $('#sub').textContent = n ? '412 Polish texts were checked today at 9:12 am.' : 'All 412 Polish texts are fine.'; };
+const draw = () => { head(); $('#list').innerHTML = CHECKS.map((c) => { const all = rows.filter((r) => r.id === c.id && (!r.old || past)); if (!all.length) return ''; const open = all.filter(isOpen), can = open.filter((r) => now(r).fix); return `<section class="grp" data-c="${c.id}"><header><h3>${c.name}<span class="ui-num">${open.length || ''}</span></h3>${can.length > 1 ? `<button class="ui-btn ui-btn--sm" data-all="${c.id}">Fix all ${can.length}</button>` : ''}</header><ul>${all.map(rowHtml).join('')}</ul></section>`; }).join('');
+  const o = rows.filter((r) => r.old).length; $('#old').hidden = !o; $('#old').textContent = `Dismissed before (${o})`; $('#old').setAttribute('aria-pressed', past); };
+const focusRow = (i, what) => $(`[data-i="${i}"] ${what}`)?.focus();
+$('#old').onclick = () => { past = !past; draw(); };
+$('#list').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.all) { const id = b.dataset.all, did = rows.filter((r) => r.id === id && isOpen(r) && now(r).fix); did.forEach((r) => { r.was = r.t.p; r.t.p = now(r).fix; }); draw(); ui.toast(`${did.length} texts fixed`, { action: 'Undo', onAction() { did.forEach((r) => { r.t.p = r.was; }); draw(); } }); focusRow(rows.indexOf(did[0]), 'button'); return; }
+  const li = b.closest('[data-i]'); if (!li || !b.dataset.do) return; const i = +li.dataset.i, r = rows[i], act = b.dataset.do; if (act === 'fix') { r.was = r.t.p; r.t.p = now(r).fix; ui.say('Fixed'); } if (act === 'off') { r.off = true; ui.say('Dismissed'); } if (act === 'undo') { if (r.off) { r.off = false; r.old = false; } else r.t.p = r.was; } if (act === 'edit') { editing = r; draw(); const f = $('.ed input'); f.focus(); f.setSelectionRange(f.value.length, f.value.length); return; } if (act === 'cancel') editing = null; draw(); const n = $(`[data-i="${i}"]`); if (n) { focusRow(i, 'button'); ui.settle(n); } };
+$('#list').addEventListener('submit', (e) => { e.preventDefault(); const r = editing, i = rows.indexOf(r), v = $('.ed input').value.trim(), c = v ? test(r.t.e, v, r.t.max)[0] : { say: 'Write a translation' }; if (c) { const er = $('.ed .ui-error'); er.hidden = false; er.innerHTML = ui.icon('alert', 'sm') + `<span>${esc(c.say)}</span>`; $('.ed input').setAttribute('aria-invalid', 'true'); $('.ed input').focus(); return; } r.was = r.t.p; r.t.p = v; editing = null; draw(); focusRow(i, 'button'); });
+$('#list').addEventListener('keydown', (e) => { if (e.key === 'Escape' && editing) { const i = rows.indexOf(editing); editing = null; draw(); focusRow(i, 'button'); } });
+if (ui.state === 'nothing-failed') { $('#h').textContent = 'Nothing to check'; $('#sub').textContent = 'All 412 Polish texts passed today at 9:12 am.'; $('#list').innerHTML = `<p class="ui-row">${ui.icon('check-circle')}Placeholders, end marks, length and spaces are right.</p>`; }
+else if (ui.state === 'could-not-check') { $('#h').textContent = 'The checks did not run'; $('#sub').textContent = 'The last list is from yesterday, 4:40 pm. Your texts are safe.'; $('#list').innerHTML = '<button class="ui-btn ui-btn--primary" id="re">Check now</button>'; $('#re').onclick = () => { $('#re').setAttribute('aria-busy', 'true'); setTimeout(() => { make(); draw(); $('#h').focus(); }, 900); }; }
+else { make(); rows.push({ t: { e: 'Email', p: 'Email' }, id: 'same', off: 'by Marta, 14 December', old: true }, { t: { e: 'OK', p: 'OK' }, id: 'same', off: 'by Marta, 14 December', old: true }); if (ui.state === 'dismissed-shown') past = true; if (ui.state === 'editing') editing = rows.find((r) => r.id === 'long'); draw(); if (editing) $('.ed input').focus(); }
+</script>
+</body>
+</html>

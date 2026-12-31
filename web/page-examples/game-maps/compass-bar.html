@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compass bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture of the game. All colours come from the tokens. */
+.gw { --v: oklch(from var(--c6) .68 .16 h); --ink: oklch(from var(--text) .22 .02 h); --paper: oklch(from var(--surface) .985 .004 h);
+  --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --sea: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 46%, var(--surface));
+  --land: color-mix(in oklab, var(--v) 46%, var(--surface)); --wood: color-mix(in oklab, var(--v) 64%, var(--surface)); --sand: color-mix(in oklab, oklch(from var(--c4) .84 .14 h) 34%, var(--surface));
+  --road: color-mix(in oklab, oklch(from var(--c4) .84 .14 h) 22%, var(--surface)); --leaf: color-mix(in oklab, var(--v) 82%, var(--text)); --stone: color-mix(in oklab, var(--text) 45%, var(--sky)); --wall: color-mix(in oklab, var(--surface) 82%, var(--sky));
+  --roof: oklch(from var(--c2) .6 .15 h); --gold: oklch(from var(--c4) .84 .15 h); --you: var(--accent); }
+.fp { position: relative; height: 100dvh; min-height: 480px; overflow: hidden; background: var(--sky); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; outline-offset: -4px; }
+.fp canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.goal { position: absolute; left: var(--sp-4); top: var(--sp-4); max-width: min(300px, 50vw); padding: var(--sp-2) var(--sp-3); background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow); font: 600 var(--fs-16)/1.35 var(--font-ui); }
+.goal.done { background: var(--strong); color: var(--on-strong); }
+.legs { position: absolute; left: 50%; bottom: var(--sp-5); transform: translateX(-50%); display: flex; gap: var(--sp-3); }
+.legs button { width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); display: grid; place-items: center; cursor: pointer; touch-action: none; }
+.legs button.on { background: var(--ink); color: var(--paper); transform: scale(.94); }
+.legs button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.set { position: absolute; left: var(--sp-4); bottom: var(--sp-5); padding: var(--sp-1); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); }
+@media (max-width: 760px) { .set { left: 50%; transform: translateX(-50%); bottom: 108px; width: max-content; } .goal { left: var(--sp-3); top: var(--sp-3); } }
+.cb { position: absolute; left: 50%; top: var(--sp-4); transform: translateX(-50%); width: min(760px, 100% - 2 * var(--sp-3)); height: 62px; border-radius: var(--r-lg); background: var(--ink); color: var(--paper); box-shadow: var(--shadow); }
+.cb .win { position: absolute; inset: 0 var(--sp-2); overflow: hidden; } .cb .win > span { position: absolute; left: 0; bottom: 6px; width: 0; display: grid; justify-items: center; }
+.cb i.t { display: block; width: 2px; height: 10px; margin-bottom: 8px; background: color-mix(in oklab, var(--paper) 50%, var(--ink)); }
+.cb b { font: 600 var(--fs-24)/40px var(--font-ui); } .cb b.sm { font-size: var(--fs-14); }
+.cb::after { content: ""; position: absolute; left: 50%; top: -2px; width: 0; height: 0; margin-left: -8px; border: 8px solid transparent; border-top: 10px solid var(--paper); }
+.mk { position: absolute; left: 0; top: 48px; width: 0; display: grid; justify-items: center; }
+.mk .sg { width: 52px; height: 52px; filter: drop-shadow(0 2px 2px color-mix(in oklab, var(--ink) 50%, transparent)); } .mk em { margin-top: 2px; padding: 1px var(--sp-3); border-radius: 99px; background: var(--ink); color: var(--paper); font: 600 var(--fs-16)/1.4 var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mk.pl { top: 6px; } .mk.pl svg { width: 22px; height: 22px; padding: 2px; box-sizing: content-box; border-radius: 50%; background: var(--ink); fill: none; stroke: var(--paper); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.mk .ar { position: absolute; top: 14px; width: 16px; height: 24px; fill: var(--gold); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; display: none; } .mk.l .ar { display: block; right: 32px; transform: scaleX(-1); } .mk.r .ar { display: block; left: 32px; }
+.goal { top: 100px; } .mk[hidden] { display: none; }
+@media (max-width: 760px) { .goal { top: 172px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 80vw; } }
+</style>
+</head>
+<body>
+<main><h1 class="ui-sr">Compass bar</h1><section class="gw fp" id="stage" tabindex="0" aria-label="The game. Left and right arrow turn, up arrow walks."><canvas aria-hidden="true"></canvas>
+  <div class="cb" id="cb" role="img" aria-label="Compass"><div class="win" id="win"></div><div id="mks"></div></div>
+  <div class="goal" id="goal"></div><div class="legs"><button type="button" data-k="ArrowLeft" aria-label="Turn left"><i data-ui-icon="undo"></i></button><button type="button" data-k="ArrowUp" aria-label="Walk"><i data-ui-icon="arrow-up"></i></button><button type="button" data-k="ArrowRight" aria-label="Turn right"><i data-ui-icon="redo"></i></button></div></section></main>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const still = matchMedia('(prefers-reduced-motion: reduce)'), RAD = Math.PI / 180, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const turn = (a) => ((a % 360) + 540) % 360 - 180, rnd = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
+/* small pictures as paths, 1 unit = 1 metre, standing on 0,0 */
+const SPR = {
+  tree: [['stone', 'M-.5 0v-4h1v4z'], ['leaf', 'M-3.6-6.4a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0-7.2 0z']],
+  pine: [['stone', 'M-.4 0v-2h.8v2z'], ['leaf', 'M-3-1.6L0-10.5 3-1.6z']],
+  house: [['wall', 'M-6 0v-6H6v6z'], ['roof', 'M-7.4-6L0-11.4 7.4-6z'], ['ink', 'M-1.2 0v-3.6h2.4V0zM-4.4-2.4v-2h2v2zM2.4-2.4v-2h2v2z']],
+  harbour: [['ink', 'M9-1h.8v-15h-.8z'], ['wall', 'M10.2-15.4L17-4h-6.8z'], ['roof', 'M4-2h15l-3 4H7z'], ['wall', 'M-12 0v-6H0v6z'], ['roof', 'M-13.4-6L-6-11.4 1.4-6z'], ['ink', 'M-7.2 0v-3.6h2.4V0z']],
+  mill: [['wall', 'M-5 0l1.8-15h6.4L5 0z'], ['roof', 'M-3.8-15a3.8 3.8 0 0 1 7.6 0z'], ['ink', 'M-1.2 0v-3.4h2.4V0z'], ['stone', 'M-.5-16l3.4-10 3.4 1.2L2.6-15zM.6-15.4l10 3.4-1.2 3.4L-.4-12.4zM.5-15l-3.4 10-3.4-1.2L-2.6-16zM-.6-15.6l-10-3.4 1.2-3.4L.4-18.6z']],
+  tower: [['wall', 'M-4 0v-19h8V0z'], ['roof', 'M-6-19L0-26l6 7z'], ['ink', 'M-1.2 0v-3.6h2.4V0zM-1-11v-3h2v3z']],
+  light: [['wall', 'M-4.6 0L-3-24h6L4.6 0z'], ['roof', 'M-4.2-6l.4-5h7.6l.4 5zM-3.4-16l.3-4h6.2l.3 4z'], ['gold', 'M-2.4-24v-5h4.8v5z'], ['roof', 'M-3.6-29L0-33l3.6 4z'], ['ink', 'M-1.2 0v-3.6h2.4V0z']],
+  mine: [['stone', 'M-14 0l4-9 6-4 7 1 6 5 5 7z'], ['ink', 'M-4.5 0v-5a4.5 4.5 0 0 1 9 0v5z'], ['road', 'M-5.6 0v-6h1.4v6zM4.2 0v-6h1.4v6zM-6.2-6h12.4v-1.5h-12.4z']],
+  bridge: [['wall', 'M-13 0v-3q13-7 26 0v3h-5q-8-7-16 0z'], ['stone', 'M-13-3q13-7 26 0v1.2q-13-7-26 0z']],
+  post: [['stone', 'M-.3 0v-4h.6v4z'], ['road', 'M-2-4.4h3.4l1 .9-1 .9H-2z']],
+  rock: [['stone', 'M-2 0l.6-1.7L.4-2.2 2-.9 2.3 0z']],
+  chest: [['roof', 'M-1.8 0v-1.5h3.6V0z'], ['gold', 'M-1.8-1.5a1.8 1.2 0 0 1 3.6 0zM-.3-.5v-1.1h.6v1.1z']],
+};
+/* the sign of the goal, the same everywhere: a gold diamond with a star */
+const GOAL = '<svg viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0-17L17 0 0 17-17 0z" fill="var(--gold)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><path d="M0-8l2.4 5 5.4.7-4 3.8 1 5.4L0 4.3-4.8 6.9l1-5.4-4-3.8 5.4-.7z" fill="var(--ink)"/></svg>';
+const YOU = '<svg viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0-16L12 13 0 7-12 13z" fill="var(--you)" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/></svg>';
+function hold(b, down, up) { b.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); b.setPointerCapture(e.pointerId); b.classList.add('on'); down(e); }); for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(t, () => { if (b.classList.contains('on')) { b.classList.remove('on'); up(); } }); b.addEventListener('contextmenu', (e) => e.preventDefault()); }
+/* ---- the island, 1 unit = 1 metre, north is up ---- */
+function spline(p, closed, n = 8) { const o = [], L = p.length, at = (i) => closed ? p[(i + L) % L] : p[clamp(i, 0, L - 1)]; for (let i = 0; i < (closed ? L : L - 1); i++) { const [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)]; for (let s = 0; s < n; s++) { const t = s / n; o.push([0, 1].map((k) => .5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3))); } } if (!closed) o.push(p[L - 1]); return o; }
+const COAST = spline([[120, 420], [150, 300], [230, 190], [360, 120], [520, 90], [680, 70], [830, 110], [925, 200], [905, 310], [965, 420], [945, 545], [840, 592], [720, 545], [600, 572], [460, 590], [330, 562], [240, 590], [150, 545]], true);
+const LAKE = spline([[540, 235], [575, 200], [630, 198], [678, 228], [665, 268], [610, 282], [560, 270]], true), RIVER = spline([[612, 278], [600, 330], [636, 380], [640, 430], [612, 490], [628, 575]], false);
+const PLACES = {
+  harbour: { n: 'Harbour', x: 215, y: 490, s: 'harbour', d: 'Boats to the mainland, and a shop.' }, farm: { n: 'Farm', x: 300, y: 235, s: 'house', d: 'Sells bread and apples.' },
+  mill: { n: 'Old mill', x: 450, y: 315, s: 'mill', d: 'The miller keeps the lamp oil.' }, bridge: { n: 'Stone bridge', x: 640, y: 425, s: 'bridge', d: 'The only way over the river.' },
+  mine: { n: 'Old mine', x: 770, y: 185, s: 'mine', d: 'Four levels. Bring a light.' }, tower: { n: 'Watchtower', x: 800, y: 385, s: 'tower', d: 'You can see the whole island from the top.' },
+  light: { n: 'Lighthouse', x: 905, y: 500, s: 'light', d: 'Light the lamp here before night.' } };
+const cross = { x: 390, y: 430 }, NODES = { ...PLACES, cross, north: { x: 540, y: 165 } };
+const EDGES = [['harbour', 'cross', [[290, 480]]], ['cross', 'mill', [[430, 385]]], ['mill', 'farm', [[375, 255]]], ['mill', 'north', [[485, 230]]], ['north', 'mine', [[650, 150]]], ['cross', 'bridge', [[500, 440], [570, 415]]], ['bridge', 'tower', [[720, 425]]], ['tower', 'mine', [[830, 290]]], ['tower', 'light', [[860, 430]]]]
+  .map(([a, b, via]) => ({ a, b, p: spline([[NODES[a].x, NODES[a].y], ...via, [NODES[b].x, NODES[b].y]], false, 10) }));
+const WOODS = [[500, 505, 95, 42], [215, 370, 62, 62], [735, 285, 58, 46], [880, 270, 30, 50], [380, 180, 62, 30], [545, 365, 38, 34], [330, 330, 40, 40], [720, 490, 60, 36], [600, 125, 70, 22], [310, 520, 40, 26], [860, 170, 40, 30]];
+const far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), inside = (P, x, y) => { let r = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if (P[i][1] > y !== P[j][1] > y && x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) r = !r; return r; };
+const nearLine = (L, x, y, d) => L.some(([a, b]) => Math.hypot(a - x, b - y) < d), dry = (x, y) => inside(COAST, x, y) && !inside(LAKE, x, y);
+const TREES = (() => { const r = rnd(42), o = []; for (const [cx, cy, rx, ry] of WOODS) for (let i = 0; i < rx * ry / 105; i++) { const a = r() * 6.283, q = Math.sqrt(r()), x = cx + rx * q * Math.cos(a), y = cy + ry * q * Math.sin(a); if (dry(x, y) && !EDGES.some((e) => nearLine(e.p, x, y, 13)) && !nearLine(RIVER, x, y, 14) && !Object.values(PLACES).some((p) => Math.hypot(p.x - x, p.y - y) < 32) && !o.some((t) => Math.hypot(t.x - x, t.y - y) < 9)) o.push({ x, y, s: r() < .45 ? 'pine' : 'tree' }); } return o; })();
+/* the way along the roads: from the nearest point of a road to the goal */
+function route(from, to) {
+  const key = Object.keys(NODES).find((k) => NODES[k] === to || (NODES[k].x === to.x && NODES[k].y === to.y)); let best = { d: 1e9 };
+  EDGES.forEach((e) => e.p.forEach(([x, y], i) => { const d = Math.hypot(x - from.x, y - from.y); if (d < best.d) best = { d, e, i }; }));
+  if (!key || far(from, to) < best.d + 10) return [[from.x, from.y], [to.x, to.y]];
+  const len = (p) => p.reduce((s, q, i) => i ? s + Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) : 0, 0), D = {}, prev = {}, open = new Set(Object.keys(NODES));
+  for (const k of open) D[k] = 1e9; D[key] = 0;
+  while (open.size) { const k = [...open].reduce((a, b) => D[a] < D[b] ? a : b); open.delete(k); for (const e of EDGES) for (const [a, b, p] of [[e.a, e.b, e.p], [e.b, e.a, [...e.p].reverse()]]) if (b === k && D[k] + len(p) < D[a]) { D[a] = D[k] + len(p); prev[a] = { to: k, p }; } }
+  const back = best.e.p.slice(0, best.i + 1).reverse(), on = best.e.p.slice(best.i); let k = D[best.e.a] + len(back) < D[best.e.b] + len(on) ? best.e.a : best.e.b;
+  const w = [[from.x, from.y], ...(k === best.e.a ? back : on)]; while (k !== key) { w.push(...prev[k].p.slice(1)); k = prev[k].to; } return w;
+}
+const bearing = (a, b) => (Math.atan2(b.x - a.x, a.y - b.y) / RAD + 360) % 360, DIRS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'], dir = (a, b) => DIRS[Math.round(bearing(a, b) / 45) % 8], metres = (d) => `${d > 100 ? Math.round(d / 10) * 10 : Math.round(d)} m`;
+const line = (P, z = '') => `M${P.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}${z}`;
+const pic = (s, x, y, k, f = '') => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k})"${f}>${SPR[s].map(([c, d]) => `<path fill="var(--${c})" d="${d}"/>`).join('')}</g>`;
+const ground = () => `<path d="${line(COAST, 'z')}" fill="var(--land)" stroke="var(--sand)" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="${line(RIVER)}" fill="none" stroke="var(--sea)" stroke-width="11"/><path d="${line(LAKE, 'z')}" fill="var(--sea)"/>${EDGES.map((e) => `<path d="${line(e.p)}" fill="none" stroke="var(--road)" stroke-width="6" stroke-linecap="round"/>`).join('')}`;
+const island = (k = 1.5, big = 2.2, hide = []) => ground() + [...TREES.map((t) => [t.y, pic(t.s, t.x, t.y, k)]), ...Object.entries(PLACES).filter(([id]) => !hide.includes(id)).map(([, p]) => [p.y, pic(p.s, p.x, p.y + 4, big)])].sort((a, b) => a[0] - b[0]).map((a) => a[1]).join('');
+/* ---- walking on the island, seen through your eyes ---- */
+const stage = $('#stage'), cv = $('canvas', stage), g2 = cv.getContext('2d'), EYE = 4.2; let W = 1, H = 1, F = 600, HZ = 300, C = {}, me = { x: 300, y: 478, h: 60 }, goal, dirty = true, busy = 0, keys = {}, onFrame = () => {}, onGround = () => {}, onArrive = () => {};
+const PATHS = Object.fromEntries(Object.entries(SPR).map(([k, v]) => [k, v.map(([c, d]) => [c, new Path2D(d)])])), THINGS = [...TREES, ...Object.values(PLACES).map((p) => ({ x: p.x, y: p.y, s: p.s, big: 1.25, place: p }))];
+function colours() { const s = document.createElement('i'); stage.append(s); for (const c of ['sky', 'sea', 'land', 'sand', 'road', 'leaf', 'stone', 'wall', 'roof', 'gold', 'ink', 'paper', 'surface', 'accent', 'wood']) { s.style.color = `var(--${c})`; C[c] = getComputedStyle(s).color; } s.remove(); dirty = true; }
+function size() { const d = Math.min(2, devicePixelRatio || 1); W = stage.clientWidth; H = stage.clientHeight; cv.width = W * d; cv.height = H * d; g2.setTransform(d, 0, 0, d, 0, 0); F = Math.max(W * .6, H * .62); HZ = H * .46; dirty = true; }
+const view = (x, y) => { const a = me.h * RAD, s = Math.sin(a), c = Math.cos(a), dx = x - me.x, dy = y - me.y; return [dx * c + dy * s, dx * s - dy * c]; };
+const see = (x, y, up = 0) => { const [X, Z] = view(x, y); return { x: W / 2 + F * X / Z, y: HZ + F * (EYE - up) / Z, z: Z, k: F / Z }; };
+function patch(P, fill) { const Q = P.map(([x, y]) => view(x, y)), o = [], N = 1.2; for (let i = 0; i < Q.length; i++) { const a = Q[i], b = Q[(i + 1) % Q.length]; if (a[1] >= N) o.push(a); if (a[1] >= N !== b[1] >= N) { const t = (N - a[1]) / (b[1] - a[1]); o.push([a[0] + (b[0] - a[0]) * t, N]); } } if (o.length < 3) return; g2.beginPath(); for (const [X, Z] of o) g2.lineTo(W / 2 + F * X / Z, HZ + F * EYE / Z); g2.closePath(); g2.fillStyle = fill; g2.fill(); }
+function strip(L, w, fill) { for (let i = 1; i < L.length; i++) { const [a, b] = [L[i - 1], L[i]], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = (b[1] - a[1]) / d * w, ny = -(b[0] - a[0]) / d * w, ex = (b[0] - a[0]) / d * 1.5, ey = (b[1] - a[1]) / d * 1.5; patch([[a[0] + nx - ex, a[1] + ny - ey], [b[0] + nx + ex, b[1] + ny + ey], [b[0] - nx + ex, b[1] - ny + ey], [a[0] - nx - ex, a[1] - ny - ey]], fill); } }
+function paint() {
+  g2.fillStyle = C.sky; g2.fillRect(0, 0, W, H); const at = (b) => W / 2 + turn(b - me.h) * RAD * F;
+  g2.fillStyle = C.gold; g2.beginPath(); g2.arc(at(95), HZ - H * .26, 34, 0, 7); g2.fill(); g2.fillStyle = C.surface; for (const [b, y, r] of [[20, .3, 26], [70, .2, 18], [140, .33, 24], [200, .22, 28], [265, .3, 20], [320, .18, 26]]) { const x = at(b), Y = HZ - H * y; g2.beginPath(); g2.arc(x - r * 1.3, Y, r * .7, Math.PI, 0); g2.arc(x, Y, r, Math.PI, 0); g2.arc(x + r * 1.3, Y, r * .8, Math.PI, 0); g2.fill(); }
+  g2.fillStyle = C.sea; g2.fillRect(0, HZ, W, H - HZ); patch(COAST, C.land); patch(LAKE, C.sea); strip(RIVER, 5.5, C.sea); for (const e of EDGES) strip(e.p, 3, C.road); onGround();
+  const L = []; for (const t of THINGS) { const [X, Z] = view(t.x, t.y); if (Z > 4 && Z < 700 && Math.abs(X) < Z * W / F * .5 + 20) L.push([Z, X, t]); } L.sort((a, b) => b[0] - a[0]);
+  const d = g2.getTransform().a; for (const [Z, X, t] of L) { const k = F / Z * (t.big || 1); g2.globalAlpha = t.place ? 1 : clamp(1.15 - Z / 520, .35, 1); g2.setTransform(d * k, 0, 0, d * k, d * (W / 2 + F * X / Z), d * (HZ + F * EYE / Z)); for (const [c, p] of PATHS[t.s]) { g2.fillStyle = C[c]; g2.fill(p); } } g2.globalAlpha = 1; g2.setTransform(d, 0, 0, d, 0, 0);
+}
+let last = 0, there = 0; const CHAIN = ['mill', 'bridge', 'tower', 'light', 'harbour'];
+const next = (id) => CHAIN[(CHAIN.indexOf(id) + 1) % CHAIN.length]; let goalId = 'mill';
+function setGoal(id, quiet) { goalId = id; goal = PLACES[id]; there = 0; const c = $('.goal'); c.classList.remove('done'); c.textContent = `Go to the ${goal.n.toLowerCase()}`; if (!quiet) ui.say(`New goal: ${goal.n}, ${metres(far(me, goal))} ${dir(me, goal)}`); onArrive(false); dirty = true; }
+function loop(now) {
+  const dt = Math.min(50, now - (last || now)) / 1000; last = now;
+  if (!hf.paused && goal) {
+    const t = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), f = (keys.ArrowUp ? 1 : 0) - (keys.ArrowDown ? 1 : 0);
+    if (t) { me.h = (me.h + t * 80 * dt + 360) % 360; dirty = true; }
+    if (f) { const s = f * (f > 0 ? 20 : 10) * dt, x = me.x + Math.sin(me.h * RAD) * s, y = me.y - Math.cos(me.h * RAD) * s; if (dry(x, y)) { me.x = x; me.y = y; dirty = true; } }
+    if (!there && far(me, goal) < 20) { there = now; const c = $('.goal'); c.classList.add('done'); c.textContent = `You are at the ${goal.n.toLowerCase()}`; ui.say(c.textContent); onArrive(true); dirty = true; } else if (there && now - there > 2600) setGoal(next(goalId));
+    if (dirty || busy) { dirty = false; paint(); onFrame(now, dt); }
+  } requestAnimationFrame(loop);
+}
+const KEY = { w: 'ArrowUp', a: 'ArrowLeft', s: 'ArrowDown', d: 'ArrowRight' };
+document.addEventListener('keydown', (e) => { const k = KEY[e.key.toLowerCase()] || e.key; if (e.metaKey || e.ctrlKey || e.altKey || !k.startsWith('Arrow') || (e.key !== k ? false : e.target.closest?.('.ui-segment'))) return; e.preventDefault(); keys[k] = 1; });
+document.addEventListener('keyup', (e) => { delete keys[KEY[e.key.toLowerCase()] || e.key]; }); addEventListener('blur', () => { keys = {}; });
+$$('.legs button').forEach((b) => { const k = b.dataset.k; hold(b, () => { keys[k] = 1; }, () => { delete keys[k]; }); b.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); keys[k] = 1; } }); b.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') delete keys[k]; }); });
+let look = null; stage.addEventListener('pointerdown', (e) => { if (e.button || e.target.closest('button, .set, .free')) return; stage.setPointerCapture(e.pointerId); look = e.clientX; }); stage.addEventListener('pointermove', (e) => { if (look == null) return; me.h = (me.h - (e.clientX - look) / F / RAD + 360) % 360; look = e.clientX; dirty = true; }); for (const t of ['pointerup', 'pointercancel']) stage.addEventListener(t, () => { look = null; });
+new ResizeObserver(() => { size(); }).observe(stage); hf.on('theme', () => requestAnimationFrame(colours));
+function start() { colours(); size(); requestAnimationFrame(loop); }
+/* half a circle fits on the bar: what you see is the middle, what is beside you is at the ends */
+const cb = $('#cb'), win = $('#win'), mks = $('#mks'), SPAN = 180, NAMES = { 0: 'N', 45: 'NE', 90: 'E', 135: 'SE', 180: 'S', 225: 'SW', 270: 'W', 315: 'NW' };
+win.innerHTML = Array.from({ length: 24 }, (_, i) => i * 15).map((b) => `<span data-b="${b}">${NAMES[b] ? `<b${b % 90 ? ' class="sm"' : ''}>${NAMES[b]}</b>` : '<i class="t"></i>'}</span>`).join('');
+const ICON = { farm: '<path d="M3 10l7-6 7 6M5 9v7h10V9"/>', harbour: '<path d="M10 4v13M6 7h8M3 11c0 4 3 6 7 6s7-2 7-6"/>', mine: '<path d="M4 16V9a6 6 0 0 1 12 0v7M8 16v-5h4v5"/>', tower: '<path d="M6 17V5h2v2h1.2V5h1.6v2H12V5h2v12z"/>' }, OTHER = ['farm', 'harbour', 'mine', 'tower'];
+mks.innerHTML = OTHER.map((id) => `<div class="mk pl" data-p="${id}"><svg viewBox="0 0 20 20">${ICON[id]}</svg></div>`).join('') + `<div class="mk" id="gm"><div class="sg">${GOAL}</div><em></em><svg class="ar" viewBox="0 0 24 36"><path d="M4 3l16 15L4 33z"/></svg></div>`;
+const gm = $('#gm'), em = $('em', gm); let own = null, said = '';
+onFrame = () => {
+  const w = cb.clientWidth, X = (b) => w / 2 + turn(b - me.h) / SPAN * w;
+  for (const s of win.children) { const x = X(+s.dataset.b); s.style.transform = `translateX(${(x - 8).toFixed(1)}px)`; s.hidden = x < -30 || x > w + 30; }
+  const gx = X(bearing(me, goal)), edge = 34, out = gx < edge || gx > w - edge, right = turn(bearing(me, goal) - me.h) > 0;
+  for (const m of $$('.pl', mks)) { const p = PLACES[m.dataset.p], x = X(bearing(me, p)); m.hidden = x < 16 || x > w - 16 || p === goal || far(me, p) > 420 || Math.abs(x - gx) < 24; m.style.transform = `translateX(${x.toFixed(1)}px)`; }
+  gm.style.transform = `translateX(${(out ? (right ? w - edge : edge) : gx).toFixed(1)}px)`; gm.className = `mk${out ? right ? ' r' : ' l' : ''}`; gm.hidden = !!there; const t = metres(far(me, goal)); if (em.textContent !== t) em.textContent = t;
+  const l = `Compass: facing ${DIRS[Math.round(me.h / 45) % 8]}, goal ${dir(me, goal)}`; if (l !== said) { said = l; cb.setAttribute('aria-label', l); }
+};
+document.addEventListener('ui:state', () => { const s = ui.state; me = { x: 330, y: 466, h: 12 }; setGoal('mill', true); if (s === 'goal-behind') me.h = 170; if (s === 'arrived') me = { x: 442, y: 338, h: 22 }; dirty = true; });
+start();
+</script>
+</body>
+</html>

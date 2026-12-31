@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student card with a barcode</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul { margin: 0; } ul { padding: 0; list-style: none; } [hidden] { display: none !important; }
+h1, h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; } h1:focus, h2:focus { outline: 0; } .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+.stage { max-width: 568px; margin: 0 auto; padding: 40px 24px; display: grid; gap: 20px; } .stage > * { min-width: 0; } .acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.two { max-width: 1040px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; } .col { display: grid; gap: 20px; min-width: 0; }
+.card { position: relative; overflow: clip; border-radius: 20px; background: var(--k1); color: var(--ink); box-shadow: 0 0 0 1px oklch(0 0 0 / .14); } .card > * { position: relative; } .card dt, .card .lab { font-size: var(--fs-12); line-height: 16px; color: var(--ink-2); font-weight: 400; } .card dd { font-weight: var(--fw-strong); }
+.face { display: block; width: 100%; height: auto; border-radius: 8px; } .plate { background: oklch(1 0 0); color: oklch(.15 0 0); border-radius: 12px; } .plate svg { display: block; width: 100%; height: auto; }
+.say { display: flex; gap: 8px; justify-content: center; align-items: center; min-height: 24px; text-align: center; color: var(--text-muted); } .say.good { color: var(--good); } .say.bad { color: var(--bad); } .say.warn { color: var(--warn); } .say .ui-icon { flex: none; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 24px; max-width: 480px; } }
+@media (max-width: 640px) { .stage { padding: 16px 16px 24px; gap: 16px; } .acts .ui-btn { flex: 1 1 auto; } .card { border-radius: 16px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+.stu { --k1: oklch(1 0 0); --ink: oklch(.22 .02 330); --ink-2: oklch(.45 .03 330); } .stu header { background: oklch(.4 .13 345); color: oklch(1 0 0); padding: 12px 20px; font-weight: var(--fw-strong); display: flex; justify-content: space-between; gap: 12px; } .me { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 20px; padding: 20px; align-items: center; } .me h1 { font-size: 24px; line-height: 30px; }
+.use { border-top: 1px dashed oklch(.7 .02 330); padding: 20px; min-height: 178px; display: grid; align-content: center; gap: 8px; text-align: center; } .use h2 { font-size: 26px; line-height: 32px; } .use .bc { height: 92px; } .use .bc svg { width: 100%; height: 100%; display: block; } .use .no { letter-spacing: .2em; font-size: 16px; } .pay { grid-template-columns: 150px minmax(0, 1fr); text-align: left; align-items: center; gap: 20px; } .pay .plate svg { width: 150px; } .use .yes { color: oklch(.42 .12 155); } .use .noo { color: oklch(.47 .17 27); }
+.tabs { justify-self: center; } #more { min-height: 40px; }
+@media (max-width: 640px) { .me { padding: 16px; grid-template-columns: 80px minmax(0, 1fr); gap: 16px; } .me h1 { font-size: 20px; line-height: 26px; } .use { padding: 16px; } .pay { grid-template-columns: 128px minmax(0, 1fr); gap: 16px; } .pay .plate svg { width: 128px; } .tabs { justify-self: stretch; display: flex; } .tabs button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="ui-segment tabs" role="group" aria-label="Use the card for" id="tabs"><button data-value="proof" aria-pressed="true">Status</button><button data-value="library" aria-pressed="false">Library</button><button data-value="meals" aria-pressed="false">Meals</button></div>
+  <article class="card stu" aria-label="Student card"><header><span>Northgate University</span></header><div class="me"><div id="pic"></div><div><h1>Elena Marsh</h1><p>Architecture, year 2</p></div></div><div id="use" aria-live="polite"></div></article>
+  <div class="acts" id="more"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="top"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add meal money</h2></div><div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Amount"><label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="20" checked><span>$20</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="50"><span>$50</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="100"><span>$100</span></label></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="add">Add $20</button></div></dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon } = ui, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+const LOOKS = [['.76 .07 58', '.68 .07 55', '.27 .03 50', 1], ['.85 .04 60', '.77 .05 55', '.45 .07 65', 0], ['.8 .06 60', '.72 .06 58', '.38 .06 50', 1]];
+const face = (look, label) => { const [skin, neck, hair, long] = LOOKS[look]; return `<svg class="face" viewBox="0 0 100 124" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}><rect width="100" height="124" fill="oklch(.9 .02 230)"/><path d="M8 130c2-26 20-34 42-34s40 8 42 34z" fill="oklch(.42 .06 255)"/><path d="M41 84h18v16c0 6-18 6-18 0z" fill="oklch(${neck})"/><path d="${long ? 'M22 60c-6-38 12-50 29-50s34 12 28 50c-1 14-4 24-8 30H29c-4-6-6-16-7-30z' : 'M27 56c-6-34 8-42 24-42s29 8 23 42z'}" fill="oklch(${hair})"/><ellipse cx="50" cy="58" rx="22" ry="29" fill="oklch(${skin})"/><path d="M27 50c4-18 12-23 24-23s20 6 22 23c-6-8-14-12-22-13-8 1-18 5-24 13z" fill="oklch(${hair})"/><path d="M37 51q5-3 9 0M54 51q5-3 9 0" fill="none" stroke="oklch(.3 .03 50)" stroke-width="2" stroke-linecap="round"/><circle cx="42" cy="58" r="2.4" fill="oklch(.25 .02 50)"/><circle cx="58" cy="58" r="2.4" fill="oklch(.25 .02 50)"/><path d="M50 59l-2 9h4" fill="none" stroke="oklch(.58 .07 50)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 75q7 5 14 0" fill="none" stroke="oklch(.5 .11 25)" stroke-width="2.4" stroke-linecap="round"/></svg>`; };
+/* The clock starts at 2:14 pm on the demo's day and runs */
+const t0 = Date.now(), START = 14 * 3600 + 14 * 60 + 8, secs = () => START + Math.floor((Date.now() - t0) / 1000), clock = (s = secs()) => `${Math.floor(s / 3600) % 12 || 12}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')} ${s % 86400 < 43200 ? 'am' : 'pm'}`;
+const every = (fn) => { fn(); setInterval(() => { if (!(window.hf && hf.paused)) fn(); }, 1000); };
+/* Text to QR code: bytes, error correction level M or H, versions 1 to 9 */
+const qr = (text, high) => { /* high: level H, for a code with a logo on it */
+  const data = [...new TextEncoder().encode(text)], EC = high ? [0, 17, 28, 22, 16, 22, 28, 26, 26, 24] : [0, 10, 16, 26, 18, 24, 16, 18, 22, 22], BL = high ? [0, 1, 1, 2, 4, 4, 4, 5, 6, 8] : [0, 1, 1, 1, 2, 2, 4, 4, 4, 5], ALL = [0, 26, 44, 70, 100, 134, 172, 196, 242, 292];
+  let v = 1; while (v < 10 && data.length + 2 > ALL[v] - EC[v] * BL[v]) v++; if (v > 9) return null;
+  const cap = ALL[v] - EC[v] * BL[v], n = 17 + 4 * v, bits = [], put = (x, len) => { for (let i = len; i--;) bits.push(x >> i & 1); };
+  put(4, 4); put(data.length, 8); data.forEach((b) => put(b, 8)); put(0, Math.min(4, cap * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+  for (let i = 0; bits.length < cap * 8; i++) put(i % 2 ? 17 : 236, 8);
+  const bytes = Array.from({ length: cap }, (_, i) => parseInt(bits.slice(i * 8, i * 8 + 8).join(''), 2));
+  const mul = (a, b) => { let r = 0; for (; b; b >>= 1) { if (b & 1) r ^= a; a = a << 1 ^ (a > 127 ? 285 : 0); } return r; };
+  let gen = [1], root = 1; for (let i = 0; i < EC[v]; i++) { const next = [...gen, 0]; gen.forEach((g, j) => { next[j + 1] ^= mul(g, root); }); gen = next; root = mul(root, 2); }
+  const parts = [], fix = [], short = Math.floor(cap / BL[v]); let at = 0;
+  for (let b = 0; b < BL[v]; b++) { const len = short + (b >= BL[v] - cap % BL[v] ? 1 : 0), part = bytes.slice(at, at += len), rest = [...part, ...Array(EC[v]).fill(0)]; part.forEach((_, i) => { const f = rest[i]; if (f) gen.forEach((g, j) => { rest[i + j] ^= mul(g, f); }); }); parts.push(part); fix.push(rest.slice(len)); }
+  const out = []; for (const [set, len] of [[parts, short + 1], [fix, EC[v]]]) for (let i = 0; i < len; i++) set.forEach((p) => { if (i < p.length) out.push(p[i]); });
+  const m = Array.from({ length: n }, () => Array(n).fill(null)), set = (x, y, on) => { if (m[y] && x >= 0 && x < n) m[y][x] = on ? 1 : 0; };
+  for (const [a, b] of [[3, 3], [n - 4, 3], [3, n - 4]]) for (let y = -4; y < 5; y++) for (let x = -4; x < 5; x++) { const d = Math.max(Math.abs(x), Math.abs(y)); set(a + x, b + y, d !== 2 && d < 4); }
+  const mid = v < 2 ? [] : v < 7 ? [6, n - 7] : [6, (n - 1) / 2, n - 7];
+  for (const a of mid) for (const b of mid) if (m[b][a] === null) for (let y = -2; y < 3; y++) for (let x = -2; x < 3; x++) set(a + x, b + y, Math.max(Math.abs(x), Math.abs(y)) !== 1);
+  for (let i = 8; i < n - 8; i++) { set(i, 6, i % 2 === 0); set(6, i, i % 2 === 0); }
+  if (v > 6) { let r = v; for (let i = 0; i < 12; i++) r = r << 1 ^ (r >> 11) * 7973; const w = v << 12 | r; for (let i = 0; i < 18; i++) { set(n - 11 + i % 3, Math.floor(i / 3), w >> i & 1); set(Math.floor(i / 3), n - 11 + i % 3, w >> i & 1); } }
+  let r = (high ? 2 : 0) << 3; for (let i = 0; i < 10; i++) r = r << 1 ^ (r >> 9) * 1335; const f = ((high ? 2 : 0) << 13 | r) ^ 21522, bit = (i) => f >> i & 1;
+  for (let i = 0; i < 6; i++) set(8, i, bit(i)); set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8)); for (let i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+  for (let i = 0; i < 8; i++) set(n - 1 - i, 8, bit(i)); for (let i = 8; i < 15; i++) set(8, n - 15 + i, bit(i)); set(8, n - 8, 1);
+  let k = 0; for (let right = n - 1; right > 0; right -= 2) { if (right === 6) right = 5; for (let s = 0; s < n; s++) for (let j = 0; j < 2; j++) { const x = right - j, y = (right + 1 & 2) ? s : n - 1 - s, up = !(right + 1 & 2); const yy = up ? n - 1 - s : s; if (m[yy][x] === null) { m[yy][x] = (out[k >> 3] >> (7 - (k & 7)) & 1) ^ ((x + yy) % 2 === 0 ? 1 : 0); k++; } } }
+  return m;
+};
+/* Four empty squares around the code belong to it: without them many cameras do not see it */
+const qrSvg = (text, label) => { const m = qr(text), s = m.length + 8; let d = ''; m.forEach((r, y) => r.forEach((c, x) => { if (c) d += `M${x + 4} ${y + 4}h1v1h-1z`; })); return `<svg viewBox="0 0 ${s} ${s}" shape-rendering="crispEdges" role="img" aria-label="${esc(label)}"><path d="${d}" fill="currentColor"/></svg>`; };
+/* ---- this option ---- */
+const s = ui.state, ended = s === 'not-enrolled'; let bal = s === 'low-balance' ? 2.1 : 23.4, use = s === 'library' ? 'library' : s === 'meals' || s === 'low-balance' ? 'meals' : 'proof'; $('#pic').innerHTML = face(2, 'Photo of Elena Marsh');
+/* Code 39: nine bars and gaps for each sign, w is wide */
+const C39 = { 0: 'nnnwwnwnn', 1: 'wnnwnnnnw', 2: 'nnwwnnnnw', 3: 'wnwwnnnnn', 4: 'nnnwwnnnw', 5: 'wnnwwnnnn', 6: 'nnwwwnnnn', 7: 'nnnwnnwnw', 8: 'wnnwnnwnn', 9: 'nnwwnnwnn', S: 'nnwnnnwwn', '*': 'nwnnwnwnn' };
+const bars = (t) => { let x = 10, d = ''; for (const c of `*${t}*`) { [...C39[c]].forEach((w, i) => { const n = w === 'w' ? 3 : 1; if (i % 2 === 0) d += `M${x} 0h${n}v10h-${n}z`; x += n; }); x++; } return `<svg viewBox="0 0 ${x + 9} 10" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="Barcode ${t}"><path d="${d}" fill="currentColor"/></svg>`; };
+const V = { proof: () => ended ? ['<h2 class="noo">Not a student now</h2><p>Studies ended 30 November 2026</p>', '<button class="ui-btn ui-btn--lg" data-t="The student office opens here.">Ask the student office</button>'] : [`<h2 class="yes">Full-time student</h2><p>Until 28 February 2027</p><p class="lab ui-num" id="now"></p>`, '<button class="ui-btn ui-btn--primary ui-btn--lg" data-t="A letter with today’s date is in your files.">Get a proof letter</button>'],
+  library: () => [`<div class="bc">${bars('S4471208')}</div><p class="no ui-num">S4471208</p>`, `<p class="say">${ended ? 'Return 3 books by 15 January. No new loans.' : '3 books on loan, next one due Friday 8 January'}</p>`],
+  meals: () => [`<div class="plate">${qrSvg(`MEAL:S4471208:${secs()}`, 'Code to pay for a meal')}</div><div><p class="lab">Meal money</p><h2 class="ui-num ${bal < 5 ? 'noo' : ''}">${ui.money(bal)}</h2>${bal < 5 ? '<p>Not enough for a lunch, $8.50</p>' : ''}</div>`, '<button class="ui-btn ui-btn--primary ui-btn--lg" id="tu">Add money</button>'] };
+const draw = () => { const [a, b] = V[use](); $('#use').className = `use ${use === 'meals' ? 'pay' : ''}`; $('#use').innerHTML = a; $('#more').innerHTML = b; tick(); }, tick = () => { const n = $('#now'); if (n) n.textContent = `Mon 28 Dec, ${clock()}`; };
+$('#tabs').addEventListener('ui:change', (e) => { use = e.detail.value; draw(); }); $$('#tabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === use));
+$('#more').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'tu') ui.open('top', b); else ui.toast(b.dataset.t); });
+$('#top').addEventListener('change', (e) => { $('#add').textContent = `Add $${e.target.value}`; }); $('#add').addEventListener('click', async (e) => { const b = e.currentTarget, n = +$('#top input:checked').value; b.setAttribute('aria-busy', 'true'); await wait(600); b.removeAttribute('aria-busy'); bal += n; ui.close('top'); draw(); ui.toast(`$${n} added from your card ending 4471`); });
+draw(); every(tick);
+</script>
+</body>
+</html>

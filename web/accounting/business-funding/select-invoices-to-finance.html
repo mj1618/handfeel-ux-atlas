@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select invoices to finance</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.need { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3); }
+.need .ui-field { flex: 0 1 260px; }
+.lab { display: none; } @media (max-width: 640px) { .lab { display: inline; } }
+tr.is-off td { color: var(--text-muted); }
+.sum { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); position: sticky; top: var(--sp-5); background: var(--surface); }
+.sum h2 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-medium); color: var(--text-muted); }
+.now { font-size: 36px; line-height: 1.1; font-weight: var(--fw-strong); margin: 0; font-variant-numeric: tabular-nums; }
+.sum .ui-dl { margin: 0; }
+.sum .ui-dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-3); } .sum .ui-dl dd { text-align: right; }
+@media (max-width: 860px) {
+  .sum { position: sticky; top: auto; bottom: 0; margin-inline: calc(-1 * var(--sp-4)); border-radius: 0; border-width: 1px 0 0; padding: var(--sp-3) var(--sp-4); gap: var(--sp-2); z-index: 2; }
+  .sum .ui-btn { width: 100%; } .now { font-size: var(--fs-24); } .sum__top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); }
+  .sum .ui-dl div:nth-child(2), .sum__note { display: none; } .sum .ui-dl > div { padding-block: 0; border: 0; min-height: 0; }
+  .ui-aside { position: sticky; bottom: 0; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">Turn open invoices into cash</h1></div><p class="ui-pagehead__lead" id="lead">You get 85% today. The rest, less the fee, comes when the customer has paid.</p></header>
+  <div class="ui-with-aside" id="pick">
+    <div class="ui-stack">
+      <form class="need" id="need"><div class="ui-field"><label class="ui-label" for="want">I need <span class="ui-label__hint">Optional</span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input" id="want" inputmode="numeric" placeholder="6,000"></div></div><button class="ui-btn ui-btn--lg">Pick for me</button></form>
+      <p class="ui-small" id="picked" role="status" hidden style="margin:0"></p>
+      <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th class="is-check"><span class="ui-sr">Choose</span></th><th>Customer</th><th>Due</th><th class="is-num">Invoice</th><th class="is-num">Fee</th><th class="is-num">Today</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </div>
+    <aside class="ui-aside"><div class="sum" aria-live="polite"><div class="sum__top"><h2>You get today</h2><p class="now" id="now"></p></div>
+      <dl class="ui-dl ui-dl--rows"><div><dt>Fee</dt><dd class="ui-num" id="fee"></dd></div><div><dt>When they have paid</dt><dd class="ui-num" id="rest"></dd></div></dl>
+      <button class="ui-btn ui-btn--primary ui-btn--lg" id="go" data-ui-dialog="sure"></button>
+      <p class="ui-small ui-muted sum__note" style="margin:0">Your customers pay you as before. They are not told.</p></div></aside>
+  </div>
+  <div id="funded" hidden class="ui-stack ui-stack--lg">
+    <div id="alert"></div>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Customer</th><th>Status</th><th class="is-num">You got</th><th class="is-num">Still to come</th></tr></thead><tbody id="frows"></tbody></table></div>
+    <div><button class="ui-btn" id="again">Finance more invoices</button></div>
+  </div>
+  <div id="none" hidden class="ui-empty"><i data-ui-art="money"></i><h3>No invoice can be financed now</h3><p>It takes an invoice of $1,000 or more that is not late and has at least 7 days to go.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="new">New invoice</button></div></div>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Rates and fees are examples, not an offer.</footer>
+<dialog class="ui-dialog ui-dialog--sheet" id="sure" aria-labelledby="s-h"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="s-h"></h2></div>
+  <div class="ui-dialog__body"><p id="s-t"></p><p><b>If a customer has not paid 30 days after the due date, you pay the money back.</b> The fee runs until then.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Back</button><button class="ui-btn ui-btn--primary" id="yes"></button></div></dialog>
+<script>
+const $ = s => document.querySelector(s), today = ui.date.today(), D = d => d.toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
+const inv = [['INV-2046', 'Okafor and Daughters Interiors', '2027-01-15', 2940], ['INV-2048', 'Brightwater Cafe Group', '2027-01-22', 3260], ['INV-2044', 'Northside Serviced Apartments and Short Stays', '2027-01-29', 5780], ['INV-2051', 'Halden Hotels', '2027-02-12', 8400],
+  ['INV-2031', 'Quill & Marsh', '2026-12-09', 4150, '19 days late: only invoices that are not late'], ['INV-2039', 'Teller Street Bakery', '2027-01-20', 640, 'Under $1,000']].map(([id, who, due, sum, no]) => {
+  const d = ui.date.fromIso(due), weeks = Math.ceil((d - today) / 6048e5); return { id, who, d, sum, no, fee: Math.round(sum * weeks * .5) / 100, now: Math.round(sum * 85) / 100, on: false, weeks }; });
+inv[0].on = inv[1].on = true;
+const c$ = n => ui.money(n);
+$('#rows').innerHTML = inv.map((x, i) => `<tr class="${x.no ? 'is-off' : ''}"><td class="is-check" data-m="check">${x.no ? '' : `<input class="ui-check" type="checkbox" data-i="${i}" aria-label="Finance ${x.id}, ${ui.escape(x.who)}">`}</td>
+  <td data-m="title"><span class="ui-two ui-two--wrap"><span>${ui.escape(x.who)}</span><small>${x.no ? x.no : x.id}</small></span></td><td data-m="meta">${x.no ? `<span>${D(x.d)}</span>` : `Due ${D(x.d)}`}</td><td class="is-num" data-m="end">${c$(x.sum)}</td><td class="is-num">${x.no ? '' : c$(x.fee)}</td><td class="is-num">${x.no ? '' : c$(x.now)}</td></tr>`).join('');
+function draw() {
+  const s = inv.filter(x => x.on), t = k => s.reduce((a, x) => a + x[k], 0), n = s.length;
+  document.querySelectorAll('[data-i]').forEach(b => b.checked = inv[b.dataset.i].on);
+  $('#now').textContent = c$(t('now')); $('#fee').textContent = c$(t('fee')); $('#rest').textContent = c$(t('sum') - t('now') - t('fee'));
+  $('#go').disabled = !n; $('#go').textContent = n ? `Get ${c$(t('now'))}` : 'Choose an invoice'; $('#yes').textContent = `Get ${c$(t('now'))}`;
+  $('#s-h').textContent = `Get ${c$(t('now'))} today for ${n} invoice${n === 1 ? '' : 's'}?`;
+  $('#s-t').textContent = `The fee is ${c$(t('fee'))} if everybody pays on the due date: 0.5% of the invoice for each week. ${c$(t('sum') - t('now') - t('fee'))} follows when they have paid.`;
+}
+$('#rows').addEventListener('change', e => { inv[e.target.dataset.i].on = e.target.checked; $('#picked').hidden = true; draw(); });
+$('#need').onsubmit = e => { e.preventDefault(); const w = +$('#want').value.replace(/[^\d.]/g, ''), p = $('#picked'); if (!w) { $('#want').focus(); return; }
+  const ok = inv.filter(x => !x.no); let best = null;
+  for (let b = 1; b < 1 << ok.length; b++) { const s = ok.filter((_, i) => b >> i & 1), now = s.reduce((a, x) => a + x.now, 0), fee = s.reduce((a, x) => a + x.fee, 0); if (now >= w && (!best || fee < best.fee)) best = { s, fee }; }
+  const all = ok.reduce((a, x) => a + x.now, 0); inv.forEach(x => x.on = best ? best.s.includes(x) : !x.no); draw(); p.hidden = false;
+  p.innerHTML = best ? `Picked the ${best.s.length === 1 ? 'one invoice' : best.s.length + ' invoices'} with the <b>lowest fee</b> that cover ${ui.money(w)}.` : `All of them together give <b>${c$(all)}</b>, less than you need.`; };
+function funded(late) {
+  $('#pick').hidden = $('#none').hidden = true; $('#funded').hidden = false; const s = inv.filter(x => x.on), t = s.reduce((a, x) => a + x.now, 0);
+  $('#h').textContent = late ? `${s.length} invoices financed` : `${c$(t)} is on its way`; $('#lead').textContent = late ? `You got ${c$(t)} on 28 December.` : 'It reaches your account ending 4471 today by 6 pm.';
+  const w = s[0];
+  $('#alert').innerHTML = late ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Okafor and Daughters Interiors is 12 days late</p><p>If they have not paid by 14 February, ${c$(w.now)} is taken from your account.</p></div><button class="ui-btn ui-btn--sm" id="remind">Send a reminder</button></div>` : '';
+  $('#frows').innerHTML = s.map((x, i) => `<tr><td data-m="title"><span class="ui-two ui-two--wrap"><span>${ui.escape(x.who)}</span><small>${x.id}</small></span></td><td data-m="status">${late ? i ? '<span class="ui-status ui-status--done">Paid 21 Jan, closed</span>' : '<span class="ui-status ui-status--part ui-status--warn">12 days late</span>' : `<span class="ui-status ui-status--part">Waiting for the customer, due ${D(x.d)}</span>`}</td><td class="is-num" data-m="end">${c$(x.now)}</td><td class="is-num" data-m="meta">${late && i ? '<span class="ui-muted">Received</span>' : `${c$(x.sum - x.now - x.fee)} <span class="lab">to come</span>`}</td></tr>`).join('');
+  const r = $('#remind'); if (r) r.onclick = () => { r.textContent = 'Reminder sent'; r.setAttribute('aria-disabled', 'true'); r.classList.add('ui-btn--done'); };
+}
+$('#yes').onclick = () => { ui.close('sure'); funded(); setTimeout(() => $('#h').focus(), 50); };
+$('#again').onclick = () => { inv.forEach(x => { if (x.on) { x.on = false; x.no = 'Already financed'; } }); document.querySelectorAll('[data-i]').forEach(b => { const x = inv[b.dataset.i]; if (x.no) { b.closest('tr').querySelector('small').textContent = x.no; b.closest('tr').className = 'is-off'; b.disabled = true; } }); $('#funded').hidden = true; const any = inv.some(x => !x.no); $('#pick').hidden = !any; $('#none').hidden = any; $('#h').textContent = 'Turn open invoices into cash'; $('#lead').textContent = 'You get 85% today. The rest, less the fee, comes when the customer has paid.'; draw(); $('#h').focus(); };
+$('#new').onclick = () => ui.toast('A new invoice opens here');
+draw();
+if (ui.state === 'funded') funded(); if (ui.state === 'customer-late') funded(true);
+if (ui.state === 'none-possible') { $('#pick').hidden = true; $('#none').hidden = false; $('#lead').hidden = true; }
+</script>
+</body>
+</html>

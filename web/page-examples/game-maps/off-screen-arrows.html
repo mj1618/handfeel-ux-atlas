@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrows at the screen edge</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture of the game. All colours come from the tokens. */
+.gw { --v: oklch(from var(--c6) .68 .16 h); --ink: oklch(from var(--text) .22 .02 h); --paper: oklch(from var(--surface) .985 .004 h);
+  --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --sea: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 46%, var(--surface));
+  --land: color-mix(in oklab, var(--v) 46%, var(--surface)); --wood: color-mix(in oklab, var(--v) 64%, var(--surface)); --sand: color-mix(in oklab, oklch(from var(--c4) .84 .14 h) 34%, var(--surface));
+  --road: color-mix(in oklab, oklch(from var(--c4) .84 .14 h) 22%, var(--surface)); --leaf: color-mix(in oklab, var(--v) 82%, var(--text)); --stone: color-mix(in oklab, var(--text) 45%, var(--sky)); --wall: color-mix(in oklab, var(--surface) 82%, var(--sky));
+  --roof: oklch(from var(--c2) .6 .15 h); --gold: oklch(from var(--c4) .84 .15 h); --you: var(--accent); }
+.td { position: relative; height: 100dvh; min-height: 480px; overflow: hidden; background: var(--sea); touch-action: none; cursor: pointer; user-select: none; -webkit-user-select: none; outline-offset: -4px; }
+.td > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ar { position: absolute; left: -30px; top: -30px; width: 60px; height: 60px; padding: 0; border: 0; background: none; cursor: pointer; font: 600 var(--fs-16)/1 var(--font-ui); }
+.ar .d { position: absolute; left: 0; top: 0; box-sizing: border-box; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-c); color: var(--fg-c); border: 3px solid var(--ink); }
+.ar .d svg { width: 40px; height: 40px; } .ar .pt { position: absolute; left: -16px; top: -16px; width: 92px; height: 92px; } .ar .pt path { fill: var(--bg-c); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.ar .m { position: absolute; top: 64px; left: 50%; transform: translateX(-50%); padding: 2px var(--sp-2); border-radius: 99px; background: var(--ink); color: var(--paper); font-size: var(--fs-14); line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ar.up .m { top: -28px; } .ar:focus-visible { outline: none; } .ar:focus-visible .d { outline: 3px solid var(--accent); outline-offset: 3px; }
+.ar.near { pointer-events: none; } .ar.near .pt { display: none; } .ar.near .d { width: 44px; height: 44px; left: 8px; top: 8px; } .ar.near .d svg { width: 30px; height: 30px; } .ar.near .m { top: 54px; }
+.ar.goalie { --bg-c: var(--gold); --fg-c: var(--ink); } .ar.friend { --bg-c: var(--paper); --fg-c: var(--ink); } .ar.goalie .d svg { width: 34px; height: 34px; }
+.goal { position: absolute; left: 50%; top: var(--sp-4); transform: translateX(-50%); padding: var(--sp-2) var(--sp-4); background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow); font-weight: 600; font-size: var(--fs-16); white-space: nowrap; pointer-events: none; } .goal.done { background: var(--strong); color: var(--on-strong); }
+</style>
+</head>
+<body>
+<main><h1 class="ui-sr">Arrows at the screen edge</h1><section class="gw td" id="stage" tabindex="0" aria-label="The game, seen from above. Arrow keys walk, or press the ground to walk there."><svg aria-hidden="true"><g id="cam"><g id="art"></g><g id="ppl"></g></g></svg><div id="ars"></div><div class="goal" id="goal"></div></section></main>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const still = matchMedia('(prefers-reduced-motion: reduce)'), RAD = Math.PI / 180, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const turn = (a) => ((a % 360) + 540) % 360 - 180, rnd = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
+/* small pictures as paths, 1 unit = 1 metre, standing on 0,0 */
+const SPR = {
+  tree: [['stone', 'M-.5 0v-4h1v4z'], ['leaf', 'M-3.6-6.4a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0-7.2 0z']],
+  pine: [['stone', 'M-.4 0v-2h.8v2z'], ['leaf', 'M-3-1.6L0-10.5 3-1.6z']],
+  house: [['wall', 'M-6 0v-6H6v6z'], ['roof', 'M-7.4-6L0-11.4 7.4-6z'], ['ink', 'M-1.2 0v-3.6h2.4V0zM-4.4-2.4v-2h2v2zM2.4-2.4v-2h2v2z']],
+  harbour: [['ink', 'M9-1h.8v-15h-.8z'], ['wall', 'M10.2-15.4L17-4h-6.8z'], ['roof', 'M4-2h15l-3 4H7z'], ['wall', 'M-12 0v-6H0v6z'], ['roof', 'M-13.4-6L-6-11.4 1.4-6z'], ['ink', 'M-7.2 0v-3.6h2.4V0z']],
+  mill: [['wall', 'M-5 0l1.8-15h6.4L5 0z'], ['roof', 'M-3.8-15a3.8 3.8 0 0 1 7.6 0z'], ['ink', 'M-1.2 0v-3.4h2.4V0z'], ['stone', 'M-.5-16l3.4-10 3.4 1.2L2.6-15zM.6-15.4l10 3.4-1.2 3.4L-.4-12.4zM.5-15l-3.4 10-3.4-1.2L-2.6-16zM-.6-15.6l-10-3.4 1.2-3.4L.4-18.6z']],
+  tower: [['wall', 'M-4 0v-19h8V0z'], ['roof', 'M-6-19L0-26l6 7z'], ['ink', 'M-1.2 0v-3.6h2.4V0zM-1-11v-3h2v3z']],
+  light: [['wall', 'M-4.6 0L-3-24h6L4.6 0z'], ['roof', 'M-4.2-6l.4-5h7.6l.4 5zM-3.4-16l.3-4h6.2l.3 4z'], ['gold', 'M-2.4-24v-5h4.8v5z'], ['roof', 'M-3.6-29L0-33l3.6 4z'], ['ink', 'M-1.2 0v-3.6h2.4V0z']],
+  mine: [['stone', 'M-14 0l4-9 6-4 7 1 6 5 5 7z'], ['ink', 'M-4.5 0v-5a4.5 4.5 0 0 1 9 0v5z'], ['road', 'M-5.6 0v-6h1.4v6zM4.2 0v-6h1.4v6zM-6.2-6h12.4v-1.5h-12.4z']],
+  bridge: [['wall', 'M-13 0v-3q13-7 26 0v3h-5q-8-7-16 0z'], ['stone', 'M-13-3q13-7 26 0v1.2q-13-7-26 0z']],
+  post: [['stone', 'M-.3 0v-4h.6v4z'], ['road', 'M-2-4.4h3.4l1 .9-1 .9H-2z']],
+  rock: [['stone', 'M-2 0l.6-1.7L.4-2.2 2-.9 2.3 0z']],
+  chest: [['roof', 'M-1.8 0v-1.5h3.6V0z'], ['gold', 'M-1.8-1.5a1.8 1.2 0 0 1 3.6 0zM-.3-.5v-1.1h.6v1.1z']],
+};
+/* the sign of the goal, the same everywhere: a gold diamond with a star */
+const GOAL = '<svg viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0-17L17 0 0 17-17 0z" fill="var(--gold)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><path d="M0-8l2.4 5 5.4.7-4 3.8 1 5.4L0 4.3-4.8 6.9l1-5.4-4-3.8 5.4-.7z" fill="var(--ink)"/></svg>';
+const YOU = '<svg viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0-16L12 13 0 7-12 13z" fill="var(--you)" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/></svg>';
+function hold(b, down, up) { b.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); b.setPointerCapture(e.pointerId); b.classList.add('on'); down(e); }); for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(t, () => { if (b.classList.contains('on')) { b.classList.remove('on'); up(); } }); b.addEventListener('contextmenu', (e) => e.preventDefault()); }
+/* ---- the island, 1 unit = 1 metre, north is up ---- */
+function spline(p, closed, n = 8) { const o = [], L = p.length, at = (i) => closed ? p[(i + L) % L] : p[clamp(i, 0, L - 1)]; for (let i = 0; i < (closed ? L : L - 1); i++) { const [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)]; for (let s = 0; s < n; s++) { const t = s / n; o.push([0, 1].map((k) => .5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3))); } } if (!closed) o.push(p[L - 1]); return o; }
+const COAST = spline([[120, 420], [150, 300], [230, 190], [360, 120], [520, 90], [680, 70], [830, 110], [925, 200], [905, 310], [965, 420], [945, 545], [840, 592], [720, 545], [600, 572], [460, 590], [330, 562], [240, 590], [150, 545]], true);
+const LAKE = spline([[540, 235], [575, 200], [630, 198], [678, 228], [665, 268], [610, 282], [560, 270]], true), RIVER = spline([[612, 278], [600, 330], [636, 380], [640, 430], [612, 490], [628, 575]], false);
+const PLACES = {
+  harbour: { n: 'Harbour', x: 215, y: 490, s: 'harbour', d: 'Boats to the mainland, and a shop.' }, farm: { n: 'Farm', x: 300, y: 235, s: 'house', d: 'Sells bread and apples.' },
+  mill: { n: 'Old mill', x: 450, y: 315, s: 'mill', d: 'The miller keeps the lamp oil.' }, bridge: { n: 'Stone bridge', x: 640, y: 425, s: 'bridge', d: 'The only way over the river.' },
+  mine: { n: 'Old mine', x: 770, y: 185, s: 'mine', d: 'Four levels. Bring a light.' }, tower: { n: 'Watchtower', x: 800, y: 385, s: 'tower', d: 'You can see the whole island from the top.' },
+  light: { n: 'Lighthouse', x: 905, y: 500, s: 'light', d: 'Light the lamp here before night.' } };
+const cross = { x: 390, y: 430 }, NODES = { ...PLACES, cross, north: { x: 540, y: 165 } };
+const EDGES = [['harbour', 'cross', [[290, 480]]], ['cross', 'mill', [[430, 385]]], ['mill', 'farm', [[375, 255]]], ['mill', 'north', [[485, 230]]], ['north', 'mine', [[650, 150]]], ['cross', 'bridge', [[500, 440], [570, 415]]], ['bridge', 'tower', [[720, 425]]], ['tower', 'mine', [[830, 290]]], ['tower', 'light', [[860, 430]]]]
+  .map(([a, b, via]) => ({ a, b, p: spline([[NODES[a].x, NODES[a].y], ...via, [NODES[b].x, NODES[b].y]], false, 10) }));
+const WOODS = [[500, 505, 95, 42], [215, 370, 62, 62], [735, 285, 58, 46], [880, 270, 30, 50], [380, 180, 62, 30], [545, 365, 38, 34], [330, 330, 40, 40], [720, 490, 60, 36], [600, 125, 70, 22], [310, 520, 40, 26], [860, 170, 40, 30]];
+const far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), inside = (P, x, y) => { let r = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if (P[i][1] > y !== P[j][1] > y && x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) r = !r; return r; };
+const nearLine = (L, x, y, d) => L.some(([a, b]) => Math.hypot(a - x, b - y) < d), dry = (x, y) => inside(COAST, x, y) && !inside(LAKE, x, y);
+const TREES = (() => { const r = rnd(42), o = []; for (const [cx, cy, rx, ry] of WOODS) for (let i = 0; i < rx * ry / 105; i++) { const a = r() * 6.283, q = Math.sqrt(r()), x = cx + rx * q * Math.cos(a), y = cy + ry * q * Math.sin(a); if (dry(x, y) && !EDGES.some((e) => nearLine(e.p, x, y, 13)) && !nearLine(RIVER, x, y, 14) && !Object.values(PLACES).some((p) => Math.hypot(p.x - x, p.y - y) < 32) && !o.some((t) => Math.hypot(t.x - x, t.y - y) < 9)) o.push({ x, y, s: r() < .45 ? 'pine' : 'tree' }); } return o; })();
+/* the way along the roads: from the nearest point of a road to the goal */
+function route(from, to) {
+  const key = Object.keys(NODES).find((k) => NODES[k] === to || (NODES[k].x === to.x && NODES[k].y === to.y)); let best = { d: 1e9 };
+  EDGES.forEach((e) => e.p.forEach(([x, y], i) => { const d = Math.hypot(x - from.x, y - from.y); if (d < best.d) best = { d, e, i }; }));
+  if (!key || far(from, to) < best.d + 10) return [[from.x, from.y], [to.x, to.y]];
+  const len = (p) => p.reduce((s, q, i) => i ? s + Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) : 0, 0), D = {}, prev = {}, open = new Set(Object.keys(NODES));
+  for (const k of open) D[k] = 1e9; D[key] = 0;
+  while (open.size) { const k = [...open].reduce((a, b) => D[a] < D[b] ? a : b); open.delete(k); for (const e of EDGES) for (const [a, b, p] of [[e.a, e.b, e.p], [e.b, e.a, [...e.p].reverse()]]) if (b === k && D[k] + len(p) < D[a]) { D[a] = D[k] + len(p); prev[a] = { to: k, p }; } }
+  const back = best.e.p.slice(0, best.i + 1).reverse(), on = best.e.p.slice(best.i); let k = D[best.e.a] + len(back) < D[best.e.b] + len(on) ? best.e.a : best.e.b;
+  const w = [[from.x, from.y], ...(k === best.e.a ? back : on)]; while (k !== key) { w.push(...prev[k].p.slice(1)); k = prev[k].to; } return w;
+}
+const bearing = (a, b) => (Math.atan2(b.x - a.x, a.y - b.y) / RAD + 360) % 360, DIRS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'], dir = (a, b) => DIRS[Math.round(bearing(a, b) / 45) % 8], metres = (d) => `${d > 100 ? Math.round(d / 10) * 10 : Math.round(d)} m`;
+const line = (P, z = '') => `M${P.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}${z}`;
+const pic = (s, x, y, k, f = '') => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k})"${f}>${SPR[s].map(([c, d]) => `<path fill="var(--${c})" d="${d}"/>`).join('')}</g>`;
+const ground = () => `<path d="${line(COAST, 'z')}" fill="var(--land)" stroke="var(--sand)" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="${line(RIVER)}" fill="none" stroke="var(--sea)" stroke-width="11"/><path d="${line(LAKE, 'z')}" fill="var(--sea)"/>${EDGES.map((e) => `<path d="${line(e.p)}" fill="none" stroke="var(--road)" stroke-width="6" stroke-linecap="round"/>`).join('')}`;
+const island = (k = 1.5, big = 2.2, hide = []) => ground() + [...TREES.map((t) => [t.y, pic(t.s, t.x, t.y, k)]), ...Object.entries(PLACES).filter(([id]) => !hide.includes(id)).map(([, p]) => [p.y, pic(p.s, p.x, p.y + 4, big)])].sort((a, b) => a[0] - b[0]).map((a) => a[1]).join('');
+const stage = $('#stage'), ars = $('#ars'), chip = $('#goal'), CHAIN = ['mill', 'bridge', 'tower', 'light', 'harbour']; let me, goalId, there = 0, keys = {}, to = null, k = 3.4, look = null, cx = 0, cy = 0, last = 0;
+const FR = [{ id: 'mia', n: 'Mia', i: 'M', hue: '--c5', e: 5, s: .8, v: 7 }, { id: 'tom', n: 'Tom', i: 'T', hue: '--c1', e: 0, s: .5, v: 5 }];
+$('#art').innerHTML = island(1.9, 2.4);
+const body = (c) => `<ellipse cx="0" cy="1" rx="6" ry="1.8" fill="var(--ink)" opacity=".25"/><path d="M-5 0v-7a5 5 0 0 1 10 0v7a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1-5 0z" fill="var(${c})" stroke="var(--surface)" stroke-width="1"/><circle cx="0" cy="-7" r=".9" fill="var(--paper)"/><circle cx="3" cy="-7" r=".9" fill="var(--paper)"/>`;
+$('#ppl').innerHTML = `<path id="mark" d="M-4 0a4 2 0 1 0 8 0a4 2 0 1 0-8 0" fill="none" stroke="var(--accent)" stroke-width="1.2" visibility="hidden"/>${FR.map((f) => `<g id="p-${f.id}">${body(f.hue)}</g>`).join('')}<g id="p-me">${body('--accent')}</g>`;
+const T = [{ id: 'goal', cls: 'goalie', n: 'Goal', html: GOAL.replace(/<path d="M0-17.*?\/>/, '').replace('-20 -20 40 40', '-13 -13 26 26'), at: () => PLACES[goalId], lift: 62 }, ...FR.map((f) => ({ id: f.id, cls: 'friend', n: f.n, html: `<span>${f.n}</span>`, at: () => f, lift: 34 }))];
+for (const t of T) { const b = document.createElement('button'); b.type = 'button'; b.className = `ar ${t.cls}`; b.innerHTML = `<svg class="pt" viewBox="-46 -46 92 92" aria-hidden="true"><path d="M18-23L46 0 18 23z"/></svg><span class="d">${t.html}</span><span class="m"></span>`; b.onclick = () => { look = { t, until: performance.now() + 1700 }; ui.say(`${t.n}, ${metres(far(me, t.at()))} ${dir(me, t.at())}`); }; t.el = b; ars.append(b); }
+function setGoal(id) { goalId = id; there = 0; chip.className = 'goal'; chip.textContent = `Go to the ${PLACES[id].n.toLowerCase()}`; }
+function place() {
+  const W = stage.clientWidth, H = stage.clientHeight, m = 58, top = 96, bot = 72, X = (p) => W / 2 + (p.x - cx) * k, Y = (p) => H / 2 + (p.y - cy) * k, mx = clamp(X(me), m, W - m), my = clamp(Y(me), top, H - bot), L = [];
+  for (const t of T) { const p = t.at(), x = X(p), y = Y(p) - t.lift * k / 3.4, inView = x > 30 && x < W - 30 && y > 70 && y < H - 30; t.v = { x, y, in: inView, a: 0 }; if (!inView) { const dx = x - W / 2, dy = Y(p) - H / 2, cxx = W / 2, cyy = (top + H - bot) / 2, s = Math.min((W / 2 - m) / Math.max(Math.abs(dx), 1), ((H - bot - top) / 2) / Math.max(Math.abs(dy), 1)); t.v = { x: cxx + dx * s, y: cyy + dy * s, a: Math.atan2(dy, dx) / RAD, side: Math.abs(dx) * s > W / 2 - m - 1, in: false }; L.push(t); } }
+  /* two arrows in the same place move apart along the edge */
+  for (let n = 0; n < 4; n++) for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i].v, b = L[j].v, dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy); if (d < 96) { const q = (96 - d) / 2, s = a.side || b.side ? 'y' : 'x', g = (s === 'y' ? dy : dx) < 0 ? -1 : 1; a[s] -= q * g; b[s] += q * g; a[s] = clamp(a[s], s === 'y' ? top : m, s === 'y' ? H - bot : W - m); b[s] = clamp(b[s], s === 'y' ? top : m, s === 'y' ? H - bot : W - m); } }
+  for (const t of T) { const { x, y, a } = t.v, el = t.el; el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; el.className = `ar ${t.cls}${t.v.in ? ' near' : ''}${!t.v.in && y > H - bot - 30 ? ' up' : ''}`; el.tabIndex = t.v.in ? -1 : 0; el.hidden = t.id === 'goal' && !!there; $('.pt', el).style.transform = `rotate(${a.toFixed(1)}deg)`; const s = metres(far(me, t.at())); const mm = $('.m', el); if (mm.textContent !== s) { mm.textContent = s; } const l = `${t.n}, ${s} ${dir(me, t.at())}`; if (el.ariaLabel !== l) el.setAttribute('aria-label', l); }
+}
+function tick(now) {
+  const dt = Math.min(50, now - (last || now)) / 1000; last = now; if (!hf.paused && me) {
+    let dx = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), dy = (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0); if (dx || dy) { to = null; look = null; } else if (to) { dx = to.x - me.x; dy = to.y - me.y; if (Math.hypot(dx, dy) < 2) to = null; }
+    const d = Math.hypot(dx, dy); if (d && (dx || dy) && (to || !look)) { const s = Math.min(45 * dt, to ? d : 1e9), x = me.x + dx / d * s, y = me.y + dy / d * s; if (dry(x, y)) { me.x = x; me.y = y; } else to = null; if (dx) me.f = dx < 0 ? -1 : 1; }
+    for (const f of FR) { const p = EDGES[f.e].p; f.q ??= f.s * (p.length - 1); f.g ??= 1; f.q += f.g * f.v * dt / 9; if (f.q >= p.length - 1.01 || f.q <= 0) { f.g *= -1; f.q = clamp(f.q, 0, p.length - 1.01); } const i = Math.floor(f.q), t = f.q - i; f.x = p[i][0] + (p[i + 1][0] - p[i][0]) * t; f.y = p[i][1] + (p[i + 1][1] - p[i][1]) * t; f.f = (p[i + 1][0] - p[i][0]) * f.g < 0 ? -1 : 1; $(`#p-${f.id}`).setAttribute('transform', `translate(${f.x.toFixed(2)} ${f.y.toFixed(2)}) scale(${f.f * 1.3} 1.3)`); }
+    if (look && now > look.until) look = null; const c = look ? look.t.at() : me, e = still.matches ? 1 : Math.min(1, dt * (look || Math.hypot(cx - me.x, cy - me.y) > 40 ? 6 : 14)); cx += (c.x - cx) * e; cy += (c.y - cy) * e;
+    const g = PLACES[goalId]; if (!there && far(me, g) < 20) { there = now; chip.className = 'goal done'; chip.textContent = `You are at the ${g.n.toLowerCase()}`; ui.say(chip.textContent); } else if (there && now - there > 2600) setGoal(CHAIN[(CHAIN.indexOf(goalId) + 1) % CHAIN.length]);
+    $('#cam').setAttribute('transform', `translate(${(stage.clientWidth / 2 - cx * k).toFixed(1)} ${(stage.clientHeight / 2 - cy * k).toFixed(1)}) scale(${k})`); $('#p-me').setAttribute('transform', `translate(${me.x.toFixed(2)} ${me.y.toFixed(2)}) scale(${(me.f || 1) * 1.7} 1.7)`); const mk = $('#mark'); mk.setAttribute('visibility', to ? 'visible' : 'hidden'); if (to) mk.setAttribute('transform', `translate(${to.x} ${to.y})`); place();
+  } requestAnimationFrame(tick);
+}
+const KEY = { w: 'ArrowUp', a: 'ArrowLeft', s: 'ArrowDown', d: 'ArrowRight' };
+document.addEventListener('keydown', (e) => { const q = KEY[e.key] || e.key; if (!q.startsWith('Arrow') || e.metaKey || e.ctrlKey || e.altKey) return; e.preventDefault(); keys[q] = 1; }); document.addEventListener('keyup', (e) => { delete keys[KEY[e.key] || e.key]; }); addEventListener('blur', () => { keys = {}; });
+let down = false; const aim = (e) => { const r = stage.getBoundingClientRect(); to = { x: cx + (e.clientX - r.left - r.width / 2) / k, y: cy + (e.clientY - r.top - r.height / 2) / k }; look = null; };
+stage.addEventListener('pointerdown', (e) => { if (e.button || e.target.closest('button')) return; down = true; stage.setPointerCapture(e.pointerId); aim(e); }); stage.addEventListener('pointermove', (e) => { if (down) aim(e); }); for (const t of ['pointerup', 'pointercancel']) stage.addEventListener(t, () => { down = false; });
+document.addEventListener('ui:state', () => { const s = ui.state; me = { x: 330, y: 466, f: 1 }; k = innerWidth < 640 ? 2.8 : 3.4; setGoal('mill'); FR[0].e = 5; FR[0].q = null; FR[1].e = 0; FR[1].q = null; if (s === 'in-view') { me = { x: 432, y: 372, f: 1 }; } if (s === 'same-direction') { me = { x: 330, y: 466, f: 1 }; setGoal('bridge'); FR[0].e = 6; FR[1].e = 8; } cx = me.x; cy = me.y; });
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

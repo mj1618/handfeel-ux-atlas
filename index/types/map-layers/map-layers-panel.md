@@ -71,6 +71,7 @@ The list takes the lower half and the map stays visible above. Closed, it is a b
 - phone: The lower half of the screen, or a button with the number that are on.
 - tablet: A panel over the map in portrait, a column in landscape.
 - car: Two or three large switches, such as traffic, and nothing else.
+- Equivalent to [Map with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps/map-with-filters.md) in Game maps and waypoints: Switch kinds of things on and off, see how many you have found, and tick them on the map.
 
 ## Also consider
 
@@ -78,3 +79,4 @@ The list takes the lower half and the map stays visible above. Closed, it is a b
 - [Map controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts/map-controls.md) in Markers, pop-ups and map controls: Buttons on the map to zoom, find yourself, turn north up and pick layers.
 - [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
 - Alternative to [Draw points, lines and areas on a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/draw-and-edit-on-the-map.md) in Maps and locations: Choose a kind of thing, press its corners on the map, fill in its facts and save.
+- Alternative to [Zoning map](https://mj1618.github.io/handfeel-ux-atlas/index/types/zoning-maps/zoning-map.md) in Land and zoning maps: Every plot has the colour of its zone. Press one to read what is allowed there.

@@ -72,3 +72,4 @@ The two waves come right under the film, then the answer and the sliders.
 
 - [Record a voice-over on the timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-voice-for-videos/record-on-the-timeline.md): Press Record and speak while the film plays. Your voice appears at that place.
 - [Sound editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing.md): Cut a recording, fade it in and out, and change how it sounds.
+- Alternative to [Track volume slider with meter inside](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels/volume-slider-with-meter.md) in Sound levels and mixers: A slider in each row, and the sound runs along inside its track.

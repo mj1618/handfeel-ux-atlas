@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basketball scoring with points, fouls and clock</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; } button { touch-action: manipulation; }
+  main { box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 24px 24px 88px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px) minmax(0, 1fr); gap: 24px 40px; }
+  .team, .mid { min-width: 0; display: flex; flex-direction: column; gap: 12px; } .mid { text-align: center; }
+  .tname { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 600; text-align: center; overflow-wrap: anywhere; }
+  .score { font-size: clamp(64px, 11vw, 136px); line-height: .95; font-weight: 600; letter-spacing: -.04em; text-align: center; font-variant-numeric: tabular-nums; }
+  .tf { margin: 0; min-height: 22px; text-align: center; }
+  .pts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .big { height: 64px; padding: 0 4px; font-size: 24px; font-weight: 600; } .foul { height: 52px; font-size: 16px; }
+  .ask { margin: 4px 0 0; min-height: 22px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 0; }
+  .n { min-width: 0; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: 20px; line-height: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .n small { font-size: var(--fs-12); line-height: 16px; font-weight: 400; color: var(--text-muted); } .n:enabled { cursor: pointer; border-color: var(--primary); background: var(--wash-accent); } .n:enabled:hover { background: var(--wash-2); } .n:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .n.is-out { background: var(--surface-2); } .n.is-out small, .n.is-four small { color: var(--bad); font-weight: 600; }
+  .clock { width: 100%; border: 0; padding: 0; background: none; color: inherit; font: inherit; font-size: clamp(48px, 6vw, 72px); line-height: 1; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; cursor: pointer; border-radius: var(--r-md); }
+  .clock:hover { background: var(--wash-1); } .clock:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .q { font-size: 16px; font-weight: 600; } .log { text-align: left; } .log h2 { font-size: var(--fs-14); margin: 8px 0 0; }
+  .log ul { max-height: 290px; overflow: auto; } .log li { display: flex; align-items: center; gap: 8px; min-height: 44px; border-top: 1px solid var(--line); } .log li > span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; } .log time { width: 44px; color: var(--text-muted); font-variant-numeric: tabular-nums; } ul { list-style: none; margin: 0; padding: 0; }
+  @media (max-width: 859px) {
+    main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 12px; padding: 12px 12px 88px; } .mid { display: contents; } .time { grid-column: 1 / -1; grid-row: 1; display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-items: center; text-align: left; } .time .clock { text-align: left; } .time .q { grid-row: 1; grid-column: 1; } .time .clock { grid-row: 2; } .time .go { grid-row: 1 / 3; grid-column: 2; }
+    .log { order: 3; grid-column: 1 / -1; } .log ul { max-height: 360px; } .tname { font-size: 16px; min-height: 40px; display: grid; place-items: center; } .nums { grid-template-columns: repeat(3, 1fr); } .pts { gap: 6px; } .ask { min-height: 40px; font-size: var(--fs-14); }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Score the game: Harbour Hawks against Northside Rovers</h1>
+  <section class="team" data-t="0" aria-label="Harbour Hawks"></section>
+  <div class="mid">
+    <div class="time ui-stack ui-stack--sm">
+      <div class="q" id="q"></div>
+      <button class="clock" id="clock" type="button" data-ui-popover="fix" aria-label="Correct the clock"></button>
+      <button class="ui-btn ui-btn--xl ui-btn--primary go" id="go" type="button" aria-keyshortcuts="Space"></button>
+    </div>
+    <div class="log"><div class="ui-spread"><h2>Last plays</h2><button class="ui-btn ui-btn--sm" id="undo" type="button"><i data-ui-icon="undo sm"></i>Undo last</button></div><ul id="log" tabindex="0" aria-label="Plays, newest first"></ul></div>
+  </div>
+  <section class="team" data-t="1" aria-label="Northside Rovers"></section>
+  <div class="ui-popover ui-popover--sheet" id="fix" popover><form class="ui-stack" id="fixf"><div class="ui-field"><label class="ui-label" for="left">Time left</label><input class="ui-input ui-input--num" id="left" autocomplete="off" aria-describedby="lefth"><p class="ui-help" id="lefth">Minutes and seconds, such as 6:12</p></div><button class="ui-btn">Set clock</button></form></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], TEAMS = ['Harbour Hawks', 'Northside Rovers'], SQUAD = [[4, 7, 9, 11, 13, 21, 23, 30], [5, 6, 8, 10, 14, 15, 24, 33]];
+const Q = 600000, OT = 300000, ORD = ['1st quarter', '2nd quarter', '3rd quarter', '4th quarter'], qname = q => ORD[q - 1] || (q > 5 ? `Overtime ${q - 4}` : 'Overtime');
+/* Every press is one play in a list. Scores and fouls are counted from the list, so a play can be taken out later. */
+let id = 1, plays = [], q = 3, left = 372000, on = false, from = 0, ask = null, last = '';
+const add = (t, kind, n, no, qq, at) => plays.push({ id: id++, t, kind, n, no, q: qq, at });
+function seed() {
+  plays = []; const s = [[0, 2, 7], [1, 3, 10], [0, 2, 11], [1, 2, 5], [0, 3, 23], [1, 2, 15], [0, 1, 7], [1, 2, 10], [0, 2, 4], [0, 2, 13], [1, 3, 24]];
+  for (let k = 0; k < 33; k++) { const [t, n, no] = s[k % 11], qq = k < 15 ? 1 : k < 29 ? 2 : 3; add(t, 'p', n, no, qq, 560000 - (k % 15) * 36000); if (k % 5 === 2) add(1 - t, 'f', 0, SQUAD[1 - t][(k * 3) % 8], qq, 540000 - (k % 15) * 36000); }
+  [[1, 8, 520000], [1, 8, 480000], [1, 15, 455000], [1, 15, 420000], [0, 7, 410000]].forEach(([t, no, at]) => add(t, 'f', 0, no, 3, at)); add(0, 'p', 1, 7, 3, 398000); add(1, 'p', 3, 24, 3, 381000);
+  q = 3; left = 372000; on = false; ask = null; last = '';
+}
+const now = () => Math.max(0, left - (on ? Date.now() - from : 0)), mmss = ms => { if (ms < 60000 && ms > 0) return (Math.ceil(ms / 100) / 10).toFixed(1); const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const start = () => { if (!on && left > 0) { on = true; from = Date.now(); } }, stop = () => { left = now(); on = false; };
+const pts = t => plays.reduce((s, p) => s + (p.t === t && p.kind === 'p' ? p.n : 0), 0), pf = (t, no) => plays.filter(p => p.t === t && p.kind === 'f' && p.no === no).length, tf = t => plays.filter(p => p.t === t && p.kind === 'f' && (p.q === q || (q > 4 && p.q > 3))).length;
+const final = () => left <= 0 && !on && q >= 4 && pts(0) !== pts(1);
+$$('.team').forEach((el, t) => {
+  el.innerHTML = `<h2 class="tname">${TEAMS[t]}</h2><div class="score" role="status"></div><p class="tf"></p><div class="pts">${[1, 2, 3].map(n => `<button class="ui-btn big" type="button" data-n="${n}" aria-label="${n} point${n > 1 ? 's' : ''}, ${TEAMS[t]}">+${n}</button>`).join('')}</div><button class="ui-btn foul" type="button" data-n="0">Foul</button><div class="ask"><span></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-skip hidden>Skip</button></div><div class="nums" role="group" aria-label="Shirt numbers, ${TEAMS[t]}">${SQUAD[t].map(no => `<button class="n" type="button" data-no="${no}">${no}<small></small></button>`).join('')}</div>`;
+});
+const put = (el, v) => { if (el.textContent !== v) el.textContent = v; };
+const text = p => `${TEAMS[p.t].split(' ')[0]}: ${p.kind === 'f' ? 'foul' : `${p.n} point${p.n > 1 ? 's' : ''}`}${p.no ? `, number ${p.no}` : ''}`;
+function face() {
+  const over = final();
+  $$('.team').forEach((el, t) => {
+    put($('.score', el), String(pts(t))); const f = tf(1 - t), own = tf(t), a = ask && ask.t === t ? ask : null;
+    $('.tf', el).innerHTML = over ? (pts(t) > pts(1 - t) ? '<b>Wins</b>' : '&nbsp;') : `Team fouls ${own}${f > 4 ? ' <span class="ui-badge ui-badge--warn">Shoots free throws</span>' : ''}`;
+    $$('[data-n]', el).forEach(b => b.disabled = over); put($('.ask span', el), a ? (a.kind === 'f' ? 'Who fouled?' : `Who scored ${a.n}?`) : 'Players'); $('[data-skip]', el).hidden = !a;
+    $$('.n', el).forEach(b => { const c = pf(t, +b.dataset.no), out = c >= 5; put($('small', b), out ? 'Out' : c ? `${c} foul${c > 1 ? 's' : ''}` : ''); b.classList.toggle('is-out', out); b.classList.toggle('is-four', c === 4); b.disabled = !a || (out && !(a.kind === 'p')); });
+  });
+  put($('#q'), over ? 'Final' : qname(q)); const g = $('#go'), word = over ? 'New game' : on ? 'Stop clock' : left > 0 ? 'Start clock' : `Start ${qname(q + 1).toLowerCase()}`; put(g, word); g.classList.toggle('ui-btn--primary', !on);
+  $('#undo').disabled = !plays.length;
+  $('#log').innerHTML = plays.length ? plays.slice(-40).reverse().map(p => `<li><time>${mmss(p.at)}</time><span>${text(p)}${p.q !== q ? ` <span class="ui-muted">(${qname(p.q).split(' ')[0]})</span>` : ''}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-del="${p.id}" aria-label="Take out: ${text(p)}"><i data-ui-icon="x sm"></i></button></li>`).join('') : '<li class="ui-muted">Points and fouls turn up here.</li>';
+  tick();
+}
+function tick() { put($('#clock'), mmss(now())); if (on && now() <= 0) { left = 0; on = false; ui.settle($('#go')); face(); ui.say(final() ? 'The game is over' : `End of the ${qname(q)}`); } }
+function act(t, n) {
+  if (final()) return; const kind = n ? 'p' : 'f'; if (kind === 'f' && on) stop(); add(t, kind, n, null, q, now()); ask = { id: plays.at(-1).id, t, kind, n }; face();
+  $(`.team[data-t="${t}"] .n:enabled`)?.focus({ preventScroll: true }); if (n) ui.say(`${TEAMS[t]} ${pts(t)}`);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const team = b.closest('.team'), t = team && +team.dataset.t;
+  if (b.dataset.n) act(t, +b.dataset.n);
+  else if (b.dataset.no) { const p = plays.find(x => x.id === ask.id), no = +b.dataset.no; if (p) p.no = no; const kind = ask.kind; ask = null; face(); $(`[data-n="${kind === 'f' ? 0 : p.n}"]`, team).focus({ preventScroll: true }); if (kind === 'f' && pf(t, no) === 5) ui.toast(`Number ${no} has 5 fouls and must leave the game`, { kind: 'bad', ms: 10000 }); }
+  else if ('skip' in b.dataset) { ask = null; face(); $('.big', team).focus({ preventScroll: true }); }
+  else if (b.dataset.del) { const i = plays.findIndex(p => p.id === +b.dataset.del); remove(i); }
+});
+function remove(i) { const [p] = plays.splice(i, 1); if (!p) return; if (ask?.id === p.id) ask = null; face(); ui.toast(`Taken out: ${text(p)}`, { action: 'Put back', ms: 8000, onAction() { plays.splice(i, 0, p); face(); } }); }
+$('#undo').onclick = () => remove(plays.length - 1);
+$('#go').onclick = () => {
+  if (final()) { const old = [plays, q]; plays = []; q = 1; left = Q; ask = null; ui.toast('New game started', { action: 'Undo', ms: 10000, onAction() { [plays, q] = old; left = 0; on = false; face(); } }); }
+  else if (on) stop(); else if (left > 0) start(); else { q++; left = q > 4 ? OT : Q; ask = null; ui.settle($('#go')); }
+  face();
+};
+/* Space is the clock everywhere on this page, because the focus often rests on a points button. Enter presses that one. */
+for (const type of ['keydown', 'keyup']) addEventListener(type, e => { if (e.key !== ' ' || e.target.closest('input') || $('#fix').matches(':popover-open')) return; e.preventDefault(); if (type === 'keydown' && !e.repeat && left > 0 && !final()) $('#go').click(); }, true);
+$('#fix').addEventListener('beforetoggle', e => { if (e.newState === 'open') { stop(); face(); $('#left').value = mmss(left); $('#left').removeAttribute('aria-invalid'); } });
+$('#fixf').onsubmit = e => { e.preventDefault(); const m = /^\s*(\d{1,2})[:.](\d{1,2})\s*$/.exec($('#left').value), ms = m && +m[2] < 60 ? (+m[1] * 60 + +m[2]) * 1000 : NaN; if (!(ms >= 0 && ms <= (q > 4 ? OT : Q))) { $('#left').setAttribute('aria-invalid', 'true'); put($('#lefth'), `Write it like 6:12, up to ${q > 4 ? '5:00' : '10:00'}`); return; } left = ms; ui.hide($('#fix')); face(); };
+function state() { seed(); const s = ui.state; if (s === 'start') { plays = []; q = 1; left = Q; } if (s === 'who-scored') { add(0, 'p', 2, null, 3, 372000); ask = { id: plays.at(-1).id, t: 0, kind: 'p', n: 2 }; } if (s === 'quarter-over') left = 0; if (s === 'final') { q = 4; left = 0; add(0, 'p', 3, 23, 4, 4100); } face(); }
+document.addEventListener('ui:state', state); state(); setInterval(() => { if (!hf.paused) tick(); }, 100);
+</script>
+</body>
+</html>

@@ -72,3 +72,4 @@ One tier at a time, chosen with three buttons that show the counts. Cards move b
 
 - [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md): See every open deal, what it needs next, and what will come in.
 - [Fit and interest matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/target-accounts/fit-interest-matrix.md): Each company is a dot: higher fits better, further right is more interested. Four corners say what to do.
+- Alternative to [Account plan on one page](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-success-plans/account-plan.md) in Account and success plans: One aim, who is for or against you, what they do not buy yet, and the next steps.

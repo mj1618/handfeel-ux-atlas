@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Success plan with goals and milestones</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; text-wrap: pretty; }
+h1:focus, h2:focus, [tabindex="-1"]:focus { outline: 0; }
+.pg { max-width: 1160px; margin-inline: auto; gap: 0; padding-block: var(--sp-6) var(--sp-16); }
+.hd { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .hd > div:first-child { flex: 1 1 420px; min-width: 0; }
+.hd h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; } .hd .who { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .hd .lead { color: var(--text-muted); margin-top: 4px; max-width: 70ch; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .late { color: var(--bad); font-weight: var(--fw-medium); }
+.rows { margin: 0; padding: 0; list-style: none; } .rows > li + li { border-top: 1px solid var(--line); }
+.done h1, .done h2 { margin: 0; }
+.fm { display: grid; gap: var(--sp-4); min-width: 0; }
+@media (max-width: 640px) { .pg { padding-top: var(--sp-4); } .hd h1 { font-size: 22px; line-height: 28px; } .hd__do { width: 100%; } .hd__do .ui-btn { flex: 1; } }
+.goal { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: var(--sp-10); padding: var(--sp-6) 0; border-top: 1px solid var(--line); } .goals { margin-top: var(--sp-6); }
+.goal h2 { margin: 0; font-size: var(--fs-20); line-height: 26px; letter-spacing: -.012em; text-wrap: balance; } .goal__l { display: grid; align-content: start; gap: var(--sp-3); } .now { display: flex; align-items: baseline; gap: 10px; } .now b { font-size: 32px; line-height: 36px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.goal__f { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .note { display: flex; gap: 8px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .note .ui-icon { flex: none; margin-top: 2px; }
+.ms { display: grid; grid-template-columns: auto minmax(0, 1fr) 130px 84px; gap: 4px var(--sp-3); align-items: center; min-height: 48px; padding: 6px 0; } .ms button { justify-self: start; text-align: left; font: inherit; min-height: 28px; } .ms.is-done :is(button, .ms__d, .ms__w) { color: var(--text-muted); } .ms.is-done button { text-decoration: line-through; } .ms__w { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: var(--fs-13); } .ms__d { text-align: right; font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.add { margin-top: 6px; margin-left: -10px; } .tpl { margin-top: var(--sp-6); max-width: 720px; display: grid; gap: var(--sp-5); } .tpl .row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: 10px 0; } .tpl .row > label { flex: 1; } .tpl .ui-control { width: 116px; flex: none; }
+@media (max-width: 860px) { .goal { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } }
+@media (max-width: 640px) { .ms { grid-template-columns: auto minmax(0, 1fr) auto; } .ms__w { grid-column: 2; grid-row: 2; } .ms__d { grid-column: 3; grid-row: 2; } .ms button { grid-column: 2 / -1; min-height: 32px; } .ms > input { grid-row: 1 / 3; align-self: start; margin-top: 6px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page pg" id="app"></main>
+<div class="ui-popover ui-popover--sheet" id="num" popover><form class="fm"><div class="ui-field"><label class="ui-label" for="val"></label><div class="ui-control"><input class="ui-input ui-input--num" id="val" inputmode="decimal" autocomplete="off"><span class="ui-control__affix"></span></div><p class="ui-error" id="vale" hidden><i data-ui-icon="alert sm"></i><span>Type a number, like 7.4</span></p></div><button class="ui-btn ui-btn--primary">Save number</button></form></div>
+<div class="ui-popover ui-popover--sheet" id="share" popover style="width:340px"><div class="fm"><div class="ui-field"><label class="ui-label" for="lnk">Anybody at Northline with this link can tick milestones</label><input class="ui-input" id="lnk" readonly value="plans.rosterly.example/northline"></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-ui-copy="#lnk">Copy link</button><button class="ui-btn" id="peek">See what they see</button></div></div></div>
+<dialog class="ui-dialog" id="edit"><form><div class="ui-dialog__head"><h2 class="ui-dialog__title"></h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body fm"><div class="ui-field"><label class="ui-label" for="mt">What must be true</label><input class="ui-input" id="mt" autocomplete="off" autofocus><p class="ui-error" id="mte" hidden><i data-ui-icon="alert sm"></i><span>Say what is finished when this is done.</span></p></div><div class="ui-field"><label class="ui-label" for="mw">Who sees to it</label><span class="ui-select"><select id="mw"></select></span></div><div class="ui-field"><label class="ui-label" for="md">By</label><div class="ui-control" data-ui-date id="mdb"><input class="ui-input" id="md" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div><div class="ui-dialog__foot"><button type="button" class="ui-btn ui-btn--danger-quiet is-start" id="del">Remove</button><button class="ui-btn ui-btn--primary">Save milestone</button></div></form></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, toast, money, state, escape: h } = ui, D = ui.date;
+const is = (...s) => s.includes(state), dollars = (n) => money(n).replace(/\.00$/, '');
+const NOW = '2026-12-28';
+const day = (iso, year) => { const d = D.fromIso(iso); return `${'Sun Mon Tue Wed Thu Fri Sat'.split(' ')[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${year ? ` ${d.getFullYear()}` : ''}`; };
+const days = (a, b = NOW) => Math.round((D.fromIso(a) - D.fromIso(b)) / 864e5), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+/* customer: Northline Logistics. Us: Rosterly, staff rosters and timesheets */
+const PEOPLE = { dana: ['Dana Whitfield', 'DW', 5, 'Head of operations'], marcus: ['Marcus Oyelaran', 'MO', 2, 'Payroll manager'], priya: ['Priya Raman', 'PR', 3, 'IT lead'], joel: ['Joel Hartigan', 'JH', 6, 'Finance director'], mel: ['Mel Costa', 'MC', 1, 'Manager, Sunshine depot'], imogen: ['Imogen Kerr', 'IK', 4, 'Rosterly, account lead'], tom: ['Tom Adler', 'TA', 1, 'Rosterly, set-up'] };
+const OURS = ['imogen', 'tom'], first = (p) => PEOPLE[p][0].split(' ')[0];
+const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const options = (on, list = Object.keys(PEOPLE)) => list.map((p) => `<option value="${p}"${p === on ? ' selected' : ''}>${PEOPLE[p][0]}</option>`).join('');
+const jump = () => { const t = $('h1'); t.tabIndex = -1; t.focus({ preventScroll: true }); scrollTo(0, 0); };
+
+const M = (what, who, by, done) => ({ what, who, by, done }), REACHED = is('goal-reached');
+let goals = [
+  { t: 'Cut overtime from 9% to 6% of hours', from: 9, to: 6, now: REACHED ? 5.8 : 7.4, unit: '%', who: 'dana', by: '2027-03-31', note: 'Joel renews in May only if this one is reached.', ms: [M('Rosters live at Sunshine and Altona', 'imogen', '2026-11-16', true), M('Overtime warning on for every manager', 'dana', REACHED ? '2026-12-21' : '2026-12-22', REACHED), M('Rosters live at the other four depots', 'mel', '2027-01-15', REACHED), M('Overtime reviewed with all six managers', 'imogen', '2027-02-26', REACHED)] },
+  { t: 'Close payroll in 1 day instead of 3', from: 3, to: 1, now: 2, unit: ' days', who: 'marcus', by: '2027-02-26', ms: [M('Timesheets approved in the app', 'marcus', '2026-12-02', true), M('Payroll export tested on one pay run', 'marcus', '2027-01-08'), M('First pay run without a spreadsheet', 'marcus', '2027-01-29')] },
+  { t: 'Get 90% of staff on the phone app', from: 35, to: 90, now: 71, unit: '%', who: 'priya', by: '2027-04-30', ms: [M('Sign-in with the company account', 'priya', '2026-12-11', true), M('Leave is asked for only in the app', 'dana', '2027-02-05')] }
+];
+let guest = is('customer-view'), at = null; const app = $('#app');
+const share = (g) => Math.max(0, Math.min(1, (g.now - g.from) / (g.to - g.from))), reached = (g) => share(g) >= 1, lateOf = (g) => g.ms.filter((m) => !m.done && m.by < NOW).length, fmt = (g, n) => `${n}${n === 1 && g.unit === ' days' ? ' day' : g.unit}`;
+const draw = () => {
+  if (is('empty') && !goals.started) return empty();
+  const all = goals.flatMap((g) => g.ms), late = goals.reduce((a, g) => a + lateOf(g), 0), won = goals.filter(reached).length;
+  app.innerHTML = `<header class="hd"><div><p class="who">${guest ? 'Your plan with Rosterly' : 'Success plan'}</p><h1>Northline Logistics</h1><p class="lead">${many(goals.length, 'goal')}${won ? `, ${won} reached` : ''}. ${late ? `<span class="late">${many(late, 'milestone')} late.</span>` : `Next review Thu 14 January.`}</p></div><div class="hd__do ui-row">${guest ? '<button class="ui-btn" id="back">Back to your own view</button>' : '<button class="ui-btn ui-btn--primary" data-ui-popover="share" data-ui-align="end">Share with Northline</button>'}</div></header>
+  <div class="goals">${goals.map((g, i) => `<section class="goal" aria-labelledby="g${i}"><div class="goal__l"><h2 id="g${i}">${h(g.t)}</h2><div><div class="now"><b>${fmt(g, g.now)}</b>${reached(g) ? '<span class="ui-badge ui-badge--good">Reached</span>' : `<span class="quiet">goal ${fmt(g, g.to)} by ${day(g.by)}</span>`}</div><progress class="ui-progress" max="1" value="${share(g)}" style="margin-top:8px" aria-label="From ${fmt(g, g.from)} to ${fmt(g, g.to)}, now ${fmt(g, g.now)}"></progress></div>
+    <div class="goal__f"><span class="ms__w">${face(g.who)}<span>${PEOPLE[g.who][0]}</span></span>${guest ? '' : `<button class="ui-btn ui-btn--sm" data-num="${i}" data-ui-popover="num">Update number</button>`}</div>${g.note && !guest ? `<p class="note">${icon('lock', 'sm')}<span>Only your team sees this: ${h(g.note)}</span></p>` : ''}</div>
+    <div><ul class="rows" aria-label="Milestones">${g.ms.map((m, k) => `<li class="ms${m.done ? ' is-done' : ''}"><input class="ui-check" type="checkbox" data-tick="${i},${k}"${m.done ? ' checked' : ''} aria-label="${h(m.what)}: done"><button class="ui-link ui-link--quiet" data-edit="${i},${k}">${h(m.what)}</button><span class="ms__w">${face(m.who, 'xs')}<span class="ui-truncate">${first(m.who)}</span></span><span class="ms__d${!m.done && m.by < NOW ? ' late' : ''}">${!m.done && m.by < NOW ? `${many(-days(m.by), 'day')} late` : day(m.by)}</span></li>`).join('')}</ul><button class="ui-btn ui-btn--ghost ui-btn--sm add" data-edit="${i},new">${icon('plus', 'sm')}Milestone</button></div></section>`).join('')}</div>`;
+  $$('[data-tick]').forEach((c) => c.onchange = () => { const [i, k] = c.dataset.tick.split(','), m = goals[i].ms[k]; m.done = c.checked; draw(); $(`[data-tick="${i},${k}"]`).focus(); if (m.done) toast(`Done: ${m.what}`, { action: 'Undo', onAction() { m.done = false; draw(); } }); });
+  $$('[data-edit]').forEach((b) => b.onclick = () => edit(b)); $$('[data-num]').forEach((b) => b.addEventListener('click', () => { at = goals[b.dataset.num]; $('#num label').textContent = `${at.t}: where is it now?`; $('#val').value = at.now; $('#num .ui-control__affix').textContent = at.unit.trim(); $('#vale').hidden = true; }, true));
+  $('#back') && ($('#back').onclick = () => { guest = false; draw(); jump(); });
+};
+const edit = (b) => { const [i, k] = b.dataset.edit.split(','), g = goals[i], m = g.ms[k]; at = { g, m, k }; $('#edit h2').textContent = m ? 'Change milestone' : 'New milestone'; $('#mt').value = m?.what || ''; $('#mw').innerHTML = options(m?.who || g.who); $('#mdb').uiSet(m?.by || plus(NOW, 14)); $('#del').hidden = !m; $('#mte').hidden = true; ui.open('edit', b); };
+$('#edit form').onsubmit = (e) => { e.preventDefault(); const what = $('#mt').value.trim(), by = $('#mdb').uiValue; $('#mte').hidden = !!what; if (!what) return $('#mt').focus(); if (!by) return $('#md').focus(); const n = { what, who: $('#mw').value, by, done: at.m?.done }; if (at.m) Object.assign(at.m, n); else at.g.ms.push(n); at.g.ms.sort((a, b) => a.by < b.by ? -1 : 1); ui.close('edit'); draw(); toast('Milestone saved', { kind: 'good', replace: true }); };
+$('#del').onclick = () => { const { g, m, k } = at; g.ms.splice(k, 1); ui.close('edit'); draw(); toast('Milestone removed', { action: 'Undo', onAction() { g.ms.splice(k, 0, m); draw(); } }); };
+$('#num form').onsubmit = (e) => { e.preventDefault(); const n = Number($('#val').value.replace(/[%\s,]/g, '')); const bad = !$('#val').value.trim() || Number.isNaN(n) || n < 0; $('#vale').hidden = !bad; if (bad) return $('#val').focus(); const g = at, old = g.now; g.now = n; ui.hide($('#num')); draw(); toast(reached(g) ? `Goal reached: ${fmt(g, n)}` : `Now ${fmt(g, n)}, was ${fmt(g, old)}`, { kind: 'good', action: 'Undo', onAction() { g.now = old; draw(); } }); $(`[data-num="${goals.indexOf(g)}"]`)?.focus(); };
+$('#peek').onclick = () => { ui.hide($('#share')); guest = true; draw(); jump(); };
+const empty = () => {
+  const T = goals.map((g) => ({ ...g, on: true })); T[2].on = false;
+  app.innerHTML = `<header class="hd"><div><p class="who">New success plan</p><h1>What does Northline Logistics want to reach?</h1><p class="lead">Two or three goals with a number. Each comes with milestones you can change.</p></div></header><form class="tpl"><ul class="rows">${T.map((g, i) => `<li class="row"><label class="ui-choice"><input class="ui-check" type="checkbox" value="${i}"${g.on ? ' checked' : ''}><span class="ui-choice__text"><span>${['Less overtime', 'Payroll closed faster', 'More staff on the phone app'][i]}</span><span class="ui-small ui-muted">Now ${fmt(g, g.from)}</span></span></label><div class="ui-control"><input class="ui-input ui-input--num" inputmode="decimal" aria-label="Goal" value="${g.to}"><span class="ui-control__affix">${g.unit.trim()}</span></div></li>`).join('')}</ul><button class="ui-btn ui-btn--primary ui-btn--lg" style="justify-self:start"></button></form>`;
+  const b = $('.tpl .ui-btn--primary'), count = () => { const n = $$('.tpl input:checked').length; const t = n ? `Start with ${many(n, 'goal')}` : 'Choose a goal'; if (b.textContent !== t) b.textContent = t; b.disabled = !n; }; $('.tpl').onchange = count; count();
+  $('.tpl').onsubmit = (e) => { e.preventDefault(); goals = goals.filter((g, i) => { const li = $$('.tpl li')[i]; g.to = Number($('.ui-input', li).value) || g.to; g.now = g.from; g.t = [`Cut overtime from 9% to ${g.to}% of hours`, `Close payroll in ${fmt(g, g.to)} instead of 3`, `Get ${g.to}% of staff on the phone app`][i]; g.note = ''; g.ms.forEach((m, k) => { m.done = false; if (m.by < NOW) m.by = plus(NOW, 7 * (k + 1)); }); g.ms.sort((a, b) => a.by < b.by ? -1 : 1); return $('input', li).checked; }); goals.started = true; draw(); jump(); ui.settle(app); };
+};
+draw();
+}
+</script>
+</body>
+</html>

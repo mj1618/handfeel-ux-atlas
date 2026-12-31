@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One pays a fixed sum, the other the rest</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.order { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); }
+.order li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-4); align-items: center; border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-4) var(--sp-5); }
+.no { font-size: var(--fs-20); font-weight: var(--fw-strong); color: var(--text-muted); }
+.says { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); font-size: var(--fs-16); min-width: 0; } .says .ui-control { width: 104px; }
+.amt { font-size: var(--fs-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; text-align: right; }
+.fill { display: flex; height: 28px; gap: 2px; border-radius: var(--r-md); overflow: hidden; } .fill span { background: var(--c2); min-width: 0; } .fill span:nth-child(2) { background: var(--c3); } .fill span:last-child { background: var(--c1); }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); } .top p { margin: 0; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); }
+@media (max-width: 560px) { .order li { grid-template-columns: 20px minmax(0, 1fr); padding: var(--sp-4); } .amt { grid-column: 2; text-align: left; } .foot .ui-btn { width: 100%; } }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: var(--sp-2); background: var(--c1); } .dot--2 { background: var(--c2); } .dot--3 { background: var(--c3); }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h"></h1></div></header>
+  <div class="ui-stack">
+    <div class="top"><span class="ui-segment" role="group" aria-label="Month" id="month"><button data-value="0" aria-pressed="false">November</button><button data-value="1" aria-pressed="true">December</button><button data-value="2" aria-pressed="false">January</button></span><p id="bill"></p></div>
+    <div class="fill" id="fill" aria-hidden="true"></div>
+    <ol class="order" id="order"></ol>
+    <p class="ui-small" id="say" role="status" style="margin:0"></p>
+    <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send"></button><button class="ui-btn ui-btn--ghost" id="add"><i data-ui-icon="user-plus"></i>Add a payer with a limit</button></div>
+  </div>
+</main>
+<script>
+const $ = s => document.querySelector(s), c$ = c => ui.money(c / 100), st = ui.state;
+const M = [['November', 51250], ['December', 70750], ['January', 24000]];
+let k = st === 'small-bill' ? 2 : 1, sent = st === 'sent', F = [{ n: 'Marcus Reyes', max: 30000 }];
+if (st === 'three-payers') F.push({ n: 'June Whitlock', max: 10000 });
+if (k === 2) $('#month').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === 2));
+function build() {
+  $('#order').innerHTML = F.map((f, i) => `<li><span class="no" aria-hidden="true">${i + 1}</span><span class="says"><b><i class="dot dot--${i + 2}" aria-hidden="true"></i>${f.n}</b><span>pays the ${i ? 'next' : 'first'}</span><span class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" inputmode="decimal" data-i="${i}" value="${(f.max / 100).toFixed(2)}" aria-label="Most that ${f.n} pays each month"></span><span>a month</span>${i ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-off="${i}" aria-label="Remove ${f.n}">${ui.icon('x')}</button>` : ''}</span><span class="amt" data-a="${i}"></span></li>`).join('') + `<li><span class="no" aria-hidden="true">${F.length + 1}</span><span class="says"><b><i class="dot" aria-hidden="true"></i>Dana Whitlock</b><span>pays the rest</span></span><span class="amt" data-a="${F.length}"></span></li>`;
+  draw();
+}
+function draw() {
+  const [name, total] = M[k]; let rest = total; const a = F.map(f => { const v = Math.min(rest, f.max); rest -= v; return v; }); a.push(rest);
+  const h = `${F.map((f, i) => `${f.n.split(' ')[0]} pays ${i ? 'the next' : 'up to'} ${c$(f.max).replace('.00', '')}`).join(', ')}, Dana the rest`; if ($('#h').textContent !== h) $('#h').textContent = h;
+  $('#bill').innerHTML = k === 2 ? `January so far: <b class="ui-num">${c$(total)}</b>` : `Noah’s ${name} bill: <b class="ui-num">${c$(total)}</b>`;
+  a.forEach((v, i) => document.querySelector(`[data-a="${i}"]`).textContent = c$(v));
+  $('#fill').innerHTML = a.map(v => `<span style="flex:${v} 0 0"></span>`).join('');
+  $('#say').textContent = rest === 0 ? 'The bill is smaller than the limits, so Dana pays nothing. What is left of a limit does not carry over.' : 'If the bill grows, only Dana’s part grows.';
+  const b = $('#send'), done = k === 0, n = a.filter(Boolean).length; b.hidden = k !== 1; b.textContent = sent ? 'Take the bills back' : `Send ${n} bills`.replace('1 bills', '1 bill'); b.className = 'ui-btn ui-btn--lg' + (sent ? '' : ' ui-btn--primary');
+  if (done) $('#say').textContent = 'Sent on 30 November. Changes here do not touch it.'; else if (sent && k === 1) $('#say').textContent = 'Sent today, due 8 January. Each payer got only their own bill.';
+  $('#add').hidden = F.length > 1 || done || (sent && k === 1); document.querySelectorAll('[data-i]').forEach(x => x.readOnly = done || (sent && k === 1));
+}
+$('#month').addEventListener('ui:change', e => { k = +e.detail.value; draw(); });
+$('#order').addEventListener('input', e => { F[e.target.dataset.i].max = Math.round((parseFloat(e.target.value.replace(/[^\d.]/g, '')) || 0) * 100); draw(); });
+$('#order').addEventListener('change', e => { const v = (F[e.target.dataset.i].max / 100).toFixed(2); if (e.target.value !== v) ui.write(e.target, v); });
+$('#order').addEventListener('click', e => { const b = e.target.closest('[data-off]'); if (b) { const g = F.splice(b.dataset.off, 1); build(); $('#add').focus(); ui.toast(`${g[0].n} removed`, { action: 'Undo', onAction() { F.push(...g); build(); } }); } });
+$('#add').onclick = () => { F.push({ n: 'June Whitlock', max: 10000 }); build(); const f = document.querySelector('[data-i="1"]'); f.focus(); f.select(); };
+$('#send').onclick = () => { sent = !sent; draw(); ui.toast(sent ? 'Bills sent' : 'Bills taken back. Nobody can open them now.'); };
+build();
+</script>
+</body>
+</html>

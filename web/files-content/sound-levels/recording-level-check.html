@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recording level setter: speak and set the level</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; margin: 0; background: var(--bg); }
+  .ed { max-width: var(--ed, 1000px); margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; min-width: 0; }
+  .ed__top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 16px 10px 20px; border-bottom: 1px solid var(--line); min-width: 0; } .ed__top h1 { flex: 1 1 160px; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; } .trans { display: flex; gap: 8px; }
+  .mt { --zones: linear-gradient(to var(--to, top), var(--good) 0 70%, var(--warn) 70% 92.5%, var(--bad) 92.5%); position: relative; background: color-mix(in oklab, var(--text) 9%, var(--surface)); border-radius: 2px; overflow: hidden; } .mt i { position: absolute; inset: 0; background: var(--zones); clip-path: inset(calc((1 - var(--v, 0)) * 100%) 0 0 0); } .mt u { position: absolute; left: 0; right: 0; height: 2px; bottom: calc(var(--t, 0) * (100% - 2px)); background: var(--text); }
+  .mt--flat { --to: right; } .mt--flat i { clip-path: inset(0 calc((1 - var(--v, 0)) * 100%) 0 0); } .mt--flat u { top: 0; bottom: 0; right: auto; width: 2px; height: auto; left: calc(var(--t, 0) * (100% - 2px)); }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-radius: 0; } .ed__top { padding: 10px 16px; } }
+  /* this option */
+  .ed { --ed: 720px; } .mic { padding: 28px 28px 24px; display: grid; gap: 20px; } .mic p { margin: 0; } .word { font-size: var(--fs-32); line-height: var(--lh-32); font-weight: var(--fw-strong); } .why { font-size: var(--fs-16); line-height: var(--lh-16); color: var(--text-muted); margin-top: 6px !important; min-height: var(--lh-16); }
+  .range { display: grid; gap: 6px; } .range .mt { height: 36px; border-radius: var(--r-md); --zones: linear-gradient(to right, var(--text-muted) 0 var(--a), var(--good) var(--a) var(--b), var(--bad) var(--b)); } .band { position: relative; height: 22px; font-size: var(--fs-13); line-height: 22px; font-weight: var(--fw-medium); } .band span { position: absolute; box-sizing: border-box; text-align: center; white-space: nowrap; } .band .ok { left: var(--a); width: calc(var(--b) - var(--a)); border-bottom: 3px solid var(--good); } .band .lo { left: 0; color: var(--text-muted); } .band .hi { right: 0; color: var(--text-muted); }
+  .lv { display: grid; gap: 8px; } .lv__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; } .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 14px 28px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); } .foot .ui-segment { flex: none; } .ed__top .ui-select { flex: 0 1 260px; min-width: 0; }
+  @media (max-width: 639px) { .mic { padding: 24px 16px; } .lv__row { grid-template-columns: 1fr; } .lv__row .ui-btn { width: 100%; } .foot { padding: 14px 16px; } .ed__top .ui-select { flex: 1 1 100%; } .word { font-size: var(--fs-24); line-height: var(--lh-24); } .band .lo { display: none; } .band .hi { display: none; } }
+</style>
+</head>
+<body>
+<main class="ed"><header class="ed__top"><h1>Check your microphone</h1><span class="ui-select"><select id="which" aria-label="Microphone"><option value="desk">Desk microphone</option><option value="head">Headset microphone</option></select></span></header>
+  <section class="mic"><div><p class="word" id="word" role="status"></p><p class="why" id="why"></p></div>
+    <div class="range" id="range"><div class="band" aria-hidden="true"><span class="lo">Too quiet</span><span class="ok">Good</span><span class="hi">Too loud</span></div><div class="mt mt--flat" id="mt" role="img" aria-label="How loud you are now"><i></i><u></u></div></div>
+    <div class="lv"><label class="ui-label" for="lv">Microphone level</label><div class="lv__row"><input class="ui-range" type="range" id="lv" min="0" max="100"><button class="ui-btn ui-btn--primary" type="button" id="auto"></button></div></div></section>
+  <div class="foot"><span id="voiceWord">Voice in this demo</span><span class="ui-segment" role="group" aria-labelledby="voiceWord" id="voice"><button type="button" aria-pressed="false" data-value="-10">Soft</button><button type="button" aria-pressed="true" data-value="0">Normal</button><button type="button" aria-pressed="false" data-value="12">Loud</button><button type="button" aria-pressed="false" data-value="-100">Silent</button></span></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ic = ui.icon;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), make = (tag, cls, html = '') => { const e = document.createElement(tag); e.className = cls; e.innerHTML = html; if (tag === 'button') e.type = 'button'; return e; };
+/* A made-up conversation with music under it. The voices are built from tones, so nothing is loaded, and every meter shows the real level of these samples. */
+const RATE = 22050, SECS = 12;
+const rand = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const VOWEL = { a: [730, 1090, 2440], e: [530, 1840, 2480], i: [340, 2150, 2900], o: [540, 900, 2400], u: [330, 880, 2240], y: [340, 2100, 2800] };
+function speak(out, t0, len, text, seed = 3) {
+  const rnd = rand(seed), syl = (text.toLowerCase().replace('1', 'wun').match(/[^aeiouy]*[aeiouy]+(?:[^aeiouy ]*(?= |$))?/g) || ['a']), one = len / syl.length; let ph = 0;
+  const y = [[0, 0], [0, 0], [0, 0]]; let hp = 0;
+  syl.forEach((s, n) => {
+    const v = VOWEL[(s.match(/[aeiouy]/) || ['a'])[0]], hiss = /^[ ,.]*(s|f|th|h|c|ch)/.test(s) ? .28 : .07, stop = /[,.]/.test(s) ? .3 : 0, loud = .75 + rnd() * .4, from = Math.floor((t0 + n * one) * RATE), size = Math.floor(one * RATE);
+    const r = v.map((f, i) => { const bw = [80, 110, 170][i], R = Math.exp(-Math.PI * bw / RATE); return [2 * R * Math.cos(2 * Math.PI * f / RATE), -R * R, (1 - R) * [1, .6, .4][i]]; });
+    for (let i = 0; i < size && from + i < out.length; i++) {
+      const p = i / size, f0 = 122 * (1.14 - .26 * (n + p) / syl.length + .05 * Math.sin(p * 3.1 + n)); ph = (ph + f0 / RATE) % 1;
+      const body = p < stop ? 0 : Math.sin(Math.PI * clamp((p - Math.max(stop, hiss * .6)) / (1 - Math.max(stop, hiss * .6)), 0, 1)) ** .55, src = (ph < .55 ? Math.sin(Math.PI * ph / .55) ** 2 - .3 : -.3) * body, noise = (rnd() - .5); let sum = 0;
+      r.forEach((c, k) => { const q = y[k], z = src * c[2] * 9 + c[0] * q[0] + c[1] * q[1]; q[1] = q[0]; q[0] = z; sum += z; });
+      const air = noise - hp; hp = noise; out[from + i] += loud * (sum * .3 + (p > stop && p < stop + hiss ? air * .16 * Math.sin(Math.PI * (p - stop) / hiss) : 0));
+    }
+  });
+}
+const toDb = (a) => (a > 1e-5 ? 20 * Math.log10(a) : -100), amp = (db) => (db <= -99 ? 0 : 10 ** (db / 20)), num = (db, plus) => (db <= -60 ? 'Off' : `${db < -.04 ? '−' : plus && db > .04 ? '+' : ''}${Math.abs(db).toFixed(1)}`);
+function toPeak(d, db) { let m = 0; for (const v of d) m = Math.max(m, Math.abs(v)); const f = amp(db) / m; for (let i = 0; i < d.length; i++) d[i] *= f; return d; }
+const even = (d) => { toPeak(d, 8); for (let i = 0; i < d.length; i++) d[i] = Math.tanh(d[i]); return d; }, blank = () => new Float32Array(RATE * SECS);
+const VOICES = { nadia: () => { const d = blank(); speak(d, .1, 2.9, 'Welcome back to the staff podcast.', 4); speak(d, 3.2, 2.4, 'Tom, how was your first month?', 6); speak(d, 9.2, 2.6, 'That is good to hear. Tell us more.', 8); return toPeak(even(d), -9); }, tom: () => { const d = blank(); speak(d, 5.8, 3.3, 'Busy, and the whole team helped me a lot.', 12); speak(d, 11.4, .6, 'Sure.', 5); return toPeak(even(d), -22); },
+  music: () => { const d = blank(), bars = [[220, 277.2, 329.6], [185, 220, 277.2], [146.8, 220, 293.7], [164.8, 246.9, 329.6]]; bars.forEach((c, b) => { for (let k = 0; k < 8; k++) { const f = c[[0, 1, 2, 1, 0, 2, 1, 2][k]] * (k % 4 === 3 ? 2 : 1), at = Math.floor((b * 3 + k * .375) * RATE); for (let i = 0; i < RATE * 1.1 && at + i < d.length; i++) { const t = i / RATE, w = 2 * Math.PI * f * t; d[at + i] += Math.exp(-t * 4) * Math.min(1, t * 200) * (Math.sin(w) + .35 * Math.sin(2 * w) + .12 * Math.sin(3 * w)); } } for (let i = 0; i < RATE * 3; i++) { const t = i / RATE; d[b * 3 * RATE + i] += .5 * Math.min(1, t * 20) * Math.min(1, (3 - t) * 20) * Math.sin(Math.PI * c[0] * t); } }); return toPeak(d, -8); } };
+/* the clock and the sound. Meters move from the start; you hear it once Sound is on */
+const mix = {
+  list: [], main: null, on: true, loud: false, from: 8.2, t0: performance.now(), ctx: null,
+  now() { return this.on ? (this.from + (performance.now() - this.t0) / 1000) % SECS : this.from; },
+  gain(c) { const solo = this.list.some((x) => x.solo); return c.mute || (solo && !c.solo) ? 0 : amp(c.db); },
+  /* highest and average level of the last moment, after the faders */
+  read(c, span = .034) { const e = Math.floor(this.now() * RATE), n = Math.floor(span * RATE), cs = c === this.main ? this.list : [c], g = cs.map((x) => this.gain(x)), m = c === this.main ? amp(c.db) * (c.mute ? 0 : 1) : 1; let top = 0, sum = 0; if (this.on) for (let i = Math.max(0, e - n); i < e; i++) { let v = 0; for (let k = 0; k < cs.length; k++) v += (cs[k].buf?.[i] || 0) * g[k]; v *= m; top = Math.max(top, Math.abs(v)); sum += v * v; } return { peak: toDb(top), rms: toDb(Math.sqrt(sum / n)) }; },
+  tune() { const c = this.ctx; if (!c || !this.nodes) return; this.nodes.forEach((n, i) => n.gain.setTargetAtTime(this.gain(this.list[i]), c.currentTime, .02)); this.out.gain.setTargetAtTime(this.main.mute ? 0 : amp(this.main.db), c.currentTime, .02); },
+  quiet() { this.src?.forEach((s) => { try { s.stop(); } catch { /* not started */ } }); this.src = null; },
+  hear() { this.quiet(); if (!this.loud || !this.on) return; try { this.ctx ||= new AudioContext(); this.ctx.resume(); } catch { return; } const c = this.ctx; this.out = c.createGain(); this.out.connect(c.destination); this.nodes = this.list.map(() => { const g = c.createGain(); g.connect(this.out); return g; }); this.src = this.list.map((x, i) => { const s = c.createBufferSource(); if (x.buf) { s.buffer = c.createBuffer(1, x.buf.length, RATE); s.buffer.copyToChannel(x.buf, 0); } s.loop = true; s.connect(this.nodes[i]); s.start(0, this.now()); return s; }); this.nodes.forEach((n, i) => { n.gain.value = this.gain(this.list[i]); }); this.out.gain.value = this.main.mute ? 0 : amp(this.main.db); },
+  toggle() { const t = this.now(); this.on = !this.on; this.from = t; this.t0 = performance.now(); this.hear(); },
+};
+const SPEAKER = (on) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8z"/>${on ? '<path d="M13 7.5a3.5 3.5 0 010 5M15.2 5a7 7 0 010 10"/>' : '<path d="M13.5 8l4 4M17.5 8l-4 4"/>'}</svg>`;
+function transport(box) { box.innerHTML = '<button class="ui-btn" type="button" data-play></button><button class="ui-btn ui-btn--toggle" type="button" data-loud aria-label="Sound"></button>'; const [p, l] = box.children, draw = () => { p.innerHTML = `${ic(mix.on ? 'pause' : 'play')}<span>${mix.on ? 'Pause' : 'Play'}</span>`; l.innerHTML = `${SPEAKER(mix.loud)}<span>${mix.loud ? 'Sound on' : 'Sound off'}</span>`; l.setAttribute('aria-pressed', mix.loud); }; p.onclick = () => { mix.toggle(); draw(); }; l.onclick = () => { mix.loud = !mix.loud; mix.hear(); draw(); }; draw(); }
+/* One needle or bar: up at once, down 20 dB a second. The highest mark waits 1.5 seconds, the clip light until it is pressed. */
+const follow = () => ({ v: -100, top: -100, at: 0, clip: false, feed(db, now, dt) { this.v = Math.max(db, this.v - 20 * dt); if (db >= this.top || now - this.at > 1500) { if (db >= this.top) this.at = now; this.top = Math.max(db, db >= this.top ? db : this.top - 30 * dt); } if (db >= -.05) this.clip = true; return this; } });
+const loops = []; let before = performance.now(); (function frame(now) { requestAnimationFrame(frame); if (window.hf?.paused || now - before < (window.hf?.reducedMotion ? 180 : 15)) return; const dt = Math.min(.2, (now - before) / 1000); before = now; loops.forEach((f) => f(now, dt)); })(before);
+/* the ruler: the upper 20 dB get half the length, because that is where levels are set */
+const RULE = [[-60, 0], [-40, .15], [-30, .3], [-20, .5], [-12, .7], [-6, .85], [0, 1]], bend = (x, l, a, b) => { if (x <= l[0][a]) return l[0][b]; for (let i = 1; i < l.length; i++) if (x <= l[i][a]) return l[i - 1][b] + (l[i][b] - l[i - 1][b]) * (x - l[i - 1][a]) / (l[i][a] - l[i - 1][a]); return l.at(-1)[b]; }, onRule = (db) => bend(db, RULE, 0, 1);
+const TRAVEL = [[-60, 0], [-40, .1], [-20, .3], [-10, .5], [0, .77], [6, 1]], toPos = (db) => bend(db, TRAVEL, 0, 1), fromPos = (p) => bend(p, TRAVEL, 1, 0);
+const said = (db) => (db <= -60 ? 'off' : `${num(db, true).replace('−', 'minus ')} decibels`);
+/* A fader that starts from where it is: taking hold never makes the sound jump */
+function fader(e, { name, get, set, flat }) {
+  Object.entries({ role: 'slider', tabindex: 0, 'aria-label': name, 'aria-orientation': flat ? 'horizontal' : 'vertical', 'aria-valuemin': -60, 'aria-valuemax': 6 }).forEach(([k, v]) => e.setAttribute(k, v)); const draw = () => { e.style.setProperty('--p', toPos(get())); e.setAttribute('aria-valuenow', Math.round(get() * 10) / 10); e.setAttribute('aria-valuetext', said(get())); }, to = (db) => { let v = clamp(Math.round(db * 10) / 10, -60, 6); set(v); draw(); mix.tune(); };
+  let from = null, moved = false, last = 0; const along = (ev) => (flat ? ev.clientX : -ev.clientY), size = () => (flat ? e.clientWidth : e.clientHeight) - 2 * parseFloat(getComputedStyle(e).getPropertyValue('--end') || 0);
+  e.addEventListener('pointerdown', (ev) => { if (ev.button) return; ev.preventDefault(); e.focus({ focusVisible: false }); e.setPointerCapture(ev.pointerId); from = { p: along(ev), at: toPos(get()) }; moved = false; e.classList.add('is-held'); });
+  e.addEventListener('pointermove', (ev) => { if (!from) return; const d = along(ev) - from.p; if (!moved && Math.abs(d) < 3) return; moved = true; const fine = ev.shiftKey ? .2 : 1; from.at = clamp(from.at + d / size() * fine, 0, 1); from.p = along(ev); let db = fromPos(from.at); if (!ev.shiftKey && Math.abs(db) < .35) db = 0; to(db); });
+  const up = (ev) => { if (!from) return; from = null; e.classList.remove('is-held'); if (ev.type === 'pointerup' && !moved) { const now = performance.now(); if (now - last < 400) { to(0); last = 0; } else last = now; } }; e.addEventListener('pointerup', up); e.addEventListener('pointercancel', up);
+  e.addEventListener('keydown', (ev) => { const n = ev.shiftKey ? .1 : 1, k = { ArrowUp: n, ArrowRight: n, ArrowDown: -n, ArrowLeft: -n, PageUp: 6, PageDown: -6 }[ev.key]; if (k) to(get() + k); else if (ev.key === 'Home') to(-60); else if (ev.key === 'End') to(6); else if (ev.key === '0' || ev.key === 'Delete') to(0); else return; ev.preventDefault(); }); draw(); return { draw, to };
+}
+/* typed levels: -6, 3.5 or off */
+const typed = (s) => { const t = s.trim().replace('−', '-').replace(/\s*db$/i, ''); return /^off$/i.test(t) ? -60 : /^[+-]?\d+([.,]\d+)?$/.test(t) ? clamp(+t.replace(',', '.'), -60, 6) : null; };
+/* ---------- This option ---------- */
+/* Good is a highest peak between −15 and −6 dB: loud enough to stand clear of the hiss, with room for a laugh. */
+const S = ui.state, LOW = -15, HIGH = -6, d = blank(); speak(d, .1, 3.6, 'One two three, this is how loud I will talk.', 4); speak(d, 4, 3.6, 'Today we talk about the new office and the move.', 9); speak(d, 7.9, 3.7, 'And at the end you can ask your questions.', 14); toPeak(even(d), -22);
+const me = { db: 0, buf: d }, f = follow(); mix.list = [me]; mix.main = { db: 0, main: true }; let level = { good: 71, 'too-loud': 100 }[S] ?? 40, voice = S === 'no-sound' ? -100 : 0, extra = 0, heard = [[performance.now(), { good: -9, 'too-loud': 0, 'no-sound': -100 }[S] ?? -22]], seen = -1e9, start = performance.now() - (S === 'no-sound' ? 5000 : 0), auto = 0, done = false;
+$('#range').style.setProperty('--a', `${onRule(LOW) * 100}%`); $('#range').style.setProperty('--b', `${onRule(HIGH) * 100}%`); const gain = () => (level - 40) * .4, setGain = () => { me.db = voice <= -99 ? -100 : gain() + voice + extra; mix.tune(); $('#lv').value = level; $('#lv').setAttribute('aria-valuetext', `${level} percent`); }; const fresh = () => { heard = []; };
+$('#lv').oninput = (e) => { level = +e.target.value; done = false; fresh(); setGain(); }; $('#voice').addEventListener('ui:change', (e) => { voice = +e.detail.value; fresh(); start = performance.now(); done = false; setGain(); }); $('#which').onchange = (e) => { extra = e.target.value === 'head' ? 6 : 0; fresh(); done = false; setGain(); };
+$('#auto').onclick = () => { if (auto) { auto = 0; button(); return; } auto = performance.now(); done = false; fresh(); button(); }; const button = () => { const left = auto ? Math.max(1, Math.ceil(5 - (performance.now() - auto) / 1000)) : 0, t = auto ? `Keep talking, ${left}. Cancel` : 'Set it for me'; if ($('#auto').textContent !== t) { $('#auto').textContent = t; $('#auto').classList.toggle('ui-btn--primary', !auto); } };
+const tell = (a, b) => { if ($('#word').textContent !== a) $('#word').textContent = a; if ($('#why').textContent !== b) $('#why').textContent = b; };
+loops.push((now, dt) => {
+  const p = mix.read(me).peak; f.feed(p, now, dt); f.clip = false; $('#mt').style.setProperty('--v', onRule(f.v)); $('#mt').style.setProperty('--t', onRule(f.top)); if (p > -50) seen = now; heard.push([now, p]); while (heard.length && now - heard[0][0] > 4000) heard.shift(); const top = Math.max(-100, ...heard.map((h) => h[1])), quiet = now - Math.max(seen, start) > 3000;
+  if (auto) { button(); tell('Listening', 'Read this out in your normal voice: “Today we talk about the new office and the move.”'); if (now - auto > 5000) { auto = 0; if (top > -60) { level = clamp(Math.round(level + (-9 - top) / .4), 0, 100); done = true; const good = top + 0; ui.say('Level set'); } setGain(); fresh(); start = now; button(); } return; }
+  if (quiet) return tell('No sound is coming in', 'Is the microphone muted, or is another one chosen above?'); if (heard.length < 40 && now - (heard[0]?.[0] ?? now) < 900 && heard.every((h) => h[1] < -40)) return tell($('#word').textContent || 'Say something', $('#why').textContent || 'Talk the way you will talk in the recording');
+  if (top > -1) tell('Much too loud', 'Words are cut off. Turn the level down or move back.'); else if (top > HIGH) tell('A little too loud', 'Turn the level down until the bar stays in the green.'); else if (top >= LOW) tell(done ? 'Set. You sound good' : 'You sound good', 'There is still room for a laugh. Leave it like this.'); else if (top > -30) tell('A little too quiet', 'Turn the level up, or come closer to the microphone.'); else tell('Too quiet', 'Turn the level up, or come closer to the microphone.');
+}); $('#voice').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === voice)); mix.from = 5; mix.t0 = performance.now(); setGain(); button(); if (S === 'setting-itself') $('#auto').click();
+</script>
+</body>
+</html>

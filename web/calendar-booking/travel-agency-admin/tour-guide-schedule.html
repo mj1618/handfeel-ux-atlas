@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tour guide schedule</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+body { background: var(--surface); }
+h1, h2, h3, p { margin: 0; }
+.late { color: var(--bad); }
+.fig { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.quiet { color: var(--text-muted); }
+
+/* This option */
+.pg { padding: 24px 32px 48px; max-width: 1360px; margin: 0 auto; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 20px; }
+h1 { font-size: 24px; line-height: 1.25; font-weight: var(--fw-strong); }
+.board { border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 210px minmax(0, 1fr); border-bottom: 1px solid var(--line); min-height: 60px; }
+.row > .who { padding: 10px 12px 10px 0; display: flex; gap: 10px; align-items: center; min-width: 0; text-align: left; font: inherit; color: inherit; background: none; border: 0; width: 100%; }
+button.who { cursor: pointer; } button.who:hover .nm { text-decoration: underline; } button.who:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.lane { position: relative; display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 14 - 1px), var(--line) calc(100% / 14 - 1px) calc(100% / 14)); align-content: center; gap: 4px 0; padding: 8px 0; }
+.hd { min-height: 44px; position: sticky; top: 0; background: var(--surface); z-index: 3; } .hd .lane { background: none; padding: 0; } .hd .lane span { font-size: var(--fs-13); text-align: center; color: var(--text-muted); line-height: 1.3; } .hd .lane .now { color: var(--text); font-weight: var(--fw-strong); }
+.b { grid-row: 1; min-width: 0; margin: 0 3px; min-height: 40px; padding: 4px 10px; border-radius: var(--r-md); font: inherit; font-size: var(--fs-13); line-height: 1.25; text-align: left; color: var(--text); background: var(--surface-2); border: 1px solid var(--line-press); cursor: pointer; overflow: hidden; touch-action: none; }
+.b span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .b span + span { color: var(--text-muted); font-size: var(--fs-12); }
+.b:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.b.is-open { background: var(--surface); border: 1.5px dashed var(--bad); cursor: grab; } .b.is-open.r2 { grid-row: 2; }
+.b.is-on { border-color: var(--accent); border-style: solid; box-shadow: 0 0 0 1px var(--accent); }
+.b.is-off { background: none; border: 0; color: var(--text-muted); cursor: default; display: grid; align-content: center; }
+.slot { grid-row: 1; margin: 0 3px; border-radius: var(--r-md); border: 1.5px dashed var(--accent); background: var(--wash-accent); color: var(--text); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); min-height: 40px; cursor: pointer; padding: 2px 8px; min-width: 0; }
+.slot:hover, .slot.is-over { background: var(--accent); color: var(--on-accent); } .slot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#cb .ui-list__row[disabled] { color: var(--text-muted); cursor: default; } #cb .ui-list__row[disabled] .ui-avatar { background: var(--surface-2); color: var(--text-muted); }
+.row.is-no .who { color: var(--text-muted); }
+.hint { min-height: 40px; display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.ghost { position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; background: var(--surface-float); box-shadow: var(--shadow); border-radius: var(--r-md); padding: 8px 14px; }
+.ph { display: none; } .ph h2 { font-size: var(--fs-16); font-weight: var(--fw-strong); margin: 0 0 4px; }
+@media (max-width: 860px) { .pg { padding: 20px 16px 40px; } .board, .hint, .wk { display: none; } .ph { display: grid; gap: 28px; } }
+</style>
+</head>
+<body>
+<main class="pg">
+  <div class="top"><h1 id="head"></h1><div class="ui-row wk"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Two weeks earlier"><i data-ui-icon="chevron-left"></i></button><span class="fig" id="span"></span><button class="ui-btn ui-btn--icon" id="next" aria-label="Two weeks later"><i data-ui-icon="chevron-right"></i></button></div></div>
+  <div class="hint" id="hint" role="status"></div>
+  <div class="board" id="board"></div>
+  <div class="ph" id="ph"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="card" aria-labelledby="ch"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ch"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="cb"></div><div class="ui-dialog__foot" id="cf"></div></dialog>
+
+<script>
+/* ---- The same data in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, date: D } = ui;
+const usd = (n) => ui.money(Math.round(n)).replace(/\.00$/, '');
+const day = (iso, year = false) => D.text(D.fromIso(iso), year);
+const week = (iso) => `${D.fromIso(iso).toLocaleDateString('en-AU', { weekday: 'short' })} ${day(iso)}`;
+const own = (d) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const KIND = {
+  flight: ['Flights', own('<path d="M10 2.5c.9 0 1.4.9 1.4 2v3.2l6 3.6v1.6l-6-1.7v3.3l1.9 1.5v1.2L10 16.3l-3.3.9v-1.2l1.9-1.5v-3.3l-6 1.7v-1.6l6-3.6V4.5c0-1.1.5-2 1.4-2z"/>')],
+  stay: ['Stays', own('<path d="M2.5 15.5v-10M2.5 12.5h15v3M17.5 12.5v-1.5a2.5 2.5 0 0 0-2.5-2.5H9v4"/><circle cx="5.8" cy="9.5" r="1.4"/>')],
+  tour: ['Tours', icon('flag')],
+  ride: ['Trains and transfers', own('<rect x="4.5" y="3" width="11" height="11" rx="2.5"/><path d="M4.5 9.5h11M7 14l-1.5 3M13 14l1.5 3"/><path d="M7.5 11.8h.01M12.5 11.8h.01"/>')],
+};
+/* One family, one trip. Net prices in euros are turned into dollars at the rate of the trip */
+const RATE = 1.65;
+const TRIP = { name: 'Portugal by train', who: 'Marchetti family', lead: 'Helena Marchetti', mail: 'helena@marchetti.example', people: 4, from: '2027-04-10', to: '2027-04-18', nights: 8, budget: 16500 };
+const DAYS = [['2027-04-10', 'Lisbon'], ['2027-04-11', 'Lisbon'], ['2027-04-12', 'Lisbon'], ['2027-04-13', 'Porto'], ['2027-04-14', 'Porto'], ['2027-04-15', 'Lagos'], ['2027-04-16', 'Lagos'], ['2027-04-17', 'Lagos'], ['2027-04-18', 'Home']];
+/* net: price of one; qty: how many; per: what one is; mk: markup in percent */
+const ITEMS = [
+  { id: 'f1', kind: 'flight', day: 0, at: '6:40 am', name: 'Flights Sydney to Lisbon, back from Faro', net: 2180, cur: 'AUD', qty: 4, per: 'person', mk: 5 },
+  { id: 'r1', kind: 'ride', day: 0, at: '3:30 pm', name: 'Car from the airport', net: 48, cur: 'EUR', qty: 1, per: 'car', mk: 15 },
+  { id: 's1', kind: 'stay', day: 0, nights: 3, name: 'Casa do Largo, family room', net: 248, cur: 'EUR', qty: 3, per: 'night', mk: 18 },
+  { id: 't1', kind: 'tour', day: 1, at: '10:00 am', name: 'Old town walk with a guide', net: 180, cur: 'EUR', qty: 1, per: 'group', mk: 25 },
+  { id: 't2', kind: 'tour', day: 2, at: '9:00 am', name: 'Day in Sintra with a guide', net: 380, cur: 'EUR', qty: 1, per: 'group', mk: 25 },
+  { id: 'r2', kind: 'ride', day: 3, at: '9:39 am', name: 'Train Lisbon to Porto', net: 26, cur: 'EUR', qty: 4, per: 'person', mk: 15 },
+  { id: 's2', kind: 'stay', day: 3, nights: 2, name: 'Hotel Ribeira Nova, two rooms', net: 224, cur: 'EUR', qty: 2, per: 'night', mk: 18 },
+  { id: 't3', kind: 'tour', day: 4, at: '2:00 pm', name: 'Tile painting workshop', net: 38, cur: 'EUR', qty: 4, per: 'person', mk: 25 },
+  { id: 'r3', kind: 'ride', day: 5, at: '11:20 am', name: 'Flight Porto to Faro, car to Lagos', net: 72, cur: 'EUR', qty: 4, per: 'person', mk: 15 },
+  { id: 's3', kind: 'stay', day: 5, nights: 3, name: 'Quinta da Praia, garden suite', net: 262, cur: 'EUR', qty: 3, per: 'night', mk: 18 },
+  { id: 't4', kind: 'tour', day: 7, at: '10:30 am', name: 'Boat to the sea caves', net: 45, cur: 'EUR', qty: 4, per: 'person', mk: 25 },
+  { id: 'r4', kind: 'ride', day: 8, at: '8:00 am', name: 'Car to Faro airport', net: 80, cur: 'EUR', qty: 1, per: 'car', mk: 15 },
+];
+const cost = (i, rate = RATE) => i.net * i.qty * (i.cur === 'EUR' ? rate : 1);
+const price = (i, rate = RATE) => cost(i, rate) * (1 + i.mk / 100);
+const GUIDES = [
+  { id: 'ines', name: 'Inês Carvalho', av: 1, langs: ['English', 'French'], base: 'Lisbon', phone: '+351 210 555 014' },
+  { id: 'rui', name: 'Rui Tavares', av: 2, langs: ['English', 'German'], base: 'Porto', phone: '+351 220 555 031' },
+  { id: 'marta', name: 'Marta Figueira', av: 3, langs: ['English', 'Spanish'], base: 'Lisbon', phone: '+351 210 555 088' },
+  { id: 'diogo', name: 'Diogo Almeida-Santos', av: 4, langs: ['English'], base: 'Lagos', phone: '+351 282 555 046' },
+  { id: 'nuria', name: 'Núria Casals', av: 5, langs: ['English', 'French', 'Spanish'], base: 'Seville', phone: '+34 955 550 127' },
+  { id: 'tomas', name: 'Tomás Reyes', av: 6, langs: ['German', 'Spanish'], base: 'Seville', phone: '+34 955 550 163' },
+];
+const initials = (n) => n.split(/[\s-]+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+
+/* ---- This option ---- */
+/* d: days from Monday 28 December; n: days long */
+const TOURS = [
+  { id: 'a', name: 'Lisbon and Sintra', d: -2, n: 6, ppl: 11, lang: 'English', place: 'Lisbon', g: 'ines' },
+  { id: 'b', name: 'Seville and Córdoba', d: 1, n: 6, ppl: 14, lang: 'English', place: 'Seville', g: null },
+  { id: 'c', name: 'Porto food walk', d: 5, n: 1, ppl: 8, lang: 'German', place: 'Porto', g: 'rui' },
+  { id: 'd', name: 'Lisbon for families', d: 7, n: 3, ppl: 12, lang: 'French', place: 'Lisbon', g: null },
+  { id: 'e', name: 'Algarve on foot', d: 6, n: 5, ppl: 9, lang: 'English', place: 'Lagos', g: 'diogo' },
+  { id: 'f', name: 'Granada and the Alhambra', d: 9, n: 4, ppl: 10, lang: 'Spanish', place: 'Seville', g: 'tomas' },
+  { id: 'g', name: 'Douro valley', d: 8, n: 3, ppl: 6, lang: 'English', place: 'Porto', g: 'rui' },
+  { id: 'h', name: 'Lisbon in a weekend', d: 12, n: 3, ppl: 15, lang: 'English', place: 'Lisbon', g: 'marta' },
+  { id: 'i', name: 'Porto and the Douro', d: 19, n: 9, ppl: 5, lang: 'English', place: 'Porto', g: 'rui' },
+];
+const OFF = [{ g: 'tomas', d: 0, n: 8, why: 'Holiday' }, { g: 'nuria', d: 11, n: 3, why: 'Not free' }];
+if (ui.state === 'all-staffed') { TOURS[1].g = 'nuria'; TOURS[3].g = 'ines'; }
+if (ui.state === 'nobody-free') { TOURS.push({ id: 'z', name: 'Madrid museums', d: 1, n: 2, ppl: 20, lang: 'English', place: 'Seville', g: 'nuria' }); OFF.push({ g: 'marta', d: 0, n: 5, why: 'Ill' }, { g: 'rui', d: 0, n: 4, why: 'Not free' }, { g: 'diogo', d: 0, n: 5, why: 'Not free' }); }
+let from = 0, pick = null;
+const start = D.today(), iso = (n) => D.iso(D.addDays(start, n)), G = (id) => GUIDES.find((g) => g.id === id);
+const hits = (a, b) => a.d < b.d + b.n && b.d < a.d + a.n;
+const busy = (g, t) => TOURS.find((x) => x.g === g.id && x !== t && hits(x, t)) || OFF.find((x) => x.g === g.id && hits(x, t));
+const why = (g, t) => { const b = busy(g, t); return b ? b.why || `Leads ${b.name}` : g.langs.includes(t.lang) ? '' : `Speaks no ${t.lang}`; };
+const fit = (t) => GUIDES.map((g) => ({ g, no: why(g, t), near: g.base === t.place })).sort((a, b) => !!a.no - !!b.no || b.near - a.near);
+const dates = (t) => t.n > 1 ? `${day(iso(t.d))} to ${day(iso(t.d + t.n - 1))}` : day(iso(t.d));
+const span = (x) => { const a = Math.max(0, x.d - from), b = Math.min(14, x.d + x.n - from); return b > a ? `grid-column:${a + 1}/${b + 1}` : null; };
+const bar = (t, cls = '') => { const s = span(t); return s ? `<button class="b ${cls} ${pick === t ? 'is-on' : ''}" style="${s}" data-t="${t.id}" aria-label="${esc(t.name)}, ${dates(t)}, ${t.ppl} people, ${t.g ? `with ${G(t.g).name}` : 'no guide yet'}"><span>${esc(t.name)}</span><span>${t.ppl} people, ${t.lang}</span></button>` : ''; };
+
+function draw(focus) {
+  const open = TOURS.filter((t) => !t.g);
+  $('#head').textContent = open.length ? `${open.length} ${open.length === 1 ? 'tour has' : 'tours have'} no guide` : 'Every tour has a guide';
+  $('#span').textContent = `${day(iso(from))} to ${day(iso(from + 13))}`;
+  const free = pick ? fit(pick).filter((f) => !f.no) : [];
+  $('#hint').innerHTML = pick ? `<span>${free.length ? `<b>${esc(pick.name)}</b>, ${dates(pick)}, needs ${pick.lang}. ${free.length === 1 ? 'One guide is free' : `${free.length} guides are free`}.` : `<b>Nobody is free</b> for ${esc(pick.name)} who speaks ${pick.lang}. Move a tour, or ask a guide from outside.`}</span><button class="ui-btn ui-btn--sm" id="stop">Cancel</button>` : `<span class="quiet">${open.length ? 'Press a tour with a dashed line to see who is free.' : 'Press a tour to change its guide.'}</span>`;
+  $('#board').innerHTML = `<div class="row hd"><span></span><div class="lane">${[...Array(14)].map((_, i) => { const x = D.addDays(start, from + i); return `<span class="${from + i === 0 ? 'now' : ''}">${x.toLocaleDateString('en-AU', { weekday: 'short' })}<br>${x.getDate()}</span>`; }).join('')}</div></div>
+    ${open.some(span) ? `<div class="row"><span class="who"><b class="late">No guide yet</b></span><div class="lane">${open.map((t, i) => bar(t, `is-open ${i && hits(t, open[0]) ? 'r2' : ''}`)).join('')}</div></div>` : ''}
+    ${GUIDES.map((g) => { const no = pick ? why(g, pick) : ''; return `<div class="row ${no ? 'is-no' : ''}" data-row="${g.id}"><button class="who" data-g="${g.id}"><span class="ui-avatar ui-avatar--${g.av}">${initials(g.name)}</span><span class="ui-two"><span class="nm">${esc(g.name)}</span><small>${pick && no ? esc(no) : esc(g.langs.join(', '))}</small></span></button><div class="lane">${OFF.filter((o) => o.g === g.id && span(o)).map((o) => `<span class="b is-off" style="${span(o)}">${o.why}</span>`).join('')}${TOURS.filter((t) => t.g === g.id).map((t) => bar(t)).join('')}${pick && !no && span(pick) ? `<button class="slot" style="${span(pick)}" data-to="${g.id}" aria-label="Give it to ${esc(g.name)}">${pick.n > 1 ? `Give it to ${esc(g.name.split(' ')[0])}` : 'Give'}</button>` : ''}</div></div>`; }).join('')}`;
+  $('#ph').innerHTML = `${open.length ? `<section><h2 class="late">No guide yet</h2><ul class="ui-list ui-list--flush">${open.map(li).join('')}</ul></section>` : ''}<section><h2>Coming tours</h2><ul class="ui-list ui-list--flush">${TOURS.filter((t) => t.g).sort((a, b) => a.d - b.d).map(li).join('')}</ul></section>`;
+  if (focus) { const el = $(focus); if (el) el.focus(); }
+}
+const li = (t) => `<li><button class="ui-list__row" data-p="${t.id}"><span class="ui-two ui-two--wrap"><span>${esc(t.name)}</span><small>${dates(t)}, ${t.ppl} people, ${t.lang}</small></span><span class="ui-list__end">${t.g ? `<span class="quiet">${esc(G(t.g).name.split(' ')[0])}</span>` : '<span class="ui-btn ui-btn--sm" aria-hidden="true">Choose</span>'}</span></button></li>`;
+function give(t, g) {
+  const old = t.g; t.g = g; pick = null; draw(`[data-t="${t.id}"]`);
+  ui.toast(g ? `${G(g).name} leads ${t.name}` : `${t.name} has no guide now`, { action: 'Undo', onAction() { t.g = old; draw(); } });
+}
+const cancel = () => { const t = pick; pick = null; draw(t && `[data-t="${t.id}"]`); };
+function sheet(t, by) {
+  $('#ch').textContent = t.name;
+  $('#cb').innerHTML = `<p class="quiet">${dates(t)}, ${t.ppl} people, needs ${t.lang}</p><ul class="ui-list ui-list--flush" style="margin-top:12px">${fit(t).map(({ g, no, near }) => `<li><button class="ui-list__row" data-pick="${g.id}" ${no ? 'disabled' : ''} ${t.g === g.id ? 'aria-current="true"' : ''}><span class="ui-avatar ui-avatar--${g.av}">${initials(g.name)}</span><span class="ui-two ui-two--wrap"><span>${esc(g.name)}</span><small>${t.g === g.id ? 'Leads this tour' : no || (near ? `Free, lives in ${g.base}` : `Free, comes from ${g.base}`)}</small></span></button></li>`).join('')}</ul>`;
+  $('#cf').innerHTML = t.g ? '<button class="ui-btn ui-btn--danger-quiet is-start" id="off">Take the guide off</button><button class="ui-btn" data-ui-close>Close</button>' : '<button class="ui-btn" data-ui-close>Close</button>';
+  $('#cb').onclick = (e) => { const b = e.target.closest('[data-pick]'); if (!b || b.disabled) return; ui.close('card'); if (b.dataset.pick !== t.g) give(t, b.dataset.pick); };
+  if ($('#off')) $('#off').onclick = () => { ui.close('card'); give(t, null); };
+  ui.open('card', by);
+}
+let drag = null, skip = false;
+$('#board').onclick = (e) => {
+  if (skip) return;
+  const to = e.target.closest('[data-to]'); if (to) { give(pick, to.dataset.to); return; }
+  const b = e.target.closest('[data-t]');
+  if (b) { const t = TOURS.find((x) => x.id === b.dataset.t); if (t.g) { pick = null; draw(); sheet(t, $(`[data-t="${t.id}"]`)); } else { pick = pick === t ? null : t; draw(`[data-t="${t.id}"]`); } return; }
+  const w = e.target.closest('[data-g]');
+  if (w) { const g = G(w.dataset.g), l = TOURS.filter((t) => t.g === g.id && t.d + t.n > 0).sort((a, c) => a.d - c.d); $('#ch').textContent = g.name; $('#cb').innerHTML = `<dl class="ui-dl"><dt>Speaks</dt><dd>${g.langs.join(', ')}</dd><dt>Lives in</dt><dd>${g.base}</dd><dt>Phone</dt><dd class="fig">${g.phone}</dd></dl><h3 style="margin:20px 0 6px;font-size:var(--fs-14)">Coming tours</h3>${l.length ? `<ul class="ui-list ui-list--flush">${l.map((t) => `<li><div class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${esc(t.name)}</span><small>${dates(t)}, ${t.ppl} people</small></span></div></li>`).join('')}</ul>` : '<p class="quiet">None yet.</p>'}`; $('#cb').onclick = null; $('#cf').innerHTML = '<button class="ui-btn" data-ui-close>Close</button>'; ui.open('card', w); }
+};
+$('#ph').onclick = (e) => { const b = e.target.closest('[data-p]'); if (b) sheet(TOURS.find((t) => t.id === b.dataset.p), b); };
+$('#hint').onclick = (e) => { if (e.target.closest('#stop')) cancel(); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pick && !$('dialog[open]')) cancel(); });
+/* Drag an open tour on to a guide */
+$('#board').onpointerdown = (e) => { const b = e.target.closest('.b[data-t]'); if (!b || e.button) return; drag = { t: TOURS.find((x) => x.id === b.dataset.t), x: e.clientX, y: e.clientY }; };
+addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  if (!drag.on) { if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return; drag.on = true; pick = drag.t; draw(); drag.gh = Object.assign(document.createElement('div'), { className: 'ghost', textContent: drag.t.name }); document.body.append(drag.gh); }
+  drag.gh.style.transform = `translate(${e.clientX + 10}px, ${e.clientY - 18}px)`;
+  const el = document.elementFromPoint(e.clientX, e.clientY), r = el && el.closest('[data-row]'); drag.to = r && r.querySelector('.slot'); $$('.slot').forEach((s) => s.classList.toggle('is-over', s === drag.to));
+});
+const end = (e) => { if (!drag) return; const d = drag; drag = null; if (!d.on) return; d.gh.remove(); skip = true; setTimeout(() => { skip = false; }, 0); if (e.type === 'pointerup' && d.to) give(d.t, d.to.dataset.to); else cancel(); };
+addEventListener('pointerup', end); addEventListener('pointercancel', end);
+$('#prev').onclick = () => { from -= 14; draw(); }; $('#next').onclick = () => { from += 14; draw(); };
+if (ui.state === 'choosing' || ui.state === 'nobody-free') pick = TOURS[1];
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheque deposit by photo, taken by itself</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; text-wrap: pretty; }
+h1:focus, [tabindex="-1"]:focus { outline: 0; }
+.pg { padding-block: var(--sp-6) var(--sp-16); }
+.pg h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.pic { display: block; width: 100%; height: auto; }
+.pic.ui-paper { max-width: none; padding: 0; margin: 0; border: 0; border-radius: 3px; box-shadow: none; background: none; }
+.pic__sheet { fill: color-mix(in oklab, var(--info) 7%, var(--surface)); } .pic__t { fill: var(--text); font-family: var(--font-ui); } .pic__m { fill: var(--text-muted); font-family: var(--font-ui); }
+.pic__l { stroke: var(--line-field); fill: none; } .pic__box { fill: var(--surface); stroke: var(--line-field); } .pic__ink { stroke: var(--text); stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; } .pic__hand { fill: var(--text); font-family: var(--font-ui); font-style: italic; }
+.desk { background: oklch(.31 .014 65); }
+.done { display: grid; gap: var(--sp-5); max-width: 560px; } .done .ui-dl { margin: 0; }
+.tick { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-8); align-items: start; margin-top: var(--sp-4); }
+.cam { position: relative; overflow: hidden; border-radius: var(--r-lg); aspect-ratio: 16 / 9.4; touch-action: none; cursor: grab; user-select: none; display: grid; place-items: center; } .cam:active { cursor: grabbing; }
+.cam:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.cam__paper { width: 82%; grid-area: 1 / 1; will-change: transform; pointer-events: none; }
+.cam__frame { grid-area: 1 / 1; width: 86%; aspect-ratio: 640 / 285; position: relative; pointer-events: none; color: oklch(.98 0 0); }
+.cam__frame i { position: absolute; width: 34px; height: 34px; border: 4px solid currentColor; } .cam__frame i:nth-child(1) { left: 0; top: 0; border-width: 4px 0 0 4px; border-top-left-radius: 8px; } .cam__frame i:nth-child(2) { right: 0; top: 0; border-width: 4px 4px 0 0; border-top-right-radius: 8px; } .cam__frame i:nth-child(3) { right: 0; bottom: 0; border-width: 0 4px 4px 0; border-bottom-right-radius: 8px; } .cam__frame i:nth-child(4) { left: 0; bottom: 0; border-width: 0 0 4px 4px; border-bottom-left-radius: 8px; }
+.is-fit .cam__frame { color: oklch(.8 .19 150); }
+.cam__say { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; padding: 7px 14px; border-radius: 99px; background: oklch(.16 .01 65 / .92); color: oklch(.98 0 0); font-weight: var(--fw-medium); white-space: nowrap; pointer-events: none; }
+.cam__bar { position: absolute; left: 0; top: 0; height: 5px; width: 0; background: oklch(.8 .19 150); } .is-fit .cam__bar { width: 100%; transition: width .9s linear; }
+.cam.is-dark .cam__paper { filter: brightness(.3); } .cam::after { content: ""; position: absolute; inset: 0; background: oklch(1 0 0); opacity: 0; pointer-events: none; } .cam.is-shot::after { animation: shot .35s ease-out; } @keyframes shot { from { opacity: .85; } }
+@media (prefers-reduced-motion: reduce) { .cam.is-shot::after { animation: none; } .is-fit .cam__bar { transition: none; } }
+.under { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: space-between; margin-top: var(--sp-3); }
+.shots { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-5); } .shots li { display: grid; gap: var(--sp-2); } .shots b { font-weight: var(--fw-medium); } .shots [aria-current] b { font-weight: var(--fw-strong); }
+.slot { border: 1.5px dashed var(--line-press); border-radius: var(--r-md); aspect-ratio: 640 / 270; display: grid; place-items: center; color: var(--text-muted); } .slot.has { border: 1px solid var(--line-press); overflow: hidden; }
+.chk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: var(--sp-10); align-items: start; margin-top: var(--sp-5); } .chk__pics { display: grid; gap: var(--sp-5); } .chk__pics figure { margin: 0; display: grid; gap: 6px; } .chk__pics figcaption { display: flex; justify-content: space-between; align-items: center; } .chk__pics .desk { padding: 14px; border-radius: var(--r-lg); }
+.fm { display: grid; gap: var(--sp-5); } .say { font-weight: var(--fw-medium); }
+@media (max-width: 860px) { .cols, .chk { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .chk__pics { grid-template-columns: 1fr 1fr; gap: var(--sp-3); order: 2; } .chk__pics .desk { padding: 6px; } .shots { grid-template-columns: 1fr 1fr; gap: var(--sp-3); } }
+@media (max-width: 640px) { .cam { aspect-ratio: 1 / .92; margin-inline: -16px; border-radius: 0; } .cam__paper { width: 86%; } .cam__frame { width: 92%; } .cam__say { font-size: var(--fs-14); } .under .ui-btn { flex: 1; } .under .quiet { flex: 1 0 100%; } .pg { padding-top: var(--sp-4); } .chk__pics figcaption .ui-btn { padding-inline: 6px; } .fm > .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page pg" id="app"></main>
+<!-- handfeel:component:end -->
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, toast, money, state, escape: h } = ui, D = ui.date;
+const is = (...s) => s.includes(state);
+/* 1284.5 -> One thousand two hundred and eighty-four dollars and fifty cents */
+const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '), TENS = '- - twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+const under1000 = (n) => { const a = Math.floor(n / 100), b = n % 100, t = b < 20 ? ONES[b] : TENS[Math.floor(b / 10)] + (b % 10 ? `-${ONES[b % 10]}` : ''); return a ? `${ONES[a]} hundred${b ? ` and ${t}` : ''}` : t; };
+const whole = (n) => { if (!n) return 'zero'; const out = []; for (const [size, name] of [[1e6, ' million'], [1e3, ' thousand'], [1, '']]) { const part = Math.floor(n / size); n %= size; if (part) out.push((size === 1 && out.length && part < 100 ? 'and ' : '') + under1000(part) + name); } return out.join(' '); };
+const inWords = (amount, style = 'words') => {
+  const all = Math.round(amount * 100), d = Math.floor(all / 100), c = all % 100, unit = d === 1 ? 'dollar' : 'dollars';
+  const cents = `${style === 'words' ? whole(c) : c} ${c === 1 ? 'cent' : 'cents'}`;
+  const text = style === 'hundredths' ? `${whole(d)} and ${String(c).padStart(2, '0')}/100 dollars` : !d ? cents : c ? `${whole(d)} ${unit} and ${cents}` : `${whole(d)} ${unit} only`;
+  return text[0].toUpperCase() + text.slice(1);
+};
+const readAmount = (text) => { const t = String(text).replace(/[$\s,]/g, ''); return !t ? null : /^(\d{1,9}(\.\d{0,2})?|\.\d{1,2})$/.test(t) ? Number(t) : NaN; };
+/* the cheque in the photos: drawn, front and back */
+const IN = { from: 'Whitlock & Partners', to: 'Ashgrove Property Services', no: '004417', date: '22 December 2026', amount: is('over-limit') ? 6200 : 1284.5 };
+const front = () => { const w = inWords(IN.amount).split(' '), cut = w.length > 6 ? 6 : w.length; return `<svg class="pic ui-paper" viewBox="0 0 640 270" role="img" aria-label="Front of cheque ${IN.no}: ${money(IN.amount)} from ${h(IN.from)}"><rect class="pic__sheet" width="640" height="270"/>
+  <g class="pic__t" font-size="17" font-weight="600"><text x="28" y="40">Coastal Bank</text></g><text class="pic__m" font-size="13" x="28" y="60">${h(IN.from)}</text><text class="pic__m" font-size="13" x="430" y="38">Date</text><text class="pic__hand" font-size="17" x="470" y="38">${IN.date}</text><path class="pic__l" d="M466 45H612M66 106H612M28 146H430M28 184H430"/>
+  <text class="pic__m" font-size="13" x="28" y="104">Pay</text><text class="pic__hand" font-size="19" x="74" y="100">${h(IN.to)}</text><text class="pic__hand" font-size="17" x="32" y="140">${w.slice(0, cut).join(' ')}</text><text class="pic__hand" font-size="17" x="32" y="178">${w.slice(cut).join(' ')}</text>
+  <rect class="pic__box" x="450" y="126" width="162" height="44" rx="3"/><text class="pic__hand" font-size="22" x="463" y="156">${money(IN.amount)}</text><path class="pic__ink" d="M456 214c14-26 22-26 18 0 8-18 16-20 16-2 10-14 18-12 18 0 8-12 14-10 18-2 14-24 20-22 14 2 14-8 34-10 58-6"/><path class="pic__l" d="M450 222H612"/>
+  <text class="pic__t" font-family="monospace" font-size="17" letter-spacing="3" x="28" y="250">${IN.no}  000-000  0000 4417</text></svg>`; };
+const back = (signed = true) => `<svg class="pic ui-paper" viewBox="0 0 640 270" role="img" aria-label="Back of the cheque, ${signed ? 'signed' : 'not signed'}"><rect class="pic__sheet" width="640" height="270"/><text class="pic__m" font-size="15" x="28" y="42">Sign here to pay in</text><path class="pic__l" d="M28 122H300M28 172H300"/>${signed ? '<path class="pic__ink" d="M40 112c10-44 26-52 22-10 8-20 18-22 18 0 12-20 20-16 20 0 10-14 22-12 22 0 16-36 26-40 18 0 20-10 52-14 96-6"/><text class="pic__hand" font-size="17" x="34" y="164">For deposit only</text>' : ''}<path class="pic__l" d="M332 24V246" stroke-dasharray="5 6"/></svg>`;
+let LEFT = 7400; const LIMIT = 5000, ACCOUNTS = ['Business account, ending 2208', 'Rent trust account, ending 7741'];
+const accounts = (id) => `<span class="ui-select"><select id="${id}">${ACCOUNTS.map((a) => `<option>${a}</option>`).join('')}</select></span>`;
+const paidIn = (amount, to) => `<div class="done"><span class="tick">${icon('check')}</span><h1 tabindex="-1">${money(amount)} is on its way to your account</h1><dl class="ui-dl ui-dl--rows"><div><dt>Yours to use</dt><dd>Usually by Thu 31 December</dd></div><div><dt>Paid into</dt><dd>${h(to)}</dd></div><div><dt>Reference</dt><dd class="ui-num">CD-28120417</dd></div></dl><div class="ui-alert">${icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">Write “Paid in 28 Dec” on the cheque and keep it</p><p>Tear it up when the money is in your account.</p></div></div><div class="ui-row"><button class="ui-btn" id="again">Pay in another cheque</button></div></div>`;
+
+const app = $('#app');
+let step = is('back', 'not-signed') ? 'back' : is('check', 'over-limit') ? 'check' : is('paid-in') ? 'done' : 'front';
+let dark = is('too-dark'), signed = !is('not-signed'), account = ACCOUNTS[0], timer, pos, again = false;
+const TITLE = { front: 'Fit the front of the cheque in the frame', back: 'Now the back. Sign it first' };
+const draw = (focus = true) => {
+  clearTimeout(timer);
+  if (step === 'done') { LEFT -= IN.amount; app.innerHTML = paidIn(IN.amount, account); }
+  else if (step === 'check') drawCheck(); else drawCamera();
+  if (focus) { const t = $('h1'); t.tabIndex = -1; t.focus({ preventScroll: true }); scrollTo(0, 0); ui.settle(app); }
+  $('#again')?.addEventListener('click', () => { step = 'front'; signed = true; dark = false; draw(); });
+};
+const drawCamera = () => {
+  const f = step === 'front';
+  app.innerHTML = `<header><p class="quiet">Pay in a cheque</p><h1>${TITLE[step]}</h1></header><div class="cols"><div>
+    <div class="cam desk${dark ? ' is-dark' : ''}" tabindex="0" role="group" aria-label="Camera. The arrow keys move the cheque into the frame." aria-describedby="how"><div class="cam__bar"></div><div class="cam__paper">${f ? front() : back(signed)}</div><div class="cam__frame"><i></i><i></i><i></i><i></i></div><p class="cam__say"></p></div>
+    <div class="under"><p class="quiet" id="how">Drag the cheque into the frame. The photo takes itself.</p><div class="ui-row"><button class="ui-btn" id="light" aria-pressed="${!dark && is('too-dark')}">${icon('sun')}Light</button><button class="ui-btn" id="shoot">${icon('image')}Take it myself</button></div></div></div>
+    <aside><ol class="shots"><li${f ? ' aria-current="step"' : ''}><b>Front</b><div class="slot${f ? '' : ' has'}">${f ? 'Being taken' : front()}</div></li><li${f ? '' : ' aria-current="step"'}><b>Back</b><div class="slot">${f ? 'Next' : 'Being taken'}</div></li></ol><p class="quiet" style="margin-top:var(--sp-5)">Up to ${money(LIMIT).replace('.00', '')} a cheque. You can pay in ${money(LEFT).replace('.00', '')} more this month.</p></aside></div>`;
+  const cam = $('.cam'), paper = $('.cam__paper'), say = $('.cam__say');
+  pos = f ? { x: -.13, y: .1 } : { x: .12, y: -.09 };
+  let from = null, last = '';
+  const tell = (t) => { if (t !== last) { last = say.textContent = t; ui.say(t); } };
+  const move = () => {
+    const far = Math.hypot(pos.x, pos.y), fit = far < .035 && !dark, w = cam.clientWidth;
+    const x = fit ? 0 : pos.x, y = fit ? 0 : pos.y, away = Math.min(far, .24);
+    paper.style.transform = `translate(${x * w}px, ${y * w}px) scale(${fit ? 1 : 1 - away * .8}) rotate(${fit ? 0 : away * 22 * Math.sign(pos.x || 1)}deg)`;
+    if (fit !== cam.classList.contains('is-fit')) { cam.classList.toggle('is-fit', fit); clearTimeout(timer); if (fit) timer = setTimeout(() => take(true), 950); }
+    tell(dark ? 'Too dark. Turn on the light' : fit ? 'Hold still' : far < .09 ? 'Nearly there' : 'Show all four corners');
+  };
+  const take = (good) => {
+    clearTimeout(timer); cam.classList.add('is-shot');
+    if (dark) return retry('Too dark to read. Turn on the light');
+    if (!good && Math.hypot(pos.x, pos.y) > .1) return retry('A corner is missing. Try again');
+    if (!f && !signed) { signed = true; setTimeout(() => { drawCamera(); say2('The back was not signed. Sign it, then take it again'); }, 400); return; }
+    setTimeout(() => { step = f && !again ? 'back' : 'check'; again = false; toast(f ? 'Front taken' : 'Back taken', { kind: 'good', replace: true, ms: 2500 }); draw(); }, 420);
+  };
+  const say2 = (t) => { $('header').insertAdjacentHTML('afterend', `<div class="ui-alert ui-alert--warn" role="alert" style="margin-top:var(--sp-3)">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${t}</p></div></div>`); };
+  const retry = (t) => { setTimeout(() => cam.classList.remove('is-shot'), 360); tell(t); };
+  cam.onpointerdown = (e) => { from = { x: e.clientX - pos.x * cam.clientWidth, y: e.clientY - pos.y * cam.clientWidth }; cam.setPointerCapture(e.pointerId); };
+  cam.onpointermove = (e) => { if (!from) return; const lim = (v) => Math.max(-.4, Math.min(.4, v)); pos = { x: lim((e.clientX - from.x) / cam.clientWidth), y: lim((e.clientY - from.y) / cam.clientWidth) }; move(); };
+  cam.onpointerup = cam.onpointercancel = () => { from = null; };
+  cam.onkeydown = (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return; e.preventDefault(); pos = { x: pos.x + d[0] * .02, y: pos.y + d[1] * .02 }; move(); };
+  $('#shoot').onclick = () => take(false);
+  $('#light').onclick = (e) => { dark = !dark; cam.classList.toggle('is-dark', dark); e.currentTarget.setAttribute('aria-pressed', !dark); move(); };
+  $('#light').hidden = !is('too-dark');
+  move();
+};
+const drawCheck = () => {
+  const over = IN.amount > LIMIT;
+  app.innerHTML = `<header><p class="quiet">Pay in a cheque</p><h1>${over ? `This cheque is over the ${money(LIMIT).replace('.00', '')} limit` : 'Is this the amount on the cheque?'}</h1></header><div class="chk"><div class="chk__pics">${[['front', 'Front', front()], ['back', 'Back', back()]].map(([k, n, p]) => `<figure><figcaption><span>${n}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-again="${k}" aria-label="Take the ${k} again">Take again</button></figcaption><div class="desk">${p}</div></figure>`).join('')}</div>
+    ${over ? `<div class="fm"><p>It is for ${money(IN.amount)}. Pay it in at a Coastal Bank branch instead. We have not taken anything, so the cheque is still good.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="other">Pay in another cheque</button></div></div>` : `<form class="fm" novalidate><div class="ui-field"><label class="ui-label" for="amt">Amount</label><div class="ui-control ui-control--xl"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" autocomplete="off" value="${money(IN.amount, '')}" aria-describedby="wrd err"></div><p class="say" id="wrd">${inWords(IN.amount)}</p><p class="ui-error" id="err" hidden>${icon('alert', 'sm')}<span></span></p></div>
+    <div class="ui-field"><label class="ui-label" for="acc">Pay into</label>${accounts('acc')}</div><p class="quiet">From ${h(IN.from)}. Usually yours to use by Thu 31 December.</p><button class="ui-btn ui-btn--primary ui-btn--lg">Pay in ${money(IN.amount)}</button></form>`}</div>`;
+  $$('[data-again]').forEach((b) => b.onclick = () => { step = b.dataset.again; again = true; draw(); });
+  if (over) { $('#other').onclick = () => { IN.amount = 1284.5; step = 'front'; draw(); }; return; }
+  const amt = $('#amt'), err = $('#err'), wrd = $('#wrd');
+  const check = () => { const n = readAmount(amt.value), bad = n !== IN.amount; err.hidden = !bad; amt.setAttribute('aria-invalid', bad); if (bad) $('span', err).textContent = `The photo says ${money(IN.amount)}. Type what is on the cheque, or take the front again.`; return !bad; };
+  amt.oninput = () => { const n = readAmount(amt.value); wrd.textContent = n ? inWords(n) : ' '; if (!err.hidden) check(); };
+  amt.onchange = () => { const n = readAmount(amt.value); if (n) ui.write(amt, money(n, '')); setTimeout(check, 250); };
+  $('form').onsubmit = (e) => { e.preventDefault(); if (!check()) return amt.focus(); account = $('#acc').value; const b = $('form .ui-btn--primary'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { step = 'done'; draw(); }, 700); };
+};
+draw(false);
+}
+</script>
+</body>
+</html>

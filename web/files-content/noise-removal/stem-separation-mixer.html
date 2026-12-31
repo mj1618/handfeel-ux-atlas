@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stem separation mixer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { padding: 24px; background: var(--bg); } h1, h2, h3, p { margin: 0; } [hidden] { display: none !important; }
+.ed { max-width: 900px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+.ed__top { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--line); min-width: 0; } .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.ed__foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding: 12px 20px; border-top: 1px solid var(--line); }
+.wave { position: relative; min-width: 0; } .wave canvas { display: block; width: 100%; height: 100%; } .wave > i { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; margin-left: -1px; background: var(--accent); pointer-events: none; } .wave > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .wave:has(> input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-sm); }
+.key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .key i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; } .ui-range { min-width: 0; } output { font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-radius: 0; } .ed__top, .ed__foot { padding-inline: 16px; } .ed__foot { position: sticky; bottom: 0; z-index: 2; background: var(--surface); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+.ed { max-width: 1040px; } .quick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 14px 20px; } .lane { display: grid; grid-template-columns: 92px 148px 150px minmax(0, 1fr); gap: 16px; align-items: center; padding: 10px 20px; border-top: 1px solid var(--line); } .lane b { font-weight: 600; } .lane .wave { height: 72px; cursor: pointer; } .lane .btns { display: flex; gap: 6px; } .lane .btns .ui-btn { flex: 1; } .lane.is-out b { color: var(--text-muted); }
+.start { padding: 28px 24px 32px; display: grid; gap: 20px; max-width: 560px; } .start h2 { font-size: var(--fs-20); line-height: 28px; font-weight: 600; } .start .ui-btn { justify-self: start; } .start progress { width: 100%; } @media (max-width: 760px) { .lane { grid-template-columns: minmax(0, 1fr) 132px; gap: 4px 12px; padding: 10px 16px; } .lane input { grid-area: 2 / 1 / 3 / 3; } .lane .wave { grid-area: 3 / 1 / 4 / 3; height: 44px; } .quick { padding: 12px 16px; } .quick .ui-segment { width: 100%; display: flex; } .quick .ui-segment button { flex: 1; } .start { padding: 20px 16px; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Shop song, final mix</h1><button class="ui-btn ui-btn--primary" id="save" type="button" data-ui-menu="ways" data-ui-align="end">Save<i data-ui-icon="chevron-down sm"></i></button></header>
+  <div class="ui-menu" id="ways" popover><button class="ui-menu__item" type="button" data-w="mix"><span>This mix as one file</span></button><button class="ui-menu__item" type="button" data-w="all"><span>Each part as its own file</span></button></div>
+  <section class="start" id="start" hidden><h2>Split the song into</h2><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Split the song into"><label class="ui-choice"><input class="ui-radio" type="radio" name="n" value="4" checked><span class="ui-choice__text"><span>Four parts</span><span class="ui-small ui-muted">Voice, drums, bass and the rest</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="n" value="2"><span class="ui-choice__text"><span>Two parts</span><span class="ui-small ui-muted">Voice and music</span></span></label></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="split" type="button">Split the song</button></section>
+  <section class="start" id="busy" hidden><h2 id="bl">Listening for the voice</h2><progress class="ui-progress ui-progress--thick" id="bar" max="100" value="0" aria-label="Splitting the song"></progress><button class="ui-btn" id="cancel" type="button">Cancel</button></section>
+  <section id="mixer"><div class="quick"><button class="ui-btn ui-btn--lg" id="play" type="button"></button><span class="ui-segment" role="group" aria-label="Ready mixes" id="ready"><button type="button" data-value="all">Whole song</button><button type="button" data-value="karaoke">Karaoke</button><button type="button" data-value="voice">Voice only</button></span></div><div id="lanes"></div></section>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], clamp = (v, a, b) => Math.min(b, Math.max(a, v)), st = ui.state || 'default';
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), RATE = 22050, rand = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const clock = (t) => { const s = Math.max(0, Math.floor(t)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+/* Every sound is worked out here, so nothing is loaded. A voice made of tones: one syllable after the other, with a melody when there are notes. */
+const VOWEL = { a: [730, 1090, 2440], e: [530, 1840, 2480], i: [340, 2150, 2900], o: [540, 900, 2400], u: [330, 880, 2240], y: [340, 2100, 2800] };
+function speak(out, t0, len, text, seed = 3, notes) {
+  const rnd = rand(seed), syl = text.toLowerCase().match(/[^aeiouy]*[aeiouy]+(?:[^aeiouy ]*(?= |$))?/g) || ['a'], one = len / syl.length, y = [[0, 0], [0, 0], [0, 0]]; let ph = 0, hp = 0;
+  syl.forEach((s, n) => {
+    const v = VOWEL[(s.match(/[aeiouy]/) || ['a'])[0]], hiss = /^[ ,.]*(s|f|th|h|c|ch)/.test(s) ? .28 : .07, stop = /[,.]/.test(s) ? .3 : 0, loud = .75 + rnd() * .4, from = Math.floor((t0 + n * one) * RATE), size = Math.floor(one * RATE), note = notes?.[n % notes.length];
+    const r = v.map((f, i) => { const R = Math.exp(-Math.PI * [80, 110, 170][i] / RATE); return [2 * R * Math.cos(2 * Math.PI * f / RATE), -R * R, (1 - R) * [1, .6, .4][i]]; });
+    for (let i = 0; i < size && from + i < out.length; i++) {
+      const p = i / size, f0 = note ? note * (1 + .012 * Math.sin(i / RATE * 34)) : 178 * (1.12 - .24 * (n + p) / syl.length + .05 * Math.sin(p * 3.1 + n)); ph = (ph + f0 / RATE) % 1;
+      const a = Math.max(stop, hiss * .6), body = p < stop ? 0 : Math.sin(Math.PI * clamp((p - a) / (1 - a), 0, 1)) ** (note ? .3 : .55), src = (ph < .55 ? Math.sin(Math.PI * ph / .55) ** 2 - .3 : -.3) * body, air = rnd() - .5; let sum = 0;
+      r.forEach((c, k) => { const q = y[k], z = src * c[2] * 9 + c[0] * q[0] + c[1] * q[1]; q[1] = q[0]; q[0] = z; sum += z; });
+      out[from + i] += loud * (sum * .3 + (p > stop && p < stop + hiss ? (air - hp) * .12 * Math.sin(Math.PI * (p - stop) / hiss) : 0)); hp = air;
+    }
+  });
+}
+const level = (d, top) => { let m = 0; for (const v of d) m = Math.max(m, Math.abs(v)); for (let i = 0; i < d.length; i++) d[i] *= top / (m || 1); return d; }, make = (secs, fn) => { const d = new Float32Array(Math.floor(secs * RATE)); fn(d); return d; }, each = (d, fn) => { for (let i = 0; i < d.length; i++) d[i] += fn(i / RATE, i); };
+const voiceOf = (secs, lines, notes) => make(secs, (d) => { lines.forEach(([t, l, s], i) => speak(d, t, l, s, i + 3, notes)); level(d, 2.2); for (let i = 0; i < d.length; i++) d[i] = Math.tanh(d[i]); level(d, .6); });
+/* The interview: three sentences, with quiet moments before and between them */
+const SAID = [[1.5, 2.5, 'We pack every order by hand.'], [4.8, 2.8, 'Most of them leave the shop the same day.'], [8.4, 2.8, 'And if something is wrong, just call us.']], LONG = 12;
+const talking = (a, b) => SAID.find(([t, l]) => b > t + .02 && a < t + l - .02);
+const NOISE = {
+  room: () => make(LONG, (d) => { const r = rand(5); let a = 0; each(d, () => (a += (r() - .5 - a) * .12) * .62); }),
+  hiss: () => make(LONG, (d) => { const r = rand(8); let p = 0; each(d, () => { const w = r() - .5, v = w - p; p = w; return v * .085; }); }),
+  traffic: () => make(LONG, (d) => { const r = rand(12); let a = 0; const swell = (t, c, w) => Math.exp(-(((t - c) / w) ** 2)); each(d, (t) => { a += (r() - .5 - a) * .05; return a * 2.1 * (swell(t, 3.4, 1.1) + swell(t, 10, 1.2)) + Math.sin(t * 2 * Math.PI * 62) * .07 * (swell(t, 3.4, 1) + swell(t, 10, 1)); }); }),
+  music: () => make(LONG, (d) => { const ch = [[262, 330, 392], [220, 262, 330], [175, 220, 262], [196, 247, 294]]; each(d, (t) => { const b = t % .5, c = ch[Math.floor(t / 1.5) % 4], n = c[Math.floor(t / .5) % 3]; return .075 * Math.exp(-b * 5) * (Math.sin(t * 6.2832 * n * 2) + .4 * Math.sin(t * 6.2832 * n * 4)) + .02 * c.reduce((s, f) => s + Math.sin(t * 6.2832 * f), 0); }); }),
+  beeps: () => make(LONG, (d) => each(d, (t) => { const b = t - 6.2; return b > 0 && b < 3 && b % .6 < .26 ? .11 * Math.sin(t * 6.2832 * 1040) : 0; })),
+  echo: (v) => make(LONG, (d) => [[.061, .42], [.097, .34], [.151, .27], [.223, .2], [.31, .14]].forEach(([s, g]) => { const k = Math.floor(s * RATE); for (let i = k; i < d.length; i++) d[i] += v[i - k] * g; })),
+};
+/* The loudest value per bar, so a wave is drawn quickly at any size */
+const peaks = (d, n) => Array.from({ length: n }, (_, i) => { let m = 0; const a = Math.floor(i * d.length / n), b = Math.floor((i + 1) * d.length / n); for (let k = a; k < b; k += 7) { const v = Math.abs(d[k]); if (v > m) m = v; } return m; });
+/* bars(canvas, [[peaks, gain, colour], ...]): the layers stand on top of each other, the first inside */
+function bars(cv, list, scale = 1) { const w = cv.clientWidth, h = cv.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!w || !h) return; if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); } const g = cv.getContext('2d'), n = Math.floor(w / 4); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h);
+  for (let i = 0; i < n; i++) { let sum = 0; const tops = list.map(([p, gain, tone]) => { const a = Math.floor(i * p.length / n), b = Math.max(a + 1, Math.floor((i + 1) * p.length / n)); sum += Math.max(...p.slice(a, b)) * gain; return [sum, tone]; }); tops.reverse().forEach(([v, tone], k) => { const y = clamp(v * scale * h, k === tops.length - 1 ? 2 : 0, h); if (!y) return; g.fillStyle = tone; g.fillRect(i * 4 + .5, (h - y) / 2, 3, y); }); } }
+/* All layers run in step in a loop; only how loud each one is changes. The hand follows the clock, also where a browser plays no sound. */
+const mix = { layers: {}, g: {}, long: LONG, on: false, pos: 0, ctx: null, nodes: {}, thin: 0,
+  now() { return this.on ? (this.pos + (performance.now() - this.t0) / 1000) % this.long : this.pos; },
+  play() { if (this.on) return; try { this.ctx ||= new AudioContext(); if (this.ctx.state === 'suspended') this.ctx.resume(); } catch { this.ctx = null; } const c = this.ctx; this.on = true; this.t0 = performance.now(); if (c) for (const [k, d] of Object.entries(this.layers)) { const s = c.createBufferSource(), v = c.createGain(), f = c.createBiquadFilter(); s.buffer = this.buf(k, d); s.loop = true; f.type = 'highshelf'; f.frequency.value = 1500; f.gain.value = k === 'voice' ? this.thin : 0; v.gain.value = this.g[k] ?? 1; s.connect(f).connect(v).connect(c.destination); s.start(0, this.pos); this.nodes[k] = [s, v, f]; } const step = () => { if (!this.on) return; this.tick?.(this.now()); this.raf = requestAnimationFrame(step); }; step(); this.change?.(); },
+  bufs: {}, buf(k, d) { return (this.bufs[k] ||= (() => { const b = this.ctx.createBuffer(1, d.length, RATE); b.copyToChannel(d, 0); return b; })()); },
+  stop() { if (!this.on) return; this.pos = this.now(); this.on = false; cancelAnimationFrame(this.raf); Object.values(this.nodes).forEach(([s]) => { try { s.stop(); } catch { /* not started */ } }); this.nodes = {}; this.change?.(); },
+  seek(t) { const on = this.on; if (on) { const c = this.change; this.change = null; this.stop(); this.pos = t; this.play(); this.change = c; } else this.pos = t; this.tick?.(t); },
+  set(all, thin = 0) { Object.assign(this.g, all); this.thin = thin; const c = this.ctx; for (const [k, [, v, f]] of Object.entries(this.nodes)) { v.gain.setTargetAtTime(this.g[k] ?? 1, c.currentTime, .03); if (k === 'voice') f.gain.setTargetAtTime(thin, c.currentTime, .03); } } };
+const playLook = (word = 'Play') => { const b = $('#play'); b.innerHTML = `${ui.icon(mix.on ? 'pause' : 'play')}<span>${mix.on ? 'Pause' : word}</span>`; }, head = (el) => { const i = $(':scope > i', el), r = $(':scope > input', el); return (t) => { i.style.left = `${t / mix.long * 100}%`; if (r && document.activeElement !== r) r.value = t; if (r) r.setAttribute('aria-valuetext', clock(t)); }; };
+const seekable = (el) => { const r = $(':scope > input', el); r.max = mix.long; r.addEventListener('input', () => mix.seek(clamp(+r.value, 0, mix.long - .05))); };
+const press = (id, v) => $$(`${id} button`).forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === String(v))), dB = (v) => 10 ** (v / 20), mute = (a, b) => `color-mix(in oklab, ${css(a)} ${b}%, ${css('--surface')})`;
+const redraw = (fn, ...els) => { const o = new ResizeObserver(fn); els.forEach((e) => o.observe(e)); window.hf?.on?.('theme', () => setTimeout(fn, 30)); };
+/* Space plays and pauses, unless a control has the focus that needs it */
+document.addEventListener('keydown', (e) => { if (e.key === ' ' && !e.target.closest('button, input:not([type=range]), select, [role=slider], dialog, [popover]') && $('#play')?.offsetParent) { e.preventDefault(); $('#play').click(); } });
+/* ---- this option ---- */
+/* Four bars, 100 beats a minute: C, A minor, F, G */
+const BEAT = .6, LEN = BEAT * 16, ROOT = [131, 110, 87, 98], CH = [[262, 330, 392], [262, 330, 440], [262, 349, 440], [247, 294, 392]], TAU = Math.PI * 2; mix.long = LEN;
+mix.layers.voice = voiceOf(LEN, [[.6, 2, 'Come in, come in today'], [3, 2, 'We pack it all for you'], [5.4, 2, 'Come in, come in today'], [7.8, 1.6, 'and take it home']], [392, 330, 392, 440, 392, 330]);
+mix.layers.drums = make(LEN, (d) => { const r = rand(4); let p = 0; each(d, (t) => { const b = t / BEAT, q = (b % 1) * BEAT, h = (b * 2 % 1) * BEAT / 2, n = r() - .5, hi = n - p; p = n; const beat = Math.floor(b) % 4; return (beat % 2 === 0 ? .42 * Math.exp(-q * 14) * Math.sin(TAU * (48 * q + 6 * (1 - Math.exp(-q * 30)))) : .34 * Math.exp(-q * 20) * (n + .4 * Math.sin(q * 1200))) + .07 * Math.exp(-h * 60) * hi; }); });
+mix.layers.bass = make(LEN, (d) => each(d, (t) => { const q = t % (BEAT / 2), f = ROOT[Math.floor(t / BEAT / 4) % 4] / 2 * (Math.floor(t / BEAT * 2) % 4 === 3 ? 1.5 : 1); return .24 * Math.min(1, q * 200) * Math.exp(-q * 4) * (Math.sin(TAU * f * t) + .5 * Math.sin(TAU * f * 2 * t) + .25 * Math.sin(TAU * f * 3 * t)); }));
+mix.layers.rest = make(LEN, (d) => each(d, (t) => { const q = (t + BEAT / 2) % BEAT, c = CH[Math.floor(t / BEAT / 4) % 4]; return .055 * Math.min(1, q * 120) * Math.exp(-q * 3.4) * c.reduce((s, f) => s + Math.sin(TAU * f * t) + .3 * Math.sin(TAU * f * 2 * t), 0); }));
+const PK = Object.fromEntries(Object.entries(mix.layers).map(([k, d]) => [k, peaks(d, 320)])); PK.music = PK.drums.map((v, i) => Math.max(v, PK.bass[i], PK.rest[i]));
+const NAMES = { voice: 'Voice', drums: 'Drums', bass: 'Bass', rest: 'The rest', music: 'Music' }, COL = { voice: '--text', drums: '--c1', bass: '--c2', rest: '--c3', music: '--c1' }, SHOW = { voice: 1.5, drums: 1.7, bass: 2, rest: 3.2, music: 1.7 };
+let parts = ['voice', 'drums', 'bass', 'rest'], s = {}, stage = 'mixer', hands = [];
+const fresh = () => { s = Object.fromEntries(parts.map((k) => [k, { vol: 80, mute: false, solo: false }])); }, heard = (k) => { const any = parts.some((p) => s[p].solo); return any ? s[k].solo : !s[k].mute; }, gain = (k) => (heard(k) ? (s[k].vol / 80) ** 1.6 : 0);
+const build = () => { $('#lanes').innerHTML = parts.map((k) => `<div class="lane" data-k="${k}" role="group" aria-label="${NAMES[k]}"><b>${NAMES[k]}</b><div class="btns"><button class="ui-btn ui-btn--sm ui-btn--toggle" type="button" data-b="mute">Mute</button><button class="ui-btn ui-btn--sm ui-btn--toggle" type="button" data-b="solo">Solo</button></div><input class="ui-range" type="range" min="0" max="100" value="80" aria-label="${NAMES[k]} volume"><div class="wave"><canvas aria-hidden="true"></canvas><i></i></div></div>`).join(''); hands = $$('.lane .wave').map(head); redraw(paint, ...$$('.lane .wave')); };
+const paint = () => parts.forEach((k) => { const c = $(`[data-k=${k}] canvas`); if (c) bars(c, [[PK[k], heard(k) ? .25 + s[k].vol / 107 : .9, heard(k) ? css(COL[k]) : mute('--text-muted', 38)]], SHOW[k]); });
+const which = () => { const on = parts.filter(heard), even = parts.every((k) => s[k].vol === 80); return !even ? '' : on.length === parts.length ? 'all' : on.length === 1 && on[0] === 'voice' ? 'voice' : on.length === parts.length - 1 && !on.includes('voice') ? 'karaoke' : ''; };
+function draw() { const two = parts.length === 2; mix.set(two ? { voice: gain('voice'), drums: gain('music'), bass: gain('music'), rest: gain('music') } : Object.fromEntries(parts.map((k) => [k, gain(k)]))); parts.forEach((k) => { const l = $(`[data-k=${k}]`); l.classList.toggle('is-out', !heard(k)); $('[data-b=mute]', l).setAttribute('aria-pressed', s[k].mute); $('[data-b=solo]', l).setAttribute('aria-pressed', s[k].solo); const i = $('input', l); if (+i.value !== s[k].vol) i.value = s[k].vol; i.setAttribute('aria-valuetext', `${s[k].vol} percent${heard(k) ? '' : ', not heard'}`); }); press('#ready', which()); $('#mixer').hidden = stage !== 'mixer'; $('#start').hidden = stage !== 'start'; $('#busy').hidden = stage !== 'busy'; $('#save').hidden = stage !== 'mixer'; $$('#ways [data-w=mix]').forEach((b) => { b.disabled = !parts.some(heard); }); paint(); }
+$('#lanes').addEventListener('click', (e) => { const l = e.target.closest('.lane'), b = e.target.closest('[data-b]'), w = e.target.closest('.wave'); if (b) { const p = s[l.dataset.k]; p[b.dataset.b] = !p[b.dataset.b]; draw(); } else if (w) { const r = w.getBoundingClientRect(); mix.seek(clamp((e.clientX - r.left) / r.width, 0, .99) * LEN); } });
+$('#lanes').addEventListener('input', (e) => { s[e.target.closest('.lane').dataset.k].vol = +e.target.value; draw(); }); $('#lanes').addEventListener('dblclick', (e) => { if (!e.target.matches('input')) return; s[e.target.closest('.lane').dataset.k].vol = 80; draw(); });
+$('#ready').addEventListener('ui:change', (e) => { fresh(); if (e.detail.value === 'karaoke') s.voice.mute = true; if (e.detail.value === 'voice') s.voice.solo = true; draw(); });
+mix.tick = (t) => hands.forEach((h) => h(t)); mix.change = () => playLook(); $('#play').onclick = () => (mix.on ? mix.stop() : mix.play());
+$('#ways').addEventListener('click', (e) => { const b = e.target.closest('[data-w]'); if (!b) return; mix.stop(); ui.toast(b.dataset.w === 'mix' ? `Saved as “Shop song, ${{ karaoke: 'karaoke', voice: 'voice only' }[which()] || 'new mix'}”.` : `Saved ${parts.length} files: ${parts.map((k) => NAMES[k].toLowerCase()).join(', ')}.`); });
+let job = 0; const set = (n) => { parts = n === 2 ? ['voice', 'music'] : ['voice', 'drums', 'bass', 'rest']; fresh(); build(); mix.tick(0); }, go = (from) => { let p = from; stage = 'busy'; draw(); job = setInterval(() => { p += 2.5; $('#bar').value = p; const k = parts[Math.min(parts.length - 1, Math.floor(p / 100 * parts.length))], t = `Listening for ${{ rest: 'the rest' }[k] || `the ${NAMES[k].toLowerCase()}`}`; if ($('#bl').textContent !== t) $('#bl').textContent = t; if (p >= 100) { clearInterval(job); stage = 'mixer'; draw(); ui.say(`Song split into ${parts.length} parts`); ui.settle($('#mixer')); $('#play').focus(); } }, 110); };
+$('#split').onclick = () => { set(+$('[name=n]:checked').value); go(0); $('#cancel').focus(); }; $('#cancel').onclick = () => { clearInterval(job); stage = 'start'; draw(); $('#split').focus(); };
+set(st === 'two-parts' ? 2 : 4); if (st === 'choose-parts') stage = 'start'; if (st === 'splitting') { stage = 'busy'; } if (st === 'karaoke') s.voice.mute = true; if (st === 'solo') s.bass.solo = true; playLook(); draw(); if (st === 'splitting') { $('#bar').value = 45; setTimeout(() => go(45), 900); }
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repayment progress</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.left { font-size: 48px; line-height: 1.05; font-weight: var(--fw-strong); margin: 0; font-variant-numeric: tabular-nums; }
+.track { position: relative; height: 16px; border-radius: 8px; background: var(--surface-2); margin-top: var(--sp-5); }
+.track i { position: absolute; inset: 0 auto 0 0; border-radius: 8px; background: var(--accent); }
+.track b { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--text); }
+.under { position: relative; display: flex; justify-content: space-between; gap: var(--sp-4); margin-top: var(--sp-3); }
+.under span:last-child { text-align: right; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4) var(--sp-8); align-items: end; }
+.hero__bar { grid-column: 1 / -1; }
+.lab { display: none; }
+@media (max-width: 640px) { .lab { display: inline; } .hero { grid-template-columns: minmax(0, 1fr); } .hero .ui-btn { width: 100%; } .left { font-size: 40px; } .hero__bar { order: 1; } .hero__act { order: 2; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <div class="ui-stack ui-stack--lg" id="live">
+    <section class="hero" aria-labelledby="h">
+      <div><h1 class="ui-small ui-muted" id="h" style="margin:0 0 var(--sp-1);font-weight:var(--fw-medium)">Left to pay back</h1><p class="left" id="left"></p></div>
+      <div class="hero__act"><button class="ui-btn" id="extra" data-ui-dialog="pay">Pay extra</button></div>
+      <div class="hero__bar"><div class="track" role="img" id="track"><i id="fill"></i><b id="mark"></b></div>
+        <div class="under ui-small"><span id="paid"></span><span id="goal"></span></div></div>
+    </section>
+    <div id="msg"></div>
+    <dl class="ui-stats"><div class="ui-stat"><dt>Done around</dt><dd id="end"></dd></div><div class="ui-stat"><dt>Share of sales</dt><dd>10%</dd></div><div class="ui-stat"><dt>Taken yesterday</dt><dd id="yest"></dd></div></dl>
+    <section><div class="ui-heading"><h2>Payments</h2><button class="ui-btn ui-btn--sm" id="csv"><i data-ui-icon="download"></i>Download</button></div>
+      <div class="ui-tablewrap"><table class="ui-table ui-table--compact ui-table--reflow"><thead><tr><th>Day</th><th class="is-num">Sales</th><th class="is-num">Paid back</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p><button class="ui-btn ui-btn--ghost" id="more">Show all since 2 October</button></p></section>
+  </div>
+  <div id="done" hidden class="ui-stack ui-stack--lg">
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1" id="done-h">All $22,200 is paid back</h1></div><p class="ui-pagehead__lead" id="done-t"></p></header>
+    <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="letter"><i data-ui-icon="download"></i>Download the closing letter</button></div>
+  </div>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Rates and fees are examples, not an offer.</footer>
+<dialog class="ui-dialog ui-dialog--sheet" id="pay" aria-labelledby="p-h"><button class="ui-sheet__grip" type="button"></button>
+  <form id="payform"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="p-h">Pay extra</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack">
+    <div class="ui-field"><label class="ui-label" for="sum">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="sum" inputmode="decimal" autofocus aria-describedby="sum-h"></div><p class="ui-help" id="sum-h"></p><p class="ui-error" id="sum-e" hidden></p></div>
+    <div><button type="button" class="ui-btn ui-btn--sm" id="all"></button></div>
+    <p class="ui-small ui-muted">From your account ending 4471. The fee stays $2,200, however early you pay.</p></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="paygo">Pay</button></div></form></dialog>
+<script>
+const $ = s => document.querySelector(s), m = n => ui.money(n).replace(/\.00$/, ''), today = ui.date.today(), D = (d, o) => d.toLocaleDateString('en-AU', o);
+const total = 22200, behind = ui.state === 'behind', base = behind ? 340 : 1300;
+const wobble = i => 1 + .32 * Math.sin(i * 1.7) + .18 * Math.sin(i * .63);
+const days = Array.from({ length: 87 }, (_, i) => { const d = ui.date.addDays(today, -1 - i), sales = i === 2 ? 0 : Math.round(base * wobble(i) * 100) / 100; return { d, sales, paid: Math.round(sales * 10) / 100 }; });
+let extra = [], all = false;
+const paid = () => Math.min(total, days.reduce((s, x) => s + x.paid, 0) + extra.reduce((s, x) => s + x, 0));
+const left = () => Math.max(0, Math.round((total - paid()) * 100) / 100);
+function draw() {
+  const l = left(), p = paid(), pct = p / total * 100, need = total * .3;
+  $('#left').textContent = ui.money(l);
+  $('#fill').style.width = pct + '%'; $('#mark').style.left = '30%';
+  $('#track').setAttribute('aria-label', `${Math.floor(pct)}% paid back. The least by 2 April is 30%.`);
+  $('#paid').innerHTML = `<b>${ui.money(p)} paid</b> of ${m(total)}`;
+  $('#goal').textContent = p >= need ? '30% by 2 April: reached' : `Line: 30% by 2 April`;
+  const end = ui.date.addDays(today, Math.ceil(l / (base / 10)));
+  $('#end').textContent = D(end, { month: 'long', year: 'numeric' }); $('#yest').textContent = ui.money(days[0].paid);
+  const short = Math.max(0, need - p - 95 * base / 10);
+  $('#msg').innerHTML = short > 0 ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Pay about ${m(Math.ceil(short / 10) * 10)} extra by 2 April</p><p>Sales are slower than before. At this pace you miss the 30% that is due then.</p></div></div>` : '';
+  $('#extra').classList.toggle('ui-btn--primary', short > 0);
+  $('#rows').innerHTML = extra.map(x => `<tr><td data-m="title">Today, extra payment</td><td class="is-num" data-m="meta"></td><td class="is-num" data-m="end">${ui.money(x)}</td></tr>`).join('') +
+    days.slice(0, all ? 87 : 7).map(x => `<tr><td data-m="title">${D(x.d, { weekday: 'short', day: 'numeric', month: 'short' })}</td><td class="is-num" data-m="meta">${x.sales ? '<span class="lab">Sales </span>' + ui.money(x.sales) : '<span class="ui-muted">No sales</span>'}</td><td class="is-num" data-m="end">${ui.money(x.paid)}</td></tr>`).join('');
+  $('#more').textContent = all ? 'Show the last 7 days' : 'Show all since 2 October';
+  $('#all').textContent = `Pay all of it, ${ui.money(l)}`; $('#sum-h').textContent = `From $1 to ${ui.money(l)}`;
+  $('#live').hidden = l === 0; $('#done').hidden = l > 0;
+}
+$('#more').onclick = () => { all = !all; draw(); };
+$('#csv').onclick = () => ui.toast('payments-marlow-home.csv saved');
+$('#letter').onclick = () => ui.toast('closing-letter-marlow-home.pdf saved');
+$('#all').onclick = () => { ui.write($('#sum'), left().toFixed(2)); $('#sum').focus(); say(); };
+const val = () => Math.round(+$('#sum').value.replace(/[^\d.]/g, '') * 100) / 100;
+function say() { const v = val(); $('#sum-e').hidden = true; $('#sum').removeAttribute('aria-invalid'); $('#paygo').textContent = v ? `Pay ${ui.money(v)}` : 'Pay'; }
+$('#sum').addEventListener('input', say);
+$('#payform').onsubmit = e => { e.preventDefault(); const v = val();
+  if (!(v >= 1) || v > left()) { $('#sum-e').textContent = v > left() ? `That is more than you owe. All of it is ${ui.money(left())}` : 'Enter $1 or more'; $('#sum-e').hidden = false; $('#sum').setAttribute('aria-invalid', 'true'); $('#sum').focus(); return; }
+  extra.unshift(v); ui.close('pay'); $('#sum').value = ''; say(); $('#done-t').textContent = 'You paid the rest today. Nothing more is taken from your sales.'; draw();
+  if (left() === 0) setTimeout(() => $('#done-h').focus(), 50);
+  else ui.toast(`Paid ${ui.money(v)} extra`, { action: 'Undo', onAction() { extra.shift(); draw(); } }); };
+if (ui.state === 'paid-off') { extra = [left()]; $('#done-t').textContent = 'The last payment was yesterday, 27 December. Nothing more is taken from your sales.'; }
+draw();
+if (ui.state === 'pay-extra') addEventListener('load', () => ui.open('pay'));
+</script>
+</body>
+</html>

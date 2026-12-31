@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof of value: goals, weekly numbers, decision</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; text-wrap: pretty; }
+h1:focus, h2:focus, [tabindex="-1"]:focus { outline: 0; }
+.pg { max-width: 1160px; margin-inline: auto; gap: 0; padding-block: var(--sp-6) var(--sp-16); }
+.hd { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .hd > div:first-child { flex: 1 1 420px; min-width: 0; }
+.hd h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; } .hd .who { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .hd .lead { color: var(--text-muted); margin-top: 4px; max-width: 70ch; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .late { color: var(--bad); font-weight: var(--fw-medium); }
+.rows { margin: 0; padding: 0; list-style: none; } .rows > li + li { border-top: 1px solid var(--line); }
+.done h1, .done h2 { margin: 0; }
+.fm { display: grid; gap: var(--sp-4); min-width: 0; }
+@media (max-width: 640px) { .pg { padding-top: var(--sp-4); } .hd h1 { font-size: 22px; line-height: 28px; } .hd__do { width: 100%; } .hd__do .ui-btn { flex: 1; } }
+.when { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: var(--sp-6) 0 0; padding: 0; list-style: none; } .when li { position: relative; padding: 18px 8px 0 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .when li::before { content: ""; position: absolute; left: 0; top: 3px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line-field); background: var(--surface); z-index: 1; box-sizing: border-box; } .when li:not(:last-child)::after { content: ""; position: absolute; left: 10px; right: 0; top: 7px; height: 2px; background: var(--line); } .when .is-done::before { background: var(--primary); border-color: var(--primary); } .when .is-done:not(:last-child)::after { background: var(--primary); } .when b { display: block; color: var(--text); font-weight: var(--fw-medium); } .when .is-next b { font-weight: var(--fw-strong); }
+.gs { margin: var(--sp-8) 0 0; padding: 0; list-style: none; } .g { display: grid; grid-template-columns: minmax(0, 1fr) 150px minmax(0, 340px) 96px; gap: 6px var(--sp-6); align-items: center; padding: 18px 0; border-top: 1px solid var(--line); } .g h2 { margin: 0; font-size: var(--fs-16); line-height: 22px; } .g__n { font-size: 32px; line-height: 38px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .g__n small { font-size: var(--fs-16); font-weight: var(--fw-regular); letter-spacing: 0; } .g > :last-child { justify-self: end; }
+.scale { display: grid; gap: 4px; } .scale p { display: flex; justify-content: space-between; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.dec { margin-top: var(--sp-3); padding: 18px 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); display: grid; gap: var(--sp-4); } .dec h2 { margin: 0; font-size: var(--fs-20); line-height: 26px; } .dec .ui-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); } .dec .ui-field { max-width: 560px; }
+.agree { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: center; margin-top: var(--sp-5); } .g--set { grid-template-columns: minmax(0, 1fr) 120px 120px; align-items: end; } .g--set > :last-child { justify-self: stretch; } .g--set h2 { align-self: center; } .out { margin-top: var(--sp-6); max-width: 620px; }
+@media (max-width: 860px) { .g:not(.g--set) { grid-template-columns: minmax(0, 1fr) auto; } .g:not(.g--set) h2 { grid-column: 1 / -1; } .g > .scale { grid-column: 1 / -1; grid-row: 3; } }
+@media (max-width: 640px) { .dec .ui-choices { grid-template-columns: minmax(0, 1fr); } .when { grid-template-columns: minmax(0, 1fr); gap: 0; } .when li { padding: 0 0 12px 22px; display: flex; justify-content: space-between; gap: 12px; } .when li:not(:last-child)::after { left: 4px; right: auto; top: 13px; bottom: -4px; width: 2px; height: auto; } .g--set { grid-template-columns: 1fr 1fr; } .g--set h2 { grid-column: 1 / -1; } .dec .ui-btn--primary { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page pg" id="app"></main>
+<dialog class="ui-dialog" id="nums"><form novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title"></h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body fm"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary">Save numbers</button></div></form></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, toast, money, state, escape: h } = ui, D = ui.date;
+const is = (...s) => s.includes(state), dollars = (n) => money(n).replace(/\.00$/, '');
+const NOW = '2026-12-28';
+const day = (iso, year) => { const d = D.fromIso(iso); return `${'Sun Mon Tue Wed Thu Fri Sat'.split(' ')[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${year ? ` ${d.getFullYear()}` : ''}`; };
+const days = (a, b = NOW) => Math.round((D.fromIso(a) - D.fromIso(b)) / 864e5), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+/* customer: Northline Logistics. Us: Rosterly, staff rosters and timesheets */
+const PEOPLE = { dana: ['Dana Whitfield', 'DW', 5, 'Head of operations'], marcus: ['Marcus Oyelaran', 'MO', 2, 'Payroll manager'], priya: ['Priya Raman', 'PR', 3, 'IT lead'], joel: ['Joel Hartigan', 'JH', 6, 'Finance director'], mel: ['Mel Costa', 'MC', 1, 'Manager, Sunshine depot'], imogen: ['Imogen Kerr', 'IK', 4, 'Rosterly, account lead'], tom: ['Tom Adler', 'TA', 1, 'Rosterly, set-up'] };
+const OURS = ['imogen', 'tom'], first = (p) => PEOPLE[p][0].split(' ')[0];
+const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const options = (on, list = Object.keys(PEOPLE)) => list.map((p) => `<option value="${p}"${p === on ? ' selected' : ''}>${PEOPLE[p][0]}</option>`).join('');
+const jump = () => { const t = $('h1'); t.tabIndex = -1; t.focus({ preventScroll: true }); scrollTo(0, 0); };
+
+const app = $('#app'), START = is('agree-the-goals'), END = is('final-report', 'decided-yes', 'decided-no');
+const goals = [{ t: 'Overtime in the two test depots', u: '%', from: 9, to: 6, n: [8.1, 7.2, 6.4, 5.8] }, { t: 'Time to close payroll', u: ' days', from: 3, to: 1, n: [2, 1, 1, 1] }, { t: 'Shifts filled without a phone call', u: '%', from: 40, to: 80, n: [52, 66, 78, is('decided-no') ? 71 : 84] }];
+const WHEN = [['First call', '2026-12-14'], ['Halfway check', '2026-12-21'], ['Third call', '2027-01-04'], ['Final report', '2027-01-11'], ['Yes or no', '2027-01-14']];
+let done = START ? 0 : END ? 4 : 2, verdict = is('decided-yes') ? 'yes' : is('decided-no') ? 'no' : '', why = is('decided-no') ? 'Shifts are still filled by phone at Altona.' : 'Overtime is under 6% and payroll closes in a day.', started = !START, deciding = is('final-report');
+goals.forEach((g) => { g.n.length = START ? 0 : done; });
+const last = (g) => g.n.at(-1) ?? g.from, part = (g, n = last(g)) => Math.max(0, Math.min(1, (n - g.from) / (g.to - g.from))), ok = (g) => part(g) >= 1, f = (g, n) => `${n}${g.u === ' days' && n === 1 ? ' day' : g.u}`;
+const line = () => `<ol class="when" aria-label="Dates">${WHEN.map(([t, d], i) => `<li class="${i < done || (verdict && i === 4) ? 'is-done' : i === done ? 'is-next' : ''}"${i === done && !verdict ? ' aria-current="step"' : ''}><b>${t}</b><span>${day(d)}</span></li>`).join('')}</ol>`;
+const list = () => `<ul class="gs">${goals.map((g) => `<li class="g"><h2>${h(g.t)}</h2><div class="g__n">${last(g)}<small>${f(g, last(g)).slice(String(last(g)).length)}</small></div><div class="scale"><progress class="ui-progress ui-progress--thick" max="1" value="${part(g)}" aria-label="${h(g.t)}: ${f(g, last(g))}, goal ${f(g, g.to)}"></progress><p><span>Before ${f(g, g.from)}</span><span>Goal ${f(g, g.to)}</span></p></div>${ok(g) ? '<span class="ui-badge ui-badge--good">Reached</span>' : `<span class="ui-badge">${done >= 4 ? 'Missed' : 'Not yet'}</span>`}</li>`).join('')}</ul>`;
+const draw = () => {
+  const n = goals.filter(ok).length, top = (who, h1, lead, btn = '') => `<header class="hd"><div><p class="who">${who}</p><h1>${h1}</h1><p class="lead">${lead}</p></div><div class="hd__do ui-row">${btn}</div></header>`;
+  if (!started) return setup();
+  if (verdict) {
+    const yes = verdict === 'yes', more = verdict === 'more';
+    app.innerHTML = top('Northline Logistics, final report', yes ? 'Northline goes on with Rosterly' : more ? 'Two more weeks, then yes or no' : 'Northline does not go on', `Decided by Joel Hartigan. ${h(why)}`) + line() + list() + `<div class="out ui-stack"><h2 class="ui-title">What happens now</h2><ul class="rows">${(yes ? [['Imogen sends the contract', '2027-01-15'], ['The test depots stay live, nothing is set up twice', '2027-01-14']] : more ? [['Tom looks at what is not reached yet', '2027-01-18'], ['New date for yes or no', '2027-01-28']] : [['Dana downloads the rosters she wants to keep', '2027-01-22'], ['Rosterly deletes Northline’s data', '2027-02-14']]).map(([t, d]) => `<li class="ui-spread" style="padding:12px 0;flex-wrap:nowrap"><span>${t}</span><span class="quiet ui-num" style="white-space:nowrap">${day(d)}</span></li>`).join('')}</ul><div class="ui-row"><button class="ui-btn" id="undo">Change the decision</button></div></div>`;
+    $('#undo').onclick = () => { verdict = ''; deciding = true; draw(); jump(); }; return;
+  }
+  const final = done >= 4;
+  app.innerHTML = top('Northline Logistics tries Rosterly', `${n} of ${goals.length} goals ${n === 1 ? 'is' : 'are'} reached`, final ? 'The test is over. Joel says yes or no by Thu 14 January.' : `Two depots, five weeks. Joel says yes or no on Thu 14 January.`, final ? '' : `<button class="ui-btn ui-btn--primary" id="enter">Enter numbers for the ${WHEN[done][0].toLowerCase()}</button>`) + line() + (final ? list() + decision() : list() + `<div class="ui-row" style="margin-top:20px"><button class="ui-btn" id="early">Decide early</button></div>`);
+  if ($('#enter')) $('#enter').onclick = (e) => { $('#nums h2').textContent = `${WHEN[done][0]}, ${day(WHEN[done][1])}`; $('#nums .fm').innerHTML = goals.map((g, i) => `<div class="ui-field"><label class="ui-label" for="n${i}">${h(g.t)} <span class="ui-label__hint">last ${f(g, last(g))}, goal ${f(g, g.to)}</span></label><div class="ui-control"><input class="ui-input ui-input--num" id="n${i}" inputmode="decimal" autocomplete="off"${i ? '' : ' autofocus'}><span class="ui-control__affix">${g.u.trim()}</span></div><p class="ui-error" hidden>${icon('alert', 'sm')}<span>Type a number, like ${g.to}</span></p></div>`).join(''); ui.open('nums', e.currentTarget); };
+  if ($('#early')) $('#early').onclick = () => { $('#early').parentElement.outerHTML = decision(); wire(); $('.dec h2').focus(); };
+  if (final) wire();
+};
+const decision = () => `<form class="dec"><h2 tabindex="-1">Does Northline go on with Rosterly?</h2><div class="ui-choices" role="radiogroup" aria-label="Decision">${[['yes', 'Yes', 'Send the contract'], ['no', 'No', 'Stop and delete the data'], ['more', 'Not clear yet', 'Two more weeks, once']].map(([v, t, s]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="v" value="${v}"><span class="ui-choice__text"><b>${t}</b><span class="ui-small ui-muted">${s}</span></span></label>`).join('')}</div><div class="ui-field"><label class="ui-label" for="why">Main reason</label><input class="ui-input" id="why" autocomplete="off"></div><p class="ui-error" id="de" hidden>${icon('alert', 'sm')}<span></span></p><button class="ui-btn ui-btn--primary" style="justify-self:start">Record Joel’s decision</button></form>`;
+const wire = () => { const d = $('.dec'); d.onsubmit = (e) => { e.preventDefault(); const v = d.v.value, t = $('#why').value.trim(); $('#de').hidden = !!(v && t); if (!v || !t) { $('#de span').textContent = v ? 'Write the reason, in one line.' : 'Choose yes, no or not clear yet.'; return (v ? $('#why') : d.v[0]).focus(); } verdict = v; why = t; draw(); jump(); ui.settle(app); }; };
+$('#nums form').onsubmit = (e) => { e.preventDefault(); const v = goals.map((_, i) => $(`#n${i}`).value.replace(/[%\s,]/g, '')); const bad = v.findIndex((x) => x === '' || !(Number(x) >= 0)); goals.forEach((_, i) => { $$('#nums .ui-error')[i].hidden = i !== bad; $(`#n${i}`).setAttribute('aria-invalid', i === bad); }); if (bad >= 0) return $(`#n${bad}`).focus(); goals.forEach((g, i) => g.n.push(Number(v[i]))); done += 1; ui.close('nums'); draw(); toast(`${WHEN[done - 1][0]} saved`, { kind: 'good', action: 'Undo', onAction() { goals.forEach((g) => g.n.pop()); done -= 1; draw(); } }); };
+const setup = () => {
+  app.innerHTML = `<header class="hd"><div><p class="who">Northline Logistics tries Rosterly</p><h1>What must be true for a yes?</h1><p class="lead">Agree on it before the test starts. Three goals at most, each with a number.</p></div></header><form id="set"><ul class="gs">${goals.map((g, i) => `<li class="g g--set"><h2>${h(g.t)}</h2><div class="ui-field"><label class="ui-label" for="b${i}">Today</label><div class="ui-control"><input class="ui-input ui-input--num" id="b${i}" inputmode="decimal" value="${g.from}"><span class="ui-control__affix">${g.u.trim()}</span></div></div><div class="ui-field"><label class="ui-label" for="t${i}">Goal</label><div class="ui-control"><input class="ui-input ui-input--num" id="t${i}" inputmode="decimal" value="${g.to}"><span class="ui-control__affix">${g.u.trim()}</span></div></div></li>`).join('')}</ul><div class="agree"><label class="ui-choice"><input class="ui-check" type="checkbox" id="ok1" checked><span>Imogen agrees, for Rosterly</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="ok2"><span>Dana agrees, for Northline</span></label></div><p class="ui-error" id="se" hidden style="margin-top:8px">${icon('alert', 'sm')}<span>Both sides have to agree first.</span></p><button class="ui-btn ui-btn--primary ui-btn--lg" style="margin-top:20px">Start the test</button></form>`;
+  $('#set').addEventListener('input', (e) => { if (e.target.matches('.ui-input')) $('#ok2').checked = false; }); $('#set').onsubmit = (e) => { e.preventDefault(); const both = $('#ok1').checked && $('#ok2').checked; $('#se').hidden = both; if (!both) return ($('#ok1').checked ? $('#ok2') : $('#ok1')).focus(); goals.forEach((g, i) => { g.from = Number($(`#b${i}`).value) || g.from; g.to = Number($(`#t${i}`).value) || g.to; }); WHEN.forEach((w) => w[1] = plus(w[1], 28)); started = true; draw(); jump(); ui.settle(app); };
+};
+draw();
+}
+</script>
+</body>
+</html>

@@ -78,3 +78,4 @@ One column: words, seconds, buttons, then the list of lines and the switches. Wo
 
 - [Interval list of exercises](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/interval-list.md): The workout is a list. The current exercise is large and fills up while it runs.
 - [Full-screen interval timer](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/full-screen-interval-timer.md): The whole screen is dark for work and light for rest, with the seconds as large as they fit.
+- Alternative to [Audio-coached run](https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions/audio-coached-run.md) in Follow-along workouts and meditation: A coach in your ear says when to speed up and slow down; the screen is only for a glance.

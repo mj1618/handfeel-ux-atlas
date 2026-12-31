@@ -74,4 +74,6 @@ All four columns stay in view as squares with short names. Row buttons are at th
 
 - [Arrangement view with tracks](https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers/arrangement-view.md): The whole song on a line of bars. Move, stretch, copy and split parts on their tracks.
 - [Step sequencer](https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers/step-sequencer.md): Six sounds, sixteen steps. Press a step and that sound plays there on every round.
+- Alternative to [Drum pads](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-instruments/drum-pads.md) in Playable piano, drums and DJ decks: Sixteen pads, each with its sound. Tap one and it plays, harder in the middle.
+- Alternative to [DJ decks with records](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-instruments/dj-decks.md) in Playable piano, drums and DJ decks: Two records side by side. Start both, match the tempo, slide from one song to the other.
 - Alternative to [Sound browser that plays in your song](https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers/loop-and-sample-browser.md): Go down a list of loops and hear each one in the key and speed of your song. Add what fits.

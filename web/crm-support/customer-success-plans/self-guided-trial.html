@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-guided trial with a playbook</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; text-wrap: pretty; }
+h1:focus, h2:focus, [tabindex="-1"]:focus { outline: 0; }
+.pg { max-width: 1160px; margin-inline: auto; gap: 0; padding-block: var(--sp-6) var(--sp-16); }
+.hd { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .hd > div:first-child { flex: 1 1 420px; min-width: 0; }
+.hd h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; } .hd .who { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .hd .lead { color: var(--text-muted); margin-top: 4px; max-width: 70ch; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .late { color: var(--bad); font-weight: var(--fw-medium); }
+.rows { margin: 0; padding: 0; list-style: none; } .rows > li + li { border-top: 1px solid var(--line); }
+.done h1, .done h2 { margin: 0; }
+.fm { display: grid; gap: var(--sp-4); min-width: 0; }
+@media (max-width: 640px) { .pg { padding-top: var(--sp-4); } .hd h1 { font-size: 22px; line-height: 28px; } .hd__do { width: 100%; } .hd__do .ui-btn { flex: 1; } }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-12); margin-top: var(--sp-6); align-items: start; }
+.st { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 var(--sp-3); position: relative; padding-bottom: 6px; } .st:not(:last-child)::before { content: ""; position: absolute; left: 15px; top: 36px; bottom: 0; width: 2px; background: var(--line); } .steps { margin: 0; padding: 0; list-style: none; }
+.st__n { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--line-field); display: grid; place-items: center; font-weight: var(--fw-medium); font-size: var(--fs-13); margin-top: 6px; } .is-yes .st__n { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .is-no .st__n { border-color: var(--warn); color: var(--warn); }
+.st__h { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 0 10px; margin-left: -10px; border: 0; border-radius: var(--r-md); background: none; font: inherit; font-size: var(--fs-16); color: inherit; text-align: left; cursor: pointer; } .st__h:hover { background: var(--wash-1); } .st__h small { font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; } .is-open .st__h { font-size: var(--fs-20); font-weight: var(--fw-strong); letter-spacing: -.01em; }
+.st__b { display: grid; gap: var(--sp-4); padding: 4px 0 var(--sp-6); max-width: 560px; } .st__b ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; } .did { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding-top: var(--sp-4); border-top: 1px solid var(--line); } .did b { font-weight: var(--fw-medium); }
+.ask { display: grid; gap: var(--sp-4); } .ask h2 { margin: 0; font-size: var(--fs-16); } .ask .ui-textarea { min-height: 84px; } .res { margin-top: var(--sp-6); display: grid; gap: var(--sp-5); max-width: 640px; } .res .rows li { display: flex; gap: 12px; align-items: center; min-height: 48px; } .res .rows .ui-icon { flex: none; } .res .rows span:last-child { margin-left: auto; text-align: right; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .ask { padding-top: var(--sp-5); border-top: 1px solid var(--line); } } @media (max-width: 640px) { .is-open .st__h { font-size: 18px; } .st__h small { white-space: normal; text-align: right; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page pg" id="app"></main>
+<!-- handfeel:component:end -->
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, toast, money, state, escape: h } = ui, D = ui.date;
+const is = (...s) => s.includes(state), dollars = (n) => money(n).replace(/\.00$/, '');
+const NOW = '2026-12-28';
+const day = (iso, year) => { const d = D.fromIso(iso); return `${'Sun Mon Tue Wed Thu Fri Sat'.split(' ')[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${year ? ` ${d.getFullYear()}` : ''}`; };
+const days = (a, b = NOW) => Math.round((D.fromIso(a) - D.fromIso(b)) / 864e5), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+/* customer: Northline Logistics. Us: Rosterly, staff rosters and timesheets */
+const PEOPLE = { dana: ['Dana Whitfield', 'DW', 5, 'Head of operations'], marcus: ['Marcus Oyelaran', 'MO', 2, 'Payroll manager'], priya: ['Priya Raman', 'PR', 3, 'IT lead'], joel: ['Joel Hartigan', 'JH', 6, 'Finance director'], mel: ['Mel Costa', 'MC', 1, 'Manager, Sunshine depot'], imogen: ['Imogen Kerr', 'IK', 4, 'Rosterly, account lead'], tom: ['Tom Adler', 'TA', 1, 'Rosterly, set-up'] };
+const OURS = ['imogen', 'tom'], first = (p) => PEOPLE[p][0].split(' ')[0];
+const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const options = (on, list = Object.keys(PEOPLE)) => list.map((p) => `<option value="${p}"${p === on ? ' selected' : ''}>${PEOPLE[p][0]}</option>`).join('');
+const jump = () => { const t = $('h1'); t.tabIndex = -1; t.focus({ preventScroll: true }); scrollTo(0, 0); };
+
+const app = $('#app'), OVER = is('trial-over'), ALL = is('all-tried');
+const steps = [['Bring in your staff list', '5 min', ['Save your staff as a spreadsheet', 'Drop it on the Staff page', 'Check the ten names we show you'], 'Staff'], ['Build one real week', '15 min', ['Choose a depot and next week', 'Copy last week or start empty', 'Fill the open shifts we mark'], 'Rosters'], ['Send it to three colleagues', '5 min', ['Pick three people you trust', 'Press Publish', 'Ask them what they see on the phone'], 'Rosters'], ['Swap a shift', '5 min', ['Ask one colleague to offer a shift', 'Another one takes it', 'Say yes to the swap on your phone'], 'Swaps'], ['Run payroll beside your own', '20 min', ['Approve last week’s timesheets', 'Export them', 'Compare the total with your own sheet'], 'Payroll']].map(([t, time, how, page], i) => ({ t, time, how, page, r: ALL || OVER ? (i === 3 ? 'no' : OVER && i === 4 ? '' : 'yes') : i < 2 ? 'yes' : '' }));
+let open = is('stuck') ? 2 : steps.findIndex((s) => !s.r), result = ALL || OVER, draft = is('stuck') ? 'Step 3, Send it to three colleagues: ' : '', asked = is('question-asked') ? 'Can two depots share one staff list?' : '', booked = '';
+const askBox = () => `<h2>Stuck? Ask Tom</h2><div class="ui-row">${face('tom', 'lg')}<span class="ui-two"><span>Tom Adler</span><small>Answers within 2 hours, 9 to 5</small></span></div>${asked ? `<div class="ui-alert">${icon('check')}<div class="ui-alert__body"><p class="ui-alert__title">Asked today, answer by 3 pm</p><p>${h(asked)}</p></div></div>` : ''}<form class="fm" style="gap:12px"><div class="ui-field"><label class="ui-label" for="q">${asked ? 'Ask something else' : 'Your question'}</label><textarea class="ui-textarea" id="q">${h(draft)}</textarea></div><button class="ui-btn" style="justify-self:start">Send question</button></form>${booked ? `<p class="quiet">Call with Tom: ${booked}. <button class="ui-link" id="unbook">Cancel it</button></p>` : `<div class="ui-field"><label class="ui-label" for="slot">Or talk for 15 minutes</label><span class="ui-select"><select id="slot"><option value="">Choose a time</option><option>Tue 29 Dec, 10:00 am</option><option>Tue 29 Dec, 2:30 pm</option><option>Wed 30 Dec, 9:15 am</option></select></span></div>`}`;
+const draw = () => {
+  if (result) return end();
+  const n = steps.filter((s) => s.r).length;
+  app.innerHTML = `<header class="hd"><div><p class="who">Your trial of Rosterly</p><h1>${n ? `${n} of ${steps.length} tried, 9 days left` : 'Try it with your own team in 5 steps'}</h1><p class="lead">Nothing is charged when it ends on Wed 6 January.</p></div>${n >= 3 ? '<div class="hd__do ui-row"><button class="ui-btn" id="fin">See my result</button></div>' : ''}</header><div class="cols"><ol class="steps">${steps.map((s, i) => `<li class="st${s.r ? ` is-${s.r}` : ''}${i === open ? ' is-open' : ''}"><span class="st__n" aria-hidden="true">${s.r === 'yes' ? icon('check', 'sm') : s.r === 'no' ? icon('minus', 'sm') : i + 1}</span><div><button class="st__h" data-o="${i}" aria-expanded="${i === open}"><span>${s.t}</span><small>${s.r === 'yes' ? 'It worked' : s.r === 'no' ? 'Did not work for us' : s.time}</small></button>${i === open ? `<div class="st__b"><ol>${s.how.map((x) => `<li>${x}</li>`).join('')}</ol><div class="ui-row"><button class="ui-btn ui-btn--primary" id="goto">Open ${s.page}${icon('external', 'sm')}</button></div><div class="did"><b>Did it work for you?</b><span class="ui-row"><button class="ui-btn" data-r="yes">Yes</button><button class="ui-btn" data-r="no">No</button><button class="ui-btn ui-btn--ghost" id="stuck">I am stuck</button></span></div></div>` : ''}</div></li>`).join('')}</ol><aside class="ask">${askBox()}</aside></div>`;
+  $$('[data-o]').forEach((b) => b.onclick = () => { open = open === +b.dataset.o ? -1 : +b.dataset.o; draw(); $(`[data-o="${b.dataset.o}"]`).focus({ preventScroll: true }); });
+  $('#goto') && ($('#goto').onclick = () => toast(`${steps[open].page} opens in a new tab. This page waits here.`, { replace: true }));
+  $$('[data-r]').forEach((b) => b.onclick = () => { const i = open, s = steps[i], was = s.r; s.r = b.dataset.r; const rest = steps.findIndex((x) => !x.r); if (rest < 0) { result = true; draw(); jump(); ui.settle(app); return; } open = rest; draw(); const next = $(`[data-o="${open}"]`); next.focus({ preventScroll: true }); next.scrollIntoView({ block: 'nearest' }); ui.settle(next.closest('.st')); toast(s.r === 'yes' ? `Step ${i + 1} worked` : `Step ${i + 1} did not work. Tom sees that`, { action: 'Undo', onAction() { s.r = was; open = i; draw(); } }); });
+  $('#stuck') && ($('#stuck').onclick = () => { draft = `Step ${open + 1}, ${steps[open].t}: `; const q = $('#q'); q.value = draft; q.focus(); q.setSelectionRange(draft.length, draft.length); q.scrollIntoView({ block: 'center' }); });
+  $('#fin') && ($('#fin').onclick = () => { result = true; draw(); jump(); }); wireAsk();
+};
+const wireAsk = () => { $('#q').oninput = (e) => { draft = e.target.value; }; $('.ask form').onsubmit = (e) => { e.preventDefault(); const t = $('#q').value.trim(); if (!t || t.endsWith(':')) return $('#q').focus(); asked = t; draft = ''; draw(); $('#q').focus({ preventScroll: true }); toast('Sent to Tom', { kind: 'good' }); }; if ($('#slot')) $('#slot').onchange = (e) => { booked = e.target.value; draw(); $('#unbook').focus(); toast(`Booked: ${booked}`, { kind: 'good' }); }; if ($('#unbook')) $('#unbook').onclick = () => { booked = ''; draw(); $('#slot').focus(); }; };
+const end = () => {
+  const n = steps.filter((s) => s.r === 'yes').length;
+  app.innerHTML = `<header class="hd"><div><p class="who">Your trial of Rosterly</p><h1>${n} of ${steps.length} worked for you</h1><p class="lead">${OVER ? 'The trial ended yesterday. Your rosters are kept until Wed 27 January.' : 'You can go on trying until Wed 6 January.'}</p></div></header><div class="res"><ul class="rows">${steps.map((s) => `<li>${icon(s.r === 'yes' ? 'check' : s.r === 'no' ? 'x' : 'minus')}<span>${s.t}</span><span class="quiet">${s.r === 'yes' ? 'Worked' : s.r === 'no' ? 'Did not work' : 'Not tried'}</span></li>`).join('')}</ul><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" id="buy">Choose a plan</button>${OVER ? '<button class="ui-btn ui-btn--lg" id="ext">Ask for 7 more days</button>' : '<button class="ui-btn ui-btn--lg" id="more">Go on trying</button>'}<button class="ui-btn ui-btn--ghost ui-btn--lg" data-ui-copy="${n} of ${steps.length} worked: ${steps.map((s) => `${s.t}: ${s.r || 'not tried'}`).join('; ')}">Copy the result</button></div></div>`;
+  $('#buy').onclick = () => toast('Prices open with your 640 staff filled in'); if ($('#more')) $('#more').onclick = () => { result = false; open = steps.findIndex((s) => s.r !== 'yes'); draw(); jump(); }; if ($('#ext')) $('#ext').onclick = (e) => { const b = e.currentTarget; b.className = 'ui-btn ui-btn--lg ui-btn--done'; b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${icon('check')}Asked Tom`; };
+};
+draw();
+}
+</script>
+</body>
+</html>

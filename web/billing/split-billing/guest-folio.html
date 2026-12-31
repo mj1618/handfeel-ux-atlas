@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest folio with a company folio</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.folios { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); align-items: start; }
+.folio { border: 1px solid var(--line); border-radius: var(--r-lg); min-width: 0; background: var(--surface); }
+.folio.is-over { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.folio > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--sp-1) var(--sp-4); padding: var(--sp-5) var(--sp-5) var(--sp-3); }
+.folio h2 { margin: 0; font-size: var(--fs-16); } .folio header b { font-size: var(--fs-24); font-variant-numeric: tabular-nums; }
+.folio ul { list-style: none; margin: 0; padding: 0; min-height: 96px; }
+.folio li label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: var(--sp-2) var(--sp-5); border-top: 1px solid var(--line); cursor: pointer; min-height: 44px; }
+.folio li label:hover { background: var(--wash-1); } .folio li:has(:checked) label { background: var(--wash-accent); } .folio li[draggable=true] { cursor: grab; }
+.folio footer { border-top: 1px solid var(--line); padding: var(--sp-4) var(--sp-5); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+.folio footer p { margin: 0; } .none { padding: var(--sp-5); color: var(--text-muted); }
+.rule { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+.rk { display: grid; gap: var(--sp-3); } .rk > div { display: grid; grid-template-columns: minmax(0, 1fr) 220px; align-items: center; gap: var(--sp-3); } .rk .ui-segment { display: grid; grid-template-columns: 1fr 1fr; }
+#bar { position: sticky; bottom: var(--sp-3); z-index: 3; }
+@media (max-width: 860px) { .folios { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .folio > header, .folio footer, .folio li label { padding-inline: var(--sp-4); } }
+@media (max-width: 480px) { .rk > div { grid-template-columns: minmax(0, 1fr); gap: var(--sp-1); } .folio footer .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1120px;margin-inline:auto">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Room 412, Priya Raghunathan</h1></div>
+    <div class="rule"><span id="rule"></span><button class="ui-btn ui-btn--sm" data-ui-dialog="rules">Change who pays what</button></div></header>
+  <div class="folios"><section class="folio" data-f="g" aria-labelledby="g-h"></section><section class="folio" data-f="c" aria-labelledby="c-h"></section></div>
+  <div class="ui-bulk" id="bar" hidden><b id="n"></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" id="move"></button><button class="ui-btn ui-btn--sm" id="split" data-ui-dialog="cut">Split</button><button class="ui-btn ui-btn--sm ui-btn--ghost" id="clear">Clear</button></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="rules" aria-labelledby="r-h"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="r-h">Who pays what</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="rk" id="rk"></div><p class="ui-small ui-muted">Sorts the charges on the bill now and every new one. What you moved by hand stays where it is.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="apply">Save</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="cut" aria-labelledby="k-h"><button class="ui-sheet__grip" type="button"></button><form id="cutf"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="k-h"></h2></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="part" id="k-l"></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="part" inputmode="decimal" autofocus aria-describedby="k-r"></div><p class="ui-help" id="k-r"></p><p class="ui-error" id="k-e" hidden></p></div></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Split</button></div></form></dialog>
+<script>
+const $ = s => document.querySelector(s), c$ = c => ui.money(c / 100), st = ui.state, N = { g: 'Priya Raghunathan', c: 'Corvane Engineering' }, S = { g: 'guest', c: 'company' };
+let rule = { Room: 'c', Breakfast: 'c', Restaurant: 'g', Minibar: 'g', Extras: 'g' };
+let L = [['Room', 'Room, 3 nights', '25 to 28 Dec', 56700], ['Room', 'City tax, 3 nights', '25 to 28 Dec', 2250], ['Breakfast', 'Breakfast, 3', '26 to 28 Dec', 7200], ['Restaurant', 'Dinner, table 9', '27 Dec', 8600], ['Minibar', 'Minibar', '26 Dec', 1450], ['Extras', 'Laundry', '27 Dec', 2200]].map(([k, t, d, a], i) => ({ id: i, k, t, d, a, f: rule[k], hand: false }));
+let sel = new Set(), closed = { g: false, c: false }, next = 10; const other = f => f === 'g' ? 'c' : 'g', sum = f => L.filter(x => x.f === f).reduce((a, x) => a + x.a, 0);
+if (st === 'selected') sel.add(3); if (st === 'guest-paid') closed.g = true;
+function draw(keep) {
+  document.querySelectorAll('.folio').forEach(el => { const f = el.dataset.f, xs = L.filter(x => x.f === f), done = closed[f];
+    el.innerHTML = `<header><h2 id="${f}-h">${N[f]}</h2><b>${c$(done ? 0 : sum(f))}</b></header><ul>${xs.map(x => `<li draggable="${!done}" data-id="${x.id}"><label><input class="ui-check" type="checkbox" value="${x.id}" ${sel.has(x.id) ? 'checked' : ''} ${done ? 'disabled' : ''}><span class="ui-two ui-two--wrap"><span>${x.t}</span><small>${x.d}</small></span><span class="ui-num">${c$(x.a)}</span></label></li>`).join('') || `<li class="none">Nothing on this folio. Tick a charge to move it here.</li>`}</ul>
+    <footer>${done ? `<span class="ui-status ui-status--done">${f === 'g' ? 'Paid by card ending 2210' : 'Invoice sent, due 27 January'}</span><button class="ui-btn ui-btn--sm" data-open="${f}">Open again</button>` : f === 'g' ? `<button class="ui-btn ui-btn--primary" data-close="g" ${xs.length ? '' : 'disabled'}>Take ${c$(sum('g'))}</button><p class="ui-small ui-muted">The guest pays at the desk</p>` : `<button class="ui-btn" data-close="c" ${xs.length ? '' : 'disabled'}>Send invoice</button><p class="ui-small ui-muted">The company pays in 30 days</p>`}</footer>`; });
+  const c = Object.keys(rule).filter(k => rule[k] === 'c').map(k => k === 'Room' ? 'room and tax' : k.toLowerCase());
+  $('#rule').innerHTML = c.length ? `<b>Corvane Engineering pays ${new Intl.ListFormat('en').format(c)}.</b> The guest pays the rest.` : '<b>The guest pays everything.</b>';
+  bar(); if (keep) { const e = document.querySelector(`.folio input[value="${keep}"]`); if (e) e.focus(); }
+}
+function bar() { const xs = L.filter(x => sel.has(x.id)), fs = new Set(xs.map(x => x.f)), f = xs[0]?.f; $('#bar').hidden = !xs.length; if (!xs.length) return;
+  $('#n').textContent = c$(xs.reduce((a, x) => a + x.a, 0)); const t = other(f); $('#move').textContent = fs.size > 1 ? 'Swap folios' : `Move to ${S[t]}`; $('#move').disabled = [...fs].some(x => closed[other(x)]); $('#split').hidden = xs.length !== 1 || closed[t]; }
+function move(ids) { const back = L.map(x => ({ ...x })), xs = L.filter(x => ids.includes(x.id)); if (!xs.length || xs.some(x => closed[other(x.f)])) { ui.toast('That folio is closed. Open it again first.', { kind: 'warn' }); return; }
+  xs.forEach(x => { x.f = other(x.f); x.hand = true; }); const to = xs[0].f; sel.clear(); draw(xs[0].id); ui.toast(`${xs.length === 1 ? xs[0].t : xs.length + ' charges'} moved to ${N[to]}`, { action: 'Undo', onAction() { L = back; draw(); } }); }
+document.querySelector('.folios').addEventListener('change', e => { const id = +e.target.value; e.target.checked ? sel.add(id) : sel.delete(id); bar(); });
+document.querySelector('.folios').addEventListener('click', e => { const c = e.target.closest('[data-close]'), o = e.target.closest('[data-open]'); if (c) { const f = c.dataset.close; closed[f] = true; L.forEach(x => x.f === f && sel.delete(x.id)); draw(); ui.toast(f === 'g' ? 'Paid. The receipt shows only the guest’s charges.' : 'Invoice sent to Corvane Engineering'); document.querySelector(`[data-open="${f}"]`).focus(); } if (o) { closed[o.dataset.open] = false; draw(); document.querySelector(`[data-close="${o.dataset.open}"]`).focus(); } });
+$('#move').onclick = () => move([...sel]); $('#clear').onclick = () => { sel.clear(); draw(); $('.folio input').focus(); };
+let drag = null; const F = document.querySelector('.folios');
+F.addEventListener('dragstart', e => { const li = e.target.closest('li[data-id]'); if (!li) return; const id = +li.dataset.id; drag = sel.has(id) ? [...sel].filter(i => L.find(x => x.id === i).f === L.find(x => x.id === id).f) : [id]; e.dataTransfer.setData('text/plain', String(id)); e.dataTransfer.effectAllowed = 'move'; });
+F.addEventListener('dragover', e => { const t = e.target.closest('.folio'); if (!drag || !t || t.dataset.f === L.find(x => x.id === drag[0]).f) return; e.preventDefault(); t.classList.add('is-over'); });
+F.addEventListener('dragleave', e => { const t = e.target.closest('.folio'); if (t && !t.contains(e.relatedTarget)) t.classList.remove('is-over'); });
+F.addEventListener('drop', e => { e.preventDefault(); document.querySelectorAll('.is-over').forEach(x => x.classList.remove('is-over')); const d = drag; drag = null; if (d) move(d); });
+F.addEventListener('dragend', () => { drag = null; document.querySelectorAll('.is-over').forEach(x => x.classList.remove('is-over')); });
+$('#rules').addEventListener('ui:open', () => { $('#rk').innerHTML = Object.keys(rule).map(k => `<div><span>${k === 'Room' ? 'Room and tax' : k}</span><span class="ui-segment" role="group" aria-label="Who pays: ${k}" data-k="${k}"><button type="button" data-value="g" aria-pressed="${rule[k] === 'g'}">Guest</button><button type="button" data-value="c" aria-pressed="${rule[k] === 'c'}">Company</button></span></div>`).join(''); });
+$('#apply').onclick = () => { document.querySelectorAll('[data-k]').forEach(s => { rule[s.dataset.k] = s.querySelector('[aria-pressed=true]').dataset.value; }); const old = L.map(x => ({ ...x })); let n = 0; L.forEach(x => { const t = rule[x.k]; if (!x.hand && x.f !== t && !closed[x.f] && !closed[t]) { x.f = t; n++; } }); sel.clear(); ui.close('rules'); draw(); ui.toast(n ? `Saved. ${n} ${n === 1 ? 'charge' : 'charges'} moved` : 'Saved for new charges'); };
+let one; const tidy = () => Math.round((parseFloat($('#part').value.replace(/[^\d.]/g, '')) || 0) * 100);
+const rest = () => { $('#k-r').textContent = `${c$(Math.max(0, one.a - tidy()))} stays with the ${S[one.f]}`; $('#k-e').hidden = true; $('#part').removeAttribute('aria-invalid'); };
+$('#cut').addEventListener('ui:open', () => { one = L.find(x => sel.has(x.id)); $('#k-h').textContent = `Split ${one.t}, ${c$(one.a)}`; $('#k-l').textContent = `The ${S[other(one.f)]} pays`; $('#part').value = (Math.floor(one.a / 2) / 100).toFixed(2); rest(); });
+$('#part').addEventListener('input', rest);
+$('#cutf').onsubmit = e => { e.preventDefault(); const v = tidy(); if (v <= 0 || v >= one.a) { $('#k-e').textContent = `Enter more than $0 and less than ${c$(one.a)}`; $('#k-e').hidden = false; $('#part').setAttribute('aria-invalid', 'true'); $('#part').focus(); return; }
+  const back = L.map(x => ({ ...x })), t = one.t.replace(', part', ''); one.a -= v; one.t = t + ', part'; one.hand = true; L.splice(L.indexOf(one) + 1, 0, { ...one, id: next++, a: v, f: other(one.f) }); sel.clear(); ui.close('cut'); draw(one.id); ui.toast(`${c$(v)} of ${t} moved to ${N[other(one.f)]}`, { action: 'Undo', onAction() { L = back; draw(); } }); };
+draw(); if (st === 'rules-open') addEventListener('load', () => ui.open('rules')); if (st === 'split-open') { sel.add(3); draw(); addEventListener('load', () => ui.open('cut')); }
+</script>
+</body>
+</html>

@@ -319,14 +319,14 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Parent evening booking `parent-evening` | flow | 23 | built | `slot-pickers` | 1 of 2 | Slots with each teacher without clashes |
 | Compare plans `plan-scenarios` | component | 23 | built | `reschedule-a-plan` | 1 of 3 | Try another plan without touching the real one |
 | Proposal from idea to decision `proposal-lifecycle` | flow | 23 | built | `approvals` | 1 of 2 | A numbered draft is discussed in the open, then a named person accepts, defers or rejects it |
-| Schedule builder for events `session-planner` | screen | 23 | mapped |  | 0 of 2 | Drag talks into rooms and times and see clashes |
+| Schedule builder for events `session-planner` | screen | 23 | built | `event-programme-planning` | 2 of 2 | Drag talks into rooms and times and see clashes |
 | Stopwatch `stopwatch` | component | 23 | built | `timers-and-stopwatches` | 3 of 3 | Counts up, with laps |
 | Session template with overbooking `clinic-session-template` | component | 22 | built | `working-hours` | 1 of 2 | Sets which slots open when, for which visit type, and how many extra |
-| One-to-one meetings at an event `event-meeting-slots` | flow | 22 | mapped |  | 0 of 2 | Ask people for a meeting, get a slot and a table |
+| One-to-one meetings at an event `event-meeting-slots` | flow | 22 | built | `event-programme-planning` | 2 of 2 | Ask people for a meeting, get a slot and a table |
 | Group activity organiser `group-activity` | screen | 22 | built | `meet-up-planning` | 2 of 2 | Time, meeting place, route and who joins |
 | Meet-up organiser `meet-up-organiser` | screen | 22 | built | `meet-up-planning` | 3 of 3 | Agree on plan, place and who comes |
 | My finished work `personal-productivity` | component | 22 | built | `day-and-week-planning` | 1 of 2 | What I got done by day or week |
-| Run of show `run-of-show` | screen | 22 | mapped |  | 0 of 5 | Cues by the minute with who does what and how far over time |
+| Run of show `run-of-show` | screen | 22 | built | `event-programme-planning` | 3 of 5 | Cues by the minute with who does what and how far over time |
 | Shift the times of many records `shift-record-times` | component | 22 | built | `bulk-actions` | 1 of 5 | Corrects a wrong clock by moving many records by the same amount |
 | Speaker page `speaker-page` | page | 22 | built | `content-sections` | 1 of 2 | One speaker with their talks and times |
 | Staffing plan by position `staffing-plan-board` | screen | 22 | built | `hiring` | 1 of 2 | Positions with how many are needed; place applicants and returning staff, and see what is still open |

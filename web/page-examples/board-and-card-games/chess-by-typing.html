@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess played by typing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .gm :is(h1, h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } [tabindex="-1"]:focus:not(:focus-visible) { outline: 0; }
+  .gm { --pw: oklch(from var(--surface) .99 0 h); --pb: oklch(from var(--accent) .25 .025 h); max-width: 1080px; margin: 0 auto; padding: var(--sp-6) var(--sp-8); }
+  .say { font-size: var(--fs-24); line-height: 30px; font-weight: var(--fw-strong); letter-spacing: -.015em; } .say + .sub { margin-top: var(--sp-1); color: var(--text-muted); min-height: 40px; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  @media (max-width: 860px) { .gm { padding: var(--sp-3) var(--sp-4) var(--sp-5); } .say { font-size: var(--fs-20); line-height: 26px; } }
+  .bd { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 100%; user-select: none; -webkit-user-select: none; border-radius: var(--r-md); overflow: hidden; --l: oklch(from var(--accent) .925 .02 h); --d: oklch(from var(--accent) .72 .065 h); } .bd__r { display: contents; }
+  .sq { position: relative; aspect-ratio: 1; background: var(--l); cursor: default; touch-action: manipulation; -webkit-tap-highlight-color: transparent; color: var(--pb); } .sq.dk { background: var(--d); } .sq.mine { cursor: grab; touch-action: none; } .sq.to { cursor: pointer; }
+  .sq.last { background: color-mix(in oklab, oklch(from var(--warn) .85 .13 95) 55%, var(--l)); } .sq.dk.last { background: color-mix(in oklab, oklch(from var(--warn) .8 .13 95) 60%, var(--d)); } .sq.sel { background: oklch(from var(--warn) .82 .15 95); } .sq.chk { background: oklch(from var(--bad) .72 .15 h); }
+  .sq.to::before { content: ""; position: absolute; inset: 0; margin: auto; width: 30%; height: 30%; border-radius: 50%; background: var(--pb); opacity: .42; } .sq.to.hit::before { width: 92%; height: 92%; background: none; border: 5px solid var(--pb); box-sizing: border-box; } .sq.over { box-shadow: inset 0 0 0 4px var(--pb); }
+  .sq:focus-visible { outline: 3px solid var(--pb); outline-offset: -4px; box-shadow: inset 0 0 0 6px var(--pw); z-index: 2; }
+  .sq small { position: absolute; font-size: 11px; line-height: 1; font-weight: 600; pointer-events: none; } .sq .rk { left: 3px; top: 3px; } .sq .fl { right: 3px; bottom: 3px; }
+  .pc { position: absolute; inset: 4%; pointer-events: none; } .pc svg, svg.pc { display: block; width: 100%; height: 100%; overflow: visible; } .pcw { fill: var(--pw); stroke: var(--pb); --in: var(--pb); } .pcb { fill: var(--pb); stroke: var(--pb); --in: var(--pw); } .pc--fly { position: fixed; inset: auto; z-index: 50; } .sq.lift .pc { opacity: .25; }
+  .play { display: grid; grid-template: "b s" auto "b i" auto "b l" 1fr / minmax(0, min(600px, 100dvh - 48px)) minmax(0, 360px); gap: var(--sp-4) var(--sp-8); justify-content: center; } .bd { grid-area: b; } .st { grid-area: s; } .in { grid-area: i; min-width: 0; } .log { grid-area: l; min-height: 0; }
+  .in form { display: flex; gap: var(--sp-2); margin-top: var(--sp-1); } .in .ui-input { flex: 1; min-width: 0; height: 52px; font: 600 24px/1 var(--font-mono); } .in form .ui-btn { height: 52px; } .in label { font-weight: var(--fw-medium); }
+  .may { display: flex; flex-wrap: wrap; gap: var(--sp-2); min-height: 36px; margin-top: var(--sp-3); } .may button { font-family: var(--font-mono); } .err { color: var(--bad); margin-top: var(--sp-3); } .err:empty { display: none; }
+  .log ol { list-style: none; display: grid; gap: 2px; font-variant-numeric: tabular-nums; } .log li { display: grid; grid-template-columns: 32px 1fr 1fr; padding: 5px 0; font-family: var(--font-mono); } .log li > :first-child { color: var(--text-muted); } .log li + li { border-top: 1px solid var(--line); } .log .acts { margin-top: var(--sp-3); } .sq.from { box-shadow: inset 0 0 0 4px var(--pb); }
+  .keys { display: none; }
+  @media (max-width: 860px) { .play { grid-template: "s" auto "b" auto "i" auto "l" auto / minmax(0, min(520px, 100dvh - 330px, 100%)); gap: var(--sp-2); } .play { justify-items: stretch; } .say + .sub { min-height: 0; } .in label { display: none; } .may { flex-wrap: nowrap; overflow-x: auto; margin-top: var(--sp-2); min-height: 40px; scrollbar-width: none; } .may button { flex: none; } .in form { margin: 0; } .in .ui-input, .in form .ui-btn { height: 44px; }
+    .keys { display: grid; gap: 6px; margin-top: var(--sp-2); } .keys div { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; } .keys button { height: 44px; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: 500 17px/1 var(--font-mono); } .keys button:disabled { color: var(--text-muted); border-color: transparent; background: var(--surface-2); } }
+  @media (max-width: 860px) { .play { grid-template-columns: minmax(0, 1fr); } .bd { width: min(100%, max(300px, 100dvh - 400px)); margin: 0 auto; } }
+</style>
+</head>
+<body>
+<main class="gm">
+  <h1 class="ui-sr">Chess against Marcus, by typing</h1>
+  <div class="play">
+    <div class="st" role="status"><p class="say" id="say"></p><p class="sub" id="sub"></p></div>
+    <div class="bd" id="bd" aria-label="Chess board"></div>
+    <div class="in"><label for="mv">Type your move, such as Nf3</label><form id="f"><input class="ui-input" id="mv" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="err"><button class="ui-btn ui-btn--primary ui-btn--lg">Play</button></form><p class="err" id="err" role="alert"></p><div class="may" id="may" role="group" aria-label="Moves that fit"></div>
+      <div class="keys" id="keys" role="group" aria-label="Move keys"></div></div>
+    <div class="log"><h2 class="ui-sr">Moves so far</h2><ol id="log"></ol><div class="acts"><button class="ui-btn" id="undo"><i data-ui-icon="undo"></i>Take back</button><button class="ui-btn" id="read">Read the board</button></div><p class="ui-small ui-muted" id="words" hidden style="margin-top:var(--sp-3)" tabindex="-1"></p></div>
+  </div>
+</main>
+<script>
+/* ---------- the rules of chess: a square is 0 (a8) to 63 (h1), a piece is a letter, capitals are white ---------- */
+const sqName = (i) => 'abcdefgh'[i % 8] + (8 - (i >> 3)), sqAt = (n) => (8 - +n[1]) * 8 + 'abcdefgh'.indexOf(n[0]), side = (p) => (!p ? '' : p < 'a' ? 'w' : 'b'), PIECE = { k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' };
+const pieceName = (p) => `${side(p) === 'w' ? 'white' : 'black'} ${PIECE[p.toLowerCase()]}`;
+function fromFen(f) { const [p, t = 'w', c = '-', e = '-', , n = 1] = f.split(' '), b = []; for (const x of p.replaceAll('/', '')) if (+x) for (let i = 0; i < +x; i++) b.push(''); else b.push(x); return { b, t, c, e: e === '-' ? -1 : sqAt(e), n: +n }; }
+function toFen(s) { let o = ''; for (let r = 0; r < 8; r++) { let e = 0; for (let c = 0; c < 8; c++) { const p = s.b[r * 8 + c]; if (!p) e++; else { o += (e || '') + p; e = 0; } } o += (e || '') + (r < 7 ? '/' : ''); } return `${o} ${s.t} ${s.c || '-'} ${s.e < 0 ? '-' : sqName(s.e)} 0 ${s.n}`; }
+const DIR = { n: [[1, 2], [2, 1], [2, -1], [1, -2], [-1, -2], [-2, -1], [-2, 1], [-1, 2]], b: [[1, 1], [1, -1], [-1, 1], [-1, -1]], r: [[1, 0], [-1, 0], [0, 1], [0, -1]] }; DIR.q = DIR.k = [...DIR.b, ...DIR.r];
+const step = (i, dc, dr) => { const c = (i % 8) + dc, r = (i >> 3) + dr; return c < 0 || c > 7 || r < 0 || r > 7 ? -1 : r * 8 + c; };
+function reach(b, i) { const p = b[i].toLowerCase(), out = []; for (const [c, r] of DIR[p] || []) { let j = step(i, c, r); while (j >= 0) { out.push(j); if (b[j] || p === 'n' || p === 'k') break; j = step(j, c, r); } } return out; }
+function attacked(b, i, by) { for (let j = 0; j < 64; j++) { if (side(b[j]) !== by) continue; if (b[j].toLowerCase() === 'p') { const d = by === 'w' ? -1 : 1; if (step(j, 1, d) === i || step(j, -1, d) === i) return true; } else if (reach(b, j).includes(i)) return true; } return false; }
+const inCheck = (s, t = s.t) => { const k = s.b.indexOf(t === 'w' ? 'K' : 'k'); return k >= 0 && attacked(s.b, k, t === 'w' ? 'b' : 'w'); };
+function play(s, m) { const b = [...s.b], p = b[m.f], w = side(p) === 'w', low = p.toLowerCase(); b[m.t] = m.p ? (w ? m.p.toUpperCase() : m.p) : p; b[m.f] = ''; let e = -1, c = s.c; if (low === 'p') { if (m.t === s.e) b[m.t + (w ? 8 : -8)] = ''; if (Math.abs(m.t - m.f) === 16) e = (m.t + m.f) / 2; } if (low === 'k') { if (m.t - m.f === 2) { b[m.f + 1] = b[m.f + 3]; b[m.f + 3] = ''; } if (m.f - m.t === 2) { b[m.f - 1] = b[m.f - 4]; b[m.f - 4] = ''; } } for (const [q, x] of [[60, 'KQ'], [4, 'kq'], [63, 'K'], [56, 'Q'], [7, 'k'], [0, 'q']]) if (m.f === q || m.t === q) for (const y of x) c = c.replace(y, ''); return { b, t: w ? 'b' : 'w', c: c || '-', e, n: s.n + (w ? 0 : 1) }; }
+function legal(s) { const out = [], w = s.t === 'w', foe = w ? 'b' : 'w', add = (f, t) => { const l = s.b[f].toLowerCase() === 'p' && (t < 8 || t > 55); for (const p of l ? ['q', 'r', 'b', 'n'] : [undefined]) out.push({ f, t, p }); };
+  for (let i = 0; i < 64; i++) { if (side(s.b[i]) !== s.t) continue; if (s.b[i].toLowerCase() === 'p') { const d = w ? -1 : 1, j = step(i, 0, d); if (j >= 0 && !s.b[j]) { add(i, j); const k = step(j, 0, d); if ((i >> 3) === (w ? 6 : 1) && !s.b[k]) add(i, k); } for (const c of [1, -1]) { const k = step(i, c, d); if (k >= 0 && (side(s.b[k]) === foe || k === s.e)) add(i, k); } } else for (const j of reach(s.b, i)) if (side(s.b[j]) !== s.t) add(i, j); }
+  const k = w ? 60 : 4; if (s.b[k] === (w ? 'K' : 'k') && !attacked(s.b, k, foe)) { if (s.c.includes(w ? 'K' : 'k') && !s.b[k + 1] && !s.b[k + 2] && !attacked(s.b, k + 1, foe)) add(k, k + 2); if (s.c.includes(w ? 'Q' : 'q') && !s.b[k - 1] && !s.b[k - 2] && !s.b[k - 3] && !attacked(s.b, k - 1, foe)) add(k, k - 2); }
+  return out.filter((m) => !inCheck(play(s, m), s.t)); }
+function san(s, m) { const p = s.b[m.f].toLowerCase(), hit = s.b[m.t] || (p === 'p' && m.t === s.e); let o; if (p === 'k' && Math.abs(m.t - m.f) === 2) o = m.t > m.f ? 'O-O' : 'O-O-O'; else if (p === 'p') o = (hit ? sqName(m.f)[0] + 'x' : '') + sqName(m.t) + (m.p ? '=' + m.p.toUpperCase() : ''); else { const twin = legal(s).filter((x) => x.t === m.t && x.f !== m.f && s.b[x.f] === s.b[m.f]); let d = ''; if (twin.length) d = twin.every((x) => x.f % 8 !== m.f % 8) ? sqName(m.f)[0] : twin.every((x) => x.f >> 3 !== m.f >> 3) ? sqName(m.f)[1] : sqName(m.f); o = p.toUpperCase() + d + (hit ? 'x' : '') + sqName(m.t); } const n = play(s, m); return o + (inCheck(n) ? (legal(n).length ? '+' : '#') : ''); }
+/* a small opponent: looks one answer ahead and likes the middle of the board */
+const WORTH = { p: 1, n: 3, b: 3.1, r: 5, q: 9, k: 0 }, count = (b, t) => b.reduce((n, p, i) => n + (p ? (side(p) === t ? 1 : -1) * (WORTH[p.toLowerCase()] + (/[nbp]/i.test(p) ? .12 - .02 * (Math.abs((i % 8) - 3.5) + Math.abs((i >> 3) - 3.5)) : 0)) : 0), 0);
+function think(s) { const me = s.t; let best = null, top = -1e9; for (const m of legal(s)) { const n = play(s, m), l = legal(n); let v; if (!l.length) v = inCheck(n) ? 1e6 : -5; else { v = 1e9; for (const r of l) v = Math.min(v, count(play(n, r).b, me)); if (/k/i.test(s.b[m.f]) && Math.abs(m.t - m.f) !== 2) v -= .3; if (Math.abs(m.t - m.f) === 2 && /k/i.test(s.b[m.f])) v += .4; } if (v > top) { top = v; best = m; } } return best; }
+/* ---------- the board on the screen ---------- */
+const foot = '<path d="M13 43h22v-3c0-2-1.5-3-3-4H16c-1.5 1-3 2-3 4z"/>', SHAPE = {
+  p: '<path d="M20 21h8c0 6 2.5 11 5 15H15c2.5-4 5-9 5-15z"/><circle cx="24" cy="15" r="6.5"/>',
+  r: '<path d="M14 9h5v4h3V9h4v4h3V9h5v9l-4 3 1.5 15h-15L18 21l-4-3z"/><path d="M18 21h12" fill="none" stroke="var(--in)"/>',
+  b: '<path d="M24 10c6 5 8 8.5 8 12 0 3-2 5-4 6l4 8H16l4-8c-2-1-4-3-4-6 0-3.5 2-7 8-12z"/><circle cx="24" cy="7.5" r="2.5"/><path d="M24 16v8M20 20h8" fill="none" stroke="var(--in)"/>',
+  n: '<path d="M16 36c0-8 7-9 7-14-2 1.5-4 3-7 3-1 2-3 2.5-4 1.5s-1.5-3 0-5.5c2-4 3.5-9 9-11l1-4 4 4c8 3 10 12 8 26z"/><circle cx="20" cy="15.5" r="1.2" style="fill:var(--in)" stroke="none"/>',
+  q: '<path d="M11 15l6.5 8L20 11l4 11 4-11 2.5 12 6.5-8-5 21H16z"/><circle cx="10.5" cy="13" r="2.2"/><circle cx="19.5" cy="9" r="2.2"/><circle cx="28.5" cy="9" r="2.2"/><circle cx="37.5" cy="13" r="2.2"/><path d="M17 31h14" fill="none" stroke="var(--in)"/>',
+  k: '<path d="M24 4v11M20 8h8" fill="none" stroke-width="3"/><path d="M24 18c2-6 13-6 13 2 0 6-5 9-6 16H17c-1-7-6-10-6-16 0-8 11-8 13-2z"/><path d="M17.5 31h13M24 18v7" fill="none" stroke="var(--in)"/>' };
+const pieceSvg = (p) => `<svg viewBox="0 0 48 48" class="${side(p) === 'w' ? 'pcw' : 'pcb'}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${SHAPE[p.toLowerCase()]}${foot}</svg>`;
+function board(el) { let flip = false, was = [], at = 0;
+  el.setAttribute('role', 'grid'); el.innerHTML = Array.from({ length: 8 }, (_, r) => `<div class="bd__r" role="row">${Array.from({ length: 8 }, (_, c) => `<div class="sq${(r + c) % 2 ? ' dk' : ''}" role="gridcell" tabindex="-1">${c ? '' : '<small class="rk" aria-hidden="true"></small>'}${r < 7 ? '' : '<small class="fl" aria-hidden="true"></small>'}<span class="pc"></span></div>`).join('')}</div>`).join('');
+  const cells = [...el.querySelectorAll('.sq')], pos = (i) => (flip ? 63 - i : i), cell = (i) => cells[pos(i)], idx = (c) => { const k = cells.indexOf(c); return k < 0 ? -1 : pos(k); };
+  const names = () => { cells.forEach((c, k) => { const n = sqName(pos(k)); if (c.querySelector('.rk')) c.querySelector('.rk').textContent = n[1]; if (c.querySelector('.fl')) c.querySelector('.fl').textContent = n[0]; }); }; names();
+  const api = { cells, cell, idx, get at() { return at; }, focus(i) { cells[pos(at)].tabIndex = -1; at = i; cell(i).tabIndex = 0; cell(i).focus({ preventScroll: true }); }, roam(i) { cells[pos(at)].tabIndex = -1; at = i; cell(i).tabIndex = 0; },
+    turn() { flip = !flip; was = []; cells.forEach((c) => { c.tabIndex = -1; }); names(); cell(at).tabIndex = 0; },
+    draw(b, mark = () => '', words = () => '') { cells.forEach((c, k) => { const i = pos(k), p = b[i]; if (was[k] !== p) c.querySelector('.pc').innerHTML = p ? pieceSvg(p) : ''; was[k] = p; c.className = `sq${((k >> 3) + k) % 2 ? ' dk' : ''} ${mark(i)}`; c.setAttribute('aria-label', [sqName(i), p ? pieceName(p) : 'empty', words(i)].filter(Boolean).join(', ')); }); },
+    slide(f, t) { const a = cell(f).getBoundingClientRect(), z = cell(t).getBoundingClientRect(); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; cell(t).style.zIndex = 3; cell(t).querySelector('.pc').animate([{ transform: `translate(${a.x - z.x}px, ${a.y - z.y}px)` }, { transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2, .8, .3, 1)' }).onfinish = () => { cell(t).style.zIndex = ''; }; },
+    arrows(e) { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return false; e.preventDefault(); const k = step(pos(at), ...d); if (k >= 0) api.focus(pos(k)); return true; } };
+  cells[0].tabIndex = 0; return api; }
+/* one press or one drag on the board: tap(i), or drop(from, to), to is -1 outside */
+function handle(bd, el, { can, lift, tap, drop }) { el.addEventListener('pointerdown', (e) => { if (e.button) return; const c = e.target.closest('.sq'); if (!c) return; const f = bd.idx(c); let fly = null, over = null; bd.roam(f); const x0 = e.clientX, y0 = e.clientY, ok = can(f);
+    const under = (v) => { const t = document.elementFromPoint(v.clientX, v.clientY)?.closest?.('.sq'); return t && el.contains(t) ? t : null; };
+    const move = (v) => { if (!ok) return; if (!fly && Math.hypot(v.clientX - x0, v.clientY - y0) > 5) { lift(f); const r = c.getBoundingClientRect(); fly = document.createElement('div'); fly.className = 'pc pc--fly'; fly.style.width = fly.style.height = r.width + 'px'; fly.innerHTML = c.querySelector('.pc').innerHTML; el.after(fly); c.classList.add('lift'); } if (fly) { const r = fly.offsetWidth; fly.style.left = v.clientX - r / 2 + 'px'; fly.style.top = v.clientY - r / (v.pointerType === 'touch' ? 1 : 2) + 'px'; const t = under(v); if (t !== over) { over?.classList.remove('over'); over = t; t?.classList.add('over'); } } };
+    const end = (v) => { removeEventListener('pointermove', move); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); over?.classList.remove('over'); c.classList.remove('lift'); if (fly) { fly.remove(); if (v.type === 'pointerup') { const t = under(v); drop(f, t ? bd.idx(t) : -1); } } else if (v.type === 'pointerup' && under(v) === c) tap(f); };
+    addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end); }); }
+/* ---------- this option ---------- */
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], mv = $('#mv'), bd = board($('#bd')); $$('.sq').forEach((c) => { c.tabIndex = -1; });
+let s, hist, busy, timer, L, last; const OPEN = ['d4', 'd5', 'c4', 'e6', 'Nc3', 'Nf6', 'Bg5', 'Be7', 'e3', 'O-O'];
+const put = (m) => { hist.push({ s, m, san: san(s, m) }); s = play(s, m); last = m; };
+function load(list) { clearTimeout(timer); s = fromFen('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'); hist = []; last = null; busy = false; for (const t of list) put(legal(s).find((m) => san(s, m) === t)); }
+/* what the typed letters could still become; words are allowed: "knight to f3", "g1f3", "castle" */
+const clean = (t) => t.trim().replace(/\b(to|takes|on|captures)\b/gi, ' ').replace(/knight/i, 'N').replace(/bishop/i, 'B').replace(/rook/i, 'R').replace(/queen/i, 'Q').replace(/king/i, 'K').replace(/pawn/i, '').replace(/^(castles? long|0-0-0|ooo)$/i, 'O-O-O').replace(/^(castles?( short)?|0-0|oo)$/i, 'O-O').replace(/[\s+#x=]/g, '');
+const forms = (m) => { const n = san(s, m).replace(/[+#x=]/g, ''), a = [n, sqName(m.f) + sqName(m.t) + (m.p || '')], p = s.b[m.f].toUpperCase(); if (p !== 'P') a.push(p + sqName(m.t), p + sqName(m.f)[0] + sqName(m.t), p + sqName(m.f) + sqName(m.t)); return a; };
+const same = (a, q, whole) => { const cased = /^b/.test(q) ? a : a.toLowerCase(), v = /^b/.test(q) ? q : q.toLowerCase(); return whole ? cased === v : cased.startsWith(v); };
+const fit = (t, whole) => { const q = clean(t); return q ? L.filter((m) => forms(m).some((a) => same(a, q, whole))) : []; };
+function draw() { L = busy ? [] : legal(s); const all = legal(s), chk = inCheck(s), end = !all.length, hits = fit(mv.value), from = new Set(hits.map((m) => m.f)), to = new Set(hits.map((m) => m.t));
+  bd.draw(s.b, (i) => [last && (i === last.f || i === last.t) ? 'last' : '', chk && s.b[i] === (s.t === 'w' ? 'K' : 'k') ? 'chk' : '', from.has(i) ? 'from' : '', to.has(i) ? 'to' + (s.b[i] ? ' hit' : '') : ''].join(' ')); $$('.sq').forEach((c) => { c.tabIndex = -1; });
+  const h = hist.at(-1); $('#say').textContent = end ? (chk ? (s.t === 'b' ? 'Checkmate. You won.' : 'Checkmate. Marcus won.') : 'A draw: no move left') : busy ? 'Marcus is thinking' : chk ? 'You are in check' : 'Your move'; $('#sub').textContent = h ? `${s.t === 'w' ? 'Marcus' : 'You'} played ${h.san}: ${PIECE[h.s.b[h.m.f].toLowerCase()]} ${sqName(h.m.f)} to ${sqName(h.m.t)}.` : 'You are white.';
+  $('#may').innerHTML = hits.slice(0, 12).map((m) => `<button type="button" class="ui-btn ui-btn--sm" data-k="${m.f}-${m.t}-${m.p || ''}">${san(s, m)}</button>`).join('') + (hits.length > 12 ? `<span class="ui-muted ui-small" style="align-self:center">and ${hits.length - 12} more</span>` : '');
+  const t = clean(mv.value); $$('#keys button').forEach((b) => { const k = b.dataset.k; b.disabled = k === 'del' ? !mv.value : !fit((k === 'O-O' ? '' : t) + k).length; });
+  $('#undo').disabled = hist.length < 2 || busy; }
+function log() { const o = []; for (let i = 0; i < hist.length; i += 2) o.push(`<li><span>${i / 2 + 1}</span><span>${hist[i].san}</span><span>${hist[i + 1]?.san || ''}</span></li>`); $('#log').innerHTML = o.slice(-6).join(''); $('#words').hidden = true; }
+function go(m) { put(m); mv.value = ''; $('#err').textContent = ''; busy = true; draw(); log(); bd.slide(m.f, m.t); if (!legal(s).length) { busy = false; draw(); return; } timer = setTimeout(() => { const r = think(s); put(r); busy = false; draw(); log(); bd.slide(r.f, r.t); ui.say(`Marcus played ${hist.at(-1).san}. ${inCheck(s) ? 'You are in check.' : 'Your move.'}`); }, 900); }
+function why(t) { const q = clean(t), sq = q.match(/([a-h][1-8])$/i)?.[1].toLowerCase(), p = /^[NBRQK]/.test(q) || /^[nrqk]/.test(q) ? q[0].toLowerCase() : 'p'; if (busy) return 'Wait for Marcus.'; if (!sq) return `“${t.trim()}” is not a move. Name the piece and the square, such as Nf3 or knight f3.`; return `No ${PIECE[p]} of yours can go to ${sq}${inCheck(s) ? ' while your king is in check' : ''}.`; }
+$('#f').onsubmit = (e) => { e.preventDefault(); const t = mv.value; if (!t.trim()) return; let h = fit(t, true); const uniq = [...new Map(h.map((m) => [san(s, m), m])).values()]; if (!uniq.length) { const part = fit(t); if (part.length === 1) return go(part[0]); $('#err').textContent = part.length ? 'Go on typing, or press one of these.' : why(t); return; } if (uniq.length > 1) { $('#err').textContent = uniq[0].p ? 'Add the new piece: Q, R, B or N.' : `Two ${PIECE[s.b[uniq[0].f].toLowerCase()]}s can go to ${sqName(uniq[0].t)}. Type ${uniq.map((m) => san(s, m)).join(' or ')}.`; return; } go(uniq[0]); };
+mv.addEventListener('input', () => { $('#err').textContent = ''; draw(); });
+$('#may').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const [f, t, p] = b.dataset.k.split('-'); go(L.find((m) => m.f === +f && m.t === +t && (m.p || '') === p)); if (!phone.matches) mv.focus(); };
+$('#undo').onclick = () => { s = hist.at(-2).s; hist.length -= 2; last = hist.at(-1)?.m || null; $('#err').textContent = ''; draw(); log(); if (!phone.matches) mv.focus(); };
+$('#read').onclick = () => { const w = $('#words'), one = (t) => { const o = []; for (const k of 'KQRBNP') { const at = s.b.map((p, i) => (p === (t === 'w' ? k : k.toLowerCase()) ? sqName(i) : '')).filter(Boolean); if (at.length) o.push(`${PIECE[k.toLowerCase()]}${at.length > 1 ? 's' : ''} ${at.join(', ')}`); } return o.join('; '); }; w.textContent = `You: ${one('w')}. Marcus: ${one('b')}.`; w.hidden = false; w.focus(); };
+/* phone: keys of our own, so the board stays in sight */
+const phone = matchMedia('(max-width: 860px)'), im = () => mv.setAttribute('inputmode', phone.matches ? 'none' : 'text'); im(); phone.onchange = im;
+$('#keys').innerHTML = [['K', 'Q', 'R', 'B', 'N', 'O-O', 'x', 'del'], [...'abcdefgh'], [...'12345678']].map((r) => `<div>${r.map((k) => (k === 'x' ? '<span></span>' : `<button type="button" data-k="${k}"${k === 'del' ? ' aria-label="Delete the last letter"' : ''}>${k === 'del' ? '⌫' : k}</button>`)).join('')}</div>`).join('');
+$('#keys').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k; mv.value = k === 'del' ? mv.value.slice(0, -1) : k === 'O-O' ? k : mv.value + k; $('#err').textContent = ''; draw(); };
+document.addEventListener('ui:state', () => { const k = ui.state; load(k === 'new' ? [] : k === 'two-fit' ? ['d4', 'd5', 'Nf3', 'Nf6', 'e3', 'e6', 'Bd3', 'c5'] : OPEN); mv.value = k === 'default' ? 'N' : ''; $('#err').textContent = ''; draw(); log(); if (k === 'not-possible') { mv.value = 'Bh7'; draw(); $('#f').requestSubmit(); } if (k === 'two-fit') { mv.value = 'Nd2'; draw(); } if (k === 'two-fit') $('#f').requestSubmit(); if (!phone.matches) { mv.focus(); mv.setSelectionRange(9, 9); } });
+</script>
+</body>
+</html>

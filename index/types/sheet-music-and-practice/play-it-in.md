@@ -73,4 +73,5 @@ Ten white keys, C4 to E5, with several fingers at once. The score is smaller and
 
 - [Type notes by letter](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/type-notes-by-letter.md): A cursor stands in the score. Type A to G for the note and a number for its length.
 - [Tap along to time the lyrics](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/tap-along-lyrics.md): The song plays. Tap as each line starts, and the line gets its time.
+- Alternative to [On-screen piano](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-instruments/on-screen-piano.md) in Playable piano, drums and DJ decks: A row of piano keys. Press them with fingers, the mouse or the letters of your keyboard.
 - Alternative to [Score editor with note palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/click-on-the-staff.md): Choose a note length above, then press the line or space where the note goes.

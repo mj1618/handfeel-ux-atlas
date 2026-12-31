@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test result with a doctor's call</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; } [hidden] { display: none !important; }
+h1 { font-size: 28px; line-height: 34px; font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; } .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+.pg { max-width: 760px; margin: 0 auto; padding: 32px 24px; display: grid; gap: 24px; } .pg > * { min-width: 0; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .end { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+@media (max-width: 640px) { h1 { font-size: 24px; line-height: 30px; } .pg { padding: 20px 16px 24px; gap: 20px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+.pg { max-width: 680px; } .lead { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); margin-top: 6px; } .cl { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .cl .ic { width: 56px; height: 56px; border-radius: 50%; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; } .cl b { display: block; font-size: 20px; line-height: 28px; } .miss .ic { background: var(--bad); color: var(--surface); }
+.val { display: grid; gap: 10px; } .val .v { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; } .val .v b { font-size: 40px; line-height: 48px; } .sc { display: grid; grid-template-columns: 27fr 16fr 57fr; gap: 3px; } .sc span { padding-top: 14px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); border-top: 12px solid var(--surface-2); } .sc .me { border-top-color: var(--z); color: var(--text); font-weight: var(--fw-strong); } .pt { position: relative; height: 10px; } .pt::before { content: ""; position: absolute; left: var(--at); margin-left: -7px; border: 7px solid transparent; border-top-color: var(--text); border-bottom: 0; } .tx { display: grid; gap: 16px; } .tx li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; padding: 5px 0; } .tx .ui-icon { color: var(--text-muted); }
+@media (max-width: 640px) { .cl { grid-template-columns: 44px minmax(0, 1fr); padding: 16px; } .cl .ic { width: 44px; height: 44px; } .cl .ui-btn { grid-column: 1 / -1; } .cl b { font-size: 18px; line-height: 26px; } }
+</style>
+</head>
+<body>
+<main class="pg" id="m"></main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="tm"><button class="ui-sheet__grip" type="button"></button><form id="tf"><div class="ui-dialog__head"><h2 class="ui-dialog__title">When should Dr Nair call?</h2></div><div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Time" id="ts"></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Use this time</button></div></form></dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon } = ui, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+/* ---- this option ---- */
+const s = ui.state, T = ['Today, 4 to 5 pm', 'Today, 6 to 7 pm', 'Tomorrow, 9 to 10 am', 'Tomorrow, 12 to 1 pm']; let when = 0, kind = { 'missed-call': 'missed', 'after-the-call': 'after', 'usual-result': 'usual', 'raised-result': 'raised' }[s] || 'high';
+const scale = (v, z, col) => { const at = Math.min(98, v < 5.7 ? (v - 4.5) / 1.2 * 27 : v < 6.5 ? 27 + (v - 5.7) / .8 * 16 : 43 + (v - 6.5) / 2.5 * 57); return `<section class="val" aria-label="Your value"><div class="v"><b class="ui-num">${v.toFixed(1)}%</b><span class="ui-muted">average blood sugar (HbA1c), 7 January</span></div><div><div class="pt" style="--at:${at}%"></div><div class="sc" style="--z:var(--${col})">${[['Usual', 'below 5.7'], ['Raised', '5.7 to 6.4'], ['High', '6.5 and over']].map(([a, b], i) => `<span class="${i === z ? 'me' : ''}">${a}<br>${b}</span>`).join('')}</div></div></section>`; };
+const li = (i, t) => `<li>${icon(i)}<span>${t}</span></li>`, call = (miss) => `<section class="cl ${miss ? 'miss' : ''}"><span class="ic">${icon('phone')}</span><div><b>${miss ? 'We missed you at 4:10 pm' : T[when]}</b><span class="ui-muted">${miss ? 'Dr Nair tries again tomorrow, 9 to 10 am' : 'Dr Priya Nair calls 04•• ••• 318'}</span></div>${miss ? '<button class="ui-btn ui-btn--primary" data-t="Your phone calls the clinic here">Call back now</button>' : '<button class="ui-btn" id="chg">Change time</button>'}</section>`;
+const urgent = li('alert', 'Very thirsty, being sick, confused or very sleepy? Do not wait: call 000.');
+const V = { high: () => `<div><h1 tabindex="-1">Your blood sugar is high. A doctor calls you today</h1><p class="lead">It can mean diabetes. A second test has to confirm it.</p></div>${call()}${scale(6.9, 2, 'bad')}<section class="tx"><h2>Until the call</h2><ul>${li('check', 'Eat, drink and take your medicines as usual.')}${li('edit', 'Write down your medicines and your questions.')}${urgent}</ul></section>`,
+  missed: () => `<div><h1 tabindex="-1">Your blood sugar is high. Please talk to a doctor</h1><p class="lead">It can mean diabetes. A second test has to confirm it.</p></div>${call(true)}${scale(6.9, 2, 'bad')}<section class="tx"><h2>Until the call</h2><ul>${li('check', 'Eat, drink and take your medicines as usual.')}${urgent}</ul></section>`,
+  after: () => `<div><h1 tabindex="-1">Next: a second blood test by 22 January</h1><p class="lead">What you agreed with Dr Nair, 7 January, 4:12 pm</p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-t="Free times at labs near you open here">Book the blood test</button><button class="ui-btn ui-btn--lg" data-t="Sent to Dr Osei, Fernhill Clinic">Send all to my own doctor</button></div><section class="tx"><h2>What she said</h2><ul>${li('info', 'One high result is not a diagnosis. The second test decides.')}${li('calendar', 'She calls again on 25 January with the answer.')}${urgent}</ul></section>${scale(6.9, 2, 'bad')}`,
+  raised: () => `<div><h1 tabindex="-1">Your blood sugar is a little raised</h1><p class="lead">It is not diabetes. Steps you take now can bring it back.</p></div>${scale(6, 1, 'warn')}<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="chg">Book a call with a doctor</button></div><section class="tx"><h2>What helps</h2><ul>${li('check', 'Move more, eat less sugar, lose some weight if you are heavy.')}${li('calendar', 'Test again in 1 to 2 years, or when your doctor says.')}</ul></section>`,
+  usual: () => `<div><h1 tabindex="-1">Your blood sugar is in the usual range</h1><p class="lead">Nothing to do. No call is needed.</p></div>${scale(5.4, 0, 'good')}<div class="acts"><button class="ui-btn" data-t="PDF saved to your downloads">${icon('download')}Save for my doctor</button><button class="ui-btn" id="chg">Ask a doctor anyway</button></div>` };
+const draw = () => { $('#m').innerHTML = `${V[kind]()}<p class="end">Dr Priya Nair checked this result. Example data, not medical advice.</p>`; };
+$('#m').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.t) ui.toast(b.dataset.t); if (b.id === 'chg') { $('#ts').innerHTML = T.map((t, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="t" value="${i}" ${i === when ? 'checked' : ''}><span>${t}</span></label>`).join(''); ui.open('tm', b); } });
+$('#tf').addEventListener('submit', (e) => { e.preventDefault(); when = +$('#ts input:checked').value; ui.close('tm'); if (kind === 'high') draw(); ui.toast(`Dr Nair calls ${T[when][0].toLowerCase()}${T[when].slice(1)}`); });
+draw();
+</script>
+</body>
+</html>

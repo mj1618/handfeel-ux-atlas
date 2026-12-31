@@ -79,3 +79,4 @@ One column: chords, the large diagram, its sound, then the other ways two by two
 
 - [Guitar tab with loop and slow down](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/guitar-tab.md): Numbers on six lines show the frets. Press bar numbers to repeat them, slower.
 - [Instrument tuner](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/instrument-tuner.md): Pluck a string. A needle or lights show too low, right or too high, then it goes to the next.
+- Alternative to [Chord strips](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-instruments/chord-strips.md) in Playable piano, drums and DJ decks: One strip for each chord that fits the key. Press it and the whole chord sounds.

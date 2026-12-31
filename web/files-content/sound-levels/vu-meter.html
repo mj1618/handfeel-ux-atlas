@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VU meter with a needle</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; margin: 0; background: var(--bg); }
+  .ed { max-width: var(--ed, 1000px); margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; min-width: 0; }
+  .ed__top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 16px 10px 20px; border-bottom: 1px solid var(--line); min-width: 0; } .ed__top h1 { flex: 1 1 160px; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; } .trans { display: flex; gap: 8px; }
+  .mt { --zones: linear-gradient(to var(--to, top), var(--good) 0 70%, var(--warn) 70% 92.5%, var(--bad) 92.5%); position: relative; background: color-mix(in oklab, var(--text) 9%, var(--surface)); border-radius: 2px; overflow: hidden; } .mt i { position: absolute; inset: 0; background: var(--zones); clip-path: inset(calc((1 - var(--v, 0)) * 100%) 0 0 0); } .mt u { position: absolute; left: 0; right: 0; height: 2px; bottom: calc(var(--t, 0) * (100% - 2px)); background: var(--text); }
+  .mt--flat { --to: right; } .mt--flat i { clip-path: inset(0 calc((1 - var(--v, 0)) * 100%) 0 0); } .mt--flat u { top: 0; bottom: 0; right: auto; width: 2px; height: auto; left: calc(var(--t, 0) * (100% - 2px)); }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-radius: 0; } .ed__top { padding: 10px 16px; } }
+  /* this option */
+  .ed { --ed: 860px; } .dials { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 24px; } .dial { margin: 0; min-width: 0; } .dial svg { display: block; width: 100%; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .dial figcaption { text-align: center; margin-top: 8px; font-weight: var(--fw-medium); }
+  .arc { fill: none; stroke: var(--text); stroke-width: 2; } .arc--red { stroke: var(--bad); stroke-width: 7; } .tick { stroke: var(--text); stroke-width: 1.6; } .tick--red { stroke: var(--bad); } .dial text { font: 500 12px/1 var(--font-ui); fill: var(--text); text-anchor: middle; dominant-baseline: central; } .dial text.red { fill: var(--bad); } .dial text.vu { font-size: 20px; font-weight: 600; } .needle { stroke: var(--text); stroke-width: 2.2; stroke-linecap: round; } .hub { fill: var(--text); } .lamp { fill: color-mix(in oklab, var(--text) 14%, var(--surface)); } .lamp.on { fill: var(--bad); }
+  .foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: center; padding: 0 24px 24px; } .foot p { margin: 0; } .foot b { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); display: block; } .lv { display: grid; grid-template-columns: auto minmax(0, 1fr) 64px; gap: 12px; align-items: center; } .lv output { text-align: right; font-variant-numeric: tabular-nums; }
+  @media (max-width: 639px) { .dials { padding: 16px; gap: 12px; grid-template-columns: 1fr; } .dial figcaption { margin-top: 4px; } .foot { grid-template-columns: 1fr; padding: 0 16px 20px; } .ed__top h1 { flex-basis: 100%; } .trans { width: 100%; } .trans .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ed"><header class="ed__top"><h1>Staff podcast, episode 12</h1><div class="trans" id="trans"></div></header><div class="dials" id="dials"></div><div class="foot"><p role="status"><b id="word"></b><span class="ui-muted" id="sub"></span></p><label class="lv"><span>Level</span><input class="ui-range" type="range" id="lv" min="-20" max="20" step="1"><output id="lvOut"></output></label></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ic = ui.icon;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), make = (tag, cls, html = '') => { const e = document.createElement(tag); e.className = cls; e.innerHTML = html; if (tag === 'button') e.type = 'button'; return e; };
+/* A made-up conversation with music under it. The voices are built from tones, so nothing is loaded, and every meter shows the real level of these samples. */
+const RATE = 22050, SECS = 12;
+const rand = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const VOWEL = { a: [730, 1090, 2440], e: [530, 1840, 2480], i: [340, 2150, 2900], o: [540, 900, 2400], u: [330, 880, 2240], y: [340, 2100, 2800] };
+function speak(out, t0, len, text, seed = 3) {
+  const rnd = rand(seed), syl = (text.toLowerCase().replace('1', 'wun').match(/[^aeiouy]*[aeiouy]+(?:[^aeiouy ]*(?= |$))?/g) || ['a']), one = len / syl.length; let ph = 0;
+  const y = [[0, 0], [0, 0], [0, 0]]; let hp = 0;
+  syl.forEach((s, n) => {
+    const v = VOWEL[(s.match(/[aeiouy]/) || ['a'])[0]], hiss = /^[ ,.]*(s|f|th|h|c|ch)/.test(s) ? .28 : .07, stop = /[,.]/.test(s) ? .3 : 0, loud = .75 + rnd() * .4, from = Math.floor((t0 + n * one) * RATE), size = Math.floor(one * RATE);
+    const r = v.map((f, i) => { const bw = [80, 110, 170][i], R = Math.exp(-Math.PI * bw / RATE); return [2 * R * Math.cos(2 * Math.PI * f / RATE), -R * R, (1 - R) * [1, .6, .4][i]]; });
+    for (let i = 0; i < size && from + i < out.length; i++) {
+      const p = i / size, f0 = 122 * (1.14 - .26 * (n + p) / syl.length + .05 * Math.sin(p * 3.1 + n)); ph = (ph + f0 / RATE) % 1;
+      const body = p < stop ? 0 : Math.sin(Math.PI * clamp((p - Math.max(stop, hiss * .6)) / (1 - Math.max(stop, hiss * .6)), 0, 1)) ** .55, src = (ph < .55 ? Math.sin(Math.PI * ph / .55) ** 2 - .3 : -.3) * body, noise = (rnd() - .5); let sum = 0;
+      r.forEach((c, k) => { const q = y[k], z = src * c[2] * 9 + c[0] * q[0] + c[1] * q[1]; q[1] = q[0]; q[0] = z; sum += z; });
+      const air = noise - hp; hp = noise; out[from + i] += loud * (sum * .3 + (p > stop && p < stop + hiss ? air * .16 * Math.sin(Math.PI * (p - stop) / hiss) : 0));
+    }
+  });
+}
+const toDb = (a) => (a > 1e-5 ? 20 * Math.log10(a) : -100), amp = (db) => (db <= -99 ? 0 : 10 ** (db / 20)), num = (db, plus) => (db <= -60 ? 'Off' : `${db < -.04 ? '−' : plus && db > .04 ? '+' : ''}${Math.abs(db).toFixed(1)}`);
+function toPeak(d, db) { let m = 0; for (const v of d) m = Math.max(m, Math.abs(v)); const f = amp(db) / m; for (let i = 0; i < d.length; i++) d[i] *= f; return d; }
+const even = (d) => { toPeak(d, 8); for (let i = 0; i < d.length; i++) d[i] = Math.tanh(d[i]); return d; }, blank = () => new Float32Array(RATE * SECS);
+const VOICES = { nadia: () => { const d = blank(); speak(d, .1, 2.9, 'Welcome back to the staff podcast.', 4); speak(d, 3.2, 2.4, 'Tom, how was your first month?', 6); speak(d, 9.2, 2.6, 'That is good to hear. Tell us more.', 8); return toPeak(even(d), -9); }, tom: () => { const d = blank(); speak(d, 5.8, 3.3, 'Busy, and the whole team helped me a lot.', 12); speak(d, 11.4, .6, 'Sure.', 5); return toPeak(even(d), -22); },
+  music: () => { const d = blank(), bars = [[220, 277.2, 329.6], [185, 220, 277.2], [146.8, 220, 293.7], [164.8, 246.9, 329.6]]; bars.forEach((c, b) => { for (let k = 0; k < 8; k++) { const f = c[[0, 1, 2, 1, 0, 2, 1, 2][k]] * (k % 4 === 3 ? 2 : 1), at = Math.floor((b * 3 + k * .375) * RATE); for (let i = 0; i < RATE * 1.1 && at + i < d.length; i++) { const t = i / RATE, w = 2 * Math.PI * f * t; d[at + i] += Math.exp(-t * 4) * Math.min(1, t * 200) * (Math.sin(w) + .35 * Math.sin(2 * w) + .12 * Math.sin(3 * w)); } } for (let i = 0; i < RATE * 3; i++) { const t = i / RATE; d[b * 3 * RATE + i] += .5 * Math.min(1, t * 20) * Math.min(1, (3 - t) * 20) * Math.sin(Math.PI * c[0] * t); } }); return toPeak(d, -8); } };
+/* the clock and the sound. Meters move from the start; you hear it once Sound is on */
+const mix = {
+  list: [], main: null, on: true, loud: false, from: 8.2, t0: performance.now(), ctx: null,
+  now() { return this.on ? (this.from + (performance.now() - this.t0) / 1000) % SECS : this.from; },
+  gain(c) { const solo = this.list.some((x) => x.solo); return c.mute || (solo && !c.solo) ? 0 : amp(c.db); },
+  /* highest and average level of the last moment, after the faders */
+  read(c, span = .034) { const e = Math.floor(this.now() * RATE), n = Math.floor(span * RATE), cs = c === this.main ? this.list : [c], g = cs.map((x) => this.gain(x)), m = c === this.main ? amp(c.db) * (c.mute ? 0 : 1) : 1; let top = 0, sum = 0; if (this.on) for (let i = Math.max(0, e - n); i < e; i++) { let v = 0; for (let k = 0; k < cs.length; k++) v += (cs[k].buf?.[i] || 0) * g[k]; v *= m; top = Math.max(top, Math.abs(v)); sum += v * v; } return { peak: toDb(top), rms: toDb(Math.sqrt(sum / n)) }; },
+  tune() { const c = this.ctx; if (!c || !this.nodes) return; this.nodes.forEach((n, i) => n.gain.setTargetAtTime(this.gain(this.list[i]), c.currentTime, .02)); this.out.gain.setTargetAtTime(this.main.mute ? 0 : amp(this.main.db), c.currentTime, .02); },
+  quiet() { this.src?.forEach((s) => { try { s.stop(); } catch { /* not started */ } }); this.src = null; },
+  hear() { this.quiet(); if (!this.loud || !this.on) return; try { this.ctx ||= new AudioContext(); this.ctx.resume(); } catch { return; } const c = this.ctx; this.out = c.createGain(); this.out.connect(c.destination); this.nodes = this.list.map(() => { const g = c.createGain(); g.connect(this.out); return g; }); this.src = this.list.map((x, i) => { const s = c.createBufferSource(); if (x.buf) { s.buffer = c.createBuffer(1, x.buf.length, RATE); s.buffer.copyToChannel(x.buf, 0); } s.loop = true; s.connect(this.nodes[i]); s.start(0, this.now()); return s; }); this.nodes.forEach((n, i) => { n.gain.value = this.gain(this.list[i]); }); this.out.gain.value = this.main.mute ? 0 : amp(this.main.db); },
+  toggle() { const t = this.now(); this.on = !this.on; this.from = t; this.t0 = performance.now(); this.hear(); },
+};
+const SPEAKER = (on) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8z"/>${on ? '<path d="M13 7.5a3.5 3.5 0 010 5M15.2 5a7 7 0 010 10"/>' : '<path d="M13.5 8l4 4M17.5 8l-4 4"/>'}</svg>`;
+function transport(box) { box.innerHTML = '<button class="ui-btn" type="button" data-play></button><button class="ui-btn ui-btn--toggle" type="button" data-loud aria-label="Sound"></button>'; const [p, l] = box.children, draw = () => { p.innerHTML = `${ic(mix.on ? 'pause' : 'play')}<span>${mix.on ? 'Pause' : 'Play'}</span>`; l.innerHTML = `${SPEAKER(mix.loud)}<span>${mix.loud ? 'Sound on' : 'Sound off'}</span>`; l.setAttribute('aria-pressed', mix.loud); }; p.onclick = () => { mix.toggle(); draw(); }; l.onclick = () => { mix.loud = !mix.loud; mix.hear(); draw(); }; draw(); }
+/* One needle or bar: up at once, down 20 dB a second. The highest mark waits 1.5 seconds, the clip light until it is pressed. */
+const follow = () => ({ v: -100, top: -100, at: 0, clip: false, feed(db, now, dt) { this.v = Math.max(db, this.v - 20 * dt); if (db >= this.top || now - this.at > 1500) { if (db >= this.top) this.at = now; this.top = Math.max(db, db >= this.top ? db : this.top - 30 * dt); } if (db >= -.05) this.clip = true; return this; } });
+const loops = []; let before = performance.now(); (function frame(now) { requestAnimationFrame(frame); if (window.hf?.paused || now - before < (window.hf?.reducedMotion ? 180 : 15)) return; const dt = Math.min(.2, (now - before) / 1000); before = now; loops.forEach((f) => f(now, dt)); })(before);
+/* the ruler: the upper 20 dB get half the length, because that is where levels are set */
+const RULE = [[-60, 0], [-40, .15], [-30, .3], [-20, .5], [-12, .7], [-6, .85], [0, 1]], bend = (x, l, a, b) => { if (x <= l[0][a]) return l[0][b]; for (let i = 1; i < l.length; i++) if (x <= l[i][a]) return l[i - 1][b] + (l[i][b] - l[i - 1][b]) * (x - l[i - 1][a]) / (l[i][a] - l[i - 1][a]); return l.at(-1)[b]; }, onRule = (db) => bend(db, RULE, 0, 1);
+const TRAVEL = [[-60, 0], [-40, .1], [-20, .3], [-10, .5], [0, .77], [6, 1]], toPos = (db) => bend(db, TRAVEL, 0, 1), fromPos = (p) => bend(p, TRAVEL, 1, 0);
+const said = (db) => (db <= -60 ? 'off' : `${num(db, true).replace('−', 'minus ')} decibels`);
+/* A fader that starts from where it is: taking hold never makes the sound jump */
+function fader(e, { name, get, set, flat }) {
+  Object.entries({ role: 'slider', tabindex: 0, 'aria-label': name, 'aria-orientation': flat ? 'horizontal' : 'vertical', 'aria-valuemin': -60, 'aria-valuemax': 6 }).forEach(([k, v]) => e.setAttribute(k, v)); const draw = () => { e.style.setProperty('--p', toPos(get())); e.setAttribute('aria-valuenow', Math.round(get() * 10) / 10); e.setAttribute('aria-valuetext', said(get())); }, to = (db) => { let v = clamp(Math.round(db * 10) / 10, -60, 6); set(v); draw(); mix.tune(); };
+  let from = null, moved = false, last = 0; const along = (ev) => (flat ? ev.clientX : -ev.clientY), size = () => (flat ? e.clientWidth : e.clientHeight) - 2 * parseFloat(getComputedStyle(e).getPropertyValue('--end') || 0);
+  e.addEventListener('pointerdown', (ev) => { if (ev.button) return; ev.preventDefault(); e.focus({ focusVisible: false }); e.setPointerCapture(ev.pointerId); from = { p: along(ev), at: toPos(get()) }; moved = false; e.classList.add('is-held'); });
+  e.addEventListener('pointermove', (ev) => { if (!from) return; const d = along(ev) - from.p; if (!moved && Math.abs(d) < 3) return; moved = true; const fine = ev.shiftKey ? .2 : 1; from.at = clamp(from.at + d / size() * fine, 0, 1); from.p = along(ev); let db = fromPos(from.at); if (!ev.shiftKey && Math.abs(db) < .35) db = 0; to(db); });
+  const up = (ev) => { if (!from) return; from = null; e.classList.remove('is-held'); if (ev.type === 'pointerup' && !moved) { const now = performance.now(); if (now - last < 400) { to(0); last = 0; } else last = now; } }; e.addEventListener('pointerup', up); e.addEventListener('pointercancel', up);
+  e.addEventListener('keydown', (ev) => { const n = ev.shiftKey ? .1 : 1, k = { ArrowUp: n, ArrowRight: n, ArrowDown: -n, ArrowLeft: -n, PageUp: 6, PageDown: -6 }[ev.key]; if (k) to(get() + k); else if (ev.key === 'Home') to(-60); else if (ev.key === 'End') to(6); else if (ev.key === '0' || ev.key === 'Delete') to(0); else return; ev.preventDefault(); }); draw(); return { draw, to };
+}
+/* typed levels: -6, 3.5 or off */
+const typed = (s) => { const t = s.trim().replace('−', '-').replace(/\s*db$/i, ''); return /^off$/i.test(t) ? -60 : /^[+-]?\d+([.,]\d+)?$/.test(t) ? clamp(+t.replace(',', '.'), -60, 6) : null; };
+/* ---------- This option ---------- */
+/* 0 VU stands for an average of −18 dB of the full digital scale. The scale follows the voltage, so the upper half is wide. */
+const ZERO = -18, S = ui.state, A = VOICES.nadia(), Bt = VOICES.tom(), M = VOICES.music(), l = blank(), r = blank(); for (let i = 0; i < l.length; i++) { l[i] = A[i] * .95 + Bt[i] * 3.4 + M[i] * .16; r[i] = A[i] * .8 + Bt[i] * 4.2 + (i > 60 ? M[i - 60] * .19 : 0); }
+toPeak(even(l), -15.5); toPeak(even(r), -15.5); const C = [{ name: 'Left', buf: l, x: 0, lamp: 0 }, { name: 'Right', buf: r, x: 0, lamp: 0 }]; let level = { 'too-quiet': -8, 'too-loud': 14 }[S] ?? 2; mix.list = [{ db: 0, buf: l }]; mix.main = { db: level, main: true };
+const X = 150, Y = 176, turn = (v) => -47 + clamp(v / 1.4125, 0, 1.06) * 94, xy = (deg, d) => { const a = (deg - 90) * Math.PI / 180; return [(X + Math.cos(a) * d).toFixed(1), (Y + Math.sin(a) * d).toFixed(1)]; }, arc = (a, b, d) => `M${xy(a, d)}A${d} ${d} 0 0 1 ${xy(b, d)}`, MARK = [-20, -10, -7, -5, -3, -2, -1, 0, 1, 2, 3];
+$('#dials').innerHTML = C.map((c) => `<figure class="dial"><svg viewBox="0 0 300 184" role="img" aria-label="${c.name}, needle"><path class="arc" d="${arc(turn(0), turn(1), 128)}"/><path class="arc arc--red" d="${arc(turn(1), turn(1.4125), 130.5)}"/>${MARK.map((d) => { const a = turn(amp(d)), red = d > 0; return `<path class="tick ${red ? 'tick--red' : ''}" d="M${xy(a, 128)}L${xy(a, d % 5 && d !== 3 && d !== -3 && d !== -7 ? 136 : 140)}"/><text class="${red ? 'red' : ''}" x="${xy(a, 151)[0]}" y="${xy(a, 151)[1]}">${d > 0 ? '+' : ''}${Math.abs(d)}</text>`; }).join('')}<text class="vu" x="150" y="112">VU</text><circle class="lamp" cx="272" cy="156" r="8"/><text x="272" y="174" style="font-size:10px">Peak</text><path class="needle" d="M150 164L150 44"/><circle class="hub" cx="150" cy="176" r="13"/></svg><figcaption>${c.name}</figcaption></figure>`).join('');
+let sum = 0, n = 0, long = { 'too-quiet': .3, 'too-loud': 3 }[S] ?? .8; const paint = () => { mix.main.db = level; mix.tune(); $('#lv').value = level; $('#lvOut').textContent = `${num(level, true)} dB`.replace('.0', ''); $('#lv').setAttribute('aria-valuetext', said(level)); }; $('#lv').oninput = (e) => { level = +e.target.value; sum = n = 0; long = null; paint(); }; $('#lv').addEventListener('dblclick', () => { level = 0; paint(); }); paint();
+loops.push((now, dt) => { let loud = 0; C.forEach((c, i) => {
+  const e = Math.floor(mix.now() * RATE), w = 560; let s = 0, top = 0; if (mix.on) for (let k = Math.max(0, e - w); k < e; k++) { const v = Math.abs(c.buf[k]); s += v; top = Math.max(top, v); } const g = amp(level), avg = s / w * 1.11 * g / amp(ZERO); c.x += (avg - c.x) * (1 - Math.exp(-dt / .065)); loud = Math.max(loud, avg); if (toDb(top * g) > -3) c.lamp = now; const el = $$('.dial')[i]; $('.needle', el).setAttribute('transform', `rotate(${turn(c.x).toFixed(2)} ${X} ${Y})`); $('.lamp', el).classList.toggle('on', !!c.lamp && now - c.lamp < 400); });
+  if (loud > .12) { sum += loud * dt; n += dt; } if (n > 1.6) { long = sum / n; sum *= .5; n *= .5; } const d = long === null ? null : 20 * Math.log10(long), [a, b] = !mix.on ? ['Paused', 'The needles rest at the left'] : d === null ? ['Listening', 'The needle needs a moment of speech'] : d < -6 ? ['Too quiet', 'The needle stays on the left. Raise the level'] : d > 1.5 ? ['Too loud', 'The needle stays in the red. Lower the level'] : ['Good', 'The needle swings up to 0 and only touches the red']; if ($('#word').textContent !== a) { $('#word').textContent = a; $('#sub').textContent = b; } });
+transport($('#trans'));
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>White space map: products by department</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; text-wrap: pretty; }
+h1:focus, h2:focus, [tabindex="-1"]:focus { outline: 0; }
+.pg { max-width: 1160px; margin-inline: auto; gap: 0; padding-block: var(--sp-6) var(--sp-16); }
+.hd { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .hd > div:first-child { flex: 1 1 420px; min-width: 0; }
+.hd h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; } .hd .who { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .hd .lead { color: var(--text-muted); margin-top: 4px; max-width: 70ch; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .late { color: var(--bad); font-weight: var(--fw-medium); }
+.rows { margin: 0; padding: 0; list-style: none; } .rows > li + li { border-top: 1px solid var(--line); }
+.done h1, .done h2 { margin: 0; }
+.fm { display: grid; gap: var(--sp-4); min-width: 0; }
+@media (max-width: 640px) { .pg { padding-top: var(--sp-4); } .hd h1 { font-size: 22px; line-height: 28px; } .hd__do { width: 100%; } .hd__do .ui-btn { flex: 1; } }
+.wrap { margin-top: var(--sp-5); } .map { width: 100%; border-collapse: separate; border-spacing: 6px; margin: 0 -6px; table-layout: fixed; } .map th { font-weight: var(--fw-medium); text-align: left; padding: 4px 6px; vertical-align: bottom; } .map th small { display: block; font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); } .map thead th:first-child { width: 148px; } .map td { padding: 0; }
+.c { display: grid; align-content: center; justify-items: start; gap: 1px; width: 100%; height: 62px; padding: 6px 12px; border: 1px solid transparent; border-radius: var(--r-md); font: inherit; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); background: var(--surface-2); text-align: left; cursor: pointer; } .c:hover { border-color: var(--line-field); } .c:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .c b { font-size: var(--fs-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; color: var(--text); }
+.c.is-open { background: var(--surface); border: 1.5px dashed var(--line-field); } .c.is-top { background: color-mix(in oklab, var(--accent) 14%, var(--surface)); border: 1.5px solid var(--accent); } .c.is-top, .c.is-top b { color: var(--text); } .c.is-plan { border-style: solid; }
+.key { display: flex; flex-wrap: wrap; gap: 6px var(--sp-5); margin-top: var(--sp-4); } .key span { display: inline-flex; align-items: center; gap: 8px; } .key i { width: 22px; height: 14px; border-radius: 3px; background: var(--surface-2); border: 1px solid transparent; } .key i.o { background: none; border: 1.5px dashed var(--line-field); } .key i.t { background: color-mix(in oklab, var(--accent) 14%, var(--surface)); border: 1.5px solid var(--accent); }
+.li { display: grid; gap: 8px; margin: var(--sp-4) 0 0; padding: 0; list-style: none; } .li .c { grid-template-columns: minmax(0, 1fr) auto; align-items: center; height: auto; min-height: 56px; } .li .c > :last-child { text-align: right; } .li .c em { font-style: normal; font-size: var(--fs-14); color: var(--text); font-weight: var(--fw-medium); }
+@media (min-width: 641px) { #cell { width: 340px; } } #cell h2 { margin: 0; font-size: var(--fs-16); }
+@media (max-width: 860px) { .key { display: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page pg" id="app"></main>
+<div class="ui-popover ui-popover--sheet" id="cell" popover><form class="fm"></form></div>
+<!-- handfeel:component:end -->
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, toast, money, state, escape: h } = ui, D = ui.date;
+const is = (...s) => s.includes(state), dollars = (n) => money(n).replace(/\.00$/, '');
+const NOW = '2026-12-28';
+const day = (iso, year) => { const d = D.fromIso(iso); return `${'Sun Mon Tue Wed Thu Fri Sat'.split(' ')[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${year ? ` ${d.getFullYear()}` : ''}`; };
+const days = (a, b = NOW) => Math.round((D.fromIso(a) - D.fromIso(b)) / 864e5), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+/* customer: Northline Logistics. Us: Rosterly, staff rosters and timesheets */
+const PEOPLE = { dana: ['Dana Whitfield', 'DW', 5, 'Head of operations'], marcus: ['Marcus Oyelaran', 'MO', 2, 'Payroll manager'], priya: ['Priya Raman', 'PR', 3, 'IT lead'], joel: ['Joel Hartigan', 'JH', 6, 'Finance director'], mel: ['Mel Costa', 'MC', 1, 'Manager, Sunshine depot'], imogen: ['Imogen Kerr', 'IK', 4, 'Rosterly, account lead'], tom: ['Tom Adler', 'TA', 1, 'Rosterly, set-up'] };
+const OURS = ['imogen', 'tom'], first = (p) => PEOPLE[p][0].split(' ')[0];
+const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const options = (on, list = Object.keys(PEOPLE)) => list.map((p) => `<option value="${p}"${p === on ? ' selected' : ''}>${PEOPLE[p][0]}</option>`).join('');
+const jump = () => { const t = $('h1'); t.tabIndex = -1; t.focus({ preventScroll: true }); scrollTo(0, 0); };
+
+const DEPT = [['Drivers', 260], ['Warehouse', 210], ['Office', 92], ['Customer desk', 40], ['Workshop', 38]], PROD = [['Rosters', 4], ['Timesheets', 3], ['Reports', 2.5], ['Payroll export', 2], ['Leave', 1.5], ['Phone app', 1]];
+const U = { s: 'use' }, X = (note) => ({ s: 'no', note }), P = (n) => ({ s: 'part', n }), O = () => ({ s: 'open' });
+let map = [[U, U, U, U, X('Too small, May 2026')], [U, U, P(30), O(), X('Too small, May 2026')], [O(), O(), U, O(), O()], [U, U, U, U, O()], [O(), O(), U, U, O()], [U, P(120), O(), O(), O()]].map((r) => r.map((c) => ({ ...c })));
+if (is('everything-in-use')) map = map.map((r) => r.map(() => ({ ...U })));
+if (is('in-the-plan')) map[2][0].plan = true;
+const app = $('#app'), phone = matchMedia('(max-width: 720px)'); let dept = 0, cur;
+const worth = (p, d, c = map[p][d]) => c.s === 'open' || c.s === 'part' ? Math.round((DEPT[d][1] - (c.n || 0)) * PROD[p][1] * 12) : 0;
+const cls = (p, d, top) => { const c = map[p][d]; return `c${worth(p, d) ? ` is-open${top === worth(p, d) ? ' is-top' : ''}${c.plan ? ' is-plan' : ''}` : ''}`; };
+const text = (p, d) => { const c = map[p][d], w = worth(p, d); return c.s === 'use' ? 'In use' : c.s === 'no' ? 'Said no' : `<b>${dollars(w)}</b>${c.plan ? 'In the plan' : c.s === 'part' ? `${c.n} of ${DEPT[d][1]} use it` : 'Not offered'}`; };
+const draw = () => {
+  const all = map.flatMap((r, p) => r.map((c, d) => ({ p, d, w: worth(p, d), c }))), total = all.reduce((a, x) => a + x.w, 0), top = Math.max(1, ...all.filter((x) => !x.c.plan).map((x) => x.w)), best = all.find((x) => x.w === top && !x.c.plan), plan = all.filter((x) => x.c.plan).reduce((a, x) => a + x.w, 0);
+  const cell = (p, d, body) => `<button class="${cls(p, d, map[p][d].plan ? 0 : top)}" data-p="${p}" data-d="${d}" data-ui-popover="cell" aria-label="${PROD[p][0]} for ${DEPT[d][0]}: ${text(p, d).replace(/<\/b>/, ' a year, ').replace(/<b>/, '')}">${body}</button>`;
+  app.innerHTML = `<header class="hd"><div><p class="who">Northline Logistics, white space</p><h1>${total ? `${dollars(total)} a year they do not buy yet` : 'Every department uses every product'}</h1><p class="lead">${total ? `${best ? `Largest: ${PROD[best.p][0].toLowerCase()} for the ${DEPT[best.d][0].toLowerCase()}.` : ''}${plan ? ` ${dollars(plan)} is in the plan.` : ''}` : 'There is nothing more to offer here. Ask about new sites instead.'}</p></div></header>
+  ${phone.matches ? `<div class="ui-field wrap"><label class="ui-label" for="dp">Department</label><span class="ui-select"><select id="dp">${DEPT.map(([n, k], i) => { const w = PROD.reduce((a, _, p) => a + worth(p, i), 0); return `<option value="${i}"${i === dept ? ' selected' : ''}>${n}, ${k} people${w ? `, ${dollars(w)} open` : ''}</option>`; }).join('')}</select></span></div><ul class="li">${PROD.map((_, p) => p).sort((a, b) => worth(b, dept) - worth(a, dept)).map((p) => `<li>${cell(p, dept, `<em>${PROD[p][0]}</em><span class="ui-two">${text(p, dept)}</span>`)}</li>`).join('')}</ul>`
+  : `<div class="wrap"><table class="map"><thead><tr><th scope="col"><span class="ui-sr">Product</span></th>${DEPT.map(([n, k]) => `<th scope="col">${n}<small>${k} people</small></th>`).join('')}</tr></thead><tbody>${PROD.map(([n, price], p) => `<tr><th scope="row">${n}<small>${money(price)} a person</small></th>${DEPT.map((_, d) => `<td>${cell(p, d, text(p, d))}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="key quiet"><span><i></i>In use, or said no</span><span><i class="o"></i>Open, a year if everybody uses it</span><span><i class="t"></i>Largest</span></p>`}`;
+  $$('.c').forEach((b) => b.addEventListener('click', () => fill(+b.dataset.p, +b.dataset.d), true)); if ($('#dp')) $('#dp').onchange = (e) => { dept = +e.target.value; draw(); $('#dp').focus(); };
+};
+const fill = (p, d) => {
+  cur = [p, d]; const c = map[p][d], w = worth(p, d), k = DEPT[d][1] - (c.n || 0);
+  $('#cell form').innerHTML = `<h2>${PROD[p][0]} for ${DEPT[d][0]}</h2>${w ? `<p>${k} people × ${money(PROD[p][1])} × 12 months = <b>${dollars(w)}</b></p>` : ''}<div class="ui-choices" role="radiogroup" aria-label="Where it stands">${[['use', 'In use by all'], ['part', 'In use by some'], ['open', 'Not offered yet'], ['no', 'They said no']].map(([v, t]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="s" value="${v}"${c.s === v ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div><div class="ui-field" id="nw"><label class="ui-label" for="nn">How many of ${DEPT[d][1]}?</label><input class="ui-input ui-input--num" id="nn" inputmode="numeric" value="${c.n || ''}"></div><div class="ui-field" id="yw"><label class="ui-label" for="yy">Why, and when</label><input class="ui-input" id="yy" value="${h(c.note || '')}" autocomplete="off"></div><button class="ui-btn ui-btn--primary" id="pl"></button>`;
+  const f = $('#cell form'), sync = () => { const s = f.s.value; $('#nw').hidden = s !== 'part'; $('#yw').hidden = s !== 'no'; const t = s === c.s && w && !(s === 'part' && Number($('#nn').value) !== c.n) ? (c.plan ? 'Take out of the plan' : 'Add to the plan') : 'Save'; if ($('#pl').textContent !== t) $('#pl').textContent = t; }; f.onchange = f.oninput = sync; sync();
+};
+$('#cell form').onsubmit = (e) => { e.preventDefault(); const [p, d] = cur, c = map[p][d], f = e.target, s = f.s.value, was = { ...c }; if (s === c.s && worth(p, d) && !(s === 'part' && +f.nn?.value !== c.n)) c.plan = !c.plan; else { const n = Number($('#nn').value); if (s === 'part' && !(n > 0 && n < DEPT[d][1])) { $('#nn').setAttribute('aria-invalid', 'true'); return $('#nn').focus(); } map[p][d] = { s, n: s === 'part' ? n : 0, note: s === 'no' ? $('#yy').value : '' }; }
+  ui.hide($('#cell')); draw(); $(`[data-p="${p}"][data-d="${d}"]`)?.focus(); toast(map[p][d].plan && !was.plan ? `${PROD[p][0]} for ${DEPT[d][0]} is in the plan` : 'Map saved', { kind: 'good', action: 'Undo', onAction() { map[p][d] = was; draw(); } }); };
+phone.onchange = draw; draw();
+}
+</script>
+</body>
+</html>

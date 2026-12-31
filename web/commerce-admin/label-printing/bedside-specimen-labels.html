@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print specimen labels at the bedside</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* a label drawn in millimetres: --mm is how many pixels one is */
+  .lab { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); max-width: none; margin: 0; width: calc(var(--w) * var(--mm)); height: calc(var(--h) * var(--mm)); padding: calc(1.6 * var(--mm)) calc(1 * var(--mm)); border-radius: calc(1.5 * var(--mm)); overflow: hidden; font-size: calc(3.1 * var(--mm)); line-height: 1.15; text-align: left; }
+  .lab .bar { display: block; height: 100%; min-height: 0; width: calc(var(--n) * .25 * var(--mm)); margin: 0 auto; } .lab .num { text-align: center; font-family: var(--font-mono); font-size: .8em; line-height: 1.3; }
+  .shop { grid-template-rows: auto minmax(0, 1fr) auto; } .shop .hd { display: flex; justify-content: space-between; align-items: flex-start; gap: calc(2 * var(--mm)); padding: 0 calc(1 * var(--mm)) calc(1 * var(--mm)); } .shop .nm { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-width: 0; } .shop .pr { font-size: 1.55em; font-weight: 700; line-height: 1; white-space: nowrap; }
+  .tray { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: var(--sp-3) var(--sp-4); border: 1px dashed var(--line-field); border-radius: var(--r-lg); } .tray p { margin: 0 var(--sp-2) 0 0; font-size: 13px; color: var(--text-muted); }
+  body { background: var(--surface); }
+  .app { display: grid; grid-template-columns: minmax(0, 1fr) 320px; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: var(--sp-5) var(--sp-8); max-width: 1080px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; padding: var(--sp-6) var(--sp-8); } .app > .pat, .app > .tray, .app > .fine { grid-column: 1 / -1; } .fine { margin: 0; }
+  .pat { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--sp-5); } .pat h1 { margin: 0; font-size: 24px; font-weight: 600; } .pat span { font-size: 16px; font-variant-numeric: tabular-nums; } .pat .ok { color: var(--good); font-weight: 600; display: inline-flex; gap: 4px; align-items: center; }
+  .big { display: grid; align-content: center; justify-items: center; gap: var(--sp-5); min-height: 430px; padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); text-align: center; } .big h2 { margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -.02em; line-height: 1.12; } .big p { margin: 0; font-size: 18px; max-width: 34em; } .big .ui-btn { min-height: 56px; font-size: 18px; } .big .ui-btn--link { min-height: 44px; font-size: 16px; } .big.no { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); } .big.no h2 { color: var(--bad); } .big.ok { background: color-mix(in oklab, var(--good) 14%, var(--surface)); }
+  .job { display: flex; align-items: center; justify-content: center; gap: var(--sp-6); } .tube { flex: none; } .tube .gl { fill: var(--surface); stroke: var(--line-field); stroke-width: 2; } .tube .bl { fill: color-mix(in oklab, var(--bad) 72%, var(--strong)); } .tube .lb { fill: var(--surface); stroke: var(--line-field); }
+  .spec { grid-template-rows: auto minmax(0, 1fr) auto; } .spec b { display: block; font-size: 1.3em; } .spec div { padding: 0 calc(1 * var(--mm)); } .spec .t { display: flex; justify-content: space-between; gap: 8px; }
+  .huge .ui-icon { width: 88px; height: 88px; }
+  .side h2 { margin: 0 0 4px; font-size: 16px; } .side { min-width: 0; } .cap { width: 16px; height: 16px; flex: none; border-radius: 4px 4px 8px 8px; }
+  .vs { display: grid; grid-template-columns: auto auto; gap: 6px var(--sp-5); margin: 0; font-size: 18px; text-align: left; } .vs dt { color: var(--text-muted); } .vs dd { margin: 0; font-weight: 600; }
+  @media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; align-content: start; padding: var(--sp-4); gap: var(--sp-4); } .pat h1 { font-size: 22px; width: 100%; } .big { min-height: 380px; padding: var(--sp-5) var(--sp-3); } .big h2 { font-size: 28px; } .job { gap: var(--sp-3); } .tray { order: 1; } .side { order: 2; } .fine { order: 3; } .big .ui-btn--primary { width: 100%; } .vs { grid-template-columns: auto; gap: 0; } .vs dd { margin-bottom: 8px; } }
+</style>
+</head>
+<body>
+<main class="app"><header class="pat" id="pat"></header><section class="big" id="big" aria-live="polite"></section><aside class="side"><h2>3 tubes</h2><ul class="ui-list" id="list"></ul></aside><div class="tray" id="tray"></div><p class="fine ui-small ui-muted">Example data, not medical advice. Your laboratory sets the tubes and their order.</p></main>
+<script>
+/* ---------- Real Code 128 bars: a phone can scan them off the screen ---------- */
+const C128 = '212222222122222221121223121322131222122213122312132212221213221312231212112232122132122231113222123122123221223211221132221231213212223112312131311222321122321221312212322112322211212123212321232121111323131123131321112313132113132311211313231113231311112133112331132131113123113321133121313121211331231131213113213311213131311123311321331121312113312311332111314111221411431111111224111422121124121421141122141221112214112412122114122411142112142211241211221114413111241112134111111242121142121241114212124112124211411212421112421211212141214121412121111143111341131141114113114311411113411311113141114131311141411131211412211214211232';
+const modules = text => 11 * text.length + 55;
+function bars(text) { const v = [104, ...[...text].map(c => c.charCodeAt(0) - 32)]; v.push(v.reduce((s, x, i) => s + x * (i || 1), 0) % 103); let x = 10, d = ''; for (const w of [...v.map(k => C128.slice(k * 6, k * 6 + 6)), '2331112']) [...w].forEach((n, i) => { if (i % 2 === 0) d += `M${x} 0h${n}v10h-${n}z`; x += +n; }); return `<svg class="bar" style="--n:${x + 10}" viewBox="0 0 ${x + 10} 10" preserveAspectRatio="none" role="img" aria-label="Barcode ${ui.escape(text)}" shape-rendering="crispEdges"><path fill="currentColor" d="${d}"/></svg>`; }
+/* ---------- One invented patient, the same in both hospital options ---------- */
+const P = { n: 'Margit Oyelaran', born: '4 February 1958', b: '04 Feb 1958', no: '4418207', bed: 'Ward 3, bed 6' }, TWIN = { n: 'Margit Oyelaran', born: '19 August 1985', b: '19 Aug 1985', no: '4420961', bed: 'Ward 3, bed 9' };
+/* ---------- Sound: made here, nothing is loaded. Silent until somebody presses something ---------- */
+let ac, voiceOn = false;
+const audio = () => { try { ac = ac || new AudioContext(); if (ac.state === 'suspended') ac.resume(); } catch { ac = null; } return ac; };
+function tone(f, len = .15, vol = .12, at = 0, type = 'sine') { if (!ac) return; const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len); }
+function speak(text) { if (!voiceOn || !window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-AU'; u.rate = window.voiceRate || 1; speechSynthesis.speak(u); }
+const hush = () => window.speechSynthesis && speechSynthesis.cancel();
+const mmss = s => { s = Math.max(0, Math.ceil(s - .001)); return `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; };
+const $ = id => document.getElementById(id), T = [{ id: 'clot', cap: 'Blue top', c: 'var(--c1)', test: 'Clotting', code: 'S7730141' }, { id: 'salts', cap: 'Green top', c: 'var(--c6)', test: 'Kidney function', code: 'S7730142' }, { id: 'count', cap: 'Purple top', c: 'var(--c5)', test: 'Full blood count', code: 'S7730143' }];
+let st, i, step, wrong, why;
+function seed() { const s = ui.state; st = { clot: 'done', salts: 'printed', count: '' }; i = 1; step = 'stick'; if (['scan-wristband', 'wrong-patient'].includes(s)) { st = {}; i = 0; step = s === 'scan-wristband' ? 'band' : 'other'; } if (s === 'draw') { st.salts = ''; step = 'draw'; } if (s === 'wrong-tube') step = 'tube'; if (s === 'all-done') { st = { clot: 'done', salts: 'done', count: 'done' }; step = 'all'; } draw(); }
+const tube = (t, lab) => `<svg class="tube" width="64" height="190" viewBox="0 0 64 190" role="img" aria-label="${t.cap} tube"><path class="gl" d="M14 36H50V160a18 18 0 0 1-36 0z"/><path class="bl" d="M17 80H47V160a15 15 0 0 1-30 0z"/><rect x="8" y="4" width="48" height="36" rx="6" fill="${t.c}"/>${lab ? '<rect class="lb" x="12" y="62" width="40" height="76" rx="2"/><path d="M20 72v56M25 72v56M28 72v56M34 72v56M38 72v56M43 72v56" stroke="var(--text)" stroke-width="2"/>' : ''}</svg>`;
+const lab = t => `<div class="lab spec ui-paper" style="--w:57;--h:32;--mm:${Math.min(5.4, (innerWidth - 142) / 57).toFixed(2)}px" role="group" aria-label="Printed label"><div><b>${P.n}</b>Born ${P.b}, no. ${P.no}</div>${bars(t.code)}<div class="t"><span>${t.test}</span><span>28 Dec, 2:41 pm, RB</span></div></div>`;
+function draw() {
+  const t = T[i], known = !['band', 'other'].includes(step), b = $('big'); b.className = `big ${['other', 'tube'].includes(step) ? 'no' : step === 'all' ? 'ok' : ''}`; const did = T.filter(x => st[x.id] === 'done').length, sk = T.filter(x => st[x.id] === 'skip');
+  $('pat').innerHTML = `<h1>${P.n}</h1><span>Born ${P.born}</span><span>No. ${P.no}</span>${known ? `<span class="ok">${ui.icon('check', 'sm')}Wristband scanned</span>` : ''}`;
+  b.innerHTML = { band: () => `<span class="huge">${ui.icon('barcode')}</span><h2>Scan the wristband</h2><p>Labels print only after that, here at the bed.</p><button class="ui-btn ui-btn--link" id="noband">No wristband</button>`,
+    other: () => `<h2>This is another patient</h2><dl class="vs"><dt>You scanned</dt><dd>${TWIN.n}, born ${TWIN.born}</dd><dt>The order is for</dt><dd>${P.n}, born ${P.born}</dd></dl><p>No blood, no labels. Go to ${P.bed.toLowerCase()}.</p><button class="ui-btn" id="again">Scan again</button>`,
+    draw: () => `<div class="job">${tube(t)}</div><h2>Fill the ${t.cap.toLowerCase()}</h2><p>${t.test}</p><button class="ui-btn ui-btn--primary" id="full"><i data-ui-icon="printer"></i>Tube is full, print its label</button><button class="ui-btn ui-btn--link" id="cant">Could not take it</button>`,
+    stick: () => `<div class="job">${lab(t)}${tube(t, 1)}</div><h2>Stick it on the ${t.cap.toLowerCase()}, then scan it</h2><button class="ui-btn ui-btn--link" id="re">Print it again</button>`,
+    tube: () => `<h2>Label on the wrong tube</h2><p>This label is for the <b>${t.cap.toLowerCase()}</b>. You stuck it on the ${T[2].cap.toLowerCase()}.</p><button class="ui-btn ui-btn--primary" id="re">Void it and print a new one</button>`,
+    why: () => `<h2>Why not the ${t.cap.toLowerCase()}?</h2><div class="ui-stack ui-stack--sm">${['No more blood came', 'She did not want it', 'I have no such tube'].map(x => `<button class="ui-btn" data-why>${x}</button>`).join('')}</div><button class="ui-btn ui-btn--link" id="bk">Back</button>`,
+    all: () => `<h2>${sk.length ? `${did} tube${did === 1 ? '' : 's'} ready, ${sk.length} not taken` : 'All 3 tubes are ready'}</h2><p>${sk.length ? `Still to take: ${sk.map(x => x.test).join(', ')}. The ward sees it as open.` : 'Each has her label, printed here and scanned.'}</p><button class="ui-btn" id="next">Next patient</button>` }[step]();
+  const on = (id, fn) => { if ($(id)) $(id).onclick = () => { audio(); fn(); draw(); ui.settle($('big')); focusMain(); }; };
+  on('again', () => { step = 'band'; }); on('full', () => { st[t.id] = 'printed'; step = 'stick'; tone(660, .08); }); on('cant', () => { step = 'why'; }); on('bk', () => { step = 'draw'; }); on('re', () => { const v = step === 'tube'; step = 'stick'; ui.toast(v ? 'New label printed. Throw the old one away' : 'Printed again. Throw the first one away', { replace: true }); }); on('next', () => { st = {}; i = 0; step = 'band'; }); if ($('noband')) $('noband').onclick = () => ui.toast('Get a wristband from the ward desk first. Without it nothing prints.', { kind: 'warn', replace: true });
+  b.querySelectorAll('[data-why]').forEach(x => x.onclick = () => { st[t.id] = 'skip'; forward(); draw(); ui.settle($('big')); focusMain(); });
+  $('list').innerHTML = T.map((x, k) => { const s = st[x.id]; return `<li class="ui-list__row" ${known && step !== 'all' && k === i ? 'aria-current="step"' : ''}><span class="cap" style="background:${x.c}"></span><span class="ui-two ui-list__main"><span>${x.cap}</span><small>${x.test}</small></span><span class="ui-list__end"><span class="ui-status ${s === 'done' ? 'ui-status--done' : s === 'printed' ? 'ui-status--part' : s === 'skip' ? 'ui-status--stopped' : ''}">${{ done: 'Checked', printed: 'Label printed', skip: 'Not taken' }[s] || 'To fill'}</span></span></li>`; }).join('');
+  const B = (k, x) => `<button class="ui-btn ui-btn--sm" data-k="${k}">${x}</button>`; $('tray').hidden = !['band', 'stick'].includes(step); $('tray').innerHTML = `<p>No scanner here? Press what you would scan.</p>${step === 'band' ? B('p', 'Her wristband') + B('q', 'The band in bed 9') : step === 'stick' ? B('t', `The ${t.cap.toLowerCase()}`) + (i < 2 ? B('x', 'Another tube') : '') : ''}`;
+}
+const focusMain = () => ($('big').querySelector('.ui-btn--primary') || $('tray').querySelector('button') || $('big').querySelector('button'))?.focus({ focusVisible: false });
+function forward() { const k = T.findIndex(x => !st[x.id]); if (k < 0) step = 'all'; else { i = k; step = 'draw'; } }
+function scan(k) { audio(); if (step === 'band') { if (k === 'p') { step = 'draw'; tone(880, .1); } else { step = 'other'; tone(180, .4, .18, 0, 'square'); } } else if (step === 'stick') { if (k === 't') { st[T[i].id] = 'done'; tone(880, .1); tone(1175, .14, .12, .1); forward(); } else { step = 'tube'; tone(180, .4, .18, 0, 'square'); } } else return; draw(); ui.settle($('big')); focusMain(); }
+$('tray').onclick = e => { const b = e.target.closest('[data-k]'); if (b) scan(b.dataset.k); };
+let buf = '', at = 0; // a real scanner types the code and presses Enter
+document.addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey) return; const now = performance.now(); if (now - at > 400) buf = ''; at = now; if (e.key === 'Enter' && buf.length > 4) { e.preventDefault(); const c = buf.toUpperCase(); buf = ''; scan(step === 'band' ? (c === P.no ? 'p' : 'q') : c === T[i].code ? 't' : 'x'); } else if (e.key.length === 1) buf += e.key; }, true);
+addEventListener('resize', () => step === 'stick' && draw()); document.addEventListener('ui:state', seed); seed();
+</script>
+</body>
+</html>

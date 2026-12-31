@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ability buttons with a clock wipe</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture of the game. All colours come from the tokens. */
+.gw { --v: oklch(from var(--c6) .68 .16 h); --ink: oklch(from var(--text) .22 .02 h); --paper: oklch(from var(--surface) .985 .004 h);
+  --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --sea: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 46%, var(--surface));
+  --land: color-mix(in oklab, var(--v) 46%, var(--surface)); --wood: color-mix(in oklab, var(--v) 64%, var(--surface)); --sand: color-mix(in oklab, oklch(from var(--c4) .84 .14 h) 34%, var(--surface));
+  --road: color-mix(in oklab, oklch(from var(--c4) .84 .14 h) 22%, var(--surface)); --leaf: color-mix(in oklab, var(--v) 82%, var(--text)); --stone: color-mix(in oklab, var(--text) 45%, var(--sky)); --wall: color-mix(in oklab, var(--surface) 82%, var(--sky));
+  --roof: oklch(from var(--c2) .6 .15 h); --gold: oklch(from var(--c4) .84 .15 h); --you: var(--accent); }
+.cd { display: grid; grid-template-rows: minmax(400px, 1fr) auto; min-height: 100dvh; }
+.scr { position: relative; overflow: hidden; background: var(--land); user-select: none; -webkit-user-select: none; }
+.scr canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bar { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; gap: 28px; }
+.ab { position: relative; display: block; width: var(--w, 132px); height: var(--w, 132px); padding: 0; border: 0; border-radius: 24%; background: var(--c); color: var(--paper); box-shadow: 0 0 0 4px var(--paper), 0 0 0 7px var(--ink); touch-action: manipulation; }
+button.ab { cursor: pointer; } .ab:focus-visible { outline: 4px solid var(--accent); outline-offset: 10px; } .ab > svg:first-child { width: 58%; height: 58%; display: block; margin: 21%; }
+.ab.no { box-shadow: 0 0 0 4px var(--stone), 0 0 0 7px var(--ink); } button.ab:active { transform: scale(.95); }
+.one { display: grid; justify-items: center; gap: 18px; } .one .lb { display: flex; gap: var(--sp-2); align-items: center; padding: 2px var(--sp-3); border-radius: 99px; background: var(--ink); color: var(--paper); font: 600 var(--fs-16)/1.5 var(--font-ui); } .lb kbd { font: 600 var(--fs-14)/1 var(--font-ui); opacity: 1; padding: 3px 6px; border-radius: 5px; background: var(--paper); color: var(--ink); }
+.ab::after { content: ""; position: absolute; inset: -7px; border-radius: 26%; border: 6px solid var(--gold); opacity: 0; pointer-events: none; }
+.ab.ready::after { animation: ready .6s var(--ease-out); } .ab.flash::after { opacity: 1; inset: -11px; }
+@keyframes ready { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.35); } }
+.ab.nope { animation: nope .25s; } @keyframes nope { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .ab.nope { animation: none; } .ab.ready::after { animation: none; opacity: 1; } }
+.sm { padding: var(--sp-5) var(--sp-6) var(--sp-6); background: var(--surface); } .sm h2 { margin: 0 0 var(--sp-5); font-size: var(--fs-16); text-align: center; }
+.sm ul { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-5) var(--sp-8); margin: 0; padding: 0; list-style: none; } .sm li { display: grid; justify-items: center; gap: var(--sp-4); width: 104px; font-size: var(--fs-14); text-align: center; align-content: start; line-height: 1.35; } .sm .ab { --w: 72px; }
+@media (max-width: 760px) { .bar { gap: 20px; bottom: 24px; } .ab { --w: 68px; } .one .lb { padding: 2px var(--sp-2); font-size: var(--fs-14); } .lb kbd { display: none; } .sm { padding: var(--sp-5) var(--sp-3); } .sm ul { gap: var(--sp-5) var(--sp-2); } .sm li { width: 100px; } .sm .ab { --w: 60px; } }
+.sh { position: absolute; inset: 0; border-radius: inherit; background: conic-gradient(transparent calc((1 - var(--p)) * 360deg), color-mix(in oklab, var(--ink) 78%, transparent) 0); pointer-events: none; }
+.sh::before { content: ""; position: absolute; left: calc(50% - 2px); top: 4%; width: 4px; height: 46%; border-radius: 2px; background: var(--paper); transform-origin: 50% 100%; transform: rotate(calc((1 - var(--p)) * 360deg)); }
+.ab[data-ready] .sh { display: none; }
+.lk { position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; background: color-mix(in oklab, var(--ink) 78%, transparent); } .lk svg { width: 40px; height: 40px; }
+.ask { position: absolute; left: 50%; top: -52px; transform: translateX(-50%); padding: 2px var(--sp-3); border-radius: 99px; background: var(--ink); color: var(--paper); font: 600 var(--fs-16)/1.5 var(--font-ui); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main class="cd gw"><h1 class="ui-sr">Ability buttons with a clock wipe</h1><section class="scr" aria-label="The game"><canvas aria-hidden="true"></canvas><div class="bar" id="bar" role="group" aria-label="Abilities"></div></section>
+  <section class="sm" aria-labelledby="h"><h2 id="h">Every state</h2><ul id="sm"></ul></section></main>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const still = matchMedia('(prefers-reduced-motion: reduce)'), RAD = Math.PI / 180, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const turn = (a) => ((a % 360) + 540) % 360 - 180, rnd = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
+/* small pictures as paths, 1 unit = 1 metre, standing on 0,0 */
+const SPR = {
+  tree: [['stone', 'M-.5 0v-4h1v4z'], ['leaf', 'M-3.6-6.4a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0-7.2 0z']],
+  pine: [['stone', 'M-.4 0v-2h.8v2z'], ['leaf', 'M-3-1.6L0-10.5 3-1.6z']],
+  house: [['wall', 'M-6 0v-6H6v6z'], ['roof', 'M-7.4-6L0-11.4 7.4-6z'], ['ink', 'M-1.2 0v-3.6h2.4V0zM-4.4-2.4v-2h2v2zM2.4-2.4v-2h2v2z']],
+  harbour: [['ink', 'M9-1h.8v-15h-.8z'], ['wall', 'M10.2-15.4L17-4h-6.8z'], ['roof', 'M4-2h15l-3 4H7z'], ['wall', 'M-12 0v-6H0v6z'], ['roof', 'M-13.4-6L-6-11.4 1.4-6z'], ['ink', 'M-7.2 0v-3.6h2.4V0z']],
+  mill: [['wall', 'M-5 0l1.8-15h6.4L5 0z'], ['roof', 'M-3.8-15a3.8 3.8 0 0 1 7.6 0z'], ['ink', 'M-1.2 0v-3.4h2.4V0z'], ['stone', 'M-.5-16l3.4-10 3.4 1.2L2.6-15zM.6-15.4l10 3.4-1.2 3.4L-.4-12.4zM.5-15l-3.4 10-3.4-1.2L-2.6-16zM-.6-15.6l-10-3.4 1.2-3.4L.4-18.6z']],
+  tower: [['wall', 'M-4 0v-19h8V0z'], ['roof', 'M-6-19L0-26l6 7z'], ['ink', 'M-1.2 0v-3.6h2.4V0zM-1-11v-3h2v3z']],
+  light: [['wall', 'M-4.6 0L-3-24h6L4.6 0z'], ['roof', 'M-4.2-6l.4-5h7.6l.4 5zM-3.4-16l.3-4h6.2l.3 4z'], ['gold', 'M-2.4-24v-5h4.8v5z'], ['roof', 'M-3.6-29L0-33l3.6 4z'], ['ink', 'M-1.2 0v-3.6h2.4V0z']],
+  mine: [['stone', 'M-14 0l4-9 6-4 7 1 6 5 5 7z'], ['ink', 'M-4.5 0v-5a4.5 4.5 0 0 1 9 0v5z'], ['road', 'M-5.6 0v-6h1.4v6zM4.2 0v-6h1.4v6zM-6.2-6h12.4v-1.5h-12.4z']],
+  bridge: [['wall', 'M-13 0v-3q13-7 26 0v3h-5q-8-7-16 0z'], ['stone', 'M-13-3q13-7 26 0v1.2q-13-7-26 0z']],
+  post: [['stone', 'M-.3 0v-4h.6v4z'], ['road', 'M-2-4.4h3.4l1 .9-1 .9H-2z']],
+  rock: [['stone', 'M-2 0l.6-1.7L.4-2.2 2-.9 2.3 0z']],
+  chest: [['roof', 'M-1.8 0v-1.5h3.6V0z'], ['gold', 'M-1.8-1.5a1.8 1.2 0 0 1 3.6 0zM-.3-.5v-1.1h.6v1.1z']],
+};
+/* the sign of the goal, the same everywhere: a gold diamond with a star */
+const GOAL = '<svg viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0-17L17 0 0 17-17 0z" fill="var(--gold)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><path d="M0-8l2.4 5 5.4.7-4 3.8 1 5.4L0 4.3-4.8 6.9l1-5.4-4-3.8 5.4-.7z" fill="var(--ink)"/></svg>';
+const YOU = '<svg viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0-16L12 13 0 7-12 13z" fill="var(--you)" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/></svg>';
+function hold(b, down, up) { b.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); b.setPointerCapture(e.pointerId); b.classList.add('on'); down(e); }); for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(t, () => { if (b.classList.contains('on')) { b.classList.remove('on'); up(); } }); b.addEventListener('contextmenu', (e) => e.preventDefault()); }
+/* ---- a training field, seen from above. 1 unit = 1 px at normal size ---- */
+const scr = $('.scr'), cv = $('canvas', scr), g2 = cv.getContext('2d'), FW = 1500, FH = 1000; let W = 1, H = 1, K = 1, C = {}, hero, coins, dolls, fx = [], got = 0, last = 0, dt = 0, keys = {}, onTick = () => {}, onDraw = () => {}; const pad = { x: 0, y: 0 };
+const PATHS = Object.fromEntries(['tree', 'pine', 'rock'].map((k) => [k, SPR[k].map(([c, d]) => [c, new Path2D(d)])])), TREES = (() => { const r = rnd(9), o = []; for (let i = 0; i < 900 && o.length < 90; i++) { const x = r() * FW, y = r() * FH, e = Math.min(x, FW - x) < 150 || Math.min(y, FH - y) < 130; if ((e || r() < .025) && Math.hypot(x - 750, y - 500) > 230 && !o.some((t) => Math.hypot(t.x - x, t.y - y) < 58)) o.push({ x, y, s: r() < .5 ? 'pine' : 'tree' }); } return o; })();
+function colours() { const s = document.createElement('i'); scr.append(s); for (const c of ['sea', 'land', 'wood', 'sand', 'road', 'leaf', 'stone', 'wall', 'roof', 'gold', 'ink', 'paper', 'surface', 'accent', 'bad']) { s.style.color = `var(--${c})`; C[c] = getComputedStyle(s).color; } s.remove(); }
+function size() { const d = Math.min(2, devicePixelRatio || 1); W = scr.clientWidth; H = scr.clientHeight; cv.width = W * d; cv.height = H * d; K = clamp(Math.min(W / 640, H / 440), .72, 1.25); }
+function reset() { hero = { x: 750, y: 540, a: -.4, cx: 750, cy: 500, dash: 0, bob: 0 }; dolls = [{ x: 890, y: 430 }, { x: 620, y: 400 }, { x: 960, y: 640 }].map((d) => ({ ...d, hit: 0 })); coins = [[840, 560], [700, 640], [560, 520], [800, 660], [1010, 520], [900, 740], [500, 660], [620, 780]].map(([x, y]) => ({ x, y })); got = 0; fx = []; count(); }
+function count() { const c = $('.cnt b'); if (c) c.textContent = `${got} of 8`; }
+const float = (x, y, text) => fx.push({ k: 'text', x, y, text, t: 0, d: .8 }), hurt = (d, n) => { d.hit = 1; float(d.x, d.y - 60, `${n}`); }, dash = () => { hero.dash = .22; hero.da = hero.a; fx.push({ k: 'dust', x: hero.x, y: hero.y, a: hero.a, t: 0, d: .4 }); };
+function sword() { fx.push({ k: 'arc', a: hero.a, t: 0, d: .22 }); for (const d of dolls) { const x = d.x - hero.x, y = d.y - hero.y; if (Math.hypot(x, y) < 105 && Math.abs(turn((Math.atan2(y, x) - hero.a) / RAD)) < 75) hurt(d, 10); } }
+const nearest = () => [...dolls].sort((a, b) => Math.hypot(a.x - hero.x, a.y - hero.y) - Math.hypot(b.x - hero.x, b.y - hero.y))[0];
+const free = (x, y) => x > 40 && x < FW - 40 && y > 60 && y < FH - 20 && !TREES.some((t) => Math.hypot(t.x - x, t.y - y) < 24) && !dolls.some((t) => Math.hypot(t.x - x, t.y - y) < 32);
+function step() {
+  let x = pad.x, y = pad.y; const n = Math.hypot(x, y); if (n > .1) hero.a = Math.atan2(y, x); let v = n > .1 ? 230 * Math.min(1, n) : 0, a = hero.a; if (hero.dash > 0) { hero.dash -= dt; v = 900; a = hero.da; }
+  if (v) { const q = v * dt, X = hero.x + Math.cos(a) * q, Y = hero.y + Math.sin(a) * q; if (free(X, Y)) { hero.x = X; hero.y = Y; } else if (free(X, hero.y)) hero.x = X; else if (free(hero.x, Y)) hero.y = Y; hero.bob += q / 18; }
+  coins = coins.filter((c) => { if (Math.hypot(c.x - hero.x, c.y - hero.y) > 34) return true; got++; count(); float(c.x, c.y - 24, '+1'); if (got === 8) ui.say('All eight coins'); return false; });
+  if (!coins.length && got === 8 && !fx.length) coins = [[840, 560], [700, 640], [560, 520], [800, 660], [1010, 520], [900, 740], [500, 660], [620, 780]].map(([x, y]) => ({ x, y })), got = 0;
+  for (const d of dolls) d.hit = Math.max(0, d.hit - dt * 3); for (const f of fx) f.t += dt; fx = fx.filter((f) => f.t < f.d); const e = Math.min(1, dt * 8); hero.cx += (hero.x - hero.cx) * e; hero.cy += (hero.y - 20 - hero.cy) * e;
+}
+const spr = (s, k) => { g2.scale(k, k); for (const [c, p] of PATHS[s]) { g2.fillStyle = C[c]; g2.fill(p); } }, at = (x, y, f) => { g2.save(); g2.translate(x, y); f(); g2.restore(); }, round = (x, y, w, h, r, c) => { g2.beginPath(); g2.roundRect(x, y, w, h, r); g2.fillStyle = c; g2.fill(); };
+const blob = (x, y, r) => { g2.globalAlpha = .22; g2.fillStyle = C.ink; g2.beginPath(); g2.ellipse(x, y, r, r * .32, 0, 0, 7); g2.fill(); g2.globalAlpha = 1; };
+function person() { const b = Math.abs(Math.sin(hero.bob)) * 5; blob(0, 2, 24); g2.beginPath(); g2.roundRect(-21, -50 - b, 42, 52, [21, 21, 9, 9]); g2.fillStyle = C.accent; g2.fill(); g2.lineWidth = 3; g2.strokeStyle = C.paper; g2.stroke(); const ex = Math.cos(hero.a) * 9, ey = Math.sin(hero.a) * 5; if (Math.sin(hero.a) > -.75) { g2.fillStyle = C.paper; for (const s of [-6, 6]) { g2.beginPath(); g2.arc(ex + s, -30 - b + ey, 4, 0, 7); g2.fill(); } } if (hero.shield > 0) { g2.beginPath(); g2.arc(0, -24, 42, 0, 7); g2.strokeStyle = C.paper; g2.lineWidth = 6; g2.stroke(); g2.globalAlpha = .25; g2.fillStyle = C.accent; g2.fill(); g2.globalAlpha = 1; } }
+function doll(d) { blob(0, 2, 22); g2.rotate(Math.sin(d.hit * 18) * d.hit * .22); g2.fillStyle = C.stone; g2.fillRect(-4, -26, 8, 28); round(-30, -46, 60, 8, 4, C.stone); round(-16, -66, 32, 44, 10, C.sand); g2.lineWidth = 3; g2.strokeStyle = C.ink; g2.stroke(); g2.beginPath(); g2.arc(0, -44, 8, 0, 7); g2.fillStyle = C.roof; g2.fill(); }
+function draw() {
+  const d = cv.width / W; g2.setTransform(d, 0, 0, d, 0, 0); g2.fillStyle = C.wood; g2.fillRect(0, 0, W, H); const mx = W / 2 / K, my = H / 2 / K, cx = clamp(hero.cx, mx - 60, FW - mx + 60), cy = clamp(hero.cy, my - 60, FH - my + 60); hero.sx = W / 2 + (hero.x - cx) * K; hero.sy = H / 2 + (hero.y - cy) * K; g2.translate(W / 2 - cx * K, H / 2 - cy * K); g2.scale(K, K);
+  round(60, 60, FW - 120, FH - 120, 160, C.land); g2.fillStyle = C.road; g2.beginPath(); g2.ellipse(770, 540, 330, 220, 0, 0, 7); g2.fill(); onDraw('ground');
+  for (const c of coins) { blob(c.x, c.y + 2, 9); g2.beginPath(); g2.arc(c.x, c.y - 12 + (still.matches ? 0 : Math.sin(last / 300 + c.x) * 2), 10, 0, 7); g2.fillStyle = C.gold; g2.fill(); g2.lineWidth = 2.5; g2.strokeStyle = C.ink; g2.stroke(); }
+  for (const f of fx) if (f.k === 'dust') { g2.globalAlpha = 1 - f.t / f.d; g2.fillStyle = C.paper; for (let i = 0; i < 6; i++) { g2.beginPath(); g2.arc(f.x + Math.cos(f.a) * i * 26, f.y - 6 + Math.sin(f.a) * i * 26, 12 - i, 0, 7); g2.fill(); } g2.globalAlpha = 1; }
+  const L = [...TREES.map((t) => [t.y, () => at(t.x, t.y, () => spr(t.s, 7.5))]), ...dolls.map((t) => [t.y, () => at(t.x, t.y, () => doll(t))]), [hero.y, () => at(hero.x, hero.y, person)]].sort((a, b) => a[0] - b[0]); for (const [, f] of L) f();
+  for (const f of fx) { const p = f.t / f.d; if (f.k === 'arc') { g2.beginPath(); const a = f.a - 1.3 + p * 2.6; g2.arc(hero.x, hero.y - 22, 78, a - .9, a); g2.lineWidth = 16 * (1 - p) + 4; g2.lineCap = 'round'; g2.strokeStyle = C.paper; g2.stroke(); } if (f.k === 'text') { g2.globalAlpha = 1 - p * p; g2.font = `700 24px ${getComputedStyle(scr).fontFamily}`; g2.textAlign = 'center'; g2.lineWidth = 5; g2.strokeStyle = C.paper; g2.lineJoin = 'round'; g2.strokeText(f.text, f.x, f.y - p * 26); g2.fillStyle = C.ink; g2.fillText(f.text, f.x, f.y - p * 26); g2.globalAlpha = 1; } }
+  onDraw('top');
+}
+function loop(now) { dt = Math.min(50, now - (last || now)) / 1000; last = now; if (!hf.paused && hero) { onTick(dt, now); step(); draw(); } requestAnimationFrame(loop); }
+const KEY = { w: 'ArrowUp', a: 'ArrowLeft', s: 'ArrowDown', d: 'ArrowRight' };
+addEventListener('blur', () => { keys = {}; }); new ResizeObserver(size).observe(scr); hf.on('theme', () => requestAnimationFrame(colours)); document.fonts?.ready.then(colours);
+const IC = {
+  sword: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 2l-1 6-9.5 9.5-4-4L16 4zM4 13.5l6.5 6.5-1.5 1.5-2-2L4.5 22 2 19.5 4.5 17l-2-2z"/></svg>',
+  dash: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 4l9 8-9 8v-5H8V9h5zM2 9h4v2H2zM1 13h5v2H1z"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg>',
+  heal: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 1L4 14h7l-2 9 11-14h-7z"/></svg>',
+  storm: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 13a4.5 4.5 0 0 1 0-9 6 6 0 0 1 11 2 3.5 3.5 0 0 1 0 7h-3l1-2.5-5 .5-1 2zM12 12l-4 6h3l-1 5 5-7h-3l2-4z"/></svg>',
+  blast: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l2.5 6L20 4l-2 6 5 2-5 2 2 6-5.5-3L12 23l-2.5-6L4 20l2-6-5-2 5-2-2-6 5.5 3z"/></svg>',
+  wave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6M9 6c2 4 2 8 0 12M15 3c4 6 4 12 0 18"/></svg>',
+  knife: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c0 6-4 11-9 14l-5-5C11 6 16 2 22 2zM7 12.5l4.5 4.5-2 1L4 23l-3-3 5-5.5z"/></svg>',
+  potion: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 1h8v3h-1v4.5l5 8.5c1.5 3-.5 6-3.5 6h-9C4.5 23 2.5 20 4 17l5-8.5V4H8z"/></svg>' };
+/* ---- abilities: what each does on the field ---- */
+const AB = { bolt: { n: 'Bolt', c: '--c4', d: .74 }, dash: { n: 'Dash', c: '--c1', d: 1 }, shield: { n: 'Shield', c: '--c3', d: 1 }, heal: { n: 'Heal', c: '--c6', d: 1 }, storm: { n: 'Storm', c: '--c5', d: 1 }, knife: { n: 'Throw', c: '--c2', d: 1 }, potion: { n: 'Potion', c: '--c5', d: 1 } };
+const DO = { bolt: () => fly(nearest(), 25), knife: () => fly(nearest(), 15, 'knife'), dash: () => { hero.a = hero.x > 750 ? Math.PI : 0; dash(); }, shield: () => { hero.shield = 2; }, heal: () => { float(hero.x, hero.y - 64, '+30'); hero.glow = .7; }, potion: () => { float(hero.x, hero.y - 64, '+50'); hero.glow = .7; }, storm: () => { for (const d of dolls) { hurt(d, 40); fx.push({ k: 'zap', x: d.x, y: d.y, t: 0, d: .4 }); } } };
+function fly(d, n, k = 'bolt') { hero.a = Math.atan2(d.y - hero.y, d.x - hero.x); fx.push({ k: 'fly', x: hero.x, y: hero.y - 24, to: d, n, t: 0, d: .22, s: k }); }
+onDraw = (l) => { if (l === 'ground' && hero.glow > 0) { g2.beginPath(); g2.ellipse(hero.x, hero.y, 60, 26, 0, 0, 7); g2.lineWidth = 8 * hero.glow + 1; g2.strokeStyle = C.paper; g2.stroke(); } if (l !== 'top') return;
+  for (const f of fx) { if (f.k === 'fly') { const p = Math.min(1, f.t / (f.d - .03)), x = f.x + (f.to.x - f.x) * p, y = f.y + (f.to.y - 44 - f.y) * p; g2.beginPath(); g2.arc(x, y, f.s === 'bolt' ? 12 : 8, 0, 7); g2.fillStyle = f.s === 'bolt' ? C.gold : C.paper; g2.fill(); g2.lineWidth = 3; g2.strokeStyle = C.ink; g2.stroke(); if (p === 1 && !f.hit) { f.hit = 1; hurt(f.to, f.n); } } if (f.k === 'zap') { g2.beginPath(); g2.moveTo(f.x + 14, f.y - 230); g2.lineTo(f.x - 12, f.y - 140); g2.lineTo(f.x + 12, f.y - 130); g2.lineTo(f.x, f.y - 50); g2.lineWidth = 10; g2.lineJoin = 'round'; g2.strokeStyle = C.ink; g2.stroke(); g2.lineWidth = 5; g2.strokeStyle = C.gold; g2.stroke(); } } };
+const icon = (id) => IC[{ bolt: 'bolt', knife: 'knife' }[id] || id], look = (id) => `--c:oklch(from var(${AB[id].c}) ${id === 'bolt' ? .55 : .5} c h)`;
+function wait(s, id) { s.classList.remove('nope'); void s.offsetWidth; s.classList.add('nope'); }
+const secs = (t) => `${Math.ceil(t)} ${Math.ceil(t) === 1 ? 'second' : 'seconds'}`; let R = {}; const EARLY = .4;
+/* one number per ability: seconds left. A press in the last 0.4 s is kept and used the moment it is ready */
+function use(id) { const s = R[id]; if (s.left > 0) { if (s.left <= EARLY) { s.kept = true; return; } wait(s.el); s.ask = performance.now() + 1200; ui.say(`${AB[id].n}, ${secs(s.left)} left`); return; } s.left = s.total; s.el.classList.remove('ready'); DO[id](); show(id); }
+function keysFor(ids) { document.addEventListener('keydown', (e) => { if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return; const id = ids[+e.key - 1]; if (id) { e.preventDefault(); use(id); } }); }
+function readyNow(s, id) { s.el.classList.remove('ready'); void s.el.offsetWidth; s.el.classList.add('ready'); s.el.setAttribute('aria-label', `${AB[id].n}, ready`); navigator.vibrate?.(12); }
+const calm = (t) => { hero.shield = Math.max(0, (hero.shield || 0) - t); hero.glow = Math.max(0, (hero.glow || 0) - t); hero.cy += ((hero.y + H / K * .17) - hero.cy) * .3; };
+const IDS = ['bolt', 'dash', 'shield', 'heal'], LONG = { bolt: 4, dash: 7, shield: 12, heal: 20 };
+$('#bar').innerHTML = IDS.map((id, i) => `<div class="one"><button class="ab" type="button" data-id="${id}" style="${look(id)}">${icon(id)}<i class="sh"></i><span class="ask" hidden></span></button><span class="lb"><kbd>${i + 1}</kbd>${AB[id].n}</span></div>`).join('');
+$('#bar').addEventListener('click', (e) => { const b = e.target.closest('.ab'); if (b) use(b.dataset.id); }); keysFor(IDS);
+function show(id) { const s = R[id], el = s.el, r = s.left <= 0; el.style.setProperty('--p', (s.left / s.total).toFixed(4)); el.toggleAttribute('data-ready', r); el.classList.toggle('no', !r); if (r !== s.was) { s.was = r; el.setAttribute('aria-disabled', !r); el.setAttribute('aria-label', r ? `${AB[id].n}, ready` : `${AB[id].n}, ready in ${secs(s.left)}`); } const a = $('.ask', el), on = !r && s.ask > performance.now(); if (a.hidden === on) a.hidden = !on; if (on) { const t = `${Math.ceil(s.left)} s left`; if (a.textContent !== t) a.textContent = t; } }
+onTick = (t) => { calm(t); for (const id of IDS) { const s = R[id]; if (s.left <= 0) continue; s.left = Math.max(0, s.left - t); show(id); if (!s.left) { readyNow(s, id); if (s.kept) { s.kept = false; use(id); } } } };
+const S = (cap, p, cls = '', extra = '') => `<li><span class="ab ${cls}" ${p ? '' : 'data-ready'} style="${look('shield')};--p:${p}">${IC.shield}<i class="sh"></i>${extra}</span>${cap}</li>`;
+$('#sm').innerHTML = S('Ready', 0) + S('Just used', .999, 'no') + S('Half way', .5, 'no') + S('Almost back', .12, 'no') + S('Ready again: one flash', 0, 'flash') + S('Cannot be used here', 0, 'no', `<b class="lk">${ui.icon('lock')}</b>`);
+document.addEventListener('ui:state', () => { colours(); size(); reset(); coins = []; const s = ui.state, P = s === 'all-ready' ? [0, 0, 0, 0] : s === 'all-waiting' ? [3.6, 6.2, 11, 19] : [0, 2.4, 8, 5]; IDS.forEach((id, i) => { R[id] = { total: LONG[id], left: P[i], el: $(`[data-id=${id}]`) }; show(id); }); });
+coins = [{}]; requestAnimationFrame(loop);
+</script>
+</body>
+</html>

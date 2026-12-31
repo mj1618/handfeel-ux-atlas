@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drag from the button to aim</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture of the game. All colours come from the tokens. */
+.gw { --v: oklch(from var(--c6) .68 .16 h); --ink: oklch(from var(--text) .22 .02 h); --paper: oklch(from var(--surface) .985 .004 h);
+  --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --sea: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 46%, var(--surface));
+  --land: color-mix(in oklab, var(--v) 46%, var(--surface)); --wood: color-mix(in oklab, var(--v) 64%, var(--surface)); --sand: color-mix(in oklab, oklch(from var(--c4) .84 .14 h) 34%, var(--surface));
+  --road: color-mix(in oklab, oklch(from var(--c4) .84 .14 h) 22%, var(--surface)); --leaf: color-mix(in oklab, var(--v) 82%, var(--text)); --stone: color-mix(in oklab, var(--text) 45%, var(--sky)); --wall: color-mix(in oklab, var(--surface) 82%, var(--sky));
+  --roof: oklch(from var(--c2) .6 .15 h); --gold: oklch(from var(--c4) .84 .15 h); --you: var(--accent); }
+.tg { display: grid; min-height: 100dvh; align-content: center; justify-items: center; gap: var(--sp-5); padding: var(--sp-6); background: var(--surface-2); }
+.scr { position: relative; width: min(1100px, 100%); aspect-ratio: 2.05; max-height: calc(100dvh - 130px); overflow: hidden; border-radius: 44px; box-shadow: 0 0 0 12px var(--ink); background: var(--land); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.scr canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pad { position: absolute; width: var(--ps, 176px); height: var(--ps, 176px); margin: 0; border-radius: 50%; border: 4px solid var(--paper); background: color-mix(in oklab, var(--ink) 30%, transparent); touch-action: none; cursor: pointer; }
+.pad i { position: absolute; left: 50%; top: 50%; width: 46%; height: 46%; margin: -23%; border-radius: 50%; background: var(--paper); border: 3px solid var(--ink); }
+.pad.on { background: color-mix(in oklab, var(--ink) 46%, transparent); }
+.act { position: absolute; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 4px solid var(--paper); background: var(--b, var(--ink)); color: var(--paper); touch-action: none; cursor: pointer; }
+.act svg { width: 54%; height: 54%; } .act.on { transform: scale(.92); background: var(--paper); color: var(--ink); border-color: var(--ink); }
+.act:focus-visible, .pad:focus-visible { outline: 4px solid var(--accent); outline-offset: 4px; }
+.cnt { position: absolute; left: 50%; top: var(--sp-4); transform: translateX(-50%); display: flex; gap: var(--sp-2); align-items: center; padding: 4px var(--sp-4); border-radius: 99px; background: var(--surface); font: 600 var(--fs-16)/1.5 var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+.cnt i { width: 14px; height: 14px; border-radius: 50%; background: var(--gold); border: 2px solid var(--ink); }
+.row { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: center; justify-content: center; }
+@media (max-width: 860px) { .tg { padding: 0; gap: 0; align-content: stretch; grid-template-rows: auto 1fr; background: var(--surface); height: 100dvh; } .scr { grid-row: 2; width: 100%; aspect-ratio: auto; max-height: none; height: 100%; min-height: 300px; border-radius: 0; box-shadow: none; } .row { order: -1; padding: var(--sp-2) var(--sp-3); gap: var(--sp-2) var(--sp-4); } }
+@media (max-height: 480px) { .row { display: none; } .scr { min-height: 0; } }
+.pad { left: 36px; bottom: 36px; --ps: 160px; }
+.act { --w: 100px; width: var(--w); height: var(--w); } .q1 { right: 44px; bottom: 44px; --w: 124px; --b: oklch(from var(--c4) .55 c h); } .q2 { right: 196px; bottom: 32px; --b: oklch(from var(--c5) .5 c h); } .q3 { right: 48px; bottom: 196px; --b: oklch(from var(--c3) .5 c h); }
+.act.on { transform: none; } .act::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(transparent calc((1 - var(--p, 0)) * 360deg), color-mix(in oklab, var(--ink) 78%, transparent) 0); }
+.thumb { position: absolute; left: 0; top: 0; width: 60px; height: 60px; margin: -30px; border-radius: 50%; background: color-mix(in oklab, var(--paper) 60%, transparent); border: 4px solid var(--ink); pointer-events: none; } .thumb[hidden] { display: none; }
+.scr > svg.ln { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.no { position: absolute; right: 48px; top: 40px; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); color: var(--bad); border: 4px solid var(--bad); pointer-events: none; } .no svg { width: 40px; height: 40px; } .no.hot { background: var(--bad); color: var(--surface); transform: scale(1.15); } .no[hidden] { display: none; }
+.tip { position: absolute; left: 50%; bottom: var(--sp-4); transform: translateX(-50%); padding: 6px var(--sp-4); border-radius: 20px; background: var(--ink); color: var(--paper); font: 600 var(--fs-16)/1.4 var(--font-ui); text-align: center; pointer-events: none; width: max-content; max-width: 60%; }
+@media (max-width: 860px) { .pad { left: 20px; bottom: 44px; --ps: 128px; } .act { --w: 72px; } .q1 { right: 24px; bottom: 44px; --w: 92px; } .q2 { right: 130px; bottom: 36px; } .q3 { right: 28px; bottom: 152px; } .no { right: 24px; top: 72px; width: 72px; height: 72px; } .tip { bottom: auto; top: var(--sp-4); max-width: 88%; } }
+</style>
+</head>
+<body>
+<main class="tg gw"><h1 class="ui-sr">Drag from the button to aim</h1>
+  <section class="scr" id="scr" aria-label="The game"><canvas aria-hidden="true"></canvas><div class="tip" id="tip" aria-live="polite"></div>
+    <div class="pad" id="pad" tabindex="0" role="application" aria-label="Joystick. Arrow keys walk."><i></i></div>
+    <svg class="ln" aria-hidden="true"><path id="ln" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/></svg>
+    <button class="act q1" type="button" data-a="bolt" aria-label="Bolt"></button><button class="act q2" type="button" data-a="blast" aria-label="Blast"></button><button class="act q3" type="button" data-a="wave" aria-label="Wave"></button>
+    <div class="thumb" id="thumb" hidden></div><div class="no" id="no" hidden><i data-ui-icon="x"></i></div></section></main>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const still = matchMedia('(prefers-reduced-motion: reduce)'), RAD = Math.PI / 180, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const turn = (a) => ((a % 360) + 540) % 360 - 180, rnd = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
+/* small pictures as paths, 1 unit = 1 metre, standing on 0,0 */
+const SPR = {
+  tree: [['stone', 'M-.5 0v-4h1v4z'], ['leaf', 'M-3.6-6.4a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0-7.2 0z']],
+  pine: [['stone', 'M-.4 0v-2h.8v2z'], ['leaf', 'M-3-1.6L0-10.5 3-1.6z']],
+  house: [['wall', 'M-6 0v-6H6v6z'], ['roof', 'M-7.4-6L0-11.4 7.4-6z'], ['ink', 'M-1.2 0v-3.6h2.4V0zM-4.4-2.4v-2h2v2zM2.4-2.4v-2h2v2z']],
+  harbour: [['ink', 'M9-1h.8v-15h-.8z'], ['wall', 'M10.2-15.4L17-4h-6.8z'], ['roof', 'M4-2h15l-3 4H7z'], ['wall', 'M-12 0v-6H0v6z'], ['roof', 'M-13.4-6L-6-11.4 1.4-6z'], ['ink', 'M-7.2 0v-3.6h2.4V0z']],
+  mill: [['wall', 'M-5 0l1.8-15h6.4L5 0z'], ['roof', 'M-3.8-15a3.8 3.8 0 0 1 7.6 0z'], ['ink', 'M-1.2 0v-3.4h2.4V0z'], ['stone', 'M-.5-16l3.4-10 3.4 1.2L2.6-15zM.6-15.4l10 3.4-1.2 3.4L-.4-12.4zM.5-15l-3.4 10-3.4-1.2L-2.6-16zM-.6-15.6l-10-3.4 1.2-3.4L.4-18.6z']],
+  tower: [['wall', 'M-4 0v-19h8V0z'], ['roof', 'M-6-19L0-26l6 7z'], ['ink', 'M-1.2 0v-3.6h2.4V0zM-1-11v-3h2v3z']],
+  light: [['wall', 'M-4.6 0L-3-24h6L4.6 0z'], ['roof', 'M-4.2-6l.4-5h7.6l.4 5zM-3.4-16l.3-4h6.2l.3 4z'], ['gold', 'M-2.4-24v-5h4.8v5z'], ['roof', 'M-3.6-29L0-33l3.6 4z'], ['ink', 'M-1.2 0v-3.6h2.4V0z']],
+  mine: [['stone', 'M-14 0l4-9 6-4 7 1 6 5 5 7z'], ['ink', 'M-4.5 0v-5a4.5 4.5 0 0 1 9 0v5z'], ['road', 'M-5.6 0v-6h1.4v6zM4.2 0v-6h1.4v6zM-6.2-6h12.4v-1.5h-12.4z']],
+  bridge: [['wall', 'M-13 0v-3q13-7 26 0v3h-5q-8-7-16 0z'], ['stone', 'M-13-3q13-7 26 0v1.2q-13-7-26 0z']],
+  post: [['stone', 'M-.3 0v-4h.6v4z'], ['road', 'M-2-4.4h3.4l1 .9-1 .9H-2z']],
+  rock: [['stone', 'M-2 0l.6-1.7L.4-2.2 2-.9 2.3 0z']],
+  chest: [['roof', 'M-1.8 0v-1.5h3.6V0z'], ['gold', 'M-1.8-1.5a1.8 1.2 0 0 1 3.6 0zM-.3-.5v-1.1h.6v1.1z']],
+};
+/* the sign of the goal, the same everywhere: a gold diamond with a star */
+const GOAL = '<svg viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0-17L17 0 0 17-17 0z" fill="var(--gold)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><path d="M0-8l2.4 5 5.4.7-4 3.8 1 5.4L0 4.3-4.8 6.9l1-5.4-4-3.8 5.4-.7z" fill="var(--ink)"/></svg>';
+const YOU = '<svg viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0-16L12 13 0 7-12 13z" fill="var(--you)" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/></svg>';
+function hold(b, down, up) { b.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); b.setPointerCapture(e.pointerId); b.classList.add('on'); down(e); }); for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(t, () => { if (b.classList.contains('on')) { b.classList.remove('on'); up(); } }); b.addEventListener('contextmenu', (e) => e.preventDefault()); }
+/* ---- a training field, seen from above. 1 unit = 1 px at normal size ---- */
+const scr = $('.scr'), cv = $('canvas', scr), g2 = cv.getContext('2d'), FW = 1500, FH = 1000; let W = 1, H = 1, K = 1, C = {}, hero, coins, dolls, fx = [], got = 0, last = 0, dt = 0, keys = {}, onTick = () => {}, onDraw = () => {}; const pad = { x: 0, y: 0 };
+const PATHS = Object.fromEntries(['tree', 'pine', 'rock'].map((k) => [k, SPR[k].map(([c, d]) => [c, new Path2D(d)])])), TREES = (() => { const r = rnd(9), o = []; for (let i = 0; i < 900 && o.length < 90; i++) { const x = r() * FW, y = r() * FH, e = Math.min(x, FW - x) < 150 || Math.min(y, FH - y) < 130; if ((e || r() < .025) && Math.hypot(x - 750, y - 500) > 230 && !o.some((t) => Math.hypot(t.x - x, t.y - y) < 58)) o.push({ x, y, s: r() < .5 ? 'pine' : 'tree' }); } return o; })();
+function colours() { const s = document.createElement('i'); scr.append(s); for (const c of ['sea', 'land', 'wood', 'sand', 'road', 'leaf', 'stone', 'wall', 'roof', 'gold', 'ink', 'paper', 'surface', 'accent', 'bad']) { s.style.color = `var(--${c})`; C[c] = getComputedStyle(s).color; } s.remove(); }
+function size() { const d = Math.min(2, devicePixelRatio || 1); W = scr.clientWidth; H = scr.clientHeight; cv.width = W * d; cv.height = H * d; K = clamp(Math.min(W / 640, H / 440), .72, 1.25); }
+function reset() { hero = { x: 750, y: 540, a: -.4, cx: 750, cy: 500, dash: 0, bob: 0 }; dolls = [{ x: 890, y: 430 }, { x: 620, y: 400 }, { x: 960, y: 640 }].map((d) => ({ ...d, hit: 0 })); coins = [[840, 560], [700, 640], [560, 520], [800, 660], [1010, 520], [900, 740], [500, 660], [620, 780]].map(([x, y]) => ({ x, y })); got = 0; fx = []; count(); }
+function count() { const c = $('.cnt b'); if (c) c.textContent = `${got} of 8`; }
+const float = (x, y, text) => fx.push({ k: 'text', x, y, text, t: 0, d: .8 }), hurt = (d, n) => { d.hit = 1; float(d.x, d.y - 60, `${n}`); }, dash = () => { hero.dash = .22; hero.da = hero.a; fx.push({ k: 'dust', x: hero.x, y: hero.y, a: hero.a, t: 0, d: .4 }); };
+function sword() { fx.push({ k: 'arc', a: hero.a, t: 0, d: .22 }); for (const d of dolls) { const x = d.x - hero.x, y = d.y - hero.y; if (Math.hypot(x, y) < 105 && Math.abs(turn((Math.atan2(y, x) - hero.a) / RAD)) < 75) hurt(d, 10); } }
+const nearest = () => [...dolls].sort((a, b) => Math.hypot(a.x - hero.x, a.y - hero.y) - Math.hypot(b.x - hero.x, b.y - hero.y))[0];
+const free = (x, y) => x > 40 && x < FW - 40 && y > 60 && y < FH - 20 && !TREES.some((t) => Math.hypot(t.x - x, t.y - y) < 24) && !dolls.some((t) => Math.hypot(t.x - x, t.y - y) < 32);
+function step() {
+  let x = pad.x, y = pad.y; const n = Math.hypot(x, y); if (n > .1) hero.a = Math.atan2(y, x); let v = n > .1 ? 230 * Math.min(1, n) : 0, a = hero.a; if (hero.dash > 0) { hero.dash -= dt; v = 900; a = hero.da; }
+  if (v) { const q = v * dt, X = hero.x + Math.cos(a) * q, Y = hero.y + Math.sin(a) * q; if (free(X, Y)) { hero.x = X; hero.y = Y; } else if (free(X, hero.y)) hero.x = X; else if (free(hero.x, Y)) hero.y = Y; hero.bob += q / 18; }
+  coins = coins.filter((c) => { if (Math.hypot(c.x - hero.x, c.y - hero.y) > 34) return true; got++; count(); float(c.x, c.y - 24, '+1'); if (got === 8) ui.say('All eight coins'); return false; });
+  if (!coins.length && got === 8 && !fx.length) coins = [[840, 560], [700, 640], [560, 520], [800, 660], [1010, 520], [900, 740], [500, 660], [620, 780]].map(([x, y]) => ({ x, y })), got = 0;
+  for (const d of dolls) d.hit = Math.max(0, d.hit - dt * 3); for (const f of fx) f.t += dt; fx = fx.filter((f) => f.t < f.d); const e = Math.min(1, dt * 8); hero.cx += (hero.x - hero.cx) * e; hero.cy += (hero.y - 20 - hero.cy) * e;
+}
+const spr = (s, k) => { g2.scale(k, k); for (const [c, p] of PATHS[s]) { g2.fillStyle = C[c]; g2.fill(p); } }, at = (x, y, f) => { g2.save(); g2.translate(x, y); f(); g2.restore(); }, round = (x, y, w, h, r, c) => { g2.beginPath(); g2.roundRect(x, y, w, h, r); g2.fillStyle = c; g2.fill(); };
+const blob = (x, y, r) => { g2.globalAlpha = .22; g2.fillStyle = C.ink; g2.beginPath(); g2.ellipse(x, y, r, r * .32, 0, 0, 7); g2.fill(); g2.globalAlpha = 1; };
+function person() { const b = Math.abs(Math.sin(hero.bob)) * 5; blob(0, 2, 24); g2.beginPath(); g2.roundRect(-21, -50 - b, 42, 52, [21, 21, 9, 9]); g2.fillStyle = C.accent; g2.fill(); g2.lineWidth = 3; g2.strokeStyle = C.paper; g2.stroke(); const ex = Math.cos(hero.a) * 9, ey = Math.sin(hero.a) * 5; if (Math.sin(hero.a) > -.75) { g2.fillStyle = C.paper; for (const s of [-6, 6]) { g2.beginPath(); g2.arc(ex + s, -30 - b + ey, 4, 0, 7); g2.fill(); } } if (hero.shield > 0) { g2.beginPath(); g2.arc(0, -24, 42, 0, 7); g2.strokeStyle = C.paper; g2.lineWidth = 6; g2.stroke(); g2.globalAlpha = .25; g2.fillStyle = C.accent; g2.fill(); g2.globalAlpha = 1; } }
+function doll(d) { blob(0, 2, 22); g2.rotate(Math.sin(d.hit * 18) * d.hit * .22); g2.fillStyle = C.stone; g2.fillRect(-4, -26, 8, 28); round(-30, -46, 60, 8, 4, C.stone); round(-16, -66, 32, 44, 10, C.sand); g2.lineWidth = 3; g2.strokeStyle = C.ink; g2.stroke(); g2.beginPath(); g2.arc(0, -44, 8, 0, 7); g2.fillStyle = C.roof; g2.fill(); }
+function draw() {
+  const d = cv.width / W; g2.setTransform(d, 0, 0, d, 0, 0); g2.fillStyle = C.wood; g2.fillRect(0, 0, W, H); const mx = W / 2 / K, my = H / 2 / K, cx = clamp(hero.cx, mx - 60, FW - mx + 60), cy = clamp(hero.cy, my - 60, FH - my + 60); hero.sx = W / 2 + (hero.x - cx) * K; hero.sy = H / 2 + (hero.y - cy) * K; g2.translate(W / 2 - cx * K, H / 2 - cy * K); g2.scale(K, K);
+  round(60, 60, FW - 120, FH - 120, 160, C.land); g2.fillStyle = C.road; g2.beginPath(); g2.ellipse(770, 540, 330, 220, 0, 0, 7); g2.fill(); onDraw('ground');
+  for (const c of coins) { blob(c.x, c.y + 2, 9); g2.beginPath(); g2.arc(c.x, c.y - 12 + (still.matches ? 0 : Math.sin(last / 300 + c.x) * 2), 10, 0, 7); g2.fillStyle = C.gold; g2.fill(); g2.lineWidth = 2.5; g2.strokeStyle = C.ink; g2.stroke(); }
+  for (const f of fx) if (f.k === 'dust') { g2.globalAlpha = 1 - f.t / f.d; g2.fillStyle = C.paper; for (let i = 0; i < 6; i++) { g2.beginPath(); g2.arc(f.x + Math.cos(f.a) * i * 26, f.y - 6 + Math.sin(f.a) * i * 26, 12 - i, 0, 7); g2.fill(); } g2.globalAlpha = 1; }
+  const L = [...TREES.map((t) => [t.y, () => at(t.x, t.y, () => spr(t.s, 7.5))]), ...dolls.map((t) => [t.y, () => at(t.x, t.y, () => doll(t))]), [hero.y, () => at(hero.x, hero.y, person)]].sort((a, b) => a[0] - b[0]); for (const [, f] of L) f();
+  for (const f of fx) { const p = f.t / f.d; if (f.k === 'arc') { g2.beginPath(); const a = f.a - 1.3 + p * 2.6; g2.arc(hero.x, hero.y - 22, 78, a - .9, a); g2.lineWidth = 16 * (1 - p) + 4; g2.lineCap = 'round'; g2.strokeStyle = C.paper; g2.stroke(); } if (f.k === 'text') { g2.globalAlpha = 1 - p * p; g2.font = `700 24px ${getComputedStyle(scr).fontFamily}`; g2.textAlign = 'center'; g2.lineWidth = 5; g2.strokeStyle = C.paper; g2.lineJoin = 'round'; g2.strokeText(f.text, f.x, f.y - p * 26); g2.fillStyle = C.ink; g2.fillText(f.text, f.x, f.y - p * 26); g2.globalAlpha = 1; } }
+  onDraw('top');
+}
+function loop(now) { dt = Math.min(50, now - (last || now)) / 1000; last = now; if (!hf.paused && hero) { onTick(dt, now); step(); draw(); } requestAnimationFrame(loop); }
+const KEY = { w: 'ArrowUp', a: 'ArrowLeft', s: 'ArrowDown', d: 'ArrowRight' };
+addEventListener('blur', () => { keys = {}; }); new ResizeObserver(size).observe(scr); hf.on('theme', () => requestAnimationFrame(colours)); document.fonts?.ready.then(colours);
+const IC = {
+  sword: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 2l-1 6-9.5 9.5-4-4L16 4zM4 13.5l6.5 6.5-1.5 1.5-2-2L4.5 22 2 19.5 4.5 17l-2-2z"/></svg>',
+  dash: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 4l9 8-9 8v-5H8V9h5zM2 9h4v2H2zM1 13h5v2H1z"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg>',
+  heal: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 1L4 14h7l-2 9 11-14h-7z"/></svg>',
+  storm: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 13a4.5 4.5 0 0 1 0-9 6 6 0 0 1 11 2 3.5 3.5 0 0 1 0 7h-3l1-2.5-5 .5-1 2zM12 12l-4 6h3l-1 5 5-7h-3l2-4z"/></svg>',
+  blast: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l2.5 6L20 4l-2 6 5 2-5 2 2 6-5.5-3L12 23l-2.5-6L4 20l2-6-5-2 5-2-2-6 5.5 3z"/></svg>',
+  wave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6M9 6c2 4 2 8 0 12M15 3c4 6 4 12 0 18"/></svg>',
+  knife: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c0 6-4 11-9 14l-5-5C11 6 16 2 22 2zM7 12.5l4.5 4.5-2 1L4 23l-3-3 5-5.5z"/></svg>',
+  potion: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 1h8v3h-1v4.5l5 8.5c1.5 3-.5 6-3.5 6h-9C4.5 23 2.5 20 4 17l5-8.5V4H8z"/></svg>' };
+/* ---- the stick: distance from the middle is speed, the rim is full speed ---- */
+const padEl = $('.pad'), knob = $('.pad i'); let held = null;
+function lean(dx, dy, R) { const d = Math.hypot(dx, dy), n = Math.min(1, d / R); pad.x = d ? dx / d * n : 0; pad.y = d ? dy / d * n : 0; if (n < .1) pad.x = pad.y = 0; knob.style.transform = `translate(${(d ? dx / d * n * R : 0).toFixed(1)}px, ${(d ? dy / d * n * R : 0).toFixed(1)}px)`; }
+const reach = () => padEl.offsetWidth * .34;
+/* keys move the same knob, so you see what the stick does */
+function byKeys() { const x = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), y = (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0); if (held) return; if (x || y || byKeys.on) { padEl.classList.toggle('on', !!(x || y)); lean(x * 999, y * 999, reach()); byKeys.on = x || y; } }
+document.addEventListener('keydown', (e) => { const k = KEY[e.key.toLowerCase()] || e.key; if (e.metaKey || e.ctrlKey || e.altKey || !k.startsWith('Arrow') || e.target.closest?.('.ui-segment') || window.aiming?.()) return; e.preventDefault(); keys[k] = 1; byKeys(); });
+document.addEventListener('keyup', (e) => { const k = KEY[e.key.toLowerCase()] || e.key; if (keys[k]) { delete keys[k]; byKeys(); } }); addEventListener('blur', () => { keys = {}; byKeys(); });
+/* a button acts when the finger comes down: in a game, waiting for it to leave feels late */
+function act(b, f) { hold(b, () => { f(); navigator.vibrate?.(8); }, () => {}); b.addEventListener('click', (e) => { if (e.detail === 0) { f(); b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 120); } }); }
+const A = { bolt: { n: 'Bolt', cool: 2.5, r: 300 }, blast: { n: 'Blast', cool: 5, r: 260 }, wave: { n: 'Wave', cool: 4, r: 170 } }, tip = $('#tip'), no = $('#no'), th = $('#thumb'), ln = $('#ln'), HINT = 'Drag from a button to aim. Let go to fire'; let aim = null;
+$('[data-a=bolt]').innerHTML = IC.bolt; $('[data-a=blast]').innerHTML = IC.blast; $('[data-a=wave]').innerHTML = IC.wave; for (const k in A) { A[k].left = 0; A[k].el = $(`[data-a=${k}]`); }
+/* the stick */
+padEl.addEventListener('pointerdown', (e) => { if (e.button || held) return; e.preventDefault(); padEl.setPointerCapture(e.pointerId); held = e.pointerId; padEl.classList.add('on'); mv(e); });
+const mv = (e) => { if (e.pointerId !== held) return; const r = padEl.getBoundingClientRect(); lean(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2, reach()); };
+padEl.addEventListener('pointermove', mv); for (const t of ['pointerup', 'pointercancel']) padEl.addEventListener(t, (e) => { if (e.pointerId !== held) return; held = null; padEl.classList.remove('on'); lean(0, 0, 1); });
+/* aiming: a = direction, f = 0..1 how far; a short press fires at the nearest target by itself */
+const auto = (k) => { const d = nearest(); return { a: Math.atan2(d.y - hero.y, d.x - hero.x), f: Math.min(1, Math.hypot(d.x - hero.x, d.y - hero.y) / A[k].r) }; };
+function begin(k, by) { const s = A[k]; if (s.left > 0) { s.el.animate([{ translate: '-6px' }, { translate: '6px' }, { translate: '0' }], 180); ui.say(`${s.n}, ${Math.ceil(s.left)} ${s.left <= 1 ? 'second' : 'seconds'} left`); return false; } aim = { k, by, ...auto(k), moved: false, cancel: false }; s.el.classList.add('on'); no.hidden = false; tell(); return true; }
+function tell() { const t = !aim ? HINT : aim.demo ? HINT : aim.cancel ? 'Let go to cancel' : aim.by === 'keys' ? 'Arrows turn, Enter fires, Escape cancels' : aim.moved ? 'Let go to fire' : 'Drag to aim, or let go for the nearest'; if (tip.textContent !== t) tip.textContent = t; no.classList.toggle('hot', !!aim?.cancel); }
+function end(fire) { if (!aim) return; const { k, a, f } = aim, s = A[k]; s.el.classList.remove('on'); no.hidden = true; th.hidden = true; ln.setAttribute('d', ''); const go = fire && !aim.cancel; aim = null; tell(); if (!go) return ui.say('Cancelled'); s.left = s.cool; hero.a = a; fx.push({ k: 'shot', s: k, x: hero.x, y: hero.y, a, f, t: 0, d: k === 'bolt' ? .3 : .45 }); }
+const at2 = (e) => { const r = scr.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, mid = (el) => [el.offsetLeft + el.offsetWidth / 2, el.offsetTop + el.offsetHeight / 2];
+function finger(x, y, [bx, by]) { th.hidden = false; th.style.transform = `translate(${x}px, ${y}px)`; ln.setAttribute('d', `M${bx} ${by}L${x} ${y}`); }
+$$('.act').forEach((b) => { const k = b.dataset.a; b.addEventListener('contextmenu', (e) => e.preventDefault());
+  b.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); if (aim?.demo) end(false); if (aim || !begin(k, e.pointerId)) return; b.setPointerCapture(e.pointerId); });
+  b.addEventListener('pointermove', (e) => { if (aim?.by !== e.pointerId) return; const [x, y] = at2(e), c = mid(b), dx = x - c[0], dy = y - c[1], d = Math.hypot(dx, dy); if (d < 14 && !aim.moved) return; aim.moved = true; finger(x, y, c); if (d < 14) Object.assign(aim, auto(k)); else { aim.a = Math.atan2(dy, dx); aim.f = clamp(d / 110, .15, 1); } const n = mid(no); aim.cancel = Math.hypot(x - n[0], y - n[1]) < no.offsetWidth * .75; tell(); });
+  b.addEventListener('pointerup', (e) => { if (aim?.by === e.pointerId) end(true); }); b.addEventListener('pointercancel', (e) => { if (aim?.by === e.pointerId) end(false); });
+  b.addEventListener('click', (e) => { if (e.detail === 0 && !aim) begin(k, 'keys'); }); });
+window.aiming = () => aim?.by === 'keys';
+document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; const k = { 1: 'bolt', 2: 'blast', 3: 'wave' }[e.key]; if (aim?.demo) end(false); if (k && !e.repeat) { if (aim?.k === k) end(true); else { if (aim) end(false); begin(k, 'keys'); } return; } if (aim?.by !== 'keys') return;
+  const s = e.shiftKey ? 15 : 5; if (e.key === 'ArrowLeft') aim.a -= s * RAD; else if (e.key === 'ArrowRight') aim.a += s * RAD; else if (e.key === 'ArrowUp') aim.f = Math.min(1, aim.f + .08); else if (e.key === 'ArrowDown') aim.f = Math.max(.15, aim.f - .08); else if (e.key === 'Enter' || e.key === ' ') end(true); else if (e.key === 'Escape') end(false); else return; e.preventDefault(); e.stopImmediatePropagation(); }, true);
+/* what will be hit is drawn on the ground before anything happens */
+const reachOf = (k, x, y, a, f, d) => { const px = d.x - x, py = d.y - y, q = Math.hypot(px, py), w = Math.abs(turn((Math.atan2(py, px) - a) / RAD)); return k === 'bolt' ? q < A.bolt.r + 20 && w < 90 && q * Math.sin(w * RAD) < 34 : k === 'wave' ? q < A.wave.r + 20 && w < 38 : Math.hypot(d.x - x - Math.cos(a) * A.blast.r * f, d.y - y - Math.sin(a) * A.blast.r * f) < 82; };
+function shape(k, x, y, a, f) { g2.beginPath(); if (k === 'bolt') { const c = Math.cos(a), s = Math.sin(a), r = A.bolt.r, w = 15; const P = [[28, -w], [r - 34, -w], [r - 34, -w * 2.1], [r, 0], [r - 34, w * 2.1], [r - 34, w], [28, w]]; for (const [u, v] of P) g2.lineTo(x + c * u - s * v, y + s * u + c * v); g2.closePath(); } if (k === 'wave') { g2.moveTo(x, y); g2.arc(x, y, A.wave.r, a - 34 * RAD, a + 34 * RAD); g2.closePath(); } if (k === 'blast') g2.arc(x + Math.cos(a) * A.blast.r * f, y + Math.sin(a) * A.blast.r * f, 74, 0, 7); }
+onDraw = (l) => {
+  if (l === 'ground' && aim) { const c = aim.cancel ? C.bad : C.accent; if (aim.k === 'blast') { g2.beginPath(); g2.arc(hero.x, hero.y, A.blast.r, 0, 7); g2.lineWidth = 3; g2.strokeStyle = c; g2.stroke(); } shape(aim.k, hero.x, hero.y, aim.a, aim.f); g2.globalAlpha = .45; g2.fillStyle = c; g2.fill(); g2.globalAlpha = 1; g2.lineWidth = 4; g2.strokeStyle = c; g2.stroke(); }
+  if (l === 'top') { if (aim && !aim.cancel) for (const d of dolls) if (reachOf(aim.k, hero.x, hero.y, aim.a, aim.f, d)) { g2.beginPath(); g2.roundRect(d.x - 38, d.y - 76, 76, 86, 16); g2.lineWidth = 5; g2.strokeStyle = C.accent; g2.stroke(); }
+    for (const f of fx) if (f.k === 'shot') { const p = f.t / f.d; if (!f.hit && p > .5) { f.hit = 1; for (const d of dolls) if (reachOf(f.s, f.x, f.y, f.a, f.f, d)) hurt(d, { bolt: 25, blast: 40, wave: 20 }[f.s]); } g2.lineWidth = 4; g2.strokeStyle = C.ink; g2.fillStyle = C.gold; if (f.s === 'bolt') { g2.beginPath(); g2.arc(f.x + Math.cos(f.a) * A.bolt.r * p, f.y - 20 + Math.sin(f.a) * A.bolt.r * p, 14, 0, 7); g2.fill(); g2.stroke(); } else { g2.globalAlpha = 1 - p; shape(f.s, f.x, f.y, f.a, f.f); g2.fill(); g2.globalAlpha = 1; } } }
+};
+onTick = (t) => { for (const k in A) { const s = A[k]; if (s.left > 0) { s.left = Math.max(0, s.left - t); if (!s.left) navigator.vibrate?.(12); } s.el.style.setProperty('--p', (s.left / s.cool).toFixed(4)); } if (aim && !aim.moved && aim.by !== 'keys' && !aim.demo) Object.assign(aim, auto(aim.k)); if (aim) hero.a = aim.a; };
+/* a still example until the first press */
+function demo(k, dx, dy, cancel) { requestAnimationFrame(() => { const b = A[k].el, c = mid(b); aim = { k, by: 'demo', demo: !cancel, a: Math.atan2(dy, dx), f: Math.min(1, Math.hypot(dx, dy) / 110), moved: true, cancel }; b.classList.add('on'); no.hidden = false; const n = mid(no); cancel ? finger(...n, c) : finger(c[0] + dx, c[1] + dy, c); tell(); }); }
+scr.addEventListener('pointerdown', () => { if (aim?.by === 'demo') end(false); }, true);
+document.addEventListener('ui:state', () => { colours(); size(); reset(); coins = []; const s = ui.state; tell(); if (s === 'default') demo('bolt', ...(innerWidth > 860 ? [-125, -135] : [-85, -92])); if (s === 'cancel') demo('bolt', -60, -70, true); if (s === 'choose-a-spot') demo('blast', 40, -80); if (s === 'cooling-down') { A.bolt.left = 2.4; A.blast.left = 3; } });
+coins = [{}]; requestAnimationFrame(loop);
+</script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dual timeline</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+main { max-width: 1320px; margin: 0 auto; padding: var(--sp-6); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin-bottom: var(--sp-4); }
+.bar .end { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); min-width: 0; }
+.count { font-size: var(--fs-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.now { min-width: 0; }
+.tl { --head: 104px; position: relative; display: grid; grid-template-columns: var(--head) minmax(0, 1fr); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.tl-heads { border-right: 1px solid var(--line); }
+.tl-heads > * { display: flex; align-items: center; padding: 0 var(--sp-3); font-size: var(--fs-13); border-top: 1px solid var(--line); box-sizing: border-box; }
+.tl-heads > :first-child { border-top: 0; }
+.tl-heads .lane { font-weight: var(--fw-medium); }
+.tl-view { grid-column: 2; position: relative; min-width: 0; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: pan-y; border-radius: 0 var(--r-lg) var(--r-lg) 0; }
+.ruler { position: relative; height: 36px; box-sizing: border-box; background: var(--surface-2); border-bottom: 1px solid var(--line); cursor: pointer; }
+.ruler svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ruler path { fill: none; stroke: var(--text-muted); stroke-width: 1; }
+.ruler span { position: absolute; top: 4px; padding-left: 5px; font-size: var(--fs-12); line-height: 16px; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lanes { position: relative; cursor: grab; }
+.lanes.is-drag { cursor: grabbing; }
+.lanes canvas { display: block; width: 100%; }
+.clipname { position: absolute; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-12); line-height: 18px; padding: 0 6px; border-radius: 4px; background: var(--surface); color: var(--text); pointer-events: none; }
+.ph { position: absolute; top: 0; bottom: 0; width: 0; z-index: 3; pointer-events: none; }
+.ph::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--text); }
+.ph button { all: unset; position: absolute; left: -12px; top: 0; width: 24px; height: 36px; pointer-events: auto; cursor: ew-resize; touch-action: none; }
+.ph button::before { content: ""; position: absolute; left: 5px; bottom: 0; width: 14px; height: 14px; background: var(--text); clip-path: polygon(0 0, 100% 0, 100% 50%, 50% 100%, 0 50%); }
+.ph button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
+@media (max-width: 639px) {
+  main { padding: var(--sp-4); }
+  .tl { --head: 0px; }
+  .tl-heads { display: none; }
+  .tl-view { border-radius: var(--r-lg); }
+}
+.cap { display: flex; justify-content: space-between; gap: var(--sp-3); margin: 0 0 var(--sp-2); font-size: var(--fs-13); }
+.cap b { font-weight: var(--fw-strong); }
+.whole { margin-bottom: var(--sp-6); }
+#all .tl-view, #near .tl-view { border-radius: var(--r-lg); }
+.tl { --head: 0px; } .tl-heads { display: none; }
+#near .ph button { display: none; }
+#near .ph::before { width: 3px; background: var(--accent); }
+#near .lanes { cursor: ew-resize; }
+.win { position: absolute; top: 0; bottom: 0; z-index: 2; border: 2px solid var(--accent); border-radius: 4px; box-sizing: border-box; pointer-events: none; min-width: 10px; transform: translateX(-50%); }
+#all .ph::before, #all .ph button { visibility: hidden; }
+#all .tl-view { cursor: pointer; } #all .lanes { cursor: pointer; }
+#all .ph { visibility: visible !important; }
+</style>
+</head>
+<body>
+<main>
+<h1 class="ui-sr">Webinar recording, 48 minutes</h1>
+  <div class="bar"><button class="ui-btn ui-btn--primary ui-btn--lg" id="play"></button><span class="count" id="count"></span><span class="now ui-muted ui-truncate" id="now"></span></div>
+  <section class="whole" aria-label="Whole recording"><p class="cap"><b>Whole recording</b><span class="ui-muted">48 min</span></p><div id="all"></div></section>
+  <section aria-label="Close up"><p class="cap"><b>Close up</b><span class="ui-muted" id="span"></span></p><div id="near"></div></section>
+</main>
+<script>
+/* ---- the recording all options share: a customer webinar of 48 minutes. The picture and the sound wave are drawn here, no files are loaded ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const DUR = 2880, FPS = 25, BPM = 96, BEAT = 60 / BPM, PHONE = matchMedia('(max-width: 639px)');
+const CLIPS = [[0, 84, 'Opening titles', 'title'], [84, 412, 'Welcome', 'talk'], [412, 1130, 'What is new', 'slides'], [1130, 1936, 'Demo: orders and returns', 'screen'], [1936, 2010, 'Break', 'title'], [2010, 2730, 'Questions', 'faces'], [2730, 2880, 'Closing titles', 'title']];
+const MUSIC = [[0, 96, 'Opening music'], [1928, 2018, 'Break music'], [2722, 2880, 'Closing music']];
+const two = (n) => String(n).padStart(2, '0'), clipAt = (t) => CLIPS.find((c) => t < c[1]) || CLIPS.at(-1);
+/* the same moment in three kinds of time */
+function say(t, mode = 'clock', fine = 0) {
+  t = clamp(t, 0, DUR);
+  if (mode === 'frames') { const f = Math.round(t * FPS), s = Math.floor(f / FPS); return `${two(Math.floor(s / 3600))}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}:${two(f % FPS)}`; }
+  if (mode === 'bars') { const b = Math.floor(t / BEAT + 1e-6); return `${Math.floor(b / 4) + 1}.${(b % 4) + 1}`; }
+  const u = 10 ** fine, n = Math.round(t * u), s = Math.floor(n / u), h = Math.floor(s / 3600);
+  return `${h ? h + ':' + two(Math.floor(s / 60) % 60) : Math.floor(s / 60)}:${two(s % 60)}${fine ? '.' + String(n % u).padStart(fine, '0') : ''}`;
+}
+const words = (t) => { const s = Math.round(t), m = Math.floor(s / 60); return [m && `${m} minute${m > 1 ? 's' : ''}`, (s % 60 || !m) && `${s % 60} second${s % 60 === 1 ? '' : 's'}`].filter(Boolean).join(' '); };
+/* 24:18, 2418, 24m, +10 or -10 (seconds); 00:24:18:10 with frames; 13 or 13.2 with bars */
+function read(text, mode, from) {
+  const s = text.trim().toLowerCase().replace(',', '.'); if (!s) return null; let m;
+  if ((m = s.match(/^([+-])\s*(\d+(?:\.\d+)?)$/))) return clamp(from + (m[1] === '-' ? -1 : 1) * m[2] * (mode === 'frames' ? 1 / FPS : mode === 'bars' ? 4 * BEAT : 1), 0, DUR);
+  if (mode === 'bars') { m = s.match(/^(\d+)(?:\.([1-4]))?$/); return m && +m[1] ? check(((m[1] - 1) * 4 + ((m[2] || 1) - 1)) * BEAT) : null; }
+  if ((m = s.match(/^(\d+)\s*m(?:in)?$/))) return check(m[1] * 60);
+  let p = s.split(':'); if (p.length === 1 && /^\d{3,8}$/.test(s)) p = s.padStart(s.length + (s.length % 2), '0').match(/../g);
+  if (p.some((x) => !/^\d+(\.\d+)?$/.test(x)) || p.length > 4) return null; p = p.map(Number);
+  let f = 0; if (mode === 'frames' && p.length === 4) { f = p.pop(); if (f >= FPS) return null; } if (p.length > 3) return null;
+  return check(p.reduce((a, x) => a * 60 + x, 0) + f / FPS);
+  function check(t) { return t <= DUR ? t : null; }
+}
+/* colours for the canvas, read from the theme */
+const ink = {}; const probe = document.createElement('i'); probe.hidden = true; document.body.append(probe);
+const col = (c) => (ink[c] ??= (probe.style.color = '', probe.style.color = c, getComputedStyle(probe).color)), mix = (a, p, b = 'var(--surface)') => col(`color-mix(in oklab, ${a} ${p}%, ${b})`);
+const noise = (n) => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }, soft = (x) => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return noise(i) * (1 - u) + noise(i + 1) * u; };
+const talk = (t) => { const c = clipAt(t); if (c[3] === 'title') return 0.02; const quiet = soft(t / 7) < 0.28 || soft(t / 1.7 + 90) < 0.22 ? 0.12 : 1; return quiet * (0.25 + 0.75 * soft(t * 4)) * (0.55 + 0.45 * noise(Math.floor(t * 40))); };
+function frame(g, kind, t, x, y, w, h) {
+  const box = (c, a, b, d, e, r = 0) => { g.fillStyle = c; g.beginPath(); g.roundRect(x + a * w, y + b * h, d * w, e * h, r); g.fill(); }, dot = (c, a, b, r) => { g.fillStyle = c; g.beginPath(); g.arc(x + a * w, y + b * h, r * h, 0, 7); g.fill(); };
+  const deep = mix('var(--accent)', 78, 'var(--text)'), mid = mix('var(--accent)', 45), pale = mix('var(--accent)', 14), line = mix('var(--text)', 26), paper = col('var(--surface)');
+  g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+  if (kind === 'title') { box(deep, 0, 0, 1, 1); box(paper, 0.26, 0.4, 0.48, 0.09, 1); box(mid, 0.34, 0.56, 0.32, 0.06, 1); }
+  else if (kind === 'talk') { const s = (noise(Math.floor(t / 9)) - 0.5) * 0.12; box(pale, 0, 0, 1, 1); box(mix('var(--accent)', 24), 0.68, 0.12, 0.2, 0.42, 1); dot(deep, 0.42 + s, 0.4, 0.17); g.fillStyle = mid; g.beginPath(); g.ellipse(x + (0.42 + s) * w, y + 1.04 * h, 0.24 * w, 0.42 * h, 0, 0, 7); g.fill(); }
+  else if (kind === 'faces') { box(pale, 0, 0, 1, 1); box(paper, 0.495, 0, 0.012, 1); const who = Math.floor(t / 45) % 2; [0.25, 0.75].forEach((a, i) => { dot(i === who ? deep : mid, a, 0.42, 0.15); g.fillStyle = i === who ? deep : mid; g.beginPath(); g.ellipse(x + a * w, y + 1.04 * h, 0.17 * w, 0.36 * h, 0, 0, 7); g.fill(); }); }
+  else if (kind === 'slides') { const n = Math.floor(t / 48); box(mix('var(--accent)', 6), 0, 0, 1, 1); box(deep, 0.1, 0.14, 0.3 + noise(n) * 0.3, 0.09, 1); if (n % 3 === 0) for (let i = 0; i < 5; i++) { const q = 0.16 + noise(n * 9 + i) * 0.38; box(mid, 0.12 + i * 0.16, 0.86 - q, 0.1, q, 1); } else if (n % 3 === 1) for (let i = 0; i < 4; i++) box(line, 0.1, 0.36 + i * 0.14, 0.4 + noise(n * 7 + i) * 0.38, 0.055, 1); else { dot(mid, 0.68, 0.6, 0.24); for (let i = 0; i < 3; i++) box(line, 0.1, 0.42 + i * 0.16, 0.3, 0.055, 1); } }
+  else { const n = Math.floor(t / 14) % 5; box(paper, 0, 0, 1, 1); box(mix('var(--accent)', 30), 0, 0, 0.16, 1); for (let i = 0; i < 5; i++) { box(i === n ? mid : mix('var(--text)', 9), 0.23, 0.12 + i * 0.165, 0.7, 0.11, 1); } }
+  g.restore();
+}
+/* ---- the time line: a view (a to b, in seconds) and a play line. Rulers, lanes and everything else follow from those ---- */
+const STEPS = { clock: [0.1, 0.2, 0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600], frames: [1, 5, 25, 50, 125, 250, 375, 750, 1500, 3000, 7500, 15000].map((f) => f / FPS), bars: [1, 4, 8, 16, 32, 64, 128, 256, 512, 1024].map((b) => b * BEAT) };
+const PARTS = { clock: { 0.1: 1, 0.2: 2, 0.5: 5, 1: 5, 2: 4, 5: 5, 10: 5, 15: 3, 30: 6, 60: 6, 120: 4, 300: 5, 600: 5 }, frames: {}, bars: {} };
+function timeline(root, o = {}) {
+  const T = { a: 0, b: DUR, t: 0, on: false, min: 1, rulers: ['clock'], lanes: ['Picture', 'Voice'], ...o }, fns = [], H = () => (o.heights || (PHONE.matches ? [92, 88, 52] : [112, 104, 60]));
+  root.classList.add('tl');
+  root.innerHTML = `<div class="tl-heads" aria-hidden="${o.headRulers ? 'false' : 'true'}"></div><div class="tl-view"><div class="rulers"></div><div class="slot"></div><div class="lanes"><canvas></canvas><div class="names" aria-hidden="true"></div></div><div class="ph"><button type="button" role="slider" aria-label="Play line" aria-valuemin="0" aria-valuemax="${DUR}"></button></div></div>`;
+  const heads = $('.tl-heads', root), view = $('.tl-view', root), rul = $('.rulers', root), lanes = $('.lanes', root), cv = $('canvas', root), g = cv.getContext('2d'), ph = $('.ph', root), hand = $('.ph button', root), names = $('.names', root);
+  let W = 1, dirty = false, shown = '';
+  T.root = root; T.view = view; T.slot = $('.slot', root); T.W = () => W; T.x = (t) => ((t - T.a) / (T.b - T.a)) * W; T.at = (x) => T.a + (x / W) * (T.b - T.a); T.onchange = (f) => { fns.push(f); return T; };
+  T.ask = () => { if (!dirty) { dirty = true; requestAnimationFrame(() => { dirty = false; draw(); }); } };
+  T.show = (a, b) => { const s = clamp(b - a, T.min, DUR); a = clamp(b - a < T.min ? (a + b) / 2 - s / 2 : a, 0, DUR - s); T.a = a; T.b = a + s; T.ask(); };
+  T.pan = (d) => T.show(T.a + d, T.b + d);
+  /* the moment under "at" stays where it is on the screen */
+  T.zoom = (f, at) => { at ??= T.t >= T.a && T.t <= T.b ? T.t : (T.a + T.b) / 2; const s = clamp((T.b - T.a) / f, T.min, DUR), k = (at - T.a) / (T.b - T.a); T.show(at - k * s, at - k * s + s); };
+  T.go = (t, { see = true } = {}) => { T.t = clamp(t, 0, DUR); if (T.on) { t0 = performance.now(); p0 = T.t; } if (see && (T.t < T.a || T.t > T.b)) { const s = T.b - T.a; T.show(T.t - s / 2, T.t + s / 2); } T.ask(); };
+  let t0 = 0, p0 = 0;
+  const run = () => { if (!T.on) return; T.t = p0 + (performance.now() - t0) / 1000; if (T.t >= DUR) { T.t = DUR; T.stop(); } const s = T.b - T.a; if (!T.hold && !o.centre && (T.t > T.b - s * 0.04 || T.t < T.a)) T.show(T.t - s * 0.1, T.t + s * 0.9); T.ask(); requestAnimationFrame(run); };
+  T.play = () => { if (T.t >= DUR) T.t = 0; T.on = true; t0 = performance.now(); p0 = T.t; run(); T.ask(); T.onplay?.(); }; T.stop = () => { T.on = false; T.ask(); T.onplay?.(); }; T.toggle = () => (T.on ? T.stop() : T.play());
+  hf.on('pause', () => T.on && T.stop());
+  function setHeads() { heads.innerHTML = T.rulers.map((m) => o.headRulers ? o.headRulers(m) : '<div class="r" style="height:36px"></div>').join('') + (o.slotHead || '') + T.lanes.map((n, i) => `<div class="lane" style="height:${H()[i]}px">${n}</div>`).join(''); rul.innerHTML = T.rulers.map((m) => `<div class="ruler" data-mode="${m}"></div>`).join(''); }
+  T.setRulers = (r) => { T.rulers = r; setHeads(); T.ask(); };
+  function ruler(el, m) {
+    const px = W / (T.b - T.a), need = { clock: 78, frames: 104, bars: 64 }[m], big = STEPS[m].find((s) => s * px >= need) || STEPS[m].at(-1), n = PARTS[m][big] || (m === 'frames' ? { 0.04: 1, 0.2: 5, 1: 5, 2: 4, 5: 5, 10: 5, 15: 3, 30: 6, 60: 6, 120: 4, 300: 5, 600: 4 }[+big.toFixed(2)] || 5 : 4), small = big / n; let d = '', h = ''; const E = el.clientHeight - 1;
+    for (let i = Math.floor(T.a / small); i * small <= T.b + 1e-6; i++) { const t = i * small, x = Math.round(T.x(t)) + 0.5, main = i % n === 0; if (t > DUR + 1e-6) break; if (t < -1e-6) continue; d += `M${x} ${main ? E - 29 : E - 7}V${E}`; if (main && x > -need && x < W - 8) h += `<span style="left:${x}px">${m === 'bars' ? (big < 4 * BEAT ? say(t, m) : Math.round(t / BEAT / 4) + 1) : say(t, m, big < 1 ? 1 : 0)}</span>`; }
+    el.innerHTML = `<svg aria-hidden="true"><path d="${d}"/></svg>${h}`;
+  }
+  function paint() {
+    const h = H(), R = devicePixelRatio || 1, all = h.slice(0, T.lanes.length).reduce((a, b) => a + b, 0); if (cv.width !== Math.round(W * R) || cv.height !== Math.round(all * R)) { cv.width = Math.round(W * R); cv.height = Math.round(all * R); cv.style.height = all + 'px'; }
+    g.setTransform(R, 0, 0, R, 0, 0); g.clearRect(0, 0, W, all); let y = 0, label = '';
+    const tag = (t, a, b, top) => { const x = Math.max(T.x(a), 0) + 6, w = Math.min(T.x(b), W) - x - 6; if (w > 44) label += `<span class="clipname" style="left:${x}px;top:${top}px;max-width:${Math.min(w, 240)}px">${t}</span>`; };
+    T.lanes.forEach((lane, i) => {
+      const hh = h[i]; if (i) { g.fillStyle = mix('var(--text)', 14); g.fillRect(0, y, W, 1); }
+      const top = y + 6, ih = hh - 12;
+      if (lane === 'Picture') CLIPS.forEach(([a, b, name, kind]) => { const x0 = T.x(a) + 1, x1 = T.x(b) - 1; if (x1 < 0 || x0 > W) return; const tw = ih * 16 / 9, k0 = Math.max(0, Math.floor(-x0 / tw)); g.save(); g.beginPath(); g.roundRect(x0, top, Math.max(2, x1 - x0), ih, 5); g.clip(); for (let k = k0; x0 + k * tw < Math.min(x1, W); k++) { frame(g, kind, T.at(x0 + k * tw), x0 + k * tw, top, tw + 0.5, ih); g.fillStyle = mix('var(--text)', 40); if (k) g.fillRect(x0 + k * tw, top, 1, ih); } g.restore(); tag(name, a, b, top + ih - 22); });
+      else if (lane === 'Voice') { const s = (T.b - T.a) / W, m = top + ih / 2; g.fillStyle = mix('var(--accent)', 8); g.beginPath(); g.roundRect(T.x(0), top, T.x(DUR) - T.x(0), ih, 5); g.fill(); g.fillStyle = mix('var(--accent)', 72); for (let x = Math.max(0, Math.ceil(T.x(0) / 2) * 2); x < Math.min(W, T.x(DUR)); x += 2) { const c = Math.floor(T.at(x) / (2 * s)) * 2 * s; let v = 0; for (let q = 0; q < 4; q++) v = Math.max(v, talk(clamp(c + q * s / 2, 0, DUR))); const l = Math.max(1, v * ih * 0.84); g.fillRect(x, m - l / 2, 1.4, l); } }
+      else MUSIC.forEach(([a, b, name]) => { const x0 = T.x(a) + 1, x1 = T.x(b) - 1; if (x1 < 0 || x0 > W) return; g.fillStyle = mix('var(--c3)', 16); g.beginPath(); g.roundRect(x0, top, Math.max(2, x1 - x0), ih, 5); g.fill(); g.fillStyle = mix('var(--c3)', 80); const px = W / (T.b - T.a); for (let x = Math.max(0, x0); x < Math.min(W, x1); x += 2) { const t = T.at(x), bt = (t / BEAT) % 1, l = (px * BEAT > 6 ? 0.2 + 0.7 * Math.exp(-bt * 4) : 0.45 + 0.35 * noise(Math.floor(t * 3))) * ih * 0.75; g.fillRect(x, top + ih - l, 1.3, l); } tag(name, a, b, top + 3); });
+      y += hh;
+    });
+    if (label !== shown) names.innerHTML = shown = label;
+  }
+  function draw() {
+    if (!view.clientWidth) return; W = view.clientWidth; if (o.centre) o.centre(T);
+    $$('.ruler', rul).forEach((el) => ruler(el, el.dataset.mode)); paint();
+    const x = T.x(T.t); ph.style.transform = `translateX(${x}px)`; ph.style.visibility = x < -1 || x > W + 1 ? 'hidden' : ''; hand.setAttribute('aria-valuenow', Math.round(T.t)); hand.setAttribute('aria-valuetext', `${words(T.t)}, ${clipAt(T.t)[2]}`);
+    fns.forEach((f) => f(T));
+  }
+  T.redraw = draw;
+  /* the ruler moves the play line; the lanes are dragged; two fingers zoom; Ctrl or Command and the wheel zoom at the pointer */
+  const touch = new Map(); let act = null; const X = (e) => e.clientX - view.getBoundingClientRect().left;
+  view.addEventListener('pointerdown', (e) => {
+    if (e.button || e.target.closest('.slot')) return; touch.set(e.pointerId, X(e)); const scrub = !o.centre && e.target.closest('.ruler, .ph');
+    if (touch.size === 2) { const [p, q] = [...touch.values()]; act = { two: Math.abs(p - q) || 1, a: T.a, s: T.b - T.a, mid: T.at((p + q) / 2) }; } else { act = { scrub, x: X(e), a: T.a, t: T.t, moved: false }; if (scrub) { T.hold = true; T.go(T.at(clamp(X(e), 0, W)), { see: false }); } }
+    try { view.setPointerCapture(e.pointerId); } catch {} if (e.pointerType === 'mouse') { e.preventDefault(); hand.focus({ preventScroll: true }); }
+  });
+  view.addEventListener('pointermove', (e) => {
+    if (!touch.has(e.pointerId) || !act) return; touch.set(e.pointerId, X(e));
+    if (act.two && touch.size > 1) { if (o.centre) return; const [p, q] = [...touch.values()], s = clamp(act.s * act.two / Math.max(20, Math.abs(p - q)), T.min, DUR), k = (p + q) / 2 / W; T.show(act.mid - k * s, act.mid - k * s + s); return; }
+    if (act.two) return; const dx = X(e) - act.x;
+    if (act.scrub) { const s = (T.b - T.a) * 0.02; if (X(e) > W) T.pan(s); else if (X(e) < 0) T.pan(-s); T.go(T.at(clamp(X(e), 0, W)), { see: false }); return; }
+    if (Math.abs(dx) > 4) act.moved = true; if (!act.moved) return; lanes.classList.add('is-drag'); const d = dx / W * (T.b - T.a);
+    if (o.centre) T.go(act.t - d); else T.show(act.a - d, act.a - d + T.b - T.a);
+  });
+  const up = (e) => { if (!touch.delete(e.pointerId)) return; lanes.classList.remove('is-drag'); T.hold = false; if (act && !act.two && !act.scrub && !act.moved && e.type === 'pointerup') T.go(T.at(X(e))); if (!touch.size || act?.scrub) act = null; };
+  view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
+  view.addEventListener('wheel', (e) => { const s = (T.b - T.a) / W; if (e.ctrlKey || e.metaKey) { e.preventDefault(); if (!o.centre) T.zoom(Math.exp(-clamp(e.deltaY, -60, 60) * 0.012), T.at(X(e))); } else { const d = e.shiftKey && !e.deltaX ? e.deltaY : Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : 0; if (d) { e.preventDefault(); o.centre ? T.go(T.t + d * s) : T.pan(d * s); } } }, { passive: false });
+  document.addEventListener('keydown', (e) => {
+    const f = e.target; if (e.defaultPrevented || e.altKey || f.closest?.('input:not([type=radio]):not([type=checkbox]), textarea, select, dialog, .ui-menu, .ui-popover, [data-own-keys]')) return; const own = f.closest?.('button:not([role=slider]), a, input, summary');
+    if (e.key === ' ' && (!own || own.id === 'play')) { e.preventDefault(); if (!e.repeat) T.toggle(); return; }
+    if (e.ctrlKey || e.metaKey) return; const step = e.shiftKey ? 1 : 1 / FPS;
+    const K = { ArrowLeft: () => T.go(T.t - step), ArrowRight: () => T.go(T.t + step), PageUp: () => T.go(T.t - 60), PageDown: () => T.go(T.t + 60), Home: () => T.go(0), End: () => T.go(DUR), ...(o.centre ? {} : { '+': () => T.zoom(1.5), '=': () => T.zoom(1.5), '-': () => T.zoom(1 / 1.5) }) }[e.key]; if (K && !(f.closest?.('[role=radio], input[type=radio]') && e.key.startsWith('Arrow'))) { e.preventDefault(); K(); }
+  });
+  document.addEventListener('keyup', (e) => { if (e.key === ' ' && e.target.id === 'play') e.preventDefault(); });
+  new ResizeObserver(() => { T.ask(); }).observe(view); PHONE.addEventListener('change', () => { setHeads(); T.ask(); }); hf.on('theme', () => { for (const k in ink) delete ink[k]; T.ask(); });
+  setHeads(); return T;
+}
+const PAUSE = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3" height="12" rx=".5"/><rect x="12" y="4" width="3" height="12" rx=".5"/></svg>';
+/* Play and the time, the same in every option */
+function transport(T, fine = 0) { const b = $('#play'), d = () => { b.innerHTML = `${T.on ? PAUSE : ui.icon('play')}<span>${T.on ? 'Pause' : 'Play'}</span>`; }; T.onplay = d; d(); b.onclick = () => T.toggle(); const c = $('#count'), n = $('#now'); T.onchange(() => { if (c) c.textContent = say(T.t, 'clock', fine); if (n && n.textContent !== clipAt(T.t)[2]) n.textContent = clipAt(T.t)[2]; }); }
+/* ---- this option ---- */
+const S0 = { default: 1130, start: 0, 'end-of-recording': DUR }[ui.state] ?? 1130, near = () => (PHONE.matches ? 10 : 30);
+/* the close-up always shows the same few seconds, and the play line stays in its middle */
+const N = timeline($('#near'), { t: S0, a: S0 - 15, b: S0 + 15, centre: (T) => { const s = near(); T.a = T.t - s / 2; T.b = T.t + s / 2; } });
+const A = timeline($('#all'), { rulers: ['clock'], lanes: ['Picture', 'Voice'], heights: [52, 36], t: S0 });
+N.view.setAttribute('data-near', ''); transport(N, 1);
+const win = document.createElement('i'); win.className = 'win'; A.view.append(win);
+N.onchange(() => { if (A.t !== N.t) { A.t = N.t; A.ask(); } const s = `${near()} seconds around the line`; if ($('#span').textContent !== s) $('#span').textContent = s; });
+A.onchange(() => { win.style.left = clamp(A.x(A.t), 5, A.W() - 5) + 'px'; win.style.width = near() / DUR * A.W() + 'px'; });
+/* the upper one is a map: press or drag anywhere on it */
+let on = false; const to = (e) => { const r = A.view.getBoundingClientRect(); N.go(clamp((e.clientX - r.left) / r.width, 0, 1) * DUR); };
+A.view.addEventListener('pointerdown', (e) => { if (e.button) return; e.stopImmediatePropagation(); e.preventDefault(); on = true; A.view.setPointerCapture(e.pointerId); to(e); $('#all .ph button').focus({ preventScroll: true }); }, true);
+A.view.addEventListener('pointermove', (e) => { if (on) { e.stopImmediatePropagation(); to(e); } }, true);
+['pointerup', 'pointercancel'].forEach((n) => A.view.addEventListener(n, () => { on = false; }, true)); A.view.addEventListener('wheel', (e) => { e.stopImmediatePropagation(); }, true);
+</script>
+</body>
+</html>

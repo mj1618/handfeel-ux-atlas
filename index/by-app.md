@@ -30,7 +30,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Booking: appointments, reservations, calendars
 
-- Screens: baskets, local-business-pages, page-builders, point-of-sale, rewards-referrals, availability-results-pages, booking-reports, phone-keys
+- Screens: baskets, page-builders, point-of-sale, rewards-referrals, availability-results-pages, booking-reports, phone-keys, travel-agency-admin
 - Parts: travel-search-forms, traveller-details, queues-check-in, court-and-equipment-booking, guest-check-in, place-facts-and-photos, treatment-bookings, hotel-housekeeping-and-guests
 
 ## Banking: accounts, payments, cards
@@ -50,8 +50,8 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Content: articles, pages, media
 
-- Screens: content-screen, page-builders, video-pages, site-settings, draft-previews, streaming-homes, music-libraries, journals
-- Parts: share-dialogs, image-editors, design-editors, rulers-and-guides, book-and-film-lists, ai-photo-effects, ai-training-opt-out, storyboards-and-shot-lists
+- Screens: content-screen, page-builders, video-pages, draft-previews, streaming-homes, music-libraries, journals, giving-a-talk
+- Parts: share-dialogs, design-editors, rulers-and-guides, book-and-film-lists, ai-photo-effects, virtual-instruments, ai-training-opt-out, storyboards-and-shot-lists
 
 ## Health: patients, records, appointments
 
@@ -61,7 +61,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Education: courses, lessons, students
 
 - Screens: event-pages, content-moderation, page-builders, video-pages, education-screen, course-home-pages, lesson-pages, encyclopedia-pages
-- Parts: share-dialogs, media-players, quizzes, student-records, parent-portals, practice-exercises, vocabulary-and-pronunciation, beat-and-song-makers
+- Parts: share-dialogs, quizzes, student-records, parent-portals, practice-exercises, vocabulary-and-pronunciation, virtual-instruments, marking-with-rubrics
 
 ## Property: listings, tenants, viewings
 

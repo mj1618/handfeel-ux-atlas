@@ -76,3 +76,4 @@ The camera on top, Start right below it, then poses and time.
 
 - [Ghost overlay of the last photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos/ghost-of-last-photo.md): Your last photo lies see-through over the camera, so you can match it.
 - [Camera with live checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos/camera-with-live-checks.md): An oval and one short instruction at a time; it takes the photo when all is right.
+- Alternative to [Self-timer with countdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls/self-timer.md) in Camera controls: Choose 3 or 10 seconds, press, walk into the picture. Large numbers count down.

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaker clash warnings with ways out</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  main { max-width: 1200px; margin: 0 auto; padding: 24px 32px 32px; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; } .top h1 { margin: 0 auto 0 0; }
+  .work { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 40px; align-items: start; }
+  .work ul { list-style: none; margin: 0; padding: 0; } .item { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; width: 100%; padding: 12px; border: 0; border-radius: var(--r-md); background: none; font: inherit; color: var(--text); text-align: left; cursor: pointer; } .item:hover { background: var(--wash-1); } .item[aria-current] { background: var(--wash-2); } .item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .item b { display: block; } .item small { font-size: var(--fs-13); color: var(--text-muted); } .item .ui-icon { color: var(--bad); margin-top: 1px; } .item.is-done .ui-icon { color: var(--good); } .item.is-done b { font-weight: var(--fw-regular); } .item.is-left .ui-icon { color: var(--text-muted); }
+  .case h2 { margin: 0 0 4px; font-size: var(--fs-24); line-height: var(--lh-24); text-wrap: balance; } .case > p { margin: 0; }
+  .day { position: relative; margin: 20px 0 28px; padding-top: 24px; } .day .tick { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line); padding-left: 4px; font-size: var(--fs-12); color: var(--text-muted); } .lane { position: relative; height: 60px; margin-bottom: 6px; }
+  .lane p { position: absolute; top: 0; bottom: 0; margin: 0; padding: 8px 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); font-size: var(--fs-13); line-height: 18px; overflow: hidden; } .lane p b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .lane p span { white-space: nowrap; color: var(--text-muted); }
+  .cross { position: absolute; z-index: 2; top: 24px; bottom: 6px; border-inline: 2px solid var(--bad); background: color-mix(in oklab, var(--bad) 14%, transparent); pointer-events: none; }
+  .case h3 { margin: 0 0 8px; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .way { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); } .way b { display: block; } .way small { font-size: var(--fs-13); color: var(--text-muted); } .foot { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 0; }
+  .back { display: none; }
+  .plan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 24px; } .plan h3 { margin: 0 0 8px; font-size: var(--fs-16); } .plan li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); } .plan small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 859px) { main { padding: 16px; } .work, .plan { grid-template-columns: minmax(0, 1fr); } .work .case { display: none; } .work.is-open .case { display: block; } .work.is-open .list { display: none; } .back { display: inline-flex; margin: 0 0 12px -8px; } .case h2 { font-size: var(--fs-20); line-height: var(--lh-20); } .lane p { padding: 8px 6px; } .way .ui-btn { min-width: 84px; }  }
+</style>
+</head>
+<body>
+<main>
+  <header class="top"><h1 class="ui-title" id="h"></h1><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-key="mod+z"><i data-ui-icon="undo"></i></button></header>
+  <div class="work" id="work"><nav class="list" aria-label="Warnings"><ul id="list"></ul></nav><section class="case" id="case" aria-live="off"></section></div>
+  <section id="done" hidden><p class="ui-muted" style="margin:0 0 4px">Every speaker has one place at a time, and every room is large enough.</p><div class="plan" id="plan"></div></section>
+</main>
+<script>
+/* ---- the event: rooms, speakers and sessions, and the rules of what fits where ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const t24 = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`, span = (a, l) => `${t24(a)} to ${t24(a + l)}`;
+const ROOMS = [{ id: 'main', name: 'Main Hall', seats: 400 }, { id: 'river', name: 'River Room', seats: 120 }, { id: 'studio', name: 'Studio', seats: 60 }];
+const room = id => ROOMS.find(r => r.id === id);
+const PEOPLE = { malik: 'Malik Osei', ailsa: 'Ailsa McKinnon', tomas: 'Tomás Herrera', imogen: 'Imogen Kerr', daniel: 'Daniel Whitlock', noor: 'Noor Haddad', jonas: 'Jonas Weber', grace: 'Grace Lindqvist', priya: 'Priya Raghunathan' };
+const HERE = { jonas: [780, 1020], noor: [540, 900] }; /* only there for part of the day */
+const S = Object.fromEntries([
+  ['stock', 'Stock counts without closing the shop', ['malik'], 45, 180], ['returns', 'Returns that pay for themselves', ['ailsa'], 45, 140],
+  ['rosters', 'Rosters people can live with', ['tomas'], 45, 90], ['picking', 'Picking faster in a small stockroom', ['imogen'], 30, 50],
+  ['season', 'Pricing the second half of the season', ['daniel'], 45, 110], ['cards', 'Handling chargebacks', ['noor'], 30, 55],
+  ['reorder', 'Workshop: build your own reorder rules', ['imogen', 'malik'], 90, 40], ['post', 'Packaging that survives the post', ['jonas'], 30, 80],
+  ['hiring', 'Hiring for December in July', ['grace'], 30, 100], ['loyalty', 'Loyalty that is not a discount', ['ailsa'], 30, 150],
+  ['till', 'What your till data tells you', ['daniel'], 45, 115], ['ask', 'Ask the speakers', ['priya', 'grace'], 45, 300]
+].map(([id, title, who, len, people]) => [id, { id, title, who, len, people }]));
+const names = s => s.who.map(w => PEOPLE[w]).join(' and ');
+const OPEN = 660, CLOSE = 1020, LUNCH = [750, 810], STEP = 15;
+const hit = (a, al, b, bl) => a < b + bl && b < a + al;
+/* place: { session: { room, at, len } } */
+function blocked(place, id, r, at, len) {
+  if (at < OPEN || at + len > CLOSE) return `The day runs from ${t24(OPEN)} to ${t24(CLOSE)}`;
+  if (hit(at, len, LUNCH[0], LUNCH[1] - LUNCH[0])) return 'That runs into lunch';
+  for (const k in place) if (k !== id && place[k].room === r && hit(at, len, place[k].at, place[k].len)) return `${room(r).name} is taken by “${S[k].title}”`;
+  return '';
+}
+function clashes(place, id, r, at, len) {
+  const out = [];
+  for (const w of S[id].who) {
+    for (const k in place) if (k !== id && S[k].who.includes(w) && hit(at, len, place[k].at, place[k].len)) out.push({ kind: 'two', who: w, other: k, text: `${PEOPLE[w]} is also in the ${room(place[k].room).name}, ${span(place[k].at, place[k].len)}` });
+    const h = HERE[w]; if (h && at < h[0]) out.push({ kind: 'early', who: w, text: `${PEOPLE[w]} arrives at ${t24(h[0])}` }); if (h && at + len > h[1]) out.push({ kind: 'late', who: w, text: `${PEOPLE[w]} leaves at ${t24(h[1])}` });
+  }
+  if (S[id].people > room(r).seats) out.push({ kind: 'seats', text: `${room(r).name} has ${room(r).seats} seats, about ${S[id].people} people expected` });
+  return out;
+}
+function free(place, id, len = S[id].len) { const out = []; for (const r of ROOMS) for (let t = OPEN; t + len <= CLOSE; t += STEP) if (!blocked(place, id, r.id, t, len) && !clashes(place, id, r.id, t, len).length) out.push({ room: r.id, at: t }); return out; }
+const START = { stock: ['main', 705], reorder: ['studio', 660], season: ['river', 660], returns: ['main', 810], rosters: ['river', 810], loyalty: ['studio', 855], post: ['river', 705], picking: ['studio', 810], cards: ['studio', 915], hiring: ['main', 870], till: ['river', 915], ask: ['main', 975] };
+let place, past = [], open = null, seen = [], leave = {};
+const make = o => Object.fromEntries(Object.entries(o).map(([k, [r, at]]) => [k, { room: r, at, len: S[k].len }]));
+function find() { /* one warning per pair or per session */
+  const out = {}; for (const k in place) for (const c of clashes(place, k, place[k].room, place[k].at, place[k].len)) { const pair = c.other ? [k, c.other].sort() : [k], key = c.kind + pair.join() + (c.who || ''); out[key] ||= { key, ids: pair, ...c }; }
+  return Object.values(out).sort((a, b) => ['two', 'early', 'late', 'seats'].indexOf(a.kind) - ['two', 'early', 'late', 'seats'].indexOf(b.kind) || place[a.ids[0]].at - place[b.ids[0]].at); }
+const title = c => c.kind === 'two' ? `${PEOPLE[c.who]} is in two rooms at ${t24(Math.max(...c.ids.map(i => place[i].at)))}` : c.kind === 'early' ? `${PEOPLE[c.who]} speaks before arriving` : c.kind === 'late' ? `${PEOPLE[c.who]} speaks after leaving` : `${room(place[c.ids[0]].room).name} is too small`;
+const line = c => c.kind === 'two' ? c.ids.map(i => room(place[i].room).name).join(' and ') : c.kind === 'seats' ? `About ${S[c.ids[0]].people} people, ${room(place[c.ids[0]].room).seats} seats` : c.text;
+function ways(c) { /* moves that solve it and make no new warning: the same time first, then the nearest */
+  const out = []; for (const id of c.ids) { const p = place[id], f = free(place, id, p.len).filter(x => x.room !== p.room || x.at !== p.at).map(x => ({ id, ...x, d: Math.abs(x.at - p.at) + (x.room !== p.room ? 5 : 0) })).sort((a, b) => a.d - b.d); const got = []; f.forEach(x => { if (got.length < 2 && got.every(g => g.room !== x.room || Math.abs(g.at - x.at) >= 30)) got.push(x); }); out.push(...got); }
+  /* nothing free: two sessions change places */
+  if (!out.length) for (const id of c.ids) for (const k in place) if (!c.ids.includes(k) && place[k].len === place[id].len) { const q = { ...place, [id]: { ...place[id], room: place[k].room, at: place[k].at }, [k]: { ...place[k], room: place[id].room, at: place[id].at } }; if (![id, k].some(z => clashes(q, z, q[z].room, q[z].at, q[z].len).length)) out.push({ id, swap: k, ...place[k], d: 200 + Math.abs(place[k].at - place[id].at) }); }
+  return out.sort((a, b) => a.d - b.d).slice(0, 3); }
+function draw(focus) {
+  const now = find(); now.forEach(c => { const s = seen.find(x => x.key === c.key); if (s) Object.assign(s, { title: title(c), line: line(c) }); else seen.push({ key: c.key, title: title(c), line: line(c) }); });
+  const todo = now.filter(c => !leave[c.key]); if (!todo.some(c => c.key === open) && !leave[open]) open = todo[0]?.key;
+  $('#h').textContent = todo.length ? `${todo.length} ${todo.length === 1 ? 'clash' : 'clashes'} to solve` : 'No clashes left'; $('#undo').disabled = !past.length;
+  $('#work').hidden = !todo.length; $('#done').hidden = !!todo.length;
+  $('#list').innerHTML = seen.map(s => { const c = now.find(x => x.key === s.key), l = c && leave[s.key], fixed = !c; return `<li><button type="button" class="item${fixed ? ' is-done' : l ? ' is-left' : ''}" data-key="${s.key}" ${s.key === open ? 'aria-current="true"' : ''} ${fixed ? 'disabled' : ''}>${ui.icon(fixed ? 'check-circle' : l ? 'eye-off' : 'alert')}<span><b>${esc(s.title)}</b><small>${fixed ? esc(s.fix || 'Solved') : l ? 'Left as it is' : esc(s.line)}</small></span></button></li>`; }).join('');
+  const c = now.find(x => x.key === open); if (c) show(c); if (!todo.length) plan(); if (focus) ($('#case .ui-btn--primary, #case .way .ui-btn') || $('#undo'))?.focus({ preventScroll: true });
+}
+function show(c) {
+  const ids = c.kind === 'two' ? c.ids : [c.ids[0]], lanes = ids.map(i => place[i]), h = HERE[c.who], a = Math.floor((c.kind === 'late' ? h[1] - 60 : Math.min(...lanes.map(l => l.at))) / 60) * 60, b = Math.min(CLOSE, Math.max(...lanes.map(l => l.at + l.len), a + 120, c.kind === 'early' ? h[0] + 30 : 0)), w = m => (m - a) / (b - a) * 100;
+  const from = c.kind === 'two' ? Math.max(...lanes.map(l => l.at)) : c.kind === 'early' ? lanes[0].at : c.kind === 'late' ? h[1] : lanes[0].at, to = c.kind === 'two' ? Math.min(...lanes.map(l => l.at + l.len)) : c.kind === 'early' ? Math.min(h[0], lanes[0].at + lanes[0].len) : lanes[0].at + lanes[0].len;
+  const ticks = []; for (let m = a; m < b; m += (b - a) > 200 ? 60 : 30) ticks.push(`<span class="tick" style="left:${w(m)}%">${t24(m)}</span>`);
+  const list = ways(c), sub = c.kind === 'two' ? `Both sessions need ${PEOPLE[c.who].split(' ')[0]} from ${t24(from)} to ${t24(to)}.` : c.kind === 'seats' ? `About ${S[c.ids[0]].people} people are expected. ${S[c.ids[0]].people - room(place[c.ids[0]].room).seats} would stand outside.` : c.text + '.';
+  $('#case').innerHTML = `<button class="ui-btn ui-btn--ghost back" type="button" id="back">${ui.icon('arrow-left')}All clashes</button><h2>${esc(title(c))}</h2><p>${esc(sub)}</p>
+    <div class="day" aria-hidden="true">${ticks.join('')}${c.kind === 'seats' ? '' : `<i class="cross" style="left:${w(from)}%;width:${w(to) - w(from)}%"></i>`}${ids.map(i => `<div class="lane"><p style="left:${w(place[i].at)}%;width:${w(place[i].at + place[i].len) - w(place[i].at)}%"><b>${esc(S[i].title)}</b><span>${room(place[i].room).name}</span></p></div>`).join('')}</div>
+    <h3>${list[0]?.swap ? 'Nothing is free, but two sessions can swap' : list.length ? 'Ways out' : 'No free place solves this'}</h3>${list.map((x, n) => `<div class="way"><span><b>${esc(S[x.id].title)}</b><small>${x.swap ? `Changes places with “${esc(S[x.swap].title)}”, ${t24(x.at)}, ${room(x.room).name}` : `${x.at === place[x.id].at ? 'Same time' : `${t24(x.at)} instead of ${t24(place[x.id].at)}`}, ${x.room === place[x.id].room ? 'same room' : room(x.room).name}`}</small></span><button class="ui-btn${n ? '' : ' ui-btn--primary'}" type="button" data-way="${n}">${x.swap ? 'Swap' : 'Move'}<span class="ui-sr"> ${esc(S[x.id].title)} to ${room(x.room).name}, ${t24(x.at)}</span></button></div>`).join('')}
+    <div class="foot"><button class="ui-btn ui-btn--ghost" type="button" id="leave" style="margin-left:-12px">${leave[c.key] ? 'Warn me again' : 'Leave it as it is'}</button></div>`;
+  $$('[data-way]').forEach(b => b.onclick = () => { const x = list[b.dataset.way]; past.push(JSON.stringify([place, leave])); const old = { ...place[x.id] }; if (x.swap) Object.assign(place[x.swap], { room: old.room, at: old.at }); Object.assign(place[x.id], { room: x.room, at: x.at }); const s = seen.find(z => z.key === c.key); s.fix = `Moved to ${t24(x.at)}, ${room(x.room).name}`; $('#work').classList.remove('is-open'); draw(true); ui.settle($('#case')); ui.toast(`“${S[x.id].title}” is now at ${t24(x.at)} in the ${room(x.room).name}`, { action: 'Undo', onAction: undo }); });
+  $('#leave').onclick = () => { past.push(JSON.stringify([place, leave])); if (leave[c.key]) delete leave[c.key]; else leave[c.key] = 1; $('#work').classList.remove('is-open'); draw(true); ui.settle($('#case')); };
+  $('#back').onclick = () => { $('#work').classList.remove('is-open'); $(`[data-key="${CSS.escape(open)}"]`)?.focus(); };
+}
+function undo() { if (!past.length) return; [place, leave] = JSON.parse(past.pop()); draw(); }
+function plan() { $('#plan').innerHTML = ROOMS.map(r => `<section><h3>${r.name}</h3><ul class="ui-plain" style="list-style:none;margin:0;padding:0">${Object.entries(place).filter(([, p]) => p.room === r.id).sort((a, b) => a[1].at - b[1].at).map(([k, p]) => `<li><span class="ui-num">${t24(p.at)}</span><span>${esc(S[k].title)}<small>${esc(names(S[k]))}</small></span></li>`).join('')}</ul></section>`).join(''); }
+$('#list').onclick = e => { const b = e.target.closest('[data-key]'); if (!b) return; open = b.dataset.key; $('#work').classList.add('is-open'); draw(); if (matchMedia('(max-width: 859px)').matches) $('#back').focus(); else $(`[data-key="${CSS.escape(open)}"]`).focus(); };
+$('#undo').onclick = undo;
+document.addEventListener('ui:state', () => { past = []; seen = []; leave = {}; open = null; place = make(START); const s = ui.state;
+  if (s === 'none-left') { find(); for (let i = 0; i < 9; i++) { const c = find()[0]; if (!c) break; const w = ways(c)[0]; if (!w) break; if (w.swap) { const o = place[w.id]; Object.assign(place[w.swap], { room: o.room, at: o.at }); } place[w.id] = { ...place[w.id], room: w.room, at: w.at }; } }
+  if (s === 'no-free-place') { place = {}; Object.entries({ stock: ['main', 660, 45], returns: ['main', 705, 45], till: ['main', 810, 45], loyalty: ['main', 855, 60], ask: ['main', 915, 105], rosters: ['river', 660, 90], post: ['river', 810, 90], season: ['river', 900, 120], reorder: ['studio', 660, 90], cards: ['studio', 810, 60], picking: ['studio', 870, 150] }).forEach(([k, [r, at, len]]) => { place[k] = { room: r, at, len }; }); }
+  draw(); });
+</script>
+</body>
+</html>

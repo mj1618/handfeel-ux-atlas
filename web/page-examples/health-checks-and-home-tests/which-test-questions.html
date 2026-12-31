@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which home test fits? A few questions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; } [hidden] { display: none !important; }
+h1 { font-size: 28px; line-height: 34px; font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; } .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+.pg { max-width: 760px; margin: 0 auto; padding: 32px 24px; display: grid; gap: 24px; } .pg > * { min-width: 0; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .end { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+@media (max-width: 640px) { h1 { font-size: 24px; line-height: 30px; } .pg { padding: 20px 16px 24px; gap: 20px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+.pg { max-width: 620px; } .top { display: flex; gap: 12px; align-items: center; min-height: 44px; } .top .ui-progress { flex: 1; } .cz { display: grid; gap: 10px; } .cz button { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 60px; padding: 12px 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-16); line-height: 24px; text-align: left; cursor: pointer; } .cz button:hover { background: var(--wash-1); } .cz button[aria-pressed="true"] { border-color: var(--accent); background: var(--wash-accent); } .cz .ui-icon { flex: none; color: var(--text-muted); } #v { display: grid; gap: 24px; } .lead { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); margin-top: 6px; }
+.kit { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 24px; display: grid; gap: 20px; } .kit h2 { font-size: 24px; line-height: 30px; } .kit .pr { font-size: 24px; line-height: 30px; font-weight: var(--fw-strong); } .kit .hd { display: flex; justify-content: space-between; gap: 16px; } .fx { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .fx dt { font-size: var(--fs-13); color: var(--text-muted); } .fx dd { font-weight: var(--fw-medium); } .call h1 { color: var(--bad); }
+@media (max-width: 640px) { .kit { padding: 16px; } .kit .ui-btn, .call .ui-btn { width: 100%; } .fx { gap: 12px; } }
+</style>
+</head>
+<body>
+<main class="pg"><div class="top" id="top"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="back" aria-label="Question before"><i data-ui-icon="arrow-left"></i></button><progress class="ui-progress" id="p" max="4" value="1" aria-label="Question 1 of 3"></progress></div><section id="v" aria-live="polite"></section><p class="end">Example data, not medical advice.</p></main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon } = ui, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+/* ---- this option ---- */
+const s = ui.state, W = { sugar: 'My risk of diabetes', chol: 'My cholesterol', tired: 'Why I am always tired', sti: 'If I caught an infection from sex', gen: 'Just a general check' };
+const K = { sugar: ['Blood sugar test', 49, 'It shows your average blood sugar of the last months, not only of today.', 'Finger prick', 'HbA1c'], chol: ['Cholesterol test', 45, 'It measures the fats in your blood that matter for heart and vessels.', 'Finger prick', '4 blood fats'], tired: ['Tiredness test', 79, 'It looks for three common causes: iron, thyroid and vitamin B12. It cannot find every cause.', 'Finger prick', 'Iron, thyroid, B12'], sti: ['Infection test', 69, 'It looks for the two most common ones. Both can be treated.', 'Urine or swab', 'Chlamydia, gonorrhoea'], gen: ['Blood sugar and cholesterol', 79, 'These two change without any signs. Your doctor can also do both in a heart health check.', 'Finger prick', 'HbA1c, 4 blood fats'] };
+const Q = [{ q: 'What do you want to find out?', o: Object.entries(W) }, { q: 'Do you have any of these right now?', d: 'Chest pain, trouble breathing, fainting, confusion, or being sick again and again', o: [['no', 'No, none of these'], ['yes', 'Yes, at least one']] }, { q: 'Did you have this test in the last 3 months?', o: [['no', 'No, or not sure'], ['yes', 'Yes']] }];
+let at = 0; const a = []; const start = { 'one-test': ['sugar', 'no', 'no'], 'tired-test': ['tired', 'no', 'no'], 'call-now': ['tired', 'yes'], 'no-test-needed': ['sugar', 'no', 'yes'], 'second-question': ['sugar'] }[s]; if (start) { a.push(...start); at = a.length; }
+const view = () => { const end = a[1] === 'yes' && at > 1 ? 'call' : a[2] === 'yes' && at > 2 ? 'wait' : at > 2 ? 'kit' : ''; $('#top').hidden = !!end; $('#back').hidden = !at; $('#p').value = at + 1; $('#p').setAttribute('aria-label', `Question ${at + 1} of 3`); $('#p').max = 3;
+  if (!end) { const q = Q[at]; return `<div><h1 tabindex="-1">${q.q}</h1>${q.d ? `<p class="lead">${q.d}</p>` : ''}</div><div class="cz">${q.o.map(([k, t]) => `<button data-a="${k}" aria-pressed="${a[at] === k}"><span>${t}</span>${icon('chevron-right')}</button>`).join('')}</div>`; }
+  const re = '<button class="ui-btn ui-btn--lg" id="re">Change my answers</button>';
+  if (end === 'call') return `<div class="call ui-stack"><div><h1 tabindex="-1">Do not wait for a test. Call 000 now</h1><p class="lead">These signs need help today. A home test takes days.</p></div><div class="acts"><button class="ui-btn ui-btn--danger ui-btn--xl" data-t="Your phone calls 000 here">${icon('phone')}Call 000</button>${re}</div></div>`;
+  if (end === 'wait') return `<div><h1 tabindex="-1">You do not need another test yet</h1><p class="lead">Show the last result to your doctor before you pay for another.</p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-t="We write to you in March">Remind me in March</button>${re}</div>`;
+  const k = K[a[0]]; return `<div><h1 tabindex="-1">This test fits you</h1></div><article class="kit"><div class="hd"><h2>${k[0]}</h2><span class="pr ui-num">$${k[1]}</span></div><p>${k[2]}</p><dl class="fx"><div><dt>Sample</dt><dd>${k[3]}</dd></div><div><dt>Measures</dt><dd>${k[4]}</dd></div><div><dt>Result</dt><dd>5 working days</dd></div></dl><div><button class="ui-btn ui-btn--primary ui-btn--xl" data-t="${k[0]} is in your basket">Order the kit</button></div></article><div class="acts">${re}</div>`; };
+const draw = (quiet) => { $('#v').innerHTML = view(); if (!quiet) { $('#v h1').focus(); scrollTo(0, 0); ui.settle($('#v')); } };
+$('#v').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a) { a[at] = b.dataset.a; at++; draw(); } else if (b.id === 're') { at = 0; draw(); } else if (b.dataset.t) ui.toast(b.dataset.t); }); $('#back').addEventListener('click', () => { at = Math.max(0, at - 1); draw(); });
+draw(true);
+</script>
+</body>
+</html>

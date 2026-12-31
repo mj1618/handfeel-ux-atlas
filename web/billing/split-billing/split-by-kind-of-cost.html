@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split a bill by kind of cost</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.kinds { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.kinds li { display: grid; grid-template-columns: minmax(0, 1fr) 90px 300px; gap: var(--sp-2) var(--sp-5); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+.kinds .amt { text-align: right; }
+.kinds .ui-segment { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.kinds .is-new .ui-segment { outline: 2px solid var(--warn); outline-offset: 2px; border-radius: var(--r-md); }
+.tot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); margin: 0; }
+.tot div { min-width: 0; } .tot dt { font-weight: var(--fw-medium); } .tot dd { margin: 0; } .tot b { display: block; font-size: var(--fs-32); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); } .foot p { margin: 0; }
+@media (max-width: 720px) { .kinds li { grid-template-columns: minmax(0, 1fr) auto; } .kinds .ui-segment { grid-column: 1 / -1; } .tot { gap: var(--sp-4); } .tot b { font-size: var(--fs-24); } .foot .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:880px;margin-inline:auto">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Who pays what for Noah Whitlock</h1></div></header>
+  <dl class="tot" id="tot" aria-live="polite"></dl>
+  <section><h2 class="ui-sr">Kinds of cost</h2><ul class="kinds" id="kinds"></ul></section>
+  <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send"></button><p class="ui-small" id="note" role="status"></p></div>
+</main>
+<script>
+const $ = s => document.querySelector(s), c$ = c => ui.money(c / 100), st = ui.state;
+const K = [['Care', 'After-school care and vacation care', 54000, 'd'], ['Meals', '17 meals', 11050, 'm'], ['Excursions', 'Aquarium, 22 December', 4200, 'h'], ['Late pick-up', '9 December', 1500, 'm']].map(([n, s, c, w]) => ({ n, s, c, w }));
+if (st === 'new-kind') K.push({ n: 'Uniform', s: 'New this month: school hat', c: 2495, w: '' });
+let sent = st === 'sent';
+$('#kinds').innerHTML = K.map((k, i) => `<li class="${k.w ? '' : 'is-new'}"><span class="ui-two ui-two--wrap"><span><b>${k.n}</b></span><small>${k.s}</small></span><span class="amt ui-num">${c$(k.c)}</span><span class="ui-segment" role="group" aria-label="Who pays ${k.n.toLowerCase()}" data-i="${i}">${[['d', 'Dana'], ['m', 'Marcus'], ['h', 'Half each']].map(([v, t]) => `<button data-value="${v}" aria-pressed="${k.w === v}">${t}</button>`).join('')}</span></li>`).join('');
+function draw() {
+  let d = 0, m = 0, open = K.filter(k => !k.w); K.forEach(k => { if (k.w === 'd') d += k.c; if (k.w === 'm') m += k.c; if (k.w === 'h') { d += Math.ceil(k.c / 2); m += Math.floor(k.c / 2); } });
+  $('#tot').innerHTML = [['Dana Whitlock', d, 0], ['Marcus Reyes', m, 11820]].map(([n, v, old]) => `<div><dt>${n}</dt><dd><b>${c$(v)}</b><span class="ui-small ${old ? '' : 'ui-muted'}">${!v ? 'No bill this month' : sent ? 'Sent today, due 8 January' : 'December bill'}${old ? `, and ${c$(old)} from November` : ''}</span></dd></div>`).join('');
+  const b = $('#send'), n = (d > 0) + (m > 0); b.disabled = !!open.length; b.textContent = sent ? 'Take the bills back' : n === 2 ? 'Send both bills' : 'Send the bill'; b.className = 'ui-btn ui-btn--lg' + (sent ? '' : ' ui-btn--primary');
+  $('#note').innerHTML = open.length ? `Choose who pays for <b>${open[0].n.toLowerCase()}</b> first` : sent ? 'Changes now count from the January bill.' : 'Each new cost goes to the payer chosen here.';
+}
+$('#kinds').addEventListener('ui:change', e => { const s = e.target.closest('[data-i]'), k = K[s.dataset.i], was = k.w; if (sent) { s.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === k.next || (!k.next && b.dataset.value === was))); k.next = e.detail.value; s.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === k.next)); ui.toast(`From January: ${k.n.toLowerCase()} changed`); return; } k.w = e.detail.value; s.closest('li').classList.remove('is-new'); draw(); });
+$('#send').onclick = () => { sent = !sent; draw(); ui.toast(sent ? 'Bills sent' : 'Bills taken back. Nobody can open them now.'); };
+draw();
+</script>
+</body>
+</html>

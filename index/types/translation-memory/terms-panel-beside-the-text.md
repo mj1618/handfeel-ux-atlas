@@ -77,3 +77,4 @@ The panel stands under the field and the button. Rows keep their buttons at the 
 
 - [Terms marked in the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory/terms-marked-in-the-text.md): Terms are underlined in the original; wrong words are marked in your translation.
 - [Definitions in the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages/definitions-in-text.md) in Glossary pages: Dotted words in an article; point at one or press it to read its meaning there.
+- Alternative to [Checks beside the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-and-website-translation/checks-beside-the-text.md) in Translating the texts of an app or website: Faults such as a lost placeholder stand beside the field, each with a fix or Dismiss.

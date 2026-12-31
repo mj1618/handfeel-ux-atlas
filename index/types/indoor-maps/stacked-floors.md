@@ -71,3 +71,4 @@ The stack fits the width with the floor names above each floor. An open floor st
 
 - [Indoor map with floor buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps/floor-buttons.md): One floor fills the screen. Change floor at the edge, press a room to see what it is.
 - [3D model viewer](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers/3d-model-viewer.md) in 3D models and floor plans: Drag the model to turn it, zoom in, or jump to front, side and top.
+- Alternative to [Map with floors](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps/map-with-floors.md) in Game maps and waypoints: One floor at a time, with a list of floors that says where you are and where the goal is.

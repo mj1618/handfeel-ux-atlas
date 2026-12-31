@@ -77,3 +77,4 @@ The map fills the screen with one step below it in large letters, and Back and N
 
 - [Indoor map with floor buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps/floor-buttons.md): One floor fills the screen. Change floor at the edge, press a room to see what it is.
 - [Route planner with stops](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/stops-in-order.md) in Maps and locations: Stops are a numbered list. Move one, and the line on the map and every time follow.
+- Alternative to [Guide path on the ground](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps/path-on-the-ground.md) in Game maps and waypoints: Arrows on the road lead to the goal. Leave them on, or press Q to see them for a few seconds.

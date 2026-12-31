@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-03-08">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload a transcript and see what counts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+main { box-sizing: border-box; max-width: 1120px; margin: 0 auto; padding: 40px 24px 88px; display: flex; flex-direction: column; gap: 24px; } p, h1, h2 { margin: 0; } h1 { font-size: 32px; line-height: 1.2; font-weight: 600; letter-spacing: -.02em; } .lead { margin-top: 8px; font-size: 16px; line-height: 1.5; } .narrow { max-width: 560px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 40px; align-items: start; } .grp { font-size: 16px; margin: 0 0 4px; } .grp:not(:first-child) { margin-top: 24px; }
+  .f { width: 100%; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 12px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .f:hover { background: var(--wash-1); } .f[aria-pressed=true] { background: var(--wash-accent); } .f:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .f span:nth-child(2) { font-weight: 600; font-variant-numeric: tabular-nums; } .f small { grid-column: 1 / -1; font-size: var(--fs-13); color: var(--text-muted); } .f .pr { display: none; }
+  .q { padding: 0 12px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .ui-paper { padding: 24px 20px; font-size: var(--fs-13); } .ui-paper h2 { font-size: 16px; } .pt { width: 100%; border-collapse: collapse; margin-top: 16px; font-variant-numeric: tabular-nums; } .pt td { padding: 7px 4px; } .pt td:nth-child(n+3) { text-align: right; } .pt tr.on td { background: color-mix(in oklab, var(--accent) 18%, var(--surface)); font-weight: 600; } .smudge { text-shadow: 1.5px 0 0 currentColor, -1px 1px 0 currentColor, 1px -1px 0 currentColor; } .side { position: sticky; top: 24px; } .file { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; } .file span { min-width: 0; } .end { font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 859px) { main { padding: 24px 16px 88px; } h1 { font-size: 24px; } .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } .side { position: static; } .f, .q { padding-inline: 8px; } .f[aria-pressed=true] .pr { display: block; } .acts .ui-btn { flex: 1 1 100%; } }
+  [tabindex="-1"]:focus-visible { outline: none; } /* takes the focus only so that it is read out */
+</style>
+</head>
+<body>
+<main>
+  <section id="up" class="ui-stack ui-stack--lg narrow" hidden><div><h1>See what your earlier study is worth</h1><p class="lead">Upload your record of results. You see at once which courses probably count, before you ask for anything.</p></div>
+    <div class="ui-alert ui-alert--bad" id="bad" role="alert" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">We could not read this file</p><p>The photo is too dark. Take it again in daylight, or use the PDF from your college.</p></div></div>
+    <label class="ui-drop"><i data-ui-icon="upload"></i><b>Drop your record of results here</b><span>or choose a PDF or a photo, up to 20 MB</span><input type="file" id="file" accept=".pdf,image/*" aria-label="Choose your record of results"></label><p class="ui-small ui-muted">A copy is fine for now. Nothing is sent to the course office yet.</p></section>
+  <section id="read" class="ui-stack narrow" hidden><h1>Reading your results</h1><progress class="ui-progress" id="pr" max="7" value="0" aria-label="Courses read"></progress><p role="status" id="prt"></p></section>
+  <section id="res" class="ui-stack ui-stack--lg"><div class="ui-spread"><div role="status"><h1 id="h"></h1><p class="lead" id="lead"></p></div><div class="ui-row acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send" type="button">Ask for this credit</button></div></div>
+    <div class="two"><div id="list"></div><aside class="side" aria-label="Your record of results"><div class="file ui-small"><span class="ui-truncate" id="fn">results-2025.pdf</span><button class="ui-btn ui-btn--sm" id="other" type="button">Use another file</button></div><article class="ui-paper"><h2>Northside Institute</h2><p>Record of results, Priya Raghunathan</p><table class="pt"><tbody id="paper"></tbody></table></article></aside></div></section>
+  <section id="done" class="ui-stack narrow" hidden><h1 id="dh" tabindex="-1"></h1><p class="lead">The course office checks it and answers by Mon 22 March. Bring the original to your first day.</p><div><button class="ui-btn" id="undo" type="button"><i data-ui-icon="undo"></i>Take the request back</button></div></section>
+  <p class="end">Example college. Its courses, rules and dates are invented.</p>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+/* g: yes = counts, look = somebody has to decide, no = does not count. The printed line is kept beside what was read from it. */
+const R = [{ c: 'BUS101', n: 'Introduction to Accounting', m: 71, g: 'yes', as: 'Accounting Basics', cr: 6 }, { c: 'MKT110', n: 'Principles of Marketing', m: 66, g: 'yes', as: 'Marketing Basics', cr: 6 }, { c: 'WEB104', n: 'Web Design', m: 80, g: 'yes', as: 'Free choice', cr: 6 }, { c: 'BUS118', n: 'Business Mathematics', m: 58, ask: [58, 38], g: 'look', as: 'Business Statistics', cr: 6 }, { c: 'HRM120', n: 'Managing People', m: 64, g: 'look', as: 'Nobody has asked about it before', cr: 6 }, { c: 'ITC090', n: 'Computer Basics', m: 77, g: 'no', as: 'Below first-year level', cr: 0 }, { c: 'LAW115', n: 'Commercial Law', m: 41, g: 'no', as: 'Not passed', cr: 0 }];
+const G = [['yes', 'Probably counts'], ['look', 'Somebody has to look'], ['no', 'Does not count']]; let rows, on, timer;
+const sum = g => rows.filter(r => r.g === g).reduce((s, r) => s + r.cr, 0), show = id => ['up', 'read', 'res', 'done'].forEach(x => $('#' + x).hidden = x !== id);
+function face() {
+  const y = sum('yes'), l = sum('look'); $('#h').textContent = `${y} credits probably count`; $('#lead').textContent = l ? `Up to ${l} more after somebody has looked. A whole degree is 144.` : 'A whole degree is 144.';
+  $('#list').innerHTML = G.map(([g, t]) => { const a = rows.filter(r => r.g === g); return a.length ? `<h2 class="grp">${t}</h2>${a.map(r => `<button class="f" type="button" data-c="${r.c}" aria-pressed="${r.c === on}"><span>${r.n}</span><span>${r.cr || ''}</span><small>${r.ask ? 'The mark is hard to read' : g === 'yes' ? `Counts as ${r.as}` : g === 'look' && r.as.startsWith('Bus') ? `Could count as ${r.as}` : r.as}</small><small class="pr">Printed: ${r.c} ${r.n} ${r.ask ? '?8' : r.m}</small></button>${r.ask ? `<div class="q"><span>Which mark is it?</span>${r.ask.map(m => `<button class="ui-btn ui-btn--sm" type="button" data-fix="${r.c}" data-m="${m}">${m}</button>`).join('')}</div>` : ''}`).join('')}` : ''; }).join(''); paper();
+}
+function paper() { $('#paper').innerHTML = R.map(o => { const r = rows.find(x => x.c === o.c); return `<tr class="${o.c === on ? 'on' : ''}"><td>${o.c}</td><td>${o.n}</td><td>${r.ask ? '<span class="smudge">5</span>8' : r.m}</td></tr>`; }).join(''); }
+$('#list').onclick = e => { const x = e.target.closest('[data-fix]'), f = e.target.closest('.f'); if (x) { const r = rows.find(q => q.c === x.dataset.fix), m = +x.dataset.m, old = { ...r }; r.m = m; delete r.ask; if (m < 50) Object.assign(r, { g: 'no', as: 'Not passed', cr: 0 }); else r.g = 'yes'; on = r.c; face(); ui.settle($('#list')); $(`.f[data-c="${r.c}"]`).focus({ preventScroll: true }); ui.toast(`Mark set to ${m}`, { action: 'Undo', onAction() { rows[rows.indexOf(r)] = old; face(); } }); } else if (f) { on = f.dataset.c; $$('.f').forEach(b => b.setAttribute('aria-pressed', b === f)); paper(); } };
+function read(name) { let n = 0; $('#fn').textContent = name; show('read'); clearInterval(timer); const step = () => { $('#pr').value = n; $('#prt').textContent = n ? `${n} of 7 courses found` : 'Looking for courses'; if (n++ >= 7) { clearInterval(timer); rows = R.map(r => ({ ...r })); on = 'BUS101'; show('res'); face(); ui.settle($('#res')); } }; step(); if (ui.state !== 'reading') timer = setInterval(step, 260); else { n = 3; step(); } }
+$('#file').closest('.ui-drop').addEventListener('ui:files', e => { const f = e.detail.files[0]; if (!f) return; const ok = /\.pdf$/i.test(f.name) || f.type.startsWith('image/'); $('#bad').hidden = ok; if (ok) read(f.name); });
+$('#other').onclick = () => { $('#bad').hidden = true; show('up'); ui.settle($('#up')); $('#file').focus(); }; $('#send').onclick = () => { const l = sum('look'); $('#dh').textContent = `You asked for ${sum('yes') + l} credits`; show('done'); ui.settle($('#done')); $('#dh').focus(); }; $('#undo').onclick = () => { show('res'); $('#send').focus(); };
+function state() { const s = ui.state; clearInterval(timer); rows = R.map(r => ({ ...r })); on = 'BUS118'; $('#bad').hidden = s !== 'unreadable'; face(); if (s === 'upload' || s === 'unreadable') show('up'); else if (s === 'reading') read('results-2025.pdf'); else if (s === 'sent') { $('#dh').textContent = 'You asked for 30 credits'; show('done'); } else show('res'); }
+document.addEventListener('ui:state', state); state();
+</script>
+</body>
+</html>

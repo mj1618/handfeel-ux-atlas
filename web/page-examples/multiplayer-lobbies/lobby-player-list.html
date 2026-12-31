@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game lobby with player list and ready ticks</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture behind every screen of the game. All colours come from the tokens. */
+.gs { --w: var(--c6); --lift: 0px; --v: oklch(from var(--w) .68 .16 h); --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --ground: color-mix(in oklab, var(--v) 88%, var(--text)); position: relative; isolation: isolate; overflow: hidden; min-height: 100dvh; background: var(--sky); color: var(--text); }
+.gs-pic { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--lift)); z-index: -1; }
+/* --lift keeps the ground above whatever stands at the bottom edge */
+.gs::before { content: ""; position: absolute; inset: auto 0 0; height: var(--lift); margin-top: -1px; background: var(--ground); z-index: -1; }
+.gs-pic .cloud { fill: color-mix(in oklab, var(--surface) 70%, var(--sky)); }
+.gs-pic .sun { fill: oklch(from var(--c4) .84 .14 h); }
+.gs-pic .h1 { fill: color-mix(in oklab, var(--v) 34%, var(--sky)); }
+.gs-pic .h2 { fill: color-mix(in oklab, var(--v) 64%, var(--sky)); }
+.gs-pic .h3 { fill: var(--ground); }
+.gs-pic .t1 { fill: color-mix(in oklab, var(--v) 80%, var(--text)); }
+.gs-pic .t2 { fill: color-mix(in oklab, var(--text) 45%, var(--sky)); }
+.gs-pic .t3 { fill: color-mix(in oklab, var(--surface) 75%, var(--sky)); }
+.gs-pic .t4 { fill: none; stroke: color-mix(in oklab, var(--text) 45%, var(--sky)); stroke-width: 6; }
+.pip-b { fill: var(--accent-2); } .pip-e { fill: var(--on-accent-2); } .pip-m { fill: none; stroke: var(--on-accent-2); stroke-width: 3; stroke-linecap: round; }
+.pip-l { fill: color-mix(in oklab, var(--c6) 80%, var(--text)); } .pip-s { fill: color-mix(in oklab, var(--text) 22%, transparent); }
+.gs :is(h1, h2, h3, p, ul, ol, dl) { margin: 0; } .gs :is(ul, ol) { padding: 0; list-style: none; } .gs h1 { font-weight: 800; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; } [tabindex="-1"]:focus { outline: 0; }
+.pan { background: var(--surface); border-radius: 20px; } .big { font-size: var(--fs-16); line-height: 24px; } .ok { color: var(--good); font-weight: var(--fw-strong); } .nm { overflow-wrap: anywhere; min-width: 0; }
+.face { width: 36px; height: 44px; flex: none; overflow: visible; } .face .pip-s { display: none; } .ghost .pip-b { fill: color-mix(in oklab, var(--surface) 45%, transparent); stroke: color-mix(in oklab, var(--text) 55%, transparent); stroke-width: 2.5; stroke-dasharray: 7 6; } .ghost :is(.pip-l, .pip-e, .pip-m, .pip-s) { display: none; }
+@keyframes hop { 50% { transform: translateY(-26px); } } .is-hop .pip-g { animation: hop .7s var(--ease-out) infinite; } @keyframes land { from { transform: translateY(-60px); opacity: 0; } } .is-new .pip-g { animation: land .45s var(--ease-out); }
+.go { position: fixed; inset: 0; z-index: 30; display: grid; justify-items: center; align-content: start; gap: 16px; padding: max(14vh, 56px) 24px 24px; text-align: center; } .go[hidden] { display: none; } .go h2 { font-size: clamp(34px, 6vw, 60px); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+@media (prefers-reduced-motion: reduce) { .is-hop .pip-g, .is-new .pip-g { animation: none; } }
+  /* ---- this option ---- */
+.lob { min-height: 100dvh; box-sizing: border-box; width: min(1040px, 100%); margin: 0 auto; padding: 32px 24px 24px; display: grid; grid-template-rows: auto 1fr auto; gap: 20px; }
+.lob header { display: flex; align-items: end; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; } .lob h1 { font-size: clamp(32px, 5vw, 48px); } .lob header .big { margin-top: 6px; }
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; } .side { padding: 8px; } .side h2 { display: flex; justify-content: space-between; padding: 10px 12px 8px; font-size: 16px; } .side h2 span { font-weight: 400; }
+.p { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 60px; padding: 4px 12px; border-radius: 12px; font-size: 16px; } .p.is-me { background: var(--wash-accent); font-weight: 600; } .p small { display: block; font-size: var(--fs-13); font-weight: 400; color: var(--text-muted); } .p .said { color: var(--text); } .p + .p { margin-top: 2px; }
+.tick { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-14); font-weight: 500; color: var(--text-muted); } .tick.is-on { color: var(--good); font-weight: 600; } .tick b { display: grid; place-items: center; width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--line-field); } .tick.is-on b { border: 0; background: var(--good); color: var(--surface); }
+.foot { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 14px 14px 14px 24px; } .foot__say { font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -.01em; overflow-wrap: anywhere; } .foot .ui-btn--primary { min-width: 180px; }
+.empty { color: var(--text-muted); font-size: 15px; }
+@media (max-width: 699px) { .lob { padding: 20px 12px 176px; gap: 14px; align-content: start; grid-template-rows: none; } .sides { grid-template-columns: 1fr; gap: 10px; } .p { min-height: 52px; } .foot { position: fixed; z-index: 5; inset: auto 0 0; border-radius: 20px 20px 0 0; grid-template-columns: auto 1fr; padding: 14px 16px 18px; box-shadow: var(--shadow); } .foot__say { grid-column: 1 / -1; font-size: 18px; line-height: 24px; } .tick:not(.is-on) span { display: none; } .p.is-me .tick span, .tick span { display: inline; } }
+</style>
+</head>
+<body>
+<div class="gs" id="screen"><main class="lob">
+  <header><div><h1>Meadow relay</h1><p class="big" id="rules"></p></div><div class="ui-row"><button class="ui-btn ui-btn--lg" id="change" data-ui-dialog="set" hidden>Change the game</button><button class="ui-btn ui-btn--lg" id="leave">Leave</button></div></header>
+  <div class="sides" id="sides"></div>
+  <div class="pan foot" data-ui-foot><p class="foot__say" id="say" role="status"></p><button class="ui-btn ui-btn--xl" data-ui-menu="talk" data-ui-align="end">Say something</button><button class="ui-btn ui-btn--xl" id="ready"></button></div>
+</main></div>
+<div class="ui-menu ui-menu--sheet" id="talk" popover><button class="ui-menu__item"><span>Ready when you are</span></button><button class="ui-menu__item"><span>One minute, please</span></button><button class="ui-menu__item"><span>Good luck</span></button><button class="ui-menu__item"><span>Shall we change places?</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="who" popover><div class="ui-menu__label" id="who-n"></div><button class="ui-menu__item" id="move"><i data-ui-icon="arrow-right"></i><span>Move to the other team</span></button><button class="ui-menu__item ui-menu__item--danger" id="out"><i data-ui-icon="x"></i><span>Remove from the lobby</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="set"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Change the game</h2></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="level">Level</label><span class="ui-select"><select id="level"><option>Meadow relay</option><option>Windmill relay</option><option>Owl Wood relay</option></select></span></div><div class="ui-field"><label class="ui-label" for="laps">Laps</label><span class="ui-select"><select id="laps"><option>1</option><option selected>3</option><option>5</option></select></span></div><p class="ui-small ui-muted">Everybody has to say again that they are ready.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="save">Change</button></div></dialog>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const THINGS = ['trees', 'bridge', 'pond', 'wall', 'mill', 'trees', 'wall', 'mill', 'bridge', 'trees', 'pond', 'tower'];
+/* ---- drawing ---- */
+const PIP = '<ellipse class="pip-s" rx="36" ry="6"/><g class="pip-g"><path class="pip-b" d="M-30-8v-34a30 30 0 0 1 60 0v34a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z"/><path class="pip-l" d="M-2-70c0-16 12-24 28-22 0 14-12 24-28 22z"/><circle class="pip-e" cx="2" cy="-44" r="5"/><circle class="pip-e" cx="20" cy="-44" r="5"/><path class="pip-m" d="M5-29q6 6 12 0"/></g>';
+const hillY = (y, a, l, s) => (x) => y + a * Math.sin(x / l + s) + a * .4 * Math.sin(x / l * 2.3 + s * 2);
+function thing(kind, x, y) {
+  const tree = (dx, r) => `<path class="t2" d="M${x + dx - 4} ${y + 10}v-${r * 1.6}h8v${r * 1.6}z"/><circle class="t1" cx="${x + dx}" cy="${y - r * 1.7}" r="${r}"/>`;
+  if (kind === 'mill') return `<path class="t3" d="M${x - 26} ${y + 14}l9-104h34l9 104z"/><path class="t2" d="M${x - 20} ${y - 88}a20 20 0 0 1 40 0z"/><g transform="translate(${x} ${y - 88}) rotate(24)"><path class="t2" d="M-4-74h22v60h-22zM4 74h-22v-60h22zM74-4v22h-60v-22zM-74 4v-22h60v22z"/></g>`;
+  if (kind === 'tower') return `<path class="t3" d="M${x - 24} ${y + 14}v-140h48v140z"/><path class="t2" d="M${x - 34} ${y - 124}l34-44 34 44z"/><path class="t2" d="M${x - 8} ${y - 96}h16v26h-16z"/>`;
+  if (kind === 'bridge') return `<path class="t4" d="M${x - 110} ${y - 8}q110 60 220 0M${x - 110} ${y - 48}q110 60 220 0M${x - 110} ${y - 60}v70M${x + 110} ${y - 60}v70M${x - 40} ${y - 24}v40M${x + 40} ${y - 24}v40"/>`;
+  if (kind === 'pond') return `<ellipse class="t3" cx="${x}" cy="${y + 40}" rx="120" ry="20"/>${tree(130, 28)}`;
+  if (kind === 'wall') return `<path class="t2" d="M${x - 110} ${y + 16}v-46h44v-14h40v14h52v-14h40v14h44v46z"/>${tree(-150, 32)}`;
+  return tree(-70, 32) + tree(0, 44) + tree(66, 30);
+}
+const cloud = (x, y, k) => `<path class="cloud" transform="translate(${x} ${y}) scale(${k})" d="M-70 20a24 24 0 0 1 8-46 36 36 0 0 1 66-12 30 30 0 0 1 46 24 18 18 0 0 1 4 34z"/>`;
+function scene({ seed = 1, kind = 'mill', x = 880, pip = null, box = '0 0 1200 700', extra = '', sun = 760 + seed * 37 % 200, fit = 'xMidYMax' } = {}) {
+  const hill = (c, f) => { let d = 'M0 700'; for (let i = 0; i <= 1200; i += 20) d += `L${i} ${f(i).toFixed(1)}`; return `<path class="${c}" d="${d}V700z"/>`; };
+  const back = hillY(470, 34, 210, seed), mid = hillY(545, 26, 170, seed * 1.7);
+  return `<svg class="gs-pic" viewBox="${box}" preserveAspectRatio="${fit} slice" aria-hidden="true"><circle class="sun" cx="${sun}" cy="250" r="54"/>${cloud(sun - 330, 200, 1)}${cloud(sun + 190, 330, .7)}${hill('h1', back)}${hill('h2', mid)}${thing(kind, x, mid(x))}${hill('h3', hillY(628, 5, 240, seed))}${extra}${pip === null ? '' : `<g transform="translate(${pip} 634)">${PIP}</g>`}</svg>`;
+}
+const WHO = { you: ['You', 2], mia: ['Mia', 1], jonas: ['Jonas', 5], aiko: ['Aiko', 3], sam: ['Sam', 6], priya: ['Priya', 4], leo: ['Leo', 1], moss: ['theOneAndOnlyMossyWindmill', 5] };
+const face = (c, cls = '') => `<svg class="face ${cls}" viewBox="-36 -98 72 102" aria-hidden="true" style="--accent-2:var(--c${c});--on-accent-2:var(--surface)">${PIP}</svg>`;
+const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const names = (list) => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`);
+/* one clock for the whole screen; it rests in the picture and while the demo is paused */
+let beat = null; const every = (fn) => { clearInterval(beat); beat = setInterval(() => { if (!hf.preview && !hf.paused) fn(); }, 1000); }, rest = () => clearInterval(beat);
+/* a stand-in for the match, so that every way in leads somewhere */
+function startMatch(title, back) {
+  rest(); let el = $('#go'); if (!el) { el = document.createElement('section'); el.id = 'go'; el.className = 'gs go'; el.setAttribute('aria-label', 'The match'); document.body.append(el); }
+  el.innerHTML = `${scene({ seed: 4, kind: 'mill', pip: 600 })}<p class="big">The match has started</p><h2 tabindex="-1">${title}</h2><button class="ui-btn ui-btn--xl" id="go-back">Leave the match</button>`; $('.gs-pic > g:last-child', el).classList.add('is-hop');
+  el.hidden = false; $('main').inert = true; $$('dialog[open]').forEach((d) => d.close()); $('h2', el).focus(); ui.settle(el);
+  $('#go-back').onclick = () => { el.hidden = true; $('main').inert = false; back(); };
+}
+
+/* ---- this option ---- */
+$('#screen').insertAdjacentHTML('afterbegin', scene({ seed: 2, kind: 'mill', x: 1080 }));
+let ps = [], host = 'mia', left = null, laps = 3, target = null, gone = false;
+const P = (id, side, ready) => ({ id, name: WHO[id][0], c: WHO[id][1], side, ready, said: '' });
+const me = () => ps.find((p) => p.id === 'you'), full = () => ps.length >= 6 && [0, 1].every((s) => ps.filter((p) => p.side === s).length >= 3);
+const needed = () => { const short = [0, 1].map((s) => Math.max(0, 3 - ps.filter((p) => p.side === s).length)), n = short[0] + short[1]; return short[0] && short[1] ? `${n} more players needed` : `The ${short[0] ? 'blue' : 'red'} team needs ${n} more player${n > 1 ? 's' : ''}`; };
+const tick = (p) => `<span class="tick ${p.ready ? 'is-on' : ''}"><b>${p.ready ? ui.icon('check', 'sm') : ''}</b><span>${p.away ? 'Connecting' : p.ready ? 'Ready' : 'Not ready'}</span></span>`;
+function draw() {
+  $('#rules').textContent = `4 against 4, ${laps} lap${laps > 1 ? 's' : ''}. ${host === 'you' ? 'You are the host.' : 'Mia is the host.'}`; $('#change').hidden = host !== 'you';
+  $('#sides').innerHTML = ['Blue team', 'Red team'].map((t, s) => { const own = ps.filter((p) => p.side === s); return `<section class="pan side" aria-label="${t}"><h2>${t}<span class="ui-num">${own.length} of 4</span></h2><ul>${own.map((p) => `<li class="p ${p.id === 'you' ? 'is-me' : ''}">${face(p.c)}<span class="nm">${host === 'you' && p.id !== 'you' ? `<button class="ui-link ui-link--quiet" data-who="${p.id}" data-ui-menu="who" style="text-align:left">${p.name}</button>` : p.name}${p.said ? `<small class="said">“${p.said}”</small>` : p.id === host ? '<small>Host</small>' : ''}</span>${tick(p)}</li>`).join('')}${Array.from({ length: 4 - own.length }, (_, i) => `<li class="p">${face(6, 'ghost')}<span class="empty">Free place</span>${me().side !== s ? (i ? '' : `<button class="ui-btn" data-take="${s}">Change to this team</button>`) : `<button class="ui-btn" data-invite="${s}">Invite</button>`}</li>`).slice(0, 4).join('')}</ul></section>`; }).join('');
+  const wait = ps.filter((p) => !p.ready && p.id !== 'you').map((p) => p.name), r = $('#ready'), mine = me().ready;
+  const text = gone ? 'Connection lost. Trying again.' : left !== null ? `Starts in ${left}` : !full() ? needed() : !mine ? (wait.length ? `Waiting for you and ${wait.length === 1 ? wait[0] : `${wait.length} others`}` : 'Everybody is waiting for you') : wait.length ? `Waiting for ${wait.length > 2 ? `${wait.length} players` : names(wait)}` : 'Everybody is ready';
+  if ($('#say').textContent !== text) $('#say').textContent = text;
+  const boss = host === 'you' && mine && !wait.length && full() && left === null; r.textContent = boss ? 'Start the match' : mine ? 'Not ready after all' : 'I am ready'; r.classList.toggle('ui-btn--primary', boss || !mine); r.disabled = gone;
+}
+const check = () => { const all = full() && ps.every((p) => p.ready); if (!all && left !== null) left = null; if (all && left === null && host !== 'you') left = 5; draw(); };
+let t = 0;
+function step() {
+  if (gone) { if (++t > 6) { gone = false; t = 0; ui.toast('You are connected again'); draw(); } return; }
+  t++; if (left !== null) { if (--left < 1) { left = null; return startMatch($('h1').textContent, () => { ps.forEach((p) => { p.ready = false; }); t = 0; every(step); draw(); }); } return draw(); }
+  const slow = ps.filter((p) => !p.ready && p.id !== 'you'); ps.forEach((p) => { if (p.said && t > p.until) p.said = ''; });
+  if (slow.length && t % 4 === 0 && full()) { slow[0].ready = true; slow[0].away = false; check(); } else draw_quiet();
+}
+let last = ''; const draw_quiet = () => { const now = ps.map((p) => p.said).join(); if (now !== last) { last = now; draw(); } };
+$('#ready').onclick = () => { if (host === 'you' && me().ready && full() && ps.every((p) => p.ready) && left === null) { left = 5; return draw(); } me().ready = !me().ready; t = 0; check(); };
+$('#sides').addEventListener('click', (e) => {
+  const take = e.target.closest('[data-take]'), inv = e.target.closest('[data-invite]'), w = e.target.closest('[data-who]');
+  if (take) { me().side = +take.dataset.take; me().ready = false; check(); $('#ready').focus(); }
+  if (inv) { const next = Object.keys(WHO).find((k) => !ps.some((p) => p.id === k)); if (next) { const side = +inv.dataset.invite; ui.toast(`${WHO[next][0]} was invited`); setTimeout(() => { if (ps.filter((p) => p.side === side).length < 4 && !ps.some((p) => p.id === next)) { ps.push(P(next, side, false)); check(); } }, 1200); } }
+  if (w) { target = ps.find((p) => p.id === w.dataset.who); $('#who-n').textContent = target.name; $('#move').disabled = ps.filter((p) => p.side !== target.side).length > 3; }
+});
+$('#move').onclick = () => { target.side = 1 - target.side; target.ready = false; check(); }; $('#out').onclick = () => { const p = target; ps = ps.filter((x) => x !== p); check(); ui.toast(`${p.name} was removed`, { action: 'Undo', onAction() { ps.push(p); check(); } }); };
+$('#talk').addEventListener('click', (e) => { const b = e.target.closest('.ui-menu__item'); if (b) { me().said = b.textContent.trim(); me().until = t + 6; last = '-'; draw(); } });
+$('#leave').onclick = () => { rest(); const was = ps; ps = [P('you', 0, false)]; left = null; draw(); $('#say').textContent = 'You left the lobby'; ui.toast('You left Meadow relay', { action: 'Go back', onAction() { ps = was; every(step); check(); } }); };
+$('#set').addEventListener('close', () => { if ($('#set').returnValue !== 'save') return; laps = +$('#laps').value; $('h1').textContent = $('#level').value; ps.forEach((p) => { p.ready = false; }); t = 0; check(); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; left = null; t = 0; gone = s === 'connection-lost'; host = s === 'you-are-host' ? 'you' : 'mia'; const all = s === 'countdown';
+  ps = s === 'alone' ? [P('you', 0, false)] : [P('mia', 0, true), P('you', 0, all || host === 'you'), P('jonas', 0, true), P('moss', 0, all), P('aiko', 1, true), P('sam', 1, all || host === 'you'), P('priya', 1, true)]; if (s === 'alone') host = 'you'; if (all) left = 5; draw(); every(step);
+});
+</script>
+</body>
+</html>

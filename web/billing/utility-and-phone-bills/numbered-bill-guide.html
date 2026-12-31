@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bill explained by numbers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .bp :is(h1, h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .bp { max-width: 820px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); } [tabindex="-1"]:focus:not(:focus-visible) { outline: 0; }
+  .big { font-size: 44px; line-height: 50px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; } .lead { color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; } .kind { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .headrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); } .tip-line { margin-top: var(--sp-6) !important; padding-top: var(--sp-4) !important; border-top: 1px solid var(--line); }
+  @media (max-width: 640px) { .bp { padding: var(--sp-4) var(--sp-4) var(--sp-8); } .big { font-size: 38px; line-height: 44px; } }
+  .bp { max-width: 1080px; } .two { display: grid; grid-template-columns: minmax(0, 600px) minmax(0, 340px); gap: var(--sp-10); justify-content: center; margin-top: var(--sp-5); align-items: start; }
+  .paper { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 4px; padding: var(--sp-8); font-size: var(--fs-13); line-height: 20px; } .paper h2 { font-size: var(--fs-20); } .phead { display: flex; justify-content: space-between; gap: var(--sp-4); padding-bottom: var(--sp-5); border-bottom: 2px solid var(--text); } .phead > :last-child { text-align: right; } .part { position: relative; margin: 0 calc(var(--sp-3) * -1); padding: var(--sp-3); border-radius: var(--r-md); } .part + .part { border-top: 0; } .part.on { background: color-mix(in oklab, var(--accent) 11%, var(--surface)); box-shadow: 0 0 0 2px var(--accent); }
+  .part .l { display: flex; justify-content: space-between; gap: var(--sp-3); font-variant-numeric: tabular-nums; } .part .l > :last-child { white-space: nowrap; } .part b { font-weight: var(--fw-strong); } .due { font-size: 30px; line-height: 36px; font-weight: var(--fw-strong); } .paper .muted { color: var(--text-muted); }
+  .no { position: absolute; left: -46px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: var(--fw-strong) 14px/1 var(--font-ui); cursor: pointer; padding: 0; } .no::after { content: ""; position: absolute; inset: -7px; } .on > .no { background: var(--text); color: var(--surface); } .no:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; } .part { cursor: pointer; } .usebars { display: flex; align-items: end; gap: 6px; height: 54px; margin-top: 6px; } .usebars i { flex: 1; background: color-mix(in oklab, var(--text) 24%, var(--surface)); height: var(--h); } .usebars i:last-child { background: var(--text); }
+  .exp { position: sticky; top: var(--sp-6); } .exp h2 { font-size: var(--fs-24); line-height: 30px; letter-spacing: -.015em; } .exp p { font-size: var(--fs-16); line-height: 25px; margin-top: var(--sp-3); } .exp .step { color: var(--text-muted); font-size: var(--fs-14); margin: 0; } .exp .acts { display: flex; gap: var(--sp-2); margin-top: var(--sp-6); } .two { padding-left: 34px; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); padding: 0 0 210px 22px; } .paper { padding: var(--sp-5) var(--sp-4) var(--sp-5) var(--sp-5); } .no { left: -40px; } .exp { position: fixed; z-index: 5; inset: auto 0 0; padding: var(--sp-4); background: var(--surface-float); border-top: 1px solid var(--line); box-shadow: var(--shadow); } .exp h2 { font-size: var(--fs-20); line-height: 26px; } .exp p { font-size: var(--fs-14); line-height: 21px; margin-top: var(--sp-1); } .exp .acts { margin-top: var(--sp-3); } .exp .acts .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="bp"><h1 class="kind">Your electricity bill, explained</h1>
+  <div class="two"><article class="paper" id="paper" aria-label="The bill"></article>
+    <aside class="exp" id="exp" data-ui-foot><p class="step" id="step"></p><h2 id="t" tabindex="-1"></h2><p id="x"></p><div class="acts"><button class="ui-btn ui-btn--lg" id="prev">Back</button><button class="ui-btn ui-btn--lg ui-btn--primary" id="next">Next</button></div></aside></div>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), line = (a, b, c = '') => `<div class="l ${c}"><span>${a}</span><span>${b}</span></div>`;
+const P = [
+  ['What you have to pay', 'This is the whole amount, tax included. Pay by 14 January and there is no late fee. If that is too soon, you can move the day or split it.', `<div class="l"><span>Amount due<br><span class="due">$191.00</span></span><span>Pay by<br><b>14 January 2027</b></span></div>`],
+  ['The days on this bill', 'You pay for the power used on these 30 days. The last bill had 28 days, so compare the use for each day, not the totals.', line('Billing period', '13 Nov to 12 Dec (30 days)')],
+  ['Your meter', 'Your use is the new reading minus the old one. An A means somebody or the meter itself read it. An E would mean it is a guess, and you can send your own reading.', line('Meter 40218857', '') + line('Reading 12 Nov', '18,204 A') + line('Reading 12 Dec', '18,616 A') + line('<b>Used</b>', '<b>412 kWh</b>')],
+  ['What you used, month by month', 'A quick check if something is odd. December is higher than November, and close to December last year.', `<div>Your use by month</div><div class="usebars" role="img" aria-label="Use from December to December, now 412 kilowatt hours">${[371, 402, 388, 330, 296, 310, 352, 366, 341, 305, 298, 322, 412].map((v) => `<i style="--h:${Math.round((v / 412) * 100)}%"></i>`).join('')}</div>`],
+  ['The price of the power', 'Each kilowatt hour costs the same at any time of day on your plan. It covers the power, the wires that bring it, and green schemes. An hour of heating with a 2 kW heater uses 2 kWh.', line('Power, 412 kWh × 34.5c', '$142.14')],
+  ['The daily charge', 'You pay this every day for being connected, even if you use nothing. Switching off lights does not change it. Another plan may.', line('Daily supply charge, 30 days × $1.05', '$31.50')],
+  ['GST', 'The 10% tax on everything above. It is already in the amount you pay.', line('GST 10%', '$17.36')],
+  ['Could you pay less?', 'Your supplier checks if one of its own plans would cost you less. This one would save about $88 a year, for the same use as last year.', '<b>You may be able to pay less</b><br>Northlight Simple Saver could save you about $88 a year.']];
+let at = 0; $('#paper').innerHTML = `<div class="phead"><div><h2>Northlight Energy</h2><span class="muted">Electricity bill</span></div><div>Hannah Okafor<br>14 Alder Street<br><span class="muted">Account 7741 2098</span></div></div>` + P.map((p, i) => `<div class="part" data-i="${i}"><button class="no" aria-label="${i + 1}: ${p[0]}">${i + 1}</button>${p[2]}</div>`).join('') + '<p class="muted" style="margin-top:16px">Example bill. Prices and charges are invented.</p>';
+function show(i, how) { at = i; document.querySelectorAll('.part').forEach((e, n) => { e.classList.toggle('on', n === i); e.querySelector('.no').setAttribute('aria-pressed', n === i); }); $('#step').textContent = `${i + 1} of ${P.length}`; $('#t').textContent = P[i][0]; $('#x').textContent = P[i][1]; $('#prev').disabled = i === 0; $('#next').textContent = i === P.length - 1 ? 'Start again' : 'Next'; if (how) { const e = document.querySelectorAll('.part')[i], r = e.getBoundingClientRect(), low = innerWidth <= 860 ? $('#exp').getBoundingClientRect().top : innerHeight; if (r.top < 8 || r.bottom > low - 8) scrollBy({ top: r.top - Math.max(16, (low - r.height) / 2), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); ui.say(`${P[i][0]}. ${P[i][1]}`); } }
+$('#paper').onclick = (e) => { const p = e.target.closest('.part'); if (p) show(+p.dataset.i, true); }; $('#next').onclick = () => show((at + 1) % P.length, true); $('#prev').onclick = () => show(at - 1, true);
+$('#paper').addEventListener('keydown', (e) => { const n = { ArrowDown: at + 1, ArrowUp: at - 1 }[e.key]; if (P[n] && e.target.matches('.no')) { e.preventDefault(); show(n, true); document.querySelectorAll('.no')[n].focus({ preventScroll: true }); } });
+document.addEventListener('ui:state', () => show(ui.state === 'daily-charge' ? 5 : ui.state === 'cheaper-plan' ? 7 : 0, ui.state !== 'default'));
+</script>
+</body>
+</html>

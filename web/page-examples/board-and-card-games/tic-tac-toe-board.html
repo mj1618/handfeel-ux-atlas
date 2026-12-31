@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tic-tac-toe and four in a row</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .gm :is(h1, h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } [tabindex="-1"]:focus:not(:focus-visible) { outline: 0; }
+  .gm { --pw: oklch(from var(--surface) .99 0 h); --pb: oklch(from var(--accent) .25 .025 h); max-width: 1080px; margin: 0 auto; padding: var(--sp-6) var(--sp-8); }
+  .say { font-size: var(--fs-24); line-height: 30px; font-weight: var(--fw-strong); letter-spacing: -.015em; } .say + .sub { margin-top: var(--sp-1); color: var(--text-muted); min-height: 40px; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  @media (max-width: 860px) { .gm { padding: var(--sp-3) var(--sp-4) var(--sp-5); } .say { font-size: var(--fs-20); line-height: 26px; } }
+  .gm { max-width: 960px; } .play { display: grid; grid-template-columns: minmax(0, min(560px, 100dvh - 60px)) minmax(0, 260px); gap: var(--sp-10); justify-content: center; align-items: center; } .side { display: grid; gap: var(--sp-6); } .side .ui-segment { justify-self: start; }
+  .g { position: relative; display: grid; gap: 8px; user-select: none; -webkit-user-select: none; } .g .row { display: contents; } .c { position: relative; aspect-ratio: 1; display: grid; place-items: center; background: var(--surface-2); border-radius: var(--r-lg); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; } .c:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; } .c svg { width: 62%; height: 62%; fill: none; stroke-width: 13; stroke-linecap: round; } .c .x { stroke: var(--accent); } .c .o { stroke: var(--accent-2); } .c .new { animation: pop .18s var(--ease-out); } @keyframes pop { from { transform: scale(.5); } } .c.full, .over .c { cursor: default; } .c .gh { opacity: .28; } .c.win { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); } .c.win:has(.o) { background: color-mix(in oklab, var(--accent-2) 18%, var(--surface)); }
+  .four .g { gap: 6px; padding: 10px; border-radius: var(--r-lg); background: color-mix(in oklab, var(--accent) 22%, var(--surface)); } .four .c { background: var(--surface); border-radius: 50%; } .four .c i { position: absolute; inset: 0; border-radius: 50%; } .four .c .x { background: var(--accent); } .four .c .o { background: var(--accent-2); } .four .c .o::after { content: ""; position: absolute; inset: 24%; border: 3px solid var(--on-accent-2); border-radius: 50%; } .four .c .new { animation: fall var(--t) cubic-bezier(.5, 0, .9, .6); } @keyframes fall { from { transform: translateY(calc(-100% * var(--n) - 40px)); } } .four .c.win { background: var(--surface); box-shadow: 0 0 0 4px var(--text); }
+  .c > * { pointer-events: none; }
+  .line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .line line { stroke: var(--text); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 100; animation: dr .35s; } @keyframes dr { from { stroke-dashoffset: 100; } } @media (prefers-reduced-motion: reduce) { .c .new, .line line { animation: none !important; } }
+  .tally { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; border-block: 1px solid var(--line); } .tally div { padding: var(--sp-3) 0; } .tally dt { font-size: var(--fs-13); color: var(--text-muted); } .tally dd { font-size: var(--fs-24); line-height: 30px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  @media (max-width: 860px) { .play { grid-template-columns: minmax(0, min(480px, 100dvh - 260px, 100%)); gap: var(--sp-4); } .side { display: contents; } .side > .ui-segment { order: -2; justify-self: stretch; } .side > .st { order: -1; } }
+  @media (max-width: 860px) and (max-height: 620px) { .play { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="gm"><h1 class="ui-sr">Board game against Marcus</h1>
+  <div class="play" id="play"><div class="g" id="g" role="grid"></div>
+    <div class="side"><div class="st" role="status"><p class="say" id="say"></p><p class="sub" id="sub"></p></div>
+      <span class="ui-segment" role="group" aria-label="Game" id="kind"><button data-value="three" aria-pressed="true">Tic-tac-toe</button><button data-value="four" aria-pressed="false">Four in a row</button></span>
+      <dl class="tally"><div><dt>You</dt><dd id="w0">3</dd></div><div><dt>Draws</dt><dd id="w1">2</dd></div><div><dt>Marcus</dt><dd id="w2">1</dd></div></dl>
+      <div class="acts"><button class="ui-btn ui-btn--lg" id="new">New round</button></div></div></div>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), G = $('#g'); let kind = 'three', W, H, N, b, turn, over, win, timer, first = 'x', at = 0, tally = [3, 2, 1], note = '';
+const X = (k) => `<svg class="x ${k}" viewBox="0 0 100 100" aria-hidden="true"><path d="M15 15l70 70M85 15L15 85"/></svg>`, O = (k) => `<svg class="o ${k}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38"/></svg>`;
+const lines = () => { const o = []; for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) for (const [dr, dc] of [[0, 1], [1, 0], [1, 1], [1, -1]]) { const l = Array.from({ length: N }, (_, i) => [r + dr * i, c + dc * i]); if (l.every(([y, x]) => y >= 0 && x >= 0 && y < H && x < W)) o.push(l.map(([y, x]) => y * W + x)); } return o; }; let LN;
+const won = (q) => LN.find((l) => q[l[0]] && l.every((i) => q[i] === q[l[0]])), land = (q, c) => { for (let r = H - 1; r >= 0; r--) if (!q[r * W + c]) return r * W + c; return -1; }, moves = (q) => (kind === 'three' ? q.map((v, i) => (v ? -1 : i)) : Array.from({ length: W }, (_, c) => land(q, c))).filter((i) => i >= 0);
+function build() { [W, H, N] = kind === 'three' ? [3, 3, 3] : [7, 6, 4]; LN = lines(); $('#play').classList.toggle('four', kind === 'four'); G.style.gridTemplateColumns = `repeat(${W}, minmax(0, 1fr))`; G.setAttribute('aria-label', kind === 'three' ? 'Three by three board' : 'Seven columns, six rows'); G.innerHTML = Array.from({ length: H }, (_, r) => `<div class="row" role="row">${Array.from({ length: W }, (_, c) => `<div class="c" role="gridcell" tabindex="-1" data-i="${r * W + c}"></div>`).join('')}</div>`).join(''); at = kind === 'three' ? 4 : 3; }
+const cells = () => [...G.querySelectorAll('.c')], who = (v) => (v === 'x' ? 'yours' : v === 'o' ? 'Marcus' : 'empty');
+function mark(i, k = '') { const v = b[i]; return kind === 'three' ? (v === 'x' ? X(k) : v === 'o' ? O(k) : '') : v ? `<i class="${v} ${k}" style="--n:${((i / W) | 0) + 1};--t:${140 + 45 * ((i / W) | 0)}ms"></i>` : ''; }
+function draw(fresh = -1) { cells().forEach((c, i) => { c.innerHTML = mark(i, i === fresh ? 'new' : ''); c.classList.toggle('full', !!b[i]); c.classList.toggle('win', !!win?.includes(i)); c.tabIndex = i === at ? 0 : -1; c.setAttribute('aria-label', `${kind === 'three' ? `Row ${((i / W) | 0) + 1}, column ${(i % W) + 1}` : `Column ${(i % W) + 1}, row ${H - ((i / W) | 0)} from the bottom`}, ${who(b[i])}`); });
+  if (win && kind === 'three') { const p = (i) => [((i % 3) + .5) * 33.33, (((i / 3) | 0) + .5) * 33.33], [a, z] = [p(win[0]), p(win[2])]; G.insertAdjacentHTML('beforeend', `<svg class="line" viewBox="0 0 100 100" aria-hidden="true"><line x1="${a[0]}" y1="${a[1]}" x2="${z[0]}" y2="${z[1]}"/></svg>`); } else G.querySelector('.line')?.remove();
+  $('#play').classList.toggle('over', !!over); $('#say').textContent = over === 'x' ? 'You won' : over === 'o' ? 'Marcus won' : over ? 'A draw' : turn === 'x' ? 'Your turn' : 'Marcus is thinking'; $('#sub').textContent = over ? (first === 'x' ? 'Marcus starts the next round.' : 'You start the next round.') : note || (kind === 'three' ? 'Three in a line wins. You are the crosses.' : 'Four in a line wins. Press a column to drop a disc.'); note = '';
+  $('#new').classList.toggle('ui-btn--primary', !!over); tally.forEach((n, i) => { $('#w' + i).textContent = n; }); }
+function put(i) { b[i] = turn; win = won(b); over = win ? turn : moves(b).length ? '' : 'd'; if (over) tally[over === 'x' ? 0 : over === 'd' ? 1 : 2]++; turn = turn === 'x' ? 'o' : 'x'; draw(i); if (!over && turn === 'o') reply(); }
+function reply() { clearTimeout(timer); timer = setTimeout(() => put(think()), 650); }
+function rate(q) { let s = 0; for (const l of LN) { let x = 0, o = 0; for (const i of l) { if (q[i] === 'x') x++; if (q[i] === 'o') o++; } if (o && !x) s += 10 ** (o - 1); if (x && !o) s -= 10 ** (x - 1); } return s; }
+function think() { const deep = (q, t, d, a, z) => { const w = won(q); if (w) return q[w[0]] === 'o' ? 1e6 + d : -1e6 - d; const m = moves(q); if (!m.length) return 0; if (!d) return rate(q); let v = t === 'o' ? -1e9 : 1e9; for (const i of m) { q[i] = t; const r = deep(q, t === 'o' ? 'x' : 'o', d - 1, a, z); q[i] = ''; if (t === 'o') { v = Math.max(v, r); a = Math.max(a, v); } else { v = Math.min(v, r); z = Math.min(z, v); } if (a >= z) break; } return v; }; let best = -1, top = -1e10; const q = [...b], m = moves(q).sort((i, j) => Math.abs((i % W) - (W - 1) / 2) - Math.abs((j % W) - (W - 1) / 2)); for (const i of m) { q[i] = 'o'; const v = deep(q, 'x', kind === 'three' ? 2 : 3, -1e9, 1e9); q[i] = ''; if (v > top) { top = v; best = i; } } return best; }
+function press(i) { if (over) return; if (turn !== 'x') { note = ''; return; } const t = kind === 'three' ? (b[i] ? -1 : i) : land(b, i % W); if (t < 0) { note = kind === 'three' ? 'That square is taken.' : 'This column is full.'; ghost(-1); return draw(); } ghost(-1); at = i; put(t); }
+/* a pale mark shows where the piece will land */
+function ghost(i) { G.querySelectorAll('.gh').forEach((e) => e.remove()); if (i < 0 || over || turn !== 'x') return; const t = kind === 'three' ? (b[i] ? -1 : i) : land(b, i % W); if (t >= 0) cells()[t].insertAdjacentHTML('beforeend', kind === 'three' ? X('gh') : '<i class="x gh"></i>'); }
+G.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') ghost(+(e.target.closest('.c')?.dataset.i ?? -1)); }); G.addEventListener('pointerleave', () => ghost(-1));
+G.addEventListener('click', (e) => { const c = e.target.closest('.c'); if (c) press(+c.dataset.i); });
+G.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { e.preventDefault(); const x = (at % W) + d[0], y = ((at / W) | 0) + d[1]; if (x >= 0 && y >= 0 && x < W && y < H) { cells()[at].tabIndex = -1; at = y * W + x; const c = cells()[at]; c.tabIndex = 0; c.focus(); ghost(at); } } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); press(at); cells()[at].focus(); } else if (/^[1-9]$/.test(e.key) && +e.key <= (kind === 'three' ? 9 : 7)) press(+e.key - 1); });
+function round(keep) { clearTimeout(timer); if (!keep) first = over ? (first === 'x' ? 'o' : 'x') : first; b = Array(W * H).fill(''); win = null; over = ''; turn = first; draw(); if (turn === 'o') reply(); }
+$('#new').onclick = () => { round(); ui.settle(G, 300); }; $('#kind').addEventListener('ui:change', (e) => { kind = e.detail.value; first = 'x'; over = ''; build(); round(true); });
+document.addEventListener('ui:state', () => { clearTimeout(timer); const k = ui.state; kind = /^four/.test(k) ? 'four' : 'three'; $('#kind').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.value === kind)); first = 'x'; tally = [3, 2, 1]; build(); b = [...(kind === 'four' ? '..............' + '...o...' + '..xx...' + '..oxo..' + '.xoxox.' : k === 'won' ? 'xo.oxo..x' : k === 'draw' ? 'xoxxoooxx' : 'x...o...x')].map((c) => (c === '.' ? '' : c)); if (kind === 'four') { b[31] = 'x'; } if (k === 'won') b = [...'xo.ox.o.x'].map((c) => (c === '.' ? '' : c)); if (k === 'default') b = [...'x...o....'].map((c) => (c === '.' ? '' : c)); win = won(b) || null; over = win ? b[win[0]] : moves(b).length ? '' : 'd'; if (over === 'x') tally[0]++; if (over === 'd') tally[1]++; turn = 'x'; draw(); });
+</script>
+</body>
+</html>

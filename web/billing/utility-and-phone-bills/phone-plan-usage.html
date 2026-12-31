@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone plan usage</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .bp :is(h1, h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .bp { max-width: 820px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); } [tabindex="-1"]:focus:not(:focus-visible) { outline: 0; }
+  .big { font-size: 44px; line-height: 50px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; } .lead { color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; } .kind { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .headrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); } .tip-line { margin-top: var(--sp-6) !important; padding-top: var(--sp-4) !important; border-top: 1px solid var(--line); }
+  @media (max-width: 640px) { .bp { padding: var(--sp-4) var(--sp-4) var(--sp-8); } .big { font-size: 38px; line-height: 44px; } }
+  .bp { max-width: 640px; } .left { display: flex; align-items: baseline; gap: var(--sp-2); flex-wrap: wrap; margin-top: var(--sp-6) !important; } .left .big { font-size: 64px; line-height: 68px; } .left span { font-size: var(--fs-20); color: var(--text-muted); } .bar { height: 28px; margin-top: var(--sp-4); border-radius: 14px; background: var(--surface-2); overflow: hidden; } .bar i { display: block; height: 100%; width: var(--w); border-radius: 14px; background: var(--c, var(--accent)); transition: width .4s var(--ease-out); } .low { --c: var(--bad); } .when { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 var(--sp-4); margin-top: var(--sp-3) !important; font-size: var(--fs-16); line-height: 24px; } .low .when b { color: var(--bad); }
+  .more { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-5); } .rows { margin-top: var(--sp-8) !important; border-top: 1px solid var(--line); } .rows > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-4); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); } .rows dt { font-size: var(--fs-16); } .rows dd { text-align: right; font-size: var(--fs-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .rows small { grid-column: 1 / -1; font-size: var(--fs-14); color: var(--text-muted); } .thin { grid-column: 1 / -1; height: 6px; margin: 6px 0 2px; border-radius: 3px; background: var(--surface-2); overflow: hidden; } .thin i { display: block; height: 100%; width: var(--w); background: color-mix(in oklab, var(--text) 45%, var(--surface)); }
+  @media (max-width: 640px) { .more .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="bp">
+  <div class="headrow"><h1 class="kind">Hannah’s phone</h1><span class="ui-muted">0491 570 156</span></div>
+  <section id="data" aria-label="Data"></section>
+  <div class="more" id="more"><button class="ui-btn ui-btn--xl" id="add">Add data</button></div>
+  <dl class="rows" id="rows"></dl>
+  <p class="ui-small ui-muted" style="margin-top:var(--sp-4)">Updated 9:10 am. Use abroad can take a day to show.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="buy"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add data until 6 January</h2></div><div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="How much"><label class="ui-choice"><input class="ui-radio" type="radio" name="g" value="5" checked><span class="ui-choice__text"><span>5 GB for $10</span><span class="ui-small ui-muted">About 3 days at your pace</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="g" value="15"><span class="ui-choice__text"><span>15 GB for $20</span><span class="ui-small ui-muted">About 10 days at your pace</span></span></label></div><p class="ui-small ui-muted" style="margin-top:var(--sp-4)">Once only. It goes on your next bill.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="buy" id="ok">Add 5 GB for $10</button></div></dialog>
+<script>
+const $ = (s) => document.querySelector(s), gb = (n) => n.toFixed(1); let p; const PACE = 1.3;
+const AT = { default: { of: 40, left: 14.2 }, 'running-low': { of: 40, left: 3.1 }, 'used-up': { of: 40, left: 0 }, unlimited: { un: true, used: 73.2, full: 100 }, 'just-renewed': { of: 40, left: 40, fresh: true } };
+function draw() { const days = p.fresh ? 31 : 9, end = p.fresh ? '27 January' : '6 January', lasts = p.un ? 99 : p.left / PACE, low = !p.un && !p.fresh && lasts < days, out = !p.un && !p.left, over = ui.date.addDays(ui.date.today(), Math.floor(lasts));
+  $('#data').className = low ? 'low' : ''; $('#data').innerHTML = p.un ? `<p class="left"><b class="big">Unlimited</b><span>data</span></p><div class="bar" role="img" aria-label="73.2 of 100 GB at full speed used"><i style="--w:73.2%"></i></div><p class="when"><b>73.2 GB used</b><span class="ui-muted">Slower after 100 GB, until 6 January</span></p>` : `<p class="left"><b class="big">${gb(p.left)} GB</b><span>left of ${p.of} GB</span></p><div class="bar" role="img" aria-label="${gb(p.left)} of ${p.of} GB left"><i style="--w:${(p.left / p.of) * 100}%"></i></div><p class="when"><b>${out ? 'Data is very slow now' : low ? `Runs out on ${over.getDate()} ${over.getMonth() === 11 ? 'December' : 'January'} at your pace` : p.fresh ? 'New month, new data' : 'Lasts at your pace'}</b><span class="ui-muted">${days} days to go, new data on ${end}</span></p>`;
+  $('#add').classList.toggle('ui-btn--primary', low); $('#more').hidden = !!p.un || !!p.fresh; const f = p.fresh, row = (t, v, s, w) => `<div><dt>${t}</dt><dd>${v}</dd>${w === undefined ? '' : `<div class="thin" aria-hidden="true"><i style="--w:${w}%"></i></div>`}<small>${s}</small></div>`; $('#rows').innerHTML = row('Calls', 'Unlimited', f ? 'None yet' : '312 minutes used') + row('Texts', 'Unlimited', f ? 'None yet' : '86 sent') + row('Calls to other countries', f ? '200 min left' : '46 min left', 'of 200 minutes, then 25c a minute', f ? 100 : 23) + row('Data abroad', f ? '4.0 GB left' : '4.0 GB left', 'of 4 GB, works in 38 countries', 100); }
+const pick = () => document.querySelector('[name=g]:checked').value, say = () => { $('#ok').textContent = pick() === '5' ? 'Add 5 GB for $10' : 'Add 15 GB for $20'; }; $('#buy').addEventListener('change', say); $('#add').onclick = () => ui.open('buy');
+$('#buy').addEventListener('close', () => { if ($('#buy').returnValue !== 'buy') return; const n = +pick(), old = { ...p }; p.left += n; p.of += n; draw(); ui.toast(`${n} GB added, $${n === 5 ? 10 : 20} on your next bill`, { kind: 'good', action: 'Undo', ms: 10000, onAction() { p = old; draw(); } }); });
+document.addEventListener('ui:state', () => { p = { ...(AT[ui.state] || (ui.state === 'add-data' ? AT['running-low'] : AT.default)) }; draw(); if (ui.state === 'add-data') queueMicrotask(() => ui.open('buy')); });
+</script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedule grid with a tray of sessions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-height: 100vh; }
+  main { max-width: 1360px; margin: 0 auto; padding: 20px 24px; --px: 1.62px; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; } .top h1 { margin: 0 auto 0 0; font-size: var(--fs-20); line-height: var(--lh-20); }
+  .work { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 24px; align-items: start; }
+  .tray h2 { margin: 0 0 12px; font-size: var(--fs-16); line-height: 44px; } .tray ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .card, .tile { display: block; width: 100%; text-align: left; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: grab; user-select: none; -webkit-user-select: none; }
+  .card { padding: 10px 12px; } .card b, .tile b { display: block; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .card span, .tile span { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .card:hover, .tile:hover { background: var(--wash-1); } .card.is-picked { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--wash-accent); }
+  .card:focus-visible, .tile:focus-visible, .cols:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tray.is-over { border-radius: var(--r-lg); box-shadow: 0 0 0 8px var(--wash-accent); }
+  .heads, .cols { display: grid; grid-template-columns: 44px repeat(3, minmax(0, 1fr)); column-gap: 8px; } .heads { height: 44px; align-items: center; } .heads b { display: block; line-height: 20px; } .heads span { font-size: var(--fs-13); color: var(--text-muted); }
+  .band { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--surface-2); border-radius: var(--r-sm); font-size: var(--fs-13); text-align: center; padding: 6px 8px; }
+  .cols { position: relative; height: calc(360 * var(--px)); margin-top: 8px; border-radius: var(--r-sm); } .hours { position: relative; } .hours span { position: absolute; right: 4px; transform: translateY(-50%); font-size: var(--fs-13); color: var(--text-muted); } .hours span:first-child { transform: none; }
+  .col { position: relative; border: 1px solid var(--line); border-radius: var(--r-md); background: repeating-linear-gradient(to bottom, transparent 0 calc(60 * var(--px) - 1px), var(--line) calc(60 * var(--px) - 1px) calc(60 * var(--px))); }
+  .lunch { position: absolute; left: 52px; right: 0; z-index: 1; }
+  .tile { position: absolute; left: 3px; right: 3px; width: auto; z-index: 2; display: flex; flex-direction: column; justify-content: flex-start; padding: 4px 8px; overflow: hidden; line-height: 18px; background: var(--surface); } .tile b { flex: none; font-size: var(--fs-13); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--l); overflow: hidden; } .tile span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tile.is-bad { border: 2px solid var(--bad); background: color-mix(in oklab, var(--bad) 7%, var(--surface)); } .tile.is-bad span { color: var(--bad); font-weight: var(--fw-medium); } .tile.is-moving { border-style: dashed; background: var(--surface-2); }
+  .size { position: absolute; z-index: 3; left: 30%; right: 30%; height: 10px; cursor: ns-resize; touch-action: none; } .size::after { content: ""; position: absolute; left: 50%; top: 5px; width: 28px; height: 3px; margin-left: -14px; border-radius: 2px; background: var(--line-field); opacity: 0; } .size:hover::after, .tile:hover + .size::after { opacity: 1; }
+  .busy { position: absolute; left: 0; right: 0; z-index: 1; border-radius: var(--r-sm); background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--bad) 20%, transparent) 0 3px, transparent 3px 9px); pointer-events: none; }
+  .ghost { position: absolute; left: 3px; right: 3px; z-index: 5; padding: 4px 8px; border-radius: var(--r-md); border: 2px solid var(--accent); background: var(--surface); font-size: var(--fs-13); line-height: 18px; pointer-events: none; box-shadow: var(--shadow); overflow: hidden; } .ghost b { display: block; } .ghost.is-warn { border-color: var(--bad); } .ghost.is-warn b { color: var(--bad); } .ghost.is-no { border-style: dashed; border-color: var(--line-field); background: var(--surface-2); }
+  .is-placing .cols { cursor: copy; } .is-placing .tile { cursor: copy; }
+  .hint { position: fixed; z-index: 20; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; width: max-content; max-width: calc(100vw - 32px); padding: 8px 8px 8px 16px; border-radius: var(--r-lg); background: var(--strong); color: var(--on-strong); box-shadow: var(--shadow); } .hint[hidden] { display: none; } .hint p { margin: 0; } .hint .ui-btn { flex: none; }
+  .rooms, .open-tray { display: none; }
+  .info { width: 320px; } .info h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); } .info p { margin: 4px 0 0; } .info .why { color: var(--bad); font-weight: var(--fw-medium); } .info .ui-row { margin-top: 16px; }
+  .lenrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; } .lenrow .ui-stepper { flex: none; width: 148px; }
+  @media (max-width: 859px) {
+    main { padding: 16px 16px 96px; } html { --bar-bottom: 72px; } .top h1 { flex: 1 1 200px; } .top #undo { order: 1; } .top #clash { order: 2; flex: 1; } .top #publish { order: 3; flex: 1; }
+    .work { display: block; } .tray { display: none; } .rooms { display: flex; margin-bottom: 8px; } .rooms button { flex: 1; }
+    .heads { display: none; } .cols { grid-template-columns: 44px minmax(0, 1fr); } .col { display: none; } .col.is-shown { display: block; } .size { display: none; }
+    .open-tray { display: block; position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } .is-placing .open-tray { display: none; } .hint { left: 16px; right: 16px; transform: none; width: auto; } .hint p { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<main id="main">
+  <header class="top"><h1>Shop Operations Day, 9 February</h1>
+    <button class="ui-btn ui-btn--danger-quiet" id="clash" type="button"></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-key="mod+z"><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--primary" id="publish" type="button">Publish programme</button></header>
+  <div class="work">
+    <section class="tray" id="tray" aria-label="Sessions to place"><h2 id="trayh"></h2><ul id="list"></ul></section>
+    <section aria-label="Programme">
+      <div class="ui-segment rooms" role="group" aria-label="Room" id="rooms"></div>
+      <div class="heads" id="heads"></div>
+      <div class="band">9:00 Opening in the Main Hall, then coffee until 11:00</div>
+      <div class="cols" id="cols" tabindex="-1" role="group" aria-label="Rooms and times"></div>
+    </section></div>
+  <div class="open-tray"><button class="ui-btn ui-btn--lg ui-btn--block" type="button" data-ui-dialog="sheet" id="opentray"></button></div>
+  <div class="hint" id="hint" hidden><p id="hintp"></p><button class="ui-btn ui-btn--sm" type="button" id="stop">Cancel</button></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-labelledby="sheeth"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sheeth">Sessions to place</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul id="list2" style="list-style:none;margin:0;padding:0;display:grid;gap:8px"></ul></div></dialog>
+<div class="ui-popover ui-popover--sheet info" id="info" popover></div>
+<script>
+/* ---- the event: rooms, speakers and sessions, and the rules of what fits where ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const t24 = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`, span = (a, l) => `${t24(a)} to ${t24(a + l)}`;
+const ROOMS = [{ id: 'main', name: 'Main Hall', seats: 400 }, { id: 'river', name: 'River Room', seats: 120 }, { id: 'studio', name: 'Studio', seats: 60 }];
+const room = id => ROOMS.find(r => r.id === id);
+const PEOPLE = { malik: 'Malik Osei', ailsa: 'Ailsa McKinnon', tomas: 'Tomás Herrera', imogen: 'Imogen Kerr', daniel: 'Daniel Whitlock', noor: 'Noor Haddad', jonas: 'Jonas Weber', grace: 'Grace Lindqvist', priya: 'Priya Raghunathan' };
+const HERE = { jonas: [780, 1020], noor: [540, 900] }; /* only there for part of the day */
+const S = Object.fromEntries([
+  ['stock', 'Stock counts without closing the shop', ['malik'], 45, 180], ['returns', 'Returns that pay for themselves', ['ailsa'], 45, 140],
+  ['rosters', 'Rosters people can live with', ['tomas'], 45, 90], ['picking', 'Picking faster in a small stockroom', ['imogen'], 30, 50],
+  ['season', 'Pricing the second half of the season', ['daniel'], 45, 110], ['cards', 'Handling chargebacks', ['noor'], 30, 55],
+  ['reorder', 'Workshop: build your own reorder rules', ['imogen', 'malik'], 90, 40], ['post', 'Packaging that survives the post', ['jonas'], 30, 80],
+  ['hiring', 'Hiring for December in July', ['grace'], 30, 100], ['loyalty', 'Loyalty that is not a discount', ['ailsa'], 30, 150],
+  ['till', 'What your till data tells you', ['daniel'], 45, 115], ['ask', 'Ask the speakers', ['priya', 'grace'], 45, 300]
+].map(([id, title, who, len, people]) => [id, { id, title, who, len, people }]));
+const names = s => s.who.map(w => PEOPLE[w]).join(' and ');
+const OPEN = 660, CLOSE = 1020, LUNCH = [750, 810], STEP = 15;
+const hit = (a, al, b, bl) => a < b + bl && b < a + al;
+/* place: { session: { room, at, len } } */
+function blocked(place, id, r, at, len) {
+  if (at < OPEN || at + len > CLOSE) return `The day runs from ${t24(OPEN)} to ${t24(CLOSE)}`;
+  if (hit(at, len, LUNCH[0], LUNCH[1] - LUNCH[0])) return 'That runs into lunch';
+  for (const k in place) if (k !== id && place[k].room === r && hit(at, len, place[k].at, place[k].len)) return `${room(r).name} is taken by “${S[k].title}”`;
+  return '';
+}
+function clashes(place, id, r, at, len) {
+  const out = [];
+  for (const w of S[id].who) {
+    for (const k in place) if (k !== id && S[k].who.includes(w) && hit(at, len, place[k].at, place[k].len)) out.push({ kind: 'two', who: w, other: k, text: `${PEOPLE[w]} is also in the ${room(place[k].room).name}, ${span(place[k].at, place[k].len)}` });
+    const h = HERE[w]; if (h && at < h[0]) out.push({ kind: 'early', who: w, text: `${PEOPLE[w]} arrives at ${t24(h[0])}` }); if (h && at + len > h[1]) out.push({ kind: 'late', who: w, text: `${PEOPLE[w]} leaves at ${t24(h[1])}` });
+  }
+  if (S[id].people > room(r).seats) out.push({ kind: 'seats', text: `${room(r).name} has ${room(r).seats} seats, about ${S[id].people} people expected` });
+  return out;
+}
+function free(place, id, len = S[id].len) { const out = []; for (const r of ROOMS) for (let t = OPEN; t + len <= CLOSE; t += STEP) if (!blocked(place, id, r.id, t, len) && !clashes(place, id, r.id, t, len).length) out.push({ room: r.id, at: t }); return out; }
+const START = { stock: ['main', 705], reorder: ['studio', 660], season: ['river', 660], returns: ['main', 810], rosters: ['river', 825], picking: ['studio', 810], ask: ['main', 975] };
+const FULL = { stock: ['main', 660], reorder: ['studio', 855], season: ['river', 660], returns: ['main', 810], rosters: ['river', 810], picking: ['studio', 720], ask: ['main', 975], cards: ['studio', 660], post: ['river', 870], loyalty: ['main', 870], hiring: ['main', 720], till: ['river', 915] };
+const make = o => Object.fromEntries(Object.entries(o).map(([k, [r, at]]) => [k, { room: r, at, len: S[k].len }]));
+const COLS = $('#cols'), MAIN = $('#main'), HINT = $('#hint'), phone = matchMedia('(max-width: 859px)');
+let place = {}, past = [], pick = null, shown = 'main', drag = null, quiet = 0;
+const px = () => COLS.clientHeight / (CLOSE - OPEN), y = m => `calc(${m} * var(--px))`;
+const save = () => { past.push(JSON.stringify(place)); };
+const problems = () => Object.keys(place).filter(k => clashes(place, k, place[k].room, place[k].at, place[k].len).length);
+const card = id => `<li><button class="card${pick?.id === id ? ' is-picked' : ''}" type="button" data-card="${id}"><b>${esc(S[id].title)}</b><span>${esc(names(S[id]))}, ${S[id].len} min</span></button></li>`;
+function draw() {
+  const left = Object.keys(S).filter(k => !place[k]), bad = problems(), had = document.activeElement?.dataset || {}, key = had.card ? `[data-card="${had.card}"]` : had.tile ? `[data-tile="${had.tile}"]` : '';
+  $('#trayh').textContent = left.length ? `${left.length} to place` : 'All placed';
+  $('#list').innerHTML = $('#list2').innerHTML = left.map(card).join('') || '<li class="ui-muted">Every session has a room and a time.</li>';
+  $('#opentray').textContent = left.length ? `${left.length} sessions to place` : 'All sessions are placed'; $('#opentray').disabled = !left.length;
+  const c = $('#clash'); c.hidden = !bad.length; c.innerHTML = ui.icon('alert') + (bad.length === 1 ? '1 session clashes' : `${bad.length} sessions clash`);
+  $('#undo').disabled = !past.length;
+  $('#heads').innerHTML = '<span></span>' + ROOMS.map(r => `<div><b>${r.name}</b><span>${r.seats} seats</span></div>`).join('');
+  $('#rooms').innerHTML = ROOMS.map(r => `<button type="button" data-value="${r.id}" aria-pressed="${r.id === shown}">${r.name}</button>`).join('');
+  const hours = [11, 12, 13, 14, 15, 16, 17].map(h => `<span style="top:${y(h * 60 - OPEN)}">${h}:00</span>`).join('');
+  COLS.innerHTML = `<div class="hours" aria-hidden="true">${hours}</div>` + ROOMS.map(r => `<div class="col${r.id === shown ? ' is-shown' : ''}" data-room="${r.id}">` + Object.entries(place).filter(([, p]) => p.room === r.id).sort((a, b) => a[1].at - b[1].at).map(([k, p]) => {
+    const w = clashes(place, k, p.room, p.at, p.len), short = p.len < 40, line = w.length ? w[0].kind === 'two' ? `${PEOPLE[w[0].who]} is in two rooms` : w[0].kind === 'seats' ? `Room too small` : w[0].text : `${t24(p.at)}, ${names(S[k])}`;
+    return `<button type="button" class="tile${w.length ? ' is-bad' : ''}${pick?.id === k ? ' is-moving' : ''}" data-tile="${k}" style="top:${y(p.at - OPEN + 1)};height:${y(p.len - 2)};--l:${short ? 1 : 2}" aria-label="${esc(`${S[k].title}, ${names(S[k])}, ${r.name}, ${span(p.at, p.len)}${w.length ? '. ' + w.map(x => x.text).join('. ') : ''}`)}"><b>${esc(S[k].title)}</b><span>${esc(line)}</span></button><i class="size" data-size="${k}" style="top:calc(${y(p.at - OPEN + p.len - 2)} - 7px)"></i>`; }).join('') + '</div>').join('') + `<div class="band lunch" style="top:${y(LUNCH[0] - OPEN + 4)};height:${y(52)}">Lunch until 13:30</div>`;
+  if (key) $(phone.matches && had.card ? '#list2 ' + key : key)?.focus({ preventScroll: true });
+  ghost();
+}
+function ghost() {
+  $$('.ghost,.busy').forEach(e => e.remove()); MAIN.classList.toggle('is-placing', !!pick); HINT.hidden = !pick || !!drag;
+  $$('.tile').forEach(t => t.classList.toggle('is-moving', pick?.id === t.dataset.tile)); $$('.card').forEach(t => t.classList.toggle('is-picked', pick?.id === t.dataset.card));
+  if (!pick) return;
+  const s = S[pick.id], len = pick.len;
+  /* where one of its speakers cannot be */
+  const no = Object.keys(place).filter(k => k !== pick.id && S[k].who.some(w => s.who.includes(w))).map(k => [place[k].at, place[k].at + place[k].len]);
+  s.who.forEach(w => { const h = HERE[w]; if (h) { if (h[0] > OPEN) no.push([OPEN, h[0]]); if (h[1] < CLOSE) no.push([h[1], CLOSE]); } });
+  $$('.col').forEach(c => no.forEach(([a, b]) => { const e = document.createElement('i'); e.className = 'busy'; e.style.cssText = `top:${y(a - OPEN)};height:${y(b - a)}`; c.append(e); }));
+  const who = s.who.length > 1 ? 'a speaker' : PEOPLE[s.who[0]];
+  $('#hintp').textContent = (phone.matches ? 'Tap a free time.' : 'Press a free time, or use the arrow keys and Enter.') + (no.length ? ` Striped: ${who} cannot.` : '');
+  if (!pick.room) return;
+  const stop = blocked(place, pick.id, pick.room, pick.at, len), warn = stop ? [] : clashes(place, pick.id, pick.room, pick.at, len), g = document.createElement('div');
+  g.className = 'ghost' + (stop ? ' is-no' : warn.length ? ' is-warn' : ''); g.style.cssText = `top:${y(pick.at - OPEN)};min-height:${y(len)}`;
+  g.innerHTML = `<b>${span(pick.at, len)}</b>${esc(stop || warn[0]?.text || s.title)}`; $(`.col[data-room="${pick.room}"]`).append(g); pick.stop = stop; pick.warn = warn;
+}
+function start(id, keys) { const p = place[id]; pick = { id, len: p ? p.len : S[id].len, room: p?.room, at: p?.at }; ui.hide($('#info')); if ($('#sheet').open) ui.close('sheet');
+  if (keys && !p) { const f = free(place, id)[0] || { room: 'main', at: OPEN }; pick.room = f.room; pick.at = f.at; }
+  if (phone.matches && p) shown = p.room; draw(); setTimeout(() => { if (pick) COLS.focus({ preventScroll: true }); }, 0); if (keys) say(); }
+const say = () => ui.say(`${room(pick.room).name}, ${span(pick.at, pick.len)}. ${pick.stop || pick.warn?.[0]?.text || 'Free'}`);
+function cancel() { const id = pick?.id; pick = null; drag = null; draw(); $(`[data-card="${id}"]:not(#list2 *), [data-tile="${id}"]`)?.focus({ preventScroll: true }); }
+function drop() {
+  if (!pick?.room) return cancel(); if (pick.stop) { ui.toast(pick.stop, { kind: 'warn' }); if (drag) cancel(); return; }
+  const { id, room: r, at, len, warn } = pick; save(); place[id] = { room: r, at, len }; pick = null; drag = null; draw(); $(`[data-tile="${id}"]`)?.focus({ preventScroll: true });
+  ui.say(`${S[id].title} is in the ${room(r).name} at ${t24(at)}. ${warn.map(w => w.text).join('. ')}`);
+}
+function at(e, off = 0) { const c = document.elementsFromPoint(e.clientX, e.clientY).find(n => n.classList?.contains('col')); if (!c) return null; const b = c.getBoundingClientRect(); return { room: c.dataset.room, at: Math.max(OPEN, Math.min(CLOSE - pick.len, OPEN + Math.round(((e.clientY - b.top) / px() - off) / STEP) * STEP)) }; }
+document.addEventListener('pointerdown', e => {
+  const z = e.target.closest('[data-size]'); if (z) { const id = z.dataset.size; drag = { size: id, y: e.clientY, len: place[id].len, was: JSON.stringify(place) }; e.preventDefault(); return; }
+  const b = e.target.closest('[data-card],[data-tile]'); if (!b || pick || e.pointerType === 'touch' || e.button) return;
+  const id = b.dataset.card || b.dataset.tile, p = place[id]; drag = { id, x: e.clientX, y: e.clientY, off: p ? (e.clientY - b.getBoundingClientRect().top) / px() : 8, on: false };
+});
+document.addEventListener('pointermove', e => {
+  if (drag?.size) { const id = drag.size, l = Math.max(15, drag.len + Math.round((e.clientY - drag.y) / px() / STEP) * STEP); if (l !== place[id].len && !blocked(place, id, place[id].room, place[id].at, l)) { place[id].len = l; draw(); } return; }
+  if (drag?.id && !drag.on && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 5) { drag.on = true; const p = place[drag.id]; pick = { id: drag.id, len: p ? p.len : S[drag.id].len }; getSelection().removeAllRanges(); }
+  if (!pick || (drag && !drag.on) || (!drag && e.pointerType === 'touch')) return;
+  const a = at(e, drag ? drag.off : pick.len / 2); $('#tray').classList.toggle('is-over', !!drag && !!place[pick.id] && !!e.target.closest?.('#tray'));
+  if (a?.room !== pick.room || a?.at !== pick.at) { pick.room = a?.room; pick.at = a?.at; ghost(); }
+});
+document.addEventListener('pointerup', e => {
+  if (drag?.size) { const n = place[drag.size].len; if (n !== drag.len) past.push(drag.was); drag = null; draw(); return; }
+  if (!drag) return; const d = drag; if (!d.on) { drag = null; return; } quiet = performance.now();
+  if ($('#tray').classList.contains('is-over')) { $('#tray').classList.remove('is-over'); pick = null; drag = null; back(d.id); return; }
+  if (pick.room) drop(); else cancel(); drag = null; ghost();
+});
+document.addEventListener('pointercancel', () => { if (drag?.on) cancel(); drag = null; });
+function back(id) { save(); delete place[id]; draw(); ui.toast('Back in the list of sessions to place', { action: 'Undo', onAction: undo }); }
+function undo() { if (!past.length) return; place = JSON.parse(past.pop()); pick = null; draw(); }
+document.addEventListener('click', e => {
+  if (performance.now() - quiet < 80) { e.preventDefault(); return; }
+  const c = e.target.closest('[data-card]'), t = e.target.closest('[data-tile]');
+  if (c) return pick?.id === c.dataset.card ? cancel() : start(c.dataset.card, e.detail === 0);
+  if (pick && e.target.closest('.cols')) { if (e.detail) { const a = at(e, pick.len / 2); if (a) { Object.assign(pick, a); ghost(); } } return drop(); }
+  if (t) return info(t);
+  const m = e.target.closest('[data-do]'); if (m) { const id = m.dataset.id; if (m.dataset.do === 'move') start(id, e.detail === 0); else { ui.hide($('#info')); back(id); } }
+});
+let from = ''; $('#info').addEventListener('toggle', e => { if (e.newState === 'closed') setTimeout(() => { if (!pick && (!document.activeElement || document.activeElement === document.body)) $(`[data-tile="${from}"]`)?.focus({ preventScroll: true }); }, 30); });
+function info(t) { from = t.dataset.tile;
+  const id = t.dataset.tile, p = place[id], s = S[id], w = clashes(place, id, p.room, p.at, p.len), b = $('#info');
+  b.innerHTML = `<h2>${esc(s.title)}</h2><p>${esc(names(s))}</p><p class="ui-num">${room(p.room).name}, ${span(p.at, p.len)}</p>${w.map(x => `<p class="why">${esc(x.text)}</p>`).join('')}
+    <div class="lenrow"><span id="ll">Length, minutes</span><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-len="-15" aria-label="15 minutes shorter">${ui.icon('minus', 'sm')}</button><output class="ui-num" style="flex:1;text-align:center;align-self:center" aria-labelledby="ll">${p.len}</output><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-len="15" aria-label="15 minutes longer">${ui.icon('plus', 'sm')}</button></div></div>
+    <div class="ui-row"><button class="ui-btn ui-btn--primary" type="button" data-do="move" data-id="${id}" autofocus>Move</button><button class="ui-btn" type="button" data-do="back" data-id="${id}">Take out</button></div>`;
+  b.onclick = e => { const l = e.target.closest('[data-len]'); if (!l) return; const n = place[id].len + +l.dataset.len, no = n < 15 ? 'The shortest is 15 minutes' : blocked(place, id, p.room, p.at, n); if (no) return ui.toast(no, { kind: 'warn' }); save(); place[id].len = n; $('output', b).textContent = n; draw(); };
+  ui.show(b, t, { align: 'start' });
+}
+COLS.addEventListener('keydown', e => {
+  if (!pick || !['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', ' '].includes(e.key) || e.target !== COLS) return; e.preventDefault();
+  if (e.key === 'Enter' || e.key === ' ') { if (!e.repeat) drop(); return; }
+  if (!pick.room) Object.assign(pick, free(place, pick.id)[0] || { room: 'main', at: OPEN }); else {
+    const i = ROOMS.findIndex(r => r.id === pick.room);
+    if (e.key === 'ArrowUp') pick.at = Math.max(OPEN, pick.at - STEP); if (e.key === 'ArrowDown') pick.at = Math.min(CLOSE - pick.len, pick.at + STEP);
+    if (e.key === 'ArrowLeft') pick.room = ROOMS[Math.max(0, i - 1)].id; if (e.key === 'ArrowRight') pick.room = ROOMS[Math.min(2, i + 1)].id; }
+  if (phone.matches && shown !== pick.room) { shown = pick.room; draw(); } else ghost(); say();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && pick) { e.preventDefault(); cancel(); } });
+$('#rooms').addEventListener('ui:change', e => { shown = e.detail.value; if (pick) pick.room = undefined; $$('.col').forEach(c => c.classList.toggle('is-shown', c.dataset.room === shown)); ghost(); });
+$('#stop').onclick = cancel; $('#undo').onclick = undo;
+$('#clash').onclick = () => { const k = problems()[0], p = place[k]; shown = p.room; draw(); const t = $(`[data-tile="${k}"]`); t.scrollIntoView({ block: 'center' }); t.focus(); info(t); };
+$('#publish').onclick = () => { const l = Object.keys(S).length - Object.keys(place).length, b = problems().length; if (b) return ui.toast(`Not published. ${b === 1 ? 'One session clashes' : b + ' sessions clash'}.`, { kind: 'warn', action: 'Show', onAction: () => $('#clash').click() }); ui.toast(l ? `Published ${Object.keys(place).length} sessions. ${l} without a place stay hidden.` : 'Programme published', { kind: 'good' }); };
+document.addEventListener('ui:state', () => { const s = ui.state; past = []; pick = null; place = s === 'empty' ? {} : make(s === 'all-placed' ? FULL : START); draw(); if (s === 'placing') queueMicrotask(() => { start('loyalty'); if (!phone.matches) { pick.room = 'river'; pick.at = 885; ghost(); } }); });
+</script>
+</body>
+</html>

@@ -79,3 +79,5 @@ A sheet from below with two heights, moved by drag or by a press on the handle. 
 - [Map pop-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts/map-popup.md): Press a pin and a small card with the facts stands on it.
 - [Split list and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
 - [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md): View or edit one record without leaving the page.
+- Alternative to [Parcel viewer](https://mj1618.github.io/handfeel-ux-atlas/index/types/zoning-maps/parcel-viewer.md) in Land and zoning maps: Press a plot of land and see its size, use, value and owner.
+- Alternative to [Saved places in lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-and-visited-places/saved-places.md) in Saved and visited places: Save a place to one or more lists. Each list has its own colour and icon on the map.

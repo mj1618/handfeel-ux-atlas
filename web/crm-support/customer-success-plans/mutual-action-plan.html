@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mutual action plan, worked back from the go-live date</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; text-wrap: pretty; }
+h1:focus, h2:focus, [tabindex="-1"]:focus { outline: 0; }
+.pg { max-width: 1160px; margin-inline: auto; gap: 0; padding-block: var(--sp-6) var(--sp-16); }
+.hd { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .hd > div:first-child { flex: 1 1 420px; min-width: 0; }
+.hd h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; } .hd .who { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .hd .lead { color: var(--text-muted); margin-top: 4px; max-width: 70ch; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .late { color: var(--bad); font-weight: var(--fw-medium); }
+.rows { margin: 0; padding: 0; list-style: none; } .rows > li + li { border-top: 1px solid var(--line); }
+.done h1, .done h2 { margin: 0; }
+.fm { display: grid; gap: var(--sp-4); min-width: 0; }
+@media (max-width: 640px) { .pg { padding-top: var(--sp-4); } .hd h1 { font-size: 22px; line-height: 28px; } .hd__do { width: 100%; } .hd__do .ui-btn { flex: 1; } }
+.lanes { margin: var(--sp-6) 0 0; padding: 0; list-style: none; position: relative; } .lanes::before { content: ""; position: absolute; left: 50%; top: 44px; bottom: 40px; width: 2px; margin-left: -1px; background: var(--line); }
+.sides, .st { display: grid; grid-template-columns: minmax(0, 1fr) 132px minmax(0, 1fr); align-items: center; position: relative; } .sides b { font-size: var(--fs-16); } .sides > :first-child { padding-left: 14px; } .sides > :last-child { grid-column: 3; padding-left: 14px; } .sides { padding-bottom: var(--sp-3); }
+.st { padding: 6px 0; } .st__d { grid-column: 2; grid-row: 1; justify-self: center; background: var(--surface); padding: 4px 6px; font-size: var(--fs-13); font-variant-numeric: tabular-nums; text-align: center; } .st__c { grid-column: 1; grid-row: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--sp-3); align-items: center; padding: 10px 14px; border-radius: var(--r-lg); min-height: 56px; } .is-ours .st__c { grid-column: 3; }
+.st__c .ui-two--wrap > span { font-weight: var(--fw-medium); } .is-done .st__c, .is-done .st__d { color: var(--text-muted); } .is-done .ui-two--wrap > span { font-weight: var(--fw-regular); } .is-next .st__c { border: 1px solid var(--line-press); background: var(--surface); padding: 14px 16px; } .is-next .st__c .ui-two--wrap > span { font-size: var(--fs-16); font-weight: var(--fw-strong); } .is-next .ui-btn { grid-column: 2; justify-self: start; margin-top: 10px; } .is-next .st__d { font-weight: var(--fw-strong); }
+.end { display: grid; justify-items: center; gap: 2px; margin-top: var(--sp-3); padding: 14px; border-radius: var(--r-lg); background: var(--surface-2); position: relative; text-align: center; } .end b { font-size: var(--fs-16); }
+.prev { margin: 0; padding: 0; list-style: none; max-height: 240px; overflow: auto; } .prev li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); font-size: var(--fs-13); } .prev li span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; } .ui-alert { margin-top: var(--sp-4); }
+@media (max-width: 720px) { .lanes::before, .sides { display: none; } .st { grid-template-columns: 74px minmax(0, 1fr); align-items: start; border-top: 1px solid var(--line); } .st__d { grid-column: 1; justify-self: start; text-align: left; padding: 14px 0 0; background: none; } .st__c, .is-ours .st__c { grid-column: 2; padding-inline: 0; } .is-next .st__c { padding-inline: 14px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page pg" id="app"></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="mv"><form><div class="ui-dialog__head"><h2 class="ui-dialog__title">Move the go-live date</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body fm"><div class="ui-field"><label class="ui-label" for="gd">Go live on</label><div class="ui-control" data-ui-date id="gdb"><input class="ui-input" id="gd" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div aria-live="polite" id="pv"></div></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Keep the date</button><button class="ui-btn ui-btn--primary" id="go">Move</button></div></form></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, toast, money, state, escape: h } = ui, D = ui.date;
+const is = (...s) => s.includes(state), dollars = (n) => money(n).replace(/\.00$/, '');
+const NOW = '2026-12-28';
+const day = (iso, year) => { const d = D.fromIso(iso); return `${'Sun Mon Tue Wed Thu Fri Sat'.split(' ')[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${year ? ` ${d.getFullYear()}` : ''}`; };
+const days = (a, b = NOW) => Math.round((D.fromIso(a) - D.fromIso(b)) / 864e5), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+/* customer: Northline Logistics. Us: Rosterly, staff rosters and timesheets */
+const PEOPLE = { dana: ['Dana Whitfield', 'DW', 5, 'Head of operations'], marcus: ['Marcus Oyelaran', 'MO', 2, 'Payroll manager'], priya: ['Priya Raman', 'PR', 3, 'IT lead'], joel: ['Joel Hartigan', 'JH', 6, 'Finance director'], mel: ['Mel Costa', 'MC', 1, 'Manager, Sunshine depot'], imogen: ['Imogen Kerr', 'IK', 4, 'Rosterly, account lead'], tom: ['Tom Adler', 'TA', 1, 'Rosterly, set-up'] };
+const OURS = ['imogen', 'tom'], first = (p) => PEOPLE[p][0].split(' ')[0];
+const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const options = (on, list = Object.keys(PEOPLE)) => list.map((p) => `<option value="${p}"${p === on ? ' selected' : ''}>${PEOPLE[p][0]}</option>`).join('');
+const jump = () => { const t = $('h1'); t.tabIndex = -1; t.focus({ preventScroll: true }); scrollTo(0, 0); };
+
+/* each step knows how many days before the go-live it has to be done */
+const S = (what, who, before, done) => ({ what, who, before, done });
+const steps = [S('Agree price and scope', 'joel', 80, true), S('Answer the security questions', 'tom', 66, true), S('Sign the contract', 'joel', is('step-late') ? 56 : 42), S('Send the staff list', 'priya', 35), S('Set up rosters for 6 depots', 'imogen', 28), S('Test the payroll export', 'marcus', 21), S('Train the depot managers', 'tom', 14), S('Invite all staff to the app', 'priya', 7)];
+if (is('all-done')) steps.forEach((s) => s.done = true);
+let live = is('all-done') ? NOW : '2027-02-15'; const app = $('#app');
+const workday = (iso) => { const w = D.fromIso(iso).getDay(); return w === 0 ? plus(iso, -2) : w === 6 ? plus(iso, -1) : iso; };
+const dateOf = (s, end = live) => s.fixed || workday(plus(end, -s.before)); steps.forEach((s) => { if (s.done) s.fixed = dateOf(s); });
+const draw = () => {
+  const next = steps.find((s) => !s.done), late = next && dateOf(next) < NOW ? -days(dateOf(next)) : 0;
+  app.innerHTML = `<header class="hd"><div><p class="who">Northline Logistics and Rosterly</p><h1>${next ? 'Live at all 6 depots on' : 'Ready to go live on'} ${day(live)}</h1><p class="lead">${next ? `${many(steps.filter((s) => !s.done).length, 'step')} to go. Next is ${first(next.who)}, ${late ? `<span class="late">${many(late, 'day')} late</span>` : `by ${day(dateOf(next))}`}.` : 'Every step is done.'}</p></div><div class="hd__do ui-row"><button class="ui-btn" id="move">${icon('calendar')}Move the date</button></div></header>
+  ${late ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${h(next.what)} was due on ${day(dateOf(next))}</p><p>Every step after it needs its time. Going live on ${day(slip(late))} keeps the plan honest.</p></div><button class="ui-btn ui-btn--sm" id="slip">Move to ${day(slip(late))}</button></div>` : ''}
+  <ol class="lanes"><li class="sides" aria-hidden="true"><b>Northline</b><b>Rosterly</b></li>${steps.map((s, i) => { const n = s === next, d = dateOf(s); return `<li class="st${OURS.includes(s.who) ? ' is-ours' : ''}${s.done ? ' is-done' : n ? ' is-next' : ''}"${n ? ' aria-current="step"' : ''}><div class="st__c">${n ? face(s.who) : `<input class="ui-check" type="checkbox" data-c="${i}"${s.done ? ' checked' : ''} aria-label="${h(s.what)}: done">`}<span class="ui-two ui-two--wrap"><span>${h(s.what)}</span><small>${PEOPLE[s.who][0]}, ${OURS.includes(s.who) ? 'Rosterly' : 'Northline'}${s.done ? ', done' : ''}</small></span>${n ? `<button class="ui-btn ui-btn--primary" data-i="${i}">Mark as done</button>` : ''}</div><time class="st__d${!s.done && d < NOW ? ' late' : ''}" datetime="${d}">${day(d)}</time></li>`; }).join('')}<li class="end"><b>Go live</b><span>${day(live, true)}</span></li></ol>`;
+  $('#move').onclick = (e) => { $('#gdb').uiSet(live); preview(); ui.open('mv', e.currentTarget); }; $('#slip') && ($('#slip').onclick = () => shift(slip(late)));
+  $$('[data-c]').forEach((c) => c.onchange = () => { const s = steps[c.dataset.c]; s.done = c.checked; s.fixed = s.done ? NOW < dateOf(s) ? NOW : dateOf(s) : null; steps.sort((a, b) => dateOf(a) < dateOf(b) ? -1 : 1); draw(); ($(`[data-c="${steps.indexOf(s)}"]`) || $('[data-i]'))?.focus({ preventScroll: true }); });
+  const b = $('[data-i]'); if (b) b.onclick = () => { const s = steps[b.dataset.i]; s.fixed = NOW; s.done = true; draw(); const n = $('[data-i]'); n ? (n.focus({ preventScroll: true }), ui.settle(n.closest('.st'))) : jump(); toast(`Done: ${s.what}`, { action: 'Undo', onAction() { s.done = false; s.fixed = null; draw(); } }); };
+};
+const slip = (n) => { let d = plus(live, Math.ceil(n / 7) * 7); return d; };
+const shift = (to) => { const was = live; live = to; draw(); jump(); toast(`Go-live is now ${day(to)}. Both sides are told.`, { kind: 'good', action: 'Undo', onAction() { live = was; draw(); } }); };
+const preview = () => {
+  const to = $('#gdb').uiValue, open = steps.filter((s) => !s.done), n = to ? days(to, live) : 0, past = to ? open.filter((s) => dateOf(s, to) < NOW) : [];
+  $('#go').disabled = !to || !n; $('#go').textContent = n ? `Move ${many(open.length + 1, 'date')}` : 'Move';
+  $('#pv').innerHTML = !n ? '<p class="quiet">All open steps move with it. Finished steps stay.</p>' : `${past.length ? `<p class="ui-error" style="margin-bottom:8px">${icon('alert', 'sm')}<span>Too soon: ${many(past.length, 'step')} would be in the past. The earliest is ${day(plus(NOW, open[0]?.before || 1))}.</span></p>` : ''}<ul class="prev">${open.map((s) => `<li><span>${h(s.what)}</span><span class="${dateOf(s, to) < NOW ? 'late' : ''}">${day(dateOf(s))} → ${day(dateOf(s, to))}</span></li>`).join('')}</ul>`;
+  if (past.length) $('#go').disabled = true;
+};
+$('#gdb').addEventListener('ui:change', preview); $('#mv form').onsubmit = (e) => { e.preventDefault(); if ($('#go').disabled) return; const to = $('#gdb').uiValue; ui.close('mv'); shift(to); };
+draw(); if (is('moving-the-date')) addEventListener('load', () => setTimeout(() => { $('#gdb').uiSet('2027-03-01'); preview(); ui.open('mv', $('#move')); $('#gdb').uiSet('2027-03-01'); preview(); }));
+}
+</script>
+</body>
+</html>

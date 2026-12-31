@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open games list (server browser)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture behind every screen of the game. All colours come from the tokens. */
+.gs { --w: var(--c6); --lift: 0px; --v: oklch(from var(--w) .68 .16 h); --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --ground: color-mix(in oklab, var(--v) 88%, var(--text)); position: relative; isolation: isolate; overflow: hidden; min-height: 100dvh; background: var(--sky); color: var(--text); }
+.gs-pic { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--lift)); z-index: -1; }
+/* --lift keeps the ground above whatever stands at the bottom edge */
+.gs::before { content: ""; position: absolute; inset: auto 0 0; height: var(--lift); margin-top: -1px; background: var(--ground); z-index: -1; }
+.gs-pic .cloud { fill: color-mix(in oklab, var(--surface) 70%, var(--sky)); }
+.gs-pic .sun { fill: oklch(from var(--c4) .84 .14 h); }
+.gs-pic .h1 { fill: color-mix(in oklab, var(--v) 34%, var(--sky)); }
+.gs-pic .h2 { fill: color-mix(in oklab, var(--v) 64%, var(--sky)); }
+.gs-pic .h3 { fill: var(--ground); }
+.gs-pic .t1 { fill: color-mix(in oklab, var(--v) 80%, var(--text)); }
+.gs-pic .t2 { fill: color-mix(in oklab, var(--text) 45%, var(--sky)); }
+.gs-pic .t3 { fill: color-mix(in oklab, var(--surface) 75%, var(--sky)); }
+.gs-pic .t4 { fill: none; stroke: color-mix(in oklab, var(--text) 45%, var(--sky)); stroke-width: 6; }
+.pip-b { fill: var(--accent-2); } .pip-e { fill: var(--on-accent-2); } .pip-m { fill: none; stroke: var(--on-accent-2); stroke-width: 3; stroke-linecap: round; }
+.pip-l { fill: color-mix(in oklab, var(--c6) 80%, var(--text)); } .pip-s { fill: color-mix(in oklab, var(--text) 22%, transparent); }
+.gs :is(h1, h2, h3, p, ul, ol, dl) { margin: 0; } .gs :is(ul, ol) { padding: 0; list-style: none; } .gs h1 { font-weight: 800; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; } [tabindex="-1"]:focus { outline: 0; }
+.pan { background: var(--surface); border-radius: 20px; } .big { font-size: var(--fs-16); line-height: 24px; } .ok { color: var(--good); font-weight: var(--fw-strong); } .nm { overflow-wrap: anywhere; min-width: 0; }
+.face { width: 36px; height: 44px; flex: none; overflow: visible; } .face .pip-s { display: none; } .ghost .pip-b { fill: color-mix(in oklab, var(--surface) 45%, transparent); stroke: color-mix(in oklab, var(--text) 55%, transparent); stroke-width: 2.5; stroke-dasharray: 7 6; } .ghost :is(.pip-l, .pip-e, .pip-m, .pip-s) { display: none; }
+@keyframes hop { 50% { transform: translateY(-26px); } } .is-hop .pip-g { animation: hop .7s var(--ease-out) infinite; } @keyframes land { from { transform: translateY(-60px); opacity: 0; } } .is-new .pip-g { animation: land .45s var(--ease-out); }
+.go { position: fixed; inset: 0; z-index: 30; display: grid; justify-items: center; align-content: start; gap: 16px; padding: max(14vh, 56px) 24px 24px; text-align: center; } .go[hidden] { display: none; } .go h2 { font-size: clamp(34px, 6vw, 60px); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+@media (prefers-reduced-motion: reduce) { .is-hop .pip-g, .is-new .pip-g { animation: none; } }
+  /* ---- this option ---- */
+.open { width: min(1080px, 100%); box-sizing: border-box; margin: 0 auto; padding: 28px 24px; } .open header { display: flex; flex-wrap: wrap; gap: 12px 20px; justify-content: space-between; align-items: end; margin-bottom: 18px; } .open h1 { font-size: clamp(30px, 4.5vw, 44px); } .open .box { padding: 14px 16px 8px; } .open .ui-toolbar { margin-bottom: 6px; }
+.gm { display: grid; grid-template-columns: 76px minmax(0, 1fr) 150px 96px 104px; gap: 16px; align-items: center; min-height: 68px; padding: 6px 0; border-top: 1px solid var(--line); } .gm.is-head { min-height: 34px; padding: 0; border: 0; font-size: var(--fs-13); color: var(--text-muted); } .gm__pic { position: relative; height: 48px; border-radius: 10px; overflow: hidden; --w: var(--c6); --v: oklch(from var(--w) .68 .16 h); --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --ground: color-mix(in oklab, var(--v) 88%, var(--text)); background: var(--sky); } .gm__pic .gs-pic { z-index: 0; }
+.gm h2 { font-size: 16px; line-height: 22px; font-weight: 600; letter-spacing: 0; display: flex; gap: 6px; align-items: center; } .gm p { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .seats { display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; } .dots { display: grid; grid-template-columns: repeat(4, 9px); gap: 3px; } .dots i { width: 9px; height: 9px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--line-field); } .dots i.on { background: var(--text); border-color: var(--text); }
+.sort { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; min-height: 32px; } .sort[aria-pressed="true"] { color: var(--text); font-weight: 600; } .sort:focus-visible { outline: 2px solid var(--accent); } .gm > .ui-btn { justify-self: stretch; } .slow { color: var(--warn); font-weight: 500; } .new { display: flex; justify-content: center; padding: 6px 0 10px; }
+@media (max-width: 699px) { .open { padding: 20px 12px; } .open header .ui-btn { flex: 1; } .open .box { padding: 12px 12px 4px; } .gm { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; } .gm.is-head { display: none; } .gm__pic { grid-row: 1 / 3; height: 56px; } .gm > .ui-btn { grid-column: 3; grid-row: 1 / 3; min-width: 74px; } .gm__ping { display: none; } .seats { grid-column: 2; grid-row: 2; font-size: var(--fs-13); } .open .ui-toolbar .ui-control { flex: 1 1 100%; } .open .ui-toolbar .ui-select { flex: 1; } }
+</style>
+</head>
+<body>
+<div class="gs" id="screen"><main class="open"><header><h1>Open games</h1><div class="ui-row"><button class="ui-btn ui-btn--lg" id="make" data-ui-dialog="mk">Create a game</button><button class="ui-btn ui-btn--lg ui-btn--primary" id="quick">Join the best one</button></div></header>
+  <section class="pan box" aria-label="Games you can join"><div class="ui-toolbar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Find a game or a player" aria-label="Find a game or a player"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><span class="ui-select"><select id="mode" aria-label="Kind of game"><option value="">All kinds</option><option>Team relay</option><option>Quick race</option><option>Duel</option></select></span><label class="ui-choice"><input class="ui-check" type="checkbox" id="free" checked><span>Only with a free place</span></label></div><div class="new" id="new" hidden><button class="ui-btn ui-btn--sm" id="show"></button></div><div id="list"></div></section></main></div>
+<dialog class="ui-dialog ui-dialog--sm" id="lock"><form method="dialog" id="lockf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="lock-t"></h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="pw">Password from the host</label><input class="ui-input" id="pw" autocomplete="off" autofocus aria-describedby="pw-e"><p class="ui-error" id="pw-e" hidden><i data-ui-icon="alert sm"></i><span>Not the right password. Ask the host.</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Join</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="mk"><form method="dialog" id="mkf"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Create a game</h2></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="mk-n">Name</label><input class="ui-input" id="mk-n" value="My game" maxlength="40" autofocus></div><div class="ui-field"><label class="ui-label" for="mk-m">Kind of game</label><span class="ui-select"><select id="mk-m"><option>Team relay</option><option>Quick race</option><option>Duel</option></select></span></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="mk-l"><span>Friends only, with a password</span></label></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Create</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="in" data-ui-strict><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="in-t"></h2></div><div class="ui-dialog__body"><p class="big" id="in-p"></p></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--lg" data-ui-close>Leave this game</button></div></dialog>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const THINGS = ['trees', 'bridge', 'pond', 'wall', 'mill', 'trees', 'wall', 'mill', 'bridge', 'trees', 'pond', 'tower'];
+/* ---- drawing ---- */
+const PIP = '<ellipse class="pip-s" rx="36" ry="6"/><g class="pip-g"><path class="pip-b" d="M-30-8v-34a30 30 0 0 1 60 0v34a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z"/><path class="pip-l" d="M-2-70c0-16 12-24 28-22 0 14-12 24-28 22z"/><circle class="pip-e" cx="2" cy="-44" r="5"/><circle class="pip-e" cx="20" cy="-44" r="5"/><path class="pip-m" d="M5-29q6 6 12 0"/></g>';
+const hillY = (y, a, l, s) => (x) => y + a * Math.sin(x / l + s) + a * .4 * Math.sin(x / l * 2.3 + s * 2);
+function thing(kind, x, y) {
+  const tree = (dx, r) => `<path class="t2" d="M${x + dx - 4} ${y + 10}v-${r * 1.6}h8v${r * 1.6}z"/><circle class="t1" cx="${x + dx}" cy="${y - r * 1.7}" r="${r}"/>`;
+  if (kind === 'mill') return `<path class="t3" d="M${x - 26} ${y + 14}l9-104h34l9 104z"/><path class="t2" d="M${x - 20} ${y - 88}a20 20 0 0 1 40 0z"/><g transform="translate(${x} ${y - 88}) rotate(24)"><path class="t2" d="M-4-74h22v60h-22zM4 74h-22v-60h22zM74-4v22h-60v-22zM-74 4v-22h60v22z"/></g>`;
+  if (kind === 'tower') return `<path class="t3" d="M${x - 24} ${y + 14}v-140h48v140z"/><path class="t2" d="M${x - 34} ${y - 124}l34-44 34 44z"/><path class="t2" d="M${x - 8} ${y - 96}h16v26h-16z"/>`;
+  if (kind === 'bridge') return `<path class="t4" d="M${x - 110} ${y - 8}q110 60 220 0M${x - 110} ${y - 48}q110 60 220 0M${x - 110} ${y - 60}v70M${x + 110} ${y - 60}v70M${x - 40} ${y - 24}v40M${x + 40} ${y - 24}v40"/>`;
+  if (kind === 'pond') return `<ellipse class="t3" cx="${x}" cy="${y + 40}" rx="120" ry="20"/>${tree(130, 28)}`;
+  if (kind === 'wall') return `<path class="t2" d="M${x - 110} ${y + 16}v-46h44v-14h40v14h52v-14h40v14h44v46z"/>${tree(-150, 32)}`;
+  return tree(-70, 32) + tree(0, 44) + tree(66, 30);
+}
+const cloud = (x, y, k) => `<path class="cloud" transform="translate(${x} ${y}) scale(${k})" d="M-70 20a24 24 0 0 1 8-46 36 36 0 0 1 66-12 30 30 0 0 1 46 24 18 18 0 0 1 4 34z"/>`;
+function scene({ seed = 1, kind = 'mill', x = 880, pip = null, box = '0 0 1200 700', extra = '', sun = 760 + seed * 37 % 200, fit = 'xMidYMax' } = {}) {
+  const hill = (c, f) => { let d = 'M0 700'; for (let i = 0; i <= 1200; i += 20) d += `L${i} ${f(i).toFixed(1)}`; return `<path class="${c}" d="${d}V700z"/>`; };
+  const back = hillY(470, 34, 210, seed), mid = hillY(545, 26, 170, seed * 1.7);
+  return `<svg class="gs-pic" viewBox="${box}" preserveAspectRatio="${fit} slice" aria-hidden="true"><circle class="sun" cx="${sun}" cy="250" r="54"/>${cloud(sun - 330, 200, 1)}${cloud(sun + 190, 330, .7)}${hill('h1', back)}${hill('h2', mid)}${thing(kind, x, mid(x))}${hill('h3', hillY(628, 5, 240, seed))}${extra}${pip === null ? '' : `<g transform="translate(${pip} 634)">${PIP}</g>`}</svg>`;
+}
+const WHO = { you: ['You', 2], mia: ['Mia', 1], jonas: ['Jonas', 5], aiko: ['Aiko', 3], sam: ['Sam', 6], priya: ['Priya', 4], leo: ['Leo', 1], moss: ['theOneAndOnlyMossyWindmill', 5] };
+const face = (c, cls = '') => `<svg class="face ${cls}" viewBox="-36 -98 72 102" aria-hidden="true" style="--accent-2:var(--c${c});--on-accent-2:var(--surface)">${PIP}</svg>`;
+const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const names = (list) => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`);
+/* one clock for the whole screen; it rests in the picture and while the demo is paused */
+let beat = null; const every = (fn) => { clearInterval(beat); beat = setInterval(() => { if (!hf.preview && !hf.paused) fn(); }, 1000); }, rest = () => clearInterval(beat);
+/* a stand-in for the match, so that every way in leads somewhere */
+function startMatch(title, back) {
+  rest(); let el = $('#go'); if (!el) { el = document.createElement('section'); el.id = 'go'; el.className = 'gs go'; el.setAttribute('aria-label', 'The match'); document.body.append(el); }
+  el.innerHTML = `${scene({ seed: 4, kind: 'mill', pip: 600 })}<p class="big">The match has started</p><h2 tabindex="-1">${title}</h2><button class="ui-btn ui-btn--xl" id="go-back">Leave the match</button>`; $('.gs-pic > g:last-child', el).classList.add('is-hop');
+  el.hidden = false; $('main').inert = true; $$('dialog[open]').forEach((d) => d.close()); $('h2', el).focus(); ui.settle(el);
+  $('#go-back').onclick = () => { el.hidden = true; $('main').inert = false; back(); };
+}
+
+/* ---- this option ---- */
+$('#screen').insertAdjacentHTML('afterbegin', scene({ seed: 6, kind: 'trees', x: 1080 }));
+const G = (id, name, host, mode, kind, n, max, ping, lock) => ({ id, name, host, mode, kind, n, max, ping, lock });
+const ALL = [G(1, 'Relay with beginners', 'Mia', 'Team relay', 'mill', 6, 8, 24), G(2, 'Three laps, fast', 'Jonas', 'Team relay', 'bridge', 7, 8, 31), G(3, 'Duel at the pond', 'Aiko', 'Duel', 'pond', 3, 4, 18), G(4, 'Friday group', 'theOneAndOnlyMossyWindmill', 'Quick race', 'tower', 5, 8, 40, 'relay'), G(5, 'Anybody welcome', 'Sam', 'Quick race', 'trees', 2, 8, 27), G(6, 'Long race, ten laps', 'Priya', 'Quick race', 'wall', 4, 8, 148), G(7, 'Practice before the cup', 'Leo', 'Team relay', 'mill', 8, 8, 22), G(8, 'Windmill relay', 'Noor', 'Team relay', 'mill', 1, 8, 52)];
+let games = [], waiting = [], sort = 'n', fails = null, now = null, t = 0, broken = false;
+const speed = (p) => (p > 120 ? 'Slow' : p > 45 ? 'Good' : 'Fast');
+const row = (g) => `<li class="gm" data-g="${g.id}"><div class="gm__pic">${scene({ seed: g.id, kind: g.kind, x: 600, box: '330 330 540 340', sun: 760 })}</div><div><h2 class="nm">${ui.mark(g.name, $('#q').value)}${g.lock ? ui.icon('lock', 'sm') + '<span class="ui-sr">with a password</span>' : ''}</h2><p class="nm">${g.mode}, host ${ui.mark(g.host, $('#q').value)}</p></div><div class="seats"><span class="dots" aria-hidden="true">${Array.from({ length: g.max }, (_, i) => `<i class="${i < g.n ? 'on' : ''}"></i>`).join('')}</span><span>${g.n} of ${g.max}</span></div><span class="gm__ping ${g.ping > 120 ? 'slow' : ''}">${speed(g.ping)}</span><button class="ui-btn" data-join="${g.id}" ${g.n >= g.max ? 'disabled' : ''} aria-label="${g.n >= g.max ? 'Full' : 'Join'}, ${g.name}">${g.n >= g.max ? 'Full' : 'Join'}</button></li>`;
+const rows = () => games.filter((g) => (!$('#mode').value || g.mode === $('#mode').value) && (!$('#free').checked || g.n < g.max || g.held) && ui.matches(`${g.name} ${g.host} ${g.mode}`, $('#q').value)).sort((a, b) => (sort === 'n' ? (a.max - a.n) - (b.max - b.n) : a.ping - b.ping));
+let order = [];
+function draw(keep) {
+  let list = rows(); if (keep) list = order.map((id) => games.find((g) => g.id === id)).filter((g) => g && (list.includes(g) || g.n >= g.max)); order = list.map((g) => g.id);
+  $('#quick').disabled = !games.some((g) => g.n < g.max && !g.lock); $('#new').hidden = !waiting.length; $('#show').textContent = `Show ${waiting.length} new game${waiting.length > 1 ? 's' : ''}`;
+  const by = (k, text) => `<button class="sort" data-sort="${k}" aria-pressed="${sort === k}">${text}${sort === k ? ui.icon('arrow-down', 'sm') : ''}</button>`;
+  $('#list').innerHTML = broken ? '<div class="ui-empty"><h3>The list could not be loaded</h3><p>Check your connection.</p><div class="ui-empty__actions"><button class="ui-btn" id="again">Try again</button></div></div>' : list.length ? `<div class="gm is-head"><span></span><span>Game</span>${by('n', 'Players')}${by('ping', 'Connection')}<span></span></div><ul>${list.map(row).join('')}</ul>` : games.length ? '<div class="ui-empty"><h3>No game fits</h3><p>Try fewer filters, or create one yourself.</p><div class="ui-empty__actions"><button class="ui-btn" id="clear">Clear the filters</button></div></div>' : '<div class="ui-empty"><h3>Nobody has opened a game</h3><p>Create one, and others see it here at once.</p><div class="ui-empty__actions"><button class="ui-btn" data-ui-dialog="mk">Create a game</button></div></div>';
+}
+function enter(g) { if (g.id === fails) { fails = null; g.n = g.max; draw(true); return ui.toast(`${g.name} just filled up. Take another one.`, { kind: 'warn' }); } g.n++; now = g; t = 0; inside(); ui.open('in'); draw(true); }
+const inside = () => { const d = now.max - now.n; $('#in-t').textContent = now.name; $('#in-p').textContent = d ? `You are in. Waiting for ${d} more player${d > 1 ? 's' : ''}, ${now.n} of ${now.max} are here.` : 'Everybody is here. The race starts.'; };
+const join = (g) => { if (g.lock) { now = g; $('#lock-t').textContent = `Join ${g.name}`; $('#pw').value = ''; $('#pw-e').hidden = true; $('#pw').removeAttribute('aria-invalid'); return ui.open('lock'); } enter(g); };
+$('#list').addEventListener('click', (e) => { const j = e.target.closest('[data-join]'), s = e.target.closest('[data-sort]'); if (j) join(games.find((g) => g.id === +j.dataset.join)); if (s) { sort = s.dataset.sort; draw(); $(`[data-sort="${sort}"]`).focus(); } if (e.target.closest('#clear')) { $('#q').value = ''; $('#q').dispatchEvent(new Event('input')); $('#mode').value = ''; $('#free').checked = false; draw(); $('#q').focus(); } if (e.target.closest('#again')) { broken = false; games = ALL.map((g) => ({ ...g })); draw(); } });
+$('#q').addEventListener('input', () => draw()); $('#mode').onchange = () => draw(); $('#free').onchange = () => draw(); $('#show').onclick = () => { games.push(...waiting); waiting = []; draw(); $('#q').focus(); };
+$('#quick').onclick = () => enter(games.filter((g) => g.n < g.max && !g.lock && (!$('#mode').value || g.mode === $('#mode').value)).sort((a, b) => (a.ping > 120) - (b.ping > 120) || (a.max - a.n) - (b.max - b.n))[0] ?? games.find((g) => g.n < g.max && !g.lock));
+$('#lockf').onsubmit = (e) => { e.preventDefault(); if ($('#pw').value.trim().toLowerCase() !== now.lock) { $('#pw-e').hidden = false; $('#pw').setAttribute('aria-invalid', 'true'); return $('#pw').focus(); } ui.close('lock'); enter(now); };
+$('#mkf').onsubmit = (e) => { e.preventDefault(); const g = G(99, $('#mk-n').value.trim() || 'My game', 'You', $('#mk-m').value, 'mill', 0, $('#mk-m').value === 'Duel' ? 4 : 8, 12, $('#mk-l').checked ? 'relay' : ''); games = [...games.filter((x) => x.id !== 99), g]; ui.close('mk'); fails = null; enter(g); };
+$('#in').addEventListener('close', () => { if (now && $('#in-t').textContent === now.name && !leaving) { now.n--; const g = now; now = null; if (g.id === 99) games = games.filter((x) => x !== g); draw(); ui.toast(`You left ${g.name}`); } }); let leaving = false;
+const step = () => { t++; if ($('#in').open) { if (t % 2 === 0) { if (now.n < now.max) { now.n++; inside(); } else { const g = now; leaving = true; startMatch(g.name, () => { leaving = false; now = null; draw(); every(step); }); } } return; } if (t === 6 && games.length && ui.state === 'default') { waiting = [G(20, 'Two laps before dinner', 'Tomas', 'Quick race', 'pond', 3, 8, 29), G(21, 'Relay, all welcome', 'Ines', 'Team relay', 'tower', 5, 8, 36)]; draw(true); } };
+document.addEventListener('ui:state', () => { const s = ui.state; broken = s === 'error'; games = s === 'nobody-online' || broken ? [] : ALL.map((g) => ({ ...g })); waiting = []; t = 0; fails = s === 'just-filled' ? 2 : null; $('#q').value = s === 'nothing-fits' ? 'castle' : ''; draw(); every(step); if (s === 'just-filled') queueMicrotask(() => enter(games[1])); if (s === 'password') queueMicrotask(() => join(games[3])); });
+</script>
+</body>
+</html>

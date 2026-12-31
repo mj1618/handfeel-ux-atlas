@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darts scorer with a number pad</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; } button { touch-action: manipulation; }
+  main { box-sizing: border-box; max-width: 1080px; min-height: 100dvh; margin: 0 auto; padding: 24px 24px 88px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(300px, 1fr); grid-template-rows: auto 1fr; gap: 16px 40px; align-content: center; }
+  .top { grid-column: 1 / -1; } .who { display: flex; flex-direction: column; gap: 16px; }
+  .pl { flex: 1; padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); display: flex; flex-direction: column; justify-content: center; } .pl.is-on { background: var(--strong); color: var(--on-strong); border-color: var(--strong); } .pl.is-on .ui-muted { color: inherit; }
+  .pl__h { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; } .pl__h b { min-width: 0; overflow-wrap: anywhere; } .left { font-size: clamp(64px, 11vw, 128px); line-height: 1; font-weight: 600; letter-spacing: -.04em; font-variant-numeric: tabular-nums; } .out { min-height: 28px; font-size: 20px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .pad { display: flex; flex-direction: column; gap: 8px; } .shown { min-height: 56px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; } .shown b { font-size: 44px; line-height: 56px; font-weight: 600; font-variant-numeric: tabular-nums; } .shown span { text-align: right; }
+  .quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .keys .ui-btn { height: 60px; font-size: 24px; font-weight: 500; } .go { height: 60px; font-size: 20px; }
+  @media (max-width: 859px) { main { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 12px; padding: 12px 12px 88px; align-content: start; } .who { flex-direction: row; gap: 8px; } .pl { min-width: 0; padding: 12px; justify-content: space-between; } .left { font-size: 60px; } .pl__h { flex-direction: column; gap: 0; font-size: var(--fs-14); } .out { font-size: 16px; min-height: 24px; line-height: 24px; } .shown { min-height: 44px; } .shown b { font-size: 36px; line-height: 44px; } .keys .ui-btn { height: 52px; } .go { height: 56px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="top ui-spread"><h1 class="ui-title" id="h"></h1><button class="ui-btn" id="undo" type="button"><i data-ui-icon="undo"></i>Undo last throw</button></div>
+  <div class="who" id="who"></div>
+  <div class="pad" id="pad"><div class="shown"><b id="typed" aria-live="polite"></b><span class="ui-muted" id="hint"></span></div>
+    <div class="quick"><button class="ui-btn ui-btn--lg" type="button">26</button><button class="ui-btn ui-btn--lg" type="button">41</button><button class="ui-btn ui-btn--lg" type="button">45</button><button class="ui-btn ui-btn--lg" type="button">60</button><button class="ui-btn ui-btn--lg" type="button">81</button><button class="ui-btn ui-btn--lg" type="button">85</button><button class="ui-btn ui-btn--lg" type="button">100</button><button class="ui-btn ui-btn--lg" type="button">140</button></div>
+    <div class="keys"><button class="ui-btn" type="button">7</button><button class="ui-btn" type="button">8</button><button class="ui-btn" type="button">9</button><button class="ui-btn" type="button">4</button><button class="ui-btn" type="button">5</button><button class="ui-btn" type="button">6</button><button class="ui-btn" type="button">1</button><button class="ui-btn" type="button">2</button><button class="ui-btn" type="button">3</button><button class="ui-btn" type="button" data-k="clear" aria-label="Clear"><i data-ui-icon="x"></i></button><button class="ui-btn" type="button">0</button><button class="ui-btn" type="button" data-k="back" aria-label="Delete last digit"><i data-ui-icon="arrow-left"></i></button></div>
+    <button class="ui-btn ui-btn--primary ui-btn--block go" id="go" type="button"></button></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], N = ['Malik Osei', 'Ailsa McKinnon'], LEGS = 3;
+/* Every total three darts can make, and the shortest way to finish on a double, both worked out here. */
+const DARTS = [[0, '']]; for (let n = 20; n; n--) DARTS.push([n * 3, 'T' + n]); DARTS.push([50, 'Bull'], [25, '25']); for (let n = 20; n; n--) DARTS.push([n, '' + n]); for (let n = 20; n; n--) DARTS.push([n * 2, 'D' + n]);
+const CAN = new Set(); for (const a of DARTS) for (const b of DARTS) for (const c of DARTS) CAN.add(a[0] + b[0] + c[0]);
+const DBL = [20, 16, 18, 12, 10, 8, 14, 6, 4, 2, 19, 17, 15, 13, 11, 9, 7, 5, 3, 1].map(n => [n * 2, 'D' + n]).concat([[50, 'Bull']]), HIT = DARTS.slice(1, 43), OUT = {};
+const route = r => { if (r in OUT) return OUT[r]; let w = DBL.find(d => d[0] === r); if (w) return OUT[r] = w[1]; for (const d of DBL) { w = HIT.find(h => h[0] + d[0] === r); if (w) return OUT[r] = `${w[1]} ${d[1]}`; } for (const h of HIT) for (const d of DBL) { w = HIT.find(x => x[0] + h[0] + d[0] === r); if (w) return OUT[r] = `${h[1]} ${w[1]} ${d[1]}`; } return OUT[r] = ''; };
+let log, typed = '';
+function count(l) { const g = { left: [501, 501], legs: [0, 0], turn: 0, start: 0, last: [null, null], sum: [0, 0], n: [0, 0], leg: 1, over: null }; for (const v of l) { const p = g.turn, r = g.left[p] - v, ok = r === 0 || r > 1; g.n[p]++; g.last[p] = ok ? v : 'Bust'; if (ok) { g.left[p] = r; g.sum[p] += v; } if (r === 0) { g.legs[p]++; if (g.legs[p] === LEGS) { g.over = p; break; } g.leg++; g.start = 1 - g.start; g.turn = g.start; g.left = [501, 501]; g.last = [null, null]; } else g.turn = 1 - p; } return g; }
+$('#who').innerHTML = N.map(n => `<section class="pl" aria-label="${n}"><div class="pl__h"><b>${n}</b><span class="lg"></span></div><div class="left"></div><div class="out"></div><div class="ls ui-muted"></div></section>`).join('');
+const put = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+function judge(g) { if (g.over !== null) return { t: 'New match' }; const r = g.left[g.turn]; if (typed === '') return { t: 'No score' }; const v = +typed; if (!CAN.has(v)) return { bad: v > 180 ? 'Three darts make 180 at most' : `Three darts cannot make ${v}`, t: 'Enter score' }; const l = r - v; if (l === 0) return route(r) ? { t: 'Finish the leg' } : { bad: `${r} cannot be finished in three darts`, t: 'Enter score' }; if (l < 2) return { t: 'Bust, back to ' + r, note: l === 1 ? '1 is left, and a double needs 2' : 'More than is left' }; return { t: `Enter ${v}`, note: `Leaves ${l}` }; }
+function face() {
+  const g = count(log), j = judge(g);
+  $$('.pl').forEach((el, p) => { const on = g.over === null ? g.turn === p : g.over === p; el.classList.toggle('is-on', on); put($('.lg', el), `${g.legs[p]} leg${g.legs[p] === 1 ? '' : 's'}`); put($('.left', el), String(g.left[p])); put($('.out', el), g.over === p ? 'Wins the match' : on && g.left[p] <= 170 ? route(g.left[p]) || 'No finish yet' : on ? 'To throw' : ''); put($('.ls', el), g.n[p] ? `${g.last[p] === null ? '' : `Last ${g.last[p]}, `}average ${(g.sum[p] / g.n[p]).toFixed(1)}`.replace(/^a/, 'A') : 'No throws yet'); });
+  put($('#h'), g.over !== null ? `${N[g.over]} wins ${g.legs[g.over]}–${g.legs[1 - g.over]}` : `501, leg ${g.leg}, first to ${LEGS}`); put($('#typed'), typed || '0'); $('#typed').classList.toggle('ui-muted', !typed); $('#hint').className = j.bad ? 'ui-error' : 'ui-muted'; put($('#hint'), j.bad || j.note || (g.over === null ? 'Total of three darts' : '')); put($('#go'), j.t); $('#go').disabled = !!j.bad; $('#undo').disabled = !log.length; $$('.quick button, .keys button').forEach(b => b.disabled = g.over !== null);
+}
+let entered = 0;
+function enter() { if (Date.now() - entered < 500) return; const g = count(log), j = judge(g); if (j.bad) return; if (g.over !== null) { const old = log; log = []; typed = ''; face(); ui.toast('New match started', { action: 'Undo', ms: 10000, onAction() { log = old; face(); } }); return; } log.push(+typed || 0); typed = ''; entered = Date.now(); /* the second half of a double press would enter "No score" for the next player */ const h = count(log); face(); if (h.over !== null || h.leg !== g.leg) { ui.settle($('#pad')); if (h.over === null) ui.toast(`${N[g.turn]} wins leg ${g.leg}`, { kind: 'good' }); } ui.say(h.over !== null ? `${N[h.over]} wins` : `${N[h.turn]} needs ${h.left[h.turn]}`); }
+const digit = d => { if (typed.length < 3 && count(log).over === null) { typed = String(+(typed + d)); face(); } };
+$('.keys').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k === 'clear') typed = ''; else if (b.dataset.k === 'back') typed = typed.slice(0, -1); else return digit(b.textContent); face(); };
+$('.quick').onclick = e => { const b = e.target.closest('button'); if (b) { typed = b.textContent; face(); } };
+$('#go').onclick = enter; $('#undo').onclick = () => { log.pop(); typed = ''; face(); };
+addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey) return; if (/^\d$/.test(e.key)) digit(e.key); else if (e.key === 'Backspace') { typed = typed.slice(0, -1); face(); } else if (e.key === 'Escape') { typed = ''; face(); } else if (e.key === 'Enter' && !e.repeat && (e.target === document.body || e.target.closest('.keys, .quick'))) { e.preventDefault(); enter(); } });
+const L1 = [60, 45, 100, 60, 85, 41, 140, 81, 76, 95, 40], L2 = [60, 100, 45, 85, 81, 60, 95, 140];
+function state() { const s = ui.state; typed = ''; log = s === 'start' ? [] : [...L1, ...L2]; if (s === 'bust') { log.push(60, 76, 100); typed = '45'; } if (s === 'match-won') log = [...L1, 60, 100, 60, 100, 60, 60, 60, 100, 60, 100, 60, 41]; if (s === 'match-won') while (count(log).over === null && log.length < 80) { const g = count(log), r = g.left[g.turn]; log.push(g.turn === 0 ? (r <= 170 && route(r) ? r : 100) : 45); } face(); }
+document.addEventListener('ui:state', state); state();
+</script>
+</body>
+</html>

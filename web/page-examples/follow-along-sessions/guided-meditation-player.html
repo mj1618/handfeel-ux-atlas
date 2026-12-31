@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guided meditation player</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } :root[data-dim] body { background: var(--bg); }
+  .app { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: var(--sp-4); max-width: 720px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; padding: var(--sp-6) var(--sp-5); text-align: center; }
+  .top h1 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.01em; } .top p { margin: 4px 0 0; color: var(--text-muted); font-size: 16px; }
+  .mid { display: grid; align-content: center; justify-items: center; gap: var(--sp-5); width: 100%; } .orb { position: relative; width: min(340px, 72vw); aspect-ratio: 1; } .orb svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .b1 { fill: color-mix(in oklab, var(--c3) 12%, var(--surface)); } .b2 { fill: color-mix(in oklab, var(--c3) 24%, var(--surface)); } .b3 { fill: color-mix(in oklab, var(--c3) 42%, var(--surface)); } .b1, .b2, .b3 { transform-origin: 100px 100px; } .tr, .pr { fill: none; stroke-width: 3; stroke: var(--line); } .pr { stroke: var(--accent); stroke-linecap: round; }
+  .orb .ui-btn { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 84px; height: 84px; border-radius: 50%; } .orb .ui-btn .ui-icon { width: 36px; height: 36px; }
+  .cap { margin: 0; min-height: 2.7em; max-width: 24em; font-size: 22px; line-height: 1.35; } .cap.quiet { color: var(--text-muted); } .time { display: flex; align-items: center; justify-content: center; gap: var(--sp-5); } .time b { min-width: 5.2em; font-size: 28px; font-variant-numeric: tabular-nums; } .time .ui-btn { height: 48px; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-4) var(--sp-6); } .foot .grp { display: flex; align-items: center; gap: var(--sp-3); } .foot .ui-range { width: 110px; } .foot .ui-btn { height: 44px; }
+  [data-dim] .top, [data-dim] .foot, [data-dim] .time .ui-btn, [data-dim] .orb .ui-btn { visibility: hidden; } [data-dim] .cap { color: var(--text-muted); } [data-dim] .time b { font-weight: 400; color: var(--text-muted); }
+  .end { align-content: center; grid-template-rows: none; gap: var(--sp-6); } .end h1 { margin: 0; font-size: 32px; letter-spacing: -.02em; } .end p { margin: 0; font-size: 18px; color: var(--text-muted); }
+  @media (max-width: 640px) { .app { padding: var(--sp-5) var(--sp-4); } .cap { font-size: 19px; } .orb { width: min(280px, 72vw); } .foot .ui-range { width: 90px; } }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+/* ---------- Sound: made here, nothing is loaded. Silent until somebody presses something ---------- */
+let ac, voiceOn = false;
+const audio = () => { try { ac = ac || new AudioContext(); if (ac.state === 'suspended') ac.resume(); } catch { ac = null; } return ac; };
+function tone(f, len = .15, vol = .12, at = 0, type = 'sine') { if (!ac) return; const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len); }
+function speak(text) { if (!voiceOn || !window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-AU'; u.rate = window.voiceRate || 1; speechSynthesis.speak(u); }
+const hush = () => window.speechSynthesis && speechSynthesis.cancel();
+const mmss = s => { s = Math.max(0, Math.ceil(s - .001)); return `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; };
+window.voiceRate = .86;
+const $ = id => document.getElementById(id), root = document.documentElement;
+const LINES = ['Sit or lie down, however you are comfortable.', 'Close your eyes when you are ready.', 'Breathe in through your nose. And let it go.', 'Notice where your body touches the chair or the floor.', 'Let your shoulders be heavy.', 'Follow one breath, all the way in and all the way out.', 'If your mind wanders, that is fine. Come back to the next breath.', 'You do not have to change anything.', 'Notice the pause after you breathe out.', 'One more time: in, and slowly out.', 'Now let the day go. It is done.', 'Move your fingers and toes.', 'Open your eyes when you want to.'], SAY = 7;
+const NAMES = { none: 'No sound', rain: 'Rain', waves: 'Waves', noise: 'Soft noise' };
+let len, t, playing, bg, vol, view, last, heard, idle, nodes, preTheme;
+const gap = L => (L * 60 - LINES.length * SAY) / LINES.length, slot = L => SAY + gap(L), idx = () => Math.min(LINES.length - 1, t / slot(len) | 0), talking = () => t % slot(len) < SAY;
+function seed() { const s = ui.state; hush(); stopBg(); undim(); len = 10; bg = 'rain'; vol = 40; view = s === 'start' ? 'start' : s === 'finished' ? 'end' : 'play'; playing = view === 'play' && s !== 'paused'; t = view === 'play' ? slot(10) * 4 + 1.5 : 0; heard = view === 'play' ? 4 : -1; idle = 0; draw(); if (s === 'dimmed') dim(); }
+const orb = `<svg viewBox="0 0 200 200" aria-hidden="true"><circle class="b1" cx="100" cy="100" r="84"/><circle class="b2" cx="100" cy="100" r="66"/><circle class="b3" cx="100" cy="100" r="48"/><circle class="tr" cx="100" cy="100" r="97"/><circle class="pr" id="pr" cx="100" cy="100" r="97" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 100 100)"/></svg>`;
+const lens = () => `<span class="ui-segment" role="group" aria-label="Length" id="len">${[5, 10, 20].map(n => `<button data-value="${n}" aria-pressed="${n === len}">${n} min</button>`).join('')}</span>`;
+function draw() {
+  if (view === 'end') { $('app').innerHTML = `<div class="app end"><h1 id="eh" tabindex="-1" style="outline:0">Stay as long as you like</h1><p>${len} minutes, saved to this evening.</p><div class="ui-row" style="justify-content:center"><button class="ui-btn ui-btn--xl" id="again">Once more</button><button class="ui-btn ui-btn--xl" id="close">Close</button></div></div>`; $('again').onclick = () => { view = 'start'; t = 0; heard = -1; draw(); $('go').focus(); }; $('close').onclick = () => { view = 'start'; t = 0; heard = -1; draw(); }; return; }
+  const start = view === 'start';
+  $('app').innerHTML = `<div class="app"><header class="top"><h1>Evening wind-down</h1><p>Guided by Tomas</p></header><div class="mid"><div class="orb">${orb}<button class="ui-btn ui-btn--primary" id="go"></button></div><p class="cap" id="cap"></p><div class="time">${start ? lens() : `<button class="ui-btn ui-btn--ghost" id="back" data-ui-tip="Back 15 seconds">${ui.icon('undo')}15 s</button><b id="left" role="timer"></b><button class="ui-btn ui-btn--ghost" id="fin">End</button>`}</div></div>
+  <footer class="foot"><button class="ui-btn" data-ui-menu="bgm"><span data-ui-label id="bgn">${NAMES[bg]}</span><i data-ui-icon="chevron-down sm"></i></button><div class="ui-menu" id="bgm" popover aria-label="Sound behind the voice">${Object.entries(NAMES).map(([k, n]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === bg}" data-bg="${k}"><i data-ui-icon="check"></i><span>${n}</span></button>`).join('')}</div>
+  <div class="grp" id="vg"><input class="ui-range" type="range" id="vol" min="0" max="100" value="${vol}" aria-label="How loud the sound behind the voice is"></div>${start ? '' : lens()}</footer></div>`;
+  $('go').onclick = toggle; $('len').addEventListener('ui:change', e => setLen(+e.detail.value)); $('vol').oninput = e => { vol = +e.target.value; level(); };
+  document.querySelectorAll('[data-bg]').forEach(b => b.onclick = () => { bg = b.dataset.bg; $('vg').style.visibility = bg === 'none' ? 'hidden' : ''; if (playing) { audio(); startBg(); } });
+  if (!start) { $('back').onclick = () => { t = Math.max(0, t - 15); heard = -1; tick(0); }; $('fin').onclick = () => { const was = t; finish(); ui.toast('Ended early', { action: 'Go on', onAction() { view = 'play'; t = was; playing = true; draw(); startBg(); $('go').focus(); } }); }; }
+  btn(); tick(0);
+}
+const btn = () => { $('go').innerHTML = ui.icon(playing ? 'pause' : 'play'); $('go').setAttribute('aria-label', playing ? 'Pause' : view === 'start' ? 'Start' : 'Go on'); };
+function setLen(n) { const k = idx(), into = t % slot(len); len = n; if (view === 'start') return; t = k * slot(n) + Math.min(into, slot(n) - 1); tick(0); ui.toast(`Now ${n} minutes. Same words, ${n === 5 ? 'shorter' : n === 20 ? 'longer' : 'medium'} silences.`, { replace: true }); }
+function toggle() { audio(); voiceOn = true; idle = 0; if (view === 'start') { view = 'play'; playing = true; bell(); draw(); startBg(); $('go').focus({ focusVisible: false }); return; } playing = !playing; if (playing) startBg(); else { hush(); stopBg(); heard = -1; } btn(); tick(0); }
+function bell() { [[262, 5, .16], [524, 3.6, .07], [786, 2.2, .035]].forEach(([f, l, v]) => tone(f, l, v)); }
+function finish() { view = 'end'; playing = false; hush(); stopBg(); undim(); bell(); draw(); $('eh').focus(); }
+function startBg() { stopBg(); if (!ac || bg === 'none') return; const n = ac.sampleRate * 4, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); let p = 0; for (let k = 0; k < n; k++) { p = .97 * p + .03 * (Math.random() * 2 - 1); d[k] = p * 5; } const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = b; s.loop = true; f.type = bg === 'rain' ? 'highpass' : 'lowpass'; f.frequency.value = bg === 'rain' ? 900 : bg === 'waves' ? 500 : 300; s.connect(f).connect(g).connect(ac.destination); s.start(); nodes = { s, g }; if (bg === 'waves') { const o = ac.createOscillator(), og = ac.createGain(); o.frequency.value = .11; og.gain.value = .05; o.connect(og).connect(g.gain); o.start(); nodes.o = o; } level(); }
+function level() { if (nodes) nodes.g.gain.value = vol / 100 * (bg === 'rain' ? .6 : .25); }
+function stopBg() { if (nodes) { nodes.s.stop(); nodes.o?.stop(); nodes = null; } }
+function dim() { if (root.dataset.dim || !playing) return; preTheme = root.dataset.theme; root.dataset.dim = ''; if (preTheme === 'plain') root.dataset.theme = 'plain-dark'; }
+function undim() { idle = 0; if (root.dataset.dim === undefined) return false; delete root.dataset.dim; root.dataset.theme = preTheme; return true; }
+function tick(dt) {
+  if (view === 'end') return; if (playing) { t += dt; idle += dt; if (t >= len * 60) return finish(); if (idle > 20 && !document.querySelector(':popover-open.ui-menu')) dim(); }
+  const k = idx(); if (playing && k !== heard && talking()) { heard = k; speak(LINES[k]); }
+  const said = view === 'start' ? 'Find a quiet place. Headphones help.' : !playing ? 'Paused' : talking() ? LINES[k] : ''; if ($('cap').textContent !== said) $('cap').textContent = said; $('cap').classList.toggle('quiet', view === 'start' || !playing);
+  if ($('left')) { const x = `${mmss(len * 60 - t)} left`; if ($('left').textContent !== x) $('left').textContent = x; } $('pr').setAttribute('stroke-dasharray', `${100 * t / (len * 60)} 100`);
+  const still = !playing || matchMedia('(prefers-reduced-motion: reduce)').matches, p = still ? .5 : (1 - Math.cos(2 * Math.PI * t / 10)) / 2; [['.b1', .16], ['.b2', .22], ['.b3', .28]].forEach(([c, a]) => { document.querySelector(c).style.transform = `scale(${1 - a / 2 + a * p})`; });
+}
+for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, e => { if (undim()) { e.preventDefault(); e.stopPropagation(); if (ev === 'pointerdown') ui.settle(document.querySelector('.app')); return; } idle = 0; if (ev === 'keydown' && e.key === ' ' && view !== 'end' && !e.target.closest('button,input')) { e.preventDefault(); toggle(); } if (ev === 'keydown' && e.key === 'ArrowLeft' && $('back') && !e.target.closest('input,.ui-segment,.ui-menu')) $('back').click(); }, true);
+addEventListener('pointermove', e => { idle = 0; if (e.pointerType === 'mouse' && Math.abs(e.movementX) + Math.abs(e.movementY) > 2) undim(); });
+function loop(now) { const dt = last ? Math.min(1.5, (now - last) / 1000) : 0; last = now; if (!hf.paused) tick(dt); requestAnimationFrame(loop); }
+document.addEventListener('ui:state', seed); seed(); requestAnimationFrame(loop);
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-03-08">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Look up which courses got credit before</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+main { box-sizing: border-box; max-width: 1040px; margin: 0 auto; padding: 40px 24px 140px; display: flex; flex-direction: column; gap: 24px; } p, h1 { margin: 0; } h1 { font-size: 24px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; }
+  .find { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 16px; } .cr { font-weight: 600; } .ui-table td { white-space: normal; } .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2; border-top: 1px solid var(--line-press); background: var(--surface); padding: 12px 24px; } .bar > div { max-width: 992px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; } .bar p { font-size: 16px; } .end { font-size: var(--fs-13); color: var(--text-muted); } .act { width: 104px; text-align: right; } .ph { display: none; }
+  @media (max-width: 639px) { main { padding: 24px 16px 160px; } .find { grid-template-columns: 1fr; gap: 12px; } .bar { padding: 12px 16px; } .bar > div { flex-wrap: wrap; } .bar .ui-btn { flex: 1 1 100%; } .act { width: auto; } .ph { display: inline; } }
+  [tabindex="-1"]:focus-visible { outline: none; } /* takes the focus only so that it is read out */
+</style>
+</head>
+<body>
+<main>
+  <div id="ask" class="ui-stack ui-stack--lg">
+    <h1>See which earlier courses count here</h1>
+    <div class="find"><div class="ui-field"><label class="ui-label" for="sch">Where you studied</label><span class="ui-select"><select id="sch"></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="q">Course you passed</label><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Name or code"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div></div>
+    <div class="ui-tablewrap" id="tw"><table class="ui-table ui-table--reflow"><thead><tr><th>Your course</th><th>Counts here as</th><th class="is-num">Credits</th><th>Last decided</th><th><span class="ui-sr">Add</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="ui-empty" id="none" hidden><h3 id="nh"></h3><p>That does not mean no. Somebody has to look at it once.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--wrap" id="addnew" type="button"></button></div></div>
+  </div>
+  <div id="done" class="ui-stack" hidden><h1 id="dh" tabindex="-1"></h1><p id="dl"></p><ul class="ui-list" id="dul"></ul><div><button class="ui-btn" id="undo" type="button"><i data-ui-icon="undo"></i>Take the request back</button></div></div>
+  <p class="end">Example college. Its courses and decisions are invented.</p>
+</main>
+<div class="bar" id="bar" data-ui-foot hidden><div><p role="status"><b id="n"></b></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="send" type="button">Ask for this credit</button></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+/* c: credits given. yes: how often it was given. Every row is one real decision that others already got. */
+const S = { 'Northside Institute': [['BUS101', 'Introduction to Accounting', 'Accounting Basics', 6, 'Nov 2026', 14], ['BUS118', 'Business Mathematics', 'Business Statistics', 6, 'Feb 2027', 9], ['MKT110', 'Principles of Marketing', 'Marketing Basics', 6, 'Nov 2026', 21], ['WEB104', 'Web Design', 'Free choice', 6, 'July 2025', 5], ['COM102', 'Workplace Communication', 'Free choice', 3, 'Feb 2026', 11], ['ITC090', 'Computer Basics', '', 0, 'Mar 2026', 7, 'Below first-year level'], ['LAW115', 'Introduction to Commercial Law', 'Business Law and Ethics', 6, 'Aug 2024', 3], ['HRM120', 'Managing People', 'Free choice', 6, 'Feb 2025', 4]], 'Brunswick Technical College': [['A210', 'Bookkeeping and Payroll', 'Accounting Basics', 6, 'Nov 2025', 6], ['A215', 'Cost Accounting', 'Financial Accounting', 6, 'Nov 2025', 2], ['C130', 'Customer Service', '', 0, 'June 2025', 3, 'No exam or written work']], 'Port Fairy University': [['ECON1001', 'Microeconomics', 'Economics for Managers', 6, 'Feb 2027', 18], ['STAT1010', 'Statistics 1', 'Business Statistics', 6, 'Feb 2027', 26]] };
+let list = [];
+$('#sch').innerHTML = Object.keys(S).map(k => `<option>${k}</option>`).join('');
+const key = r => $('#sch').value + '|' + r[0], has = r => list.some(x => x.k === key(r));
+function draw() {
+  const q = $('#q').value.trim(), l = S[$('#sch').value].filter(r => ui.matches(`${r[0]} ${r[1]}`, q)); $('#tw').hidden = !l.length; $('#none').hidden = !!l.length;
+  $('#rows').innerHTML = l.map(r => `<tr><td data-m="title"><span class="ui-two ui-two--wrap"><span>${ui.mark(r[1], q)}</span><small>${ui.mark(r[0], q)}</small></span></td><td data-m="meta">${r[3] ? r[2] : `<span class="ui-two ui-two--wrap"><span>No credit</span><small>${r[6]}</small></span>`}</td><td class="is-num cr" data-m="end">${r[3] || '0'}<span class="ph"> credits</span></td><td data-m="status"><span class="ui-two"><span>${r[4]}</span><small>${r[3] ? 'Given' : 'Refused'} ${r[5]} time${r[5] > 1 ? 's' : ''}</small></span></td><td class="act" data-m="status-end">${r[3] ? `<button class="ui-btn ui-btn--sm" type="button" data-c="${r[0]}" aria-pressed="${has(r)}" aria-label="${has(r) ? 'Remove' : 'Add'} ${r[1]}">${has(r) ? ui.icon('check', 'sm') + 'Added' : 'Add'}</button>` : ''}</td></tr>`).join('');
+  if (!l.length) { $('#nh').textContent = `Nobody has asked about “${q}” yet`; const on = list.some(x => x.k === $('#sch').value + '|' + q); $('#addnew').textContent = on ? 'Added to your request' : `Ask about “${q}”`; $('#addnew').disabled = on; } bar();
+}
+function bar() { const c = list.reduce((s, x) => s + x.c, 0), open = list.filter(x => !x.c).length, known = list.length - open; $('#bar').hidden = !list.length || !$('#done').hidden; $('#n').textContent = [known ? `${known} course${known > 1 ? 's' : ''}, ${c} credits` : '', open ? `${open} to be looked at` : ''].filter(Boolean).join(', '); }
+$('#q').oninput = draw; $('#sch').onchange = draw;
+$('#rows').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; const r = S[$('#sch').value].find(x => x[0] === b.dataset.c); const same = list.find(x => x.as === r[2] && r[2] !== 'Free choice' && x.k !== key(r)); if (has(r)) list = list.filter(x => x.k !== key(r)); else if (same) { ui.toast(`${r[2]} is already covered by ${same.n}`, { kind: 'warn' }); return; } else list.push({ k: key(r), n: r[1], as: r[2], c: r[3] }); draw(); $(`[data-c="${r[0]}"]`).focus({ preventScroll: true }); };
+$('#addnew').onclick = () => { const q = $('#q').value.trim(); list.push({ k: $('#sch').value + '|' + q, n: q, as: '', c: 0 }); draw(); $('#q').focus(); };
+function done(on) { $('#ask').hidden = on; $('#done').hidden = !on; if (on) { const c = list.reduce((s, x) => s + x.c, 0); $('#dh').textContent = c ? `You asked for ${c} credits` : 'You asked for a decision'; $('#dl').textContent = 'Next: upload your record of results by Mon 22 March. The final answer comes within 10 working days after that.'; $('#dul').innerHTML = list.map(x => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${ui.escape(x.n)}</span><small>${x.as || 'Will be looked at'}</small></span><span class="ui-list__end ui-num">${x.c || ''}</span></li>`).join(''); } bar(); }
+$('#send').onclick = () => { done(true); ui.settle($('#done')); $('#dh').focus(); scrollTo(0, 0); }; $('#undo').onclick = () => { done(false); draw(); $('#q').focus(); };
+function state() { const s = ui.state, N = S['Northside Institute']; $('#sch').selectedIndex = 0; list = s === 'nothing-added' || s === 'never-asked' ? [] : [0, 2].map(i => ({ k: 'Northside Institute|' + N[i][0], n: N[i][1], as: N[i][2], c: N[i][3] })); $('#q').value = s === 'never-asked' ? 'Event planning' : ''; done(s === 'sent'); draw(); }
+document.addEventListener('ui:state', state); state();
+</script>
+</body>
+</html>

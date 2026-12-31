@@ -72,6 +72,8 @@ The picture is on top, so the hand does not cover it. Bars are 240 px high. The 
 - phone: A lamp control with brightness and colour. See [Light control](https://mj1618.github.io/handfeel-ux-atlas/components/phone/light-control/component.json): Switch a lamp, dim it, and pick warm or cool white or a colour. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/light-control/)
 - home: The same bar on a wall panel, large enough for a passing hand. See [Light control](https://mj1618.github.io/handfeel-ux-atlas/components/phone/light-control/component.json): Switch a lamp, dim it, and pick warm or cool white or a colour. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/light-control/)
 - watch: The crown turns the level, and a thin bar at the edge shows it.
+- Equivalent to [Channel fader with level meter](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels/channel-fader.md) in Sound levels and mixers: An upright fader for each sound, with its meter beside it. Double-click goes back to 0.
+- Equivalent to [Track volume slider with meter inside](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels/volume-slider-with-meter.md) in Sound levels and mixers: A slider in each row, and the sound runs along inside its track.
 
 ## Also consider
 

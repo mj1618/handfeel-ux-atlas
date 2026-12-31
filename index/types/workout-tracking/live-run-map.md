@@ -72,6 +72,7 @@ The normal case. On a desktop or tablet the sheet is a panel of 440 px at the lo
 - watch: Only the arrow and the metres, with a buzz before the turn. See [Workout session screen](https://mj1618.github.io/handfeel-ux-atlas/components/watch/workout-session-screen/component.json): Read time, distance, pace and heart rate while running. Turn the crown for zones, goal and map. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/workout-session-screen/)
 - headphones: “In 100 metres turn left onto the creek path.”.
 - car: The same pattern is car navigation.
+- Equivalent to [Follow a route and track back](https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers/follow-and-track-back.md) in Route makers and recorded tracks: Shows the next turn, warns when you leave the route, and leads you back the way you came.
 
 ## Also consider
 

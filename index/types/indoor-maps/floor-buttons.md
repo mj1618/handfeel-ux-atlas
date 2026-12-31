@@ -74,6 +74,7 @@ Search and quick buttons on top, floors at the right within reach of the thumb, 
 - phone: The same, with a sheet from below.
 - kiosk: Upright screen: map above, floors and search in the lower half within reach.
 - car: Only the car park: level and row where the car stands.
+- Equivalent to [Map with floors](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps/map-with-floors.md) in Game maps and waypoints: One floor at a time, with a list of floors that says where you are and where the goal is.
 
 ## Also consider
 

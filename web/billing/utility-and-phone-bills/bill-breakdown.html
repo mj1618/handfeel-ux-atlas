@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bill breakdown: energy, network, tax</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .bp :is(h1, h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .bp { max-width: 820px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); } [tabindex="-1"]:focus:not(:focus-visible) { outline: 0; }
+  .big { font-size: 44px; line-height: 50px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; } .lead { color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; } .kind { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .headrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); } .tip-line { margin-top: var(--sp-6) !important; padding-top: var(--sp-4) !important; border-top: 1px solid var(--line); }
+  @media (max-width: 640px) { .bp { padding: var(--sp-4) var(--sp-4) var(--sp-8); } .big { font-size: 38px; line-height: 44px; } }
+  .sum { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4); margin-top: var(--sp-6); } .bar { display: flex; gap: 3px; height: 76px; margin-top: var(--sp-6); } .bar button { min-width: 44px; flex: var(--v) 1 0; border: 0; border-radius: var(--r-md); background: var(--c); color: var(--ink); font: var(--fw-strong) var(--fs-16)/1 var(--font-ui); cursor: pointer; padding: 0 4px; font-variant-numeric: tabular-nums; } .bar button:hover { filter: brightness(.94); } .bar button[aria-expanded="true"] { box-shadow: inset 0 0 0 3px var(--text); }
+  .p0 { --c: color-mix(in oklab, var(--accent) 85%, var(--surface)); --ink: var(--on-accent); } .p1 { --c: color-mix(in oklab, var(--accent) 27%, var(--surface)); --ink: var(--text); } .p2 { --c: color-mix(in oklab, var(--text) 16%, var(--surface)); --ink: var(--text); }
+  .parts { margin-top: var(--sp-4) !important; list-style: none; } .parts > li { border-bottom: 1px solid var(--line); } .row { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto 20px; align-items: center; gap: var(--sp-3); width: 100%; padding: var(--sp-4) 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .row:hover b { text-decoration: underline; text-underline-offset: 3px; } .row i { width: 14px; height: 14px; border-radius: 3px; background: var(--c); } .row b { font-size: var(--fs-16); font-weight: var(--fw-strong); display: block; } .row small { font-size: var(--fs-14); color: var(--text-muted); } .row .m { font-size: var(--fs-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .row svg { transition: transform .15s; } .row[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .how { padding: 0 32px var(--sp-5) 26px; } .how p { max-width: 58ch; } .calc { width: 100%; margin-top: var(--sp-3); border-collapse: collapse; font-variant-numeric: tabular-nums; } .calc td { padding: 6px 0; border-top: 1px solid var(--line); vertical-align: top; } .calc td:nth-child(2) { color: var(--text-muted); } .calc td:last-child { text-align: right; white-space: nowrap; }
+  @media (max-width: 640px) { .how { padding: 0 0 var(--sp-4) 0; } .calc td:nth-child(2) { padding-right: 8px; } .sum .ui-btn { width: 100%; } .bar { height: 60px; } }
+</style>
+</head>
+<body>
+<main class="bp">
+  <div class="headrow"><h1 class="kind" id="kind">Electricity bill</h1><span class="ui-segment" role="group" aria-label="Bill" id="which"><button data-value="power" aria-pressed="true">Electricity</button><button data-value="water" aria-pressed="false">Water</button></span></div>
+  <div class="sum"><div><p class="big" id="total"></p><p class="lead" id="due"></p></div><button class="ui-btn ui-btn--primary ui-btn--xl" id="pay"></button></div>
+  <div class="ui-alert ui-alert--warn" id="est" hidden style="margin-top:var(--sp-5)"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The use on this bill is a guess</p><p>Nobody could read your meter on 12 December. Send a photo and we work the bill out again.</p></div><button class="ui-btn" id="read">Send a reading</button></div>
+  <div class="bar" id="bar" role="group" aria-label="What the bill is made of"></div>
+  <ul class="parts" id="parts"></ul>
+  <p class="tip-line" id="fix"></p>
+  <p class="ui-small ui-muted" style="margin-top:var(--sp-6)">Example data. Prices and charges are invented.</p>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), m = ui.money;
+const B = { power: { name: 'Electricity', days: 30, span: '13 November to 12 December', due: '14 January', use: 412, unit: 'kWh', parts: [
+    ['Energy', 'The power you used', 'What your supplier pays for the power itself, and what it earns.', [['Power', '412 kWh × 21.5c', 412 * .215]]],
+    ['Network', 'Poles, wires and your meter', 'Brings the power to your home. The company that owns the wires sets this price, so it is the same with every supplier.', [['Moving the power', '412 kWh × 11.2c', 412 * .112], ['Being connected', '30 days × $1.05', 31.5]]],
+    ['Tax and schemes', 'GST and green schemes', 'The government sets these. They pay for solar rebates and other schemes, and GST is 10% of everything above.', [['Green schemes', '412 kWh × 1.8c', 412 * .018], ['GST', '10%', 0]]]], fixed: 31.5 },
+  water: { name: 'Water', days: 91, span: '13 September to 12 December', due: '14 January', use: 34, unit: 'kL', parts: [
+    ['Water', 'The water you used', 'Measured by your meter. One kL is 1,000 litres, about seven full bathtubs.', [['Water', '34 kL × $2.90', 98.6]]],
+    ['Pipes and sewer', 'Bringing it in, taking it away', 'The pipes to your home and the sewer from it. Most of this is the same, however much you use.', [['Water connection', '91 days × 22c', 20.02], ['Sewer connection', '91 days × 74c', 67.34], ['Waste water', '26 kL × $1.20', 31.2]]],
+    ['Council charges', 'Stormwater', 'Drains in your street. No GST is charged on this bill.', [['Stormwater', '91 days × 24c', 21.84]]]], fixed: 109.2 } };
+let k = 'power', open = -1, paid = false;
+for (const b of [B.power]) { const sum = b.parts.flatMap((p) => p[3]).reduce((a, r) => a + r[2], 0); b.parts[2][3][1][2] = Math.round(sum * 10) / 100; b.fixed *= 1.1; } const amount = (p) => Math.round(p[3].reduce((a, r) => a + Math.round(r[2] * 100), 0)) / 100, total = (b) => b.parts.reduce((a, p) => a + amount(p), 0);
+function draw() { const b = B[k], t = total(b); $('#kind').textContent = `${b.name} bill`; $('#total').textContent = m(t); $('#due').innerHTML = paid ? 'Paid today' : `Due ${b.due} · ${b.days} days, ${b.span}`; $('#pay').textContent = `Pay ${m(t)}`; $('#pay').hidden = paid; $('#est').hidden = ui.state !== 'estimated' || k !== 'power';
+  $('#bar').innerHTML = b.parts.map((p, i) => `<button class="p${i}" style="--v:${amount(p)}" data-i="${i}" aria-expanded="${open === i}" aria-label="${p[0]}, ${m(amount(p))}">${Math.round((amount(p) / t) * 100)}%</button>`).join('');
+  $('#parts').innerHTML = b.parts.map((p, i) => `<li><button class="row p${i}" data-i="${i}" aria-expanded="${open === i}" aria-controls="h${i}"><i></i><span><b>${p[0]}</b><small>${p[1]}</small></span><span class="m">${m(amount(p))}</span>${ui.icon('chevron-down')}</button><div class="how" id="h${i}"${open === i ? '' : ' hidden'}><p>${p[2]}</p><table class="calc"><tbody>${p[3].map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${m(r[2])}</td></tr>`).join('')}</tbody></table></div></li>`).join('');
+  $('#fix').innerHTML = `<b>${m(b.fixed)} of this is fixed.</b> You would pay it even if you used nothing.`; }
+function toggle(i, from) { open = open === i ? -1 : i; draw(); document.querySelector(`#${from} [data-i="${i}"]`)?.focus(); }
+$('#bar').onclick = (e) => { const b = e.target.closest('button'); if (b) toggle(+b.dataset.i, 'bar'); }; $('#parts').onclick = (e) => { const b = e.target.closest('.row'); if (b) toggle(+b.dataset.i, 'parts'); };
+$('#which').addEventListener('ui:change', (e) => { k = e.detail.value; open = -1; paid = false; draw(); }); $('#pay').onclick = () => { paid = true; draw(); ui.toast(`Paid ${m(total(B[k]))}`, { kind: 'good', action: 'Undo', onAction() { paid = false; draw(); } }); }; $('#read').onclick = () => ui.toast('Here your meter reading form opens');
+document.addEventListener('ui:state', () => { const s = ui.state; k = s === 'water' ? 'water' : 'power'; paid = s === 'paid'; open = s === 'network-open' ? 1 : -1; $('#which').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === k)); draw(); });
+</script>
+</body>
+</html>

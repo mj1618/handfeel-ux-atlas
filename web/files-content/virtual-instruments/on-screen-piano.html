@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On-screen piano</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+main { max-width: 1240px; margin: 0 auto; padding: var(--sp-6); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin-bottom: var(--sp-5); }
+.bar .end { margin-left: auto; }
+.oct { display: inline-flex; align-items: center; gap: var(--sp-1); }
+.oct output { min-width: 78px; text-align: center; font-variant-numeric: tabular-nums; }
+.playable { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
+@media (max-width: 639px) { main { padding: var(--sp-4); } }
+.kb { color-scheme: light; position: relative; display: flex; height: 300px; touch-action: none; border-radius: 0 0 var(--r-md) var(--r-md); }
+.key { all: unset; position: relative; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; cursor: pointer; }
+.key.w { flex: 1 1 0; min-width: 0; height: 100%; padding-bottom: 12px; background: Canvas; color: CanvasText; border: 1px solid color-mix(in oklab, CanvasText 35%, Canvas); border-left-width: 0; border-radius: 0 0 7px 7px; }
+.key.w:first-child { border-left-width: 1px; }
+.key.b { position: absolute; top: 0; height: 62%; z-index: 2; padding-bottom: 8px; background: color-mix(in oklab, CanvasText 84%, Canvas); color: Canvas; border-radius: 0 0 5px 5px; box-shadow: inset 0 0 0 1px color-mix(in oklab, CanvasText 62%, Canvas); }
+.key.is-down.w { background: color-mix(in oklab, var(--accent) 45%, Canvas); }
+.key.is-down.b { background: color-mix(in oklab, var(--accent) 50%, Canvas); color: CanvasText; }
+.key:focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; z-index: 3; }
+.key b { font-size: var(--fs-14); font-weight: var(--fw-strong); pointer-events: none; }
+.key.b b { font-size: var(--fs-12); font-weight: var(--fw-medium); }
+.key kbd { font: inherit; font-size: var(--fs-13); pointer-events: none; min-width: 20px; text-align: center; border-radius: 4px; box-shadow: 0 0 0 1px currentColor; line-height: 20px; }
+.said { display: flex; align-items: baseline; justify-content: center; gap: var(--sp-3); height: 56px; font-variant-numeric: tabular-nums; }
+.said b { font-size: var(--fs-32); line-height: 1.2; font-weight: var(--fw-strong); }
+.said .ui-muted { font-size: var(--fs-16); }
+.kb { height: 340px; }
+@media (max-width: 639px) { .kb { height: 300px; } .bar .end { margin-left: 0; } #lab [data-value=computer]:not([aria-pressed=true]) { display: none; } }
+</style>
+</head>
+<body>
+<main>
+<h1 class="ui-sr">Piano</h1>
+  <div class="bar">
+    <button class="ui-btn" data-ui-menu="snd" aria-label="Sound"><span data-ui-label>Piano</span><i data-ui-icon="chevron-down sm"></i></button>
+    <span class="oct" role="group" aria-label="Range"><button class="ui-btn ui-btn--icon" id="dn" aria-label="One octave lower"><i data-ui-icon="chevron-left"></i></button><output id="rng"></output><button class="ui-btn ui-btn--icon" id="up" aria-label="One octave higher"><i data-ui-icon="chevron-right"></i></button></span>
+    <button class="ui-btn ui-btn--toggle" id="sus" aria-pressed="false" data-ui-tip="Notes ring on. Or hold Tab" >Sustain</button>
+    <span class="ui-segment end" role="group" aria-label="On the keys" id="lab"><button aria-pressed="true" data-value="notes">Note names</button><button aria-pressed="false" data-value="computer">Computer keys</button><button aria-pressed="false" data-value="none">Nothing</button></span>
+  </div>
+  <div class="ui-menu" id="snd" popover aria-label="Sound"></div>
+  <p class="said" aria-live="polite" id="said"></p>
+  <div id="kb" aria-label="Piano keys"></div>
+</main>
+<script>
+/* ---- a small sound maker the instruments share: everything you hear is made here, no files are loaded ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const PHONE = matchMedia('(max-width: 639px)'), NOTES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'], noteName = (m) => NOTES[m % 12] + (Math.floor(m / 12) - 1), black = (m) => [1, 3, 6, 8, 10].includes(m % 12);
+const A = { ctx: null,
+  /* a browser only lets sound start with a press or a key, so this is called from both */
+  on() { if (!A.ctx) { try { const c = A.ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }), m = c.createDynamicsCompressor(), g = A.master = c.createGain(); g.gain.value = 0.55; g.connect(m); m.connect(c.destination); const n = c.createBuffer(1, c.sampleRate, c.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; A.noise = n; } catch { return false; } } if (A.ctx.state === 'suspended') A.ctx.resume(); return true; },
+  osc(type, f, t, stop, to, vol = 1, det = 0) { const c = A.ctx, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.detune.value = det; g.gain.value = vol; o.connect(g); g.connect(to); o.start(t); if (stop) o.stop(stop); return o; },
+  hiss(type, f, t, stop, to, vol = 1, q = 1) { const c = A.ctx, s = c.createBufferSource(), b = c.createBiquadFilter(), g = c.createGain(); s.buffer = A.noise; s.loop = true; b.type = type; b.frequency.value = f; b.Q.value = q; g.gain.value = vol; s.connect(b); b.connect(g); g.connect(to); s.start(t, Math.random()); s.stop(stop); },
+  /* a held note; gives back how to let it go. vel is 0 to 1 */
+  note(m, vel = 0.7, sound = 'Piano', out, at) {
+    if (!A.on()) return () => {}; const c = A.ctx, t = at ?? c.currentTime, f = 440 * 2 ** ((m - 69) / 12), g = c.createGain(), b = c.createBiquadFilter(), v = 0.05 + vel ** 1.5 * 0.42; b.type = 'lowpass'; b.connect(g); g.connect(out || A.master); g.gain.setValueAtTime(0.0001, t);
+    const S = { 'Piano': [['triangle', 1, 1], ['sine', 2, 0.35], ['sine', 3, 0.12], ['triangle', 1, 0.5, 4]], 'Electric piano': [['sine', 1, 1], ['sine', 2, 0.18], ['sine', 7, 0.07]], 'Organ': [['sine', 1, 0.7], ['sine', 2, 0.5], ['sine', 3, 0.3], ['sine', 0.5, 0.4]], 'Strings': [['sawtooth', 1, 0.3, -7], ['sawtooth', 1, 0.3, 7]], 'Bass': [['triangle', 1, 1], ['square', 1, 0.1]] }[sound] || [];
+    const os = S.map(([w, k, a, d]) => A.osc(w, f * k, t, 0, b, a, d)), held = sound === 'Organ' || sound === 'Strings';
+    b.frequency.setValueAtTime(held ? 2600 : 900 + vel * 4200, t); if (!held) b.frequency.exponentialRampToValueAtTime(700, t + 1.4);
+    const up = sound === 'Strings' ? 0.12 : 0.006; g.gain.linearRampToValueAtTime(v, t + up); const life = held ? 0 : 5.5 - (m - 36) * 0.045; if (!held) g.gain.setTargetAtTime(0.0001, t + up, life / 4); if (!held) os.forEach((o) => o.stop(t + life + 1));
+    let gone = false; return (when) => { if (gone) return; gone = true; const e = Math.max(when ?? c.currentTime, t + 0.03), r = sound === 'Strings' ? 0.12 : 0.06; g.gain.cancelScheduledValues(e); g.gain.setTargetAtTime(0.0001, e, r); os.forEach((o) => { try { o.stop(e + r * 8); } catch {} }); };
+  },
+  /* one drum hit */
+  hit(what, vel = 0.8, out, at) {
+    if (!A.on()) return () => {}; const c = A.ctx, t = at ?? c.currentTime, g = c.createGain(), v = 0.12 + vel ** 1.4 * 0.88; g.connect(out || A.master); const fall = (p, d) => { g.gain.setValueAtTime(p * v, t); g.gain.exponentialRampToValueAtTime(0.0007, t + d); return g; }, tone = (a, z, d, p, w = 'sine') => { A.osc(w, a, t, t + d + 0.05, g).frequency.exponentialRampToValueAtTime(z, t + d * 0.4); fall(p, d); }, h = (ty, f, d, p, q) => { A.hiss(ty, f, t, t + d + 0.05, g, 1, q); fall(p, d); };
+    ({ kick: () => tone(150, 44, 0.42, 1.1), kick2: () => tone(210, 38, 0.8, 1.1), snare: () => { A.osc('triangle', 190, t, t + 0.2, g, 0.6); h('highpass', 1500, 0.22, 0.75); }, rim: () => { A.osc('square', 820, t, t + 0.05, g, 0.4); h('bandpass', 2400, 0.05, 0.8, 3); }, clap: () => { A.hiss('bandpass', 1500, t, t + 0.3, g, 1.6); [0, 0.013, 0.026].forEach((x) => { g.gain.setValueAtTime(0.7 * v, t + x); g.gain.setValueAtTime(0.12 * v, t + x + 0.008); }); g.gain.setValueAtTime(0.7 * v, t + 0.036); g.gain.exponentialRampToValueAtTime(0.0007, t + 0.26); }, hat: () => h('highpass', 7600, 0.07, 0.42), open: () => h('highpass', 7000, 0.5, 0.4), low: () => tone(120, 70, 0.5, 0.9), mid: () => tone(170, 100, 0.42, 0.9), high: () => tone(235, 140, 0.36, 0.85), crash: () => { A.osc('square', 412, t, t + 1.5, g, 0.04); h('highpass', 4800, 1.5, 0.5); }, ride: () => { A.osc('square', 616, t, t + 0.9, g, 0.05); h('bandpass', 7800, 0.9, 0.4, 2); }, bell: () => { A.osc('square', 562, t, t + 0.3, g, 0.4); A.osc('square', 845, t, t + 0.3, g, 0.3); fall(0.4, 0.32); }, shaker: () => h('bandpass', 5400, 0.1, 0.5), block: () => tone(920, 880, 0.09, 0.7, 'triangle'), tamb: () => h('bandpass', 9000, 0.22, 0.6, 3),
+      yes: () => { [660, 880, 1320].forEach((f, i) => A.osc('triangle', f, t + i * 0.08, t + 0.6, g, 0.4)); fall(0.6, 0.6); }, no: () => { A.osc('sawtooth', 130, t, t + 0.55, g, 0.5); A.osc('sawtooth', 138, t, t + 0.55, g, 0.5); g.gain.setValueAtTime(0.4 * v, t); g.gain.setValueAtTime(0.4 * v, t + 0.45); g.gain.linearRampToValueAtTime(0.0001, t + 0.55); }, bellring: () => { [1046, 2093, 3140].forEach((f, i) => A.osc('sine', f, t, t + 1.4, g, 0.5 / (i + 1))); fall(0.6, 1.4); }, applause: () => { A.hiss('bandpass', 1900, t, t + 2.4, g, 1, 0.6); g.gain.setValueAtTime(0.02, t); for (let i = 1; i < 60; i++) g.gain.linearRampToValueAtTime(v * (0.16 + Math.random() * 0.2) * (i < 8 ? i / 8 : i > 40 ? (60 - i) / 20 : 1) + 0.0001, t + i * 0.04); }, whoosh: () => { A.hiss('bandpass', 700, t, t + 0.7, g, 1, 0.8); g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.6 * v, t + 0.35); g.gain.linearRampToValueAtTime(0.0001, t + 0.7); }, pop: () => tone(320, 900, 0.1, 0.8), roll: () => { A.hiss('highpass', 1300, t, t + 1.5, g, 1); for (let i = 0; i < 36; i++) { g.gain.setValueAtTime(v * (0.2 + i / 90), t + i * 0.04); g.gain.linearRampToValueAtTime(v * 0.06, t + i * 0.04 + 0.03); } g.gain.linearRampToValueAtTime(0.0001, t + 1.5); }, tick: () => tone(1500, 1400, 0.04, 0.5, 'square') }[what] || (() => {}))();
+    return () => { g.gain.cancelScheduledValues(c.currentTime); g.gain.setTargetAtTime(0.0001, c.currentTime, 0.02); };
+  } };
+const typing = (e) => e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input:not([type=range]):not([type=checkbox]):not([type=radio]), textarea, select, .ui-menu, .ui-popover, dialog');
+/* ---- a row of piano keys: fingers, mouse (also slid across), computer keys, screen reader ---- */
+function piano(root, o) {
+  const P = { low: 48, whites: 15, sound: 'Piano', names: 'notes', keys: '', sustain: false, vel: 0.75, down: new Map(), ring: new Map(), ...o }, by = new Map(); let list = [], cur = null;
+  root.classList.add('kb', 'playable'); root.setAttribute('role', 'group');
+  P.draw = () => {
+    P.quiet(); list = []; let m = P.low, w = 0; while (w < P.whites) { list.push(m); if (!black(m)) w++; m++; } P.high = list.at(-1); const u = 100 / P.whites; let i = 0, h = '';
+    for (const n of list) { const bl = black(n), pos = i * u; if (!bl) i++; const k = P.keys[list.indexOf(n)] || ''; const name = P.names === 'none' ? '' : P.names === 'computer' ? (k ? `<kbd>${k.toUpperCase()}</kbd>` : '') : bl ? '' : `<b>${n % 12 === 0 ? noteName(n) : NOTES[n % 12]}</b>`; h += `<button type="button" class="key ${bl ? 'b' : 'w'}" data-n="${n}" tabindex="${n === (cur && list.includes(cur) ? cur : list[0]) ? 0 : -1}" aria-label="${noteName(n).replace('♯', ' sharp ')}"${bl ? ` style="width:${u * 0.62}%;left:${pos - u * 0.31}%"` : ''}>${name}</button>`; }
+    root.innerHTML = h; P.onrange?.(P);
+  };
+  const el = (n) => root.querySelector(`[data-n="${n}"]`), lit = (n) => el(n)?.classList.toggle('is-down', P.down.has(n));
+  P.press = (n, who, vel = P.vel) => { if (n == null || n > 108 || n < 21) return; const q = P.down.get(n); if (q) { q.add(who); return; } P.ring.get(n)?.(); P.down.set(n, new Set([who])); P.ring.set(n, A.note(n, vel, P.sound)); lit(n); P.onplay?.(P); };
+  P.free = (n, who) => { const q = P.down.get(n); if (!q) return; q.delete(who); if (q.size) return; P.down.delete(n); lit(n); if (!P.sustain) { P.ring.get(n)?.(); P.ring.delete(n); } P.onplay?.(P); };
+  P.pedal = (on) => { P.sustain = on; if (!on) for (const [n, off] of P.ring) if (!P.down.has(n)) { off(); P.ring.delete(n); } };
+  P.quiet = () => { for (const n of [...P.down.keys()]) { P.down.delete(n); lit(n); } for (const off of P.ring.values()) off(); P.ring.clear(); by.clear(); P.onplay?.(P); };
+  P.shift = (d) => { P.low = clamp(P.low + 12 * d, 24, 96 - 12 * Math.floor(P.whites / 7) + 12); P.draw(); };
+  const at = (e) => document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.key'), force = (e, k) => { const r = k.getBoundingClientRect(); return clamp(0.35 + 0.65 * ((e.clientY - r.top) / r.height), 0.3, 1); };
+  root.addEventListener('pointerdown', (e) => { const k = at(e); if (!k || !root.contains(k) || e.button) return; e.preventDefault(); k.focus({ preventScroll: true }); try { root.setPointerCapture(e.pointerId); } catch {} const n = +k.dataset.n; by.set(e.pointerId, n); P.press(n, 'p' + e.pointerId, force(e, k)); });
+  root.addEventListener('pointermove', (e) => { if (!by.has(e.pointerId)) return; const k = at(e), n = k && root.contains(k) ? +k.dataset.n : null, was = by.get(e.pointerId); if (n === was) return; if (was !== null) P.free(was, 'p' + e.pointerId); by.set(e.pointerId, n); if (n !== null) P.press(n, 'p' + e.pointerId, force(e, k)); });
+  const up = (e) => { if (!by.has(e.pointerId)) return; const n = by.get(e.pointerId); by.delete(e.pointerId); if (n !== null) P.free(n, 'p' + e.pointerId); }; root.addEventListener('pointerup', up); root.addEventListener('pointercancel', up); root.addEventListener('contextmenu', (e) => e.preventDefault());
+  /* arrow keys walk, Enter plays; a press by a screen reader plays a short note */
+  root.addEventListener('keydown', (e) => { const k = e.target.closest('.key'); if (!k) return; const n = +k.dataset.n, d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const q = el(clamp(n + d, list[0], list.at(-1))); k.tabIndex = -1; q.tabIndex = 0; cur = +q.dataset.n; q.focus(); } else if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) P.press(n, 'enter'); } });
+  root.addEventListener('keyup', (e) => { const k = e.target.closest('.key'); if (k && e.key === 'Enter') P.free(+k.dataset.n, 'enter'); }); root.addEventListener('focusout', () => { for (const [n, q] of P.down) if (q.has('enter')) P.free(n, 'enter'); });
+  root.addEventListener('click', (e) => { const k = e.target.closest('.key'); if (k && !e.detail && !e.pointerType) { const n = +k.dataset.n; P.press(n, 'sr'); setTimeout(() => P.free(n, 'sr'), 400); } });
+  P.typed = (key) => { const i = P.keys.indexOf(key); return i < 0 ? null : list[i] ?? list[0] + i; };
+  P.draw(); return P;
+}
+/* the computer keyboard as piano: by place of the key, so it also fits other keyboard layouts */
+function computerKeys(rows) { const down = new Map(); const ch = (e) => ({ Semicolon: ';', Quote: "'", Comma: ',', Period: '.', Slash: '/', BracketLeft: '[', BracketRight: ']', Equal: '=', Minus: '-' }[e.code] || (e.code || '').replace(/^(Key|Digit)/, '').toLowerCase());
+  addEventListener('keydown', (e) => { if (e.repeat || typing(e) || down.has(e.code)) return; const c = ch(e); for (const P of rows) { const n = P.typed(c); if (n != null) { e.preventDefault(); down.set(e.code, [P, n]); P.press(n, e.code); return; } } });
+  addEventListener('keyup', (e) => { const d = down.get(e.code); if (d) { down.delete(e.code); d[0].free(d[1], e.code); } }); const all = () => { down.clear(); rows.forEach((P) => P.quiet()); }; addEventListener('blur', all); hf.on('pause', all); }
+/* the name of what sounds together */
+const CHORDS = { '0,4,7': '', '0,3,7': 'm', '0,3,6': 'dim', '0,4,8': 'aug', '0,5,7': 'sus4', '0,2,7': 'sus2', '0,4,7,10': '7', '0,4,7,11': 'maj7', '0,3,7,10': 'm7', '0,4,7,9': '6' };
+function chordName(ns) { const p = [...new Set(ns.map((n) => n % 12))], b = Math.min(...ns) % 12; for (const r of [b, ...p]) { const k = p.map((x) => (x - r + 12) % 12).sort((x, y) => x - y).join(); if (k in CHORDS) return NOTES[r] + CHORDS[k]; } return ''; }
+/* ---- this option ---- */
+const names = { 'computer-keys': 'computer', 'no-names': 'none' }[ui.state] || 'notes', said = $('#said');
+const P = piano($('#kb'), { low: 48, whites: PHONE.matches ? 8 : 15, names, keys: "awsedftgyhujkolp;'",
+  onrange(P) { $('#rng').textContent = `${noteName(P.low)} to ${noteName(P.high)}`; },
+  onplay(P) { const l = [...P.down.keys()].sort((a, b) => a - b), c = l.length > 2 && chordName(l); said.innerHTML = l.length ? `<b>${c || l.map((n) => noteName(n)).join(' ')}</b>${c ? `<span class="ui-muted">${l.map((n) => NOTES[n % 12]).join(' ')}</span>` : ''}` : `<span class="ui-muted">${PHONE.matches ? 'Press the keys. Lower down is louder.' : 'Press the keys, or play on your computer keyboard from A to L.'}</span>`; } });
+P.onplay(P); computerKeys([P]);
+$$('#lab button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === names)); $('#lab').addEventListener('ui:change', (e) => { P.names = e.detail.value; P.draw(); });
+const edge = () => { $('#dn').disabled = P.low <= 24; $('#up').disabled = P.low >= (P.whites > 8 ? 84 : 96); }; $('#dn').onclick = () => { P.shift(-1); edge(); }; $('#up').onclick = () => { P.shift(1); edge(); }; edge();
+const sus = $('#sus'), pedal = (on) => { P.pedal(on); sus.setAttribute('aria-pressed', on); }; sus.onclick = () => pedal(!P.sustain);
+/* Tab works as the pedal only while a note is held, so it still moves the focus otherwise */
+addEventListener('keydown', (e) => { if (e.key === 'Tab' && P.down.size) { e.preventDefault(); if (!e.repeat) pedal(true); } if (typing(e) || e.repeat) return; if (e.code === 'KeyZ') $('#dn').click(); if (e.code === 'KeyX') $('#up').click(); }); addEventListener('keyup', (e) => { if (e.key === 'Tab' && P.sustain) pedal(false); });
+$('#snd').innerHTML = ['Piano', 'Electric piano', 'Organ', 'Strings'].map((s, i) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${!i}"><i data-ui-icon="check"></i><span>${s}</span></button>`).join(''); $('#snd').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { P.quiet(); P.sound = b.innerText.trim(); } });
+PHONE.addEventListener('change', () => { P.whites = PHONE.matches ? 8 : 15; P.draw(); });
+if (ui.state === 'chord-held') { [60, 64, 67].forEach((n) => { P.down.set(n, new Set(['demo'])); $(`#kb [data-n="${n}"]`)?.classList.add('is-down'); }); if (PHONE.matches) { P.low = 60; P.down.clear(); P.draw(); [60, 64, 67].forEach((n) => { P.down.set(n, new Set(['demo'])); $(`#kb [data-n="${n}"]`)?.classList.add('is-down'); }); } P.onplay(P); $('#kb').addEventListener('pointerdown', () => { [60, 64, 67].forEach((n) => P.free(n, 'demo')); }, { once: true, capture: true }); }
+</script>
+</body>
+</html>

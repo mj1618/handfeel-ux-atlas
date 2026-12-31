@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barcode label printing screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* a label drawn in millimetres: --mm is how many pixels one is */
+  .lab { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); max-width: none; margin: 0; width: calc(var(--w) * var(--mm)); height: calc(var(--h) * var(--mm)); padding: calc(1.6 * var(--mm)) calc(1 * var(--mm)); border-radius: calc(1.5 * var(--mm)); overflow: hidden; font-size: calc(3.1 * var(--mm)); line-height: 1.15; text-align: left; }
+  .lab .bar { display: block; height: 100%; min-height: 0; width: calc(var(--n) * .25 * var(--mm)); margin: 0 auto; } .lab .num { text-align: center; font-family: var(--font-mono); font-size: .8em; line-height: 1.3; }
+  .shop { grid-template-rows: auto minmax(0, 1fr) auto; } .shop .hd { display: flex; justify-content: space-between; align-items: flex-start; gap: calc(2 * var(--mm)); padding: 0 calc(1 * var(--mm)) calc(1 * var(--mm)); } .shop .nm { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-width: 0; } .shop .pr { font-size: 1.55em; font-weight: 700; line-height: 1; white-space: nowrap; }
+  body { background: var(--surface); }
+  .app { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: var(--sp-10); max-width: 1200px; margin: 0 auto; padding: var(--sp-8); align-items: start; } h1 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
+  .list { display: grid; gap: var(--sp-4); min-width: 0; } .tools { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: space-between; } .tools .ui-combo { flex: 1; min-width: 220px; max-width: 340px; }
+  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--sp-3); align-items: center; padding: 10px 8px; border-bottom: 1px solid var(--line); } .rows li.on { background: var(--wash-accent); } .rows .it { display: block; padding: 4px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-sm); min-width: 0; } .rows .it b { display: block; font-weight: 600; font-size: 15px; } .rows .it small { font-size: 13px; color: var(--text-muted); } .rows .it .ui-error { margin: 2px 0 0; } .rows li.none .it b { font-weight: 400; }
+  .side { display: grid; gap: var(--sp-5); position: sticky; top: var(--sp-8); } .show { display: grid; place-items: center; min-height: 268px; padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); overflow: hidden; } .opts { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); } .go .ui-btn { width: 100%; } .go p { margin: 8px 0 0; } .job { display: grid; gap: var(--sp-3); } .job p { margin: 0; } .job b { font-size: 16px; } .job .ui-row { flex-wrap: wrap; }
+  @media (max-width: 1000px) { .app { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); max-width: 640px; padding: var(--sp-5) var(--sp-4) 150px; } .side { display: contents; } .show { order: -1; min-height: 0; position: relative; } h1 { order: -2; } .list { display: contents; } .set { order: 0; } .tools { order: 1; } .rows { order: 2; } .go { position: fixed; z-index: 3; inset: auto 0 0; padding: var(--sp-3) var(--sp-4) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); } .go p { text-align: center; } .rows li { padding-inline: 4px; gap: 4px; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="list"><h1>Print labels</h1>
+    <div class="tools"><div class="ui-combo" data-ui-combo id="add"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" placeholder="Add an item" aria-label="Add an item"></div><div class="ui-listbox" role="listbox" aria-label="Items" id="found"></div></div>
+      <span class="ui-segment" role="group" aria-label="How many of each" id="many"><button data-value="got" aria-pressed="true">As many as arrived</button><button data-value="one" aria-pressed="false">One each</button></span></div>
+    <ul class="rows" id="rows"></ul></div>
+  <aside class="side"><div class="show" id="show" aria-live="polite"></div>
+    <div class="set ui-stack"><div class="ui-field"><label class="ui-label" for="size">Label</label><span class="ui-select"><select id="size"></select></span></div><div class="opts"><label class="ui-choice"><input class="ui-check" type="checkbox" id="on-name" checked><span>Name</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="on-price" checked><span>Price</span></label></div></div>
+    <div class="go" id="go"></div></aside>
+</main>
+<script>
+/* ---------- Real Code 128 bars: a phone can scan them off the screen ---------- */
+const C128 = '212222222122222221121223121322131222122213122312132212221213221312231212112232122132122231113222123122123221223211221132221231213212223112312131311222321122321221312212322112322211212123212321232121111323131123131321112313132113132311211313231113231311112133112331132131113123113321133121313121211331231131213113213311213131311123311321331121312113312311332111314111221411431111111224111422121124121421141122141221112214112412122114122411142112142211241211221114413111241112134111111242121142121241114212124112124211411212421112421211212141214121412121111143111341131141114113114311411113411311113141114131311141411131211412211214211232';
+const modules = text => 11 * text.length + 55;
+function bars(text) { const v = [104, ...[...text].map(c => c.charCodeAt(0) - 32)]; v.push(v.reduce((s, x, i) => s + x * (i || 1), 0) % 103); let x = 10, d = ''; for (const w of [...v.map(k => C128.slice(k * 6, k * 6 + 6)), '2331112']) [...w].forEach((n, i) => { if (i % 2 === 0) d += `M${x} 0h${n}v10h-${n}z`; x += +n; }); return `<svg class="bar" style="--n:${x + 10}" viewBox="0 0 ${x + 10} 10" preserveAspectRatio="none" role="img" aria-label="Barcode ${ui.escape(text)}" shape-rendering="crispEdges"><path fill="currentColor" d="${d}"/></svg>`; }
+/* ---------- One invented shop, the same in every shop option ---------- */
+const ITEMS = [
+  { id: 'mug', n: 'Stoneware mug 350 ml, oat', price: 26, code: 'PH10517', maker: '9351880014823', got: 24 },
+  { id: 'towel', n: 'Linen tea towel, sage', price: 18, code: 'PH10482', maker: '9351880011204', got: 12 },
+  { id: 'board', n: 'Oak chopping board, large', price: 89, code: 'PH10233', maker: '9351880009317', got: 6 },
+  { id: 'candle', n: 'Beeswax candles, set of two', price: 22, code: 'PH10611', maker: '9351880016605', got: 10 },
+  { id: 'throw', n: 'Wool throw 130 × 180 cm, charcoal herringbone', price: 189, code: 'THROW-CHR-1318', maker: '9351880012775', got: 4 },
+];
+const cash = n => `$${n.toFixed(2)}`;
+const SIZES = { s: [38, 25, 'Small, 38 × 25 mm'], m: [57, 32, 'Standard, 57 × 32 mm'], l: [80, 40, 'Shelf edge, 80 × 40 mm'] };
+const label = (it, size = 'm', o = {}, mm = 6) => { const [w, h] = SIZES[size]; return `<div class="lab shop ui-paper" style="--w:${w};--h:${h};--mm:${mm}px" role="group" aria-label="Label: ${ui.escape(it.n)}"><div class="hd">${o.name === false ? '<span></span>' : `<span class="nm">${ui.escape(it.n)}</span>`}${o.price === false ? '' : `<span class="pr">${cash(it.price)}</span>`}</div>${it.code ? bars(it.code) : '<span></span>'}<div class="num">${it.code || 'No barcode'}</div></div>`; };
+const $ = id => document.getElementById(id), MORE = [{ id: 'vase', n: 'Glass vase, smoke, 28 cm', price: 64, code: 'PH10590', got: 3 }, { id: 'soap', n: 'Olive oil soap', price: 9, code: 'PH10644', got: 40 }, { id: 'jug', n: 'Enamel water jug, cream', price: 48, code: 'PH10312', got: 5 }];
+let rows, sel, size, job, timer, stop;
+function seed() { const s = ui.state; clearInterval(timer); job = null; rows = s === 'empty' ? [] : ITEMS.map(x => ({ ...x, c: x.got })); size = s === 'too-small' ? 's' : 'm'; sel = s === 'too-small' ? 'throw' : 'mug'; stop = 0; if (s === 'no-barcode') { rows[3].code = ''; sel = 'candle'; } $('size').innerHTML = Object.entries(SIZES).map(([k, v]) => `<option value="${k}">${v[2]}</option>`).join(''); $('size').value = size; $('on-name').checked = $('on-price').checked = true; press('got'); list(); if (s === 'roll-empty') { job = { of: total(), at: 31, out: true }; } foot(); preview(); }
+const press = v => $('many').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === v));
+const total = () => rows.reduce((a, r) => a + r.c, 0), need = r => Math.ceil(modules(r.code) * .25 + 2), wrong = r => !r.code ? 'none' : need(r) > SIZES[size][0] ? 'wide' : '', bad = () => rows.filter(r => r.c && wrong(r));
+const note = r => ({ none: 'No barcode yet', wide: `Barcode needs ${need(r)} mm` })[wrong(r)];
+function list() {
+  $('rows').innerHTML = rows.map(r => `<li data-id="${r.id}"><button class="it" type="button" data-show><b></b><small></small><span data-note></span></button><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One label fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" type="number" min="0" max="500" value="${r.c}" aria-label="Labels for ${ui.escape(r.n)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One label more"><i data-ui-icon="plus sm"></i></button></div><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-off aria-label="Take ${ui.escape(r.n)} off the list"><i data-ui-icon="x sm"></i></button></li>`).join('') || '<li style="display:block;padding:32px 8px;text-align:center;color:var(--text-muted)">Add the items you want labels for.</li>';
+  $('found').innerHTML = [...ITEMS, ...MORE].filter(x => !rows.some(r => r.id === x.id)).map(x => `<div class="ui-option" role="option" data-value="${x.id}"><span class="ui-option__text">${x.n}</span><span class="ui-option__end">${x.code}</span></div>`).join(''); marks();
+}
+function marks() { document.querySelectorAll('#rows li[data-id]').forEach(li => { const r = rows.find(x => x.id === li.dataset.id), w = r.c && note(r); li.className = `${r.id === sel ? 'on' : ''} ${r.c ? '' : 'none'}`; li.querySelector('[data-show]').setAttribute('aria-pressed', r.id === sel); li.querySelector('b').textContent = r.n; li.querySelector('small').textContent = `${r.code || 'No code'}, ${r.got} arrived`; li.querySelector('[data-note]').innerHTML = w ? `<span class="ui-error">${ui.icon('alert', 'sm')}<span>${w}</span></span>` : ''; }); }
+function preview() {
+  const r = rows.find(x => x.id === sel) || rows[0], box = $('show'); if (!r) { box.innerHTML = '<p class="ui-muted" style="margin:0">Your label shows here</p>'; return; } const [w, h] = SIZES[size], mm = Math.min(7, (box.clientWidth - 40) / w, innerWidth < 1000 ? 170 / h : 9), k = wrong(r);
+  box.innerHTML = `<div class="ui-stack" style="justify-items:center;display:grid">${label(r, size, { name: $('on-name').checked, price: $('on-price').checked }, mm.toFixed(2))}${k ? `<div class="ui-row ui-row--wrap" style="justify-content:center">${k === 'none' ? '<button class="ui-btn" id="make">Make a barcode</button>' : `<button class="ui-btn" id="fits">Use the standard label</button><button class="ui-btn" id="short">Give it a short code</button>`}</div>` : ''}</div>`;
+  const fix = (id, fn) => $(id) && ($(id).onclick = () => { fn(); marks(); preview(); foot(); }); fix('make', () => { r.code = 'PH10611'; ui.toast('PH10611 is now the barcode of these candles'); }); fix('fits', () => { size = 'm'; $('size').value = 'm'; }); fix('short', () => { const was = r.code; r.code = 'PH10733'; ui.toast(`${was} is now also PH10733`, { action: 'Undo', onAction() { r.code = was; marks(); preview(); foot(); } }); });
+}
+function foot() {
+  const n = total(), b = bad().length, el = $('go');
+  if (job) { el.innerHTML = job.out ? `<div class="job"><p><b>The roll is empty</b></p><p>${job.at} of ${job.of} printed. Load a new roll, then print the other ${job.of - job.at}.</p><div class="ui-row"><button class="ui-btn ui-btn--primary" id="on">Print the other ${job.of - job.at}</button></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="redo"><span>The last label is cut off, print it again</span></label></div>` : job.at >= job.of ? `<div class="job"><p role="status"><b>${job.of} labels printed</b></p><div class="ui-row"><button class="ui-btn" id="again">Print some again</button><button class="ui-btn" id="new">Done</button></div></div>` : `<div class="job"><p role="status"><b>Printing ${job.at} of ${job.of}</b></p><progress class="ui-progress" max="${job.of}" value="${job.at}" aria-label="Printing"></progress><button class="ui-btn" id="halt">Stop</button></div>`;
+    if ($('on')) $('on').onclick = () => { if ($('redo').checked) job.at--; job.out = false; run(); }; if ($('halt')) $('halt').onclick = () => { clearInterval(timer); const d = job; job = null; foot(); ui.toast(`Stopped after ${d.at} labels`, { action: 'Go on', onAction() { job = d; run(); } }); }; if ($('again')) $('again').onclick = () => { job = null; rows.forEach(r => { r.c = 0; }); list(); preview(); foot(); ui.toast('Set how many you need again', { ms: 4000 }); document.querySelector('#rows input')?.focus(); }; if ($('new')) $('new').onclick = () => { job = null; rows = []; list(); preview(); foot(); $('find').focus(); }; return; }
+  el.innerHTML = `<button class="ui-btn ui-btn--primary ui-btn--xl" id="print" ${n && !b ? '' : 'disabled'}><i data-ui-icon="printer"></i>${n ? `Print ${n} label${n > 1 ? 's' : ''}` : 'Print labels'}</button><p class="ui-small ${b ? '' : 'ui-muted'}">${b ? `${b === 1 ? `First fix the barcode of: ${ui.escape(bad()[0].n)}` : `First fix the barcodes of ${b} items`}` : 'Counter printer, about 210 labels left'}</p>`;
+  $('print').onclick = () => { job = { at: 0, of: n }; run(); };
+}
+function run() { foot(); clearInterval(timer); timer = setInterval(() => { job.at++; const b = document.querySelector('.job [role=status] b'), p = document.querySelector('.job progress'); if (job.at >= job.of) { clearInterval(timer); foot(); ui.settle($('go')); return; } if (b) b.textContent = `Printing ${job.at} of ${job.of}`; if (p) p.value = job.at; }, 70); $('halt')?.focus({ focusVisible: false }); }
+$('rows').addEventListener('click', e => { const li = e.target.closest('li[data-id]'); if (!li) return; if (e.target.closest('[data-off]')) { const k = rows.findIndex(r => r.id === li.dataset.id), [r] = rows.splice(k, 1); if (sel === r.id) sel = rows[0]?.id; list(); preview(); foot(); ui.toast(`${r.n} taken off`, { action: 'Undo', onAction() { rows.splice(k, 0, r); list(); preview(); foot(); } }); (document.querySelectorAll('#rows [data-off]')[Math.min(k, rows.length - 1)] || $('find')).focus({ focusVisible: false }); return; } sel = li.dataset.id; marks(); preview(); });
+$('rows').addEventListener('input', e => { const li = e.target.closest('li[data-id]'), r = rows.find(x => x.id === li.dataset.id); r.c = Math.max(0, Math.min(500, Math.round(+e.target.value) || 0)); sel = r.id; press(''); marks(); preview(); if (!job) foot(); });
+$('many').addEventListener('ui:change', e => { rows.forEach(r => { r.c = e.detail.value === 'one' ? 1 : r.got; }); document.querySelectorAll('#rows li[data-id] input').forEach((x, k) => { x.value = rows[k].c; }); marks(); preview(); if (!job) foot(); });
+$('add').addEventListener('ui:change', e => { const x = [...ITEMS, ...MORE].find(y => y.id === e.detail.value); if (!x) return; const one = $('many').querySelector('[data-value=one]').getAttribute('aria-pressed') === 'true'; rows.push({ ...x, c: one ? 1 : x.got }); sel = x.id; list(); preview(); if (!job) foot(); queueMicrotask(() => { $('add').uiSet(''); $('add').uiRefresh?.(); }); });
+$('size').onchange = e => { size = e.target.value; marks(); preview(); if (!job) foot(); }; $('on-name').onchange = $('on-price').onchange = preview; addEventListener('resize', preview);
+document.addEventListener('ui:state', seed); seed();
+</script>
+</body>
+</html>

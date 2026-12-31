@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheque writer: type on the cheque</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; text-wrap: pretty; }
+h1:focus, [tabindex="-1"]:focus { outline: 0; }
+.pg { padding-block: var(--sp-6) var(--sp-16); }
+.pg h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.chq { container: chq / inline-size; } .chq > .ui-paper { max-width: none; margin: 0; padding: 0; border: 1px solid var(--line-field); border-radius: 4px; box-shadow: none; background: color-mix(in oklab, var(--info) 6%, var(--surface)); color: var(--text); display: grid; grid-template-columns: 218px minmax(0, 1fr); }
+.chq__stub { padding: 18px 16px; border-right: 1.5px dashed var(--line-field); display: grid; align-content: start; gap: 10px; font-size: var(--fs-13); line-height: 18px; min-width: 0; } .chq__stub b { font-size: var(--fs-14); } .chq__stub dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; } .chq__stub dt { color: var(--text-muted); } .chq__stub dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .chq__stub .sum { padding-top: 6px; border-top: 1px solid var(--line-field); font-weight: var(--fw-strong); color: var(--text); }
+.chq__face { padding: 18px 24px 14px; display: grid; grid-template-columns: minmax(0, 1fr) 208px; gap: 12px 24px; min-width: 0; align-items: end; } .chq__bank { align-self: start; } .chq__bank b { display: block; font-size: var(--fs-16); } .chq__bank small { font-size: var(--fs-13); color: var(--text-muted); }
+.chq__no { grid-column: 1 / -1; font-family: var(--font-mono); font-size: var(--fs-14); letter-spacing: .14em; white-space: nowrap; overflow: hidden; } .chq__line { display: flex; align-items: end; gap: 10px; min-width: 0; } .chq__line > span:first-child { font-size: var(--fs-13); color: var(--text-muted); padding-bottom: 5px; }
+.chq__words { min-height: 68px; align-self: stretch; font-size: var(--fs-16); line-height: 33px; margin: 0; overflow: hidden; position: relative; background: repeating-linear-gradient(transparent 0 32px, var(--line-field) 32px 33px); } .chq__words i { position: relative; } .chq__words i::after { content: ""; position: absolute; left: calc(100% + 8px); top: 50%; width: 1200px; height: 2px; background: var(--text); }
+.chq__sign { border-top: 1px solid var(--line-field); font-size: var(--fs-12); color: var(--text-muted); padding-top: 4px; margin-top: 30px; } .chq__cross { font-size: var(--fs-13); font-weight: var(--fw-strong); border-block: 1.5px solid var(--text); padding: 1px 8px; justify-self: start; transform: rotate(-4deg); }
+@container chq (max-width: 700px) { .chq > .ui-paper { grid-template-columns: minmax(0, 1fr); } .chq__stub { border-right: 0; border-top: 1.5px dashed var(--line-field); order: 2; } .chq__face { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; gap: 10px; } .chq__sign { margin-top: 26px; } .chq__no { font-size: var(--fs-12); letter-spacing: .08em; } }
+.pg { max-width: 1080px; margin-inline: auto; } .hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); } .chq { margin-top: var(--sp-5); }
+.chq .ui-input { background: var(--surface); } .chq .ui-combo { flex: 1; min-width: 0; } .chq__line .ui-control { flex: 1; min-width: 0; } #amt { font-size: var(--fs-20); font-weight: var(--fw-strong); } .fld { display: grid; gap: 4px; } .fld label { font-size: var(--fs-13); color: var(--text-muted); } .chq .ui-error { grid-column: 1 / -1; }
+.opt { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3) var(--sp-6); margin-top: var(--sp-5); } .opt .ui-field { flex: 0 1 340px; min-width: 0; } .opt .ui-choice { min-height: 36px; align-items: center; }
+.ask { margin-top: var(--sp-5); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .ask b { display: block; }
+.late { margin-top: var(--sp-3); }
+.printed .ui-control, .printed .ui-input { border-color: transparent; background: none; box-shadow: none; } .printed [data-ui-date] button, .printed .ui-combo button { display: none; }
+@media (max-width: 640px) { .pg { padding-top: var(--sp-4); } #print { position: fixed; z-index: 5; inset: auto 16px 12px; } .pg { padding-bottom: 96px; } .opt .ui-field { flex-basis: 100%; } .ask .ui-row { width: 100%; } .ask .ui-btn { flex: 1; } }
+@media print { body * { visibility: hidden; } .chq, .chq * { visibility: visible; } .chq { position: absolute; inset: 0 auto auto 0; width: 100%; margin: 0; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page pg"><header class="hd"><h1 tabindex="-1" id="ttl">Cheque 100482</h1><button class="ui-btn ui-btn--primary ui-btn--lg" id="print"><i data-ui-icon="printer"></i>Print cheque</button></header>
+<div id="ask" class="ask" role="group" aria-label="Did it print right?" hidden><div><b>Did it print right?</b><span class="quiet">If not, this number is marked void and the next one is used.</span></div><div class="ui-row"><button class="ui-btn" id="bad">No, print again</button><button class="ui-btn ui-btn--primary" id="good">Yes, next cheque</button></div></div>
+<div class="chq"><form class="ui-paper" id="f" novalidate>
+<div class="chq__stub" aria-label="Stub, stays in the book"><div><b class="ui-num" data-no></b><br><span class="quiet">Stub, stays with you</span></div><dl><dt>Date</dt><dd id="s-date"></dd><dt>To</dt><dd id="s-to"></dd><dt>For</dt><dd id="s-for"></dd></dl><dl><dt>Balance</dt><dd id="s-bal"></dd><dt>This cheque</dt><dd id="s-amt"></dd><dt class="sum">Left</dt><dd class="sum" id="s-left"></dd></dl></div>
+<div class="chq__face"><div class="chq__bank"><b>Coastal Bank</b><small>Ashgrove Property Services</small></div><div class="fld"><label for="date">Date</label><div class="ui-control" data-ui-date><input class="ui-input" id="date" data-value="2026-12-28" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+<div class="fld" style="grid-column:1/-1"><label for="to">Pay to</label><div class="ui-combo" data-ui-combo data-ui-create="Pay “{}”" id="toc"><div class="ui-control"><input class="ui-input" id="to" placeholder="Person or business" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show payees"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Payees"></div></div></div>
+<div class="fld" style="align-self:start"><label for="words">The sum of</label><p class="chq__words" id="words" aria-live="polite"></p></div><div class="fld" style="align-self:start"><label for="amt">Amount</label><div class="ui-control ui-control--xl"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="words err"></div></div>
+<p class="ui-error" id="err" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+<span class="chq__cross" id="cross">Not negotiable</span><div class="chq__sign">For Ashgrove Property Services</div><div class="chq__no" aria-hidden="true"><span data-no></span> 000-000 0000 2208</div></div></form></div>
+<div class="ui-alert late" id="late" hidden><i data-ui-icon="calendar"></i><div class="ui-alert__body"><p class="ui-alert__title"></p></div></div>
+<div class="opt"><div class="ui-field"><label class="ui-label" for="what">For <span class="ui-label__hint">Printed on the stub</span></label><input class="ui-input" id="what" placeholder="Invoice or reason"></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="cr" checked><span>Cross it “Not negotiable”</span></label></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, toast, money, state, escape: h } = ui, D = ui.date;
+const is = (...s) => s.includes(state);
+/* 1284.5 -> One thousand two hundred and eighty-four dollars and fifty cents */
+const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '), TENS = '- - twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+const under1000 = (n) => { const a = Math.floor(n / 100), b = n % 100, t = b < 20 ? ONES[b] : TENS[Math.floor(b / 10)] + (b % 10 ? `-${ONES[b % 10]}` : ''); return a ? `${ONES[a]} hundred${b ? ` and ${t}` : ''}` : t; };
+const whole = (n) => { if (!n) return 'zero'; const out = []; for (const [size, name] of [[1e6, ' million'], [1e3, ' thousand'], [1, '']]) { const part = Math.floor(n / size); n %= size; if (part) out.push((size === 1 && out.length && part < 100 ? 'and ' : '') + under1000(part) + name); } return out.join(' '); };
+const inWords = (amount, style = 'words') => {
+  const all = Math.round(amount * 100), d = Math.floor(all / 100), c = all % 100, unit = d === 1 ? 'dollar' : 'dollars';
+  const cents = `${style === 'words' ? whole(c) : c} ${c === 1 ? 'cent' : 'cents'}`;
+  const text = style === 'hundredths' ? `${whole(d)} and ${String(c).padStart(2, '0')}/100 dollars` : !d ? cents : c ? `${whole(d)} ${unit} and ${cents}` : `${whole(d)} ${unit} only`;
+  return text[0].toUpperCase() + text.slice(1);
+};
+const readAmount = (text) => { const t = String(text).replace(/[$\s,]/g, ''); return !t ? null : /^(\d{1,9}(\.\d{0,2})?|\.\d{1,2})$/.test(t) ? Number(t) : NaN; };
+const DAY = (d, long) => `${long ? '' : `${'Sun Mon Tue Wed Thu Fri Sat'.split(' ')[d.getDay()]} `}${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, long ? 20 : 3)}${long ? ` ${d.getFullYear()}` : ''}`;
+
+const PAYEES = [['Brightwater City Council', 'Rates, third quarter', 2176.35], ['Hannah Whitlock', 'Refund of bond', 360], ['Marlow and Sons Plumbing', 'Invoice 5582', 845], ['Pemberton Electrical Contractors', 'Invoice 2071', 1284.5], ['The Trustee for the Nguyen-Abercrombie Family Trust', 'Rent for January', 4400]];
+$('.ui-listbox').innerHTML = PAYEES.map(([n, w]) => `<div class="ui-option" role="option" data-value="${h(n)}"><span class="ui-two"><span>${n}</span><small>${w}</small></span></div>`).join('');
+let no = 100482, bal = 18640.2, printed = false; const f = $('#f'), amt = $('#amt'), to = $('#to'), what = $('#what'), date = $('[data-ui-date]'), toc = $('#toc');
+let day = '2026-12-28', payee = '';
+const show = () => {
+  const n = readAmount(amt.value), ok = n > 0;
+  $$('[data-no]').forEach((e) => e.textContent = no); $('#ttl').textContent = printed ? `Cheque ${no} is printed` : `Cheque ${no}`;
+  $('#words').innerHTML = ok ? `<i style="font-style:normal">${inWords(n)}</i>` : ''; $('#s-date').textContent = day ? DAY(D.fromIso(day)) : ''; $('#s-to').textContent = payee; $('#s-for').textContent = what.value;
+  $('#s-bal').textContent = money(bal, ''); $('#s-amt').textContent = ok ? money(n, '') : ''; $('#s-left').textContent = money(bal - (ok ? n : 0), '');
+  $('#cross').style.visibility = $('#cr').checked ? '' : 'hidden';
+  const later = day > '2026-12-28'; $('#late').hidden = !later; if (later) $('#late .ui-alert__title').textContent = `Dated ahead: the bank should not pay it before ${DAY(D.fromIso(day))}`;
+};
+const fault = () => { const n = readAmount(amt.value); if (!payee) return [to, 'Say who the cheque is for.']; if (!day) return [$('#date'), 'Choose the date.']; if (!(n > 0)) return [amt, 'Type the amount, like 1284.50']; if (n > bal) return [amt, `There is only ${money(bal)} in the account.`]; return null; };
+const check = () => { const p = fault(); $('#err').hidden = !p; [to, amt].forEach((e) => e.setAttribute('aria-invalid', p?.[0] === e)); if (p) $('#err span').textContent = p[1]; return p; };
+const lock = (on) => { printed = on; $('.chq').classList.toggle('printed', on); [to, amt, what, $('#date'), $('#cr')].forEach((e) => e.disabled = false); [to, amt, what, $('#date')].forEach((e) => e.readOnly = on); $('#cr').disabled = on; $('#print').hidden = on; $('#ask').hidden = !on; show(); };
+const fill = (p) => { payee = p ? p[0] : ''; toc.uiSet?.(payee); if (!toc.uiSet) to.value = payee; what.value = p ? p[1] : ''; amt.value = p ? money(p[2], '') : ''; show(); };
+toc.addEventListener('ui:change', (e) => { payee = e.detail.value || ''; const p = PAYEES.find((x) => x[0] === payee); if (p && !what.value && !amt.value) { what.value = p[1]; ui.write(amt, money(p[2], '')); } show(); if (!$('#err').hidden) check(); });
+date.addEventListener('ui:change', (e) => { day = e.detail.value || ''; show(); });
+amt.oninput = () => { show(); if (!$('#err').hidden) check(); }; amt.onchange = () => { const n = readAmount(amt.value); if (n) ui.write(amt, money(n, '')); show(); if (n > bal || Number.isNaN(n)) setTimeout(check, 250); };
+what.oninput = show; $('#cr').onchange = show; f.onsubmit = (e) => { e.preventDefault(); $('#print').click(); };
+$('#print').onclick = () => { const p = check(); if (p) return p[0].focus(); lock(true); ui.settle($('#ask')); $('#good').focus(); if (!navigator.webdriver && parent === window) print(); };
+$('#good').onclick = () => { bal -= readAmount(amt.value); toast(`Cheque ${no} to ${payee} saved`, { kind: 'good' }); no += 1; lock(false); fill(null); to.focus(); };
+$('#bad').onclick = () => { toast(`Cheque ${no} is void. Now on ${no + 1}`, { replace: true }); no += 1; lock(false); $('#print').focus(); };
+const begin = () => { fill(is('empty') ? null : is('long-name') ? PAYEES[4] : PAYEES[3]); if (is('dated-ahead')) { day = '2027-01-15'; date.uiSet(day); } if (is('not-enough-money')) { amt.value = '21,284.50'; check(); } if (is('printed')) lock(true); show(); };
+show(); addEventListener('load', () => setTimeout(begin));
+}
+</script>
+</body>
+</html>
