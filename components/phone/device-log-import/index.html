@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import records from a device</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; }
+  /* Only for this demo: what the monitor holds. */
+  .demo-set { position: fixed; z-index: 1; right: 16px; top: 46px; }
+  .demo-set select { height: 44px; padding: 0 10px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--text); font-size: 15px; cursor: pointer; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dli { position: fixed; inset: 0; display: flex; flex-direction: column; background: var(--surface); color: var(--text); line-height: 1.35; }
+  .dli [hidden] { display: none !important; }
+  .dli button { border: 0; background: none; padding: 0; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .dli svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .dli-top { padding: 46px 16px 0; height: 90px; flex: none; } .dli .dli-back { min-width: 44px; min-height: 44px; color: var(--accent); font-weight: 600; }
+  .dli-main { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 20px; scrollbar-width: none; } .dli-main::-webkit-scrollbar { display: none; }
+  .dli h1 { margin: 0; font-size: 27px; line-height: 1.18; letter-spacing: -.02em; outline: 0; } .dli-lead { margin: 6px 0 0; color: var(--text-muted); font-size: 17px; }
+  .dli-ways { display: grid; gap: 12px; margin-top: 24px; } .dli .dli-way { display: flex; align-items: center; gap: 16px; min-height: 84px; padding: 14px 18px; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--text-muted); text-align: left; font-size: 18px; font-weight: 650; } .dli-way svg { width: 32px; height: 32px; color: var(--accent); } .dli-way small { display: block; font-size: 15px; font-weight: 400; color: var(--text-muted); }
+  .dli-pic { display: flex; align-items: center; justify-content: center; margin: 60px 0 28px; color: var(--text); } .dli-pic svg { width: 96px; height: 96px; stroke-width: 1.1; } .dli-pic svg:last-child { width: 78px; }
+  .dli-dots { display: flex; gap: 9px; margin: 0 16px; } .dli-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); animation: dli-hop 1.2s infinite; } .dli-dots i:nth-child(2) { animation-delay: .2s; } .dli-dots i:nth-child(3) { animation-delay: .4s; } .is-bad .dli-dots i { background: var(--bad); animation: none; } @keyframes dli-hop { 0%, 60%, 100% { opacity: .25; } 30% { opacity: 1; } }
+  .dli-mid { text-align: center; } .dli-bar { height: 10px; margin: 22px 0 8px; border-radius: 5px; background: var(--surface-2); overflow: hidden; } .dli-bar i { display: block; height: 100%; background: var(--accent); } .dli-mid p { margin: 6px 0 0; color: var(--text-muted); font-size: 17px; }
+  .dli-day { position: sticky; top: -8px; margin: 18px 0 0; padding: 8px 0 6px; background: var(--surface); font-size: 15px; font-weight: 650; color: var(--text-muted); }
+  .dli .dli-rec { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 58px; padding: 8px 0 !important; border-bottom: 1px solid var(--border); text-align: left; font-variant-numeric: tabular-nums; }
+  .dli-box { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid var(--text-muted); border-radius: 50%; } .dli-box svg { width: 16px; height: 16px; stroke-width: 3; opacity: 0; } [aria-checked=true] .dli-box { background: var(--accent); border-color: var(--accent); color: var(--on-accent); } [aria-checked=true] .dli-box svg { opacity: 1; }
+  .dli-rec time { flex: 1; } .dli-rec time small { display: block; font-size: 15px; color: var(--warn); } .dli-rec b { font-size: 19px; } .dli-rec em { width: 74px; font-style: normal; font-size: 15px; color: var(--text-muted); text-align: right; } [aria-checked=false] b { font-weight: 400; color: var(--text-muted); }
+  .dli .dli-old { width: 100%; min-height: 52px; margin-top: 10px; color: var(--accent); font-weight: 600; text-align: left; } .dli-had { display: flex; min-height: 44px; align-items: center; gap: 14px; padding-left: 40px; color: var(--text-muted); border-bottom: 1px solid var(--border); } .dli-had time { flex: 1; }
+  .dli-foot { flex: none; display: grid; gap: 8px; padding: 12px 20px 30px; } .dli-foot:not(:empty) { border-top: 1px solid var(--border); } .dli-foot:empty { display: none; }
+  .dli .dli-b { min-height: 54px; padding: 8px 16px; border-radius: 27px; background: var(--surface-2); font-size: 17px; font-weight: 650; } .dli .dli-b.is-main { background: var(--accent); color: var(--on-accent); } .dli .dli-b[aria-disabled=true] { background: var(--surface-2); color: var(--text-muted); cursor: default; }
+  .dli-ok { display: grid; place-items: center; width: 72px; height: 72px; margin: 60px auto 18px; border-radius: 50%; background: color-mix(in srgb, var(--good) 16%, var(--surface)); color: var(--good); } .dli-ok svg { width: 38px; height: 38px; stroke-width: 2.4; }
+  @media (prefers-reduced-motion: reduce) { .dli-dots i { animation: none; } }
+</style>
+
+<main class="dli"><div class="dli-top"><button type="button" class="dli-back" id="dli-back" data-do="back">Back</button></div><div class="dli-main" id="dli-main"></div><div class="dli-foot" id="dli-foot"></div></main>
+
+<script>
+(() => {
+  const main = document.getElementById('dli-main'), foot = document.getElementById('dli-foot'), svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const BT = svg('<path d="m7 7 10 10-5 4.500v-19L17 7 7 17"/>'), USB = svg('<path d="M9 3h6v6H9zM7 9h10v5a5 5 0 0 1-10 0zM12 19v2.500"/>'), TICK = svg('<path d="m5 12.500 4.500 4.500L19 7.500"/>'), CUFF = svg('<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M6.500 8.500h7v7h-7zM8 11h4M8 13.500h4"/><circle cx="17.200" cy="12" r="1.600"/>'), PHONE = svg('<rect x="6.500" y="2.500" width="11" height="19" rx="2.200"/><path d="M11 18.800h2"/>');
+  const DAYS = ['Today', 'Yesterday', 'Tuesday 29 December', 'Monday 28 December', 'Sunday 27 December', 'Saturday 26 December'], MONTH = ['December', 'November', 'October', 'September'], LEN = [31, 30, 31, 30];
+  // one reading in the morning, one in the evening; the fourth was taken by somebody else
+  const make = (n, from = 0) => Array.from({ length: n }, (_, j) => { const i = j + from, d = i >> 1, eve = i % 2 === 0; let day = DAYS[d], m = 0, k = 31 - d; if (!day) { while (k < 1) k += LEN[++m]; day = `${k} ${MONTH[m]}`; } const odd = i === 3; return { id: i, day, time: eve ? `9:${String(10 + i * 7 % 40).padStart(2, '0')} pm` : `7:${String(5 + i * 11 % 50).padStart(2, '0')} am`, hi: odd ? 104 : 124 + i * 5 % 13, lo: odd ? 62 : 78 + i * 3 % 9, pulse: odd ? 88 : 64 + i * 7 % 11, odd }; });
+  let what = 'some', pool, way = 'bt', step, list, old, on, got, showOld, timer, broke;
+  const word = (n) => `${n} ${n === 1 ? 'reading' : 'readings'}`, total = () => pool.length, NEW = { some: 9, first: 180, none: 0, breaks: 9, lost: 9 };   // pool: on the monitor and not in the log yet
+  const btn = (k, t, c = '', x = '') => `<button type="button" class="dli-b ${c}" data-do="${k}" ${x}>${t}</button>`;
+
+  function draw(focus) {
+    const V = {
+      start: () => [`<h1 tabindex="-1">Import from your blood pressure monitor</h1><p class="dli-lead">New readings go into your log. The monitor keeps its own copy.</p><div class="dli-ways"><button type="button" class="dli-way" data-do="bt">${BT}<span>Bluetooth<small>Hold the monitor’s M button until it blinks</small></span></button><button type="button" class="dli-way" data-do="usb">${USB}<span>Cable<small>Plug it into the bottom of the phone</small></span></button></div>`, ''],
+      look: () => [link() + '<div class="dli-mid"><h1 tabindex="-1">Looking for the monitor</h1><p>Keep it within an arm’s length.</p></div>', btn('back', 'Cancel')],
+      lost: () => [link('is-bad') + `<div class="dli-mid"><h1 tabindex="-1">No monitor found</h1><p>${way === 'bt' ? 'Is it blinking? Hold M until it does. If it stays dark, change its batteries.' : 'Push the plug in until it clicks, then switch the monitor on.'}</p></div>`, btn('again', 'Look again', 'is-main') + btn('other', way === 'bt' ? 'Use the cable' : 'Use Bluetooth')],
+      read: () => [link() + `<div class="dli-mid"><h1 tabindex="-1">Reading the monitor</h1><div class="dli-bar" role="progressbar" aria-label="Readings copied" aria-valuemin="0" aria-valuemax="${total()}" aria-valuenow="${got}"><i style="width:${got / Math.max(1, total()) * 100}%"></i></div><p>${got} of ${word(total())}</p></div>`, btn('back', 'Cancel')],
+      broke: () => [link('is-bad') + `<div class="dli-mid"><h1 tabindex="-1">The connection dropped</h1><p>${got} of ${word(total())} arrived and are kept. We go on from there.</p></div>`, btn('resume', 'Connect again', 'is-main') + btn('part', `Choose from these ${got}`)],
+      pick, none: () => [`<span class="dli-ok">${TICK}</span><div class="dli-mid"><h1 tabindex="-1">Nothing new</h1><p>All ${word(old.length)} on the monitor are already in your log.</p></div>`, btn('back', 'Done', 'is-main')],
+      done: () => [`<span class="dli-ok">${TICK}</span><div class="dli-mid"><h1 tabindex="-1">${word(on.size)} added</h1><p>${list.length - on.size ? `${word(list.length - on.size)} left out. ${list.length - on.size === 1 ? 'It stays' : 'They stay'} on the monitor.` : 'Your log is up to date.'}</p></div>`, btn('back', 'Done', 'is-main') + btn('undo', 'Undo')] }[step]();
+    main.innerHTML = V[0]; foot.innerHTML = V[1]; document.getElementById('dli-back').hidden = step === 'start' || step === 'done' || step === 'none';
+    if (focus) { main.scrollTop = 0; const h = main.querySelector('h1'); if (!hf.preview) h.focus({ preventScroll: true }); hf.announce(h.textContent); }
+  }
+  const link = (c = '') => `<div class="dli-pic ${c}" aria-hidden="true">${CUFF}<span class="dli-dots"><i></i><i></i><i></i></span>${PHONE}</div>`;
+  function pick() {
+    let day = ''; const rows = list.map((r) => { const h = r.day !== day ? `<h2 class="dli-day">${day = r.day}</h2>` : ''; return `${h}<button type="button" class="dli-rec" role="checkbox" aria-checked="${on.has(r.id)}" data-rec="${r.id}" aria-label="${r.day} ${r.time}, ${r.hi} over ${r.lo}, pulse ${r.pulse}${r.odd ? ', unlike your others' : ''}"><span class="dli-box">${TICK}</span><time>${r.time}${r.odd ? '<small>Unlike your others. Yours?</small>' : ''}</time><b>${r.hi}/${r.lo}</b><em>Pulse ${r.pulse}</em></button>`; }).join('');
+    return [`<h1 tabindex="-1">${word(list.length).replace(' r', ' new r')}</h1><p class="dli-lead">Untick any that are not yours.</p>${rows}${old.length ? `<button type="button" class="dli-old" data-do="old" aria-expanded="${showOld}">${showOld ? 'Hide' : 'Show'} ${old.length} already in your log</button>${showOld ? old.map((r) => `<div class="dli-had"><time>${r.day}, ${r.time}</time><span>${r.hi}/${r.lo}</span></div>`).join('') : ''}` : ''}`, btn('save', on.size ? `Add ${word(on.size)}` : 'Tick what to add', 'is-main', `aria-disabled="${!on.size}"`) + (list.length > 20 ? btn('all', on.size === list.length ? 'Untick all' : 'Tick all') : '')];
+  }
+  const go = (s) => { step = s; draw(true); }, after = (ms, fn) => { clearTimeout(timer); timer = setTimeout(fn, ms); };
+  const look = () => { go('look'); after(1500, () => { if (what === 'lost' && !broke) { broke = true; go('lost'); } else { go('read'); read(); } }); };
+  function read() {   // records arrive one by one; what has arrived is kept
+    after(what === 'first' ? 60 : 220, () => {
+      const n = total(); got = Math.min(n, got + (what === 'first' ? 6 : 1)); if (what === 'breaks' && got === 5 && !broke) { broke = true; return go('broke'); }
+      if (got >= n) return n ? choose() : go('none'); draw(); read(); });
+  }
+  const choose = () => { list = pool.slice(0, got); on = new Set(list.map((r) => r.id)); go('pick'); };
+  const DO = { back: () => { clearTimeout(timer); if (step === 'done') { old = [...list.filter((r) => on.has(r.id)), ...old].sort((a, b) => a.id - b.id); pool = pool.filter((r) => !on.has(r.id)); } got = 0; broke = false; showOld = false; go('start'); }, bt: () => { way = 'bt'; look(); }, usb: () => { way = 'usb'; look(); }, again: look, other: () => { way = way === 'bt' ? 'usb' : 'bt'; look(); }, resume: look, part: choose,
+    save: () => { if (on.size) go('done'); }, undo: () => go('pick'), old: () => { showOld = !showOld; draw(); if (!hf.preview) main.querySelector('[data-do=old]').focus({ preventScroll: true }); }, all: () => { on = new Set(on.size === list.length ? [] : list.map((r) => r.id)); const y = main.scrollTop; draw(); main.scrollTop = y; if (!hf.preview) foot.querySelector('[data-do=all]').focus(); } };
+  document.querySelector('.dli').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; if (!b.dataset.rec) return DO[b.dataset.do]();
+    const id = +b.dataset.rec; on.has(id) ? on.delete(id) : on.add(id); b.setAttribute('aria-checked', on.has(id)); foot.innerHTML = pick()[1];
+  });
+  document.querySelector('.dli').set = (w) => { what = w; step = ''; pool = make(NEW[w]); old = w === 'first' ? [] : make(26, NEW[w]); DO.back(); };
+  pool = make(9); old = make(26, 9); got = 0; step = 'start'; showOld = false; draw();
+  if (hf.preview) { got = 9; choose(); if (!hf.reducedMotion) { const tap = (id) => main.querySelector(`[data-rec="${id}"]`).click(), loop = [0, () => tap(3), 0, () => go('done'), 0, () => { step = 'pick'; draw(); }, () => tap(3)]; let n = 0; setInterval(() => { if (!hf.paused) loop[n++ % 7]?.call?.(); }, 1500); } }
+})();
+</script>
+<!-- handfeel:component:end -->
+<label class="demo-set" id="set"><select aria-label="What the monitor holds"><option value="some">9 new</option><option value="first">First import</option><option value="none">Nothing new</option><option value="breaks">Connection drops</option><option value="lost">Not found</option></select></label>
+<script>
+(() => { const s = document.getElementById('set'); if (hf.preview) return s.remove(); s.firstElementChild.onchange = (e) => document.querySelector('.dli').set(e.target.value); })();
+</script>
+</body>
+</html>

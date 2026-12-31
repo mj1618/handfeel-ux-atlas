@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a stop while driving</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .ads { position: fixed; inset: 0; overflow: hidden; background: color-mix(in srgb, var(--text) 8%, var(--bg)); color: var(--text); font: 22px/28px var(--font-ui); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .ads [hidden] { display: none !important; }
+  .ads button { border: 0; margin: 0; padding: 0; min-width: 0; font: inherit; color: inherit; background: none; cursor: pointer; touch-action: manipulation; border-radius: 18px; } .ads button:focus-visible { outline: 5px solid var(--text); outline-offset: 2px; }
+  .ads svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .ads-map { position: absolute; inset: 0; width: 100%; height: 100%; } .ads-map text { font: 700 24px var(--font-ui); text-anchor: middle; stroke: none; fill: var(--bg); } .ads-pin circle { fill: var(--text); stroke: var(--surface); stroke-width: 4; } .ads-pin.is-set circle { fill: var(--accent); } .ads-pin.is-set text { fill: var(--on-accent); }
+  /* The next turn never moves and never goes away. */
+  .ads-turn { position: absolute; left: 18px; top: 18px; width: 430px; height: 100px; display: flex; align-items: center; gap: 16px; padding: 0 22px 0 14px; border-radius: 24px; background: var(--accent); color: var(--on-accent); box-shadow: var(--shadow); } .ads-turn svg { width: 72px; height: 72px; stroke-width: 2.8; } .ads-turn b { display: block; font-size: 40px; line-height: 44px; } .ads-turn span { display: block; font-size: 25px; line-height: 30px; }
+  .ads-card { position: absolute; left: 18px; bottom: 18px; width: 430px; border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); }
+  .ads-trip { padding: 16px 18px 16px 24px; display: flex; align-items: center; gap: 14px; min-height: 108px; } .ads-trip > div { flex: 1; min-width: 0; } .ads-trip b { display: block; font-size: 36px; line-height: 42px; } .ads-trip span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--text-muted); } .ads .ads-trip button { min-height: 76px; padding: 0 20px; background: var(--surface-2); font-size: 22px; line-height: 26px; font-weight: 700; }
+  .ads .ads-add { position: absolute; right: 18px; bottom: 18px; height: 108px; padding: 0 34px 0 26px; border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 700; } .ads-add svg { width: 48px; height: 48px; stroke-width: 2.6; }
+  .ads-panel { top: 132px; display: flex; flex-direction: column; gap: 10px; padding: 12px; } .ads-panel header { display: flex; align-items: center; gap: 8px; min-height: 64px; } .ads-panel h1 { flex: 1; min-width: 0; margin: 0 0 0 10px; font-size: 28px; line-height: 32px; } .ads .ads-panel header button { width: 72px; height: 64px; background: var(--surface-2); display: grid; place-items: center; } .ads-panel header svg { width: 36px; height: 36px; }
+  .ads-kinds { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .ads .ads-kinds button { background: var(--surface-2); display: grid; place-items: center; align-content: center; gap: 6px; font-size: 26px; font-weight: 700; } .ads-kinds svg { width: 58px; height: 58px; }
+  .ads-list { flex: 1; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 10px; } .ads .ads-list button { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 0 16px 0 14px; background: var(--surface-2); text-align: left; } .ads-list i { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--text); color: var(--bg); font-size: 24px; font-weight: 700; font-style: normal; } .ads-list :is(b, small) { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ads-list b { font-size: 26px; line-height: 31px; } .ads-list small { font-size: 20px; line-height: 25px; color: var(--text-muted); } .ads-list strong { font-size: 27px; }
+  .ads-note { flex: 1; display: grid; align-content: center; justify-items: center; text-align: center; gap: 8px; padding: 0 14px; } .ads-note b { font-size: 28px; line-height: 34px; } .ads-note p { margin: 0 0 14px; color: var(--text-muted); font-size: 23px; } .ads .ads-note button { min-height: 80px; padding: 0 34px; background: var(--accent); color: var(--on-accent); font-size: 27px; font-weight: 700; }
+  .ads-wait { width: 64px; height: 64px; animation: ads-spin 1s linear infinite; } @keyframes ads-spin { to { transform: rotate(360deg); } }
+  .ads-is-mic { background: var(--accent) !important; color: var(--on-accent); animation: ads-dim .7s infinite alternate; } @keyframes ads-dim { to { opacity: .6; } }
+  .ads-toast { position: absolute; right: 18px; top: 18px; display: flex; align-items: center; gap: 14px; height: 100px; padding: 0 28px 0 20px; border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); font-size: 28px; font-weight: 700; } .ads-toast svg { width: 52px; height: 52px; color: var(--good); stroke-width: 3; } .ads-toast small { display: block; font-size: 23px; font-weight: 500; color: var(--text-muted); }
+  @media (prefers-reduced-motion: reduce) { .ads-wait, .ads-is-mic { animation: none; } }
+  @media (max-width: 700px) { .ads-turn, .ads-card { width: calc(100% - 36px); } .ads .ads-add { bottom: 146px; } .ads-toast { top: 132px; } }
+</style>
+<main class="ads" id="ads" aria-label="Navigation">
+  <svg class="ads-map" id="ads-map" viewBox="0 0 960 540" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Map with your route"></svg>
+  <section class="ads-turn" id="ads-turn" aria-label="Next turn"></section>
+  <section class="ads-card ads-trip" id="ads-trip" aria-label="Your trip"></section>
+  <button type="button" class="ads-add" id="ads-add" data-a="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add a stop</button>
+  <section class="ads-card ads-panel" id="ads-panel" aria-label="Add a stop" hidden></section>
+  <div class="ads-toast" id="ads-toast" hidden></div>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('ads'), $ = (i) => document.getElementById('ads-' + i), svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  /* Draw only what changed, and keep the marked button marked. */
+  const drawn = new WeakMap();
+  function put(el, h) { if (drawn.get(el) === h) return; drawn.set(el, h); const a = document.activeElement, f = el.contains(a) && a.dataset.a, seen = f && a.matches(':focus-visible'); el.innerHTML = h; if (f) el.querySelector(`[data-a="${f}"]`)?.focus({ preventScroll: true, focusVisible: seen }); }
+  /* The knob goes from button to button. Touching the screen puts it away. */
+  let knob = false, turned = 0;
+  const ring = (b) => b?.focus({ preventScroll: true, focusVisible: true }), all = () => [...app.querySelectorAll('button:not(:disabled), [role=slider]')].filter((b) => b.getClientRects().length && !b.closest('[inert]') && (b.ariaDisabled !== 'true' || b === document.activeElement));
+  const mark = (s) => { if (knob) ring(app.querySelector(s)); };
+  function move(d) { knob = true; const l = all(), k = l.indexOf(document.activeElement); ring(k < 0 ? app.querySelector('[data-a=add], .ads-kinds button, .ads-list button, .ads-note button') || l[0] : l[Math.max(0, Math.min(l.length - 1, k + d))]); }
+  addEventListener('pointerdown', () => { knob = false; }, true);
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY; if (Math.abs(turned) >= 40) { move(Math.sign(turned)); turned = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => { if (e.defaultPrevented) return; const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === 'Enter' || e.key === ' ') { knob = true; if (document.activeElement === document.body) { e.preventDefault(); move(0); } } else if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape') back(); });
+  const IC = { fuel: '<path d="M5 20V5.500A1.500 1.500 0 0 1 6.500 4h6A1.500 1.500 0 0 1 14 5.500V20M3.500 20h12M7.500 7.500h4v3h-4zM14 12h1.500a1.500 1.500 0 0 1 1.500 1.500V16a1.600 1.600 0 0 0 3.200 0V9L17 6"/>', charge: '<path d="M13 3 5.500 13.500H12L11 21l7.500-10.500H12z"/>', food: '<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21v-7M17 14c-3 0-3.500-10.500 0-11z"/>', wc: '<circle cx="7.500" cy="5" r="1.800"/><circle cx="16.500" cy="5" r="1.800"/><path d="M5 9.500h5v5.500H9v5H6v-5H5zM16.500 9l3 7h-6zM15.500 16v4M17.500 16v4M12 3v18"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>', shut: '<path d="m6 6 12 12M18 6 6 18"/>', back: '<path d="m15 5-7 7 7 7"/>', ok: '<path d="m4.500 12.500 5 5 10-11"/>', left: '<path d="M17 20v-7a4 4 0 0 0-4-4H5M9 5 5 9l4 4"/>', right: '<path d="M7 20v-7a4 4 0 0 1 4-4h8M15 5l4 4-4 4"/>', wait: '<path d="M12 4a8 8 0 1 1-8 8"/>' };
+  /* One unit of the map is 20 metres. s: how far along the route a place is. off: where it lies beside the road. */
+  const R = [[552, 560], [530, 372], [690, 344], [676, 226], [838, 198], [816, -20]], ROAD = ['Elm Street', 'Mill Road', 'Station Street', 'Canal Street', 'Park Avenue'];
+  const L = [0]; R.forEach((p, i) => { if (i) L[i] = L[i - 1] + Math.hypot(p[0] - R[i - 1][0], p[1] - R[i - 1][1]); });
+  const at = (s) => { let i = 1; while (i < R.length - 1 && L[i] < s) i++; const t = (s - L[i - 1]) / (L[i] - L[i - 1]), a = R[i - 1], b = R[i]; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, Math.atan2(b[0] - a[0], a[1] - b[1]) * 180 / Math.PI]; };
+  const K = {
+    fuel: { n: 'Fuel', l: [['Orchard Fuel', '1.72 a litre', 2, 262, [8, -52]], ['Station Garage', '1.68 a litre', 3, 420, [58, 4]], ['Canal Fuel', '1.61 a litre', 6, 585, [-6, -62]]] },
+    charge: { n: 'Charging', fail: true, l: [['Mill Road Chargers', '4 of 6 free, fast', 3, 300, [6, -54]], ['City Car Park', '1 of 2 free, slow', 7, 590, [-6, -64]]] },
+    food: { n: 'Food', l: [['Corner Bakery', 'Open until 6', 1, 235, [8, 50]], ['The Old Station House Restaurant and Garden Terrace', 'Open until 10', 4, 410, [58, 4]], ['Green Bowl', 'Open until 9', 5, 640, [58, -8]]] },
+    wc: { n: 'Toilets', l: [] } };
+  const S = { v: '', k: '', stops: [], s: 84, mic: '' }; let t, tt, mt;
+  const km = (p) => { const m = Math.max(0, p - S.s) * 20; return m < 950 ? `${Math.max(50, Math.round(m / 50) * 50)} m` : `${(m / 1000).toFixed(1)} km`; };
+  const clock = () => { const m = 134 + S.stops.reduce((a, p) => a + p.plus, 0); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; };
+  const extra = (p) => `${p.plus} minute${p.plus === 1 ? '' : 's'} extra`;
+  const places = () => K[S.k].l.map(([n, sub, plus, s, off]) => ({ n, sub, plus, s, off, k: S.k })).filter((p) => !S.stops.some((q) => q.n === p.n));
+  function map() {
+    const line = (p) => p.map((q) => q.join(' ')).join('L'), spot = (p) => { const [x, y] = at(p.s); return [x, y, x + p.off[0], y + p.off[1]]; }, [cx, cy, r] = at(S.s);
+    const pin = (p, label, set) => { const [, , x, y] = spot(p); return `<g class="ads-pin${set ? ' is-set' : ''}" transform="translate(${x} ${y})"><circle r="23"/>${label}</g>`; };
+    const detour = (p) => { const [a, b, x, y] = spot(p); return `M${a} ${b}L${x} ${y}`; };
+    put($('map'), `<path d="M716 372 900 340l22 120-190 32z" fill="color-mix(in srgb, var(--good) 24%, var(--bg))" stroke="none"/><path d="M-20 120q260 60 500-20t500-40" stroke="color-mix(in srgb, var(--info) 28%, var(--bg))" stroke-width="28"/><g stroke="var(--surface)" stroke-width="15"><path d="M-20 468 980 293M-20 350 980 173M500-20l66 600M650-20l72 600M808-20l72 600M380-20l60 600M200-20l60 600M-20 250l1000-176"/>${[...S.stops, ...(S.v === 'list' ? places() : [])].map((p) => `<path d="${detour(p)}"/>`).join('')}</g><path d="M${line(R)}" stroke="var(--accent)" stroke-width="13"/>${S.stops.map((p) => `<path d="${detour(p)}" stroke="var(--accent)" stroke-width="13"/>`).join('')}${S.stops.map((p) => pin(p, `<svg x="-15" y="-15" width="30" height="30" viewBox="0 0 24 24" stroke="var(--on-accent)">${IC[p.k]}</svg>`, true)).join('')}${S.v === 'list' ? places().map((p, i) => pin(p, `<text y="8">${i + 1}</text>`)).join('') : ''}<g id="ads-car" stroke="none"><circle r="28" fill="var(--surface)"/><path d="M0-17 13 14 0 7-13 14z" fill="var(--accent)"/></g>`);
+    document.getElementById('ads-car').setAttribute('transform', `translate(${cx} ${cy}) rotate(${r})`);
+    let i = 1; while (i < R.length - 2 && L[i] <= S.s) i++; const [a, b, c] = [R[i - 1], R[i], R[i + 1]], side = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]) > 0 ? 'right' : 'left';
+    put($('turn'), `${svg(IC[side])}<div><b>${km(L[i])}</b><span>${ROAD[i]}</span></div>`);
+  }
+  function draw() {
+    const open = !!S.v, next = [...S.stops].sort((a, b) => a.s - b.s)[0], more = S.stops.length - 1; map();
+    $('trip').hidden = $('add').hidden = open; $('panel').hidden = !open;
+    put($('trip'), `<div><b>Arrive ${clock()}</b><span>${next ? `Stop at ${next.n}${more ? `, then ${more} more` : ''}` : '24 min, no stops'}</span></div>${next ? '<button type="button" data-a="drop">Remove<br>stop</button>' : ''}`);
+    if (!open) return;
+    const head = (h, b) => `<header>${b}<h1>${h}</h1><button type="button" data-a="shut" aria-label="Close">${svg(IC.shut)}</button></header>`, bk = `<button type="button" data-a="back" aria-label="Back">${svg(IC.back)}</button>`;
+    const mic = `<button type="button" data-a="mic" class="${S.mic === 'on' ? 'ads-is-mic' : ''}" aria-label="Say it">${svg(IC.mic)}</button>`;
+    const h = S.v === 'kinds' ? `<header><h1>${S.mic === 'on' ? 'Listening. What do you need?' : S.mic === 'none' ? 'I did not hear anything' : 'Stop for what?'}</h1>${mic}<button type="button" data-a="shut" aria-label="Close">${svg(IC.shut)}</button></header><div class="ads-kinds">${Object.entries(K).map(([k, v]) => `<button type="button" data-a="k-${k}">${svg(IC[k])}${v.n}</button>`).join('')}</div>`
+      : S.v === 'wait' ? head(K[S.k].n, bk) + `<div class="ads-note">${svg(IC.wait).replace('<svg', '<svg class="ads-wait"')}<b>Looking along your route</b></div>`
+      : S.v === 'bad' ? head(K[S.k].n, bk) + '<div class="ads-note"><b>No signal here</b><p>Your route goes on as before.</p><button type="button" data-a="again">Try again</button></div>'
+      : places().length ? head(`${K[S.k].n} ahead`, bk) + `<div class="ads-list">${places().map((p, i) => `<button type="button" data-a="p${i}" aria-label="Stop at ${p.n}, ${extra(p)}, ${p.sub}"><i>${i + 1}</i><span><b>${p.n}</b><small>${p.sub}</small></span><strong>+${p.plus} min</strong></button>`).join('')}</div>`
+      : head(K[S.k].n, bk) + (S.k === 'wc' ? '<div class="ads-note"><b>None listed on your route</b><p>Food and fuel stops often have one.</p><button type="button" data-a="k-fuel">Show fuel</button></div>' : '<div class="ads-note"><b>You have added them all</b><p></p><button type="button" data-a="shut">Close</button></div>');
+    put($('panel'), h);
+  }
+  const quiet = () => { clearTimeout(t); clearTimeout(mt); S.mic = ''; };
+  function find(k) { quiet(); S.k = k; S.v = 'wait'; draw(); mark('.ads-panel [data-a=back]'); hf.announce(`Looking for ${K[k].n.toLowerCase()} along your route`); t = setTimeout(() => { if (K[k].fail) { K[k].fail = false; S.v = 'bad'; hf.announce('No signal here. Your route goes on as before'); } else { S.v = 'list'; const l = places(); hf.announce(l.length ? `${l.length} on your route. First: ${l[0].n}, ${extra(l[0])}` : 'None listed on your route'); } draw(); mark('.ads-list button, .ads-note button'); }, 900); }
+  function toast(h, small) { put($('toast'), `${svg(IC.ok)}<div>${h}<small>${small}</small></div>`); $('toast').hidden = false; clearTimeout(tt); tt = setTimeout(() => { $('toast').hidden = true; }, 5000); hf.announce(`${h}. ${small}`); }
+  function choose(i) { const p = places()[i]; if (!p) return hf.announce('There is no such number'); quiet(); S.stops.push(p); S.v = ''; draw(); toast('Stop added', `${p.plus} min longer, arrive ${clock()}`); mark('[data-a=drop]'); }
+  function drop() { const p = [...S.stops].sort((a, b) => a.s - b.s)[0]; if (!p) return; S.stops = S.stops.filter((q) => q !== p); draw(); toast('Stop removed', `Arrive ${clock()}`); mark('[data-a=add]'); }
+  function back() { quiet(); if (!S.v) return; if (S.v === 'kinds') S.v = ''; else S.v = 'kinds'; draw(); mark(S.v ? '.ads-kinds button' : '[data-a=add]'); }
+  function act(a) {
+    if (a === 'add') { S.v = 'kinds'; draw(); mark('.ads-kinds button'); hf.announce('Stop for what?'); } else if (a === 'shut') { quiet(); S.v = ''; draw(); mark('[data-a=add]'); } else if (a === 'back') back(); else if (a === 'drop') drop(); else if (a === 'again') find(S.k);
+    else if (a === 'mic') { quiet(); S.mic = 'on'; draw(); hf.announce('Listening. What do you need?'); mt = setTimeout(() => { S.mic = 'none'; draw(); hf.announce('I did not hear anything'); }, 6000); } else if (a[0] === 'k') find(a.slice(2)); else choose(+a.slice(1));
+  }
+  app.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b) act(b.dataset.a); });
+  hf.on('voice', (x) => { const w = x.toLowerCase(), nth = ['first|one|1', 'second|two|2', 'third|three|3'].findIndex((r) => new RegExp(`\\b(${r})\\b`).test(w)); if (/remove|cancel/.test(w) && !S.v) drop(); else if (/cancel|close|never mind/.test(w)) act('shut'); else if (/back/.test(w)) back(); else if (S.v === 'list' && nth >= 0) choose(nth); else if (S.v === 'list' && places().some((p) => w.includes(p.n.toLowerCase()))) choose(places().findIndex((p) => w.includes(p.n.toLowerCase()))); else if (/fuel|gas|petrol|diesel/.test(w)) find('fuel'); else if (/charg/.test(w)) find('charge'); else if (/food|eat|coffee|hungry|lunch|bakery|restaurant/.test(w)) find('food'); else if (/toilet|restroom|bathroom/.test(w)) find('wc'); else if (/stop/.test(w)) act('add'); else hf.announce('I did not get that. Your route is unchanged'); });
+  setInterval(() => { if (hf.paused) return; S.s += .3; if (S.s > 180) S.s = 84; map(); }, 500);
+  draw();
+  if (hf.preview) { S.k = 'fuel'; S.v = 'list'; draw(); if (!hf.reducedMotion) { const seq = [() => choose(0), () => { S.stops = []; $('toast').hidden = true; act('add'); }, () => find('fuel'), () => 0]; let k = 0; setInterval(() => { if (!hf.paused) seq[k++ % seq.length](); }, 2600); } }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

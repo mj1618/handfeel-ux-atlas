@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Climate bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .clb { position: fixed; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) 140px; background: var(--bg); color: var(--text); font: 600 20px/24px var(--font-ui); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .clb [hidden] { display: none !important; }
+  .clb-app { position: relative; overflow: hidden; background: color-mix(in srgb, var(--text) 8%, var(--bg)); } .clb-app > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .clb button { border: 0; margin: 0; padding: 0; min-width: 0; font: inherit; color: inherit; background: none; cursor: pointer; touch-action: manipulation; border-radius: 20px; }
+  .clb button:focus-visible { outline: 5px solid var(--text); outline-offset: -3px; } .clb button:active { background: var(--surface-2); }
+  .clb-bar svg { width: 48px; height: 48px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .clb-bar { position: relative; display: grid; grid-template-columns: 112px 1fr 128px 1fr 112px; gap: 6px; padding: 12px; background: var(--surface); border-top: 1px solid var(--border); }
+  .clb-temp { display: grid; grid-template-columns: 84px 1fr 84px; align-items: stretch; }
+  .clb-temp b { align-self: center; text-align: center; font-size: 50px; line-height: 56px; font-weight: 700; letter-spacing: -.03em; white-space: nowrap; } .clb-temp b small { font-size: 30px; letter-spacing: 0; vertical-align: 13px; }
+  .clb-temp button svg { width: 44px; height: 44px; stroke-width: 2.6; } .clb.is-off .clb-temp b { color: var(--text-muted); font-weight: 500; }
+  .clb-key { display: grid; justify-items: center; align-content: center; gap: 5px; }
+  .clb-key > i { display: flex; gap: 5px; } .clb-key > i i { width: 18px; height: 7px; border-radius: 4px; background: color-mix(in srgb, var(--text) 24%, transparent); } .clb-key > i i.is-on { background: currentColor; }
+  .clb .clb-heat.is-on { color: var(--bad); } .clb-key[aria-expanded=true] { background: var(--surface-2) !important; }
+  .clb-spin svg { animation: clb-spin var(--t, 2s) linear infinite; } @keyframes clb-spin { to { transform: rotate(360deg); } }
+  .clb-fan { position: absolute; left: 12px; right: 12px; bottom: 14px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; padding: 10px; border-radius: 28px; background: var(--surface); box-shadow: var(--shadow); animation: clb-up var(--dur-2) var(--ease-out); } @keyframes clb-up { from { transform: translateY(24px); opacity: 0; } }
+  .clb-fan button { height: 96px; font-size: 34px; font-weight: 700; background: var(--surface-2); } .clb .clb-fan [aria-pressed=true] { background: var(--accent); color: var(--on-accent); }
+  @media (prefers-reduced-motion: reduce) { .clb-spin svg, .clb-fan { animation: none; } }
+  @media (max-width: 860px) { .clb { grid-template-rows: minmax(0, 1fr) auto; } .clb-bar { grid-template-columns: repeat(6, 1fr); } .clb-bar > * { min-height: 104px; } .clb-temp { grid-column: span 6; } .clb-key { grid-column: span 2; order: 2; } .clb-fan { grid-template-columns: repeat(4, 1fr); } .clb-fan button { height: 72px; } }
+</style>
+<main class="clb" id="clb" aria-label="Car screen">
+  <div class="clb-app">
+    <svg viewBox="0 0 960 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M610 128 760 104l22 92-150 26z" fill="color-mix(in srgb, var(--good) 24%, var(--bg))"/><path d="M-20 60q240 40 420-20T980 30" stroke="color-mix(in srgb, var(--info) 28%, var(--bg))" stroke-width="22"/><g stroke="var(--surface)" stroke-width="14"><path d="M-20 214 980 126M150-20l70 300M400-20l30 300M560-20l44 300M820-20l40 300M-20 130l700-60"/></g><path d="M424 290 412 176 594 160 566-20" stroke="var(--accent)" stroke-width="12"/><g transform="translate(418 226)"><circle r="25" fill="var(--surface)"/><path d="M0-15 11 12 0 6-11 12z" fill="var(--accent)"/></g></svg>
+    <div class="clb-fan" id="clb-fan" role="group" aria-label="Fan speed" hidden></div>
+  </div>
+  <section class="clb-bar" id="clb-bar" aria-label="Climate"></section>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('clb'), $ = (i) => document.getElementById('clb-' + i), svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  /* Draw only what changed, and keep the marked button marked. */
+  const drawn = new WeakMap();
+  function put(el, h) { if (drawn.get(el) === h) return; drawn.set(el, h); const a = document.activeElement, f = el.contains(a) && a.dataset.a, seen = f && a.matches(':focus-visible'); el.innerHTML = h; if (f) el.querySelector(`[data-a="${f}"]`)?.focus({ preventScroll: true, focusVisible: seen }); }
+  /* The knob goes from button to button. Touching the screen puts it away. */
+  let knob = false, turned = 0;
+  const ring = (b) => b?.focus({ preventScroll: true, focusVisible: true }), all = () => [...app.querySelectorAll('button:not(:disabled), [role=slider]')].filter((b) => b.getClientRects().length && !b.closest('[inert]') && (b.ariaDisabled !== 'true' || b === document.activeElement));
+  const mark = (s) => { if (knob) ring(app.querySelector(s)); };
+  function move(d) { knob = true; const l = all(), k = l.indexOf(document.activeElement); ring(k < 0 ? app.querySelector('[data-a=up0]') || l[0] : l[Math.max(0, Math.min(l.length - 1, k + d))]); }
+  addEventListener('pointerdown', () => { knob = false; }, true);
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY; if (Math.abs(turned) >= 40) { move(Math.sign(turned)); turned = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => { if (e.defaultPrevented) return; const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === 'Enter' || e.key === ' ') { knob = true; if (document.activeElement === document.body) { e.preventDefault(); move(0); } } else if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape') back(); });
+  const FAN = '<path d="M12 10.4c-1-3.200-.4-6.900 2.600-6.900 2.700 0 3 3.200-.9 6.700M13.600 12c3.200-1 6.900-.4 6.900 2.600 0 2.700-3.200 3-6.700-.9M12 13.600c1 3.200.4 6.900-2.600 6.900-2.700 0-3-3.200.9-6.700M10.400 12c-3.200 1-6.900.4-6.900-2.600 0-2.700 3.200-3 6.700.9"/><circle cx="12" cy="12" r="1.500"/>';
+  const SEAT = '<path d="M6 4.500 8.500 15H16a2 2 0 0 1 2 2v2.500H8.200a2.600 2.600 0 0 1-2.500-2L3.500 6.200A2 2 0 0 1 6 4.500z"/><path d="M12.500 11.500c-1.300-1.500 1.300-2.600 0-4.300s.6-2.200.6-3.200M17 11.500c-1.300-1.500 1.300-2.600 0-4.300s.6-2.200.6-3.200"/>';
+  const WORD = ['Off', 'Low', 'Medium', 'High'], SIDE = ['Left seat', 'Right seat'], MIN = 16, MAX = 28;
+  const S = { t: [21, 19.5], heat: [2, 0], fan: 3, auto: true, open: false };
+  let last = 3, shut, hold;
+  const say = (t) => t <= MIN ? 'Lo' : t >= MAX ? 'Hi' : t.toFixed(1), auto = () => Math.max(1, Math.min(5, Math.round(1 + Math.abs(S.t[0] - 19.5) + Math.abs(S.t[1] - 19.5) * .5)));
+  function draw() {
+    if (S.auto) S.fan = auto(); app.classList.toggle('is-off', !S.fan);
+    const heat = (i) => `<button type="button" class="clb-key clb-heat${S.heat[i] ? ' is-on' : ''}" data-a="heat${i}" aria-label="${SIDE[i]} heating: ${WORD[S.heat[i]]}">${svg(SEAT)}<i>${[1, 2, 3].map((n) => `<i class="${n <= S.heat[i] ? 'is-on' : ''}"></i>`).join('')}</i></button>`;
+    const temp = (i) => `<div class="clb-temp" role="group" aria-label="${SIDE[i]} temperature"><button type="button" data-a="dn${i}" aria-label="${SIDE[i]} cooler">${svg('<path d="M5 12h14"/>')}</button><b>${say(S.t[i])}${S.t[i] > MIN && S.t[i] < MAX ? '<small>°</small>' : ''}</b><button type="button" data-a="up${i}" aria-label="${SIDE[i]} warmer">${svg('<path d="M5 12h14M12 5v14"/>')}</button></div>`;
+    put($('bar'), heat(0) + temp(0) + `<button type="button" class="clb-key${S.fan ? ' clb-spin' : ''}" style="--t:${3.2 - S.fan * .5}s" data-a="fan" aria-expanded="${S.open}" aria-label="Fan: ${S.auto ? 'automatic' : S.fan || 'off'}">${svg(FAN)}<span>${S.auto ? 'Auto' : S.fan ? `Fan ${S.fan}` : 'Fan off'}</span></button>` + temp(1) + heat(1));
+    $('fan').hidden = !S.open;
+    put($('fan'), [0, 1, 2, 3, 4, 5].map((n) => `<button type="button" data-a="f${n}" aria-pressed="${!S.auto && S.fan === n}">${n || 'Off'}</button>`).join('') + `<button type="button" data-a="auto" aria-pressed="${S.auto}">Auto</button>`);
+  }
+  const later = (ms) => { clearTimeout(shut); if (S.open) shut = setTimeout(() => toggle(false), ms); };
+  function toggle(v) { const was = S.open; S.open = v; draw(); later(7000); if (v) mark('.clb-fan [aria-pressed=true]'); else if (was) mark('[data-a=fan]'); }
+  function back() { if (S.open) toggle(false); }
+  function temp(i, to) { S.t[i] = Math.max(MIN, Math.min(MAX, to)); if (!S.fan) S.fan = last; draw(); hf.announce(`${SIDE[i]} ${say(S.t[i])} degrees`); }
+  function fan(n) { if (n) last = n; S.auto = false; S.fan = n; draw(); later(1600); hf.announce(n ? `Fan ${n}` : 'Fan off'); }
+  function heat(i, n) { S.heat[i] = n; draw(); hf.announce(`${SIDE[i]} heating ${WORD[n]}`); }
+  function act(a) {
+    const i = +a.at(-1);
+    if (a.startsWith('up')) temp(i, S.t[i] + .5); else if (a.startsWith('dn')) temp(i, S.t[i] - .5); else if (a.startsWith('heat')) heat(i, (S.heat[i] + 3) % 4);
+    else if (a === 'fan') toggle(!S.open); else if (a === 'auto') { S.auto = true; draw(); later(1600); hf.announce('Fan automatic'); } else fan(i);
+  }
+  /* Held down, plus and minus go on by themselves. */
+  const stop = () => { clearTimeout(hold); hold = 0; }; let ran = false;
+  app.addEventListener('pointerdown', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; stop(); ran = false; if (e.button || !/^(up|dn)/.test(a || '')) return; const go = () => { ran = true; act(a); hold = setTimeout(go, 170); }; hold = setTimeout(go, 500); });
+  for (const t of ['pointerup', 'pointercancel', 'blur']) addEventListener(t, stop);
+  app.addEventListener('contextmenu', (e) => e.preventDefault());
+  app.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b && !(ran && e.detail)) act(b.dataset.a); else if (!b && !e.target.closest('.clb-bar, .clb-fan')) back(); ran = false; });
+  hf.on('voice', (t) => { const w = t.toLowerCase(), n = +(w.match(/\d+([.,]\d)?/)?.[0].replace(',', '.') ?? NaN), i = /right|passenger/.test(w) ? 1 : 0; if (/seat|heat/.test(w) && !(n >= MIN)) heat(i, /off/.test(w) ? 0 : /low/.test(w) ? 1 : /medium/.test(w) ? 2 : 3); else if (/auto/.test(w)) act('auto'); else if (/fan|air/.test(w)) fan(/off/.test(w) ? 0 : n >= 0 && n <= 5 ? n : Math.min(5, S.fan + 1)); else if (n >= MIN && n <= MAX) temp(i, Math.round(n * 2) / 2); else if (/warm|cold/.test(w)) temp(i, S.t[i] + 1); else if (/cool|hot/.test(w)) temp(i, S.t[i] - 1); else hf.announce('I did not get that. Nothing changed'); });
+  draw();
+  if (hf.preview && !hf.reducedMotion) { const seq = ['up0', 'up0', 'heat1', 'dn0', 'dn0', 'heat1', 'heat1', 'heat1']; let k = 0; setInterval(() => { if (!hf.paused) act(seq[k++ % seq.length]); }, 1600); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

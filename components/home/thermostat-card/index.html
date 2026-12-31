@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermostat</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  /* Not on the device's screen: the switch between ways, or what happens in the room. */
+  .stand-in { display: flex; gap: 6px; align-items: center; padding: 6px 12px; border-top: 2px dashed var(--text-muted); background: var(--surface-2); font-size: 15px; }
+  .stand-in button { flex: 1; min-height: 48px; padding: 0 10px; border: 0; border-radius: 10px; background: none; color: var(--text); font-weight: 600; cursor: pointer; }
+  .stand-in button[aria-pressed=true] { background: var(--text); color: var(--bg); }
+  html[data-preview] .stand-in { display: none; }
+  .stand-in { justify-content: center; } .stand-in button { flex: 0 1 200px; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .thm { --hot: var(--c2); --cold: var(--c1); height: 100%; min-height: 0; padding: 18px 28px; background: var(--bg); font-size: 18px; line-height: 24px; }
+  html[data-theme=ink] .thm, html[data-theme=plain-dark] .thm { --hot: var(--accent); --cold: var(--info); }
+  .thm button { border: 0; border-radius: 16px; background: var(--surface-2); color: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation; } .thm svg { display: block; }
+  .thm [hidden] { display: none !important; }
+  .thm-dial { display: grid; grid-template-columns: 420px 1fr; gap: 32px; align-items: center; height: 100%; }
+  .thm-ring { position: relative; width: 420px; height: 420px; } .thm-ring > svg { position: absolute; inset: 0; touch-action: none; cursor: grab; }
+  .thm-ring > svg path { fill: none; stroke: var(--surface-2); stroke-width: 26; stroke-linecap: round; } .thm-ring > svg #thm-arc { stroke: var(--hot); } .thm-ring > svg #thm-arc.is-cold { stroke: var(--cold); } .thm-ring > svg #thm-arc.is-both { stroke: var(--good); }
+  .thm-knob { outline: 0; } .thm-knob circle { fill: var(--surface); stroke: var(--text); stroke-width: 5; } .thm-knob:focus-visible circle { stroke: var(--accent); stroke-width: 9; }
+  .thm-ring line { stroke: var(--text); stroke-width: 5; stroke-linecap: round; } .thm-ring text { fill: var(--text); font: 600 17px var(--font-ui); text-anchor: middle; dominant-baseline: middle; }
+  .thm-mid { position: absolute; inset: 104px 70px auto; text-align: center; pointer-events: none; } .thm-mid p { margin: 0; font-size: 20px; font-weight: 600; }
+  .thm-mid div { display: flex; justify-content: center; align-items: center; gap: 4px; height: 100px; font-size: 92px; line-height: 100px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+  .thm-mid div button { pointer-events: auto; min-width: 104px; height: 80px; font-size: 50px; background: none; letter-spacing: -.03em; } .thm-mid div button[aria-pressed=true] { background: var(--surface-2); }
+  .thm-step { position: absolute; bottom: 44px; left: 0; right: 0; display: flex; justify-content: center; gap: 18px; } .thm-step button, .thm-edit button { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; } .thm-step svg { width: 34px; height: 34px; }
+  .thm-side h1 { margin: 0 0 14px; font-size: 24px; line-height: 30px; }
+  .thm-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .thm-modes button { min-height: 60px; } .thm-modes button[aria-pressed=true] { background: var(--text); color: var(--bg); }
+  .thm-until { margin: 22px 0 10px; min-height: 48px; } .thm-side > button { min-height: 56px; width: 100%; border: 2px solid var(--text-muted); background: none; }
+  .thm-plan { display: flex; flex-direction: column; height: 100%; } .thm-plan h1 { margin: 0 0 18px; font-size: 24px; line-height: 30px; }
+  .thm-band { position: relative; display: flex; gap: 4px; height: 190px; } .thm-band button { display: grid; align-content: center; min-width: 48px; padding: 0 4px; border-radius: 12px; background: color-mix(in srgb, var(--hot) calc(var(--w) * 1%), var(--surface-2)); font-size: 26px; overflow: hidden; } .thm-band button small { font-size: 16px; font-weight: 500; }
+  .thm-band button[aria-pressed=true] { outline: 4px solid var(--text); outline-offset: 2px; z-index: 1; } .thm-band button:focus-visible { outline-color: var(--accent); }
+  .thm-hours { display: flex; justify-content: space-between; margin: 10px 2px 0; font-size: 15px; color: var(--text-muted); }
+  .thm-edit { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: auto; } .thm-edit > div { display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; text-align: center; padding: 14px; border-radius: 20px; background: var(--surface); } .thm-edit > div button { width: 64px; height: 64px; } .thm-edit b { display: block; font-size: 32px; line-height: 38px; font-variant-numeric: tabular-nums; } .thm-edit span { font-size: 16px; }
+  .thm button:disabled { opacity: .4; cursor: default; }
+</style>
+<main class="thm" id="thm">
+  <section class="thm-dial" id="thm-dial" aria-label="Living room heating">
+    <div class="thm-ring"><svg viewBox="0 0 420 420" id="thm-svg"><path id="thm-track"/><path id="thm-arc"/><g id="thm-now"><line/><text></text></g>
+      <g class="thm-knob" id="thm-lo" role="slider" tabindex="0" aria-valuemin="10" aria-valuemax="30"><circle r="23"/></g><g class="thm-knob" id="thm-hi" role="slider" tabindex="0" aria-valuemin="10" aria-valuemax="30"><circle r="23"/></g></svg>
+      <div class="thm-mid"><p id="thm-doing"></p><div id="thm-set"></div></div>
+      <div class="thm-step"><button type="button" id="thm-less" aria-label="Cooler"></button><button type="button" id="thm-plus" aria-label="Warmer"></button></div></div>
+    <div class="thm-side"><h1>Living room</h1><div class="thm-modes" id="thm-modes" role="group" aria-label="Mode"></div><p class="thm-until" id="thm-until"></p><button type="button" id="thm-keep"></button></div>
+  </section>
+  <section class="thm-plan" id="thm-plan" aria-label="Day plan" hidden><h1>Every day</h1><div class="thm-band" id="thm-band"></div><div class="thm-hours" aria-hidden="true"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div><div class="thm-edit" id="thm-edit"></div></section>
+</main>
+<script>
+(() => {
+  const root = document.getElementById('thm'), $ = (i) => document.getElementById('thm-' + i), MIN = 10, MAX = 30, R = 180, C = 210;
+  const ICON = {
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    minus: '<path d="M5 12h14"/>'
+  };
+  const svg = (n) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+  /* lo: heat up to this. hi: cool down to this. In Auto both count, 2 degrees apart at least. */
+  const s = { mode: 'Heat', lo: 21, hi: 24, now: 19.5, pick: 'lo', keep: false, plan: false, sel: 2 };
+  const plan = [{ n: 'Morning', at: 6.5, t: 21 }, { n: 'Away', at: 9, t: 17 }, { n: 'Evening', at: 17, t: 21 }, { n: 'Night', at: 22.5, t: 16 }];
+  const deg = (v) => (v % 1 ? v.toFixed(1) : v.toFixed(0)) + '°', clock = (h) => `${Math.floor(h)}:${h % 1 ? '30' : '00'}`;
+  const ang = (v) => 135 + (v - MIN) / (MAX - MIN) * 270, xy = (v, r = R) => { const a = ang(v) * Math.PI / 180; return [C + r * Math.cos(a), C + r * Math.sin(a)]; };
+  const arc = (a, b) => { const p = xy(a), q = xy(b); return `M${p} A${R} ${R} 0 ${ang(b) - ang(a) > 180 ? 1 : 0} 1 ${q}`; };
+  const which = () => s.mode === 'Heat' ? 'lo' : s.mode === 'Cool' ? 'hi' : s.pick, doing = () => s.mode === 'Off' ? 'Off. It is' : s.mode === 'Auto' ? 'Keep between' : s.mode !== 'Cool' && s.now < s.lo - .05 ? 'Heating to' : s.mode !== 'Heat' && s.now > s.hi + .05 ? 'Cooling to' : 'Holding at';
+  $('track').setAttribute('d', arc(MIN, MAX));
+  function draw() {
+    const off = s.mode === 'Off', auto = s.mode === 'Auto', d = doing();
+    for (const k of ['lo', 'hi']) { const el = $(k), show = !off && (auto || which() === k); el.style.display = show ? '' : 'none'; el.setAttribute('transform', `translate(${xy(s[k])})`); el.setAttribute('aria-valuenow', s[k]); el.setAttribute('aria-valuetext', deg(s[k])); el.setAttribute('aria-label', k === 'lo' ? 'Heat to' : 'Cool to'); }
+    const a = $('arc'); a.style.display = off ? 'none' : ''; a.setAttribute('d', auto ? arc(s.lo, s.hi) : s.mode === 'Cool' ? arc(s.hi, MAX) : arc(MIN, s.lo)); a.classList.toggle('is-cold', s.mode === 'Cool'); a.classList.toggle('is-both', auto);
+    const [x1, y1] = xy(s.now, R - 20), [x2, y2] = xy(s.now, R + 20), [tx, ty] = xy(s.now, R - 42), l = $('now').firstChild; l.setAttribute('x1', x1); l.setAttribute('y1', y1); l.setAttribute('x2', x2); l.setAttribute('y2', y2); const t = $('now').lastChild; t.setAttribute('x', tx); t.setAttribute('y', ty); t.textContent = off ? '' : deg(+s.now.toFixed(1));
+    $('doing').textContent = d;
+    const set = $('set');
+    if (auto) { if (set.children.length !== 2) { set.innerHTML = '<button type="button"></button><button type="button"></button>'; [...set.children].forEach((b, i) => { b.onclick = () => { s.pick = i ? 'hi' : 'lo'; draw(); }; }); } ['lo', 'hi'].forEach((k, i) => { const b = set.children[i]; b.textContent = deg(s[k]); b.setAttribute('aria-pressed', s.pick === k); b.setAttribute('aria-label', (i ? 'Cool above ' : 'Heat below ') + deg(s[k])); }); }
+    else set.textContent = off ? deg(+s.now.toFixed(1)) : deg(s[which()]);
+    $('less').disabled = $('plus').disabled = off;
+    [...$('modes').children].forEach((b) => b.setAttribute('aria-pressed', b.textContent === s.mode));
+    $('until').textContent = off ? 'Heating and cooling are off.' : `It is ${deg(+s.now.toFixed(1))} now. ` + (s.keep ? 'Stays like this until you change it.' : 'Stays until 22:30, then ' + deg(plan[3].t) + '.');
+    $('keep').hidden = off; $('keep').textContent = s.keep ? 'Back to the day plan' : 'Keep it like this';
+    if (s.plan) drawPlan();
+  }
+  function put(k, v) { v = Math.min(MAX, Math.max(MIN, Math.round(v * 2) / 2)); s[k] = v; if (s.mode === 'Auto') { if (k === 'lo') { s.lo = Math.min(v, MAX - 2); s.hi = Math.max(s.hi, s.lo + 2); } else { s.hi = Math.max(v, MIN + 2); s.lo = Math.min(s.lo, s.hi - 2); } } draw(); }
+  const step = (n) => { if (s.mode !== 'Off') { put(which(), s[which()] + n * .5); hf.announce(deg(s[which()])); } };
+  $('less').innerHTML = svg('minus'); $('plus').innerHTML = svg('plus'); $('less').onclick = () => step(-1); $('plus').onclick = () => step(1);
+  $('modes').innerHTML = ['Heat', 'Cool', 'Auto', 'Off'].map((m) => `<button type="button">${m}</button>`).join(''); [...$('modes').children].forEach((b) => { b.onclick = () => { s.mode = b.textContent; if (s.mode === 'Auto' && s.hi < s.lo + 2) s.hi = s.lo + 2; draw(); }; });
+  $('keep').onclick = () => { s.keep = !s.keep; draw(); };
+
+  /* Turn the ring. The gap at the bottom does nothing, so the value never jumps from one end to the other. */
+  const ring = $('svg'); let drag = null, was = 0;
+  const at = (e) => { const r = ring.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2; let a = Math.atan2(y, x) * 180 / Math.PI; if (a < 90) a += 360; return { v: MIN + (a - 135) / 270 * (MAX - MIN), far: Math.hypot(x, y) / r.width * 420 }; };
+  ring.onpointerdown = (e) => { const p = at(e); if (s.mode === 'Off' || e.button || p.far < 145 || p.v < MIN - 1 || p.v > MAX + 1) return; drag = s.mode === 'Auto' ? (Math.abs(p.v - s.lo) <= Math.abs(p.v - s.hi) ? 'lo' : 'hi') : which(); s.pick = s.mode === 'Auto' ? drag : s.pick; was = [s.lo, s.hi]; ring.setPointerCapture(e.pointerId); put(drag, p.v); };
+  ring.onpointermove = (e) => { if (!drag) return; const p = at(e); if (Math.abs(p.v - s[drag]) < 9) put(drag, p.v); };
+  ring.onpointerup = () => { drag = null; }; ring.onpointercancel = () => { if (drag) { [s.lo, s.hi] = was; drag = null; draw(); } };
+  for (const k of ['lo', 'hi']) $(k).addEventListener('focus', () => { s.pick = k; draw(); });
+
+  /* ---- the day plan ---- */
+  function drawPlan() {
+    const had = document.activeElement && document.activeElement.dataset.k, night = plan[3], w = (t) => Math.max(0, (t - 14) * 7);
+    const parts = [[3, 0, plan[0].at], [0, plan[0].at, plan[1].at], [1, plan[1].at, plan[2].at], [2, plan[2].at, night.at], [3, night.at, 24]];
+    $('band').innerHTML = parts.map(([i, a, b], n) => `<button type="button" data-k="p${n}" aria-pressed="${s.sel === i}" aria-label="${plan[i].n}, from ${clock(plan[i].at)}, ${deg(plan[i].t)}" style="flex:${b - a} 1 0;--w:${w(plan[i].t)}">${b - a < 2 ? '' : deg(plan[i].t) + `<small>${plan[i].n}</small>`}</button>`).join('');
+    [...$('band').children].forEach((b, n) => { b.onclick = () => { s.sel = parts[n][0]; draw(); }; });
+    const p = plan[s.sel], lo = s.sel ? plan[s.sel - 1].at + 1 : 4, hi = s.sel < 3 ? plan[s.sel + 1].at - 1 : 23.5;
+    $('edit').innerHTML = [['t', `${p.n} temperature`, deg(p.t), 'Cooler', 'Warmer', p.t <= MIN, p.t >= 25], ['at', `${p.n} starts at`, clock(p.at), 'Earlier', 'Later', p.at <= lo, p.at >= hi]].map(([k, l, v, a, b, x, y]) => `<div role="group" aria-label="${l}"><button type="button" data-k="${k}-" aria-label="${a}" ${x ? 'disabled' : ''}>${svg('minus')}</button><p style="margin:0" aria-live="polite"><span>${l}</span><b>${v}</b></p><button type="button" data-k="${k}+" aria-label="${b}" ${y ? 'disabled' : ''}>${svg('plus')}</button></div>`).join('');
+    $('edit').querySelectorAll('button').forEach((b) => { b.onclick = () => { const k = b.dataset.k.slice(0, -1); p[k] += b.dataset.k.endsWith('+') ? .5 : -.5; draw(); }; });
+    if (had) { const el = root.querySelector(`[data-k="${had}"]`); if (el && !el.disabled) el.focus({ preventScroll: true }); }
+  }
+  root.addEventListener('thm-way', (e) => { s.plan = e.detail; $('dial').hidden = s.plan; $('plan').hidden = !s.plan; draw(); });
+
+  const turn = (n) => { if (!s.plan) return step(n); const p = plan[s.sel]; p.t = Math.min(25, Math.max(MIN, p.t + n * .5)); draw(); };
+  addEventListener('wheel', (e) => { e.preventDefault(); turn(e.deltaY < 0 ? 1 : -1); }, { passive: false });
+  addEventListener('keydown', (e) => { const onKnob = document.activeElement.closest && document.activeElement.closest('.thm-knob'), n = { ArrowUp: 1, ArrowDown: -1, ...(onKnob ? { ArrowRight: 1, ArrowLeft: -1 } : {}) }[e.key]; if (n) { e.preventDefault(); turn(n); } });
+  /* The room follows slowly. */
+  setInterval(() => { if (hf.paused || drag) return; const goal = s.mode === 'Off' ? 18 : s.mode !== 'Cool' && s.now < s.lo ? s.lo : s.mode !== 'Heat' && s.now > s.hi ? s.hi : s.mode === 'Heat' ? s.lo : s.now; if (Math.abs(goal - s.now) > .05) { s.now = +(s.now + Math.sign(goal - s.now) * .1).toFixed(1); draw(); } }, 4000);
+  draw();
+  if (hf.preview) { let i = 0; setInterval(() => { if (!hf.paused) put('lo', [21.5, 22, 22.5, 22, 21.5, 21][i++ % 6]); }, 900); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="stand-in" role="group" aria-label="View"><button type="button" aria-pressed="true">Dial</button><button type="button" aria-pressed="false">Day plan</button></div>
+<script>
+  document.querySelectorAll('.stand-in button').forEach((b, i, all) => { b.onclick = () => { all.forEach((x) => x.setAttribute('aria-pressed', x === b)); document.getElementById('thm').dispatchEvent(new CustomEvent('thm-way', { detail: i === 1 })); }; });
+</script>
+</body>
+</html>

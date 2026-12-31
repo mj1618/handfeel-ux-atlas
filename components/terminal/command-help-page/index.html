@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help page of a command</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }
+  .cases { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 24px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .cases[hidden] { display: none; }
+  .cases span { color: var(--text-muted); margin-right: 6px; } .cases span + button ~ span { margin-left: 18px; }
+  .cases button { min-height: 32px; padding: 0 11px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); cursor: pointer; }
+  .cases button:hover { border-color: var(--text-muted); }
+  .cases button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .chp { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; color: var(--text); font: 16px/23px var(--font-mono); font-variant-ligatures: none; }
+  .chp [hidden] { display: none !important; }
+  .chp .scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 24px; cursor: text; scrollbar-width: thin; outline: 0; }
+  .chp .scroll div { white-space: pre-wrap; overflow-wrap: anywhere; } .chp .n { min-height: 23px; }
+  .chp i { font-style: normal; color: var(--text-muted); } .chp h2 { margin: 0; font: inherit; font-weight: 700; color: var(--text); } .chp b { font-weight: 700; }
+  .chp .row { display: grid; grid-template-columns: var(--w, 13ch) minmax(0, 1fr); gap: 0 2ch; padding-left: 2ch; } .chp .ex { --w: 26ch; } .chp .wide { --w: 20ch; }
+  .chp .cmd { justify-self: start; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; } .chp .cmd:hover { text-decoration: underline; }
+  .chp .bad { color: var(--bad); font-weight: 700; } .chp .good { color: var(--good); }
+  .chp mark { background: var(--accent); color: var(--on-accent); }
+  .chp label { display: flex; } .chp label span { color: var(--text-muted); white-space: pre; }
+  .chp input { flex: 1; min-width: 0; height: 23px; padding: 0; border: 0; outline: 0; background: none; font: inherit; color: inherit; caret-color: var(--accent); caret-shape: block; }
+  .chp .bar { display: flex; flex-wrap: wrap; gap: 0 3ch; padding: 6px 24px; background: var(--surface-2); color: var(--text-muted); }
+  .chp .bar button { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; } .chp .bar button:hover { text-decoration: underline; } .chp .bar b { color: var(--text); } .chp .bar label { flex: 1 1 100%; } .chp .bar .pos { margin-left: auto; }
+  @media (max-width: 640px) { .chp { font-size: 14px; line-height: 21px; } .chp .scroll, .chp .bar { padding-left: 16px; padding-right: 16px; } .chp .ex { grid-template-columns: 1fr; } .chp .ex .cmd { padding-left: 2ch; } .chp .wide { grid-template-columns: 1fr; } .chp .wide > :last-child { padding-left: 4ch; } .chp .row { padding-left: 0; } }
+</style>
+<main class="chp" aria-label="Terminal">
+  <div class="scroll term"><div class="log"></div><label><span>~/studio $ </span><input class="in" aria-label="Command" autocomplete="off" autocapitalize="off" spellcheck="false"></label></div>
+  <div class="scroll page" tabindex="0" role="document" aria-label="All commands and options" hidden></div>
+  <div class="bar" hidden><label hidden><span>Find: </span><input class="find" aria-label="Find in this page" autocomplete="off" spellcheck="false"></label>
+    <button type="button" tabindex="-1" data-k=" "><b>Space</b> next page</button><button type="button" tabindex="-1" data-k="/"><b>/</b> find</button><button type="button" tabindex="-1" data-k="q"><b>q</b> close</button><span class="pos"></span></div>
+</main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector('.chp ' + s), term = $('.term'), log = $('.log'), box = $('.in'), page = $('.page'), bar = $('.bar'), findRow = $('.bar label'), find = $('.find'), pos = $('.pos');
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const cmd = (c, t = c) => `<button type="button" class="cmd" data-put="${esc(c)}">${esc(t)}</button>`, N = '<div class="n"></div>';
+  /* One list feeds every page, so the short help, the full help and the page of one command never disagree.
+     name: [what it does, how to write it, example, options, daily?, group] */
+  const C = {
+    new: ['Write an invoice', '<customer> <amount>', ['new "Harbour Bakery" 420', 'Created invoice 1043 for Harbour Bakery, EUR 420.00'], [['--due <days>', 'Days until it must be paid. Normally 14'], ['--note <text>', 'A line above the amount']], 1, 'Invoices'],
+    send: ['Email an invoice as a PDF', '<number>', ['send 1042', 'Sent invoice 1042 to accounts@harbour.example'], [['--to <email>', 'Another address than the usual one'], ['--copy-me', 'Send you a copy'], ['--preview', 'Show the email, send nothing']], 1, 'Invoices'],
+    list: ['Show invoices, newest first', '', ['list --late', '1031  Smith Legal     EUR   75.00  12 days late\n1028  Lakeside Hotel  EUR  980.00  20 days late'], [['--late', 'Only those past their date'], ['--customer <name>', 'Only one customer'], ['--all', 'Everything, not the last 20']], 1, 'Invoices'],
+    paid: ['Mark an invoice as paid', '<number>', ['paid 1031', 'Invoice 1031 is paid'], [['--on <date>', 'The day the money came. Normally today']], 1, 'Invoices'],
+    remind: ['Ask a late customer to pay', '<number>', ['remind 1028', 'Sent a reminder for invoice 1028 to Lakeside Hotel'], [['--firm', 'The second, firmer text']], 1, 'Invoices'],
+    cancel: ['Take an invoice back', '<number>', ['cancel 1042', 'Invoice 1042 is cancelled. The number is not used again'], [['--reason <text>', 'Written on the cancellation']], 0, 'Invoices'],
+    show: ['Show one invoice', '<number>', ['show 1042', '1042  Harbour Bakery  EUR 420.00  due 13 January'], [['--pdf', 'Open the PDF']], 0, 'Invoices'],
+    customer: ['Add or change a customer', '<name>', ['customer "Miller & Sons"', 'Miller & Sons: billing@miller.example, 14 days'], [['--email <email>', 'Where invoices go'], ['--due <days>', 'Days to pay for this customer']], 0, 'Customers and items'],
+    item: ['Save something you sell often', '<name> <price>', ['item "Hour of work" 85', 'Saved: Hour of work, EUR 85.00'], [['--unit <text>', 'For example hour, piece']], 0, 'Customers and items'],
+    export: ['Save invoices as a file', '<file>', ['export december.csv', 'Saved 18 invoices to december.csv'], [['--month <yyyy-mm>', 'Only one month']], 0, 'Files and settings'],
+    setup: ['Change company, currency and numbers', '', ['setup', 'Company: Northgate Studio. Currency: EUR. Next number: 1043'], [['--yes', 'Take every usual answer']], 0, 'Files and settings'],
+  };
+  const EVERY = [['--json', 'Print as JSON, for other programs'], ['--quiet', 'Print only errors'], ['-h, --help', 'Help. Works after every command'], ['--version', 'Show the version']];
+  const DO = [['Write an invoice', 'new'], ['Send it', 'send'], ['See who has not paid', 'list']], all = Object.keys(C);
+  const row = (l, r, c = '') => `<div class="row ${c}"><span>${l}</span>${r}</div>`, opt = (o) => o.map(([a, b]) => row(esc(a), `<span>${esc(b)}</span>`, 'wide')).join(''), names = (l) => l.map((n) => row(cmd(`invoice ${n} --help`, n), `<span>${C[n][0]}</span>`)).join('');
+  const examples = (l) => l.map(([t, n]) => row(t, cmd('invoice ' + C[n][2][0]), 'ex')).join('');
+  const WHAT = '<div>invoice writes, sends and follows up your invoices.</div>';
+
+  const short = () => `${WHAT}${N}${examples(DO)}${N}<div>All commands: ${cmd('invoice --help')}</div>`;
+  const help = () => `${WHAT}<div><i>Usage: invoice &lt;command&gt; [options]</i></div>${N}<h2>EXAMPLES</h2>${examples(DO)}${N}<h2>COMMANDS</h2>${names(all.filter((n) => C[n][4]))}<div>  <i>and ${all.length - all.filter((n) => C[n][4]).length} more:</i> ${cmd('invoice --help --all')}</div>${N}<h2>OPTIONS</h2>${opt(EVERY.slice(0, 3))}${N}<div>About one command: ${cmd('invoice send --help')}</div>`;
+  const one = (n) => { const [w, u, ex, o] = C[n]; return `<div>${w}.</div><div><i>Usage: invoice ${n}${u ? ' ' + esc(u) : ''} [options]</i></div>${N}<h2>EXAMPLE</h2><div>  ${cmd('invoice ' + ex[0])}</div>${N}<h2>OPTIONS</h2>${opt(o)}${N}<div>All commands: ${cmd('invoice --help')}</div>`; };
+  const full = () => { const g = [...new Set(all.map((n) => C[n][5]))]; return `<h2>NAME</h2><div>  invoice: write, send and follow up invoices</div>${N}<h2>USAGE</h2><div>  invoice &lt;command&gt; [options]</div>${N}` + g.map((x) => `<h2>${x.toUpperCase()}</h2>` + all.filter((n) => C[n][5] === x).map((n) => `<div>  <b>invoice ${n}</b> ${esc(C[n][1])}</div><div>    ${C[n][0]}</div>${C[n][3].map(([a, b]) => row('  ' + esc(a), `<span>${esc(b)}</span>`, 'wide')).join('')}${N}`).join('')).join('') + `<h2>OPTIONS FOR EVERY COMMAND</h2>${opt(EVERY)}${N}<h2>FILES</h2>${row('invoices.toml', '<span>Your settings, in the folder you work in</span>', 'wide')}${N}<h2>EXIT CODES</h2>${row('0', '<span>It worked</span>')}${row('1', '<span>It failed, nothing was sent</span>')}${row('2', '<span>The command was written wrongly</span>')}`; };
+
+  const put = (h) => { const d = document.createElement('div'); d.innerHTML = h; log.append(d); while (log.children.length > 60) log.firstChild.remove(); }, hist = []; let at = 0;
+  const far = (a, b) => { let p = [...Array(b.length + 1).keys()], pp; for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); if (pp && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], pp[j - 2] + 1); } pp = p; p = c; } return p[b.length]; };
+  function run(raw) {
+    put(`<div><i>~/studio $</i> ${esc(raw)}</div>`); const t = raw.trim().replace(/\s+/g, ' '); if (!t) return; hist.push(t); at = hist.length;
+    let w = t.split(' '); if (t === 'clear') return log.replaceChildren(); if (t === 'man invoice') return open();
+    if (w[0] !== 'invoice') return put(`<div>There is no program ${esc(w[0])} here. Try ${cmd('invoice')}</div>${N}`);
+    /* help, -h and --help all mean the same, wherever they stand */
+    const wants = w.some((x) => /^(help|-h|--help)$/.test(x)), rest = w.slice(1).filter((x) => !/^(help|-h|--help)$/.test(x)), n = rest.find((x) => x[0] !== '-');
+    if (rest.includes('--all') && !n) return open();
+    if (rest.includes('--version')) return put(`<div>invoice 3.2</div>${N}`);
+    if (!n) return put(N + (wants ? help() : short()) + N), hf.announce(wants ? 'Help for invoice: examples, commands, options' : 'invoice: three examples');
+    if (!C[n]) { const near = all.map((x) => [far(n.toLowerCase(), x), x]).sort((a, b) => a[0] - b[0])[0]; hf.announce(`There is no command ${n}`); return put(`${N}<div><span class="bad">Error:</span> there is no command “${esc(n)}”.</div><div>${near[0] < 3 ? 'The nearest is: ' + cmd(['invoice', near[1], ...rest.filter((x) => x !== n), ...(wants ? ['--help'] : [])].join(' ')) : 'All commands: ' + cmd('invoice --help')}</div>${N}`); }
+    if (wants) { hf.announce(`Help for invoice ${n}`); return put(N + one(n) + N); }
+    if (C[n][1] && rest.filter((x) => x[0] !== '-').length < 2) return put(`${N}<div><span class="bad">Error:</span> invoice ${n} needs ${esc(C[n][1])}.</div><div>For example: ${cmd('invoice ' + C[n][2][0])}</div>${N}`);
+    if (rest.join(' ') === C[n][2][0]) return put(`<div>${esc(C[n][2][1])}</div>${N}`);
+    put(`<div><i>This demo only answers the examples.</i> ${cmd('invoice ' + C[n][2][0])}</div>${N}`);
+  }
+  /* The long page opens on its first line, like a manual page, and leaves nothing behind when it closes. */
+  const paging = () => !page.hidden, where = () => { const m = page.scrollHeight - page.clientHeight, p = m < 4 ? 100 : Math.round(page.scrollTop / m * 100); pos.textContent = hits.length ? `${hit + 1} of ${hits.length} found` : find.value && !findRow.hidden ? 'nothing found' : p >= 100 ? 'end' : p + '%'; };
+  let hits = [], hit = 0;
+  function open() { term.hidden = true; page.hidden = bar.hidden = false; page.innerHTML = full(); page.scrollTop = 0; hits = []; find.value = ''; findRow.hidden = true; if (!hf.preview) page.focus({ preventScroll: true }); where(); hf.announce('All commands and options. Space next page, slash finds, q closes.'); }
+  function close() { term.hidden = false; page.hidden = bar.hidden = true; put(N); term.scrollTop = term.scrollHeight; if (!hf.preview) box.focus({ preventScroll: true }); window.chpCase && chpCase(''); }
+  function search() {
+    page.innerHTML = full(); hits = []; hit = 0; const f = find.value.trim().toLowerCase(); if (!f) return where();
+    const w = document.createTreeWalker(page, 4), nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach((n) => { let x = n, i; while ((i = x.data.toLowerCase().indexOf(f)) >= 0) { const m = document.createElement('mark'), y = x.splitText(i); x = y.splitText(f.length); y.replaceWith(m); m.append(y); hits.push(m); } }); jump(0);
+  }
+  function jump(d) { if (hits.length) { hit = (hit + d + hits.length) % hits.length; hits.forEach((m, i) => { m.style.outline = i === hit ? '2px solid var(--text)' : ''; }); page.scrollTop = hits[hit].offsetTop - page.clientHeight / 3; } where(); if (hits.length || find.value) hf.announce(pos.textContent); }
+  function key(k) {
+    const h = page.clientHeight - 46, go = (n) => { page.scrollTop += n; where(); };
+    const f = { ' ': () => go(h), PageDown: () => go(h), f: () => go(h), PageUp: () => go(-h), b: () => go(-h), ArrowDown: () => go(23), j: () => go(23), ArrowUp: () => go(-23), k: () => go(-23), Home: () => go(-1e6), g: () => go(-1e6), End: () => go(1e6), G: () => go(1e6), n: () => jump(1), N: () => jump(-1), q: close, Escape: close, '/': () => { findRow.hidden = false; find.focus(); find.select(); where(); } }[k];
+    if (f) f(); return !!f;
+  }
+  addEventListener('keydown', (e) => {
+    if (!paging() || e.target.closest?.('.cases') || e.metaKey || e.altKey || e.isComposing) return;
+    if (e.ctrlKey) { if (e.key === 'c' && !String(getSelection())) { e.preventDefault(); close(); } return; }
+    if (e.target === find) { if (e.key === 'Enter') { e.preventDefault(); find.value.trim() ? page.focus({ preventScroll: true }) : (findRow.hidden = true, page.focus()); } else if (e.key === 'Escape') { e.preventDefault(); find.value = ''; search(); findRow.hidden = true; page.focus({ preventScroll: true }); where(); } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); jump(e.key === 'ArrowDown' ? 1 : -1); } return; }
+    if (key(e.key)) e.preventDefault();
+  });
+  find.addEventListener('input', search); page.addEventListener('scroll', where);
+  bar.addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) { key(b.dataset.k); if (paging() && b.dataset.k !== '/') page.focus({ preventScroll: true }); } });
+  const go = (c) => { box.value = ''; run(c); term.scrollTop = term.scrollHeight; };
+  const take = (c) => { box.value = c; box.focus({ preventScroll: true }); box.setSelectionRange(c.length, c.length); term.scrollTop = term.scrollHeight; };
+  term.addEventListener('click', (e) => { const b = e.target.closest('[data-put]'); if (b) return take(b.dataset.put); if (!String(getSelection())) box.focus({ preventScroll: true }); });
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) go(box.value); }
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); at = Math.max(0, Math.min(hist.length, at + (e.key === 'ArrowUp' ? -1 : 1))); box.value = hist[at] || ''; }
+    else if (e.key === 'c' && e.ctrlKey && !String(getSelection())) { put(`<div><i>~/studio $</i> ${esc(box.value)}^C</div>`); box.value = ''; }
+  });
+  window.chpShow = (c) => { if (paging()) close(); log.replaceChildren(); go(c); };
+  chpShow('invoice --help'); if (!hf.preview) box.focus({ preventScroll: true });
+  if (hf.preview) { term.scrollTop = 0; }
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="cases" aria-label="How much help"><span>Help</span>
+  <button type="button" data-c="invoice --help" aria-pressed="true">Examples first</button><button type="button" data-c="invoice" aria-pressed="false">Short</button><button type="button" data-c="invoice --help --all" aria-pressed="false">Full list</button><button type="button" data-c="invoice send --help" aria-pressed="false">One command</button><button type="button" data-c="invoice sned 1042" aria-pressed="false">Mistyped</button>
+</nav>
+<script>
+  const cases = document.querySelector('.cases'); cases.hidden = hf.preview;
+  window.chpCase = (c) => cases.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.c === c));
+  cases.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; chpShow(b.dataset.c); chpCase(b.dataset.c); if (e.detail && !document.querySelector('.chp .term').hidden) document.querySelector('.chp .in').focus({ preventScroll: true }); });
+</script>
+</body>
+</html>

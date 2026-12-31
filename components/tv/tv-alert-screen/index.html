@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV alert screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<style>
+  .way { position: fixed; z-index: 20; right: 40px; top: 28px; display: flex; gap: 6px; padding: 6px; border-radius: 14px; background: var(--surface-2); font-size: 24px; }
+  .way button { min-height: 52px; padding: 0 20px; border: 0; border-radius: 10px; background: none; cursor: pointer; } .way [aria-checked=true] { background: var(--surface); font-weight: 650; box-shadow: 0 0 0 2px var(--border); }
+  .way .is-cur { outline: 5px solid var(--accent); outline-offset: 2px; }
+</style>
+<!-- handfeel:component:start -->
+<style>
+  .tal { position: relative; width: 100%; height: 100%; min-height: 720px; overflow: hidden; background: var(--bg); font-size: 28px; line-height: 38px; user-select: none; -webkit-user-select: none; }
+  .tal button { border: 0; cursor: pointer; } .tal button:focus { outline: none; }
+  .tal-room { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 28px; } .tal-room svg { width: 150px; height: 150px; color: var(--good); } .tal-room p { margin: 0; font-size: 40px; line-height: 50px; font-weight: 600; text-align: center; }
+  .tal-box { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; text-align: center; background: var(--bg); animation: tal-in 260ms var(--ease-out); } .tal [hidden] { display: none; }
+  @keyframes tal-in { from { opacity: 0; transform: scale(1.03); } }
+  .tal h1 { max-width: 1000px; margin: 0; font-family: var(--font-display); font-size: 60px; line-height: 70px; text-wrap: balance; }
+  .tal-text { max-width: 780px; margin: 18px 0 0; font-size: 32px; line-height: 44px; color: var(--text-muted); text-wrap: balance; }
+  .tal-btns { display: grid; gap: 24px; width: 520px; margin-top: 52px; }
+  .tal-btn { min-height: 84px; padding: 0 28px; border-radius: 16px; background: var(--surface-2); font-size: 30px; font-weight: 650; transition: transform var(--dur-1) var(--ease-out); } .tal-btn.is-bad { color: var(--bad); }
+  .tal .is-cur { background: var(--accent); color: var(--on-accent); outline: 6px solid var(--accent); outline-offset: 4px; transform: scale(1.04); } .tal .is-bad.is-cur { background: var(--bad); color: var(--bg); outline-color: var(--bad); }
+  @media (prefers-reduced-motion: reduce) { .tal * { animation: none !important; transition: none !important; } }
+</style>
+<main class="tal" id="tal">
+  <div class="tal-room" id="room"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="7"/><path d="M30 51l14 14 27-29" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><p id="done"></p><button type="button" class="tal-btn" id="again">Show the message again</button></div>
+  <section class="tal-box" id="box" role="alertdialog" aria-modal="true" aria-labelledby="tal-h" aria-describedby="tal-p"><h1 id="tal-h"></h1><p class="tal-text" id="tal-p"></p><div class="tal-btns" id="btns"></div></section>
+</main>
+<!-- handfeel:component:end -->
+<div class="way" id="way" role="radiogroup" aria-label="Kind of message"></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  /* The remote: an arrow goes to the nearest button in that direction. The ring is real focus, except in a preview card. */
+  let cur = null;
+  const ring = (el) => { if (!el) return; if (cur) cur.classList.remove('is-cur'); cur = el; el.classList.add('is-cur'); if (!hf.preview) el.focus({ preventScroll: true }); };
+  const near = (dir, list) => {
+    const side = dir === 'ArrowLeft' || dir === 'ArrowRight', plus = dir === 'ArrowRight' || dir === 'ArrowDown', p = cur.getBoundingClientRect();
+    let best = null, low = 1e9;
+    for (const n of list) {
+      const q = n.getBoundingClientRect(); if (n === cur || !q.width) continue;
+      const gap = side ? (plus ? q.left - p.right : p.left - q.right) : (plus ? q.top - p.bottom : p.top - q.bottom); if (gap < -12) continue;
+      const off = side ? Math.max(0, q.top - p.bottom, p.top - q.bottom) : Math.max(0, q.left - p.right, p.left - q.right);
+      const skew = side ? Math.abs(q.top + q.height / 2 - p.top - p.height / 2) : Math.abs(q.left + q.width / 2 - p.left - p.width / 2);
+      const s = Math.max(0, gap) + off * 4 + skew * .3; if (s < low) { low = s; best = n; }
+    }
+    return best;
+  };
+  /* The first button is the safest one. It has the ring at the start, and Back means the same. */
+  const KINDS = {
+    short: { name: 'Short', h: 'Are you still watching?', b: [['Keep watching', 'The film goes on.'], ['Stop', 'The film is stopped. Your place is kept.']] },
+    text: { name: 'With description', h: 'Reset this TV?', p: 'This removes all apps, accounts and settings. It cannot be undone.', b: [['Keep everything', 'Nothing was changed.'], ['Reset the TV', 'The TV is reset.', 'bad']] },
+    three: { name: 'Three buttons', h: 'No internet connection', p: 'Films you downloaded still play.', b: [['Try again', 'Back online.'], ['Watch downloads', 'Your downloads are open.'], ['Open Wi-Fi settings', 'Wi-Fi settings are open.']] },
+  };
+  let kind = 'text', open = false, since = 0;
+  $('way').innerHTML = Object.entries(KINDS).map(([k, v]) => `<button type="button" role="radio" data-way="${k}">${v.name}</button>`).join('');
+  const ways = () => [...$('way').children];
+  function show(k, keep) {
+    kind = k; open = true; since = performance.now(); const a = KINDS[k];
+    $('tal-h').textContent = a.h; $('tal-p').textContent = a.p || ''; $('tal-p').hidden = !a.p; if (a.p) $('box').setAttribute('aria-describedby', 'tal-p'); else $('box').removeAttribute('aria-describedby');
+    $('btns').innerHTML = a.b.map(([t, , bad], i) => `<button type="button" class="tal-btn${bad ? ' is-bad' : ''}" data-i="${i}">${t}</button>`).join('');
+    $('box').hidden = true; void $('box').offsetWidth; $('box').hidden = false; $('room').inert = true;
+    ways().forEach((b) => { const on = b.dataset.way === k; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+    ring(keep ? ways().find((b) => b.dataset.way === k) : $('btns').firstChild);
+  }
+  function answer(i) {
+    if (!open || performance.now() - since < 450) return; // a press that was meant for the screen before must not answer the message
+    open = false; $('box').hidden = true; $('room').inert = false; $('done').textContent = KINDS[kind].b[i][1]; ring($('again')); hf.announce($('done').textContent);
+  }
+  $('btns').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { ring(b); answer(+b.dataset.i); } });
+  $('again').addEventListener('click', () => show(kind));
+  $('way').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { if (cur === b && b.dataset.way === kind && open) ring($('btns').firstChild); else show(b.dataset.way, e.detail === 0); } });
+  addEventListener('focusin', (e) => { const b = e.target.closest?.('button'); if (b && b !== cur) ring(b); });
+  addEventListener('keydown', (e) => {
+    if (/^Arrow/.test(e.key)) {
+      e.preventDefault(); const inWay = $('way').contains(cur), main = open ? [...$('btns').children] : [$('again')];
+      if (inWay) { if (e.key === 'ArrowDown') ring(main[0]); else if (e.key !== 'ArrowUp') { const i = ways().indexOf(cur) + (e.key === 'ArrowRight' ? 1 : -1); if (ways()[i]) show(ways()[i].dataset.way, true); } return; }
+      if (e.key === 'ArrowUp' && cur === main[0]) return e.repeat ? 0 : ring(ways().find((b) => b.dataset.way === kind));
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') ring(near(e.key, main));
+    } else if (e.key === 'Enter' && e.repeat) e.preventDefault();
+    else if (e.key === 'Escape') { e.preventDefault(); if (open && $('way').contains(cur)) ring($('btns').firstChild); else answer(0); }
+  });
+  hf.on('voice', (t) => { if (!open) return; const i = KINDS[kind].b.findIndex((b) => b[0].toLowerCase() === t.trim().toLowerCase().replace(/[.!]$/, '')); if (i >= 0) answer(i); else hf.announce('Say the words on a button'); });
+  if (hf.preview) {
+    $('way').hidden = true; $('way').style.display = 'none'; let n = 0; show('text');
+    if (!hf.reducedMotion) setInterval(() => { if (hf.paused) return; n++; const b = $('btns').children; if (n % 4 === 0) show(['text', 'three', 'short'][n / 4 % 3]); else if (n % 4 !== 1) ring(b[(n % 4 === 2) ? 1 : 0]); }, 1300);
+  } else show('text');
+})();
+</script>
+</body>
+</html>

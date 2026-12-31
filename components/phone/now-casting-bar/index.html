@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Now casting bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .ncb { position: relative; width: 100%; height: 100%; min-height: 560px; overflow: hidden; display: flex; flex-direction: column; background: var(--bg); }
+  .ncb button { border: 0; background: none; cursor: pointer; } .ncb [hidden] { display: none !important; }
+  .ncb-page { flex: 1; min-height: 0; overflow: auto; padding: 24px 18px 18px; } .ncb-page h1 { margin: 0 0 14px; font-family: var(--font-display); font-size: 30px; line-height: 36px; } .ncb-page > p { color: var(--text-muted); font-size: 17px; }
+  .ncb-film { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 84px; padding: 8px 0; text-align: left; border-radius: 10px; } .ncb-film svg { flex: none; width: 116px; height: 68px; border-radius: 10px; } .ncb-film b, .ncb-film span { display: block; } .ncb-film b { font-size: 17px; line-height: 22px; overflow-wrap: anywhere; } .ncb-film span span { color: var(--text-muted); font-size: 15px; }
+
+  /* The bar: what plays, where it plays, one button. It keeps its place on every page. */
+  .ncb-bar { position: relative; display: flex; align-items: center; flex: none; height: 72px; margin: 0 8px 8px; border-radius: 16px; background: var(--text); color: var(--bg); box-shadow: var(--shadow); overflow: hidden; }
+  .ncb-bar.is-in { animation: ncb-up var(--dur-3) var(--ease-out); } @keyframes ncb-up { from { transform: translateY(90px); } }
+  .ncb-open { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 12px; padding: 0 0 0 10px; text-align: left; } .ncb-open svg { flex: none; width: 76px; height: 48px; border-radius: 8px; } .ncb-open > span { min-width: 0; } .ncb-open b, .ncb-open span span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ncb-open b { font-size: 17px; line-height: 23px; } .ncb-open span span { font-size: 15px; line-height: 20px; }
+  .ncb-bar .ncb-go { flex: none; min-width: 64px; height: 100%; padding: 0 16px; font-weight: 650; font-size: 16px; } .ncb-bar .ncb-go svg { width: 32px; height: 32px; display: block; margin: auto; }
+  .ncb-bar button:focus-visible { outline-color: var(--bg); outline-offset: -5px; border-radius: 16px; }
+  .ncb-bar > i { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: color-mix(in srgb, var(--bg) 30%, var(--text)); pointer-events: none; } .ncb-bar > i i { display: block; height: 100%; background: var(--bg); }
+  .is-wait > i i { width: 30% !important; animation: ncb-wait 1.2s linear infinite; } @keyframes ncb-wait { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+
+  .ncb-tabs { flex: none; display: flex; border-top: 1px solid var(--border); background: var(--surface); padding-bottom: 14px; } .ncb-tabs button { flex: 1; min-height: 58px; font-size: 14px; color: var(--text-muted); } .ncb-tabs svg { display: block; width: 26px; height: 26px; margin: 0 auto 2px; } .ncb-tabs [aria-current] { color: var(--accent); font-weight: 650; }
+
+  .ncb-full { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; gap: 14px; padding: 14px 22px 30px; background: var(--bg); overflow: auto; animation: ncb-rise var(--dur-3) var(--ease-out); } @keyframes ncb-rise { from { transform: translateY(100%); } }
+  .ncb-full > button:first-child { align-self: flex-start; min-height: 48px; margin-left: -10px; padding: 0 14px 0 6px; font-weight: 650; color: var(--accent); display: flex; align-items: center; gap: 6px; } .ncb-full > button:first-child svg { width: 26px; }
+  .ncb-art { width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; display: block; } .ncb-full h2 { margin: 8px 0 0; font-size: 26px; line-height: 32px; overflow-wrap: anywhere; } .ncb-full p { margin: 0; color: var(--text-muted); font-size: 17px; }
+  .ncb-full input { width: 100%; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; } .ncb-times { display: flex; justify-content: space-between; margin-top: -12px; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+  .ncb-ctl { display: flex; justify-content: center; align-items: center; gap: 26px; } .ncb-ctl button { min-width: 64px; height: 64px; border-radius: 32px; background: var(--surface-2); font-weight: 650; } .ncb-ctl .is-main { width: 80px; height: 80px; border-radius: 40px; background: var(--accent); color: var(--on-accent); } .ncb-ctl .is-main svg { width: 40px; display: block; margin: auto; }
+  .ncb-vol { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 16px; font-size: 16px; } .ncb-stop { margin-top: auto; min-height: 54px; border-radius: 14px; background: var(--surface-2) !important; font-weight: 650; font-size: 17px; }
+  @media (prefers-reduced-motion: reduce) { .ncb * { animation: none !important; } }
+</style>
+<main class="ncb" id="ncb">
+  <div class="ncb-page" id="page"></div>
+  <section class="ncb-bar" id="bar" aria-label="Playing on the TV" hidden><button type="button" class="ncb-open" id="open"></button><button type="button" class="ncb-go" id="go"></button><i><i id="run"></i></i></section>
+  <nav class="ncb-tabs" id="tabs" aria-label="Pages"></nav>
+  <section class="ncb-full" id="full" role="dialog" aria-modal="true" aria-label="TV remote" hidden></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), TV = 'Living room TV', esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const tone = (n, p, to) => `style="fill:color-mix(in oklab,var(--c${n}) ${p}%,${to})"`;
+  const SCENE = [
+    (l, m, d) => `<circle cx="214" cy="60" r="28" ${l}/><path d="M0 134q90-60 170-20t150-24v90H0z" ${m}/><path d="M0 158q80-30 160-4t160-10v40H0z" ${d}/>`,
+    (l, m, d) => `<path d="M0 118h320v62H0z" ${m}/><path d="M96 114h128l-22 30h-84z" ${d}/><path d="M156 22v86h-50zM166 34v74h38z" ${l}/>`,
+    (l, m, d) => `<path d="M0 138h320v42H0z" ${l}/><path d="M100 86l60-52 60 52v62H100z" ${d}/><path d="M144 104h32v28h-32z" ${l}/><path d="M34 140l24-70 24 70zM240 140l22-58 22 58z" ${m}/>`,
+    (l, m, d) => [0, 1, 2, 3, 4, 5, 6].map((i) => `<path d="M${i * 47} ${56 + i * 37 % 54}h41v130h-41z" ${i % 2 ? m : d}/><path d="M${i * 47 + 8} ${72 + i * 37 % 54}h9v9h-9zM${i * 47 + 24} ${72 + i * 37 % 54}h9v9h-9z" ${l}/>`).join(''),
+  ];
+  const pic = (i, c = '') => { const n = 1 + i % 6; return `<svg class="${c}" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h320v180H0z" ${tone(n, 60, '#fff')}/>${SCENE[i % 4](tone(n, 16, '#fff'), tone(1 + (i + 1) % 6, 78, '#333'), tone(n, 42, '#111'))}</svg>`; };
+  const ICON = { play: '<path d="M8 5l12 7-12 7z" fill="currentColor"/>', pause: '<path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/>', down: '<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>', home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>', find: '<path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>', list: '<path d="M6 4h12v16l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' };
+  const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+  const FILMS = [['Night Train', 104], ['The Last Ferry', 96], ['The Winter House', 88], ['City of Bridges', 58], ['The Lighthouse Keeper’s Daughter and the Winter Storm of 1953', 131], ['Coast Road', 92], ['Lost Luggage', 79], ['Harbour Kitchen', 45]].map(([t, min], i) => ({ i, t, min }));
+  const PAGES = { home: ['Home', 'Films', FILMS], find: ['Search', 'Short films', FILMS.filter((f) => f.min < 90)], list: ['My list', 'My list', [FILMS[1], FILMS[5]]] };
+
+  /* cast: null, or { f, at in seconds, state: wait | play | pause | end | lost } */
+  let page = 'home', cast = null, vol = 40, timer = 0, failed = false, back = null, dragging = false;
+  const mm = (s) => { s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return `${h ? h + ':' + String(m).padStart(2, '0') : m}:${String(s % 60).padStart(2, '0')}`; };
+  const len = () => cast.f.min * 60, says = () => ({ wait: `Starting on ${TV}…`, play: TV, pause: `Paused on ${TV}`, end: `Finished on ${TV}`, lost: 'No answer from the TV' }[cast.state]);
+  const main = () => ({ wait: ['Stop', 'Stop'], play: [icon('pause'), 'Pause'], pause: [icon('play'), 'Play'], end: ['Again', 'Play again'], lost: ['Retry', 'Try again'] }[cast.state]);
+
+  function drawPage() {
+    $('page').innerHTML = `<h1>${PAGES[page][1]}</h1>` + PAGES[page][2].map((f) => `<button type="button" class="ncb-film" data-f="${f.i}">${pic(f.i)}<span><b>${esc(f.t)}</b><span>${f.min} min</span></span></button>`).join(''); $('page').scrollTop = 0;
+    $('tabs').innerHTML = Object.entries(PAGES).map(([k, v]) => `<button type="button" data-p="${k}" ${k === page ? 'aria-current="page"' : ''}>${icon(k)}${v[0]}</button>`).join('');
+  }
+  function drawBar() {
+    $('bar').hidden = !cast; if (!cast) return; const [face, name] = main();
+    $('bar').classList.toggle('is-wait', cast.state === 'wait');
+    const inner = `${pic(cast.f.i)}<span><b>${esc(cast.f.t)}</b><span>${says()}</span></span>`; if ($('open').dataset.was !== inner) { $('open').innerHTML = inner; $('open').dataset.was = inner; }
+    $('open').setAttribute('aria-label', `${cast.f.t}. ${says()}. Open the remote`); if ($('go').getAttribute('aria-label') !== name) { $('go').innerHTML = face; $('go').setAttribute('aria-label', name); } $('run').style.width = cast.at / len() * 100 + '%';
+  }
+  function drawFull(first) {
+    const F = $('full'); if (F.hidden || !cast) return;
+    if (first) F.innerHTML = `<button type="button" data-a="close">${icon('down')}Films</button>${pic(cast.f.i, 'ncb-art')}<div><h2>${esc(cast.f.t)}</h2><p data-x="says"></p></div><div><input type="range" data-x="seek" min="0" max="${len()}" step="10" aria-label="Place in the film"><div class="ncb-times"><span data-x="at"></span><span data-x="left"></span></div></div><div class="ncb-ctl"><button type="button" data-a="-10" aria-label="Back 10 seconds">−10 s</button><button type="button" class="is-main" data-a="main"></button><button type="button" data-a="30" aria-label="Forward 30 seconds">+30 s</button></div><label class="ncb-vol">TV volume<input type="range" data-x="vol" min="0" max="100" value="${vol}"></label><button type="button" class="ncb-stop" data-a="stop">Stop playing on the TV</button>`;
+    const x = (k) => F.querySelector(`[data-x=${k}]`), m = F.querySelector('.is-main'); x('says').textContent = says(); if (!dragging) x('seek').value = cast.at; const at = dragging ? +x('seek').value : cast.at; x('at').textContent = mm(at); x('left').textContent = `${mm(len() - at)} left`; x('seek').setAttribute('aria-valuetext', `${mm(at)} of ${mm(len())}`);
+    const [face, name] = main(); if (m.getAttribute('aria-label') !== name) { m.innerHTML = face; m.setAttribute('aria-label', name); }
+  }
+  const draw = () => { drawBar(); drawFull(); };
+  function start(f, at = 0) {
+    clearTimeout(timer); const fresh = !cast; cast = { f, at, state: 'wait' }; draw(); if (fresh) { $('bar').classList.add('is-in'); setTimeout(() => $('bar').classList.remove('is-in'), 500); } hf.announce(`${f.t}. ${says()}`);
+    timer = setTimeout(() => { if (f.i === 7 && !failed) { failed = true; cast.state = 'lost'; } else cast.state = 'play'; draw(); hf.announce(`${f.t}. ${cast.state === 'play' ? 'Playing on ' + TV : says()}`); }, 1500);
+  }
+  function stop() { clearTimeout(timer); const t = cast.f.i; cast = null; if (!$('full').hidden) close(); drawBar(); hf.announce(`Stopped on ${TV}`); $('page').querySelector(`[data-f="${t}"]`)?.focus({ preventScroll: true }); }
+  function press() { const s = cast.state; if (s === 'wait') return stop(); if (s === 'end') return start(cast.f); if (s === 'lost') return start(cast.f, cast.at); cast.state = s === 'play' ? 'pause' : 'play'; draw(); hf.announce(says()); }
+  function seek(to) { cast.at = Math.max(0, Math.min(len(), to)); if (cast.at >= len()) cast.state = 'end'; else if (cast.state === 'end') cast.state = 'play'; draw(); }
+  function open() { back = $('open'); $('full').hidden = false; drawFull(true); $('page').inert = $('bar').inert = $('tabs').inert = true; if (!hf.preview) $('full').querySelector('button').focus({ preventScroll: true }); }
+  function close() { $('full').hidden = true; $('page').inert = $('bar').inert = $('tabs').inert = false; if (cast) back.focus({ preventScroll: true }); }
+
+  $('page').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) { const f = FILMS[b.dataset.f]; if (cast && cast.f === f && cast.state !== 'end' && cast.state !== 'lost') open(); else start(f); } });
+  $('tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { page = b.dataset.p; drawPage(); $('tabs').querySelector('[aria-current]').focus({ preventScroll: true }); } });
+  $('open').addEventListener('click', open); $('go').addEventListener('click', press);
+  $('full').addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; if (a === 'close') close(); else if (a === 'main') press(); else if (a === 'stop') stop(); else seek(cast.at + +a); });
+  $('full').addEventListener('input', (e) => { if (e.target.dataset.x === 'seek') { dragging = true; drawFull(); } else vol = +e.target.value; });
+  $('full').addEventListener('change', (e) => { if (e.target.dataset.x === 'seek') { dragging = false; seek(+e.target.value); } });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('full').hidden) close(); });
+  setInterval(() => { if (cast && cast.state === 'play' && !hf.paused) { cast.at = Math.min(len(), cast.at + 1); if (cast.at >= len()) cast.state = 'end'; draw(); } }, 1000);
+
+  drawPage(); cast = { f: FILMS[0], at: 2460, state: 'play' }; draw();
+  if (hf.preview && !hf.reducedMotion) { let n = 0; const steps = [press, press, () => { page = 'find'; drawPage(); }, () => { page = 'list'; drawPage(); }, () => { page = 'home'; drawPage(); }]; setInterval(() => { if (!hf.paused) steps[n++ % 5](); }, 1700); }
+})();
+</script>
+</body>
+</html>

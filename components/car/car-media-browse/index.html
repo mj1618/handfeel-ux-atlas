@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car media browse</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cmb { position: fixed; inset: 0; overflow: hidden; display: grid; grid-template: 84px minmax(0, 1fr) 100px / minmax(0, 1fr); background: var(--bg); color: var(--text); font: 22px/28px var(--font-ui); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .cmb [hidden] { display: none !important; }
+  .cmb button { border: 0; margin: 0; padding: 0; min-width: 0; font: inherit; color: inherit; background: none; text-align: left; cursor: pointer; touch-action: manipulation; border-radius: 18px; }
+  .cmb button:focus-visible { outline: 5px solid var(--text); outline-offset: 2px; }
+  .cmb svg { width: 40px; height: 40px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .cmb .cmb-art { display: block; aspect-ratio: 1; border-radius: 16px; overflow: hidden; flex: none; } .cmb .cmb-art svg { display: block; width: 100%; height: 100%; stroke: none; }
+  .cmb-top { display: flex; align-items: stretch; gap: 8px; padding: 0 20px; } .cmb-top [role=tab] { flex: 1; text-align: center; font-size: 26px; font-weight: 650; color: var(--text-muted); border-radius: 0; border-bottom: 6px solid transparent; } .cmb-top [aria-selected=true] { color: var(--text); border-color: var(--accent); } .cmb-top [role=tab]:focus-visible { outline-offset: -6px; border-radius: 14px; }
+  .cmb-top h1 { margin: 0; align-self: center; font-size: 32px; line-height: 38px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cmb .cmb-back { align-self: center; height: 68px; padding: 0 26px 0 12px; margin-right: 12px; display: flex; align-items: center; gap: 6px; background: var(--surface-2); font-size: 25px; font-weight: 700; }
+  .cmb-view { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 18px; padding: 16px 20px 14px 24px; } .cmb-view.is-all { grid-template-columns: 1fr; padding-right: 24px; }
+  .cmb-grid { min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; align-content: center; } .cmb-grid button { display: block; } .cmb-grid b { display: -webkit-box; margin-top: 10px; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 24px; line-height: 29px; font-weight: 650; height: 58px; overflow-wrap: anywhere; }
+  .cmb-grid small { display: block; font-size: 20px; line-height: 25px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cmb-grid .is-on b, .cmb-list .is-on b { color: var(--accent); }
+  .cmb-list { min-height: 0; display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 8px; } .cmb-list button { display: flex; align-items: center; gap: 18px; padding: 0 20px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); } .cmb-list span { flex: 1; min-width: 0; } .cmb-list :is(b, small) { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cmb-list b { font-size: 27px; line-height: 32px; } .cmb-list small { font-size: 21px; line-height: 25px; color: var(--text-muted); }
+  .cmb-rest { margin: 0; align-self: center; padding: 0 20px; font-size: 24px; color: var(--text-muted); }
+  .cmb .cmb-list .cmb-all { background: var(--accent); color: var(--on-accent); font-size: 28px; font-weight: 700; justify-content: center; box-shadow: none; } .cmb-list .cmb-all svg { fill: currentColor; }
+  .cmb-turn { display: grid; grid-template-rows: 1fr auto 1fr; gap: 8px; text-align: center; color: var(--text-muted); font-size: 19px; line-height: 22px; font-weight: 600; } .cmb-turn button { background: var(--surface-2); color: var(--text); display: grid; place-items: center; } .cmb-turn button svg { width: 48px; height: 48px; } .cmb-turn [aria-disabled=true] { color: var(--text-muted); background: none; box-shadow: inset 0 0 0 1px var(--border); opacity: .5; cursor: default; }
+  .cmb-note { align-self: center; justify-self: center; max-width: 660px; text-align: center; } .cmb-note h2 { margin: 0 0 8px; font-size: 36px; line-height: 42px; } .cmb-note p { margin: 0 0 24px; font-size: 25px; line-height: 32px; color: var(--text-muted); } .cmb .cmb-note button { min-height: 84px; padding: 0 44px; background: var(--accent); color: var(--on-accent); font-size: 28px; font-weight: 700; }
+  .cmb-bone { border-radius: 16px; aspect-ratio: 1; background: var(--surface-2); margin-bottom: 95px; animation: cmb-dim 1.2s ease-in-out infinite alternate; } @keyframes cmb-dim { to { opacity: .5; } }
+  .cmb-now { display: flex; align-items: center; gap: 18px; padding: 0 20px 0 24px; background: var(--surface); border-top: 1px solid var(--border); } .cmb-now .cmb-art { width: 72px; border-radius: 12px; } .cmb-now > div { flex: 1; min-width: 0; } .cmb-now :is(b, small) { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cmb-now b { font-size: 26px; line-height: 32px; } .cmb-now small { font-size: 21px; line-height: 26px; color: var(--text-muted); }
+  .cmb .cmb-now button { width: 124px; height: 80px; display: grid; place-items: center; background: var(--surface-2); } .cmb .cmb-now button svg { width: 50px; height: 50px; }
+  @media (prefers-reduced-motion: reduce) { .cmb-bone { animation: none; } }
+  @media (max-width: 760px) { .cmb-top { padding: 0 6px; gap: 0; } .cmb-top [role=tab] { font-size: 18px; } .cmb-grid { grid-template-columns: 1fr 1fr; gap: 10px; } .cmb-grid b { -webkit-line-clamp: 1; height: 29px; margin-top: 4px; } .cmb-view, .cmb-view.is-all { padding: 12px; gap: 12px; } .cmb .cmb-now button { width: 80px; } .cmb-list { grid-template-rows: repeat(4, 100px); } }
+</style>
+<main class="cmb" id="cmb" aria-label="Music and podcasts">
+  <header class="cmb-top" id="cmb-top"></header><section class="cmb-view" id="cmb-view"></section><section class="cmb-now" id="cmb-now" aria-label="Playing now"></section>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('cmb'), $ = (i) => document.getElementById('cmb-' + i), svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  /* Draw only what changed, and keep the marked button marked. */
+  const drawn = new WeakMap();
+  function put(el, h) { if (drawn.get(el) === h) return; drawn.set(el, h); const a = document.activeElement, f = el.contains(a) && a.dataset.a, seen = f && a.matches(':focus-visible'); el.innerHTML = h; if (f) el.querySelector(`[data-a="${f}"]`)?.focus({ preventScroll: true, focusVisible: seen }); }
+  /* The knob goes from button to button. Touching the screen puts it away. */
+  let knob = false, turned = 0;
+  const ring = (b) => b?.focus({ preventScroll: true, focusVisible: true }), all = () => [...app.querySelectorAll('button:not(:disabled), [role=slider]')].filter((b) => b.getClientRects().length && !b.closest('[inert]') && (b.ariaDisabled !== 'true' || b === document.activeElement));
+  const mark = (s) => { if (knob) ring(app.querySelector(s)); };
+  function move(d) { knob = true; const l = all(), k = l.indexOf(document.activeElement); ring(k < 0 ? app.querySelector('.cmb-view button') || l[0] : l[Math.max(0, Math.min(l.length - 1, k + d))]); }
+  addEventListener('pointerdown', () => { knob = false; }, true);
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY; if (Math.abs(turned) >= 40) { move(Math.sign(turned)); turned = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => { if (e.defaultPrevented) return; const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === 'Enter' || e.key === ' ') { knob = true; if (document.activeElement === document.body) { e.preventDefault(); move(0); } } else if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape') back(); });
+  const IC = { up: '<path d="m5 15 7-7 7 7"/>', down: '<path d="m5 9 7 7 7-7"/>', back: '<path d="m15 5-7 7 7 7"/>', play: '<path d="M8 5v14l11-7z" fill="currentColor"/>', pause: '<path d="M8.500 6v12M15.500 6v12" stroke-width="4.400"/>', next: '<path d="M5.500 6v12l9.500-6z" fill="currentColor"/><path d="M18.500 6v12"/>', on: '<path d="M5 14v-4M10 18V6M15 15V9M20 17V7" stroke-width="2.800"/>' };
+  /* Covers: large simple shapes in the chart colours of the theme. */
+  const ART = [(a, b, c) => `<circle cx="50" cy="50" r="34" fill="${b}"/><path d="M50 16a34 34 0 0 1 0 68z" fill="${c}"/>`, (a, b, c) => `<path d="M0 100 50 22l50 78z" fill="${b}"/><circle cx="74" cy="25" r="13" fill="${c}"/>`, (a, b, c) => `<path d="M0 0h50v50H0zM50 50h50v50H50z" fill="${b}"/><path d="M50 50a50 50 0 0 1 50-50v50zM50 50a50 50 0 0 1-50 50V50z" fill="${c}"/>`, (a, b, c) => `<g fill="none" stroke-width="9"><path d="M-5 38q26-26 52 0t58 0" stroke="${b}"/><path d="M-5 58q26-26 52 0t58 0" stroke="${c}"/><path d="M-5 78q26-26 52 0t58 0" stroke="${b}"/></g>`, (a, b, c) => `<path d="M18 20h64v44H50L34 80V64H18z" fill="${b}"/><path d="M34 34v16M46 30v24M58 36v12M70 32v20" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`, (a, b, c) => `<path d="M12 100V44h18V22h20v34h16V34h22v66z" fill="${b}"/><path d="M36 32h7v8h-7zM36 48h7v8h-7zM73 45h8v8h-8zM19 55h6v8h-6z" fill="${c}"/>`, (a, b, c) => `<rect x="40" y="18" width="20" height="38" rx="10" fill="${c}"/><path d="M28 48a22 22 0 0 0 44 0M50 70v14M36 84h28" fill="none" stroke="${b}" stroke-width="6" stroke-linecap="round"/>`, (a, b, c) => `<path d="M0 62h100v38H0z" fill="${b}"/><path d="M24 62a26 26 0 0 1 52 0z" fill="${c}"/><path d="M34 74h32M42 86h16" stroke="${c}" stroke-width="5"/>`];
+  const cover = (a, c) => `<span class="cmb-art">${`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0h100v100H0z" fill="color-mix(in oklab, var(--c${c}) 62%, #0b0f14)"/>${ART[a]('', `var(--c${c % 6 + 1})`, `color-mix(in oklab, var(--c${(c + 2) % 6 + 1}) 45%, #fff6e6)`)}</svg>`}</span>`;
+  const A = ['Golden Hour', 'City Lights', 'Long Way Home', 'Paper Boats', 'Second Coffee', 'Slow Train', 'Blue Door', 'After the Rain', 'Open Window', 'Harbour Song', 'Yellow Coat', 'Last Bus'], B = ['The Lanterns', 'Nora Field', 'Miles & June', 'Hanna Vogel', 'North Pier'];
+  const songs = (n, k) => Array.from({ length: n }, (_, i) => ({ t: A[(i * 5 + k) % 12] + (i > 11 ? `, part ${Math.floor(i / 12) + 1}` : ''), by: B[(i + k) % 5] }));
+  const item = (t, by, a, c, n) => ({ t, by: by || `${n} songs`, a, c, list: n ? songs(n, a + c) : null });
+  const T = {
+    recent: { name: 'Recent', items: [item('Morning drive', '', 0, 2, 42), item('Work Matters', 'Podcast', 4, 5, 0), item('The Lanterns: Golden Hour', '', 1, 1, 11), item('Radio Harbour', 'Live radio', 3, 3, 0), item('Calm evening', '', 7, 6, 28), item('News at noon', 'Live radio', 6, 4, 0)] },
+    lists: { name: 'Playlists', items: [item('Morning drive', '', 0, 2, 42), item('Family trip', '', 5, 4, 64), item('Calm evening', '', 7, 6, 28), item('Songs that Anna and Daniel both like, summer 2026', '', 2, 5, 118), item('Rock classics', '', 1, 3, 75), item('Just one', '', 3, 1, 1), item('Piano', '', 0, 6, 33), item('Sing along', '', 5, 2, 50)].map((x) => (x.by = x.list.length === 1 ? '1 song' : x.by, x)) },
+    casts: { name: 'Podcasts', fail: true, items: [item('Work Matters', '38 minutes', 4, 5, 0), item('Kitchen Talk', '24 minutes', 6, 2, 0), item('The Long Read', '51 minutes', 2, 1, 0), item('Money for Beginners', '19 minutes', 5, 6, 0)] },
+    saved: { name: 'Downloaded', items: [] } };
+  const S = { tab: 'recent', page: 0, open: null, from: 0, st: '', on: true, now: { t: 'Golden Hour', by: 'The Lanterns', a: 1, c: 1 }, q: null }, seen = new Set(['recent']); let wait;
+  const per = () => S.open ? 4 : 4;
+  function rows() { const o = S.open; return o ? [{ all: true }, ...o.list.slice(0, 10).map((s) => ({ ...s, a: o.a, c: o.c })), ...(o.list.length > 10 ? [{ rest: o.list.length - 10 }] : [])] : T[S.tab].items; }
+  function draw() {
+    const o = S.open, l = rows(), n = per(), pages = Math.ceil(l.length / n), page = l.slice(S.page * n, S.page * n + n), playing = (x) => S.now.t === x.t || S.now.of === x.t;
+    $('top').toggleAttribute('role', !o); if (!o) { $('top').setAttribute('role', 'tablist'); $('top').setAttribute('aria-label', 'Library'); }
+    put($('top'), o ? `<button type="button" class="cmb-back" data-a="back">${svg(IC.back)}Back</button><h1>${o.t}</h1>` : Object.entries(T).map(([k, t]) => `<button type="button" role="tab" data-a="tab-${k}" aria-selected="${k === S.tab}">${t.name}</button>`).join(''));
+    let h;
+    if (S.st === 'load') h = `<div class="cmb-grid" role="img" aria-label="Loading">${'<div class="cmb-bone"></div>'.repeat(4)}</div><div class="cmb-turn"></div>`;
+    else if (S.st === 'bad') h = `<div class="cmb-note"><h2>No signal here</h2><p>Your podcasts did not load. The music keeps playing.</p><button type="button" data-a="again">Try again</button></div>`;
+    else if (!l.length) h = `<div class="cmb-note"><h2>Nothing downloaded yet</h2><p>Download on your phone, and it plays here without a signal.</p><button type="button" data-a="tab-lists">Show playlists</button></div>`;
+    else {
+      const from = S.page * n, turn = pages > 1 ? `<div class="cmb-turn"><button type="button" data-a="up" aria-label="Page up"${S.page ? '' : ' aria-disabled="true"'}>${svg(IC.up)}</button><span>${S.page + 1} of ${pages}</span><button type="button" data-a="down" aria-label="Page down"${S.page < pages - 1 ? '' : ' aria-disabled="true"'}>${svg(IC.down)}</button></div>` : '';
+      h = (o ? `<div class="cmb-list">${page.map((x, i) => x.all ? `<button type="button" class="cmb-all" data-a="all">${svg(IC.play)}Play all</button>` : x.rest ? `<p class="cmb-rest">${x.rest} more songs when you park. Play all plays them too.</p>` : `<button type="button" class="${S.now.of === o.t && S.now.i === from + i - 1 ? 'is-on' : ''}" data-a="i${from + i}"><span><b>${x.t}</b><small>${x.by}</small></span>${S.now.of === o.t && S.now.i === from + i - 1 ? svg(IC.on) : ''}</button>`).join('')}</div>` : `<div class="cmb-grid">${page.map((x, i) => `<button type="button" class="${playing(x) ? 'is-on' : ''}" data-a="i${from + i}" aria-label="${x.t}, ${x.by}${x.list ? '' : ', plays at once'}">${cover(x.a, x.c)}<b>${x.t}</b><small>${x.by}</small></button>`).join('')}</div>`) + turn;
+    }
+    $('view').classList.toggle('is-all', pages < 2 && S.st !== 'load'); put($('view'), h);
+    put($('now'), `${cover(S.now.a, S.now.c)}<div><b>${S.now.t}</b><small>${S.on ? S.now.by : `${S.now.by}, paused`}</small></div><button type="button" data-a="play" aria-label="${S.on ? 'Pause' : 'Play'}">${svg(S.on ? IC.pause : IC.play)}</button><button type="button" data-a="next" aria-label="Next">${svg(IC.next)}</button>`);
+  }
+  function tab(k, again) { clearTimeout(wait); Object.assign(S, { tab: k, page: 0, open: null, st: '' }); if (!seen.has(k) || again) { S.st = 'load'; wait = setTimeout(() => { if (T[k].fail) { T[k].fail = false; S.st = 'bad'; hf.announce('No signal here. Your podcasts did not load'); } else { S.st = ''; seen.add(k); hf.announce(`${T[k].name}, ${T[k].items.length || 'nothing yet'}`); } draw(); mark('.cmb-view button'); }, k === 'saved' ? 0 : 700); } draw(); mark(`[data-a=tab-${k}]`); }
+  function play(x, of, i) { S.now = { t: x.t, by: x.by, a: x.a, c: x.c, of, i }; S.on = true; draw(); hf.announce(`Playing ${x.t}`); }
+  const song = (o, i) => play({ ...o.list[i], a: o.a, c: o.c }, o.t, i), held = () => [...T.recent.items, ...T.lists.items].find((x) => x.t === S.now.of && x.list);
+  function page(d) { const n = Math.ceil(rows().length / per()), to = Math.max(0, Math.min(n - 1, S.page + d)); if (to === S.page) return; S.page = to; draw(); hf.announce(`Page ${to + 1} of ${n}`); }
+  function back() { if (!S.open) return; S.open = null; S.page = S.from; draw(); mark('.cmb-view button'); }
+  function act(a) {
+    if (a.startsWith('tab-')) tab(a.slice(4)); else if (a === 'again') tab(S.tab, true); else if (a === 'back') back(); else if (a === 'up' || a === 'down') page(a === 'up' ? -1 : 1);
+    else if (a === 'play') { S.on = !S.on; draw(); hf.announce(S.on ? 'Playing' : 'Paused'); } else if (a === 'next') { const o = held() || T.recent.items[2]; song(o, ((S.now.i ?? -1) + 1) % o.list.length); }
+    else if (a === 'all') song(S.open, 0); else { const x = rows()[+a.slice(1)]; if (S.open) song(S.open, +a.slice(1) - 1); else if (x.list) { S.from = S.page; S.open = x; S.page = 0; draw(); hf.announce(`${x.t}, ${x.by}`); mark('.cmb-all'); } else play(x); }
+  }
+  app.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b) act(b.dataset.a); });
+  /* A swipe up or down turns a whole page, so nothing ever stops half way. */
+  let y0 = null, swiped = 0; app.addEventListener('pointerdown', (e) => { y0 = e.target.closest('.cmb-view') ? e.clientY : null; }); app.addEventListener('pointerup', (e) => { if (y0 !== null && Math.abs(e.clientY - y0) > 60) { page(e.clientY < y0 ? 1 : -1); swiped = performance.now(); } y0 = null; }); app.addEventListener('pointercancel', () => { y0 = null; }); app.addEventListener('click', (e) => { if (performance.now() - swiped < 60) { e.stopPropagation(); e.preventDefault(); } }, true); $('view').style.touchAction = 'none';
+  hf.on('voice', (t) => { const w = t.toLowerCase(), k = Object.keys(T).find((k) => w.includes(T[k].name.toLowerCase())), x = Object.values(T).flatMap((v) => v.items).find((x) => w.includes(x.t.toLowerCase().slice(0, 20))); if (x) x.list ? song(x, 0) : play(x); else if (/pause|stop/.test(w)) { S.on = true; act('play'); } else if (/next|skip/.test(w)) act('next'); else if (/back/.test(w)) back(); else if (/more|down/.test(w)) page(1); else if (k) tab(k); else if (/play/.test(w)) { S.on = false; act('play'); } else hf.announce('I did not get that. Nothing changed'); });
+  draw();
+  if (hf.preview && !hf.reducedMotion) { const seq = ['tab-lists', 'i1', 'i2', 'back', 'tab-recent']; let k = 0; setInterval(() => { if (!hf.paused) act(seq[k++ % seq.length]); }, 2600); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipt choice screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  /* What is not on the screen: which card has just paid, and the printer. */
+  .stand-in { padding: 10px 16px 24px; border-top: 2px dashed var(--text-muted); background: var(--surface-2); }
+  .stand-in p { margin: 0 0 8px; font-size: 14px; line-height: 20px; }
+  .stand-in div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stand-in button { min-height: 48px; padding: 4px; border: 2px dashed var(--text-muted); border-radius: 10px; background: var(--surface); font-size: 14px; line-height: 18px; font-weight: 600; cursor: pointer; }
+  .stand-in button[aria-pressed=true] { border: 2px solid var(--text); }
+  html[data-preview] .stand-in { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .rcs { position: relative; min-height: 0; height: 100%; overflow: hidden; display: flex; flex-direction: column; background: var(--surface); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .rcs [hidden] { display: none !important; }
+  .rcs-paid { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 26px 20px 14px; color: var(--good); font-size: 20px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums; } .rcs-paid svg { width: 28px; }
+  .rcs-body { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 14px 20px 20px; }
+  .rcs h1 { margin: 0 0 18px; font-size: 32px; line-height: 38px; font-weight: 750; letter-spacing: -.02em; text-align: center; text-wrap: balance; } .rcs h1:focus { outline: 0; }
+  .rcs p { margin: -8px 0 18px; font-size: 18px; line-height: 26px; color: var(--text-muted); text-align: center; text-wrap: balance; }
+  .rcs button { border: 0; border-radius: 18px; background: var(--surface-2); color: var(--text); font-size: 21px; line-height: 27px; font-weight: 650; cursor: pointer; touch-action: manipulation; }
+  .rcs button:active { filter: brightness(.94); }
+  .rcs .is-main { background: var(--accent); color: var(--on-accent); }
+  .rcs svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .rcs-ways { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-height: 430px; }
+  .rcs-ways button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 8px; min-height: 104px; } .rcs-ways svg { width: 46px; }
+  .rcs-ways button[disabled] { color: var(--text-muted); cursor: default; filter: none; } .rcs-ways small { font-size: 16px; line-height: 20px; font-weight: 500; }
+  .rcs-ways.is-three { grid-template-columns: repeat(3, 1fr); flex: none; } .is-three button { font-size: 18px; line-height: 22px; min-height: 108px; } .is-three svg { width: 36px; }
+  .rcs-wide { width: 100%; min-height: 72px; margin-top: 12px; }
+  .rcs-known { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px; width: 100%; min-height: 120px; padding: 16px 22px; margin-bottom: 12px; text-align: left; } .rcs-known svg { width: 44px; } .rcs-known b { display: block; font-size: 25px; line-height: 31px; } .rcs-known span span { display: block; font-size: 19px; font-weight: 500; overflow-wrap: anywhere; }
+  .rcs .rcs-link { min-height: 48px; margin-top: auto; background: none; color: var(--text); text-decoration: underline; text-underline-offset: 4px; font-size: 17px; font-weight: 550; }
+
+  /* typing */
+  .rcs-in { width: 100%; height: 66px; padding: 0 14px; border: 3px solid var(--accent); border-radius: 16px; background: var(--bg); font-size: 22px; text-align: center; user-select: text; -webkit-user-select: text; } .rcs-in:focus { outline: 0; } .rcs-in.is-bad { border-color: var(--bad); }
+  .rcs .rcs-err { margin: 8px 0 0; min-height: 26px; color: var(--bad); font-weight: 600; font-size: 17px; }
+  .rcs-kb { margin: auto -16px 12px; } .rcs-kb div { display: flex; justify-content: center; } .rcs-kb button { flex: 0 0 10%; height: 54px; padding: 3px 2px; background: none; font-size: 22px; font-weight: 550; } .rcs-kb span { display: grid; place-items: center; height: 100%; border-radius: 9px; background: var(--surface-2); } .rcs-kb button:active { filter: none; } .rcs-kb button:active span { background: var(--accent); color: var(--on-accent); }
+  .rcs-kb .w2 { flex-basis: 20%; font-size: 18px; } .rcs-kb .w15 { flex-basis: 15%; } .rcs-kb svg { width: 26px; } .rcs-kb.is-num { margin-inline: -4px; } .is-num button { flex-basis: 33.33%; height: 62px; padding: 4px; font-size: 27px; }
+  .rcs-go { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; } .rcs-go button { min-height: 64px; }
+
+  .rcs-end { flex: 1; display: grid; align-content: center; justify-items: center; } .rcs-end > svg { width: 128px; margin-bottom: 26px; color: var(--accent); } .rcs-end p { margin-top: -6px; font-size: 20px; line-height: 28px; overflow-wrap: anywhere; }
+</style>
+<main class="rcs" id="rcs"><div class="rcs-paid"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.500 12.500 3 3 6-6.500"/></svg>Paid $42.50</div><div class="rcs-body" id="rcs-body"></div></main>
+<script>
+(() => {
+  const root = document.getElementById('rcs'), body = document.getElementById('rcs-body');
+  const I = { email: '<path d="M3 5.500h18v13H3zM3.500 6l8.500 7 8.500-7"/>', text: '<path d="M4 4.500h16v11.500h-9L6.500 20v-4H4zM8.500 10.300h.01M12 10.300h.01M15.500 10.300h.01"/>', print: '<path d="M6 2.500h12v19l-2-1.500-2 1.500-2-1.500-2 1.500-2-1.500-2 1.500zM9 7.500h6M9 11.500h6"/>', none: '<circle cx="12" cy="12" r="9"/><path d="M5.800 5.800l12.400 12.400"/>', del: '<path d="M8 5h13v14H8l-6-7zM12 9.500l5 5M17 9.500l-5 5"/>' };
+  const svg = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`, esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt()};`);
+  /* A saved address is never shown in full: the next person in the queue can read this screen. */
+  const mask = (s) => s.includes('@') ? s[0] + '•••@' + s.split('@')[1] : '••• ' + s.replace(/\D/g, '').slice(-3);
+  let known = 'maria.lopez@example.com', paper = true, at = '', kind = '', val = '', timer = 0, swapped = -1e9, touched = performance.now();
+  const way = (k, label) => k === 'print' && !paper ? `<button type="button" disabled>${svg(k)}<span>Print<br><small>Out of paper</small></span></button>` : `<button type="button" data-a="${k}">${svg(k)}<span>${label}</span></button>`;
+
+  function draw(next, html) {
+    clearTimeout(timer); at = next; swapped = touched = performance.now(); body.innerHTML = html;
+    const h = body.querySelector('h1'); hf.announce([...body.querySelectorAll('h1, h1 + p')].map((e) => e.textContent).join(' '));
+    if (!hf.preview) (body.querySelector('input') || h).focus({ preventScroll: true });
+  }
+  function ask() {
+    val = '';
+    draw('ask', known
+      ? `<h1 tabindex="-1">Your receipt?</h1><button type="button" class="is-main rcs-known" data-a="known">${svg('email')}<span><b>Email it</b><span>${esc(mask(known))}</span></span></button><div class="rcs-ways is-three">${way('email', 'Other email')}${way('text', 'Text')}${way('print', 'Print')}</div><button type="button" class="rcs-wide" data-a="none">No receipt</button><button type="button" class="rcs-link" data-a="forget">Forget my email</button>`
+      : `<h1 tabindex="-1">How do you want your receipt?</h1><div class="rcs-ways">${way('email', 'Email')}${way('text', 'Text')}${way('print', 'Print')}${way('none', 'No receipt')}</div>`);
+  }
+  const k = (t, c = '', v = t, l = '') => `<button type="button" tabindex="-1" class="${c}" data-k="${v}"${l ? ` aria-label="${l}"` : ''}><span>${t}</span></button>`, line = (s) => [...s].map((x) => k(x)).join('');
+  function type(what) {
+    kind = what; val = ''; const mail = what === 'email';
+    draw('type', `<h1 tabindex="-1">${mail ? 'Your email' : 'Your mobile number'}</h1><input class="rcs-in" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="${mail ? 80 : 16}" aria-label="${mail ? 'Your email' : 'Your mobile number'}" aria-describedby="rcs-err"><p class="rcs-err" id="rcs-err" role="alert"></p>
+      <div class="rcs-kb ${mail ? '' : 'is-num'}">${mail ? `<div>${line('1234567890')}</div><div>${line('qwertyuiop')}</div><div>${line('asdfghjkl')}</div><div>${line('zxcvbnm')}${k(svg('del'), 'w2', 'del', 'Delete')}</div><div>${k('@', 'w2')}${k('.')}${k('-')}${k('_')}${k('.com', 'w2')}</div>` : `<div>${line('123')}</div><div>${line('456')}</div><div>${line('789')}</div><div>${k('+')}${k('0')}${k(svg('del'), '', 'del', 'Delete')}</div>`}</div>
+      <div class="rcs-go"><button type="button" data-a="back">Back</button><button type="button" class="is-main" data-a="send">Send receipt</button></div>`);
+  }
+  function put(c) {
+    const i = body.querySelector('input'); val = c === 'del' ? i.value.slice(0, -1) : (i.value + c).slice(0, i.maxLength);
+    i.value = val; i.scrollLeft = 1e4; wrong('');
+  }
+  function wrong(t) { const p = body.querySelector('.rcs-err'); if (p) { p.textContent = t; body.querySelector('input').classList.toggle('is-bad', !!t); if (t && !hf.preview) body.querySelector('input').focus({ preventScroll: true }); } }
+  function send() {
+    val = body.querySelector('input').value.trim();
+    if (kind === 'email' && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(val)) return wrong(!val ? 'Type your email first.' : !val.includes('@') ? 'The @ is missing.' : 'The end is missing, such as .com');
+    if (kind === 'text' && val.replace(/\D/g, '').length < 8) return wrong(val ? 'This number is too short.' : 'Type your number first.');
+    if (kind === 'email') known = val;
+    end(kind, val);
+  }
+  /* The receipt is on its way, not delivered: the terminal cannot know that. */
+  function end(how, to) {
+    const words = { email: ['On its way', `To ${esc(mask(to || ''))}`], text: ['On its way', `To ${esc(mask(to || ''))}`], print: ['Take your receipt', 'It is at the top of the terminal.'], none: ['Thank you', 'No receipt was printed.'] }[how];
+    draw('end', `<div class="rcs-end">${svg(how)}<h1 tabindex="-1">${words[0]}</h1><p>${words[1]}</p></div>${(how === 'email' || how === 'text') ? '<button type="button" class="rcs-wide" data-a="again">Wrong address? Change it</button>' : ''}`);
+    if (how === 'text') { const b = body.querySelector('[data-a=again]'); if (b) b.textContent = 'Wrong number? Change it'; }
+    if (!hf.preview) timer = setTimeout(ask, 8000);
+  }
+  const ACT = { known: () => { kind = 'email'; end('email', known); }, email: () => type('email'), text: () => type('text'), print: () => end('print'), none: () => end('none'), back: ask, send, again: () => type(kind), forget: () => { known = ''; ask(); hf.announce('Your email is forgotten. How do you want your receipt?'); } };
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.k) return put(b.dataset.k);
+    if (e.detail && performance.now() - swapped < 400) return; /* the second half of a double press */
+    ACT[b.dataset.a]?.();
+  });
+  root.addEventListener('mousedown', (e) => { if (e.target.closest('.rcs-kb')) e.preventDefault(); }); /* keep the cursor in the box */
+  root.addEventListener('input', () => wrong(''));
+  addEventListener('keydown', (e) => { touched = performance.now(); if (e.key === 'Escape' && at === 'type') ask(); if (e.key === 'Enter' && e.target.matches?.('.rcs-in')) send(); });
+  addEventListener('pointerdown', () => { touched = performance.now(); }, true);
+  /* A customer who walks off has said no receipt. */
+  setInterval(() => { if (hf.preview || hf.paused) touched = performance.now(); if (['ask', 'type'].includes(at) && performance.now() - touched > 45000) end('none'); }, 500);
+  /* The terminal reports here: { known: address linked to this card or "", paper: false when the roll is empty }. */
+  root.addEventListener('rcs-paid', (e) => { known = e.detail.known; paper = e.detail.paper; ask(); });
+  if (hf.preview) known = '';
+  ask();
+
+  if (hf.preview && !hf.reducedMotion) {
+    let loop, n = 0; const step = () => { n = (n + 1) % 3; if (!n) known = ''; else known = 'maria.lopez@example.com'; n === 2 ? end('email', known) : ask(); };
+    const run = () => { clearInterval(loop); loop = setInterval(step, 3400); };
+    hf.on('pause', () => clearInterval(loop)); hf.on('resume', run); if (!hf.paused) run();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+<aside class="stand-in" aria-label="Stand-in for the card and the printer">
+  <p>Who has just paid, for trying it here</p>
+  <div><button type="button" data-n="maria.lopez@example.com" aria-pressed="true">Has paid here before</button><button type="button" data-n="" aria-pressed="false">New customer</button><button type="button" data-n="" data-p="0" aria-pressed="false">Printer has no paper</button></div>
+</aside>
+<script>
+  const btns = document.querySelectorAll('.stand-in button');
+  btns.forEach((b) => { b.onclick = () => { btns.forEach((x) => x.setAttribute('aria-pressed', x === b)); document.getElementById('rcs').dispatchEvent(new CustomEvent('rcs-paid', { detail: { known: b.dataset.n, paper: !b.dataset.p } })); }; });
+</script>
+</body>
+</html>

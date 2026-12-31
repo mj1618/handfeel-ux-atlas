@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV error screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Only for this demo: choose between the ways. */
+  body { overflow: hidden; }
+  .demo-ways { position: fixed; right: 64px; top: 36px; z-index: 5; display: flex; gap: 4px; padding: 5px; border-radius: 14px; background: var(--bg); box-shadow: 0 0 0 1px var(--border); }
+  .demo-ways button { height: 50px; padding: 0 20px; border: 0; border-radius: 10px; background: none; color: var(--text-muted); font-size: 24px; cursor: pointer; white-space: nowrap; }
+  .demo-ways [aria-pressed=true] { background: var(--surface-2); color: var(--text); font-weight: 650; }
+  .demo-ways button:focus-visible { outline: 0; background: var(--accent); color: var(--on-accent); }
+  body:has(.demo-ways button:focus-visible) main { opacity: .55; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tes { position: relative; height: 100%; min-height: 720px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 28px; line-height: 38px; user-select: none; -webkit-user-select: none; }
+  .tes [hidden] { display: none !important; }
+  .tes-film, .tes-film svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* The film stays where it stopped, faint at the right: this is the same place, and nothing is lost. */
+  .tes.is-wrong .tes-film { left: 45%; width: 55%; -webkit-mask: linear-gradient(90deg, transparent, #000 60%); mask: linear-gradient(90deg, transparent, #000 60%); opacity: .5; }
+  .tes-say { position: absolute; left: 64px; top: 176px; width: 740px; }
+  .tes-say > svg { display: block; width: 72px; height: 72px; margin-bottom: 26px; fill: none; stroke: var(--bad); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tes h1 { margin: 0 0 16px; font-family: var(--font-display); font-size: 54px; line-height: 62px; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+  .tes p { margin: 0; max-width: 640px; } .tes-kept { margin-top: 6px !important; color: var(--text-muted); }
+  .tes-btns { display: flex; gap: 20px; margin-top: 40px; min-height: 80px; align-items: center; }
+  .tes-btns button { height: 80px; padding: 0 36px; border: 0; border-radius: 14px; background: var(--surface-2); color: var(--text); font-size: 30px; font-weight: 650; cursor: pointer; }
+  .tes-btns button.is-on { background: var(--accent); color: var(--on-accent); transform: scale(1.05); box-shadow: 0 0 0 5px var(--bg), 0 0 0 9px var(--accent); } .tes-btns button.is-on + button { margin-left: 8px; }
+  .tes-btns button:focus-visible { outline: 0; }   /* filled, larger and ringed */
+  .tes-kept span { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tes-code { position: absolute; left: 64px; bottom: 44px; font-size: 24px; line-height: 32px; color: var(--text-muted); } .tes-code b { color: var(--text); font-family: var(--font-mono); letter-spacing: .04em; }
+  .tes-spin { width: 52px; height: 52px; border-radius: 50%; border: 6px solid var(--surface-2); border-top-color: var(--accent); animation: tes-turn 900ms linear infinite; } @keyframes tes-turn { to { transform: rotate(1turn); } }
+  .tes-now { position: absolute; left: 64px; right: 64px; bottom: 44px; padding: 22px 30px 28px; border-radius: 18px; background: var(--bg); } .tes-now div { display: flex; justify-content: space-between; margin-bottom: 16px; } .tes-now span { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .tes-now i { display: block; height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--accent) var(--p), var(--surface-2) 0); }
+  @media (prefers-reduced-motion: reduce) { .tes-spin { animation-duration: 3s; } .tes-btns button.is-on { transform: none; } }
+</style>
+<main class="tes" id="tes"><div class="tes-film" id="tes-film"></div><section id="tes-body"></section></main>
+<script>
+(() => {
+  /* Film pictures: one drawing around a horizon at 0,0, so that it fits a wide card, a tall poster and the whole screen. */
+  let gid = 0;
+  const PAL = [['#1f3355', '#6f8fb5', '#48648a', '#1b2a44', '#0e1626', '#ffd98a'], ['#d9713f', '#f6c98a', '#a8565a', '#5c3350', '#2c1b33', '#fff0cf'], ['#5f9fc0', '#d5e9ea', '#5d93a6', '#2b6379', '#163b4c', '#fffbe8'], ['#2b2350', '#8a5a9a', '#5a3f7c', '#2f2352', '#170f2e', '#ffc7a0'], ['#3d7a68', '#cfe3b4', '#5b9a7c', '#28604f', '#12352d', '#fff3c4'], ['#7c8a96', '#cdd4d6', '#8494a0', '#47565f', '#20292f', '#ffe2a6']];
+  const each = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  function art(k, W, H) {
+    const [s1, s2, far, near, dark, lite] = PAL[k % PAL.length], g = 'g' + (++gid), box = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+    const hill = (y, a, c, p = 0) => `<path d="M-900 400V${y}${each(19, (i) => `Q${-850 + i * 100} ${y + (i % 2 ? a : -a) + p} ${-800 + i * 100} ${y}`)}V400z" fill="${c}"/>`;
+    const pine = (x, y, h, c) => `<path d="M${x} ${y - h}l${h * .22} ${h * .42}h-${h * .1}l${h * .2} ${h * .5}h-${h * .64}l${h * .2} -${h * .5}h-${h * .1}z" fill="${c}"/>`;
+    const man = (x, y, h, c) => `<circle cx="${x}" cy="${y - h * .88}" r="${h * .12}" fill="${c}"/><path d="M${x - h * .17} ${y}v-${h * .56}q0-${h * .18} ${h * .17}-${h * .18}t${h * .17} ${h * .18}v${h * .56}z" fill="${c}"/>`;
+    const S = [
+      () => each(7, (i) => `<path d="M${-480 + i * 150} 10l${90 + i % 3 * 14}-${100 + (i * 37) % 60} ${90 + i % 2 * 20} ${100 + (i * 37) % 60}z" fill="${i % 2 ? far : near}"/><path d="M${-480 + i * 150 + (90 + i % 3 * 14) * .72} ${10 - (100 + (i * 37) % 60) * .72}l${(90 + i % 3 * 14) * .28}-${(100 + (i * 37) % 60) * .28} 26 30-14 8-12-10-10 12z" fill="${lite}"/>`) + box(-900, 6, 1800, 400, near) + each(9, (i) => box(-300 + i * 71, 22 + i % 3 * 16, 44, 2.5, far)),
+      () => each(22, (i) => { const h = 50 + (i * 47) % 90, x = -480 + i * 44; return box(x, 20 - h, 38, h + 400, i % 3 ? near : dark) + each(8, (n) => (i + n) % 3 ? box(x + 6 + n % 2 * 15, 28 - h + (n >> 1) * 15, 8, 8, lite) : ''); }) + box(-900, 40, 1800, 400, dark),
+      () => box(-900, 0, 1800, 400, near) + each(12, (i) => box(-330 + i * 57, 14 + i % 4 * 15, 40, 2.5, far)) + `<path d="M-52 10h108l-18 26h-74z" fill="${dark}"/><path d="M4-96V4h-54z" fill="${lite}"/><path d="M10-80V4h42z" fill="${s2}"/>`,
+      () => hill(-6, 26, far) + hill(14, 14, near) + `<path d="M-14 8h28l110 400h-248z" fill="${dark}"/>` + each(4, (i) => box(-2 - i, 22 + i * 26, 4 + i * 2, 12 + i * 3, lite)) + `<path d="M-46 44q4-34 14-36h64q10 2 14 36v26h-92z" fill="#b8433a"/><path d="M-32 40l6-24h52l6 24z" fill="${s2}"/>` + box(-42, 48, 16, 8, lite) + box(26, 48, 16, 8, lite),
+      () => each(15, (i) => pine(-420 + i * 60, 14, 90 + (i * 31) % 50, far)) + hill(14, 6, near) + each(12, (i) => Math.abs(-440 + i * 80) > 80 ? pine(-440 + i * 80, 46, 130 + (i * 23) % 40, dark) : '') + `<path d="M-58 -10l58-40 58 40z" fill="${dark}"/>` + box(-46, -10, 92, 50, '#7a4a35') + box(-30, 2, 22, 20, lite) + box(12, -2, 20, 42, dark),
+      () => hill(8, 22, far) + hill(34, 10, near) + man(-26, 62, 118, dark) + man(34, 62, 104, '#7d2f3a') + box(-900, 60, 1800, 400, dark),
+      () => box(-900, 4, 1800, 400, near) + `<path d="M14-104L620-180v130z" fill="${lite}" opacity=".45"/><path d="M-80 30q90-44 180 0v300H-80z" fill="${dark}"/><path d="M-16 14l8-104h24l8 104z" fill="#f2efe8"/><path d="M-13-28h34l3 24h-40z" fill="#b8433a"/>` + box(-10, -110, 28, 20, lite) + `<path d="M-14-110l18-16 18 16z" fill="#b8433a"/>`,
+      () => hill(-10, 30, far) + each(14, (i) => `<path d="M${-460 + i * 70} 26h60v90h-12v-40a18 18 0 0 0-36 0v40h-12z" fill="${near}"/>`) + box(-900, 20, 1800, 10, near) + each(9, (i) => box(-420 + i * 72, -22, 68, 40, i === 5 ? dark : '#b8433a') + each(3, (n) => box(-413 + i * 72 + n * 20, -14, 14, 14, lite))) + box(-900, 112, 1800, 400, dark),
+      () => each(11, (i) => { const h = 74 + (i * 29) % 40, x = -430 + i * 78, c = ['#b8543f', '#d9a441', '#5f8a7a', '#cfc3ad', '#7b5f86'][i % 5]; return `<path d="M${x} 40V${40 - h}l38-26 38 26v${h}z" fill="${c}"/>` + each(4, (n) => box(x + 13 + n % 2 * 30, 52 - h + (n >> 1) * 32, 18, 22, (i + n) % 3 ? dark : lite)); }) + box(-900, 38, 1800, 400, near) + box(-900, 38, 1800, 5, dark),
+      () => each(60, (i) => `<circle cx="${-470 + i % 20 * 50 + (i % 3) * 9}" cy="${-52 + (i / 20 | 0) * 17}" r="7" fill="${[far, lite, '#b8433a', s2][(i * 7) % 4]}"/>`) + box(-900, 6, 1800, 400, '#3c8a4a') + each(6, (i) => box(-480 + i * 180, 6, 90, 400, '#4b9a57')) + box(-900, 24, 1800, 3, '#fff') + man(-40, 74, 92, '#b8433a') + man(52, 66, 84, '#24447a') + `<circle cx="4" cy="72" r="9" fill="#fff"/>`,
+    ];
+    return `<svg viewBox="${-W / 2} ${-H * .62} ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s1}"/><stop offset="1" stop-color="${s2}"/></linearGradient></defs><rect x="-900" y="${-H * .62}" width="1800" height="${H * .62 + 30}" fill="url(#${g})"/><circle cx="${70 - (k * 53) % 150}" cy="${-H * .4}" r="${15 + k % 3 * 4}" fill="${lite}"/>${S[k % 10]()}</svg>`;
+  }
+  const root = document.getElementById('tes'), body = document.getElementById('tes-body');
+  const ICON = {
+    wifi: '<path d="M2 8.5a15 15 0 0 1 5-3M22 8.5a15 15 0 0 0-9-3.900M5.5 12.5a10 10 0 0 1 4-2.300M18.5 12.5a10 10 0 0 0-2-1.400M9 16.200a5 5 0 0 1 6 0M12 20h.01M3 2l18 20"/>',
+    cloud: '<path d="M7 18a4.5 4.5 0 0 1-.500-9A6 6 0 0 1 18 8.5a4.5 4.5 0 0 1 1 9.300M12 11v5M12 20h.01"/>',
+    film: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 9.5l5 5M14 9.5l-5 5"/>',
+  };
+  /* One entry for each cause. "retry" only where trying again can help. */
+  const WHY = {
+    net: { icon: 'wifi', title: 'No internet connection', say: 'The TV lost its Wi-Fi.', code: 'N-204', retry: 15,
+      again: { title: 'Still no internet', say: 'Turn your Wi-Fi box off, wait 10 seconds and turn it on again.' } },
+    ours: { icon: 'cloud', title: 'We can’t play this right now', say: 'The fault is on our side, not in your TV. Other films still work.', code: 'S-503', retry: 0,
+      again: { title: 'It still does not play', say: 'We are working on it. Try again in a few minutes, or watch something else.' } },
+    gone: { icon: 'film', title: 'Night Train is no longer here', say: 'It left our films on 30 December, so trying again will not help.', code: 'F-410', gone: true },
+  };
+  let why = 'net', phase = 'wrong', tries = 0, left = 15, min = 42, run = 0, on = 0;
+  const btns = () => [...body.querySelectorAll('button')], keep = () => `Your place in the film, ${min} min, is kept.${phase === 'wrong' && left ? ` <span id="tes-left">Next try in ${left} s.</span>` : ''}`;
+  function aim(i) { on = i; btns().forEach((b, n) => b.classList.toggle('is-on', n === i)); if (!hf.preview && btns()[i] && !document.activeElement?.closest('.demo-ways') && document.activeElement !== btns()[i]) btns()[i].focus({ preventScroll: true }); }
+  function page(o) {
+    body.innerHTML = `<div class="tes-say">${o.spin ? '<div class="tes-spin" style="margin-bottom:46px"></div>' : o.icon ? `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[o.icon]}</svg>` : ''}<h1>${o.title}</h1><p>${o.say || ''}</p>${o.kept ? `<p class="tes-kept">${o.kept}</p>` : ''}<div class="tes-btns">${o.buttons.map(([t]) => `<button type="button">${t}</button>`).join('')}</div></div>${o.code ? `<p class="tes-code">Calling for help? Say the code <b>${o.code}</b></p>` : ''}`;
+    btns().forEach((b, i) => { b.onclick = o.buttons[i][1]; b.onfocus = () => aim(i); }); aim(0);
+    hf.announce([o.title, o.say, o.kept].filter(Boolean).join('. ').replace(/<[^>]+>/g, '').replace(/([.…])\./g, '$1'));
+  }
+  function go(p) {
+    phase = p; run = 0; const w = WHY[why], g = tries && w.again ? w.again : w;
+    root.className = 'tes' + (p === 'play' ? '' : ' is-wrong'); document.getElementById('tes-film').innerHTML = art(7, 420, 236);
+    if (p === 'wrong') {
+      left = w.retry; const retry = ['Try again', () => go('try')], out = ['Other films', () => go('films')];
+      page({ ...g, icon: w.icon, code: w.code, kept: w.gone ? '' : keep(), buttons: w.gone ? [out] : [retry, out] });
+    }
+    if (p === 'try') page({ spin: true, title: 'Trying again…', say: keep(), buttons: [['Stop', () => go('films')]] });
+    if (p === 'films') page({ title: why === 'gone' ? 'Something like it' : 'Night Train', say: why === 'gone' ? 'The Last Ferry. A captain, one passenger and a long night at sea.' : `A night guard finds a passenger who was never on the list. You stopped at ${min} min.`, buttons: [[why === 'gone' ? 'Play The Last Ferry' : `Go on from ${min} min`, () => go(why === 'gone' ? 'play' : 'try')]] });
+    if (p === 'play') { const name = why === 'gone' ? 'The Last Ferry' : 'Night Train', m = why === 'gone' ? 0 : min; if (why === 'gone') document.getElementById('tes-film').innerHTML = art(2, 420, 236);
+      body.innerHTML = `<div class="tes-now"><div><b>${name}</b><span>${m} of 104 min</span></div><i style="--p:${m / 1.04}%"></i></div>`; document.activeElement?.closest('.tes')?.blur(); hf.announce(`${name} plays from ${m} min`); }
+  }
+  /* The TV also tries by itself. The seconds are on the screen, and moving the ring stops the clock. */
+  setInterval(() => {
+    if (hf.paused) return;
+    if (phase === 'wrong' && left > 0) { left--; if (!left) { if (hf.preview) left = 15; else return go('try'); } body.querySelector('#tes-left').textContent = `Next try in ${left} s.`; }
+    if (phase === 'try' && ++run >= 2) { tries++; go(tries >= 2 ? 'play' : 'wrong'); if (phase === 'play') tries = 0; }
+  }, 1000);
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || document.activeElement?.closest('.demo-ways')) return;
+    const k = e.key, b = btns(); if (!/^(Arrow|Enter$|Escape$)/.test(k)) return; e.preventDefault();
+    if (k === 'ArrowUp') root.dispatchEvent(new CustomEvent('edge'));
+    if (k === 'ArrowLeft' || k === 'ArrowRight') { if (b.length > 1) { if (left) { left = 0; body.querySelector('#tes-left').textContent = ''; } aim(k === 'ArrowRight' ? 1 : 0); } }
+    if (k === 'Escape') { if (phase !== 'films') go('films'); }
+    if (k === 'Enter' && !e.repeat && b[on]) b[on].click();
+  });
+  root.enter = () => { document.activeElement?.blur(); if (btns().length) aim(on); };
+  root.show = (w) => { why = w; tries = 0; go('wrong'); };
+  go('wrong');
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="demo-ways" role="group" aria-label="What went wrong" id="ways" data-for="tes"><button type="button" data-w="net" aria-pressed="true">No internet</button><button type="button" data-w="ours" aria-pressed="false">Our fault</button><button type="button" data-w="gone" aria-pressed="false">Film removed</button></div>
+<script>
+(() => {   // the demo switch: arrows at the edge of the component reach it, and lead back
+  const box = document.getElementById('ways'), root = document.getElementById(box.dataset.for), all = [...box.querySelectorAll('button')];
+  if (hf.preview) { box.remove(); return; }
+  all.forEach((b) => { b.onclick = () => { all.forEach((o) => o.setAttribute('aria-pressed', o === b)); root.show(b.dataset.w); }; });
+  root.addEventListener('edge', () => all.find((b) => b.getAttribute('aria-pressed') === 'true').focus());
+  addEventListener('keydown', (e) => {
+    const i = all.indexOf(document.activeElement); if (i < 0) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); e.stopImmediatePropagation(); all[Math.max(0, Math.min(all.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1)))].focus(); }
+    else if (/^(ArrowUp|ArrowDown|Escape)$/.test(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); root.enter(); }
+    else if (e.key === 'Enter' || e.key === ' ') e.stopImmediatePropagation();
+  }, true);
+})();
+</script>
+</body>
+</html>

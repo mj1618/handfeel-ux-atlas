@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch smart stack</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .wss { position: relative; width: 100%; height: 100%; min-height: 248px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 15px; line-height: 18px; user-select: none; -webkit-user-select: none; touch-action: none; }
+  .wss [hidden] { display: none !important; }
+  .wss button { border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: none; }
+  .wss :focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .wss svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+  .wss-face { position: absolute; inset: 0 0 auto; height: 142px; padding-top: 22px; text-align: center; width: 100%; color: var(--text-muted); } .wss-face b { display: block; font-size: 76px; line-height: 80px; font-weight: 600; letter-spacing: -.045em; color: var(--text); font-variant-numeric: tabular-nums; }
+  .wss-top { position: absolute; inset: 0 0 auto; height: 34px; padding: 9px 20px 0; display: flex; justify-content: space-between; font-weight: 650; pointer-events: none; }
+  .wss-item { position: absolute; left: 8px; right: 8px; top: 0; height: 90px; border-radius: 20px; background: var(--surface-2); box-shadow: 0 0 0 1px var(--border); transition: transform .34s var(--ease-out), opacity .25s; transform-origin: 50% 0; overflow: hidden; }
+  .held .wss-item { transition: none; }
+  .wss .wss-open { position: absolute; inset: 0; width: 100%; padding: 3px 12px; display: flex; flex-direction: column; justify-content: center; text-align: left; border-radius: inherit; } .has-act .wss-open { padding-right: 62px; }
+  .wss-item small { display: flex; align-items: center; gap: 5px; font-size: 13px; line-height: 16px; font-weight: 650; color: var(--text-muted); } .wss-item small svg { width: 14px; height: 14px; }
+  .wss-item b { font-size: 21px; line-height: 24px; letter-spacing: -.015em; font-variant-numeric: tabular-nums; margin-top: 1px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; } .has-act b { font-size: 19px; line-height: 21px; } .wss-item em { font-style: normal; font-size: 14px; line-height: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .wss-item.now { background: var(--accent); color: var(--on-accent); box-shadow: none; } .wss-item.now small { color: inherit; }
+  .wss .wss-act { position: absolute; right: 10px; top: 21px; width: 48px; height: 48px; border-radius: 24px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-weight: 700; font-size: 14px; } .now .wss-act.wss-act { background: var(--on-accent); color: var(--accent); }
+  .wss-item.edit { height: 48px; border-radius: 24px; } .wss .edit button { border-radius: inherit; width: 100%; height: 100%; font-weight: 650; font-size: 16px; }
+  .wss-view { position: absolute; inset: 0; z-index: 99; background: var(--bg); padding: 4px 8px 14px; overflow: hidden auto; scrollbar-width: none; } .wss-view::-webkit-scrollbar { display: none; }
+  .wss .wss-back { position: sticky; top: -4px; z-index: 1; width: 100%; height: 40px; padding: 0 10px; text-align: left; font-size: 16px; font-weight: 650; color: var(--accent); background: var(--bg); }
+  .wss-big { padding: 34px 10px 0; } .wss-big b { display: block; font-size: 27px; line-height: 31px; letter-spacing: -.02em; overflow-wrap: anywhere; } .wss-big p { margin: 6px 0 0; font-size: 17px; line-height: 21px; color: var(--text-muted); }
+  .wss-row { display: grid; grid-template-columns: 1fr 44px 44px; align-items: center; height: 48px; margin-bottom: 4px; padding-left: 12px; border-radius: 16px; background: var(--surface-2); font-size: 16px; font-weight: 600; } .wss-row button { height: 48px; display: grid; place-items: center; border-radius: 16px; } .wss-row [aria-pressed=true] { color: var(--accent); } .wss-row [aria-pressed=true] svg { fill: currentColor; } .wss-row .add { grid-column: 3; } .wss-view h3 { margin: 10px 10px 5px; font-size: 14px; color: var(--text-muted); }
+  @media (prefers-reduced-motion: reduce) { .wss * { transition: none !important; } }
+</style>
+<main class="wss" id="wss">
+  <button class="wss-face"><b></b><span></span></button>
+  <div class="wss-top"><span>Thu 31</span><time></time></div>
+  <div class="wss-pile"></div>
+  <section class="wss-view" role="dialog" hidden></section>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('wss'), $ = (s) => app.querySelector(s), face = $('.wss-face'), top = $('.wss-top'), pile = $('.wss-pile'), view = $('.wss-view');
+  const I = { cal: '<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>', box: '<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>', rain: '<path d="M7 14a4 4 0 0 1 .5-8 5 5 0 0 1 9.300 1.500A3.300 3.300 0 0 1 17 14zM8 18v2M12 17v3M16 18v2"/>', task: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>', timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2.500h6"/>', bus: '<rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M8 18v3M16 18v3"/>', walk: '<path d="M4 16l4-8 4 6 3-9 5 11"/>', alarm: '<circle cx="12" cy="13" r="7.500"/><path d="M12 9v4l3 2M3.500 6l3-3M20.500 6l-3-3"/>', pin: '<path d="M8 3h8l-1 7 3 4H6l3-4zM12 14v7"/>', plus: '<path d="M12 5v14M5 12h14"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', ok: '<path d="M5 13l5 5 9-11"/>' };
+  const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+  /* What matters now comes first, so each part of the day has its own order. */
+  const parts = [{ time: '7:40', order: ['bus', 'rain', 'task', 'meet', 'timer', 'steps', 'parcel', 'alarm'] }, { time: '2:50', order: ['meet', 'parcel', 'task', 'rain', 'timer', 'steps', 'bus', 'alarm'] }, { time: '5:20', order: ['bus', 'rain', 'parcel', 'steps', 'task', 'timer', 'meet', 'alarm'] }, { time: '9:30', order: ['alarm', 'steps', 'meet', 'rain', 'task', 'timer', 'bus', 'parcel'] }];
+  const all = {
+    meet: ['Calendar', 'cal', [['Team meeting', '9:00, Room 2'], ['Team meeting', 'In 10 min, Room 2'], ['Nothing more today', 'Tomorrow 9:00, Room 2'], ['Quarterly planning with the Riverside warehouse team', 'Tomorrow 9:00, Room 2']]],
+    parcel: ['Parcel', 'box', [['Arrives today', '2 to 4 pm'], ['2 stops away', 'Printer paper'], ['Delivered 3:05', 'At the front desk'], ['Delivered 3:05', 'At the front desk']]],
+    rain: ['Weather', 'rain', [['Dry until 5 pm', '6°, cloudy'], ['Rain from 5 pm', '9°, cloudy'], ['Rain until 8 pm', '8°, take a coat'], ['Dry tonight', '4°, clear']]],
+    task: ['Tasks', 'task', [['Call Harbour Bakery', '3 left today'], ['Call Harbour Bakery', '3 left today'], ['Send invoice 1042', '2 left today'], ['Send invoice 1042', '2 left today']]],
+    bus: ['Bus 24', 'bus', [['Leaves in 12 min', 'Mill Road, on time'], ['Every 15 min', 'Station Square'], ['Leaves in 6 min', 'Station Square, on time'], ['Every 30 min', 'Station Square']]],
+    steps: ['Steps', 'walk', [['410', 'of 8,000'], ['6,240', 'of 8,000'], ['7,180', '820 to go'], ['8,320', 'Goal met']]],
+    alarm: ['Alarm', 'alarm', [['Off today', 'Next: tomorrow 6:45'], ['Tomorrow 6:45', 'Weekdays'], ['Tomorrow 6:45', 'Weekdays'], ['Tomorrow 6:45', '9 hours from now']]],
+    timer: ['Timer', 'timer', null],
+  };
+  const H = 96, TOP = 38, PEEK = 148;
+  let part = 1, pos = 0, pinned = [], hidden = [], end = 0, over = false, done = false, calm = 0, keys = false, mode = '', from = 0;
+  const els = {};
+  for (const k in all) { const el = els[k] = document.createElement('div'); el.className = 'wss-item'; el.innerHTML = '<button class="wss-open"><small></small><b></b><em></em></button>'; el.dataset.k = k; pile.append(el); }
+  for (const k of ['timer', 'task']) { const b = document.createElement('button'); b.className = 'wss-act'; els[k].append(b); els[k].classList.add('has-act'); }
+  const edit = document.createElement('div'); edit.className = 'wss-item edit'; edit.innerHTML = '<button>Edit stack</button>'; pile.append(edit);
+  const left = () => Math.max(0, Math.ceil((end - Date.now()) / 1000));
+  const order = () => { const live = end ? ['timer'] : [], rest = parts[part].order.filter((k) => !live.includes(k) && !pinned.includes(k)); return [...live, ...pinned.filter((k) => !live.includes(k)), ...rest].filter((k) => !hidden.includes(k) || live.includes(k)); };
+  const max = () => Math.max(1, order().length);
+  const facts = (k) => k === 'timer' ? (over ? ['Time is up', '3 minute timer'] : end ? [`${Math.floor(left() / 60)}:${String(left() % 60).padStart(2, '0')}`, 'left'] : ['3 minutes', 'Ready']) : k === 'task' && done ? (part < 2 ? ['Send invoice 1042', '2 left today'] : ['Order printer paper', '1 left today']) : all[k][2][part];
+  function draw() {
+    face.firstElementChild.textContent = parts[part].time; face.lastElementChild.textContent = 'Thursday 31 December'; face.setAttribute('aria-label', `${parts[part].time}. Move on to later today`); $('.wss-top time').textContent = parts[part].time;
+    for (const k in all) { const el = els[k], f = facts(k), set = (s, v) => { const n = el.querySelector(s); if (n.innerHTML !== v) n.innerHTML = v; }; set('small', icon(pinned.includes(k) ? 'pin' : all[k][1]) + all[k][0]); set('b', f[0]); set('em', f[1]); }
+    els.timer.classList.toggle('now', !!end); const a = els.timer.querySelector('.wss-act'), say = over ? 'OK' : end ? 'Stop' : 'Start'; if (a.textContent !== say) { a.textContent = say; a.setAttribute('aria-label', say + ' timer'); }
+    const t = els.task.querySelector('.wss-act'); if (!t.firstChild) { t.innerHTML = icon('ok'); } t.setAttribute('aria-label', 'Done: ' + facts('task')[0]);
+    edit.firstChild.textContent = order().length ? 'Edit stack' : 'Add widgets';
+    place();
+  }
+  /* pos 0 is the watch face, pos 1 has the first widget at the top, and so on. Widgets that leave sink back behind the next one. */
+  function place() {
+    const list = order(), base = pos < 1 ? PEEK + (TOP - PEEK) * Math.max(-.2, pos) : TOP - (pos - 1) * H;
+    [...Object.keys(all).map((k) => [els[k], list.indexOf(k)]), [edit, list.length]].forEach(([el, i]) => {
+      const y = base + i * H, gone = Math.max(0, Math.min(1, (TOP - y) / H)), shown = i >= 0 && gone < .98 && y < 260;
+      el.style.transform = i < 0 ? 'translateY(270px)' : `translateY(${Math.min(270, y < TOP ? TOP - gone * 26 : y)}px) scale(${1 - gone * .14})`;
+      el.style.opacity = i < 0 ? 0 : 1 - gone; el.style.zIndex = Math.max(0, i + 1); el.style.visibility = shown ? '' : 'hidden';
+    });
+    face.style.opacity = Math.max(0, 1 - pos * 1.8); face.style.visibility = pos > .55 ? 'hidden' : ''; top.style.opacity = Math.max(0, pos * 2 - 1);
+  }
+  const say = () => { const k = order()[Math.round(pos) - 1]; hf.announce(pos < .5 ? `Watch face, ${parts[part].time}` : k ? `${all[k][0]}: ${facts(k).join(', ')}` : 'Edit stack'); };
+  function go(p, quiet) { p = Math.max(0, Math.min(max(), Math.round(p))); const same = p === pos; pos = p; place(); if (!same) { calm = performance.now() + 200; if (!quiet) say(); if (keys && mode === '') focusAt(); } }
+  function focusAt() { const k = order()[pos - 1]; (pos ? (k ? els[k] : edit).querySelector('button') : face).focus({ preventScroll: true }); }
+  function open(m, html, label) { mode = m; view.innerHTML = html; view.setAttribute('aria-label', label); view.hidden = false; [face, pile].forEach((e) => { e.inert = true; }); calm = performance.now() + 400; }
+  function close() { const k = mode; mode = ''; view.hidden = true; [face, pile].forEach((e) => { e.inert = false; }); if (k === 'edit') pos = 1; pos = Math.min(pos, max()); calm = performance.now() + 450; draw(); if (keys) focusAt(); }
+  function editor(sel) {
+    const y = mode === 'edit' ? view.scrollTop : 0, list = order(), row = (k, off) => `<div class="wss-row"><span>${all[k][0]}</span>${off ? `<button class="add" data-add="${k}" aria-label="Add ${all[k][0]}">${icon('plus')}</button>` : `<button data-pin="${k}" aria-pressed="${pinned.includes(k)}" aria-label="Keep ${all[k][0]} on top">${icon('pin')}</button><button data-off="${k}" aria-label="Remove ${all[k][0]}">${icon('x')}</button>`}</div>`;
+    open('edit', `<button class="wss-back">&lsaquo; Done</button>${list.length ? list.map((k) => row(k)).join('') : '<h3>The stack is empty</h3>'}${hidden.length ? '<h3>Add</h3>' + hidden.map((k) => row(k, 1)).join('') : ''}`, 'Edit stack');
+    view.scrollTop = y; if (sel) calm = performance.now() + 150; if (keys) (sel && view.querySelector(sel) || view.querySelector('button')).focus({ preventScroll: !sel });
+  }
+  function timer() { if (end) { end = 0; over = false; hf.announce('Timer stopped'); } else { end = Date.now() + 180000; over = false; hf.announce('3 minute timer started'); } draw(); pos = Math.max(1, order().indexOf('timer') + 1); place(); calm = performance.now() + 450; if (keys) els.timer.querySelector('.wss-act').focus({ preventScroll: true }); }
+  let g = null, moved = false;
+  app.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || moved || performance.now() < calm) return; const d = b.dataset;
+    if (b === face) { part = (part + 1) % 4; done = false; draw(); hf.announce(`It is now ${parts[part].time}. First: ${all[order()[0]]?.[0] || 'nothing'}`); }
+    else if (b.className === 'wss-back') close();
+    else if (d.pin) { pinned = pinned.includes(d.pin) ? pinned.filter((k) => k !== d.pin) : [...pinned, d.pin]; editor(`[data-pin=${d.pin}]`); hf.announce(pinned.includes(d.pin) ? 'Stays on top' : 'No longer on top'); }
+    else if (d.off) { hidden.push(d.off); pinned = pinned.filter((k) => k !== d.off); if (d.off === 'timer') end = 0; editor(`[data-add=${d.off}]`); hf.announce(all[d.off][0] + ' removed'); }
+    else if (d.add) { hidden = hidden.filter((k) => k !== d.add); editor(`[data-off=${d.add}]`); hf.announce(all[d.add][0] + ' added'); }
+    else if (b.parentNode === edit) editor();
+    else if (b.className === 'wss-act') { if (b.parentNode === els.timer) timer(); else if (!done) { done = true; draw(); calm = performance.now() + 450; hf.announce('Done. Next: ' + facts('task')[0]); } }
+    else { const k = b.parentNode.dataset.k, f = facts(k); open('app', `<button class="wss-back">&lsaquo; ${all[k][0]}</button><div class="wss-big"><b>${f[0]}</b><p>${f[1]}</p></div>`, all[k][0]); if (keys) view.querySelector('button').focus(); }
+  });
+  app.addEventListener('pointerdown', (e) => { keys = false; moved = false; if (!e.button) g = { y: e.clientY, t: performance.now(), id: e.pointerId, pos, s: view.scrollTop }; });
+  app.addEventListener('pointermove', (e) => {
+    if (!g || g.id !== e.pointerId) return; const d = e.clientY - g.y; if (!moved && Math.abs(d) > 7) { moved = true; try { app.setPointerCapture(g.id); } catch {} } if (!moved) return;
+    if (mode) view.scrollTop = g.s - d; else { app.classList.add('held'); pos = Math.max(-.15, Math.min(max() + .15, g.pos - d / H)); place(); }
+  });
+  const up = (e) => { if (!g || g.id !== e.pointerId) return; const d = g.y - e.clientY, was = g; g = null; app.classList.remove('held'); if (!moved) return; setTimeout(() => { moved = false; }, 30); if (mode) return; const fast = Math.abs(d) / (performance.now() - was.t) > .35; go(fast && Math.abs(d) < H * .6 ? was.pos + Math.sign(d) : pos); };
+  app.addEventListener('pointerup', up); app.addEventListener('pointercancel', up);
+  let sum = 0, last = 0;
+  addEventListener('wheel', (e) => { e.preventDefault(); if (mode) { view.scrollTop += e.deltaY; return; } const n = performance.now(); if (n - last > 200) sum = 0; last = n; if (n < calm - 80) return; sum += e.deltaY; if (Math.abs(sum) >= 30) { go(pos + Math.sign(sum)); sum = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => { keys = true; const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); if (mode) view.scrollTop += d * 40; else go(pos + d); } else if (e.key === 'Escape') { if (mode) close(); else go(0); } });
+  app.addEventListener('focusin', (e) => { app.scrollTop = 0; const it = e.target.closest('.wss-item'); if (!keys || !it || mode) return; const i = it === edit ? max() : order().indexOf(it.dataset.k) + 1; if (i !== pos && it !== edit) { pos = i; place(); } });
+  draw();
+  setInterval(() => { if (hf.paused || !end || over) return; if (!left()) { over = true; hf.announce('3 minute timer is over'); draw(); if (!mode) go(1, true); } else draw(); }, 500);
+  if (hf.preview) { pos = 1; draw(); let loop; const run = () => { clearInterval(loop); loop = setInterval(() => { if (pos >= 4) { part = (part + 1) % 4; draw(); go(0, true); } else go(pos + 1, true); }, 1700); }; hf.on('pause', () => clearInterval(loop)); hf.on('resume', run); if (!hf.paused) run(); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

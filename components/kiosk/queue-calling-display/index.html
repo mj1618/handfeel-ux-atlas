@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queue calling display</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Not part of the piece: the clerk's buttons, and the choice of layout. */
+  body { display: flex; flex-direction: column; }
+  .pick { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 16px; background: var(--surface-2); border-top: 2px solid var(--border); font-size: 19px; }
+  .pick button { min-height: 60px; padding: 0 18px; border: 2px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer; }
+  .pick button[aria-pressed=true] { background: var(--text); color: var(--bg); border-color: var(--text); } .pick .go { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .pick button:disabled { color: var(--text-muted); background: transparent; cursor: default; }
+  .pick div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .pick div + div { margin-left: auto; }
+  [data-preview] .pick { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  /* --u is one 720th of the screen height: the sign scales with the screen it hangs on. */
+  .qcd { container-type: size; flex: 1; min-height: 0; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; }
+  .qcd-in { --u: min(100cqw / 1280, 100cqh / 720); width: 100%; height: 100%; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) calc(430 * var(--u)); }
+  .qcd h1, .qcd h2, .qcd p, .qcd ul { margin: 0; padding: 0; } .qcd ul { list-style: none; } .qcd b { font-weight: 800; }
+
+  /* A new call fills the panel with colour. After a while it calms down, but stays readable. */
+  .qcd-now { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: calc(30 * var(--u)) calc(60 * var(--u)); background: var(--surface); transition: background var(--dur-3), color var(--dur-3); }
+  .qcd-now h1 { font-size: calc(44 * var(--u)); line-height: 1.2; font-weight: 650; }
+  .qcd-num { font-size: calc(290 * var(--u)); line-height: 1; font-weight: 850; letter-spacing: -.055em; white-space: nowrap; }
+  .qcd-to { display: flex; align-items: center; gap: calc(30 * var(--u)); font-size: calc(140 * var(--u)); line-height: 1.1; font-weight: 800; letter-spacing: -.04em; white-space: nowrap; } .qcd-to svg { width: .85em; height: .85em; flex: none; }
+  .is-new { background: var(--accent); color: var(--on-accent); }
+  .is-new .qcd-num, li.is-new { animation: qcd-pulse 1.1s ease-in-out 5; } .is-new svg { animation: qcd-point 1.1s ease-in-out 5; }
+  @keyframes qcd-pulse { 50% { opacity: .55; } } @keyframes qcd-point { 50% { transform: translateX(.16em); } }
+
+  .qcd-old { display: flex; flex-direction: column; padding: calc(40 * var(--u)) calc(44 * var(--u)) calc(34 * var(--u)); min-width: 0; }
+  .qcd-old h2 { font-size: calc(32 * var(--u)); line-height: 1.3; font-weight: 650; color: var(--text-muted); }
+  .qcd-old li { display: flex; justify-content: space-between; align-items: baseline; padding: calc(17 * var(--u)) 0; font-size: calc(38 * var(--u)); line-height: 1.25; border-bottom: 2px solid var(--border); white-space: nowrap; } .qcd-old li b { font-size: calc(54 * var(--u)); line-height: 1.1; letter-spacing: -.03em; }
+  .qcd-old li.is-in { animation: qcd-drop 500ms var(--ease-out); } @keyframes qcd-drop { from { opacity: 0; transform: translateY(-40%); } }
+  .qcd-old p { margin-top: auto; font-size: calc(26 * var(--u)); line-height: 1.3; color: var(--text-muted); }
+
+  .qcd-none { grid-column: 1 / -1; display: grid; place-content: center; text-align: center; padding: calc(80 * var(--u)); } .qcd-none h1 { font-size: calc(92 * var(--u)); line-height: 1.05; letter-spacing: -.035em; } .qcd-none p { margin-top: calc(28 * var(--u)); font-size: calc(42 * var(--u)); color: var(--text-muted); }
+
+  .qcd-desks { grid-column: 1 / -1; display: grid; grid-template: repeat(3, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); gap: calc(16 * var(--u)); padding: calc(28 * var(--u)) !important; }
+  .qcd-desks li { display: flex; align-items: center; justify-content: space-between; gap: 1ch; padding: 0 calc(40 * var(--u)); border-radius: calc(20 * var(--u)); background: var(--surface); font-size: calc(48 * var(--u)); font-weight: 600; white-space: nowrap; } .qcd-desks b { font-size: calc(124 * var(--u)); letter-spacing: -.05em; line-height: 1; }
+  .qcd-desks li.is-new { background: var(--accent); color: var(--on-accent); } .qcd-desks .is-shut { background: transparent; box-shadow: inset 0 0 0 2px var(--border); color: var(--text-muted); }
+
+  .qcd-one { grid-column: 1 / -1; align-items: center; text-align: center; } .qcd-one .qcd-num { font-size: calc(470 * var(--u)); line-height: .95; } .qcd-one h1 { font-size: calc(60 * var(--u)); }
+
+  @container (aspect-ratio < 1) {
+    .qcd-in { --u: min(100cqw / 760, 100cqh / 1240); grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); } .qcd-old p { margin-top: calc(24 * var(--u)); } .qcd-old li:nth-child(n+4) { display: none; }
+    .qcd-desks, .qcd-one, .qcd-none { grid-row: 1 / -1; } .qcd-desks { grid-template: repeat(6, minmax(0, 1fr)) / minmax(0, 1fr); } .qcd-one .qcd-num { font-size: calc(300 * var(--u)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .qcd * { animation: none !important; transition: none !important; } }
+</style>
+<main class="qcd" aria-label="Numbers being called"><div class="qcd-in" id="qcd"></div></main>
+<script>
+(() => {
+  const root = document.getElementById('qcd'), ARROW = '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 50h76M54 16l34 34-34 34"/></svg>';
+  const NEW = 20000, APART = 5000; /* how long a call stays coloured, and the least time each call has for itself */
+  /* A letter for each kind of visit, a number counted up within it. */
+  const NEXT = [['A 47', 3], ['C 08', 5], ['A 48', 1], ['B 13', 2], ['A 49', 6], ['C 09', 3], ['B 14', 5], ['A 50', 1], ['A 51', 2], ['B 15', 6]];
+  const DAY = [['B 12', 2], ['A 46', 1], ['C 07', 5], ['A 45', 6], ['A 44', 3]];
+  let calls = DAY.slice(), wait = [], n = 0, look = 'large', since = -1e9, sound = false, audio = null, onchange = () => {};
+
+  function draw(fresh) {
+    const hot = performance.now() - since < NEW, [num, desk] = calls[0] || [], hotCls = hot ? 'is-new' : '';
+    if (!num) { root.innerHTML = '<section class="qcd-none"><h1>No number called yet</h1><p>Your number will appear here, with the desk to go to.</p></section>'; return; }
+    if (look === 'desks') {
+      root.innerHTML = `<ul class="qcd-desks">${[1, 2, 3, 4, 5, 6].map((d) => { const c = calls.find((x) => x[1] === d); return `<li class="${d === 4 ? 'is-shut' : d === desk ? hotCls : ''}"><span>Desk ${d}</span>${d === 4 ? '<span>Closed</span>' : c ? `<b>${c[0]}</b>` : '<span>Free</span>'}</li>`; }).join('')}</ul>`;
+    } else if (look === 'one') {
+      root.innerHTML = `<section class="qcd-now qcd-one ${hotCls}"><h1>Now serving</h1><div class="qcd-num">${num}</div></section>`;
+    } else {
+      const old = calls.slice(1, 6);
+      root.innerHTML = `<section class="qcd-now ${hotCls}"><h1>Now calling</h1><div class="qcd-num">${num}</div><div class="qcd-to">${ARROW}<span>Desk ${desk}</span></div></section>
+        <aside class="qcd-old">${old.length ? `<h2>Called before</h2><ul>${old.map((c, i) => `<li class="${fresh && !i ? 'is-in' : ''}"><b>${c[0]}</b><span>Desk ${c[1]}</span></li>`).join('')}</ul>` : ''}<p>Numbers are not always called in order.</p></aside>`;
+    }
+  }
+  /* Two soft bell tones. Browsers only allow them after somebody pressed something. */
+  function chime() {
+    if (!sound || hf.preview) return; audio = audio || new AudioContext(); audio.resume();
+    [[659, 0], [523, .38]].forEach(([f, at]) => [1, 2.01].forEach((k, j) => { const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + .03 + at; o.frequency.value = f * k; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(j ? .05 : .22, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + 1.3); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 1.4); }));
+  }
+  function ring(c, again) {
+    if (!again) calls = [c, ...calls.filter((x) => x[0] !== c[0])].slice(0, 12); /* called twice is still one line */
+    since = performance.now(); draw(!again); chime(); hf.announce(look === 'one' ? `Now serving ${c[0]}` : `Number ${c[0]}, desk ${c[1]}`); onchange();
+  }
+  setInterval(() => {
+    if (hf.paused) return; const age = performance.now() - since;
+    if (wait.length && age >= APART) ring(wait.shift());
+    else if (age >= NEW && root.querySelector('.is-new')) root.querySelectorAll('.is-new').forEach((e) => e.classList.remove('is-new'));
+    if (hf.preview && age > 7000) qcd.next();
+  }, 150);
+
+  const qcd = window.qcd = {
+    /* Two desks calling at the same moment take turns, so nobody's number flashes past. */
+    next() { const c = NEXT[n % NEXT.length], turn = Math.floor(n / NEXT.length) * 5; n++; const call = [c[0].slice(0, 2) + String((+c[0].slice(2) + turn) % 100).padStart(2, '0'), c[1]]; if (performance.now() - since < APART) { wait.push(call); onchange(); } else ring(call); },
+    again() { if (calls[0]) ring(calls[0], true); },
+    look(l) { look = l; draw(); }, sound(on) { sound = on; chime(); }, empty() { calls = []; wait = []; n = 0; since = -1e9; draw(); onchange(); },
+    state: () => ({ waiting: wait.length, any: !!calls.length }), set onchange(f) { onchange = f; }
+  };
+  draw(); if (hf.preview) qcd.next();
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="pick">
+  <div role="group" aria-label="What the clerk does"><button type="button" class="go" data-do="next">Call next</button><button type="button" data-do="again">Call again</button><button type="button" data-do="sound" aria-pressed="false">Chime</button><button type="button" data-do="empty">New day</button></div>
+  <div role="group" aria-label="The screen shows"><span>Show</span><button type="button" data-l="large" aria-pressed="true">Number and desk</button><button type="button" data-l="desks" aria-pressed="false">All desks</button><button type="button" data-l="one" aria-pressed="false">Number only</button></div>
+</div>
+<script>
+(() => {
+  const bar = document.querySelector('.pick'), next = bar.querySelector('.go'), again = bar.querySelector('[data-do=again]');
+  qcd.onchange = () => { const s = qcd.state(); next.textContent = s.waiting ? `Call next (${s.waiting} waiting)` : 'Call next'; again.disabled = !s.any; };
+  bar.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const { do: act, l } = b.dataset;
+    if (l) { bar.querySelectorAll('[data-l]').forEach((x) => x.setAttribute('aria-pressed', x === b)); qcd.look(l); }
+    else if (act === 'sound') { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); qcd.sound(on); } else qcd[act]();
+  });
+})();
+</script>
+</body>
+</html>

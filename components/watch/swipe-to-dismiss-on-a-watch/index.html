@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swipe to dismiss on a watch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .wsd { position: relative; height: 100%; min-height: 248px; overflow: hidden; background: var(--border); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .wsd [hidden] { display: none !important; }
+  .wsd button { border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .wsd :focus-visible { outline: 3px solid var(--text); outline-offset: -4px; }
+  .wsd-page { position: absolute; inset: 0; overflow: hidden auto; scrollbar-width: none; padding: 0 10px 26px; background: var(--bg); touch-action: pan-y; will-change: transform; } .wsd-page::-webkit-scrollbar { display: none; }
+  .wsd-page.lift { border-radius: 38px; box-shadow: 0 0 0 1px var(--border), -8px 0 24px rgb(0 0 0 / .3); }
+  .wsd.glide .wsd-page, .wsd.glide .wsd-dim { transition: transform .24s var(--ease-out), opacity .24s; }
+  .wsd-dim { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+  .wsd-cue { position: absolute; left: 8px; top: 50%; width: 40px; height: 40px; margin-top: -20px; display: grid; place-items: center; border-radius: 20px; background: var(--surface); color: var(--text); opacity: 0; pointer-events: none; }
+  .wsd-cue.yes { background: var(--accent); color: var(--on-accent); }
+  .wsd svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+  .wsd .wsd-back { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 2px; width: 100%; height: 42px; font-size: 16px; font-weight: 650; color: var(--accent); background: var(--bg); }
+  .wsd .wsd-row { display: block; width: 100%; min-height: 54px; margin-bottom: 6px; padding: 8px 14px; border-radius: 18px; background: var(--surface-2); }
+  .wsd b { display: block; font-size: 17px; line-height: 20px; overflow-wrap: anywhere; } .wsd small { display: block; font-size: 14px; line-height: 18px; color: var(--text-muted); }
+  .wsd h1 { margin: 0; padding: 0 6px; font-size: 25px; line-height: 28px; letter-spacing: -.02em; overflow-wrap: anywhere; } .wsd h1.long { font-size: 19px; line-height: 22px; } .wsd p { margin: 4px 0 12px; padding: 0 6px; font-size: 16px; line-height: 21px; color: var(--text-muted); }
+  .wsd .wsd-go { width: 100%; height: 48px; border-radius: 24px; text-align: center; font-size: 16px; font-weight: 700; background: var(--accent); color: var(--on-accent); }
+  .wsd-face { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 10px 40px; } .wsd-face b { font-size: 66px; line-height: 70px; font-weight: 600; letter-spacing: -.04em; } .wsd-face .wsd-go { position: absolute; bottom: 14px; left: 44px; width: 120px; height: 44px; background: var(--surface-2); color: var(--text); }
+  .wsd-map { padding: 0; overflow: hidden; touch-action: none; cursor: grab; background: var(--surface-2); } .wsd-map > svg { position: absolute; left: -146px; top: -126px; width: 500px; height: 500px; }
+  .wsd-map .wsd-back { position: absolute; left: 8px; top: 8px; width: auto; height: 40px; padding: 0 14px 0 8px; border-radius: 20px; background: var(--bg); }
+  .wsd-map i { position: absolute; left: 5px; top: 50%; width: 5px; height: 56px; margin-top: -28px; border-radius: 3px; background: var(--text); }
+  @media (prefers-reduced-motion: reduce) { .wsd.glide .wsd-page, .wsd.glide .wsd-dim { transition: none; } }
+</style>
+<main class="wsd" id="wsd"></main>
+<script>
+(() => {
+  const app = document.getElementById('wsd');
+  const orders = [['1042', 'Harbour Bakery', 'Ready to pack', '3 items, $84.00'], ['1041', 'Alexandra Papadopoulos-Whitfield Catering Services', 'Paid', '12 items, $1,260.00'], ['1040', 'Tom Baker', 'On its way', '1 item, $19.50'], ['1039', 'Corner Cafe', 'Ready to pack', '6 items, $142.00'], ['1038', 'Maria Santos', 'Delivered', '2 items, $37.00'], ['1037', 'Northside Dental', 'Delivered', '4 items, $96.00'], ['1036', 'James Lee', 'Delivered', '1 item, $12.00'], ['1035', 'Green Street School', 'Delivered', '20 items, $310.00']];
+  const chev = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>', back = (t) => `<button class="wsd-back" data-back aria-label="Back to ${t}">${chev}${t}</button>`;
+  const make = {
+    face: () => ['Watch face', 'wsd-face', '<b>2:50</b><small>Thursday 31 December</small><button class="wsd-go" data-open="list">Orders</button>'],
+    list: () => ['Orders', '', back('Clock') + orders.map((o, n) => `<button class="wsd-row" data-open="order" data-n="${n}"><b>${o[1]}</b><small>${o[2]}</small></button>`).join('')],
+    order: (n) => { const o = orders[n]; return ['Order ' + o[0], '', back('Orders') + `<h1 class="${o[1].length > 24 ? 'long' : ''}">${o[1]}</h1><p>Order ${o[0]}<br>${o[3]}<br>${o[2]}</p><button class="wsd-go" data-open="map">Show on map</button>`]; },
+    map: () => ['Map', 'wsd-map', `<svg viewBox="0 0 500 500" aria-hidden="true"><path d="M0 390Q160 340 260 400T500 380V500H0z" fill="var(--info)" opacity=".35"/><rect x="300" y="60" width="120" height="110" rx="16" fill="var(--good)" opacity=".3"/><g fill="none" stroke="var(--bg)" stroke-width="16"><path d="M0 200H500M0 310H500M90 0V350M250 0V350M400 0V350"/><path d="M0 60L250 200L500 100" stroke-width="24"/></g><circle cx="250" cy="250" r="16" fill="var(--accent)" stroke="var(--bg)" stroke-width="5"/></svg><i></i>` + back('Order')],
+  };
+  const stack = [], dim = document.createElement('div'), cue = document.createElement('div'); dim.className = 'wsd-dim'; cue.className = 'wsd-cue'; cue.innerHTML = chev;
+  const top = () => stack[stack.length - 1], under = () => stack[stack.length - 2], W = () => app.clientWidth;
+  let busy = 0, dragged = false, g = null, pan = { x: 0, y: 0 };
+  function add(name, n) { const [label, cls, html] = make[name](n), p = document.createElement('section'); p.className = 'wsd-page ' + cls; p.setAttribute('aria-label', label); p.innerHTML = html; p.dataset.name = name; if (name === 'map') pan = { x: 0, y: 0 }; app.append(p); stack.push(p); return p; }
+  function settle() { app.classList.remove('glide'); stack.forEach((p, k) => { p.inert = k !== stack.length - 1; p.hidden = k < stack.length - 2; p.style.transform = ''; p.classList.remove('lift'); }); dim.style.opacity = 0; cue.style.opacity = 0; if (stack.length > 1) { top().before(dim, cue); } }
+  /* p goes from 0, the page lies flat, to 1, it is gone. The page under it grows and brightens */
+  function place(p) {
+    if (!under()) return; top().classList.toggle('lift', p > 0);
+    top().style.transform = `translateX(${p * 100}%) scale(${1 - Math.min(p, .5) * .16})`; under().style.transform = `scale(${.9 + p * .1})`; dim.style.opacity = .5 * (1 - p);
+    cue.style.opacity = g ? Math.min(1, p * 5) : 0; cue.classList.toggle('yes', p > .5);
+  }
+  function glide(p, then) { busy = performance.now() + 250; app.classList.add('glide'); void app.offsetWidth; place(p); setTimeout(then, hf.reducedMotion ? 0 : 245); }
+  function pop(key) {
+    if (stack.length < 2 || performance.now() < busy) return; if (!app.classList.contains('held')) place(.001); app.classList.remove('held');
+    glide(1, () => { stack.pop().remove(); settle(); if (!hf.preview) hf.announce(top().getAttribute('aria-label')); if (key && top().from) top().from.focus({ preventScroll: true }); });
+  }
+  function push(b, key) { const from = top(); from.from = b; const p = add(b.dataset.open, b.dataset.n); settle(); if (!hf.reducedMotion) { place(1); glide(0, settle); } hf.announce(p.getAttribute('aria-label')); if (key) p.querySelector('button').focus({ preventScroll: true }); }
+  function move(x, y) { pan = { x: Math.max(-140, Math.min(140, x)), y: Math.max(-120, Math.min(120, y)) }; top().querySelector('svg').style.transform = `translate(${pan.x}px,${pan.y}px)`; }
+  add('face'); add('list'); under().from = under().querySelector('button'); add('order', 0); under().from = under().querySelector('[data-n]'); settle();
+
+  app.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || dragged || performance.now() < busy) return; const key = b.matches(':focus-visible'); if ('back' in b.dataset) pop(key); else push(b, key); });
+  app.addEventListener('pointerdown', (e) => { dragged = false; if (e.button || g || performance.now() < busy) return; const map = top().dataset.name === 'map', x = e.clientX - app.getBoundingClientRect().left;
+    g = { id: e.pointerId, x: e.clientX, y: e.clientY, mouse: e.pointerType === 'mouse', s: top().scrollTop, map: map && x > W() * .2, pan: { ...pan }, trail: [] }; });
+  addEventListener('pointermove', (e) => {
+    if (!g || e.pointerId !== g.id) return; const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (!g.way) { if (Math.hypot(dx, dy) < 8) return; dragged = true; g.way = g.map ? 'map' : Math.abs(dx) > Math.abs(dy) ? 'side' : 'scroll'; if (g.way !== 'scroll') try { app.setPointerCapture(g.id); } catch {} }
+    if (g.way === 'map') move(g.pan.x + dx, g.pan.y + dy);
+    else if (g.way === 'scroll') { if (g.mouse) top().scrollTop = g.s - dy; }
+    else { g.trail.push([performance.now(), dx]); g.trail = g.trail.filter((t) => performance.now() - t[0] < 90); app.classList.add('held'); app.classList.remove('glide'); place(Math.max(0, Math.min(1, dx / W()))); }
+  });
+  const up = (e) => {
+    if (!g || e.pointerId !== g.id) return; const was = g, dx = e.clientX - g.x; g = null; if (was.way !== 'side') { if (top().classList.contains('lift')) settle(); return; }
+    const a = was.trail[0], quick = a && performance.now() > a[0] ? (dx - a[1]) / (performance.now() - a[0]) : 0;
+    if (e.type === 'pointerup' && under() && (dx > W() / 2 || (dx > 20 && quick > .3))) pop(); else { app.classList.remove('held'); glide(0, settle); }
+  };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  addEventListener('wheel', (e) => { e.preventDefault(); if (top().dataset.name === 'map') move(pan.x, pan.y - e.deltaY); else top().scrollTop += e.deltaY; }, { passive: false });
+  addEventListener('keydown', (e) => {
+    const map = top().dataset.name === 'map', d = { ArrowDown: [0, 1], ArrowUp: [0, -1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
+    if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); pop(true); }
+    else if (d) { e.preventDefault(); if (map) move(pan.x - d[0] * 40, pan.y - d[1] * 40); else top().scrollTop += d[1] * 60; }
+  });
+  /* once, the page gives a little and shows what lies under it */
+  const free = () => !g && !dragged && performance.now() > busy;
+  if (hf.preview) { let t = 0; setInterval(() => { if (hf.paused) return; t = (t + 1) % 160; if (t < 100) { const k = t < 30 ? 0 : (t - 30) / 70; g = {}; place(.62 * Math.sin(k * Math.PI)); g = null; cue.style.opacity = k ? Math.min(1, Math.sin(k * Math.PI) * 3) : 0; } }, 33); place(.4); }
+  else if (!hf.reducedMotion) setTimeout(() => { if (!free() || stack.length !== 3) return; busy = 0; glide(.16, () => { if (g || stack.length !== 3) return; glide(0, () => { if (!g && !dragged) settle(); }); }); }, 800);
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

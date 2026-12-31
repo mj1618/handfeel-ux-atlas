@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Info panel over video</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .ipv { position: relative; width: 100%; height: 100%; min-height: 720px; overflow: hidden; background: #000; font-size: 26px; line-height: 34px; user-select: none; -webkit-user-select: none; }
+  .ipv button { border: 0; cursor: pointer; font-weight: 650; } .ipv button:focus, .ipv-line:focus { outline: none; } .ipv [hidden] { display: none !important; }
+  .ipv-film { position: absolute; inset: 0; width: 100%; height: 100%; } .ipv-film g { animation: ipv-go linear infinite; } .ipv-film .f1 { animation-duration: 40s; } .ipv-film .f2 { animation-duration: 16s; } .ipv-film .f3 { animation-duration: 3s; } .is-paused .ipv-film g { animation-play-state: paused; }
+  @keyframes ipv-go { to { transform: translateX(-1280px); } }
+  .ipv-sub { position: absolute; left: 50%; bottom: 60px; transform: translateX(-50%); padding: 6px 22px; border-radius: 8px; background: rgb(0 0 0 / .78); color: #fff; font-size: 34px; line-height: 46px; white-space: nowrap; transition: bottom var(--dur-2) var(--ease-out); } .is-big .ipv-sub { font-size: 46px; line-height: 60px; }
+  .is-awake .ipv-sub { bottom: 262px; } .is-open .ipv-sub { bottom: 396px; }
+
+  /* Everything to read stands on the page colour, never on the film. The film stays visible above. */
+  .ipv-foot { position: absolute; left: 0; right: 0; bottom: 0; height: 382px; padding: 0 64px; background: var(--bg); transform: translateY(100%); transition: transform var(--dur-3) var(--ease-out); visibility: hidden; }
+  .is-awake .ipv-foot { transform: translateY(148px); visibility: visible; } .is-open .ipv-foot { transform: none; visibility: visible; }
+  .ipv-now { height: 144px; padding-top: 20px; } .is-open .ipv-now { display: none; }
+  .ipv-now b { font-size: 32px; line-height: 40px; } .ipv-now div:first-child { display: flex; justify-content: space-between; } .ipv-now span { color: var(--text-muted); }
+  .ipv-line { position: relative; height: 26px; margin-top: 22px; cursor: pointer; } .ipv-line::before, .ipv-line i { content: ""; position: absolute; left: 0; top: 8px; height: 10px; width: 100%; border-radius: 5px; background: color-mix(in srgb, var(--text) 24%, var(--bg)); } .ipv-line i { background: var(--text); } .ipv-line b { position: absolute; top: -1px; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%; background: var(--text); }
+  .ipv-line.is-cur i, .ipv-line.is-cur b { background: var(--accent); } .ipv-line.is-cur b { outline: 5px solid var(--accent); outline-offset: 4px; }
+  .ipv-tabs { display: flex; gap: 20px; padding-top: 14px; } .is-open .ipv-tabs { padding-top: 26px; }
+  .ipv-tabs button { min-height: 60px; padding: 0 28px; border-radius: 30px; background: var(--surface-2); } .is-open .ipv-tabs [aria-selected=true] { background: var(--text); color: var(--bg); }
+  .ipv .ipv-tabs .is-cur, .ipv-btn.is-cur { background: var(--accent) !important; color: var(--on-accent) !important; outline: 6px solid var(--accent); outline-offset: 4px; }
+  .ipv-body { display: flex; gap: 24px; padding-top: 30px; }
+  .ipv-btn { min-height: 66px; padding: 0 28px; border-radius: 12px; background: var(--surface-2); white-space: nowrap; }
+  .ipv-info { flex: 1; } .ipv-info h2 { margin: 0; font-size: 36px; line-height: 44px; } .ipv-info p { margin: 6px 0 0; max-width: 760px; } .ipv-info p:nth-child(2) { color: var(--text-muted); } .ipv-side { display: grid; gap: 22px; align-content: start; }
+  .ipv-chap { display: flex; flex-direction: column; width: 172px; padding: 0; background: none; text-align: left; } .ipv-chap svg { display: block; flex: none; width: 172px; height: 100px; border-radius: 10px; } .ipv-chap span { display: block; margin-top: 14px; font-size: 24px; line-height: 30px; } .ipv-chap span + span { margin: 0; font-weight: 400; color: var(--text-muted); } .ipv-chap.is-cur svg { outline: 6px solid var(--accent); outline-offset: 4px; } .ipv-chap[aria-current] span + span { color: var(--accent); font-weight: 650; }
+  .ipv-set { display: grid; gap: 20px; } .ipv-set div { display: flex; align-items: center; gap: 20px; } .ipv-set div > span { width: 160px; color: var(--text-muted); } .ipv-set [aria-checked=true]::before { content: "✓"; margin-right: 12px; }
+  @media (prefers-reduced-motion: reduce) { .ipv *, .ipv { animation: none !important; transition: none !important; } }
+</style>
+<main class="ipv is-awake" id="ipv">
+  <svg class="ipv-film" id="film" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The film: a train crosses the hills"></svg>
+  <div class="ipv-sub" id="sub"></div>
+  <section class="ipv-foot" aria-label="About this film">
+    <div class="ipv-now"><div><b>Night Train</b><span id="time"></span></div><div class="ipv-line" id="line" role="slider" tabindex="0" aria-label="Place in the film" aria-valuemin="0" aria-valuemax="104"><i></i><b></b></div></div>
+    <div class="ipv-tabs" id="tabs" role="tablist"></div>
+    <div class="ipv-body" id="body" role="tabpanel"></div>
+  </section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), root = $('ipv'), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  /* The remote: an arrow goes to the nearest button in that direction. The ring is real focus, except in a preview card. */
+  let cur = null;
+  const ring = (el) => { if (!el) return; if (cur) cur.classList.remove('is-cur'); cur = el; el.classList.add('is-cur'); if (!hf.preview) el.focus({ preventScroll: true }); };
+  const near = (dir, list) => {
+    const side = dir === 'ArrowLeft' || dir === 'ArrowRight', plus = dir === 'ArrowRight' || dir === 'ArrowDown', p = cur.getBoundingClientRect();
+    let best = null, low = 1e9;
+    for (const n of list) {
+      const q = n.getBoundingClientRect(); if (n === cur || !q.width) continue;
+      const gap = side ? (plus ? q.left - p.right : p.left - q.right) : (plus ? q.top - p.bottom : p.top - q.bottom); if (gap < -12) continue;
+      const off = side ? Math.max(0, q.top - p.bottom, p.top - q.bottom) : Math.max(0, q.left - p.right, p.left - q.right);
+      const skew = side ? Math.abs(q.top + q.height / 2 - p.top - p.height / 2) : Math.abs(q.left + q.width / 2 - p.left - p.width / 2);
+      const s = Math.max(0, gap) + off * 4 + skew * .3; if (s < low) { low = s; best = n; }
+    }
+    return best;
+  };
+  const LEN = 104, CHAPTERS = [['The platform', 0, 2], ['Leaving town', 14, 1], ['The dining car', 33, 4], ['Snow on the line', 52, 6], ['The wrong bag', 71, 5], ['Morning', 90, 3]];
+  const TABS = [['info', 'Info'], ['chapters', 'Chapters'], ['sound', 'Subtitles and sound']];
+  const LINES = ['Is this seat taken?', 'We should have been there by now.', 'That is not my bag.', 'Listen. It has stopped.'];
+  let at = 41, tab = 'info', open = false, paused = false, subs = 'English', voice = 'Original', nap = 0;
+
+  const mix = (n, p, to) => `color-mix(in oklab,var(--c${n}) ${p}%,${to})`;
+  const land = (n, small) => { // one picture for the film and for the chapter cards: the colour of the light tells the chapters apart
+    const hill = (y, h, k) => { let d = `M0 720V${y}`; for (let i = 0; i < k * 2; i++) d += `q${320 / k} ${i % 2 ? h : -h} ${640 / k * 2 / 2} 0`; return d + `V720z`; };
+    const twice = (cls, s) => small ? s : `<g class="${cls}">${s}<g style="animation:none" transform="translate(1280 0)">${s}</g></g>`;
+    const poles = [0, 1, 2, 3].map((i) => `<path d="M${i * 320 + 60} 120h10v240h-10zM${i * 320 + 30} 140h70v8h-70z" fill="${mix(n, 25, '#111')}"/>`).join('');
+    return `<path d="M0 0h1280v720H0z" fill="${mix(n, 45, '#fff')}"/><circle cx="760" cy="84" r="46" fill="${mix(n, 8, '#fff')}"/>${twice('f1', `<path d="${hill(190, 100, 2)}" fill="${mix(n, 80, '#fff')}"/>`)}${twice('f2', `<path d="${hill(270, 70, 2)}" fill="${mix(n, 70, '#222')}"/>`)}`
+      + `<path d="M0 352h1280v368H0z" fill="${mix(n, 62, '#1a1a1a')}"/><path d="M0 352h1280v18H0z" fill="${mix(n, 30, '#111')}"/><path d="M0 470q320-60 640 0t640 0v250H0z" fill="${mix(n, 42, '#111')}"/>${twice('f3', poles)}<g style="animation:none" transform="translate(0 -266)"><path d="M180 470h760q90 0 130 150H180z" fill="${mix(1 + n % 6, 55, '#111')}"/><path d="M180 590h880v12H180z" fill="${mix(n, 20, '#fff')}"/>${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${220 + i * 118}" y="502" width="84" height="54" rx="8" fill="#ffe9a8"/>`).join('')}<path d="M950 502h40q32 18 44 54h-84z" fill="#ffe9a8"/></g>`;
+  };
+  const chapter = () => CHAPTERS.findLastIndex((c) => at >= c[1]);
+  let shownChapter = -1;
+  const mm = (m) => `${Math.floor(m / 60)}:${String(Math.floor(m % 60)).padStart(2, '0')}`, left = () => `${Math.ceil(LEN - at)} min left`;
+  $('tabs').innerHTML = TABS.map(([k, t]) => `<button type="button" role="tab" id="t-${k}" data-tab="${k}">${t}</button>`).join('');
+
+  function body() {
+    $('body').setAttribute('aria-labelledby', 't-' + tab);
+    $('body').innerHTML = tab === 'info' ? `<div class="ipv-info"><h2>Night Train</h2><p>2024 · Thriller · 12 and over · ${left()}</p><p>Seven strangers share a sleeping car. By the third stop one of them is travelling under the wrong name.</p></div><div class="ipv-side"><button type="button" class="ipv-btn" data-do="start">Start from the beginning</button><button type="button" class="ipv-btn" data-do="list" aria-pressed="${listed}">${listed ? 'On my list ✓' : 'Add to my list'}</button></div>`
+      : tab === 'chapters' ? CHAPTERS.map(([t, m, c], i) => `<button type="button" class="ipv-chap" data-ch="${i}" ${i === chapter() ? 'aria-current="true"' : ''}><svg viewBox="100 0 780 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${land(c, 1)}</svg><span>${t}</span><span>${i === chapter() ? 'Now' : m ? m + ' min' : 'Start'}</span></button>`).join('')
+      : `<div class="ipv-set">${[['Subtitles', ['Off', 'English', 'English, large'], subs], ['Voices', ['Original', 'Louder voices'], voice]].map(([n, o, v]) => `<div role="radiogroup" aria-label="${n}"><span>${n}</span>${o.map((x) => `<button type="button" class="ipv-btn" role="radio" aria-checked="${x === v}" data-set="${n}" data-v="${x}">${x}</button>`).join('')}</div>`).join('')}</div>`;
+  }
+  let listed = false;
+  function draw() {
+    root.classList.toggle('is-open', open); root.classList.toggle('is-paused', paused); root.classList.toggle('is-big', subs === 'English, large');
+    const c = chapter(); if (c !== shownChapter) { shownChapter = c; $('film').innerHTML = land(CHAPTERS[c][2]); }
+    $('time').textContent = `${paused ? 'Paused · ' : ''}${left()}`; const p = at / LEN * 100; $('line').children[0].style.width = $('line').children[1].style.left = p + '%'; $('line').setAttribute('aria-valuenow', Math.floor(at)); $('line').setAttribute('aria-valuetext', `${mm(at)}, ${left()}, ${CHAPTERS[c][0]}`);
+    $('sub').hidden = subs === 'Off'; $('sub').textContent = LINES[Math.floor(at / 1.5) % LINES.length];
+    [...$('tabs').children].forEach((b) => { const on = open && b.dataset.tab === tab; b.setAttribute('aria-selected', on); });
+    $('body').inert = !open; $('body').style.visibility = open ? '' : 'hidden';
+  }
+  function wake() { root.classList.add('is-awake'); clearTimeout(nap); if (!hf.preview) nap = setTimeout(() => { if (!open && !paused) root.classList.remove('is-awake'); }, 7000); }
+  function show(k, stay) { if (tab !== k || !open) { tab = k; open = true; body(); } wake(); draw(); ring(stay ? $('t-' + k) : $('t-' + k)); }
+  function close() { open = false; wake(); draw(); ring($('line')); }
+  function seek(d) { at = clamp(at + d, 0, LEN - .5); draw(); }
+  function act(b) {
+    if (b.dataset.tab) return open && tab === b.dataset.tab ? ring($('body').querySelector('button')) : show(b.dataset.tab);
+    if (b.dataset.do === 'start') { at = 0; paused = false; hf.announce('Playing from the beginning'); return close(); }
+    if (b.dataset.do === 'list') { listed = !listed; body(); draw(); hf.announce(listed ? 'On your list' : 'Taken off your list'); return ring($('body').querySelector('[data-do=list]')); }
+    if (b.dataset.ch) { at = CHAPTERS[b.dataset.ch][1]; paused = false; hf.announce('Playing ' + CHAPTERS[b.dataset.ch][0]); return close(); }
+    if (b.dataset.set) { if (b.dataset.set === 'Subtitles') subs = b.dataset.v; else voice = b.dataset.v; [...b.parentNode.querySelectorAll('button')].forEach((x) => x.setAttribute('aria-checked', x === b)); draw(); }
+  }
+  root.addEventListener('click', (e) => {
+    const asleep = !root.classList.contains('is-awake'); wake(); if (asleep) return; const b = e.target.closest('button');
+    if (b) { ring(b); act(b); } else if (e.target.closest('#line')) { const r = $('line').getBoundingClientRect(); at = clamp((e.clientX - r.left) / r.width * LEN, 0, LEN - .5); ring($('line')); draw(); }
+    else if (!e.target.closest('.ipv-foot')) { if (open) close(); else toggle(); }
+  });
+  function toggle() { paused = !paused; wake(); draw(); hf.announce(paused ? 'Paused' : 'Playing'); }
+  root.addEventListener('focusin', (e) => { const b = e.target.closest('button,#line'); if (!b || b === cur) return; wake(); ring(b); });
+  addEventListener('pointermove', wake);
+  addEventListener('keydown', (e) => {
+    const k = e.key, asleep = !root.classList.contains('is-awake'), inTabs = $('tabs').contains(cur), onLine = cur === $('line');
+    if (/^Arrow/.test(k)) {
+      e.preventDefault(); wake(); if (asleep && k !== 'ArrowDown') return;
+      if (onLine) { if (k === 'ArrowLeft') seek(-1); else if (k === 'ArrowRight') seek(1); else if (k === 'ArrowDown') show(tab); return; }
+      if (inTabs) { if (k === 'ArrowUp') return close(); if (k === 'ArrowDown') return ring($('body').querySelector('[aria-current], [aria-checked=true], button')); const i = TABS.findIndex((t) => t[0] === tab) + (k === 'ArrowRight' ? 1 : -1); if (TABS[i]) show(TABS[i][0]); return; }
+      const b = near(k, $('body').querySelectorAll('button')); if (b) ring(b); else if (k === 'ArrowUp') ring($('t-' + tab));
+    } else if (k === 'Enter' || (k === ' ' && onLine)) { if (e.repeat) return e.preventDefault(); if (onLine) { e.preventDefault(); if (asleep) wake(); toggle(); } }
+    else if (k === 'Escape') { e.preventDefault(); if (open) close(); else { clearTimeout(nap); root.classList.remove('is-awake'); } }
+  });
+  hf.on('voice', (t) => { const q = t.toLowerCase(); const c = CHAPTERS.findIndex((x) => q.includes(x[0].toLowerCase())); if (c >= 0) { at = CHAPTERS[c][1]; return close(); } if (q.includes('subtitles off')) subs = 'Off'; else if (q.includes('subtitle')) subs = 'English'; else if (q.includes('chapter')) return show('chapters'); else if (q.includes('info') || q.includes('about')) return show('info'); else if (/pause|play/.test(q)) return toggle(); if (open) body(); wake(); draw(); });
+  setInterval(() => { if (!paused && !hf.paused && !hf.preview) { at = Math.min(LEN - .5, at + 1 / 60); draw(); } }, 1000);
+
+  body(); draw(); wake();
+  if (hf.preview) { let n = 0; show('chapters'); const go = () => ring($('body').querySelectorAll('button')[[3, 4, 5, 2, 3][n % 5]]); ring($('body').querySelectorAll('button')[3]); if (!hf.reducedMotion) setInterval(() => { if (hf.paused) return; n++; if (n % 6 === 5) show(tab === 'chapters' ? 'info' : 'chapters'); else if (tab === 'chapters') go(); else ring($('body').querySelectorAll('button')[n % 2]); }, 1300); }
+  else ring($('line'));
+})();
+</script>
+</body>
+</html>

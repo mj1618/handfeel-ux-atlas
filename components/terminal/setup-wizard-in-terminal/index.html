@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup wizard in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }
+  .cases { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 24px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .cases[hidden] { display: none; }
+  .cases span { color: var(--text-muted); margin-right: 6px; } .cases span + button ~ span { margin-left: 18px; }
+  .cases button { min-height: 32px; padding: 0 11px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); cursor: pointer; }
+  .cases button:hover { border-color: var(--text-muted); }
+  .cases button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .swt { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 24px; color: var(--text); font: 17px/26px var(--font-mono); font-variant-ligatures: none; scrollbar-width: thin; }
+  .swt [hidden] { display: none !important; }
+  .swt div { white-space: pre-wrap; overflow-wrap: anywhere; } .swt i { font-style: normal; font-weight: 400; color: var(--text-muted); } .swt b { font-weight: 700; }
+  .swt .acc { color: var(--accent); } .swt .good { color: var(--good); } .swt .bad { color: var(--bad); } .swt .gap { height: 26px; }
+  .swt .file { margin: 0 0 13px; padding: 8px 2ch; border-left: 3px solid var(--border); background: var(--surface); }
+  .swt label { display: flex; flex-wrap: wrap; } .swt label span { white-space: pre-wrap; }
+  .swt input { flex: 1; min-width: 18ch; height: 26px; padding: 0; border: 0; outline: 0; background: none; font: inherit; color: var(--accent); caret-color: var(--accent); caret-shape: block; }
+  .swt input::placeholder { color: var(--text-muted); opacity: 1; }
+  .swt [role=listbox] { outline: 0; } .swt [role=option] { cursor: pointer; } .swt [role=option]:hover { background: var(--surface); } .swt .at { color: var(--accent); font-weight: 700; }
+  .swt .keys { display: flex; flex-wrap: wrap; gap: 0 3ch; margin-top: 13px; color: var(--text-muted); }
+  .swt .keys button { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; } .swt .keys button:hover { text-decoration: underline; } .swt .keys b { color: var(--text); }
+  @media (max-width: 600px) { .swt { padding: 16px; font-size: 14px; line-height: 23px; } }
+</style>
+<main class="swt" aria-label="Terminal">
+  <div class="past"></div>
+  <label><span></span><input autocomplete="off" spellcheck="false"></label>
+  <div role="listbox" tabindex="0"></div>
+  <div class="hint"></div>
+  <div class="keys"></div>
+</main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector('.swt ' + s), term = document.querySelector('.swt'), past = $('.past'), line = $('label'), ask = $('label span'), box = $('input'), list = $('[role=listbox]'), hint = $('.hint'), keys = $('.keys');
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), GAP = '<div class="gap"></div>', FILE = 'invoices.toml';
+  /* Every question has an answer ready, and says where that answer comes from. */
+  const Q = [
+    { k: 'company', ask: 'Company name', def: 'Northgate Studio', from: 'From the name of this folder.', bad: (v) => v.length > 80 ? `That is ${v.length} letters. At most 80 fit on an invoice.` : '' },
+    { k: 'currency', ask: 'Currency', def: 'EUR', from: 'Your computer is set to Germany.', o: [['EUR', 'Euro'], ['GBP', 'Pound'], ['USD', 'US dollar'], ['CHF', 'Swiss franc'], ['SEK', 'Swedish krona']] },
+    { k: 'next', ask: 'First invoice number', def: '1001', from: 'Continue your own numbers if you have sent invoices before.', bad: (v) => /^\d{1,9}$/.test(v) ? '' : `“${v}” is not a number. Digits only, for example 1001.` },
+    { k: 'remind', ask: 'Remind customers who pay late?', def: 'yes', from: 'By email, once. You can stop it for each invoice.', o: [['yes', 'Yes'], ['no', 'No']] },
+    { k: 'days', ask: 'How many days after the due date?', def: '7', from: 'Most people wait a week.', when: (a) => a.remind === 'yes', bad: (v) => /^\d+$/.test(v) && +v >= 1 && +v <= 90 ? '' : 'A number from 1 to 90.' },
+  ];
+  let old = null, own = false, a = {}, at = 0, sel = 0, state, err = '', single = false, intro = '', out = '';   // state: ask, review, pick, done
+  const qs = () => Q.filter((q) => !q.when || q.when(a)), q = () => qs()[at], base = (x) => a[x.k] ?? old?.[x.k] ?? x.def, show = (x, v = a[x.k]) => x.o ? x.o.find((o) => o[0] === v)[1] : v;
+  const pairs = (s) => Q.filter((x) => (!x.when || x.when(s)) && s[x.k] !== undefined).map((x) => [x.k, /^\d+$/.test(s[x.k]) && x.k !== 'company' ? s[x.k] : /^(yes|no)$/.test(s[x.k]) && x.o ? String(s[x.k] === 'yes') : JSON.stringify(s[x.k])]);
+  const NAME = { company: 'company', currency: 'currency', next: 'next_number', remind: 'remind_late', days: 'remind_after_days' };
+  const row = ([k, v]) => `${NAME[k].padEnd(17)} = ${esc(v)}`;
+  /* A new file is shown whole. An old one is shown with only the changed lines marked; lines written by hand stay. */
+  function file() {
+    const now = pairs(a); if (!old) return now.map((p) => `<div>${row(p)}</div>`).join('');
+    const was = Object.fromEntries(pairs(old)), is = Object.fromEntries(now);
+    return Q.map(({ k }) => was[k] === is[k] ? was[k] === undefined ? '' : `<div>  <i>${row([k, was[k]])}</i></div>` : (was[k] === undefined ? '' : `<div class="bad">- ${row([k, was[k]])}</div>`) + (is[k] === undefined ? '' : `<div class="good">+ ${row([k, is[k]])}</div>`)).join('') + (own ? `<div>  <i>${'logo'.padEnd(17)} = "logo.png"</i></div>` : '');
+  }
+  const same = () => old && JSON.stringify(pairs(old)) === JSON.stringify(pairs(a));
+
+  function start(kind) {
+    a = {}; at = sel = 0; err = ''; single = false; state = 'ask';
+    if (kind !== 'keep') own = kind === 'old'; else if (old) window.swtCase && swtCase('old');
+    if (kind !== 'keep') old = kind === 'old' ? { company: 'Northgate Studio', currency: 'GBP', next: '1043', remind: 'no' } : null;
+    if (kind === 'yes') { Q.forEach((x) => { a[x.k] = x.def; }); intro = '<div><i>~/northgate $</i> invoice setup --yes</div>' + GAP; return write(); }
+    intro = `<div><i>~/northgate $</i> invoice setup</div>${GAP}<div>${old ? `There is already a file ${FILE} here. Its answers are filled in.` : 'Sets up invoices for this folder. A few short questions.'}</div><div><i>${old ? 'Enter keeps an answer. ' : 'Enter takes the answer in grey. '}Nothing is written until the end.</i></div>${GAP}`;
+    open();
+  }
+  function open() { state = 'ask'; err = ''; const x = q(), v = a[x.k] ?? ''; box.value = x.o ? '' : v; if (x.o) sel = x.o.findIndex((o) => o[0] === base(x)); draw(); hf.announce(`${x.ask} ${x.o ? show(x, base(x)) : `Enter takes ${base(x)}`}`); }
+  function take() {
+    const x = q(), v = x.o ? x.o[sel][0] : box.value.trim() || String(base(x)); err = x.bad ? x.bad(v) : '';
+    if (err) { draw(); return hf.announce(err); }
+    a[x.k] = v; const n = qs().findIndex((y) => a[y.k] === undefined);
+    if (single && n < 0 || !single && at === qs().length - 1) return review();
+    at = single ? n : at + 1; open();
+  }
+  const review = () => { state = 'review'; single = false; sel = 0; draw(); hf.announce(same() ? 'Nothing is different.' : `This goes into ${FILE}. Write the file?`); };
+  function write() { out = same() ? `<div><b>Nothing changed.</b> ${FILE} stays as it was.</div>` : `<div><span class="good">✔</span> <b>${old ? 'Changed' : 'Wrote'} ~/northgate/${FILE}</b></div>${GAP}<div class="file">${file()}</div>`; out += `${same() ? GAP : ''}<div>Next: <span class="acc">invoice new</span></div><div><i>To change an answer later: invoice setup</i></div>`; old = { ...a }; if (a.remind !== 'yes') delete old.days; state = 'done'; draw(); hf.announce(`${FILE} is ready. Next: invoice new`); }
+  function stop() { out = `<div>Stopped. Nothing was written.</div>`; state = 'done'; draw(); hf.announce('Stopped. Nothing was written.'); }
+  const options = () => state === 'ask' ? (q().o || []).map((o) => o[1]) : state === 'review' ? [same() ? 'Finish' : old ? 'Write the changes' : 'Write the file', 'Change an answer', 'Stop, write nothing'] : state === 'pick' ? qs().map((x) => `${x.ask}  |${show(x)}`) : [];
+  function pickOne() {
+    if (state === 'ask') return take();
+    if (state === 'review') return [write, () => { state = 'pick'; sel = 0; draw(); }, stop][sel]();
+    at = sel; single = true; open();
+  }
+  const back = () => { if (state === 'pick') return review(); if (single) return review(); if (state === 'review') { at = qs().length - 1; return open(); } if (at) { at--; open(); } };
+
+  function draw() {
+    const x = state === 'ask' && q(), done = state === 'done', given = done || state === 'pick' ? [] : qs().filter((y, i) => a[y.k] !== undefined && (state === 'review' || (single ? i !== at : i < at)));
+    past.innerHTML = (done && !/--yes/.test(intro) ? `<div><i>~/northgate $</i> invoice setup</div>${GAP}` : intro) + given.map((y) => `<div><span class="good">✔</span> ${y.ask}  <span class="acc">${esc(show(y))}</span></div>`).join('')
+      + (state === 'review' ? `${GAP}<div><b>${same() ? `Nothing is different from the file you have.` : `This goes into ~/northgate/${FILE}`}</b></div><div class="file">${file()}</div>` : state === 'pick' ? '<div><b>Which answer?</b></div>' : done ? out : '');
+    line.hidden = !x; if (x) { ask.innerHTML = `<span class="acc">?</span> <b>${x.ask}</b>  `; box.hidden = !!x.o; box.placeholder = x.o ? '' : base(x); box.setAttribute('aria-label', x.ask); box.setAttribute('aria-invalid', !!err); }
+    const o = options(); list.hidden = !o.length; list.setAttribute('aria-label', x ? x.ask : state === 'pick' ? 'Which answer?' : 'Write the file?');
+    list.innerHTML = o.map((t, i) => { const [m, n] = t.split('|'); return `<div role="option" id="swt-${i}" data-i="${i}" aria-selected="${i === sel}" class="${i === sel ? 'at' : ''}">${i === sel ? '❯' : ' '} ${m}${n ? `<i>${esc(n)}</i>` : ''}</div>`; }).join(''); list.setAttribute('aria-activedescendant', 'swt-' + sel);
+    hint.innerHTML = x ? err ? `<span class="bad">  ${esc(err)}</span>` : `  <i>${old && a[x.k] === undefined && old[x.k] !== undefined ? `Now in ${FILE}.` : a[x.k] === undefined || a[x.k] === x.def ? x.from : 'Your answer.'}</i>` : '';
+    const k = done ? [['r', 'run invoice setup again', 'r']] : [o.length ? ['↑↓', 'move'] : null, ['Enter', state === 'ask' ? x.o || box.value ? 'next' : `take “${String(base(x)).slice(0, 24)}”` : 'choose', 'Enter'], x && !x.o && !box.value ? ['Tab', 'edit it', 'Tab'] : null, at || state !== 'ask' || single ? ['Esc', 'go back', 'Escape'] : null, ['Ctrl+C', 'stop', 'stop']];
+    keys.innerHTML = k.filter(Boolean).map(([p, t, c]) => c ? `<button type="button" tabindex="-1" data-k="${c}"><b>${p}</b> ${esc(t)}</button>` : `<span><b>${p}</b> ${t}</span>`).join('');
+    if (!hf.preview && !document.activeElement.closest('.cases')) { const f = x && !x.o ? box : list.hidden ? null : list; f ? document.activeElement !== f && f.focus({ preventScroll: true }) : document.activeElement.blur(); }
+    term.scrollTop = term.scrollHeight;
+  }
+  function press(k) {
+    if (state === 'done') { if (k === 'r') { start('keep'); return true; } return; }
+    const n = options().length, text = state === 'ask' && !q().o;
+    if (k === 'stop') { stop(); return true; }
+    if (k === 'Enter') { pickOne(); return true; }
+    if (k === 'Escape') { back(); return true; }
+    if (text) { if (k === 'ArrowUp') { back(); return true; } if (k === 'Tab' && !box.value) { box.value = base(q()); draw(); return true; } return; }
+    if (k === 'ArrowDown' || k === 'ArrowUp') { sel = (sel + (k === 'ArrowDown' ? 1 : n - 1)) % n; draw(); hf.announce(options()[sel].replace('|', '')); return true; }
+    if (state === 'ask' && k.length === 1) { const i = options().findIndex((t) => t.toLowerCase().startsWith(k.toLowerCase())); if (i >= 0) { sel = i; draw(); return true; } }
+  }
+  addEventListener('keydown', (e) => {
+    if (e.target.closest?.('.cases') && !e.key.startsWith('Arrow')) return;
+    if (e.ctrlKey && e.key === 'c') { if (!String(getSelection()) && state !== 'done') { e.preventDefault(); stop(); } return; }
+    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey && e.key === 'Tab' || e.isComposing || e.repeat && !e.key.startsWith('Arrow')) return;
+    if (press(e.key)) e.preventDefault();
+  });
+  box.addEventListener('input', () => { err = ''; draw(); });
+  list.addEventListener('click', (e) => { const o = e.target.closest('[role=option]'); if (o) { sel = +o.dataset.i; pickOne(); } });
+  keys.addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) press(b.dataset.k); });
+  term.addEventListener('click', () => { if (!hf.preview && state === 'ask' && !q().o && !String(getSelection())) box.focus({ preventScroll: true }); });
+  window.swtShow = start; start('new');
+  if (hf.preview) { take(); take(); let i = 0; if (!hf.reducedMotion) setInterval(() => { if (hf.paused || document.hidden) return; if (++i % 5 === 0) { start('new'); take(); take(); } else if (i % 5 < 4) take(); }, 1500); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="cases" aria-label="Where it starts"><span>This folder has</span>
+  <button type="button" data-c="new" aria-pressed="true">No file yet</button><button type="button" data-c="old" aria-pressed="false">A file already</button><span>In a script</span><button type="button" data-c="yes" aria-pressed="false">No questions</button>
+</nav>
+<script>
+  const cases = document.querySelector('.cases'); cases.hidden = hf.preview;
+  window.swtCase = (c) => cases.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.c === c));
+  cases.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; swtCase(b.dataset.c); if (e.detail) b.blur(); swtShow(b.dataset.c); });
+</script>
+</body>
+</html>

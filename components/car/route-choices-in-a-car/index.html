@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Route choices in a car</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .ways { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { min-width: 0; min-height: 60px; padding: 0 4px; border: 0; background: none; color: var(--text-muted); font: 600 18px/22px var(--font-ui); cursor: pointer; }
+  .ways button[aria-pressed=true] { color: var(--text); box-shadow: inset 0 4px var(--text); background: var(--surface); }
+  .ways button:focus-visible { outline-offset: -5px; }
+  html[data-preview] .ways { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .rcc { flex: 1; min-height: 0; position: relative; overflow: hidden; background: var(--bg); color: var(--text); font: 22px/28px var(--font-ui); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .rcc [hidden] { display: none !important; }
+  .rcc button { border: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; text-align: left; }
+  .rcc button:focus-visible { outline: 5px solid var(--text); outline-offset: 3px; }
+  .rcc-map { position: absolute; inset: 0; width: 100%; height: 100%; background: color-mix(in srgb, var(--text) 10%, var(--bg)); } .rcc-map path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .rcc-map .wa { fill: color-mix(in srgb, #3f9bd0 35%, var(--bg)); } .rcc-map .pa { fill: color-mix(in srgb, var(--good) 24%, var(--bg)); }
+  .rcc-map .ed { stroke: light-dark(color-mix(in srgb, var(--text) 24%, var(--bg)), color-mix(in srgb, var(--text) 5%, var(--bg))); } .rcc-map .ro { stroke: light-dark(var(--surface), color-mix(in srgb, var(--text) 26%, var(--bg))); }
+  .rcc-map .w1.ro { stroke-width: calc(9 * var(--u)); } .rcc-map .w1.ed { stroke-width: calc(11 * var(--u)); } .rcc-map .w2.ro { stroke-width: calc(14 * var(--u)); } .rcc-map .w2.ed { stroke-width: calc(17 * var(--u)); } .rcc-map .w3.ro { stroke-width: calc(18 * var(--u)); } .rcc-map .w3.ed { stroke-width: calc(22 * var(--u)); }
+  .rcc-map .rt { stroke: color-mix(in srgb, var(--text) 55%, var(--bg)); stroke-width: calc(9 * var(--u)); } .rcc-map .rt.is-on { stroke: var(--accent); stroke-width: calc(15 * var(--u)); }
+  .rcc-pin { position: absolute; width: 26px; height: 26px; margin: -13px; border-radius: 50%; background: var(--surface); border: 7px solid var(--text); } .rcc-pin.is-end { background: var(--text); box-shadow: 0 0 0 5px var(--surface); }
+  .rcc-panel { position: absolute; left: 20px; top: 20px; bottom: 20px; width: 400px; display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 26px; background: var(--surface); box-shadow: var(--shadow); }
+  .rcc h2 { margin: 0 4px 4px; font-size: 29px; line-height: 34px; font-weight: 700; overflow-wrap: anywhere; }
+  .rcc-rows { flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 1fr); gap: 10px; }
+  .rcc-row { min-height: 88px; display: grid; grid-template-columns: 1fr auto; align-content: center; align-items: baseline; column-gap: 10px; padding: 8px 18px; border-radius: 18px; background: var(--surface-2); }
+  .rcc-row b { font-size: 38px; line-height: 42px; font-weight: 750; } .rcc-row em { font-style: normal; font-weight: 650; } .rcc-row span { grid-column: 1 / -1; color: var(--text-muted); }
+  .rcc-row[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); box-shadow: inset 0 0 0 4px var(--accent); } .rcc-row[aria-pressed=true] span { color: var(--text); }
+  .rcc .rcc-go { flex: none; min-height: 84px; padding: 8px 20px; border-radius: 18px; background: var(--accent); color: var(--on-accent); font-size: 28px; line-height: 32px; font-weight: 700; text-align: center; } .rcc .rcc-go.is-quiet { background: var(--surface-2); color: var(--text); }
+  .rcc-tag { position: absolute; transform: translate(-50%, -50%); min-width: 132px; min-height: 76px; padding: 6px 16px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); } .rcc-tag b { display: block; font-size: 30px; line-height: 34px; } .rcc-tag span { font-size: 20px; line-height: 24px; white-space: nowrap; }
+  .rcc-tag[aria-pressed=true] { background: var(--accent); color: var(--on-accent); z-index: 1; }
+  /* On the map: the times lie on the routes, and one bar below says which is chosen. */
+  .rcc[data-look=map] .rcc-panel { top: auto; right: 20px; width: auto; flex-direction: row; align-items: center; gap: 20px; padding: 16px 16px 16px 24px; } .rcc[data-look=map] .rcc-rows { display: none; } .rcc[data-look=map] .rcc-top { flex: 1; min-width: 0; } .rcc[data-look=map] .rcc-go { min-width: 330px; }
+  .rcc-now { font-size: 24px; margin: 0 4px; color: var(--text-muted); } .rcc-now b { display: block; color: var(--text); font-size: 56px; line-height: 64px; font-weight: 750; }
+  .rcc[data-look=map] .rcc-now b { font-size: 34px; line-height: 38px; } .rcc-gone { flex: 1; } .rcc[data-look=map] .rcc-gone { display: none; }
+  @media (max-width: 760px) { .rcc-panel { right: 20px; width: auto; top: auto; } .rcc[data-look=map] .rcc-panel { flex-direction: column; align-items: stretch; } }
+</style>
+<main class="rcc" id="rcc" data-look="list" aria-label="Choose a route">
+  <svg class="rcc-map" id="rcc-map" role="img" aria-label="Map with the three routes"></svg>
+  <div id="rcc-tags"></div>
+  <section class="rcc-panel"><div class="rcc-top" id="rcc-top"></div><div class="rcc-rows" id="rcc-rows" role="group" aria-label="Routes"></div><div class="rcc-gone" id="rcc-gone" hidden></div><button type="button" class="rcc-go" id="rcc-go"></button></section>
+</main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById('rcc-' + i), app = document.getElementById('rcc');
+  /* A small invented town, drawn once. fit() shows a part of it and keeps lines and names the same size at every zoom. */
+  const ROADS = [['M180 760C110 420 300 140 620 110S960 120 1040 150', 3, 'Ring Road'], ['M180 760 420 625 640 470 860 300 1040 150', 2, 'Station Street'], ['M180 760C420 880 780 840 900 640S1090 330 1040 150', 2, 'River Road'], ['M-900 -260 180 760 700 1700', 2], ['M1040 150 2200 -500', 2], ['M620 110 640 470 610 830 560 1700', 1], ['M330 250 420 625 470 832', 1], ['M860 300 900 640 1040 1700', 1], ['M-900 640 150 560 420 625 900 640 2200 700', 1], ['M-900 20 330 250 640 330 860 300 2200 260', 1], ['M620 110 640 -900', 1], ['M530 548 520 330 500 -900', 1], ['M750 385 760 760 740 1700', 1], ['M640 470 900 480 2200 470', 1], ['M270 710 260 600', 1]];
+  const TOWN = `<path class="wa" d="M880 1700C960 1100 940 860 1060 700S1240 420 1290 200 1500-300 2200-420V1700Z"/><path class="pa" d="M345 265 515 335 525 545 425 615Z"/><path class="pa" d="M660 640H745L752 770 640 800Z"/>${[1, 0].map((e) => ROADS.map((r) => `<path class="${e ? 'ed' : 'ro'} w${r[1]}" d="${r[0]}"/>`).join('')).join('')}`;
+  function fit(svg, box, room) { /* box: what must be seen. room: the part of the picture nothing lies on, in pixels */
+    const W = svg.clientWidth, H = svg.clientHeight, k = Math.min(room.w / box.w, room.h / box.h), x = box.x + box.w / 2 - (room.x + room.w / 2) / k, y = box.y + box.h / 2 - (room.y + room.h / 2) / k;
+    svg.setAttribute('viewBox', `${x} ${y} ${W / k} ${H / k}`); svg.style.setProperty('--u', 1 / k + 'px'); return { k, x, y, at: (p) => [(p[0] - x) * k, (p[1] - y) * k] };
+  }
+  const PLACE = 'Airport, Terminal 2', FROM = [180, 760], TO = [1040, 150];
+  const WAYS = [{ min: 32, by: 'Ring Road', cost: '$4 toll', note: 'fastest', tag: [330, 235] }, { min: 36, by: 'Station Street', cost: 'No toll', note: '4 min longer', tag: [590, 500] }, { min: 41, by: 'River Road', cost: 'No toll', note: 'no traffic lights', tag: [945, 570] }];
+  const LEAVE = 9 * 60 + 5, clock = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+  let on = 0, going = false;
+  $('map').innerHTML = TOWN + WAYS.map((w, i) => `<path class="rt" data-i="${i}" d="${ROADS[i][0]}"/>`).join('');
+  $('rows').innerHTML = WAYS.map((w, i) => `<button type="button" class="rcc-row" data-i="${i}"><b>${w.min} min</b><em>${w.cost}</em><span>${w.by}, ${w.note}</span></button>`).join('');
+  $('tags').innerHTML = `<i class="rcc-pin"></i><i class="rcc-pin is-end"></i>` + WAYS.map((w, i) => `<button type="button" class="rcc-tag" data-i="${i}" aria-label="${w.min} minutes, ${w.by}, ${w.cost}"><b>${w.min} min</b><span>${w.cost}</span></button>`).join('');
+  function draw() {
+    const w = WAYS[on], map = app.dataset.look === 'map', W = app.clientWidth, H = app.clientHeight, slim = W <= 760;
+    app.querySelectorAll('.rcc-row, .rcc-tag').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.i === on));
+    const lines = [...app.querySelectorAll('.rt')]; lines.forEach((p) => { p.classList.toggle('is-on', +p.dataset.i === on); p.style.display = going && +p.dataset.i !== on ? 'none' : ''; }); lines.find((p) => +p.dataset.i === on).parentNode.append(lines.find((p) => +p.dataset.i === on));
+    $('top').innerHTML = going ? `<h2>${PLACE}</h2>${map ? `<p class="rcc-now"><b>Arrive ${clock(LEAVE + w.min)}</b>by ${w.by}</p>` : ''}` : map ? `<h2>${w.by}</h2><p class="rcc-now">Arrive ${clock(LEAVE + w.min)}, ${w.cost.toLowerCase()}</p>` : `<h2>${PLACE}</h2>`;
+    $('rows').hidden = going; $('gone').hidden = !going; $('gone').innerHTML = `<p class="rcc-now"><b>Arrive ${clock(LEAVE + w.min)}</b>${w.min} min by ${w.by}, ${w.cost.toLowerCase()}</p>`;
+    $('go').textContent = going ? 'Other routes' : map ? 'Go' : `Go by ${w.by}`; $('go').classList.toggle('is-quiet', going);
+    app.querySelectorAll('.rcc-tag').forEach((b) => { b.hidden = !map || going; });
+    const panel = app.querySelector('.rcc-panel').getBoundingClientRect(), low = map || slim, room = low ? { x: 110, y: 50, w: W - 220, h: H - panel.height - 130 } : { x: 470, y: 50, w: W - 530, h: H - 100 };
+    const v = fit($('map'), { x: 140, y: 110, w: 900, h: 730 }, room), put = (el, p) => { const [x, y] = v.at(p); el.style.left = x + 'px'; el.style.top = y + 'px'; };
+    const pins = app.querySelectorAll('.rcc-pin'); put(pins[0], FROM); put(pins[1], TO); app.querySelectorAll('.rcc-tag').forEach((b, i) => put(b, WAYS[i].tag));
+  }
+  function pick(i) { if (going) return; on = i; draw(); const w = WAYS[i]; hf.announce(`${w.by}, ${w.min} minutes, ${w.cost}`); }
+  function go(v = !going) { if (going === v) return; going = v; draw(); hf.announce(v ? `Going by ${WAYS[on].by}. You arrive at ${clock(LEAVE + WAYS[on].min)}` : 'Three routes'); focusSoft($('go')); }
+  function back() { go(false); }
+  let last = 0; app.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.i) return pick(+b.dataset.i); if (e.timeStamp - last < 400) return; last = e.timeStamp; go(); });
+  /* Knob or arrow keys go from button to button. Enter presses. */
+  let knob = false, turned = 0;
+  const stops = () => [...app.querySelectorAll('button')].filter((b) => b.offsetParent && !b.disabled && b.tabIndex >= 0);
+  function move(d) { knob = true; const all = stops(), i = all.indexOf(document.activeElement); all[i < 0 ? 0 : Math.max(0, Math.min(all.length - 1, i + d))]?.focus({ preventScroll: true, focusVisible: true }); }
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY || e.deltaX; if (Math.abs(turned) >= 40) { move(Math.sign(turned)); turned = 0; } }, { passive: false });
+  addEventListener('pointerdown', () => { knob = false; }, true);
+  addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === 'Enter' || e.key === ' ') knob = true; if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape') back(); });
+  /* After a press the pressed button may be gone. Put the focus on the next sensible one, only for people who use the knob. */
+  const focusSoft = (el) => { if (knob && !hf.preview) el?.focus({ preventScroll: true, focusVisible: true }); };
+  hf.on('voice', (t) => { const w = t.toLowerCase(), n = [/first|fast|ring/, /second|station|cheap|no toll|without/, /third|river|lights/].findIndex((r) => r.test(w)); if (/other|back|change/.test(w)) back(); else { if (n >= 0) { going = false; pick(n); } if (/\bgo\b|start|take/.test(w)) go(true); else if (n < 0) hf.announce('Say first, second or third, or say go'); } });
+  app.addEventListener('rcc:look', (e) => { app.dataset.look = e.detail; draw(); });
+  new ResizeObserver(draw).observe(app); draw();
+  if (hf.preview) setInterval(() => { if (!hf.paused) { on = (on + 1) % 3; draw(); } }, 2600);
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="ways" aria-label="Ways to show it"><button type="button" aria-pressed="true" data-w="list">List beside the map</button><button type="button" aria-pressed="false" data-w="map">Times on the map</button></nav>
+<script>
+  document.querySelector('.ways').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('.ways button').forEach((x) => x.setAttribute('aria-pressed', x === b)); document.getElementById('rcc').dispatchEvent(new CustomEvent('rcc:look', { detail: b.dataset.w })); };
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch payment</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .wpy { position: relative; width: 100%; height: 100%; min-height: 248px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 15px; line-height: 19px; user-select: none; -webkit-user-select: none; touch-action: none; }
+  .wpy [hidden] { display: none !important; }
+  .wpy button { border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: none; }
+  .wpy :focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .wpy svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; display: block; }
+  .wpy section { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .wpy-face { align-items: center; justify-content: center; padding: 10px; }
+  .wpy-face b { font-size: 70px; line-height: 72px; font-weight: 600; letter-spacing: -.04em; } .wpy-face small { font-size: 15px; color: var(--text-muted); text-align: center; }
+  .wpy .wpy-start { display: flex; align-items: center; gap: 8px; height: 50px; margin-top: 18px; padding: 0 26px; border-radius: 25px; background: var(--accent); color: var(--on-accent); font-size: 18px; font-weight: 700; } .wpy-start svg { width: 24px; height: 24px; stroke-width: 1.8; }
+  .wpy-top { flex: none; height: 42px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px 0 4px; color: var(--text-muted); } .wpy-top button { width: 44px; height: 42px; display: grid; place-items: center; color: var(--text); } .wpy-top svg { width: 20px; height: 20px; stroke-width: 2.4; }
+  .wpy .wpy-hold { flex: 1; min-height: 0; width: 100%; padding-top: 4px; display: flex; flex-direction: column; overflow: hidden; }
+  .wpy-row { flex: none; width: 100%; display: flex; gap: 8px; padding: 0 14px; transition: transform .28s var(--ease-out); } .wpy-row.held { transition: none; }
+  .wpy-card { flex: 0 0 100%; height: 102px; border-radius: 14px; padding: 11px 13px; display: flex; flex-direction: column; justify-content: space-between; text-align: left; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); transition: scale .3s; }
+  .wpy-card.a { background: var(--accent); color: var(--on-accent); } .wpy-card.b { background: var(--accent-2); color: var(--on-accent-2); }
+  .wpy-card b { font-size: 19px; line-height: 22px; letter-spacing: -.01em; } .wpy-card span { display: flex; justify-content: space-between; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .is-near .wpy-card { scale: .95; }
+  .wpy-hint { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; font-size: 17px; line-height: 20px; font-weight: 700; } .wpy-hint.bad { color: var(--bad); font-size: 16px; }
+  .wpy-hint svg { flex: none; width: 34px; height: 34px; stroke-width: 3; color: var(--accent); } .wpy-hint .w { opacity: .35; animation: wpy-wave 1.5s infinite; } .wpy-hint .w2 { animation-delay: .2s; } .wpy-hint .w3 { animation-delay: .4s; }
+  @keyframes wpy-wave { 0%, 60%, 100% { opacity: .3; } 25% { opacity: 1; } }
+  .wpy-fill { position: absolute; left: 14px; right: 14px; bottom: 25px; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; opacity: 0; } .is-near .wpy-fill { opacity: 1; } .wpy-fill i { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+  .wpy-dots { flex: none; height: 18px; display: flex; justify-content: center; gap: 5px; } .wpy-dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--text-muted); opacity: .5; } .wpy-dots i.on { width: 16px; background: var(--text); opacity: 1; }
+  .wpy-end { align-items: center; justify-content: center; text-align: center; padding: 10px 12px 12px; gap: 2px; background: var(--bg); }
+  .wpy-end svg { width: 96px; height: 96px; margin-bottom: 6px; stroke-width: 7; color: var(--bg); } .wpy-end circle { fill: var(--good); stroke: none; } .wpy-end path { stroke-dasharray: 80; animation: wpy-draw .4s .1s var(--ease-out) backwards; } @keyframes wpy-draw { from { stroke-dashoffset: 80; } }
+  .wpy-end b { font-size: 28px; line-height: 32px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .wpy-end p { margin: 0; min-height: 38px; color: var(--text-muted); }
+  .wpy-end.no svg { width: 54px; height: 54px; margin-bottom: 2px; } .wpy-end.no circle { fill: var(--bad); } .wpy-end.no b { font-size: 23px; line-height: 27px; }
+  .wpy .wpy-pick { flex: none; width: 100%; height: 44px; margin-top: 5px; border-radius: 22px; background: var(--surface-2); font-weight: 650; } .wpy .wpy-pick.main { background: var(--accent); color: var(--on-accent); }
+  @media (prefers-reduced-motion: reduce) { .wpy * { animation: none !important; transition: none !important; } .wpy-hint .w { opacity: 1; } }
+</style>
+<main class="wpy" id="wpy">
+  <section class="wpy-face" aria-label="Watch face"><b>2:50</b><small>Thursday 31 December</small><button class="wpy-start" data-do="cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/></svg>Pay</button></section>
+  <section class="wpy-pay" aria-label="Pay" hidden>
+    <div class="wpy-top"><button data-do="cancel" aria-label="Cancel"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button><span>2:50</span></div>
+    <button class="wpy-hold"><span class="wpy-row"></span><span class="wpy-hint"></span></button>
+    <div class="wpy-fill" aria-hidden="true"><i></i></div><div class="wpy-dots" aria-hidden="true"></div>
+  </section>
+  <section class="wpy-end" role="dialog" aria-label="Payment" tabindex="-1" hidden></section>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('wpy'), $ = (s) => app.querySelector(s), face = $('.wpy-face'), pay = $('.wpy-pay'), end = $('.wpy-end'), hold = $('.wpy-hold'), row = $('.wpy-row'), hint = $('.wpy-hint'), fill = $('.wpy-fill i');
+  const cards = [
+    { name: 'Everyday card', no: '4821', look: 'a', paid: ['$12.40', 'Corner Café'] },
+    { name: 'Business card', no: '7730', look: 'b', paid: ['$86.00', 'Harbour Office Supplies'], declined: true },
+    { name: 'City transit', no: '$14.20 left', look: '', paid: ['$2.90', 'Bus 24. $11.30 left'] },
+  ];
+  const HOLD = 900, WAVES = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 15q3 5 0 10"/><path class="w" d="M15 11q6 9 0 18"/><path class="w w2" d="M22 7q9 13 0 26"/><path class="w w3" d="M29 3q12 17 0 34"/></svg>';
+  let at = 0, calm = 0, keys = false, timer = 0, near = 0, raf = 0, handled = 0;
+  const show = (el) => { [face, pay, end].forEach((s) => { s.hidden = s !== el; }); calm = performance.now() + 450; };
+  const focus = (el) => { if (keys && el) el.focus({ preventScroll: true }); };
+  const ask = (t, bad) => { hint.className = 'wpy-hint' + (bad ? ' bad' : ''); hint.innerHTML = (bad ? '' : WAVES) + `<span>${t}</span>`; if (bad) hf.announce(t); };
+  function place(dx = 0) { row.style.transform = `translateX(calc(${-at} * (100% - 20px) + ${dx}px))`; }
+  function draw() {
+    row.innerHTML = cards.map((c) => `<span class="wpy-card ${c.look}"><b>${c.name}</b><span>${/^\d/.test(c.no) ? '<i style="font-style:normal">Debit</i>&bull;&bull; ' + c.no : c.no}</span></span>`).join('');
+    $('.wpy-dots').innerHTML = cards.map((_, i) => `<i class="${i === at ? 'on' : ''}"></i>`).join(''); place();
+    hold.setAttribute('aria-label', `${cards[at].name}, ${cards[at].no}. Press and hold to pay`);
+  }
+  function open() { ask('Hold near reader'); draw(); show(pay); focus(hold); hf.announce(`${cards[at].name}. Hold near reader`); idle(); }
+  function idle() { clearTimeout(timer); timer = setTimeout(() => { if (!pay.hidden) home(); }, 60000); } // an open wallet closes by itself
+  function home() { clearTimeout(timer); at = 0; stop(); show(face); focus($('.wpy-start')); }
+  function pick(n) { n = Math.max(0, Math.min(cards.length - 1, n)); place(); if (n === at) return; at = n; place(); [...$('.wpy-dots').children].forEach((d, i) => d.classList.toggle('on', i === at)); hold.setAttribute('aria-label', `${cards[at].name}, ${cards[at].no}. Press and hold to pay`); ask('Hold near reader'); hf.announce(cards[at].name); idle(); }
+  /* the watch is at the reader for as long as the card is held */
+  function start() { if (near || pay.hidden) return; near = performance.now(); pay.classList.add('is-near'); ask('Hold still'); const step = () => { const p = (performance.now() - near) / HOLD; fill.style.transform = `scaleX(${Math.min(1, p)})`; if (p >= 1) { stop(); done(); } else raf = requestAnimationFrame(step); }; step(); }
+  function stop() { cancelAnimationFrame(raf); near = 0; pay.classList.remove('is-near'); fill.style.transform = 'scaleX(0)'; }
+  function early() { if (!near) return; stop(); ask('Too short. Hold until you see Done', true); idle(); }
+  function done() {
+    const c = cards[at]; clearTimeout(timer); navigator.vibrate?.(c.declined ? [60, 60, 60] : 40);
+    if (c.declined) {
+      c.declined = false; end.className = 'wpy-end no';
+      end.innerHTML = `<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46"/><path d="M48 24v30M48 71v.5"/></svg><b>Card declined</b><p style="min-height:0">Nothing was paid</p><button class="wpy-pick main" data-do="other">Use ${cards[0].name}</button><button class="wpy-pick" data-do="again">Try again</button>`;
+      show(end); hf.announce('Card declined. Nothing was paid.'); focus($('.wpy-pick')); return;
+    }
+    end.className = 'wpy-end'; end.innerHTML = `<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46"/><path d="M28 50l14 14 27-31"/></svg><b>Done</b><p>${c.name}</p>`;
+    show(end); hf.announce('Done, paid with ' + c.name); focus(end);
+    timer = setTimeout(() => { // the amount comes from the bank a moment later, not from the reader
+      $('.wpy-end b').textContent = c.paid[0]; $('.wpy-end p').innerHTML = `${c.paid[1]}`; face.querySelector('small').innerHTML = `Last paid ${c.paid[0]}<br>${c.paid[1]}`; hf.announce(`${c.paid[0]}, ${c.paid[1]}`);
+      timer = setTimeout(home, 3500);
+    }, 1500);
+  }
+  const act = { cards: open, cancel: home, other: () => { at = 0; open(); }, again: open };
+  app.addEventListener('click', (e) => {
+    if (performance.now() < calm) return; const b = e.target.closest('button');
+    if (b === hold) { if (performance.now() - handled > 600) done(); } // from a screen reader or voice control, which cannot hold
+    else if (b) act[b.dataset.do](); else if (!end.hidden && !end.classList.contains('no')) home();
+  });
+  let g = null;
+  app.addEventListener('pointerdown', (e) => { keys = false; if (e.button || !e.target.closest('.wpy-hold')) return; handled = Infinity; if (performance.now() < calm) return; g = { x: e.clientX, id: e.pointerId, side: false }; try { hold.setPointerCapture(g.id); } catch {} start(); });
+  app.addEventListener('pointermove', (e) => { if (!g || g.id !== e.pointerId) return; const dx = e.clientX - g.x; if (!g.side && Math.abs(dx) > 10 && near) { g.side = true; stop(); ask('Hold near reader'); row.classList.add('held'); } if (g.side) place((at === 0 && dx > 0) || (at === cards.length - 1 && dx < 0) ? dx / 3 : dx); });
+  const up = (e) => { handled = performance.now(); if (!g || g.id !== e.pointerId) return; const dx = e.clientX - g.x, side = g.side; g = null; row.classList.remove('held'); if (side) { if (e.type === 'pointerup' && Math.abs(dx) > 30) pick(at - Math.sign(dx)); else place(); } else early(); };
+  app.addEventListener('pointerup', up); app.addEventListener('pointercancel', up);
+  let sum = 0, last = 0;
+  addEventListener('wheel', (e) => { e.preventDefault(); const t = performance.now(); if (t - last > 200) sum = 0; last = t; if (pay.hidden || near) return; sum += e.deltaY || e.deltaX; if (Math.abs(sum) >= 30) { pick(at + Math.sign(sum)); sum = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => {
+    keys = true; const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (d) { e.preventDefault(); if (!pay.hidden && !near) pick(at + d); } else if (e.key === 'Escape') home();
+    else if ((e.key === 'Enter' || e.key === ' ') && document.activeElement === hold && e.isTrusted) { e.preventDefault(); if (!e.repeat && performance.now() > calm) start(); }
+  });
+  addEventListener('keyup', (e) => { if (e.key === 'Enter' || e.key === ' ') { if (e.isTrusted && document.activeElement === hold) e.preventDefault(); if (near && !g) early(); } });
+  addEventListener('blur', () => { if (near) early(); });
+  draw();
+  if (hf.preview) {
+    open(); let loop, i = 0; const seq = [() => pick(1), () => pick(0), start, () => {}, open], run = () => { clearInterval(loop); loop = setInterval(() => seq[i++ % 5](), 1700); };
+    hf.on('pause', () => { clearInterval(loop); if (near) stop(); }); hf.on('resume', run); if (!hf.paused) run();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

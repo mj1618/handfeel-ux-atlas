@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device storage full</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; }
+  /* Only for this demo: how full the phone is. */
+  .demo-set { position: fixed; z-index: 1; right: 16px; top: 46px; }
+  .demo-set select { height: 44px; padding: 0 10px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--text); font-size: 15px; cursor: pointer; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .stf { position: fixed; inset: 0; display: flex; flex-direction: column; background: var(--surface); color: var(--text); line-height: 1.35; }
+  .stf [hidden] { display: none !important; }
+  .stf button { border: 0; background: none; padding: 0; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .stf svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .stf-body { flex: 1; min-height: 0; overflow-y: auto; padding: 104px 20px 20px; scrollbar-width: none; } .stf-body::-webkit-scrollbar { display: none; }
+  .stf h1 { margin: 0; font-size: 32px; line-height: 1.12; letter-spacing: -.025em; outline: 0; } .stf h1.is-bad { color: var(--bad); } .stf h1.is-warn { color: var(--warn); } .stf h1.is-good { color: var(--good); }
+  .stf-why { margin: 8px 0 0; font-size: 17px; }
+  .stf-bar { display: flex; height: 22px; margin: 20px 0 8px; border-radius: 7px; background: var(--surface-2); overflow: hidden; } .stf-bar i { height: 100%; background: var(--text-muted); transition: width var(--dur-3) var(--ease-out); } .stf-bar i + i { background: repeating-linear-gradient(-45deg, var(--accent) 0 5px, color-mix(in srgb, var(--accent) 55%, var(--surface)) 5px 10px); }
+  .stf-cap { display: flex; justify-content: space-between; gap: 10px; margin: 0; font-size: 15px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .stf-cap b { color: var(--accent); }
+  .stf h2 { margin: 26px 0 2px; font-size: 17px; } .stf h2 + p { margin: 0 0 4px; font-size: 15px; color: var(--text-muted); }
+  .stf-it { border-bottom: 1px solid var(--border); } .stf-row { display: flex; align-items: center; min-height: 64px; }
+  .stf-tick { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 9px 0 !important; text-align: left; }
+  .stf-box { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid var(--text-muted); border-radius: 7px; } .stf-box svg { width: 18px; height: 18px; stroke-width: 2.6; opacity: 0; } [aria-checked=true] .stf-box { background: var(--accent); border-color: var(--accent); color: var(--on-accent); } [aria-checked=true] .stf-box svg { opacity: 1; }
+  .stf-tick > span:nth-child(2) { flex: 1; min-width: 0; font-size: 17px; font-weight: 600; overflow-wrap: anywhere; } .stf-tick small { display: block; font-size: 15px; font-weight: 400; color: var(--text-muted); }
+  .stf-gb { font-size: 17px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .stf-see { display: grid; place-items: center; width: 44px; height: 60px; margin-right: -12px; color: var(--text-muted); } .stf-see svg { transition: transform var(--dur-2); } .stf-see[aria-expanded=true] svg { transform: rotate(180deg); }
+  .stf-in { margin: 0; padding: 0 0 14px 40px; list-style: none; font-size: 15px; } .stf-in li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 32px 4px 0; } .stf-in span:first-child { min-width: 0; overflow-wrap: anywhere; } .stf-in span + span { color: var(--text-muted); white-space: nowrap; }
+  .stf-foot { padding: 12px 20px 30px; border-top: 1px solid var(--border); display: grid; gap: 10px; } .stf-foot p { margin: 0; font-size: 16px; } .stf-foot p b { display: block; font-size: 18px; }
+  .stf .stf-b { min-height: 54px; padding: 8px 16px; border-radius: 12px; background: var(--surface-2); font-size: 17px; font-weight: 650; } .stf .stf-b.is-main { background: var(--accent); color: var(--on-accent); } .stf .stf-b.is-bad { background: var(--bad); color: var(--surface); } .stf .stf-b[aria-disabled=true] { background: var(--surface-2); color: var(--text-muted); cursor: default; }
+  .stf-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stf-ok { display: grid; width: 26px; place-items: center; color: var(--good); }
+  @media (prefers-reduced-motion: reduce) { .stf-bar i, .stf-see svg { transition: none; } }
+</style>
+
+<main class="stf">
+  <div class="stf-body" id="stf-body">
+    <h1 id="stf-h" tabindex="-1"></h1><p class="stf-why" id="stf-why"></p>
+    <div class="stf-bar" aria-hidden="true"><i id="stf-used"></i><i id="stf-sel"></i></div>
+    <p class="stf-cap"><span id="stf-cap"></span><b id="stf-will"></b></p>
+    <div id="stf-list"></div>
+  </div>
+  <div class="stf-foot" id="stf-foot"></div>
+</main>
+
+<script id="stf" type="module">
+  const $ = (id) => document.getElementById('stf-' + id), TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>', DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>', TOTAL = 128;
+  // id, name, what becomes of it, GB, can it be had back, what is in it
+  const ALL = [
+    ['photos', 'Backed-up photos', 'Still in your online album', 14.2, true, [['Videos, 46', 9.8], ['Photos, 1,204', 4.4]]],
+    ['apps', 'Apps you never open', 'Can be installed again', 3.6, true, [['City Builder 3', 2.1], ['Holiday Phrasebook', 0.9], ['Karaoke Night with Friends and Family', 0.6]]],
+    ['shows', 'Watched downloads', 'Can be downloaded again', 2.9, true, [['Night Ferry, 4 episodes', 2.9]]],
+    ['bin', 'Bin', 'Things you deleted', 6.1, false, [['Videos, 12', 5.2], ['Photos, 310', 0.9]]],
+    ['files', 'Old downloads', 'Files older than six months', 1.3, false, [['Floor plan with all changes, final version 7.pdf', 0.8], ['Setup.zip', 0.4], ['Tickets.pdf', 0.1]]]];
+  let free, items, on, open, mode, gone, sure, timer, missed;
+  const gb = (n) => n.toFixed(1) + ' GB', sum = (list) => list.reduce((a, i) => a + i[3], 0), picked = () => items.filter((i) => on.has(i[0]));
+
+  function head() {
+    const s = mode === 'done' ? ['is-good', `${gb(free)} free now`, missed ? 'The backup runs tonight, while the phone charges.' : 'You can take photos and get messages again.'] : mode === 'busy' ? ['', 'Freeing up space', 'You can go on using the phone.']
+      : mode === 'backup' ? ['is-bad', 'Last night’s backup did not run', 'The phone is full, so new photos exist only on this phone.'] : free < 1 ? ['is-bad', 'Your phone is full', 'New photos, messages and updates cannot be saved.'] : free < 10 ? ['is-warn', 'Almost full', 'At your usual pace, space runs out in about 5 days.'] : ['', `${gb(free)} free`, 'There is enough space.'];
+    $('h').className = s[0]; $('h').textContent = s[1]; $('why').textContent = s[2];
+  }
+  function bar() {
+    const w = mode === 'done' || mode === 'busy' ? 0 : sum(picked()); $('used').style.width = (TOTAL - free - w) / TOTAL * 100 + '%'; $('sel').style.width = w / TOTAL * 100 + '%';
+    $('cap').textContent = `${gb(free)} of ${TOTAL} GB free`; $('will').textContent = w ? `${gb(free + w)} after this` : '';
+  }
+  const row = (i) => `<div class="stf-it"><div class="stf-row"><button type="button" class="stf-tick" role="checkbox" aria-checked="${on.has(i[0])}" data-tick="${i[0]}"><span class="stf-box">${TICK}</span><span>${i[1]}<small>${i[2]}</small></span><span class="stf-gb">${gb(i[3])}</span></button><button type="button" class="stf-see" data-see="${i[0]}" aria-expanded="${open === i[0]}" aria-label="What is in ${i[1]}">${DOWN}</button></div>${open === i[0] ? `<ul class="stf-in">${i[5].map(([n, g]) => `<li><span>${n}</span><span>${gb(g)}</span></li>`).join('')}</ul>` : ''}</div>`;
+  function draw() {
+    head(); bar(); const back = items.filter((i) => i[4]), lost = items.filter((i) => !i[4]), n = sum(picked());
+    $('list').innerHTML = mode === 'done' || mode === 'busy' ? `<h2>${mode === 'busy' ? 'Removing' : 'Removed'}</h2><p></p>` + gone.map((i) => `<div class="stf-it"><div class="stf-row"><span class="stf-tick"><span class="stf-ok">${TICK}</span><span>${i[1]}<small>${i[4] ? i[2] : 'Deleted for good'}</small></span></span><span class="stf-gb">${gb(i[3])}</span></div></div>`).join('')
+      : !items.length ? '<h2>Nothing left to clear by itself</h2><p>Your own photos and videos take 71.4 GB. Copy them to a computer or an online album, then delete them here.</p>'
+      : (back.length ? `<h2>You can get these back</h2>` + back.map(row).join('') : '') + (lost.length ? `<h2>These are gone for good</h2>` + lost.map(row).join('') : '');
+    const risky = picked().filter((i) => !i[4]).map((i) => i[0] === 'bin' ? 'everything in the bin' : 'old downloads');
+    $('foot').innerHTML = mode === 'busy' ? '<button type="button" class="stf-b" data-do="stop">Stop</button>' : mode === 'done' ? (items.length ? '<button type="button" class="stf-b" data-do="more">Free up more</button>' : '')
+      : sure ? `<p role="alert"><b>Delete ${risky.join(' and ')} for good?</b>Nobody can bring these files back.</p><div class="stf-two"><button type="button" class="stf-b" data-do="keep">Keep them</button><button type="button" class="stf-b is-bad" data-do="yes">Delete ${gb(n)}</button></div>`
+      : items.length ? `<button type="button" class="stf-b is-main" data-do="go" aria-disabled="${!n}">${n ? `Free up ${gb(n)}` : 'Tick what may go'}</button>` : '<button type="button" class="stf-b is-main" data-do="photos">Sort photos by size</button>';
+    $('foot').hidden = !$('foot').innerHTML;
+  }
+  const focus = (sel) => { if (!hf.preview) document.querySelector(sel)?.focus({ preventScroll: true }); };
+  function run() {   // removes one thing after the other
+    gone = []; const todo = picked(); mode = 'busy'; sure = false; draw(); $('body').scrollTop = 0; focus('#stf-h'); hf.announce('Freeing up space');
+    timer = setInterval(() => { const i = todo.shift(); if (i) { free += i[3]; gone.push(i); items = items.filter((x) => x !== i); on.delete(i[0]); draw(); } else { clearInterval(timer); mode = 'done'; draw(); focus('#stf-h'); hf.announce(`${gb(free)} free now`); } }, 700);
+  }
+  const DO = {
+    go: () => { if (!on.size) return; if (picked().some((i) => !i[4])) { sure = Date.now(); draw(); focus('[data-do=keep]'); } else run(); },
+    keep: () => { sure = false; items.forEach((i) => { if (!i[4]) on.delete(i[0]); }); draw(); focus('[data-do=go]'); }, yes: () => { if (Date.now() - sure > 500) run(); },   // not the second half of a double tap
+   
+    stop: () => { clearInterval(timer); mode = gone.length ? 'done' : ''; draw(); focus('#stf-h'); hf.announce(`Stopped. ${gb(free)} free`); },
+    more: () => { mode = ''; draw(); focus('#stf-h'); }, photos: () => { $('foot').innerHTML = '<p role="status">Your photos open here, largest first.</p>'; } };
+  document.querySelector('.stf').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const { tick, see } = b.dataset;
+    if (tick) { on.has(tick) ? on.delete(tick) : on.add(tick); sure = false; draw(); focus(`[data-tick=${tick}]`); } else if (see) { open = open === see ? '' : see; draw(); focus(`[data-see=${see}]`); } else DO[b.dataset.do]();
+  });
+  window.stfSet = (s) => { clearInterval(timer); free = s === 'almost' ? 6.4 : .2; items = s === 'empty' ? [] : ALL.slice(); on = new Set(s === 'empty' ? [] : ['photos', 'apps', 'shows']); open = ''; sure = false; gone = []; missed = s === 'backup'; mode = missed ? 'backup' : ''; draw(); };
+  stfSet('full');
+  if (hf.preview && !hf.reducedMotion) { const loop = [() => { on.delete('photos'); draw(); }, () => { on.add('photos'); draw(); }, () => run(), 0, 0, 0, 0, () => stfSet('full')]; let n = 0; setInterval(() => { if (!hf.paused) loop[n++ % 8]?.call?.(); }, 1200); }
+</script>
+<!-- handfeel:component:end -->
+<label class="demo-set" id="set"><select aria-label="How full the phone is"><option value="full">Full</option><option value="almost">Almost full</option><option value="backup">Backup missed</option><option value="empty">Nothing to clear</option></select></label>
+<script>
+(() => { const s = document.getElementById('set'); if (hf.preview) return s.remove(); s.firstElementChild.onchange = (e) => window.stfSet(e.target.value); })();
+</script>
+</body>
+</html>

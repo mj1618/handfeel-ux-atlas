@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car map with buttons</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .ways { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { min-width: 0; min-height: 60px; padding: 0 4px; border: 0; background: none; color: var(--text-muted); font: 600 18px/22px var(--font-ui); cursor: pointer; }
+  .ways button[aria-pressed=true] { color: var(--text); box-shadow: inset 0 4px var(--text); background: var(--surface); }
+  .ways button:focus-visible { outline-offset: -5px; }
+  html[data-preview] .ways { display: none; }
+  body { background: var(--surface-2); }
+  .stage { flex: 1; min-height: 0; display: grid; place-items: center; container-type: size; } .stage > * { width: 100%; height: 100%; }
+  .stage[data-w=wide] > * { height: min(100%, max(320px, 37.5cqw)); } .stage[data-w=tall] > * { width: min(100%, max(390px, 75cqh)); }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<!-- handfeel:component:start -->
+<style>
+  .cmt { position: relative; container: cmt / size; overflow: hidden; background: var(--bg); color: var(--text); font: 24px/30px var(--font-ui); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .cmt [hidden] { display: none !important; }
+  .cmt button { border: 0; margin: 0; padding: 0; font: inherit; font-weight: 700; color: inherit; background: var(--surface); cursor: pointer; touch-action: manipulation; }
+  .cmt button:focus-visible { outline: 5px solid var(--text); outline-offset: 3px; }
+  .cmt svg.i { width: 44px; height: 44px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .cmt-map { position: absolute; inset: 0; width: 100%; height: 100%; background: color-mix(in srgb, var(--text) 10%, var(--bg)); } .cmt-map path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .cmt-map .wa { fill: color-mix(in srgb, #3f9bd0 35%, var(--bg)); } .cmt-map .pa { fill: color-mix(in srgb, var(--good) 24%, var(--bg)); }
+  .cmt-map .ed { stroke: light-dark(color-mix(in srgb, var(--text) 24%, var(--bg)), color-mix(in srgb, var(--text) 5%, var(--bg))); } .cmt-map .ro { stroke: light-dark(var(--surface), color-mix(in srgb, var(--text) 26%, var(--bg))); }
+  .cmt-map .w1.ro { stroke-width: calc(9 * var(--u)); } .cmt-map .w1.ed { stroke-width: calc(11 * var(--u)); } .cmt-map .w2.ro { stroke-width: calc(14 * var(--u)); } .cmt-map .w2.ed { stroke-width: calc(17 * var(--u)); } .cmt-map .w3.ro { stroke-width: calc(18 * var(--u)); } .cmt-map .w3.ed { stroke-width: calc(22 * var(--u)); }
+  .cmt-map { touch-action: none; cursor: grab; } .cmt-map .way { stroke: var(--accent); stroke-width: calc(13 * var(--u)); }
+  .cmt-me { position: absolute; width: 60px; height: 60px; margin: -30px; pointer-events: none; }
+  /* Four large places to go, all in one row at the bottom. The map keeps the rest. */
+  .cmt-acts { position: absolute; left: 18px; right: 118px; bottom: 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } .cmt-acts button, .cmt-side button { box-shadow: var(--shadow); border-radius: 24px; }
+  .cmt-acts button { min-height: 116px; display: grid; justify-items: center; align-content: center; gap: 6px; font-size: 25px; } .cmt-acts svg.i { width: 50px; height: 50px; }
+  .cmt-side { position: absolute; right: 18px; bottom: 18px; display: grid; gap: 14px; } .cmt-side button { width: 84px; height: 84px; display: grid; place-items: center; } .cmt .cmt-side .cmt-home { background: var(--text); color: var(--bg); }
+  .cmt-panel { position: absolute; left: 18px; top: 18px; bottom: 18px; width: 390px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 26px; background: var(--surface); box-shadow: var(--shadow); }
+  .cmt-head { flex: none; display: flex; align-items: center; justify-content: space-between; padding-left: 8px; } .cmt h2 { margin: 0; font-size: 30px; line-height: 36px; } .cmt-head button { width: 84px; height: 68px; border-radius: 18px; background: var(--surface-2); display: grid; place-items: center; }
+  .cmt-rows { flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 1fr); gap: 10px; } .cmt .cmt-row { min-width: 0; min-height: 76px; display: flex; align-items: center; gap: 16px; padding: 0 14px; border-radius: 18px; background: var(--surface-2); text-align: left; font-size: 26px; line-height: 31px; } .cmt-row small { display: block; font-size: 22px; line-height: 28px; font-weight: 500; color: var(--text-muted); } .cmt-row span { min-width: 0; }
+  .cmt-no { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; font-style: normal; font-weight: 750; background: var(--text); color: var(--bg); } .cmt .cmt-row[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); box-shadow: inset 0 0 0 4px var(--accent); } [aria-pressed=true] > .cmt-no, .is-goal > .cmt-no { background: var(--accent); color: var(--on-accent); } .cmt-row[aria-pressed=true] small { color: var(--text); }
+  .cmt .cmt-go { flex: none; min-height: 84px; border-radius: 18px; background: var(--accent); color: var(--on-accent); font-size: 30px; }
+  .cmt .cmt-pin { position: absolute; width: 64px; height: 64px; margin: -32px; background: none; display: grid; place-items: center; } .cmt-pin .cmt-no { width: 54px; height: 54px; font-size: 30px; box-shadow: 0 0 0 4px var(--surface); } .cmt-pin[aria-pressed=true] { z-index: 1; } .cmt-pin[aria-pressed=true] .cmt-no { width: 64px; height: 64px; }
+  .cmt-trip { position: absolute; left: 18px; bottom: 18px; min-width: 390px; max-width: calc(100% - 136px); box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px 14px 14px 26px; border-radius: 26px; background: var(--surface); box-shadow: var(--shadow); } .cmt-trip b { display: block; font-size: 36px; line-height: 42px; } .cmt-trip button { flex: none; width: 120px; min-height: 84px; border-radius: 18px; background: var(--surface-2); font-size: 28px; }
+  /* Tall: the list comes up from below, and the map stays on top. */
+  @container cmt (max-aspect-ratio: 1/1) { .cmt-acts { right: 18px; gap: 10px; } .cmt-acts button { min-height: 104px; font-size: 21px; } .cmt-side { bottom: 140px; } .cmt-panel { right: 18px; top: auto; width: auto; } .cmt-panel .cmt-rows { grid-auto-rows: 72px; gap: 8px; } .cmt .cmt-row { min-height: 72px; } .cmt .cmt-go { min-height: 76px; } .cmt[data-at=list] .cmt-side { display: none; } .cmt-trip { right: 18px; max-width: none; min-width: 0; } .cmt[data-at=trip] .cmt-side { bottom: 148px; } }
+  @container cmt (max-aspect-ratio: 1/1) and (max-height: 640px) { .cmt-panel { left: 10px; right: 10px; bottom: 10px; gap: 6px; padding: 8px; } .cmt[data-at=list] .cmt-pin .cmt-no { width: 42px; height: 42px; font-size: 24px; } .cmt[data-at=list] .cmt-me { width: 40px; height: 40px; margin: -20px; } .cmt-head button { height: 60px; } .cmt-panel .cmt-rows { grid-auto-rows: 60px; gap: 6px; } .cmt .cmt-row { min-height: 60px; font-size: 23px; line-height: 27px; } .cmt-row small { font-size: 19px; line-height: 23px; } .cmt .cmt-go { min-height: 60px; font-size: 26px; } }
+  /* Low and wide: smaller rows, the same places. */
+  @container cmt (max-height: 420px) { .cmt-panel { top: 10px; bottom: 10px; gap: 6px; padding: 8px; } .cmt-head button { height: 60px; } .cmt-rows { gap: 6px; } .cmt .cmt-row { min-height: 60px; font-size: 23px; line-height: 27px; } .cmt-row small { font-size: 19px; line-height: 23px; } .cmt .cmt-go { min-height: 60px; font-size: 26px; } .cmt-acts button { min-height: 96px; } .cmt-side { gap: 10px; } }
+</style>
+<main class="cmt" id="cmt" data-at="map" aria-label="Map">
+  <svg class="cmt-map" id="cmt-map" role="img" aria-label="Map around the car"></svg>
+  <svg class="cmt-me" id="cmt-me" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" style="fill:var(--surface)"/><path d="M30 10 45 46 30 38 15 46z" style="fill:var(--accent)"/></svg>
+  <div id="cmt-pins"></div>
+  <section class="cmt-panel" id="cmt-panel" aria-label="Places" hidden></section><section class="cmt-trip" id="cmt-trip" aria-label="Your trip" hidden></section>
+  <nav class="cmt-acts" id="cmt-acts" aria-label="Find a place"></nav>
+  <div class="cmt-side" id="cmt-side"><button type="button" class="cmt-home" data-do="home" aria-label="Back to the car" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4 4 11l7 2 2 7z"/></svg></button><button type="button" data-do="in" aria-label="Closer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" data-do="out" aria-label="Farther away"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+</main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById('cmt-' + i), app = document.getElementById('cmt');
+  /* A small invented town, drawn once. fit() shows a part of it and keeps lines and names the same size at every zoom. */
+  const ROADS = [['M180 760C110 420 300 140 620 110S960 120 1040 150', 3, 'Ring Road'], ['M180 760 420 625 640 470 860 300 1040 150', 2, 'Station Street'], ['M180 760C420 880 780 840 900 640S1090 330 1040 150', 2, 'River Road'], ['M-900 -260 180 760 700 1700', 2], ['M1040 150 2200 -500', 2], ['M620 110 640 470 610 830 560 1700', 1], ['M330 250 420 625 470 832', 1], ['M860 300 900 640 1040 1700', 1], ['M-900 640 150 560 420 625 900 640 2200 700', 1], ['M-900 20 330 250 640 330 860 300 2200 260', 1], ['M620 110 640 -900', 1], ['M530 548 520 330 500 -900', 1], ['M750 385 760 760 740 1700', 1], ['M640 470 900 480 2200 470', 1], ['M270 710 260 600', 1]];
+  const TOWN = `<path class="wa" d="M880 1700C960 1100 940 860 1060 700S1240 420 1290 200 1500-300 2200-420V1700Z"/><path class="pa" d="M345 265 515 335 525 545 425 615Z"/><path class="pa" d="M660 640H745L752 770 640 800Z"/>${[1, 0].map((e) => ROADS.map((r) => `<path class="${e ? 'ed' : 'ro'} w${r[1]}" d="${r[0]}"/>`).join('')).join('')}`;
+  function fit(svg, box, room) { /* box: what must be seen. room: the part of the picture nothing lies on, in pixels */
+    const W = svg.clientWidth, H = svg.clientHeight, k = Math.min(room.w / box.w, room.h / box.h), x = box.x + box.w / 2 - (room.x + room.w / 2) / k, y = box.y + box.h / 2 - (room.y + room.h / 2) / k;
+    svg.setAttribute('viewBox', `${x} ${y} ${W / k} ${H / k}`); svg.style.setProperty('--u', 1 / k + 'px'); return { k, x, y, at: (p) => [(p[0] - x) * k, (p[1] - y) * k] };
+  }
+  const ME = [640, 470], I = { saved: '<path d="M6 4h12v16l-6-4.500L6 20z"/>', park: '<path d="M8 20V4h5.500a4.500 4.500 0 0 1 0 9H8"/>', fuel: '<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M2.500 21h13M6.500 7h5v4h-5zM14 11h2a1.500 1.500 0 0 1 1.500 1.500V17a1.700 1.700 0 0 0 3.500 0V9l-3-3"/>', food: '<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21v-7h-3c0-6 1-9 3-11z"/>' };
+  /* name, what helps to choose, the way there along the roads */
+  const FIND = { saved: ['Saved', [['Office', '', '627 632 900 640'], ['Home', '', '420 625 180 760'], ['Airport', '', '860 300 1040 150']]], park: ['Parking', [['Market Garage', '$3 an hour', '530 548'], ['Station Car Park', 'Free', '627 632'], ['Park and Ride', 'Free', '860 300']]], fuel: ['Fuel', [['Harbour Fuel', '$1.72', '900 480'], ['Mill Road Fuel', '$1.68', '420 625'], ['Airport Fuel', '$1.89', '860 300 1040 150']]], food: ['Food', [['Corner Bakery', 'Open', '750 385'], ['Noodle House', 'Open', '632 330'], ['Garden Café', 'Closes at 3', '632 330 520 299']]] };
+  for (const k in FIND) FIND[k][1] = FIND[k][1].map(([name, note, d]) => { const n = d.split(' ').map(Number), p = [ME]; for (let i = 0; i < n.length; i += 2) p.push([n[i], n[i + 1]]); const km = p.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - p[i][0], q[1] - p[i][1]), 0) * .01; return { name, note, p, km, min: Math.max(2, Math.round(km * 2.2)) }; }).sort((a, b) => a.km - b.km);
+  const svg = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`, WIDE = 560;
+  let cat = null, pick = 0, going = null, cam = { x: ME[0], y: ME[1], w: WIDE }, moved = false, view = null, anim = 0;
+  $('map').innerHTML = TOWN + '<path class="way"/>'; $('acts').innerHTML = Object.entries(FIND).map(([k, v]) => `<button type="button" data-cat="${k}">${svg(k)}${v[0]}</button>`).join('');
+  const list = () => cat ? FIND[cat][1] : [], goal = () => going || list()[pick];
+  /* The part of the map that no card lies on. */
+  function room() { const W = app.clientWidth, H = app.clientHeight, tall = W <= H, p = $('panel'); if (!p.hidden) return tall ? { x: 30, y: 20, w: W - 60, h: H - p.offsetHeight - 50 } : { x: 420, y: 0, w: W - 530, h: H }; const low = $('acts').hidden ? $('trip').offsetHeight : $('acts').offsetHeight; return { x: 20, y: 0, w: W - 40, h: H - low - 30 }; }
+  function paint() {
+    const r = room(), h = cam.w * r.h / r.w; view = fit($('map'), { x: cam.x - cam.w / 2, y: cam.y - h / 2, w: cam.w, h }, r);
+    const put = (el, p) => { const [x, y] = view.at(p); el.style.left = x + 'px'; el.style.top = y + 'px'; }; put($('me'), ME);
+    app.querySelectorAll('.cmt-pin').forEach((b) => put(b, (going || list()[+b.dataset.i]).p.at(-1)));
+  }
+  function glide(to) { cancelAnimationFrame(anim); const a = { ...cam }, t0 = performance.now(), ms = hf.reducedMotion ? 0 : 420; (function step(t) { const k = ms ? Math.max(0, Math.min(1, (t - t0) / ms)) : 1, e = 1 - (1 - k) ** 3; for (const q of ['x', 'y', 'w']) cam[q] = a[q] + (to[q] - a[q]) * e; paint(); if (k < 1) anim = requestAnimationFrame(step); })(t0); }
+  /* Show the car, and with a list or a goal also the places. */
+  function frame() { const pts = [ME, ...(going ? going.p : list().flatMap((x) => x.p))]; moved = false; $('side').firstElementChild.hidden = true; if (pts.length === 1) return glide({ x: ME[0], y: ME[1], w: WIDE }); const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), r = room(), w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys); glide({ x: (Math.max(...xs) + Math.min(...xs)) / 2, y: (Math.max(...ys) + Math.min(...ys)) / 2, w: Math.max(360, w * r.w / Math.max(80, r.w - 130), h * r.w / Math.max(70, r.h - (r.h < 260 ? 80 : 130))) }); }
+  function draw() {
+    app.dataset.at = going ? 'trip' : cat ? 'list' : 'map'; $('panel').hidden = !cat || !!going; $('trip').hidden = !going; $('acts').hidden = !!(cat || going);
+    if (cat && !going) $('panel').innerHTML = `<div class="cmt-head"><h2>${FIND[cat][0]}</h2><button type="button" data-do="close" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="cmt-rows">${list().map((x, i) => `<button type="button" class="cmt-row" data-i="${i}"><i class="cmt-no">${i + 1}</i><span>${x.name}<small>${x.km.toFixed(1)} km${x.note ? ', ' + x.note : ''}</small></span></button>`).join('')}</div><button type="button" class="cmt-go" data-do="go"></button>`;
+    if (going) $('trip').innerHTML = `<div><b>${going.name}</b>${going.min} min, ${going.km.toFixed(1)} km</div><button type="button" data-do="end">End</button>`;
+    $('pins').innerHTML = going ? '<div class="cmt-pin is-goal"><i class="cmt-no"><svg class="i" viewBox="0 0 24 24" style="width:34px;height:34px"><path d="M7 21V4h11l-3 4 3 4H7"/></svg></i></div>' : list().map((x, i) => `<button type="button" class="cmt-pin" data-i="${i}" tabindex="-1" aria-label="${x.name}"><i class="cmt-no">${i + 1}</i></button>`).join('');
+    mark();
+  }
+  function mark() { const g = goal(); app.querySelectorAll('[data-i]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.i === pick)); $('map').querySelector('.way').setAttribute('d', g ? 'M' + g.p.join('L') : ''); const go = app.querySelector('.cmt-go'); if (go && g) go.textContent = `Go, ${g.min} min`; }
+  const act = {
+    in() { zoom(.7); }, out() { zoom(1 / .7); }, home() { frame(); focusSoft($('side').children[1]); },
+    close() { const c = cat; cat = null; draw(); frame(); focusSoft(app.querySelector(`[data-cat="${c}"]`)); }, go() { going = goal(); draw(); frame(); hf.announce(`Going to ${going.name}, ${going.min} minutes`); focusSoft(app.querySelector('[data-do=end]')); },
+    end() { going = null; draw(); frame(); hf.announce('Route ended'); focusSoft(app.querySelector(cat ? '.cmt-go' : '[data-cat]')); },
+  };
+  function zoom(f) { const w = Math.max(220, Math.min(1500, cam.w * f)); moved = true; $('side').firstElementChild.hidden = false; glide({ ...cam, w }); }
+  function open(k) { cat = k; pick = 0; going = null; draw(); frame(); hf.announce(`${FIND[k][0]}: ${list().map((x) => x.name).join(', ')}`); focusSoft(app.querySelector('.cmt-row')); }
+  function choose(i) { pick = i; mark(); hf.announce(`${goal().name}, ${goal().min} minutes`); }
+  function back() { if (going) act.end(); else if (cat) act.close(); else if (moved) frame(); }
+  let last = 0; app.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.i) return choose(+b.dataset.i); const n = b.dataset.do || b.dataset.cat; if (!/^(in|out)$/.test(n)) { if (e.timeStamp - last < 400) return; last = e.timeStamp; } if (b.dataset.cat) open(n); else act[n](); });
+  /* Push the map with a finger. A button to come back appears. */
+  let held = null; const map = $('map');
+  map.addEventListener('pointerdown', (e) => { if (e.button) return; cancelAnimationFrame(anim); held = { id: e.pointerId, x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y }; map.setPointerCapture(e.pointerId); });
+  map.addEventListener('pointermove', (e) => { if (!held || held.id !== e.pointerId) return; const dx = e.clientX - held.x, dy = e.clientY - held.y; if (Math.hypot(dx, dy) < 8 && !held.on) return; held.on = moved = true; $('side').firstElementChild.hidden = false; cam.x = Math.max(0, Math.min(1200, held.cx - dx / view.k)); cam.y = Math.max(0, Math.min(1000, held.cy - dy / view.k)); paint(); });
+  ['pointerup', 'pointercancel'].forEach((n) => map.addEventListener(n, () => { held = null; }));
+  /* Knob or arrow keys go from button to button. Enter presses. */
+  let knob = false, turned = 0;
+  const stops = () => [...app.querySelectorAll('button')].filter((b) => b.offsetParent && !b.disabled && b.tabIndex >= 0);
+  function move(d) { knob = true; const all = stops(), i = all.indexOf(document.activeElement); all[i < 0 ? 0 : Math.max(0, Math.min(all.length - 1, i + d))]?.focus({ preventScroll: true, focusVisible: true }); }
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY || e.deltaX; if (Math.abs(turned) >= 40) { move(Math.sign(turned)); turned = 0; } }, { passive: false });
+  addEventListener('pointerdown', () => { knob = false; }, true);
+  addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === 'Enter' || e.key === ' ') knob = true; if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape') back(); });
+  /* After a press the pressed button may be gone. Put the focus on the next sensible one, only for people who use the knob. */
+  const focusSoft = (el) => { if (knob && !hf.preview) el?.focus({ preventScroll: true, focusVisible: true }); };
+  hf.on('voice', (t) => { const w = t.toLowerCase(), k = [['park', /park/], ['fuel', /fuel|gas|petrol/], ['food', /food|eat|coffee/], ['saved', /saved|home|office|airport/]].find(([, r]) => r.test(w)), n = ['first|one', 'second|two', 'third|three'].findIndex((r) => new RegExp(`\\b(${r})\\b`).test(w)); if (cat && !going && n >= 0) choose(n); else if (cat && !going && /\bgo\b|start/.test(w)) act.go(); else if (/end|stop|close|back/.test(w)) back(); else if (k) { open(k[0]); const i = list().findIndex((x) => w.includes(x.name.toLowerCase())); if (i >= 0) choose(i); } else hf.announce('Say parking, fuel, food or saved'); });
+  let size = ''; new ResizeObserver(() => { const s = app.clientWidth + 'x' + app.clientHeight; if (s === size) return; size = s; if (moved) paint(); else frame(); }).observe(app);
+  draw(); paint();
+  if (hf.preview) { let i = 0; const seq = [() => open('park'), () => choose(1), () => act.go(), () => { going = null; cat = null; draw(); frame(); }]; setInterval(() => { if (!hf.paused) seq[i++ % 4](); }, 2200); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</div>
+<nav class="ways" aria-label="Shape of the car screen"><button type="button" aria-pressed="false" data-w="wide">Wide screen</button><button type="button" aria-pressed="true" data-w="">Standard</button><button type="button" aria-pressed="false" data-w="tall">Tall screen</button></nav>
+<script>
+  document.querySelector('.ways').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('.ways button').forEach((x) => x.setAttribute('aria-pressed', x === b)); document.getElementById('stage').dataset.w = b.dataset.w; };
+</script>
+</body>
+</html>

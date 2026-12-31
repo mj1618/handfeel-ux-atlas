@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch turn-by-turn</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .wtt { position: relative; height: 100%; min-height: 248px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .wtt [hidden] { display: none !important; }
+  .wtt button { border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .wtt :focus-visible { outline: 3px solid currentColor; outline-offset: -4px; }
+  .wtt-go { position: absolute; inset: 0; padding: 8px 10px; display: flex; flex-direction: column; transition: background-color .15s; }
+  .wtt-top { min-height: 18px; padding: 0 8px; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--text-muted); }
+  .wtt-top.warn { color: var(--warn); }
+  .wtt-sign { display: flex; align-items: center; gap: 6px; padding: 0 4px; height: 90px; }
+  .wtt-sign svg { flex: none; width: 88px; height: 88px; fill: none; stroke: var(--accent); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+  .wtt-far { font-size: 46px; line-height: 44px; font-weight: 750; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .wtt-far small { display: block; font-size: 17px; line-height: 20px; font-weight: 600; letter-spacing: 0; }
+  .wtt-far.word { font-size: 34px; line-height: 36px; }
+  .wtt-street { flex: 1; min-height: 0; padding: 0 8px; font-size: 22px; line-height: 25px; font-weight: 700; letter-spacing: -.01em; overflow-wrap: anywhere; }
+  .wtt-street small { display: block; font-size: 15px; line-height: 19px; font-weight: 500; letter-spacing: 0; }
+  .wtt-street.long { font-size: 17px; line-height: 19px; }
+  .wtt .wtt-rest { flex: none; height: 40px; border-radius: 20px; background: var(--surface-2); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  /* at the corner the whole face changes: seen from the corner of the eye */
+  .wtt-go.now { background: var(--accent); color: var(--on-accent); }
+  .wtt-go.now svg { stroke: var(--on-accent); animation: wtt-beat .5s 3 alternate; } .wtt-go.now .wtt-top { color: inherit; }
+  .wtt-go.now .wtt-rest { background: color-mix(in srgb, var(--on-accent) 16%, var(--accent)); }
+  .wtt-go.later svg { stroke: var(--text-muted); }
+  .wtt-go.warn svg { stroke: var(--warn); }
+  @keyframes wtt-beat { to { transform: scale(1.1); } }
+  .wtt-list { position: absolute; inset: 0; overflow: hidden auto; scrollbar-width: none; background: var(--bg); padding: 0 10px 24px; touch-action: pan-y; } .wtt-list::-webkit-scrollbar { display: none; }
+  .wtt-list .wtt-back { position: sticky; top: 0; z-index: 1; display: block; width: 100%; height: 42px; padding: 0 8px; text-align: left; font-size: 16px; font-weight: 650; color: var(--accent); background: var(--bg); }
+  .wtt .wtt-end { width: 100%; height: 44px; border-radius: 22px; background: var(--surface-2); color: var(--bad); font-size: 16px; font-weight: 700; }
+  .wtt-list ol { list-style: none; margin: 6px 0 0; padding: 0; } .wtt-list li { display: flex; align-items: center; gap: 10px; padding: 8px 6px; font-size: 16px; line-height: 19px; overflow-wrap: anywhere; } .wtt-list li + li { border-top: 1px solid var(--border); }
+  .wtt-list li svg { flex: none; width: 26px; height: 26px; fill: none; stroke: var(--accent); stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+  .wtt-list li span { min-width: 0; } .wtt-list small { display: block; font-size: 14px; color: var(--text-muted); }
+  .wtt-off { position: absolute; inset: 0; padding: 14px 10px 10px; display: flex; flex-direction: column; text-align: center; background: var(--bg); }
+  .wtt-off div { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 4px; } .wtt-off b { font-size: 26px; line-height: 29px; } .wtt-off small { font-size: 16px; line-height: 20px; color: var(--text-muted); }
+  .wtt .wtt-start { height: 52px; border-radius: 26px; background: var(--accent); color: var(--on-accent); font-size: 18px; font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) { .wtt-go { transition: none; } .wtt-go.now svg { animation: none; } }
+</style>
+<main class="wtt" id="wtt">
+  <section class="wtt-go" aria-label="Next turn">
+    <div class="wtt-top"></div>
+    <div class="wtt-sign"><svg viewBox="0 0 100 100" aria-hidden="true"><path/></svg><div class="wtt-far"></div></div>
+    <div class="wtt-street"></div>
+    <button class="wtt-rest"></button>
+  </section>
+  <section class="wtt-list" aria-label="All turns" hidden></section>
+  <section class="wtt-off" hidden><div><b></b><small></small></div><button class="wtt-start"></button></section>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('wtt'), el = (s) => app.querySelector(s), go = el('.wtt-go'), list = el('.wtt-list'), off = el('.wtt-off');
+  const signs = { left: 'M72 88V54a14 14 0 0 0-14-14H18M38 18L16 40l22 22', right: 'M28 88V54a14 14 0 0 1 14-14h40M62 18l22 22-22 22', on: 'M50 90V14M26 38l24-24 24 24', end: 'M50 90S20 60 20 40a30 30 0 0 1 60 0c0 20-30 50-30 50zM50 40v.1', lost: 'M50 14v44M50 82v.1' };
+  const route = [
+    ['left', 'Left onto', 'Mill Street', 120], ['right', 'Right onto', 'Saint Bartholomew Hospital Approach Road', 90], ['on', 'Straight on along', 'Station Road', 130],
+    ['right', 'Right onto', 'Park Lane', 80], ['left', 'Left onto', 'Oak Road', 110], ['end', 'On your left', 'Harbour Dental', 70],
+  ];
+  let i = 0, m = 120, mode = 'go', hold = 0, look = 0, looked = 0, weak = false, running = true;
+  const round = (n) => n > 30 ? Math.round(n / 10) * 10 : Math.max(5, Math.round(n / 5) * 5);
+  const minutes = () => Math.max(1, Math.ceil((m + route.slice(i + 1).reduce((a, s) => a + s[3], 0)) / 75));
+  let last = '';
+  function draw() {
+    const at = i + look, s = route[at], now = mode === 'now' && !look, lost = mode === 'lost', gone = mode === 'off';
+    const far = look ? s[3] : round(m);
+    const key = [at, mode, far, look, minutes()].join(); if (key === last) return; last = key;
+    go.className = 'wtt-go' + (gone ? ' warn' : now ? ' now' : look ? ' later' : '');
+    el('.wtt-top').textContent = look ? (look === 1 ? 'After that' : `${look} turns later`) : gone ? 'Off route' : lost ? 'Weak GPS, keep going' : `Turn ${i + 1} of ${route.length}`;
+    if (at === route.length - 1 && !look && !gone && !lost) el('.wtt-top').textContent = 'Last stretch';
+    el('.wtt-top').classList.toggle('warn', lost || gone);
+    el('.wtt-sign path').setAttribute('d', signs[gone ? 'lost' : s[0]]);
+    el('.wtt-far').classList.toggle('word', now || gone);
+    el('.wtt-far').innerHTML = gone ? 'Wait' : now ? (s[0] === 'end' ? 'Here' : 'Now') : `${lost ? '~' : ''}${far}<small>metres</small>`;
+    el('.wtt-street').classList.toggle('long', !gone && s[2].length > 24);
+    el('.wtt-street').innerHTML = gone ? '<small>You missed Park Lane</small>Finding a new way' : `<small>${s[1]}</small>${s[2]}`;
+    const min = minutes(); el('.wtt-rest').textContent = `${min} min, there 2:${i > 3 ? 59 : 58}`; el('.wtt-rest').setAttribute('aria-label', `${min} minutes left, all turns`);
+  }
+  const say = (t) => { if (!hf.preview) hf.announce(t); };
+  const tell = () => say(`In ${round(m)} metres, ${route[i][1]} ${route[i][2]}`);
+  function buzz(p) { if (!hf.preview && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(p); }
+  function next() { i++; m = route[i][3]; mode = 'go'; tell(); }
+  function tick() {
+    if (hf.paused || !running) return;
+    if (look && performance.now() - looked > 4000) look = 0;
+    if (hold > 0) { hold -= .25; if (hold <= 0) {
+      if (mode === 'lost') { mode = 'go'; weak = true; }
+      else if (mode === 'now' && i === 3) { mode = 'off'; hold = 3; look = 0; close(); say('You missed Park Lane. Finding a new way.'); buzz([400]); }
+      else if (mode === 'now' && i === route.length - 1) { stop(true); return; }
+      else next();
+    } }
+    else { m -= 2.5;
+      if (i === 2 && !weak && m <= 80) { mode = 'lost'; hold = 4; say('Weak GPS. Keep going.'); }
+      if (m <= 12) { mode = 'now'; hold = 3; look = 0; close(); say(`Now: ${route[i][1]} ${route[i][2]}`); buzz(route[i][0] === 'left' ? [80, 80, 80] : [300]); }
+    }
+    draw();
+  }
+  setInterval(tick, 250);
+  /* all turns, and the way out */
+  function open() {
+    look = 0; draw(); list.innerHTML = `<button class="wtt-back">&lsaquo; Next turn</button><button class="wtt-end">End route</button><ol>${route.slice(i).map((s, n) => `<li><svg viewBox="0 0 100 100" aria-hidden="true"><path d="${signs[s[0]]}"/></svg><span>${s[2]}<small>${s[1].replace(/ (onto|along)$/, '')}, ${n ? s[3] : round(m)} m</small></span></li>`).join('')}</ol>`;
+    list.hidden = false; list.scrollTop = 0; go.inert = true;
+  }
+  function close(focus) { if (list.hidden) return; list.hidden = true; go.inert = false; if (focus) el('.wtt-rest').focus({ preventScroll: true }); }
+  function stop(done) {
+    running = false; close(); go.inert = true; off.hidden = false;
+    off.querySelector('b').textContent = done ? 'You are here' : 'Route ended'; off.querySelector('small').textContent = done ? 'Harbour Dental, on your left' : `Harbour Dental, ${minutes()} min away`;
+    off.querySelector('button').textContent = done ? 'Walk it again' : 'Go on'; off.done = done; say(done ? 'You have arrived at Harbour Dental' : 'Route ended');
+    if (hf.preview) setTimeout(start, 3000);
+  }
+  function start() { if (off.done) { i = 0; m = route[0][3]; mode = 'go'; hold = 0; weak = false; } off.hidden = true; go.inert = false; running = true; look = 0; draw(); tell(); }
+  function ahead(d) { if (!running || mode === 'off') return; const was = look; look = Math.max(0, Math.min(route.length - 1 - i, look + d)); looked = performance.now(); if (mode === 'now' && look) look = 0; if (was !== look) { draw(); const s = route[i + look]; if (look) say(`Later: ${s[1]} ${s[2]}`); else tell(); } }
+  app.addEventListener('click', (e) => {
+    if (dragged) return; const b = e.target.closest('button'), key = b?.matches(':focus-visible');
+    if (!b) { if (look) { look = 0; draw(); } return; }
+    if (b.matches('.wtt-rest')) { open(); if (key) list.querySelector('button').focus({ preventScroll: true }); }
+    else if (b.matches('.wtt-back')) close(key);
+    else if (b.matches('.wtt-end')) { stop(false); if (key) off.querySelector('button').focus({ preventScroll: true }); }
+    else if (b.matches('.wtt-start')) { start(); if (key) el('.wtt-rest').focus({ preventScroll: true }); }
+  });
+  let sum = 0, dragged = false, g = null;
+  addEventListener('wheel', (e) => { e.preventDefault(); if (!list.hidden) { list.scrollTop += e.deltaY; return; } sum = Math.sign(sum) === Math.sign(e.deltaY) ? sum + e.deltaY : e.deltaY; if (Math.abs(sum) >= 30) { ahead(Math.sign(sum)); sum = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => {
+    const d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (d) { e.preventDefault(); if (!list.hidden) list.scrollTop += d * 60; else ahead(d); }
+    if (e.key === 'Escape') { if (!list.hidden) close(true); else if (look) { look = 0; draw(); } }
+  });
+  /* a swipe up or down on the face looks ahead as well */
+  app.addEventListener('pointerdown', (e) => { dragged = false; g = { y: e.clientY, s: list.scrollTop, mouse: e.pointerType === 'mouse' }; });
+  addEventListener('pointermove', (e) => { if (!g) return; const d = e.clientY - g.y; if (Math.abs(d) > 8) dragged = true; if (dragged && g.mouse && !list.hidden) list.scrollTop = g.s - d; });
+  addEventListener('pointerup', (e) => { if (!g) return; const d = e.clientY - g.y; g = null; if (list.hidden && Math.abs(d) > 24) ahead(d < 0 ? 1 : -1); }); addEventListener('pointercancel', () => { g = null; });
+  go.style.touchAction = 'none';
+  draw();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

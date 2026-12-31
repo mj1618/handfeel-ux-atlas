@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV charger screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Not part of the piece: what the driver does with cable and card, and faults to try. */
+  body { display: flex; flex-direction: column; }
+  .pick { flex: none; display: grid; gap: 8px; padding: 10px 16px; background: var(--surface-2); border-top: 2px solid var(--border); font-size: 19px; }
+  .pick div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .pick span { min-width: 110px; }
+  .pick button { flex: 1 1 auto; min-height: 60px; padding: 0 12px; border: 2px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer; }
+  .pick .do { background: var(--text); color: var(--bg); border-color: var(--text); } .pick button[aria-pressed=true] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  [data-preview] .pick { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .evc { position: relative; flex: 1; min-height: 0; width: 100%; overflow: hidden; display: flex; flex-direction: column; padding: 36px 44px 32px; background: var(--bg); color: var(--text); font-size: 28px; line-height: 38px; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .evc h1, .evc h2, .evc p, .evc dl, .evc dd { margin: 0; } .evc [hidden] { display: none !important; }
+  .evc-top { flex: none; display: flex; justify-content: space-between; font-size: 24px; line-height: 32px; font-weight: 600; } .evc-top span + span { color: var(--text-muted); }
+  .evc-main { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 34px 0 20px; }
+  .evc h1 { font-size: 72px; line-height: 76px; font-weight: 800; letter-spacing: -.035em; text-wrap: balance; } .evc h1 + p { margin-top: 16px; font-size: 32px; line-height: 42px; color: var(--text-muted); text-wrap: balance; }
+  .evc-main.is-bad h1 { color: var(--bad); }
+  .evc-art { flex: 1; min-height: 0; width: 100%; margin: 14px 0; }
+  .evc-help { flex: none; padding-top: 18px; border-top: 2px solid var(--border); font-size: 22px; line-height: 30px; color: var(--text-muted); text-align: center; } .evc-help b { color: var(--text); }
+  .evc-price { display: flex; align-items: baseline; gap: 14px; } .evc-price b { font-size: 64px; line-height: 70px; letter-spacing: -.03em; } .evc-price + p { color: var(--text-muted); font-size: 26px; line-height: 36px; margin-top: 6px; }
+  .evc button { flex: none; width: 100%; min-height: 100px; padding: 0 24px; border: 3px solid var(--text); border-radius: 24px; background: transparent; color: var(--text); font-size: 34px; font-weight: 700; cursor: pointer; touch-action: manipulation; } .evc button.is-main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .evc button:active { filter: brightness(.9); } .evc button:focus-visible { outline: 6px solid var(--accent); outline-offset: 4px; }
+
+  .evc-go { animation: evc-plug 2.4s var(--ease-out) infinite; } @keyframes evc-plug { 0%, 12% { transform: translateX(60px); } 45%, 88% { transform: translateX(-22px); } 100% { transform: translateX(60px); } }
+  .evc-wave path { animation: evc-wave 1.8s infinite; } .evc-wave path:nth-child(2) { animation-delay: .2s; } .evc-wave path:nth-child(3) { animation-delay: .4s; } @keyframes evc-wave { 0%, 100% { opacity: .25; } 40% { opacity: 1; } }
+  .evc-run { animation: evc-run 1s linear infinite; } @keyframes evc-run { to { stroke-dashoffset: -48; } }
+
+  /* The one thing to read from the driver's seat: how full, and how long. */
+  .evc-level { flex: 1; min-height: 0; display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 44px; align-items: center; }
+  .evc-bat { position: relative; height: 100%; max-height: 470px; padding: 12px; border: 8px solid var(--text); border-radius: 44px; } .evc-bat::before { content: ""; position: absolute; left: 50%; top: -30px; width: 84px; height: 24px; margin-left: -42px; border-radius: 12px 12px 0 0; background: var(--text); }
+  .evc-cell { position: relative; height: 100%; border-radius: 24px; overflow: hidden; background: var(--surface-2); } .evc-fill { position: absolute; inset: auto 0 0; height: calc(var(--p) * 1%); background: var(--good); overflow: hidden; transition: height 500ms linear; }
+  .evc-fill::after { content: ""; position: absolute; left: 0; right: 0; bottom: -90px; height: 90px; background: linear-gradient(transparent, color-mix(in oklab, var(--bg) 45%, transparent), transparent); animation: evc-rise 2.6s linear infinite; } @keyframes evc-rise { to { transform: translateY(-560px); } }
+  .evc-goal { position: absolute; left: 0; right: 0; bottom: 80%; border-top: 5px dashed var(--text); }
+  .evc-big strong { display: block; font-size: 168px; line-height: 160px; font-weight: 800; letter-spacing: -.06em; } .evc-big strong small { font-size: 80px; letter-spacing: 0; } .evc-big p { margin-top: 20px; font-size: 38px; line-height: 48px; font-weight: 650; } .evc-big p + p { margin-top: 4px; font-size: 28px; line-height: 38px; font-weight: 400; color: var(--text-muted); }
+  .evc-level.is-curve { display: flex; flex-direction: column; align-items: stretch; gap: 12px; } .is-curve .evc-big { display: grid; grid-template-columns: auto 1fr; column-gap: 32px; align-items: center; } .is-curve .evc-big strong { grid-row: span 2; font-size: 128px; line-height: 124px; } .is-curve .evc-big p { margin: 0; align-self: end; } .is-curve .evc-big p + p { align-self: start; } .evc-curve { flex: 1; min-height: 0; width: 100%; } .evc-curve text { font-size: 22px; fill: var(--text-muted); }
+
+  .evc .evc-facts { flex: none; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 20px; margin: 26px 0; padding: 22px 0 0; border-top: 2px solid var(--border); } .evc-facts dt { font-size: 24px; line-height: 32px; color: var(--text-muted); } .evc-facts dd { font-size: 40px; line-height: 50px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
+  .evc .evc-bill { margin: 26px 0 0; } .evc-bill > strong { display: block; font-size: 132px; line-height: 136px; letter-spacing: -.05em; } .evc .evc-bill dl { margin-top: 18px; } .evc-bill dl div { display: flex; justify-content: space-between; padding: 13px 0; border-top: 2px solid var(--border); } .evc-bill dd { font-weight: 650; text-align: right; }
+  .evc-move { margin-top: auto !important; padding: 22px 26px; border-radius: 22px; background: var(--surface-2); font-size: 28px; line-height: 38px; } .evc-move.is-late { background: var(--bad); color: var(--bg); }
+
+  .evc-ask { position: absolute; inset: 0; display: flex; align-items: flex-end; background: color-mix(in oklab, var(--text) 50%, transparent); } .evc-ask > div { width: 100%; padding: 44px 44px 40px; display: grid; gap: 18px; background: var(--bg); border-radius: 40px 40px 0 0; } .evc-ask h2 { font-size: 60px; line-height: 66px; letter-spacing: -.03em; } .evc-ask p { margin-bottom: 14px; font-size: 30px; line-height: 40px; }
+  .evc-go { transform: translateX(40px); }
+  @media (prefers-reduced-motion: reduce) { .evc *, .evc *::after { animation: none !important; transition: none !important; } .evc-fill::after { display: none; } }
+</style>
+<main class="evc" id="evc">
+  <div class="evc-top"><span>Charger 2</span><span id="evc-clock"></span></div>
+  <section class="evc-main" id="evc-main"></section>
+  <div class="evc-help">Help, day and night: <b>555 0142</b></div>
+  <div class="evc-ask" id="evc-ask" role="alertdialog" aria-modal="true" aria-labelledby="evc-q" aria-describedby="evc-w" hidden></div>
+</main>
+<script>
+(() => {
+  const main = document.getElementById('evc-main'), ask = document.getElementById('evc-ask'), clockEl = document.getElementById('evc-clock');
+  const RATE = .45, HOLD = 60, GRACE = 10, IDLE = .5, SIZE = 62, FROM = 34, GOAL = 80;
+  const money = (v) => '$' + v.toFixed(2), clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(Math.floor(m) % 60).padStart(2, '0')} ${m >= 720 ? 'pm' : 'am'}`, mins = (m) => `${m} ${m === 1 ? 'minute' : 'minutes'}`;
+  /* How many kW the car takes at each level: fast in the middle, slower as it fills. */
+  const power = (s) => s < 45 ? 104 + (s - 30) * 2.6 : Math.max(18, 143 - (s - 45) * 1.95);
+  const left = (from) => { let m = 0; for (let s = from; s < GOAL; s += .5) m += .5 / 100 * SIZE / power(s) * 60; return Math.max(1, Math.ceil(m)); };
+  const cost = () => S.kwh * RATE, extra = () => S.at === 'done' ? Math.max(0, Math.ceil(S.now - S.ended - GRACE)) : 0, total = () => cost() + extra() * IDLE;
+
+  let S, view = 'battery', fault = '', timer = 0, onchange = () => {}, drawn = '';
+  const fresh = (now = 14 * 60 + 14) => ({ at: 'idle', plug: false, paid: false, soc: FROM, kwh: 0, now, began: 0, ended: 0, tens: 0 });
+
+  const art = {
+    plug: '<svg class="evc-art" viewBox="0 0 630 400" aria-hidden="true"><path d="M-20 36H104q26 0 42 20l64 80 66 14q28 8 28 40v116q0 24-24 24H-20z" fill="var(--surface-2)" stroke="var(--text)" stroke-width="9" stroke-linejoin="round"/><path d="M-20 74H96q12 0 20 10l42 54H-20z" fill="var(--bg)" stroke="var(--text)" stroke-width="7" stroke-linejoin="round"/><circle cx="96" cy="330" r="54" fill="var(--bg)" stroke="var(--text)" stroke-width="9"/><rect x="196" y="146" width="92" height="124" rx="26" fill="var(--bg)" stroke="var(--text)" stroke-width="9"/><g fill="var(--text)"><circle cx="228" cy="184" r="9"/><circle cx="256" cy="184" r="9"/><circle cx="228" cy="230" r="13"/><circle cx="258" cy="230" r="13"/></g><g class="evc-go"><path d="M470 232c60 0 60 110 170 110" fill="none" stroke="var(--accent)" stroke-width="24" stroke-linecap="round"/><path d="M320 158h74q18 0 28 14l54 40q12 10 2 24l-18 22q-10 12-24 6l-34-18h-82z" fill="var(--accent)"/><path d="M306 184h16M306 230h16" stroke="var(--accent)" stroke-width="15" stroke-linecap="round"/></g></svg>',
+    card: '<svg class="evc-art" viewBox="0 0 630 400" aria-hidden="true"><rect x="180" y="226" width="270" height="160" rx="30" fill="var(--surface-2)" stroke="var(--text)" stroke-width="9"/><g class="evc-wave" fill="none" stroke="var(--accent)" stroke-width="13" stroke-linecap="round"><path d="M288 330q27-22 54 0"/><path d="M268 304q47-38 94 0"/><path d="M248 278q67-54 134 0"/></g><g transform="rotate(-9 315 110)"><rect x="190" y="26" width="250" height="158" rx="20" fill="var(--accent)"/><rect x="190" y="58" width="250" height="28" fill="var(--on-accent)" opacity=".35"/><rect x="214" y="122" width="76" height="16" rx="8" fill="var(--on-accent)"/></g></svg>',
+    link: '<svg class="evc-art" viewBox="0 0 630 400" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M44 270v-44q0-22 22-27l44-10 40-46q9-10 23-10h78q14 0 22 12l28 46h16q24 0 24 24v55z" fill="var(--surface-2)" stroke="var(--text)" stroke-width="9"/><circle cx="112" cy="276" r="30" fill="var(--bg)" stroke="var(--text)" stroke-width="9"/><circle cx="270" cy="276" r="30" fill="var(--bg)" stroke="var(--text)" stroke-width="9"/><path class="evc-run" d="M356 240h100" stroke="var(--accent)" stroke-width="16" stroke-dasharray="2 46"/><rect x="478" y="90" width="110" height="216" rx="20" fill="var(--surface-2)" stroke="var(--text)" stroke-width="9"/><path d="M538 130l-24 44h38l-24 44" stroke="var(--accent)" stroke-width="12"/></svg>',
+    stop: '<svg class="evc-art" viewBox="0 0 630 400" aria-hidden="true"><circle cx="315" cy="200" r="130" fill="none" stroke="var(--bad)" stroke-width="26"/><path d="M225 200h180" stroke="var(--bad)" stroke-width="34" stroke-linecap="round"/></svg>',
+    tick: '<svg class="evc-art" viewBox="0 0 630 400" aria-hidden="true"><circle cx="315" cy="200" r="140" fill="var(--good)"/><path d="M250 204l46 46 88-96" fill="none" stroke="var(--bg)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+  const PAGES = {
+    idle: () => `<h1>Plug in your car</h1><p>Then pay by card or phone.</p>${art.plug}<div class="evc-price"><b>${money(RATE)}</b><span>per kWh</span></div><p>About $17 to fill a family car from 20 to 80 %.</p>`,
+    pay: () => `<h1>Hold your card on the reader</h1><p>Or your phone.</p>${art.card}<div class="evc-price"><b>${money(RATE)}</b><span>per kWh</span></div><p>We hold $${HOLD} on your card. You pay only for what you use.</p>`,
+    no: () => `<h1>Card declined</h1><p>You paid nothing. Please try another card or your phone.</p>${art.card}<p>To stop here, just unplug.</p>`,
+    wait: () => `<h1>Card accepted. Now plug in your car</h1><p>We hold $${HOLD}. You pay only for what you use.</p>${art.plug}<button type="button" data-do="cancel">Cancel, pay nothing</button>`,
+    link: () => `<h1>Connecting to your car</h1><p>This takes a few seconds.</p>${art.link}`,
+    silent: () => `<h1>Your car does not answer</h1><p>Unplug the cable, then plug it in again. You have paid nothing.</p>${art.link.replace('evc-run', '')}`,
+    broken: () => `<h1>Out of order</h1><p>Chargers 1 and 3 beside this one are free.</p>${art.stop}`,
+    charge: () => `<div class="evc-level ${view === 'curve' ? 'is-curve' : ''}">${view === 'curve' ? '' : '<div class="evc-bat" aria-hidden="true"><div class="evc-cell"><div class="evc-fill" id="evc-fill"></div><div class="evc-goal"></div></div></div>'}<div class="evc-big"><strong><span id="evc-soc"></span><small> %</small></strong><p id="evc-eta"></p><p id="evc-till"></p></div>${view === 'curve' ? '<svg class="evc-curve" id="evc-curve" viewBox="0 0 632 420" role="img" aria-label="Charging speed in kilowatts at each battery level"></svg>' : ''}</div>
+      <dl class="evc-facts"><div><dt>Cost so far</dt><dd id="evc-cost"></dd></div><div><dt>Added</dt><dd id="evc-kwh"></dd></div><div><dt>Speed</dt><dd id="evc-kw"></dd></div></dl><button type="button" data-do="stop">Stop charging</button>`,
+    done: () => `<h1>${S.soc >= GOAL ? 'Charged' : 'Stopped'}. Please unplug</h1><div class="evc-bill"><strong id="evc-total"></strong><dl><div><dt>Added</dt><dd>${S.kwh.toFixed(1)} kWh</dd></div><div><dt>Battery</dt><dd>${FROM} to ${Math.floor(S.soc)} %</dd></div><div><dt>Time</dt><dd>${mins(Math.max(1, Math.round(S.ended - S.began)))}</dd></div><div id="evc-more" hidden><dt>Parking after charging</dt><dd id="evc-extra"></dd></div><div><dt>Receipt</dt><dd>northcharge.example, code 4K7P</dd></div></dl></div><p class="evc-move" id="evc-move"></p>`,
+    bye: () => `<h1>Thank you. Drive safely</h1><p>You paid ${money(S.sum)}.</p>${art.tick}`
+  };
+  function curve() {
+    const X = (s) => 64 + (s - 20) / 70 * 556, Y = (k) => 376 - k / 160 * 352, line = (a, b) => { let d = ''; for (let s = a; s <= b + .01; s += 1) d += `${d ? 'L' : 'M'}${X(s).toFixed(1)} ${Y(power(s)).toFixed(1)}`; return d + `L${X(b).toFixed(1)} ${Y(power(b)).toFixed(1)}`; };
+    return `<g stroke="var(--border)" stroke-width="2">${[50, 100, 150].map((k) => `<path d="M64 ${Y(k)}H620"/>`).join('')}</g><path d="M64 376H620" stroke="var(--text-muted)" stroke-width="2"/>${[50, 100, 150].map((k) => `<text x="52" y="${Y(k) + 8}" text-anchor="end">${k}</text>`).join('')}<text x="72" y="18">kW</text>${[20, 40, 60, 80].map((s) => `<text x="${X(s)}" y="410" text-anchor="middle">${s} %</text>`).join('')}
+      <path d="${line(FROM, S.soc)}L${X(S.soc)} 376L${X(FROM)} 376z" fill="var(--good)" opacity=".25"/><path d="${line(S.soc, GOAL)}" fill="none" stroke="var(--text-muted)" stroke-width="5" stroke-dasharray="4 13" stroke-linecap="round"/><path d="${line(FROM, S.soc)}" fill="none" stroke="var(--good)" stroke-width="8" stroke-linecap="round"/><circle cx="${X(S.soc)}" cy="${Y(power(S.soc))}" r="14" fill="var(--good)" stroke="var(--bg)" stroke-width="5"/>`;
+  }
+  const put = (id, t) => { const e = document.getElementById('evc-' + id); if (e && e.textContent !== t) e.textContent = t; };
+  function live() {
+    put('clock', clock(S.now));
+    if (S.at === 'charge') {
+      const m = left(S.soc); put('soc', String(Math.floor(S.soc))); put('eta', `${GOAL} % in ${mins(m)}`); put('till', `Ready at ${clock(S.now + m)}`); put('cost', money(cost())); put('kwh', S.kwh.toFixed(1) + ' kWh'); put('kw', Math.round(power(S.soc)) + ' kW');
+      document.getElementById('evc-fill')?.style.setProperty('--p', S.soc.toFixed(2)); const c = document.getElementById('evc-curve'); if (c) c.innerHTML = curve();
+      if (!ask.hidden) put('w', `You pay ${money(cost())}. To charge again, you need your card again.`);
+    }
+    if (S.at === 'done') { const x = extra(); put('total', money(total())); document.getElementById('evc-more').hidden = !x; put('extra', money(x * IDLE)); put('move', x ? `Your car is still here. Parking costs ${money(IDLE)} a minute now.` : `Free parking until ${clock(S.ended + GRACE)}. Then ${money(IDLE)} a minute.`); document.getElementById('evc-move').classList.toggle('is-late', x > 0); }
+  }
+  function draw() {
+    const page = PAGES[S.at](); main.innerHTML = page; main.classList.toggle('is-bad', ['no', 'silent', 'broken'].includes(S.at)); live(); onchange();
+    if (drawn !== S.at) { drawn = S.at; const h = main.querySelector('h1'); hf.announce(h ? `${h.textContent}. ${h.nextElementSibling?.tagName === 'P' ? h.nextElementSibling.textContent : ''}` : `Charging. ${GOAL} percent in ${mins(left(S.soc))}.`); }
+  }
+  function to(at) { clearTimeout(timer); ask.hidden = true; S.at = at; if (at === 'bye') timer = setTimeout(() => { S = fresh(S.now); to(fault === 'broken' ? 'broken' : 'idle'); }, 6000); draw(); }
+  function link() { to('link'); timer = setTimeout(() => { if (fault === 'silent') { S.paid = false; return to('silent'); } S.began = S.now; to('charge'); }, 2600); }
+  function end() { S.ended = S.now; to('done'); }
+
+  const evc = window.evc = {
+    /* The two things done by hand. Cable first or card first: both work. */
+    cable() {
+      if (S.at === 'broken') return; if (S.at === 'charge') return evc.stop(); /* the plug is locked while it charges */
+      S.plug = !S.plug;
+      if (S.plug) { if (S.paid) link(); else to('pay'); }
+      else if (S.at === 'done') { S.sum = total(); to('bye'); } else { S = fresh(S.now); to('idle'); }
+    },
+    card() {
+      if (S.at === 'charge') return evc.stop(); if (!['idle', 'pay', 'no'].includes(S.at)) return;
+      if (fault === 'declined') { to('no'); return; } S.paid = true; if (S.plug) link(); else to('wait');
+    },
+    stop() { if (!ask.hidden) return; ask.innerHTML = `<div><h2 id="evc-q">Stop charging?</h2><p id="evc-w">You pay ${money(cost())}. To charge again, you need your card again.</p><button type="button" class="is-main" data-do="keep">Keep charging</button><button type="button" data-do="end">Stop and pay</button></div>`; ask.hidden = false; ask.querySelector('button').focus({ preventScroll: true, focusVisible: false }); },
+    fault(f) { fault = f; if (f === 'broken' || S.at === 'broken') { S = fresh(S.now); to(f === 'broken' ? 'broken' : 'idle'); } else if (S.at === 'no' && !f) to('pay'); },
+    view(v) { view = v; if (S.at === 'charge') draw(); }, state: () => ({ at: S.at, plug: S.plug }), set onchange(f) { onchange = f; }
+  };
+  let shut = 0;
+  document.getElementById('evc').addEventListener('click', (e) => {
+    const b = e.target.closest('button'), act = b?.dataset.do; if (e.target === ask) return keep(); if (!act) return;
+    if (act === 'stop') { if (performance.now() - shut > 500) evc.stop(); } else if (act === 'keep') keep(); else if (act === 'end') end(); else if (act === 'cancel') { S = fresh(S.now); to('idle'); }
+  });
+  function keep() { ask.hidden = true; shut = performance.now(); main.querySelector('[data-do=stop]')?.focus({ preventScroll: true, focusVisible: false }); }
+  addEventListener('keydown', (e) => {
+    if (ask.hidden) return; if (e.key === 'Escape') { e.preventDefault(); keep(); }
+    if (e.key === 'Tab' || /^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); const [a, b] = ask.querySelectorAll('button'); (document.activeElement === a ? b : a).focus(); }
+  });
+
+  /* Demo time: half a minute a second while charging, slower afterwards. */
+  let last = performance.now();
+  setInterval(() => {
+    const t = performance.now(), d = Math.min(1, (t - last) / 1000); last = t; if (hf.paused) return;
+    if (S.at === 'charge') {
+      const m = d * .5; S.now += m; const e = power(S.soc) / 60 * m; S.kwh += e; S.soc += e / SIZE * 100;
+      if (S.soc >= GOAL) { S.soc = GOAL; if (hf.preview) { S = { ...fresh(S.now), at: 'charge', plug: true, soc: 46, kwh: 7.4 }; } else return end(); }
+      const ten = Math.floor(S.soc / 10); if (S.tens && ten > S.tens) hf.announce(`${ten * 10} percent. ${GOAL} percent in ${mins(left(S.soc))}.`); S.tens = ten;
+    } else S.now += S.at === 'done' ? d * .25 : d / 60;
+    live();
+  }, 250);
+  S = fresh(); if (hf.preview) { Object.assign(S, { at: 'charge', plug: true, soc: 52, kwh: 11.2 }); } draw();
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="pick">
+  <div role="group" aria-label="What the driver does"><span>You</span><button type="button" class="do" data-a="cable">Plug in the cable</button><button type="button" class="do" data-a="card">Hold card on reader</button></div>
+  <div role="group" aria-label="While charging, show"><span>Shows</span><button type="button" data-v="battery" aria-pressed="true">Battery</button><button type="button" data-v="curve" aria-pressed="false">Speed curve</button></div>
+  <div role="group" aria-label="What goes wrong"><span>Problem</span><button type="button" data-f="" aria-pressed="true">None</button><button type="button" data-f="declined" aria-pressed="false">Card declined</button><button type="button" data-f="silent" aria-pressed="false">Car won't connect</button><button type="button" data-f="broken" aria-pressed="false">Broken</button></div>
+</div>
+<script>
+(() => {
+  const bar = document.querySelector('.pick'), cable = bar.querySelector('[data-a=cable]');
+  const sync = () => { cable.textContent = evc.state().plug ? 'Unplug the cable' : 'Plug in the cable'; }; evc.onchange = sync; sync();
+  bar.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const { a, v, f } = b.dataset;
+    if (a) evc[a](); else { b.parentElement.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); if (v) evc.view(v); else evc.fault(f); }
+  });
+})();
+</script>
+</body>
+</html>

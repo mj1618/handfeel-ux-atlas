@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Always-on watch display</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .aow { position: relative; width: 100%; height: 100%; min-height: 248px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 15px; line-height: 19px; user-select: none; -webkit-user-select: none; touch-action: none; transition: background .5s; }
+  .aow [hidden] { display: none !important; }
+  .aow button { border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: none; }
+  .aow :focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .aow-app { position: absolute; inset: 0; padding: 10px 12px 10px; display: flex; flex-direction: column; transition: filter .5s, opacity .5s; }
+  .aow-top { flex: none; display: flex; justify-content: space-between; padding: 0 8px; font-size: 16px; line-height: 20px; font-weight: 650; color: var(--accent); transition: color .5s; } .aow-top time { color: var(--text); font-variant-numeric: tabular-nums; }
+  .aow-mid { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 8px; }
+  .aow-big { font-size: 56px; line-height: 58px; font-weight: 650; letter-spacing: -.04em; font-variant-numeric: tabular-nums; white-space: nowrap; } .aow-big { height: 58px; } .aow-big.sum { font-size: 34px; } .aow-big small { font-size: 24px; line-height: 1; letter-spacing: 0; font-weight: 600; }
+  .aow-two { display: flex; gap: 20px; margin-top: 6px; color: var(--text-muted); transition: color .5s; } .aow-two b { display: block; font-size: 22px; line-height: 25px; color: var(--text); font-variant-numeric: tabular-nums; transition: color .5s; }
+  .aow-low { flex: none; display: grid; grid-template-columns: 1fr 50px; gap: 6px; } .aow .aow-low button { height: 48px; border-radius: 24px; background: var(--surface-2); font-size: 17px; font-weight: 700; display: grid; place-items: center; box-shadow: inset 0 0 0 0 transparent; transition: background .5s, color .5s, box-shadow .5s; } .aow .aow-low .main { background: var(--accent); color: var(--on-accent); }
+  .aow svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  /* Wrist down. Black on purpose, in every theme: dark pixels are what saves the battery. */
+  .aow.dim { background: #000; } .aow.dim .aow-top, .aow.dim .aow-two { color: #8d9296; } .aow.dim .aow-top time, .aow.dim .aow-two b { color: #b4b9bd; } .aow.dim .aow-big { color: #dfe3e6; font-weight: 500; }
+  .aow.dim .aow-low button, .aow.dim .aow-low .main { background: #000; color: #8d9296; box-shadow: inset 0 0 0 1.5px #4a4f53; }
+  .aow.dim[data-way=blur] .aow-app { filter: blur(9px) brightness(.9); } .aow.dim[data-way=time] .aow-app { opacity: 0; }
+  .aow-clock { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; color: #dfe3e6; opacity: 0; transition: opacity .5s; pointer-events: none; } .aow-clock b { font-size: 68px; line-height: 72px; font-weight: 400; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .aow-clock span { color: #a4a9ad; font-size: 16px; }
+  .aow.dim:not([data-way=dimmed]) .aow-clock { opacity: 1; }
+  .aow-wake { position: absolute; inset: 0; width: 100%; } .aow .aow-wake:focus-visible { outline-color: #b4b9bd; }
+  .aow-set { position: absolute; inset: 0; background: var(--bg); padding: 4px 10px 10px; display: flex; flex-direction: column; } .aow .aow-back { height: 38px; padding: 0 8px; text-align: left; color: var(--accent); font-size: 16px; font-weight: 650; }
+  .aow-list { flex: 1; display: grid; gap: 6px; } .aow .aow-list button { min-height: 58px; padding: 0 14px; border-radius: 18px; background: var(--surface-2); text-align: left; font-size: 17px; font-weight: 650; } .aow-list small { display: block; font-size: 14px; line-height: 17px; font-weight: 400; color: var(--text-muted); } .aow .aow-list [aria-checked=true] { background: var(--accent); color: var(--on-accent); } .aow-list [aria-checked=true] small { color: inherit; }
+  @media (prefers-reduced-motion: reduce) { .aow, .aow * { transition: none !important; } }
+</style>
+<main class="aow" id="aow" data-way="dimmed">
+  <section class="aow-app"></section>
+  <div class="aow-clock" aria-hidden="true"><b></b><span>Thu 31 Dec</span></div>
+  <button class="aow-wake" aria-label="Screen is dimmed. Press to wake" hidden></button>
+  <section class="aow-set" role="dialog" aria-label="When the wrist is down" hidden></section>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('aow'), $ = (s) => app.querySelector(s), body = $('.aow-app'), wake = $('.aow-wake'), set = $('.aow-set');
+  const ways = [['dimmed', 'Show app', 'Dimmed, no seconds'], ['blur', 'Blur app', 'Only the time is sharp'], ['time', 'Time only', 'The app is hidden']];
+  let sec = 23 * 60 + 41, t = 14 * 3600 + 50 * 60 + 12, on = true, page = 0, dim = false, idle = 0, calm = 0, keys = false, moved = false;
+  const two = (n) => String(n).padStart(2, '0'), clock = () => `${Math.floor(t / 3600) % 12 || 12}:${two(Math.floor(t / 60) % 60)}`;
+  const MORE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" stroke-linejoin="round"/></svg>';
+  function build() {
+    body.innerHTML = `<div class="aow-top"><span>${page ? 'Account' : 'Walk'}</span><time></time></div><div class="aow-mid"><div class="aow-big ${page ? 'sum' : ''}"></div><div class="aow-two">${page ? '<span class="last"></span>' : '<span><b class="km"></b>km</span><span><b>112</b>heart rate</span>'}</div></div>
+      <div class="aow-low"><button class="main" data-do="${page ? 'walk' : 'pause'}"></button><button data-do="set" aria-label="When the wrist is down">${MORE}</button></div>`;
+    tick();
+  }
+  /* The layout stays the same awake and dimmed. Only the seconds, the colour and private figures go. */
+  function tick() {
+    const m = Math.floor(sec / 60), big = $('.aow-big'), put = (el, v) => { if (el.innerHTML !== v) el.innerHTML = v; };
+    put(big, page ? (dim ? '&bull;&bull;&bull;&bull;&bull;&bull;' : '$2,418.60') : dim ? `${m}<small> min</small>` : `${m}:${two(sec % 60)}`);
+    if (page) put($('.last'), dim ? 'Hidden while dimmed' : 'Corner Café, $12.40'); else if (!dim || !$('.km').textContent || sec % 60 === 0) put($('.km'), (sec / 632).toFixed(2));
+    put($('.main'), page ? 'See walk' : on ? 'Pause' : 'Resume'); put($('.aow-top time'), clock()); put($('.aow-clock b'), clock());
+  }
+  function sleep() { if (dim || !set.hidden) return; dim = true; app.classList.add('dim'); body.inert = true; wake.hidden = false; if (keys) wake.focus({ preventScroll: true }); tick(); hf.announce('Screen dimmed'); }
+  function up() { idle = 0; if (!dim) return; dim = false; app.classList.remove('dim'); body.inert = false; wake.hidden = true; calm = performance.now() + 450; tick(); if (keys) $('.main').focus({ preventScroll: true }); hf.announce('Screen on'); }
+  function settings() { set.innerHTML = `<button class="aow-back" data-do="back">&lsaquo; Wrist down</button><div class="aow-list" role="radiogroup" aria-label="When the wrist is down">${ways.map((w) => `<button role="radio" aria-checked="${app.dataset.way === w[0]}" data-way="${w[0]}">${w[1]}<small>${w[2]}</small></button>`).join('')}</div>`; set.hidden = false; body.inert = true; calm = performance.now() + 350; if (keys) set.querySelector('[aria-checked=true]').focus({ preventScroll: true }); }
+  function shut() { set.hidden = true; body.inert = false; idle = 0; calm = performance.now() + 450; if (keys) $('[data-do=set]').focus({ preventScroll: true }); }
+  const act = { set: settings, back: shut, pause: () => { on = !on; tick(); hf.announce(on ? 'Walk goes on' : 'Walk paused'); }, walk: () => turn(-1) };
+  function turn(d) { if (!set.hidden) return; if (dim) return up(); const n = Math.max(0, Math.min(1, page + d)); idle = 0; if (n === page) return; const had = body.contains(document.activeElement); page = n; calm = performance.now() + 250; build(); if (had && keys) $('.main').focus({ preventScroll: true }); hf.announce(page ? 'Everyday account' : 'Walk'); }
+  app.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || moved || performance.now() < calm) return; idle = 0;
+    if (b === wake) up(); else if (b.dataset.way) { app.dataset.way = b.dataset.way; shut(); idle = 4.2; } else act[b.dataset.do](); // after a choice the screen soon dims, to show it
+  });
+  let g = null;
+  app.addEventListener('pointerdown', (e) => { keys = false; moved = false; idle = 0; if (!e.button) g = { y: e.clientY, id: e.pointerId }; });
+  app.addEventListener('pointermove', (e) => { if (!g || g.id !== e.pointerId) return; if (Math.abs(e.clientY - g.y) > 24) { moved = true; turn(e.clientY < g.y ? 1 : -1); g = null; } });
+  ['pointerup', 'pointercancel'].forEach((k) => app.addEventListener(k, () => { g = null; setTimeout(() => { moved = false; }, 30); }));
+  let sum = 0, last = 0;
+  addEventListener('wheel', (e) => { e.preventDefault(); const n = performance.now(); if (n - last > 200) sum = 0; last = n; if (n < calm) return; sum += e.deltaY; if (Math.abs(sum) >= 30) { turn(Math.sign(sum)); sum = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => {
+    keys = true; const d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (e.key === 'Escape') { if (!set.hidden) shut(); else sleep(); return; }
+    idle = 0; if (d) { e.preventDefault(); if (!set.hidden) { const b = [...set.querySelectorAll('button')]; b[Math.max(0, Math.min(3, b.indexOf(document.activeElement) + d))].focus(); } else turn(d); }
+  });
+  build();
+  setInterval(() => { if (hf.paused) return; t++; if (on) sec++; if (!hf.preview && ++idle > 6) sleep(); if (dim ? (sec % 60 === 0 || t % 60 === 0) : true) tick(); }, 1000);
+  if (hf.preview) { sleep(); let loop, i = 0; const run = () => { clearInterval(loop); loop = setInterval(() => { if (dim) up(); else { app.dataset.way = ways[++i % 3][0]; sleep(); } }, 2800); }; hf.on('pause', () => clearInterval(loop)); hf.on('resume', run); if (!hf.paused) run(); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

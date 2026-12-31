@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parental control lock</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .pcl { position: relative; width: 100%; height: 100%; min-height: 720px; overflow: hidden; background: var(--bg); font-size: 26px; line-height: 34px; user-select: none; -webkit-user-select: none; }
+  .pcl button { border: 0; cursor: pointer; } .pcl button:focus { outline: none; } .pcl [hidden] { display: none !important; }
+  .pcl-page { padding: 48px 64px 0; } .pcl h1 { margin: 0; font-family: var(--font-display); font-size: 48px; line-height: 56px; } .pcl-page > p { margin: 6px 0 0; color: var(--text-muted); font-size: 28px; line-height: 38px; }
+  .pcl-ages { display: flex; gap: 24px; margin-top: 32px; } .pcl-ages button { flex: 1; min-height: 88px; border-radius: 16px; background: var(--surface-2); font-size: 32px; font-weight: 650; } .pcl-ages [aria-checked=true] { background: var(--text); color: var(--bg); } .pcl-ages [aria-checked=true]::before { content: "✓"; margin-right: 14px; }
+  .pcl .pcl-ages .is-cur, .pcl-btn.is-cur { background: var(--accent); color: var(--on-accent); outline: 6px solid var(--accent); outline-offset: 4px; }
+  .pcl-page h2 { margin: 46px 0 20px; font-size: 30px; line-height: 38px; }
+  .pcl-films { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; } .pcl-films button { padding: 0; background: none; text-align: left; min-width: 0; }
+  .pcl-pic { position: relative; display: block; height: 128px; border-radius: 12px; overflow: hidden; } .pcl-pic svg { display: block; width: 100%; height: 100%; } .is-cur .pcl-pic { outline: 6px solid var(--accent); outline-offset: 4px; }
+  .pcl-films b { display: block; margin-top: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pcl-films button > span:last-child { display: block; color: var(--text-muted); }
+  .pcl-lock { position: absolute; inset: 0; display: grid; place-items: center; background: rgb(0 0 0 / .72); color: #fff; } .pcl-pic .pcl-lock svg { width: 58px; height: 58px; }
+
+  .pcl-pin { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-columns: 1fr 440px; gap: 80px; align-items: center; padding: 40px 100px; background: var(--bg); }
+  .pcl-pin h1 { text-wrap: balance; } .pcl-pin p { margin: 14px 0 0; font-size: 28px; line-height: 38px; min-height: 76px; color: var(--text-muted); } .pcl-pin p.is-bad { color: var(--bad); font-weight: 650; }
+  .pcl-dots { display: flex; gap: 18px; margin: 30px 0 34px; } .pcl-dots i { display: grid; place-items: center; width: 84px; height: 96px; border: 4px solid var(--border); border-radius: 16px; background: var(--surface); } .pcl-dots i.is-on::before { content: ""; width: 26px; height: 26px; border-radius: 50%; background: var(--text); } .pcl-dots i.is-next { border-color: var(--accent); }
+  .pcl-dots.is-no { animation: pcl-no 360ms; } @keyframes pcl-no { 20%, 60% { transform: translateX(-14px); } 40%, 80% { transform: translateX(14px); } }
+  .pcl-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; } .pcl-btn { min-height: 68px; padding: 0 26px; border-radius: 14px; background: var(--surface-2); font-weight: 650; } .pcl-pad .pcl-btn { min-height: 104px; padding: 0; font-size: 40px; } .pcl-pad .is-word { font-size: 26px; } .is-wait .pcl-pad { visibility: hidden; }
+  .pcl-play { position: absolute; inset: 0; z-index: 3; } .pcl-play > svg { width: 100%; height: 100%; } .pcl-play div { position: absolute; left: 64px; bottom: 52px; padding: 22px 30px; border-radius: 16px; background: var(--surface); } .pcl-play b { display: block; font-size: 36px; line-height: 44px; } .pcl-play button { position: absolute; left: 64px; top: 48px; }
+  @media (prefers-reduced-motion: reduce) { .pcl * { animation: none !important; } }
+</style>
+<main class="pcl" id="pcl">
+  <section class="pcl-page" id="page"><h1>Age limit</h1><p id="note"></p><div class="pcl-ages" id="ages" role="radiogroup" aria-label="Highest age rating without a PIN"></div><h2 id="sum"></h2><div class="pcl-films" id="films"></div></section>
+  <section class="pcl-pin" id="pin" role="dialog" aria-modal="true" aria-labelledby="pin-h" hidden><div><h1 id="pin-h"></h1><p id="pin-p"></p><div class="pcl-dots" id="dots" role="img"></div><button type="button" class="pcl-btn" id="forgot">Forgot the PIN</button></div><div class="pcl-pad" id="pad"></div></section>
+  <section class="pcl-play" id="play" aria-label="Playing" hidden></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), root = $('pcl');
+  /* The remote: an arrow goes to the nearest button in that direction. The ring is real focus, except in a preview card. */
+  let cur = null;
+  const ring = (el) => { if (!el) return; if (cur) cur.classList.remove('is-cur'); cur = el; el.classList.add('is-cur'); if (!hf.preview) el.focus({ preventScroll: true }); };
+  const near = (dir, list) => {
+    const side = dir === 'ArrowLeft' || dir === 'ArrowRight', plus = dir === 'ArrowRight' || dir === 'ArrowDown', p = cur.getBoundingClientRect();
+    let best = null, low = 1e9;
+    for (const n of list) {
+      const q = n.getBoundingClientRect(); if (n === cur || !q.width) continue;
+      const gap = side ? (plus ? q.left - p.right : p.left - q.right) : (plus ? q.top - p.bottom : p.top - q.bottom); if (gap < -12) continue;
+      const off = side ? Math.max(0, q.top - p.bottom, p.top - q.bottom) : Math.max(0, q.left - p.right, p.left - q.right);
+      const skew = side ? Math.abs(q.top + q.height / 2 - p.top - p.height / 2) : Math.abs(q.left + q.width / 2 - p.left - p.width / 2);
+      const s = Math.max(0, gap) + off * 4 + skew * .3; if (s < low) { low = s; best = n; }
+    }
+    return best;
+  };
+  const tone = (n, p, to) => `style="fill:color-mix(in oklab,var(--c${n}) ${p}%,${to})"`;
+  const SCENE = [
+    (l, m, d) => `<circle cx="160" cy="84" r="40" ${l}/><path d="M160 40l12 30h-24zM160 128l12-30h-24zM116 84l30-12v24zM204 84l-30-12v24z" ${m}/><path d="M0 142q80-34 160-6t160-8v52H0z" ${d}/>`,
+    (l, m, d) => `<path d="M0 128h320v52H0z" ${m}/><path d="M96 122h128l-22 30h-84z" ${d}/><path d="M156 30v86h-50zM166 42v74h38z" ${l}/>`,
+    (l, m, d) => `<path d="M0 138h320v42H0z" ${l}/><path d="M100 86l60-52 60 52v62H100z" ${d}/><path d="M144 104h32v28h-32z" ${l}/><path d="M34 140l24-70 24 70zM240 140l22-58 22 58z" ${m}/>`,
+    (l, m, d) => `<path d="M0 140h320v40H0z" ${m}/><path d="M40 60h196q34 34 40 86H40z" ${d}/><path d="M60 78h34v28H60zM112 78h34v28h-34zM164 78h34v28h-34z" ${l}/>`,
+    (l, m, d) => [0, 1, 2, 3, 4, 5, 6].map((i) => `<path d="M${i * 47} ${56 + i * 37 % 54}h41v130h-41z" ${i % 2 ? m : d}/><path d="M${i * 47 + 8} ${72 + i * 37 % 54}h9v9h-9z" ${l}/>`).join(''),
+  ];
+  const pic = (i) => { const n = [4, 1, 6, 5, 3][i]; return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h320v180H0z" ${tone(n, 60, '#fff')}/>${SCENE[i](tone(n, 16, '#fff'), tone(1 + n % 6, 78, '#333'), tone(n, 42, '#111'))}</svg>`; };
+  const LOCK = '<span class="pcl-lock"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="21" width="30" height="22" rx="5" fill="currentColor"/><path d="M15 21v-6a9 9 0 0 1 18 0v6" fill="none" stroke="currentColor" stroke-width="5"/></svg></span>';
+  const FILMS = [['Sunny the Bear', 0], ['The Little Boat', 6], ['Lost Luggage', 12], ['Night Train', 16], ['Dark City', 18]];
+  const AGES = [[6, 'Up to 6'], [12, 'Up to 12'], [16, 'Up to 16'], [99, 'No limit']], rate = (a) => (a ? `${a} and over` : 'All ages');
+
+  let limit = 99, pin = '', typed = '', first = '', tries = 5, job = null, wait = 0, tick = 0, back = null; // job: { kind: new | again | ask, h, p, then }
+  function draw() {
+    $('note').textContent = limit === 99 ? 'Choose the highest age that plays without a PIN.' : 'Above this age the TV asks for your PIN.';
+    if (!$('ages').children.length) $('ages').innerHTML = AGES.map(([a, t]) => `<button type="button" role="radio" data-age="${a}">${t}</button>`).join('');
+    [...$('ages').children].forEach((b) => b.setAttribute('aria-checked', +b.dataset.age === limit));
+    const n = FILMS.filter((f) => f[1] > limit).length; $('sum').textContent = n ? `${n === 1 ? 'This film needs' : `These ${n} films need`} your PIN` : 'All films play without a PIN';
+    if (!$('films').children.length) $('films').innerHTML = FILMS.map(([t, a], i) => `<button type="button" data-f="${i}"><span class="pcl-pic">${pic(i)}${LOCK}</span><b>${t}</b><span>${rate(a)}</span></button>`).join('');
+    [...$('films').children].forEach((b, i) => { const [t, a] = FILMS[i], shut = a > limit; b.querySelector('.pcl-lock').hidden = !shut; b.setAttribute('aria-label', `${t}, ${rate(a)}${shut ? ', needs the PIN' : ''}`); });
+  }
+  const visible = () => [...root.querySelectorAll('button')].filter((b) => b.getClientRects().length && getComputedStyle(b).visibility !== 'hidden' && !b.closest('[inert]'));
+
+  /* ---- the PIN screen ---- */
+  $('pad').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 'Back', 0, 'Delete'].map((k) => `<button type="button" class="pcl-btn${isNaN(k) ? ' is-word' : ''}" data-n="${k}">${k}</button>`).join('');
+  const dots = () => { $('dots').innerHTML = [0, 1, 2, 3].map((i) => `<i class="${i < typed.length ? 'is-on' : i === typed.length ? 'is-next' : ''}"></i>`).join(''); $('dots').setAttribute('aria-label', `${typed.length} of 4 digits`); };
+  function ask(j, say) {
+    job = j; typed = ''; if ($('pin').hidden) back = cur; $('pin').hidden = false; $('page').inert = true; $('pin-h').textContent = j.h; note(say || j.p, !!say); $('forgot').hidden = j.kind !== 'ask'; dots(); if (wait) return hold(); ring($('pad').children[4]);
+  }
+  function note(t, bad) { $('pin-p').textContent = t; $('pin-p').classList.toggle('is-bad', !!bad); if (bad) hf.announce(t); }
+  function leave() { clearInterval(tick); root.classList.remove('is-wait'); $('pin').hidden = true; $('page').inert = false; job = null; typed = ''; ring(back); }
+  function digit(d) { if (typed.length >= 4 || wait) return; typed += d; dots(); if (typed.length === 1 && $('pin-p').classList.contains('is-bad')) note(job.p); if (typed.length === 4) setTimeout(check, 220); }
+  function check() {
+    if (!job || typed.length < 4) return; const j = job;
+    if (j.kind === 'new') { first = typed; return ask({ kind: 'again', h: 'Type the same PIN again', p: 'So that you do not lock yourself out.', then: j.then }); }
+    if (j.kind === 'again') { if (typed !== first) return ask({ kind: 'new', h: 'Choose a PIN', p: 'Four digits that children will not guess.', then: j.then }, 'The two were not the same. Choose it once more.'); pin = typed; tries = 5; leave(); j.then(); hf.announce('PIN saved'); return; }
+    if (typed === pin) { tries = 5; leave(); return j.then(); }
+    typed = ''; dots(); tries--; $('dots').classList.remove('is-no'); void $('dots').offsetWidth; $('dots').classList.add('is-no');
+    if (tries) return note(`Wrong PIN. ${tries} ${tries === 1 ? 'try' : 'tries'} left.`, true);
+    wait = Date.now() + 30000; hold();
+  }
+  function hold() { // five wrong tries: half a minute of rest, also after leaving and coming back
+    root.classList.add('is-wait'); ring($('forgot')); clearInterval(tick);
+    const show = () => { const s = Math.ceil((wait - Date.now()) / 1000); if (s > 0) return note(`Too many wrong tries. Wait ${s} seconds.`, false), $('pin-p').classList.add('is-bad'); clearInterval(tick); wait = 0; tries = 5; root.classList.remove('is-wait'); if (job) { note(job.p); ring($('pad').children[4]); } };
+    hf.announce('Too many wrong tries. Wait 30 seconds.'); show(); tick = setInterval(show, 500);
+  }
+  const make = (then) => ask({ kind: 'new', h: 'Choose a PIN', p: 'Four digits that children will not guess.', then });
+  const need = (h, p, then) => ask({ kind: 'ask', h, p, then });
+  function forgot() { const j = job; clearInterval(tick); root.classList.add('is-wait'); note('Look at the phone of the account owner. Press the message there to choose a new PIN.'); $('forgot').hidden = true; ring($('pin')); hf.announce($('pin-p').textContent); setTimeout(() => { if (job !== j) return; wait = 0; root.classList.remove('is-wait'); make(j.then); }, 4000); }
+  $('pin').tabIndex = -1;
+
+  /* ---- the page ---- */
+  function setAge(a) {
+    const go = () => { limit = a; draw(); hf.announce($('sum').textContent); };
+    if (a === limit) return; if (a === 99 || a > limit) return need(a === 99 ? 'Take the limit off?' : `Raise the limit to ${a}?`, 'Type your PIN.', go); // stricter needs no PIN, looser does
+    if (!pin) return make(go); go();
+  }
+  function watch(i) { const go = () => { $('play').innerHTML = `${pic(i)}<button type="button" class="pcl-btn">Stop</button><div><b>Playing ${FILMS[i][0]}</b>${FILMS[i][1] > limit ? 'Locked again when you stop' : rate(FILMS[i][1])}</div>`; $('play').hidden = false; $('page').inert = true; back = $('films').children[i]; ring($('play').querySelector('button')); }; if (FILMS[i][1] > limit) need(`${FILMS[i][0]} is for ${rate(FILMS[i][1])}`, 'Type your PIN to watch it.', go); else go(); }
+  const stop = () => { $('play').hidden = true; $('page').inert = false; ring(back); };
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; ring(b);
+    if (b.dataset.age) setAge(+b.dataset.age); else if (b.dataset.f) watch(+b.dataset.f); else if (b.id === 'forgot') forgot(); else if (b.closest('#play')) stop();
+    else if (b.dataset.n === 'Back') leave(); else if (b.dataset.n === 'Delete') { typed = typed.slice(0, -1); dots(); } else digit(b.dataset.n);
+  });
+  root.addEventListener('focusin', (e) => { const b = e.target.closest('button'); if (b && b !== cur) ring(b); });
+  addEventListener('keydown', (e) => {
+    if (/^Arrow/.test(e.key)) { e.preventDefault(); const b = near(e.key, visible()); if (b) ring(b); }
+    else if (e.key === 'Enter' && e.repeat) e.preventDefault();
+    else if (e.key === 'Escape') { e.preventDefault(); if (!$('play').hidden) stop(); else if (job) leave(); }
+    else if (job && /^\d$/.test(e.key)) { e.preventDefault(); digit(e.key); } else if (job && e.key === 'Backspace') { e.preventDefault(); typed = typed.slice(0, -1); dots(); }
+  });
+  hf.on('voice', (t) => { if (job) return hf.announce('A PIN is not taken by voice'); const i = FILMS.findIndex((f) => t.toLowerCase().includes(f[0].toLowerCase())); if ($('play').hidden && i >= 0) { ring($('films').children[i]); watch(i); } });
+
+  if (hf.preview) limit = 12; draw(); ring($('ages').children[1]);
+  if (hf.preview && !hf.reducedMotion) { let n = 0; const order = [1, 0, 1, 2, 3, 2]; setInterval(() => { if (hf.paused) return; const i = order[++n % 6]; limit = AGES[i][0]; draw(); ring($('ages').children[i]); }, 1500); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment approved screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  /* What is not on the screen: the bank's answer. */
+  .stand-in { padding: 10px 16px 24px; border-top: 2px dashed var(--text-muted); background: var(--surface-2); }
+  .stand-in p { margin: 0; font-size: 14px; line-height: 20px; } .stand-in header { display: flex; justify-content: space-between; align-items: center; min-height: 44px; margin-bottom: 4px; }
+  .stand-in label { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 600; cursor: pointer; } .stand-in input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
+  .stand-in div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stand-in button { min-height: 48px; padding: 4px; border: 2px dashed var(--text-muted); border-radius: 10px; background: var(--surface); font-size: 14px; line-height: 18px; font-weight: 600; cursor: pointer; }
+  html[data-preview] .stand-in { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .pas { --pas-on: var(--text); position: relative; min-height: 0; height: 100%; display: flex; flex-direction: column; align-items: center; padding: 60px 20px 22px; overflow: hidden; text-align: center; background: var(--bg); color: var(--pas-on); user-select: none; -webkit-user-select: none; isolation: isolate; }
+  .pas[data-at=ok] { --pas-on: var(--bg); background: var(--good); } .pas[data-at=no] { --pas-on: var(--bg); background: var(--bad); }
+  /* The result floods the screen from the mark outward, so it is seen from across a counter. */
+  .pas::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 190px; width: 1500px; height: 1500px; margin: -750px; border-radius: 50%; background: var(--bg); transform: scale(0); }
+  .pas.is-new::before { animation: pas-flood .5s var(--ease-out) both; } @keyframes pas-flood { from { transform: scale(1); } to { transform: scale(0); } }
+  .pas-mark { width: 260px; height: 260px; } .pas-mark * { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+  .pas-ring { stroke-width: 5; opacity: .25; } .pas-arc { stroke-width: 5; stroke-dasharray: 90 238; transform-origin: 60px 60px; animation: pas-turn 1s linear infinite; } @keyframes pas-turn { to { transform: rotate(360deg); } }
+  .pas-sign { stroke-width: 11; stroke-dasharray: 1; } .pas[data-at=ok] .pas-ring, .pas[data-at=no] .pas-ring { opacity: 1; }
+  .pas.is-new .pas-sign { animation: pas-draw .36s .16s var(--ease-out) both; } @keyframes pas-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .pas.is-new[data-at=no] .pas-mark { animation: pas-shake .4s .2s; } @keyframes pas-shake { 25% { transform: translateX(-10px); } 50% { transform: translateX(9px); } 75% { transform: translateX(-5px); } }
+  .pas h1 { margin: 22px 0 0; font-size: 56px; line-height: 62px; font-weight: 800; letter-spacing: -.03em; text-wrap: balance; } .pas h1.is-long { font-size: 38px; line-height: 44px; } .pas h1:focus { outline: 0; }
+  .pas-sum { margin-top: 6px; font-size: 44px; line-height: 54px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .pas p { margin: 12px 0 0; font-size: 21px; line-height: 29px; text-wrap: balance; }
+  .pas-foot { display: grid; gap: 10px; width: 100%; margin-top: auto; }
+  .pas-foot button { min-height: 64px; border: 0; border-radius: 16px; background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; font-size: 20px; line-height: 26px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+  .pas-foot button.is-main { background: var(--bg); color: var(--text); box-shadow: none; } .pas[data-at=ask] .is-main { background: var(--accent); color: var(--on-accent); }
+  .pas-foot button:active { filter: brightness(.92); } .pas-foot button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; } .pas-foot button.is-main:focus-visible { outline-color: var(--pas-on); }
+  @media (prefers-reduced-motion: reduce) { .pas::before, .pas.is-new * { animation: none !important; } .pas-arc { animation: none; } }
+</style>
+<main class="pas" id="pas"></main>
+<script>
+(() => {
+  const root = document.getElementById('pas'), SUM = '$42.50';
+  let timer = 0, swapped = -1e9, sound = true, first = false, ctx;
+  const svg = (d) => `<svg class="pas-mark" viewBox="0 0 120 120" aria-hidden="true"><circle class="pas-ring" cx="60" cy="60" r="52"/>${d}</svg>`;
+  const SIGN = { wait: '<circle class="pas-arc" cx="60" cy="60" r="52"/>', ok: '<path class="pas-sign" pathLength="1" d="m36 62 17 17 32-36"/>', no: '<path class="pas-sign" pathLength="1" d="M42 42l36 36"/><path class="pas-sign" pathLength="1" d="M78 42 42 78"/>', ask: '<path class="pas-sign" style="stroke-dasharray:none" d="M60 34v32M60 84v.1"/>' };
+  const SAY = {
+    wait: ['One moment', 'Asking your bank.', []],
+    ok: ['Approved', '', [['New payment', 'new', 1]]],
+    no: ['Declined', 'You have not been charged. Your bank can tell you why.', [['Cancel payment', 'new'], ['Try another card', 'new', 1]]],
+    ask: ['We do not know yet', 'The connection was lost. Do not pay again until this is checked.', [['Check again', 'check', 1]]]
+  };
+  /* Two sounds that cannot be mixed up without looking: one that rises, and two equal low beeps. */
+  const NOTES = { ok: [[784, 0, .14], [1175, .12, .42]], no: [[233, 0, .17], [233, .27, .17]] };
+  function play(kind) {
+    if (!sound || first || hf.preview || !NOTES[kind]) return;
+    try {
+      ctx = ctx || new AudioContext(); ctx.resume();
+      NOTES[kind].forEach(([f, at, len]) => {
+        const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + .02 + at;
+        o.type = kind === 'no' ? 'square' : 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(kind === 'no' ? .07 : .22, t + .012); g.gain.setValueAtTime(kind === 'no' ? .07 : .16, t + len * .5); g.gain.linearRampToValueAtTime(0, t + len);
+        o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + len + .02);
+      });
+    } catch (e) { /* a terminal without sound still shows the result */ }
+    navigator.vibrate?.(kind === 'ok' ? 60 : [120, 90, 120]);
+  }
+  function show(at) {
+    clearTimeout(timer); swapped = performance.now();
+    const [h, p, b] = SAY[at];
+    root.className = 'pas'; void root.offsetWidth; root.dataset.at = at; if (at === 'ok' || at === 'no') root.classList.add('is-new');
+    root.innerHTML = `${svg(SIGN[at])}<h1 tabindex="-1" class="${h.length > 12 ? 'is-long' : ''}">${h}</h1><div class="pas-sum">${SUM}</div>${p ? `<p>${p}</p>` : ''}<div class="pas-foot">${b.map(([t, a, m]) => `<button type="button" data-a="${a}"${m ? ' class="is-main"' : ''}>${t}</button>`).join('')}</div>`;
+    play(at); hf.announce(`${h}, ${SUM}. ${p}`);
+    if (!hf.preview) root.querySelector('h1').focus({ preventScroll: true });
+  }
+  function pay(answer) { show('wait'); timer = setTimeout(() => show(answer), 1300); }
+  root.addEventListener('click', (e) => {
+    const a = e.target.closest('button')?.dataset.a; if (!a || (e.detail && performance.now() - swapped < 450)) return;
+    root.dispatchEvent(new CustomEvent('pas-next', { detail: a })); if (a === 'check' || a === 'new') pay('ok');
+  });
+  /* The payment service reports here: detail is "ok", "no" or "ask" (no answer came). */
+  root.addEventListener('pas-answer', (e) => pay(e.detail));
+  root.addEventListener('pas-sound', (e) => { sound = e.detail; });
+  first = true; show('ok'); first = false;
+
+  if (hf.preview && !hf.reducedMotion) {
+    let loop; const run = () => { clearInterval(loop); loop = setInterval(() => pay('ok'), 5200); };
+    hf.on('pause', () => { clearInterval(loop); clearTimeout(timer); }); hf.on('resume', () => { show('ok'); run(); }); if (!hf.paused) run();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+<aside class="stand-in" aria-label="Stand-in for the bank">
+  <header><p>The bank’s answer, for trying it here</p><label><input type="checkbox" checked> Sound</label></header>
+  <div><button type="button" data-r="ok">Bank says yes</button><button type="button" data-r="no">Bank says no</button><button type="button" data-r="ask">No answer</button></div>
+</aside>
+<script>
+  const screen_ = document.getElementById('pas'), tell = (t, detail) => screen_.dispatchEvent(new CustomEvent(t, { detail }));
+  document.querySelector('.stand-in').addEventListener('click', (e) => { const r = e.target.dataset?.r; if (r) tell('pas-answer', r); });
+  document.querySelector('.stand-in input').onchange = (e) => tell('pas-sound', e.target.checked);
+</script>
+</body>
+</html>

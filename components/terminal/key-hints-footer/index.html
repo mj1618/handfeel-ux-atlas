@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Key hints footer in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--surface-2); }
+  #size { flex: 1; min-height: 0; display: flex; width: 100%; max-width: 100%; margin: 0 auto; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 20px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .try button { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); cursor: pointer; }
+  .try button:hover { border-color: var(--text-muted); } .try button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  [data-preview] .try { display: none; }
+</style>
+</head>
+<body>
+<div id="size">
+<!-- handfeel:component:start -->
+<style>
+  .khf { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 16px/28px var(--font-mono); font-variant-ligatures: none; }
+  .khf-head { padding: 12px 20px 8px; font-weight: 700; white-space: pre; overflow: hidden; text-overflow: ellipsis; } .khf-head span { font-weight: 400; color: var(--text-muted); }
+  .khf-body { flex: 1; min-height: 0; overflow: hidden auto; outline: 0; scrollbar-width: thin; }
+  .khf-row { display: flex; gap: 2ch; padding: 0 20px; white-space: pre; cursor: default; }
+  .khf-row span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; } .khf-row span + span { color: var(--text-muted); }
+  .khf-row.is-cur { background: color-mix(in srgb, var(--accent) 18%, var(--bg)); font-weight: 700; } .khf-row.is-cur span + span { color: var(--text); font-weight: 400; }
+  .khf-body:focus-visible .khf-row.is-cur { box-shadow: inset 4px 0 var(--accent); }
+  .khf-text { padding: 0 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .khf-line { min-height: 36px; padding: 4px 20px; white-space: pre-wrap; overflow-wrap: anywhere; } .khf-line label { display: flex; gap: 1ch; } .khf-line input { flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; caret-color: var(--accent); }
+  /* The footer itself: a bar of its own colour. The key is a solid block, its action is plain text. */
+  .khf-foot { background: var(--surface-2); border-top: 1px solid var(--border); padding: 7px 12px; }
+  .khf-bar { display: flex; gap: 1ch; overflow: hidden; }
+  .khf-hint { flex: none; display: flex; align-items: center; gap: 1ch; min-height: 32px; padding: 0 1ch 0 0; border: 0; border-radius: 4px; background: none; color: var(--text); font: inherit; white-space: pre; cursor: pointer; }
+  .khf-hint b { padding: 0 1ch; border-radius: 4px; background: var(--text); color: var(--bg); font-weight: 700; } .khf-hint:hover b { background: var(--accent); color: var(--on-accent); }
+  .khf-hint:focus-visible { outline-offset: -3px; } .khf-hint.is-all { margin-left: auto; }
+  .khf-all { display: grid; grid-template-columns: repeat(auto-fit, minmax(26ch, 1fr)); gap: 4px 3ch; padding: 4px 0 10px; max-height: 55vh; overflow: auto; }
+  .khf-all h2 { margin: 0 0 2px; font: inherit; font-weight: 700; color: var(--accent); } .khf-all .khf-hint { width: 100%; } .khf-all .khf-hint b { min-width: 7ch; text-align: center; }
+  @media (max-width: 600px) { .khf { font-size: 14px; } .khf-hint { min-height: 44px; } .khf-head, .khf-row, .khf-text, .khf-line { padding-left: 12px; padding-right: 12px; } }
+</style>
+<main class="khf" id="khf">
+  <div class="khf-head" id="head"></div>
+  <div class="khf-body" id="body" tabindex="0"></div>
+  <div class="khf-line" id="line"></div>
+  <div class="khf-foot" id="foot" role="toolbar" aria-label="Keys that work now"></div>
+</main>
+<!-- handfeel:component:end -->
+</div>
+<div class="try" role="group" aria-label="Terminal width">Terminal width <button data-w="" aria-pressed="true">Wide</button><button data-w="600px" aria-pressed="false">Medium</button><button data-w="440px" aria-pressed="false">Narrow</button></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  let files = [
+    ['customers.csv', '48 KB', '28 Dec', 'name,town,since\nHarbour Cafe,Portsmouth,2021\nBennett Dental,Leeds,2023\nEmma Lindgren,York,2024'],
+    ['invoice-1042.txt', '2 KB', '28 Dec', 'Invoice 1042\nHarbour Cafe\n\n6 items        $412.00\nDue 11 January 2027'],
+    ['meeting-notes.md', '3 KB', '22 Dec', '# Monday meeting\n\n- New price list goes out on 4 January\n- Priya calls the printers\n- Next meeting: 5 January'],
+    ['price-list-2027.csv', '16 KB', '21 Dec', 'product,price\nEspresso beans 1 kg,31.00\nOat milk 1 litre,3.90\nGreen tea 50 bags,7.40'],
+    ['returns-policy.md', '4 KB', '14 Dec', '# Returns\n\nSend it back within 30 days.\nWe pay you back within a week.'],
+    ['signed-agreement-featherstonehaugh-wojciechowska-and-partners-2026.txt', '9 KB', '9 Dec', 'Agreement between the shop and\nFeatherstonehaugh, Wojciechowska and Partners\nSigned 9 December 2026'],
+    ['staff-hours-december.csv', '7 KB', '2 Dec', 'name,hours\nPriya,152\nDaniel,140\nSofia,96'],
+  ].map(([name, size, date, text]) => ({ name, size, date, text }));
+  let mode = 'list', cur = 0, q = '', all = false, msg = '', undo = [], wasFor = '', left = false;
+  const seen = () => files.filter((f) => f.name.toLowerCase().includes(q.toLowerCase())), now = () => seen()[cur];
+  const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const move = (d) => () => { cur += d; }, scroll = (d) => () => { $('body').scrollTop += d; };
+  const back = () => { mode = 'list'; };
+  /* One table for each situation. It draws the footer and it runs the keys, so a hint can never be wrong.
+     Order = place in the line. rank = what stays longest when the line gets short (1 is last to go). */
+  const KEYS = {
+    list: () => [
+      { k: ['ArrowUp', 'k'], show: '↑', what: 'Up', group: 'Move', run: move(-1), if: seen().length > 1 },
+      { k: ['ArrowDown', 'j'], show: '↓', what: 'Down', group: 'Move', run: move(1), if: seen().length > 1 },
+      { k: ['Home', 'g'], show: 'g', what: 'First file', group: 'Move', run: () => { cur = 0; }, if: seen().length > 1 },
+      { k: ['End', 'G'], show: 'G', what: 'Last file', group: 'Move', run: () => { cur = 1e6; }, if: seen().length > 1 },
+      { k: ['Enter'], show: 'Enter', what: 'Open', group: 'File', rank: 1, run: () => { mode = 'read'; }, if: now() },
+      { k: ['u'], show: 'u', what: 'Undo', group: 'File', rank: 2, run: () => { undo.pop()(); msg = 'Taken back.'; }, if: undo.length },
+      { k: ['/'], show: '/', what: 'Find', group: 'Folder', rank: 3, run: () => { mode = 'find'; }, if: files.length },
+      { k: ['r'], show: 'r', what: 'Rename', group: 'File', rank: 5, run: () => { mode = 'rename'; wasFor = now().name; }, if: now() },
+      { k: ['c'], show: 'c', what: 'Copy', group: 'File', rank: 6, run: copy, if: now() },
+      { k: ['d', 'Delete'], show: 'd', what: 'Trash', group: 'File', rank: 4, run: trash, if: now() },
+      { k: ['Escape'], show: 'Esc', what: 'Show all files', group: 'Folder', rank: 2, run: () => { q = ''; }, if: q && !all },
+      { k: ['q'], show: 'q', what: 'Quit', group: 'Folder', rank: 7, run: () => { left = true; msg = ''; } }],
+    find: () => [
+      { k: ['Enter'], show: 'Enter', what: 'Keep these', rank: 1, run: back },
+      { k: ['Escape'], show: 'Esc', what: 'Show all files', rank: 2, run: () => { q = ''; back(); } }],
+    rename: () => [
+      { k: ['Enter'], show: 'Enter', what: 'Save name', rank: 1, run: rename },
+      { k: ['Escape'], show: 'Esc', what: 'Keep the old name', rank: 2, run: back }],
+    read: () => [
+      { k: ['Escape', 'q'], show: 'Esc', what: 'Back to files', group: 'File', rank: 1, run: back },
+      { k: ['ArrowUp', 'k'], show: '↑', what: 'Scroll up', group: 'Move', rank: 3, run: scroll(-28) },
+      { k: ['ArrowDown', 'j'], show: '↓', what: 'Scroll down', group: 'Move', rank: 2, run: scroll(28) },
+      { k: ['n'], show: 'n', what: 'Next file', group: 'File', rank: 4, run: move(1), if: cur < seen().length - 1 },
+      { k: ['p'], show: 'p', what: 'Previous file', group: 'File', rank: 5, run: move(-1), if: cur > 0 }],
+    quit: () => [{ k: ['Enter'], show: 'Enter', what: 'Start files again', rank: 1, run: () => { left = false; } }],
+  };
+  const place = () => left ? 'quit' : mode, keys = () => KEYS[place()]().filter((x) => !('if' in x) || x.if), typing = () => mode === 'find' || mode === 'rename';
+  function copy() { const f = now(), i = files.indexOf(f), at = f.name.lastIndexOf('.'); let n = 1, name; do { name = `${f.name.slice(0, at)}-copy${n > 1 ? n : ''}${f.name.slice(at)}`; n++; } while (files.some((x) => x.name === name)); const made = { ...f, name }; files.splice(i + 1, 0, made); cur++; msg = `Copied to ${name}.`; undo.push(() => { files = files.filter((x) => x !== made); }); }
+  function trash() { const f = now(), i = files.indexOf(f); files.splice(i, 1); msg = `${f.name} is in the trash.`; undo.push(() => { files.splice(i, 0, f); cur = seen().indexOf(f); }); }
+  function rename() { const f = now(), to = $('line').querySelector('input').value.trim(), was = f.name; if (!to) { msg = 'A file needs a name. Nothing was renamed.'; return back(); } if (files.some((x) => x !== f && x.name === to)) { msg = `There is already a ${to}. Nothing was renamed.`; return back(); } if (to !== was) { f.name = to; msg = `Renamed to ${to}.`; undo.push(() => { f.name = was; }); } back(); }
+  const hint = (x, cls = '') => `<button class="khf-hint${cls}" data-k="${esc(x.k[0])}" tabindex="-1"><b>${x.show}</b>${x.what}</button>`;
+  function foot() {
+    const list = keys(), more = !typing() && !left, el = $('foot');
+    const help = { k: ['?'], show: '?', what: all ? 'Fewer keys' : 'All keys' };
+    if (all && more) {
+      const groups = [...new Set(list.map((x) => x.group))];
+      el.innerHTML = `<div class="khf-all">${groups.map((g) => `<section><h2>${g}</h2>${list.filter((x) => x.group === g).map((x) => hint(x)).join('')}</section>`).join('')}</div><div class="khf-bar">${hint(help, ' is-all')}</div>`;
+    } else {
+      /* Everything with a rank, then the least important goes until the line fits. "All keys" never goes. */
+      let row = list.filter((x) => x.rank); const bar = document.createElement('div'); bar.className = 'khf-bar'; el.replaceChildren(bar);
+      for (;;) { bar.innerHTML = row.map((x) => hint(x)).join('') + (more ? hint(help, ' is-all') : ''); if (bar.scrollWidth <= bar.clientWidth || row.length < 2) break; row = row.filter((x) => x.rank !== Math.max(...row.map((y) => y.rank))); }
+    }
+    const first = el.querySelector('button'); if (first) first.tabIndex = 0;
+  }
+  function paint() {
+    const s = seen(), b = $('body'); cur = Math.max(0, Math.min(cur, s.length - 1)); const f = s[cur];
+    if (left) { $('head').textContent = '$'; b.innerHTML = ''; b.removeAttribute('role'); b.setAttribute('aria-label', 'Shell'); }
+    else if (mode === 'read') { $('head').innerHTML = `${esc(f.name)}  <span>${f.size}</span>`; b.innerHTML = `<div class="khf-text">${esc(f.text)}</div>`; b.setAttribute('role', 'document'); b.setAttribute('aria-label', f.name); }
+    else {
+      $('head').innerHTML = `~/office  <span>${q ? `${s.length} of ${files.length} files` : files.length === 1 ? '1 file' : `${files.length} files`}</span>`;
+      b.setAttribute('role', 'listbox'); b.setAttribute('aria-label', 'Files');
+      b.innerHTML = s.map((x, i) => `<div class="khf-row${i === cur ? ' is-cur' : ''}" role="option" id="f${i}" data-i="${i}" aria-selected="${i === cur}"><span title="${esc(x.name)}">${esc(x.name)}</span><span>${x.size.padStart(6)}</span><span>${x.date.padStart(6)}</span></div>`).join('') || `<div class="khf-text">${files.length ? `No file has "${esc(q)}" in its name.` : 'This folder is empty.'}</div>`;
+    }
+    if (mode !== 'read' && !left && s.length) { b.setAttribute('aria-activedescendant', 'f' + cur); b.querySelector('.is-cur').scrollIntoView({ block: 'nearest' }); } else b.removeAttribute('aria-activedescendant');
+    if (!typing()) $('line').textContent = msg;
+    foot();
+  }
+  function field() {
+    const find = mode === 'find'; $('line').innerHTML = `<label>${find ? 'Find:' : 'New name:'} <input autocomplete="off" spellcheck="false"></label>`;
+    const i = $('line').querySelector('input'); i.value = find ? q : wasFor; if (!hf.preview) i.focus(); if (!find) i.setSelectionRange(0, wasFor.lastIndexOf('.'));
+    i.oninput = () => { if (mode === 'find') { q = i.value; cur = 0; paint(); } };
+  }
+  function press(key) {
+    if (key === '?' && !typing() && !left) { all = !all; paint(); if (all && !hf.preview) hf.announce('All keys are shown'); return true; }
+    if (key === 'Escape' && all) { all = false; paint(); return true; }
+    const hit = keys().find((x) => x.k.includes(key)); if (!hit) return false;
+    const was = place(), said = msg; if (hit.group !== 'Move') { msg = ''; all = false; } hit.run(); paint();
+    if (msg && msg !== said && !hf.preview) hf.announce(msg);
+    if (place() !== was) { if (typing()) field(); else { $('body').scrollTop = 0; paint(); if (!hf.preview) { $('body').focus({ preventScroll: true }); hf.announce('Keys now: ' + keys().filter((x) => x.rank).map((x) => `${x.show} ${x.what}`).join(', ')); } } }
+    return true;
+  }
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('.try')) return;
+    const hint = e.target.closest?.('.khf-hint');
+    if (hint) { const l = [...$('foot').querySelectorAll('.khf-hint')], d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { l.forEach((x) => { x.tabIndex = -1; }); const to = l[(l.indexOf(hint) + d + l.length) % l.length]; to.tabIndex = 0; to.focus(); e.preventDefault(); return; } if (e.key === 'Enter' || e.key === ' ') return; }
+    if (press(e.key)) e.preventDefault();
+  });
+  $('foot').addEventListener('pointerdown', (e) => { if (typing()) e.preventDefault(); });
+  $('foot').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const byKey = e.detail === 0, k = b.dataset.k; press(k); if (typing()) return; if (byKey && k === '?') $('foot').querySelector('.is-all').focus(); else $('body').focus({ preventScroll: true }); });
+  $('body').addEventListener('click', (e) => { const r = e.target.closest('.khf-row'); if (!r || typing()) return; if (+r.dataset.i === cur && e.detail === 2) return press('Enter'); cur = +r.dataset.i; paint(); });
+  document.querySelectorAll('[data-w]').forEach((b) => b.onclick = (e) => { $('size').style.width = b.dataset.w || '100%'; if (e.detail) (typing() ? $('line').querySelector('input') : $('body')).focus({ preventScroll: true }); document.querySelectorAll('[data-w]').forEach((x) => x.setAttribute('aria-pressed', x === b)); });
+  new ResizeObserver(foot).observe($('khf'));
+  paint();
+  if (hf.preview) {
+    const steps = ['ArrowDown', 'ArrowDown', '?', '?', 'd', 'u', 'Enter', 'Escape', 'ArrowUp', 'ArrowUp']; let i = 0;
+    setInterval(() => { if (!hf.paused) press(steps[i++ % steps.length]); }, 1900);
+  } else $('body').focus({ preventScroll: true });
+})();
+</script>
+</body>
+</html>

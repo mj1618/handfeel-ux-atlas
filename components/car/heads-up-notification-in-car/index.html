@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heads-up notification in car</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .ways { flex: none; display: flex; background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { flex: 1; min-width: 0; min-height: 60px; border: 0; background: none; color: var(--text-muted); font: 600 18px/22px var(--font-ui); cursor: pointer; }
+  .ways button[aria-pressed=true] { color: var(--text); box-shadow: inset 0 4px var(--text); background: var(--surface); }
+  .ways button:focus-visible { outline-offset: -5px; }
+  html[data-preview] .ways { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .hun { flex: 1; min-height: 0; position: relative; overflow: hidden; background: var(--bg); color: var(--text); font: 24px/30px var(--font-ui); user-select: none; -webkit-user-select: none; }
+  .hun [hidden] { display: none !important; }
+  .hun button { border: 0; margin: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; border-radius: 22px; } .hun button:focus-visible { outline: 5px solid var(--text); outline-offset: 3px; }
+  .hun svg { fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  /* What was on the screen before, kept quiet. */
+  .hun-app { position: absolute; inset: 0; display: flex; align-items: end; gap: 26px; padding: 26px; } .hun-art { width: 168px; height: 168px; border-radius: 22px; overflow: hidden; flex: none; } .hun-art svg { width: 100%; height: 100%; stroke: none; } .hun-app > div:nth-child(2) { flex: 1; min-width: 0; padding-bottom: 32px; } .hun-app b { display: block; font-size: 40px; line-height: 46px; } .hun-app span { font-size: 27px; color: var(--text-muted); }
+  .hun .hun-bell { position: relative; width: 104px; height: 104px; background: var(--surface-2); display: grid; place-items: center; } .hun-bell svg { width: 48px; height: 48px; } .hun-bell em { position: absolute; right: 8px; top: 8px; min-width: 34px; padding: 0 9px; border-radius: 17px; background: var(--bad); color: var(--bg); font: 700 21px/34px var(--font-ui); }
+  .hun-card { position: absolute; left: 24px; right: 24px; top: 20px; border-radius: 32px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); touch-action: pan-x; } .hun-card.is-in { animation: hun-in .32s var(--ease-out); } @keyframes hun-in { from { transform: translateY(-120%); } }
+  .hun-row { display: grid; grid-template-columns: 108px minmax(0, 1fr) auto; align-items: center; gap: 22px; min-height: 154px; padding: 18px 20px; }
+  .hun-face { position: relative; width: 108px; height: 108px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in oklab, var(--c1) 30%, var(--surface)); font-size: 40px; font-weight: 700; } .hun-face i { position: absolute; right: -6px; bottom: -4px; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--info); color: var(--bg); box-shadow: 0 0 0 5px var(--surface); } .hun-face i svg { width: 28px; height: 28px; stroke-width: 2.6; } .hun-face i.is-call { background: var(--good); } .hun-face i.is-call svg { fill: currentColor; stroke: none; }
+  .hun-words { min-width: 0; } .hun-words h1 { margin: 0; font-size: 38px; line-height: 44px; font-weight: 720; letter-spacing: -.015em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; } .hun-words p { margin: 2px 0 0; font-size: 26px; line-height: 32px; color: var(--text-muted); }
+  .hun-do { display: flex; gap: 12px; } .hun .hun-do button { min-width: 112px; height: 112px; padding: 0 12px; background: var(--surface-2); display: grid; place-items: center; align-content: center; gap: 2px; font-size: 22px; line-height: 27px; font-weight: 700; } .hun-do svg { width: 46px; height: 46px; } .hun .hun-do .is-main { background: var(--accent); color: var(--on-accent); min-width: 128px; } .hun .hun-do .is-yes { background: var(--good); color: var(--bg); min-width: 132px; } .hun .hun-do .is-no { background: var(--bad); color: var(--bg); min-width: 132px; } .hun-do :is(.is-yes, .is-no) svg, .hun-do .is-play { fill: currentColor; stroke: none; }
+  .hun .hun-do.is-words button { padding: 0 20px; font-size: 25px; }
+  .hun-time { height: 8px; background: color-mix(in srgb, var(--text) 12%, transparent); } .hun-time i { display: block; height: 100%; width: 100%; transform-origin: left; background: color-mix(in srgb, var(--text) 40%, transparent); } .hun-time.is-voice i { background: var(--accent); }
+  .hun-wave { display: inline-flex; align-items: center; gap: 5px; height: 26px; margin-right: 12px; vertical-align: -4px; color: var(--accent); } .hun-wave i { width: 6px; height: 100%; border-radius: 3px; background: currentColor; animation: hun-wave .8s infinite alternate ease-in-out; } .hun-wave i:nth-child(2) { animation-delay: -.5s; } .hun-wave i:nth-child(3) { animation-delay: -.2s; } @keyframes hun-wave { from { transform: scaleY(.25); } }
+  @media (prefers-reduced-motion: reduce) { .hun-card.is-in, .hun-wave i { animation: none; } }
+  @media (max-width: 780px) { .hun-card { left: 10px; right: 10px; } .hun-row { grid-template-columns: 84px minmax(0, 1fr); } .hun-face { width: 84px; height: 84px; } .hun-do { grid-column: 1 / -1; } .hun .hun-do button { flex: 1; min-width: 0 !important; height: 92px; } .hun-app b { font-size: 28px; line-height: 34px; } .hun-art { width: 96px; height: 96px; } }
+</style>
+<main class="hun" id="hun" aria-label="Car screen">
+  <div class="hun-app"><div class="hun-art"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0h100v100H0z" fill="color-mix(in oklab, var(--c1) 62%, #0b0f14)"/><circle cx="50" cy="54" r="26" fill="color-mix(in oklab, var(--c4) 50%, #fff6e6)"/><path d="M0 62q25-9 50 0t50 0v38H0z" fill="var(--c2)"/></svg></div><div><b>Golden Hour</b><span id="hun-song">The Lanterns</span></div><button type="button" class="hun-bell" id="hun-bell" data-a="bell"></button></div>
+  <section class="hun-card" id="hun-card" role="group" aria-label="Notification" hidden><div class="hun-row" id="hun-row"></div><div class="hun-time" id="hun-time"><i></i></div></section>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('hun'), $ = (i) => document.getElementById('hun-' + i), svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  /* Draw only what changed, and keep the marked button marked. */
+  const drawn = new WeakMap();
+  function put(el, h) { if (drawn.get(el) === h) return; drawn.set(el, h); const a = document.activeElement, f = el.contains(a) && a.dataset.a, seen = f && a.matches(':focus-visible'); el.innerHTML = h; if (f) el.querySelector(`[data-a="${f}"]`)?.focus({ preventScroll: true, focusVisible: seen }); }
+  /* The knob goes from button to button. Touching the screen puts it away. */
+  let knob = false, turned = 0;
+  const ring = (b) => b?.focus({ preventScroll: true, focusVisible: true }), all = () => [...app.querySelectorAll('button:not(:disabled), [role=slider]')].filter((b) => b.getClientRects().length && !b.closest('[inert]') && (b.ariaDisabled !== 'true' || b === document.activeElement));
+  const mark = (s) => { if (knob) ring(app.querySelector(s)); };
+  function move(d) { knob = true; const l = all(), k = l.indexOf(document.activeElement); ring(k < 0 ? app.querySelector('.hun-card .is-main, .hun-card .is-yes, .hun-card button, [data-a=bell]') || l[0] : l[Math.max(0, Math.min(l.length - 1, k + d))]); }
+  addEventListener('pointerdown', () => { knob = false; }, true);
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY; if (Math.abs(turned) >= 40) { move(Math.sign(turned)); turned = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => { if (e.defaultPrevented) return; const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === 'Enter' || e.key === ' ') { knob = true; if (document.activeElement === document.body) { e.preventDefault(); move(0); } } else if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape') back(); });
+  const CALL = '<path d="M6.600 3.500 9.500 3l2 5-2.300 1.800a12 12 0 0 0 5 5L16 12.500l5 2-.5 2.900A3.500 3.500 0 0 1 17 20.500 14 14 0 0 1 3.500 7a3.500 3.500 0 0 1 3.100-3.500z"/>';
+  const IC = { play: '<path class="is-play" d="M8 5v14l11-7z"/>', mute: '<path d="M6 17h12l-1.500-2.500V10a4.500 4.500 0 0 0-9 0v4.500zM10.500 20h3M4 4l16 16"/>', shut: '<path d="m6 6 12 12M18 6 6 18"/>', bell: '<path d="M5 17h14l-2-2.700V10a5 5 0 0 0-10 0v4.300zM10.500 20h3"/>', msg: '<path d="M5 5h14v10h-7l-4 4v-4H5z"/>', call: CALL, end: `<g transform="rotate(135 12 12)">${CALL}</g>`, stop: '<path class="is-play" d="M7 7h10v10H7z"/>', reply: '<path d="M10 6 4 12l6 6M4 12h10a6 6 0 0 1 6 6"/>', ok: '<path d="m4.500 12.500 5 5 10-11"/>' };
+  const FROM = [{ n: 'Anna Berg', i: 'AB', text: 'Hi! We moved the meeting to three o’clock. See you there.' }, { n: 'Volleyball parents and friends, Tuesday group', i: 'VP', text: 'Can somebody bring the balls tonight?' }], QUICK = ['Yes', 'On my way', 'Later'];
+  const WAIT = 10000; let S = { s: '' }, who = 0, wait = [], muted = new Set(), way = 'buttons', left = 0, full = 1, then = null, t0 = performance.now();
+  const voice = '<span class="hun-wave" aria-hidden="true"><i></i><i></i><i></i></span>';
+  const b = (a, ic, label, c = '') => `<button type="button" data-a="${a}" class="${c}">${ic ? svg(IC[ic]) : ''}${label}</button>`;
+  function draw() {
+    const { s, m, n } = S; $('card').hidden = !s; $('song').textContent = s === 'read' || s === 'talk' ? 'The Lanterns, turned down' : s === 'call' || s === 'on' ? 'The Lanterns, paused' : 'The Lanterns';
+    put($('bell'), `${svg(IC.bell)}${wait.length ? `<em>${wait.length}</em>` : ''}`); $('bell').setAttribute('aria-label', wait.length ? `${wait.length} unread. Show` : 'No unread messages');
+    if (!s) return;
+    const view = {
+      new: [n > 1 ? `${n} new messages` : 'New message', b('play', 'play', 'Play', 'is-main') + b('mute', 'mute', 'Mute') + b('shut', 'shut', 'Close')],
+      read: [`${voice}Reading aloud`, b('stop', 'stop', 'Stop')],
+      after: ['Do you want to reply?', b('reply', 'reply', 'Reply', 'is-main') + b('play', 'play', 'Again') + b('done', 'ok', 'Done')],
+      reply: ['Say it, or choose', QUICK.map((q, i) => b(`q${i}`, '', q)).join('')],
+      sent: [S.note, ''], muted: ['Muted for this drive', b('unmute', '', 'Undo')],
+      call: ['Calling you', b('yes', 'call', 'Answer', 'is-yes') + b('no', 'end', 'Decline', 'is-no')], on: ['On the line', b('hang', 'end', 'Hang up', 'is-no')], miss: [S.note, ''] }[s];
+    put($('row'), `<div class="hun-face" aria-hidden="true">${m.i}<i class="${/call|on|miss/.test(s) ? 'is-call' : ''}">${svg(/call|on|miss/.test(s) ? IC.call : IC.msg)}</i></div><div class="hun-words"><h1>${m.n}</h1><p>${view[0]}</p></div><div class="hun-do${s === 'reply' ? ' is-words' : ''}">${view[1]}</div>`);
+    $('time').hidden = !full || s === 'on'; $('time').classList.toggle('is-voice', s === 'read');
+  }
+  /* A state lasts for some time and then something happens. The bar under the card shows how much of it is left. */
+  function go(s, ms = 0, next = null, more = {}) { const first = !S.s; S = { ...S, s, ...more }; left = full = ms; then = next; draw(); if (first) { $('card').classList.remove('is-in'); void $('card').offsetWidth; $('card').classList.add('is-in'); } bar(); mark('.hun-card .is-main, .hun-card .is-yes, .hun-card button'); }
+  const bar = () => { $('time').firstElementChild.style.transform = `scaleX(${full ? (S.s === 'read' ? 1 - left / full : left / full) : 0})`; };
+  const hush = () => { try { speechSynthesis.cancel(); } catch { /* no speech here */ } };
+  function gone() { hush(); S = { s: '' }; then = null; left = full = 0; draw(); mark('[data-a=bell]'); }
+  const later = () => { if (S.m && !wait.includes(S.m)) wait.push(S.m); gone(); hf.announce('Kept for later'); };
+  function read() {
+    const { m } = S; wait = wait.filter((x) => x !== m); go('read', 1200 + m.text.length * 75, () => go('after', WAIT, gone)); hf.announce(`${m.n}: ${m.text}`);
+    if (!hf.preview && navigator.userActivation?.hasBeenActive && 'speechSynthesis' in window) { hush(); const u = new SpeechSynthesisUtterance(`${m.n} says: ${m.text}`); u.lang = 'en'; speechSynthesis.speak(u); }
+  }
+  function come(m = FROM[who++ % FROM.length]) {
+    if (muted.has(m)) { if (!wait.includes(m)) wait.push(m); draw(); return hf.announce(`${m.n} is muted. Kept for later`); }
+    const n = S.s === 'new' && S.m === m ? S.n + 1 : 1; hush(); S = { ...S, s: S.s, m, n };
+    if (way === 'voice') { hf.announce(`New message from ${m.n}`); read(); } else { go('new', WAIT, later, { m, n }); hf.announce(`${m.n}, ${n > 1 ? `${n} new messages` : 'new message'}`); }
+  }
+  function phone() { hush(); go('call', 20000, () => { go('miss', 4000, gone, { note: 'Missed call' }); hf.announce('Missed call'); }, { m: FROM[0], n: 1 }); hf.announce('Anna Berg is calling'); }
+  function send(q) { go('sent', 4000, gone, { note: `Sent: “${q}”` }); hf.announce(`Sent: ${q}`); }
+  function act(a) {
+    const { m } = S;
+    if (a === 'play') read(); else if (a === 'stop') { hush(); go('after', WAIT, gone); } else if (a === 'shut') later(); else if (a === 'done') gone(); else if (a === 'reply') { go('reply', 15000, gone); hf.announce('Say your reply, or choose one'); } else if (a[0] === 'q') send(QUICK[+a[1]]);
+    else if (a === 'mute') { muted.add(m); if (!wait.includes(m)) wait.push(m); go('muted', 5000, gone); hf.announce(`${m.n} is muted for this drive`); } else if (a === 'unmute') { muted.delete(m); wait = wait.filter((x) => x !== m); go('new', WAIT, later); hf.announce('No longer muted'); }
+    else if (a === 'bell') { if (wait.length) { const x = wait[0]; go('new', WAIT, later, { m: x, n: 1 }); hf.announce(`${x.n}, new message`); } else hf.announce('No unread messages'); }
+    else if (a === 'yes') { go('on'); hf.announce('On the line'); } else if (a === 'no') { go('miss', 3000, gone, { note: 'Call declined' }); hf.announce('Call declined'); } else if (a === 'hang') { go('miss', 3000, gone, { note: 'Call ended' }); hf.announce('Call ended'); }
+  }
+  function back() { if (S.s === 'new') later(); else if (S.s && !/call|on/.test(S.s)) gone(); }
+  app.addEventListener('click', (e) => { const x = e.target.closest('[data-a]'); if (x) act(x.dataset.a); });
+  /* Swiping the card up puts it away, as Close does. */
+  let y0 = null; $('card').addEventListener('pointerdown', (e) => { y0 = e.clientY; }); addEventListener('pointerup', (e) => { if (y0 !== null && y0 - e.clientY > 40) back(); y0 = null; }); addEventListener('pointercancel', () => { y0 = null; });
+  hf.on('voice', (x) => { const w = x.toLowerCase().trim(), s = S.s; if (s === 'reply') return /^(cancel|stop)$/.test(w) ? gone() : send(x.trim().replace(/[<&]/g, '')); if (s === 'call') return /answer|yes|accept/.test(w) ? act('yes') : /no|decline|reject/.test(w) ? act('no') : 0; if (s === 'on' && /hang|end/.test(w)) return act('hang'); if (s === 'read' && /stop/.test(w)) return act('stop'); if (s === 'new' && /play|read|yes/.test(w)) return read(); if (s === 'new' && /mute/.test(w)) return act('mute'); if (s === 'new' && /close|later|no/.test(w)) return act('shut'); if (s === 'after' && /reply|yes/.test(w)) return act('reply'); if (s === 'after' && /again|repeat/.test(w)) return read(); if (s === 'after' && /done|no/.test(w)) return gone(); if (!s && /read|message/.test(w)) return act('bell'); hf.announce('I did not get that. Nothing changed'); });
+  setInterval(() => { const n = performance.now(), dt = hf.paused ? 0 : Math.min(500, n - t0); t0 = n; if (!full || !left) return; left = Math.max(0, left - dt); bar(); if (!left && then) { const f = then; then = null; f(); } }, 100);
+  document.addEventListener('click', (e) => { const x = e.target.closest('.ways button'); if (!x) return; document.querySelectorAll('.ways button').forEach((y) => y.setAttribute('aria-pressed', x === y)); way = x.dataset.way; if (way === 'call') phone(); else come(S.s === 'new' ? S.m : undefined); });
+  addEventListener('pagehide', hush); hf.on('pause', hush);
+  if (hf.preview && hf.reducedMotion) { S = { s: 'new', m: FROM[0], n: 1 }; draw(); } else setTimeout(() => come(), hf.preview ? 0 : 500);
+  if (hf.preview && !hf.reducedMotion) { const seq = [() => act('play'), () => act('stop'), () => act('done'), () => { who = 0; come(); }]; let k = 0; setInterval(() => { if (!hf.paused) seq[k++ % seq.length](); }, 2800); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="ways" aria-label="Send one"><button type="button" data-way="buttons" aria-pressed="true">Message with buttons</button><button type="button" data-way="voice" aria-pressed="false">Message read aloud</button><button type="button" data-way="call" aria-pressed="false">Phone call</button></nav>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-select in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }
+  .cases { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 24px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .cases[hidden] { display: none; }
+  .cases span { color: var(--text-muted); margin-right: 6px; } .cases span + button ~ span { margin-left: 18px; }
+  .cases button { min-height: 32px; padding: 0 11px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); cursor: pointer; }
+  .cases button:hover { border-color: var(--text-muted); }
+  .cases button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tms { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 24px; color: var(--text); font: 17px/27px var(--font-mono); font-variant-ligatures: none; scrollbar-width: thin; }
+  .tms [hidden] { display: none !important; }
+  .tms div { white-space: pre-wrap; overflow-wrap: anywhere; } .tms i { font-style: normal; font-weight: 400; color: var(--text-muted); } .tms b { font-weight: 700; }
+  .tms .acc { color: var(--accent); } .tms .good { color: var(--good); } .tms .gap { height: 27px; }
+  .tms [role=listbox] { outline: 0; margin: 13px 0; }
+  .tms [role=option] { display: flex; cursor: pointer; white-space: pre; } .tms [role=option]:hover { background: var(--surface); }
+  .tms [role=option] .mark { flex: none; } .tms [role=option] .name { overflow: hidden; text-overflow: ellipsis; } .tms [role=option] i { flex: none; margin-left: auto; padding-left: 2ch; }
+  .tms .rows { max-width: 64ch; }
+  .tms [aria-selected=true] .mark b { color: var(--good); } .tms .at .name { font-weight: 700; } .tms .at .ptr { color: var(--accent); font-weight: 700; }
+  .tms [aria-disabled] { color: var(--text-muted); }
+  .tms mark { background: none; color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+  .tms label { display: flex; } .tms label span { color: var(--accent); white-space: pre; }
+  .tms input { flex: 1; min-width: 0; height: 27px; padding: 0; border: 0; outline: 0; background: none; font: inherit; color: inherit; caret-color: var(--accent); caret-shape: block; }
+  .tms .warn { color: var(--warn); }
+  .tms .keys { display: flex; flex-wrap: wrap; gap: 0 3ch; margin-top: 13px; color: var(--text-muted); }
+  .tms .keys button { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; } .tms .keys button:hover { text-decoration: underline; } .tms .keys b { color: var(--text); }
+  @media (max-width: 600px) { .tms { padding: 16px; font-size: 14px; line-height: 24px; } }
+</style>
+<main class="tms" aria-label="Terminal">
+  <div class="top"></div>
+  <label hidden><span>  / </span><input aria-label="Find in the list" autocomplete="off" spellcheck="false"></label>
+  <div class="rows" role="listbox" tabindex="0" aria-multiselectable="true"></div>
+  <div class="note"></div>
+  <div class="keys"></div>
+</main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector('.tms ' + s), top_ = $('.top'), line = $('label'), box = $('input'), list = $('.rows'), note = $('.note'), keys = $('.keys');
+  const esc = (t) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), SHOW = 9;
+  const NAMES = 'Adler Print,Baker & Sons,Blue Door Hotel,Brightside Dental,Cedar Clinic,City Library,Corner Bakery,Dalton Foods,East Side Gym,Fairview School,Fischer Optik,Garden Centre West,Green Leaf Cafe,Harbour Bakery,Hill Street Pharmacy,International Association of Independent Bookshops and Publishers,Johnson Plumbing,Kern Electric,Lakeside Hotel,Lopez Catering,Market Hall,Miller & Sons,Northgate Dental,Novak Travel,Old Town Books,Park Hotel,Petrov Design,Quick Couriers,River Yoga,Rossi Pasta,Sato Ceramics,Smith Legal,Station Cafe,Sunrise Nursery,Taylor Roofing,Union Theatre,Vogel Garage,Weber Logistics,West End Flowers,Young Architects,Zimmer Furniture,Zoe Hair Studio'.split(',');
+  const CITY = ['Berlin', 'London', 'Paris', 'Vienna', 'Madrid', 'Dublin'];
+  const LISTS = {
+    /* name, what stands on the right, marked at the start, reason it is off, GB */
+    short: { ask: 'Which folders should be backed up?', cmd: 'backup setup', flag: 'backup setup --folders', done: 'Backing up', one: 'folder', items: [['Documents', 2.1, 1], ['Pictures', 38.4, 1], ['Desktop', .6], ['Downloads', 12.7], ['Music', 9.3], ['Movies', 84.0], ['Old laptop', 0, 0, 'not connected']].map(([n, g, on, off]) => ({ n, g, on: !!on, off, r: off || g.toFixed(1) + ' GB' })), sum: true },
+    long: { ask: 'Which customers get the new price list?', cmd: 'prices send', flag: 'prices send --to', done: 'Sending to', one: 'customer', items: NAMES.map((n, i) => ({ n, r: CITY[i * 5 % 6], on: false })) },
+    limit: { ask: 'Which figures go on your start page?', max: 3, cmd: 'start-page setup', flag: 'start-page setup --show', done: 'Showing', one: 'figure', items: ['Sales today', 'Orders to send', 'Late invoices', 'New customers', 'Returns', 'Visitors', 'Low stock', 'Open tickets'].map((n, i) => ({ n, r: '', on: i < 2 })) },
+  };
+  let L, items, view, at, top, state, said, finding;   // state: ask, done, stopped
+  const on = () => items.filter((x) => x.on), full = () => L.max && on().length >= L.max, hit = (t) => { const f = box.value.trim(), i = f ? t.toLowerCase().indexOf(f.toLowerCase()) : -1; return i < 0 ? esc(t) : esc(t.slice(0, i)) + `<mark>${esc(t.slice(i, i + f.length))}</mark>` + esc(t.slice(i + f.length)); };
+  function begin(key) { L = LISTS[key]; items = L.items.map((x) => ({ ...x })); box.value = ''; view = items; at = top = 0; state = 'ask'; said = ''; finding = false; draw(); hf.announce(`${L.ask} ${items.length} lines. Space marks, Enter goes on.`); }
+  const count = () => { const m = on(), gone = m.filter((x) => !view.includes(x)).length; return `${m.length}${L.max ? ` of ${L.max}` : ''} marked${L.sum && m.length ? `, ${m.reduce((s, x) => s + x.g, 0).toFixed(1)} GB` : ''}${gone ? `, ${gone === m.length ? (gone > 1 ? 'all' : '') : `${gone} of them`} not in this search`.replace('  ', ' ') : ''}`; };
+  function say(t) { said = t; draw(); hf.announce(t); }
+  function toggle(i = at) {
+    const x = view[i]; if (!x) return; at = i;
+    if (x.off) return say(`${x.n} is ${x.off}.`);
+    if (!x.on && full()) return say(`${L.max} is the most. Unmark one first.`);
+    x.on = !x.on; said = ''; draw(); hf.announce(`${x.n} ${x.on ? 'marked' : 'not marked'}. ${count()}`);
+  }
+  function all() { if (L.max) return; const can = view.filter((x) => !x.off), to = !can.every((x) => x.on); can.forEach((x) => { x.on = to; }); said = ''; draw(); hf.announce(count()); }
+  function find(open) { finding = open; draw(); if (open && !hf.preview) box.focus({ preventScroll: true }); }
+  function filter() { const f = box.value.trim().toLowerCase(), was = view[at]; view = items.filter((x) => (x.n + ' ' + x.r).toLowerCase().includes(f)); at = Math.max(0, view.indexOf(was)); if (f) at = 0; top = 0; said = ''; draw(); hf.announce(view.length ? `${view.length} found, ${view[at].n}` : 'Nothing found'); }
+  function accept() {
+    if (!on().length) return say(`Nothing is marked yet. Press Space to mark ${view[at] ? view[at].n : 'a line'}.`);
+    state = 'done'; draw(); hf.announce(`${L.done} ${names()}`);
+  }
+  const names = () => { const n = on().map((x) => x.n); return n.length === items.length ? 'all ' + n.length : n.length > 4 ? `${n.slice(0, 3).join(', ')} and ${n.length - 3} more` : n.length > 1 ? n.slice(0, -1).join(', ') + ' and ' + n.at(-1) : n[0]; };
+  function draw() {
+    const asking = state === 'ask', gap = '<div class="gap"></div>';
+    top_.innerHTML = `<div><i>~ $</i> ${L.cmd}</div>${gap}` + (asking ? `<div><span class="acc">?</span> <b>${L.ask}</b>${L.max ? ` <i>At most ${L.max}</i>` : ''}</div>`
+      : state === 'done' ? `<div><span class="good">✔</span> <b>${L.ask}</b></div><div>  <span class="acc">${esc(names())}</span></div>${gap}<div>${L.done} ${on().length} ${L.one}${on().length === 1 ? '' : 's'}${L.sum ? `, ${on().reduce((s, x) => s + x.g, 0).toFixed(1)} GB` : ''}.</div>${on().length > 8 && on().length < items.length ? '' : `${gap}<div><i>Next time, without the question:</i></div><div>${L.flag} ${on().length === items.length ? 'all' : on().map((x) => x.n.toLowerCase().replace(/[^a-z0-9]+/g, '-')).join(',')}</div>`}`
+        : `<div>Stopped. Nothing was changed.</div>`);
+    line.hidden = !asking || !(finding || box.value); list.hidden = note.hidden = !asking;
+    if (asking) {
+      at = Math.max(0, Math.min(at, view.length - 1)); if (at <= top) top = Math.max(0, at - 1); if (at >= top + SHOW - 1) top = Math.max(0, Math.min(view.length - SHOW, at - SHOW + 2));
+      list.setAttribute('aria-label', L.ask);
+      list.innerHTML = view.slice(top, top + SHOW).map((x, j) => { const i = top + j, me = i === at, edge = j === 0 && top ? '↑' : j === SHOW - 1 && top + SHOW < view.length ? '↓' : ' '; return `<div role="option" id="tms-${i}" data-i="${i}" class="${me ? 'at' : ''}" aria-selected="${x.on}" title="${esc(x.n)}" ${x.off || !x.on && full() ? 'aria-disabled="true"' : ''}><span class="mark"><span class="ptr">${me ? '❯' : edge}</span> [${x.on ? '<b>x</b>' : ' '}] </span><span class="name">${hit(x.n)}</span><i>${hit(x.r)}</i></div>`; }).join('') || `<div>  Nothing found for “${esc(box.value)}”.</div>`;
+      view.length ? list.setAttribute('aria-activedescendant', 'tms-' + at) : list.removeAttribute('aria-activedescendant');
+      note.innerHTML = said ? `<span class="warn">${esc(said)}</span>` : `${count()}<i>${view.length > SHOW ? `   line ${at + 1} of ${view.length}` : ''}</i>`;
+      const cut = list.querySelector('.at .name'); if (!said && cut && cut.scrollWidth > cut.clientWidth) note.innerHTML += `<div><i>${esc(view[at].n)}</i></div>`;   // a name that was cut stands in full here
+    }
+    const long = items.length > SHOW, k = !asking ? [['r', 'ask again', 'r']] : finding ? [['Tab', 'mark', 'Tab'], ['Enter', 'back to the list', 'Enter'], ['Esc', 'show everything', 'Escape']]
+      : [view.length ? ['↑↓', 'move'] : null, view.length ? ['Space', view[at].on ? 'unmark' : 'mark', ' '] : null, L.max || !view.length ? null : ['a', view.filter((x) => !x.off).every((x) => x.on) ? 'unmark all' : box.value ? 'mark all found' : 'mark all', 'a'], long ? ['/', 'find', '/'] : null, box.value ? ['Esc', 'show everything', 'Escape'] : null, ['Enter', 'continue', 'Enter']];
+    keys.innerHTML = k.filter(Boolean).map(([a, b, c]) => !c ? `<span><b>${a}</b> ${b}</span>` : `<button type="button" tabindex="-1" data-k="${c}"><b>${a}</b> ${b}</button>`).join('');
+    if (!hf.preview && !finding && asking && !document.activeElement.closest('.cases')) list.focus({ preventScroll: true });
+  }
+  const move = (n, stop) => { if (!view.length) return; at = stop ? Math.max(0, Math.min(view.length - 1, at + n)) : (at + n + view.length) % view.length; said = ''; draw(); const x = view[at]; hf.announce(`${x.n}, ${x.off || (x.on ? 'marked' : 'not marked')}`); };
+  function press(k) {
+    if (state !== 'ask') { if (k === 'r') { begin(cur); return true; } return; }
+    const f = { ArrowDown: () => move(1), ArrowUp: () => move(-1), PageDown: () => move(SHOW, 1), PageUp: () => move(-SHOW, 1) }[k]; if (f) { f(); return true; }
+    if (k === 'Escape' && (finding || box.value)) { finding = false; box.value = ''; filter(); return true; }
+    if (finding) { if (k === 'Enter') { find(false); return true; } if (k === 'Tab') { toggle(); return true; } return; }
+    if (k === ' ') toggle(); else if (k === 'Enter') accept(); else if (k === 'a') all(); else if (k === '/' && items.length > SHOW) find(true); else if (k === 'j') move(1); else if (k === 'k') move(-1); else if (k === 'Home') move(-999, 1); else if (k === 'End') move(999, 1); else return;
+    return true;
+  }
+  addEventListener('keydown', (e) => {
+    if (e.target.closest?.('.cases') && !e.key.startsWith('Arrow')) return;
+    if (e.ctrlKey && e.key === 'c' && !String(getSelection()) && state === 'ask') { e.preventDefault(); state = 'stopped'; draw(); return hf.announce('Stopped. Nothing was changed.'); }
+    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey && e.key === 'Tab' || e.isComposing || e.repeat && !/^(Arrow|Page)/.test(e.key)) return;
+    if (press(e.key)) e.preventDefault();
+  });
+  box.addEventListener('input', filter);
+  list.addEventListener('click', (e) => { const o = e.target.closest('[role=option]'); if (o) toggle(+o.dataset.i); });
+  list.addEventListener('wheel', (e) => { if (view.length > SHOW) { e.preventDefault(); move(Math.sign(e.deltaY), 1); } }, { passive: false });
+  keys.addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) press(b.dataset.k); });
+  let cur = 'short'; window.tmsShow = (key) => { cur = key; begin(key); }; begin(cur);
+  if (hf.preview) { const s = ['ArrowDown', 'ArrowDown', ' ', 'ArrowDown', ' ', 'ArrowDown', ' ', ' ', 'ArrowUp', ' ', 'ArrowUp', ' ', 'ArrowUp', 'ArrowUp']; let i = 0; press('ArrowDown'); press('ArrowDown'); press(' '); press('ArrowUp'); press('ArrowUp'); if (!hf.reducedMotion) setInterval(() => { if (!hf.paused && !document.hidden) { if (!i) begin('short'); press(s[i]); i = (i + 1) % s.length; } }, 1000); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="cases" aria-label="Kind of list"><span>Kind of list</span>
+  <button type="button" data-c="short" aria-pressed="true">Short</button><button type="button" data-c="long" aria-pressed="false">Long, with find</button><button type="button" data-c="limit" aria-pressed="false">At most 3</button>
+</nav>
+<script>
+  const cases = document.querySelector('.cases'); cases.hidden = hf.preview;
+  cases.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; cases.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); if (e.detail) b.blur(); tmsShow(b.dataset.c); });
+</script>
+</body>
+</html>

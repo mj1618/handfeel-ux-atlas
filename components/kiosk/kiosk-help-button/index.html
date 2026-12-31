@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiosk help button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  /* What is not on the screen: the member of staff with a phone or a pager. */
+  .stand-in { padding: 14px 32px 22px; border-top: 3px dashed var(--text-muted); background: var(--surface-2); }
+  .stand-in p { margin: 0 0 10px; font-size: 20px; line-height: 26px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stand-in div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .stand-in button { min-height: 64px; padding: 6px; border: 2px dashed var(--text-muted); border-radius: 14px; background: var(--surface); font-size: 20px; line-height: 24px; font-weight: 600; cursor: pointer; } .stand-in button:disabled { border-color: var(--border); color: var(--text-muted); cursor: default; }
+  html[data-preview] .stand-in { display: none; }
+  /* The shop screen behind the button. */
+  .till { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 34px 40px 0; } .till h1 { margin: 0 0 14px; font-size: 44px; line-height: 52px; letter-spacing: -.025em; } .till h1:focus { outline: 0; }
+  .till ul { flex: 1; min-height: 0; margin: 0; padding: 0; list-style: none; overflow: auto; } .till li, .till-sum { display: flex; justify-content: space-between; align-items: center; min-height: 76px; border-bottom: 2px solid var(--border); font-size: 27px; font-variant-numeric: tabular-nums; }
+  .till-sum { border: 0; font-size: 38px; font-weight: 750; } .till-go { min-height: 104px; margin: 6px 0 22px; border: 0; border-radius: 22px; background: var(--accent); color: var(--on-accent); font-size: 32px; font-weight: 700; cursor: pointer; } .till-go:focus-visible { outline-width: 6px; outline-offset: 4px; }
+  .till-mid { flex: 1; display: grid; place-content: center; text-align: center; font-size: 30px; line-height: 40px; color: var(--text-muted); } .till-mid b { display: block; font-size: 100px; line-height: 120px; color: var(--text); letter-spacing: -.03em; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .khb { position: relative; min-height: 0; height: 100%; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .khb [hidden] { display: none !important; }
+  .khb-bar button, .khb-box button, .khb-ask button { border: 0; border-radius: 22px; font-weight: 700; font-size: 28px; line-height: 34px; cursor: pointer; touch-action: manipulation; background: var(--surface-2); color: var(--text); }
+  .khb button:active { filter: brightness(.94); } .khb button:focus-visible { outline: 6px solid var(--accent); outline-offset: 4px; }
+  /* The same two buttons in the same corners on every screen, low enough to reach from a wheelchair. */
+  .khb-bar { flex: none; display: flex; justify-content: space-between; padding: 18px 40px 26px; border-top: 2px solid var(--border); background: var(--surface); }
+  .khb-bar button { min-width: 230px; min-height: 92px; padding: 0 28px; } .khb-bar .khb-help { display: inline-flex; align-items: center; justify-content: center; gap: 16px; background: var(--surface); box-shadow: inset 0 0 0 4px var(--text); } .khb-help svg { width: 42px; }
+  .khb svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  /* After the press: the answer lies over the lower part, and the shopping stays in view above it. */
+  .khb-box { position: absolute; inset: auto 0 0; padding: 40px 40px 30px; border-radius: 40px 40px 0 0; background: var(--text); color: var(--bg); }
+  .khb-box.is-new { animation: khb-up .32s var(--ease-out); } @keyframes khb-up { from { transform: translateY(100%); } }
+  .khb-say { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 28px; align-items: center; } .khb-face { position: relative; display: grid; place-items: center; width: 116px; height: 116px; border-radius: 50%; background: var(--bg); color: var(--text); font-size: 48px; font-weight: 750; } .khb-face svg { width: 62px; }
+  .khb-box[data-at=call] .khb-face::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 5px var(--bg); animation: khb-ring 1.5s ease-out infinite; } @keyframes khb-ring { from { transform: none; opacity: .9; } to { transform: scale(1.3); opacity: 0; } }
+  .khb-box h2, .khb-ask h2 { margin: 0; font-size: 50px; line-height: 56px; font-weight: 800; letter-spacing: -.03em; } .khb-box h2:focus, .khb-ask h2:focus { outline: 0; } .khb-box p { margin: 6px 0 0; font-size: 27px; line-height: 36px; }
+  .khb-why { margin-top: 30px; } .khb-why > span { display: block; margin-bottom: 14px; font-size: 25px; line-height: 32px; } .khb-why div { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .khb-box .khb-why button { min-height: 82px; background: transparent; color: var(--bg); box-shadow: inset 0 0 0 3px var(--bg); font-size: 26px; line-height: 30px; } .khb-box .khb-why button[aria-pressed=true] { background: var(--bg); color: var(--text); }
+  .khb-box .khb-off { width: 100%; min-height: 92px; margin-top: 30px; background: var(--bg); color: var(--text); } .khb-box button:focus-visible { outline-color: var(--bg); }
+  .khb-ask { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 48px; background: var(--bg); text-align: center; } .khb-ask p { margin: 0 0 40px; font-size: 30px; line-height: 40px; color: var(--text-muted); } .khb-ask button { min-height: 116px; font-size: 32px; } .khb-ask .is-main { background: var(--accent); color: var(--on-accent); }
+  @media (prefers-reduced-motion: reduce) { .khb-box, .khb-box::after, .khb-face::after { animation: none !important; } }
+</style>
+<main class="khb" id="khb">
+  <div id="khb-screen" style="display:contents"></div>
+  <nav class="khb-bar" aria-label="Always here"><button type="button" id="khb-over">Start over</button><button type="button" class="khb-help" id="khb-help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 18.500h17M5.500 18.500a6.500 6.500 0 0 1 13 0M12 12V8.500M10 8.500h4"/></svg>Get help</button></nav>
+  <div class="khb-ask" id="khb-ask" role="alertdialog" aria-labelledby="khb-q" hidden><h2 id="khb-q" tabindex="-1">Start over?</h2><p id="khb-n"></p><button type="button" id="khb-yes">Start over</button><button type="button" class="is-main" id="khb-no">Keep my items</button></div>
+  <section class="khb-box" id="khb-box" aria-label="Help" hidden></section>
+</main>
+<script>
+(() => {
+  const root = document.getElementById('khb'), $ = (i) => document.getElementById('khb-' + i), box = $('box');
+  const BELL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 18.500h17M5.500 18.500a6.500 6.500 0 0 1 13 0M12 12V8.500M10 8.500h4"/></svg>';
+  /* One press calls. What it is about can be added while waiting, and never has to be. */
+  const WHY = ['Item will not scan', 'Wrong price', 'Paying', 'Something else'];
+  /* Only what is known is said: "calling" until a person has taken the call, then that person's name. */
+  const SAY = {
+    call: ['Calling our staff', 'Please stay here. Your items are safe.', BELL],
+    late: ['Everybody is busy', 'We keep calling. Or go to the desk beside the exit.', BELL],
+    come: ['Rosa is coming', 'She knows you are at checkout 4.', 'R'],
+    here: ['Rosa is here', 'This closes when she is done.', 'R']
+  };
+  let at = '', why = '', swapped = -1e9, timer = 0;
+  const focus = (el) => { if (!hf.preview) el.focus({ preventScroll: true }); };
+  root.addEventListener('click', (e) => { if (e.detail && performance.now() - swapped < 450) { e.stopPropagation(); e.preventDefault(); } }, true); /* second half of a double press */
+  function set(next) {
+    const first = !at; at = next; clearTimeout(timer); box.hidden = !next; box.dataset.at = next; $('screen').inert = document.querySelector('.khb-bar').inert = !!next;
+    root.dispatchEvent(new CustomEvent('khb-change', { detail: { at, why } }));
+    if (!next) { swapped = performance.now(); return; }
+    const [h, p, face] = SAY[next];
+    if (first) swapped = performance.now();
+    box.classList.toggle('is-new', first);
+    box.innerHTML = `<div class="khb-say"><div class="khb-face" aria-hidden="true">${face}</div><div><h2 tabindex="-1">${h}</h2><p>${p}</p></div></div>${next === 'here' ? '' : `<div class="khb-why"><span>What is it about? You can skip this.</span><div role="group" aria-label="What is it about?">${WHY.map((w) => `<button type="button" aria-pressed="${w === why}">${w}</button>`).join('')}</div></div>`}<button type="button" class="khb-off">I do not need help any more</button>`;
+    hf.announce(`${h}. ${p}`); focus(box.querySelector('h2'));
+    if (next === 'call' && !hf.preview) timer = setTimeout(() => set('late'), 30000);
+  }
+  function off() { set(''); why = ''; hf.announce('The call is cancelled'); focus($('help')); }
+  $('help').onclick = () => { why = ''; set('call'); };
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('khb-off')) return off();
+    why = why === b.textContent ? '' : b.textContent; box.querySelectorAll('.khb-why button').forEach((x) => x.setAttribute('aria-pressed', x.textContent === why));
+    if (why) hf.announce('We told our staff: ' + why); root.dispatchEvent(new CustomEvent('khb-change', { detail: { at, why } }));
+  });
+  /* Start over: asks once when there is something to lose. */
+  $('over').onclick = () => { const n = root.count?.() || 0; if (!n) return root.dispatchEvent(new Event('khb-over')); swapped = performance.now(); $('n').textContent = n === 1 ? 'Your item is taken off.' : `All ${n} items are taken off.`; $('ask').hidden = false; $('screen').inert = document.querySelector('.khb-bar').inert = true; focus($('q')); hf.announce('Start over? ' + $('n').textContent); };
+  const shut = () => { $('ask').hidden = true; $('screen').inert = document.querySelector('.khb-bar').inert = false; swapped = performance.now(); focus($('over')); };
+  $('no').onclick = shut; $('yes').onclick = () => { shut(); root.dispatchEvent(new Event('khb-over')); };
+  addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (at) off(); else if (!$('ask').hidden) shut(); });
+  /* The staff's phone reports here: "come", "late", "here" or "done". */
+  root.addEventListener('khb-staff', (e) => { if (!at) return; if (e.detail === 'done') { set(''); why = ''; hf.announce('Help is finished'); focus($('help')); } else set(e.detail); });
+
+  if (hf.preview) {
+    let loop, n = 0; const seq = ['call', 'come', '']; const step = () => set(seq[++n % 3]);
+    set('call'); if (!hf.reducedMotion) { const run = () => { clearInterval(loop); loop = setInterval(step, 3200); }; hf.on('pause', () => clearInterval(loop)); hf.on('resume', run); if (!hf.paused) run(); }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+<aside class="stand-in" aria-label="Stand-in for the staff">
+  <p id="who">Staff’s phone, to try it: nobody has called</p>
+  <div><button type="button" data-s="come">“I am coming”</button><button type="button" data-s="late">Nobody answers</button><button type="button" data-s="here">Arrive</button></div>
+</aside>
+<script>
+  /* The checkout behind it: three small screens, to show that both buttons never move. */
+  const kiosk = document.getElementById('khb'), scr = document.getElementById('khb-screen'), ALL = [['Sourdough bread', 4.8], ['Whole milk, 1 litre', 1.9], ['Free range eggs, 12', 5.4], ['Bananas, 0.84 kg', 1.68], ['Washing powder', 9.5]];
+  let items = ALL.slice(0, 4), page = 'scan'; const usd = (n) => '$' + n.toFixed(2), sum = () => usd(items.reduce((s, i) => s + i[1], 0));
+  kiosk.count = () => page === 'done' ? 0 : items.length;
+  function till() {
+    scr.innerHTML = `<div class="till">${page === 'scan' ? (items.length ? `<h1 tabindex="-1">Your items</h1><ul>${items.map((i) => `<li><span>${i[0]}</span><span>${usd(i[1])}</span></li>`).join('')}</ul><div class="till-sum"><span>Total</span><span>${sum()}</span></div><button type="button" class="till-go">Pay ${sum()}</button>` : '<div class="till-mid"><h1 tabindex="-1">Scan your first item</h1>Hold the barcode under the red light.</div><button type="button" class="till-go">Scan an item</button>') : `<div class="till-mid">Total<b>${sum()}</b>Hold your card on the reader</div><button type="button" class="till-go" style="background:var(--surface-2);color:var(--text)">Back to my items</button>`}</div>`;
+    scr.querySelector('.till-go').onclick = () => { if (!items.length) items = ALL.slice(0, 1); else page = page === 'scan' ? 'pay' : 'scan'; till(); if (!hf.preview) scr.querySelector('.till-go').focus({ preventScroll: true, focusVisible: false }); };
+  }
+  kiosk.addEventListener('khb-over', () => { items = []; page = 'scan'; till(); });
+  const btns = document.querySelectorAll('.stand-in button'), who = document.getElementById('who');
+  const sync = (e) => { const { at, why } = e?.detail || { at: '' }; who.textContent = 'Staff’s phone, to try it: ' + (at ? 'checkout 4 needs help' + (why ? `, “${why}”` : '') : 'nobody has called'); btns.forEach((b) => { b.disabled = !at || at === b.dataset.s || (at === 'here' && b.dataset.s !== 'here'); }); btns[2].disabled = !at; btns[2].textContent = at === 'here' ? 'Finished helping' : 'Arrive'; btns[2].dataset.s = at === 'here' ? 'done' : 'here'; };
+  kiosk.addEventListener('khb-change', sync); sync();
+  btns.forEach((b) => { b.onclick = () => kiosk.dispatchEvent(new CustomEvent('khb-staff', { detail: b.dataset.s })); });
+  till();
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permission ask in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }
+  .cases { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 24px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .cases[hidden] { display: none; }
+  .cases span { color: var(--text-muted); margin-right: 6px; } .cases span + button ~ span { margin-left: 18px; }
+  .cases button { min-height: 32px; padding: 0 11px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); cursor: pointer; }
+  .cases button:hover { border-color: var(--text-muted); }
+  .cases button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .pat { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 24px; color: var(--text); font: 17px/26px var(--font-mono); font-variant-ligatures: none; scrollbar-width: thin; }
+  .pat [hidden] { display: none !important; }
+  .pat div { white-space: pre-wrap; overflow-wrap: anywhere; } .pat i { font-style: normal; color: var(--text-muted); } .pat b { font-weight: 700; }
+  .pat .good { color: var(--good); } .pat .bad { color: var(--bad); } .pat .gap { height: 26px; } .pat .in { padding-left: 2ch; }
+  .pat .cmd { margin: 13px 0; padding: 6px 2ch; border-left: 3px solid var(--accent); background: var(--surface); font-weight: 700; }
+  .pat .cmd.risk { border-color: var(--bad); }
+  .pat .part { display: grid; grid-template-columns: minmax(0, 24ch) minmax(0, 1fr); gap: 0 2ch; }
+  .pat [role=listbox] { outline: 0; margin-top: 13px; }
+  .pat [role=option] { display: flex; cursor: pointer; } .pat [role=option] > span:first-child { flex: none; width: 5ch; white-space: pre; }
+  .pat [role=option]:hover { background: var(--surface); } .pat .at { color: var(--accent); font-weight: 700; }
+  .pat .why { min-height: 52px; margin-top: 13px; color: var(--text-muted); }
+  .pat label { display: flex; margin-top: 13px; } .pat label span { color: var(--accent); white-space: pre; }
+  .pat input { flex: 1; min-width: 0; height: 26px; padding: 0; border: 0; outline: 0; background: none; font: inherit; color: inherit; caret-color: var(--accent); caret-shape: block; }
+  .pat input::placeholder { color: var(--text-muted); opacity: 1; }
+  .pat .keys { display: flex; flex-wrap: wrap; gap: 0 3ch; color: var(--text-muted); }
+  .pat .keys button { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; } .pat .keys button:hover { text-decoration: underline; } .pat .keys b { color: var(--text); }
+  @media (max-width: 600px) { .pat { padding: 16px; font-size: 14px; line-height: 23px; } .pat .part { grid-template-columns: 1fr; } }
+</style>
+<main class="pat" aria-label="Terminal">
+  <div class="log"></div>
+  <div class="ask"></div>
+  <div role="listbox" tabindex="0" aria-label="Allow it?"></div>
+  <div class="why"></div>
+  <label hidden><span>  › </span><input aria-label="What should Helper do instead?" placeholder="what should it do instead?" autocomplete="off" spellcheck="false"></label>
+  <div class="keys"></div>
+</main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector('.pat ' + s), term = document.querySelector('.pat'), log = $('.log'), ask = $('.ask'), list = $('[role=listbox]'), why = $('.why'), line = $('label'), box = $('input'), keys = $('.keys');
+  const esc = (t) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  /* rule: what a lasting yes would cover, in words. Without a rule only "once" is offered, and the reason is said. */
+  const ASKS = {
+    test: { cmd: 'npm test', does: 'Runs the tests. Changes no files.', rule: 'npm test', out: '42 tests passed' },
+    install: { cmd: 'npm install date-fns', does: 'Downloads a package from the internet and adds it to this project.', rule: 'npm install', out: '1 package added' },
+    web: { cmd: 'fetch https://rates.example/today', does: 'Reads one page on the internet. Sends nothing from this computer.', rule: 'page on rates.example', out: '1 page read' },
+    long: { cmd: 'fetch https://rates.example/today.json > exports/exchange-rates-2026-12-31.json && npm run invoices -- --month 2026-12 --send-to accounts@northgate.example', parts: [['fetch', 'saves a page as a new file'], ['npm run invoices', 'emails the December invoices']], once: 'Two commands in one, so this is asked every time.', out: '18 invoices sent' },
+    remove: { cmd: 'rm -r exports/2023', risk: true, does: 'Deletes 214 files. They cannot be brought back.', once: 'It deletes files, so this is asked every time.', out: '214 files deleted' },
+  };
+  const ORDER = Object.keys(ASKS);
+  let id = 'test', state = 'ask', at = 0, opts = [], rules = [], since = 0;   // state: ask, tell, done, rules
+  const put = (h, c = '') => { const d = document.createElement('div'); d.className = c; d.innerHTML = h; log.append(d); while (log.children.length > 120) log.firstChild.remove(); };
+  const q = () => ASKS[id], covered = () => rules.find((r) => r.id === id);
+  const span = (r) => r.always ? 'in this project, from now on' : 'until you close Helper';
+
+  function begin(which, clear) {
+    id = which; if (clear) { log.replaceChildren(); put('<i>~/shop $</i> helper "get the December invoices ready"'); put('', 'gap'); }
+    window.patCase && patCase(id);
+    const r = covered();
+    if (r) { result(`runs without asking. You said yes to every ${esc(r.rule)} ${span(r)}.`); state = 'done'; return draw(); }
+    state = 'ask'; since = performance.now(); at = q().risk ? 1 : 0;
+    opts = q().rule ? [
+      { t: '<b>Yes, this once</b>', a: 'once', w: 'Runs it now. The next time, Helper asks again.' },
+      { t: `Yes to every ${esc(q().rule)} <b>until I close Helper</b>`, a: 'session', w: 'Forgotten when Helper closes.' },
+      { t: `Yes to every ${esc(q().rule)} <b>in this project, always</b>`, a: 'always', w: 'Saved for ~/shop. You can take it back in the list of what is allowed.' },
+      { t: '<b>No</b>, do something else', a: 'no', w: 'Does not run it. You can say what to do instead.' }]
+      : [{ t: '<b>Yes, this once</b>', a: 'once', w: q().once }, { t: '<b>No</b>, do something else', a: 'no', w: q().once }];
+    draw(); hf.announce(`Helper wants to run: ${q().cmd}. ${q().does || q().parts.map((p) => p.join(', ')).join('. ')} Allow it?`);
+  }
+  const result = (how, no) => { put(`<span class="${no ? 'bad' : 'good'}">${no ? '✖' : '✔'}</span> <b>${esc(q().cmd)}</b>`); put(`<i>${how}</i>`, 'in'); if (!no) put(q().out, 'in'); put('', 'gap'); hf.announce(`${q().cmd}: ${how.replace(/&#\d+;/g, ' ')}${no ? '' : ' ' + q().out}`); };
+  function answer() {
+    const a = opts[at].a;
+    if (a === 'no') { state = 'tell'; box.value = ''; draw(); return; }
+    if (a !== 'once') rules.push({ id, rule: q().rule, always: a === 'always' });
+    result(a === 'once' ? 'you said yes, once' : `you said yes to every ${esc(q().rule)} ${span(rules.at(-1))}`); state = 'done'; draw();
+  }
+  function refuse(text) { result(text ? `not run. You said: “${esc(text)}”` : 'not run. You said no.', true); state = 'done'; draw(); }
+  const next = () => begin(ORDER[(ORDER.indexOf(id) + 1) % ORDER.length]);
+  const reopen = () => { rules = rules.filter((r) => r.always); begin(id, true); };
+  const show = () => { state = 'rules'; at = 0; draw(); hf.announce(rules.length ? `Allowed without asking: ${rules.map((r) => 'every ' + r.rule).join(', ')}` : 'Nothing is allowed without asking.'); };
+  const drop = () => { const r = rules[at]; if (!r) return; rules.splice(at, 1); at = Math.max(0, Math.min(at, rules.length - 1)); draw(); hf.announce(`Helper asks again before ${r.rule}`); };
+
+  function draw() {
+    const asking = state === 'ask' || state === 'tell', r = state === 'rules';
+    ask.innerHTML = asking ? `<div>Helper wants to run a command${q().risk ? ' that <span class="bad"><b>deletes files</b></span>' : ''}:</div><div class="cmd ${q().risk ? 'risk' : ''}">${esc(q().cmd)}</div>${q().does ? `<div>${esc(q().does)}</div>` : q().parts.map(([a, b]) => `<div class="part"><b>${a}</b><span>${b}</span></div>`).join('')}`
+      : r ? `<div><b>Allowed without asking</b></div>${rules.length ? '' : '<div class="gap"></div><div>Nothing yet. Helper asks before every command.</div>'}` : '';
+    const rows = asking ? opts.map((o, i) => `${i + 1} |${o.t}`) : r ? rules.map((x) => `|every ${esc(x.rule)}  <i>${x.always ? 'in this project, always' : 'until you close Helper'}</i>`) : [];
+    list.hidden = !rows.length || state === 'tell'; list.setAttribute('aria-label', r ? 'Allowed without asking' : 'Allow it?');
+    list.innerHTML = rows.map((h, i) => { const [n, t] = h.split(/\|(.*)/s); return `<div role="option" id="pat-${i}" data-i="${i}" aria-selected="${i === at}" class="${i === at ? 'at' : ''}"><span>${i === at ? '❯' : ' '} ${n}</span><span>${t}</span></div>`; }).join('');
+    list.setAttribute('aria-activedescendant', rows.length ? 'pat-' + at : '');
+    why.hidden = state !== 'ask'; why.textContent = asking ? opts[at].w : ''; line.hidden = state !== 'tell';
+    const k = state === 'ask' ? [['↑↓', 'move'], ['Enter', 'choose', 'Enter'], ['Esc', 'no', 'Escape']] : state === 'tell' ? [['Enter', 'send, or just say no', 'Enter'], ['Esc', 'back to the question', 'Escape']]
+      : r ? [rules.length ? ['x', 'ask again for this', 'x'] : null, ['Esc', 'back', 'Escape']] : [['a', 'same again', 'a'], ['n', 'next request', 'n'], ['l', 'what is allowed', 'l'], ['c', 'close and reopen Helper', 'c']];
+    keys.style.marginTop = state === 'ask' || state === 'done' ? '0' : '26px';
+    keys.innerHTML = k.filter(Boolean).map(([a, b, c]) => c ? `<button type="button" tabindex="-1" data-k="${c}"><b>${a}</b> ${b}</button>` : `<span><b>${a}</b> ${b}</span>`).join('');
+    if (!hf.preview && !document.activeElement.closest('.cases')) (state === 'tell' ? box : list.hidden ? document.body : list).focus({ preventScroll: true });
+    term.scrollTop = term.scrollHeight;
+  }
+  function press(k) {
+    const n = state === 'rules' ? rules.length : opts.length;
+    if ((state === 'ask' || state === 'rules') && n && (k === 'ArrowDown' || k === 'ArrowUp')) { at = (at + (k === 'ArrowDown' ? 1 : n - 1)) % n; draw(); return true; }
+    if (state === 'ask') {
+      if (k === 'Escape') { refuse(''); return true; }
+      if (performance.now() - since < 400) return k === 'Enter' || /^\d$/.test(k);   // keys that were already on their way do not answer
+      if (k === 'Enter') { answer(); return true; }
+      if (/^[1-9]$/.test(k) && +k <= n) { at = k - 1; answer(); return true; }
+    } else if (state === 'tell') { if (k === 'Enter') { refuse(box.value.trim()); return true; } if (k === 'Escape') { state = 'ask'; draw(); return true; } }
+    else if (state === 'rules') { if (k === 'x' || k === 'Delete') { drop(); return true; } if (k === 'Escape' || k === 'l') { state = 'done'; draw(); return true; } }
+    else { const f = { a: () => begin(id), n: next, l: show, c: reopen }[k]; if (f) { f(); return true; } }
+  }
+  addEventListener('keydown', (e) => {
+    if (e.target.closest?.('.cases') && !e.key.startsWith('Arrow')) return;
+    if (e.ctrlKey && e.key === 'c' && !String(getSelection())) { if (state === 'ask' || state === 'tell') { e.preventDefault(); refuse(''); } return; }
+    if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
+    if (e.repeat && !e.key.startsWith('Arrow') && state !== 'tell') return;
+    if (press(e.key)) e.preventDefault();
+  });
+  list.addEventListener('click', (e) => { const o = e.target.closest('[role=option]'); if (!o) return; at = +o.dataset.i; state === 'ask' ? answer() : draw(); });
+  keys.addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) { since = 0; press(b.dataset.k); } });
+  window.patShow = (which) => begin(which, true);
+  begin('install', true);
+  if (hf.preview && !hf.reducedMotion) setInterval(() => { if (!hf.paused && !document.hidden) press('ArrowDown'); }, 1600);
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="cases" aria-label="What Helper wants to do"><span>Helper wants to</span>
+  <button type="button" data-c="install">Install a package</button><button type="button" data-c="test">Run the tests</button><button type="button" data-c="web">Read a website</button><button type="button" data-c="long">Run two commands</button><button type="button" data-c="remove">Delete files</button>
+</nav>
+<script>
+  const cases = document.querySelector('.cases'); cases.hidden = hf.preview;
+  window.patCase = (id) => cases.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === id)); patCase('install');
+  cases.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (e.detail) b.blur(); patShow(b.dataset.c); });
+</script>
+</body>
+</html>

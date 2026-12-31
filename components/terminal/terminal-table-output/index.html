@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }
+  .cases { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 24px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .cases[hidden] { display: none; }
+  .cases span { color: var(--text-muted); margin-right: 6px; } .cases span + button ~ span { margin-left: 18px; }
+  .cases button { min-height: 32px; padding: 0 11px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); cursor: pointer; }
+  .cases button:hover { border-color: var(--text-muted); }
+  .cases button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tto { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 24px; color: var(--text); font: 16px/24px var(--font-mono); font-variant-ligatures: none; cursor: text; scrollbar-width: thin; }
+  .tto div { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 24px; } .tto i { font-style: normal; color: var(--text-muted); }
+  .tto .log, .tto .block { min-height: 0; }
+  .tto .t { white-space: pre; } .tto .t div { white-space: pre; } .tto .box { line-height: 19px; } .tto .box div { min-height: 19px; }
+  .tto .t button { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; white-space: pre; cursor: pointer; }
+  .tto .t button:hover { background: var(--surface); }
+  .tto .late { color: var(--bad); font-weight: 700; } .tto .paid { color: var(--good); }
+  .tto .cmd { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; text-align: left; } .tto .cmd:hover { text-decoration: underline; }
+  .tto label { display: flex; } .tto label span { color: var(--text-muted); white-space: pre; }
+  .tto input { flex: 1; min-width: 0; height: 24px; padding: 0; border: 0; outline: 0; background: none; font: inherit; color: inherit; caret-color: var(--accent); caret-shape: block; }
+  .tto .probe { position: absolute; visibility: hidden; white-space: pre; }
+  @media (max-width: 600px) { .tto { padding: 16px; font-size: 14px; } }
+</style>
+<main class="tto" aria-label="Terminal">
+  <span class="probe" aria-hidden="true">00000000000000000000000000000000000000000000000000</span>
+  <div class="log"></div>
+  <label><span>~/shop $ </span><input aria-label="Command" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+</main>
+<script>
+(() => {
+  const term = document.querySelector('.tto'), log = term.querySelector('.log'), box = term.querySelector('input'), probe = term.querySelector('.probe');
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const WHO = 'Harbour Bakery,Miller & Sons,Northgate Dental,Lakeside Hotel,Smith Legal,Garden Centre West,International Association of Independent Booksellers,Novak Travel,Corner Cafe,Weber Logistics,Zoe Hair Studio,Kern Electric,Union Theatre,Park Hotel'.split(',');
+  const CITY = ['Hamburg', 'London', 'Paris', 'Vienna', 'London', 'Berlin', 'London', 'Prague', 'Dublin', 'Berlin', 'Paris', 'Vienna', 'Dublin', 'Rome'];
+  const AMOUNT = [420, 96.5, 1249, 3880.4, 75, 612.25, 18400, 59.9, 240, 2315.75, 134];
+  const ROWS = Array.from({ length: 212 }, (_, i) => { const w = i === 13 ? 13 : i % 13, d = new Date(Date.UTC(2026, 11, 30 - Math.floor(i / 3))); return { order: 1254 - i, customer: WHO[w], city: CITY[w], date: d.toISOString().slice(0, 10), status: i < 3 ? 'open' : i % 9 === 4 ? 'late' : i % 5 === 1 && i < 40 ? 'open' : 'paid', total: AMOUNT[(i * 4 + 1) % 11] }; });
+  const MONTH = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), day = (d) => `${+d.slice(8)} ${MONTH[d.slice(5, 7) - 1]}`.padStart(6), money = (n) => n.toLocaleString('en-US', { minimumFractionDigits: 2 });
+  /* go: who leaves first when the window is narrow. The customer shrinks before anything leaves; order, status and total never leave. */
+  const COLS = [{ k: 'order', h: 'ORDER', f: String }, { k: 'customer', h: 'CUSTOMER', f: String, flex: true }, { k: 'city', h: 'CITY', f: String, go: 1 }, { k: 'date', h: 'DATE', f: day, go: 2 }, { k: 'status', h: 'STATUS', f: String }, { k: 'total', h: 'TOTAL EUR', f: money, right: true }];
+  const cols = () => { const s = getComputedStyle(term); return Math.max(24, Math.floor((term.clientWidth - 2 * parseFloat(s.paddingLeft)) / (probe.getBoundingClientRect().width / 50))); };
+  const cut = (t, w) => t.length > w ? t.slice(0, w - 1) + '…' : t;
+
+  function table(rows, boxed, width) {
+    const gap = boxed ? 3 : 2, edge = boxed ? 4 : 0, sum = money(rows.reduce((s, r) => s + r.total, 0));
+    let c = COLS.map((x) => ({ ...x, w: Math.max(x.h.length, ...rows.map((r) => x.f(r[x.k]).length), x.right ? sum.length : 0) }));
+    const need = () => c.reduce((s, x) => s + (x.flex ? Math.min(x.w, 14) : x.w), 0) + gap * (c.length - 1) + edge;
+    while (need() > width && c.some((x) => x.go)) c = c.filter((x) => x.go !== Math.min(...c.map((y) => y.go || 9)));
+    const f = c.find((x) => x.flex), rest = c.reduce((s, x) => s + (x.flex ? 0 : x.w), 0) + gap * (c.length - 1) + edge; f.w = Math.max(6, Math.min(f.w, width - rest));
+    const pad = (t, x) => { const s = cut(t, x.w); return x.right ? s.padStart(x.w) : s.padEnd(x.w); };
+    const join = (a) => boxed ? `<i>│</i> ${a.join(' <i>│</i> ')} <i>│</i>` : a.join('  '), rule = (l, m, r) => boxed ? `<div><i>${l}${c.map((x) => '─'.repeat(x.w + 2)).join(m)}${r}</i></div>` : '';
+    const head = `<div>${join(c.map((x) => `<i>${pad(x.h, x)}</i>`))}</div>`;
+    const body = rows.map((r) => `<button type="button" tabindex="-1" data-run="orders show ${r.order}" title="${esc(r.customer)}">${join(c.map((x) => { const t = esc(pad(x.f(r[x.k]), x)); return x.k === 'status' && r.status !== 'open' ? `<span class="${r.status}">${t}</span>` : t; }))}</button>`).join('');
+    return { html: `<div class="t ${boxed ? 'box' : ''}">${rule('┌', '┬', '┐')}${head}${rule('├', '┼', '┤')}${body}${rule('└', '┴', '┘')}${rows.length > 15 ? head : ''}</div>`, sum, gone: COLS.filter((x) => !c.some((y) => y.k === x.k)).map((x) => x.k) };
+  }
+  const blocks = [], hist = []; let at = 0;
+  const put = (make) => { const d = document.createElement('div'); d.className = 'block'; log.append(d); const b = { d, make }; b.d.innerHTML = make(cols()); blocks.push(b); if (blocks.length > 60) blocks.shift().d.remove(); };
+  const text = (h) => put(() => h.split('\n').map((l) => `<div>${l}</div>`).join('')), link = (c, t = c) => `<button type="button" class="cmd" data-run="${esc(c)}">${esc(t)}</button>`;
+
+  function run(raw) {
+    text(`<i>~/shop $</i> ${esc(raw)}`); const t = raw.trim().replace(/\s+/g, ' '), a = t.split(' '); if (!t) return; hist.push(t); at = hist.length;
+    if (t === 'clear') { blocks.length = 0; return log.replaceChildren(); }
+    if (a[0] === 'orders' && a[1] === 'show') {
+      const r = ROWS.find((x) => x.order === +a[2]); if (!r) return text(`There is no order ${esc(a[2] || '')}. The newest is 1254.\n`);
+      return text(`\n${[['Order', r.order], ['Customer', r.customer], ['City', r.city], ['Date', `${day(r.date).trim()} 2026`], ['Status', r.status], ['Total', `EUR ${money(r.total)}`]].map(([k, v]) => `<i>${k.padEnd(10)}</i>${esc(v)}`).join('\n')}\n`);
+    }
+    if (a[0] !== 'orders' || a[1] && a[1] !== 'list') return text(`Try ${link('orders list')}  ${link('orders list --late')}  ${link('orders list --city Rome')}  ${link('orders show 1248')}\n`);
+    const o = { limit: 10 }, args = a.slice(2);
+    for (let i = 0; i < args.length; i++) { const [n, v] = args[i].split('='); if (['--late', '--open', '--paid'].includes(n)) o.status = n.slice(2); else if (['--all', '--json', '--boxed'].includes(n)) o[n.slice(2)] = true; else if (n === '--city') o.city = v || args[++i] || ''; else if (n === '--limit') o.limit = Math.max(1, parseInt(v || args[++i], 10) || 10); else return text(`orders list has no option ${esc(n)}. It has --late --open --paid --city --limit --all --boxed --json.\n`); }
+    const found = ROWS.filter((r) => (!o.status || r.status === o.status) && (o.city === undefined || r.city.toLowerCase() === o.city.toLowerCase())), rows = o.all ? found : found.slice(0, o.limit);
+    if (!found.length) { text(o.json ? '[]' : `\nNo ${o.status ? o.status + ' ' : ''}orders from ${esc(o.city || 'no city')}. All of them: ${link('orders list')}\n`); return hf.announce('No orders'); }
+    if (o.json) { text(`[\n${rows.map((r) => '  ' + esc(JSON.stringify(r).replace(/":/g, '": ').replace(/,"/g, ', "'))).join(',\n')}\n]`); if (rows.length < found.length) text(`<i>Not part of the JSON: ${rows.length} of ${found.length} orders.</i> ${link(`${t.replace(/ --limit[ =]\S+/, '')} --all`)}\n`); else text(''); return hf.announce(`${rows.length} orders as JSON`); }
+    put((w) => { const b = table(rows, o.boxed, w), n = `${rows.length < found.length ? `${rows.length} of ` : ''}${found.length} order${found.length === 1 ? '' : 's'}`, more = rows.length < found.length ? `${w > 60 ? '   ' : '\n'}All of them: ${link(`${t.replace(/ --limit[ =]\S+/, '')} --all`)}` : '';
+      return `<div></div>${b.html}<div></div><div>${n}, EUR ${b.sum}${more}</div>${b.gone.length ? `<div><i>No room for ${b.gone.join(' and ')}. Everything about one order:</i> ${link(`orders show ${rows[0].order}`)}</div>` : ''}<div></div>`; });
+    hf.announce(`${rows.length} of ${found.length} orders`);
+  }
+  const go = (c) => { box.value = ''; run(c); term.scrollTop = term.scrollHeight; };
+  /* A real terminal leaves old lines as they are; here every table is laid out again when the width changes, to show the rule. */
+  let last = 0; new ResizeObserver(() => { const w = cols(); if (w !== last) { last = w; blocks.forEach((b) => { b.d.innerHTML = b.make(w); }); term.scrollTop = term.scrollHeight; } }).observe(term);
+  term.addEventListener('click', (e) => { const b = e.target.closest('[data-run]'); if (String(getSelection())) return; if (b) go(b.dataset.run); if (!hf.preview) box.focus({ preventScroll: true }); });
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) go(box.value); }
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); at = Math.max(0, Math.min(hist.length, at + (e.key === 'ArrowUp' ? -1 : 1))); box.value = hist[at] || ''; }
+    else if (e.key === 'c' && e.ctrlKey && !String(getSelection())) { text(`<i>~/shop $</i> ${esc(box.value)}^C`); box.value = ''; }
+  });
+  window.ttoShow = (look) => { blocks.length = 0; log.replaceChildren(); go('orders list' + look); };
+  ttoShow(''); if (!hf.preview) box.focus({ preventScroll: true });
+  if (hf.preview && !hf.reducedMotion) { let i = 0; setInterval(() => { if (!hf.paused && !document.hidden) ttoShow(['', ' --late', ' --boxed'][++i % 3]); }, 3200); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<style>@media (max-width: 600px) { .cases .win { display: none; } } .tto { width: 100%; } .tto.medium { max-width: 620px; border-right: 1px dashed var(--border); } .tto.narrow { max-width: 460px; border-right: 1px dashed var(--border); }</style>
+<nav class="cases" aria-label="Look and width"><span>Look</span>
+  <button type="button" data-l="" aria-pressed="true">Plain</button><button type="button" data-l=" --boxed" aria-pressed="false">Boxed</button><button type="button" data-l=" --limit 4 --json" aria-pressed="false">JSON</button>
+  <span class="win">Window</span><button type="button" class="win" data-w="" aria-pressed="true">Wide</button><button type="button" class="win" data-w="medium" aria-pressed="false">Medium</button><button type="button" class="win" data-w="narrow" aria-pressed="false">Narrow</button>
+</nav>
+<script>
+  const cases = document.querySelector('.cases'); cases.hidden = hf.preview;
+  cases.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const k = 'l' in b.dataset ? 'l' : 'w';
+    cases.querySelectorAll(`[data-${k}]`).forEach((x) => x.setAttribute('aria-pressed', x === b));
+    if (k === 'l') ttoShow(b.dataset.l); else document.querySelector('.tto').className = 'tto ' + b.dataset.w;
+    if (e.detail) document.querySelector('.tto input').focus({ preventScroll: true }); });
+</script>
+</body>
+</html>

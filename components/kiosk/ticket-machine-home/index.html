@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket machine home</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tmh { position: relative; height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .tmh header { min-height: 164px; padding: 34px 40px 24px; background: var(--accent); color: var(--on-accent); } .tmh header div { display: flex; justify-content: space-between; font-size: 25px; line-height: 32px; font-variant-numeric: tabular-nums; }
+  .tmh h1 { margin: 6px 0 0; font-size: 60px; line-height: 68px; font-weight: 800; letter-spacing: -.03em; } .tmh h1:focus { outline: 0; } .tmh h1.is-long { font-size: 44px; line-height: 52px; }
+  .tmh button { border: 0; border-radius: 18px; background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 2px var(--border); font-size: 28px; line-height: 34px; font-weight: 700; cursor: pointer; touch-action: manipulation; text-align: left; }
+  .tmh button:active { background: var(--surface-2); } .tmh button:focus-visible { outline: 6px solid var(--accent); outline-offset: 3px; }
+  .tmh .is-main { min-height: 112px; background: var(--accent); color: var(--on-accent); box-shadow: none; text-align: center; font-size: 34px; } .tmh .is-main:active { filter: brightness(.92); background: var(--accent); }
+  .tmh svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .tmh-body { min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 26px 40px 10px; }
+  /* popular tickets: name, how long it is good for, price */
+  .tmh-pop { flex: 1; display: grid; gap: 14px; max-height: 500px; } .tmh-pop button { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px; min-height: 124px; padding: 10px 30px; } .tmh-pop b { display: block; font-size: 36px; line-height: 44px; letter-spacing: -.015em; } .tmh small { display: block; font-size: 24px; line-height: 30px; font-weight: 500; color: var(--text-muted); } .tmh-pop em { font-style: normal; font-size: 40px; font-variant-numeric: tabular-nums; }
+  .tmh-more { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; } .tmh-more button { display: flex; flex-direction: column; justify-content: space-between; min-height: 190px; padding: 24px 28px; background: var(--surface-2); box-shadow: none; } .tmh-more svg { width: 54px; } .tmh-more b { font-size: 31px; line-height: 38px; }
+  .tmh footer { display: flex; justify-content: space-between; gap: 14px; padding: 14px 40px 30px; } .tmh footer button { min-height: 80px; padding: 0 30px; font-size: 26px; text-align: center; }
+  /* how many, top-up */
+  .tmh-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; min-height: 140px; border-bottom: 2px solid var(--border); font-size: 34px; line-height: 42px; font-weight: 700; } .tmh-qty { display: flex; align-items: center; } .tmh-qty i { width: 88px; text-align: center; font-style: normal; font-size: 46px; font-variant-numeric: tabular-nums; } .tmh-qty button { width: 92px; height: 92px; border-radius: 50%; text-align: center; font-size: 46px; } .tmh-qty button[aria-disabled=true] { background: transparent; color: var(--text-muted); box-shadow: inset 0 0 0 2px var(--border); }
+  .tmh-end { margin-top: auto; } .tmh .is-main[aria-disabled=true] { background: var(--surface-2); color: var(--text-muted); }
+  .tmh-pic { flex: 1; display: grid; place-content: center; justify-items: center; gap: 20px; text-align: center; font-size: 32px; line-height: 42px; font-weight: 600; } .tmh-pic svg { width: 250px; stroke-width: 1.3; color: var(--accent); } .tmh button.tmh-pic { text-align: center; background: none; box-shadow: none; } .tmh-sum { font-size: 110px; line-height: 116px; font-weight: 800; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .tmh-pic .is-move { animation: tmh-dip 2.2s var(--ease-out) infinite; } @keyframes tmh-dip { 0%, 20%, 100% { transform: none; } 55%, 75% { transform: translateY(2px); } }
+  .tmh-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; } .tmh-three button { min-height: 190px; text-align: center; font-size: 54px; }
+  /* search */
+  .tmh-in { width: 100%; height: 92px; padding: 0 28px; border: 4px solid var(--accent); border-radius: 18px; background: var(--surface); font-size: 38px; font-weight: 600; user-select: text; -webkit-user-select: text; } .tmh-in:focus { outline: 0; } .tmh-in::placeholder { color: var(--text-muted); font-weight: 500; }
+  .tmh-hits { flex: 1; min-height: 0; display: grid; align-content: start; gap: 10px; } .tmh-hits button { display: flex; justify-content: space-between; align-items: center; min-height: 82px; padding: 0 28px; font-size: 31px; font-variant-numeric: tabular-nums; } .tmh-hits p { margin: 14px 4px; font-size: 27px; line-height: 36px; }
+  .tmh-kb { margin: 0 -24px; } .tmh-kb div { display: flex; justify-content: center; } .tmh .tmh-kb button { flex: 0 0 10%; height: 78px; padding: 3px; border-radius: 0; background: none; box-shadow: none; text-align: center; } .tmh-kb span { display: grid; place-items: center; height: 100%; border-radius: 12px; background: var(--surface-2); font-size: 31px; } .tmh-kb .w2 { flex-basis: 20% !important; } .tmh-kb .w2 span { font-size: 25px; } .tmh .tmh-kb button:active span { background: var(--accent); color: var(--on-accent); }
+  @media (prefers-reduced-motion: reduce) { .tmh-pic .is-move { animation: none; } }
+</style>
+<main class="tmh" id="tmh"><header><div><span>Riverside</span><span id="tmh-time"></span></div><h1 id="tmh-h" tabindex="-1"></h1></header><div class="tmh-body" id="tmh-body"></div><footer id="tmh-foot"></footer></main>
+<script>
+(() => {
+  const root = document.getElementById('tmh'), $ = (i) => document.getElementById('tmh-' + i);
+  const EN = { home: 'Buy a ticket', one: 'Single ticket', oneS: 'Any train or bus for 2 hours', day: 'Day ticket', dayS: 'Until 3 am tonight', air: 'Airport', airS: 'Single, 35 minutes', find: 'Other station', top: 'Top up a travel card', help: 'Help', lang: 'Español', back: 'Back', stop: 'Cancel', many: 'How many?', adult: 'Adult', child: 'Child, 5 to 15', pay: 'Pay', none: 'Choose at least one', where: 'Where to?', type: 'Name of the station', no: 'No station with that name. Check the first letters.', del: 'Delete', space: 'Space', card: 'Hold your card on the reader', cash: 'Or put in coins and notes. You get change.', done: 'Take your ticket', doneN: 'Take your tickets', tray: 'It is in the tray below.', trayN: 'They are in the tray below.', tap: 'Hold your travel card on the reader', tapS: 'The yellow circle, right of this screen.', got: 'You have $4.10', add: 'How much do you want to add?', full: 'Your card is topped up', left: 'You now have', helpH: 'Help is on its way', helpS: 'Somebody from the station is coming to this machine.', more: 'One more', less: 'One less', still: 'Still there?', stillS: 'Touch the screen to carry on.' };
+  const ES = { home: 'Comprar un billete', one: 'Billete sencillo', oneS: 'Todos los trenes y buses, 2 horas', day: 'Billete de un día', dayS: 'Hasta las 3 de la madrugada', air: 'Aeropuerto', airS: 'Sencillo, 35 minutos', find: 'Otra estación', top: 'Recargar una tarjeta', help: 'Ayuda', lang: 'English', back: 'Atrás', stop: 'Cancelar', many: '¿Cuántos?', adult: 'Adulto', child: 'Niño, de 5 a 15', pay: 'Pagar', none: 'Elige al menos uno', where: '¿A dónde vas?', type: 'Nombre de la estación', no: 'Ninguna estación con ese nombre. Revisa las primeras letras.', del: 'Borrar', space: 'Espacio', card: 'Acerca tu tarjeta al lector', cash: 'O paga con monedas y billetes. Da cambio.', done: 'Recoge tu billete', doneN: 'Recoge tus billetes', tray: 'Está en la bandeja de abajo.', trayN: 'Están en la bandeja de abajo.', tap: 'Acerca tu tarjeta de viaje al lector', tapS: 'El círculo amarillo, a la derecha.', got: 'Tienes $4.10', add: '¿Cuánto quieres añadir?', full: 'Tu tarjeta está recargada', left: 'Ahora tienes', helpH: 'La ayuda está en camino', helpS: 'Alguien de la estación viene a esta máquina.', more: 'Uno más', less: 'Uno menos', still: '¿Sigues ahí?', stillS: 'Toca la pantalla para seguir.' };
+  const STOPS = [['Airport', 12.5], ['Ashford Road', 3.2], ['Bridge Street', 3.2], ['Central Station', 3.2], ['City Hospital', 3.2], ['Eastfield', 5.4], ['Harbour', 3.2], ['Hillside', 5.4], ['Lakeview', 5.4], ['Market Square', 3.2], ['Milton Park', 5.4], ['Newtown', 7.8], ['North Hill', 5.4], ['Oakwood', 7.8], ['St Mary’s University and Botanical Gardens', 5.4], ['Stadium', 3.2], ['University', 3.2], ['West Beach', 7.8]];
+  const I = { find: '<circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/>', top: '<rect x="2" y="5" width="20" height="14" rx="2.500"/><path d="M12 9v6M9 12h6"/>', card: '<g class="is-move"><rect x="5" y="2.500" width="14" height="9" rx="1.500"/><path d="M7.500 8.500h4"/></g><path d="M4 16.500h16v5H4z"/>', ticket: '<path d="M4 4h16M6.500 4v16l2.750-1.500L12 20l2.750-1.500L17.500 20V4M9.500 8.500h5M9.500 12h5"/>', bell: '<path d="M4 18h16M5.500 18a6.500 6.500 0 0 1 13 0M12 11.500V8M10 8h4"/>' };
+  const svg = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`, usd = (n) => '$' + n.toFixed(2);
+  let T = EN, at = '', pick = null, n = [1, 0], sum = 0, text = '', top = false, before = 'home', timer = 0, swapped = -1e9, touched = performance.now(), asking = 0;
+  const btn = (a, t, c = '') => `<button type="button" data-a="${a}" class="${c}">${t}</button>`, total = () => pick.price * n[0] + pick.price / 2 * n[1];
+  const pop = (a, name, sub, price) => `<button type="button" data-a="${a}"><span><b>${name}</b><small>${sub}</small></span><em>${usd(price)}</em></button>`;
+  const DRAW = {
+    home() { T = T || EN; pick = null; n = [1, 0]; text = ''; top = false; return [T.home, `<div class="tmh-pop">${pop('one', T.one, T.oneS, 3.2)}${pop('day', T.day, T.dayS, 8)}${pop('air', T.air, T.airS, 12.5)}</div><div class="tmh-more"><button type="button" data-a="find">${svg('find')}<b>${T.find}</b></button><button type="button" data-a="top">${svg('top')}<b>${T.top}</b></button></div>`, btn('lang', T.lang) + btn('help', T.help)]; },
+    many() { return [T.many, `<p style="margin:0;font-size:32px;line-height:42px">${pick.name}</p>${[T.adult, T.child].map((l, i) => `<div class="tmh-row"><span>${l}<small>${usd(pick.price / (i + 1))}</small></span><span class="tmh-qty"><button type="button" data-q="${i}-" aria-label="${T.less}: ${l}" aria-disabled="${!n[i]}">−</button><i>${n[i]}</i><button type="button" data-q="${i}+" aria-label="${T.more}: ${l}" aria-disabled="${n[i] > 8}">+</button></span></div>`).join('')}<button type="button" data-a="pay" class="is-main tmh-end" aria-disabled="${!total()}">${total() ? `${T.pay} ${usd(total())}` : T.none}</button>`, btn('back', T.back) + btn('help', T.help)]; },
+    find() { const row = (s) => [...s].map((c) => key(c)).join(''), key = (c, k = c, w = '') => `<button type="button" tabindex="-1" data-k="${k}" class="${w}"><span>${c}</span></button>`; return [T.where, `<input class="tmh-in" id="tmh-in" inputmode="none" autocomplete="off" spellcheck="false" maxlength="30" aria-label="${T.type}" placeholder="${T.type}"><div class="tmh-hits" id="tmh-hits"></div><div class="tmh-kb"><div>${row('QWERTYUIOP')}</div><div>${row('ASDFGHJKL')}</div><div>${row('ZXCVBNM')}${key(T.space, ' ', 'w2')}</div></div>`, btn('home', T.back) + btn('del', T.del)]; },
+    pay() { return [T.pay, `<div class="tmh-sum" style="margin-top:20px">${usd(sum)}</div><button type="button" class="tmh-pic" data-a="paid">${svg('card')}<span>${T.card}<small>${T.cash}</small></span></button>`, btn('back', T.back) + btn('home', T.stop)]; },
+    done() { const many = n[0] + n[1] > 1; return top ? [T.full, `<div class="tmh-pic">${svg('top')}<span>${T.left}</span><div class="tmh-sum">${usd(4.1 + sum)}</div></div>`, ''] : [many ? T.doneN : T.done, `<div class="tmh-pic">${svg('ticket')}<span>${many ? T.trayN : T.tray}</span></div>`, '']; },
+    top() { return [T.tap, `<button type="button" class="tmh-pic" data-a="card">${svg('card')}<span>${T.tapS}</span></button>`, btn('home', T.back) + btn('help', T.help)]; },
+    add() { return [T.got, `<p style="margin:10px 0 20px;font-size:34px;line-height:44px">${T.add}</p><div class="tmh-three">${[10, 20, 50].map((v) => btn('add' + v, '$' + v)).join('')}</div>`, btn('home', T.back) + btn('help', T.help)]; },
+    help() { return [T.helpH, `<div class="tmh-pic">${svg('bell')}<span>${T.helpS}</span></div>`, btn('unhelp', T.back)]; },
+    still() { return [T.still, `<button type="button" class="tmh-pic" data-a="unhelp"><span>${T.stillS}</span><span class="tmh-sum" id="tmh-left">10</span></button>`, '']; }
+  };
+  function go(next, keep) {
+    clearTimeout(timer); if (['help', 'still'].includes(next) && !['help', 'still'].includes(at)) before = at; at = next; if (!keep) swapped = performance.now(); touched = performance.now();
+    const [h, b, f] = DRAW[next](); $('h').textContent = h; $('h').classList.toggle('is-long', h.length > 20); $('body').innerHTML = b; $('foot').innerHTML = f; root.lang = T === EN ? 'en' : 'es';
+    if (next === 'find') hits();
+    if (!keep) { if (!hf.preview) (next === 'find' ? $('in') : $('h')).focus({ preventScroll: true }); hf.announce(h); }
+    if (next === 'done' && !hf.preview) timer = setTimeout(() => { T = EN; go('home'); }, 8000);
+  }
+  function hits() {
+    const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’']/g, ''), q = plain(text.trim()), all = STOPS.filter(([s]) => q ? plain(s).startsWith(q) || plain(s).includes(' ' + q) : ['Central Station', 'City Hospital', 'University'].includes(s)).sort((a, b) => q ? plain(b[0]).startsWith(q) - plain(a[0]).startsWith(q) : 0);
+    $('hits').innerHTML = all.length ? all.slice(0, 4).map(([s, p]) => `<button type="button" data-s="${s}"><span>${s.length > 26 ? s.replace(' and ', '<br>and ') : s}</span><span>${usd(p)}</span></button>`).join('') : `<p>${T.no}</p>`;
+    if (q) hf.announce(all.length ? all.slice(0, 4).map((s) => s[0]).join(', ') : T.no);
+  }
+  const type = (k) => { const i = $('in'); text = k ? (i.value + (i.value ? k.toLowerCase() : k)).slice(0, 30) : i.value.slice(0, -1); i.value = text; hits(); };
+  const buy = (name, price) => { pick = { name, price }; n = [1, 0]; go('many'); };
+  const ACT = { one: () => buy(T.one, 3.2), day: () => buy(T.day, 8), air: () => buy(`${T.air}, ${T.airS.toLowerCase()}`, 12.5), find: () => go('find'), top: () => { top = true; go('top'); }, card: () => go('add'), home: () => go('home'), help: () => go('help'), unhelp: () => go(before),
+    lang: () => { T = T === EN ? ES : EN; go('home'); }, del: () => { type(''); if (!hf.preview) $('in').focus(); }, pay: () => { if (total()) { sum = total(); go('pay'); } }, paid: () => go('done'), back: () => go(at === 'pay' ? (top ? 'add' : 'many') : text ? 'find' : 'home') };
+  [10, 20, 50].forEach((v) => { ACT['add' + v] = () => { sum = v; go('pay'); }; });
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.k) return type(d.k);
+    if (d.q) { const i = +d.q[0]; n[i] = Math.max(0, Math.min(9, n[i] + (d.q[1] === '+' ? 1 : -1))); go('many', true); if (!hf.preview) root.querySelector(`[data-q="${d.q}"]`).focus({ focusVisible: !e.detail }); return hf.announce(`${n[i]} ${i ? T.child : T.adult}, ${usd(total())}`); }
+    if (e.detail && performance.now() - swapped < 450) return; /* the second half of a double press */
+    if (d.s) return buy(d.s, STOPS.find((s) => s[0] === d.s)[1]);
+    ACT[d.a]?.();
+  });
+  root.addEventListener('mousedown', (e) => { if (e.target.closest('.tmh-kb')) e.preventDefault(); });
+  root.addEventListener('input', (e) => { text = e.target.value; hits(); });
+  ['pointerdown', 'keydown'].forEach((t) => addEventListener(t, () => { touched = performance.now(); }, true));
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !['home', 'done'].includes(at)) ({ many: ACT.back, pay: ACT.back, help: ACT.unhelp, still: ACT.unhelp })[at]?.() ?? (['find', 'top', 'add'].includes(at) && go('home'));
+    if (e.key === 'Enter' && e.target.id === 'tmh-in') root.querySelector('.tmh-hits button')?.click();
+  });
+  /* The next person never finds somebody else's half-bought ticket or language. */
+  setInterval(() => {
+    const d = new Date(); $('time').textContent = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    if (hf.preview || hf.paused) { touched = performance.now(); return; } const idle = performance.now() - touched;
+    if (at === 'still') { const s = 10 - Math.floor(idle / 1000); if (s <= 0) { T = EN; go('home'); } else $('left').textContent = s; } else if (idle > 40000 && !['done', 'help'].includes(at) && !(at === 'home' && T === EN)) go('still');
+  }, 250);
+  $('time').textContent = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  go('home');
+
+  if (hf.preview && !hf.reducedMotion) {
+    let loop, i = 0; const step = () => [() => go('home'), () => buy(T.day, 8), () => { sum = 8; go('pay'); }][++i % 3](), run = () => { clearInterval(loop); loop = setInterval(step, 3400); };
+    hf.on('pause', () => clearInterval(loop)); hf.on('resume', run); if (!hf.paused) run();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

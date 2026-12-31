@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeshift bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tsb { position: relative; width: 100%; height: 100%; min-height: 720px; overflow: hidden; background: #000; font-size: 26px; line-height: 34px; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .tsb button { border: 0; cursor: pointer; } .tsb button:focus, .tsb-line:focus { outline: none; }
+  .tsb-pic { position: absolute; left: 0; top: 0; width: 100%; height: 100%; } .tsb-pic text { font-family: var(--font-ui); font-weight: 650; }
+  .tsb-foot { position: absolute; left: 0; right: 0; bottom: 0; height: 276px; padding: 26px 64px 0; background: var(--bg); }
+  .tsb-top { display: flex; align-items: center; gap: 22px; height: 48px; } .tsb-top b { font-size: 32px; } .tsb-top > span:last-child { margin-left: auto; font-size: 30px; font-weight: 600; }
+  /* Red only while the picture really is live. Grey as soon as it is not. */
+  .tsb-live { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border-radius: 8px; background: var(--bad); color: var(--bg); font-weight: 750; letter-spacing: .04em; } .tsb-live::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: currentColor; }
+  .is-behind .tsb-live { background: var(--surface-2); color: var(--text-muted); }
+
+  .tsb-line { position: relative; height: 68px; margin-top: 14px; cursor: pointer; touch-action: none; } .tsb-line > * { position: absolute; }
+  .tsb-all, .tsb-can, .tsb-seen { left: 0; top: 14px; height: 14px; border-radius: 7px; } .tsb-all { width: 100%; border: 2px solid color-mix(in srgb, var(--text) 45%, var(--bg)); } .tsb-can { background: color-mix(in srgb, var(--text) 42%, var(--bg)); } .tsb-seen { background: var(--text); }
+  .tsb-edge { top: 4px; width: 6px; height: 34px; margin-left: -3px; border-radius: 3px; background: var(--bad); }
+  .tsb-knob { top: 6px; width: 30px; height: 30px; margin-left: -15px; border-radius: 50%; background: var(--text); } .is-cur .tsb-seen { background: var(--accent); } .is-cur .tsb-knob { background: var(--accent); outline: 6px solid var(--accent); outline-offset: 4px; }
+  .tsb-line span { top: 40px; font-size: 24px; line-height: 30px; color: var(--text-muted); white-space: nowrap; } .tsb-line .tsb-now { color: var(--bad); font-weight: 650; transform: translateX(-50%); }
+  .tsb-row { display: flex; gap: 24px; margin-top: 18px; } .tsb-btn { min-height: 68px; padding: 0 30px; border-radius: 12px; background: var(--surface-2); font-weight: 650; } .tsb-btn.is-cur { background: var(--accent); color: var(--on-accent); outline: 6px solid var(--accent); outline-offset: 4px; }
+  #tsb-back { margin-left: auto; } .tsb:not(.is-behind) #tsb-back { visibility: hidden; }
+</style>
+<main class="tsb" id="tsb">
+  <svg class="tsb-pic" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMin slice" role="img" aria-label="The evening news in a studio. The clock on the wall shows the time of the picture">
+    <path d="M0 0h1280v720H0z" style="fill:color-mix(in oklab,var(--c1) 40%,#0b1420)"/><path d="M0 0h1280v330H0z" style="fill:color-mix(in oklab,var(--c1) 62%,#0b1420)"/>
+    <rect x="96" y="58" width="520" height="250" rx="14" style="fill:color-mix(in oklab,var(--c4) 50%,#fff)"/><g id="map"></g>
+    <rect x="968" y="70" width="230" height="96" rx="12" fill="#0a0f16"/><text id="clock" x="1083" y="136" text-anchor="middle" font-size="54" fill="#fff"></text>
+    <circle cx="790" cy="176" r="56" fill="#c98e64"/><path d="M730 172a60 64 0 0 1 120 0q-60-44-120 0z" fill="#2a1c17"/><path d="M676 420q0-164 114-164t114 164z" style="fill:color-mix(in oklab,var(--c5) 70%,#222)"/><path d="M768 256l22 60 22-60z" fill="#fff"/>
+    <path d="M560 352h520l-50 120H610z" style="fill:color-mix(in oklab,var(--c1) 24%,#0b1420)"/><path d="M560 352h520v16H560z" fill="#fff" opacity=".7"/>
+    <rect x="96" y="332" width="420" height="72" rx="8" fill="#fff"/><text id="topic" x="118" y="379" font-size="32" fill="#12181b"></text>
+  </svg>
+  <section class="tsb-foot" aria-label="Live programme">
+    <div class="tsb-top"><span class="tsb-live" id="mark">LIVE</span><b>Evening News</b><span id="state"></span></div>
+    <div class="tsb-line" id="line" role="slider" tabindex="0" aria-label="Place in the programme" aria-valuemin="0"><i class="tsb-all"></i><i class="tsb-can" id="can"></i><i class="tsb-seen" id="seen"></i><i class="tsb-edge" id="edge"></i><i class="tsb-knob" id="knob"></i><span style="left:0">7:00</span><span class="tsb-now" id="now"></span><span style="right:0">7:45</span></div>
+    <div class="tsb-row"><button type="button" class="tsb-btn" id="pause">Pause</button><button type="button" class="tsb-btn" id="start">Watch from the beginning</button><button type="button" class="tsb-btn" id="tsb-back">Back to live</button></div>
+  </section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), root = $('tsb'), line = $('line'), LEN = 45 * 60, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  /* The remote: an arrow goes to the nearest button in that direction. The ring is real focus, except in a preview card. */
+  let cur = null;
+  const ring = (el) => { if (!el) return; if (cur) cur.classList.remove('is-cur'); cur = el; el.classList.add('is-cur'); if (!hf.preview) el.focus({ preventScroll: true }); };
+  const near = (dir, list) => {
+    const side = dir === 'ArrowLeft' || dir === 'ArrowRight', plus = dir === 'ArrowRight' || dir === 'ArrowDown', p = cur.getBoundingClientRect();
+    let best = null, low = 1e9;
+    for (const n of list) {
+      const q = n.getBoundingClientRect(); if (n === cur || !q.width) continue;
+      const gap = side ? (plus ? q.left - p.right : p.left - q.right) : (plus ? q.top - p.bottom : p.top - q.bottom); if (gap < -12) continue;
+      const off = side ? Math.max(0, q.top - p.bottom, p.top - q.bottom) : Math.max(0, q.left - p.right, p.left - q.right);
+      const skew = side ? Math.abs(q.top + q.height / 2 - p.top - p.height / 2) : Math.abs(q.left + q.width / 2 - p.left - p.width / 2);
+      const s = Math.max(0, gap) + off * 4 + skew * .3; if (s < low) { low = s; best = n; }
+    }
+    return best;
+  };
+  const TOPICS = [[0, 'Headlines'], [240, 'New bridge opens'], [660, 'School holidays'], [1080, 'Bus strike ends'], [1440, 'Sport'], [2040, 'Weather']];
+  const MAPS = ['<path d="M130 90h200v24H130zM130 134h320v16H130zM130 168h280v16H130zM130 202h300v16H130z" fill="#1a2530"/>', '<path d="M96 240q260-190 520 0" fill="none" stroke="#1a2530" stroke-width="16"/><path d="M96 236h520v14H96zM230 150h12v90h-12zM350 146h12v90h-12zM470 150h12v90h-12z" fill="#1a2530"/>', '<path d="M180 170l110-70 110 70v90H180z" fill="#1a2530"/><circle cx="500" cy="130" r="34" fill="#fff"/>', '<rect x="180" y="110" width="350" height="120" rx="18" fill="#1a2530"/><path d="M204 134h70v44h-70zM290 134h70v44h-70zM376 134h70v44h-70z" fill="#fff"/><circle cx="260" cy="236" r="24" fill="#1a2530"/><circle cx="450" cy="236" r="24" fill="#1a2530"/>', '<circle cx="356" cy="182" r="84" fill="#fff"/><path d="M356 134l46 34-18 54h-56l-18-54z" fill="#1a2530"/>', '<circle cx="290" cy="150" r="50" fill="#fff"/><path d="M270 240a44 44 0 0 1 30-80 60 60 0 0 1 110 10 36 36 0 0 1 10 70z" fill="#1a2530"/>'];
+  let live = 27 * 60 + 12, at = live, on = true, topic = -1; // seconds since 7:00
+  const clock = (s) => `7:${String(Math.floor(s / 60)).padStart(2, '0')}`, behind = () => live - at;
+  const ago = () => { const b = Math.round(behind()); return b < 60 ? `${b} seconds` : b < 120 ? '1 minute' : `${Math.floor(b / 60)} minutes`; };
+  function draw() {
+    const late = behind() > 1, x = (s) => s / LEN * 100 + '%'; root.classList.toggle('is-behind', late);
+    $('can').style.width = x(live); $('seen').style.width = x(at); $('edge').style.left = $('now').style.left = x(live); $('knob').style.left = x(at); $('now').textContent = `Now ${clock(live)}`;
+    $('state').textContent = !on ? `Paused, ${late ? ago() + ' behind' : 'just now'}` : late ? `${ago()} behind` : 'You see it as it happens'; $('mark').setAttribute('aria-label', late ? 'Not live' : 'Live');
+    $('pause').textContent = on ? 'Pause' : 'Play'; line.setAttribute('aria-valuemax', Math.floor(live)); line.setAttribute('aria-valuenow', Math.floor(at)); line.setAttribute('aria-valuetext', `${clock(at)}, ${late ? ago() + ' behind live' : 'live'}`);
+    $('clock').textContent = `${clock(at)}:${String(Math.floor(at % 60)).padStart(2, '0')}`; const t = TOPICS.findLastIndex((q) => at >= q[0]); if (t !== topic) { topic = t; $('topic').textContent = TOPICS[t][1]; $('map').innerHTML = MAPS[t]; }
+    if (!late && cur === $('tsb-back')) ring(line);
+  }
+  function go(to, say) { at = clamp(to, 0, live); if (live - at < 5) { at = live; on = true; } draw(); if (say) hf.announce(say); }
+  const toLive = () => { on = true; go(live, 'Live again'); ring(line); }, toggle = () => { on = !on; draw(); hf.announce(on ? 'Playing' : 'Paused'); }, begin = () => { on = true; go(0, 'Playing from the beginning'); };
+  $('pause').addEventListener('click', toggle); $('start').addEventListener('click', begin); $('tsb-back').addEventListener('click', toLive);
+  root.addEventListener('focusin', (e) => { const b = e.target.closest('button,#line'); if (b && b !== cur) ring(b); });
+
+  let drag = false; const pull = (e) => { const r = line.getBoundingClientRect(); go((e.clientX - r.left) / r.width * LEN); };
+  line.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); drag = true; line.setPointerCapture(e.pointerId); ring(line); pull(e); });
+  line.addEventListener('pointermove', (e) => { if (drag) pull(e); }); for (const t of ['pointerup', 'pointercancel']) line.addEventListener(t, () => { drag = false; });
+  addEventListener('keydown', (e) => {
+    const k = e.key;
+    if (/^Arrow/.test(k)) {
+      e.preventDefault();
+      if (cur === line) { const d = e.repeat ? 60 : 30; if (k === 'ArrowLeft') go(at - d); else if (k === 'ArrowRight') go(at + d); else if (k === 'ArrowDown') ring(behind() > 1 ? $('tsb-back') : $('pause')); return; }
+      if (k === 'ArrowUp') return ring(line); const b = near(k, [...root.querySelectorAll('.tsb-btn')].filter((n) => getComputedStyle(n).visibility !== 'hidden')); if (b) ring(b);
+    } else if ((k === 'Enter' || k === ' ') && cur === line) { e.preventDefault(); if (!e.repeat) toggle(); }
+    else if (k === 'Enter' && e.repeat) e.preventDefault();
+    else if (k === 'Home' && cur === line) { e.preventDefault(); begin(); } else if (k === 'End' && cur === line) { e.preventDefault(); toLive(); }
+    else if (k === 'Escape') { e.preventDefault(); if (behind() > 1) toLive(); }
+  });
+  hf.on('voice', (t) => { const q = t.toLowerCase(), m = q.match(/(\d+) min/); if (/live/.test(q)) toLive(); else if (/begin|start/.test(q)) begin(); else if (/back|rewind/.test(q)) go(at - (m ? +m[1] * 60 : 30)); else if (/pause|play|stop/.test(q)) toggle(); });
+  setInterval(() => { if (hf.paused) return; live = Math.min(LEN, live + 1); at = drag ? at : on ? Math.min(live, at + 1) : at; draw(); }, 1000);
+
+  if (hf.preview) {
+    at = live - 11 * 60; draw(); ring(line); let n = 0;
+    if (!hf.reducedMotion) setInterval(() => { if (hf.paused) return; n++; const s = n % 9; if (s < 3) go(at - 60); else if (s === 4) ring($('tsb-back')); else if (s === 6) toLive(); else if (s === 8) go(live - 8 * 60); }, 900);
+  } else { draw(); ring(line); }
+})();
+</script>
+</body>
+</html>

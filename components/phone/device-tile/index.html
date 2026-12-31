@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device tiles</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  /* Not on the device's screen: the switch between ways, or what happens in the room. */
+  .stand-in { display: flex; gap: 6px; align-items: center; padding: 6px 12px; border-top: 2px dashed var(--text-muted); background: var(--surface-2); font-size: 15px; }
+  .stand-in button { flex: 1; min-height: 48px; padding: 0 10px; border: 0; border-radius: 10px; background: none; color: var(--text); font-weight: 600; cursor: pointer; }
+  .stand-in button[aria-pressed=true] { background: var(--text); color: var(--bg); }
+  html[data-preview] .stand-in { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dtl { position: relative; height: 100%; min-height: 0; overflow: hidden; background: var(--bg); font-size: 16px; line-height: 21px; }
+  .dtl-page { height: 100%; overflow-y: auto; padding: 44px 14px 20px; }
+  .dtl h1 { margin: 0 4px 14px; font-size: 30px; line-height: 36px; }
+  .dtl button { border: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .dtl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .dtl-tile { --k: var(--c4); position: relative; border-radius: 20px; background: var(--surface-2); color: var(--text); transition: transform var(--dur-1), background var(--dur-2); }
+  .dtl-tile.is-on { background: color-mix(in srgb, var(--k) 24%, var(--surface)); box-shadow: inset 0 0 0 2px var(--k); }
+  .dtl-tile.is-held { transform: scale(.95); }
+  .dtl-main { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 100%; height: 132px; padding: 12px 14px; border-radius: 20px; text-align: left; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .dtl-ic { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: auto; border-radius: 50%; background: var(--surface); color: var(--text-muted); }
+  .is-on .dtl-ic { background: var(--k); color: var(--bg); }
+  .dtl-main b { display: -webkit-box; max-width: 100%; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 19px; font-weight: 600; overflow-wrap: anywhere; }
+  .dtl-main small { font-size: 15px; line-height: 19px; }
+  .is-lost small { color: var(--bad); font-weight: 600; }
+  .is-wait .dtl-ic svg { animation: dtl-wait .7s ease-in-out infinite alternate; } @keyframes dtl-wait { to { opacity: .25; } }
+  .dtl-more { position: absolute; right: 4px; top: 6px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; }
+  /* the other way: a slider inside the tile */
+  .dtl-grid.has-slide { grid-template-columns: 1fr; }
+  .has-slide .dtl-main { flex-flow: row wrap; align-items: center; align-content: center; column-gap: 12px; height: 68px; padding: 0 60px 0 12px; }
+  .has-slide .dtl-ic { margin: 0; grid-row: 1 / 3; } .has-slide .dtl-main { display: grid; grid-template-columns: 44px 1fr; gap: 0 12px; } .has-slide b { align-self: end; -webkit-line-clamp: 1; } .has-slide small { align-self: start; }
+  .has-slide .dtl-more { top: 10px; }
+  .dtl-slide { position: relative; height: 48px; margin: 0 12px 12px; border-radius: 14px; background: color-mix(in srgb, var(--text) 12%, var(--surface)); overflow: hidden; cursor: ew-resize; touch-action: pan-y; }
+  .dtl-slide i { position: absolute; inset: 0 auto 0 0; width: max(12px, calc(var(--v) * 1%)); background: color-mix(in srgb, var(--text) 30%, transparent); border-right: 5px solid var(--text); }
+  .is-on .dtl-slide i { background: var(--k); } .dtl-slide:focus-visible { outline-offset: 2px; }
+  .dtl [hidden] { display: none !important; }
+  .dtl-shade { position: absolute; inset: 0; background: rgb(0 0 0 / .5); }
+  .dtl-sheet { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 20px; border-radius: 26px; background: var(--surface); box-shadow: var(--shadow); animation: dtl-up var(--dur-2) var(--ease-out); } @keyframes dtl-up { from { transform: translateY(60%); opacity: 0; } }
+  .dtl-sheet h2 { margin: 0; font-size: 22px; line-height: 28px; overflow-wrap: anywhere; } .dtl-sheet h2:focus { outline: 0; } .dtl-sheet p { margin: 4px 0 18px; font-size: 17px; }
+  .dtl-sheet .dtl-slide { height: 64px; margin: 0 0 14px; --k: var(--c4); }
+  .dtl-acts { display: grid; gap: 8px; } .dtl-acts button { min-height: 52px; border-radius: 14px; background: var(--surface-2); font-weight: 600; } .dtl-acts .is-main { background: var(--accent); color: var(--on-accent); }
+  @media (prefers-reduced-motion: reduce) { .dtl *, .dtl { animation: none !important; transition: none !important; } }
+</style>
+<main class="dtl" id="dtl">
+  <div class="dtl-page"><h1>Living room</h1><ul class="dtl-grid" id="dtl-grid"></ul></div>
+  <div class="dtl-shade" id="dtl-shade" hidden></div>
+  <div class="dtl-sheet" id="dtl-sheet" role="dialog" aria-modal="true" aria-labelledby="dtl-h" hidden></div>
+</main>
+<script>
+(() => {
+  const root = document.getElementById('dtl'), $ = (i) => document.getElementById('dtl-' + i), grid = $('grid'), sheet = $('sheet');
+  const ICON = {
+    bulb: '<path d="M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0c-.6.5-.8 1.200-.8 3H9.300c0-1.800-.2-2.500-.8-3z"/>',
+    lamp: '<path d="M8 3h8l3 8H5zM12 11v9M8 21h8"/>',
+    heat: '<path d="M14 14.500V5a2 2 0 1 0-4 0v9.500a4 4 0 1 0 4 0zM12 9v8"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/>',
+    unlock: '<rect x="5" y="11" width="14" height="10" rx="2.500"/><path d="M8 11V7a4 4 0 0 1 7.700-1.500M12 15v2"/>',
+    blind: '<path d="M4 4h16M6 4v13h12V4M6 8.500h12M6 13h12M12 17v3"/>',
+    speaker: '<rect x="6" y="3" width="12" height="18" rx="3"/><circle cx="12" cy="14.500" r="3.500"/><path d="M12 7h.01"/>',
+    more: '<path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3"/>'
+  };
+  const svg = (n) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+  /* One slider for finger, mouse, arrow keys and a turning wheel. */
+  function slider(el, o) {
+    const fit = (v) => +Math.min(o.max, Math.max(o.min, Math.round(v / o.step) * o.step)).toFixed(2);
+    const at = (e) => { const r = el.getBoundingClientRect(); let f = o.up ? (r.bottom - e.clientY) / r.height : (e.clientX - r.left) / r.width; if (o.flip && o.flip()) f = 1 - f; return fit(o.min + Math.min(1, Math.max(0, f)) * (o.max - o.min)); };
+    let was = null;
+    el.addEventListener('pointerdown', (e) => { if (e.button) return; was = o.get(); el.setPointerCapture(e.pointerId); o.set(at(e)); });
+    el.addEventListener('pointermove', (e) => { if (was !== null) o.set(at(e)); });
+    el.addEventListener('pointerup', () => { if (was !== null) { was = null; o.done && o.done(); } });
+    el.addEventListener('pointercancel', () => { if (was !== null) { o.set(was); was = null; } });
+    const by = (n) => { o.set(fit(o.get() + n * o.step)); o.done && o.done(); };
+    el.addEventListener('keydown', (e) => { const big = o.big || 10, dir = o.flip && o.flip() ? -1 : 1, n = { ArrowUp: dir, ArrowRight: 1, ArrowDown: -dir, ArrowLeft: -1, PageUp: big * dir, PageDown: -big * dir, Home: -1e6, End: 1e6 }[e.key]; if (n) { e.preventDefault(); by(n * (Math.abs(n) === 1 && o.key || 1)); } });
+    el.addEventListener('wheel', (e) => { e.preventDefault(); by((e.deltaY < 0 ? 1 : -1) * (o.key || 1)); }, { passive: false });
+  }
+  /* v: how far, with its own words. A tile without v only switches. */
+  const D = [
+    { id: 'ceiling', name: 'Ceiling light', ic: 'bulb', on: true, v: 70, say: (d) => d.on ? `On, ${d.v}%` : 'Off', slide: 'Brightness' },
+    { id: 'floor', name: 'Floor lamp', ic: 'lamp', on: false, v: 40, say: (d) => d.on ? `On, ${d.v}%` : 'Off', slide: 'Brightness' },
+    { id: 'speaker', name: 'Speaker', ic: 'speaker', k: '--c5', on: true, v: 30, say: (d) => d.on ? 'Playing' : 'Paused', slide: 'Volume' },
+    { id: 'door', name: 'Front door', ic: 'lock', k: '--c2', on: false, say: (d) => d.on ? 'Unlocked' : 'Locked' },
+    { id: 'heat', name: 'Heating', ic: 'heat', k: '--c2', on: true, say: (d) => d.on ? 'Warming to 21°' : 'Off' },
+    { id: 'blind', name: 'Blinds', ic: 'blind', k: '--c1', on: true, v: 100, say: (d) => d.on ? (d.v < 100 ? `${d.v}% open` : 'Open') : 'Closed', slide: 'How far open' },
+    { id: 'shelf', name: 'Bookshelf reading lamp beside the garden window', ic: 'lamp', on: false, v: 50, say: (d) => d.on ? `On, ${d.v}%` : 'Off', slide: 'Brightness' },
+    { id: 'garden', name: 'Garden light', ic: 'bulb', on: false, lost: true, say: (d) => d.on ? 'On' : 'Off' }
+  ];
+  let slides = false, back = null, open = null;
+  const words = (d) => d.wait ? (d.lost ? 'Trying again' : 'One moment') : d.lost ? 'No connection' : d.say(d);
+  const focus = (el) => { if (el && !hf.preview) el.focus({ preventScroll: true, focusVisible: false }); };
+
+  function toggle(d) {
+    if (d.wait) return;
+    if (d.lost) { d.wait = true; paint(d); setTimeout(() => { d.wait = d.lost = false; d.on = true; paint(d); hf.announce(d.name + ' is back. On'); }, 1500); return; }
+    if (d.id === 'door' && !d.on) return ask(d);
+    set(d);
+  }
+  /* The tile answers at once. */
+  function set(d) { d.on = !d.on; if (d.on && d.v === 0) d.v = 50; if (d.id === 'door') d.ic = d.on ? 'unlock' : 'lock'; paint(d); hf.announce(`${d.name}: ${words(d)}`); }
+  function level(d, v) { d.v = v; d.on = v > 0; paint(d); }
+
+  const bar = (d) => { const s = document.createElement('div'); s.className = 'dtl-slide'; s.tabIndex = 0; s.setAttribute('role', 'slider'); s.setAttribute('aria-label', `${d.slide}, ${d.name}`); s.setAttribute('aria-valuemin', 0); s.setAttribute('aria-valuemax', 100); s.innerHTML = '<i></i>'; slider(s, { min: 0, max: 100, step: 1, key: 5, get: () => d.on ? d.v : 0, set: (v) => level(d, v) }); return s; };
+  function paint(d) {
+    const li = d.el, on = d.on && !d.lost;
+    li.className = `dtl-tile${on ? ' is-on' : ''}${d.lost && !d.wait ? ' is-lost' : ''}${d.wait ? ' is-wait' : ''}`;
+    li.querySelector('.dtl-ic').innerHTML = svg(d.ic); li.querySelector('small').textContent = words(d);
+    li.querySelector('.dtl-main').setAttribute('aria-pressed', on);
+    root.querySelectorAll(`[data-bar="${d.id}"]`).forEach((s) => { const v = d.on ? d.v : 0; s.style.setProperty('--v', v); s.setAttribute('aria-valuenow', v); s.setAttribute('aria-valuetext', d.on ? v + '%' : 'Off'); });
+    if (open === d) { const p = sheet.querySelector('p'), b = sheet.querySelector('.is-main'); if (p) p.textContent = words(d); if (b) b.textContent = verb(d); sheet.classList.toggle('is-on', on); }
+  }
+  const verb = (d) => d.lost ? 'Try again' : ({ door: ['Lock', 'Unlock'], blind: ['Close', 'Open'], speaker: ['Pause', 'Play'] }[d.id] || ['Turn off', 'Turn on'])[d.on ? 0 : 1];
+  function draw() {
+    grid.classList.toggle('has-slide', slides);
+    grid.replaceChildren(...D.map((d) => {
+      const li = d.el = document.createElement('li'); li.style.setProperty('--k', `var(${d.k || '--c4'})`);
+      li.innerHTML = `<button type="button" class="dtl-main"><span class="dtl-ic"></span><b></b><small></small></button><button type="button" class="dtl-more" aria-label="More for ${d.name}">${svg('more')}</button>`;
+      li.querySelector('b').textContent = d.name;
+      const main = li.firstChild; let t = 0, held = false, from = null;
+      const drop = () => { clearTimeout(t); li.classList.remove('is-held'); };
+      main.onpointerdown = (e) => { if (e.button) return; held = false; from = [e.clientX, e.clientY]; li.classList.add('is-held'); t = setTimeout(() => { held = true; drop(); detail(d, main); }, 450); };
+      main.onpointermove = (e) => { if (from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 10) { drop(); } };
+      main.onpointerup = main.onpointercancel = main.onpointerleave = drop;
+      main.oncontextmenu = (e) => e.preventDefault();
+      main.onclick = (e) => { if (held && e.detail) { held = false; return; } toggle(d); };
+      li.lastChild.onclick = (e) => detail(d, e.currentTarget);
+      if (slides && d.slide) { const s = bar(d); s.dataset.bar = d.id; li.append(s); }
+      return li;
+    }));
+    D.forEach(paint);
+  }
+
+  function show(d, from, html) { open = d; back = from; sheet.innerHTML = `<h2 id="dtl-h" tabindex="-1"></h2><p></p>${html}`; sheet.querySelector('h2').textContent = d.name; $('shade').hidden = sheet.hidden = false; grid.parentNode.inert = true; }
+  function close() { if (!open) return; open = null; $('shade').hidden = sheet.hidden = true; grid.parentNode.inert = false; focus(back); }
+  function detail(d, from) {
+    show(d, from, '<div class="dtl-acts"><button type="button" class="is-main"></button><button type="button">Done</button></div>');
+    if (d.slide) { const s = bar(d); s.dataset.bar = d.id; s.style.setProperty('--k', `var(${d.k || '--c4'})`); sheet.querySelector('p').after(s); }
+    const [a, b] = sheet.querySelectorAll('.dtl-acts button'); a.onclick = () => toggle(d); b.onclick = close; paint(d); focus(sheet.querySelector('h2'));
+  }
+  /* A door is not opened by a stray tap. */
+  function ask(d) {
+    show(d, d.el.firstChild, '<div class="dtl-acts"><button type="button">Unlock</button><button type="button">Keep locked</button></div>');
+    sheet.querySelector('h2').textContent = 'Unlock the front door?'; sheet.querySelector('p').textContent = 'It is locked now.'; 
+    const [a, b] = sheet.querySelectorAll('button'); a.className = 'is-main'; a.onclick = () => { const x = open; close(); set(x); }; b.onclick = close; focus(sheet.querySelector('h2'));
+  }
+  /* Only a press that began on the shade closes: the finger that held the tile is still to be lifted. */
+  let shaded = false; $('shade').onpointerdown = () => { shaded = true; }; $('shade').onclick = () => { if (shaded) close(); shaded = false; };
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); else if (e.key === 'Tab' && open) { const f = [...sheet.querySelectorAll('button,[tabindex="0"]')], i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } } });
+  root.addEventListener('dtl-way', (e) => { slides = e.detail; draw(); });
+  draw();
+  if (hf.preview) { let i = 0; setInterval(() => { if (!hf.paused) set(D[[1, 0, 2, 1, 0, 2][i++ % 6]]); }, 1500); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="stand-in" role="group" aria-label="Kind of tile"><button type="button" aria-pressed="true">Tap tiles</button><button type="button" aria-pressed="false">With slider</button></div>
+<script>
+  document.querySelectorAll('.stand-in button').forEach((b, i, all) => { b.onclick = () => { all.forEach((x) => x.setAttribute('aria-pressed', x === b)); document.getElementById('dtl').dispatchEvent(new CustomEvent('dtl-way', { detail: i === 1 })); }; });
+</script>
+</body>
+</html>

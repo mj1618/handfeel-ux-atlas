@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page display panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; }
+  /* Only for this demo: what is being read. */
+  .demo-set { position: fixed; z-index: 1; left: 16px; top: 46px; }
+  .demo-set select { height: 44px; padding: 0 10px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--text); font-size: 15px; cursor: pointer; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .pdp { position: fixed; inset: 0; display: flex; flex-direction: column; color: var(--text); line-height: 1.35; }
+  .pdp [hidden] { display: none !important; }
+  .pdp button { border: 0; background: none; padding: 0; color: inherit; cursor: pointer; touch-action: manipulation; }
+  /* The page. Its colours are the reader's choice, so they do not come from the theme. */
+  .pdp-page { flex: 1; min-height: 0; overflow-y: auto; padding: 8px var(--pdp-edge) 60px; background: var(--pdp-bg); color: var(--pdp-ink); font: var(--pdp-size)/var(--pdp-line) var(--pdp-face); hyphens: auto; overflow-wrap: break-word; scrollbar-width: none; overflow-anchor: none; transition: background var(--dur-2), color var(--dur-2); } .pdp-page::-webkit-scrollbar { display: none; }
+  .pdp-top { flex: none; height: 98px; background: var(--pdp-bg); transition: background var(--dur-2); }
+  .pdp-page h1 { margin: 0 0 .8em; font: inherit; font-size: 1.4em; font-weight: 700; line-height: 1.2; } .pdp-page p { margin: 0 0 .9em; }
+  .pdp-page.is-fixed { padding: 8px 24px 60px; } .pdp-sheet { padding: 22px 18px; background: #fff; color: #1b1b1b; box-shadow: 0 0 0 1px #999; font: 8.5px/1.5 Georgia, serif; } .pdp-sheet h1 { font-size: 13px; }
+  .pdp .pdp-aa { position: absolute; right: 16px; top: 46px; min-width: 52px; height: 44px; border-radius: 12px; background: var(--surface-2); font-family: Georgia, serif; font-size: 21px; } .pdp-aa[aria-expanded=true] { box-shadow: inset 0 0 0 2px var(--accent); }
+
+  .pdp-panel { flex: none; padding: 14px 18px 26px; background: var(--surface); border-radius: 20px 20px 0 0; box-shadow: var(--shadow); }
+  .pdp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .pdp-tabs { display: flex; padding: 3px; border-radius: 13px; background: var(--surface-2); } .pdp .pdp-tabs button { min-height: 44px; padding: 0 14px; border-radius: 10px; font-weight: 600; } .pdp .pdp-tabs [aria-selected=true] { background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / .2); }
+  .pdp .pdp-l { min-height: 44px; padding: 0 4px; color: var(--accent); font-weight: 650; }
+  .pdp-row { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 52px; font-size: 15px; } .pdp-row > span:first-child { color: var(--text-muted); }
+  .pdp-size { display: flex; align-items: center; gap: 8px; } .pdp-slide { flex: 1; min-width: 0; width: 100%; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; touch-action: pan-y; }
+  .pdp .pdp-size button { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--surface-2); font-family: Georgia, serif; font-size: 16px; } .pdp .pdp-size button:last-child { font-size: 25px; }
+  .pdp-faces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .pdp .pdp-faces button { min-height: 44px; border-radius: 12px; background: var(--surface-2); font-size: 16px; }
+  .pdp-inks { display: flex; gap: 10px; } .pdp .pdp-inks button { width: 50px; height: 44px; border-radius: 12px; border: 1px solid var(--text-muted); font: 600 16px Georgia, serif; }
+  .pdp :is(.pdp-faces, .pdp-inks) [aria-checked=true] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+  .pdp-looks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 4px 2px 2px; } .pdp .pdp-look { display: grid; gap: 6px; font-size: 15px; font-weight: 600; text-align: center; } .pdp-look span { display: grid; align-content: start; height: 86px; overflow: hidden; border-radius: 14px; border: 1px solid var(--text-muted); font-weight: 400; text-align: left; } .pdp-look[aria-checked=true] span { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+  .pdp-no { margin: 0 0 14px; } .pdp-no b { display: block; font-size: 18px; } .pdp .pdp-zoom { width: 100%; min-height: 50px; border-radius: 14px; background: var(--accent); color: var(--on-accent); font-weight: 650; }
+  @media (prefers-reduced-motion: reduce) { .pdp-page, .pdp-top { transition: none; } }
+</style>
+
+<main class="pdp" id="pdp">
+  <div class="pdp-top"></div>
+  <article class="pdp-page" id="pdp-page" tabindex="0" aria-label="The page"></article>
+  <button type="button" class="pdp-aa" id="pdp-aa" aria-label="Text and page" aria-expanded="true" aria-controls="pdp-panel">Aa</button>
+  <section class="pdp-panel" id="pdp-panel" aria-label="Text and page"></section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('pdp-' + id);
+  const FACE = { book: ['Book', 'Georgia, "Times New Roman", serif'], plain: ['Plain', 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif'], wide: ['Wide', 'Verdana, "DejaVu Sans", Geneva, sans-serif'] };
+  const INK = { white: ['White', '#ffffff', '#1b1b1b'], cream: ['Cream', '#f6ecd8', '#3a2f20'], grey: ['Grey', '#d7dadc', '#1f2326'], night: ['Night', '#15171a', '#cdd1d5'] };
+  const SIZE = [14, 16, 18, 20, 23, 26, 30, 35], LINE = [1.25, 1.4, 1.55, 1.75, 2], EDGE = [12, 22, 34, 48, 64];
+  // size, typeface, line spacing, margins, page
+  const LOOKS = { Standard: [2, 'book', 2, 1, 'white'], Large: [5, 'book', 2, 0, 'white'], 'Easy to read': [4, 'wide', 3, 1, 'cream'], Calm: [2, 'book', 3, 3, 'cream'], Compact: [0, 'plain', 0, 0, 'grey'], Night: [3, 'plain', 2, 1, 'night'] };
+  const BOOK = ['The spare key', 'Marta had lived above the bakery for eleven years. She knew the hour by its smells: yeast at three, crust at five, and by seven the sweet note of buns that made the whole street walk slower.', 'So when she woke on Thursday and smelled nothing at all, she knew that something was wrong. She lay still and listened. No tins, no radio, no Joel singing the half of a song he remembered.', 'She put a coat over her nightdress and went down. The shutter was closed. Behind it a light was on, and the light moved.', '“Joel?” she said, and knocked with two fingers, the way you knock at a sickroom. The light went out.', 'There was a spare key. There had always been a spare key, under the third pot, where everybody in the street knew it was and nobody had ever needed it. She lifted the pot. She counted again from the left, and lifted the next one too.', 'Then she heard the bolt slide back from the inside, very slowly, as if the person who moved it hoped that she had already gone.', 'It was not Joel. It was a boy of about nine with flour to the elbows. “He showed me how,” the boy said. “But I cannot make it rise.”', 'Marta looked at the grey dough on the table, and at the clock, and at the boy. She took off her coat.'];
+  const PDF = ['Tenancy agreement', 'This agreement is made between the owner and the tenant for the flat on the second floor of 14 Mill Street, for twelve months from the first day of February.', 'The rent is due on the first working day of each month and is paid by bank transfer to the account named on page three. A receipt is sent on request.', 'The tenant keeps the flat in good order and reports faults within a week. The owner carries out repairs within a reasonable time and gives two days’ notice of a visit.', 'Either side may end the agreement with three months’ notice in writing. The deposit is returned within thirty days, less the cost of damage beyond ordinary wear.'];
+  let now = LOOKS.Standard.slice(), before = null, tab = 'own', open = true, fixed = false, big = false, mark = null, held = false;
+  const page = $('page');
+
+  function text(list) { page.innerHTML = `<h1>${list[0]}</h1>` + list.slice(1).map((p) => `<p>${p.split(/(?<=[.:?!”]) /).map((s) => `<span>${s}</span>`).join(' ')}</p>`).join(''); }
+  // The sentence at the top stays at the top, whatever changes below it.
+  const hold = () => { const t = page.getBoundingClientRect().top + 8; for (const s of page.querySelectorAll('h1, span')) { const r = s.getClientRects()[0]; if (r && r.top >= t - 6) return mark = [s, r.top]; } };
+  const keep = () => { if (!mark || !mark[0].isConnected || page.scrollTop < 4) return; held = true; page.scrollTop += mark[0].getClientRects()[0].top - mark[1]; };
+  page.addEventListener('scroll', () => { if (held) held = false; else hold(); });
+  function paint() {
+    const [s, f, l, e, i] = now, set = (k, v) => page.parentNode.style.setProperty('--pdp-' + k, v);
+    set('size', SIZE[s] + 'px'); set('face', FACE[f][1]); set('line', LINE[l]); set('edge', EDGE[e] + 'px'); set('bg', INK[i][1]); set('ink', INK[i][2]); keep();
+  }
+  const same = (a, b) => String(a) === String(b);
+  const slide = (k, name, at, max, words) => `<input class="pdp-slide" type="range" min="0" max="${max}" step="1" value="${at}" data-slide="${k}" aria-label="${name}" aria-valuetext="${words[at]}">`;
+  const WORDS = [SIZE.map((_, i) => `${i + 1} of ${SIZE.length}`), 0, ['Tight', 'Close', 'Normal', 'Open', 'Very open'], ['Very narrow', 'Narrow', 'Medium', 'Wide', 'Very wide']];
+  const chose = (list, k, body) => Object.keys(list).map((v) => `<button type="button" role="radio" aria-checked="${now[k] === v}" tabindex="${now[k] === v ? 0 : -1}" data-pick="${k},${v}" ${body(v)}</button>`).join('');
+  function panel() {
+    $('aa').setAttribute('aria-expanded', open); $('panel').hidden = !open; if (!open) return;
+    if (fixed) { $('panel').innerHTML = `<div class="pdp-no"><b>This file has fixed pages</b>Its text cannot be made larger by itself. You can zoom in on the page.</div><button type="button" class="pdp-zoom" data-do="zoom">${big ? 'Show the whole page' : 'Zoom in'}</button>`; return; }
+    const std = same(now, LOOKS.Standard);
+    $('panel').innerHTML = `<div class="pdp-head"><div class="pdp-tabs" role="tablist">${[['own', 'Adjust'], ['looks', 'Ready-made']].map(([k, t]) => `<button type="button" role="tab" aria-selected="${tab === k}" tabindex="${tab === k ? 0 : -1}" data-tab="${k}">${t}</button>`).join('')}</div>${std ? before ? '<button type="button" class="pdp-l" data-do="undo">Undo reset</button>' : '' : '<button type="button" class="pdp-l" data-do="reset">Reset</button>'}</div>`
+      + (tab === 'own' ? `<div class="pdp-row"><span>Size</span><div class="pdp-size"><button type="button" data-step="-1" aria-label="Smaller">A</button>${slide(0, 'Size', now[0], SIZE.length - 1, WORDS[0])}<button type="button" data-step="1" aria-label="Larger">A</button></div></div>
+        <div class="pdp-row"><span>Typeface</span><div class="pdp-faces" role="radiogroup" aria-label="Typeface">${chose(FACE, 1, (v) => `style='font-family:${FACE[v][1]}'>${FACE[v][0]}`)}</div></div>
+        <div class="pdp-row"><span>Lines</span>${slide(2, 'Space between lines', now[2], 4, WORDS[2])}</div><div class="pdp-row"><span>Margins</span>${slide(3, 'Margins', now[3], 4, WORDS[3])}</div>
+        <div class="pdp-row"><span>Page</span><div class="pdp-inks" role="radiogroup" aria-label="Page colour">${chose(INK, 4, (v) => `aria-label="${INK[v][0]}" style="background:${INK[v][1]};color:${INK[v][2]}">Aa`)}</div></div>`
+      : `<div class="pdp-looks" role="radiogroup" aria-label="Ready-made looks">${Object.entries(LOOKS).map(([n, v], i) => `<button type="button" class="pdp-look" role="radio" aria-checked="${same(v, now)}" tabindex="${same(v, now) || (!i && !Object.values(LOOKS).some((x) => same(x, now))) ? 0 : -1}" data-look="${n}"><span aria-hidden="true" style='background:${INK[v[4]][1]};color:${INK[v[4]][2]};font:${SIZE[v[0]] * .8}px/${LINE[v[2]] * .86} ${FACE[v[1]][1]};padding:9px ${EDGE[v[3]] / 4 + 5}px 0'>She knew the hour</span>${n}</button>`).join('')}</div>`);
+  }
+  const focus = (sel) => { if (!hf.preview) $('panel').querySelector(sel)?.focus({ preventScroll: true }); };
+  const put = (v, sel) => { before = null; now = v; paint(); panel(); focus(sel); };
+  const change = (k, v, sel) => { const n = now.slice(); n[k] = v; put(n, sel); };
+  const size = (d) => { const s = Math.max(0, Math.min(SIZE.length - 1, now[0] + d)); change(0, s, `[data-step="${d}"]`); hf.announce(`Size ${WORDS[0][s]}`); };
+
+  $('panel').addEventListener('input', (e) => { const k = +e.target.dataset.slide; change(k, +e.target.value); });
+  $('panel').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.step) size(+d.step); else if (d.pick) { const [k, v] = d.pick.split(','); change(+k, v, `[data-pick="${d.pick}"]`); } else if (d.look) put(LOOKS[d.look].slice(), `[data-look="${d.look}"]`); else if (d.tab) { tab = d.tab; panel(); focus(`[data-tab=${tab}]`); }
+    else if (d.do === 'reset') { const old = now; put(LOOKS.Standard.slice()); before = old; panel(); focus('[data-do=undo]'); hf.announce('Back to standard'); } else if (d.do === 'undo') put(before, '[data-do=reset]'); else if (d.do === 'zoom') { big = !big; zoom(); panel(); focus('[data-do=zoom]'); }
+  });
+  // Arrow keys move inside a group of choices
+  $('panel').addEventListener('keydown', (e) => { const g = e.target.closest('[role=radiogroup], [role=tablist]'), m = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!g || !m) return; e.preventDefault(); const all = [...g.querySelectorAll('button')]; all[(all.indexOf(e.target.closest('button')) + m + all.length) % all.length].click(); });
+  const toggle = (v) => { open = v; panel(); if (!hf.preview) $('aa').focus(); };
+  $('aa').onclick = () => toggle(!open); document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) toggle(false); });
+  const zoom = () => { const s = page.querySelector('.pdp-sheet'); s.style.fontSize = big ? '17px' : ''; s.style.width = big ? '640px' : ''; };
+
+  document.getElementById('pdp').set = (s) => {
+    fixed = s === 'pdf'; big = false; open = true; before = null; mark = null; page.classList.toggle('is-fixed', fixed); text(fixed ? PDF : BOOK); page.scrollTop = 0;
+    if (fixed) page.innerHTML = `<div class="pdp-sheet">${page.innerHTML}</div>`; paint(); panel(); if (!fixed) hold(); };
+  document.getElementById('pdp').set('book');
+  if (hf.preview) { change(0, 3); if (!hf.reducedMotion) { const loop = [() => change(0, 5), () => change(1, 'plain'), () => change(4, 'cream'), () => change(3, 2), () => { tab = 'looks'; panel(); }, () => put(LOOKS.Night.slice()), () => put(LOOKS.Standard.slice()), () => { tab = 'own'; change(0, 3); }]; let n = 0; setInterval(() => { if (!hf.paused) loop[n++ % 8](); }, 1500); } }
+})();
+</script>
+<!-- handfeel:component:end -->
+<label class="demo-set" id="set"><select aria-label="What is being read"><option value="book">Book</option><option value="pdf">PDF</option></select></label>
+<script>
+(() => { const s = document.getElementById('set'); if (hf.preview) return s.remove(); s.firstElementChild.onchange = (e) => document.getElementById('pdp').set(e.target.value); })();
+</script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabs at the top of a TV screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Only for this demo: choose between the ways. */
+  body { overflow: hidden; }
+  .demo-ways { position: fixed; right: 64px; bottom: 32px; z-index: 5; display: flex; gap: 4px; padding: 5px; border-radius: 14px; background: var(--bg); box-shadow: 0 0 0 1px var(--border); }
+  .demo-ways button { height: 50px; padding: 0 20px; border: 0; border-radius: 10px; background: none; color: var(--text-muted); font-size: 24px; cursor: pointer; white-space: nowrap; }
+  .demo-ways [aria-pressed=true] { background: var(--surface-2); color: var(--text); font-weight: 650; }
+  .demo-ways button:focus-visible { outline: 0; background: var(--accent); color: var(--on-accent); }
+  body:has(.demo-ways button:focus-visible) main { opacity: .55; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .ttt { position: relative; height: 100%; min-height: 720px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 24px; line-height: 30px; user-select: none; -webkit-user-select: none; }
+  .ttt [hidden] { display: none !important; }
+  .ttt button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; } .ttt button:focus-visible { outline: 0; }
+  .ttt-bar { position: absolute; z-index: 2; inset: 0 0 auto; height: 126px; background: var(--bg); }
+  .ttt-tabs { position: relative; display: flex; gap: 8px; height: 100%; padding: 32px 64px 0; overflow: auto hidden; scrollbar-width: none; } .ttt-tabs::-webkit-scrollbar { display: none; }
+  .ttt-bar.is-more::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 130px; background: linear-gradient(90deg, transparent, var(--bg)); pointer-events: none; }
+  /* One pill, two meanings that never look the same: coloured = the ring is here, grey with a line = this tab is open. */
+  .ttt-pill { position: absolute; left: 0; top: 32px; height: 64px; border-radius: 32px; background: var(--surface-2); transition: transform var(--dur-2) var(--ease-out), width var(--dur-2) var(--ease-out); }
+  .ttt-pill::after { content: ""; position: absolute; left: 28px; right: 28px; bottom: -12px; height: 6px; border-radius: 3px; background: var(--text); }
+  .ttt-tab { position: relative; flex: none; height: 64px; padding: 0 28px !important; border-radius: 32px; font-size: 30px !important; color: var(--text-muted) !important; white-space: nowrap; transition: background var(--dur-1); }
+  .ttt-tab[aria-selected=true] { color: var(--text) !important; font-weight: 700 !important; }
+  .ttt-tab.is-on { background: var(--accent); color: var(--on-accent) !important; }
+
+  .ttt-page { position: absolute; inset: 126px 0 0; overflow: hidden; } .ttt-in { transition: transform var(--dur-2) var(--ease-out); }
+  .ttt-in.is-new { animation: ttt-in 260ms var(--ease-out); } @keyframes ttt-in { from { opacity: 0; transform: translateX(calc(var(--from) * 70px)); } }
+  .ttt-in h2 { margin: 0; padding: 14px 64px 16px; font-size: 30px; line-height: 38px; font-weight: 650; }
+  .ttt-row { display: flex; align-items: flex-start; gap: 24px; height: 252px; padding: 6px 64px 0; }
+  .ttt-card { flex: none; width: 270px; padding: 0 !important; text-align: left; } .ttt-card span { display: block; height: 152px; margin-bottom: 14px; border-radius: 12px; overflow: hidden; background: var(--surface-2); } .ttt-card svg { display: block; width: 100%; height: 100%; }
+  .ttt-card b { font-weight: 600; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+  .ttt-card.is-on b { -webkit-line-clamp: 4; }
+  .ttt-card.is-on span { box-shadow: 0 0 0 5px var(--bg), 0 0 0 11px var(--accent); transform: scale(1.03); }
+  .ttt-msg { padding: 100px 64px 0; } .ttt-msg h2 { padding: 0 0 10px; font-size: 42px; line-height: 50px; } .ttt-msg p { margin: 0 0 30px; font-size: 28px; line-height: 36px; color: var(--text-muted); }
+  .ttt-btn { height: 74px; padding: 0 32px !important; border-radius: 14px; background: var(--surface-2) !important; font-size: 28px !important; font-weight: 650 !important; } .ttt-btn.is-on { background: var(--accent) !important; color: var(--on-accent) !important; }
+  .ttt-play { position: absolute; inset: 0; z-index: 6; } .ttt-play > svg { width: 100%; height: 100%; } .ttt-play div { position: absolute; left: 64px; right: 64px; bottom: 44px; padding: 22px 28px; border-radius: 18px; background: var(--bg); display: flex; justify-content: space-between; align-items: center; font-size: 32px; font-weight: 650; }
+  @media (prefers-reduced-motion: reduce) { .ttt * { transition: none !important; animation: none !important; } }
+</style>
+<main class="ttt" id="ttt">
+  <div class="ttt-bar" id="ttt-bar"><div class="ttt-tabs" id="ttt-tabs" role="tablist" aria-label="Sections"></div></div>
+  <section class="ttt-page" id="ttt-page" role="tabpanel"></section>
+  <section class="ttt-play" id="ttt-play" aria-label="Playing" hidden></section>
+</main>
+<script>
+(() => {
+  /* Film pictures: one drawing around a horizon at 0,0, so that it fits a wide card, a tall poster and the whole screen. */
+  let gid = 0;
+  const PAL = [['#1f3355', '#6f8fb5', '#48648a', '#1b2a44', '#0e1626', '#ffd98a'], ['#d9713f', '#f6c98a', '#a8565a', '#5c3350', '#2c1b33', '#fff0cf'], ['#5f9fc0', '#d5e9ea', '#5d93a6', '#2b6379', '#163b4c', '#fffbe8'], ['#2b2350', '#8a5a9a', '#5a3f7c', '#2f2352', '#170f2e', '#ffc7a0'], ['#3d7a68', '#cfe3b4', '#5b9a7c', '#28604f', '#12352d', '#fff3c4'], ['#7c8a96', '#cdd4d6', '#8494a0', '#47565f', '#20292f', '#ffe2a6']];
+  const each = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  function art(k, W, H) {
+    const [s1, s2, far, near, dark, lite] = PAL[k % PAL.length], g = 'g' + (++gid), box = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+    const hill = (y, a, c, p = 0) => `<path d="M-900 400V${y}${each(19, (i) => `Q${-850 + i * 100} ${y + (i % 2 ? a : -a) + p} ${-800 + i * 100} ${y}`)}V400z" fill="${c}"/>`;
+    const pine = (x, y, h, c) => `<path d="M${x} ${y - h}l${h * .22} ${h * .42}h-${h * .1}l${h * .2} ${h * .5}h-${h * .64}l${h * .2} -${h * .5}h-${h * .1}z" fill="${c}"/>`;
+    const man = (x, y, h, c) => `<circle cx="${x}" cy="${y - h * .88}" r="${h * .12}" fill="${c}"/><path d="M${x - h * .17} ${y}v-${h * .56}q0-${h * .18} ${h * .17}-${h * .18}t${h * .17} ${h * .18}v${h * .56}z" fill="${c}"/>`;
+    const S = [
+      () => each(7, (i) => `<path d="M${-480 + i * 150} 10l${90 + i % 3 * 14}-${100 + (i * 37) % 60} ${90 + i % 2 * 20} ${100 + (i * 37) % 60}z" fill="${i % 2 ? far : near}"/><path d="M${-480 + i * 150 + (90 + i % 3 * 14) * .72} ${10 - (100 + (i * 37) % 60) * .72}l${(90 + i % 3 * 14) * .28}-${(100 + (i * 37) % 60) * .28} 26 30-14 8-12-10-10 12z" fill="${lite}"/>`) + box(-900, 6, 1800, 400, near) + each(9, (i) => box(-300 + i * 71, 22 + i % 3 * 16, 44, 2.5, far)),
+      () => each(22, (i) => { const h = 50 + (i * 47) % 90, x = -480 + i * 44; return box(x, 20 - h, 38, h + 400, i % 3 ? near : dark) + each(8, (n) => (i + n) % 3 ? box(x + 6 + n % 2 * 15, 28 - h + (n >> 1) * 15, 8, 8, lite) : ''); }) + box(-900, 40, 1800, 400, dark),
+      () => box(-900, 0, 1800, 400, near) + each(12, (i) => box(-330 + i * 57, 14 + i % 4 * 15, 40, 2.5, far)) + `<path d="M-52 10h108l-18 26h-74z" fill="${dark}"/><path d="M4-96V4h-54z" fill="${lite}"/><path d="M10-80V4h42z" fill="${s2}"/>`,
+      () => hill(-6, 26, far) + hill(14, 14, near) + `<path d="M-14 8h28l110 400h-248z" fill="${dark}"/>` + each(4, (i) => box(-2 - i, 22 + i * 26, 4 + i * 2, 12 + i * 3, lite)) + `<path d="M-46 44q4-34 14-36h64q10 2 14 36v26h-92z" fill="#b8433a"/><path d="M-32 40l6-24h52l6 24z" fill="${s2}"/>` + box(-42, 48, 16, 8, lite) + box(26, 48, 16, 8, lite),
+      () => each(15, (i) => pine(-420 + i * 60, 14, 90 + (i * 31) % 50, far)) + hill(14, 6, near) + each(12, (i) => Math.abs(-440 + i * 80) > 80 ? pine(-440 + i * 80, 46, 130 + (i * 23) % 40, dark) : '') + `<path d="M-58 -10l58-40 58 40z" fill="${dark}"/>` + box(-46, -10, 92, 50, '#7a4a35') + box(-30, 2, 22, 20, lite) + box(12, -2, 20, 42, dark),
+      () => hill(8, 22, far) + hill(34, 10, near) + man(-26, 62, 118, dark) + man(34, 62, 104, '#7d2f3a') + box(-900, 60, 1800, 400, dark),
+      () => box(-900, 4, 1800, 400, near) + `<path d="M14-104L620-180v130z" fill="${lite}" opacity=".45"/><path d="M-80 30q90-44 180 0v300H-80z" fill="${dark}"/><path d="M-16 14l8-104h24l8 104z" fill="#f2efe8"/><path d="M-13-28h34l3 24h-40z" fill="#b8433a"/>` + box(-10, -110, 28, 20, lite) + `<path d="M-14-110l18-16 18 16z" fill="#b8433a"/>`,
+      () => hill(-10, 30, far) + each(14, (i) => `<path d="M${-460 + i * 70} 26h60v90h-12v-40a18 18 0 0 0-36 0v40h-12z" fill="${near}"/>`) + box(-900, 20, 1800, 10, near) + each(9, (i) => box(-420 + i * 72, -22, 68, 40, i === 5 ? dark : '#b8433a') + each(3, (n) => box(-413 + i * 72 + n * 20, -14, 14, 14, lite))) + box(-900, 112, 1800, 400, dark),
+      () => each(11, (i) => { const h = 74 + (i * 29) % 40, x = -430 + i * 78, c = ['#b8543f', '#d9a441', '#5f8a7a', '#cfc3ad', '#7b5f86'][i % 5]; return `<path d="M${x} 40V${40 - h}l38-26 38 26v${h}z" fill="${c}"/>` + each(4, (n) => box(x + 13 + n % 2 * 30, 52 - h + (n >> 1) * 32, 18, 22, (i + n) % 3 ? dark : lite)); }) + box(-900, 38, 1800, 400, near) + box(-900, 38, 1800, 5, dark),
+      () => each(60, (i) => `<circle cx="${-470 + i % 20 * 50 + (i % 3) * 9}" cy="${-52 + (i / 20 | 0) * 17}" r="7" fill="${[far, lite, '#b8433a', s2][(i * 7) % 4]}"/>`) + box(-900, 6, 1800, 400, '#3c8a4a') + each(6, (i) => box(-480 + i * 180, 6, 90, 400, '#4b9a57')) + box(-900, 24, 1800, 3, '#fff') + man(-40, 74, 92, '#b8433a') + man(52, 66, 84, '#24447a') + `<circle cx="4" cy="72" r="9" fill="#fff"/>`,
+    ];
+    return `<svg viewBox="${-W / 2} ${-H * .62} ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s1}"/><stop offset="1" stop-color="${s2}"/></linearGradient></defs><rect x="-900" y="${-H * .62}" width="1800" height="${H * .62 + 30}" fill="url(#${g})"/><circle cx="${70 - (k * 53) % 150}" cy="${-H * .4}" r="${15 + k % 3 * 4}" fill="${lite}"/>${S[k % 10]()}</svg>`;
+  }
+  const $ = (id) => document.getElementById('ttt-' + id), root = document.getElementById('ttt'), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const REST = 180;   // ms: a quick run along the tabs does not open every page on the way
+  const TABS = [
+    ['Home', ['Go on watching', [['Night Train', 7], ['The Winter House', 4], ['Harbour Street', 8], ['Two Brothers', 5]]], ['Popular today', [['City of Bridges', 1], ['Coast Road', 3], ['High Ground', 10], ['The Last Ferry', 2]]]],
+    ['Films', ['New films', [['The Last Ferry', 2], ['High Ground', 0], ['The Lighthouse Keeper’s Daughter and the Winter Storm of 1953', 6], ['Into the Forest', 14]]], ['Short films', [['Lost Luggage', 17], ['Snow in April', 10], ['Dinner at Eight', 18], ['Two Brothers', 15]]]],
+    ['Series', ['New episodes', [['Harbour Street', 8], ['The Station', 17], ['Neighbours by the Sea', 12], ['Night Shift', 11]]], ['Finished series', [['The Valley', 20], ['Old Road', 13], ['Family Rules', 5], ['Lighthouse 9', 16]]]],
+    ['Live TV', ['On now', [['Evening News, until 7:30', 11], ['Rovers v United, until 9:00', 9], ['World Weather, until 7:45', 20], ['Quiz Night, until 8:15', 15]]], ['Later today', [['Late Film, 10:15', 17], ['Travel by Train, 9:30', 27], ['Night Music, 11:00', 21], ['Farm Life, 9:00', 14]]]],
+    ['Sport', ['Tonight', [['Rovers v United', 9], ['Winter Games', 10], ['Sailing Cup', 2], ['Road Race', 3]]], ['Best moments', [['Cup final in 5 min', 19], ['Goals of the week', 29], ['Ski jump', 0], ['City run', 21]]]],
+    ['Kids', ['Favourites', [['The Clever Dog', 14], ['Little Boat', 22], ['Tom the Train', 27], ['Snow Friends', 30]]], ['Bedtime', [['The Quiet Forest', 4], ['Goodnight City', 21], ['Moon Boat', 12], ['The Tiny House', 18]]]],
+    ['Documentaries', ['New', [['Forests of the North', 4], ['The Old Railway', 7], ['Living by the Sea', 6], ['Mountain Year', 0]]], ['Short ones', [['How Boats Float', 32], ['A Street in Spring', 28], ['The Bridge', 37], ['Night Sky', 20]]]],
+    ['Music', ['Concerts', [['Live in the Harbour', 12], ['Songs for Two', 15], ['City Nights', 31], ['Road Songs', 13]]], ['To relax', [['Rain in the Forest', 14], ['Quiet Lake', 10], ['By the Sea', 22], ['Slow Train', 17]]]],
+    ['My list'],
+  ];
+  let way = 'focus', zone = 'tabs', ring = 0, open = -1, row = 0, wait = 0, sportFails = true, playing = false, was = null;
+  const cards = TABS.map(() => [0, 0]), ready = new Set(hf.preview ? [0, 1, 2, 3] : [0]), tabs = () => [...$('tabs').querySelectorAll('.ttt-tab')], x0 = () => cards[open];
+
+  function show(i, now) {   // open the page of tab i; it comes in from the side the ring came from
+    if (i === open) return; const from = i > open ? 1 : -1; open = i; row = 0;
+    tabs().forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; }); $('page').setAttribute('aria-label', TABS[i][0]);
+    const t = tabs()[i], p = $('tabs').firstElementChild; p.style.width = t.offsetWidth + 'px'; p.style.transform = `translateX(${t.offsetLeft}px)`;
+    paint(from, now);
+    if (!ready.has(i)) { const mine = i; setTimeout(() => { if (TABS[mine][0] === 'Sport' && sportFails) ready.delete(mine); else ready.add(mine); if (open === mine) { paint(0, true, !ready.has(mine)); if (zone === 'page') aim(); } }, 550); }
+  }
+  function paint(from, now, failed) {
+    const [name, ...rows] = TABS[open], msg = (h, p, b) => `<div class="ttt-msg"><h2>${h}</h2><p>${p}</p><button type="button" class="ttt-btn" tabindex="-1">${b}</button></div>`;
+    const html = failed ? msg('Sport did not load', 'The other tabs still work.', 'Try again') : !rows.length ? msg('Nothing on your list yet', 'Films and series that you save wait for you here.', 'Look at films')
+      : (ready.has(open) ? rows : rows.map(([h, c]) => [h, c.map(() => null)])).map(([h, c]) => `<h2>${h}</h2><div class="ttt-row">${c.map((v) => v ? `<button type="button" class="ttt-card" tabindex="-1"><span>${art(v[1], 320, 180)}</span><b>${v[0]}</b></button>` : '<div class="ttt-card"><span></span></div>').join('')}</div>`).join('');
+    $('page').innerHTML = `<div class="ttt-in${now ? '' : ' is-new'}" style="--from:${from}">${html}</div>`;
+    $('page').querySelectorAll('.ttt-row').forEach((r, y) => r.querySelectorAll('button').forEach((b, c) => { b.onclick = () => { zone = 'page'; row = y; x0()[y] = c; play(rows[y][1][c]); }; }));
+    const b = $('page').querySelector('.ttt-btn'); if (b) b.onclick = () => { if (failed) { sportFails = false; const i = open; open = -1; show(i, true); zone = 'page'; aim(); } else { ring = 1; zone = 'tabs'; show(1); aim(); } };
+  }
+  function play([t, k]) { was = document.activeElement; playing = true; $('play').hidden = false; $('play').innerHTML = `${art(k, 420, 236)}<div><span>${t}</span><button type="button" class="ttt-btn">Stop</button></div>`; $('play').querySelector('button').onclick = stop; hf.announce('Playing ' + t); aim(); }
+  function stop() { playing = false; $('play').hidden = true; aim(); }
+  const spot = () => playing ? $('play').querySelector('button') : zone === 'tabs' ? tabs()[ring] : $('page').querySelector('.ttt-btn') || $('page').querySelectorAll('.ttt-row')[row]?.children[x0()[row]];
+  function aim() {
+    root.querySelectorAll('.is-on').forEach((n) => n.classList.remove('is-on')); const el = spot(); if (!el) return; el.classList.add('is-on');
+    $('bar').inert = $('page').inert = playing; const box = $('tabs'), t = tabs()[ring];
+    if (zone === 'tabs') { box.scrollTo({ left: clamp(box.scrollLeft, t.offsetLeft + t.offsetWidth + 190 - box.clientWidth, t.offsetLeft - 190), behavior: hf.reducedMotion || hf.preview ? 'auto' : 'smooth' }); }
+    const inn = $('page').firstElementChild; if (inn) inn.style.transform = zone === 'page' && row ? `translateY(-320px)` : '';
+    if (!hf.preview && document.activeElement !== el) el.focus({ preventScroll: true });
+  }
+  function goTab(i) { ring = clamp(i, 0, TABS.length - 1); zone = 'tabs'; clearTimeout(wait); if (way === 'focus') wait = setTimeout(() => show(ring), REST); aim(); }
+
+  $('tabs').innerHTML = '<i class="ttt-pill" aria-hidden="true"></i>' + TABS.map(([t]) => `<button type="button" class="ttt-tab" role="tab" aria-selected="false" tabindex="-1">${t}</button>`).join('');
+  tabs().forEach((t, i) => { t.setAttribute('aria-controls', 'ttt-page'); t.onclick = () => { ring = i; zone = 'tabs'; clearTimeout(wait); show(i); aim(); }; });
+  const fade = () => { const b = $('tabs'); $('bar').classList.toggle('is-more', b.scrollLeft + b.clientWidth < b.scrollWidth - 8); }; $('tabs').addEventListener('scroll', fade); fade();
+
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || document.activeElement?.closest('.demo-ways')) return;
+    const k = e.key; if (!/^(Arrow|Enter$|Escape$| $)/.test(k)) return; e.preventDefault(); const x = k === 'ArrowRight' ? 1 : k === 'ArrowLeft' ? -1 : 0;
+    if (k === 'Enter' || k === ' ') { if (!e.repeat) spot()?.click(); return; }
+    if (playing) { if (k === 'Escape') stop(); return; }
+    if (zone === 'tabs') {
+      if (x) return goTab(ring + x);
+      if (k === 'ArrowDown') { clearTimeout(wait); if (way === 'focus') show(ring); ring = open; zone = 'page'; row = 0; return aim(); }   // straight into the page that is open
+      if (k === 'Escape') return ring !== open ? goTab(open) : goTab(0);
+      return;
+    }
+    const rows = $('page').querySelectorAll('.ttt-row').length;
+    if (k === 'Escape') { zone = 'tabs'; ring = open; return aim(); }                              // Back: the tabs, from anywhere
+    if (k === 'ArrowUp') { if (row) row--; else { zone = 'tabs'; ring = open; } return aim(); }    // Up: the tab that is open, not the nearest one
+    if (k === 'ArrowDown') { if (row < rows - 1) { row++; return aim(); } return root.dispatchEvent(new CustomEvent('edge')); }
+    if (x && rows) { x0()[row] = clamp(x0()[row] + x, 0, 3); aim(); }
+  });
+  root.enter = () => { document.activeElement?.blur(); aim(); };
+  root.show = (w) => { way = w; if (playing) stop(); zone = 'tabs'; ring = 0; show(0); aim(); document.querySelector('.demo-ways [data-w=' + w + ']')?.focus(); };
+  show(hf.preview ? 1 : 0, true); ring = open; aim();
+  if (hf.preview) { let i = 1, d = 1; setInterval(() => { if (hf.paused) return; if (i === 3) d = -1; if (i === 1) d = 1; i += d; goTab(i); }, 2400); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="demo-ways" role="group" aria-label="When a tab opens" id="ways" data-for="ttt"><button type="button" data-w="focus" aria-pressed="true">Opens as you move</button><button type="button" data-w="press" aria-pressed="false">Opens with OK</button></div>
+<script>
+(() => {   // the demo switch: arrows at the edge of the component reach it, and lead back
+  const box = document.getElementById('ways'), root = document.getElementById(box.dataset.for), all = [...box.querySelectorAll('button')];
+  if (hf.preview) { box.remove(); return; }
+  all.forEach((b) => { b.onclick = () => { all.forEach((o) => o.setAttribute('aria-pressed', o === b)); root.show(b.dataset.w); }; });
+  root.addEventListener('edge', () => all.find((b) => b.getAttribute('aria-pressed') === 'true').focus());
+  addEventListener('keydown', (e) => {
+    const i = all.indexOf(document.activeElement); if (i < 0) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); e.stopImmediatePropagation(); all[Math.max(0, Math.min(all.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1)))].focus(); }
+    else if (/^(ArrowUp|ArrowDown|Escape)$/.test(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); root.enter(); }
+    else if (e.key === 'Enter' || e.key === ' ') e.stopImmediatePropagation();
+  }, true);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App notification channels</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; }
+  /* Only for this demo: which app is open. */
+  .demo-set { position: fixed; z-index: 1; right: 16px; top: 46px; }
+  .demo-set select { height: 44px; max-width: 170px; padding: 0 10px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--text); font-size: 15px; cursor: pointer; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .anc { position: fixed; inset: 0; overflow-y: auto; padding: 104px 16px 40px; background: var(--bg); color: var(--text); line-height: 1.35; scrollbar-width: none; } .anc::-webkit-scrollbar { display: none; }
+  .anc [hidden] { display: none !important; }
+  .anc button { border: 0; background: none; padding: 0; color: inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
+  .anc-app { display: flex; align-items: center; gap: 14px; margin: 0 4px 18px; } .anc-app h1 { margin: 0; font-size: 26px; line-height: 1.15; letter-spacing: -.02em; overflow-wrap: anywhere; } .anc-app p { margin: 2px 0 0; color: var(--text-muted); }
+  .anc-logo { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: var(--accent); color: var(--on-accent); font-size: 26px; font-weight: 700; }
+  .anc-all { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 72px; padding: 12px 18px !important; border-radius: 24px; background: color-mix(in srgb, var(--accent) 14%, var(--surface)) !important; font-size: 18px; font-weight: 650; } .anc-all > span:first-child { flex: 1; } .anc-all[aria-checked=false] { background: var(--surface-2) !important; }
+  .anc h2 { margin: 24px 18px 8px; font-size: 15px; font-weight: 650; color: var(--text-muted); }
+  .anc-group { border-radius: 24px; background: var(--surface); overflow: hidden; }
+  .anc-kind + .anc-kind { border-top: 1px solid var(--border); }
+  .anc-row { display: flex; align-items: stretch; }
+  .anc-name { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; min-height: 68px; padding: 11px 4px 11px 18px !important; } .anc-name > span { flex: 1; min-width: 0; } .anc-name > svg { margin-right: 10px; color: var(--text-muted); transition: transform var(--dur-2); } .anc-name[aria-expanded=true] > svg { transform: rotate(180deg); } .anc-name b { display: block; font-size: 17px; font-weight: 600; overflow-wrap: anywhere; } .anc-name small { display: flex; align-items: center; gap: 6px; margin-top: 1px; font-size: 15px; color: var(--text-muted); }
+  .anc svg { flex: none; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .anc-flip { flex: none; display: grid; place-items: center; width: 84px; position: relative; } .anc-flip::before { content: ''; position: absolute; left: 0; top: 18px; bottom: 18px; width: 1px; background: var(--border); }
+  .anc-sw { flex: none; display: block; position: relative; width: 52px; height: 32px; border-radius: 16px; border: 2px solid var(--text-muted); } .anc-sw::after { content: ''; position: absolute; left: 6px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--text-muted); transition: transform var(--dur-2) var(--ease-out); }
+  [aria-checked=true] > .anc-sw { background: var(--accent); border-color: var(--accent); } [aria-checked=true] > .anc-sw::after { background: var(--on-accent); transform: translateX(20px) scale(1.4); }
+  .anc-more { padding: 0 18px 18px; } .anc-more p { margin: 14px 0 0; font-size: 15px; color: var(--text-muted); overflow-wrap: anywhere; } .anc-more p b { display: block; color: var(--text); font-weight: 600; }
+  .anc-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .anc-way { display: flex; flex-direction: column; justify-content: flex-start; min-height: 92px; padding: 12px 14px !important; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--text-muted); font-weight: 600; } .anc-way svg { display: block; width: 22px; height: 22px; margin-bottom: 5px; } .anc-way small { display: block; font-size: 14px; font-weight: 400; color: var(--text-muted); }
+  .anc-way[aria-checked=true] { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); box-shadow: inset 0 0 0 2px var(--accent); } .anc-way[aria-checked=true] svg { color: var(--accent); }
+  .anc-none { margin: 22px 18px; color: var(--text-muted); } .anc-none b { display: block; color: var(--text); font-size: 18px; }
+  .anc-find { display: block; width: 100%; height: 50px; margin-top: 18px; padding: 0 18px; border: 1px solid var(--text-muted); border-radius: 25px; background: var(--surface); }
+  .anc-group :focus-visible { outline-offset: -3px; border-radius: 18px; }
+  @media (prefers-reduced-motion: reduce) { .anc-sw::after, .anc-name > svg { transition: none; } }
+</style>
+
+<main class="anc" id="anc">
+  <header class="anc-app"><span class="anc-logo" id="anc-logo" aria-hidden="true"></span><div><h1 id="anc-title"></h1><p>Notifications</p></div></header>
+  <button type="button" class="anc-all" id="anc-all" role="switch" aria-checked="true"><span>Allow notifications</span><span class="anc-sw"></span></button>
+  <input class="anc-find" id="anc-find" type="search" aria-label="Find a kind of notification" placeholder="Find a kind" hidden>
+  <div id="anc-list"></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('anc-' + id);
+  const DOWN = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>', BELL = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8.500a5 5 0 0 1 10 0c0 4 1.500 5 1.500 5h-13S5 12.500 5 8.500zM8.500 16.500h3"/></svg>', QUIET = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h7"/></svg>';
+  // [name, on, sound, how many last week, the last one, what you miss when it is off]
+  const shop = () => ({ name: 'Fennel Market', groups: [
+    ['Your orders', [['Delivery updates', 1, 1, 3, 'Your order is 4 stops away', 'You will not hear when the driver is close.'], ['Changes to an order', 1, 1, 1, 'Oat milk is sold out. Choose another?', 'You will not hear when something is sold out.'], ['Receipts and refunds', 1, 0, 2, 'Receipt for $64.20', '']]],
+    ['Your account', [['Sign-ins', 1, 1, 0, '', 'You will not hear when somebody signs in as you.']]],
+    ['News from the shop', [['Offers', 1, 1, 9, 'Two for one on pasta until Sunday', ''], ['Recipes', 0, 0, 2, 'Five dinners with leeks', '']]]] });
+  const fresh = () => { const a = shop(); a.groups.forEach((g) => g[1].forEach((k) => { k[3] = 0; k[4] = ''; })); return a; };
+  const one = () => ({ name: 'Torch', groups: [['', [['All notifications', 1, 0, 1, 'The torch has been on for an hour', '']]]] });
+  const many = () => ({ name: 'Team Chat', groups: [['Direct', [['Messages to me', 1, 1, 41, 'Priya: can you look at this?', ''], ['When my name is mentioned', 1, 1, 12, '@you in Invoices', '']]], ['Channels', ['Announcements', 'Invoices', 'Design', 'Support questions from customers in Australia, New Zealand and the Pacific', 'Sales', 'Lunch', 'New starters', 'Office keys', 'Releases', 'Holidays', 'Hiring', 'Bookkeeping', 'Suppliers', 'Returns', 'Warehouse', 'Phones', 'Training', 'Events', 'Photos', 'Ideas'].map((n, i) => [n, +(i < 4), 0, (i * 7) % 23, 'New message in ' + n, ''])]] });
+  const APPS = { shop, fresh, one, many };
+  let app, allow = true, open = -1, find = '';
+
+  const count = (n) => n ? `${n} last week` : 'none last week';
+  const kinds = () => app.groups.flatMap((g) => g[1]);
+  const line = (k) => k[1] ? `${k[2] ? BELL + 'With sound' : QUIET + 'Quietly'}, ${count(k[3])}` : `Off, ${count(k[3])}`;
+  function draw() {
+    $('title').textContent = app.name; $('logo').textContent = app.name[0]; $('all').setAttribute('aria-checked', allow);
+    const all = kinds(), n = all.length; $('find').hidden = !allow || n < 12;
+    if (!allow) { $('list').innerHTML = `<p class="anc-none"><b>Nothing arrives from ${app.name}</b>${n > 1 ? 'Turn it on again and your choices are as you left them.' : ''}</p>`; return; }
+    const html = app.groups.map(([title, list]) => {
+      const rows = list.filter((k) => k[0].toLowerCase().includes(find)).map((k) => { const i = all.indexOf(k), o = i === open; return `<div class="anc-kind"><div class="anc-row"><button type="button" class="anc-name" data-open="${i}" aria-expanded="${o}"><span><b>${k[0]}</b><small>${line(k)}</small></span>${DOWN}</button><button type="button" class="anc-flip" role="switch" aria-checked="${!!k[1]}" aria-label="${k[0]}" data-flip="${i}"><span class="anc-sw"></span></button></div>${o ? more(k, i) : ''}</div>`; }).join('');
+      return rows && (title ? `<h2>${title}</h2>` : '<h2></h2>') + `<div class="anc-group">${rows}</div>`;
+    }).join('');
+    $('list').innerHTML = html || '<p class="anc-none"><b>No kind has that name</b>Try a shorter word.</p>';
+  }
+  const more = (k, i) => `<div class="anc-more">${k[1] ? `<div class="anc-two" role="radiogroup" aria-label="How ${k[0]} arrive">${[['With sound', 'Shows at the top at once', BELL, 1], ['Quietly', 'Waits in the list', QUIET, 0]].map(([t, s, ic, v]) => `<button type="button" class="anc-way" role="radio" aria-checked="${!!k[2] === !!v}" tabindex="${!!k[2] === !!v ? 0 : -1}" data-way="${i},${v}">${ic}${t}<small>${s}</small></button>`).join('')}</div>` : k[5] ? `<p>${k[5]}</p>` : ''}<p>${k[4] ? `The last one<b>${k[4]}</b>` : 'This kind has not sent anything yet.'}</p></div>`;
+  const again = (sel) => { if (!hf.preview) $('list').querySelector(sel)?.focus({ preventScroll: true }); };
+  const flip = (i) => { const k = kinds()[i]; k[1] = +!k[1]; if (!k[1] && k[5]) open = i; draw(); again(`[data-flip="${i}"]`); hf.announce(k[1] ? `${k[0]} on` : `${k[0]} off. ${k[5]}`); };
+  const show = (i) => { open = open === i ? -1 : i; draw(); again(`[data-open="${i}"]`); };
+  const way = (i, v) => { kinds()[i][2] = v; draw(); again(`[data-way="${i},${v}"]`); };
+
+  $('list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.flip) flip(+b.dataset.flip); else if (b.dataset.open) show(+b.dataset.open); else if (b.dataset.way) way(...b.dataset.way.split(',').map(Number)); });
+  $('list').addEventListener('keydown', (e) => { const w = e.target.dataset.way; if (w && e.key.startsWith('Arrow')) { e.preventDefault(); const [i, v] = w.split(',').map(Number); way(i, 1 - v); } });
+  $('all').onclick = () => { allow = !allow; draw(); hf.announce(allow ? 'Notifications on' : `Nothing arrives from ${app.name}`); };
+  $('find').oninput = (e) => { find = e.target.value.trim().toLowerCase(); open = -1; draw(); };
+
+  document.getElementById('anc').set = (s) => { app = APPS[s](); allow = true; open = -1; find = $('find').value = ''; draw(); };
+  app = shop(); draw();
+  if (hf.preview) { show(0); if (!hf.reducedMotion) { const loop = [() => way(0, 0), () => flip(4), () => way(0, 1), () => flip(4)]; let n = 0; setInterval(() => { if (!hf.paused) loop[n++ % 4](); }, 1800); } }
+})();
+</script>
+<!-- handfeel:component:end -->
+<label class="demo-set" id="set"><select aria-label="Which app is shown"><option value="shop">Shop app</option><option value="fresh">New app</option><option value="one">One kind only</option><option value="many">Many kinds</option></select></label>
+<script>
+(() => { const s = document.getElementById('set'); if (hf.preview) return s.remove(); s.firstElementChild.onchange = (e) => document.getElementById('anc').set(e.target.value); })();
+</script>
+</body>
+</html>

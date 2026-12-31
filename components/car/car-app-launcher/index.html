@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car app launcher</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .ways { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { min-width: 0; min-height: 60px; padding: 0 4px; border: 0; background: none; color: var(--text-muted); font: 600 18px/22px var(--font-ui); cursor: pointer; }
+  .ways button[aria-pressed=true] { color: var(--text); box-shadow: inset 0 4px var(--text); background: var(--surface); }
+  .ways button:focus-visible { outline-offset: -5px; }
+  html[data-preview] .ways { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cal { flex: 1; min-height: 0; position: relative; container: cal / size; overflow: hidden; background: var(--bg); color: var(--text); font: 24px/30px var(--font-ui); user-select: none; -webkit-user-select: none; }
+  .cal [hidden] { display: none !important; }
+  .cal button { border: 0; margin: 0; padding: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+  .cal button:focus-visible { outline: 5px solid var(--text); outline-offset: 0; }
+  .cal-view { position: absolute; inset: 0; overflow: hidden; touch-action: pan-y; }
+  .cal-row { height: 100%; display: flex; transition: transform var(--dur-3) var(--ease-out); } .cal-row.is-held { transition: none; }
+  .cal-page { flex: none; width: 100%; height: 100%; display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr)); gap: 8px; padding: 24px 28px 84px; }
+  .cal-app { min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; border-radius: 26px; font-weight: 600; touch-action: pan-y; }
+  .cal-icon { flex: none; width: 124px; height: 124px; border-radius: 30px; display: grid; place-items: center; background: var(--k); color: var(--surface); position: relative; } .cal-icon svg { width: 72px; height: 72px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .cal-app:active .cal-icon { transform: scale(.95); }
+  .cal-app span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cal-nav { position: absolute; left: 0; right: 0; bottom: 6px; display: flex; justify-content: center; align-items: center; gap: 26px; pointer-events: none; }
+  .cal .cal-nav button { pointer-events: auto; width: 116px; height: 68px; border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); display: grid; place-items: center; } .cal-nav button:disabled { opacity: .3; } .cal-nav svg { width: 38px; height: 38px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cal-dots { display: flex; gap: 16px; } .cal-dots i { width: 16px; height: 16px; border-radius: 50%; background: var(--border); box-shadow: inset 0 0 0 2px var(--text-muted); } .cal-dots i.is-on { background: var(--text); box-shadow: none; }
+  /* One list: the grid goes on below the edge, so the third row is cut in half on purpose. */
+  .cal[data-look=list] .cal-view, .cal[data-look=recent] .cal-view { overflow-y: auto; scrollbar-width: none; } .cal[data-look=list] .cal-row, .cal[data-look=recent] .cal-row { display: block; height: auto; }
+  .cal[data-look=list] .cal-page, .cal[data-look=recent] .cal-page { height: auto; grid-template-rows: none; grid-auto-rows: 210px; padding: 20px 28px; }
+  .cal[data-look=list] .cal-nav, .cal[data-look=recent] .cal-nav { display: none; }
+  .cal h2 { margin: 0; padding: 20px 40px 0; font-size: 26px; line-height: 32px; font-weight: 700; } .cal[data-look=recent] .cal-page { padding-top: 8px; padding-bottom: 8px; }
+  .cal-open { position: absolute; inset: 0; background: var(--bg); display: grid; place-content: center; justify-items: center; gap: 20px; text-align: center; } .cal-open b { font-size: 46px; line-height: 52px; } .cal-open .cal-icon { width: 168px; height: 168px; border-radius: 40px; } .cal-open .cal-icon svg { width: 98px; height: 98px; }
+  .cal .cal-back { position: absolute; left: 24px; top: 24px; min-width: 190px; height: 84px; border-radius: 22px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 26px; font-weight: 700; } .cal-back svg { width: 36px; height: 36px; fill: currentColor; }
+  @media (prefers-reduced-motion: no-preference) { .cal-open { animation: cal-in var(--dur-2) var(--ease-out); } @keyframes cal-in { from { opacity: 0; transform: scale(.94); } } }
+  @media (prefers-reduced-motion: reduce) { .cal-row { transition: none; } }
+  @container cal (max-width: 700px) { .cal-page { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); } }
+  @container cal (max-height: 460px) and (min-width: 701px) { .cal-icon { width: 96px; height: 96px; border-radius: 24px; } .cal-icon svg { width: 56px; height: 56px; } }
+</style>
+<main class="cal" id="cal" data-look="pages" aria-label="Apps">
+  <div class="cal-view" id="cal-view"><div class="cal-row" id="cal-row"></div></div>
+  <div class="cal-nav" id="cal-nav"><button type="button" data-p="-1" aria-label="Page before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="cal-dots" id="cal-dots" role="img"></div><button type="button" data-p="1" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <section class="cal-open" id="cal-open" hidden></section>
+</main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById('cal-' + i), app = document.getElementById('cal');
+  /* Name, colour, drawing. In the order the driver put them in. */
+  const APPS = [['Maps', 'c6', '<path d="M12 21s7-6.500 7-11.500a7 7 0 0 0-14 0C5 14.500 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>'], ['Phone', 'good', '<path d="M6 3.500 9 4l1.500 4-2 1.800a12 12 0 0 0 5.700 5.700l1.800-2L20 15l.500 3c.200 1.200-.800 2.500-2 2.500C10.500 20.500 3.500 13.500 3.500 5.500c0-1.200 1.300-2.200 2.500-2z"/>'], ['Music', 'c5', '<path d="M9 18V5l10-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>'], ['Messages', 'c1', '<path d="M4 5h16v11H11l-5 4v-4H4z"/>'], ['Calendar', 'c2', '<path d="M4 6h16v14H4zM4 10.500h16M8 3.500V7M16 3.500V7"/>'], ['Podcasts', 'c3', '<path d="M12 14v7"/><circle cx="12" cy="11" r="2.500"/><path d="M7.500 15.500a6.300 6.300 0 1 1 9 0M4.500 18a10.300 10.300 0 1 1 15 0"/>'], ['Radio', 'c4', '<path d="M4 9h16v11H4zM7 9l10-5"/><circle cx="9" cy="14.500" r="2.500"/><path d="M14.500 13h2.500M14.500 16h2.500"/>'], ['Settings', 'text-muted', '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'],
+    ['Charging', 'good', '<path d="M13 3 6 13.500h5L10 21l8-11h-5.500z"/>'], ['Parking', 'c1', '<path d="M8 20V4h5.500a4.500 4.500 0 0 1 0 9H8"/>'], ['Weather', 'c4', '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/>'], ['Audiobooks', 'c2', '<path d="M12 6.500C10 5 7 4.500 4 5v13c3-.500 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.500-6 0-8 1.500zM12 6.500v13"/>'], ['News', 'c3', '<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7.500 9h6M7.500 12.500h6M7.500 16h4"/>'], ['Contacts', 'c6', '<circle cx="12" cy="8" r="4"/><path d="M4.500 20c.800-4 3.800-6 7.500-6s6.700 2 7.500 6"/>'], ['Garage', 'text-muted', '<path d="M3 20V9l9-5 9 5v11M7 20v-8h10v8M7 16h10"/>']].map(([name, k, d]) => ({ name, k, d }));
+  let page = 0, opened = null, recent = ['Podcasts', 'Maps', 'Phone', 'Parking'], from = null;
+  const icon = (a) => `<div class="cal-icon" style="--k:var(--${a.k})"><svg viewBox="0 0 24 24" aria-hidden="true">${a.d}</svg></div>`, tile = (a) => `<button type="button" class="cal-app" data-app="${a.name}">${icon(a)}<span>${a.name}</span></button>`;
+  const by = (n) => APPS.find((a) => a.name === n), PAGES = Math.ceil(APPS.length / 8), look = () => app.dataset.look;
+  function build() {
+    const az = [...APPS].sort((a, b) => a.name.localeCompare(b.name));
+    $('row').innerHTML = look() === 'pages' ? Array.from({ length: PAGES }, (_, i) => `<div class="cal-page" data-n="${i}">${APPS.slice(i * 8, i * 8 + 8).map(tile).join('')}</div>`).join('') : look() === 'list' ? `<div class="cal-page">${az.map(tile).join('')}</div>` : `<h2>Used last</h2><div class="cal-page">${recent.map(by).map(tile).join('')}</div><h2>All others</h2><div class="cal-page">${az.filter((a) => !recent.includes(a.name)).map(tile).join('')}</div>`;
+    $('view').scrollTop = 0; place();
+  }
+  function place(dx = 0) {
+    const pages = look() === 'pages'; $('row').style.transform = pages ? `translateX(calc(${-100 * page}% + ${dx}px))` : '';
+    if (!pages) return;
+    $('row').querySelectorAll('.cal-page').forEach((p, i) => { p.inert = i !== page; });
+    $('dots').innerHTML = Array.from({ length: PAGES }, (_, i) => `<i${i === page ? ' class="is-on"' : ''}></i>`).join(''); $('dots').setAttribute('aria-label', `Page ${page + 1} of ${PAGES}`);
+    $('nav').querySelectorAll('button').forEach((b) => { b.disabled = !APPS[(page + +b.dataset.p) * 8]; });
+  }
+  function turn(d, say = true) { const n = Math.max(0, Math.min(PAGES - 1, page + d)); if (n !== page) { page = n; if (say) hf.announce(`Page ${n + 1} of ${PAGES}`); } place(); }
+  function open(name) {
+    const a = by(name); if (!a) return; opened = a; $('open').innerHTML = `<button type="button" class="cal-back" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>All apps</button>${icon(a)}<b>${a.name}</b>`;
+    $('open').hidden = false; $('view').inert = $('nav').inert = true; hf.announce(`${name} is open`); focusSoft($('open').querySelector('button'));
+  }
+  function back() {
+    if (!opened) return; const n = opened.name; recent = [n, ...recent.filter((x) => x !== n)].slice(0, 4); opened = null; $('open').hidden = true; $('view').inert = $('nav').inert = false;
+    if (look() === 'recent') build(); hf.announce('All apps'); focusSoft(app.querySelector(`[data-app="${n}"]`));
+  }
+  let dragged = false, last = 0;
+  app.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || dragged) return; if (b.dataset.p) return turn(+b.dataset.p); if (e.timeStamp - last < 400) return; last = e.timeStamp; if (b.dataset.app) open(b.dataset.app); else back(); });
+  /* A finger can also push the page aside. */
+  let held = null;
+  $('view').addEventListener('pointerdown', (e) => { dragged = false; if (look() === 'pages' && !opened && e.button === 0) held = { id: e.pointerId, x: e.clientX, dx: 0 }; });
+  $('view').addEventListener('pointermove', (e) => { if (!held || e.pointerId !== held.id) return; held.dx = e.clientX - held.x; if (!dragged && Math.abs(held.dx) > 14) { dragged = true; $('view').setPointerCapture(e.pointerId); $('row').classList.add('is-held'); } if (dragged) { const edge = page === 0 && held.dx > 0 || page === PAGES - 1 && held.dx < 0; place(edge ? held.dx / 4 : held.dx); } });
+  const drop = (e) => { if (!held || e.pointerId !== held.id) return; const dx = held.dx; held = null; $('row').classList.remove('is-held'); if (dragged) { turn(e.type === 'pointerup' && Math.abs(dx) > 90 ? -Math.sign(dx) : 0); setTimeout(() => { dragged = false; }, 0); } };
+  $('view').addEventListener('pointerup', drop); $('view').addEventListener('pointercancel', drop);
+  /* Knob or arrow keys go from button to button. Enter presses. */
+  let knob = false, turned = 0;
+  const stops = () => [...app.querySelectorAll('button')].filter((b) => b.offsetParent && !b.disabled && b.tabIndex >= 0);
+  function move(d) { knob = true; const all = stops(), i = all.indexOf(document.activeElement); all[i < 0 ? 0 : Math.max(0, Math.min(all.length - 1, i + d))]?.focus({ preventScroll: true, focusVisible: true }); }
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY || e.deltaX; if (Math.abs(turned) >= 40) { move(Math.sign(turned)); turned = 0; } }, { passive: false });
+  addEventListener('pointerdown', () => { knob = false; }, true);
+  addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === 'Enter' || e.key === ' ') knob = true; if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape') back(); });
+  /* After a press the pressed button may be gone. Put the focus on the next sensible one, only for people who use the knob. */
+  const focusSoft = (el) => { if (knob && !hf.preview) el?.focus({ preventScroll: true, focusVisible: true }); };
+  /* The knob runs through all apps as one line: past the last one, the page turns by itself. */
+  const step = move; move = (d) => { const f = document.activeElement?.closest?.('.cal-app'), all = [...app.querySelectorAll('.cal-app')], i = all.indexOf(f), n = all[i + d]; if (opened || !f || !n) { if (opened) return step(d); if (f) return; const q = look() === 'pages' ? app.querySelector(`[data-n="${page}"] .cal-app`) : all[0]; knob = true; return q?.focus({ preventScroll: true, focusVisible: true }); } knob = true; if (look() === 'pages' && n.closest('.cal-page') !== f.closest('.cal-page')) turn(d); n.focus({ preventScroll: true, focusVisible: true }); if (look() !== 'pages') n.scrollIntoView({ block: 'center', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); };
+  hf.on('voice', (t) => { const w = t.toLowerCase(), a = APPS.find((x) => w.includes(x.name.toLowerCase().replace(/s$/, ''))); if (a) open(a.name); else if (/next/.test(w)) turn(1); else if (/apps|back|home/.test(w)) back(); else hf.announce('I did not find that app'); });
+  app.addEventListener('cal:look', (e) => { back(); app.dataset.look = e.detail; page = 0; build(); });
+  build();
+  if (hf.preview) setInterval(() => { if (!hf.paused) { page = (page + 1) % PAGES; place(); } }, 3400);
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="ways" aria-label="Ways to show it"><button type="button" aria-pressed="true" data-w="pages">Pages</button><button type="button" aria-pressed="false" data-w="list">One long list</button><button type="button" aria-pressed="false" data-w="recent">Used last first</button></nav>
+<script>
+  document.querySelector('.ways').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('.ways button').forEach((x) => x.setAttribute('aria-pressed', x === b)); document.getElementById('cal').dispatchEvent(new CustomEvent('cal:look', { detail: b.dataset.w })); };
+</script>
+</body>
+</html>

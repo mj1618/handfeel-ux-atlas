@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch timers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .wtm { position: relative; height: 100%; min-height: 248px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; }
+  .wtm [hidden] { display: none !important; }
+  .wtm button { border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .wtm button:active { filter: brightness(.88); }
+  .wtm :focus-visible { outline: 3px solid var(--text); outline-offset: -4px; }
+  .wtm svg { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .wtm-list { position: absolute; inset: 0; padding: 8px 10px 26px; overflow: hidden auto; scrollbar-width: none; touch-action: pan-y; } .wtm-list::-webkit-scrollbar { display: none; }
+  .wtm h2 { margin: 0; padding: 0 8px 4px; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--text-muted); } .wtm * + h2 { padding-top: 10px; }
+  /* a running timer: the fill is the time that is left */
+  .wtm-run { position: relative; display: flex; align-items: center; height: 54px; margin-bottom: 6px; padding-right: 6px; border-radius: 18px; overflow: hidden; background: var(--surface-2); }
+  .wtm-run > i { position: absolute; inset: 0; transform-origin: 0 0; background: color-mix(in srgb, var(--accent) 22%, transparent); }
+  .wtm-run .wtm-open { position: relative; flex: 1; min-width: 0; height: 100%; padding: 0 4px 0 14px; text-align: left; border-radius: 18px; }
+  .wtm-run b { display: block; font-size: 24px; line-height: 26px; letter-spacing: -.02em; } .wtm-run small { display: block; font-size: 14px; line-height: 17px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .wtm-run .wtm-hold { position: relative; flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 21px; background: var(--bg); color: var(--text); } .wtm-hold svg { width: 20px; height: 20px; }
+  .wtm-run.still > i { background: var(--border); } .wtm-run.still b { color: var(--text-muted); }
+  .wtm-gone { display: flex; align-items: center; justify-content: space-between; height: 54px; margin-bottom: 6px; padding: 0 6px 0 14px; border-radius: 18px; box-shadow: inset 0 0 0 1px var(--border); font-size: 15px; } .wtm .wtm-gone button { height: 42px; padding: 0 16px; border-radius: 21px; background: var(--surface-2); font-weight: 700; }
+  .wtm-set { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .wtm .wtm-set button { height: 44px; border-radius: 22px; background: transparent; box-shadow: inset 0 0 0 2px var(--accent); color: var(--accent); font-size: 15px; font-weight: 600; } .wtm-set b { font-size: 21px; }
+  .wtm .none .wtm-set button { background: var(--accent); color: var(--on-accent); height: 78px; border-radius: 32px; line-height: 20px; } .wtm-list.none .wtm-set b { display: block; font-size: 34px; line-height: 34px; }
+  .wtm .wtm-old { display: block; width: 100%; min-height: 48px; margin-bottom: 6px; padding: 6px 14px; border-radius: 18px; background: var(--surface-2); text-align: left; font-size: 16px; line-height: 19px; font-weight: 600; overflow-wrap: anywhere; } .wtm-old small { display: block; font-size: 14px; font-weight: 500; color: var(--text-muted); }
+  .wtm .wtm-own { width: 100%; height: 48px; border-radius: 24px; box-shadow: inset 0 0 0 2px var(--accent); color: var(--accent); font-size: 16px; font-weight: 700; }
+  /* one timer, a time of your own, and the end */
+  .wtm-one { position: absolute; inset: 0; padding: 0 10px 10px; display: flex; flex-direction: column; background: var(--bg); touch-action: none; }
+  .wtm .wtm-back { flex: none; min-height: 42px; padding: 4px 6px; text-align: left; font-size: 15px; line-height: 17px; font-weight: 650; color: var(--accent); overflow-wrap: anywhere; }
+  .wtm-ring { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; } .wtm-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; stroke-width: 9; } .wtm-ring circle { stroke: var(--surface-2); } .wtm-ring circle + circle { stroke: var(--accent); } .wtm-ring b { font-size: 30px; letter-spacing: -.03em; } .wtm-ring b.far { font-size: 23px; }
+  .wtm-keys { flex: none; display: flex; gap: 6px; margin-top: 6px; } .wtm .wtm-keys button { flex: 1; height: 46px; border-radius: 23px; background: var(--surface-2); font-size: 15px; font-weight: 700; } .wtm .wtm-keys .main { background: var(--accent); color: var(--on-accent); } .wtm-keys .stop { color: var(--bad); }
+  .wtm-pick { flex: 1; display: flex; align-items: center; justify-content: space-between; } .wtm-pick div { text-align: center; font-size: 15px; } .wtm-pick b { display: block; font-size: 58px; line-height: 58px; letter-spacing: -.04em; } .wtm .wtm-pick button { width: 46px; height: 46px; border-radius: 23px; background: var(--surface-2); font-size: 27px; line-height: 1; }
+  .wtm-one.over { padding-top: 14px; background: var(--accent); color: var(--on-accent); text-align: center; } .wtm-over { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 4px; font-size: 17px; } .wtm-over b { font-size: 30px; line-height: 33px; overflow-wrap: anywhere; } .wtm-over b.long { font-size: 20px; line-height: 23px; }
+  .wtm .over .wtm-keys button { background: color-mix(in srgb, var(--on-accent) 16%, var(--accent)); } .wtm .over .wtm-keys .main { background: var(--on-accent); color: var(--accent); } .wtm .over :focus-visible { outline-color: var(--on-accent); } .wtm .over .main:focus-visible { outline-color: var(--accent); }
+</style>
+<main class="wtm" id="wtm"><section class="wtm-list" aria-label="Timers"></section><section class="wtm-one" hidden></section></main>
+<script>
+(() => {
+  const app = document.getElementById('wtm'), list = app.querySelector('.wtm-list'), one = app.querySelector('.wtm-one');
+  const recent = [['Pasta', 540], ['Laundry', 2400], ['Slow-cooked lamb shoulder with rosemary potatoes', 9000], ['Parking', 5400]];
+  let uid = 0, timers = [], gone = null, goneT = 0, view = null, own = 15, calm = 0;
+  const add = (name, len, left = len) => { const t = { id: ++uid, name, len, end: Date.now() + left * 1000, held: 0 }; timers.push(t); return t; };
+  add('Pasta', 540, 42); add('Laundry', 2400, 1445);
+  const left = (t) => t.held || Math.max(0, t.end - Date.now()), two = (n) => String(n).padStart(2, '0');
+  const clock = (ms) => { const s = Math.ceil(ms / 1000), h = Math.floor(s / 3600); return h ? `${h}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}` : `${Math.floor(s / 60)}:${two(s % 60)}`; };
+  const words = (s) => { const h = Math.floor(s / 3600), m = Math.round(s / 60) % 60; return [h ? `${h} h` : '', m ? `${m} min` : ''].filter(Boolean).join(' '); };
+  const icon = (held) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${held ? 'M8 5l11 7-11 7z' : 'M8 5v14M16 5v14'}"/></svg>`;
+  const say = (t) => { if (!hf.preview) hf.announce(t); };
+  function drawList() {
+    timers.sort((a, b) => !!a.held - !!b.held || left(a) - left(b)); const y = list.scrollTop;
+    list.classList.toggle('none', !timers.length && !gone);
+    list.innerHTML = `<h2>${!timers.length ? 'Start a timer' : timers.every((t) => t.held) ? `${timers.length} paused` : `${timers.filter((t) => !t.held).length} running`}</h2>`
+      + (gone ? `<div class="wtm-gone">Stopped<button data-do="undo">Undo</button></div>` : '')
+      + timers.map((t) => `<div class="wtm-run ${t.held ? 'still' : ''}" data-id="${t.id}"><i></i><button class="wtm-open" data-do="open"><b></b><small>${t.held ? 'Paused, ' : ''}${t.name}</small></button><button class="wtm-hold" data-do="hold" aria-label="${t.held ? 'Go on' : 'Pause'}: ${t.name}">${icon(t.held)}</button></div>`).join('')
+      + `<div class="wtm-set" role="group" aria-label="Start a timer">${[1, 3, 5, 10].map((m) => `<button data-start="${m * 60}" data-name="${m} min" aria-label="Start ${m} minutes"><b>${m}</b> min</button>`).join('')}</div>`
+      + `<h2>Used before</h2>${recent.map(([n, s]) => `<button class="wtm-old" data-start="${s}" data-name="${n}">${n}<small>${words(s)}</small></button>`).join('')}<button class="wtm-own" data-do="own">Set a time</button>`;
+    list.scrollTop = y; tick();
+  }
+  function drawOne() {
+    one.hidden = !view; list.inert = !!view; one.className = 'wtm-one' + (view?.over ? ' over' : ''); if (!view) { one.innerHTML = ''; return; }
+    const t = view.t;
+    if (view.over) one.innerHTML = `<div class="wtm-over" role="alert"><b class="${t.name.length > 24 ? 'long' : ''}">${t.name}</b><span>Time is up</span></div><div class="wtm-keys"><button data-do="again">Again</button><button class="main" data-do="ok">OK</button></div>`;
+    else if (view.own) one.innerHTML = `<button class="wtm-back" data-do="close">&lsaquo; Timers</button><div class="wtm-pick"><button data-do="less" aria-label="Less time">&minus;</button><div role="status"><b>${own}</b>min</div><button data-do="plus" aria-label="More time">+</button></div><div class="wtm-keys"><button class="main" data-do="begin">Start</button></div>`;
+    else one.innerHTML = `<button class="wtm-back" data-do="close" aria-label="Back to timers, ${t.name}">&lsaquo; ${t.name}</button><div class="wtm-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="54" pathLength="100" stroke-dasharray="100 100"/></svg><b></b></div><div class="wtm-keys"><button class="stop" data-do="stop">Stop</button><button class="main" data-do="hold">${t.held ? 'Go on' : 'Pause'}</button><button data-do="add" aria-label="One minute more">+1</button></div>`;
+    tick();
+  }
+  function tick() {
+    for (const t of timers) { const r = list.querySelector(`[data-id="${t.id}"]`); if (!r) continue; r.querySelector('b').textContent = clock(left(t)); r.querySelector('i').style.transform = `scaleX(${Math.min(1, left(t) / t.len / 1000)})`; }
+    if (view?.t && !view.over) { const b = one.querySelector('.wtm-ring b'), ms = left(view.t); b.textContent = clock(ms); b.className = ms >= 36e5 ? 'far' : ''; one.querySelector('circle + circle').style.strokeDashoffset = 100 * (1 - Math.min(1, ms / view.t.len / 1000)); }
+    const due = !view?.over && timers.find((t) => !t.held && left(t) <= 0);
+    if (due) { if (hf.preview) { due.end = Date.now() + 42e3; return; } const key = app.contains(document.activeElement); timers = timers.filter((t) => t !== due); view = { t: due, over: true }; calm = performance.now() + 600; drawList(); drawOne(); if (key) one.querySelector('.main').focus({ preventScroll: true }); if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.([200, 100, 200]); }
+  }
+  setInterval(() => { if (!document.hidden) tick(); }, 200);
+  function begin(name, s) { add(name, s); if (!recent.some((r) => r[0] === name) && !/^(1|3|5|10) min$/.test(name)) recent.unshift([name, s]); view = null; drawOne(); drawList(); list.scrollTop = 0; say(`${name} started, ${timers.length} running`); }
+  function change(d) { const step = d > 0 ? (own >= 20 ? 5 : 1) : (own > 20 ? 5 : 1); own = Math.max(1, Math.min(180, own + d * step)); one.querySelector('.wtm-pick b').textContent = own; }
+  const act = {
+    open: (t) => { view = { t }; drawOne(); }, close: () => { view = null; drawOne(); drawList(); }, own: () => { view = { own: true }; drawOne(); },
+    hold: (t) => { if (t.held) { t.end = Date.now() + t.held; t.held = 0; } else t.held = Math.max(1, left(t)); say(`${t.name} ${t.held ? 'paused' : 'goes on'}`); if (view) drawOne(); else drawList(); },
+    add: (t) => { if (t.held) t.held += 6e4; else t.end += 6e4; t.len = Math.max(t.len, left(t) / 1000); tick(); say('One minute more'); },
+    stop: (t) => { timers = timers.filter((x) => x !== t); gone = { t, held: t.held, left: left(t) }; view = null; clearTimeout(goneT); goneT = setTimeout(() => { gone = null; calm = performance.now() + 400; drawList(); }, 6000); drawOne(); drawList(); list.scrollTop = 0; say(`${t.name} stopped. Undo is possible for six seconds.`); },
+    undo: () => { clearTimeout(goneT); gone.t.end = Date.now() + gone.left; timers.push(gone.t); say(`${gone.t.name} is back`); gone = null; drawList(); },
+    ok: () => { view = null; drawOne(); drawList(); }, again: (t) => { view = null; begin(t.name, t.len); }, less: () => change(-1), plus: () => change(1), begin: () => begin(words(own * 60), own * 60),
+  };
+  let dragged = false, g = null;
+  app.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || dragged || performance.now() < calm) return; const key = b.matches(':focus-visible'), what = b.dataset.do, id = b.closest('[data-id]')?.dataset.id;
+    if (b.dataset.start) begin(b.dataset.name, +b.dataset.start); else act[what](view?.t || timers.find((t) => t.id == id));
+    if (!b.isConnected) calm = performance.now() + 350; /* what now lies under the finger waits */
+    if (key && (!b.isConnected || b.closest("[inert]"))) (view ? one.querySelector(what === 'hold' ? '.main' : 'button') : list.querySelector(what === 'stop' ? '[data-do=undo]' : what === 'hold' ? `[data-id="${id}"] .wtm-hold` : id ? `[data-id="${id}"] button` : 'button'))?.focus({ preventScroll: true });
+  });
+  let sum = 0;
+  addEventListener('wheel', (e) => { e.preventDefault(); if (!view) { list.scrollTop += e.deltaY; return; } if (view.own) { sum = Math.sign(sum) === Math.sign(e.deltaY) ? sum + e.deltaY : e.deltaY; if (Math.abs(sum) >= 20) { change(-Math.sign(sum)); sum = 0; } } }, { passive: false });
+  addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); if (view?.own) change(-d); else if (!view) list.scrollTop += d * 60; } if (e.key === 'Escape' && view) { const t = view.t; act.close(); if (!hf.preview) (t && list.querySelector(`[data-id="${t.id}"] button`) || list.querySelector(t ? 'button' : '[data-do=own]')).focus({ preventScroll: true }); } });
+  app.addEventListener('pointerdown', (e) => { dragged = false; g = { y: e.clientY, s: list.scrollTop, mouse: e.pointerType === 'mouse' }; });
+  addEventListener('pointermove', (e) => { if (!g) return; const d = e.clientY - g.y; if (Math.abs(d) > 7) dragged = true; if (dragged && g.mouse && !view) list.scrollTop = g.s - d; if (dragged && view?.own && Math.abs(d) > 14) { change(-Math.sign(d)); g.y = e.clientY; } });
+  addEventListener('pointerup', () => { g = null; }); addEventListener('pointercancel', () => { g = null; });
+  drawList();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

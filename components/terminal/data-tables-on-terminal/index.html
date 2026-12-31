@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data table in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 16px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .try button { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); cursor: pointer; }
+  .try button:hover { border-color: var(--text-muted); } .try button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  [data-preview] .try { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tdt { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 15px/26px var(--font-mono); font-variant-ligatures: none; }
+  .tdt-grid { flex: 1; min-height: 0; position: relative; overflow: hidden; outline: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .tdt-row { display: flex; height: 26px; white-space: pre; cursor: default; }
+  .tdt-row > * { flex: none; padding: 0 1ch; overflow: hidden; text-overflow: ellipsis; } .tdt-row .is-num { text-align: right; }
+  .tdt-row > :first-child { border-right: 1px solid var(--border); background: inherit; }
+  .tdt-row:nth-child(even) { background: color-mix(in srgb, var(--surface-2) 45%, var(--bg)); }
+  .tdt-head.tdt-row { height: 32px; line-height: 32px; background: var(--surface-2); font-weight: 700; border-bottom: 1px solid var(--border); } .tdt-head > * { cursor: pointer; }
+  .tdt-head .is-col { color: var(--accent); }
+  .tdt-row.is-row { background: color-mix(in srgb, var(--accent) 16%, var(--bg)); }
+  .tdt-row .is-cell, .tdt-row.is-whole, .tdt-row.is-whole > :first-child { background: var(--accent); color: var(--on-accent); }
+  .tdt-grid:focus-visible::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--accent); pointer-events: none; }
+  .tdt-low { color: var(--bad); font-weight: 700; } .is-cell.tdt-low, .is-whole .tdt-low { color: inherit; }
+  .tdt-say { padding: 14px 1ch; white-space: pre-wrap; }
+  .tdt-open { position: absolute; inset: 0; overflow: auto; padding: 12px 2ch; background: var(--bg); outline: 0; user-select: text; -webkit-user-select: text; } .tdt-open dl { display: grid; grid-template-columns: 14ch minmax(0, 1fr); margin: 0; } .tdt-open dt { color: var(--text-muted); } .tdt-open dd { margin: 0; overflow-wrap: anywhere; }
+  .tdt-line { display: flex; gap: 2ch; min-height: 30px; padding: 2px 1ch; border-top: 1px solid var(--border); } .tdt-line > :first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; } .tdt-line > :last-child { flex: none; white-space: pre; color: var(--text-muted); }
+  .tdt-line label { display: flex; } .tdt-line input { flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; caret-color: var(--accent); } .tdt-bad { color: var(--bad); font-weight: 700; }
+  .tdt-keys { display: flex; flex-wrap: wrap; gap: 0 2ch; padding: 0 1ch 6px; } .tdt-keys button { min-height: 28px; padding: 0; border: 0; background: none; color: var(--text-muted); font: inherit; cursor: pointer; } .tdt-keys b { color: var(--text); }
+  @media (max-width: 600px) { .tdt { font-size: 13px; } .tdt-keys button { min-height: 44px; } }
+</style>
+<main class="tdt">
+  <div class="tdt-grid" id="grid" role="grid" aria-label="Products" tabindex="0"></div>
+  <div class="tdt-line"><span id="line"></span><span id="pos"></span></div>
+  <div class="tdt-keys" id="keys"></div>
+</main>
+<!-- handfeel:component:end -->
+<div class="try"><span id="tc">Cursor</span> <button data-cur="cell" aria-pressed="true">One cell</button><button data-cur="row" aria-pressed="false">Whole row</button><span style="margin-left:14px">Products</span> <button data-n="240" aria-pressed="true">240</button><button data-n="1" aria-pressed="false">1</button><button data-n="0" aria-pressed="false">None</button></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), grid = $('grid'), H = 26;
+  const COLS = [['Product', 30], ['Code', 9], ['Category', 12], ['Price', 9, '$'], ['In stock', 10, 'n'], ['Sold', 7, 'n'], ['Sales', 12, '$'], ['Supplier', 25], ['Shelf', 7], ['Last sold', 11]];
+  const KIND = [['Mug', 'Kitchen', 14], ['Teapot', 'Kitchen', 38], ['Serving bowl', 'Kitchen', 29], ['Desk lamp', 'Lighting', 64], ['Floor lamp', 'Lighting', 129], ['Cushion', 'Living', 24], ['Wool blanket', 'Living', 89], ['Bath towel', 'Bathroom', 19], ['Notebook', 'Office', 9], ['Wall clock', 'Office', 45], ['Side table', 'Furniture', 149], ['Oak stool', 'Furniture', 96]];
+  const LOOK = ['white', 'black', 'blue', 'green', 'sand', 'grey', 'red', 'yellow', 'natural', 'striped'], SUP = ['Harbour Textiles', 'Oak and Iron', 'Clayworks Studio', 'Brightside Lighting', 'Northgate Trading', 'Lindqvist and Daughters', 'Paper Lane'];
+  const ALL = Array.from({ length: 240 }, (_, i) => {
+    const [name, cat, base] = KIND[i % 12], a = (i * 73 + 41) % 199, sold = (i * 37 + 11) % 97, price = base + (i % 7) + (i % 3 ? .5 : 0), day = 28 - (i * 5) % 27;
+    return [i === 3 ? 'Desk lamp with adjustable arm, dimmer and spare bulb, dark green' : `${name}, ${LOOK[(i * 7 + Math.floor(i / 12)) % 10]}${i >= 120 ? ', large' : ''}`, 'P-' + (1001 + i), cat, price, a < 12 ? a % 6 : a, sold, sold * price, SUP[(i * 3) % 7], 'ABCDEF'[i % 6] + '-' + String(1 + i % 24).padStart(2, '0'), day];
+  });
+  let data = ALL, view = [], r = 0, c = 0, top = 0, left = 1, sort = null, dir = 1, q = '', whole = false, mode = 'load', note = '', fails = 0;
+  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const text = (row, i) => COLS[i][2] === '$' ? '$' + row[i].toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : i === 9 ? `${row[i]} Dec` : String(row[i]);
+  const ch = () => { const p = document.createElement('span'); p.textContent = '0'.repeat(50); p.style.position = 'absolute'; grid.append(p); const w = p.getBoundingClientRect().width / 50; p.remove(); return w; };
+  let cw = 9, wide = 100, rows = 16;
+  const measure = () => { cw = ch(); wide = grid.clientWidth / cw; rows = Math.max(1, Math.floor((grid.clientHeight - 33) / H)); };
+  const width = (i) => i === 0 && wide < 60 ? 17 : COLS[i][1] + 2;
+  function pick(keep) {
+    const was = keep && view[r]; view = data.filter((x) => q.toLowerCase().split(/\s+/).every((w) => `${x[0]} ${x[1]} ${x[2]} ${x[7]}`.toLowerCase().includes(w)));
+    if (sort !== null) view.sort((a, b) => (typeof a[sort] === 'number' ? a[sort] - b[sort] : String(a[sort]).localeCompare(b[sort])) * dir || a[1].localeCompare(b[1]));
+    r = was ? Math.max(0, view.indexOf(was)) : 0; if (!was) top = 0;
+  }
+  /* Columns move as whole columns. The first one never moves, the one with the cursor is always complete. */
+  function fit() {
+    r = Math.max(0, Math.min(r, view.length - 1)); c = Math.max(0, Math.min(c, COLS.length - 1));
+    top = Math.max(0, Math.min(Math.max(r - rows + 1, Math.min(top, r)), view.length - rows));
+    if (c === 0) left = whole ? left : 1; else { left = Math.min(left, c); const room = wide - width(0) - 1; for (;;) { let w = 0; for (let i = left; i <= c; i++) w += width(i); if (w <= room || left >= c) break; left++; } }
+  }
+  const last = () => { let w = width(0) + 1, i = left; while (i < COLS.length && w + width(i) <= wide + .01) w += width(i++); return i - 1; };
+  function paint() {
+    measure(); fit(); const upto = Math.min(COLS.length - 1, last() + 1), show = [0]; for (let i = left; i <= upto; i++) show.push(i);
+    const cell = (i, h, cls, role, more = '') => `<span role="${role}" aria-colindex="${i + 1}" data-c="${i}" class="${COLS[i][2] ? 'is-num ' : ''}${cls}" style="width:${width(i)}ch" ${more}>${h}</span>`;
+    let h = `<div class="tdt-row tdt-head" role="row" aria-rowindex="1">${show.map((i) => cell(i, COLS[i][0] + (sort === i ? (dir > 0 ? ' ▲' : ' ▼') : ''), i === c && !whole ? 'is-col' : '', 'columnheader', sort === i ? `aria-sort="${dir > 0 ? 'ascending' : 'descending'}"` : '')).join('')}</div>`;
+    const loading = mode === 'load';
+    if (!loading) h += view.slice(top, top + rows).map((row, k) => { const at = top + k, on = at === r; return `<div class="tdt-row${on ? (whole ? ' is-whole' : ' is-row') : ''}" role="row" aria-rowindex="${at + 2}" data-r="${at}" ${on ? 'id="tdt-r" aria-selected="true"' : ''}>${show.map((i) => cell(i, esc(text(row, i)), `${on && i === c && !whole ? 'is-cell' : ''}${i === 4 && row[4] < 6 ? ' tdt-low' : ''}`, 'gridcell', on && i === c && !whole ? 'id="tdt-c" aria-selected="true"' : '')).join('')}</div>`; }).join('');
+    if (loading) h += '<div class="tdt-say">Loading products…</div>'; else if (!data.length) h += '<div class="tdt-say">No products yet. Add the first one:  shop products add "Oak stool" --price 96</div>'; else if (!view.length) h += `<div class="tdt-say">No product matches "${esc(q)}". Esc shows all ${data.length}.</div>`;
+    if (mode === 'open') h += `<div class="tdt-open" role="document" aria-label="${esc(view[r][0])}"><dl>${COLS.map((x, i) => `<dt>${x[0]}</dt><dd>${esc(text(view[r], i))}</dd>`).join('')}</dl></div>`;
+    grid.innerHTML = h; grid.setAttribute('aria-rowcount', view.length + 1); grid.setAttribute('aria-colcount', COLS.length);
+    const row = view[r]; if (row && !loading && mode !== 'open') grid.setAttribute('aria-activedescendant', whole ? 'tdt-r' : 'tdt-c'); else grid.removeAttribute('aria-activedescendant');
+    if (mode !== 'find') $('line').innerHTML = note || (row && !loading && mode !== 'open' ? (whole ? esc(row[0]) : `${COLS[c][0]}: ${esc(text(row, c))}`) : '');
+    const off = COLS.length - 1 - last();
+    $('pos').textContent = loading || !view.length ? '' : `${wide > 70 ? 'row ' : ''}${r + 1} of ${view.length}${wide > 70 && off > 0 && mode !== 'open' ? `   ${off} more ${off === 1 ? 'column' : 'columns'} →` : ''}`;
+    $('keys').innerHTML = (mode === 'find' ? [['Enter', 'keep'], ['Escape', 'show all', 'Esc']] : mode === 'open' ? [['Escape', 'back to the table', 'Esc']] : [['s', whole ? 'sort by next column' : `sort by ${COLS[c][0].toLowerCase()}`], ['/', 'find'], ['Enter', 'open'], ...(whole ? [] : [['y', 'copy cell']]), ['v', whole ? 'one cell' : 'whole row'], ['r', 'refresh']]).map(([k, t, s]) => `<button data-k="${k}"><b>${s || k}</b> ${t}</button>`).join('');
+  }
+  const say = (h, plain) => { note = h; if (!hf.preview) hf.announce(plain || h.replace(/<[^>]+>/g, '')); };
+  function by(i) { if (!view.length) return; if (sort !== i) { sort = i; dir = COLS[i][2] || i === 9 ? -1 : 1; } else if (dir === (COLS[i][2] || i === 9 ? -1 : 1)) dir = -dir; else { sort = null; dir = 1; } pick(false); say(sort === null ? 'Back in the order of the product codes.' : `Sorted by ${COLS[i][0].toLowerCase()}, ${COLS[i][2] ? (dir > 0 ? 'lowest' : 'highest') : i === 9 ? (dir > 0 ? 'oldest' : 'newest') : dir > 0 ? 'A' : 'Z'} first.`); }
+  function cursor(w) { whole = w; document.querySelectorAll('[data-cur]').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.cur === 'row') === w)); }
+  function find() { mode = 'find'; note = ''; paint(); $('line').innerHTML = '<label>/<input aria-label="Find products" autocomplete="off" spellcheck="false"></label>'; const i = $('line').querySelector('input'); i.value = q; if (!hf.preview) i.focus(); i.oninput = () => { q = i.value; pick(false); paint(); }; }
+  function endFind(clear) { if (clear) { const row = view[r]; q = ''; pick(false); if (row) r = view.indexOf(row); } mode = 'table'; paint(); if (!hf.preview) grid.focus({ preventScroll: true }); if (q) say(`${view.length} of ${data.length} products match "${esc(q)}". Esc shows all.`); paint(); }
+  function press(k) {
+    if (mode === 'load') return false;
+    if (mode === 'open') { if (k === 'Escape' || k === 'Enter' || k === 'q') { mode = 'table'; paint(); return true; } const b = { ArrowDown: 1, j: 1, ArrowUp: -1, k: -1 }[k]; if (b) { r += b; paint(); return true; } return false; }
+    const go = { ArrowDown: () => r++, j: () => r++, ArrowUp: () => r--, k: () => r--, PageDown: () => { r += rows - 1; top += rows - 1; }, PageUp: () => { r -= rows - 1; top -= rows - 1; }, g: () => { r = 0; }, G: () => { r = view.length - 1; }, Home: () => { c = 0; if (whole) left = 1; }, End: () => { c = COLS.length - 1; } };
+    const side = { ArrowRight: 1, l: 1, ArrowLeft: -1, h: -1 }[k];
+    if (go[k]) { note = ''; go[k](); if (whole && k === 'End') { fit(); c = 0; } }
+    else if (side) { note = ''; if (whole) { if (side < 0 || last() < COLS.length - 1) left = Math.max(1, left + side); c = 0; } else { c += side; } }
+    else if (k === 's') by(whole ? (sort === null ? 0 : (sort + 1) % COLS.length) : c);
+    else if (k === '/') { find(); return true; }
+    else if (k === 'v') { cursor(!whole); note = ''; }
+    else if (k === 'Enter') { if (view.length) { mode = 'open'; note = ''; } }
+    else if (k === 'y' && !whole) { if (view.length) { const t = text(view[r], c); try { navigator.clipboard?.writeText(t).catch(() => {}); } catch (err) { /* no clipboard here */ } say(`Copied ${esc(t)}`); } }
+    else if (k === 'r') { mode = 'load2'; note = 'Asking the shop…'; paint(); setTimeout(() => { mode = 'table'; if (fails++ === 0) say('<span class="tdt-bad">No answer from the shop.</span> These are from 10:20. r tries again.'); else say('Up to date. Checked just now.'); paint(); }, 800); return true; }
+    else if (k === 'Escape' && (q || note)) { note = ''; if (q) return endFind(true), true; }
+    else return false;
+    paint(); return true;
+  }
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('.try')) return;
+    if (mode === 'find') { if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); endFind(); } else if (e.key === 'Escape') { e.preventDefault(); endFind(true); } return; }
+    if (e.target.closest?.('.tdt-keys') && (e.key === 'Enter' || e.key === ' ')) return;
+    if (press(e.key)) e.preventDefault();
+  });
+  $('keys').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k; if (mode === 'find') return endFind(k === 'Escape'); press(k); if (mode !== 'find') grid.focus({ preventScroll: true }); });
+  /* The window moves and takes the cursor along, so no key acts on a row out of sight. */
+  const roll = (d) => { const t = Math.max(0, Math.min(top + d, view.length - rows)); r = Math.max(t, Math.min(r, t + rows - 1)); top = t; note = ''; paint(); };
+  let wy = 0, wx = 0; grid.addEventListener('wheel', (e) => { if (mode !== 'table') return; e.preventDefault(); wy += e.deltaY; wx += e.deltaX; const y = Math.trunc(wy / H), x = Math.trunc(wx / 90); if (x) { wx -= x * 90; press(x > 0 ? 'ArrowRight' : 'ArrowLeft'); } if (y) { wy -= y * H; roll(y); } }, { passive: false });
+  let from = null, second = { t: 0 };
+  grid.addEventListener('pointerdown', (e) => { if (mode !== 'table' && mode !== 'find') return; from = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, el: e.target.closest('[data-c]'), moved: false }; });
+  grid.addEventListener('pointermove', (e) => { if (!from || !e.buttons) return; if (!from.moved && Math.hypot(e.clientX - from.sx, e.clientY - from.sy) < 8) return; if (!from.moved) { from.moved = true; grid.setPointerCapture(e.pointerId); } const y = Math.trunc((from.y - e.clientY) / H), x = Math.trunc((from.x - e.clientX) / 70); if (y) { from.y -= y * H; roll(y); } if (x) { from.x -= x * 70; press(x > 0 ? 'ArrowRight' : 'ArrowLeft'); } });
+  grid.addEventListener('pointercancel', () => { from = null; });
+  grid.addEventListener('pointerup', (e) => {
+    const f = from; from = null; if (!f || f.moved || !f.el) return; if (mode === 'find') endFind();
+    const i = +f.el.dataset.c, row = f.el.parentElement.dataset.r; if (row === undefined) { if (!whole) c = i; by(i); paint(); return; }
+    const twice = second.r === row && e.timeStamp - second.t < 400; second = { r: row, t: e.timeStamp }; r = +row; if (!whole) c = i; note = ''; if (twice) mode = 'open'; paint();
+  });
+  document.querySelectorAll('[data-cur]').forEach((b) => b.onclick = (e) => { if (e.detail) grid.focus({ preventScroll: true }); cursor(b.dataset.cur === 'row'); if (mode !== 'load') { note = ''; paint(); } });
+  document.querySelectorAll('[data-n]').forEach((b) => b.onclick = (e) => { if (e.detail) grid.focus({ preventScroll: true }); document.querySelectorAll('[data-n]').forEach((x) => x.setAttribute('aria-pressed', x === b)); data = ALL.slice(0, +b.dataset.n); q = ''; note = ''; c = 0; load(); });
+  function load() { mode = 'load'; paint(); setTimeout(() => { mode = 'table'; pick(false); paint(); }, 600); }
+  new ResizeObserver(() => { if (mode !== 'find') paint(); }).observe(grid);
+  if (hf.preview) {
+    mode = 'table'; pick(false); r = 3; c = 4; paint(); const steps = 's j j l l l l k h h h h s j j s'.split(' '); let i = 0;
+    setInterval(() => { if (!hf.paused) press(steps[i++ % steps.length]); }, 1100);
+  } else { load(); c = 0; grid.focus({ preventScroll: true }); }
+})();
+</script>
+</body>
+</html>

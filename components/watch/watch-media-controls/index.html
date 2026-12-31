@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch media controls</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .wmc { --tone: var(--c1); position: relative; width: 100%; height: 100%; min-height: 248px; overflow: hidden; background: linear-gradient(color-mix(in srgb, var(--tone) 20%, var(--bg)), var(--bg) 62%); color: var(--text); font-size: 15px; line-height: 19px; user-select: none; -webkit-user-select: none; touch-action: none; }
+  .wmc [hidden] { display: none !important; }
+  .wmc button { border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: none; }
+  .wmc button:active { scale: .95; }
+  .wmc :focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .wmc svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; width: 22px; height: 22px; display: block; }
+  .wmc-play, .wmc-over { position: absolute; inset: 0; padding: 12px 10px 8px; display: flex; flex-direction: column; }
+  .wmc-song { flex: none; height: 50px; margin: 0 8px; text-align: center; overflow: hidden; }
+  .wmc-title { overflow: hidden; white-space: nowrap; font-size: 20px; line-height: 27px; font-weight: 700; letter-spacing: -.01em; }
+  .wmc-title span { display: inline-block; } .wmc-title.runs { text-align: left; -webkit-mask: linear-gradient(90deg, transparent, #000 8px calc(100% - 12px), transparent); mask: linear-gradient(90deg, transparent, #000 8px calc(100% - 12px), transparent); padding: 0 8px; }
+  .wmc-title.runs span { animation: wmc-run var(--t) linear 1.2s infinite alternate; }
+  @keyframes wmc-run { 0%, 8% { transform: none; } 92%, 100% { transform: translateX(var(--far)); } }
+  .wmc-by { color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .wmc-main { flex: 1; display: flex; align-items: center; justify-content: space-between; }
+  .wmc .wmc-go:focus-visible { outline-offset: 2px; }
+  .wmc-skip { width: 48px; height: 64px; display: grid; place-items: center; border-radius: 24px; } .wmc-skip svg { width: 32px; height: 32px; fill: currentColor; }
+  .wmc-go { position: relative; width: 86px; height: 86px; border-radius: 50%; display: grid; place-items: center; }
+  .wmc-go::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: var(--accent); }
+  .wmc-go .glyph { position: relative; width: 38px; height: 38px; color: var(--on-accent); fill: currentColor; stroke-width: 1; }
+  .wmc-go .ring { position: absolute; inset: 0; width: 86px; height: 86px; rotate: -90deg; stroke-width: 4; } .wmc-go .ring circle { stroke: color-mix(in srgb, var(--text) 18%, transparent); } .wmc-go .ring circle + circle { stroke: var(--text); }
+  .wmc-low { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .wmc-low button { height: 46px; display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 14px 14px 14px 28px; background: var(--surface-2); font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; } .wmc-low button + button { border-radius: 14px 14px 28px 14px; }
+  .wmc-bar { position: absolute; right: 4px; top: 76px; width: 8px; height: 90px; border-radius: 4px; background: var(--surface-2); box-shadow: 0 0 0 1px var(--border); overflow: hidden; opacity: 0; transition: opacity .25s; pointer-events: none; } .wmc-bar.on { opacity: 1; }
+  .wmc-bar i { position: absolute; inset: auto 0 0; background: var(--accent); border-radius: 4px; }
+  /* a page over the player: volume by touch, choice of device, nothing playing, not reached */
+  .wmc-over { background: var(--bg); padding: 6px 10px 10px; overflow: hidden auto; scrollbar-width: none; }
+  .wmc .wmc-back { flex: none; height: 38px; text-align: left; padding: 0 8px; color: var(--accent); font-weight: 650; font-size: 16px; }
+  .wmc-list { display: grid; gap: 5px; } .wmc-list button { min-height: 46px; padding: 5px 12px; border-radius: 16px; background: var(--surface-2); text-align: left; display: grid; grid-template-columns: 24px 1fr; gap: 0 8px; align-items: center; font-weight: 650; } .wmc-list small { display: block; font-size: 13px; line-height: 16px; font-weight: 400; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .wmc-list span { min-width: 0; } .wmc-list [aria-pressed=true] { background: var(--accent); color: var(--on-accent); } .wmc-list [aria-pressed=true] small { color: inherit; }
+  .wmc-big { flex: 1; display: grid; place-items: center; align-content: center; text-align: center; gap: 3px; padding: 0 6px; color: var(--text-muted); } .wmc-big b { font-size: 22px; line-height: 26px; color: var(--text); letter-spacing: -.01em; } .wmc-big .num { font-size: 58px; line-height: 60px; font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+  .wmc-pair { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .wmc-pair button, .wmc-wide { height: 56px; border-radius: 28px; background: var(--surface-2); font-size: 28px; font-weight: 600; }
+  .wmc .wmc-wide { flex: none; height: 50px; background: var(--accent); color: var(--on-accent); font-size: 16px; font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) { .wmc * { animation: none !important; transition: none !important; } .wmc-title.runs { text-overflow: ellipsis; -webkit-mask: none; mask: none; } .wmc-title.runs span { display: inline; } }
+</style>
+<main class="wmc" id="wmc">
+  <section class="wmc-play" aria-label="Now playing">
+    <div class="wmc-song"><div class="wmc-title"><span></span></div><div class="wmc-by"></div></div>
+    <div class="wmc-main">
+      <button class="wmc-skip" data-do="prev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6v12l-9-6zM6 6v12"/></svg></button>
+      <button class="wmc-go" data-do="play"><svg class="ring" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="40"/><circle cx="43" cy="43" r="40" stroke-dasharray="251.3"/></svg><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
+      <button class="wmc-skip" data-do="next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6v12l9-6zM18 6v12"/></svg></button>
+    </div>
+    <div class="wmc-low"><button data-do="where"></button><button data-do="loud"></button></div>
+  </section>
+  <section class="wmc-over" role="dialog" hidden></section>
+  <div class="wmc-bar" aria-hidden="true"><i></i></div>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('wmc'), $ = (s) => app.querySelector(s), player = $('.wmc-play'), over = $('.wmc-over'), bar = $('.wmc-bar');
+  const I = { phone: '<rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/>', watch: '<rect x="6" y="6" width="12" height="12" rx="3.5"/><path d="M9 6l.6-3.5h4.8L15 6M9 18l.6 3.5h4.8L15 18"/>', speaker: '<rect x="6" y="2.5" width="12" height="19" rx="3"/><circle cx="12" cy="14" r="3"/><path d="M12 6.8v.1"/>', tv: '<rect x="2.5" y="5" width="19" height="12" rx="2"/><path d="M8 20.5h8"/>', loud: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9.5a4 4 0 0 1 0 5M18.3 7a8 8 0 0 1 0 10"/>' };
+  const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+  const music = [['Morning Light', 'Clara Voss', 214, 1], ['Slow River', 'The Lanterns', 187, 5], ['Paper Boats', 'June Harlow', 242, 6], ['A Very Long Walk Home Through the Rain in Late November', 'The Papadopoulos-Whitfield Chamber Orchestra', 398, 3]];
+  const places = [
+    { name: 'Phone', icon: 'phone', list: music, i: 0, sec: 82, on: true, vol: 45 },
+    { name: 'Watch', icon: 'watch', list: [['Episode 48: How small shops plan a whole year', 'Shop Talk', 1920, 2]], i: 0, sec: 640, on: false, vol: 60 },
+    { name: 'Kitchen', icon: 'speaker', list: null, i: 0, sec: 0, on: false, vol: 30 },
+    { name: 'Living room', icon: 'tv', list: [['Evening News', 'Channel 4', 1800, 4]], i: 0, sec: 300, on: true, vol: 25, away: true },
+  ];
+  let at = 0, view = '', calm = 0, keys = false, barTimer, wait;
+  const P = () => places[at], track = () => P().list[P().i];
+  function draw() {
+    const p = P(); if (!p.list) return;
+    const [title, by, len, tone] = track(), t = $('.wmc-title'), s = t.firstElementChild;
+    if (s.textContent !== title) {
+      s.textContent = title; t.classList.remove('runs'); const far = s.offsetWidth - t.clientWidth;
+      if (far > 0) { t.classList.add('runs'); t.style.setProperty('--far', -(far + 16) + 'px'); t.style.setProperty('--t', Math.max(3, far / 28) + 's'); }
+      $('.wmc-by').textContent = by; app.style.setProperty('--tone', `var(--c${tone})`);
+    }
+    $('.ring circle + circle').style.strokeDashoffset = 251.3 * (1 - p.sec / len);
+    $('.glyph path').setAttribute('d', p.on ? 'M7.5 5h3v14h-3zM13.5 5h3v14h-3z' : 'M8 5v14l11-7z'); $('.wmc-go').setAttribute('aria-label', p.on ? 'Pause' : 'Play');
+    vol(); const w = $('[data-do=where]'); if (w.dataset.at !== String(at)) { w.dataset.at = at; w.innerHTML = icon(p.icon) + p.name; w.setAttribute('aria-label', `Playing on ${p.name}. Change`); }
+  }
+  function vol() { const v = P().vol, b = $('[data-do=loud]'); b.innerHTML = icon('loud') + v + '%'; b.setAttribute('aria-label', `Volume ${v} percent`); bar.firstElementChild.style.height = v + '%'; const n = over.querySelector('.num'); if (n) n.textContent = v + '%'; }
+  function louder(d) { if (view && view !== 'loud') return; const p = P(); if (!p.list) return; p.vol = Math.max(0, Math.min(100, p.vol + d)); vol(); bar.classList.add('on'); clearTimeout(barTimer); barTimer = setTimeout(() => { bar.classList.remove('on'); hf.announce(`Volume ${p.vol} percent`); }, 1000); }
+  function open(what, html, label) { view = what; over.innerHTML = html; over.setAttribute('aria-label', label); over.hidden = false; over.scrollTop = 0; player.inert = true; calm = performance.now() + 400; if (keys) (over.querySelector('[aria-pressed=true]') || over.querySelector('button'))?.focus({ preventScroll: true }); }
+  function close(sel = '.wmc-go') { view = ''; over.hidden = true; player.inert = false; calm = performance.now() + 400; draw(); if (keys) $(sel).focus({ preventScroll: true }); }
+  const back = (t, to = 'close') => `<button class="wmc-back" data-do="${to}">&lsaquo; ${t}</button>`;
+  function enter() { // the chosen device: connecting, not reached, nothing playing or the player
+    const p = P(), top = back(p.name, 'where'); open('wait', top + `<div class="wmc-big">Connecting to ${p.name}</div>`, p.name); clearTimeout(wait);
+    wait = setTimeout(() => {
+      if (p.away) { p.away = false; open('away', top + `<div class="wmc-big"><b>${p.name} not found</b>Is it switched on?</div><button class="wmc-wide" data-do="retry">Try again</button>`, 'Not found'); hf.announce(`${p.name} not found`); }
+      else if (!p.list) open('none', top + `<div class="wmc-big"><b>Nothing is playing</b>on ${p.name}</div><button class="wmc-wide" data-do="start">Play my music</button>`, 'Nothing is playing');
+      else { close(); hf.announce(`${p.name}: ${track()[0]}`); }
+    }, 700);
+  }
+  function skip(d) { const p = P(); if (d < 0 && p.sec > 3) p.sec = 0; else { p.i = (p.i + d + p.list.length) % p.list.length; p.sec = 0; } draw(); hf.announce(track()[0] + ', ' + track()[1]); }
+  const act = {
+    play: () => { P().on = !P().on; draw(); hf.announce(P().on ? 'Playing' : 'Paused'); }, prev: () => skip(-1), next: () => skip(1),
+    loud: () => open('loud', back('Volume') + `<div class="wmc-big"><b class="num"></b></div><div class="wmc-pair"><button data-do="less" aria-label="Quieter">&minus;</button><button data-do="more" aria-label="Louder">+</button></div>`, 'Volume') || vol(), less: () => louder(-5), more: () => louder(5),
+    where: () => { clearTimeout(wait); const v = view; open('where', (v === '' ? back('Playing on') : '<div class="wmc-back" style="display:grid;align-items:center;flex:none;height:38px;padding:0 8px;font-weight:650;font-size:16px">Playing on</div>') + `<div class="wmc-list">${places.map((p, i) => `<button data-place="${i}" aria-pressed="${i === at}">${icon(p.icon)}<span>${p.name}<small>${p.list ? p.list[p.i][0] : 'Nothing playing'}</small></span></button>`).join('')}</div>`, 'Playing on'); },
+    retry: () => enter(), start: () => { const p = P(); p.list = music; p.i = 1; p.on = true; close(); hf.announce('Playing ' + track()[0]); },
+    close: () => close(view === 'loud' ? '[data-do=loud]' : '[data-do=where]'),
+  };
+  let g = null, moved = false;
+  app.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || moved || performance.now() < calm) return; if (b.dataset.place) { const n = +b.dataset.place; if (n === at && P().list && !P().away) close(); else { at = n; enter(); } } else act[b.dataset.do](); });
+  app.addEventListener('pointerdown', (e) => { keys = false; moved = false; if (!e.button) g = { y: e.clientY, s: over.scrollTop, id: e.pointerId }; });
+  app.addEventListener('pointermove', (e) => { if (!g || g.id !== e.pointerId) return; const d = e.clientY - g.y; if (Math.abs(d) > 7) moved = true; if (moved && view === 'where') over.scrollTop = g.s - d; });
+  ['pointerup', 'pointercancel'].forEach((t) => app.addEventListener(t, () => { g = null; setTimeout(() => { moved = false; }, 30); }));
+  addEventListener('wheel', (e) => { e.preventDefault(); if (view === 'where') over.scrollTop += e.deltaY; else if (e.deltaY) louder(-Math.sign(e.deltaY) * (Math.abs(e.deltaY) < 20 ? 1 : 5)); }, { passive: false });
+  addEventListener('keydown', (e) => {
+    keys = true; const d = { ArrowUp: 1, ArrowDown: -1 }[e.key];
+    if (d) { e.preventDefault(); if (view === 'where') { const b = [...over.querySelectorAll('button')], i = b.indexOf(document.activeElement); b[Math.max(0, Math.min(b.length - 1, i - d))].focus(); } else louder(d * 5); }
+    else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !view) { e.preventDefault(); skip(e.key === 'ArrowLeft' ? -1 : 1); }
+    else if (e.key === 'Escape' && view) { if (view === 'where' && (!P().list || P().away)) at = 0; close(); }
+  });
+  draw();
+  setInterval(() => { if (hf.paused) return; const p = P(); if (p.list && p.on) { p.sec++; if (p.sec >= track()[2]) { p.i = (p.i + 1) % p.list.length; p.sec = 0; } if (view !== 'where') draw(); } }, 1000);
+  if (hf.preview) { bar.classList.add('on'); let loop, i = 0; const run = () => { clearInterval(loop); loop = setInterval(() => { i++; if (i % 8 === 0) skip(1); else louder(i % 8 < 5 ? 5 : -5); }, 900); }; hf.on('pause', () => clearInterval(loop)); hf.on('resume', run); if (!hf.paused) run(); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

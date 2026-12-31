@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice overlay in a car</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .ways { flex: none; display: flex; background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { flex: 1; min-width: 0; min-height: 60px; border: 0; background: none; color: var(--text-muted); font: 600 18px/22px var(--font-ui); cursor: pointer; }
+  .ways button[aria-pressed=true] { color: var(--text); box-shadow: inset 0 4px var(--text); background: var(--surface); }
+  .ways button:focus-visible { outline-offset: -5px; }
+  html[data-preview] .ways { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .voc { flex: 1; min-height: 0; position: relative; overflow: hidden; background: color-mix(in srgb, var(--text) 8%, var(--bg)); color: var(--text); font: 24px/30px var(--font-ui); user-select: none; -webkit-user-select: none; }
+  .voc [hidden] { display: none !important; }
+  .voc-map { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .voc button { border: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; } .voc button:focus-visible { outline: 5px solid var(--text); outline-offset: 3px; }
+  .voc-turn { position: absolute; left: 20px; top: 20px; display: flex; align-items: center; gap: 14px; padding: 12px 24px 12px 14px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); font-size: 34px; line-height: 40px; font-weight: 700; } .voc-turn svg { width: 60px; height: 60px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; } .voc-turn small { display: block; font-size: 22px; line-height: 26px; font-weight: 500; color: var(--text-muted); }
+  .voc .voc-mic { position: absolute; right: 24px; bottom: 24px; width: 116px; height: 116px; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow); display: grid; place-items: center; } .voc-mic svg { width: 54px; height: 54px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+  .voc-box { position: absolute; left: 20px; right: 20px; bottom: 20px; min-height: 172px; display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; align-items: center; gap: 26px; padding: 22px 24px; border-radius: 34px; background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: var(--shadow); animation: voc-in var(--dur-2) var(--ease-out); } @keyframes voc-in { from { transform: translateY(40px); opacity: 0; } }
+  .voc-words { min-width: 0; } .voc-words h1 { margin: 0; font-size: 42px; line-height: 48px; font-weight: 720; letter-spacing: -.015em; overflow-wrap: anywhere; } .voc-words p { margin: 4px 0 0; font-size: 26px; line-height: 32px; color: var(--text-muted); overflow-wrap: anywhere; }
+  .voc-try { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; } .voc-try button { min-height: 64px; padding: 0 22px; border-radius: 32px; background: var(--surface-2); font-size: 23px; font-weight: 600; }
+  .voc-do { display: grid; gap: 10px; } .voc-do button { min-width: 156px; min-height: 80px; padding: 0 24px; border-radius: 22px; background: var(--surface-2); font-size: 26px; font-weight: 700; } .voc-do .is-main { background: var(--accent); color: var(--on-accent); }
+  /* One mark for each state, different in shape as well as in movement. */
+  .voc-sign { width: 132px; height: 116px; display: flex; align-items: center; justify-content: center; gap: 9px; color: var(--accent); } .voc-sign i { width: 15px; height: 100%; border-radius: 8px; background: currentColor; transform: scaleY(var(--h, .14)); transition: transform 90ms linear; }
+  .voc-sign[data-s=think] { gap: 15px; } .voc-sign[data-s=think] i { width: 27px; height: 27px; border-radius: 50%; animation: voc-dot 1s infinite ease-in-out; } .voc-sign[data-s=think] i:nth-child(2) { animation-delay: .15s; } .voc-sign[data-s=think] i:nth-child(3) { animation-delay: .3s; } @keyframes voc-dot { 0%, 60%, 100% { transform: none; opacity: .4; } 30% { transform: translateY(-20px); opacity: 1; } }
+  .voc-sign svg { width: 104px; height: 104px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .voc-sign[data-s=done] { color: var(--good); } .voc-sign[data-s=bad] { color: var(--warn); }
+  .voc[data-look=full] .voc-box { inset: 0; border-radius: 0; background: var(--bg); grid-template: auto auto auto / 1fr; align-content: center; justify-items: center; text-align: center; gap: 18px; } .voc[data-look=full] .voc-sign { height: 150px; transform: scale(1.35); margin-bottom: 18px; } .voc[data-look=full] h1 { font-size: 54px; line-height: 60px; } .voc[data-look=full] .voc-try { justify-content: center; } .voc[data-look=full] .voc-do { display: flex; margin-top: 8px; } .voc[data-look=full] .voc-do button { min-width: 200px; }
+  @media (prefers-reduced-motion: reduce) { .voc-box, .voc-sign i { animation: none !important; } }
+  @media (max-width: 760px) { .voc-box { grid-template-columns: 90px 1fr; gap: 14px; } .voc-sign { width: 90px; } .voc-do { grid-column: 1 / -1; grid-auto-flow: column; } .voc-words h1 { font-size: 32px; line-height: 38px; } }
+</style>
+<main class="voc" id="voc" data-look="bar" aria-label="Navigation">
+  <svg class="voc-map" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M600 60 800 30l34 150-210 40z" fill="color-mix(in srgb, var(--good) 24%, var(--bg))"/><path d="M-20 130q220-70 420 0t580-60" stroke="color-mix(in srgb, var(--info) 28%, var(--bg))" stroke-width="30"/><g stroke="var(--surface)" stroke-width="18"><path d="M-20 345 980 175M110-20l90 600M330-20l60 600M560-20l60 600M850-20l70 600M-20 480l1000-100"/></g><path d="M494 560 468 262 592 241 566-20" stroke="var(--accent)" stroke-width="15"/><g transform="translate(472 306)"><circle r="33" fill="var(--surface)"/><path d="M0-20 15 16 0 8-15 16z" fill="var(--accent)"/></g></svg>
+  <div class="voc-turn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20v-7a4 4 0 0 1 4-4h8M15 5l4 4-4 4"/></svg><div>200 m<small>Mill Road</small></div></div>
+  <button type="button" class="voc-mic" id="voc-mic" data-a="talk" aria-label="Talk to the car"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button>
+  <section class="voc-box" id="voc-box" aria-label="Voice" hidden><div class="voc-sign" id="voc-sign"></div><div class="voc-words" id="voc-words"></div><div class="voc-do" id="voc-do"></div></section>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('voc'), $ = (i) => document.getElementById('voc-' + i), svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  /* Draw only what changed, and keep the marked button marked. */
+  const drawn = new WeakMap();
+  function put(el, h) { if (drawn.get(el) === h) return; drawn.set(el, h); const a = document.activeElement, f = el.contains(a) && a.dataset.a, seen = f && a.matches(':focus-visible'); el.innerHTML = h; if (f) el.querySelector(`[data-a="${f}"]`)?.focus({ preventScroll: true, focusVisible: seen }); }
+  /* The knob goes from button to button. Touching the screen puts it away. */
+  let knob = false, turned = 0;
+  const ring = (b) => b?.focus({ preventScroll: true, focusVisible: true }), all = () => [...app.querySelectorAll('button:not(:disabled), [role=slider]')].filter((b) => b.getClientRects().length && !b.closest('[inert]') && (b.ariaDisabled !== 'true' || b === document.activeElement));
+  const mark = (s) => { if (knob) ring(app.querySelector(s)); };
+  function move(d) { knob = true; const l = all(), k = l.indexOf(document.activeElement); ring(k < 0 ? app.querySelector('.voc-do .is-main, .voc-do button, [data-a=talk]') || l[0] : l[Math.max(0, Math.min(l.length - 1, k + d))]); }
+  addEventListener('pointerdown', () => { knob = false; }, true);
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY; if (Math.abs(turned) >= 40) { move(Math.sign(turned)); turned = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => { if (e.defaultPrevented) return; const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === 'Enter' || e.key === ' ') { knob = true; if (document.activeElement === document.body) { e.preventDefault(); move(0); } } else if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape') back(); });
+  const TRY = ['Call Anna', 'Take me home', 'Play some jazz'];
+  /* What the car makes of a sentence. Anything it does not know gets an honest answer. */
+  const ANSWER = [
+    [/call|ring|phone/, (w) => { const who = w.replace(/.*?(call|ring|phone)\s*/i, '').replace(/^\w/, (c) => c.toUpperCase()) || 'Anna'; return { h: `Calling ${who}`, p: 'Mobile', act: 'Hang up', undone: 'Call ended' }; }],
+    [/home|drive|navigate|take me/, (w) => { const to = /home/i.test(w) ? 'Home' : w.replace(/.*?(to|navigate)\s+/i, '').replace(/^\w/, (c) => c.toUpperCase()); return { h: to === 'Home' ? 'Taking you home' : `Going to ${to}`, p: '24 minutes, arriving at 2:34', act: 'Undo', undone: 'Back on your old route' }; }],
+    [/play|music|jazz/, () => ({ bad: true, h: 'No signal here', p: 'The car could not reach your music.', act: 'Try again' })],
+    [/warm|cold|degree|temperature/, () => ({ h: 'Set to 22 degrees', p: 'It was 21', act: 'Undo', undone: 'Back to 21 degrees' })]];
+  const S = { s: '', heard: '', ans: null, tries: 0 }; let t, words, level = 0;
+  function draw() {
+    const { s, ans } = S, on = !!s; $('box').hidden = !on; $('mic').hidden = on; if (!on) return;
+    const sign = { listen: '<i></i>'.repeat(5), think: '<i></i>'.repeat(3), done: svg('<path d="m4.500 12.500 5 5 10-11"/>'), bad: svg('<path d="M12 4v10M12 19.200v.1"/>') }[s];
+    $('sign').dataset.s = s; put($('sign'), sign);
+    const esc = (x) => x.replace(/[<&]/g, (c) => ({ '<': '&lt;', '&': '&amp;' })[c]);
+    put($('words'), s === 'listen' ? (S.heard ? `<h1>${esc(S.heard)}</h1><p>Listening</p>` : `<h1>Listening</h1><div class="voc-try" role="group" aria-label="Things you can say">${TRY.map((x, i) => `<button type="button" data-a="say${i}">“${x}”</button>`).join('')}</div>`) : s === 'think' ? `<h1>Thinking</h1><p>“${esc(S.heard)}”</p>` : `<h1>${esc(ans.h)}</h1><p>${esc(ans.p)}</p>`);
+    put($('do'), s === 'listen' || s === 'think' ? '<button type="button" data-a="stop">Cancel</button>' : ans.act ? `<button type="button" class="${ans.bad ? 'is-main' : ''}" data-a="do">${ans.act}</button>${ans.bad ? '<button type="button" data-a="stop">Close</button>' : ''}` : '<button type="button" data-a="stop">Close</button>');
+  }
+  const later = (ms, fn) => { clearTimeout(t); t = setTimeout(fn, ms); };
+  function show(s) { S.s = s; draw(); }
+  function talk() { clearInterval(words); S.heard = ''; S.ans = null; show('listen'); hf.announce('Listening'); mark('[data-a=say0]'); later(9000, () => { end({ bad: true, h: 'I did not hear anything', p: 'Press Try again and say it once more.', act: 'Try again', talk: true }); }); }
+  /* The words appear while they are spoken. */
+  function hear(text) { clearInterval(words); if (S.s !== 'listen') { S.s = 'listen'; S.ans = null; } S.heard = ''; const l = text.trim().split(/\s+/); let i = 0; const step = () => { S.heard = l.slice(0, ++i).join(' '); level = 1; draw(); if (i >= l.length) { clearInterval(words); later(700, () => think(text)); } }; step(); if (i < l.length) words = setInterval(step, 330); mark('[data-a=stop]'); }
+  function think(text) { S.heard = text; show('think'); hf.announce('Thinking'); mark('[data-a=stop]'); later(1500, () => { const f = ANSWER.find(([r]) => r.test(text.toLowerCase())); let a = f ? f[1](text) : { bad: true, h: 'I cannot do that yet', p: 'Ask for a call, a place, music or the temperature.', act: 'Try again', talk: true }; if (a.bad && !a.talk && S.tries++) { S.tries = 0; a = { h: 'Playing jazz', p: 'Quiet Jazz, radio', act: 'Stop', undone: 'Music stopped' }; } end(a); }); }
+  function end(a) { S.ans = a; show(a.bad ? 'bad' : 'done'); hf.announce(`${a.h}. ${a.p}`); mark('[data-a=do]'); if (!a.bad) later(7000, stop); else later(15000, stop); }
+  function stop() { clearTimeout(t); clearInterval(words); const was = S.s; show(''); if (was) mark('[data-a=talk]'); }
+  function back() { if (S.s) { stop(); hf.announce('Closed'); } }
+  function act(a) { if (a === 'talk') talk(); else if (a === 'stop') back(); else if (a === 'do') { const n = S.ans; if (n.talk) talk(); else if (n.bad) think(S.heard); else end({ h: n.undone, p: 'Nothing else changed', act: '' }); } else hear(TRY[+a.at(-1)]); }
+  app.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b) act(b.dataset.a); });
+  hf.on('voice', (x) => { if (/^(stop|cancel|never mind)$/i.test(x.trim())) back(); else hear(x); });
+  /* The bars rise with the voice. Without a microphone the level is made up: lively while words arrive, almost flat in silence. */
+  setInterval(() => { if (S.s !== 'listen' || hf.paused) return; level = Math.max(S.heard ? .25 : .06, level * .86); const c = performance.now() / 1000; $('sign').querySelectorAll('i').forEach((b, i) => b.style.setProperty('--h', hf.reducedMotion ? [.3, .6, .9, .6, .3][i] : .16 + level * (.45 + .4 * Math.sin(c * 11 + i * 1.900)) + .05 * Math.sin(c * 3 + i))); }, 80);
+  document.addEventListener('click', (e) => { const b = e.target.closest('.ways button'); if (!b) return; app.dataset.look = b.dataset.look; document.querySelectorAll('.ways button').forEach((x) => x.setAttribute('aria-pressed', x === b)); if (!S.s) talk(); });
+  if (hf.preview) { S.s = 'listen'; S.heard = 'Take me'; level = 1; draw(); if (!hf.reducedMotion) { const go = () => { if (!hf.paused) hear('Take me home'); }; setTimeout(go, 1200); setInterval(go, 8200); } else hf.announce(''); } else talk();
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="ways" aria-label="How it is shown"><button type="button" data-look="bar" aria-pressed="true">Over the map</button><button type="button" data-look="full" aria-pressed="false">Full screen</button></nav>
+</body>
+</html>

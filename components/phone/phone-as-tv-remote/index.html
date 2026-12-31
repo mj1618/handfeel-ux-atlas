@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone as a TV remote</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Only for this demo: the TV on the other side of the room, so that you can see what the phone does. */
+  .demo-tv { position: fixed; inset: 0 0 auto; height: 218px; background: var(--surface-2); display: grid; justify-items: center; align-content: center; }
+  .demo-set { position: relative; width: 326px; height: 184px; border: 5px solid #15181c; border-radius: 8px; overflow: hidden; background: #000; color: #fff; font-size: 12px; line-height: 16px; } .demo-set::after { content: ""; position: absolute; inset: 0; }
+  .demo-stand { width: 110px; height: 7px; border-radius: 0 0 8px 8px; background: #15181c; }
+  .demo-bg, .demo-bg svg { position: absolute; inset: 0; width: 100%; height: 100%; } .demo-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(6 9 14 / .82) 10%, transparent 75%), linear-gradient(transparent 30%, rgb(6 9 14 / .9)); }
+  .demo-find { position: absolute; left: 14px; top: 10px; padding: 3px 12px; border-radius: 12px; background: #2b333d; } .demo-set .is-on { outline: 3px solid #fff; outline-offset: 2px; }
+  .demo-name { position: absolute; left: 14px; top: 46px; width: 180px; font-size: 20px; line-height: 23px; font-weight: 700; }
+  .demo-row { position: absolute; left: 14px; bottom: 12px; display: flex; gap: 9px; transition: transform 200ms var(--ease-out); } .demo-row span { width: 62px; height: 40px; border-radius: 4px; overflow: hidden; } .demo-row svg { width: 100%; height: 100%; display: block; }
+  .demo-field { position: absolute; left: 14px; right: 14px; top: 12px; padding: 7px 12px; border-radius: 8px; background: #2b333d; font-size: 16px; line-height: 20px; white-space: nowrap; overflow: hidden; } .demo-hint { position: absolute; left: 14px; top: 62px; font-size: 14px; }
+  .demo-low { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 8px 12px; border-radius: 8px; background: rgb(6 9 14 / .88); font-size: 14px; line-height: 18px; } .demo-low i { display: block; height: 4px; margin-top: 6px; border-radius: 2px; background: linear-gradient(90deg, #fff var(--p), #55606c 0); }
+  .demo-vol { position: absolute; right: 12px; top: 12px; padding: 5px 12px; border-radius: 8px; background: rgb(6 9 14 / .9); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="demo-tv"><div class="demo-set" id="demo-tv" role="img" aria-label="The TV"></div><div class="demo-stand"></div></div>
+<!-- handfeel:component:start -->
+<style>
+  .ptr { position: fixed; inset: 218px 0 0; display: flex; flex-direction: column; gap: 12px; padding: 8px 16px 24px; background: var(--bg); color: var(--text); font-size: 16px; line-height: 22px; user-select: none; -webkit-user-select: none; }
+  .ptr [hidden] { display: none !important; }
+  .ptr button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: manipulation; }
+  .ptr svg.i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .ptr-top { display: flex; justify-content: space-between; align-items: center; height: 48px; }
+  .ptr-tv { display: flex; align-items: center; gap: 6px; height: 48px; padding: 0 8px 0 0; background: none; font-size: 20px !important; font-weight: 700 !important; }
+  .ptr-power { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--surface-2); }
+  .ptr-seg { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 12px; background: var(--surface-2); } .ptr-seg button { height: 44px; border-radius: 10px; background: none; color: var(--text-muted); } .ptr-seg [aria-pressed=true] { background: var(--surface); color: var(--text); font-weight: 650; box-shadow: 0 1px 3px rgb(0 0 0 / .18); }
+
+  .ptr-main { position: relative; flex: 1; min-height: 200px; }
+  .ptr-pad { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; overflow: hidden; border-radius: 28px; border: 2px solid var(--border); background: var(--surface); touch-action: none; cursor: grab; }
+  .ptr-pad p { margin: 0; color: var(--text-muted); font-size: 18px; line-height: 28px; pointer-events: none; transition: opacity var(--dur-3); } .ptr-pad p b { color: var(--text); font-weight: 650; }
+  .ptr-dot { position: absolute; left: 0; top: 0; width: 76px; height: 76px; margin: -38px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 28%, transparent); opacity: 0; transition: opacity var(--dur-2); pointer-events: none; } .is-down .ptr-dot { opacity: 1; }
+  /* The answer to each step: an arrow at the edge you moved to, or a ring for OK. */
+  .ptr-go { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--on-accent); opacity: 0; pointer-events: none; } .ptr-go svg { transform: rotate(var(--r)); }
+  .ptr-go.is-go { animation: ptr-go 420ms var(--ease-out); } @keyframes ptr-go { 0%, 45% { opacity: 1; } 100% { opacity: 0; } }
+
+  .ptr-ring { position: absolute; left: 50%; top: 50%; width: 270px; height: 270px; transform: translate(-50%, -50%); }
+  .ptr-ring button { position: absolute; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 26px; background: var(--surface-2); } .ptr-ring svg.i { width: 32px; height: 32px; } .ptr-ring button:active, .ptr-keys button:active { background: var(--accent); color: var(--on-accent); }
+  .ptr-ring .ok { left: 93px; top: 93px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 24px; font-weight: 700; }
+
+  .ptr-keys { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; } .ptr-keys > * { grid-column: span 2; height: 68px; border-radius: 18px; background: var(--surface-2); }
+  .ptr-keys button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 14px; line-height: 18px; }
+  .ptr-vol { grid-column: span 4; display: grid; grid-template-columns: 64px 1fr 64px; } .ptr-vol button { height: 68px; border-radius: 18px; background: none; } .ptr-vol .ptr-mute { font-size: 15px; font-variant-numeric: tabular-nums; }
+
+  .ptr-type { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; justify-content: center; padding: 20px; border-radius: 28px; border: 2px solid var(--border); background: var(--surface); } .ptr-type label { font-size: 18px; font-weight: 650; }
+  .ptr-type input { width: 100%; height: 56px; padding: 0 16px; border: 2px solid var(--text-muted); border-radius: 14px; background: var(--bg); font-size: 20px; user-select: text; -webkit-user-select: text; } .ptr-type div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ptr .ptr-btn { min-height: 52px; padding: 0 18px; border-radius: 14px; background: var(--surface-2); font-weight: 650; } .ptr .ptr-btn.is-main { background: var(--accent); color: var(--on-accent); }
+  .ptr-note { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 12px; text-align: center; padding: 0 20px; } .ptr-note h2 { margin: 0; font-size: 24px; line-height: 30px; } .ptr-note p { margin: 0 0 10px; color: var(--text-muted); }
+  .ptr-list { position: absolute; z-index: 4; left: 16px; right: 16px; top: 58px; padding: 6px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow), 0 0 0 1px var(--border); } .ptr-list button { display: flex; justify-content: space-between; align-items: center; width: 100%; height: 56px; padding: 0 14px; border-radius: 12px; background: none; text-align: left; font-size: 17px; } .ptr-list [aria-checked=true] { font-weight: 650; background: var(--surface-2); }
+  @media (prefers-reduced-motion: reduce) { .ptr * { transition: none !important; } .ptr-go.is-go { animation-timing-function: step-end; } }
+</style>
+<main class="ptr" id="ptr">
+  <div class="ptr-top"><button type="button" class="ptr-tv" id="ptr-tv" aria-haspopup="menu" aria-expanded="false"><span id="ptr-name"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button><button type="button" class="ptr-power" id="ptr-power"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.5 7a8 8 0 1 0 11 0"/></svg></button></div>
+  <div class="ptr-list" id="ptr-list" role="menu" aria-label="Choose a TV" hidden></div>
+  <div class="ptr-seg" id="ptr-seg" role="group" aria-label="How to move"><button type="button" data-m="pad" aria-pressed="true">Touchpad</button><button type="button" data-m="keys" aria-pressed="false">Buttons</button></div>
+  <div class="ptr-main" id="ptr-main">
+    <div class="ptr-pad" id="ptr-pad" role="group" tabindex="0" aria-label="Touchpad. Arrow keys move, Enter is OK."><p id="ptr-hint"><b>Swipe</b> to move<br><b>Tap</b> for OK</p><span class="ptr-dot" id="ptr-dot"></span><span class="ptr-go" id="ptr-go" aria-hidden="true"></span></div>
+    <div class="ptr-ring" id="ptr-ring" hidden></div>
+    <form class="ptr-type" id="ptr-type" hidden><label for="ptr-in" id="ptr-lab">Search on the TV</label><input id="ptr-in" type="text" autocomplete="off" enterkeyhint="search" placeholder="Name of a film"><div><button type="button" class="ptr-btn" id="ptr-clear">Clear</button><button type="submit" class="ptr-btn is-main">Done</button></div></form>
+    <div class="ptr-note" id="ptr-note" hidden></div>
+  </div>
+  <div class="ptr-keys" id="ptr-keys">
+    <button type="button" data-k="back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l-6 6 6 6M4 12h16"/></svg>Back</button>
+    <button type="button" data-k="home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</button>
+    <button type="button" data-k="play"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l9 7-9 7zM17 5v14M21 5v14"/></svg><span id="ptr-play">Play / pause</span></button>
+    <div class="ptr-vol" role="group" aria-label="Volume"><button type="button" data-k="down" aria-label="Quieter"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" class="ptr-mute" data-k="mute" id="ptr-mute"></button><button type="button" data-k="up" aria-label="Louder"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div>
+    <button type="button" data-k="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>Search</button>
+  </div>
+</main>
+<script>
+/* The remote. `tv` is the connection: send(command, value) does it, and `onfield(open, text)` tells when the TV wants text. */
+function phoneRemote(tv) {
+  const $ = (id) => document.getElementById('ptr-' + id), STEP = 46;   // px of finger travel for one step
+  const TVS = ['Living room TV', 'Bedroom TV']; let name = TVS[0], state = 'on', mode = 'pad', typing = false, tries = 0, timer = 0;
+  const DIR = { left: 180, right: 0, up: -90, down: 90 }, ARROW = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+  let used = { move: false, ok: false };
+
+  function paint() {
+    const on = state === 'on'; $('name').textContent = name; $('power').setAttribute('aria-label', state === 'off' ? 'Turn the TV on' : 'Turn the TV off'); $('power').hidden = !/on|off/.test(state);
+    $('seg').hidden = !on || typing; $('keys').hidden = !on; $('pad').hidden = !on || typing || mode !== 'pad'; $('ring').hidden = !on || typing || mode !== 'keys'; $('type').hidden = !on || !typing; $('note').hidden = on;
+    [...$('seg').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === mode));
+    const N = { off: [`${name} is off`, '', ['Turn on', () => power()]], wait: [`Looking for ${name}…`, '', ['Stop', () => connect(TVS[0])]], lost: [`${name} does not answer`, 'Is it plugged in, and on the same Wi-Fi as this phone?', ['Try again', () => connect(name)], [`Use ${TVS[0]}`, () => connect(TVS[0])]] }[state];
+    if (N) { const [h, p, ...b] = N; $('note').innerHTML = `<h2>${h}</h2>${p ? `<p>${p}</p>` : ''}` + b.map(([t], i) => `<button type="button" class="ptr-btn${i || state === 'wait' ? '' : ' is-main'}">${t}</button>`).join(''); $('note').querySelectorAll('button').forEach((el, i) => { el.onclick = b[i][1]; }); hf.announce(h + '. ' + p); }
+    const v = tv.volume(); $('mute').textContent = v.mute ? 'Sound off' : `Volume ${v.level}`; $('mute').setAttribute('aria-label', v.mute ? 'Sound is off. Turn it on' : `Volume ${v.level}. Turn the sound off`);
+  }
+  function power() { state = state === 'off' ? 'on' : 'off'; typing = false; tv.send(state === 'off' ? 'off' : 'on'); paint(); $('power').focus({ preventScroll: true }); if (state === 'on') hf.announce(`${name} is on`); }
+  function connect(to) {
+    clearTimeout(timer); if (to === name && state === 'on') return; name = to; typing = false; if (to === TVS[0]) { state = 'on'; tv.send('use', to); paint(); hf.announce('Connected to ' + to); return; }
+    state = 'wait'; tv.send('gone'); paint(); timer = setTimeout(() => { state = ++tries < 2 ? 'lost' : 'on'; if (state === 'on') { tv.send('use', to); hf.announce('Connected to ' + to); } paint(); }, 1500);
+  }
+  function send(cmd) {
+    if (state !== 'on') return; tv.send(cmd); if (navigator.vibrate && navigator.userActivation?.isActive) navigator.vibrate(8);
+    if (cmd in DIR || cmd === 'ok') {
+      used[cmd === 'ok' ? 'ok' : 'move'] = true; if (used.ok && used.move) $('hint').style.opacity = 0;
+      const g = $('go'); g.innerHTML = cmd === 'ok' ? 'OK' : ARROW; g.style.setProperty('--r', (DIR[cmd] || 0) + 'deg'); g.classList.remove('is-go'); void g.offsetWidth; g.classList.add('is-go');
+    }
+    paint();
+  }
+
+  /* Touchpad: every 46 px is one step, along the direction the finger mostly goes. A quick flick is always at least one. */
+  let p = null; const pad = $('pad'), dot = (e) => { const r = pad.getBoundingClientRect(); $('dot').style.transform = `translate(${e.clientX - r.left}px,${e.clientY - r.top}px)`; };
+  pad.addEventListener('pointerdown', (e) => { if (p || e.button) return; pad.setPointerCapture(e.pointerId); p = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, n: 0 }; dot(e); pad.classList.add('is-down'); });
+  pad.addEventListener('pointermove', (e) => {
+    if (!p || e.pointerId !== p.id) return; dot(e);
+    for (let i = 0; i < 6; i++) { const dx = e.clientX - p.x, dy = e.clientY - p.y, h = Math.abs(dx) > Math.abs(dy), d = h ? dx : dy; if (Math.abs(d) < STEP) break; if (h) { p.x += Math.sign(d) * STEP; p.y = e.clientY; } else { p.y += Math.sign(d) * STEP; p.x = e.clientX; } p.n++; send(h ? (d > 0 ? 'right' : 'left') : (d > 0 ? 'down' : 'up')); }
+  });
+  pad.addEventListener('pointerup', (e) => { if (!p || e.pointerId !== p.id) return; const dx = e.clientX - p.sx, dy = e.clientY - p.sy, far = Math.hypot(dx, dy); if (!p.n) send(far < 12 ? 'ok' : Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up')); p = null; pad.classList.remove('is-down'); });
+  pad.addEventListener('pointercancel', () => { p = null; pad.classList.remove('is-down'); });
+
+  /* Buttons: hold an arrow to run. */
+  $('ring').innerHTML = [['up', 93, 0], ['left', 0, 93], ['right', 186, 93], ['down', 93, 186]].map(([d, x, y]) => `<button type="button" data-k="${d}" aria-label="${d[0].toUpperCase() + d.slice(1)}" style="left:${x}px;top:${y}px"><span style="display:grid;transform:rotate(${DIR[d]}deg)">${ARROW}</span></button>`).join('') + '<button type="button" class="ok" data-k="ok">OK</button>';
+  let hold = 0; const stop = () => { clearTimeout(hold); hold = 0; };
+  $('ring').addEventListener('pointerdown', (e) => { const b = e.target.closest('[data-k]'); if (!b || b.dataset.k === 'ok') return; const again = () => { send(b.dataset.k); hold = setTimeout(again, 160); b.held = true; }; b.held = false; hold = setTimeout(again, 450); }); for (const t of ['pointerup', 'pointercancel', 'pointerleave']) $('ring').addEventListener(t, stop);
+  $('ring').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b && !b.held) send(b.dataset.k); if (b) b.held = false; });
+  $('keys').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) send({ up: 'louder', down: 'quieter' }[b.dataset.k] || b.dataset.k); });
+  $('seg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { mode = b.dataset.m; paint(); } }); $('power').onclick = power;
+
+  /* When the TV shows a text field, the phone offers its keyboard by itself. */
+  tv.onfield = (open, text) => { if (open === typing) return; typing = open; $('in').value = text || ''; paint(); if (open && !hf.preview) $('in').focus({ preventScroll: true }); if (!open && document.activeElement === document.body && !hf.preview && mode === 'pad') $('pad').focus({ preventScroll: true }); };
+  $('in').addEventListener('input', () => tv.send('text', $('in').value)); $('clear').onclick = () => { $('in').value = ''; tv.send('text', ''); $('in').focus(); };
+  $('type').addEventListener('submit', (e) => { e.preventDefault(); $('in').blur(); tv.send('done'); });
+
+  /* Choose another TV */
+  const list = (open) => { $('list').hidden = !open; $('tv').setAttribute('aria-expanded', open); if (open) { $('list').innerHTML = TVS.map((t) => `<button type="button" role="menuitemradio" aria-checked="${t === name}">${t}${t === name && state === 'on' ? '<span>Connected</span>' : ''}</button>`).join(''); [...$('list').children].forEach((b, i) => { b.onclick = () => { list(false); $('tv').focus(); connect(TVS[i]); }; }); $('list').querySelector('[aria-checked=true]').focus({ preventScroll: true }); } };
+  $('tv').onclick = () => list($('list').hidden); addEventListener('pointerdown', (e) => { if (!$('list').hidden && !e.target.closest('.ptr-list, .ptr-tv')) list(false); });
+
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key, a = document.activeElement;
+    if (!$('list').hidden) { const b = [...$('list').children], i = b.indexOf(a); if (k === 'Escape') { list(false); $('tv').focus(); } if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); b[(i + (k === 'ArrowDown' ? 1 : -1) + b.length) % b.length].focus(); } return; }
+    if (a === $('in')) { if (k === 'Escape') { a.blur(); send('back'); } return; }
+    const cmd = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', Escape: 'back' }[k] || (k === 'Enter' && (a === document.body || a === pad) ? 'ok' : ''); if (cmd) { e.preventDefault(); send(cmd); }
+  });
+  paint(); return { send, paint };
+}
+</script>
+<!-- handfeel:component:end -->
+<script>
+(() => {   // a small TV to try it with
+  /* Film pictures: one drawing around a horizon at 0,0, so that it fits a wide card, a tall poster and the whole screen. */
+  let gid = 0;
+  const PAL = [['#1f3355', '#6f8fb5', '#48648a', '#1b2a44', '#0e1626', '#ffd98a'], ['#d9713f', '#f6c98a', '#a8565a', '#5c3350', '#2c1b33', '#fff0cf'], ['#5f9fc0', '#d5e9ea', '#5d93a6', '#2b6379', '#163b4c', '#fffbe8'], ['#2b2350', '#8a5a9a', '#5a3f7c', '#2f2352', '#170f2e', '#ffc7a0'], ['#3d7a68', '#cfe3b4', '#5b9a7c', '#28604f', '#12352d', '#fff3c4'], ['#7c8a96', '#cdd4d6', '#8494a0', '#47565f', '#20292f', '#ffe2a6']];
+  const each = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  function art(k, W, H) {
+    const [s1, s2, far, near, dark, lite] = PAL[k % PAL.length], g = 'g' + (++gid), box = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+    const hill = (y, a, c, p = 0) => `<path d="M-900 400V${y}${each(19, (i) => `Q${-850 + i * 100} ${y + (i % 2 ? a : -a) + p} ${-800 + i * 100} ${y}`)}V400z" fill="${c}"/>`;
+    const pine = (x, y, h, c) => `<path d="M${x} ${y - h}l${h * .22} ${h * .42}h-${h * .1}l${h * .2} ${h * .5}h-${h * .64}l${h * .2} -${h * .5}h-${h * .1}z" fill="${c}"/>`;
+    const man = (x, y, h, c) => `<circle cx="${x}" cy="${y - h * .88}" r="${h * .12}" fill="${c}"/><path d="M${x - h * .17} ${y}v-${h * .56}q0-${h * .18} ${h * .17}-${h * .18}t${h * .17} ${h * .18}v${h * .56}z" fill="${c}"/>`;
+    const S = [
+      () => each(7, (i) => `<path d="M${-480 + i * 150} 10l${90 + i % 3 * 14}-${100 + (i * 37) % 60} ${90 + i % 2 * 20} ${100 + (i * 37) % 60}z" fill="${i % 2 ? far : near}"/><path d="M${-480 + i * 150 + (90 + i % 3 * 14) * .72} ${10 - (100 + (i * 37) % 60) * .72}l${(90 + i % 3 * 14) * .28}-${(100 + (i * 37) % 60) * .28} 26 30-14 8-12-10-10 12z" fill="${lite}"/>`) + box(-900, 6, 1800, 400, near) + each(9, (i) => box(-300 + i * 71, 22 + i % 3 * 16, 44, 2.5, far)),
+      () => each(22, (i) => { const h = 50 + (i * 47) % 90, x = -480 + i * 44; return box(x, 20 - h, 38, h + 400, i % 3 ? near : dark) + each(8, (n) => (i + n) % 3 ? box(x + 6 + n % 2 * 15, 28 - h + (n >> 1) * 15, 8, 8, lite) : ''); }) + box(-900, 40, 1800, 400, dark),
+      () => box(-900, 0, 1800, 400, near) + each(12, (i) => box(-330 + i * 57, 14 + i % 4 * 15, 40, 2.5, far)) + `<path d="M-52 10h108l-18 26h-74z" fill="${dark}"/><path d="M4-96V4h-54z" fill="${lite}"/><path d="M10-80V4h42z" fill="${s2}"/>`,
+      () => hill(-6, 26, far) + hill(14, 14, near) + `<path d="M-14 8h28l110 400h-248z" fill="${dark}"/>` + each(4, (i) => box(-2 - i, 22 + i * 26, 4 + i * 2, 12 + i * 3, lite)) + `<path d="M-46 44q4-34 14-36h64q10 2 14 36v26h-92z" fill="#b8433a"/><path d="M-32 40l6-24h52l6 24z" fill="${s2}"/>` + box(-42, 48, 16, 8, lite) + box(26, 48, 16, 8, lite),
+      () => each(15, (i) => pine(-420 + i * 60, 14, 90 + (i * 31) % 50, far)) + hill(14, 6, near) + each(12, (i) => Math.abs(-440 + i * 80) > 80 ? pine(-440 + i * 80, 46, 130 + (i * 23) % 40, dark) : '') + `<path d="M-58 -10l58-40 58 40z" fill="${dark}"/>` + box(-46, -10, 92, 50, '#7a4a35') + box(-30, 2, 22, 20, lite) + box(12, -2, 20, 42, dark),
+      () => hill(8, 22, far) + hill(34, 10, near) + man(-26, 62, 118, dark) + man(34, 62, 104, '#7d2f3a') + box(-900, 60, 1800, 400, dark),
+      () => box(-900, 4, 1800, 400, near) + `<path d="M14-104L620-180v130z" fill="${lite}" opacity=".45"/><path d="M-80 30q90-44 180 0v300H-80z" fill="${dark}"/><path d="M-16 14l8-104h24l8 104z" fill="#f2efe8"/><path d="M-13-28h34l3 24h-40z" fill="#b8433a"/>` + box(-10, -110, 28, 20, lite) + `<path d="M-14-110l18-16 18 16z" fill="#b8433a"/>`,
+      () => hill(-10, 30, far) + each(14, (i) => `<path d="M${-460 + i * 70} 26h60v90h-12v-40a18 18 0 0 0-36 0v40h-12z" fill="${near}"/>`) + box(-900, 20, 1800, 10, near) + each(9, (i) => box(-420 + i * 72, -22, 68, 40, i === 5 ? dark : '#b8433a') + each(3, (n) => box(-413 + i * 72 + n * 20, -14, 14, 14, lite))) + box(-900, 112, 1800, 400, dark),
+      () => each(11, (i) => { const h = 74 + (i * 29) % 40, x = -430 + i * 78, c = ['#b8543f', '#d9a441', '#5f8a7a', '#cfc3ad', '#7b5f86'][i % 5]; return `<path d="M${x} 40V${40 - h}l38-26 38 26v${h}z" fill="${c}"/>` + each(4, (n) => box(x + 13 + n % 2 * 30, 52 - h + (n >> 1) * 32, 18, 22, (i + n) % 3 ? dark : lite)); }) + box(-900, 38, 1800, 400, near) + box(-900, 38, 1800, 5, dark),
+      () => each(60, (i) => `<circle cx="${-470 + i % 20 * 50 + (i % 3) * 9}" cy="${-52 + (i / 20 | 0) * 17}" r="7" fill="${[far, lite, '#b8433a', s2][(i * 7) % 4]}"/>`) + box(-900, 6, 1800, 400, '#3c8a4a') + each(6, (i) => box(-480 + i * 180, 6, 90, 400, '#4b9a57')) + box(-900, 24, 1800, 3, '#fff') + man(-40, 74, 92, '#b8433a') + man(52, 66, 84, '#24447a') + `<circle cx="4" cy="72" r="9" fill="#fff"/>`,
+    ];
+    return `<svg viewBox="${-W / 2} ${-H * .62} ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s1}"/><stop offset="1" stop-color="${s2}"/></linearGradient></defs><rect x="-900" y="${-H * .62}" width="1800" height="${H * .62 + 30}" fill="url(#${g})"/><circle cx="${70 - (k * 53) % 150}" cy="${-H * .4}" r="${15 + k % 3 * 4}" fill="${lite}"/>${S[k % 10]()}</svg>`;
+  }
+  const el = document.getElementById('demo-tv'), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const FILMS = [['Night Train', 7], ['The Winter House', 4], ['Harbour Street', 8], ['Two Brothers', 5], ['Coast Road', 3], ['The Last Ferry', 2], ['High Ground', 10], ['City of Bridges', 1]];
+  let screen = 'home', row = 1, col = hf.preview ? 1 : 0, now = null, from = 'home', going = false, text = '', hit = 0, vol = 12, mute = false, volFor = 0, live = 'on';
+  const found = () => FILMS.filter(([t]) => t.toLowerCase().includes(text.trim().toLowerCase())).slice(0, 4), pics = (a, on) => a.map(([, k], i) => `<span${i === on ? ' class="is-on"' : ''}>${art(k, 220, 142)}</span>`).join('');
+  function draw() {
+    let h = '';
+    if (live === 'off' || live === 'gone') { el.innerHTML = ''; el.setAttribute('aria-label', live === 'off' ? 'The TV is off' : 'No picture'); return; }
+    if (screen === 'home') { const [t, k] = FILMS[col]; h = `<div class="demo-bg">${art(k, 420, 236)}</div><div class="demo-shade"></div><div class="demo-find${row ? '' : ' is-on'}">Search</div><div class="demo-name">${t}</div><div class="demo-row" style="transform:translateX(${-Math.max(0, col - 3) * 71}px)">${pics(FILMS, row ? col : -1)}</div>`; el.setAttribute('aria-label', 'On the TV: ' + (row ? t : 'Search')); }
+    if (screen === 'search') { const f = found(); h = `<div class="demo-field${hit < 0 ? ' is-on' : ''}">${text.replace(/[<&]/g, '') || 'Search'}${hit < 0 ? '|' : ''}</div>` + (f.length ? `<div class="demo-hint">${hit >= 0 ? f[hit][0] : text ? `${f.length} found` : 'Popular films'}</div><div class="demo-row" style="bottom:44px">${pics(f, hit)}</div>` : '<div class="demo-hint">No film with this name</div>'); el.setAttribute('aria-label', `On the TV: search, ${text || 'empty'}. ${f.length} films`); }
+    if (screen === 'play') { h = `<div class="demo-bg">${art(now[1], 420, 236)}</div><div class="demo-low">${going ? '' : 'Paused: '}${now[0]}<i style="--p:36%"></i></div>`; el.setAttribute('aria-label', `On the TV: ${now[0]}, ${going ? 'playing' : 'paused'}`); }
+    if (volFor) h += `<div class="demo-vol">${mute ? 'Sound off' : 'Volume ' + vol}</div>`;
+    el.innerHTML = h;
+  }
+  const start = (f) => { now = f; from = screen; screen = 'play'; going = true; };
+  const tv = {
+    volume: () => ({ level: vol, mute }),
+    send(c, v) {
+      const x = c === 'right' ? 1 : c === 'left' ? -1 : 0, y = c === 'down' ? 1 : c === 'up' ? -1 : 0, was = el.getAttribute('aria-label');
+      if (/^(on|off|gone)$/.test(c)) live = c; if (c === 'use') { live = 'on'; screen = 'home'; row = 1; col = 0; }
+      if (c === 'louder' || c === 'quieter') { mute = false; vol = clamp(vol + (c === 'louder' ? 1 : -1), 0, 30); } if (c === 'mute') mute = !mute;
+      if (/louder|quieter|mute/.test(c)) { clearTimeout(volFor); volFor = setTimeout(() => { volFor = 0; draw(); }, 1600); }
+      if (c === 'home') { screen = 'home'; row = 1; col = 0; } if (c === 'search') { screen = 'search'; text = ''; hit = -1; } if (c === 'text') { text = v; hit = -1; } if (c === 'done') hit = found().length ? 0 : -1;
+      if (c === 'play') { if (screen === 'play') going = !going; else if (screen === 'home' && row) start(FILMS[col]); else if (screen === 'search' && hit >= 0) start(found()[hit]); }
+      else if (screen === 'home') { if (row) col = clamp(col + x, 0, FILMS.length - 1); row = clamp(row + y, 0, 1); if (c === 'ok') { if (row) start(FILMS[col]); else { screen = 'search'; text = ''; hit = -1; } } }
+      else if (screen === 'search') { if (c === 'back') screen = 'home'; if (hit >= 0) { hit = clamp(hit + x, 0, found().length - 1); if (y < 0) hit = -1; else if (c === 'ok') start(found()[hit]); } else if (y > 0 && found().length) hit = 0; }
+      else if (screen === 'play') { if (c === 'ok') going = !going; if (c === 'back') { screen = from; going = false; } }
+      draw(); const s = el.getAttribute('aria-label'); if (s !== was && !/text|off|on$|use|gone/.test(c)) hf.announce(s.replace('On the TV: ', '')); tv.onfield?.(live === 'on' && screen === 'search' && hit < 0, text);
+    },
+  };
+  draw(); const r = phoneRemote(tv);
+  if (hf.preview) { const seq = ['right', 'right', 'ok', '', 'back', 'left', 'left']; let i = 0; setInterval(() => { if (hf.paused) return; const c = seq[i++ % seq.length]; if (c) r.send(c); document.getElementById('ptr-hint').style.opacity = 1; }, 1400); }
+})();
+</script>
+</body>
+</html>

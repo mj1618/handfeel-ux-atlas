@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Climate screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .ways { flex: none; display: flex; background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { flex: 1; min-width: 0; min-height: 60px; border: 0; background: none; color: var(--text-muted); font: 600 18px/22px var(--font-ui); cursor: pointer; }
+  .ways button[aria-pressed=true] { color: var(--text); box-shadow: inset 0 4px var(--text); background: var(--surface); }
+  .ways button:focus-visible { outline-offset: -5px; }
+  html[data-preview] .ways { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cls { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) 92px; gap: 14px; padding: 18px; background: var(--bg); color: var(--text); font: 600 20px/24px var(--font-ui); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .cls button { border: 0; margin: 0; padding: 0; min-width: 0; font: inherit; color: inherit; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); cursor: pointer; touch-action: manipulation; border-radius: 20px; }
+  .cls :is(button, [role=slider]):focus-visible { outline: 5px solid var(--text); outline-offset: 2px; } .cls button:active { transform: scale(.98); }
+  .cls button[aria-pressed=true] { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+  .cls svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .cls-main { min-height: 0; display: grid; grid-template-columns: 176px minmax(0, 1fr) 176px; gap: 18px; }
+  .cls-temp { min-height: 0; display: grid; grid-template-rows: 26px 92px 1fr 92px; text-align: center; } .cls-temp h2, .cls-fan h2 { margin: 0; font-size: 20px; line-height: 26px; color: var(--text-muted); font-weight: 600; }
+  .cls-temp > button { background: var(--surface); } .cls-temp svg { width: 46px; height: 46px; stroke-width: 2.6; vertical-align: middle; }
+  .cls-num { align-self: center; font-size: 62px; line-height: 66px; font-weight: 700; letter-spacing: -.03em; } .cls-num small { font-size: 36px; vertical-align: 17px; letter-spacing: 0; } .cls.is-off .cls-num { color: var(--text-muted); font-weight: 500; }
+  .cls-mid { min-width: 0; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) 92px; gap: 14px; }
+  /* The picture: a person in a seat. The three arrows of air are the buttons. */
+  .cls-pic { position: relative; min-height: 0; } .cls-pic > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cls-body { fill: color-mix(in srgb, var(--text) 24%, var(--bg)); stroke: none; } .cls-seat { stroke: color-mix(in srgb, var(--text) 13%, var(--bg)); stroke-width: 34; } .cls-car { stroke: color-mix(in srgb, var(--text) 45%, var(--bg)); stroke-width: 5; }
+  .cls-air { stroke: var(--accent); stroke-width: 9; opacity: 0; transition: opacity var(--dur-2); } .cls-air.is-on { opacity: 1; stroke-dasharray: 26 16; animation: cls-flow var(--t, 1s) linear infinite; } @keyframes cls-flow { to { stroke-dashoffset: -42; } }
+  .cls-pic button { position: absolute; left: 0; width: 176px; height: 74px; display: flex; align-items: center; gap: 12px; padding: 0 16px; font-size: 22px; } .cls-pic button svg { width: 34px; height: 34px; } .cls-pic button:nth-of-type(1) { top: 0; } .cls-pic button:nth-of-type(2) { top: calc(50% - 37px); } .cls-pic button:nth-of-type(3) { bottom: 0; }
+  .cls-fan { display: grid; grid-template-columns: 92px 1fr 92px; align-items: stretch; gap: 14px; } .cls-fan button svg { width: 40px; height: 40px; stroke-width: 2.6; vertical-align: middle; }
+  .cls-fan > div { display: grid; align-content: center; gap: 10px; text-align: center; font-size: 24px; } .cls-fan > div i { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; } .cls-fan > div i i { display: block; height: 14px; border-radius: 7px; background: color-mix(in srgb, var(--text) 17%, var(--bg)); } .cls-fan > div i i.is-on { background: var(--text); }
+  .cls-keys { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; } .cls-keys button { display: grid; justify-items: center; align-content: center; gap: 2px; font-size: 19px; line-height: 22px; } .cls-keys svg { width: 38px; height: 38px; }
+  /* Sliders and knobs: the same settings, other handles. */
+  .cls [role=slider] { position: relative; touch-action: none; cursor: grab; border-radius: 26px; } .cls [role=slider]:active { cursor: grabbing; }
+  .cls-tube { width: 116px; justify-self: center; grid-row: 2 / 5; overflow: hidden; background: color-mix(in srgb, var(--text) 12%, var(--bg)); } .cls-tube::before { content: ""; position: absolute; inset: auto 0 0; height: var(--p); background: linear-gradient(to top, var(--info), var(--bad)); background-size: 100% 330px; background-position: bottom; } .cls-tube::after { content: ""; position: absolute; left: 0; right: 0; bottom: calc(var(--p) - 5px); height: 10px; background: var(--text); }
+  .cls-tube b { position: absolute; z-index: 1; left: 8px; right: 8px; bottom: clamp(8px, calc(var(--p) - 66px), 240px); padding: 3px 0; border-radius: 12px; background: var(--surface); font-size: 36px; line-height: 44px; }
+  .cls-level { grid-column: 1 / 4; overflow: hidden; background: color-mix(in srgb, var(--text) 12%, var(--bg)); } .cls-level::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); background: color-mix(in srgb, var(--accent) 38%, var(--bg)); border-right: 10px solid var(--text); } .cls-level span { position: absolute; inset: 0 0 0 24px; display: flex; align-items: center; gap: 12px; font-size: 26px; } .cls-level span svg { width: 40px; height: 40px; }
+  .cls[data-look=knobs] .cls-main { grid-template-columns: repeat(3, 1fr); } .cls[data-look=knobs] .cls-temp, .cls[data-look=knobs] .cls-mid { display: grid; grid-template-rows: 30px minmax(0, 1fr); gap: 8px; } .cls[data-look=knobs] .cls-mid { grid-template-rows: minmax(0, 1fr) 74px; } .cls[data-look=knobs] .cls-fan { display: grid; grid-template: 30px minmax(0, 1fr) / 1fr; gap: 8px; min-height: 0; text-align: center; }
+  .cls .cls-dial { width: min(100%, 256px); aspect-ratio: 1; place-self: start center; border-radius: 50%; display: grid; place-items: center; max-height: 100%; } .cls-dial > svg { position: absolute; inset: 0; width: 100%; height: 100%; } .cls-dial b { position: relative; font-size: 54px; line-height: 58px; letter-spacing: -.03em; }
+  .cls-dial .d1 { fill: var(--surface); stroke: var(--border); stroke-width: 1; } .cls-dial .d2 { stroke: color-mix(in srgb, var(--text) 18%, var(--bg)); stroke-width: 7; } .cls-dial .d3 { stroke: var(--accent); stroke-width: 7; } .cls-dial .d4 { stroke: var(--text); stroke-width: 6; }
+  .cls-pic.is-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .cls-pic.is-row button { position: static; width: auto; height: 100%; max-height: 210px; align-self: center; flex-direction: column; justify-content: center; padding: 0 4px; font-size: 21px; } .cls-pic.is-row button svg { width: 56px; height: 56px; }
+  .cls[data-look=knobs] .cls-pic.is-row { order: 2; } .cls[data-look=knobs] .cls-pic.is-row button { font-size: 18px; border-radius: 16px; gap: 0; } .cls[data-look=knobs] .cls-pic.is-row button svg { width: 32px; height: 32px; }
+  @media (prefers-reduced-motion: reduce) { .cls-air.is-on { animation: none; } }
+  @media (max-width: 860px) { .cls { overflow: auto; grid-template-rows: max-content max-content; } .cls .cls-main { min-height: max-content; } .cls-main, .cls[data-look=knobs] .cls-main { grid-template-columns: 1fr 1fr; } .cls-temp { grid-template-rows: 26px 80px 90px 80px; min-height: 276px; } .cls-mid { grid-column: 1 / -1; order: -1; min-height: 340px; } .cls-keys { grid-template-columns: repeat(3, 1fr); } .cls-keys button { min-height: 88px; } }
+</style>
+<main class="cls" id="cls" data-look="picture" aria-label="Climate">
+  <div class="cls-main"><section class="cls-temp" id="cls-t0" aria-label="Driver temperature"></section><section class="cls-mid"><div class="cls-pic" id="cls-pic" role="group" aria-label="Where the air goes"></div><div class="cls-fan" id="cls-fan" role="group" aria-label="Fan"></div></section><section class="cls-temp" id="cls-t1" aria-label="Passenger temperature"></section></div>
+  <div class="cls-keys" id="cls-keys" role="group" aria-label="More"></div>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('cls'), $ = (i) => document.getElementById('cls-' + i), svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  /* Draw only what changed, and keep the marked button marked. */
+  const drawn = new WeakMap();
+  function put(el, h) { if (drawn.get(el) === h) return; drawn.set(el, h); const a = document.activeElement, f = el.contains(a) && a.dataset.a, seen = f && a.matches(':focus-visible'); el.innerHTML = h; if (f) el.querySelector(`[data-a="${f}"]`)?.focus({ preventScroll: true, focusVisible: seen }); }
+  /* The knob goes from button to button. Touching the screen puts it away. */
+  let knob = false, turned = 0;
+  const ring = (b) => b?.focus({ preventScroll: true, focusVisible: true }), all = () => [...app.querySelectorAll('button:not(:disabled), [role=slider]')].filter((b) => b.getClientRects().length && !b.closest('[inert]') && (b.ariaDisabled !== 'true' || b === document.activeElement));
+  const mark = (s) => { if (knob) ring(app.querySelector(s)); };
+  function move(d) { knob = true; const l = all(), k = l.indexOf(document.activeElement); ring(k < 0 ? app.querySelector('.cls-temp button, .cls-temp [role=slider]') || l[0] : l[Math.max(0, Math.min(l.length - 1, k + d))]); }
+  addEventListener('pointerdown', () => { knob = false; }, true);
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY; if (Math.abs(turned) >= 40) { move(Math.sign(turned)); turned = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => { if (e.defaultPrevented) return; const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === 'Enter' || e.key === ' ') { knob = true; if (document.activeElement === document.body) { e.preventDefault(); move(0); } } else if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape') back(); });
+  const IC = { plus: '<path d="M5 12h14M12 5v14"/>', minus: '<path d="M5 12h14"/>', fan: '<path d="M12 10.400c-1-3.200-.4-6.900 2.600-6.900 2.700 0 3 3.200-.9 6.700M13.600 12c3.200-1 6.900-.4 6.900 2.600 0 2.700-3.200 3-6.700-.9M12 13.600c1 3.200.4 6.900-2.600 6.900-2.700 0-3-3.200.9-6.700M10.400 12c-3.200 1-6.900.4-6.900-2.600 0-2.700 3.200-3 6.700.9"/><circle cx="12" cy="12" r="1.500"/>',
+    glass: '<path d="M4 15 6 5.500q6-2 12 0L20 15q-8-3-16 0z"/><path d="M8 21c-1.300-1.500 1.300-3 0-4.500M12 21c-1.300-1.500 1.300-3 0-4.500M16 21c-1.300-1.500 1.300-3 0-4.500"/>', face: '<circle cx="16" cy="7" r="3"/><path d="M13 20v-4.500a3 3 0 0 1 6 0V20M3 9h6M6.500 6.500 9 9l-2.500 2.500"/>', feet: '<path d="M14 3v8l5.500 6.500H11L9.500 11M3 14.500h4.500M5.500 12l2.500 2.500L5.500 17M9 21h11"/>',
+    rear: '<path d="M4 6h16v11H4z"/><path d="M8.500 14c-1.300-1.500 1.300-3 0-5M12 14c-1.300-1.500 1.300-3 0-5M15.500 14c-1.300-1.500 1.300-3 0-5"/>', auto: '<path d="m6 19 6-14 6 14M8.200 14h7.600"/>', cool: '<path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.500 12 7l2.500-2.500M9.500 19.500 12 17l2.500 2.500"/>', loop: '<path d="M4 16V12a4 4 0 0 1 4-4h11M15.500 4.500 19 8l-3.500 3.500M20 12v3a3 3 0 0 1-3 3H8"/>', sync: '<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1.200 1.200M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.200-1.200"/>' };
+  const WHO = ['Driver', 'Passenger'], MIN = 16, MAX = 28, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const S = { look: 'picture', t: [21, 19.5], fan: 3, air: { glass: false, face: true, feet: true }, auto: false, cool: true, sync: false, loop: false, front: false, rear: false };
+  let before = null, lastFan = 3;
+  const deg = (t) => t <= MIN ? 'Lo' : t >= MAX ? 'Hi' : `${t.toFixed(1)}<small>°</small>`;
+  const range = (k, cls, label, now, min, max, text, inner, p) => `<div class="${cls}" role="slider" tabindex="0" data-a="${k}" aria-label="${label}" aria-valuemin="${min}" aria-valuemax="${max}" aria-valuenow="${now}" aria-valuetext="${text}"${cls === 'cls-tube' ? ' aria-orientation="vertical"' : ''} style="--p:${p * 100}%">${inner}</div>`;
+  const dial = (p) => `<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="d1" cx="50" cy="50" r="37"/><path class="d2" pathLength="100" d="M18.200 81.800A45 45 0 1 1 81.800 81.800"/><path class="d3" pathLength="100" stroke-dasharray="${p * 100} 200" ${p ? '' : 'stroke-opacity="0"'} d="M18.200 81.800A45 45 0 1 1 81.800 81.800"/><path class="d4" d="M50 16v7" transform="rotate(${-135 + p * 270} 50 50)"/></svg>`;
+  function draw() {
+    const on = (b) => `aria-pressed="${!!b}"`, look = S.look; app.dataset.look = look; app.classList.toggle('is-off', !S.fan);
+    if (S.auto) { const gap = Math.abs(S.t[0] - 19); S.fan = clamp(Math.round(1 + gap), 1, 5); S.air = { glass: false, face: S.t[0] < 22, feet: S.t[0] >= 20 }; }
+    WHO.forEach((w, i) => { const t = S.t[i], p = (t - MIN) / (MAX - MIN), text = t <= MIN ? 'Lowest' : t >= MAX ? 'Highest' : `${t} degrees`;
+      put($('t' + i), `<h2>${w}</h2>` + (look === 'picture' ? `<button type="button" data-a="up${i}" aria-label="${w} warmer">${svg(IC.plus)}</button><div class="cls-num">${deg(t)}</div><button type="button" data-a="dn${i}" aria-label="${w} cooler">${svg(IC.minus)}</button>` : range('t' + i, look === 'sliders' ? 'cls-tube' : 'cls-dial', `${w} temperature`, t, MIN, MAX, text, look === 'sliders' ? `<b>${deg(t)}</b>` : `${dial(p)}<b>${deg(t)}</b>`, p))); });
+    const keys = [['glass', 'Window'], ['face', 'Face'], ['feet', 'Feet']].map(([k, n]) => `<button type="button" data-a="${k}" ${on(S.air[k])}>${svg(IC[k])}${n}</button>`).join('');
+    $('pic').classList.toggle('is-row', look !== 'picture');
+    put($('pic'), (look === 'picture' ? `<svg viewBox="0 0 536 280" aria-hidden="true"><path class="cls-car" d="M196 104 318 14Q420-2 530 8M196 104q-10 6-8 22l4 40q2 14 18 14h26"/><path class="cls-seat" d="M462 88 440 214H336"/><g class="cls-body"><circle cx="420" cy="62" r="27"/><path d="M402 100q34-10 44 18l-14 94q-4 16-24 16H330l-20 48h-40l30-72q6-14 22-14h60z"/><path d="m270 262-24 6q-8 8 0 10h42z"/></g><path class="cls-body" d="m404 116-62 46-46-20-6 14 50 26q8 3 14-2l66-44z"/><g><path data-air="glass" class="cls-air" d="M222 88 306 28M244 100 330 40"/><path data-air="face" class="cls-air" d="M226 116q80-4 146-42M232 136q80-2 142-34"/><path data-air="feet" class="cls-air" d="M212 196q14 34 34 54M236 192q10 26 26 46"/></g></svg>` : '') + keys);
+    app.querySelectorAll('[data-air]').forEach((p) => { p.classList.toggle('is-on', S.air[p.dataset.air] && !!S.fan); p.style.setProperty('--t', `${1.700 - S.fan * .27}s`); });
+    const word = S.fan ? `Fan ${S.fan}` : 'Fan off';
+    put($('fan'), look === 'picture' ? `<button type="button" data-a="less" aria-label="Fan slower">${svg(IC.minus)}</button><div><span>${word}</span><i>${[1, 2, 3, 4, 5].map((n) => `<i class="${n <= S.fan ? 'is-on' : ''}"></i>`).join('')}</i></div><button type="button" data-a="more" aria-label="Fan faster">${svg(IC.plus)}</button>` : look === 'sliders' ? range('fan', 'cls-level', 'Fan', S.fan, 0, 5, word, `<span>${svg(IC.fan)}${word}</span>`, S.fan / 5) : `<h2>Fan</h2>` + range('fan', 'cls-dial', 'Fan', S.fan, 0, 5, word, `${dial(S.fan / 5)}<b>${S.fan || 'Off'}</b>`, S.fan / 5));
+    put($('keys'), [['auto', 'Auto', 'auto'], ['cool', 'Cooling', 'cool'], ['loop', 'Inside air', 'loop'], ['sync', 'Same for both', 'sync'], ['front', 'Clear front', 'glass'], ['rear', 'Clear rear', 'rear']].map(([k, n, ic]) => `<button type="button" data-a="${k}" ${on(S[k])}>${svg(IC[ic])}${n}</button>`).join(''));
+  }
+  const free = () => { S.auto = false; S.front = false; before = null; };
+  const temp = (i, v) => { S.t[i] = clamp(Math.round(v * 2) / 2, MIN, MAX); if (S.sync) S.t[1 - i] = S.t[i]; if (!S.fan) S.fan = lastFan; draw(); }, fan = (v) => { free(); S.fan = clamp(Math.round(v), 0, 5); if (S.fan) lastFan = S.fan; draw(); };
+  const act = (a) => {
+    const i = +a.at(-1); let text;
+    if (a.startsWith('up') || a.startsWith('dn')) { temp(i, S.t[i] + (a[0] === 'u' ? .5 : -.5)); text = `${WHO[i]} ${S.t[i]} degrees`; }
+    else if (a === 'more' || a === 'less') { fan(S.fan + (a === 'more' ? 1 : -1)); text = S.fan ? `Fan ${S.fan}` : 'Fan off'; }
+    else if (a in S.air) { free(); S.air[a] = !S.air[a]; if (!Object.values(S.air).some(Boolean)) S.air[a] = true; if (!S.fan) S.fan = lastFan; }
+    else if (a === 'front') { if (S.front) { Object.assign(S, before || {}, { front: false }); before = null; } else { before = { fan: S.fan, air: { ...S.air }, auto: S.auto, cool: S.cool, loop: S.loop }; Object.assign(S, { front: true, auto: false, fan: 5, cool: true, loop: false, air: { glass: true, face: false, feet: false } }); } text = S.front ? 'Clearing the windscreen' : 'As it was before'; }
+    else { S[a] = !S[a]; if (a === 'auto' && S.auto) { S.front = false; before = null; } if (a === 'sync' && S.sync) S.t[1] = S.t[0]; text = `${{ auto: 'Auto', cool: 'Cooling', loop: 'Inside air', sync: 'Same for both', rear: 'Clear rear' }[a]} ${S[a] ? 'on' : 'off'}`; }
+    draw(); if (text) hf.announce(text);
+  };
+  function back() {}
+  app.addEventListener('click', (e) => { const b = e.target.closest('button[data-a]'); if (b) act(b.dataset.a); });
+  /* Sliders and knobs move by how far the finger moves, so touching one never makes it jump. */
+  const set = (k, v) => k === 'fan' ? fan(v) : temp(+k[1], v), get = (k) => k === 'fan' ? S.fan : S.t[+k[1]];
+  let g = null;
+  app.addEventListener('pointerdown', (e) => { const el = e.target.closest('[role=slider]'); if (!el || e.button || g) return; const r = el.getBoundingClientRect(), k = el.dataset.a; g = { k, id: e.pointerId, x: e.clientX, y: e.clientY, r, v: get(k), from: get(k), turn: el.classList.contains('cls-dial'), span: k === 'fan' ? 5 : MAX - MIN, a: Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) }; app.setPointerCapture(e.pointerId); });
+  app.addEventListener('pointermove', (e) => { if (!g || e.pointerId !== g.id) return; if (g.turn) { const a = Math.atan2(e.clientY - g.r.top - g.r.height / 2, e.clientX - g.r.left - g.r.width / 2), d = Math.atan2(Math.sin(a - g.a), Math.cos(a - g.a)); g.a = a; g.v += d / (Math.PI * 1.5) * g.span; } else g.v = g.from + (g.k === 'fan' ? (e.clientX - g.x) / g.r.width : (g.y - e.clientY) / g.r.height) * g.span; g.v = clamp(g.v, g.k === 'fan' ? 0 : MIN, g.k === 'fan' ? 5 : MAX); set(g.k, g.v); });
+  app.addEventListener('pointerup', (e) => { if (g && e.pointerId === g.id) g = null; }); app.addEventListener('pointercancel', (e) => { if (g && e.pointerId === g.id) { set(g.k, g.from); g = null; } });
+  app.addEventListener('keydown', (e) => { const el = e.target.closest('[role=slider]'); if (!el) return; const k = el.dataset.a, d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key], one = k === 'fan' ? 1 : .5; if (d) { e.preventDefault(); set(k, get(k) + d * one); } else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); set(k, k === 'fan' ? (e.key === 'Home' ? 0 : 5) : e.key === 'Home' ? MIN : MAX); } });
+  hf.on('voice', (t) => { const w = t.toLowerCase(), n = +(w.match(/\d+([.,]\d)?/)?.[0].replace(',', '.') ?? NaN), i = /passenger/.test(w) ? 1 : 0; if (/fog|clear|defrost|mist/.test(w)) act(/rear|back/.test(w) ? 'rear' : 'front'); else if (/fan/.test(w)) { fan(/off/.test(w) ? 0 : n <= 5 ? n : S.fan + (/less|slow|down/.test(w) ? -1 : 1)); hf.announce(S.fan ? `Fan ${S.fan}` : 'Fan off'); } else if (/auto/.test(w)) act('auto'); else if (/feet/.test(w)) act('feet'); else if (/face/.test(w)) act('face'); else if (n >= MIN && n <= MAX || /warm|cold|cool|hot/.test(w)) { temp(i, n >= MIN ? n : S.t[i] + (/warm|cold/.test(w) ? 1 : -1)); hf.announce(`${WHO[i]} ${S.t[i]} degrees`); } else hf.announce('I did not get that. Nothing changed'); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('.ways button'); if (!b) return; S.look = b.dataset.look; document.querySelectorAll('.ways button').forEach((x) => x.setAttribute('aria-pressed', x === b)); draw(); });
+  draw();
+  if (hf.preview && !hf.reducedMotion) { const seq = ['up0', 'glass', 'dn0', 'more', 'glass', 'less']; let k = 0; setInterval(() => { if (!hf.paused) act(seq[k++ % seq.length]); }, 1900); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="ways" aria-label="Kind of controls"><button type="button" data-look="picture" aria-pressed="true">Picture</button><button type="button" data-look="sliders" aria-pressed="false">Sliders</button><button type="button" data-look="knobs" aria-pressed="false">Knobs</button></nav>
+</body>
+</html>

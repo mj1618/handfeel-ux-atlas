@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV voice search</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tvs { position: relative; width: 100%; height: 100%; min-height: 720px; overflow: hidden; background: var(--bg); font-size: 26px; line-height: 34px; user-select: none; -webkit-user-select: none; }
+  .tvs button { border: 0; cursor: pointer; } .tvs button:focus { outline: none; } .tvs [hidden] { display: none !important; }
+  .tvs-top { position: absolute; left: 84px; right: 64px; top: 64px; display: flex; align-items: center; gap: 60px; height: 210px; }
+
+  .tvs-orb { position: relative; flex: none; width: 168px; height: 168px; border-radius: 50%; background: var(--surface-2); color: var(--text); touch-action: none; transition: transform var(--dur-2) var(--ease-out), background var(--dur-1); }
+  .tvs-orb svg { position: relative; width: 84px; height: 84px; display: block; margin: auto; }
+  .tvs-orb.is-cur { background: var(--accent); color: var(--on-accent); outline: 6px solid var(--accent); outline-offset: 5px; }
+  /* While it listens the button is red and its rings follow the voice. Nothing else on the screen moves. */
+  .is-hearing .tvs-orb { background: var(--bad); color: var(--bg); outline: none; transform: scale(1.06); }
+  .tvs-orb i { position: absolute; inset: 0; border-radius: 50%; background: var(--bad); opacity: 0; transform: scale(calc(1 + var(--v, 0) * .34)); } .tvs-orb i + i { transform: scale(calc(1 + var(--v, 0) * .62)); }
+  .is-hearing .tvs-orb i { opacity: .28; } .is-hearing .tvs-orb i + i { opacity: .14; } .tvs-orb b { position: absolute; inset: 0; border-radius: 50%; background: inherit; }
+
+  .tvs-say { min-width: 0; } .tvs-say p { margin: 0; font-size: 30px; line-height: 40px; color: var(--text-muted); } .is-hearing .tvs-say p { color: var(--bad); font-weight: 650; }
+  .tvs-say h1 { margin: 6px 0 0; font-family: var(--font-display); font-size: 54px; line-height: 64px; min-height: 64px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+  .tvs-low { position: absolute; left: 84px; right: 0; top: 322px; bottom: 0; } .tvs-low h2 { margin: 0 0 18px; font-size: 30px; line-height: 40px; }
+  .tvs-eg { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; justify-items: start; } .tvs-eg li { font-size: 34px; line-height: 46px; }
+  .tvs-row { display: flex; gap: 28px; padding: 12px; margin: -12px; }
+  .tvs-card { width: 262px; padding: 0; background: none; text-align: left; border-radius: 12px; } .tvs-card svg { display: block; width: 262px; height: 164px; border-radius: 12px; } .tvs-card b, .tvs-card span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .tvs-card b { margin-top: 16px; } .tvs-card span { color: var(--text-muted); }
+  .tvs-card.is-cur svg { outline: 6px solid var(--accent); outline-offset: 4px; }
+  .tvs-play { position: absolute; inset: 0; z-index: 3; background: var(--bg); } .tvs-play > svg { width: 100%; height: 100%; } .tvs-play div { position: absolute; left: 64px; bottom: 52px; padding: 24px 30px; border-radius: 16px; background: var(--surface); font-size: 36px; line-height: 44px; font-weight: 650; }
+  .tvs-play button { position: absolute; left: 64px; top: 48px; min-height: 68px; padding: 0 30px; border-radius: 12px; font-weight: 650; background: var(--accent); color: var(--on-accent); outline: 6px solid var(--accent) !important; outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .tvs * { transition: none !important; } .is-hearing .tvs-orb i { transform: scale(1.2); } .is-hearing .tvs-orb i + i { transform: scale(1.4); } }
+</style>
+<main class="tvs" id="tvs">
+  <div class="tvs-top">
+    <button type="button" class="tvs-orb" id="orb" aria-label="Speak to search"><i></i><i></i><b></b><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="5" width="14" height="24" rx="7" fill="currentColor"/><path d="M10 22a14 14 0 0 0 28 0M24 36v7M16 43h16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button>
+    <div class="tvs-say"><p id="state"></p><h1 id="heard"></h1></div>
+  </div>
+  <section class="tvs-low" id="low"></section>
+  <section class="tvs-play" id="play" aria-label="Playing" hidden></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), root = $('tvs'), orb = $('orb');
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  /* The remote: an arrow goes to the nearest button in that direction. The ring is real focus, except in a preview card. */
+  let cur = null;
+  const ring = (el) => { if (!el) return; if (cur) cur.classList.remove('is-cur'); cur = el; el.classList.add('is-cur'); if (!hf.preview) el.focus({ preventScroll: true }); };
+  const near = (dir, list) => {
+    const side = dir === 'ArrowLeft' || dir === 'ArrowRight', plus = dir === 'ArrowRight' || dir === 'ArrowDown', p = cur.getBoundingClientRect();
+    let best = null, low = 1e9;
+    for (const n of list) {
+      const q = n.getBoundingClientRect(); if (n === cur || !q.width) continue;
+      const gap = side ? (plus ? q.left - p.right : p.left - q.right) : (plus ? q.top - p.bottom : p.top - q.bottom); if (gap < -12) continue;
+      const off = side ? Math.max(0, q.top - p.bottom, p.top - q.bottom) : Math.max(0, q.left - p.right, p.left - q.right);
+      const skew = side ? Math.abs(q.top + q.height / 2 - p.top - p.height / 2) : Math.abs(q.left + q.width / 2 - p.left - p.width / 2);
+      const s = Math.max(0, gap) + off * 4 + skew * .3; if (s < low) { low = s; best = n; }
+    }
+    return best;
+  };
+  const tone = (n, p, to) => `style="fill:color-mix(in oklab,var(--c${n}) ${p}%,${to})"`;
+  const SCENE = [
+    (l, m, d) => `<circle cx="196" cy="54" r="24" ${l}/><path d="M0 120q80-50 150-16t112-20v90H0z" ${m}/><path d="M0 146q70-30 140-4t122-10v42H0z" ${d}/>`,
+    (l, m, d) => [0, 1, 2, 3, 4, 5].map((i) => `<path d="M${i * 46} ${54 + i * 37 % 50}h40v130h-40z" ${i % 2 ? m : d}/><path d="M${i * 46 + 9} ${70 + i * 37 % 50}h9v9h-9zM${i * 46 + 23} ${70 + i * 37 % 50}h9v9h-9z" ${l}/>`).join(''),
+    (l, m, d) => `<path d="M0 112h262v60H0z" ${m}/><path d="M76 108h112l-20 26H96z" ${d}/><path d="M130 24v78H86zM138 34v68h34z" ${l}/>`,
+    (l, m, d) => `<circle cx="96" cy="72" r="26" ${l}/><path d="M48 174q0-70 48-70t48 70z" ${m}/><circle cx="168" cy="66" r="26" ${m}/><path d="M118 174q2-76 50-76t50 76z" ${d}/>`,
+    (l, m, d) => `<path d="M0 122h262v50H0z" ${l}/><path d="M80 78l50-44 50 44v54H80z" ${d}/><path d="M116 92h28v26h-28z" ${l}/><path d="M22 124l20-60 20 60zM196 124l18-50 18 50z" ${m}/>`,
+  ];
+  const pic = (i) => { const n = 1 + i % 6; return `<svg viewBox="0 0 262 164" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h262v164H0z" ${tone(n, 60, '#fff')}/>${SCENE[i % 5](tone(n, 16, '#fff'), tone(1 + (i + 1) % 6, 78, '#333'), tone(n, 42, '#111'))}</svg>`; };
+  const FILMS = [['Dinner at Eight', 'comedy', 84, 'Theo Brandt'], ['The Neighbours', 'comedy', 88, 'Lena Osei'], ['Lost Luggage', 'comedy', 79, 'Mei Tanaka'], ['Second Chance', 'comedy', 112, 'Lena Osei'], ['Night Train', 'thriller', 104, 'Theo Brandt'], ['The Last Ferry', 'drama', 96, 'Theo Brandt'], ['City of Bridges', 'documentary', 58, 'Ana Costa'], ['High Ground', 'thriller', 121, 'Mei Tanaka'], ['Snow in April', 'drama', 99, 'Ana Costa'], ['A Quiet Street', 'comedy', 86, 'Ana Costa']].map(([t, kind, min, who], i) => ({ t, kind, min, who, i }));
+  const EG = ['Comedies under 90 minutes', 'Films with Theo Brandt', 'Night Train'];
+  const DEMO = ['comedies under 90 minutes', 'films with Theo Brandt', '', 'zebra crossing']; // what the microphone picks up, in turn
+
+  function find(text) {
+    const q = text.toLowerCase(), under = q.match(/under (\d+)/), who = FILMS.find((f) => q.includes(f.who.toLowerCase())), kind = ['comed', 'thriller', 'drama', 'documentar'].find((k) => q.includes(k));
+    if (under || who || kind) return FILMS.filter((f) => (!under || f.min < +under[1]) && (!who || f.who === who.who) && (!kind || f.kind.startsWith(kind)));
+    const w = q.replace(/^(play|find|search for|show me|open)\s+/, '').trim(); return w ? FILMS.filter((f) => f.t.toLowerCase().includes(w)) : [];
+  }
+
+  /* idle | hearing | thinking | done | silent | none */
+  let state = 'idle', words = [], got = 0, turn = 0, heard = '', hits = [], timers = [], raf = 0;
+  const after = (f, ms) => timers.push(setTimeout(f, ms)), stopTimers = () => { timers.forEach(clearTimeout); timers = []; };
+  function draw() {
+    root.classList.toggle('is-hearing', state === 'hearing'); orb.setAttribute('aria-label', state === 'hearing' ? 'Listening. Press to finish' : 'Speak to search');
+    const line = got ? words.slice(0, got).join(' ') : '';
+    $('state').textContent = { idle: 'Press the microphone and say what you want', hearing: 'Listening…', thinking: 'Searching…', done: 'You said', silent: 'I heard nothing', none: 'You said' }[state];
+    $('heard').textContent = { idle: 'Speak to search', hearing: line ? `“${line}”` : 'Speak now', thinking: `“${heard}”`, done: `“${heard}”`, silent: 'Press and try again', none: `“${heard}”` }[state];
+    const eg = `<h2>You can say</h2><ul class="tvs-eg">${EG.map((t) => `<li>“${t}”</li>`).join('')}</ul>`;
+    $('low').innerHTML = state === 'done' ? `<h2>${hits.length} ${hits.length === 1 ? 'film' : 'films'}</h2><div class="tvs-row">${hits.slice(0, 4).map((f) => `<button type="button" class="tvs-card" data-i="${f.i}">${pic(f.i)}<b>${f.t}</b><span>${f.min} min · ${f.who}</span></button>`).join('')}</div>`
+      : state === 'none' ? `<h2>Nothing found. Try a title, an actor or a kind of film.</h2>${eg.replace('<h2>You can say</h2>', '')}` : state === 'hearing' || state === 'thinking' ? '' : eg;
+  }
+  function pulse(t) { if (state !== 'hearing') return; raf = requestAnimationFrame(pulse); if (hf.reducedMotion || hf.paused) return; const on = words.length && got < words.length; orb.style.setProperty('--v', (on ? .45 + .55 * Math.abs(Math.sin(t / 130) * Math.sin(t / 47)) : .12 + .06 * Math.sin(t / 300)).toFixed(2)); }
+  function listen() {
+    stopTimers(); const line = DEMO[turn++ % DEMO.length]; words = line ? line.split(' ') : []; got = 0; state = 'hearing'; draw(); hf.announce('Listening'); cancelAnimationFrame(raf); raf = requestAnimationFrame(pulse);
+    words.forEach((_, i) => after(() => { got = i + 1; draw(); }, 800 + i * 380));
+    after(finish, 800 + words.length * 380 + (words.length ? 900 : 2600)); // it stops by itself after a pause
+  }
+  function finish(text) {
+    if (state !== 'hearing' && text === undefined) return; stopTimers(); heard = text !== undefined ? text : words.join(' '); got = 0;
+    if (!heard) { state = 'silent'; draw(); return hf.announce('I heard nothing. Press and try again.'); }
+    state = 'thinking'; draw(); after(() => { hits = find(heard); state = hits.length ? 'done' : 'none'; draw(); if (hits.length && cur === orb) ring($('low').querySelector('button')); hf.announce(`You said ${heard}. ${hits.length || 'No'} ${hits.length === 1 ? 'film' : 'films'}`); }, 700);
+  }
+  function cancel() { stopTimers(); state = 'idle'; draw(); hf.announce('Stopped listening'); }
+
+  /* Hold and let go, or press once and let it notice the pause. Both work, nobody has to choose. */
+  let downAt = 0, held = false, stopping = false;
+  const press = () => { if (held) return; held = true; ring(orb); if (state === 'hearing') { stopping = true; return finish(); } stopping = false; downAt = performance.now(); listen(); };
+  const release = () => { if (!held) return; held = false; if (!stopping && performance.now() - downAt > 550) finish(); };
+  orb.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); orb.setPointerCapture(e.pointerId); press(); });
+  orb.addEventListener('pointerup', release); orb.addEventListener('pointercancel', () => { if (held) { held = false; cancel(); } }); orb.addEventListener('contextmenu', (e) => e.preventDefault());
+  orb.addEventListener('click', (e) => { if (e.detail === 0 && !held) { press(); held = false; } }); // a screen reader's press
+  const stop = () => { const i = $('play').dataset.i; $('play').hidden = true; ring($('low').querySelector(`[data-i="${i}"]`) || orb); };
+  $('low').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; ring(b); const f = FILMS[b.dataset.i]; $('play').dataset.i = f.i; $('play').innerHTML = `${pic(f.i)}<button type="button">Back to the films</button><div>Playing ${esc(f.t)}</div>`; $('play').hidden = false; ring($('play').querySelector('button')); });
+  $('play').addEventListener('click', (e) => { if (e.target.closest('button')) stop(); });
+  root.addEventListener('focusin', (e) => { const b = e.target.closest('button'); if (b && b !== cur) ring(b); });
+  addEventListener('keydown', (e) => {
+    if (/^Arrow/.test(e.key)) { e.preventDefault(); if ($('play').hidden) { const b = near(e.key, [orb, ...$('low').querySelectorAll('button')]); if (b) { if (state === 'hearing') cancel(); ring(b); } } }
+    else if (e.key === 'Enter' || e.key === ' ') { if (cur === orb && $('play').hidden) { e.preventDefault(); if (!e.repeat) press(); } else if (e.repeat) e.preventDefault(); }
+    else if (e.key === 'Escape') { e.preventDefault(); held = false; if (!$('play').hidden) stop(); else if (state !== 'idle') { ring(orb); cancel(); } }
+  });
+  addEventListener('keyup', (e) => { if ((e.key === 'Enter' || e.key === ' ') && cur === orb) { e.preventDefault(); release(); } });
+  addEventListener('blur', () => { held = false; });
+  hf.on('voice', (t) => { if (!$('play').hidden) stop(); ring(orb); finish(t.replace(/[.“”"]/g, '')); });
+
+  if (hf.preview) {
+    const loop = () => { turn = 0; ring(orb); listen(); }; loop(); stopTimers(); got = 3; draw(); orb.style.setProperty('--v', .8);
+    if (!hf.reducedMotion) { setTimeout(loop, 1600); setInterval(() => { if (!hf.paused) loop(); }, 9000); }
+  } else { draw(); ring(orb); }
+})();
+</script>
+</body>
+</html>

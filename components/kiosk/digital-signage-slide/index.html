@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital signage slide</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Not part of the piece: chooses what the wall screen plays. */
+  body { display: flex; flex-direction: column; }
+  .pick { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 16px; background: var(--surface-2); border-top: 2px solid var(--border); font-size: 19px; }
+  .pick .up { margin-left: auto; } .pick span { margin-right: 8px; } .pick button { min-height: 60px; padding: 0 20px; border: 2px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer; }
+  .pick button[aria-pressed=true] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  /* A screen hung upright: the sign follows its own shape, not the window. */
+  body.is-up { background: var(--surface-2); } body.is-up > main { width: 420px; max-width: 100%; align-self: center; }
+  [data-preview] .pick { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  /* Everything is measured in --u, one 720th of the screen height, so a phone picture and a 75 inch wall show the same sign. */
+  .dss { container-type: size; flex: 1; min-height: 0; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .dss-in { --u: min(100cqw / 1280, 100cqh / 720); display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; height: 100%; }
+  .dss-in.has-side { grid-template-columns: minmax(0, 1fr) calc(390 * var(--u)); }
+  .dss h1, .dss h2, .dss p, .dss ul { margin: 0; padding: 0; }
+  .dss-stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+
+  .dss-slide { position: absolute; inset: 0; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) calc(430 * var(--u)); column-gap: calc(40 * var(--u)); padding: calc(40 * var(--u)) calc(56 * var(--u)) calc(36 * var(--u)); background: var(--back); color: var(--ink); }
+  .dss-slide.t1 { --back: var(--accent-2); --ink: var(--on-accent-2); } .dss-slide.t2 { --back: var(--text); --ink: var(--bg); }
+  .dss-slide.t3 { --back: var(--accent); --ink: var(--on-accent); } .dss-slide.t4 { --back: var(--surface); --ink: var(--text); }
+  .dss-slide.t5 { --back: var(--bad); --ink: var(--bg); }
+  .dss-top { grid-column: 1 / -1; display: flex; justify-content: space-between; font-size: calc(30 * var(--u)); line-height: 1.3; font-weight: 600; }
+  .dss-say { align-self: center; min-width: 0; }
+  .dss-say h1 { font-size: calc(104 * var(--u)); line-height: 1; font-weight: 800; letter-spacing: -.035em; text-wrap: balance; overflow-wrap: break-word; }
+  .dss-say p { margin-top: calc(32 * var(--u)); font-size: calc(46 * var(--u)); line-height: 1.24; font-weight: 500; text-wrap: balance; }
+  .dss-art { align-self: center; width: 100%; height: auto; max-height: 100%; }
+  .dss-run { grid-column: 1 / -1; display: flex; align-items: center; gap: calc(10 * var(--u)); height: calc(30 * var(--u)); font-size: calc(24 * var(--u)); font-weight: 600; }
+  .dss-run i { flex: 1; height: calc(8 * var(--u)); border-radius: 9px; overflow: hidden; background: color-mix(in oklab, var(--ink) 28%, transparent); }
+  .dss-run i::before { content: ""; display: block; height: 100%; border-radius: inherit; background: var(--ink); transform-origin: left; transform: scaleX(var(--p, 0)); }
+  .dss-slide.is-in { animation: dss-in 600ms var(--ease-out) both; } .dss-slide.is-in .dss-say { animation: dss-up 800ms var(--ease-out) both; } .dss-slide.is-in .dss-art { animation: dss-up 900ms 60ms var(--ease-out) both; }
+  @keyframes dss-in { from { opacity: 0; } } @keyframes dss-up { from { transform: translateY(calc(36 * var(--u))); } }
+
+  /* A narrower stage: the words keep the width, the picture goes above them. */
+  .has-side .dss-slide { grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr); padding-inline: calc(48 * var(--u)); } .has-side .dss-art { grid-row: 2; justify-self: start; height: calc(250 * var(--u)); width: auto; } .has-side .dss-say { grid-row: 3; padding: 0 0 calc(40 * var(--u)); }
+  .has-side .dss-say h1 { font-size: calc(84 * var(--u)); } .has-side .dss-say p { font-size: calc(40 * var(--u)); margin-top: calc(20 * var(--u)); }
+  .has-side .dss-top time { display: none; }
+
+  .dss-side { display: flex; flex-direction: column; padding: calc(40 * var(--u)) calc(36 * var(--u)); background: var(--bg); min-width: 0; }
+  .dss-side > time { white-space: nowrap; font-size: calc(92 * var(--u)); line-height: 1; font-weight: 750; letter-spacing: -.04em; font-variant-numeric: tabular-nums; } .dss-side small { font-size: .42em; letter-spacing: 0; } .dss-side > p { margin-top: calc(8 * var(--u)); font-size: calc(30 * var(--u)); color: var(--text-muted); }
+  .dss-side h2 { margin-top: auto; font-size: calc(34 * var(--u)); } .dss-side ul { list-style: none; } .dss-side li { padding: calc(16 * var(--u)) 0; font-size: calc(28 * var(--u)); line-height: 1.25; border-bottom: 2px solid var(--border); } .dss-side li:last-child { border: 0; padding-bottom: 0; } .dss-side li b { display: block; overflow-wrap: anywhere; } .dss-side li span { color: var(--text-muted); }
+
+  @container (aspect-ratio < 1) {
+    .dss-in { --u: min(100cqw / 720, 100cqh / 1180); } .dss-in.has-side { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
+    .dss-slide { grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr); } .dss-art { grid-row: 2; justify-self: start; height: 80%; width: auto; max-width: 100%; } .dss-say { grid-row: 3; padding-bottom: calc(56 * var(--u)); } .dss-say h1 { font-size: calc(92 * var(--u)); }
+    .has-side .dss-art { height: calc(220 * var(--u)); } .dss-side h2 { margin-top: calc(24 * var(--u)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .dss * { animation: none !important; } }
+</style>
+<main class="dss" id="dss" aria-label="Lobby screen"><div class="dss-in" id="dss-in"><div class="dss-stage" id="dss-stage"></div></div></main>
+<script>
+(() => {
+  const box = document.getElementById('dss-in'), stage = document.getElementById('dss-stage');
+  /* Pictures use the ink of the slide, so they fit every colour. */
+  const svg = (d) => `<svg class="dss-art" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ART = {
+    stairs: svg('<path d="M20 170h90v65h90v65h90v65h90" /><circle cx="196" cy="58" r="27" fill="currentColor" stroke="none"/><path d="M182 112l-14 66 50 22 10 58M168 178l-36 4-18-30M182 112l48 32 38-12M182 114l-44 20-10 34" stroke-width="24"/><path d="M300 70l66 66M366 78v58h-58"/>'),
+    lift: svg('<rect x="70" y="110" width="260" height="270" rx="14" fill="currentColor" fill-opacity=".14"/><path d="M200 110v270"/><path d="M150 66l28-38 28 38zM222 28l28 38 28-38z" fill="currentColor" stroke-width="8"/><path d="M130 176l140 140M270 176L130 316" stroke-width="34"/>'),
+    plaster: svg('<g transform="rotate(-38 200 200)"><rect x="14" y="130" width="372" height="140" rx="70" fill="currentColor" fill-opacity=".14"/><path d="M130 130v140M270 130v140"/><path d="M200 232c-52-32-34-66-14-62 8 1 12 8 14 12 2-4 6-11 14-12 20-4 38 30-14 62z" fill="currentColor" stroke-width="6"/><g fill="currentColor" stroke="none"><circle cx="66" cy="180" r="9"/><circle cx="66" cy="220" r="9"/><circle cx="98" cy="200" r="9"/><circle cx="334" cy="180" r="9"/><circle cx="334" cy="220" r="9"/><circle cx="302" cy="200" r="9"/></g></g>'),
+    bike: svg('<circle cx="94" cy="262" r="76" fill="currentColor" fill-opacity=".12"/><circle cx="306" cy="262" r="76" fill="currentColor" fill-opacity=".12"/><path d="M94 262l58-122h110l44 122M152 140l48 122h-106M200 262l68-122M262 140l-14-44h48M128 112h50"/>'),
+    door: svg('<path d="M60 380h280M96 380V60q0-20 20-20h168q20 0 20 20v320" /><path d="M96 380V60q0-20 20-20h168q20 0 20 20v320z" fill="currentColor" fill-opacity=".12" stroke="none"/><circle cx="258" cy="220" r="14" fill="currentColor" stroke="none"/><path d="M196 96a48 48 0 1 0 44 66 40 40 0 0 1-44-66z" fill="currentColor" stroke-width="6"/>'),
+    clock: svg('<circle cx="200" cy="200" r="170" fill="currentColor" fill-opacity=".12"/><path d="M200 84v116l-54 96" stroke-width="28"/><path d="M200 44v10M356 200h-10M200 356v-10M44 200h10"/>'),
+    house: svg('<path d="M70 380V110l130-80 130 80v270" fill="currentColor" fill-opacity=".12"/><path d="M30 380h340M166 380v-86h68v86"/><g fill="currentColor" stroke="none"><rect x="116" y="146" width="44" height="50" rx="6"/><rect x="178" y="146" width="44" height="50" rx="6"/><rect x="240" y="146" width="44" height="50" rx="6"/><rect x="116" y="220" width="44" height="50" rx="6"/><rect x="178" y="220" width="44" height="50" rx="6"/><rect x="240" y="220" width="44" height="50" rx="6"/></g>')
+  };
+  /* The playlist. from and until are minutes of the day: a message takes itself down when it is over. */
+  const at = (h, m = 0) => h * 60 + m;
+  const PLAY = [
+    { h: 'Fire drill today at 11 am', p: 'Take the stairs. Meet in the parking lot.', art: 'stairs', t: 1, until: at(11, 30) },
+    { h: 'Elevator B is out of order', p: 'Use elevator A, next to reception.', art: 'lift', t: 2, until: at(17) },
+    { h: 'Reception is closed', p: 'Ring the bell at the side door. The guard will let you in.', art: 'door', t: 2, from: at(17, 30) },
+    { h: 'The building closes at 7 pm', p: 'The parking lot closes at 7:30 pm.', art: 'clock', t: 1, from: at(17) },
+    { h: 'Free flu shots on Thursday', p: '9 am to 12 noon in room 2. No booking needed.', art: 'plaster', t: 3 },
+    { h: 'New bike parking behind the building', p: 'Your door card opens it.', art: 'bike', t: 4, until: at(17) }
+  ];
+  const ALERT = { h: 'Leave the building now', p: 'Take the stairs, not the elevator. Meet in the parking lot.', art: 'stairs', t: 5 };
+  const REST = { h: 'Welcome to Northgate House', p: 'Reception is on the ground floor.', art: 'house', t: 3 }; /* never a black screen */
+  const ROOMS = [['Sales meeting', '10:00 am, room 4'], ['Job interviews', '10:30 am, room 1'], ['New staff: first day', '1:00 pm, room 2']], LATE = [['Evening class: Spanish', '6:00 pm, room 2']];
+
+  let now = at(9, 40), list = [], i = 0, ran = 0, hold = false, mode = 'full', last = performance.now(), secs = 0;
+  /* Long enough to read twice: 5 seconds and half a second per word, at least 8. */
+  const lasts = (s) => Math.max(8, 5 + (s.h + ' ' + s.p).split(/\s+/).length * .5) * 1000;
+  const clock = () => `${Math.floor(now / 60) % 12 || 12}:${String(now % 60).padStart(2, '0')} ${now >= 720 ? 'pm' : 'am'}`;
+  const big = () => clock().replace(/ (.m)/, ' <small>$1</small>');
+  const due = () => mode === 'alert' ? [ALERT] : mode === 'none' ? [REST] : PLAY.filter((s) => (s.from ?? 0) <= now && now < (s.until ?? 1440));
+
+  function show(moving = true) {
+    const s = list[i], el = document.createElement('section'); ran = 0;
+    el.className = `dss-slide t${s.t}${moving ? ' is-in' : ''}`; el.dataset.h = s.h;
+    el.innerHTML = `<div class="dss-top"><span>Northgate House</span><time>${clock()}</time></div>
+      <div class="dss-say"><h1>${s.h}</h1><p>${s.p}</p></div>${ART[s.art]}
+      <div class="dss-run" aria-hidden="true">${list.length > 1 ? list.map((_, n) => `<i style="--p:${n < i ? 1 : 0}"></i>`).join('') : ''}<span></span></div>`;
+    [...stage.children].forEach((old) => { old.setAttribute('aria-hidden', 'true'); setTimeout(() => old.remove(), moving && !hf.reducedMotion ? 650 : 0); });
+    stage.append(el); run();
+  }
+  function run() { const el = stage.lastElementChild, bar = el.querySelectorAll('.dss-run i')[i]; if (bar) bar.style.setProperty('--p', Math.min(1, ran / lasts(list[i])).toFixed(3)); el.querySelector('.dss-run span').textContent = hold ? 'Paused' : ''; }
+  function side() {
+    box.classList.toggle('has-side', mode === 'zones'); box.querySelector('.dss-side')?.remove(); if (mode !== 'zones') return;
+    const el = document.createElement('aside'); el.className = 'dss-side';
+    el.innerHTML = `<time>${big()}</time><p>Tuesday, March 10</p><h2>Meetings today</h2><ul>${(now < at(17) ? ROOMS : LATE).map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>`; box.append(el);
+  }
+  function go(step) { const was = list[i]; list = due(); const n = list.indexOf(was); i = ((n < 0 ? i - (step > 0 ? 1 : 0) : n) + step + list.length) % list.length; show(); }
+
+  setInterval(() => {
+    const t = performance.now(), d = t - last; last = t; if (hf.paused) return;
+    secs += d; if (secs > 60000) { secs = 0; now = (now + 1) % 1440; document.querySelectorAll('#dss time').forEach((e) => { e.innerHTML = e.closest('.dss-side') ? big() : clock(); }); }
+    if (hold || list.length < 2) return; ran += d; if (ran >= lasts(list[i])) go(1); else run();
+  }, 100);
+  /* For the person who looks after the screen, with a keyboard or a remote. */
+  addEventListener('keydown', (e) => {
+    if (e.target.closest && e.target.closest('button')) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { if (list.length > 1) go(e.key === 'ArrowRight' ? 1 : -1); } else if (e.key === ' ' || e.key === 'Enter') { hold = !hold && list.length > 1; run(); } else return;
+    e.preventDefault();
+  });
+  window.dssPlay = (m) => { mode = m; now = m === 'evening' ? at(17, 45) : at(9, 40); hold = false; secs = i = 0; list = due(); side(); show(); if (m === 'alert') hf.announce(`${ALERT.h}. ${ALERT.p}`); };
+  list = due(); show(false);
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="pick" role="group" aria-label="What the screen plays"><span>Show</span>
+  <button type="button" data-m="full" aria-pressed="true">One message</button><button type="button" data-m="zones" aria-pressed="false">Side panel</button><button type="button" data-m="evening" aria-pressed="false">Evening</button><button type="button" data-m="alert" aria-pressed="false">Alarm</button><button type="button" data-m="none" aria-pressed="false">Nothing planned</button><button type="button" class="up" aria-pressed="false">Upright screen</button></div>
+<script>
+  document.querySelector('.pick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('up')) { b.setAttribute('aria-pressed', document.body.classList.toggle('is-up')); if (e.detail) b.blur(); return; } document.querySelectorAll('.pick [data-m]').forEach((x) => x.setAttribute('aria-pressed', x === b)); dssPlay(b.dataset.m); if (e.detail) b.blur(); });
+</script>
+</body>
+</html>

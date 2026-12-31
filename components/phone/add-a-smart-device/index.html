@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a smart device</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  /* The plug itself, which is not on the phone's screen. */
+  .stand-in { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; padding: 8px 14px 14px; border-top: 2px dashed var(--text-muted); background: var(--surface-2); font-size: 15px; line-height: 20px; }
+  .stand-in b { font-variant-numeric: tabular-nums; font-size: 17px; white-space: nowrap; } .stand-in label { display: flex; align-items: center; gap: 8px; min-height: 44px; } .stand-in input { width: 22px; height: 22px; accent-color: var(--text); }
+  .stand-in button { grid-column: 1 / -1; min-height: 48px; border: 2px dashed var(--text); border-radius: 10px; background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer; }
+  html[data-preview] .stand-in { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .asd { height: 100%; min-height: 0; overflow-y: auto; background: var(--bg); font-size: 17px; line-height: 23px; }
+  .asd-in { display: flex; flex-direction: column; min-height: 100%; padding: 46px 20px 20px; }
+  .asd button { border: 0; background: none; color: inherit; cursor: pointer; font-weight: 600; touch-action: manipulation; }
+  .asd h1 { margin: 6px 0 4px; font-size: 28px; line-height: 34px; text-wrap: balance; } .asd h1:focus { outline: 0; } .asd p { margin: 0; }
+  .asd-back { display: grid; place-items: center; width: 48px; height: 48px; margin-left: -12px; }
+  .asd-cam { position: relative; display: grid; place-items: center; height: 270px; margin: 18px 0; border-radius: 24px; background: #20272b; color: #fff; overflow: hidden; } .asd-cam::before { content: ""; position: absolute; width: 184px; height: 184px; border-radius: 26px; border: 5px solid #fff; -webkit-mask: conic-gradient(#000 0 0) 0 0/50px 50px, conic-gradient(#000 0 0) 100% 0/50px 50px, conic-gradient(#000 0 0) 0 100%/50px 50px, conic-gradient(#000 0 0) 100% 100%/50px 50px; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+  .asd-cam svg { width: 132px; height: 132px; padding: 10px; border-radius: 8px; background: #fff; color: #17191c; animation: asd-in var(--dur-2); } @keyframes asd-in { from { opacity: 0; transform: scale(.8); } }
+  .asd-main, .asd-more { width: 100%; min-height: 54px; border-radius: 16px; } .asd .asd-main { background: var(--accent); color: var(--on-accent); } .asd .asd-more { background: var(--surface-2); margin-top: 10px; } .asd-end { margin-top: auto; padding-top: 20px; }
+  .asd-label { display: block; margin: 20px 0 8px; font-weight: 600; } .asd input { width: 100%; height: 56px; padding: 0 16px; border: 2px solid var(--text-muted); border-radius: 14px; background: var(--surface); font-size: 20px; } .asd input[aria-invalid=true] { border-color: var(--bad); }
+  .asd-err { min-height: 46px; margin-top: 6px !important; color: var(--bad); }
+  .asd-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; } .asd-chips button { min-height: 48px; padding: 0 18px; border-radius: 24px; background: var(--surface-2); } .asd-chips button[aria-pressed=true] { background: var(--text); color: var(--bg); }
+  .asd-pic { display: block; width: 150px; height: 150px; margin: 26px auto; } .asd-pic .asd-led { fill: var(--text-muted); } .asd-pic.is-on .asd-led { fill: var(--good); } .asd-pic.is-blink .asd-led { fill: var(--c2); animation: asd-blink .6s steps(2, jump-none) infinite; } @keyframes asd-blink { to { opacity: .15; } }
+  .asd-steps { margin: 0; padding: 0; list-style: none; } .asd-steps li { display: flex; gap: 14px; align-items: center; min-height: 54px; font-size: 19px; color: var(--text-muted); } .asd-steps i { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--border); } .asd-steps .is-now { color: var(--text); font-weight: 600; } .asd-steps .is-now i { border-top-color: var(--accent); animation: asd-turn .9s linear infinite; } .asd-steps .is-ok { color: var(--text); } .asd-steps .is-ok i { border: 0; background: var(--good); color: var(--bg); } .asd-steps .is-bad { color: var(--bad); font-weight: 600; } .asd-steps .is-bad i { border: 0; background: var(--bad); color: var(--bg); } .asd-steps svg { width: 20px; height: 20px; } @keyframes asd-turn { to { transform: rotate(360deg); } }
+  .asd-list { margin: 18px 0 0; padding: 0; list-style: none; border-radius: 16px; background: var(--surface); overflow: hidden; } .asd-list li + li { border-top: 1px solid var(--border); } .asd-list li > * { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 66px; padding: 8px 16px; text-align: left; } .asd-list span { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; } .asd-list small { display: block; font-size: 15px; font-weight: 400; color: var(--text-muted); } .asd-list button:focus-visible { outline-offset: -4px; border-radius: 16px; }
+  @media (prefers-reduced-motion: reduce) { .asd * { animation: none !important; } .asd-steps .is-now i { border-style: dotted; border-color: var(--accent); } }
+</style>
+<main class="asd"><div class="asd-in" id="asd"></div></main>
+<script>
+(() => {
+  const root = document.getElementById('asd');
+  const ICON = {
+    plug: '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>',
+    bulb: '<path d="M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0c-.6.5-.8 1.200-.8 3H9.300c0-1.800-.2-2.500-.8-3z"/>',
+    back: '<path d="m15 5-7 7 7 7"/>',
+    next: '<path d="m9 5 7 7-7 7"/>',
+    check: '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
+    x: '<path d="m6 6 12 12M18 6 6 18"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>'
+  };
+  const svg = (n) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+  const CODE = '21684057391', ROOMS = ['Living room', 'Kitchen', 'Bedroom', 'Office'];
+  const QR = '<svg viewBox="0 0 21 21" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h7v7H0zM1 1v5h5V1zM14 0h7v7h-7zM15 1v5h5V1zM0 14h7v7H0zM1 15v5h5v-5z"/><path d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 0h2v3H9zM12 2h1v4h-1zM8 5h3v2H8zM0 8h3v2H0zM5 8h4v1H5zM10 8h2v4h-2zM14 8h3v2h-3zM19 9h2v3h-2zM3 11h4v2H3zM8 13h2v3H8zM12 13h4v2h-4zM17 14h3v2h-3zM9 18h4v3H9zM14 17h2v2h-2zM18 18h3v3h-3zM16 20h1v1h-1z"/></svg>';
+  const pic = (c) => `<svg class="asd-pic ${c}" viewBox="0 0 150 150" aria-hidden="true"><rect x="15" y="15" width="120" height="120" rx="34" fill="var(--surface)" stroke="var(--text)" stroke-width="4"/><circle cx="75" cy="78" r="34" fill="var(--surface-2)" stroke="var(--text)" stroke-width="3"/><circle cx="62" cy="78" r="5" fill="var(--text)"/><circle cx="88" cy="78" r="5" fill="var(--text)"/><circle class="asd-led" cx="75" cy="31" r="5"/></svg>`;
+  const home = [{ name: 'Ceiling light', room: 'Kitchen', on: true, ic: 'bulb' }];
+  let screen = 'scan', timer = 0, power = true, dev, code = '';
+  const later = (f, ms) => { timer = setTimeout(f, ms); }, q = (s) => root.querySelector(s);
+  function show(name, html, on) { clearTimeout(timer); screen = name; root.innerHTML = html; for (const k in on || {}) q('#asd-' + k).onclick = on[k]; root.parentNode.scrollTop = 0; const h = q('h1'); h.tabIndex = -1; if (!hf.preview && started) h.focus({ preventScroll: true, focusVisible: false }); root.dispatchEvent(new CustomEvent('asd-screen', { detail: name })); }
+  let started = false;
+  const back = `<button type="button" class="asd-back" id="asd-back" aria-label="Back">${svg('back')}</button>`;
+
+  function scan() { show('scan', `<h1>Scan the code on your device</h1><p>It is on the device or in its box.</p><div class="asd-cam" role="img" aria-label="Camera"></div><button type="button" class="asd-more" id="asd-type">Type the code instead</button><button type="button" class="asd-more" id="asd-near">I have no code</button>`, { type, near }); }
+  function seen() { if (screen !== 'scan') return; q('.asd-cam').innerHTML = QR; hf.announce('Code found'); later(connect, 700); }
+  function type() {
+    show('type', `${back}<h1>Type the code</h1><p>11 digits, printed under the square code.</p><label class="asd-label" for="asd-code">Setup code</label><input id="asd-code" inputmode="numeric" autocomplete="off" aria-describedby="asd-err"><p class="asd-err" id="asd-err" role="alert"></p><div class="asd-end"><button type="button" class="asd-main" id="asd-go">Connect</button></div>`, { back: scan, go });
+    const f = q('input'); f.value = code; f.oninput = () => { const at = f.selectionStart === f.value.length, d = f.value.replace(/\D/g, '').slice(0, 11); code = [d.slice(0, 4), d.slice(4, 7), d.slice(7)].filter(Boolean).join(' '); if (at) f.value = code; f.removeAttribute('aria-invalid'); q('.asd-err').textContent = ''; }; f.onkeydown = (e) => { if (e.key === 'Enter') go(); };
+    if (!hf.preview) f.focus({ preventScroll: true });
+    function go() { const d = f.value.replace(/\D/g, ''); if (d === CODE) return connect(); f.setAttribute('aria-invalid', 'true'); q('.asd-err').textContent = d.length < 11 ? `The code has 11 digits. ${d.length ? `${11 - d.length} still missing.` : ''}` : 'No device has this code. Compare it with the label, digit by digit.'; f.focus(); }
+  }
+  function near() {
+    show('near', `${back}<h1>Devices nearby</h1><p>Plug yours in and stand close to it.</p><ul class="asd-list" id="asd-found"><li><div>Looking</div></li></ul><div class="asd-end"><button type="button" class="asd-more" id="asd-scan">Scan a code</button></div>`, { back: scan, scan });
+    later(() => { q('#asd-found').innerHTML = power ? `<li><button type="button">${svg('plug')}<span>Smart plug</span>${svg('next')}</button></li>` : '<li><div>Nothing found yet. Is it plugged in?</div></li>'; hf.announce(power ? 'Smart plug found' : 'Nothing found yet'); if (power) q('#asd-found button').onclick = connect; else later(near, 2500); }, 1100);
+  }
+  const STEPS = ['Find the plug', 'Join your Wi-Fi', 'Get it ready'];
+  function connect() {
+    dev = { name: '', room: '', on: true, ic: 'plug' };
+    show('connect', `<h1>Connecting your plug</h1><p id="asd-hint">Its light blinks until it is ready.</p>${pic(power ? 'is-blink' : '')}<ol class="asd-steps"></ol><div class="asd-end" id="asd-foot"><button type="button" class="asd-more" id="asd-stop">Cancel</button></div>`, { stop: scan });
+    const draw = (n, bad) => { q('ol').innerHTML = STEPS.map((t, i) => `<li class="${i < n ? 'is-ok' : i === n ? (bad ? 'is-bad' : 'is-now') : ''}"><i>${i < n ? svg('check') : i === n && bad ? svg('x') : ''}</i>${t}</li>`).join(''); };
+    draw(0);
+    later(() => { if (!power) { draw(0, true); q('h1').textContent = 'The plug does not answer'; q('#asd-hint').textContent = 'Check that it is plugged in and its light blinks.'; q('#asd-foot').innerHTML = '<button type="button" class="asd-main">Try again</button><button type="button" class="asd-more">Cancel</button>'; const b = q('#asd-foot').children; b[0].onclick = connect; b[1].onclick = scan; hf.announce('The plug does not answer. Check that it is plugged in.'); return; }
+      draw(1); later(() => { draw(2); later(() => { draw(3); later(name, 500); }, 900); }, 1200); }, 1300);
+  }
+  function name() {
+    show('name', `<h1>What is plugged in, and where?</h1><label class="asd-label" for="asd-n">Name</label><input id="asd-n" autocomplete="off" maxlength="60" aria-describedby="asd-e1"><div class="asd-chips" id="asd-ideas"></div><p class="asd-err" id="asd-e1" role="alert"></p><span class="asd-label" id="asd-rl" style="margin-top:4px">Room</span><div class="asd-chips" id="asd-rooms" role="group" aria-labelledby="asd-rl"></div><p class="asd-err" id="asd-e2" role="alert"></p><div class="asd-end"><button type="button" class="asd-main" id="asd-save">Save</button></div>`, { save });
+    const n = q('#asd-n'), chips = (box, list, key) => { q(box).innerHTML = list.map((t) => `<button type="button" aria-pressed="false">${t}</button>`).join(''); q(box).querySelectorAll('button').forEach((b) => { b.onclick = () => { dev[key] = b.textContent; if (key === 'name') n.value = b.textContent; mark(); clear(); }; }); };
+    const mark = () => ['ideas', 'rooms'].forEach((x, i) => q('#asd-' + x).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.textContent === dev[i ? 'room' : 'name'])));
+    const clear = () => { q('#asd-e1').textContent = q('#asd-e2').textContent = ''; n.removeAttribute('aria-invalid'); };
+    chips('#asd-ideas', ['Lamp', 'Fan', 'TV', 'Coffee machine'], 'name'); chips('#asd-rooms', ROOMS, 'room');
+    n.oninput = () => { dev.name = n.value.trim(); mark(); clear(); }; n.onkeydown = (e) => { if (e.key === 'Enter') save(); };
+    function save() { clear(); const twin = home.some((d) => d.room === dev.room && d.name.toLowerCase() === dev.name.toLowerCase()); if (!dev.name || twin) { q('#asd-e1').textContent = twin ? `There is already a ${dev.name} in the ${dev.room}. Pick another name.` : 'Give it a name.'; n.setAttribute('aria-invalid', 'true'); n.focus(); return; } if (!dev.room) { q('#asd-e2').textContent = 'Choose a room.'; q('#asd-rooms button').focus(); return; } home.push(dev); done(); }
+  }
+  function done() {
+    show('done', `<h1></h1><p>It is in the ${dev.room}.</p>${pic('is-on')}<button type="button" class="asd-more" id="asd-try"></button><div class="asd-end"><button type="button" class="asd-main" id="asd-ok">Done</button><button type="button" class="asd-more" id="asd-again">Add another device</button></div>`, { ok: list, again: () => { code = ''; scan(); }, try: () => { dev.on = !dev.on; say(); hf.announce(dev.on ? 'On' : 'Off'); } });
+    q('h1').textContent = dev.name + ' is ready'; const say = () => { q('#asd-try').textContent = dev.on ? 'Try it: turn off' : 'Try it: turn on'; q('.asd-pic').classList.toggle('is-on', dev.on); }; say();
+  }
+  function list() { show('home', `<h1>Your devices</h1><ul class="asd-list"></ul><div class="asd-end"><button type="button" class="asd-main" id="asd-add">Add a device</button></div>`, { add: () => { code = ''; scan(); } }); home.forEach((d) => { const li = document.createElement('li'); li.innerHTML = `<div>${svg(d.ic)}<span></span>${d.on ? 'On' : 'Off'}</div>`; const s = li.querySelector('span'); s.textContent = d.name; s.insertAdjacentHTML('beforeend', `<small>${d.room}</small>`); q('ul').append(li); }); }
+  root.addEventListener('asd-show', seen); root.addEventListener('asd-power', (e) => { power = e.detail; });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && q('#asd-back')) scan(); });
+  scan(); started = true;
+  if (hf.preview) { const loop = () => { scan(); setTimeout(seen, 1400); }; q('.asd-cam').innerHTML = QR; setTimeout(loop, 2500); setInterval(() => { if (!hf.paused) loop(); }, 9000); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="stand-in" role="group" aria-label="Your new plug"><span>Label on the plug<br><b>2168 405 7391</b></span><label><input type="checkbox" checked>Plugged in</label><button type="button">Hold the plug up to the camera</button></div>
+<script>
+  (() => { const el = document.getElementById('asd'), b = document.querySelector('.stand-in button'); b.onclick = () => el.dispatchEvent(new CustomEvent('asd-show')); el.addEventListener('asd-screen', (e) => { b.style.visibility = e.detail === 'scan' ? '' : 'hidden'; }); document.querySelector('.stand-in input').onchange = (e) => el.dispatchEvent(new CustomEvent('asd-power', { detail: e.target.checked })); })();
+</script>
+</body>
+</html>

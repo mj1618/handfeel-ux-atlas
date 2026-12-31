@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Out of service screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  /* What is not on the screen: the service that watches the machine. */
+  .stand-in { padding: 14px 32px 22px; border-top: 3px dashed var(--text-muted); background: var(--surface-2); }
+  .stand-in p { margin: 0 0 10px; font-size: 20px; line-height: 26px; }
+  .stand-in div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .stand-in button { min-height: 68px; padding: 6px; border: 2px dashed var(--text-muted); border-radius: 14px; background: var(--surface); font-size: 19px; line-height: 23px; font-weight: 600; cursor: pointer; }
+  .stand-in button[aria-pressed=true] { border: 3px solid var(--text); }
+  html[data-preview] .stand-in { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .oos { position: relative; min-height: 0; height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  /* Read from the end of the queue: what is wrong, in one dark band with a stripe. */
+  .oos-top { padding: 58px 48px 44px; background: var(--text); color: var(--bg); border-bottom: 22px solid transparent; border-image: repeating-linear-gradient(-45deg, var(--warn) 0 26px, var(--text) 26px 52px) 22; }
+  .oos h1 { margin: 0; font-size: 78px; line-height: 82px; font-weight: 800; letter-spacing: -.035em; text-wrap: balance; }
+  .oos-top p { margin: 16px 0 0; font-size: 34px; line-height: 44px; }
+  .oos-go { display: grid; align-content: center; justify-items: center; padding: 20px 48px; text-align: center; }
+  .oos-go svg { width: 250px; height: 220px; color: var(--accent); } .oos-go .is-move { animation: oos-move 1.8s var(--ease-out) infinite; } @keyframes oos-move { 0%, 20%, 100% { transform: none; } 55% { transform: translateX(16px); } }
+  .oos.is-hit .oos-go { animation: oos-hit .5s var(--ease-spring); } @keyframes oos-hit { 40% { transform: scale(1.06); } }
+  .oos-go h2 { margin: 8px 0 0; font-size: 56px; line-height: 64px; font-weight: 750; letter-spacing: -.025em; text-wrap: balance; } .oos-go p { margin: 10px 0 0; font-size: 32px; line-height: 42px; color: var(--text-muted); text-wrap: balance; }
+  .oos-num { display: inline-block; margin-top: 18px; padding: 6px 34px; border-radius: 22px; border: 5px solid var(--text); color: var(--text); font-size: 96px; line-height: 110px; font-weight: 800; }
+  .oos-foot { display: flex; justify-content: space-between; gap: 24px; padding: 20px 48px 24px; font-size: 22px; line-height: 30px; color: var(--text-muted); }
+  .oos-open { grid-row: 1 / -1; display: grid; align-content: center; justify-items: center; gap: 34px; text-align: center; padding: 48px; } .oos-open button { min-width: 420px; min-height: 130px; border: 0; border-radius: 28px; background: var(--accent); color: var(--on-accent); font-size: 44px; font-weight: 750; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .oos-go .is-move, .oos.is-hit .oos-go { animation: none; } }
+</style>
+<main class="oos" id="oos"></main>
+<script>
+(() => {
+  const root = document.getElementById('oos');
+  const ARROW = '<svg class="is-move" viewBox="0 0 250 220" aria-hidden="true"><path d="M14 110h206M138 26l84 84-84 84" fill="none" stroke="currentColor" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const DESK = '<svg viewBox="0 0 250 220" aria-hidden="true" fill="currentColor"><circle cx="125" cy="46" r="38"/><path d="M53 148c4-40 34-54 72-54s68 14 72 54zM10 160h230v24H10zM28 184h194v36H28z"/></svg>';
+  /* what: the headline. where: the one thing to do instead. Never a fault code in large type, and no time that nobody has promised. */
+  const WHY = {
+    broken: { what: 'This machine is not working', note: '', pic: ARROW, where: 'Use the next machine', how: 'On your right, 10 steps away' },
+    closed: { what: 'Closed for cleaning', note: 'Open again at 2:00 pm', plan: true, pic: ARROW, where: 'Use the next machine', how: 'On your right, 10 steps away' },
+    paying: { what: 'This machine has stopped', note: 'You have not been charged.', pic: DESK, where: 'Go to the counter', how: 'Your order is saved. Tell them this number:', num: 47 }
+  };
+  let at = '', hit = 0;
+  function show(next) {
+    at = next; const w = WHY[next];
+    root.innerHTML = w ? `<div class="oos-top" role="alert"><h1>${w.what}</h1>${w.note ? `<p>${w.note}</p>` : ''}</div>
+      <div class="oos-go">${w.pic}<h2>${w.where}</h2><p>${w.how}</p>${w.num ? `<div class="oos-num">${w.num}</div>` : ''}</div>
+      <div class="oos-foot"><span>${w.plan ? '' : 'Our staff have been told'}</span><span>Machine 3</span></div>`
+      : '<div class="oos-open"><h1>Order here</h1><button type="button">Start</button></div>';
+  }
+  /* Somebody will press it anyway. A dead screen looks frozen, so it answers with the same thing: where to go. */
+  function press() {
+    const w = WHY[at]; if (!w) return;
+    clearTimeout(hit); root.classList.remove('is-hit'); void root.offsetWidth; root.classList.add('is-hit'); hit = setTimeout(() => root.classList.remove('is-hit'), 600);
+    hf.announce(`${w.what}. ${w.where}. ${w.how} ${w.num || ''}`);
+  }
+  root.addEventListener('pointerdown', press);
+  addEventListener('keydown', (e) => { if (['Enter', ' '].includes(e.key) && !e.target.closest?.('button')) press(); });
+  /* The machine watches itself and reports here: "broken", "closed", "paying" or "open". Nobody has to touch it to bring it back. */
+  root.addEventListener('oos-state', (e) => show(e.detail));
+  show('broken');
+
+  if (hf.preview && !hf.reducedMotion) {
+    let loop, n = 0; const run = () => { clearInterval(loop); loop = setInterval(() => show(['broken', 'paying'][++n % 2]), 4600); };
+    hf.on('pause', () => clearInterval(loop)); hf.on('resume', run); if (!hf.paused) run();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+<aside class="stand-in" aria-label="Stand-in for what happened to the machine">
+  <p>What happened to the machine, for trying it here</p>
+  <div><button type="button" data-s="broken" aria-pressed="true">It broke</button><button type="button" data-s="closed" aria-pressed="false">Being cleaned</button><button type="button" data-s="paying" aria-pressed="false">Broke while paying</button><button type="button" data-s="open" aria-pressed="false">Works again</button></div>
+</aside>
+<script>
+  const btns = document.querySelectorAll('.stand-in button');
+  btns.forEach((b) => { b.onclick = () => { btns.forEach((x) => x.setAttribute('aria-pressed', x === b)); document.getElementById('oos').dispatchEvent(new CustomEvent('oos-state', { detail: b.dataset.s })); }; });
+</script>
+</body>
+</html>

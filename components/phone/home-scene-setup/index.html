@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scene and routine setup</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .hsc { position: relative; height: 100%; background: var(--bg); font-size: 17px; line-height: 23px; } .hsc-page { height: 100%; overflow-y: auto; padding: 46px 16px 110px; }
+  .hsc button { border: 0; background: none; color: inherit; cursor: pointer; font-weight: 600; touch-action: manipulation; } .hsc h1 { margin: 0 4px 16px; font-size: 29px; line-height: 35px; } .hsc h1:focus { outline: 0; } .hsc h2 { margin: 24px 4px 10px; font-size: 20px; line-height: 26px; } .hsc p { margin: 0; }
+  .hsc-back { display: grid; place-items: center; width: 48px; height: 48px; margin: 0 0 2px -8px; }
+  .hsc-pick { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; } .hsc-pick button { display: grid; grid-template-columns: 52px 1fr 22px; gap: 14px; align-items: center; width: 100%; min-height: 84px; padding: 12px 14px; border-radius: 18px; background: var(--surface); text-align: left; } .hsc-pick small, .hsc-card small { display: block; font-size: 15px; line-height: 20px; font-weight: 400; color: var(--text-muted); }
+  .hsc-ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--k); color: var(--bg); }
+  .hsc-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .hsc-seg button { min-height: 50px; border-radius: 14px; background: var(--surface-2); } .hsc-seg button[aria-pressed=true] { background: var(--text); color: var(--bg); } .hsc-seg.is-3 { grid-template-columns: repeat(3, 1fr); margin-top: 8px; }
+  .hsc-time { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding: 6px 8px 6px 16px; border-radius: 14px; background: var(--surface); font-weight: 600; } .hsc input[type=time] { height: 48px; padding: 0 12px; border: 2px solid var(--text-muted); border-radius: 12px; background: var(--surface); font-size: 22px; font-weight: 600; }
+  .hsc-name { width: 100%; height: 56px; padding: 0 14px; border: 2px solid var(--text-muted); border-radius: 14px; background: var(--surface); font-size: 22px; font-weight: 600; } .hsc-name[aria-invalid] { border-color: var(--bad); }
+  .hsc-dev { margin: 0; padding: 0; list-style: none; border-radius: 16px; background: var(--surface); } .hsc-dev li { display: grid; grid-template-columns: 26px 1fr auto 44px; gap: 10px; align-items: center; min-height: 66px; padding: 6px 4px 6px 14px; } .hsc-dev li + li { border-top: 1px solid var(--border); } .hsc-dev b { font-weight: 600; } .hsc-dev small { display: block; font-size: 14px; line-height: 18px; color: var(--text-muted); }
+  .hsc-dev select { height: 48px; max-width: 132px; padding: 0 8px; border: 2px solid var(--text-muted); border-radius: 12px; background: var(--surface); font-weight: 600; } .hsc-dev li > button { display: grid; place-items: center; width: 44px; height: 48px; } .hsc-dev svg { width: 24px; } .hsc-none { display: block !important; padding: 20px 14px !important; }
+  .hsc-more { width: 100%; min-height: 50px; margin-top: 10px; border-radius: 14px; background: var(--surface-2) !important; } .hsc-add { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; } .hsc-add button { min-height: 48px; padding: 0 16px; border-radius: 24px; border: 2px solid var(--text-muted); } .hsc-del { min-height: 48px; margin-top: 16px; padding: 0 4px; color: var(--bad) !important; }
+  .hsc-foot { position: absolute; inset: auto 0 0; display: flex; gap: 10px; padding: 12px 16px 24px; border-top: 1px solid var(--border); background: var(--bg); } .hsc-foot button { flex: 1; min-height: 54px; border-radius: 16px; background: var(--surface-2); } .hsc-foot .is-main { background: var(--accent); color: var(--on-accent); }
+  .hsc-card { display: grid; grid-template-columns: 1fr auto; border-radius: 20px; background: var(--surface); margin-bottom: 12px; padding: 4px; } .hsc-card > button:first-child { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: center; min-height: 84px; padding: 10px; text-align: left; border-radius: 16px; overflow-wrap: anywhere; } .hsc-card .hsc-run { align-self: center; min-height: 48px; margin-right: 10px; padding: 0 18px; border-radius: 24px; background: var(--surface-2); }
+  .hsc-toast { position: absolute; z-index: 2; left: 12px; right: 12px; bottom: 100px; display: flex; justify-content: space-between; align-items: center; min-height: 56px; padding: 4px 6px 4px 18px; border-radius: 14px; background: var(--text); color: var(--bg); } .hsc-toast button { min-height: 48px; padding: 0 14px; text-decoration: underline; } .hsc-toast button:focus-visible { outline-color: var(--bg); outline-offset: -4px; }
+  .hsc [hidden] { display: none !important; }
+</style>
+<main class="hsc"><div class="hsc-page" id="hsc-page"></div><div class="hsc-toast" id="hsc-toast" hidden><span></span><button type="button">Undo</button></div><div class="hsc-foot" id="hsc-foot"></div></main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById('hsc-' + i), page = $('page'), foot = $('foot'), toast = $('toast');
+  const ICON = {
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/>',
+    moon: '<path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/>',
+    door: '<path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M3 21h18M14.500 12h.01"/>',
+    film: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14M3 12h18"/>',
+    power: '<path d="M12 4v7M7 6.700a7.500 7.500 0 1 0 10 0"/>',
+    lamp: '<path d="M8 3h8l3 8H5zM12 11v9M8 21h8"/>',
+    bulb: '<path d="M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0c-.6.5-.8 1.200-.8 3H9.300c0-1.800-.2-2.500-.8-3z"/>',
+    heat: '<path d="M14 14.500V5a2 2 0 1 0-4 0v9.500a4 4 0 1 0 4 0zM12 9v8"/>',
+    blind: '<path d="M4 4h16M6 4v13h12V4M6 8.500h12M6 13h12M12 17v3"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/>',
+    tv: '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>',
+    next: '<path d="m9 5 7 7-7 7"/>',
+    back: '<path d="m15 5-7 7 7 7"/>',
+    x: '<path d="m6 6 12 12M18 6 6 18"/>'
+  };
+  const svg = (n) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+  const LIGHT = ['Off', '30%', '100%'];
+  const DEV = { ceiling: ['Ceiling light', 'Living room', 'bulb', LIGHT], floor: ['Floor lamp', 'Living room', 'lamp', LIGHT], tv: ['TV', 'Living room', 'tv', ['Off', 'On']], blinds: ['Blinds', 'Living room', 'blind', ['Close', 'Open']], bed: ['Bedside lamp', 'Bedroom', 'lamp', LIGHT], heat: ['Heating', 'Whole home', 'heat', ['Off', '17°', '19°', '21°']], door: ['Front door', 'Hall', 'lock', ['Lock']], hall: ['Hall light', 'Hall', 'bulb', LIGHT] };
+  const WHEN = { time: 'At a time', leave: 'When I leave', arrive: 'When I come home', press: 'Only when I press it' }, DAYS = ['Every day', 'Weekdays', 'Weekend'];
+  const IDEAS = [
+    { name: 'Good night', ic: 'moon', k: '--c5', hint: 'Lights off, door locked, heating down', when: 'time', time: '22:30', days: 0, acts: { ceiling: 'Off', floor: 'Off', tv: 'Off', heat: '17°', door: 'Lock' } },
+    { name: 'Good morning', ic: 'sun', k: '--c4', hint: 'Blinds open, heating up', when: 'time', time: '07:00', days: 1, acts: { blinds: 'Open', heat: '21°', hall: '30%' } },
+    { name: 'Leaving home', ic: 'door', k: '--c3', hint: 'Everything off, door locked', when: 'leave', acts: { ceiling: 'Off', floor: 'Off', tv: 'Off', heat: '17°', door: 'Lock' } },
+    { name: 'Film evening', ic: 'film', k: '--c1', hint: 'Lights low, blinds closed, TV on', when: 'press', acts: { ceiling: 'Off', floor: '30%', blinds: 'Close', tv: 'On' } },
+    { name: '', ic: 'power', k: '--c6', title: 'Start empty', hint: 'Choose devices yourself', when: 'press', acts: {} } ];
+  const saved = []; let d = null, from = -1, adding = false, toastT = 0, undo = null, booted = false;
+  const count = (s) => { const n = Object.keys(s.acts).length; return `${n} device${n === 1 ? '' : 's'}`; };
+  const whenText = (s) => s.when === 'time' ? `${DAYS[s.days || 0]} at ${s.time}` : WHEN[s.when], esc = (t) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const top = () => { page.scrollTop = 0; const h = page.querySelector('h1'); h.tabIndex = -1; if (booted && !hf.preview) h.focus({ preventScroll: true, focusVisible: false }); };
+  function say(t, back) { toast.hidden = false; toast.firstChild.textContent = t; toast.lastChild.hidden = !back; undo = back; hf.announce(t); clearTimeout(toastT); toastT = setTimeout(() => { toast.hidden = true; }, back ? 8000 : 3500); }
+  toast.lastChild.onclick = () => { toast.hidden = true; if (undo) undo(); };
+
+  function pick() {
+    if (toast.lastChild.hidden) toast.hidden = true; d = null; page.innerHTML = `${saved.length ? `<button type="button" class="hsc-back" aria-label="Back">${svg('back')}</button>` : ''}<h1>What should your home do?</h1><ul class="hsc-pick">${IDEAS.map((s) => `<li><button type="button"><span class="hsc-ic" style="--k:var(${s.k})">${svg(s.ic)}</span><span>${s.title || s.name}<small>${s.hint}</small></span>${svg('next')}</button></li>`).join('')}</ul>`;
+    foot.hidden = true; if (saved.length) page.querySelector('.hsc-back').onclick = list;
+    page.querySelectorAll('.hsc-pick button').forEach((b, i) => { b.onclick = () => { d = JSON.parse(JSON.stringify(IDEAS[i])); from = -1; adding = !Object.keys(d.acts).length; edit(); top(); }; }); top();
+  }
+  function edit(focusOn) {
+    const y = page.scrollTop, rest = Object.keys(DEV).filter((k) => !(k in d.acts));
+    page.innerHTML = `<button type="button" class="hsc-back" aria-label="Back">${svg('back')}</button><h1>${from < 0 ? 'New scene' : 'Change scene'}</h1><input class="hsc-name" aria-label="Name" placeholder="Name, such as Dinner" maxlength="60" autocomplete="off" value="${esc(d.name)}">
+      <h2>When</h2><div class="hsc-seg" id="hsc-when">${Object.entries(WHEN).map(([k, t]) => `<button type="button" data-f="w${k}" data-w="${k}" aria-pressed="${d.when === k}">${t}</button>`).join('')}</div>
+      ${d.when === 'time' ? `<label class="hsc-time">Time<input type="time" value="${d.time || '18:00'}"></label><div class="hsc-seg is-3">${DAYS.map((t, i) => `<button type="button" data-f="d${i}" data-d="${i}" aria-pressed="${(d.days || 0) === i}">${t}</button>`).join('')}</div>` : ''}
+      <h2>Then</h2><ul class="hsc-dev">${Object.entries(d.acts).map(([k, v]) => { const [n, r, ic, o] = DEV[k]; return `<li>${svg(ic)}<span><b>${n}</b><small>${r}</small></span>${o.length > 1 ? `<select aria-label="${n}" data-k="${k}">${o.map((x) => `<option${x === v ? ' selected' : ''}>${x}</option>`).join('')}</select>` : `<span><b>${v}</b></span>`}<button type="button" data-x="${k}" aria-label="Remove ${n}">${svg('x')}</button></li>`; }).join('') || '<li class="hsc-none">No devices yet. Pick the first one below.</li>'}</ul>
+      ${adding && rest.length ? `<div class="hsc-add">${rest.map((k) => `<button type="button" data-a="${k}">${DEV[k][0]}</button>`).join('')}</div>` : rest.length ? '<button type="button" class="hsc-more" data-f="more">Add a device</button>' : ''}
+      ${from < 0 ? '' : '<button type="button" class="hsc-del">Delete this scene</button>'}`;
+    page.scrollTop = y;
+    const all = (s, f) => page.querySelectorAll(s).forEach(f), nm = page.querySelector('.hsc-name');
+    nm.oninput = () => { d.name = nm.value; nm.removeAttribute('aria-invalid'); };
+    page.querySelector('.hsc-back').onclick = from < 0 ? pick : list;
+    all('[data-w]', (b) => { b.onclick = () => { d.when = b.dataset.w; if (d.when === 'time') { d.time = d.time || '18:00'; d.days = d.days || 0; } edit(b.dataset.f); }; });
+    all('[data-d]', (b) => { b.onclick = () => { d.days = +b.dataset.d; edit(b.dataset.f); }; });
+    all('input[type=time]', (i) => { i.onchange = () => { if (i.value) d.time = i.value; }; });
+    all('select', (s) => { s.onchange = () => { d.acts[s.dataset.k] = s.value; }; });
+    all('[data-x]', (b) => { b.onclick = () => { const k = b.dataset.x, old = { ...d.acts }, me = d; delete d.acts[k]; edit('more'); say(`${DEV[k][0]} removed`, () => { me.acts = old; if (d === me) edit(); }); }; });
+    all('[data-a]', (b) => { b.onclick = () => { const k = b.dataset.a; toast.hidden = true; d.acts[k] = DEV[k][3][0]; edit(); page.querySelector('.hsc-add button, .hsc-dev button').focus({ preventScroll: true }); }; });
+    all('.hsc-more', (b) => { b.onclick = () => { adding = true; edit(); page.querySelector('.hsc-add button').focus(); }; });
+    all('.hsc-del', (b) => { b.onclick = () => { const [old] = saved.splice(from, 1), at = from; saved.length ? list() : pick(); say(`${old.name} deleted`, () => { saved.splice(at, 0, old); list(); }); }; });
+    foot.hidden = false; foot.innerHTML = `<button type="button">Try it now</button><button type="button" class="is-main">Save</button>`;
+    foot.firstChild.onclick = () => { if (!Object.keys(d.acts).length) return none(); say(`${count(d)} changed. Look around.`, () => say('Everything is back as it was')); };
+    foot.lastChild.onclick = () => { if (!d.name.trim()) { nm.setAttribute('aria-invalid', 'true'); page.scrollTop = 0; nm.focus(); return say('Give the scene a name'); } if (!Object.keys(d.acts).length) return none(); if (from < 0) saved.push(d); else saved[from] = d; const n = d.name; list(); say(`${n} saved`); };
+    if (focusOn) { const el = page.querySelector(`[data-f="${focusOn}"]`); if (el) el.focus({ preventScroll: true }); }
+  }
+  const none = () => say('Add a device first');
+  function list() {
+    d = null; page.innerHTML = '<h1>Scenes</h1>' + saved.map((s) => `<div class="hsc-card"><button type="button"><span class="hsc-ic" style="--k:var(${s.k})">${svg(s.ic)}</span><span>${esc(s.name)}<small>${whenText(s)}<br>${count(s)}</small></span></button><button type="button" class="hsc-run" aria-label="Run ${esc(s.name)}">Run</button></div>`).join('');
+    page.querySelectorAll('.hsc-card').forEach((c, i) => { c.firstChild.onclick = () => { toast.hidden = true; d = JSON.parse(JSON.stringify(saved[i])); from = i; adding = false; edit(); top(); }; c.lastChild.onclick = () => say(`${saved[i].name} is on`, () => say('Everything is back as it was')); });
+    foot.hidden = false; foot.innerHTML = '<button type="button" class="is-main">New scene</button>'; foot.firstChild.onclick = pick; top();
+  }
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') { const b = page.querySelector('.hsc-back'); if (b) b.click(); } });
+  pick(); booted = true;
+  if (hf.preview) { let i = 0; const next = () => { d = JSON.parse(JSON.stringify(IDEAS[i++ % 4])); edit(); }; next(); setInterval(() => { if (!hf.paused) next(); }, 3500); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

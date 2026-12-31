@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type on phone instead</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .top { position: relative; width: 100%; height: 100%; min-height: 720px; overflow: hidden; background: var(--bg); font-size: 26px; line-height: 34px; user-select: none; -webkit-user-select: none; }
+  .top button { border: 0; cursor: pointer; } .top button:focus { outline: none; } .top [hidden] { display: none !important; }
+  .top .is-cur { background: var(--accent) !important; color: var(--on-accent) !important; outline: 6px solid var(--accent) !important; outline-offset: 4px; position: relative; z-index: 2; }
+
+  .top-tv { position: absolute; left: 64px; top: 130px; width: 720px; } .top-tv.is-high { top: 48px; }
+  .top-tv h1 { margin: 0; font-family: var(--font-display); font-size: 48px; line-height: 56px; }
+  .top-tv p { margin: 6px 0 0; color: var(--text-muted); }
+  .top-field { display: flex; align-items: center; height: 92px; margin-top: 28px; padding: 0 26px; border: 4px solid var(--border); border-radius: 16px; background: var(--surface); font-size: 44px; font-weight: 600; white-space: pre; overflow: hidden; justify-content: flex-start; }
+  .is-live .top-field { border-color: var(--accent); }
+  .top-field i { flex: none; width: 4px; height: 50px; margin-left: 3px; background: var(--accent); } .top-field.is-long { justify-content: flex-end; }
+  .top-field span:last-of-type { animation: top-in 260ms var(--ease-out); } @keyframes top-in { from { transform: translateX(30px) scale(1.4); color: var(--accent); } }
+  .top-say { display: flex; align-items: center; gap: 18px; min-height: 84px; margin-top: 20px; font-size: 30px; line-height: 38px; font-weight: 600; } .top-say svg { flex: none; width: 48px; height: 48px; color: var(--accent); } .is-bad .top-say, .is-bad .top-say svg { color: var(--bad); }
+  .is-high .top-field { height: 84px; margin-top: 18px; } .is-high .top-say { min-height: 48px; margin-top: 14px; }
+  .top-row { display: flex; gap: 24px; margin-top: 28px; } .top-btn { min-height: 70px; padding: 0 30px; border-radius: 12px; background: var(--surface-2); font-weight: 650; }
+
+  /* The phone in your hand. It is drawn large because it is near you and the TV is not. */
+  .top-phone { position: absolute; right: 56px; top: 20px; width: 404px; height: 680px; display: flex; flex-direction: column; border: 10px solid var(--text); border-radius: 48px; background: var(--surface); overflow: hidden; box-shadow: 0 24px 60px rgb(0 0 0 / .35); }
+  .top-lock { flex: 1; padding: 56px 16px 0; text-align: center; background: linear-gradient(160deg, color-mix(in srgb, var(--c1) 45%, var(--surface)), color-mix(in srgb, var(--c3) 30%, var(--surface))); }
+  .top-lock time { display: block; font-size: 84px; line-height: 92px; font-weight: 600; } .top-lock > span { display: block; }
+  .top-note { display: grid; grid-template-columns: 52px 1fr; gap: 0 14px; align-items: center; width: 100%; margin-top: 56px; padding: 18px; border-radius: 22px; background: var(--surface); color: var(--text); text-align: left; font-size: 24px; line-height: 30px; box-shadow: var(--shadow); }
+  .top-note svg { grid-row: 1 / 3; width: 52px; height: 52px; }
+  .top-type { flex: 1; display: flex; flex-direction: column; } .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 22px 14px 0 22px; font-weight: 650; } .top-bar button { min-height: 52px; padding: 0 12px; border-radius: 10px; background: none; color: var(--accent); font-size: 24px; font-weight: 650; }
+  .top-type label { padding: 24px 22px 8px; font-size: 24px; color: var(--text-muted); } .top-in { display: flex; align-items: center; height: 68px; margin: 0 20px; padding: 0 16px; border: 3px solid var(--accent); border-radius: 14px; font-size: 28px; white-space: pre; overflow: hidden; } .top-in i { flex: none; width: 3px; height: 34px; background: var(--accent); } .top-in.is-long { justify-content: flex-end; }
+  .top-keys { display: grid; grid-template-columns: repeat(20, 1fr); gap: 7px 5px; }
+  .top-keys button { grid-column: span 2; height: 50px; padding: 0; border-radius: 8px; background: var(--surface); font-size: 26px; } .top-keys .is-w { grid-column: span 3; } .top-keys .is-a { grid-column: 2 / span 2; } .top-keys .is-s { grid-column: span 10; } .top-keys .is-d { font-weight: 650; }
+  .top-type .top-keys { margin-top: auto; padding: 12px 8px 26px; background: var(--surface-2); } .top-type .top-keys .is-cur { outline-width: 3px !important; outline-offset: 1px; } .top-type .is-d { background: var(--accent); color: var(--on-accent); }
+  .top-tv .top-keys { gap: 10px; margin-top: 18px; } .top-tv .top-keys button { height: 60px; font-size: 30px; background: var(--surface-2); }
+  @media (prefers-reduced-motion: reduce) { .top * { animation: none !important; } }
+</style>
+<main class="top" id="top">
+  <section class="top-tv" aria-label="The TV">
+    <h1 id="title">Wi-Fi password</h1><p id="sub">Network: Harbour House</p>
+    <div class="top-field" id="field" role="textbox" aria-readonly="true" aria-label="Wi-Fi password"></div>
+    <div class="top-say" id="say"></div>
+    <div class="top-keys" id="tvkeys" hidden></div>
+    <div class="top-row" id="row"><button class="top-btn" data-k="join">Connect</button><button class="top-btn" data-k="remote">Type with the remote</button><button class="top-btn" data-k="forget">Forget this network</button></div>
+  </section>
+  <section class="top-phone" aria-label="Your phone">
+    <div class="top-lock" id="lock"><time>8:42</time><span>Thursday, 31 December</span>
+      <button class="top-note" data-k="open" id="note"><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="13" fill="var(--accent)"/><path d="M11 14h30v20H11zM19 40h14" fill="none" stroke="var(--on-accent)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><b>Living room TV</b><span>Tap to type the Wi-Fi password here</span></button>
+    </div>
+    <div class="top-type" id="type" hidden><div class="top-bar"><span>Living room TV</span><button data-k="cancel">Cancel</button></div><label>Wi-Fi password</label><div class="top-in" id="in" role="textbox" aria-readonly="true" aria-label="Wi-Fi password on the phone"></div><div class="top-keys" id="phkeys"></div></div>
+  </section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), root = $('top');
+  /* The remote: an arrow goes to the nearest button in that direction. The ring is real focus, except in a preview card. */
+  let cur = null;
+  const ring = (el) => { if (!el) return; if (cur) cur.classList.remove('is-cur'); cur = el; el.classList.add('is-cur'); if (!hf.preview) el.focus({ preventScroll: true }); };
+  const near = (dir, list) => {
+    const side = dir === 'ArrowLeft' || dir === 'ArrowRight', plus = dir === 'ArrowRight' || dir === 'ArrowDown', p = cur.getBoundingClientRect();
+    let best = null, low = 1e9;
+    for (const n of list) {
+      const q = n.getBoundingClientRect(); if (n === cur || !q.width) continue;
+      const gap = side ? (plus ? q.left - p.right : p.left - q.right) : (plus ? q.top - p.bottom : p.top - q.bottom); if (gap < -12) continue;
+      const off = side ? Math.max(0, q.top - p.bottom, p.top - q.bottom) : Math.max(0, q.left - p.right, p.left - q.right);
+      const skew = side ? Math.abs(q.top + q.height / 2 - p.top - p.height / 2) : Math.abs(q.left + q.width / 2 - p.left - p.width / 2);
+      const s = Math.max(0, gap) + off * 4 + skew * .3; if (s < low) { low = s; best = n; }
+    }
+    return best;
+  };
+  const PHONE = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="5" fill="none" stroke="currentColor" stroke-width="4"/><path d="M21 37h6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>';
+  const DEL = '<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" style="vertical-align:middle"><path d="M11 7h17v18H11l-8-9zM16 12l7 8M23 12l-7 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+  const UP = '<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" style="vertical-align:middle"><path d="M16 5L5 17h6v9h10v-9h6z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>';
+  let val = '', mode = 'wait', caps = false, err = ''; // mode: wait | phone | remote | joining | ok
+
+  const key = (c, cls = '') => `<button type="button" class="${cls}" data-c="${c}">${c}</button>`;
+  const board = () => [...'1234567890qwertyuiop'].map((c) => key(c)).join('') + [...'asdfghjkl'].map((c, i) => key(c, i ? '' : 'is-a')).join('')
+    + `<button type="button" class="is-w" data-k="caps" aria-label="Capital letters" aria-pressed="false" style="grid-column:1 / span 3">${UP}</button>` + [...'zxcvbnm'].map((c) => key(c)).join('') + `<button type="button" class="is-w" data-k="del" aria-label="Delete the last letter">${DEL}</button>`
+    + `<button type="button" class="is-s" data-c=" ">Space</button><button type="button" class="is-s is-d" data-k="join">Done</button>`;
+  $('tvkeys').innerHTML = $('phkeys').innerHTML = board();
+
+  const esc = (s) => s.replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`);
+  function draw(to) {
+    root.classList.toggle('is-live', mode === 'phone' || mode === 'remote'); root.classList.toggle('is-bad', !!err);
+    const caret = mode === 'phone' || mode === 'remote' ? '<i></i>' : '', cs = [...val];
+    $('field').innerHTML = cs.map((c) => `<span>${esc(c)}</span>`).join('') + caret; $('in').innerHTML = `<b style="font-weight:500">${esc(val)}</b>` + caret;
+    $('field').classList.toggle('is-long', cs.length > 24); $('in').classList.toggle('is-long', cs.length > 17); for (const f of ['field', 'in']) $(f).setAttribute('aria-valuetext', val || 'empty');
+    $('title').textContent = mode === 'ok' ? 'You are online' : 'Wi-Fi password';
+    $('say').innerHTML = (mode === 'remote' && !err ? '' : PHONE) + `<span>${err || { wait: 'Pick up your phone. A message is waiting there.', phone: 'Typing on your phone', remote: 'Your phone still works too.', joining: 'Connecting…', ok: 'Connected to Harbour House' }[mode]}</span>`;
+    $('tvkeys').hidden = mode !== 'remote'; root.firstElementChild.classList.toggle('is-high', mode === 'remote'); $('row').hidden = mode === 'remote' || mode === 'joining';
+    const b = (k) => $('row').querySelector(`[data-k=${k}]`); b('join').hidden = mode === 'ok' || !val; b('remote').hidden = mode === 'ok'; b('forget').hidden = mode !== 'ok';
+    $('lock').hidden = mode === 'phone'; $('type').hidden = mode !== 'phone'; $('note').style.visibility = mode === 'ok' || mode === 'joining' ? 'hidden' : '';
+    root.querySelectorAll('[data-c]').forEach((n) => { if (/[a-z]/i.test(n.dataset.c) && n.dataset.c !== ' ') { n.dataset.c = caps ? n.dataset.c.toUpperCase() : n.dataset.c.toLowerCase(); n.textContent = n.dataset.c; } });
+    root.querySelectorAll('[data-k=caps]').forEach((n) => n.setAttribute('aria-pressed', caps));
+    if (to) ring(root.querySelector(to)); else if (cur && !cur.getClientRects().length) ring(shown()[0]);
+  }
+  const shown = () => [...root.querySelectorAll('button')].filter((n) => n.getClientRects().length && getComputedStyle(n).visibility !== 'hidden');
+  function add(c) { if (val.length < 63) val += c; err = ''; caps = false; draw(); }
+  function join() {
+    if (val.length < 8) { err = 'Too short. A Wi-Fi password has 8 letters or more.'; hf.announce(err); return draw(); }
+    mode = 'joining'; err = ''; draw(); hf.announce('Connecting'); setTimeout(() => { mode = 'ok'; draw('[data-k=forget]'); hf.announce('Connected to Harbour House'); }, 1600);
+  }
+  function act(k) {
+    if (k === 'open') { mode = 'phone'; err = ''; draw('#phkeys [data-c]'); hf.announce('Keyboard open on the phone'); }
+    else if (k === 'cancel') { mode = 'wait'; caps = false; err = ''; draw('#note'); }
+    else if (k === 'remote') { mode = 'remote'; err = ''; draw('#tvkeys [data-c]'); }
+    else if (k === 'caps') { caps = !caps; draw(); }
+    else if (k === 'del') { val = [...val].slice(0, -1).join(''); err = ''; draw(); }
+    else if (k === 'join') join();
+    else if (k === 'forget') { val = ''; mode = 'wait'; draw('#note'); }
+  }
+  root.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; ring(b); if (b.dataset.c) add(b.dataset.c); else act(b.dataset.k); });
+  root.addEventListener('focusin', (e) => { const b = e.target.closest('button'); if (b && b !== cur) ring(b); });
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const typing = mode === 'phone' || mode === 'remote';
+    if (/^Arrow/.test(e.key)) { e.preventDefault(); ring(near(e.key, shown())); }
+    else if (e.key === 'Enter') { if (e.repeat) e.preventDefault(); }
+    else if (e.key === 'Escape') { e.preventDefault(); if (typing) { const was = mode; mode = 'wait'; err = ''; draw(was === 'phone' ? '#note' : '[data-k=remote]'); } }
+    else if (e.key === 'Backspace') { e.preventDefault(); if (typing) act('del'); }
+    else if (typing && e.key.length === 1) { e.preventDefault(); add(e.key); }
+  });
+  hf.on('voice', (t) => { if (mode === 'phone' || mode === 'remote') { val = t.slice(0, 63); err = ''; draw(); } });
+
+  if (hf.preview) {
+    mode = 'phone'; val = 'sunny'; const all = 'sunnyday2027'; let n = 5; draw('#phkeys [data-c=y]');
+    if (!hf.reducedMotion) setInterval(() => { if (hf.paused) return; n = n >= all.length + 3 ? 0 : n + 1; val = all.slice(0, n); draw(n && n <= all.length ? `#phkeys [data-c="${all[n - 1]}"]` : undefined); }, 520);
+  } else draw('#note');
+})();
+</script>
+</body>
+</html>

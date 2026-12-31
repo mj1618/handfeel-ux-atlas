@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device offline or battery low</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; }
+  /* Only for this demo: what is wrong at home. */
+  .demo-set { position: fixed; z-index: 1; right: 16px; top: 46px; }
+  .demo-set select { height: 44px; padding: 0 10px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--text); font-size: 15px; cursor: pointer; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dof { position: fixed; inset: 0; overflow-y: auto; padding: 50px 16px 40px; background: var(--bg); color: var(--text); line-height: 1.35; scrollbar-width: none; } .dof::-webkit-scrollbar { display: none; }
+  .dof button { border: 0; background: none; padding: 0; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .dof svg { flex: none; width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .dof h1 { margin: 0 4px 22px; font-size: 27px; line-height: 36px; letter-spacing: -.02em; outline: 0; }
+  .dof-out { padding: 18px; margin-bottom: 14px; border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--bad); outline: 0; } .dof-out.is-low { box-shadow: inset 0 0 0 1px var(--border); }
+  .dof-top { display: flex; align-items: flex-start; gap: 14px; } .dof-top > div { flex: 1; min-width: 0; }
+  .dof-ic { position: relative; flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 15px; background: var(--surface-2); }
+  /* The badge on the device itself */
+  .dof-ic b { position: absolute; right: -6px; bottom: -6px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--surface); background: var(--bad); color: var(--surface); } .dof-ic b svg { width: 14px; height: 14px; stroke-width: 2.6; } .is-low .dof-ic b { background: var(--warn); }
+  .dof-out h2 { margin: 0; font-size: 20px; line-height: 1.25; overflow-wrap: anywhere; } .dof-state { margin: 1px 0 0; font-weight: 650; color: var(--bad); } .is-low .dof-state { color: var(--warn); }
+  .dof-why { margin: 12px 0 0; }
+  .dof-steps { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: s; } .dof-steps li { position: relative; padding: 5px 0 9px 40px; counter-increment: s; min-height: 38px; } .dof-steps li::before { content: counter(s); position: absolute; left: 0; top: 3px; display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: var(--surface-2); font-size: 15px; font-weight: 650; }
+  .dof-btns { display: flex; gap: 10px; margin-top: 14px; } .dof .dof-b { flex: 1; min-height: 50px; padding: 8px 12px; border-radius: 14px; background: var(--surface-2); font-weight: 650; } .dof .dof-b.is-main { background: var(--accent); color: var(--on-accent); }
+  .dof-try { display: flex; align-items: center; gap: 12px; min-height: 50px; margin: 14px 0 0; font-weight: 600; } .dof-spin { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 3px solid var(--surface-2); border-top-color: var(--accent); animation: dof-turn 900ms linear infinite; } @keyframes dof-turn { to { transform: rotate(1turn); } }
+  .dof-still { margin: 12px 0 0; padding: 10px 14px; border-radius: 12px; background: color-mix(in srgb, var(--bad) 10%, var(--surface)); }
+  .dof-sub { margin: 24px 4px 8px; font-size: 15px; font-weight: 650; color: var(--text-muted); }
+  .dof-list { margin: 0; padding: 0; list-style: none; border-radius: 20px; background: var(--surface); } .dof-list li { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 18px; } .dof-list li + li { border-top: 1px solid var(--border); } .dof-list span { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; } .dof-list small { display: block; font-size: 15px; font-weight: 400; color: var(--text-muted); }
+  .dof-list em { font-style: normal; color: var(--text-muted); } .dof-list em.is-back { color: var(--good); font-weight: 650; }
+  @media (prefers-reduced-motion: reduce) { .dof-spin { animation-duration: 3s; } }
+</style>
+
+<main class="dof" id="dof"><h1 id="dof-h" tabindex="-1">My devices</h1><div id="dof-in"></div></main>
+
+<script>
+(() => {
+  const box = document.getElementById('dof-in'), svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const IC = { cam: '<rect x="5" y="4" width="14" height="11" rx="5.500"/><circle cx="12" cy="9.500" r="2.200"/><path d="M12 15v4M8 20h8"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', lamp: '<path d="M8 4h8l3 8H5zM12 12v8M8.500 20h7"/>', heat: '<path d="M6 6v12M10 6v12M14 6v12M18 6v12M4 9h16M4 15h16"/>', smoke: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.500"/>', wifi: '<path d="M4 10a12 12 0 0 1 16 0M7 13.500a7.500 7.500 0 0 1 10 0M12 17.500h.01"/>', x: '<path d="M7 7l10 10M17 7 7 17"/>', batt: '<path d="M12 6v7M12 17.500h.01"/>' };
+  // what is wrong: state, why, steps, what the button does, what we say if it is still wrong
+  const BAD = {
+    empty: ['Offline since 7:40 this morning', 'The battery ran out. Nothing has been recorded since then.', ['Take the camera off its holder', 'Charge it for about 4 hours', 'Put it back. It connects by itself'], 'Check again', 'Still no answer. An empty battery needs about 20 minutes on the charger before it starts.'],
+    unknown: ['Offline since 7:40 this morning', 'We do not know why. The battery was at 71% and your Wi-Fi works.', ['Hold the button on the back for 5 seconds', 'Wait for the blue light', 'If it stays dark, charge it for 20 minutes'], 'Check again', 'Still no answer. Move it closer to the router and try once more.'],
+    wifi: ['Offline since 7:40 this morning', 'All 5 devices dropped out at once, so it is the Wi-Fi and not the devices. The lock still opens with its key.', ['Pull the plug of the router', 'Wait 30 seconds and plug it in again', 'Give it 3 minutes'], 'Check again', 'Your Wi-Fi is still off. Your internet provider may have a fault.'],
+    low: ['Battery low: 9%', 'Lasts about 5 more days. After that it opens only with the key.', ['Slide the cover off, inside the door', 'Swap all 4 AA batteries at once', 'Put the cover back on'], 'I changed them', ''] };
+  const DEV = { cam: ['Front door camera', 'cam', 'On'], lock: ['Front door lock', 'lock', 'Locked'], lamp: ['Living room lamp', 'lamp', 'Off'], heat: ['Heating', 'heat', '21°'], smoke: ['Smoke alarm in the upstairs hall by the children’s bedroom', 'smoke', 'On'] };
+  let bad, open, checking, still, back, tries, timer;
+
+  function card(id) {
+    const [state, why, steps, btn, no] = BAD[bad[id]], low = bad[id] === 'low', all = id === 'all', d = all ? ['Your home Wi-Fi is off', 'wifi'] : DEV[id];
+    return `<section class="dof-out ${low ? 'is-low' : ''}" tabindex="-1" data-id="${id}" aria-label="${d[0]}"><div class="dof-top"><span class="dof-ic">${svg(IC[d[1]])}<b>${svg(IC[low ? 'batt' : 'x'])}</b></span><div><h2>${d[0]}</h2><p class="dof-state">${state}</p></div></div><p class="dof-why">${why}</p>`
+      + (open === id ? `<ol class="dof-steps">${steps.map((s) => `<li>${s}</li>`).join('')}</ol>` : '')
+      + (still === id ? `<p class="dof-still">${no}</p>` : '')
+      + (checking === id ? '<p class="dof-try"><span class="dof-spin"></span>Looking for it</p>' : `<div class="dof-btns">${open === id ? `<button type="button" class="dof-b" data-do="shut">Close</button><button type="button" class="dof-b is-main" data-do="check">${btn}</button>` : `<button type="button" class="dof-b ${low ? '' : 'is-main'}" data-do="open">${all ? 'Restart the Wi-Fi' : bad[id] === 'empty' ? 'How to charge it' : low ? 'How to change the batteries' : 'How to fix it'}</button>${low ? '' : '<button type="button" class="dof-b" data-do="check">Check again</button>'}`}</div>`) + '</section>';
+  }
+  function draw() {
+    const ids = Object.keys(bad), fine = bad.all ? Object.keys(DEV) : Object.keys(DEV).filter((d) => !bad[d]);
+    box.innerHTML = ids.map(card).join('') + (fine.length ? `<h2 class="dof-sub">${bad.all ? 'Waiting for the Wi-Fi' : ids.length ? 'Working' : 'Everything is working'}</h2><ul class="dof-list">${fine.map((d) => `<li>${svg(IC[DEV[d][1]])}<span>${DEV[d][0]}</span><em class="${back === d ? 'is-back' : ''}">${bad.all ? 'Offline' : back === d ? 'Back again' : DEV[d][2]}</em></li>`).join('')}</ul>` : '');
+  }
+  const focus = (sel) => { if (!hf.preview) document.querySelector(sel)?.focus({ preventScroll: true }); };
+  function check(id) {
+    checking = id; still = ''; draw(); focus(`[data-id=${id}]`); hf.announce('Looking for it');
+    timer = setTimeout(() => {
+      checking = ''; const helped = bad[id] === 'low' || tries++ > 0;   // the first look fails, the second one finds it
+      if (helped) { delete bad[id]; back = id; open = ''; draw(); focus('#dof-h'); document.getElementById('dof').scrollTop = 0; hf.announce(id === 'all' ? 'The Wi-Fi is back. All devices work.' : `${DEV[id][0]} is back`); }
+      else { still = open = id; draw(); focus(`[data-id=${id}]`); hf.announce(BAD[bad[id]][4]); }
+    }, 1800);
+  }
+  box.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const id = b.closest('[data-id]').dataset.id; if (b.dataset.do === 'check') { if (!checking) check(id); return; } open = b.dataset.do === 'open' ? id : ''; draw(); focus(`[data-id=${id}] [data-do=${open ? 'check' : 'open'}]`); });
+  const set = document.getElementById('dof').set = (s) => { clearTimeout(timer); bad = { both: { cam: 'empty', lock: 'low' }, wifi: { all: 'wifi' }, unknown: { cam: 'unknown' }, fine: {} }[s]; open = checking = still = back = ''; tries = 0; draw(); };
+  set('both');
+  if (hf.preview && !hf.reducedMotion) { const loop = [0, () => { open = 'cam'; draw(); }, 0, () => { tries = 1; check('cam'); }, 0, 0, () => set('both')]; let n = 0; setInterval(() => { if (!hf.paused) loop[n++ % 7]?.call?.(); }, 1500); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<label class="demo-set" id="set"><select aria-label="What is wrong"><option value="both">Batteries</option><option value="wifi">Wi-Fi is off</option><option value="unknown">Cause not known</option><option value="fine">All working</option></select></label>
+<script>
+(() => { const s = document.getElementById('set'); if (hf.preview) return s.remove(); s.firstElementChild.onchange = (e) => document.getElementById('dof').set(e.target.value); })();
+</script>
+</body>
+</html>

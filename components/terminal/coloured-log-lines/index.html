@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coloured log lines in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .try { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 24px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .try button { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); cursor: pointer; }
+  .try button:hover { border-color: var(--text-muted); } .try button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .try span { flex: 1; } [data-preview] .try { display: none; }
+  @media (max-width: 600px) { .try { padding: 10px 12px; } .try span { display: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cll { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 15px/24px var(--font-mono); font-variant-ligatures: none; }
+  .cll-log { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 24px; scrollbar-width: thin; }
+  .cll-log:focus-visible { outline-offset: -3px; }
+  /* Time and level are 16 characters. What wraps goes on under the message, so the two columns stay clean. */
+  .cll-ln { white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 16ch; text-indent: -16ch; }
+  .cll-ln.is-flat { padding-left: 0; text-indent: 0; }
+  .cll-more { white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 16ch; }
+  .cll-time, .cll-key, .cll-more, .cll-debug, .cll-debug b { color: var(--text-muted); }
+  .cll-ln b { font-weight: 400; } .cll-ln i { font-style: normal; font-weight: 700; }
+  .cll-info i { color: var(--info); font-weight: 400; } .cll-warn i { color: var(--warn); } .cll-debug i { font-weight: 400; }
+  .cll-error i { background: var(--bad); color: var(--bg); } .cll-error b { color: var(--bad); font-weight: 700; }
+  .cll-new { position: absolute; right: 24px; bottom: 12px; min-height: 32px; padding: 0 12px; border: 0; border-radius: 4px; background: var(--accent); color: var(--on-accent); font: inherit; font-size: 14px; cursor: pointer; }
+  .cll-new[hidden] { display: none; }
+  @media (max-width: 600px) { .cll { font-size: 13px; line-height: 20px; } .cll-log { padding: 12px; } .cll-new { right: 12px; min-height: 44px; } }
+</style>
+<main class="cll">
+  <div class="cll-log" id="log" role="log" aria-live="off" aria-label="Shop server log" tabindex="0"></div>
+  <button class="cll-new" id="new" hidden></button>
+</main>
+<!-- handfeel:component:end -->
+<div class="try" role="group" aria-label="Output">
+  <button data-out="colour" aria-pressed="true">Coloured</button><button data-out="plain" aria-pressed="false">No colour</button><button data-out="json" aria-pressed="false">JSON, for programs</button>
+  <span></span><button id="debug" aria-pressed="false">Show debug lines</button><button id="again">Start again</button>
+</div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), log = $('log'), KEEP = 500;
+  /* level, message, fields, more lines */
+  const START = [
+    ['info', 'Shop started', { port: 8080, version: '4.2.0' }],
+    ['debug', 'Settings read', { file: '/etc/shop/settings.toml', took: '12ms' }],
+    ['info', 'Order received', { order: 1042, customer: 'Harbour Cafe', total: '412.00' }],
+    ['info', 'Payment taken', { order: 1042, card: 'ending 4242' }],
+    ['warn', 'Stock is low', { product: 'Espresso beans, 1 kg', left: 4 }],
+    ['info', 'Receipt sent', { order: 1042, to: 'accounts@harbourcafe.example' }],
+    ['info', 'Order received', { order: 1043, customer: 'Emma Lindgren', total: '47.80' }],
+    ['error', 'Receipt was not sent', { order: 1043, tries: 3, reason: 'mailbox is full' }, ['at sendReceipt (mail/receipt.js:88)', 'at afterPayment (orders/pay.js:41)']],
+    ['info', 'Receipt will be tried again', { order: 1043, in: '10m' }]];
+  const NEXT = [
+    ['info', 'Order received', { order: 1044, customer: 'Bennett Dental', total: '96.40' }],
+    ['debug', 'Price list reused', { age: '38s', products: 214 }],
+    ['info', 'Payment taken', { order: 1044, card: 'ending 0341' }],
+    ['info', 'Order received', { order: 1045, customer: 'Featherstonehaugh, Wojciechowska and Partners Chartered Accountants', total: '12845.00' }],
+    ['warn', 'Bank answers slowly', { took: '4.1s', usual: '0.6s' }],
+    ['info', 'Payment taken', { order: 1045, card: 'ending 7710' }],
+    ['info', 'Backup finished', { size: '1.2GB', took: '48s' }],
+    ['error', 'Stock was not updated', { product: 'Oat milk, 1 litre', reason: 'warehouse gave no answer' }, ['at updateStock (stock/sync.js:120)']],
+    ['info', 'Stock updated', { product: 'Oat milk, 1 litre', left: 36, tries: 2 }]];
+  let lines, clock, n, out = 'colour', debug = false, unseen = 0, timer;
+  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const time = (s) => [s / 3600, s / 60 % 60, s % 60].map((x) => String(Math.floor(x)).padStart(2, '0')).join(':');
+  /* A value with a space gets quotes, so that name=value can be searched and split. */
+  const val = (v) => /[\s"=]/.test(v) ? JSON.stringify(v) : String(v);
+  function html(l) {
+    if (out === 'json') return `<div class="cll-ln is-flat">${esc(JSON.stringify({ time: `2026-12-28T${time(l.at)}Z`, level: l.level, msg: l.msg, ...l.fields, ...(l.more ? { stack: l.more } : {}) }))}</div>`;
+    const c = out === 'colour', f = Object.entries(l.fields).map(([k, v]) => `<span class="${c ? 'cll-key' : ''}">${k}=</span>${esc(val(v))}`).join(' ');
+    return `<div class="cll-ln${c ? ' cll-' + l.level : ' cll-none'}"><span class="${c ? 'cll-time' : ''}">${time(l.at)}</span>  ${c ? `<i>${l.level.toUpperCase()}</i>` : l.level.toUpperCase()}${' '.repeat(6 - l.level.length)}<b>${esc(l.msg)}</b>${' '.repeat(log.clientWidth > 700 ? Math.max(2, 28 - l.msg.length) : 2)}${f}</div>`
+      + (l.more || []).map((m) => `<div class="cll-more"${c ? '' : ' style="color:inherit"'}>${esc(m)}</div>`).join('');
+  }
+  const shown = (l) => debug || l.level !== 'debug', atEnd = () => log.scrollHeight - log.scrollTop - log.clientHeight < 30;
+  const end = () => { log.scrollTop = log.scrollHeight; unseen = 0; chip(); };
+  function chip() { $('new').hidden = !unseen; $('new').textContent = `${unseen} new ${unseen === 1 ? 'line' : 'lines'} below (End)`; }
+  function paint() {
+    const stay = !atEnd(), top = log.scrollTop;
+    log.innerHTML = lines.length ? lines.filter(shown).map(html).join('') : '<div class="cll-more" style="padding:0">Shop is starting. Its first line will show up here.</div>';
+    if (stay) log.scrollTop = top; else end();
+  }
+  function add([level, msg, fields, more]) {
+    const l = { level, msg, fields, more, at: clock }; clock += 1 + (n * 7) % 5; n++; lines.push(l);
+    if (lines.length === 1) return paint();
+    if (!shown(l)) return;
+    const stay = !atEnd(); log.insertAdjacentHTML('beforeend', html(l));
+    if (lines.length > KEEP) { lines.shift(); if (!stay) paint(); }
+    if (stay) { unseen++; chip(); } else end();
+    if (level === 'error' && !hf.preview) hf.announce(`Error: ${msg}`);
+  }
+  function tick() { if (!hf.paused) { const k = n - START.length; add(n < START.length ? START[n] : NEXT[k % NEXT.length]); } timer = setTimeout(tick, n < START.length ? 500 : 2200); }
+  function start(full) { clearTimeout(timer); lines = []; clock = 10 * 3600 + 42 * 60 + 7; n = 0; unseen = 0; log.innerHTML = ''; paint(); chip(); if (full) START.forEach(add); timer = setTimeout(tick, 2200); }
+  log.addEventListener('scroll', () => { if (unseen && atEnd()) { unseen = 0; chip(); } }, { passive: true });
+  $('new').onclick = () => { end(); log.focus({ preventScroll: true }); };
+  addEventListener('resize', paint);
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const by = { ArrowUp: -24, ArrowDown: 24, PageUp: -log.clientHeight + 48, PageDown: log.clientHeight - 48 }[e.key];
+    if (by) log.scrollTop += by; else if (e.key === 'Home') log.scrollTop = 0; else if (e.key === 'End') end(); else return;
+    e.preventDefault();
+  });
+  document.querySelectorAll('[data-out]').forEach((b) => b.onclick = () => { out = b.dataset.out; document.querySelectorAll('[data-out]').forEach((x) => x.setAttribute('aria-pressed', x === b)); paint(); });
+  $('debug').onclick = () => { debug = !debug; $('debug').setAttribute('aria-pressed', debug); paint(); };
+  $('again').onclick = () => start(false);
+  start(true);
+})();
+</script>
+</body>
+</html>

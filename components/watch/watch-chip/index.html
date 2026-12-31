@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch chip</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .wch { height: 100%; min-height: 248px; padding: 8px 10px 26px; overflow: hidden auto; scrollbar-width: none; touch-action: pan-y; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .wch::-webkit-scrollbar { display: none; }
+  .wch [hidden] { display: none !important; }
+  .wch p { margin: 0; padding: 7px 14px 3px; font-size: 13px; line-height: 16px; color: var(--text-muted); }
+  .wch p:first-child { padding-top: 0; }
+  /* the chip: a full-width pill, 52 px or higher, icon at the left, one or two lines */
+  .wch-chip { width: 100%; min-height: 52px; margin: 0; padding: 7px 14px; display: flex; align-items: center; gap: 10px; border: 0; border-radius: 26px; text-align: left; cursor: pointer; touch-action: pan-y; background: var(--surface-2); color: var(--text); transition: transform .12s, background-color .2s; }
+  .wch-chip:active { transform: scale(.96); }
+  .wch-chip:focus-visible { outline: 3px solid var(--text); outline-offset: -4px; }
+  .wch-chip.main:focus-visible { outline-color: var(--on-accent); }
+  .wch-chip svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .wch-chip span { min-width: 0; overflow-wrap: anywhere; }
+  .wch-chip b { display: block; font-size: 16px; line-height: 19px; font-weight: 650; }
+  .wch-chip small { display: block; font-size: 14px; line-height: 17px; }
+  .wch-chip:not(.main) small { color: var(--text-muted); }
+  .wch-chip:not(.main) svg { color: var(--accent); }
+  .wch-chip.main { background: var(--accent); color: var(--on-accent); }
+  .wch-chip.line { background: transparent; box-shadow: inset 0 0 0 2px var(--accent); }
+  .wch-chip.line b { color: var(--accent); }
+  .wch-chip.text { justify-content: center; background: transparent; min-height: 44px; }
+  .wch-chip.text b { color: var(--accent); }
+  /* compact: 32 px to look at, 48 px to press */
+  .wch-chip.small { width: auto; min-height: 48px; margin: -6px auto; padding: 8px 0; background: transparent; }
+  .wch-chip.small > span { display: flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 14px 0 10px; border-radius: 16px; background: var(--surface-2); }
+  .wch-chip.small b { font-size: 15px; } .wch-chip.small svg { width: 20px; height: 20px; }
+  .wch-chip[aria-disabled=true] { cursor: default; background: transparent; box-shadow: inset 0 0 0 1px var(--border); color: var(--text-muted); }
+  .wch-chip[aria-disabled=true]:active { transform: none; } .wch-chip[aria-disabled=true] svg { color: var(--text-muted); }
+  .wch-chip.bad:not(.main) small, .wch-chip.bad svg { color: var(--bad); }
+  .wch-chip.busy svg { animation: wch-turn 1s linear infinite; }
+  @keyframes wch-turn { to { rotate: 360deg; } }
+  @media (prefers-reduced-motion: reduce) { .wch-chip { transition: none; } .wch-chip:active { transform: none; opacity: .8; } .wch-chip.busy svg { animation: none; } }
+</style>
+<main class="wch" id="wch">
+  <p>Main</p><button class="wch-chip main" data-id="shift"></button>
+  <p>Normal</p><button class="wch-chip" data-id="call"></button>
+  <p>Outlined</p><button class="wch-chip line" data-id="break"></button>
+  <p>Compact</p><button class="wch-chip small" data-id="late" style="display:flex"></button>
+  <p>Text only</p><button class="wch-chip text" data-id="more" aria-expanded="false"></button>
+  <div hidden>
+    <p>Fails once</p><button class="wch-chip" data-id="sheet"></button>
+    <p>Switched off</p><button class="wch-chip" data-id="swap" aria-disabled="true"></button>
+    <p>Long name</p><button class="wch-chip" data-id="long"></button>
+  </div>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('wch'), extra = app.querySelector('div');
+  const paths = {
+    in: '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M4 12h10M10 8l4 4-4 4"/>', out: '<path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M10 12h10M16 8l4 4-4 4"/>',
+    wait: '<path d="M12 3a9 9 0 1 0 9 9"/>', call: '<path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/>',
+    cup: '<path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v2M12 3v2"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', send: '<path d="M4 12L20 4l-5 16-3-7z"/>', swap: '<path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>', bad: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.1"/>',
+  };
+  const timers = {}, on = {};
+  function put(id, icon, label, second = '', state = '') {
+    const b = app.querySelector(`[data-id=${id}]`), svg = icon ? `<svg viewBox="0 0 24 24" aria-hidden="true">${paths[icon]}</svg>` : '';
+    b.classList.toggle('busy', state === 'busy'); b.classList.toggle('bad', state === 'bad'); b.setAttribute('aria-busy', state === 'busy');
+    b.innerHTML = b.classList.contains('small') ? `<span>${svg}<b>${label}</b></span>` : `${svg}<span><b>${label}</b>${second ? `<small>${second}</small>` : ''}</span>`;
+  }
+  const say = (t) => { if (!hf.preview) hf.announce(t); };
+  const ticking = (id, draw) => { let s = 0; draw('0:00'); timers[id] = setInterval(() => { s++; draw(`${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`); }, 1000); };
+  const first = {
+    shift: () => put('shift', 'in', 'Clock in', 'Starts 9:00 am'), call: () => put('call', 'call', 'Call Anna', 'Mobile'), break: () => put('break', 'cup', 'Take a break', '30 min left'),
+    late: () => put('late', 'clock', 'Running late'), more: () => put('more', '', 'More'), sheet: () => put('sheet', 'send', 'Send hours', 'Due Friday'),
+    swap: () => put('swap', 'swap', 'Swap shift', 'Not on the day itself'), long: () => put('long', 'call', 'Call Alexandra Papadopoulos-Whitfield', 'Regional operations manager'),
+  };
+  let sent = 0;
+  const act = {
+    shift() {
+      const going = !on.shift; on.shift = 'busy'; put('shift', 'wait', going ? 'Clocking in' : 'Clocking out', 'One moment', 'busy');
+      setTimeout(() => { on.shift = going; if (going) { put('shift', 'out', 'Clock out', 'In since 9:00 am'); say('Clocked in'); } else { first.shift(); say('Clocked out'); } }, 1000);
+    },
+    call() { dial('call', 'Anna'); }, long() { dial('long', 'Alexandra Papadopoulos-Whitfield'); },
+    break() { on.break = !on.break; clearInterval(timers.break); if (on.break) { ticking('break', (t) => put('break', 'cup', 'End break', t)); say('Break started'); } else { first.break(); say('Break ended'); } },
+    late() { on.late = !on.late; if (on.late) { put('late', 'ok', 'Team told'); say('The team knows you are running late. Press again to take it back.'); } else { first.late(); say('Taken back'); } },
+    more() { extra.hidden = !extra.hidden; const b = app.querySelector('[data-id=more]'); b.setAttribute('aria-expanded', !extra.hidden); put('more', '', extra.hidden ? 'More' : 'Less'); if (!extra.hidden) roll(150); },
+    sheet() { if (on.sheet) return; on.sheet = 'busy'; put('sheet', 'wait', 'Sending', 'One moment', 'busy');
+      setTimeout(() => { if (!sent++) { on.sheet = false; put('sheet', 'bad', 'Not sent', 'Tap to try again', 'bad'); say('Hours not sent. Press to try again.'); } else { put('sheet', 'ok', 'Hours sent', '38 hours'); say('Hours sent'); } }, 1000); },
+    swap() { say('Swap shift is not possible on the day itself'); },
+  };
+  function dial(id, name) { on[id] = !on[id]; clearInterval(timers[id]); if (on[id]) { ticking(id, (t) => put(id, 'call', 'End call', `${name}, ${t}`)); say(`Calling ${name}`); } else { first[id](); say('Call ended'); } }
+  Object.values(first).forEach((f) => f());
+
+  let dragged = false, g = null;
+  app.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && !dragged && on[b.dataset.id] !== 'busy') act[b.dataset.id](); });
+  /* crown, arrow keys and a mouse drag scroll; a finger scrolls by itself */
+  function roll(d) { app.scrollBy({ top: d, behavior: hf.reducedMotion ? 'auto' : 'smooth' }); }
+  addEventListener('wheel', (e) => { e.preventDefault(); app.scrollTop += e.deltaY; }, { passive: false });
+  addEventListener('keydown', (e) => { const d = { ArrowDown: 74, ArrowUp: -74 }[e.key]; if (d) { e.preventDefault(); roll(d); } });
+  app.addEventListener('pointerdown', (e) => { dragged = false; if (e.pointerType === 'mouse' && !e.button) g = { y: e.clientY, s: app.scrollTop }; });
+  addEventListener('pointermove', (e) => { if (!g) return; const d = e.clientY - g.y; if (Math.abs(d) > 6) dragged = true; if (dragged) app.scrollTop = g.s - d; });
+  addEventListener('pointerup', () => { g = null; }); addEventListener('pointercancel', () => { g = null; });
+  if (hf.preview) setInterval(() => { if (!hf.paused && on.shift !== 'busy') act.shift(); }, 3200);
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

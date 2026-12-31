@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip progress strip</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .ways { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { min-width: 0; min-height: 60px; padding: 0 4px; border: 0; background: none; color: var(--text-muted); font: 600 18px/22px var(--font-ui); cursor: pointer; }
+  .ways button[aria-pressed=true] { color: var(--text); box-shadow: inset 0 4px var(--text); background: var(--surface); }
+  .ways button:focus-visible { outline-offset: -5px; }
+  html[data-preview] .ways { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tps { flex: 1; min-height: 0; position: relative; container: tps / inline-size; overflow: hidden; background: var(--bg); color: var(--text); font: 26px/32px var(--font-ui); font-variant-numeric: tabular-nums; }
+  .tps-map { position: absolute; inset: 0; width: 100%; height: 100%; background: color-mix(in srgb, var(--text) 10%, var(--bg)); } .tps-map path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .tps-map .wa { fill: color-mix(in srgb, #3f9bd0 35%, var(--bg)); } .tps-map .pa { fill: color-mix(in srgb, var(--good) 24%, var(--bg)); }
+  .tps-map .ed { stroke: light-dark(color-mix(in srgb, var(--text) 24%, var(--bg)), color-mix(in srgb, var(--text) 5%, var(--bg))); } .tps-map .ro { stroke: light-dark(var(--surface), color-mix(in srgb, var(--text) 26%, var(--bg))); }
+  .tps-map .w1.ro { stroke-width: calc(9 * var(--u)); } .tps-map .w1.ed { stroke-width: calc(11 * var(--u)); } .tps-map .w2.ro { stroke-width: calc(14 * var(--u)); } .tps-map .w2.ed { stroke-width: calc(17 * var(--u)); } .tps-map .w3.ro { stroke-width: calc(18 * var(--u)); } .tps-map .w3.ed { stroke-width: calc(22 * var(--u)); }
+  .tps-map .rt { stroke: var(--accent); stroke-width: calc(13 * var(--u)); } .tps-map .old { stroke: color-mix(in srgb, var(--text) 40%, var(--bg)); } .tps-map .slow { stroke: var(--bad); } .tps-map .me { fill: var(--accent); stroke: var(--surface); stroke-width: calc(6 * var(--u)); }
+  .tps-strip { position: absolute; left: 20px; right: 20px; bottom: 20px; padding: 20px 30px 24px; border-radius: 26px; background: var(--surface); box-shadow: var(--shadow); }
+  .tps-words { display: flex; align-items: baseline; gap: 10px 44px; } .tps-words > * { white-space: nowrap; }
+  .tps-eta { font-size: 56px; line-height: 60px; font-weight: 750; letter-spacing: -.02em; } .tps-left { font-size: 34px; line-height: 40px; font-weight: 600; } .tps-note { margin-left: auto; font-size: 28px; line-height: 34px; font-weight: 650; color: var(--text-muted); text-align: right; } .tps-note.is-late { color: var(--warn); } .tps-note.is-ok { color: var(--good); }
+  /* The line is the whole trip. Behind the arrow it is done, red is slow, a ring is a stop, the end is the flag. */
+  .tps-line { position: relative; height: 34px; margin: 18px 6px 0; } .tps-line i { position: absolute; top: 11px; height: 12px; border-radius: 6px; } .tps-rest { left: 0; right: 0; background: color-mix(in srgb, var(--accent) 35%, var(--surface)); } .tps-done { left: 0; background: var(--accent); } .tps .tps-slow { background: var(--bad); border-radius: 0; }
+  .tps-line svg { position: absolute; top: 0; width: 34px; height: 34px; margin-left: -17px; overflow: visible; } .tps .tps-stop { top: 3px; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%; box-sizing: border-box; border: 7px solid var(--text); background: var(--surface); }
+  @container tps (max-width: 760px) { .tps-words { flex-wrap: wrap; } .tps-note { margin-left: 0; width: 100%; text-align: left; } .tps-eta { font-size: 46px; line-height: 50px; } }
+</style>
+<main class="tps" id="tps" aria-label="Your trip">
+  <svg class="tps-map" id="tps-map" aria-hidden="true"></svg>
+  <section class="tps-strip" aria-label="Arrival"><div class="tps-words" id="tps-words"></div><div class="tps-line" id="tps-line" role="progressbar" aria-label="Way driven" aria-valuemin="0" aria-valuemax="100"></div></section>
+</main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById('tps-' + i), app = document.getElementById('tps');
+  /* A small invented town, drawn once. fit() shows a part of it and keeps lines and names the same size at every zoom. */
+  const ROADS = [['M180 760C110 420 300 140 620 110S960 120 1040 150', 3, 'Ring Road'], ['M180 760 420 625 640 470 860 300 1040 150', 2, 'Station Street'], ['M180 760C420 880 780 840 900 640S1090 330 1040 150', 2, 'River Road'], ['M-900 -260 180 760 700 1700', 2], ['M1040 150 2200 -500', 2], ['M620 110 640 470 610 830 560 1700', 1], ['M330 250 420 625 470 832', 1], ['M860 300 900 640 1040 1700', 1], ['M-900 640 150 560 420 625 900 640 2200 700', 1], ['M-900 20 330 250 640 330 860 300 2200 260', 1], ['M620 110 640 -900', 1], ['M530 548 520 330 500 -900', 1], ['M750 385 760 760 740 1700', 1], ['M640 470 900 480 2200 470', 1], ['M270 710 260 600', 1]];
+  const TOWN = `<path class="wa" d="M880 1700C960 1100 940 860 1060 700S1240 420 1290 200 1500-300 2200-420V1700Z"/><path class="pa" d="M345 265 515 335 525 545 425 615Z"/><path class="pa" d="M660 640H745L752 770 640 800Z"/>${[1, 0].map((e) => ROADS.map((r) => `<path class="${e ? 'ed' : 'ro'} w${r[1]}" d="${r[0]}"/>`).join('')).join('')}`;
+  function fit(svg, box, room) { /* box: what must be seen. room: the part of the picture nothing lies on, in pixels */
+    const W = svg.clientWidth, H = svg.clientHeight, k = Math.min(room.w / box.w, room.h / box.h), x = box.x + box.w / 2 - (room.x + room.w / 2) / k, y = box.y + box.h / 2 - (room.y + room.h / 2) / k;
+    svg.setAttribute('viewBox', `${x} ${y} ${W / k} ${H / k}`); svg.style.setProperty('--u', 1 / k + 'px'); return { k, x, y, at: (p) => [(p[0] - x) * k, (p[1] - y) * k] };
+  }
+  $('map').innerHTML = TOWN + `<path class="rt" d="${ROADS[1][0]}" pathLength="1000"/><path class="rt slow" d="${ROADS[1][0]}" pathLength="1000"/><path class="rt old" d="${ROADS[1][0]}" pathLength="1000"/><circle class="me"/>`;
+  const line = $('map').querySelector('.rt'), long = line.getTotalLength(), LEN = 21, SLOW = [.56, .74], STOP = .5, clock = (m) => { m = Math.round(m); return `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')}`; };
+  let how = 'time', at = .28, t0 = performance.now(), told = '';
+  /* All times come from one clock: 2:16 when a quarter is driven, two and a half minutes for each tenth of the way. */
+  const START = 14 * 60 + 9, FULL = 25;
+  const delay = () => how === 'slow' ? 12 : how === 'stop' ? 10 : 0;
+  function draw() {
+    const there = how === 'there', p = there ? 1 : at, slow = how === 'slow', stop = how === 'stop', gone = slow ? Math.max(0, Math.min(1, (p - SLOW[0]) / (SLOW[1] - SLOW[0]))) * 12 : stop && p > STOP ? 10 : 0;
+    const left = Math.max(1, Math.round((1 - p) * FULL + delay() - gone)), km = (1 - p) * LEN, eta = START + FULL + delay();
+    const note = there ? '<span class="tps-note is-ok">On time</span>' : slow ? '<span class="tps-note is-late">12 min later</span>' : stop ? `<span class="tps-note">${p < STOP ? `Coffee stop ${clock(START + STOP * FULL)}` : '1 stop done'}</span>` : '<span class="tps-note is-ok">On time</span>';
+    const words = there ? `<span class="tps-eta">Arrived ${clock(eta)}</span>${note}` : `<span class="tps-eta">Arrive ${clock(eta)}</span><span class="tps-left">${left} min</span><span class="tps-left">${km < 10 ? km.toFixed(1) : Math.round(km)} km</span>${note}`;
+    if ($('words').dataset.h !== words) { $('words').dataset.h = words; $('words').innerHTML = words; }
+    const pc = (x) => (x * 100).toFixed(2) + '%';
+    $('line').innerHTML = `<i class="tps-rest"></i>${slow && p < SLOW[1] ? `<i class="tps-slow" style="left:${pc(SLOW[0])};width:${pc(SLOW[1] - SLOW[0])}"></i>` : ''}<i class="tps-done" style="width:${pc(p)}"></i>${stop ? `<i class="tps-stop" style="left:${pc(STOP)}"></i>` : ''}<svg viewBox="0 0 34 34" style="left:100%"><circle cx="17" cy="17" r="17" style="fill:var(--text)"/><path d="M12 26V8h12l-3.500 4.500L24 17H14.500v9z" style="fill:var(--surface)"/></svg>${there ? '' : `<svg viewBox="0 0 34 34" style="left:${pc(p)}"><circle cx="17" cy="17" r="20" style="fill:var(--surface)"/><circle cx="17" cy="17" r="17" style="fill:var(--accent)"/><path d="M12 8.500 26 17 12 25.500l3-8.500z" style="fill:var(--on-accent)"/></svg>`}`;
+    $('line').setAttribute('aria-valuenow', Math.round(p * 100));
+    const W = app.clientWidth, H = app.clientHeight, q = line.getPointAtLength(long * p), v = fit($('map'), { x: q.x - 130, y: q.y - 125, w: 400, h: 190 }, { x: 60, y: 20, w: W - 120, h: H - 200 }), me = $('map').querySelector('.me'); me.setAttribute('cx', q.x); me.setAttribute('cy', q.y); me.setAttribute('r', 15 / v.k);
+    const [, s, o] = $('map').querySelectorAll('.rt'); o.style.strokeDasharray = `${p * 1000} 2000`; s.style.display = slow && p < SLOW[1] ? '' : 'none'; s.style.strokeDasharray = `0 ${SLOW[0] * 1000} ${(SLOW[1] - SLOW[0]) * 1000} 2000`;
+    const now = how + (there ? '' : clock(eta)); if (told && now !== told && !hf.preview) say(); told = now;
+  }
+  const say = () => hf.announce($('words').innerText.replace(/\s+/g, ' '));
+  app.addEventListener('tps:how', (e) => { how = e.detail; if (how !== 'there' && at > .9 || how === 'stop' && at > .45 || how === 'slow' && at > .5) at = .28; draw(); });
+  hf.on('voice', (t) => { if (/when|arriv|how|long|far|time|left/i.test(t)) say(); else hf.announce('Ask when you arrive'); });
+  new ResizeObserver(draw).observe(app); draw();
+  requestAnimationFrame(function frame(t) { const dt = Math.min(100, t - t0); t0 = t; if (!hf.paused && how !== 'there' && !(hf.preview && hf.reducedMotion)) { const crawl = how === 'slow' && at > SLOW[0] && at < SLOW[1]; at += dt / (crawl ? 260000 : 110000); if (at >= 1) { if (hf.preview) at = .2; else { at = 1; how = 'there'; app.dispatchEvent(new CustomEvent('tps:shown', { detail: how })); } } draw(); } requestAnimationFrame(frame); });
+  if (hf.preview) { let i = 0; const seq = ['time', 'slow', 'stop']; setInterval(() => { if (!hf.paused) { how = seq[++i % 3]; at = .28; draw(); } }, 3200); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="ways" aria-label="What happens on the way"><button type="button" aria-pressed="true" data-w="time">On time</button><button type="button" aria-pressed="false" data-w="slow">Slow traffic</button><button type="button" aria-pressed="false" data-w="stop">With a stop</button><button type="button" aria-pressed="false" data-w="there">Arrived</button></nav>
+<script>
+  document.querySelector('.ways').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('.ways button').forEach((x) => x.setAttribute('aria-pressed', x === b)); document.getElementById('tps').dispatchEvent(new CustomEvent('tps:how', { detail: b.dataset.w })); };
+</script>
+<script>document.getElementById('tps').addEventListener('tps:shown', (e) => document.querySelectorAll('.ways button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.w === e.detail)));</script>
+</body>
+</html>

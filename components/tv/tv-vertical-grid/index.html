@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vertical grid of posters on a TV</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Only for this demo: choose between the ways. */
+  body { overflow: hidden; }
+  .demo-ways { position: fixed; right: 64px; top: 28px; z-index: 5; display: flex; gap: 4px; padding: 5px; border-radius: 14px; background: var(--bg); box-shadow: 0 0 0 1px var(--border); }
+  .demo-ways button { height: 50px; padding: 0 20px; border: 0; border-radius: 10px; background: none; color: var(--text-muted); font-size: 24px; cursor: pointer; white-space: nowrap; }
+  .demo-ways [aria-pressed=true] { background: var(--surface-2); color: var(--text); font-weight: 650; }
+  .demo-ways button:focus-visible { outline: 0; background: var(--accent); color: var(--on-accent); }
+  body:has(.demo-ways button:focus-visible) main { opacity: .55; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tvg { position: relative; height: 100%; min-height: 720px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 24px; line-height: 30px; user-select: none; -webkit-user-select: none; }
+  .tvg [hidden] { display: none !important; }
+  .tvg button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; } .tvg button:focus-visible { outline: 0; }
+  .tvg-head { position: absolute; z-index: 2; inset: 0 0 auto; height: 112px; padding: 28px 64px 0; background: var(--bg); display: flex; align-items: baseline; gap: 22px; }
+  .tvg-head h1 { margin: 0; font-family: var(--font-display); font-size: 48px; line-height: 56px; letter-spacing: -.02em; } .tvg-head span { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .tvg-view { position: absolute; inset: 112px 0 0; overflow: hidden auto; scrollbar-width: none; } .tvg-view::-webkit-scrollbar { display: none; }
+  .tvg-wall { position: relative; margin: 0 64px; }
+  .tvg-film { position: absolute; width: var(--w); height: var(--h); padding: 0 !important; text-align: left; }
+  .tvg-pic { position: relative; display: block; width: 100%; height: 100%; border-radius: 10px; overflow: hidden; background: var(--surface-2); transition: transform var(--dur-1) var(--ease-out); } .tvg-pic svg { width: 100%; height: 100%; display: block; }
+  /* The name printed on a poster belongs to the picture: white on its own dark shade. */
+  .tvg-pic b { position: absolute; left: 0; right: 0; bottom: 0; padding: 56px 8px 12px; background: linear-gradient(transparent, rgb(8 12 20 / .86) 42%); color: #fff; font-size: 24px; line-height: 26px; font-weight: 700; text-align: center; letter-spacing: -.02em; } .tvg-pic b span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
+  .tvg-film.is-bare .tvg-pic { background: #3b4656; }
+  .is-on .tvg-pic { transform: scale(1.06); box-shadow: 0 0 0 5px var(--bg), 0 0 0 11px var(--accent); }
+  .tvg-say { position: absolute; width: max-content; z-index: 1; padding: 0 6px; white-space: nowrap; pointer-events: none; } .tvg-say b { font-weight: 700; } .tvg-say span { color: var(--text-muted); margin-left: 12px; }
+  .tvg-rail { position: absolute; right: 26px; top: 132px; bottom: 36px; width: 8px; border-radius: 4px; background: var(--surface-2); } .tvg-rail i { position: absolute; left: 0; right: 0; height: 60px; border-radius: 4px; background: var(--text-muted); }
+  .tvg-letter { position: absolute; z-index: 3; left: 50%; top: 50%; width: 170px; height: 170px; margin: -40px -85px; border-radius: 28px; display: grid; place-content: center; background: var(--bg); box-shadow: var(--shadow); font-size: 110px; font-weight: 750; opacity: 0; transition: opacity var(--dur-2); } .tvg-letter.is-up { opacity: 1; }
+  .tvg-oops { position: absolute; z-index: 3; left: 50%; bottom: 40px; transform: translateX(-50%); padding: 20px 30px; border-radius: 16px; background: var(--bg); box-shadow: 0 0 0 2px var(--bad), var(--shadow); font-size: 28px; white-space: nowrap; }
+  .tvg-page { position: absolute; inset: 0; z-index: 6; background: var(--bg); } .tvg-page > svg { position: absolute; right: 0; width: 62%; height: 100%; -webkit-mask: linear-gradient(90deg, transparent, #000 50%); mask: linear-gradient(90deg, transparent, #000 50%); }
+  .tvg-page.is-play > svg { width: 100%; -webkit-mask: none; mask: none; } .tvg-page div { position: absolute; left: 64px; bottom: 90px; width: 600px; } .tvg-page h2 { margin: 0 0 12px; font-size: 54px; line-height: 60px; letter-spacing: -.02em; overflow-wrap: anywhere; } .tvg-page p { margin: 0 0 32px; font-size: 28px; color: var(--text-muted); } .tvg-page.is-play div { width: auto; right: 64px; bottom: 44px; padding: 26px 30px; border-radius: 18px; background: var(--bg); } .tvg-page.is-play h2 { font-size: 36px; line-height: 44px; }
+  .tvg-page button { height: 76px; padding: 0 44px !important; border-radius: 14px; background: var(--accent) !important; color: var(--on-accent) !important; font-size: 30px !important; font-weight: 650 !important; }
+  @media (prefers-reduced-motion: reduce) { .tvg * { transition: none !important; } }
+</style>
+<main class="tvg" id="tvg">
+  <header class="tvg-head"><h1>Comedy</h1><span id="tvg-count"></span></header>
+  <div class="tvg-view" id="tvg-view" tabindex="-1"><div class="tvg-wall" id="tvg-wall" role="grid" aria-label="Comedy films"></div></div>
+  <div class="tvg-rail" aria-hidden="true"><i id="tvg-thumb"></i></div><div class="tvg-letter" id="tvg-letter" aria-hidden="true"></div>
+  <div class="tvg-oops" id="tvg-oops" hidden>These films did not load. Press OK to try again.</div>
+  <section class="tvg-page" id="tvg-page" hidden></section>
+</main>
+<script>
+(() => {
+  /* Film pictures: one drawing around a horizon at 0,0, so that it fits a wide card, a tall poster and the whole screen. */
+  let gid = 0;
+  const PAL = [['#1f3355', '#6f8fb5', '#48648a', '#1b2a44', '#0e1626', '#ffd98a'], ['#d9713f', '#f6c98a', '#a8565a', '#5c3350', '#2c1b33', '#fff0cf'], ['#5f9fc0', '#d5e9ea', '#5d93a6', '#2b6379', '#163b4c', '#fffbe8'], ['#2b2350', '#8a5a9a', '#5a3f7c', '#2f2352', '#170f2e', '#ffc7a0'], ['#3d7a68', '#cfe3b4', '#5b9a7c', '#28604f', '#12352d', '#fff3c4'], ['#7c8a96', '#cdd4d6', '#8494a0', '#47565f', '#20292f', '#ffe2a6']];
+  const each = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  function art(k, W, H) {
+    const [s1, s2, far, near, dark, lite] = PAL[k % PAL.length], g = 'g' + (++gid), box = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+    const hill = (y, a, c, p = 0) => `<path d="M-900 400V${y}${each(19, (i) => `Q${-850 + i * 100} ${y + (i % 2 ? a : -a) + p} ${-800 + i * 100} ${y}`)}V400z" fill="${c}"/>`;
+    const pine = (x, y, h, c) => `<path d="M${x} ${y - h}l${h * .22} ${h * .42}h-${h * .1}l${h * .2} ${h * .5}h-${h * .64}l${h * .2} -${h * .5}h-${h * .1}z" fill="${c}"/>`;
+    const man = (x, y, h, c) => `<circle cx="${x}" cy="${y - h * .88}" r="${h * .12}" fill="${c}"/><path d="M${x - h * .17} ${y}v-${h * .56}q0-${h * .18} ${h * .17}-${h * .18}t${h * .17} ${h * .18}v${h * .56}z" fill="${c}"/>`;
+    const S = [
+      () => each(7, (i) => `<path d="M${-480 + i * 150} 10l${90 + i % 3 * 14}-${100 + (i * 37) % 60} ${90 + i % 2 * 20} ${100 + (i * 37) % 60}z" fill="${i % 2 ? far : near}"/><path d="M${-480 + i * 150 + (90 + i % 3 * 14) * .72} ${10 - (100 + (i * 37) % 60) * .72}l${(90 + i % 3 * 14) * .28}-${(100 + (i * 37) % 60) * .28} 26 30-14 8-12-10-10 12z" fill="${lite}"/>`) + box(-900, 6, 1800, 400, near) + each(9, (i) => box(-300 + i * 71, 22 + i % 3 * 16, 44, 2.5, far)),
+      () => each(22, (i) => { const h = 50 + (i * 47) % 90, x = -480 + i * 44; return box(x, 20 - h, 38, h + 400, i % 3 ? near : dark) + each(8, (n) => (i + n) % 3 ? box(x + 6 + n % 2 * 15, 28 - h + (n >> 1) * 15, 8, 8, lite) : ''); }) + box(-900, 40, 1800, 400, dark),
+      () => box(-900, 0, 1800, 400, near) + each(12, (i) => box(-330 + i * 57, 14 + i % 4 * 15, 40, 2.5, far)) + `<path d="M-52 10h108l-18 26h-74z" fill="${dark}"/><path d="M4-96V4h-54z" fill="${lite}"/><path d="M10-80V4h42z" fill="${s2}"/>`,
+      () => hill(-6, 26, far) + hill(14, 14, near) + `<path d="M-14 8h28l110 400h-248z" fill="${dark}"/>` + each(4, (i) => box(-2 - i, 22 + i * 26, 4 + i * 2, 12 + i * 3, lite)) + `<path d="M-46 44q4-34 14-36h64q10 2 14 36v26h-92z" fill="#b8433a"/><path d="M-32 40l6-24h52l6 24z" fill="${s2}"/>` + box(-42, 48, 16, 8, lite) + box(26, 48, 16, 8, lite),
+      () => each(15, (i) => pine(-420 + i * 60, 14, 90 + (i * 31) % 50, far)) + hill(14, 6, near) + each(12, (i) => Math.abs(-440 + i * 80) > 80 ? pine(-440 + i * 80, 46, 130 + (i * 23) % 40, dark) : '') + `<path d="M-58 -10l58-40 58 40z" fill="${dark}"/>` + box(-46, -10, 92, 50, '#7a4a35') + box(-30, 2, 22, 20, lite) + box(12, -2, 20, 42, dark),
+      () => hill(8, 22, far) + hill(34, 10, near) + man(-26, 62, 118, dark) + man(34, 62, 104, '#7d2f3a') + box(-900, 60, 1800, 400, dark),
+      () => box(-900, 4, 1800, 400, near) + `<path d="M14-104L620-180v130z" fill="${lite}" opacity=".45"/><path d="M-80 30q90-44 180 0v300H-80z" fill="${dark}"/><path d="M-16 14l8-104h24l8 104z" fill="#f2efe8"/><path d="M-13-28h34l3 24h-40z" fill="#b8433a"/>` + box(-10, -110, 28, 20, lite) + `<path d="M-14-110l18-16 18 16z" fill="#b8433a"/>`,
+      () => hill(-10, 30, far) + each(14, (i) => `<path d="M${-460 + i * 70} 26h60v90h-12v-40a18 18 0 0 0-36 0v40h-12z" fill="${near}"/>`) + box(-900, 20, 1800, 10, near) + each(9, (i) => box(-420 + i * 72, -22, 68, 40, i === 5 ? dark : '#b8433a') + each(3, (n) => box(-413 + i * 72 + n * 20, -14, 14, 14, lite))) + box(-900, 112, 1800, 400, dark),
+      () => each(11, (i) => { const h = 74 + (i * 29) % 40, x = -430 + i * 78, c = ['#b8543f', '#d9a441', '#5f8a7a', '#cfc3ad', '#7b5f86'][i % 5]; return `<path d="M${x} 40V${40 - h}l38-26 38 26v${h}z" fill="${c}"/>` + each(4, (n) => box(x + 13 + n % 2 * 30, 52 - h + (n >> 1) * 32, 18, 22, (i + n) % 3 ? dark : lite)); }) + box(-900, 38, 1800, 400, near) + box(-900, 38, 1800, 5, dark),
+      () => each(60, (i) => `<circle cx="${-470 + i % 20 * 50 + (i % 3) * 9}" cy="${-52 + (i / 20 | 0) * 17}" r="7" fill="${[far, lite, '#b8433a', s2][(i * 7) % 4]}"/>`) + box(-900, 6, 1800, 400, '#3c8a4a') + each(6, (i) => box(-480 + i * 180, 6, 90, 400, '#4b9a57')) + box(-900, 24, 1800, 3, '#fff') + man(-40, 74, 92, '#b8433a') + man(52, 66, 84, '#24447a') + `<circle cx="4" cy="72" r="9" fill="#fff"/>`,
+    ];
+    return `<svg viewBox="${-W / 2} ${-H * .62} ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s1}"/><stop offset="1" stop-color="${s2}"/></linearGradient></defs><rect x="-900" y="${-H * .62}" width="1800" height="${H * .62 + 30}" fill="url(#${g})"/><circle cx="${70 - (k * 53) % 150}" cy="${-H * .4}" r="${15 + k % 3 * 4}" fill="${lite}"/>${S[k % 10]()}</svg>`;
+  }
+  const $ = (id) => document.getElementById('tvg-' + id), root = document.getElementById('tvg'), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const GAP = 24, LINE = 58, TOP = 18, PEEK = 34, PART = 60;   // PART: films come from the server 60 at a time
+  const FILMS = [];
+  for (const a of ['A Little', 'After the', 'Beyond the', 'Every', 'Finding the', 'Golden', 'Hidden', 'Last', 'Lost', 'Midnight', 'My', 'Northern', 'Old', 'One', 'Red', 'Silent', 'Summer', 'The', 'Under the', 'Winter']) for (const b of ['Bridge', 'City', 'Garden', 'Harbour', 'House', 'Island', 'Letter', 'Road', 'Storm', 'Train', 'Uncle', 'Wedding']) FILMS.push({ t: `${a} ${b}`, y: 1998 + (FILMS.length * 11) % 28, m: 80 + (FILMS.length * 17) % 60, k: (FILMS.length * 7 + 3) % 60 });
+  FILMS.pop(); FILMS.pop();   // the last row is not full
+  FILMS[3].t = 'A Little Holiday With My Mother-in-Law and Her Three Very Loud Friends'; FILMS[8].bare = true;
+  let cols = 6, w = 0, h = 0, at = 0, page = null, wall = new Map(), part = ['ok', '', 'bad', ''], runs = 0, off = 0, goal = 0, raf = 0, want = 0;
+  const state = (i) => part[i / PART | 0], rowOf = (i) => i / cols | 0, rows = () => Math.ceil(FILMS.length / cols), step = () => h + LINE, y = (r) => TOP + r * step();
+
+  function size() { w = Math.floor((1152 - GAP * (cols - 1)) / cols); h = Math.round(w * 1.5); root.style.setProperty('--w', w + 'px'); root.style.setProperty('--h', h + 'px'); $('wall').style.height = y(rows()) + 300 + 'px'; $('wall').setAttribute('aria-rowcount', rows()); $('wall').setAttribute('aria-colcount', cols); $('wall').innerHTML = ''; wall.clear(); }
+  function load(p) { if (p >= part.length || part[p] === 'ok' || part[p] === 'wait' || part[p] === 'failed') return; const bad = part[p] === 'bad'; part[p] = 'wait'; setTimeout(() => { part[p] = bad ? 'failed' : 'ok'; for (const [i, el] of wall) if ((i / PART | 0) === p) dress(el, i); if (bad) hf.announce('Some films did not load.'); oops(); }, 700); }
+  function dress(el, i) {
+    const f = FILMS[i], s = state(i), ok = s === 'ok'; el.classList.toggle('is-bare', ok && !!f.bare);
+    el.innerHTML = `<span class="tvg-pic">${ok ? (f.bare ? '' : art(f.k, 160, 240)) + `<b><span>${f.t}</span></b>` : ''}</span>`;
+    el.setAttribute('aria-label', (ok ? `${f.t}, ${f.y}, ${f.m} minutes` : s === 'failed' ? 'Did not load. Press OK to try again' : 'Loading') + `, ${i + 1} of ${FILMS.length}`); if (i === at) say();
+  }
+  /* Only the posters on and near the screen exist. */
+  function fill() {
+    const top = $('view').scrollTop, a = clamp(Math.floor((top - TOP) / step()) - 1, 0, rows()), b = Math.min(rows(), a + Math.ceil(608 / step()) + 3);
+    for (const [i, el] of wall) if ((rowOf(i) < a || rowOf(i) >= b) && i !== at) { el.remove(); wall.delete(i); }
+    for (let i = a * cols; i < Math.min(FILMS.length, b * cols); i++) make(i);
+    load(Math.min(FILMS.length - 1, b * cols) / PART | 0); load(a * cols / PART | 0); $('thumb').style.top = clamp(top / Math.max(1, y(rows() - 1) - PEEK), 0, 1) * (552 - 60) + 'px';
+  }
+  function make(i) {
+    if (wall.has(i)) return wall.get(i); const el = document.createElement('button'); el.type = 'button'; el.className = 'tvg-film'; el.tabIndex = -1; el.setAttribute('role', 'gridcell');
+    el.setAttribute('aria-rowindex', rowOf(i) + 1); el.setAttribute('aria-colindex', i % cols + 1);
+    el.style.left = (i % cols) * (w + GAP) + 'px'; el.style.top = y(rowOf(i)) + 'px'; el.onclick = () => { if (i !== at) { at = i; aim(); } press(); }; el.onfocus = () => { if (i !== at) { at = i; aim(); } };
+    wall.set(i, el); $('wall').append(el); dress(el, i); return el;
+  }
+  const line = document.createElement('div'); line.className = 'tvg-say'; line.setAttribute('aria-hidden', 'true');
+  function say() {   // name and facts stand under the ring, in its middle, but never past the edge of the wall
+    const f = FILMS[at], c = at % cols; line.innerHTML = state(at) === 'ok' ? `<b>${f.t}</b><span>${f.y} · ${f.m} min</span>` : '';
+    line.style.top = y(rowOf(at)) + h + 20 + 'px'; if (line.parentNode !== $('wall')) $('wall').append(line);
+    const need = line.offsetWidth; line.style.left = clamp(c * (w + GAP) + (w - need) / 2, 0, 1152 - need) + 'px';
+  }
+  const oops = () => { $('oops').hidden = state(at) !== 'failed' || !!page; };
+  function glide() { raf = 0; off += (goal - off) * .26; if (Math.abs(goal - off) < .7) off = goal; $('view').scrollTop = off; fill(); if (off !== goal) raf = requestAnimationFrame(glide); }
+  function aim(now) {
+    root.querySelectorAll('.is-on').forEach((n) => n.classList.remove('is-on')); const el = make(at); el.classList.add('is-on'); say(); oops(); $('count').textContent = `${at + 1} of ${FILMS.length}, A to Z`;
+    /* The ring stays at one height and the wall moves under it, with a strip of the row before in view. */
+    goal = rowOf(at) ? y(rowOf(at)) - LINE - PEEK : 0; if (now || hf.reducedMotion) { off = goal; $('view').scrollTop = off; fill(); } else { off = $('view').scrollTop; if (!raf) raf = requestAnimationFrame(glide); }
+    if (!hf.preview && !page && document.activeElement !== el) el.focus({ preventScroll: true });
+  }
+  function press() { const s = state(at); if (s === 'failed') { part[at / PART | 0] = ''; load(at / PART | 0); for (const [i, el] of wall) if ((i / PART | 0) === (at / PART | 0)) dress(el, i); oops(); } else if (s === 'ok') open(false); }
+  function open(play) {
+    const f = FILMS[at]; page = play ? 'play' : 'info'; $('page').className = 'tvg-page' + (play ? ' is-play' : ''); $('page').hidden = false; $('view').inert = true; oops();
+    $('page').innerHTML = `${art(f.k, 420, 300)}<div><h2>${f.t}</h2>${play ? '' : `<p>${f.y} · ${f.m} min · Comedy</p>`}<button type="button">${play ? 'Stop' : 'Play'}</button></div>`; const b = $('page').querySelector('button'); b.onclick = () => play ? open(false) : open(true); if (!hf.preview) b.focus({ preventScroll: true }); hf.announce((play ? 'Playing ' : '') + f.t);
+  }
+  const back = () => { if (page === 'play') return open(false); page = null; $('page').hidden = true; $('view').inert = false; aim(); };
+
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || document.activeElement?.closest('.demo-ways')) return;
+    const k = e.key; if (!/^(Arrow|Enter$|Escape$| $)/.test(k)) return; e.preventDefault();
+    if (k === 'Enter' || k === ' ') { if (!e.repeat) (page ? $('page').querySelector('button').click() : press()); return; }
+    if (page) { if (k === 'Escape') back(); return; }
+    const c = at % cols;
+    if (k === 'Escape') { if (at) { at = 0; aim(true); } return; }
+    if (k === 'ArrowUp') { if (at < cols) return root.dispatchEvent(new CustomEvent('edge')); at -= cols; if (want > c && want < cols && rowOf(at) < rows() - 1) at += want - c; }
+    if (k === 'ArrowDown') { if (rowOf(at) === rows() - 1) return; want = c; at = Math.min(FILMS.length - 1, at + cols); }   // from above a gap: to the last film
+    if (k === 'ArrowLeft') { if (!c) return; at--; want = 0; } if (k === 'ArrowRight') { if (c === cols - 1 || at === FILMS.length - 1) return; at++; want = 0; }
+    aim();
+    if (/Up|Down/.test(k)) { runs = e.repeat ? runs + 1 : 0; if (runs > 3) { $('letter').textContent = FILMS[at].t[0]; $('letter').classList.add('is-up'); clearTimeout(press.t); press.t = setTimeout(() => $('letter').classList.remove('is-up'), 700); } }
+  });
+  $('view').addEventListener('scroll', () => { if (!raf) fill(); }); $('view').addEventListener('wheel', () => { cancelAnimationFrame(raf); raf = 0; }, { passive: true }); $('view').addEventListener('pointerdown', () => { cancelAnimationFrame(raf); raf = 0; });
+  root.enter = () => { document.activeElement?.blur(); if (page) $('page').querySelector('button').focus(); else aim(); };
+  root.show = (v) => { if (page) { page = null; $('page').hidden = true; $('view').inert = false; } cols = +v; want = 0; size(); const el = document.activeElement; aim(true); el?.closest('.demo-ways') && el.focus(); };
+  size(); if (hf.preview) at = 7; aim(true);
+  if (hf.preview) { const walk = [13, 14, 15, 9, 10, 9, 15, 14, 13, 7]; let i = 0; setInterval(() => { if (hf.paused) return; at = walk[i++ % walk.length]; aim(); }, 1800); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="demo-ways" role="group" aria-label="Posters in a row" id="ways" data-for="tvg"><button type="button" data-w="5" aria-pressed="false">5 in a row</button><button type="button" data-w="6" aria-pressed="true">6</button><button type="button" data-w="8" aria-pressed="false">8</button></div>
+<script>
+(() => {   // the demo switch: arrows at the edge of the component reach it, and lead back
+  const box = document.getElementById('ways'), root = document.getElementById(box.dataset.for), all = [...box.querySelectorAll('button')];
+  if (hf.preview) { box.remove(); return; }
+  all.forEach((b) => { b.onclick = () => { all.forEach((o) => o.setAttribute('aria-pressed', o === b)); root.show(b.dataset.w); }; });
+  root.addEventListener('edge', () => all.find((b) => b.getAttribute('aria-pressed') === 'true').focus());
+  addEventListener('keydown', (e) => {
+    const i = all.indexOf(document.activeElement); if (i < 0) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); e.stopImmediatePropagation(); all[Math.max(0, Math.min(all.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1)))].focus(); }
+    else if (/^(ArrowUp|ArrowDown|Escape)$/.test(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); root.enter(); }
+    else if (e.key === 'Enter' || e.key === ' ') e.stopImmediatePropagation();
+  }, true);
+})();
+</script>
+</body>
+</html>

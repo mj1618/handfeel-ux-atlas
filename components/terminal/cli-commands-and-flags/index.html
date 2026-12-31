@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commands and flags in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 28px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .try button { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); cursor: pointer; }
+  .try button:hover { border-color: var(--text-muted); } .try button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  [data-preview] .try { display: none; } @media (max-width: 600px) { .try { padding: 10px 12px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .ccf { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 16px/26px var(--font-mono); font-variant-ligatures: none; }
+  .ccf-top { padding: 26px 28px 14px; border-bottom: 1px solid var(--border); }
+  .ccf-cmd { display: flex; font-size: 20px; line-height: 32px; } .ccf-cmd > label { flex: none; width: 2ch; color: var(--text-muted); }
+  .ccf-box { position: relative; flex: 1; min-width: 0; height: 88px; overflow: hidden; }
+  .ccf-box input { position: absolute; inset: 0 0 auto; width: 100%; height: 34px; padding: 0; border: 0; outline: 0; background: none; font: inherit; color: transparent; caret-color: var(--text); } .ccf-box input::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+  .ccf-ink { position: absolute; left: 0; top: 0; height: 88px; white-space: pre; pointer-events: none; }
+  .ccf-part { position: absolute; top: 0; height: 34px; border-bottom: 3px solid currentColor; color: var(--text); font-weight: 700; } .ccf-part i { color: var(--text); font-style: normal; font-weight: 400; }
+  .ccf-part small { position: absolute; left: 0; top: 38px; font: 400 13px/20px var(--font-ui); white-space: nowrap; } .ccf-part.is-low small { top: 60px; }
+  .ccf-tool { color: var(--text-muted); } .ccf-thing { color: var(--c1); color: var(--info); } .ccf-action { color: var(--accent); } .ccf-arg { color: var(--good); } .ccf-flag { color: var(--warn); } .ccf-bad { color: var(--bad); } .ccf-bad.ccf-part { border-bottom-style: dotted; }
+  .ccf-help { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 28px 20px; scrollbar-width: thin; }
+  .ccf-help p { margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; } .ccf-help h2 { margin: 0 0 2px; font: inherit; font-weight: 700; } .ccf-help ul { margin: 0 0 12px; padding: 0; list-style: none; }
+  .ccf-help button { display: grid; grid-template-columns: 26ch minmax(0, 1fr); width: 100%; padding: 1px 1ch; margin-left: -1ch; border: 0; border-radius: 4px; background: none; font: inherit; text-align: left; cursor: pointer; } .ccf-help button:hover { background: var(--surface-2); } .ccf-help button b { color: var(--accent); } .ccf-help button.is-flag b { color: var(--warn); } .ccf-help button span { color: var(--text-muted); }
+  .ccf-help button[aria-pressed=true] span::before { content: "✓ "; color: var(--good); }
+  .ccf-help pre { margin: 0 0 12px; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; } .ccf-help .is-err { color: var(--bad); font-weight: 700; }
+  @media (max-width: 600px) { .ccf { font-size: 14px; line-height: 22px; } .ccf-top { padding: 16px 12px 8px; } .ccf-cmd { font-size: 16px; } .ccf-help { padding: 12px; } .ccf-help button { grid-template-columns: minmax(0, 1fr); min-height: 44px; margin-left: 0; padding: 4px 0; } }
+</style>
+<main class="ccf">
+  <form class="ccf-top" id="form" autocomplete="off"><div class="ccf-cmd"><label for="in" aria-label="Command">$</label><div class="ccf-box"><div class="ccf-ink" id="ink" aria-hidden="true"></div><input id="in" spellcheck="false" autocapitalize="off" autocorrect="off" aria-describedby="help"></div></div></form>
+  <div class="ccf-help" id="help"></div>
+</main>
+<!-- handfeel:component:end -->
+<div class="try" role="group" aria-label="Order of the words">Order <button data-o="thing" aria-pressed="true">Thing, then action</button><button data-o="action" aria-pressed="false">Action, then thing</button><span style="flex:1"></span><button id="clear">Empty line</button></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), input = $('in');
+  /* flag: [long, short, value name or '', what it does] */
+  const EVERY = [['--json', '', '', 'Print the answer as JSON, for scripts'], ['--help', '-h', '', 'Show help and do nothing else']];
+  const DRY = ['--dry-run', '-n', '', 'Show what would happen, change nothing'];
+  const THINGS = {
+    invoices: { what: 'What customers owe you', arg: 'number', eg: 'INV-1042', actions: {
+      list: ['Show invoices, newest first', false, [['--status', '-s', 'paid|open|late', 'Only invoices in this state'], ['--limit', '-l', 'number', 'How many to show. 20 if you leave it out']]],
+      show: ['Show one invoice', true, []],
+      send: ['Email an invoice to its customer', true, [['--to', '-t', 'email', 'Send it to this address instead'], ['--copy-me', '-c', '', 'Send a copy to you'], DRY]],
+      delete: ['Delete an invoice for good', true, [['--yes', '-y', '', 'Do it without asking'], DRY]] } },
+    customers: { what: 'People and companies that buy from you', arg: 'name', eg: '"Harbour Cafe"', actions: {
+      list: ['Show customers from A to Z', false, [['--limit', '-l', 'number', 'How many to show. 20 if you leave it out']]],
+      show: ['Show one customer', true, []],
+      add: ['Add a customer', true, [['--email', '-e', 'email', 'Where invoices go'], DRY]] } } };
+  const ACTION = { list: 'Show many', show: 'Show one', send: 'Email to the customer', add: 'Make a new one', delete: 'Remove for good' };
+  const INV = [['INV-1042', 'Harbour Cafe', '$412.00', 'open'], ['INV-1041', 'Bennett Dental', '$96.40', 'paid'], ['INV-1040', 'Kingsley Legal', '$178.90', 'open'], ['INV-1039', 'Emma Lindgren', '$47.80', 'late'], ['INV-1038', 'Parker Architects', '$639.20', 'paid']], CUST = [['Bennett Dental', 'office@bennett.example'], ['Emma Lindgren', 'emma@lindgren.example'], ['Harbour Cafe', 'accounts@harbourcafe.example']];
+  let order = 'thing', ran = null, hist = [], at = 0;
+  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const thing = (w) => Object.keys(THINGS).find((k) => k === w || k.slice(0, -1) === w), bare = (t) => t.replace(/^"|"$/g, '');
+  function near(w, list) { const d = (a, b) => { const m = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) m[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return m[a.length][b.length]; }; const best = list.map((x) => [d(w, x), x]).sort((a, b) => a[0] - b[0])[0]; return best && best[0] <= 2 ? best[1] : ''; }
+  /* Reads the line the way the program does. Flags may stand anywhere after the program. */
+  function read(line) {
+    const words = [...line.matchAll(/(?:[^\s"]|"[^"]*"?)+/g)].map((m) => ({ t: m[0], a: m.index, b: m.index + m[0].length })), open = words.length && !/\s$/.test(line) ? words.at(-1) : null;
+    const p = { parts: [], thing: '', action: '', args: [], flags: {}, err: null, open, needs: null };
+    const bad = (w, msg, fix) => { if (!p.err) p.err = { w, msg, fix }; p.parts.push({ ...w, cls: 'bad', name: w === open ? '' : 'not known' }); };
+    if (words[0]) { if (words[0].t === 'shop') p.parts.push({ ...words[0], cls: 'tool', name: 'program' }); else { bad(words[0], `There is no program "${words[0].t}".`, 'shop'); return p; } }
+    /* First the plain words, because the flags depend on them. */
+    let i = 1; const spec = () => [...(p.thing && p.action ? THINGS[p.thing].actions[p.action]?.[2] || [] : []), ...EVERY], plain = [];
+    for (const w of words.slice(1)) if (w.t[0] !== '-') plain.push(w);
+    for (const w of plain.slice(0, 2)) { const t = thing(w.t); if (t && !p.thing) p.thing = t; else if (w.t in ACTION && !p.action) p.action = w.t; }
+    let slot = 0;
+    for (; i < words.length; i++) {
+      const w = words[i];
+      if (w.t[0] === '-' && w.t !== '-') {
+        const [name, ...v] = w.t.split('='), many = /^-[a-z]{2,}$/.test(name) ? [...name.slice(1)].map((x) => '-' + x) : [name], found = many.map((n) => spec().find((f) => f[0] === n || f[1] === n));
+        /* Without a known action nobody can say which flags are right. */
+        if (found.some((f) => !f) && !(p.thing && p.action)) { p.parts.push({ ...w, cls: 'flag', name: 'flag' }); continue; }
+        if (found.some((f) => !f)) { const n = many[found.findIndex((f) => !f)]; bad(w, `${p.action ? `"${p.action}"` : 'This command'} has no flag ${n}.`, near(n, spec().map((f) => f[0]))); continue; }
+        found.forEach((f) => { p.flags[f[0]] = true; }); const f = found.at(-1);
+        if (!f[2]) { p.parts.push({ ...w, cls: 'flag', name: many.length > 1 ? 'two flags in one' : 'flag' }); continue; }
+        if (v.length) { p.flags[f[0]] = v.join('='); p.parts.push({ ...w, cls: 'flag', name: 'flag = value' }); continue; }
+        const next = words[i + 1]; if (next && next.t[0] !== '-') { p.flags[f[0]] = next.t; p.parts.push({ t: line.slice(w.a, next.b), a: w.a, b: next.b, cls: 'flag', name: 'flag and its value' }); i++; }
+        else { p.needs = f; p.parts.push({ ...w, cls: 'flag', name: `flag, needs ${f[2]}` }); }
+        continue;
+      }
+      const want = slot === 0 ? order : slot === 1 ? (order === 'thing' ? 'action' : 'thing') : 'arg'; slot++;
+      if (want === 'arg') { p.args.push(w.t); p.parts.push({ ...w, cls: 'arg', name: p.args.length > 1 ? 'one more' : 'which one' }); continue; }
+      const list = want === 'thing' ? things(p) : actions(p), ok = want === 'thing' ? thing(w.t) && list.includes(thing(w.t)) : list.includes(w.t);
+      if (ok) { p.parts.push({ ...w, cls: want, name: want }); if (want === 'thing') p.thing = thing(w.t); else p.action = w.t; } else { const other = want === 'thing' ? w.t in ACTION : thing(w.t); bad(w, other ? `The ${want} comes first here: shop ${order === 'thing' ? 'invoices list' : 'list invoices'}.` : `There is no ${want} "${w.t}".`, other ? '' : near(w.t, list)); if (want === 'thing') p.thing = ''; else p.action = ''; }
+    }
+    return p;
+  }
+  const things = (p) => Object.keys(THINGS).filter((t) => order === 'thing' || !p.action || THINGS[t].actions[p.action]), actions = (p) => order === 'thing' && p.thing ? Object.keys(THINGS[p.thing].actions) : Object.keys(ACTION);
+  const row = (add, name, what, cls = '', on) => `<li><button type="button" data-add="${esc(add)}" class="${cls}"${on === undefined ? '' : ` aria-pressed="${on}"`}><b>${esc(name)}</b><span>${esc(what)}</span></button></li>`;
+  const flagRows = (list, p) => list.map((f) => row(f[0] + (f[2] ? ' ' : ''), `${f[1] ? f[1] + ', ' : '    '}${f[0]}${f[2] && f[2].length < 8 ? ` <${f[2]}>` : ''}`, f[3] + (f[2].includes('|') ? `: ${f[2].split('|').join(', ')}` : ''), 'is-flag', f[0] in p.flags)).join('');
+  const block = (h, rows) => rows ? `<h2>${h}</h2><ul>${rows}</ul>` : '';
+  const words = (t, a) => order === 'thing' ? `${t} ${a}` : `${a} ${t}`;
+  /* What can come next, from where the line is now. */
+  function next(p) {
+    const w = p.open && p.parts.at(-1)?.cls === 'bad' ? p.open.t : '', starts = (x) => x.startsWith(w);
+    if (!p.parts.length || p.parts[0].cls === 'bad') return { list: ['shop'].filter(starts), html: `<p>Type <b>shop</b> and a space to begin.</p><ul>${row('shop ', 'shop', 'Your shop, from the command line')}</ul>` };
+    if (!p.thing || !p.action) {
+      const want = order === 'thing' ? (p.thing ? 'action' : 'thing') : (p.action ? 'thing' : 'action'), all = want === 'thing' ? things(p) : actions(p), list = w[0] === '-' ? [] : all.filter(starts), use = list.length ? list : all;
+      const what = (x) => want === 'thing' ? (p.action ? THINGS[x].actions[p.action][0] : THINGS[x].what) : p.thing ? THINGS[p.thing].actions[x][0] : ACTION[x];
+      return { list, html: `<p>shop ${esc(p.thing || p.action || '')}${p.thing || p.action ? ' ' : ''}&lt;${want}&gt;${p.thing || p.action ? '' : ` &lt;${want === 'thing' ? 'action' : 'thing'}&gt;`} [flags]</p>` + block(p.thing ? `What to do with ${p.thing}` : p.action ? `What to ${p.action}` : want === 'thing' ? 'Things' : 'Actions', use.map((x) => row(x + ' ', x, what(x))).join('')) + block('Flags that work everywhere', flagRows(EVERY, p)) };
+    }
+    const T = THINGS[p.thing], A = T.actions[p.action], list = A[2].concat(EVERY).map((f) => f[0]).filter((x) => w[0] === '-' && starts(x));
+    return { list, html: `<p>${esc(A[0])}\nshop ${words(p.thing, p.action)}${A[1] ? ` &lt;${T.arg}&gt;` : ''} [flags]</p>` + (A[1] && !p.args.length ? `<h2>Which one</h2><ul>${row(T.eg + ' ', T.eg, `The ${T.arg}, for example this one`)}</ul>` : '') + block(`Flags for ${p.action}`, flagRows(A[2], p)) + block('Flags that work everywhere', flagRows(EVERY, p)) };
+  }
+  function draw() {
+    const line = input.value, p = read(line); $('ink').style.transform = `translateX(${-input.scrollLeft}px)`; $('ink').style.width = line.length + 40 + 'ch';
+    let end = -99; const unit = parseFloat(getComputedStyle($('ink')).fontSize) * .6;
+    $('ink').innerHTML = p.parts.map((x) => { const from = x.a * unit, low = from < end + 8; if (!low) end = from + x.name.length * 6.6; return `<span class="ccf-part ccf-${x.cls}${low ? ' is-low' : ''}" style="left:${x.a}ch;width:${x.b - x.a}ch"><i>${esc(line.slice(x.a, x.b))}</i><small>${esc(x.name)}</small></span>`; }).join('');
+    return p;
+  }
+  function paint() { const p = draw(); $('help').innerHTML = ran !== null ? ran : next(p).html; if (ran !== null) $('help').scrollTop = 0; }
+  const put = (v) => { input.value = v; ran = null; if (!hf.preview) input.focus({ preventScroll: true }); input.setSelectionRange(v.length, v.length); input.scrollLeft = input.scrollWidth; paint(); };
+  function add(text) {
+    const p = read(input.value), half = p.open && p.parts.at(-1)?.cls === 'bad'; const base = half ? input.value.slice(0, p.open.a) : input.value, flag = text.trim();
+    /* A flag that is already there is taken out again. */
+    if (flag[0] === '-' && flag in p.flags) { const x = p.parts.find((y) => y.cls === 'flag' && read('shop ' + (p.thing && p.action ? words(p.thing, p.action) + ' ' : '') + y.t).flags[flag] !== undefined); if (x && !/two/.test(x.name)) return put((input.value.slice(0, x.a).trimEnd() + ' ' + input.value.slice(x.b).trimStart()).trimEnd()); return; }
+    put((base && !/\s$/.test(base) ? base + ' ' : base) + text);
+  }
+  const fix = (cmd) => `<ul><li><button type="button" data-put="${esc(cmd)}"><b>Use this</b><span>${esc(cmd)}</span></button></li></ul>`;
+  function run() {
+    const line = input.value.trim(), p = read(line + ' '), show = (h, say) => { ran = h; paint(); if (!hf.preview) hf.announce(say || $('help').textContent.slice(0, 200)); }; if (!line) return; hist.push(line); at = hist.length;
+    if (p.err) return show(`<p><span class="is-err">${esc(p.err.msg)}</span>${p.err.fix ? ` Did you mean ${esc(p.err.fix)}?` : ' Nothing was done.'}</p>${p.err.fix ? fix(line.slice(0, p.err.w.a) + p.err.fix + line.slice(p.err.w.b)) : ''}`);
+    if (!p.thing || !p.action || p.flags['--help']) return show(next(p).html, 'Help');
+    const T = THINGS[p.thing], A = T.actions[p.action], base = `shop ${words(p.thing, p.action)}`;
+    if (p.needs) return show(`<p><span class="is-err">${p.needs[0]} needs a value.</span> Nothing was done. Write ${p.needs[0]} &lt;${esc(p.needs[2])}&gt;</p>`);
+    if (A[1] && !p.args.length) return show(`<p><span class="is-err">Which ${T.arg}?</span> Nothing was done. For example:</p>${fix(`${base} ${T.eg}`)}`);
+    if (p.args.length > (A[1] ? 1 : 0)) return show(`<p><span class="is-err">"${esc(p.args.at(-1))}" is one word too many.</span> Nothing was done. A name with a space needs quotes: ${esc(T.eg)}</p>`);
+    const which = bare(p.args[0] || ''), table = p.thing === 'invoices' ? INV : CUST, one = table.find((x) => x[0].toLowerCase() === which.toLowerCase()), json = (o) => `<pre>${esc(JSON.stringify(o, null, 2))}</pre>`, obj = (x) => p.thing === 'invoices' ? { number: x[0], customer: x[1], total: x[2], status: x[3] } : { name: x[0], email: x[1] };
+    if (p.action === 'list') {
+      const s = p.flags['--status'], l = p.flags['--limit']; if (s && !['paid', 'open', 'late'].includes(s)) return show(`<p><span class="is-err">There is no status "${esc(s)}".</span> Use paid, open or late.</p>`); if (l && !/^[1-9]\d*$/.test(l)) return show(`<p><span class="is-err">--limit needs a number, not "${esc(l)}".</span></p>`);
+      const rows = table.filter((x) => !s || x[3] === s).slice(0, l ? +l : 20); return show(p.flags['--json'] ? json(rows.map(obj)) : `<pre>${rows.map((x) => esc(p.thing === 'invoices' ? `${x[0]}  ${x[1].padEnd(20)}${x[2].padStart(9)}  ${x[3]}` : `${x[0].padEnd(20)}${x[1]}`)).join('\n')}</pre><p>${rows.length === 1 ? `1 ${p.thing.slice(0, -1)}` : `${rows.length} ${p.thing}`}</p>`);
+    }
+    if (p.action !== 'add' && !one) return show(`<p><span class="is-err">There is no ${p.thing.slice(0, -1)} ${esc(which)}.</span> Nothing was done.</p>${fix(`shop ${words(p.thing, 'list')}`)}`);
+    if (p.action === 'show') return show(p.flags['--json'] ? json(obj(one)) : `<pre>${Object.entries(obj(one)).map(([k, v]) => `${k.padEnd(10)}${esc(v)}`).join('\n')}</pre>`);
+    const dry = p.flags['--dry-run'], to = p.flags['--to'] || CUST.find((x) => x[0] === one?.[1])?.[1] || 'the customer';
+    if ((p.flags['--to'] && !/^\S+@\S+\.\S+$/.test(p.flags['--to'])) || (p.flags['--email'] && !/^\S+@\S+\.\S+$/.test(p.flags['--email']))) return show('<p><span class="is-err">That is not an email address.</span> Nothing was done.</p>');
+    if (p.action === 'send') return show(`<p>${dry ? 'Would send' : 'Sent'} ${one[0]} (${one[1]}, ${one[2]}) to ${esc(to)}${p.flags['--copy-me'] ? ', with a copy to you' : ''}.${dry ? ' Nothing was sent.' : ''}</p>`);
+    if (p.action === 'add') { if (!dry && !one) CUST.push([which, p.flags['--email'] || 'no email']); return show(`<p>${one ? `${esc(which)} is already a customer.` : `${dry ? 'Would add' : 'Added'} ${esc(which)}.`}${dry ? ' Nothing was changed.' : ''}</p>`); }
+    if (dry) return show(`<p>Would delete ${one[0]} (${one[1]}, ${one[2]}). Nothing was deleted.</p>`);
+    if (!p.flags['--yes']) return show(`<p>This deletes ${one[0]} (${one[1]}, ${one[2]}) for good. Nothing was deleted yet. Add --yes to do it.</p>${fix(line + ' --yes')}`);
+    INV.splice(INV.indexOf(one), 1); show(`<p>Deleted ${one[0]}.</p>`);
+  }
+  input.addEventListener('input', () => { ran = null; paint(); }); input.addEventListener('scroll', draw); addEventListener('resize', draw);
+  $('form').onsubmit = (e) => { e.preventDefault(); run(); };
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab' && !e.shiftKey) { const p = read(input.value), l = next(p).list; if (p.open && p.parts.at(-1)?.cls === 'bad' && l.length) { e.preventDefault(); add(l[0] + ' '); } }
+    else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && hist.length) { e.preventDefault(); at = Math.max(0, Math.min(hist.length, at + (e.key === 'ArrowUp' ? -1 : 1))); put(hist[at] || 'shop '); }
+    else if (e.key === 'Escape' && ran !== null) { ran = null; paint(); }
+  });
+  $('help').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.put) return put(b.dataset.put); if (ran !== null && b.dataset.add[0] !== '-') { const v = input.value; ran = null; input.value = v; } add(b.dataset.add); });
+  const sample = () => `shop ${words('invoices', 'send')} INV-1042 --to pay@harbour.example --copy-me`;
+  document.querySelectorAll('[data-o]').forEach((b) => b.onclick = () => { order = b.dataset.o; document.querySelectorAll('[data-o]').forEach((x) => x.setAttribute('aria-pressed', x === b)); hist = []; at = 0; put(sample()); });
+  $('clear').onclick = () => put('shop ');
+  input.value = sample(); paint(); input.scrollLeft = 0; draw();
+  if (hf.preview) {
+    const s = sample(); let i = s.length, wait = 14; setInterval(() => { if (hf.paused) return; if (wait-- > 0) return; if (i >= s.length) { i = 5; } else { i = hf.reducedMotion ? s.length : i + 1; } input.value = s.slice(0, i); paint(); wait = i >= s.length ? 26 : s[i - 1] === ' ' ? 4 : 0; }, 130);
+  } else { input.focus({ preventScroll: true }); input.setSelectionRange(input.value.length, input.value.length); }
+})();
+</script>
+</body>
+</html>

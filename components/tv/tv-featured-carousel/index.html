@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Featured carousel on a TV</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Only for this demo: choose between the ways. */
+  body { overflow: hidden; }
+  .demo-ways { position: fixed; right: 64px; top: 32px; z-index: 5; display: flex; gap: 4px; padding: 5px; border-radius: 14px; background: var(--bg); box-shadow: 0 0 0 1px var(--border); }
+  .demo-ways button { height: 50px; padding: 0 20px; border: 0; border-radius: 10px; background: none; color: var(--text-muted); font-size: 24px; cursor: pointer; white-space: nowrap; }
+  .demo-ways [aria-pressed=true] { background: var(--surface-2); color: var(--text); font-weight: 650; }
+  .demo-ways button:focus-visible { outline: 0; background: var(--accent); color: var(--on-accent); }
+  body:has(.demo-ways button:focus-visible) main { opacity: .55; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tfc { --shade: var(--bg); position: relative; height: 100%; min-height: 720px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 26px; line-height: 34px; user-select: none; -webkit-user-select: none; }
+  .tfc [hidden] { display: none !important; }
+  .tfc button { font: inherit; color: inherit; border: 0; cursor: pointer; } .tfc button:focus-visible { outline: 0; }
+  .tfc h2, .tfc h3, .tfc p { margin: 0; }
+  .tfc-hero { position: absolute; inset: 0 0 auto; height: 520px; }
+  .tfc-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity var(--dur-3) linear, transform var(--dur-3) var(--ease-out), visibility 0s var(--dur-3); }
+  .tfc-slide.is-cur { opacity: 1; visibility: visible; transition-delay: 0s; }
+  .tfc-pic, .tfc-pic svg { position: absolute; inset: 0; width: 100%; height: 100%; } .tfc-pic { overflow: hidden; background: var(--surface-2); }
+  /* The shade is what makes the words readable on any picture. It also melts the picture into the page. */
+  .tfc-pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--shade) 24%, color-mix(in srgb, var(--shade) 84%, transparent) 42%, transparent 66%), linear-gradient(transparent 68%, var(--bg)); }
+  .tfc-say { position: absolute; left: 64px; bottom: 40px; width: 610px; transition: transform var(--dur-3) var(--ease-out); }
+  .tfc-slide:not(.is-cur) .tfc-say { transform: translateX(calc(var(--off) * 60px)); }
+  .tfc-say p { max-width: 500px; text-wrap: balance; }
+  .tfc-over { display: block; font-weight: 650; } .tfc h2 { margin: 6px 0 12px; font-family: var(--font-display); font-size: 58px; line-height: 62px; font-weight: 750; letter-spacing: -.025em; text-wrap: balance; overflow-wrap: anywhere; } .tfc h2.is-long { font-size: 40px; line-height: 46px; }
+  .tfc-btns { display: flex; gap: 22px; margin-top: 28px; }
+  .tfc-btn { height: 74px; padding: 0 34px; border-radius: 37px; background: var(--surface-2); font-weight: 650 !important; font-size: 28px !important; white-space: nowrap; }
+  .tfc-btn.is-on { background: var(--accent); color: var(--on-accent); transform: scale(1.06); box-shadow: 0 0 0 5px var(--bg), 0 0 0 9px var(--accent); }
+  .tfc-dots { position: absolute; z-index: 2; right: 64px; bottom: 60px; display: flex; gap: 12px; padding: 12px 16px; border-radius: 22px; background: var(--bg); }
+  .tfc-dots i { width: 14px; height: 14px; border-radius: 7px; background: var(--text-muted); overflow: hidden; } .tfc-dots i.is-cur { width: 56px; background: var(--text); }
+  .is-auto .tfc-dots i.is-cur { background: var(--surface-2); box-shadow: 0 0 0 2px var(--text-muted); } .tfc-dots b { display: block; height: 100%; width: 0; background: var(--accent); }
+  .tfc-next { position: absolute; z-index: 2; right: 12px; top: 226px; width: 48px; height: 72px; border-radius: 12px; background: none; } .tfc-next svg { width: 40px; height: 40px; fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 5px #000); }
+
+  /* Banner: the picture is one large card, and its neighbours look in from the sides. */
+  .is-banner .tfc-hero { height: 560px; } .is-banner .tfc-slide { inset: 104px 140px 40px; border-radius: 22px; opacity: 1; transform: translateX(calc(var(--off) * 1024px)); transition: transform var(--dur-3) var(--ease-out), opacity 0s; background: none; padding: 0; text-align: left; }
+  .is-banner .tfc-slide { --shade: var(--surface-2); } .is-banner .tfc-pic::after { background: linear-gradient(90deg, var(--shade) 24%, color-mix(in srgb, var(--shade) 84%, transparent) 42%, transparent 62%); }
+  .is-banner .tfc-slide.is-far { visibility: hidden; } .is-banner .tfc-slide:not(.is-far) { visibility: visible; } .is-banner .tfc-pic { border-radius: 22px; } .is-banner .tfc-say { left: 40px; bottom: 32px; width: 560px; transform: none !important; } .is-banner .tfc-slide:not(.is-cur) .tfc-say { visibility: hidden; }
+  .is-banner .tfc-slide.is-on { box-shadow: 0 0 0 5px var(--bg), 0 0 0 12px var(--accent); }
+  .is-banner .tfc-dots { right: 50%; bottom: -8px; transform: translateX(50%); padding: 8px 14px; } .is-banner .tfc-next { display: none; }
+
+  .tfc-row { position: absolute; left: 0; right: 0; top: 540px; transition: top var(--dur-3) var(--ease-out); } .is-banner .tfc-row { top: 580px; } .tfc.is-none .tfc-row { top: 290px; }
+  .tfc-row h3 { margin: 0 64px 18px; font-size: 28px; line-height: 34px; font-weight: 650; }
+  .tfc-line { display: flex; gap: 24px; padding: 0 64px; } .tfc-card { flex: none; width: 272px; padding: 0; background: none; text-align: left; } .tfc-card span { position: relative; display: block; height: 153px; margin-bottom: 14px; border-radius: 12px; overflow: hidden; } .tfc-card svg { width: 100%; height: 100%; }
+  .tfc-card.is-on span { box-shadow: 0 0 0 5px var(--bg), 0 0 0 11px var(--accent); transform: scale(1.03); }
+  .tfc-none { position: absolute; left: 64px; top: 96px; }
+
+  .tfc-page { position: absolute; inset: 0; z-index: 6; background: var(--bg); } .tfc-page .tfc-say { bottom: 90px; } .tfc-page p { max-width: 580px; }
+  .tfc-bar { height: 12px; border-radius: 6px; margin-top: 18px; background: linear-gradient(90deg, var(--accent) 4%, var(--surface-2) 0); } .tfc-page.is-play .tfc-say { right: 64px; bottom: 44px; width: auto; padding: 24px 30px; border-radius: 18px; background: var(--bg); } .tfc-page.is-play h2 { font-size: 36px; line-height: 44px; margin: 0; } .tfc-page.is-play .tfc-pic::after { content: none; }
+  @media (prefers-reduced-motion: reduce) { .tfc * { transition-duration: 0s !important; } }
+</style>
+<main class="tfc" id="tfc">
+  <section class="tfc-hero" id="tfc-hero" aria-roledescription="carousel" aria-label="Featured"></section>
+  <div class="tfc-none" id="tfc-none" hidden><p style="margin-bottom:18px">You hid all suggestions.</p></div>
+  <section class="tfc-row" id="tfc-row" aria-labelledby="tfc-rh"><h3 id="tfc-rh">New this week</h3><div class="tfc-line" id="tfc-line"></div></section>
+  <section class="tfc-page" id="tfc-page" hidden></section>
+</main>
+<script>
+(() => {
+  /* Film pictures: one drawing around a horizon at 0,0, so that it fits a wide card, a tall poster and the whole screen. */
+  let gid = 0;
+  const PAL = [['#1f3355', '#6f8fb5', '#48648a', '#1b2a44', '#0e1626', '#ffd98a'], ['#d9713f', '#f6c98a', '#a8565a', '#5c3350', '#2c1b33', '#fff0cf'], ['#5f9fc0', '#d5e9ea', '#5d93a6', '#2b6379', '#163b4c', '#fffbe8'], ['#2b2350', '#8a5a9a', '#5a3f7c', '#2f2352', '#170f2e', '#ffc7a0'], ['#3d7a68', '#cfe3b4', '#5b9a7c', '#28604f', '#12352d', '#fff3c4'], ['#7c8a96', '#cdd4d6', '#8494a0', '#47565f', '#20292f', '#ffe2a6']];
+  const each = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  function art(k, W, H) {
+    const [s1, s2, far, near, dark, lite] = PAL[k % PAL.length], g = 'g' + (++gid), box = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+    const hill = (y, a, c, p = 0) => `<path d="M-900 400V${y}${each(19, (i) => `Q${-850 + i * 100} ${y + (i % 2 ? a : -a) + p} ${-800 + i * 100} ${y}`)}V400z" fill="${c}"/>`;
+    const pine = (x, y, h, c) => `<path d="M${x} ${y - h}l${h * .22} ${h * .42}h-${h * .1}l${h * .2} ${h * .5}h-${h * .64}l${h * .2} -${h * .5}h-${h * .1}z" fill="${c}"/>`;
+    const man = (x, y, h, c) => `<circle cx="${x}" cy="${y - h * .88}" r="${h * .12}" fill="${c}"/><path d="M${x - h * .17} ${y}v-${h * .56}q0-${h * .18} ${h * .17}-${h * .18}t${h * .17} ${h * .18}v${h * .56}z" fill="${c}"/>`;
+    const S = [
+      () => each(7, (i) => `<path d="M${-480 + i * 150} 10l${90 + i % 3 * 14}-${100 + (i * 37) % 60} ${90 + i % 2 * 20} ${100 + (i * 37) % 60}z" fill="${i % 2 ? far : near}"/><path d="M${-480 + i * 150 + (90 + i % 3 * 14) * .72} ${10 - (100 + (i * 37) % 60) * .72}l${(90 + i % 3 * 14) * .28}-${(100 + (i * 37) % 60) * .28} 26 30-14 8-12-10-10 12z" fill="${lite}"/>`) + box(-900, 6, 1800, 400, near) + each(9, (i) => box(-300 + i * 71, 22 + i % 3 * 16, 44, 2.5, far)),
+      () => each(22, (i) => { const h = 50 + (i * 47) % 90, x = -480 + i * 44; return box(x, 20 - h, 38, h + 400, i % 3 ? near : dark) + each(8, (n) => (i + n) % 3 ? box(x + 6 + n % 2 * 15, 28 - h + (n >> 1) * 15, 8, 8, lite) : ''); }) + box(-900, 40, 1800, 400, dark),
+      () => box(-900, 0, 1800, 400, near) + each(12, (i) => box(-330 + i * 57, 14 + i % 4 * 15, 40, 2.5, far)) + `<path d="M-52 10h108l-18 26h-74z" fill="${dark}"/><path d="M4-96V4h-54z" fill="${lite}"/><path d="M10-80V4h42z" fill="${s2}"/>`,
+      () => hill(-6, 26, far) + hill(14, 14, near) + `<path d="M-14 8h28l110 400h-248z" fill="${dark}"/>` + each(4, (i) => box(-2 - i, 22 + i * 26, 4 + i * 2, 12 + i * 3, lite)) + `<path d="M-46 44q4-34 14-36h64q10 2 14 36v26h-92z" fill="#b8433a"/><path d="M-32 40l6-24h52l6 24z" fill="${s2}"/>` + box(-42, 48, 16, 8, lite) + box(26, 48, 16, 8, lite),
+      () => each(15, (i) => pine(-420 + i * 60, 14, 90 + (i * 31) % 50, far)) + hill(14, 6, near) + each(12, (i) => Math.abs(-440 + i * 80) > 80 ? pine(-440 + i * 80, 46, 130 + (i * 23) % 40, dark) : '') + `<path d="M-58 -10l58-40 58 40z" fill="${dark}"/>` + box(-46, -10, 92, 50, '#7a4a35') + box(-30, 2, 22, 20, lite) + box(12, -2, 20, 42, dark),
+      () => hill(8, 22, far) + hill(34, 10, near) + man(-26, 62, 118, dark) + man(34, 62, 104, '#7d2f3a') + box(-900, 60, 1800, 400, dark),
+      () => box(-900, 4, 1800, 400, near) + `<path d="M14-104L620-180v130z" fill="${lite}" opacity=".45"/><path d="M-80 30q90-44 180 0v300H-80z" fill="${dark}"/><path d="M-16 14l8-104h24l8 104z" fill="#f2efe8"/><path d="M-13-28h34l3 24h-40z" fill="#b8433a"/>` + box(-10, -110, 28, 20, lite) + `<path d="M-14-110l18-16 18 16z" fill="#b8433a"/>`,
+      () => hill(-10, 30, far) + each(14, (i) => `<path d="M${-460 + i * 70} 26h60v90h-12v-40a18 18 0 0 0-36 0v40h-12z" fill="${near}"/>`) + box(-900, 20, 1800, 10, near) + each(9, (i) => box(-420 + i * 72, -22, 68, 40, i === 5 ? dark : '#b8433a') + each(3, (n) => box(-413 + i * 72 + n * 20, -14, 14, 14, lite))) + box(-900, 112, 1800, 400, dark),
+      () => each(11, (i) => { const h = 74 + (i * 29) % 40, x = -430 + i * 78, c = ['#b8543f', '#d9a441', '#5f8a7a', '#cfc3ad', '#7b5f86'][i % 5]; return `<path d="M${x} 40V${40 - h}l38-26 38 26v${h}z" fill="${c}"/>` + each(4, (n) => box(x + 13 + n % 2 * 30, 52 - h + (n >> 1) * 32, 18, 22, (i + n) % 3 ? dark : lite)); }) + box(-900, 38, 1800, 400, near) + box(-900, 38, 1800, 5, dark),
+      () => each(60, (i) => `<circle cx="${-470 + i % 20 * 50 + (i % 3) * 9}" cy="${-52 + (i / 20 | 0) * 17}" r="7" fill="${[far, lite, '#b8433a', s2][(i * 7) % 4]}"/>`) + box(-900, 6, 1800, 400, '#3c8a4a') + each(6, (i) => box(-480 + i * 180, 6, 90, 400, '#4b9a57')) + box(-900, 24, 1800, 3, '#fff') + man(-40, 74, 92, '#b8433a') + man(52, 66, 84, '#24447a') + `<circle cx="4" cy="72" r="9" fill="#fff"/>`,
+    ];
+    return `<svg viewBox="${-W / 2} ${-H * .62} ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s1}"/><stop offset="1" stop-color="${s2}"/></linearGradient></defs><rect x="-900" y="${-H * .62}" width="1800" height="${H * .62 + 30}" fill="url(#${g})"/><circle cx="${70 - (k * 53) % 150}" cy="${-H * .4}" r="${15 + k % 3 * 4}" fill="${lite}"/>${S[k % 10]()}</svg>`;
+  }
+  const $ = (id) => document.getElementById('tfc-' + id), root = document.getElementById('tfc'), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const STAY = 6;   // seconds for each picture, only while the ring is somewhere else
+  const ALL = [
+    { over: 'New film', t: 'Night Train', d: 'A night guard finds a passenger who was never on the list.', art: 7, a: 'Play' },
+    { over: 'Season 3 is here', t: 'Harbour Street', d: 'The ferry is back, and so is Anna’s brother.', art: 8, a: 'Play' },
+    { over: 'Live tonight at 8 pm', t: 'Rovers v United', d: 'The cup final, with the crowd or without a commentator.', art: 9, a: 'Remind me', b: 'Reminder set' },
+    { over: 'Leaves on Friday', t: 'The Lighthouse Keeper’s Daughter and the Winter Storm of 1953', d: 'One lamp, one storm, forty boats.', art: 6, a: 'Play' },
+    { over: 'For the whole family', t: 'The Winter House', d: 'Two cousins, a cabin and a very clever dog.', art: 4, a: 'Play' },
+  ];
+  const ROW = [['The Last Ferry', 2], ['High Ground', 10], ['Coast Road', 3], ['Two Brothers', 15]];
+  let way = 'full', slides = ALL.slice(), at = 0, zone = 'hero', btn = 0, card = 0, clock = 0, shown = 0, page = null, hidden = new Set(), set = new Set(), list = new Set(), pbtn = 0;
+  const n = () => slides.length, off = (i) => { let o = i - at; if (n() > 2) { if (o > n() / 2) o -= n(); if (o < -n() / 2) o += n(); } return o; };
+  const main = (s) => s.b && set.has(s) ? s.b : s.a;
+  const words = (s) => `<span class="tfc-over">${s.over}</span><h2${s.t.length > 30 ? ' class="is-long"' : ''}>${s.t}</h2><p>${s.d}</p>`;
+
+  function build() {
+    const ban = way === 'banner'; root.classList.toggle('is-banner', ban); root.classList.toggle('is-none', !n()); $('none').hidden = !!n(); $('hero').hidden = !n(); at = clamp(at, 0, Math.max(0, n() - 1));
+    $('hero').innerHTML = slides.map((s, i) => ban ? `<button type="button" class="tfc-slide" aria-label="${s.over}: ${s.t}. More info"><div class="tfc-pic">${art(s.art, 420, 175)}</div><div class="tfc-say">${words(s)}</div></button>`
+      : `<div class="tfc-slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${n()}"><div class="tfc-pic">${art(s.art, 420, 171)}</div><div class="tfc-say">${words(s)}<div class="tfc-btns"><button type="button" class="tfc-btn">${main(s)}</button><button type="button" class="tfc-btn">More info</button></div></div></div>`).join('')
+      + (n() > 1 ? `<button type="button" class="tfc-next" tabindex="-1" aria-label="Next picture"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 6l14 14-14 14"/></svg></button><div class="tfc-dots" aria-hidden="true">${slides.map(() => '<i></i>').join('')}</div>` : '');
+    [...$('hero').querySelectorAll('.tfc-slide')].forEach((el, i) => {
+      if (ban) el.onclick = () => { if (i !== at) { turn(i); aim(); } else open(slides[i]); };
+      else el.querySelectorAll('.tfc-btn').forEach((b, k) => { b.onclick = () => act(k); b.onfocus = () => { if (zone !== 'hero' || btn !== k) { zone = 'hero'; btn = k; aim(); } }; });
+    });
+    const nx = $('hero').querySelector('.tfc-next'); if (nx) nx.onclick = () => { zone = 'hero'; btn = 0; turn(at + 1); aim(); };
+    place();
+  }
+  function place() {
+    [...$('hero').querySelectorAll('.tfc-slide')].forEach((el, i) => { const o = off(i); el.style.setProperty('--off', o); el.classList.toggle('is-cur', !o); el.classList.toggle('is-far', Math.abs(o) > 1); el.inert = !!o && way === 'full'; if (way === 'banner') { el.tabIndex = o ? -1 : 0; el.setAttribute('aria-hidden', !!o); } });
+    [...$('hero').querySelectorAll('.tfc-dots i')].forEach((d, i) => { d.classList.toggle('is-cur', i === at); d.innerHTML = i === at ? '<b></b>' : ''; });
+  }
+  function turn(i, self) { if (n() < 2) return; at = (i + n()) % n(); clock = 0; place(); if (!self) hf.announce(`${slides[at].over}: ${slides[at].t}. ${at + 1} of ${n()}`); }
+  function act(k) { const s = slides[at]; if (k) open(s); else if (s.b) { set.has(s) ? set.delete(s) : set.add(s); $('hero').querySelectorAll('.tfc-slide')[at].querySelector('.tfc-btn').textContent = main(s); hf.announce(set.has(s) ? 'Reminder set for 8 pm' : 'No reminder'); } else play(s.t, s.art); }
+
+  /* One step away: what it is, and "do not show this again" */
+  function open(s) {
+    page = { s, from: zone }; pbtn = 0; $('page').className = 'tfc-page'; $('page').hidden = false; zone = 'page';
+    const paint = () => {
+      const B = [[main(s), () => s.b ? (set.has(s) ? set.delete(s) : set.add(s), paint()) : play(s.t, s.art)], [list.has(s) ? 'On my list' : 'Add to my list', () => { list.has(s) ? list.delete(s) : list.add(s); paint(); }], [hidden.has(s) ? 'Suggest it again' : 'Don’t suggest this', () => { hidden.has(s) ? hidden.delete(s) : hidden.add(s); paint(); }]];
+      $('page').innerHTML = `<div class="tfc-pic">${art(s.art, 420, 236)}</div><div class="tfc-say">${words(s)}<p>${hidden.has(s) ? 'You will not see it here again.' : s.b ? 'Live · about 2 h' : '2026 · 1 h 44 min · Ages 12 and up'}</p><div class="tfc-btns">${B.map(([t]) => `<button type="button" class="tfc-btn">${t}</button>`).join('')}</div></div>`;
+      [...$('page').querySelectorAll('button')].forEach((b, i) => { b.onclick = () => { pbtn = i; B[i][1](); }; }); aim();
+    };
+    paint(); hf.announce(`${s.t}. ${s.d}`);
+  }
+  function play(t, k) { page = { t, from: page ? page.from : zone }; zone = 'page'; pbtn = 0; $('page').hidden = false; $('page').className = 'tfc-page is-play'; $('page').innerHTML = `<div class="tfc-pic">${art(k, 420, 236)}</div><div class="tfc-say"><h2>${t}</h2><div class="tfc-bar"></div><div class="tfc-btns"><button type="button" class="tfc-btn">Stop</button></div></div>`; $('page').querySelector('button').onclick = back; hf.announce('Playing ' + t); aim(); }
+  function back() { const cur = slides[at], keep = page.from; page = null; $('page').hidden = true; slides = ALL.filter((s) => !hidden.has(s)); const i = slides.indexOf(cur); zone = n() ? keep : 'row'; if (i >= 0) at = i; else btn = 0; build(); aim(); }
+
+  const spot = () => zone === 'page' ? $('page').querySelectorAll('button')[pbtn] : zone === 'row' ? $('line').children[card] : zone === 'none' ? $('none').querySelector('button') : way === 'banner' ? $('hero').querySelectorAll('.tfc-slide')[at] : $('hero').querySelectorAll('.tfc-slide')[at]?.querySelectorAll('.tfc-btn')[btn];
+  function aim() {
+    root.querySelectorAll('.is-on').forEach((x) => x.classList.remove('is-on')); const el = spot(); if (!el) return; el.classList.add('is-on');
+    $('hero').inert = $('row').inert = $('none').inert = !!page; root.classList.toggle('is-auto', auto()); if (zone === 'hero') shown = 0;
+    if (!hf.preview && document.activeElement !== el) el.focus({ preventScroll: true });
+  }
+  /* A picture never changes under a thumb that is about to press Play. After one full round it rests. */
+  const auto = () => (zone === 'row' || document.activeElement?.closest('.demo-ways')) && !page && n() > 1 && shown < n() && (!hf.reducedMotion);
+
+  let was = performance.now();
+  setInterval(() => {
+    const now = performance.now(), dt = Math.min(.3, (now - was) / 1000); was = now; if (hf.paused) return;
+    const go = auto(); root.classList.toggle('is-auto', go); if (!go) return;
+    clock += dt * (hf.preview ? 1.6 : 1); const b = $('hero').querySelector('.tfc-dots b'); if (b) b.style.width = Math.min(100, clock / STAY * 100) + '%';
+    if (clock >= STAY) { shown += hf.preview ? 0 : 1; turn(at + 1, true); }
+  }, 80);
+
+  $('line').innerHTML = ROW.map(([t, k]) => `<button type="button" class="tfc-card"><span>${art(k, 320, 180)}</span>${t}</button>`).join('');
+  [...$('line').children].forEach((c, i) => { c.onclick = () => { card = i; zone = 'row'; play(...ROW[i]); }; c.onfocus = () => { if (zone !== 'row' || card !== i) { zone = 'row'; card = i; aim(); } }; });
+  $('none').insertAdjacentHTML('beforeend', '<button type="button" class="tfc-btn">Show suggestions again</button>'); $('none').querySelector('button').onclick = () => { hidden.clear(); slides = ALL.slice(); at = 0; zone = 'hero'; build(); aim(); };
+
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || document.activeElement?.closest('.demo-ways')) return;
+    const k = e.key; if (!/^(Arrow|Enter$|Escape$| $)/.test(k)) return; e.preventDefault();
+    const x = k === 'ArrowRight' ? 1 : k === 'ArrowLeft' ? -1 : 0;
+    if (k === 'Enter' || k === ' ') { if (!e.repeat) spot()?.click(); return; }
+    if (zone === 'page') { if (k === 'Escape') back(); else if (x) { pbtn = clamp(pbtn + x, 0, $('page').querySelectorAll('button').length - 1); aim(); } return; }
+    if (k === 'Escape') { if (zone === 'row' && n()) zone = 'hero'; else if (zone === 'hero') { btn = 0; turn(0); } return aim(); }
+    if (k === 'ArrowDown') { if (zone !== 'row') { zone = 'row'; clock = 0; shown = 0; } return aim(); }
+    if (k === 'ArrowUp') { if (zone === 'row') { zone = n() ? 'hero' : 'none'; btn = 0; clock = 0; place(); return aim(); } return root.dispatchEvent(new CustomEvent('edge')); }
+    if (zone === 'row') card = clamp(card + x, 0, ROW.length - 1);
+    if (zone === 'hero') { if (way === 'full' && x > 0 && btn === 0) btn = 1; else if (way === 'full' && x < 0 && btn === 1) btn = 0; else if (n() > 1) { btn = 0; turn(at + x); } }
+    aim();
+  });
+  let px = null; $('hero').addEventListener('pointerdown', (e) => { px = e.clientX; }); addEventListener('pointerup', (e) => { if (px !== null && Math.abs(e.clientX - px) > 60 && !page) { zone = 'hero'; btn = 0; turn(at + (e.clientX < px ? 1 : -1)); aim(); } px = null; });
+  root.enter = () => { zone = page ? 'page' : n() ? 'hero' : 'row'; document.activeElement?.blur(); clock = 0; place(); aim(); };
+  root.show = (w) => { way = w; if (page) { page = null; $('page').hidden = true; } at = 0; btn = 0; clock = shown = 0; zone = n() ? 'hero' : 'row'; $('hero').inert = $('row').inert = false; build(); };
+  build(); if (hf.preview) { zone = 'row'; card = 0; } aim();
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="demo-ways" role="group" aria-label="Look of the carousel" id="ways" data-for="tfc"><button type="button" data-w="full" aria-pressed="true">Full width</button><button type="button" data-w="banner" aria-pressed="false">Banner</button></div>
+<script>
+(() => {   // the demo switch: arrows at the edge of the component reach it, and lead back
+  const box = document.getElementById('ways'), root = document.getElementById(box.dataset.for), all = [...box.querySelectorAll('button')];
+  if (hf.preview) { box.remove(); return; }
+  all.forEach((b) => { b.onclick = () => { all.forEach((o) => o.setAttribute('aria-pressed', o === b)); root.show(b.dataset.w); }; });
+  root.addEventListener('edge', () => all.find((b) => b.getAttribute('aria-pressed') === 'true').focus());
+  addEventListener('keydown', (e) => {
+    const i = all.indexOf(document.activeElement); if (i < 0) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); e.stopImmediatePropagation(); all[Math.max(0, Math.min(all.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1)))].focus(); }
+    else if (/^(ArrowUp|ArrowDown|Escape)$/.test(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); root.enter(); }
+    else if (e.key === 'Enter' || e.key === ' ') e.stopImmediatePropagation();
+  }, true);
+})();
+</script>
+</body>
+</html>

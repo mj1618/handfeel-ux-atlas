@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital menu board</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Not part of the piece: the time of day and what the kitchen has. */
+  body { display: flex; flex-direction: column; }
+  .pick { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 16px; background: var(--surface-2); border-top: 2px solid var(--border); font-size: 19px; }
+  .pick button { min-height: 60px; padding: 0 18px; border: 2px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer; }
+  .pick button[aria-pressed=true] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pick div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .pick div + div { margin-left: auto; }
+  /* A screen hung upright: the sign follows its own shape, not the window. */
+  body.is-up { background: var(--surface-2); } body.is-up > main { width: 420px; max-width: 100%; align-self: center; }
+  [data-preview] .pick { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  /* --u is one 720th of the screen height: the board scales with the screen it hangs on. */
+  .dmb { container-type: size; flex: 1; min-height: 0; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .dmb-in { --u: min(100cqw / 1280, 100cqh / 720); width: 100%; height: 100%; display: grid; grid-template: minmax(0, 1fr) / calc(360 * var(--u)) minmax(0, 1fr); }
+  .dmb h1, .dmb h2, .dmb p, .dmb ul { margin: 0; padding: 0; } .dmb ul { list-style: none; }
+
+  .dmb-star { display: flex; flex-direction: column; min-width: 0; padding: calc(36 * var(--u)) calc(34 * var(--u)); background: var(--accent); color: var(--on-accent); }
+  .dmb-star > p:first-child { font-size: calc(28 * var(--u)); font-weight: 600; } .dmb-star svg { flex: 1; min-height: 0; width: calc(100% + 40 * var(--u)); margin: calc(12 * var(--u)) calc(-20 * var(--u)); }
+  .dmb-star h2 { font-family: var(--font-display); font-size: calc(48 * var(--u)); line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; } .dmb-star strong { margin-top: calc(12 * var(--u)); font-size: calc(88 * var(--u)); line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; } .dmb-star strong + p { font-size: calc(28 * var(--u)); }
+
+  .dmb-list { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1fr); column-gap: calc(56 * var(--u)); min-width: 0; padding: calc(30 * var(--u)) calc(48 * var(--u)) calc(24 * var(--u)); }
+  .dmb-list header { grid-column: 1 / -1; display: flex; align-items: baseline; gap: calc(22 * var(--u)); padding-bottom: calc(14 * var(--u)); } .dmb-list h1 { font-family: var(--font-display); font-size: calc(76 * var(--u)); line-height: 1; letter-spacing: -.035em; } .dmb-list header p { font-size: calc(32 * var(--u)); color: var(--text-muted); }
+  .dmb-col { min-width: 0; } .dmb-col h2 { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: calc(4 * var(--u)); padding-bottom: calc(6 * var(--u)); border-bottom: calc(4 * var(--u)) solid var(--accent); font-size: calc(30 * var(--u)); line-height: 1.3; } .dmb-col h2 small { font-size: calc(24 * var(--u)); font-weight: 500; color: var(--text-muted); } .dmb-col ul + h2 { margin-top: calc(16 * var(--u)); }
+  .dmb-col li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: calc(20 * var(--u)); padding: calc(9 * var(--u)) 0; font-size: calc(32 * var(--u)); line-height: 1.16; font-weight: 650; }
+  .dmb-col li > b { font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; } .dmb-col li p { grid-column: 1; margin-top: calc(3 * var(--u)); font-size: calc(24 * var(--u)); line-height: 1.22; font-weight: 400; color: var(--text-muted); } .dmb-col s { margin-right: .4em; font-size: .8em; font-weight: 450; color: var(--text-muted); } .dmb-col .is-less { color: var(--accent); }
+  .dmb-col i { font-style: normal; white-space: nowrap; }
+  .dmb-leaf { display: inline-block; width: .74em; height: .74em; margin-left: .2em; vertical-align: -.04em; color: var(--good); }
+  /* Sold out keeps its place, so the board does not jump, but steps back and has no price. */
+  .dmb-col li.is-out { font-weight: 450; color: var(--text-muted); } .dmb-col .is-out > span { text-decoration: line-through; } .dmb-col .is-out p { display: none; } .dmb-col .is-out .dmb-leaf { color: inherit; } .dmb-col .is-out > b { font-size: calc(26 * var(--u)); font-weight: 650; }
+  .dmb-list footer { grid-column: 1 / -1; padding-top: calc(12 * var(--u)); font-size: calc(24 * var(--u)); color: var(--text-muted); } .dmb-list footer .dmb-leaf { margin: 0 .2em 0 0; }
+  .is-turned { animation: dmb-turn 600ms var(--ease-out); } @keyframes dmb-turn { from { opacity: 0; transform: translateY(calc(18 * var(--u))); } }
+
+  @container (aspect-ratio < 1) {
+    .dmb-in { --u: min(100cqw / 720, 100cqh / 1500); grid-template: calc(330 * var(--u)) minmax(0, 1fr) / minmax(0, 1fr); }
+    .dmb-star { display: grid; grid-template: auto 1fr auto / minmax(0, 1fr) 44%; } .dmb-star svg { grid-area: 1 / 2 / -1 / 3; width: 100%; height: 100%; margin: 0; } .dmb-star h2 { align-self: end; }
+    .dmb-list { grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr); row-gap: calc(12 * var(--u)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .dmb * { animation: none !important; } }
+</style>
+<main class="dmb" aria-label="Menu"><div class="dmb-in" id="dmb"></div></main>
+<script>
+(() => {
+  const root = document.getElementById('dmb');
+  /* Drawn dishes, seen from above. Food keeps its own colours in every theme. */
+  const plate = (d) => `<svg viewBox="0 0 320 320" aria-hidden="true"><ellipse cx="164" cy="172" rx="150" ry="146" fill="#000" opacity=".16"/><circle cx="160" cy="160" r="150" fill="#f6f1e7"/><circle cx="160" cy="160" r="122" fill="#e6dfd0"/>${d}</svg>`;
+  const dots = (list, r, f) => list.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`).join('');
+  const ART = {
+    bowl: plate(`<clipPath id="dmb-c"><circle cx="160" cy="160" r="114"/></clipPath><g clip-path="url(#dmb-c)"><path d="M160 160L30 40V290z" fill="#fbf7ea"/><path d="M160 160L30 40H290z" fill="#6f9f3f"/><path d="M160 160L290 40V200z" fill="#e58a2e"/><path d="M160 160L290 200V300H150z" fill="#a83a4c"/><path d="M160 160L150 300H30V240z" fill="#f0c64a"/>
+      <g fill="none" stroke="#4f7d2a" stroke-width="7" stroke-linecap="round"><path d="M96 74q24 20 44 10M130 62q14 30 44 22M176 66q8 28 34 18M120 108q20 12 38 2"/></g><g stroke="#f7b15e" stroke-width="7" stroke-linecap="round"><path d="M212 124l44-22M208 146l58-12M216 168l50 4"/></g><g fill="none" stroke="#d98193" stroke-width="6"><path d="M184 200q30 10 44 40M172 218q24 12 30 42"/></g>${dots([[92, 222], [112, 238], [104, 206], [132, 226], [126, 252], [142, 200]], 9, '#f9e08e')}${dots([[70, 130], [84, 150], [66, 168], [92, 178], [106, 156], [80, 196], [112, 180]], 5, '#ddd3b8')}</g>
+      <g fill="#c98645" stroke="#94561f" stroke-width="4"><rect x="98" y="134" width="124" height="25" rx="12" transform="rotate(-14 160 146)"/><rect x="100" y="162" width="124" height="25" rx="12" transform="rotate(-14 162 174)"/></g>`),
+    eggs: plate(`<rect x="66" y="82" width="132" height="132" rx="26" fill="#a9652c" transform="rotate(-10 132 148)"/><rect x="76" y="92" width="112" height="112" rx="20" fill="#e5b273" transform="rotate(-10 132 148)"/><path d="M84 142c-8-44 44-62 74-44 34-8 58 24 44 54 8 40-36 58-66 42-34 10-60-20-52-52z" fill="#fffdf6"/><circle cx="138" cy="144" r="29" fill="#f5a81f"/><path d="M122 134q8-10 18-8" stroke="#fdd98a" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <g fill="#d5402b">${dots([[222, 196], [196, 230], [236, 156]], 21, '#d5402b')}</g>${dots([[216, 190], [190, 224], [230, 150]], 6, '#f28c78')}<g fill="none" stroke="#4f8a37" stroke-width="10" stroke-linecap="round"><path d="M96 238q26-22 56-6M112 254q20-16 46-6"/></g>`),
+    glass: `<svg viewBox="0 0 320 320" aria-hidden="true"><ellipse cx="160" cy="302" rx="84" ry="10" fill="#000" opacity=".2"/><path d="M196 92L226 10" stroke="#d5402b" stroke-width="13" stroke-linecap="round"/><path d="M84 64h152l-18 220q-2 16-18 16h-80q-16 0-18-16z" fill="#fffdf6" opacity=".92"/><path d="M90 104h140l-14 176q-2 12-14 12h-84q-12 0-14-12z" fill="#f7cf4d"/><g fill="#fff" opacity=".6"><rect x="112" y="118" width="42" height="42" rx="8" transform="rotate(14 133 139)"/><rect x="162" y="154" width="42" height="42" rx="8" transform="rotate(-18 183 175)"/><rect x="118" y="190" width="38" height="38" rx="8" transform="rotate(24 137 209)"/></g><circle cx="86" cy="72" r="38" fill="#f0b81f"/><circle cx="86" cy="72" r="30" fill="#fdeb9c"/><path d="M86 44v56M58 72h56M66 52l40 40M106 52L66 92" stroke="#f0b81f" stroke-width="5"/><path d="M178 268q22-26 12-52 26 18 16 48z" fill="#5b9a3f"/></svg>`
+  };
+  /* Dish: name, price, what is in it, v for vegetarian, was for the price before. */
+  const COLD = [['House lemonade', 4], ['Iced tea', 3.5], ['Coffee', 3.5]];
+  const DAY = {
+    breakfast: { h: 'Breakfast', till: 'until 11 am', star: 'Eggs on toast', art: 'eggs', left: 'From the kitchen', right: 'From the oven', drinks: [['Coffee', 3.5], ['Tea', 3], ['Orange juice', 4.5]],
+      a: [['Eggs on toast', 9.5, 'Two eggs, tomato, sourdough', 1], ['Pancakes', 9, 'Maple syrup and berries', 1], ['Oatmeal', 7, 'Apple, walnuts, honey', 1], ['Salmon bagel', 11, 'Cream cheese and cucumber']],
+      more: [['Yogurt and granola', 7.5, 'Fresh fruit', 1], ['Breakfast burrito', 10.5, 'Egg, beans, cheddar', 1], ['French toast', 9.5, 'Cinnamon and banana', 1], ['Ham and cheese omelette', 10, 'With toast']],
+      b: [['Croissant', 3.5, '', 1], ['Blueberry muffin', 4, '', 1], ['Banana bread', 4, '', 1], ['Cinnamon roll', 4.5, '', 1]] },
+    lunch: { h: 'Lunch', till: '11 am to 4 pm', star: 'Chicken rice bowl', art: 'bowl', left: 'Hot dishes', right: 'Sandwiches', drinks: COLD,
+      a: [['Chicken rice bowl', 13.5, 'Carrot, corn, pickled cabbage'], ['Tomato soup', 8, 'With warm bread', 1], ['Pasta with basil pesto', 11.5, 'Parmesan and pine nuts', 1], ['Fish tacos', 12.5, 'Lime, cabbage, chili mayo']],
+      more: [['Vegetable curry', 11, 'Chickpeas and rice', 1], ['Beef chili', 12, 'Beans and sour cream'], ['Slow-roasted eggplant with herbs and yogurt', 11.5, 'With flatbread', 1], ['Mac and cheese', 10, 'Baked, with crumbs', 1]],
+      b: [['Turkey club', 10.5], ['Grilled cheese', 8.5, '', 1], ['Falafel wrap', 9.5, '', 1], ['Tuna melt', 10]] },
+    happy: { h: 'Happy hour', till: 'until 6 pm', star: 'House lemonade', art: 'glass', left: 'Snacks', right: 'Drinks', drinks: [['Coffee', 3.5], ['Tea', 3]], hot: 'Hot drinks',
+      a: [['Nachos', 9, 'Cheese, beans, salsa', 1], ['Chicken wings', 10.5, 'Hot or honey'], ['Fries with garlic mayo', 5.5, 'Fried twice', 1], ['Olives and bread', 6, 'With olive oil', 1]],
+      more: [['Onion rings', 6, 'Smoky dip', 1], ['Mini burgers', 11, 'Three of them'], ['Cheese plate', 12, 'Grapes and crackers', 1], ['Hummus', 7, 'Warm flatbread', 1]],
+      b: [['House lemonade', 2.5, '', 0, 4], ['Iced tea', 2, '', 0, 3.5], ['Ginger beer', 3, '', 0, 4.5], ['Sparkling water', 1.5, '', 0, 3]] }
+  };
+  const LEAF = '<svg class="dmb-leaf" viewBox="0 0 24 24" role="img" aria-label="vegetarian"><path d="M21 3C9 2 3 8 4 18l-1 3 3-1c10 1 16-5 15-17z" fill="currentColor"/></svg>';
+  const TURN = 10000, money = (v) => '$' + v.toFixed(2);
+  let when = 'lunch', out = false, long = false, page = 0, turned = performance.now();
+
+  const row = (d) => { const [n, p, t, v, was] = d, gone = out && n === DAY[when].star;
+    return `<li class="${gone ? 'is-out' : ''}"><span>${v ? n.replace(/\S+$/, (w) => `<i>${w}${LEAF}</i>`) : n}</span><b>${gone ? 'Sold out' : `${was ? `<s aria-label="was ${money(was)}">${money(was)}</s>` : ''}<span class="${was ? 'is-less' : ''}">${money(p)}</span>`}</b>${t ? `<p>${t}</p>` : ''}</li>`; };
+  const left = () => { const m = DAY[when]; return `<h2><span>${m.left}</span>${long ? `<small>Page ${page + 1} of 2</small>` : ''}</h2><ul class="${long ? 'is-turned' : ''}">${(page ? m.more : m.a).map(row).join('')}</ul>`; };
+
+  function draw() {
+    const m = DAY[when], group = m.a.some((d) => d[0] === m.star) ? m.a : m.b;
+    /* Never advertise what has run out: the panel gives way to the next dish. */
+    const [n, p, , , was] = group.find((d) => out ? d[0] !== m.star : d[0] === m.star);
+    root.innerHTML = `<aside class="dmb-star"><p>${was ? 'Until 6 pm' : 'Try today'}</p>${out ? NEXT[when] : ART[m.art]}<h2>${n}</h2><strong>${money(p)}</strong>${was ? `<p>instead of ${money(was)}</p>` : ''}</aside>
+      <section class="dmb-list"><header><h1>${m.h}</h1><p>${m.till}</p></header><div class="dmb-col" id="dmb-l">${left()}</div>
+      <div class="dmb-col"><h2>${m.right}</h2><ul>${m.b.map(row).join('')}</ul><h2>${m.hot || 'Drinks'}</h2><ul>${m.drinks.map(row).join('')}</ul></div>
+      <footer>${LEAF}Vegetarian. Allergies? Please ask us.</footer></section>`;
+  }
+  const NEXT = {
+    lunch: plate('<circle cx="160" cy="160" r="112" fill="#d9482b"/><circle cx="160" cy="160" r="112" fill="none" stroke="#b93719" stroke-width="8"/><path d="M96 150c20-50 100-50 118-6 12 40-48 62-74 34-18-22 18-44 36-24" fill="none" stroke="#fbeed8" stroke-width="13" stroke-linecap="round"/><g fill="#4f8a37"><path d="M176 196q34-22 52 4-30 22-52-4z"/><path d="M170 200q-4 34 26 40 6-30-26-40z"/></g>'),
+    breakfast: plate('<ellipse cx="166" cy="184" rx="98" ry="90" fill="#a9652c"/><circle cx="162" cy="168" r="96" fill="#d99a4e"/><circle cx="158" cy="152" r="94" fill="#efbd74"/><path d="M96 132c30-40 96-34 118 6 8 30-18 30-24 52-6 18-26 14-26-6-2-22-28-10-44-14-20-4-34-18-24-38z" fill="#a8541c"/><rect x="128" y="116" width="50" height="42" rx="8" fill="#fdeb9c" transform="rotate(-12 153 137)"/><circle cx="222" cy="214" r="17" fill="#3f4f9a"/><circle cx="192" cy="234" r="17" fill="#d5402b"/><circle cx="238" cy="180" r="15" fill="#d5402b"/>'),
+    happy: ART.glass.replaceAll('#f7cf4d', '#b5682a')
+  };
+  /* Only the left column turns. Everything else stays where people found it. */
+  setInterval(() => { if (hf.paused || !long) { turned = performance.now(); return; } if (performance.now() - turned > TURN) flip(); }, 200);
+  function flip() { page = 1 - page; turned = performance.now(); document.getElementById('dmb-l').innerHTML = left(); }
+  addEventListener('keydown', (e) => { if (long && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); flip(); } });
+  window.dmb = { when(w) { when = w; page = 0; draw(); hf.announce(`${DAY[w].h}, ${DAY[w].till}`); }, out(v) { out = v; page = 0; turned = performance.now(); draw(); }, long(v) { long = v; page = 0; turned = performance.now(); draw(); } };
+  draw();
+  if (hf.preview) { const seq = [() => dmb.out(true), () => dmb.out(false), () => dmb.when('happy'), () => dmb.when('breakfast'), () => dmb.when('lunch')]; let k = 0, t = performance.now(); setInterval(() => { if (hf.paused) { t = performance.now(); return; } if (performance.now() - t > 4500) { t = performance.now(); seq[k++ % seq.length](); } }, 300); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="pick">
+  <div role="group" aria-label="Time of day"><span>Time</span><button type="button" data-w="breakfast" aria-pressed="false">9 am</button><button type="button" data-w="lunch" aria-pressed="true">12 noon</button><button type="button" data-w="happy" aria-pressed="false">4:30 pm</button></div>
+  <div role="group" aria-label="In the kitchen"><button type="button" data-t="out" aria-pressed="false">Top dish sold out</button><button type="button" data-t="long" aria-pressed="false">Two pages</button><button type="button" data-up aria-pressed="false">Upright screen</button></div>
+</div>
+<script>
+  document.querySelector('.pick').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.w) { document.querySelectorAll('[data-w]').forEach((x) => x.setAttribute('aria-pressed', x === b)); dmb.when(b.dataset.w); }
+    else { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); if ('up' in b.dataset) document.body.classList.toggle('is-up', on); else dmb[b.dataset.t](on); }
+  });
+</script>
+</body>
+</html>

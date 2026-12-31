@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remote car app</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; }
+  /* Only for this demo: how the car was left. */
+  .demo-set { position: fixed; z-index: 1; right: 16px; top: 46px; }
+  .demo-set select { height: 44px; padding: 0 10px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--text); font-size: 15px; cursor: pointer; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .rca { position: fixed; inset: 0; overflow-y: auto; padding: 50px 16px 28px; background: var(--bg); color: var(--text); line-height: 1.3; scrollbar-width: none; } .rca::-webkit-scrollbar { display: none; }
+  .rca button { border: 0; background: none; padding: 0; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .rca h1 { margin: 0 4px; font-size: 28px; line-height: 36px; letter-spacing: -.02em; } .rca h1.is-bad { color: var(--bad); } .rca-ago { margin: 2px 4px 0; min-height: 21px; color: var(--text-muted); }
+  .rca svg.i { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* The car, with a button for each part */
+  .rca-map { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 124px minmax(0, 1fr); grid-template-rows: 1fr 1fr; gap: 0 10px; height: 296px; margin: 12px 0 14px; } .rca-car { grid-area: 1 / 2 / 3 / 3; width: 124px; height: 296px; overflow: visible; }
+  .rca .rca-z { align-self: center; min-height: 92px; padding: 11px 10px; border-radius: 18px; background: var(--surface); text-align: left; font-size: 15px; color: var(--text-muted); overflow-wrap: anywhere; } .rca-z svg.i { display: block; margin-bottom: 5px; color: var(--text); } .rca-z b { display: block; font-size: 17px; color: var(--text); } .rca-z.is-bad b, .rca-z.is-bad svg.i { color: var(--bad); }
+  .rca .rca-z[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--accent); } .rca-z.is-on svg.i { color: var(--accent); }
+  .rca-body { fill: var(--surface); stroke: var(--text); stroke-width: 2.5; } .rca-glass { fill: color-mix(in srgb, var(--text) 24%, var(--surface)); } .rca-line { fill: none; stroke: var(--text-muted); stroke-width: 1.6; } .rca-lamp { fill: var(--text-muted); } .is-flash .rca-lamp { fill: var(--warn); }
+  .rca-seat { fill: color-mix(in srgb, var(--accent) var(--rca-heat, 0%), var(--surface-2)); transition: fill var(--dur-3); } .rca-open { fill: var(--bad); } .rca-hot { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+
+  .rca-do { min-height: 154px; padding: 16px; border-radius: 22px; background: var(--surface); } .rca-do p { margin: 0 0 12px; font-size: 17px; } .rca-do p small { display: block; font-size: 15px; color: var(--text-muted); } .rca-do p.is-bad b { color: var(--bad); }
+  .rca-btns { display: flex; gap: 10px; } .rca .rca-b { flex: 1; min-height: 56px; padding: 8px 12px; border-radius: 28px; background: var(--surface-2); font-size: 17px; font-weight: 650; } .rca .rca-b.is-main { background: var(--accent); color: var(--on-accent); }
+  .rca-wait { display: flex; align-items: center; gap: 12px; min-height: 56px; font-weight: 600; } .rca-wait i { width: 24px; height: 24px; border-radius: 50%; border: 3px solid var(--surface-2); border-top-color: var(--accent); animation: rca-turn 900ms linear infinite; } @keyframes rca-turn { to { transform: rotate(1turn); } }
+  .rca-temp { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; } .rca-temp span { flex: 1; } .rca-temp b { min-width: 58px; font-size: 26px; text-align: center; font-variant-numeric: tabular-nums; } .rca .rca-temp button { width: 48px; height: 48px; border-radius: 50%; background: var(--surface-2); font-size: 24px; }
+  .rca-lim { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; } .rca .rca-lim button { min-height: 48px; border-radius: 14px; background: var(--surface-2); } .rca .rca-lim [aria-checked=true] { box-shadow: inset 0 0 0 2px var(--accent); font-weight: 650; }
+  .rca-cap { margin-bottom: 6px; font-size: 15px; color: var(--text-muted); }
+  .rca-street { display: block; width: 100%; height: 150px; margin-bottom: 12px; border-radius: 14px; background: var(--surface-2); } .rca-road { fill: none; stroke: var(--surface); stroke-width: 13; } .rca-way { fill: none; stroke: var(--accent); stroke-width: 4; stroke-dasharray: 1 8; stroke-linecap: round; }
+  .rca .rca-where { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 66px; margin-top: 12px; padding: 10px 16px; border-radius: 22px; background: var(--surface); text-align: left; } .rca-where span { flex: 1; min-width: 0; font-weight: 650; overflow-wrap: anywhere; } .rca-where small { display: block; font-size: 15px; font-weight: 400; color: var(--text-muted); } .rca .rca-where[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .rca-wait i { animation-duration: 3s; } .rca-seat { transition: none; } }
+</style>
+
+<main class="rca" id="rca"><h1 id="rca-h"></h1><p class="rca-ago" id="rca-ago"></p><div class="rca-map" id="rca-map"></div><section class="rca-do" id="rca-do" aria-label="Control" tabindex="-1"></section><div id="rca-loc"></div></main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('rca-' + id), ic = (d) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const I = { lock: ic('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'), open: ic('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.500-2"/>'), heat: ic('<path d="M12 4v10M9.500 14.500V5.500a2.500 2.500 0 0 1 5 0v9a4 4 0 1 1-5 0z"/>'), plug: ic('<path d="M13 3 6 13h5l-1 8 7-10h-5z"/>'), boot: ic('<path d="M4 17V9l3-4h10l3 4v8zM4 11h16M10 14h4"/>'), pin: ic('<path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0 1 13 0c0 5-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.200"/>') };
+  let c, sel, wait, sure, asked, fail, timer, silent, flash;
+  const km = (p) => Math.round(p * 4.1);
+
+  const car = () => `<svg class="rca-car ${flash ? 'is-flash' : ''}" viewBox="0 0 132 296" aria-hidden="true">
+    ${c.rear ? '<path class="rca-open" d="M22 168 2 214l7 3 18-37z"/>' : ''}${c.boot ? '<path class="rca-open" d="M34 279h64l5 13H29z"/>' : ''}
+    <path class="rca-body" d="M34 14C48 5 84 5 98 14c9 6 12 20 12 38v190c0 20-4 32-14 37-14 5-46 5-60 0-10-5-14-17-14-37V52c0-18 3-32 12-38z"/>
+    <path class="rca-lamp" d="M28 32c1-8 5-13 13-15l-3 12zM104 32c-1-8-5-13-13-15l3 12zM27 262l10-3 4 12c-8 0-12-3-14-9zM105 262l-10-3-4 12c8 0 12-3 14-9z"/>
+    <path class="rca-line" d="M34 82 30 60c16-9 56-9 72 0l-4 22M22 166h8M110 166h-8M22 100l8 4M110 100l-8 4M38 250c16 5 40 5 56 0"/>
+    <path class="rca-glass" d="M32 104c16-12 52-12 68 0l-7 24c-12-6-42-6-54 0zM40 222c14 5 38 5 52 0l6 20c-16 7-48 7-64 0zM30 112l5 20v34h-5zM102 112l-5 20v34h5zM30 172h5v42l-5 18zM102 172h-5v42l5 18z"/>
+    <path class="rca-seat" d="M40 134c14-5 38-5 52 0v80c-14 5-38 5-52 0z"/>
+    ${sel === 'doors' ? '<path class="rca-hot" d="M22 108v106M110 108v106"/>' : sel === 'boot' ? '<path class="rca-hot" d="M27 262c3 16 9 17 39 19 30-2 36-3 39-19"/>' : sel === 'charge' ? '<path class="rca-hot" d="M22 226v18"/>' : sel === 'heat' ? '<path class="rca-hot" d="M40 134c14-5 38-5 52 0v80c-14 5-38 5-52 0z"/>' : ''}
+    ${c.charging ? '<path class="rca-hot" d="M22 235H8c-8 0-10 8-10 18v40"/>' : ''}
+    <g transform="translate(54 160)" fill="none" stroke="var(--text)" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="11" width="20" height="14" rx="3"/><path d="${c.locked ? 'M6 11V7a6 6 0 0 1 12 0v4' : 'M6 11V5a6 6 0 0 1 11.500-2'}"/></g></svg>`;
+  const zone = (k, icon, name, val, cls = '') => `<button type="button" class="rca-z ${cls}" data-z="${k}" aria-pressed="${sel === k}">${icon}${name}<b>${val}</b></button>`;
+  const b = (k, t, m = '') => `<button type="button" class="rca-b ${m}" data-do="${k}">${t}</button>`;
+
+  function controls() {
+    if (wait) return `<div class="rca-wait"><i></i>${wait}</div><p><small>This can take up to 30 seconds.</small></p>`;
+    if (fail) return `<p class="is-bad"><b>The car did not answer</b><small>Nothing has changed. It may be parked underground.</small></p><div class="rca-btns">${b('drop', 'Close')}${b('retry', 'Try again', 'is-main')}</div>`;
+    if (sure) return `<p><b>${sure === 'boot' ? 'Open the boot' : 'Unlock'} from here?</b><small>The car is 350 m away. ${sure === 'boot' ? 'You have to close it by hand.' : 'Anybody beside it could get in.'}</small></p><div class="rca-btns">${b('no', sure === 'boot' ? 'Leave it shut' : 'Keep it locked')}${b('yes', sure === 'boot' ? 'Open boot' : 'Unlock', 'is-main')}</div>`;
+    return { doors: () => c.rear ? `<p class="is-bad"><b>Rear left door is open</b><small>Close it by hand. Then the car can lock.</small></p><div class="rca-btns">${b('look', 'Check again', 'is-main')}</div>` : c.locked ? `<p><b>All doors ${silent ? 'were' : 'are'} locked</b><small>Windows ${silent ? 'were' : 'are'} closed.</small></p><div class="rca-btns">${b('unlock', 'Unlock', 'is-main')}</div>` : `<p><b>Doors are unlocked</b><small>The car does not lock by itself.</small></p><div class="rca-btns">${b('lock', 'Lock', 'is-main')}</div>`,
+      heat: () => `<div class="rca-temp"><span>${c.warm ? 'Warming up to' : 'Warm up to'}</span><button type="button" data-do="cold" aria-label="Cooler">−</button><b>${c.want}°</b><button type="button" data-do="hot" aria-label="Warmer">+</button></div><p><small>${c.warm ? `Ready in about ${Math.max(1, Math.round((c.want - c.in) / 2))} minutes, stops after 30.` : 'Uses about 2% of the battery.'}</small></p><div class="rca-btns">${c.warm ? b('heatoff', 'Stop') : b('heaton', 'Start', 'is-main')}</div>`,
+      charge: () => `<p><b>${c.pct}%, about ${km(c.pct)} km</b><small>${c.charging ? `Charging. Reaches ${c.limit}% at ${c.limit === 100 ? '4:50' : c.limit === 90 ? '3:30' : '2:40'} pm.` : c.plugged ? 'Plugged in, not charging.' : 'Not plugged in.'}</small></p>${c.plugged ? `<div class="rca-cap">Stop charging at</div><div class="rca-lim" role="radiogroup" aria-label="Stop charging at">${[80, 90, 100].map((v) => `<button type="button" role="radio" aria-checked="${c.limit === v}" data-lim="${v}">${v}%</button>`).join('')}</div><div class="rca-btns">${c.charging ? b('chargeoff', 'Stop charging') : b('chargeon', 'Start charging', 'is-main')}</div>` : ''}`,
+      boot: () => c.boot ? '<p class="is-bad"><b>The boot is open</b><small>Close it by hand.</small></p>' + `<div class="rca-btns">${b('look', 'Check again', 'is-main')}</div>` : `<p><b>The boot is closed</b><small>The doors stay ${c.locked ? 'locked' : 'unlocked'} when it opens.</small></p><div class="rca-btns">${b('boot', 'Open boot', 'is-main')}</div>`,
+      where: () => `<svg class="rca-street" viewBox="0 0 326 150" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map: from you along Mill Street to the car, 350 metres"><path class="rca-road" d="M-5 118h340M70-5v160M214-5v160M70 44h265"/><path class="rca-way" d="M36 118h178V44h52"/><circle cx="36" cy="118" r="8" fill="var(--info)" stroke="var(--surface)" stroke-width="3"/><circle cx="270" cy="44" r="11" fill="var(--accent)" stroke="var(--surface)" stroke-width="3"/><text x="36" y="99" text-anchor="middle" font-size="14" font-weight="600" fill="var(--text)">You</text><text x="270" y="25" text-anchor="middle" font-size="14" font-weight="600" fill="var(--text)">Car</text></svg><div class="rca-btns">${b('flash', flash ? 'Lights are flashing' : 'Flash the lights', 'is-main')}</div>` }[sel]();
+  }
+  function draw() {
+    const bad = c.rear || c.boot; $('h').className = bad ? 'is-bad' : ''; $('h').textContent = c.rear ? 'A door is open' : c.boot ? 'The boot is open' : silent ? 'Was locked at 8:12' : c.locked ? 'Car is locked' : 'Car is unlocked';
+    $('ago').textContent = silent ? 'No signal since then. This may have changed.' : 'Checked just now';
+    $('map').style.setProperty('--rca-heat', c.warm ? '45%' : '0%');
+    $('map').innerHTML = zone('doors', c.locked ? I.lock : I.open, 'Doors', c.rear ? 'One open' : c.locked ? 'Locked' : 'Unlocked', c.rear ? 'is-bad' : '') + car() + zone('heat', I.heat, 'Inside', `${c.in}°`, c.warm ? 'is-on' : '') + zone('charge', I.plug, c.charging ? 'Charging' : 'Battery', `${c.pct}%`, c.charging ? 'is-on' : '') + zone('boot', I.boot, 'Boot', c.boot ? 'Open' : 'Closed', c.boot ? 'is-bad' : '');
+    $('do').innerHTML = controls(); $('loc').innerHTML = `<button type="button" class="rca-where" data-z="where" aria-pressed="${sel === 'where'}">${I.pin}<span>Mill Street car park<small>${silent ? 'Parked here at 8:12' : '350 m, 5 minutes on foot'}</small></span></button>`;
+  }
+  const focus = (q) => { if (!hf.preview) (document.querySelector('#rca ' + q) || $('do')).focus({ preventScroll: true }); };
+  // Every command goes to the car and waits for its answer. The picture changes only after that.
+  function ask(say, done, told) {
+    sure = fail = null; wait = say; draw(); focus('.rca-do'); hf.announce(say); const again = () => ask(say, done, told);
+    timer = setTimeout(() => { wait = ''; if (silent) { fail = again; hf.announce('The car did not answer. Nothing has changed.'); } else { done(); hf.announce(typeof told === 'function' ? told() : told); } draw(); focus('[data-do].is-main'); }, silent ? 2600 : 1500);
+  }
+  const DO = {
+    unlock: () => { sure = 'doors'; asked = Date.now(); draw(); focus('[data-do=no]'); }, boot: () => { sure = 'boot'; asked = Date.now(); draw(); focus('[data-do=no]'); }, no: () => { sure = null; draw(); focus('[data-do].is-main'); },
+    yes: () => Date.now() - asked < 500 ? 0 /* the second half of a double tap */ : sure === 'boot' ? ask('Opening the boot', () => { c.boot = true; }, 'The boot is open') : ask('Unlocking', () => { c.locked = false; }, 'The car is unlocked'),
+    lock: () => ask('Locking', () => { c.locked = true; }, 'The car is locked'), look: () => ask('Asking the car', () => { if (c.rear) { c.rear = false; } c.boot = false; }, 'Closed'),
+    heaton: () => ask('Starting the heating', () => { c.warm = true; }, 'Warming up'), heatoff: () => ask('Stopping the heating', () => { c.warm = false; }, 'Heating is off'),
+    hot: () => { c.want = Math.min(26, c.want + 1); draw(); focus('[data-do=hot]'); hf.announce(c.want + ' degrees'); }, cold: () => { c.want = Math.max(16, c.want - 1); draw(); focus('[data-do=cold]'); hf.announce(c.want + ' degrees'); },
+    chargeon: () => ask('Starting to charge', () => { c.charging = true; }, 'Charging'), chargeoff: () => ask('Stopping', () => { c.charging = false; }, 'Not charging'),
+    flash: () => ask('Asking the car', () => { flash = true; setTimeout(() => { flash = false; draw(); }, 3500); }, 'The lights are flashing'), retry: () => fail(), drop: () => { fail = null; draw(); focus('.rca-do'); } };
+  document.getElementById('rca').addEventListener('click', (e) => {
+    const t = e.target.closest('button'); if (!t || wait) return; const { z, lim } = t.dataset;
+    if (z) { sel = z; sure = fail = null; draw(); focus(`[data-z=${z}]`); if (z === 'where') $('do').scrollIntoView({ block: 'nearest' }); } else if (lim) { c.limit = +lim; draw(); focus(`[data-lim="${lim}"]`); } else DO[t.dataset.do]();
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (sure || fail)) { sure = fail = null; draw(); focus('[data-do].is-main'); }
+    const l = e.target.closest?.('[data-lim]'), m = { ArrowRight: 10, ArrowLeft: -10 }[e.key]; if (l && m) { e.preventDefault(); document.querySelector(`[data-lim="${Math.max(80, Math.min(100, +l.dataset.lim + m))}"]`).click(); } });
+  const set = document.getElementById('rca').set = (s) => { clearTimeout(timer); wait = ''; sure = fail = null; flash = false; silent = s === 'silent'; c = { locked: s !== 'door', rear: s === 'door', boot: false, warm: false, in: 6, want: 21, pct: 64, plugged: s === 'plug', charging: s === 'plug', limit: 80 }; sel = s === 'plug' ? 'charge' : 'doors'; draw(); };
+  set('locked');
+  if (hf.preview && !hf.reducedMotion) { const loop = [() => { sel = 'heat'; draw(); }, () => DO.heaton(), 0, () => { sel = 'charge'; draw(); }, 0, () => { sel = 'where'; draw(); }, 0, () => set('locked')]; let n = 0; setInterval(() => { if (!hf.paused) loop[n++ % 8]?.call?.(); }, 1600); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<label class="demo-set" id="set"><select aria-label="How the car was left"><option value="locked">Parked</option><option value="door">Door left open</option><option value="plug">Charging</option><option value="silent">No signal</option></select></label>
+<script>
+(() => { const s = document.getElementById('set'); if (hf.preview) return s.remove(); s.firstElementChild.onchange = (e) => document.getElementById('rca').set(e.target.value); })();
+</script>
+</body>
+</html>

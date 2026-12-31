@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tip screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  /* What is not on the screen: the till that sends the bill. */
+  .stand-in { padding: 10px 16px 24px; border-top: 2px dashed var(--text-muted); background: var(--surface-2); }
+  .stand-in p { margin: 0 0 8px; font-size: 14px; line-height: 20px; }
+  .stand-in div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stand-in button { min-height: 48px; padding: 4px; border: 2px dashed var(--text-muted); border-radius: 10px; background: var(--surface); font-size: 14px; line-height: 18px; font-weight: 600; cursor: pointer; }
+  .stand-in button[aria-pressed=true] { border: 2px solid var(--text); }
+  html[data-preview] .stand-in { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tip { position: relative; min-height: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .tip section { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 48px 20px 20px; }
+  .tip [hidden] { display: none !important; }
+  .tip h1 { margin: 0; font-size: 34px; line-height: 40px; font-weight: 750; letter-spacing: -.02em; } .tip h1:focus { outline: 0; }
+  .tip p { margin: 4px 0 0; font-size: 18px; line-height: 26px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .tip button { border: 0; border-radius: 16px; background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 2px var(--border); font-size: 20px; line-height: 26px; font-weight: 650; cursor: pointer; touch-action: manipulation; font-variant-numeric: tabular-nums; }
+  .tip button:active { background: var(--surface-2); }
+  .tip .is-main { min-height: 64px; background: var(--accent); color: var(--on-accent); box-shadow: none; }
+  .tip .is-main:active { background: var(--accent); filter: brightness(.92); }
+  .tip .is-main[aria-disabled=true] { background: var(--surface-2); color: var(--text-muted); cursor: default; }
+  /* Three equal rows: none is marked as the one to take. */
+  .tip-picks { flex: 1; display: grid; grid-auto-rows: 1fr; gap: 12px; margin: 22px 0 12px; max-height: 440px; }
+  .tip-picks button { display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
+  .tip-picks b { font-size: 40px; line-height: 46px; font-weight: 750; letter-spacing: -.02em; } .tip-picks span { font-size: 24px; font-weight: 500; }
+  .tip-picks b:only-child { margin: auto; }
+  /* No tip is as large and as clear as the way to a different tip. */
+  .tip-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .tip-two button { min-height: 76px; }
+  /* own amount */
+  .tip-typed { margin: auto 0; text-align: center; font-size: 76px; line-height: 88px; font-weight: 750; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .tip-typed.is-zero { color: var(--text-muted); }
+  .tip-typed small { display: block; min-height: 26px; font-size: 18px; line-height: 26px; font-weight: 500; letter-spacing: 0; color: var(--text-muted); }
+  .tip-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; } .tip-keys button { min-height: 58px; font-size: 27px; } .tip-keys svg { display: block; width: 28px; margin: auto; }
+  .tip-go { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; }
+  /* total and end */
+  .tip .tip-sum { font-size: 80px; line-height: 92px; font-weight: 750; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .tip-lines { margin: 14px 0 0; padding: 14px 0; border-block: 1px solid var(--border); font-size: 20px; line-height: 34px; font-variant-numeric: tabular-nums; } .tip-lines div { display: flex; justify-content: space-between; } .tip-lines dd { margin: 0; }
+  .tip-card { flex: 1; display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; font-size: 24px; line-height: 30px; font-weight: 650; } .tip-card svg { width: 132px; }
+  .tip button.tip-card { box-shadow: none; background: none; }
+  .tip-card g { animation: tip-dip 2.4s var(--ease-out) infinite; } @keyframes tip-dip { 0%, 15%, 100% { transform: none; } 50%, 75% { transform: translateY(12px); } }
+  .tip-foot { min-height: 64px; }
+  .tip-done { align-items: center; justify-content: center; text-align: center; } .tip-done svg { width: 120px; color: var(--good); margin-bottom: 14px; }
+  @media (prefers-reduced-motion: reduce) { .tip-card g { animation: none; } }
+</style>
+<main class="tip" id="tip"></main>
+<script>
+(() => {
+  const root = document.getElementById('tip');
+  /* Whole bills: percent with the money beside it. Under $10 a percentage is a few cents, so plain amounts are offered. */
+  const SMALL = 1000, PCT = [10, 15, 20], FIX = [100, 200, 300], HIGH = .5;
+  let bill = 4800, cardFirst = false, tip = 0, at = '', typed = '', timer = 0, swapped = -1e9;
+  const money = (c) => '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2 });
+  const picks = () => bill < SMALL ? FIX.map((c) => ({ c, big: '$' + c / 100 })) : PCT.map((p) => ({ c: Math.round(bill * p / 100), big: p + '%' }));
+  const cents = () => Math.round(parseFloat(typed || '0') * 100) || 0;
+  const DEL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13v14H8l-6-7zM12 9.5l5 5M17 9.5l-5 5"/></svg>';
+  const CARD = '<svg viewBox="0 0 132 120" aria-hidden="true"><g><rect x="22" y="6" width="88" height="56" rx="9" fill="var(--accent)"/><rect x="33" y="20" width="18" height="14" rx="3" fill="var(--on-accent)"/></g><path d="M8 96h116" stroke="var(--text)" stroke-width="16" stroke-linecap="round"/></svg>';
+  const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10.6" stroke-width="1.6"/><path d="m7 12.6 3.4 3.4L17 9"/></svg>';
+
+  const VIEW = {
+    ask: () => `<h1 tabindex="-1">Add a tip?</h1><p>Your bill is ${money(bill)}</p>
+      <div class="tip-picks">${picks().map((o) => `<button type="button" data-tip="${o.c}">${o.big[0] === '$' ? `<b>${o.big}</b>` : `<b>${o.big}</b><span>${money(o.c)}</span>`}</button>`).join('')}</div>
+      <div class="tip-two"><button type="button" data-go="own">Other amount</button><button type="button" data-tip="0">No tip</button></div>`,
+    own: () => `<h1 tabindex="-1">Your tip</h1><p>Your bill is ${money(bill)}</p><div class="tip-typed" id="tip-typed" role="status"></div>
+      <div class="tip-keys">${'123456789.0<'.split('').map((k) => `<button type="button" data-k="${k}"${k === '<' ? ' aria-label="Delete last digit"' : k === '.' ? ' aria-label="Point"' : ''}>${k === '<' ? DEL : k}</button>`).join('')}</div>
+      <div class="tip-go"><button type="button" data-go="ask">Back</button><button type="button" class="is-main" id="tip-add"></button></div>`,
+    high: () => `<h1 tabindex="-1" style="margin-top:auto">Tip ${money(tip)} on a ${money(bill)} bill?</h1><p>That is more than half of the bill. Please check the amount.</p><div class="tip-foot" style="display:grid;gap:12px;margin:28px 0 auto"><button type="button" class="is-main" data-go="own">Change the tip</button><button type="button" data-go="sure" style="min-height:64px">Yes, tip ${money(tip)}</button></div>`,
+    pay: () => `<p style="margin:0">${tip || !cardFirst ? 'Total' : 'Bill'}</p><h1 class="tip-sum" tabindex="-1">${money(bill + tip)}</h1>
+      ${cardFirst ? '' : `<dl class="tip-lines"><div><dt>Bill</dt><dd>${money(bill)}</dd></div><div><dt>${tip ? 'Tip' : 'No tip'}</dt><dd>${tip ? money(tip) : ''}</dd></div></dl>`}
+      <button type="button" class="tip-card" data-go="card" aria-label="Hold your card here">${CARD}<span>Hold your card here</span></button>
+      ${cardFirst ? '' : '<button type="button" class="tip-foot" data-go="ask">Change tip</button>'}`,
+    done: () => `${TICK}<h1 tabindex="-1">Paid ${money(bill + tip)}</h1><p>${tip ? `Includes ${money(tip)} tip. Thank you.` : 'Thank you.'}</p>`
+  };
+  function go(next) {
+    clearTimeout(timer);
+    at = next; swapped = performance.now();
+    root.innerHTML = `<section class="${next === 'done' ? 'tip-done' : ''}">${VIEW[next]()}</section>`;
+    if (next === 'own') show();
+    if (!hf.preview) root.querySelector('h1').focus({ preventScroll: true });
+    hf.announce([...root.querySelectorAll('h1, h1 + p')].map((e) => e.textContent).join(' '));
+    if (next === 'done' && !hf.preview) timer = setTimeout(start, 6000);
+  }
+  function show() {
+    const c = cents(), t = document.getElementById('tip-typed'), add = document.getElementById('tip-add');
+    t.innerHTML = `$${typed || '0'}<small>${c ? `Total ${money(bill + c)}` : ''}</small>`; t.classList.toggle('is-zero', !typed);
+    add.textContent = c ? 'Add tip ' + money(c) : 'Type an amount'; add.setAttribute('aria-disabled', !c);
+  }
+  function key(k) {
+    if (k === '<') typed = typed.slice(0, -1);
+    else if (k === '.') { if (!typed.includes('.')) typed = (typed || '0') + '.'; }
+    else if (typed.includes('.') ? typed.split('.')[1].length < 2 : typed.length < 3) typed = (typed === '0' ? '' : typed) + k;
+    show();
+  }
+  const settle = () => go(cardFirst ? 'done' : 'pay');
+  function own() { if (!cents()) return; tip = cents(); tip > bill * HIGH ? go('high') : settle(); }
+  function start() { tip = 0; typed = ''; go(cardFirst ? 'pay' : 'ask'); }
+
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.k) return key(b.dataset.k);
+    if (e.detail && performance.now() - swapped < 400) return; /* the second half of a double press */
+    if (b.id === 'tip-add') return own();
+    if (b.dataset.tip) { tip = +b.dataset.tip; return settle(); }
+    const to = b.dataset.go;
+    if (to === 'card') return cardFirst ? go('ask') : go('done');
+    if (to === 'sure') return settle();
+    if (to === 'own' && at === 'ask') typed = '';
+    if (to) go(to);
+  });
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (at === 'own') { if (/^[\d.]$/.test(e.key)) return key(e.key); if (e.key === ',') return key('.'); if (e.key === 'Backspace') return key('<'); if (e.key === 'Enter' && !e.target.closest?.('button')) return own(); }
+    if (e.key === 'Escape' && (['own', 'high'].includes(at) || (at === 'pay' && !cardFirst))) go(at === 'high' ? 'own' : 'ask');
+    if (/^Arrow(Up|Down|Left|Right)$/.test(e.key) && at !== 'own') { const all = [...root.querySelectorAll('button')], i = all.indexOf(document.activeElement); e.preventDefault(); all[(i + (/Down|Right/.test(e.key) ? 1 : i < 0 ? 0 : -1) + all.length) % all.length]?.focus(); }
+  });
+  /* The till sends the bill: { bill: cents, cardFirst: true when the tip is asked after the card }. */
+  root.addEventListener('tip-bill', (e) => { bill = e.detail.bill; cardFirst = !!e.detail.cardFirst; start(); });
+  start();
+
+  if (hf.preview && !hf.reducedMotion) {
+    let loop, n = 0; const step = () => { n = (n + 1) % 3; if (n === 1) { tip = 720; go('pay'); } else if (n === 2) go('done'); else start(); };
+    const run = () => { clearInterval(loop); loop = setInterval(step, 3200); };
+    hf.on('pause', () => clearInterval(loop)); hf.on('resume', run); if (!hf.paused) run();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+<aside class="stand-in" aria-label="Stand-in for the till">
+  <p>The till sends a bill, for trying it here</p>
+  <div><button type="button" data-b="4800" aria-pressed="true">$48 bill</button><button type="button" data-b="650" aria-pressed="false">Small bill, $6.50</button><button type="button" data-b="4800" data-c="1" aria-pressed="false">Card first, then tip</button></div>
+</aside>
+<script>
+  const btns = document.querySelectorAll('.stand-in button');
+  btns.forEach((b) => { b.onclick = () => { btns.forEach((x) => x.setAttribute('aria-pressed', x === b)); document.getElementById('tip').dispatchEvent(new CustomEvent('tip-bill', { detail: { bill: +b.dataset.b, cardFirst: !!b.dataset.c } })); }; });
+</script>
+</body>
+</html>
