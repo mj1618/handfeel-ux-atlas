@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Prepares a building wave from the map: writes the briefs into backlog.json and the pieces each type must hold into a plan for the agents.
-// Usage: node scripts/plan-wave.mjs <wave.json> --out <plan.json>
+// Usage: node scripts/plan-wave.mjs <wave.json> --out <plan.json> [--add]     --add keeps what is planned and not built yet, for a wave beside a running one
 // wave.json: { "types": [{ "id", "name", "section", "job", "pieces": ["piece-id"] }],
 //              "options": [[{ "option": "type/option", "name", "pieces": ["piece-id"], "why"? }]] }
 // Each inner list of "options" goes to one agent. All options of one type belong in the same list, or two agents edit the same type.json.
@@ -8,8 +8,8 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT, parseArgs, rejectUnknown } from './lib/components.mjs';
 
-const opts = parseArgs(process.argv.slice(2), []);
-rejectUnknown(opts, ['out']);
+const opts = parseArgs(process.argv.slice(2), ['add']);
+rejectUnknown(opts, ['out', 'add']);
 if (opts._.length !== 1 || !opts.out) { console.error('Usage: node scripts/plan-wave.mjs <wave.json> --out <plan.json>'); process.exit(1); }
 const read = (f) => JSON.parse(readFileSync(f, 'utf8'));
 const { types = [], options = [] } = read(opts._[0]);
@@ -40,6 +40,12 @@ options.forEach((list, n) => list.forEach((o) => {
 }));
 if (wrong.length) { console.error(wrong.join('\n')); process.exit(1); }
 const file = path.join(ROOT, 'backlog.json');
-writeFileSync(file, `${JSON.stringify({ ...read(file), ...planned }, null, 2)}\n`);
+const before = read(file);
+if (opts.add) {
+  const open = (o) => { const d = folder(o.type); return d && !existsSync(path.join(d, `${o.id}.html`)); };
+  planned.types.unshift(...(before.types ?? []).filter((t) => !folder(t.id) && !planned.types.some((x) => x.id === t.id)));
+  planned.options.unshift(...(before.options ?? []).filter((o) => open(o) && !planned.options.some((x) => x.type === o.type && x.id === o.id)));
+}
+writeFileSync(file, `${JSON.stringify({ ...before, ...planned }, null, 2)}\n`);
 writeFileSync(opts.out, JSON.stringify(plan));
-console.log(`${types.length} type(s), ${planned.options.length} option(s), ${plan.pieces.length + plan.options.length} piece(s). For the workflow: ${JSON.stringify({ types: types.map((t) => t.id), options: options.map((l) => l.map((o) => o.option)) })}`);
+console.log(`${types.length} type(s), ${options.flat().length} option(s), ${plan.pieces.length + plan.options.length} piece(s). For the workflow: ${JSON.stringify({ types: types.map((t) => t.id), options: options.map((l) => l.map((o) => o.option)) })}`);

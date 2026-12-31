@@ -17,7 +17,7 @@ Every browser script starts its own server on a free port and its own browser, s
 | `node scripts/glance.mjs <address...> --out <dir> [--state key]` | The first look of a review: the first screen blurred and sharp, with a count of words and things to press |
 | `node scripts/drive.mjs <address> <steps> --out <dir>` | Use a demo with real input and record it |
 | `node scripts/sheet.mjs <type...> --out <prefix>` | Contact sheets, 30 pictures each, to look over a wave |
-| `node scripts/plan-wave.mjs <wave.json> --out <plan.json>` | Before a building wave: briefs into `backlog.json`, pieces of the map into a plan. Then run the workflow `build-from-map` (pieces for watch, TV, car and other devices: `build-devices-from-map`, no plan needed) |
+| `node scripts/plan-wave.mjs <wave.json> --out <plan.json>` | Before a building wave: briefs into `backlog.json`, pieces of the map into a plan. Then run the workflow `build-from-map` (let workflow `plan-waves` group the open pieces first; `--add` plans a wave beside a running one; pieces for watch, TV, car and other devices: `build-devices-from-map`, no plan needed) |
 | `node scripts/link-pieces.mjs <result.json>` | After it: write into the map where each piece was built |
 | `node scripts/add-pieces.mjs <joined.json>` | After the workflow `widen-map`: add the pieces and ways it found to the map |
 | `node scripts/measure.mjs <address>` | Numbers for `review.json` |
