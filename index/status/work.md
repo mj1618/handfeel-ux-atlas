@@ -163,7 +163,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Public calendar on a page `calendar-embed` | section | 38 | mapped |  | 0 of 3 | A calendar shown read-only inside a website, with a way to follow it |
 | Calendar colour key `calendar-legend` | component | 38 | mapped |  | 0 of 3 | Says what the colours in a calendar mean, and lets people change them |
 | Who is in the office this week `in-office-week` | screen | 38 | built | `team-check-ins` | 3 of 3 | Say which days you come in and see who else does |
-| Multi-month calendar `multi-month-calendar` | component | 38 | mapped |  | 1 of 2 | Two or more months side by side, for stays and long plans |
+| Multi-month calendar `multi-month-calendar` | component | 38 | reviewed | `date-ranges` | 1 of 2 | Two or more months side by side, for stays and long plans |
 | Next event banner `next-event-banner` | section | 38 | mapped |  | 0 of 3 | The next date, how soon it is and how to join |
 | Offer times to book `open-slots` | flow | 38 | reviewed | `working-hours` | 1 of 3 | Staff or teachers open certain times that others can take |
 | Portfolio of projects `portfolio` | page | 38 | built | `project-portfolios` | 5 of 5 | Many projects by health, date, cost and owner for those who steer |

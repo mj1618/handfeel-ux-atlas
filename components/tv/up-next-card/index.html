@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Up next card on a TV</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Only for this demo: choose how the next episode is offered. */
+  .demo-ways { position: fixed; left: 64px; top: 36px; z-index: 5; display: flex; gap: 4px; padding: 5px; border-radius: 14px; background: var(--bg); }
+  .demo-ways button { height: 50px; padding: 0 20px; border: 0; border-radius: 10px; background: none; color: var(--text-muted); font-size: 24px; cursor: pointer; }
+  .demo-ways [aria-pressed=true] { background: var(--surface-2); color: var(--text); font-weight: 650; }
+  .demo-ways button:focus-visible { outline: 0; background: var(--accent); color: var(--on-accent); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .unc { position: relative; height: 100%; min-height: 720px; overflow: hidden; background: #0c1017; color: var(--text); font-size: 26px; line-height: 32px; user-select: none; -webkit-user-select: none; }
+  .unc [hidden] { display: none !important; }
+  .unc-film { position: absolute; inset: 0; overflow: hidden; background: #0c1017; }
+  .unc-film > svg, .unc-pic svg { display: block; width: 100%; height: 100%; }
+  .unc.is-credits .unc-film > svg { opacity: .22; }
+  /* Credits belong to the film: white on dark whatever the theme. */
+  .unc-roll { position: absolute; left: 64px; width: 560px; top: 100%; text-align: center; color: #fff; will-change: transform; }
+  .unc-roll p { margin: 0 0 44px; font-size: 30px; line-height: 40px; } .unc-roll small { display: block; font-size: 24px; line-height: 32px; color: #c3cad4; }
+  .unc.is-full.is-count .unc-film { inset: 36px 64px auto auto; width: 400px; height: 225px; border-radius: 12px; box-shadow: 0 0 0 4px var(--bg); z-index: 2; }
+  .unc.is-full.is-count .unc-roll { left: 0; width: 100%; } .unc.is-full.is-count .unc-roll p { font-size: 24px; line-height: 32px; margin-bottom: 26px; }
+  .unc-next { position: absolute; inset: 0 0 190px; }
+
+  .unc-card { position: absolute; right: 64px; bottom: 48px; width: 600px; padding: 24px; border-radius: 22px; background: var(--bg); box-shadow: 0 16px 50px rgb(0 0 0 / .5); animation: unc-in 260ms var(--ease-out); }
+  @keyframes unc-in { from { opacity: 0; transform: translateY(24px); } }
+  .unc-top { display: flex; gap: 22px; align-items: center; margin-bottom: 22px; }
+  .unc-pic { flex: none; width: 208px; height: 117px; border-radius: 12px; overflow: hidden; }
+  .unc h2 { margin: 0 0 6px; font-size: 32px; line-height: 38px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .unc p.unc-what { margin: 0; font-size: 26px; line-height: 32px; color: var(--text-muted); overflow-wrap: anywhere; }
+  .unc-bar { height: 8px; margin-bottom: 22px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .unc-bar i { display: block; height: 100%; background: var(--accent); transform-origin: 0 0; }
+  .unc-btns { display: flex; gap: 16px; }
+  .unc-btns button { flex: 1; min-height: 72px; padding: 8px 24px; border: 0; border-radius: 14px; background: var(--surface-2); color: var(--text); font-size: 26px; line-height: 32px; font-weight: 650; cursor: pointer; }
+  .unc-btns button.is-on { background: var(--accent); color: var(--on-accent); transform: scale(1.04); }
+  .unc-btns button:focus-visible { outline: 0; }   /* the filled, larger button is the focus */
+
+  /* Whole screen: the next episode takes over, the credits go small. */
+  .unc.is-full.is-count .unc-card { left: 0; right: 0; bottom: 0; width: auto; height: 232px; border-radius: 0; padding: 0 64px; box-shadow: none; display: grid; grid-template-columns: 1fr 470px; column-gap: 48px; align-content: center; }
+  .unc.is-full.is-count .unc-pic { display: none; } .unc.is-full.is-count .unc-top { margin: 0; } .unc.is-full.is-count .unc-bar { grid-row: 1; grid-column: 1 / 3; margin: 0 0 26px; }
+  .unc.is-full.is-count h2 { font-size: 42px; line-height: 50px; }
+
+  /* After Cancel: one quiet button, no clock. */
+  .unc-card.is-quiet { width: auto; padding: 12px; }
+  /* Questions and endings stand in the middle, because nothing else goes on. */
+  .unc-card.is-mid { right: auto; left: 50%; bottom: auto; top: 50%; width: 760px; margin-left: -380px; translate: 0 -50%; padding: 40px; }
+  .is-mid h2 { font-size: 40px; line-height: 48px; } .is-mid .unc-top { margin-bottom: 30px; }
+  .unc-spin { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 5px solid var(--surface-2); border-top-color: var(--accent); animation: unc-turn 900ms linear infinite; } @keyframes unc-turn { to { transform: rotate(1turn); } }
+
+  .unc-now { position: absolute; left: 64px; right: 64px; bottom: 48px; padding: 20px 28px 26px; border-radius: 18px; background: var(--bg); }
+  .unc-now div { display: flex; justify-content: space-between; gap: 30px; margin-bottom: 14px; } .unc-now span { color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .unc-now .unc-bar { display: block; margin: 0; }
+  @media (prefers-reduced-motion: reduce) { .unc-card { animation: none; } .unc-spin { animation-duration: 3s; } .unc-btns button.is-on { transform: none; } }
+</style>
+
+<main class="unc" id="unc">
+  <div class="unc-next" id="unc-next" hidden></div>
+  <div class="unc-film"><svg id="unc-film" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="unc-roll" id="unc-roll"></div></div>
+  <div class="unc-now" id="unc-now" hidden><div><b id="unc-title"></b><span id="unc-time"></span></div><i class="unc-bar"><i id="unc-prog"></i></i></div>
+  <section class="unc-card" id="unc-card" aria-labelledby="unc-h"></section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('unc-' + id), root = $('card').parentNode;
+  const WAIT = 10, ASK_AFTER = 3, SHOW = 'Harbour Street', LAST = 8;
+  const NAMES = ['', 'The new neighbour', 'Low tide', 'A letter for Anna', 'The night ferry', 'Sunday market', 'The day everybody in the street decided to paint their houses', 'The lighthouse', 'Everyone comes home'];
+  const CREDITS = [['Written by', 'Mara Lindqvist'], ['Directed by', 'Tom Okafor'], ['Anna', 'Elena Rossi'], ['Peter', 'Samir Haddad'], ['The captain', 'Joan Whitfield'], ['Music', 'Leo Brandt'], ['Camera', 'Priya Nair'], ['Editing', 'Hugo Martins'], ['Costumes', 'Ines Duarte'], ['Sound', 'Kofi Mensah'], ['Produced by', 'Clara Novak']];
+
+  /* One harbour, drawn for each episode with its own light, weather and boat. */
+  const LIGHT = [['#22324d', '#314766', '#17243a', 1], ['#8fbfd6', '#c4dfe6', '#3f7f98', 0], ['#e6a066', '#f2c891', '#8b5a5c', 0], ['#7d8c99', '#a3b0b9', '#4d5d69', 0]];
+  function scene(ep) {
+    const [sky, low, sea, night] = LIGHT[ep % 4], wall = ['#b8543f', '#d9a441', '#5f8a7a', '#cfc3ad', '#7b5f86', '#c9764b', '#4f7690'];
+    let s = `<rect width="1280" height="720" fill="${sky}"/><rect y="250" width="1280" height="230" fill="${low}"/><circle cx="${240 + ep * 110}" cy="${ep % 4 === 2 ? 250 : 130}" r="${night ? 40 : 56}" fill="${night ? '#f1ead2' : '#fff0c9'}"/>`;
+    for (let i = 0; i < 8; i++) {
+      const x = i * 165 - 20, h = 170 + (i * 53 + ep * 37) % 110, y = 480 - h;
+      s += `<path d="M${x} 480V${y}l75-58 75 58v${h}z" fill="${wall[(i + ep) % 7]}"/>`;
+      for (let w = 0; w < 4; w++) s += `<rect x="${x + 28 + (w % 2) * 58}" y="${y + 24 + (w >> 1) * 66}" width="34" height="42" fill="${(night && (i + w) % 3) ? '#ffdf8c' : '#2b3946'}"/>`;
+    }
+    s += `<rect y="478" width="1280" height="22" fill="#4a4038"/><rect y="500" width="1280" height="220" fill="${sea}"/>`;
+    for (let i = 0; i < 9; i++) s += `<path d="M${(i * 173 + ep * 60) % 1200} ${535 + (i % 4) * 44}h90" stroke="${low}" stroke-width="5" stroke-linecap="round" opacity=".5"/>`;
+    const b = 180 + (ep * 233) % 760;
+    s += ep === 7 ? `<path d="M930 500l24-360h72l24 360z" fill="#f2efe8"/><path d="M946 260h88l5 70H941z" fill="#b8433a"/><rect x="950" y="92" width="80" height="52" fill="#ffe28a"/><path d="M940 92l50-46 50 46z" fill="#b8433a"/>` : `<path d="M${b} 560h300l-44 74H${b + 40}z" fill="#f2efe8"/><path d="M${b + 26} 605h252l-16 29H${b + 40}z" fill="#b8433a"/><rect x="${b + 90}" y="504" width="110" height="56" fill="#f2efe8"/><rect x="${b + 106}" y="518" width="30" height="24" fill="#2b3946"/><rect x="${b + 150}" y="518" width="30" height="24" fill="#2b3946"/><path d="M${b + 220} 560V420" stroke="#4a4038" stroke-width="8"/>`;
+    return s;
+  }
+  const pic = (ep) => `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${scene(ep)}</svg>`;
+
+  let ep = 4, way = 'corner', phase = 'count', left = WAIT, autos = 0, roll = 230, run = 0, since = 0, on = 0, failed = false, byPress = false;
+  const next = () => ep + 1, btns = () => [...$('card').querySelectorAll('button')];
+  const secs = () => Math.max(1, Math.ceil(left)), head = () => `Next episode in ${secs()}`;
+
+  function card(title, what, buttons, o = {}) {
+    $('card').hidden = false; $('card').className = 'unc-card ' + (o.cls || '');
+    $('card').innerHTML = (title ? `<div class="unc-top">${o.pic ? `<div class="unc-pic">${pic(o.pic)}</div>` : ''}${o.spin ? '<span class="unc-spin"></span>' : ''}<div><h2 id="unc-h">${title}</h2>${what ? `<p class="unc-what">${what}</p>` : ''}</div></div>` : '<span id="unc-h" hidden>Next episode</span>')
+      + (o.bar ? '<div class="unc-bar" aria-hidden="true"><i id="unc-left"></i></div>' : '')
+      + (buttons.length ? `<div class="unc-btns">${buttons.map(([t]) => `<button type="button">${t}</button>`).join('')}</div>` : '');
+    /* A press that was meant for the film must not answer a card that has just come up. */
+    btns().forEach((b, i) => { b.onclick = () => { if (performance.now() - since > 500) buttons[i][1](); }; b.onfocus = () => aim(i); });
+    since = performance.now(); aim(0); if (!hf.preview && btns()[0]) btns()[0].focus({ preventScroll: true });
+    if (title) hf.announce([o.say || title, what].filter(Boolean).join('. ').replace('?.', '?'));
+  }
+  function aim(i) { on = i; btns().forEach((b, n) => b.classList.toggle('is-on', n === i)); }
+
+  function go(p) {
+    phase = p; const n = next();
+    root.className = `unc is-${p} is-${way} ${/play/.test(p) ? '' : 'is-credits'}`;
+    $('now').hidden = p !== 'play'; $('next').hidden = !(p === 'count' && way === 'full'); if (!$('next').hidden) $('next').innerHTML = pic(n);
+    $('film').innerHTML = scene(ep); $('roll').hidden = !/count|quiet|load/.test(p);
+    if (p === 'play') { run = 0; $('card').hidden = true; $('title').textContent = `Episode ${ep}, ${NAMES[ep]}`; hf.announce(`Playing episode ${ep}, ${NAMES[ep]}`); }
+    if (p === 'count') { left = WAIT; card(head(), `${n}. ${NAMES[n]}`, [['Play now', () => start(true)], ['Cancel', cancel]], { pic: n, bar: true, say: `Next episode in ${WAIT} seconds` }); }
+    if (p === 'quiet') { card('', '', [['Next episode', () => start(true)]], { cls: 'is-quiet' }); hf.announce('Cancelled. The credits go on.'); }
+    if (p === 'load') card(`Starting episode ${n}`, NAMES[n], [], { spin: true });
+    if (p === 'ask') card('Are you still watching?', `${ASK_AFTER} episodes have played without a press.`, [[`Yes, play episode ${n}`, () => start(true)], ['No, stop here', () => go('end')]], { cls: 'is-mid' });
+    if (p === 'error') card(`Episode ${n} did not start`, 'The internet connection dropped. Your place is kept.', [['Try again', () => start(true)], ['Cancel', () => go('end')]], { cls: 'is-mid' });
+    if (p === 'end') card(`Episode ${ep} has ended`, `Next is ${n}. ${NAMES[n]}`, [[`Play episode ${n}`, () => start(true)], [`Watch ${ep} again`, () => { autos = 0; go('play'); }]], { cls: 'is-mid' });
+    if (p === 'last') card('That was the last episode', 'Season 3 starts on 14 March.', [['Watch episode 1', () => { ep = 1; autos = 0; go('play'); }], ['Watch 8 again', () => { autos = 0; go('play'); }]], { cls: 'is-mid' });
+  }
+  const over = () => { roll = 60; go(ep === LAST ? 'last' : autos >= ASK_AFTER ? 'ask' : 'count'); };
+  function start(pressed) { byPress = pressed; run = 0; go('load'); }
+  function cancel() { autos = 0; go('quiet'); }
+
+  let was = performance.now();
+  setInterval(() => {
+    const now = performance.now(), dt = Math.min(.3, (now - was) / 1000); was = now;
+    if (hf.paused) return;
+    if (phase === 'count' || phase === 'quiet') {
+      roll += dt * (hf.reducedMotion ? 0 : 46); const h = $('roll').offsetHeight;
+      $('roll').style.transform = `translateY(${-(hf.reducedMotion ? 560 : roll)}px)`;
+      if (phase === 'quiet') { run += dt; if (roll > h + 620 || run > 22) go('end'); }
+    }
+    if (phase === 'count') {
+      const s = secs(); left -= dt;
+      if (left <= 0) { if (hf.preview) { left = WAIT; roll = 230; } else return start(false); }
+      if (secs() !== s) $('h').textContent = head();
+      $('left').style.transform = `scaleX(${Math.max(0, left / WAIT)})`;
+    }
+    if (phase === 'load' && (run += dt) > 1.3) {
+      if (next() === LAST && !failed) { failed = true; return go('error'); }
+      autos = byPress ? 0 : autos + 1; ep = next(); go('play');
+    }
+    if (phase === 'play') {   // a whole episode in six seconds
+      run += dt; const m = Math.min(48, run * 8); $('prog').style.transform = `scaleX(${m / 48})`; $('time').textContent = `${Math.floor(m)} of 48 min`; if (run > 6) over();
+    }
+  }, 50);
+
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key, b = btns(), inCard = b.includes(document.activeElement) || document.activeElement === document.body;
+    if (k === 'Escape') { e.preventDefault(); if (phase === 'count') cancel(); else if (phase === 'ask' || phase === 'error') go('end'); return; }
+    if (/^Arrow/.test(k) && phase === 'count') left = Math.max(left, 5);   // somebody is choosing: never start under their finger
+    if (!inCard || $('card').hidden || !b.length) return;
+    if (k === 'ArrowLeft' || k === 'ArrowRight') { e.preventDefault(); aim(Math.max(0, Math.min(b.length - 1, on + (k === 'ArrowRight' ? 1 : -1)))); b[on].focus({ preventScroll: true }); }
+    else if ((k === 'Enter' || k === ' ') && e.repeat) e.preventDefault();
+    else if (k === 'Enter' && document.activeElement === document.body) { e.preventDefault(); b[on].click(); }
+  });
+
+  $('roll').innerHTML = `<p><small>${SHOW}</small></p>` + CREDITS.map(([r, n]) => `<p><small>${r}</small>${n}</p>`).join('');
+  root.show = (w) => { ep = 4; autos = 0; failed = false; roll = 230; if (w === 'ask') { ep = 7; way = 'corner'; go('ask'); } else { way = w; go('count'); } };
+  go('count');
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="demo-ways" role="group" aria-label="Ways to offer the next episode" id="ways"><button type="button" data-w="corner" aria-pressed="true">Corner card</button><button type="button" data-w="full" aria-pressed="false">Full screen</button><button type="button" data-w="ask" aria-pressed="false">Still watching?</button></div>
+<script>
+(() => {
+  const ways = document.getElementById('ways'), unc = document.getElementById('unc'), all = [...ways.children];
+  if (hf.preview) { ways.remove(); return; }
+  all.forEach((b) => { b.onclick = () => { all.forEach((o) => o.setAttribute('aria-pressed', o === b)); unc.show(b.dataset.w); }; });
+  addEventListener('keydown', (e) => {   // Up reaches the switch, Down goes back to the card
+    const i = all.indexOf(document.activeElement), first = unc.querySelector('.unc-card:not([hidden]) button');
+    if (i < 0) { if (e.key === 'ArrowUp') { e.preventDefault(); (all.find((b) => b.getAttribute('aria-pressed') === 'true')).focus(); } return; }
+    if (e.key === 'ArrowDown' && first) { e.preventDefault(); first.focus(); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); all[Math.max(0, Math.min(2, i + (e.key === 'ArrowRight' ? 1 : -1)))].focus(); }
+  });
+})();
+</script>
+</body>
+</html>

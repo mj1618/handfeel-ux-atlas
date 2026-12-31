@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn-by-turn navigation</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .ways { flex: none; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--surface-2); border-top: 1px solid var(--border); }
+  .ways button { min-width: 0; min-height: 60px; border: 0; background: none; color: var(--text-muted); font: 600 18px/22px var(--font-ui); cursor: pointer; }
+  .ways button[aria-pressed=true] { color: var(--text); box-shadow: inset 0 4px var(--text); background: var(--surface); }
+  .ways button:focus-visible { outline-offset: -5px; }
+  html[data-preview] .ways { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tbt { flex: 1; min-height: 0; position: relative; overflow: hidden; background: var(--bg); color: var(--text); font: 22px/28px var(--font-ui); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .tbt [hidden] { display: none !important; }
+  .tbt canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tbt button { border: 0; margin: 0; cursor: pointer; color: inherit; font: inherit; touch-action: manipulation; }
+  .tbt button:focus-visible { outline: 5px solid var(--text); outline-offset: 3px; }
+  .tbt svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  /* The next turn: the one loud thing. This colour is only for guidance, never for something to press. */
+  .tbt-turn { position: absolute; left: 20px; top: 20px; width: 376px; border-radius: 24px; overflow: hidden; background: var(--accent); color: var(--on-accent); box-shadow: var(--shadow); }
+  .tbt-main { display: flex; align-items: center; gap: 18px; padding: 18px 22px 18px 18px; }
+  .tbt-main > svg { width: 100px; height: 100px; stroke-width: 2.7; }
+  .tbt-main > div { min-width: 0; }
+  .tbt-main b { display: block; font-size: 60px; line-height: 62px; font-weight: 750; letter-spacing: -.02em; white-space: nowrap; }
+  .tbt-main b.is-words { font-size: 38px; line-height: 44px; letter-spacing: 0; white-space: normal; }
+  .tbt-turn.is-stop .tbt-main > svg { width: 72px; height: 72px; } .tbt-turn.is-stop b.is-words { font-size: 34px; line-height: 40px; }
+  .tbt-main span { display: block; font-size: 29px; line-height: 34px; font-weight: 600; overflow-wrap: anywhere; }
+  .tbt-lanes { display: flex; justify-content: center; gap: 14px; padding: 8px 0; border-top: 2px solid color-mix(in srgb, var(--on-accent) 30%, transparent); }
+  .tbt-lanes svg { width: 54px; height: 54px; stroke-width: 2; opacity: .42; } .tbt-lanes svg.is-yes { opacity: 1; stroke-width: 3.2; }
+  .tbt-then { display: flex; align-items: center; gap: 12px; padding: 10px 22px; font-size: 24px; border-top: 2px solid color-mix(in srgb, var(--on-accent) 30%, transparent); } .tbt-then svg { width: 36px; height: 36px; stroke-width: 2.6; }
+  .tbt .tbt-go { display: block; width: calc(100% - 36px); min-height: 80px; margin: 0 18px 18px; border-radius: 18px; background: var(--on-accent); color: var(--accent); font-size: 30px; font-weight: 700; }
+  .tbt-list { margin: 0; padding: 0; list-style: none; } .tbt-list li { display: flex; align-items: center; gap: 16px; min-height: 66px; padding: 0 20px; border-top: 1px solid var(--border); font-size: 25px; font-weight: 600; } .tbt-list svg { width: 40px; height: 40px; stroke-width: 2.6; } .tbt-list small { margin-left: auto; font-size: 22px; font-weight: 400; color: var(--text-muted); white-space: nowrap; }
+  .tbt-trip { position: absolute; left: 20px; bottom: 20px; width: 376px; min-height: 100px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 22px; border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); }
+  .tbt-trip b { display: block; font-size: 34px; line-height: 38px; } .tbt-trip span { color: var(--text-muted); }
+  .tbt .tbt-end { min-width: 104px; min-height: 76px; border-radius: 18px; background: var(--surface-2); font-size: 26px; font-weight: 700; }
+  .tbt-side { position: absolute; right: 20px; bottom: 20px; display: grid; gap: 14px; }
+  .tbt-side button { width: 132px; min-height: 100px; padding: 10px 6px; border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); font-size: 20px; line-height: 24px; font-weight: 600; display: grid; place-items: center; } .tbt-side svg { width: 42px; height: 42px; stroke-width: 2.2; }
+
+  .tbt[data-look=bar] .tbt-turn { right: 20px; width: auto; } .tbt[data-look=bar] .tbt-turn:not(.is-stop) { display: flex; align-items: stretch; }
+  .tbt[data-look=bar] .tbt-turn:not(.is-stop) .tbt-main { flex: 1; padding-block: 12px; } .tbt[data-look=bar] .tbt-main > svg { width: 84px; height: 84px; }
+  .tbt[data-look=bar] .tbt-turn:not(.is-stop) .tbt-main > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 22px; }
+  .tbt[data-look=bar] .tbt-lanes { align-items: center; border: 0; padding: 0 16px; } .tbt[data-look=bar] .tbt-turn.is-stop { right: auto; width: 376px; }
+  .tbt[data-look=list] .tbt-panel { position: absolute; inset: 0 auto 0 0; width: 400px; background: var(--surface); box-shadow: var(--shadow); }
+  .tbt[data-look=list] .tbt-turn { position: static; width: auto; border-radius: 0; box-shadow: none; } .tbt[data-look=list] .tbt-lanes { display: none; }
+  .tbt[data-look=list] .tbt-trip { left: 0; bottom: 0; width: 400px; border-radius: 0; box-shadow: none; border-top: 1px solid var(--border); }
+  .tbt[data-look=arrow] .tbt-turn { inset: 0 0 124px 0; width: auto; border-radius: 0; box-shadow: none; display: grid; align-content: center; justify-items: center; }
+  .tbt[data-look=arrow] canvas { display: none; } .tbt[data-look=arrow] .tbt-turn { background: var(--bg); color: var(--text); } .tbt[data-look=arrow] :is(.tbt-main > svg, .is-yes) { color: var(--accent); } .tbt[data-look=arrow] .tbt-go { background: var(--text); color: var(--bg); }
+  .tbt[data-look=arrow] .tbt-main { gap: 40px; } .tbt[data-look=arrow] .tbt-turn:not(.is-stop) .tbt-main > svg { width: 250px; height: 250px; stroke-width: 2.9; } .tbt[data-look=arrow] .tbt-turn:not(.is-stop) b:not(.is-words) { font-size: 128px; line-height: 128px; } .tbt[data-look=arrow] .tbt-turn:not(.is-stop) .tbt-main span { font-size: 46px; line-height: 54px; }
+  .tbt[data-look=arrow] .tbt-lanes { border: 0; padding: 0; } .tbt[data-look=arrow] .tbt-go { width: 376px; }
+  .tbt[data-look=arrow] .tbt-trip { left: 0; bottom: 0; right: 0; width: auto; min-height: 124px; border-radius: 0; padding: 12px 20px 12px 28px; box-shadow: none; }
+  .tbt[data-look=arrow] .tbt-end { margin-right: 152px; } .tbt[data-look=arrow] .tbt-side { bottom: 12px; }
+  @media (max-width: 760px) { .tbt .tbt-turn, .tbt .tbt-trip { max-width: calc(100% - 40px); } .tbt-side { bottom: 140px; } .tbt[data-look=arrow] .tbt-turn, .tbt[data-look=arrow] .tbt-trip, .tbt[data-look=list] .tbt-turn, .tbt[data-look=list] .tbt-trip, .tbt[data-look=list] .tbt-panel { max-width: 100%; } .tbt[data-look=arrow] .tbt-main { flex-direction: column; text-align: center; } }
+</style>
+<main class="tbt" id="tbt" data-look="card" aria-label="Navigation">
+  <canvas id="tbt-map" role="img" aria-label="Map with your route"></canvas>
+  <div class="tbt-panel">
+    <section class="tbt-turn" id="tbt-turn" aria-label="Next turn"></section>
+    <ol class="tbt-list" id="tbt-list" aria-label="Turns after that" hidden></ol>
+  </div>
+  <section class="tbt-trip" id="tbt-trip" aria-label="Your trip"><div><b id="tbt-eta"></b><span id="tbt-left"></span></div><button type="button" class="tbt-end" id="tbt-end"></button></section>
+  <div class="tbt-side"><button type="button" id="tbt-whole"></button><button type="button" id="tbt-sound"></button></div>
+</main>
+<script>
+(() => {
+  /* A small street map drawn from the driver's side: ground points are turned, clipped behind the car, then put in perspective. Metres in, pixels out. */
+  function streetMap(cv) {
+    const g = cv.getContext('2d'), route = [[0, 60], [20, -620], [-460, -700], [-500, -1120], [-60, -1040], [-20, -1460]], turnAt = [], path = [], len = [0];
+    route.forEach((p, i) => {
+      if (!i || i === route.length - 1) return path.push(p);
+      const to = (q) => { const d = Math.hypot(q[0] - p[0], q[1] - p[1]); return [p[0] + (q[0] - p[0]) * 26 / d, p[1] + (q[1] - p[1]) * 26 / d]; }, a = to(route[i - 1]), b = to(route[i + 1]);
+      for (let k = 0; k <= 12; k++) { const t = k / 12, u = 1 - t; path.push([0, 1].map((j) => u * u * a[j] + 2 * u * t * p[j] + t * t * b[j])); if (k === 6) turnAt.push(path.length - 1); }
+    });
+    path.forEach((p, i) => { if (i) len[i] = len[i - 1] + Math.hypot(p[0] - path[i - 1][0], p[1] - path[i - 1][1]); });
+    const total = len.at(-1), at = (s) => { s = Math.max(0, Math.min(total, s)); let i = 1; while (i < len.length - 1 && len[i] < s) i++; const t = (s - len[i - 1]) / (len[i] - len[i - 1]), a = path[i - 1], b = path[i]; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; };
+    const dir = (s) => { const a = at(Math.min(s, total - 1) - 8), b = at(Math.min(s, total - 1) + 14); return Math.atan2(b[0] - a[0], a[1] - b[1]); };
+    const roads = [[-14, 520, 34, -1100, 30, 'Park Avenue'], [700, -500, -1300, -833, 26, 'Mill Road'], [-405, -120, -560, -1750, 26, 'Station Street'], [-1300, -1265, 800, -884, 26, 'Canal Street'], [-86, -780, 20, -1900, 26, 'Harbour Lane'], [-900, 130, 900, -90, 18, 'Bridge Street'], [-900, -250, 900, -330, 14, 'Elm Street'], [330, 500, 260, -1900, 18, 'King Street'], [-240, 400, -262, -664, 12, 'Rose Lane'], [170, -120, 150, -590, 12, ''], [-1000, -470, -10, -480, 12, ''], [-300, -676, -270, -1078, 12, 'Church Street'], [-1300, -1520, 900, -1330, 20, 'Station Road'], [-820, 400, -860, -1900, 16, ''], [620, 400, 560, -1900, 16, ''], [30, -830, 900, -800, 12, '']];
+    const park = [[40, -360], [148, -365], [142, -560], [44, -575]], water = [[-1500, -1390], [-600, -1330], [-200, -1290], [900, -1190], [900, -1240], [-200, -1330], [-600, -1375], [-1500, -1450]];
+    const gap = (x, y, r) => { const dx = r[2] - r[0], dy = r[3] - r[1], t = Math.max(0, Math.min(1, ((x - r[0]) * dx + (y - r[1]) * dy) / (dx * dx + dy * dy))); return Math.hypot(x - r[0] - t * dx, y - r[1] - t * dy) - r[4] / 2; };
+    const houses = []; let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    for (let i = 0; i < 900 && houses.length < 230; i++) { const x = -760 + rnd() * 1300, y = 200 - rnd() * 1900, w = 9 + rnd() * 13, h = 9 + rnd() * 13, near = Math.min(...roads.map((r) => gap(x, y, r))); if (near < 20 || near > 60 || (x > 20 && x < 165 && y < -340 && y > -595) || (y < -1180 && y > -1460) || houses.some((q) => Math.abs(q[0][0] + 11 - x) < 34 && Math.abs(q[0][1] + 11 - y) < 34)) continue; houses.push([[x - w, y - h], [x + w, y - h], [x + w, y + h], [x - w, y + h]]); }
+    let C = {}, cam = null, W = 0, H = 0;
+    const probe = document.createElement('i'); probe.hidden = true; cv.after(probe);
+    function colours() { const get = (c) => { probe.style.color = c; return getComputedStyle(probe).color; }, mix = (a, n, b) => get(`color-mix(in srgb, var(--${a}) ${n}%, var(--${b}))`), dark = getComputedStyle(document.documentElement).colorScheme.includes('dark'); C = { ground: mix('text', 9, 'bg'), house: mix('text', 14, 'bg'), edge: mix('text', dark ? 4 : 24, 'bg'), road: dark ? mix('text', 27, 'bg') : get('var(--surface)'), park: mix('good', 24, 'bg'), water: mix('info', 30, 'bg'), route: get('var(--accent)'), on: get('var(--on-accent)'), done: mix('text', 34, 'bg'), text: get('var(--text)'), face: getComputedStyle(cv).fontFamily }; }
+    colours(); hf.on('theme', () => { colours(); });
+    function size() { const k = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; if (W && (cv.width !== Math.round(W * k) || cv.height !== Math.round(H * k))) { cv.width = Math.round(W * k); cv.height = Math.round(H * k); } g.setTransform(k, 0, 0, k, 0, 0); return W > 0; }
+    /* v: { s: metres driven, whole: show all of it, route: is there one, turn: metres where the next turn is, ax, ay: where the car sits, 0 to 1 } */
+    return { total, turns: turnAt.map((i) => len[i]), draw(v, dt) {
+      if (!size()) return;
+      const p = at(v.s), all = v.whole, room = v.room || W, fit = Math.min(room / 760, H / 1900), want = all ? { x: -230, y: -690, r: 0, z: fit, t: 0, ax: v.ax * W, ay: H / 2 } : { x: p[0], y: p[1], r: dir(v.s), z: v.zoom || 1, t: .68, ax: v.ax * W, ay: v.ay * H };
+      if (!cam || hf.reducedMotion) cam = want; else { const e = 1 - Math.exp(-dt / 220), q = (all || cam.z < .9 * want.z) ? e : 1; for (const k of ['z', 't', 'ax', 'ay']) cam[k] += (want[k] - cam[k]) * e; cam.x += (want.x - cam.x) * q; cam.y += (want.y - cam.y) * q; let d = want.r - cam.r; d = Math.atan2(Math.sin(d), Math.cos(d)); cam.r += d * e; }
+      const co = Math.cos(cam.r), si = Math.sin(cam.r), st = Math.sin(cam.t), ct = Math.cos(cam.t), D = 760, LIM = 330;
+      const turn = ([x, y]) => { x = (x - cam.x) * cam.z; y = (y - cam.y) * cam.z; return [x * co + y * si, -x * si + y * co]; };
+      const seen = ([x, y]) => { const f = D / (D - y * st); return [cam.ax + x * f, cam.ay + y * ct * f, f]; };
+      const clip = (q) => { const lim = cam.t > .05 ? LIM : 1e5, o = []; q.forEach((b, i) => { const a = q[(i || q.length) - 1], ia = a[1] < lim, ib = b[1] < lim; if (ia !== ib) { const t = (lim - a[1]) / (b[1] - a[1]); o.push([a[0] + (b[0] - a[0]) * t, lim]); } if (ib) o.push(b); }); return o; };
+      const add = (q) => { const o = clip(q.map(turn)).map(seen); o.forEach((c, i) => i ? g.lineTo(c[0], c[1]) : g.moveTo(c[0], c[1])); if (o.length) g.closePath(); };
+      const fill = (c, list) => { g.fillStyle = c; g.beginPath(); list.forEach(add); g.fill('nonzero'); };
+      const bar = (r, w) => { const d = Math.hypot(r[2] - r[0], r[3] - r[1]), nx = -(r[3] - r[1]) / d * w / 2, ny = (r[2] - r[0]) / d * w / 2; return [[r[0] + nx, r[1] + ny], [r[2] + nx, r[3] + ny], [r[2] - nx, r[3] - ny], [r[0] - nx, r[1] - ny]]; };
+      const ribbon = (a, b, w) => { const l = [], r = [], n = Math.max(2, Math.ceil((b - a) / 7)); for (let i = 0; i <= n; i++) { const s = a + (b - a) * i / n, c = at(s), e = at(s + 2), o = at(s - 2), d = Math.hypot(e[0] - o[0], e[1] - o[1]) || 1, nx = -(e[1] - o[1]) / d * w / 2, ny = (e[0] - o[0]) / d * w / 2; l.push([c[0] + nx, c[1] + ny]); r.unshift([c[0] - nx, c[1] - ny]); } return l.concat(r); };
+      const thick = all ? Math.max(1, 5 / cam.z / 13) : 1;
+      g.fillStyle = C.ground; g.fillRect(0, 0, W, H);
+      fill(C.park, [park]); fill(C.water, [water]); if (cam.z > .5) houses.forEach((h) => fill(C.house, [h]));
+      roads.forEach((r) => fill(C.edge, [bar(r, r[4] + 3 / cam.z)])); roads.forEach((r) => fill(C.road, [bar(r, r[4] * (all ? 1.4 : 1))]));
+      if (v.route) {
+        if (all) fill(C.done, [ribbon(0, v.s, 11 * thick)]);
+        if (v.s < total - 4) fill(C.route, [ribbon(v.s, total, 13 * thick)]);
+        if (v.turn && !all) { const a = v.turn - 34, b = v.turn + 30, h = at(b), r = dir(b), tip = (d, o) => [h[0] + Math.sin(r) * d + Math.cos(r) * o, h[1] - Math.cos(r) * d + Math.sin(r) * o]; fill(C.on, [ribbon(a, b, 6), [tip(-3, -10), tip(17, 0), tip(-3, 10)]]); }
+      }
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.font = `600 20px ${C.face}`; const put = [];
+      if (!all && v.names !== false) roads.forEach((r) => { if (!r[5]) return; for (let k = 1; k < 16; k++) { const c = turn([r[0] + (r[2] - r[0]) * k / 16, r[1] + (r[3] - r[1]) * k / 16]); if (c[1] > 60 || c[1] < -900) continue; const q = seen(c), w = g.measureText(r[5]).width / 2 + 10; if (q[0] < (v.left || 0) + w || q[0] > W - w - (v.right || 0) || q[1] < (v.top || 0) + 26 || Math.abs(q[0] - cam.ax) < w + 26 || put.some((o) => Math.abs(o[1] - q[1]) < 44 && Math.abs(o[0] - q[0]) < o[2] + w)) continue; put.push([q[0], q[1], w]); g.lineWidth = 6; g.strokeStyle = C.road; g.strokeText(r[5], q[0], q[1]); g.fillStyle = C.text; g.fillText(r[5], q[0], q[1]); break; } });
+      if (v.route) { const e = seen(turn(at(total))); if (e[2] > .3) { const k = all ? 1 : Math.max(.7, e[2]); g.fillStyle = C.text; g.beginPath(); g.moveTo(e[0], e[1]); g.arc(e[0], e[1] - 34 * k, 17 * k, Math.PI * .85, Math.PI * .15); g.closePath(); g.fill(); g.fillStyle = C.road; g.beginPath(); g.arc(e[0], e[1] - 34 * k, 7 * k, 0, 7); g.fill(); } }
+      const r = dir(v.s), m = 1.15 / cam.z, me = (x, y) => [p[0] + (x * Math.cos(r) - y * Math.sin(r)) * m, p[1] + (x * Math.sin(r) + y * Math.cos(r)) * m], disc = (R) => Array.from({ length: 28 }, (_, i) => me(Math.cos(i * Math.PI / 14) * R, Math.sin(i * Math.PI / 14) * R));
+      fill(C.done, [disc(31)]); fill(C.road, [disc(28)]); fill(C.route, [[me(0, -20), me(15, 16), me(0, 8), me(-15, 16)]]);
+    } };
+  }
+  const $ = (i) => document.getElementById('tbt-' + i), app = document.getElementById('tbt'), map = streetMap($('map'));
+  const svg = (d, c = '') => `<svg viewBox="0 0 24 24" aria-hidden="true"${c}>${d}</svg>`;
+  const A = { left: '<path d="M17 21v-8a4 4 0 0 0-4-4H4M9 4 4 9l5 5"/>', right: '<path d="M7 21v-8a4 4 0 0 1 4-4h9M15 4l5 5-5 5"/>', on: '<path d="M12 21V4M6.500 9.500 12 4l5.500 5.500"/>', flag: '<path d="M6 21V4M6 5h12l-3 4 3 4H6"/>' };
+  const IC = { voice: '<path d="M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>', mute: '<path d="M4 9v6h4l5 4V5L8 9zM17 9.500l5 5M22 9.500l-5 5"/>', whole: '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h7"/>', car: '<path d="M12 3l7 17-7-4-7 4z"/>' };
+  const PLACE = 'Northgate Office', ETA = '2:34', START = 330;
+  const STEPS = [{ d: 'left', r: 'Mill Road', lanes: 'left on on' }, { d: 'right', r: 'Station Street', lanes: 'on right' }, { d: 'right', r: 'Canal Street', lanes: 'on on right' }, { d: 'left', r: 'Harbour Lane', lanes: 'left on' }, { d: 'flag', r: PLACE }].map((x, i) => ({ ...x, s: map.turns[i] ?? map.total }));
+  const TUNNEL = [STEPS[2].s + 60, STEPS[3].s - 110]; // no satellites in here: the distance is a guess, and says so
+  let s = START, state = 'drive', whole = false, sound = true, t0 = performance.now(), told = '', pressed = 0, pressedOn = null;
+  const far = (m) => m >= 1000 ? `${(m / 1000).toFixed(1)} km` : `${Math.max(10, Math.round(m / 10) * 10)} m`;
+  const put = (el, h) => { if (el.dataset.h !== h) { el.dataset.h = h; el.innerHTML = h; } };
+  const mins = () => Math.max(1, Math.round((map.total - s) / 290));
+
+  function draw() {
+    const i = STEPS.findIndex((x) => x.s > s), n = STEPS[i < 0 ? 4 : i], then = STEPS[i + 1], m = n.s - s, guess = s > TUNNEL[0] && s < TUNNEL[1], look = app.dataset.look, bar = look === 'bar';
+    let h;
+    if (state === 'drive') {
+      h = `<div class="tbt-main">${svg(A[n.d])}<div><b>${m < 25 ? 'Now' : (guess ? '~' : '') + far(m)}</b><span>${guess ? 'No GPS in the tunnel' : n.r}</span></div></div>`;
+      if (n.lanes && m < 260 && !guess) h += `<div class="tbt-lanes" role="img" aria-label="Use the ${n.d} lane">${n.lanes.split(' ').map((l) => svg(A[l], l === n.d ? ' class="is-yes"' : '')).join('')}</div>`;
+      else if (then && look === 'card') h += `<div class="tbt-then">Then ${svg(A[then.d])} ${then.r}</div>`;
+    } else if (state === 'there') h = `<div class="tbt-main">${svg(A.flag)}<div><b class="is-words">You are there</b><span>${PLACE}<br>on the left</span></div></div>`;
+    else h = `<div class="tbt-main">${svg(A.flag)}<div><b class="is-words">${PLACE}</b><span>${mins()} min away</span></div></div><button type="button" class="tbt-go" id="tbt-go">Go there</button>`;
+    $('turn').classList.toggle('is-stop', state !== 'drive'); put($('turn'), h);
+    $('list').hidden = look !== 'list' || state !== 'drive'; if (!$('list').hidden) put($('list'), STEPS.slice(i + 1, i + 4).map((x, k) => `<li>${svg(A[x.d])}${x.r}<small>${far(x.s - STEPS[i + k].s)}</small></li>`).join(''));
+    const left = map.total - s; $('trip').hidden = state === 'off'; $('eta').textContent = state === 'there' ? `Arrived ${ETA}` : `Arrive ${ETA}`; $('left').textContent = state === 'there' ? 'On time' : `${mins()} min, ${far(left)}`;
+    put($('end'), state === 'there' ? 'Done' : 'End'); $('end').setAttribute('aria-label', state === 'there' ? 'Done' : 'End the route');
+    put($('whole'), whole ? svg(IC.car) + 'Back to car' : svg(IC.whole) + 'Whole route'); $('whole').hidden = look === 'arrow' || state !== 'drive';
+    put($('sound'), sound ? svg(IC.voice) + 'Voice on' : svg(IC.mute) + 'Voice off'); $('sound').setAttribute('aria-pressed', sound);
+    /* Said three times for each turn, like a passenger would: early, close, now. */
+    if (state === 'drive') { const stage = m < 25 ? 'now' : m < 110 ? 'close' : m < 320 ? 'early' : ''; if (stage && told !== i + stage) { told = i + stage; if (sound) say(n, m, stage); } }
+  }
+  function say(n, m, stage) { hf.announce(n.d === 'flag' ? `${stage === 'now' ? 'You arrive now' : `In ${far(m)} you arrive`} at ${PLACE}` : `${stage === 'now' ? 'Now turn' : `In ${far(m)}, turn`} ${n.d}, ${n.r}`); }
+
+  const act = {
+    end() { if (state === 'off') return; if (state === 'there') s = START; state = 'off'; whole = false; draw(); hf.announce('Route ended'); focusSoft('go'); },
+    go() { if (state !== 'off') return; state = 'drive'; told = ''; draw(); hf.announce(`Going to ${PLACE}. You arrive at ${ETA}`); focusSoft('end'); },
+    whole(v = !whole) { if (state !== 'drive' || app.dataset.look === 'arrow') return; whole = v; draw(); hf.announce(v ? `${STEPS.filter((x) => x.s > s).length - 1} turns left` : 'Back to the car'); },
+    sound(v = !sound) { sound = v; draw(); hf.announce(v ? 'Voice on' : 'Voice off'); },
+    again() { const n = STEPS.find((x) => x.s > s); if (state === 'drive' && n) say(n, n.s - s, n.s - s < 25 ? 'now' : 'early'); },
+  };
+  const focusSoft = (id) => { if (app.contains(document.activeElement) || document.activeElement === document.body) { if (!hf.preview && knob) $(id)?.focus({ preventScroll: true }); } };
+  app.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const n = performance.now(); if (pressedOn === b.id && n - pressed < 400) return; pressed = n; pressedOn = b.id; act[b.id.slice(4)](); });
+
+  /* Knob, arrow keys: from button to button. Back leaves the overview. */
+  let knob = false, turned = 0;
+  function move(d) { knob = true; const all = ['go', 'end', 'whole', 'sound'].map($).filter((b) => b?.offsetParent), i = all.indexOf(document.activeElement); all[i < 0 ? 0 : Math.max(0, Math.min(all.length - 1, i + d))].focus({ preventScroll: true, focusVisible: true }); }
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY; if (Math.abs(turned) >= 40) { move(Math.sign(turned)); turned = 0; } }, { passive: false });
+  addEventListener('pointerdown', () => { knob = false; }, true);
+  addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === 'Enter') { knob = true; if (e.repeat) e.preventDefault(); } if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape' && whole) act.whole(false); });
+  hf.on('voice', (t) => { const w = t.toLowerCase(); if (/whole|overview/.test(w)) act.whole(true); else if (/back|car/.test(w)) act.whole(false); else if (/off|mute|quiet/.test(w)) act.sound(false); else if (/voice on|sound on|unmute/.test(w)) act.sound(true); else if (/again|repeat|what|next turn/.test(w)) act.again(); else if (/^(end|stop|cancel)\b/.test(w)) act.end(); else if (/^(go|start|carry on)\b/.test(w)) act.go(); else hf.announce('I did not get that'); });
+  app.addEventListener('tbt:look', (e) => { app.dataset.look = e.detail; if (e.detail === 'arrow') whole = false; draw(); });
+
+  function frame(t) {
+    const dt = Math.min(100, t - t0); t0 = t;
+    if (!hf.paused) {
+      if (state === 'drive' && !(hf.preview && hf.reducedMotion)) { const near = Math.min(...STEPS.map((x) => Math.abs(x.s - s))); s += dt / 1000 * (near < 60 ? 14 : 24); if (s >= map.total - 3) { s = map.total - 1; if (hf.preview) s = START; else { state = 'there'; whole = false; draw(); hf.announce(`You are there. ${PLACE}, on the left`); } } }
+      draw();
+      const look = app.dataset.look, w = app.clientWidth, slim = w < 760, next = STEPS.find((x) => x.s > s), side = slim || look === 'bar' && !whole ? 0 : 416;
+      if (look !== 'arrow') map.draw({ s, whole, route: state === 'drive', turn: next && next.d !== 'flag' ? next.s : 0, ax: slim ? .5 : look === 'bar' && !whole ? .55 : (side + (w - side - 60) / 2) / w, ay: .77, room: w - side - 180, left: side, right: 160, top: look === 'bar' ? 130 : 0 }, dt);
+    }
+    requestAnimationFrame(frame);
+  }
+  draw(); requestAnimationFrame(frame);
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="ways" aria-label="Ways to show it"><button type="button" aria-pressed="true" data-w="card">Card on the map</button><button type="button" aria-pressed="false" data-w="bar">Bar on top</button><button type="button" aria-pressed="false" data-w="list">List of turns</button><button type="button" aria-pressed="false" data-w="arrow">Arrow only</button></nav>
+<script>
+  document.querySelector('.ways').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('.ways button').forEach((x) => x.setAttribute('aria-pressed', x === b)); document.getElementById('tbt').dispatchEvent(new CustomEvent('tbt:look', { detail: b.dataset.w })); };
+</script>
+</body>
+</html>

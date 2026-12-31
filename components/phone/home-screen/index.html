@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home screen of a phone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .hms { --top: 56px; --foot: 160px; position: relative; height: 100%; min-height: 620px; overflow: hidden; color: var(--text); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    background: radial-gradient(110% 55% at 0 0, color-mix(in srgb, var(--c4) 16%, var(--bg)), transparent), linear-gradient(165deg, color-mix(in srgb, var(--c1) 16%, var(--bg)), color-mix(in srgb, var(--c5) 14%, var(--bg))); }
+  .hms [hidden] { display: none !important; }
+  .hms button { font: inherit; color: inherit; cursor: pointer; }
+  .hms svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; width: 22px; height: 22px; flex: none; }
+  :where(.hms) :is(h2, p, ul) { margin: 0; padding: 0; list-style: none; }
+  .hms-top { position: absolute; z-index: 2; inset: 0 0 auto; height: var(--top); display: flex; align-items: center; gap: 8px; padding: 6px 16px 0; font-weight: 650; } .hms-top time { padding-left: 14px; font-size: 16px; }
+  .hms-chip { min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: var(--surface); font-size: 15px; font-weight: 650; } .hms-chip.main { margin-left: auto; background: var(--accent); } .hms .hms-chip.main { color: var(--on-accent); }
+
+  .hms-track { position: absolute; inset: var(--top) 0 var(--foot); transition: transform var(--dur-3) var(--ease-out); } .hms.is-pan .hms-track { transition: none; }
+  .hms-page { position: absolute; top: 0; width: 100%; height: 100%; }
+  .hms-dock { position: absolute; left: 12px; right: 12px; bottom: 14px; height: 92px; border-radius: 30px; background: color-mix(in srgb, var(--surface) 62%, transparent); }
+  .hms-item { position: absolute; left: 0; top: 0; transition: transform var(--dur-2) var(--ease-out), opacity var(--dur-2); }
+  .hms-still .hms-item { transition: none; } .hms-item.is-gone { opacity: 0; pointer-events: none; } .hms-item.is-ghost { opacity: 0; }
+  .hms-app { display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%; padding: 6px 2px 0; border: 0; border-radius: 18px; background: none; touch-action: none; }
+  .hms-app:focus-visible { outline-offset: -3px; }
+  .hms-tile { position: relative; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 16px; background: var(--c); color: var(--surface); flex: none; transition: transform var(--dur-2) var(--ease-spring), box-shadow var(--dur-2); } .hms-tile > svg { width: 32px; height: 32px; }
+  .hms-app:active .hms-tile, .is-held .hms-tile, .is-held .hms-wid { transform: scale(.92); }
+  .hms-label { max-width: 100%; margin-top: 5px; padding: 0 2px; font-size: 13px; line-height: 17px; font-weight: 550; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hms-dock .hms-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .hms-dock .hms-app { padding-top: 16px; }
+  .hms-count { position: absolute; right: -7px; top: -7px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: var(--bad); color: var(--surface); font-size: 14px; line-height: 24px; font-weight: 700; text-align: center; } .is-edit .hms-count { visibility: hidden; }
+  .hms-fold { grid-template-columns: repeat(3, 13px); align-content: center; justify-content: center; gap: 4px; background: color-mix(in srgb, var(--surface) 78%, transparent); } .hms-fold i { width: 13px; height: 13px; border-radius: 4px; background: var(--c); }
+  .hms-item.is-into .hms-tile { transform: scale(1.16); box-shadow: 0 0 0 6px color-mix(in srgb, var(--surface) 85%, transparent), 0 0 0 9px var(--accent); }
+  .hms-wid { display: flex; flex-direction: column; width: calc(100% - 14px); height: calc(100% - 20px); margin: 6px 7px 0; padding: 14px 16px; border-radius: 24px; background: var(--surface); text-align: left; overflow: hidden; transition: transform var(--dur-2); } .hms-app.is-wid { display: block; padding: 0; }
+  .hms-wid b { font-size: 34px; line-height: 38px; font-weight: 700; letter-spacing: -.03em; } .hms-wid em { font-style: normal; font-size: 14px; line-height: 19px; font-weight: 650; color: var(--accent); } .hms-wid span { font-size: 14px; line-height: 19px; } .hms-wid span + span { margin-top: 2px; } .hms-wid .end { margin-top: auto; } .hms-wid small { font-size: 14px; color: var(--text-muted); } .hms-wid .t { display: flex; align-items: center; gap: 9px; margin-top: 8px; font-size: 15px; } .hms-wid .t i { width: 18px; height: 18px; border: 2px solid var(--text-muted); border-radius: 50%; } .hms-wid .bar { height: 12px; margin-top: 10px; border-radius: 6px; background: linear-gradient(90deg, var(--good) 82%, var(--surface-2) 82%); }
+  .hms-x { position: absolute; left: calc(50% - 52px); top: -14px; width: 44px; height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; visibility: hidden; touch-action: none; } .hms-x i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--text); color: var(--bg); } .hms-x svg { width: 18px; height: 18px; stroke-width: 2.4; } .is-wide > .hms-x { left: -9px; top: -10px; } .hms-dock .hms-x { top: -4px; }
+  .is-edit .hms-x { visibility: visible; }
+  .is-edit .hms-app { animation: hms-wig .28s ease-in-out infinite alternate; } .is-edit .hms-item:nth-child(even) .hms-app { animation-delay: -.14s; } .is-edit .is-wide .hms-app { animation-name: hms-wig2; } .hms-item.is-grab .hms-app { animation: none; outline: 3px solid var(--accent); outline-offset: -3px; }
+  @keyframes hms-wig { from { transform: rotate(-1.3deg); } to { transform: rotate(1.3deg); } } @keyframes hms-wig2 { from { transform: rotate(-.4deg); } to { transform: rotate(.4deg); } }
+  .hms-ghost { position: absolute; z-index: 9; left: 0; top: 0; pointer-events: none; filter: drop-shadow(0 12px 18px rgb(0 0 0 / .3)); } .hms-ghost .hms-app { animation: none; transform: scale(1.1); } .hms-ghost .hms-x, .hms-ghost .hms-label { visibility: hidden; }
+
+  .hms-dots { position: absolute; left: 0; right: 0; bottom: 110px; height: 44px; display: flex; justify-content: center; } .hms-dots button { width: 44px; height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; } .hms-dots i { width: 9px; height: 9px; border-radius: 5px; background: color-mix(in srgb, var(--text) 62%, transparent); transition: width var(--dur-2); } .hms-dots [aria-current] i { width: 24px; background: var(--text); }
+  .hms-find { position: absolute; right: 16px; bottom: 110px; width: 48px; height: 44px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 22px; background: var(--surface); }
+  .hms-empty { position: absolute; inset: 30% 30px auto; text-align: center; } .hms-empty .hms-chip { margin-top: 14px; }
+
+  .hms-veil { position: absolute; z-index: 4; inset: 0; background: color-mix(in srgb, var(--bg) 45%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .hms-menu { position: absolute; z-index: 5; width: 276px; padding: 6px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); } .hms-menu p { padding: 8px 14px 6px; font-size: 14px; color: var(--text-muted); overflow-wrap: anywhere; } .hms-menu button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 14px; border: 0; border-radius: 14px; background: none; font-size: 16px; font-weight: 550; text-align: left; } .hms-menu button:hover { background: var(--surface-2); }
+  .hms-folder { position: absolute; z-index: 5; left: 32px; right: 32px; top: 22%; } .hms-folder input { display: block; width: 100%; min-height: 52px; margin-bottom: 12px; padding: 0 12px; border: 2px solid transparent; border-radius: 14px; background: none; color: var(--text); font-size: 26px; font-weight: 700; text-align: center; user-select: text; -webkit-user-select: text; } .is-edit .hms-folder input { background: var(--surface); border-color: var(--border); } .hms-folder input:focus { background: var(--surface); border-color: var(--accent); outline: none; }
+  .hms-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 0; max-height: 380px; overflow-y: auto; padding: 18px 10px; border-radius: 32px; background: var(--surface); box-shadow: var(--shadow); } .hms-grid .hms-item { position: relative; height: 96px; }
+
+  .hms-open { position: absolute; z-index: 7; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; background: var(--surface); font-size: 24px; font-weight: 700; } .hms-open .hms-tile { width: 88px; height: 88px; border-radius: 24px; } .hms-open .hms-tile > svg { width: 46px; height: 46px; } .hms-open .hms-tile .hms-count { display: none; } .hms-open:focus { outline: none; }
+  .hms-open button { position: absolute; left: 50%; bottom: 14px; min-height: 48px; padding: 0 22px; transform: translateX(-50%); border: 0; border-radius: 24px; background: var(--surface-2); font-size: 16px; font-weight: 650; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+  .hms-toast { position: absolute; z-index: 6; left: 14px; right: 14px; bottom: 116px; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 6px 4px 18px; border-radius: 18px; background: var(--text); color: var(--bg); font-weight: 550; } .hms-toast span { flex: 1; min-width: 0; padding: 6px 0; overflow-wrap: anywhere; } .hms-toast button { min-height: 44px; padding: 0 14px; border: 0; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+  .hms-sheet { width: 100%; max-width: 480px; height: fit-content; max-height: 88%; margin: auto auto 0; padding: 18px 16px 24px; border: 0; border-radius: 28px 28px 0 0; background: var(--surface); color: var(--text); box-shadow: var(--shadow); touch-action: pan-y; } .hms-sheet[open] { display: flex; flex-direction: column; animation: hms-up var(--dur-3) var(--ease-out); } .hms-sheet.is-tall { height: 88%; } .hms-sheet::backdrop { background: rgb(0 0 0 / .4); }
+  @keyframes hms-up { from { transform: translateY(50%); } }
+  .hms-head { display: flex; align-items: center; justify-content: space-between; padding-left: 4px; } .hms-head h2 { font-size: 22px; } .hms-head h2:focus { outline: none; } .hms-head button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface-2); }
+  .hms-sheet input[type=search] { width: 100%; min-height: 50px; margin-top: 12px; padding: 0 16px; border: 1.5px solid var(--text-muted); border-radius: 16px; background: var(--bg); color: var(--text); font-size: 17px; user-select: text; -webkit-user-select: text; flex: none; }
+  .hms-rows { margin-top: 10px !important; overflow-y: auto; min-height: 0; } .hms-rows li { display: flex; align-items: center; gap: 8px; } .hms-rows li + li { border-top: 1px solid var(--border); } .hms-row { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 6px 4px; border: 0; background: none; text-align: left; font-size: 17px; font-weight: 550; } .hms-row .hms-tile { width: 44px; height: 44px; border-radius: 12px; } .hms-row .hms-tile > svg { width: 25px; height: 25px; } .hms-row .hms-count { display: none; } .hms-row .hms-fold { grid-template-columns: repeat(3, 9px); gap: 3px; background: var(--surface-2); } .hms-row .hms-fold i { width: 9px; height: 9px; border-radius: 3px; } .hms-row small { display: block; font-size: 14px; font-weight: 400; color: var(--text-muted); }
+  .hms-rows .hms-chip { background: var(--surface-2); flex: none; } .hms-note { padding: 24px 6px !important; color: var(--text-muted); }
+  .hms-pages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 12px; margin-top: 16px !important; overflow-y: auto; } .hms-pages li { display: flex; flex-direction: column; gap: 4px; align-items: center; min-width: 0; } .hms-mini { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(6, 1fr); gap: 4px; width: 100%; aspect-ratio: .7; padding: 10px; border: 2px solid var(--border); border-radius: 18px; background: var(--bg); } .hms-mini i { border-radius: 5px; background: var(--c, var(--text-muted)); } .is-hid .hms-mini { opacity: .4; } .hms-pages label { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; cursor: pointer; } .hms-pages input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .hms *, .hms-sheet[open] { transition: none !important; animation: none !important; } }
+</style>
+<svg style="display:none" aria-hidden="true"><defs><symbol id="i-search" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.25"/><path d="m13 13 4 4"/></symbol><symbol id="i-minus" viewBox="0 0 20 20"><path d="M4 10h12"/></symbol><symbol id="i-x" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></symbol><symbol id="i-phone" viewBox="0 0 20 20"><path d="M4 3.25h3.25l1.5 4-2 1.5a10.5 10.5 0 0 0 4.5 4.5l1.5-2 4 1.5V16a1 1 0 0 1-1 1C9 16.5 3.5 11 3 4.25a1 1 0 0 1 1-1z"/></symbol><symbol id="i-chat" viewBox="0 0 20 20"><path d="M3 4h14v10H9l-3.75 3v-3H3z"/></symbol><symbol id="i-globe" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2.2 2 3.25 4.33 3.25 7S12.2 15 10 17c-2.2-2-3.25-4.33-3.25-7S7.8 5 10 3z"/></symbol><symbol id="i-mail" viewBox="0 0 20 20"><rect x="2.75" y="4.25" width="14.5" height="11.5" rx="1.5"/><path d="m3.25 5.5 6.75 5.25 6.75-5.25"/></symbol><symbol id="i-image" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="1.5"/><circle cx="7" cy="8" r="1.25"/><path d="m3.5 15 4.25-4 2.75 2.5 2.5-2.25L17 14.5"/></symbol><symbol id="i-calendar" viewBox="0 0 20 20"><rect x="3.25" y="4.5" width="13.5" height="12.25" rx="1.5"/><path d="M3.25 8.5h13.5M7 2.75v3.5M13 2.75v3.5"/></symbol><symbol id="i-sun" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.25"/><path d="M10 2.5v1.75M10 15.75v1.75M2.5 10h1.75M15.75 10h1.75M4.7 4.7l1.2 1.2M14.1 14.1l1.2 1.2M15.3 4.7l-1.2 1.2M5.9 14.1l-1.2 1.2"/></symbol><symbol id="i-map-pin" viewBox="0 0 20 20"><path d="M10 17.25c-3.5-3.5-5.25-6.25-5.25-8.75a5.25 5.25 0 0 1 10.5 0c0 2.5-1.75 5.25-5.25 8.75z"/><circle cx="10" cy="8.5" r="1.9"/></symbol><symbol id="i-clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6v4.25l2.75 1.75"/></symbol><symbol id="i-edit" viewBox="0 0 20 20"><path d="M3.5 16.5l.75-3.75L13 4l3 3-8.75 8.75z"/><path d="m11 6 3 3"/></symbol><symbol id="i-file" viewBox="0 0 20 20"><path d="M5 2.75h6.5L15.5 6.75v10.5H5z"/><path d="M11.25 3v4h4"/></symbol><symbol id="i-settings" viewBox="0 0 20 20"><path d="M3 6h6M13 6h4M3 14h3M10 14h7"/><circle cx="11" cy="6" r="2"/><circle cx="8" cy="14" r="2"/></symbol><symbol id="i-cart" viewBox="0 0 20 20"><path d="M2.5 3.5h2.25L6.5 12.5h8.75l1.75-6.5H5.25"/><circle cx="7.25" cy="15.75" r="1.25"/><circle cx="14" cy="15.75" r="1.25"/></symbol><symbol id="i-bank" viewBox="0 0 20 20"><path d="M3 7.5 10 3l7 4.5zM4.75 7.5v6M8.25 7.5v6M11.75 7.5v6M15.25 7.5v6M3 16.5h14"/></symbol><symbol id="i-heart" viewBox="0 0 20 20"><path d="M10 16.5C5.5 13.25 3 10.75 3 7.75a3.6 3.6 0 0 1 7-1.25 3.6 3.6 0 0 1 7 1.25c0 3-2.5 5.5-7 8.75z"/></symbol><symbol id="i-mic" viewBox="0 0 20 20"><rect x="7.5" y="2.75" width="5" height="9" rx="2.5"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.25"/></symbol><symbol id="i-play" viewBox="0 0 20 20"><path d="M6.5 4.25v11.5L16 10z"/></symbol><symbol id="i-list-check" viewBox="0 0 20 20"><path d="M9 6h8M9 14h8M3 6l1.5 1.5L7 4.75M3 14l1.5 1.5L7 12.75"/></symbol><symbol id="i-users" viewBox="0 0 20 20"><circle cx="7.5" cy="7" r="3"/><path d="M2 16.25c.4-3 2.5-4.75 5.5-4.75s5.1 1.75 5.5 4.75M12.75 4.25a3 3 0 0 1 0 5.5M14.75 11.75c1.8.6 3 2.15 3.25 4.5"/></symbol><symbol id="i-receipt" viewBox="0 0 20 20"><path d="M4.5 3h11v14l-2.2-1.5L11.1 17l-2.2-1.5L6.7 17l-2.2-1.5z"/><path d="M7.5 7h5M7.5 10.5h5"/></symbol><symbol id="i-at" viewBox="0 0 20 20"><circle cx="10" cy="10" r="2.9"/><path d="M12.9 7.25V11a2 2 0 0 0 4.1 0v-1a7 7 0 1 0-3 5.75"/></symbol><symbol id="i-grid" viewBox="0 0 20 20"><rect x="3.5" y="3.5" width="5" height="5" rx="1"/><rect x="11.5" y="3.5" width="5" height="5" rx="1"/><rect x="3.5" y="11.5" width="5" height="5" rx="1"/><rect x="11.5" y="11.5" width="5" height="5" rx="1"/></symbol><symbol id="i-truck" viewBox="0 0 20 20"><path d="M2 5h9.5v9M11.5 8h3.25L18 11v3h-1.5M12.5 14h-5M3.5 14H2V5"/><circle cx="5.5" cy="14.5" r="1.9"/><circle cx="14.5" cy="14.5" r="1.9"/></symbol><symbol id="i-send" viewBox="0 0 20 20"><path d="M3.5 4 17 10 3.5 16l1.75-6zM5.25 10H11"/></symbol><symbol id="i-building" viewBox="0 0 20 20"><path d="M4 17V3.5h8V17M12 8h4v9M2.5 17h15M6.75 7h2.5M6.75 10h2.5M6.75 13h2.5"/></symbol><symbol id="i-list" viewBox="0 0 20 20"><path d="M7.5 5.5H17M7.5 10H17M7.5 14.5H17"/><circle cx="3.9" cy="5.5" r="1" fill="currentColor" stroke="none"/><circle cx="3.9" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="3.9" cy="14.5" r="1" fill="currentColor" stroke="none"/></symbol><symbol id="i-shield" viewBox="0 0 20 20"><path d="M10 2.75 16 5v4.75c0 3.5-2.25 6-6 7.5-3.75-1.5-6-4-6-7.5V5z"/><path d="m7.5 9.75 1.85 1.85 3.15-3.5"/></symbol><symbol id="i-folder" viewBox="0 0 20 20"><path d="M2.75 15.75V4.5h5l1.75 2.25h7.75v9z"/></symbol><symbol id="i-folder-plus" viewBox="0 0 20 20"><path d="M2.75 15.75V4.5h5l1.75 2.25h7.75v9zM10 9v4.5M7.75 11.25h4.5"/></symbol><symbol id="i-chevron-right" viewBox="0 0 20 20"><path d="m8 6 4 4-4 4"/></symbol><symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></symbol><symbol id="i-home" viewBox="0 0 20 20"><path d="M3.25 9 10 3.25 16.75 9v7.25h-4.5v-4.5h-4.5v4.5h-4.5z"/></symbol><symbol id="i-apps" viewBox="0 0 20 20"><g fill="currentColor" stroke="none"><circle cx="4.5" cy="4.5" r="1.45"/><circle cx="10" cy="4.5" r="1.45"/><circle cx="15.5" cy="4.5" r="1.45"/><circle cx="4.5" cy="10" r="1.45"/><circle cx="10" cy="10" r="1.45"/><circle cx="15.5" cy="10" r="1.45"/><circle cx="4.5" cy="15.5" r="1.45"/><circle cx="10" cy="15.5" r="1.45"/><circle cx="15.5" cy="15.5" r="1.45"/></g></symbol><symbol id="i-card" viewBox="0 0 20 20"><rect x="2.5" y="4.25" width="15" height="11.5" rx="1.75"/><path d="M2.5 8.25h15M5.5 12.5H9"/></symbol><symbol id="i-smile" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M7 11.75c.75 1.1 1.75 1.6 3 1.6s2.25-.5 3-1.6"/><circle cx="7.6" cy="8" r="0.95" fill="currentColor" stroke="none"/><circle cx="12.4" cy="8" r="0.95" fill="currentColor" stroke="none"/></symbol><symbol id="i-camera" viewBox="0 0 20 20"><path d="M3 7.5A1.5 1.5 0 0 1 4.500 6h2l1.200-2h4.600l1.200 2h2A1.500 1.500 0 0 1 17 7.500v7a1.500 1.500 0 0 1-1.500 1.500h-11A1.500 1.500 0 0 1 3 14.500z"/><circle cx="10" cy="10.700" r="2.800"/></symbol><symbol id="i-music" viewBox="0 0 20 20"><path d="M7.500 14.500V5l8-1.500V13"/><circle cx="5.500" cy="14.500" r="2"/><circle cx="13.500" cy="13" r="2"/></symbol></defs></svg>
+<div class="hms" id="hms">
+  <div class="hms-top" id="hms-top"></div>
+  <div class="hms-track" id="hms-track"></div>
+  <div class="hms-dots" id="hms-dots" role="group" aria-label="Pages"></div>
+  <button type="button" class="hms-find" id="hms-find" aria-label="Search all apps"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
+  <div class="hms-dock" id="hms-dock" role="group" aria-label="Dock"></div>
+  <div id="hms-over"></div>
+  <div class="hms-toast" id="hms-toast" hidden><span></span><button type="button">Undo</button></div>
+  <dialog class="hms-sheet" id="hms-sheet" aria-labelledby="hms-sheet-t"></dialog>
+</div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById('hms-' + id), root = document.getElementById('hms'), track = $('track'), dockEl = $('dock'), over = $('over'), sheet = $('sheet'), toast = $('toast');
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), ic = (n) => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
+  /* id: name, icon, colour, group (gives a new folder its name), unread */
+  const APPS = { phone: ['Phone', 'phone', 6, 'Contact'], messages: ['Messages', 'chat', 1, 'Contact', 3], browser: ['Browser', 'globe', 2, 'Tools'], camera: ['Camera', 'camera', 3, 'Photos'], mail: ['Mail', 'mail', 1, 'Contact', 12], photos: ['Photos', 'image', 5, 'Photos'], maps: ['Maps', 'map-pin', 6, 'Travel'], clock: ['Clock', 'clock', 3, 'Tools'], notes: ['Notes', 'edit', 4, 'Work'], files: ['Files', 'file', 1, 'Work'], music: ['Music', 'music', 5, 'Fun'], settings: ['Settings', 'settings', 3, 'Tools'], shop: ['Shopping', 'cart', 2, 'Shopping'], health: ['Health', 'heart', 5, 'Health'], invoices: ['Invoices', 'receipt', 1, 'Work'], team: ['Team chat', 'at', 3, 'Work', 2], tasks: ['Tasks', 'list-check', 6, 'Work'], flights: ['Flights', 'send', 1, 'Travel'], hotels: ['Hotels', 'building', 4, 'Travel'], bank: ['Bank', 'bank', 6, 'Money'], cards: ['Cards', 'card', 2, 'Money'], podcasts: ['Podcasts', 'mic', 3, 'Fun'], videos: ['Videos', 'play', 2, 'Fun'], news: ['News', 'list', 5, 'Reading'], contacts: ['Contacts', 'users', 4, 'Contact'], tickets: ['Bus and train timetables and tickets', 'truck', 2, 'Travel'], calc: ['Calculator', 'grid', 3, 'Tools'], calendar: ['Calendar', 'calendar', 2, 'Work'], weather: ['Weather', 'sun', 4, 'Tools'], auth: ['Sign-in codes', 'shield', 6, 'Tools'], games: ['Games', 'smile', 5, 'Fun'] };
+  const WIDS = {
+    calendar: ['Calendar', 2, 'calendar', 'Thursday 31, two events', '<em>Thursday</em><b>31</b><span class="end">10:00 Team call</span><span>1:30 Lunch, Priya</span>'],
+    weather: ['Weather', 2, 'weather', '24 degrees, sunny', '<em>Sydney</em><b>24°</b><span class="end">Sunny</span><small>High 27°, low 19°</small>'],
+    tasks: ['Tasks', 4, 'tasks', 'Three for today', '<em>3 tasks today</em><span class="t"><i></i>Send invoice to Harbour Bakery</span><span class="t"><i></i>Call Priya about the quote</span><span class="t"><i></i>Book the van</span>'],
+    battery: ['Battery', 2, 'settings', '82 percent', '<em>Battery</em><b>82%</b><i class="bar"></i><span class="end">About 14 hours left</span>'] };
+  let nk = 0; const A = (id) => ({ k: 'k' + nk++, t: 'app', id }), F = (name, ...apps) => ({ k: 'k' + nk++, t: 'folder', name, apps }), W = (id) => ({ k: 'k' + nk++, t: 'widget', id });
+  let pages = [{ items: [W('calendar'), W('weather'), ...['mail', 'photos', 'maps', 'clock', 'notes', 'files', 'music', 'settings'].map(A), F('Work', 'invoices', 'team', 'tasks'), F('Travel', 'flights', 'hotels'), A('shop'), A('health')] }, { items: [W('tasks'), ...['bank', 'cards', 'podcasts', 'videos', 'news', 'contacts', 'tickets', 'calc'].map(A)] }];
+  let dock = ['phone', 'messages', 'browser', 'camera'].map(A), cur = 0, edit = false, drag = null, grab = null, folder = null;
+  const COLS = 4, ROWS = 6, els = new Map();
+  const vis = () => pages.filter((p) => !p.hidden), here = () => vis()[cur].items;
+  const nameOf = (i) => i.t === 'app' ? APPS[i.id][0] : i.t === 'folder' ? i.name : WIDS[i.id][0];
+  const homeList = () => [dock, ...pages.map((p) => p.items)], listOf = (i) => homeList().find((l) => l.includes(i)), byKey = (k) => homeList().flat().find((i) => i.k === k);
+  const onHome = (id) => homeList().flat().some((i) => (i.t === 'app' && i.id === id) || (i.t === 'folder' && i.apps.includes(id)));
+
+  /* ---- Layout: every item takes the first free place, in order. Widgets take 2 x 2 or 4 x 2 places. ---- */
+  function place(list) {
+    const used = [], out = [], free = (c, r, w, h) => { for (let y = r; y < r + h; y++) for (let x = c; x < c + w; x++) if (used[y * COLS + x]) return false; return true; };
+    for (const it of list) {
+      const w = it.t === 'widget' ? WIDS[it.id][1] : 1, h = it.t === 'widget' ? 2 : 1;
+      search: for (let r = 0; ; r++) for (let c = 0; c + w <= COLS; c++) if (free(c, r, w, h)) { for (let y = r; y < r + h; y++) for (let x = c; x < c + w; x++) used[y * COLS + x] = true; out.push({ it, c, r, w, h }); break search; }
+    }
+    return out;
+  }
+  const full = (list) => place(list).some((p) => p.r + p.h > ROWS);
+  const size = () => ({ W: root.clientWidth, cw: (root.clientWidth - 32) / COLS, rh: track.clientHeight / ROWS });
+  const tile = (id) => `<span class="hms-tile" style="--c:var(--c${APPS[id][2]})">${ic(APPS[id][1])}${APPS[id][4] ? `<span class="hms-count">${APPS[id][4]}</span>` : ''}</span>`;
+  const foldTile = (i) => `<span class="hms-tile hms-fold">${i.apps.slice(0, 9).map((a) => `<i style="--c:var(--c${APPS[a][2]})"></i>`).join('')}</span>`;
+  const face = (i) => i.t === 'app' ? `${tile(i.id)}<span class="hms-label">${esc(nameOf(i))}</span>` : i.t === 'folder' ? `${foldTile(i)}<span class="hms-label">${esc(i.name)}</span>` : `<span class="hms-wid">${WIDS[i.id][4]}</span>`;
+  const label = (i) => i.t === 'app' ? nameOf(i) + (APPS[i.id][4] ? `, ${APPS[i.id][4]} new` : '') : i.t === 'folder' ? `${i.name}, folder, ${i.apps.length} app${i.apps.length === 1 ? '' : 's'}` : `${nameOf(i)}: ${WIDS[i.id][3]}`;
+  function elFor(i) {
+    let el = els.get(i.k); if (!el) { el = document.createElement('div'); el.dataset.k = i.k; els.set(i.k, el); }
+    const sig = JSON.stringify(i);
+    if (el.sig !== sig) { el.sig = sig; el.innerHTML = `<button type="button" class="hms-app ${i.t === 'widget' ? 'is-wid' : ''}" aria-label="${esc(label(i))}">${face(i)}</button><button type="button" class="hms-x" aria-label="Remove ${esc(nameOf(i))}"><i>${ic('minus')}</i></button>`; }
+    el.className = `hms-item ${i.t === 'widget' ? 'is-wide' : ''} ${drag?.it === i ? 'is-ghost' : ''} ${drag?.into === i ? 'is-into' : ''} ${grab === i ? 'is-grab' : ''}`;
+    return el;
+  }
+  const put = (el, x, y, w, h) => { el.style.width = w + 'px'; el.style.height = h + 'px'; el.style.transform = `translate(${x}px, ${y}px)`; };
+  function draw(still) {
+    const f = document.activeElement?.closest?.('.hms-item') && document.activeElement, { W, cw, rh } = size(), v = vis(); cur = Math.max(0, Math.min(cur, v.length - 1));
+    root.classList.toggle('hms-still', !!still); root.classList.toggle('is-edit', edit);
+    while (track.children.length > v.length) track.lastChild.remove(); while (track.children.length < v.length) { const p = document.createElement('div'); p.className = 'hms-page'; p.setAttribute('role', 'group'); track.append(p); }
+    const alive = new Set();
+    const fill = (box, list, at) => { list.forEach((p, n) => { const el = elFor(p.it); alive.add(p.it.k); if (drag ? el.parentNode !== box : box.children[n] !== el) box.insertBefore(el, drag ? null : box.children[n] || null); at(el, p, n); }); };
+    v.forEach((p, n) => {
+      const box = track.children[n]; box.style.left = n * 100 + '%'; box.setAttribute('aria-label', `Page ${n + 1} of ${v.length}`); box.inert = n !== cur;
+      box.querySelector('.hms-empty')?.remove();
+      fill(box, place(p.items), (el, q) => { put(el, 16 + q.c * cw, q.r * rh, q.w * cw, q.h * rh); el.classList.toggle('is-gone', q.r + q.h > ROWS); });
+      if (!p.items.length && !drag) box.insertAdjacentHTML('beforeend', '<div class="hms-empty"><p>This page is empty.</p><button type="button" class="hms-chip" data-act="all">Add an app</button></div>');
+    });
+    const dw = dockEl.clientWidth, x0 = (dw - dock.length * cw) / 2; fill(dockEl, dock.map((it) => ({ it })), (el, _, n) => put(el, x0 + n * cw, 0, cw, 92));
+    els.forEach((el, k) => { if (!alive.has(k)) { el.remove(); els.delete(k); } });
+    track.style.transform = `translateX(${-cur * W}px)`;
+    $('top').innerHTML = edit ? '<button type="button" class="hms-chip" data-act="widgets">Add widget</button><button type="button" class="hms-chip" data-act="pages">Pages</button><button type="button" class="hms-chip main" data-act="done">Done</button>' : '<time>9:41</time>';
+    $('dots').innerHTML = v.length > 1 ? v.map((_, n) => `<button type="button" data-page="${n}" aria-label="Page ${n + 1}" ${n === cur ? 'aria-current="true"' : ''}><i></i></button>`).join('') : '';
+    if (f?.isConnected && document.activeElement !== f) f.focus({ preventScroll: true });
+    if (still) { void root.offsetWidth; root.classList.remove('hms-still'); }
+  }
+  /* What does not fit goes to the next page; pages with nothing on them go away. */
+  function tidy() {
+    for (let n = 0; n < pages.length; n++) while (full(pages[n].items)) { if (!pages[n + 1] || pages[n + 1].hidden) pages.splice(n + 1, 0, { items: [] }); pages[n + 1].items.unshift(pages[n].items.pop()); }
+    const was = vis()[cur], keep = pages.filter((p) => p.items.length); pages = keep.some((p) => !p.hidden) ? keep : [...keep, { items: [] }]; const n = vis().indexOf(was); cur = n >= 0 ? n : Math.min(cur, vis().length - 1);
+  }
+  const setEdit = (on) => { edit = on; grab = null; draw(); hf.announce(on ? 'Edit mode. Drag to move, press Done to finish.' : 'Home screen saved'); };
+  const go = (n) => { const to = Math.max(0, Math.min(n, vis().length - 1)); if (to !== cur) hf.announce(`Page ${to + 1} of ${vis().length}`); cur = to; draw(); };
+  const snap = () => JSON.stringify([pages, dock, cur]), restore = (s) => { [pages, dock, cur] = JSON.parse(s); draw(); };
+  let toastTimer;
+  function say(text, s) { toast.hidden = false; toast.firstChild.textContent = text; toast.lastChild.hidden = !s; toast.lastChild.onclick = () => { toast.hidden = true; folder = null; over.innerHTML = ''; restore(s); hf.announce('Undone'); root.querySelector('.hms-page:not([inert]) .hms-app')?.focus({ preventScroll: true }); }; hf.announce(text); clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.hidden = true; }, 6000); }
+  function remove(i) { const s = snap(), l = listOf(i); l.splice(l.indexOf(i), 1); tidy(); draw(); say(i.t === 'folder' ? `${i.name} folder removed. Its apps are still on the phone` : i.t === 'app' ? `${nameOf(i)} is off the home screen, but still on the phone` : `${nameOf(i)} widget removed`, s); }
+  function merge(into, i) {
+    const l = listOf(i); if (l) l.splice(l.indexOf(i), 1);
+    if (into.t === 'folder') into.apps.push(i.id); else { const t = listOf(into); t[t.indexOf(into)] = F(APPS[into.id][3], into.id, i.id); into = t.find((x) => x.t === 'folder' && x.apps[0] === into.id && x.apps[1] === i.id); }
+    hf.announce(`${nameOf(i)} is now in the folder ${into.name}`); return into;
+  }
+
+  /* ---- Drag ---- */
+  let ghost, hold = { key: '', timer: 0 }, flip = 0;
+  const pend = (key, ms, fn) => { if (hold.key === key) return; clearTimeout(hold.timer); hold = { key, timer: key ? setTimeout(fn, ms) : 0 }; };
+  function startDrag(it, el, x, y, inFolder) {
+    const r = el.getBoundingClientRect(), o = root.getBoundingClientRect();
+    ghost = document.createElement('div'); ghost.className = 'hms-ghost'; ghost.innerHTML = el.innerHTML; ghost.style.width = r.width + 'px'; ghost.style.height = r.height + 'px'; root.append(ghost);
+    drag = { it, into: null, s: snap(), dx: x - r.left + o.left, dy: y - r.top + o.top, inFolder }; if (inFolder) el.style.opacity = 0; else draw(); moveDrag(x, y);
+  }
+  function moveDrag(x, y) {
+    const o = root.getBoundingClientRect(), d = drag; d.x = x; d.y = y; ghost.style.transform = `translate(${x - d.dx}px, ${y - d.dy}px)`;
+    if (d.inFolder) { const p = over.querySelector('.hms-grid').getBoundingClientRect(); if (x > p.left && x < p.right && y > p.top && y < p.bottom) return; const f = folder; closeOver(); f.apps.splice(f.apps.indexOf(d.it.id), 1); d.inFolder = false; if (!f.apps.length) { const l = listOf(f); l.splice(l.indexOf(f), 1); } here().push(d.it); draw(); }
+    const { W, cw, rh } = size(), px = x - o.left, py = y - o.top, inDock = py > dockEl.offsetTop - 6 && d.it.t !== 'widget' && (dock.includes(d.it) || dock.length < 4);
+    const side = !inDock && (px < 24 ? -1 : px > W - 24 ? 1 : 0);
+    if (side) { if (!flip) flip = setTimeout(() => { flip = 0; if (!drag) return; const l = here(); if (cur + side >= vis().length && l.length > 1) pages.push({ items: [] }); if (vis()[cur + side]) { const from = listOf(d.it); from.splice(from.indexOf(d.it), 1); cur += side; here().push(d.it); setInto(null); hf.announce(`Page ${cur + 1}`); draw(); } drag.flips = 1; moveDrag(drag.x, drag.y); }, d.flips ? 1100 : 600); } else { clearTimeout(flip); flip = 0; }
+    const to = inDock ? dock : here(), from = listOf(d.it); if (from !== to) { from.splice(from.indexOf(d.it), 1); to.push(d.it); setInto(null); pend(''); draw(); }
+    let hit, fx, fy;
+    if (inDock) { const n = Math.floor((px - dockEl.offsetLeft - (dockEl.clientWidth - dock.length * cw) / 2) / cw); hit = dock[n]; fx = .1 + .8 * ((((px - dockEl.offsetLeft - (dockEl.clientWidth - dock.length * cw) / 2) / cw) % 1) > .5); fy = 0; }
+    else { const gx = (px - 16) / cw, gy = (py - track.offsetTop) / rh, p = place(to).find((q) => gx >= q.c && gx < q.c + q.w && gy >= q.r && gy < q.r + q.h); hit = p?.it; if (p) { fx = (gx - p.c) / p.w; fy = (gy - p.r) / p.h; } else if (to.at(-1) !== d.it && gy >= 0 && gy < ROWS) { setInto(null); return pend('end', 120, () => { to.splice(to.indexOf(d.it), 1); to.push(d.it); draw(); }); } }
+    if (!hit || hit === d.it) { setInto(null); return pend(''); }
+    const joins = d.it.t === 'app' && hit.t !== 'widget' && !inDock && fx > .24 && fx < .76 && fy < .72;
+    if (joins) return d.into === hit ? null : (setInto(null), pend('in' + hit.k, 260, () => setInto(hit)));
+    setInto(null); const after = fx > .5; pend(`to${hit.k}${after}`, 130, () => { to.splice(to.indexOf(d.it), 1); to.splice(to.indexOf(hit) + after, 0, d.it); hold.key = ''; draw(); });
+  }
+  function setInto(i) { if (drag.into === i) return; drag.into = i; draw(); if (i) hf.announce(i.t === 'folder' ? `Let go to put it in ${i.name}` : 'Let go to make a folder'); }
+  function endDrag(ok) {
+    const d = drag, quick = hold.key.startsWith('in') && byKey(hold.key.slice(2)); clearTimeout(flip); flip = 0; pend(''); drag = null; ghost.remove();
+    if (!ok) { restore(d.s); if (d.inFolder) openFolder(byKey(folder.k)); return; }
+    if (d.inFolder) { openFolder(folder); return; }
+    if (d.into || quick) merge(d.into || quick, d.it); /* let go on the middle of an icon counts, also without waiting */ tidy(); draw();
+  }
+
+  /* ---- One finger: tap, hold, swipe or drag ---- */
+  let p = null, noClick = false, grabSnap;
+  root.addEventListener('pointerdown', (e) => {
+    if (!e.isPrimary || e.button || drag || p) return; noClick = false;
+    if (e.target.closest('dialog, .hms-menu, .hms-toast, .hms-top button, .hms-open, input')) return;
+    const el = e.target.closest('.hms-item'), it = el && (folder ? { k: '', t: 'app', id: el.dataset.app } : byKey(el.dataset.k));
+    if (folder && !el) return;
+    p = { id: e.pointerId, x: e.clientX, y: e.clientY, el, it, mode: 'wait', t: performance.now() }; el?.classList.add('is-held');
+    p.timer = setTimeout(() => { if (!p || p.mode !== 'wait') return; noClick = true; root.setPointerCapture(p.id); if (!it) { p.mode = 'off'; setEdit(true); } else if (edit) lift(p.x, p.y); else if (folder) { p.mode = 'held'; edit = true; openFolder(folder); p.el = over.querySelector(`[data-app="${it.id}"]`); } else { p.mode = 'held'; menu(it, el); } }, 430);
+  });
+  function lift(x, y) { closeMenu(); if (!edit) { edit = true; } let it = p.it; const inF = !!folder; if (inF) it = A(it.id); p.mode = 'drag'; noClick = true; p.el.classList.remove('is-held'); root.setPointerCapture(p.id); startDrag(it, p.el, x, y, inF); }
+  addEventListener('pointermove', (e) => {
+    if (!p || e.pointerId !== p.id) return; const dx = e.clientX - p.x, dy = e.clientY - p.y;
+    if (p.mode === 'drag') return moveDrag(e.clientX, e.clientY);
+    if (p.mode === 'held' && Math.hypot(dx, dy) > 10) { lift(p.x, p.y); return moveDrag(e.clientX, e.clientY); }
+    if (p.mode === 'wait' && Math.hypot(dx, dy) > 9) {
+      clearTimeout(p.timer); p.el?.classList.remove('is-held'); noClick = true;
+      if (edit && p.it) { lift(p.x, p.y); return moveDrag(e.clientX, e.clientY); }
+      p.mode = folder ? 'off' : Math.abs(dx) > Math.abs(dy) ? 'pan' : 'lift'; root.setPointerCapture(p.id); if (p.mode === 'pan') root.classList.add('is-pan');
+    }
+    if (p.mode === 'pan') { const end = (cur === 0 && dx > 0) || (cur === vis().length - 1 && dx < 0); track.style.transform = `translateX(${-cur * root.clientWidth + dx * (end ? .3 : 1)}px)`; }
+  });
+  function up(e, ok) {
+    if (!p || e.pointerId !== p.id) return; const q = p, dx = e.clientX - q.x, dy = e.clientY - q.y, v = dx / Math.max(1, performance.now() - q.t); p = null; clearTimeout(q.timer); q.el?.classList.remove('is-held'); root.classList.remove('is-pan');
+    if (q.mode === 'drag') endDrag(ok); else if (q.mode === 'pan') go(ok && (Math.abs(dx) > root.clientWidth * .3 || Math.abs(v) > .35) ? cur - Math.sign(dx) : cur); else if (q.mode === 'lift' && ok && dy < -50 && !edit) allApps();
+  }
+  addEventListener('pointerup', (e) => up(e, true)); addEventListener('pointercancel', (e) => up(e, false));
+  root.addEventListener('contextmenu', (e) => { e.preventDefault(); const el = e.target.closest('.hms-item'); if (!el || folder || p || drag) return; menu(byKey(el.dataset.k), el, true); });
+  root.addEventListener('click', (e) => { if (noClick && e.detail) { noClick = false; e.stopPropagation(); e.preventDefault(); } }, true);
+  let wheelAt = 0; root.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) < 12 || Math.abs(e.deltaX) < Math.abs(e.deltaY) || folder || e.target.closest('dialog') || performance.now() - wheelAt < 500) return; wheelAt = performance.now(); go(cur + Math.sign(e.deltaX)); }, { passive: true });
+
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || b.closest('dialog, .hms-menu, .hms-toast, .hms-open')) return;
+    const act = b.dataset.act, el = b.closest('.hms-item');
+    if (act === 'done') return setEdit(false); if (act === 'widgets') return widgetSheet(); if (act === 'pages') return pageSheet(); if (act === 'all' || b === $('find')) return allApps();
+    if (b.dataset.page) return go(+b.dataset.page); if (!el) return;
+    if (folder) { const id = el.dataset.app; if (b.className === 'hms-x') { const s = snap(), f = folder; f.apps.splice(f.apps.indexOf(id), 1); if (f.apps.length) openFolder(f); else { closeOver(); const l = listOf(f); l.splice(l.indexOf(f), 1); tidy(); } draw(); say(`${APPS[id][0]} is off the home screen, but still on the phone`, s); } else if (!edit) launch(id, el); return; }
+    const it = byKey(el.dataset.k); if (b.className === 'hms-x') return remove(it);
+    if (edit && !e.detail) { grab = grab ? null : it; if (grab) grabSnap = snap(); else tidy(); draw(); hf.announce(grab ? `${nameOf(it)} picked up. Move it with the arrow keys, Enter to put it down.` : `${nameOf(it)} put down`); return; }
+    if (it.t === 'folder') openFolder(it); else if (edit) menu(it, el, true); else launch(it.t === 'app' ? it.id : WIDS[it.id][2], el);
+  });
+
+  /* ---- Things on top ---- */
+  let opener;
+  const closeMenu = () => { over.querySelector('.hms-menu')?.remove(); if (!folder) over.querySelector('.hms-veil')?.remove(); };
+  function closeOver() { const f = folder; folder = null; over.innerHTML = ''; if (f && !drag) { draw(); els.get(f.k)?.querySelector('button').focus({ preventScroll: true }); } }
+  const veil = (fn) => { over.innerHTML = '<div class="hms-veil"></div>'; over.firstChild.addEventListener('click', fn); };
+  function menu(it, el, focus) {
+    const r = el.getBoundingClientRect(), o = root.getBoundingClientRect(), btn = el.querySelector('button');
+    const acts = [!edit && ['Edit home screen', 'apps', () => setEdit(true)], it.t === 'folder' && ['Rename', 'edit', () => { openFolder(it); over.querySelector('input').select(); }], it.t === 'app' && ['Put in a folder', 'folder', () => folderSheet(it)], edit && !dock.includes(it) && ['Move to the next page', 'chevron-right', () => { const l = here(); l.splice(l.indexOf(it), 1); if (!vis()[cur + 1]) pages.push({ items: [] }); vis()[cur + 1].items.unshift(it); cur++; tidy(); draw(); }], ['Remove from home screen', 'minus', () => remove(it)]].filter(Boolean);
+    over.innerHTML = '<div class="hms-veil" style="backdrop-filter:none;-webkit-backdrop-filter:none"></div>'; const v = over.firstChild; v.addEventListener('click', () => { closeMenu(); btn.focus({ preventScroll: true }); });
+    const m = document.createElement('div'); m.className = 'hms-menu'; m.setAttribute('role', 'menu'); m.setAttribute('aria-label', nameOf(it)); m.innerHTML = `<p>${esc(nameOf(it))}</p>${acts.map(([t, i]) => `<button type="button" role="menuitem">${ic(i)}${t}</button>`).join('')}`; over.append(m);
+    const h = m.offsetHeight, below = r.bottom - o.top + 6; m.style.top = (below + h < root.clientHeight - 8 ? below : Math.max(8, r.top - o.top - h - 6)) + 'px'; m.style.left = Math.max(12, Math.min(r.left - o.left, root.clientWidth - 288)) + 'px';
+    const bs = [...m.querySelectorAll('button')]; bs.forEach((b, n) => b.addEventListener('click', () => { closeMenu(); acts[n][2](); }));
+    m.addEventListener('keydown', (e) => { const n = bs.indexOf(document.activeElement), d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); bs[(n + d + bs.length) % bs.length].focus(); } if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); closeMenu(); btn.focus({ preventScroll: true }); } e.stopPropagation(); });
+    if (focus || !p) bs[0].focus({ preventScroll: true }); else btn.blur();
+  }
+  function openFolder(f) {
+    folder = f; root.classList.toggle('is-edit', edit); veil(closeOver);
+    over.insertAdjacentHTML('beforeend', `<div class="hms-folder" role="dialog" aria-label="Folder ${esc(f.name)}"><input value="${esc(f.name)}" maxlength="40" aria-label="Folder name" autocomplete="off"><div class="hms-grid">${f.apps.map((a) => `<div class="hms-item" data-app="${a}"><button type="button" class="hms-app" aria-label="${esc(APPS[a][0])}">${tile(a)}<span class="hms-label">${esc(APPS[a][0])}</span></button><button type="button" class="hms-x" aria-label="Remove ${esc(APPS[a][0])}"><i>${ic('minus')}</i></button></div>`).join('')}</div></div>`);
+    const inp = over.querySelector('input'); inp.oninput = () => { f.name = inp.value.trim() || 'Folder'; }; inp.onkeydown = (e) => { if (e.key === 'Enter') closeOver(); };
+    if (!p) over.querySelector('.hms-app').focus({ preventScroll: true });
+  }
+  function launch(id, el) {
+    const r = el.getBoundingClientRect(), o = root.getBoundingClientRect(), v = document.createElement('div'), from = el.querySelector('button'); if (folder) closeOver(); if (sheet.open) sheet.close();
+    v.className = 'hms-open'; v.tabIndex = -1; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', APPS[id][0]); v.style.setProperty('text-align', 'center'); v.innerHTML = `${tile(id)}<span style="padding:0 24px">${esc(APPS[id][0])}</span><button type="button">${ic('home')}Back to home</button>`; root.append(v);
+    const small = { transformOrigin: `${r.left - o.left + r.width / 2}px ${r.top - o.top + 36}px`, transform: 'scale(.12)', opacity: 0, borderRadius: '90px' }, big = { transformOrigin: small.transformOrigin, transform: 'none', opacity: 1, borderRadius: '0' }, ms = hf.reducedMotion ? 0 : 260;
+    v.animate([small, big], { duration: ms, easing: 'cubic-bezier(.2,.8,.2,1)' }); v.focus({ preventScroll: true });
+    const back = () => { v.animate([big, small], { duration: ms, easing: 'ease-in' }).onfinish = () => v.remove(); (from.offsetParent ? from : root.querySelector('.hms-page:not([inert]) .hms-app'))?.focus({ preventScroll: true }); };
+    v.querySelector('button').onclick = back; v.onkeydown = (e) => { if (e.key === 'Escape') back(); e.stopPropagation(); };
+  }
+  function show(title, body, tall) { opener = document.activeElement; sheet.className = `hms-sheet ${tall ? 'is-tall' : ''}`; sheet.innerHTML = `<div class="hms-head"><h2 id="hms-sheet-t" tabindex="-1">${title}</h2><button type="button" aria-label="Close" data-close>${ic('x')}</button></div>${body}`; if (!sheet.open) sheet.showModal(); sheet.querySelector('h2').focus(); }
+  sheet.addEventListener('close', () => { if (opener?.isConnected && !root.querySelector('.hms-open')) opener.focus({ preventScroll: true }); });
+  sheet.addEventListener('click', (e) => { if (e.target.closest('[data-close]') || (e.target === sheet && e.clientY < sheet.getBoundingClientRect().top)) sheet.close(); });
+  function addTo(it) { const s = snap(); here().push(it); if (full(here())) { here().pop(); const v = vis(), n = v.findIndex((q, i) => i > cur && !full([...q.items, it])); if (n < 0) { pages.push({ items: [it] }); cur = vis().length - 1; } else { v[n].items.push(it); cur = n; } } draw(); say(`${nameOf(it)} is on page ${cur + 1}`, s); }
+  function allApps() {
+    show('All apps', '<input type="search" placeholder="Search apps" aria-label="Search apps" autocomplete="off"><ul class="hms-rows"></ul>', true);
+    const inp = sheet.querySelector('input'), ul = sheet.querySelector('ul'), ids = Object.keys(APPS).sort((a, b) => APPS[a][0].localeCompare(APPS[b][0]));
+    const list = () => { const q = inp.value.trim().toLowerCase(), l = ids.filter((id) => APPS[id][0].toLowerCase().split(' ').some((w) => w.startsWith(q)) || APPS[id][0].toLowerCase().includes(q)); ul.innerHTML = l.length ? l.map((id) => `<li><button type="button" class="hms-row" data-id="${id}">${tile(id)}<span>${esc(APPS[id][0])}</span></button>${onHome(id) ? '' : `<button type="button" class="hms-chip" data-put="${id}" aria-label="Add ${esc(APPS[id][0])} to the home screen">Add to home</button>`}</li>`).join('') : `<li><p class="hms-note">No app called “${esc(inp.value.trim())}” on this phone.</p></li>`; };
+    list(); inp.oninput = list; inp.onkeydown = (e) => { if (e.key === 'Enter') ul.querySelector('.hms-row')?.click(); };
+    ul.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.put) { sheet.close(); addTo(A(b.dataset.put)); } else launch(b.dataset.id, b.parentNode); };
+  }
+  function widgetSheet() {
+    show('Add a widget', `<ul class="hms-rows">${Object.entries(WIDS).map(([id, w]) => `<li><div class="hms-row">${tile(w[2])}<span>${w[0]}<small>${w[1] === 4 ? 'Full width' : 'Half width'}. ${w[3]}</small></span></div><button type="button" class="hms-chip" data-w="${id}" aria-label="Add ${w[0]} widget">Add</button></li>`).join('')}</ul>`);
+    sheet.querySelector('ul').onclick = (e) => { const b = e.target.closest('[data-w]'); if (b) { sheet.close(); addTo(W(b.dataset.w)); } };
+  }
+  function folderSheet(it) {
+    const fs = homeList().flat().filter((i) => i.t === 'folder');
+    show('Put in a folder', `<ul class="hms-rows">${fs.map((f) => `<li><button type="button" class="hms-row" data-f="${f.k}">${foldTile(f)}<span>${esc(f.name)}<small>${f.apps.length} app${f.apps.length === 1 ? '' : 's'}</small></span></button></li>`).join('')}<li><button type="button" class="hms-row" data-f=""><span class="hms-tile" style="--c:var(--text-muted)">${ic('folder-plus')}</span><span>New folder</span></button></li></ul>`);
+    sheet.querySelector('ul').onclick = (e) => { const b = e.target.closest('[data-f]'); if (!b) return; const s = snap(); sheet.close(); if (b.dataset.f) { const f = byKey(b.dataset.f); merge(f, it); tidy(); draw(); say(`${nameOf(it)} is in ${f.name}`, s); } else { const l = listOf(it), f = F(APPS[it.id][3], it.id); l[l.indexOf(it)] = f; draw(); openFolder(f); over.querySelector('input').select(); } };
+  }
+  function pageSheet() {
+    show('Pages', '<p class="hms-note" style="padding:4px 4px 0!important">Untick a page to hide it. Its apps stay in the search.</p><ul class="hms-pages"></ul>'); const ul = sheet.querySelector('ul');
+    const list = () => { ul.innerHTML = pages.map((g, n) => `<li class="${g.hidden ? 'is-hid' : ''}"><div class="hms-mini" aria-hidden="true">${place(g.items).map((q) => `<i style="grid-area:${q.r + 1}/${q.c + 1}/span ${q.h}/span ${q.w};${q.it.t === 'app' ? `--c:var(--c${APPS[q.it.id][2]})` : ''}"></i>`).join('')}</div><label><input type="checkbox" data-n="${n}" ${g.hidden ? '' : 'checked'}>Page ${n + 1}</label>${n ? `<button type="button" class="hms-chip" style="background:var(--surface-2)" data-up="${n}" aria-label="Move page ${n + 1} forward">Move left</button>` : ''}</li>`).join(''); };
+    list();
+    ul.onchange = (e) => { const g = pages[+e.target.dataset.n]; if (!e.target.checked && vis().length === 1) { e.target.checked = true; hf.announce('One page has to stay'); ul.previousSibling.textContent = 'One page has to stay.'; return; } g.hidden = !e.target.checked; cur = Math.min(cur, vis().length - 1); list(); draw(true); ul.querySelector(`[data-n="${e.target.dataset.n}"]`).focus(); };
+    ul.onclick = (e) => { const b = e.target.closest('[data-up]'); if (!b) return; const n = +b.dataset.up; pages.splice(n - 1, 0, pages.splice(n, 1)[0]); list(); draw(true); hf.announce(`Now page ${n}`); ul.querySelector(`[data-n="${n - 1}"]`).focus(); };
+  }
+
+  /* ---- Keys ---- */
+  addEventListener('keydown', (e) => {
+    if (sheet.open || root.querySelector('.hms-open') || over.querySelector('.hms-menu') || drag) { if (e.key === 'Escape') { if (drag && p) { p = null; endDrag(false); } else if (over.querySelector('.hms-menu')) closeMenu(); } return; }
+    if (e.key === 'Escape') { if (folder) closeOver(); else if (grab) { const k = grab.k; grab = null; restore(grabSnap); els.get(k)?.querySelector('button').focus({ preventScroll: true }); } else if (edit) setEdit(false); return; }
+    if (e.target.matches('input')) return;
+    const el = document.activeElement?.closest?.('.hms-item'), d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (e.key === 'PageDown' || e.key === 'PageUp') { if (!folder) { e.preventDefault(); go(cur + (e.key === 'PageDown' ? 1 : -1)); root.querySelector('.hms-page:not([inert]) .hms-app')?.focus({ preventScroll: true }); } return; }
+    if (!d) return; e.preventDefault();
+    if (folder) { const all = [...over.querySelectorAll('.hms-app')], n = all.indexOf(document.activeElement); all[Math.max(0, Math.min(all.length - 1, n + d[0] + d[1] * 3))]?.focus(); return; }
+    if (grab) { const l = listOf(grab), n = l.indexOf(grab), to = n + d[0] + d[1] * COLS; if (l !== dock && d[0] && (to < 0 || to >= l.length)) { if (d[0] < 0 && !cur) return; if (d[0] > 0 && !vis()[cur + 1]) { if (l.length < 2) return; pages.push({ items: [] }); } l.splice(n, 1); cur += d[0]; d[0] > 0 ? here().unshift(grab) : here().push(grab); } else { l.splice(n, 1); l.splice(Math.max(0, Math.min(to, l.length)), 0, grab); } const g = grab; draw(); els.get(g.k).querySelector('button').focus({ preventScroll: true }); hf.announce(`Page ${cur + 1}, place ${(listOf(g) || []).indexOf(g) + 1}`); return; }
+    const all = [...track.children[cur].querySelectorAll('.hms-app'), ...dockEl.querySelectorAll('.hms-app')]; if (!el) return all[0]?.focus({ preventScroll: true });
+    const mid = (b) => { const r = b.getBoundingClientRect(); return [r.left + r.width / 2, r.top + Math.min(r.height / 2, 50)]; }, [ax, ay] = mid(el);
+    const next = all.map((b) => { const [x, y] = mid(b), a = (x - ax) * d[0] + (y - ay) * d[1], c = Math.abs((x - ax) * d[1]) + Math.abs((y - ay) * d[0]); return [b, a, a + c * 3]; }).filter((q) => q[1] > 12).sort((a, b) => a[2] - b[2])[0];
+    if (next && (!d[0] || next[2] < root.clientWidth)) next[0].focus({ preventScroll: true }); else if (d[0] && vis()[cur + d[0]]) { go(cur + d[0]); track.children[cur].querySelector('.hms-app')?.focus({ preventScroll: true }); }
+  });
+
+  draw(true); new ResizeObserver(() => { if (!drag) draw(true); }).observe(root);
+  if (hf.preview) {
+    const start = snap(), it = (id) => here().find((i) => i.id === id), move = (id, n) => { const l = here(), i = it(id); l.splice(l.indexOf(i), 1); l.splice(n, 0, i); };
+    const steps = [() => { edit = true; }, () => move('music', 2), () => { drag = { it: null, into: it('shop') }; }, () => { drag = null; merge(it('shop'), it('health')); }, () => { edit = false; }, () => { [pages, dock, cur] = JSON.parse(start); }];
+    let n = 1; edit = true; draw(true); setInterval(() => { if (hf.paused) return; steps[n](); draw(); n = (n + 1) % steps.length; }, 1500);
+    const calm = (on) => track.getAnimations({ subtree: true }).forEach((a) => on ? a.play() : a.pause()); hf.on('pause', () => calm(false)); hf.on('resume', () => calm(true));
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

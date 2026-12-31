@@ -10,8 +10,8 @@ A piece is any UI thing with a job of its own. How complete the map itself is, m
 |---|---|---|---|---|
 | 70 to 100, most products | 249 | 249 (100 %) | 195 (78 %) | 881 (64 %) of 1378 |
 | 50 to 69, many products | 831 | 828 (100 %) | 520 (63 %) | 2061 (60 %) of 3426 |
-| below 50, certain trades or rare | 10602 | 1798 (17 %) | 961 (9 %) | 2529 (14 %) of 17987 |
-| **All that do a job** | 11682 | 2875 (25 %) | 1676 (14 %) | 5471 (24 %) of 22791 |
+| below 50, certain trades or rare | 10602 | 1826 (17 %) | 963 (9 %) | 2529 (14 %) of 18014 |
+| **All that do a job** | 11682 | 2903 (25 %) | 1678 (14 %) | 5471 (24 %) of 22818 |
 | Mainly for show, later | 256 | 5 (2 %) | 3 (1 %) | 2 (0 %) of 797 |
 
 | Area | Mapped | Built | Reviewed | Ways built |
@@ -19,29 +19,29 @@ A piece is any UI thing with a job of its own. How complete the map itself is, m
 | [admin](status/admin.md) | 450 | 180 (40 %) | 88 (20 %) | 376 (29 %) of 1288 |
 | [ai-developer](status/ai-developer.md) | 630 | 138 (22 %) | 75 (12 %) | 255 (18 %) of 1448 |
 | [basics](status/basics.md) | 330 | 239 (72 %) | 118 (36 %) | 458 (41 %) of 1106 |
-| [business](status/business.md) | 3391 | 335 (10 %) | 199 (6 %) | 519 (13 %) of 3912 |
+| [business](status/business.md) | 3391 | 337 (10 %) | 199 (6 %) | 519 (13 %) of 3914 |
 | [charts](status/charts.md) | 698 | 134 (19 %) | 63 (9 %) | 214 (13 %) of 1619 |
-| [creative-maps-games](status/creative-maps-games.md) | 1316 | 103 (8 %) | 64 (5 %) | 100 (6 %) of 1595 |
+| [creative-maps-games](status/creative-maps-games.md) | 1316 | 104 (8 %) | 64 (5 %) | 100 (6 %) of 1596 |
 | [data](status/data.md) | 291 | 149 (51 %) | 110 (38 %) | 360 (37 %) of 979 |
-| [devices](status/devices.md) | 1435 | 188 (13 %) | 185 (13 %) | 9 (1 %) of 1203 |
+| [devices](status/devices.md) | 1435 | 210 (15 %) | 186 (13 %) | 9 (1 %) of 1225 |
 | [feedback](status/feedback.md) | 190 | 118 (62 %) | 75 (39 %) | 234 (34 %) of 687 |
-| [forms-access](status/forms-access.md) | 273 | 140 (51 %) | 75 (27 %) | 432 (42 %) of 1031 |
-| [navigation-layout](status/navigation-layout.md) | 279 | 177 (63 %) | 123 (44 %) | 350 (33 %) of 1053 |
+| [forms-access](status/forms-access.md) | 273 | 141 (52 %) | 75 (27 %) | 432 (42 %) of 1032 |
+| [navigation-layout](status/navigation-layout.md) | 279 | 178 (64 %) | 123 (44 %) | 350 (33 %) of 1054 |
 | [shop](status/shop.md) | 540 | 244 (45 %) | 139 (26 %) | 538 (30 %) of 1810 |
 | [showy](status/showy.md) | 184 | 4 (2 %) | 2 (1 %) | 2 (0 %) of 677 |
 | [sites](status/sites.md) | 555 | 229 (41 %) | 123 (22 %) | 688 (40 %) of 1737 |
 | [talk-content](status/talk-content.md) | 875 | 314 (36 %) | 141 (16 %) | 512 (24 %) of 2092 |
-| [work](status/work.md) | 423 | 187 (44 %) | 98 (23 %) | 426 (35 %) of 1215 |
+| [work](status/work.md) | 423 | 188 (44 %) | 99 (23 %) | 426 (35 %) of 1215 |
 
 ## Files
 
 | Stage | Pages and components for the web (types) | Pieces for other devices |
 |---|---|---|
 | Planned, not built | 0 types, 0 more options | 17 sets of device versions, 0 components |
-| **Built** | 458 types, 3247 options | 301 |
+| **Built** | 458 types, 3247 options | 325 |
 | **Tested** side by side / test and fix | 106 types, 1372 options | 296 |
 | Final test | not used | 296 |
-| First use without help | not used | 16 of 196 everyday ones |
+| First use without help | not used | 16 of 199 everyday ones |
 | Has versions for other devices | 24 types | |
 
 ## To build
@@ -62,7 +62,7 @@ Built, never tested (249 types): `cards` (93), `text-links` (92), `icons-logos` 
 
 Some options not tested (103 types): `buttons`: close-button, button-group, `text-fields`: field-with-attached-button, clear-button, one-text-per-language, `data-tables`: plain-table, totals-row, wide-table, table-with-caption, table-inside-a-row, matrix-table, figures-over-months, shaded-by-value, column-groups, `sign-in`: remember-this-device, phone-number-and-code, create-a-passkey, one-tap-card, match-the-number, account-number-only, `sidebars`: card-in-the-menu, opens-while-you-point, `navbars`: utility-bar-on-top, hides-going-down, floating-bar, `app-shells`: ongoing-activity-bar, `form-layouts`: why-we-ask, `dialogs`: dialog-or-sheet, `status-labels`: removable-chips, tags-that-overflow, `checkboxes-switches`: yes-no-or-inherited, `selects`: list-box, `date-time-fields`: month-or-quarter, type-it-in-words, several-separate-days, backdate-an-entry, as-exact-as-you-know, `settings-pages`: accessibility-settings, keyboard-shortcuts, `stacked-lists`: first-few-then-all, action-list, media-rows, leaderboard, `comboboxes`: team-picker, job-school-or-employer, `search-boxes`: recent-first-full-screen-on-a-phone, expanding-search, choose-where-to-look, example-searches, advanced-search-form, finds-or-filters, `sign-up`: who-are-you-first, activate-a-prepared-account, pay-first, no-personal-details, `table-filters`: press-a-value, choose-before-loading, pause-or-lock-a-filter, compare-two-selections, `confirmations`: close-with-a-result, `loading`: pull-to-refresh, `number-fields`: measure-with-its-unit, slider-with-marked-steps, split-to-100, tally-counter, `choice-lists`: yes-or-no, picture-choice, agree-or-disagree-scale, `dashboards`: figures-you-follow, usage-dashboard, marketing-dashboard, `stat-tiles`: figure-with-questions, `launchers`: answers-as-you-type, `app-home-pages`: greeting-and-agenda, seller-day, `avatars`: person-card, `multi-step-forms`: save-and-come-back, earlier-answers-used, `toasts`: swipe-away, `landing-pages`: coming-soon-page, `account-recovery`: find-my-user-name, `address-fields`: use-my-location, say-where-it-happened, short-map-code, `error-pages`: page-gone, unsupported-browser, `transactional-emails`: renewal-email, task-assigned-email, price-change-email, `bulk-actions`: chosen-rows-in-their-own-table, select-by-a-rule, `plan-pickers`: one-price-choose-the-length, `wayfinding`: link-to-a-heading, `extra-checks`: recovery-codes, face-or-finger, id-card-on-the-phone, `line-items`: names-first, `mail-inbox`: folders-and-labels, drafts-list, invitation-with-answers, bundled-by-sender, ai-sorts-in-groups, sections-from-saved-searches, answer-in-a-row, secure-message-box, `team-members`: pending-invites, user-groups, approve-new-members, scan-the-code-beside-you, family-group, `trend-charts`: bars-and-line, find-one-line-among-many, `card-grids`: category-tabs-over-cards, `setup-checklists`: profile-completeness, `task-lists`: lists-and-projects-sidebar, by-place, `uploads`: details-for-each-file, scan-a-document, record-the-screen, `billing-pages`: billing-details, `invoice-editors`: send-invoice-panel, `kanban`: column-with-its-own-menu, cards-that-fade, `notification-preferences`: ways-to-reach-me, changed-from-the-message, `calendars`: project-deadlines-on-a-month, events-as-a-table, one-line-of-time, events-on-a-map, `checkouts`: phone-number-pay-on-phone, `editable-grids`: quick-add-row, sum-of-selected-cells, `feature-sections`: integrations-section, checklist-of-short-demos, `message-composers`: with-attachments, start-a-conversation, to-cc-and-bcc, `payment-fields`: instalments-with-the-card, agree-to-a-top-amount, `product-listings`: deliver-to-bar, one-product-at-a-time, `product-pages`: description-and-details, `text-editors`: add-a-link, picture-in-the-text, table-in-the-text, block-toolbar, embed-from-elsewhere, `baskets`: promo-code-field, filled-from-a-list, fills-itself, `first-run`: first-project-with-help, connect-your-data, plan-at-the-end, developer-quickstart, swipe-through-intro, `imports-exports`: what-came-in, export-with-preview, `policy-pages`: cookies-page, accessibility-statement, `prompt-boxes`: model-picker, `contact-pages`: answer-first-then-contact, `slot-pickers`: guest-chooses-how-long, `ai-answers`: thinking-indicator, rate-the-answer, follow-up-suggestions, made-with-ai-label, how-it-got-there, try-again-and-compare, `bar-share-charts`: pie-and-donut, press-a-bar-to-go-deeper, top-few-and-the-rest, money-in-and-out, satisfaction-score, marked-part-against-the-rest, `customer-profiles`: log-a-call, lead-details, `docs-pages`: pages-that-know-the-reader, `message-threads`: private-notes-between-mails, `share-dialogs`: share-a-dashboard, people-and-recent-changes, `comments`: comment-box, naming-somebody-lets-them-in, `integrations`: connection-settings, ways-to-be-paid, connect-an-ai-assistant, connect-a-sales-channel, connection-expired, `comparisons`: pros-and-cons, ask-and-get-a-table, `getting-paid`: payments-received, `ratings`: topics-buyers-mention, better-of-two, `attention-insights`: prediction-with-reasons, what-the-filter-leaves-out, `support-inboxes`: hand-over-a-conversation, routing-rules, `bills-expenses`: owed-by-age, `chat-widgets`: speaks-first, `approvals`: waiting-for-approval-banner, `file-viewers`: spreadsheet-preview, mark-up-a-pdf, `analytics-report-pages`: settings-then-report, `change-history`: undo-list, `event-editors`: from-an-earlier-event, `file-managers`: folders-as-icons, shared-with-me, `proof-sections`: review-score-from-outside, faces-and-a-number, security-and-certificates, customer-video, community-section, as-seen-in, `report-library-pages`: dashboards-list, `team-wiki-pages`: changes-as-proposals, `social-feeds`: topic-chips, `related-products`: one-featured-product, recently-viewed, `report-builders`: line-of-chips, `working-hours`: bookable-services, `ai-permissions`: a-rule-per-kind-of-action, second-ai-checks, `event-pages`: add-to-calendar, `privacy-choices`: what-leaves-your-device, `media-library-pages`: stock-media-search, `shared-lists`: stages-in-order, `listing-detail-pages`: property-cards-and-search, `job-board-pages`: job-application-form, job-advert, `event-discovery-pages`: upcoming-events-section
 
-Components never tested: `planisphere-star-wheel`, `manual-docking-hud`, `spinning-loop-reels`, `stalked-radar-disc`, `edible-exit-confirm`
+Components never tested: `medicine-reminder`, `watch-notification`, `tv-home-screen`, `tv-content-row`, `watch-complication`, `software-update`, `watch-tile`, `car-dashboard-home`, `kiosk-attract-screen`, `turn-by-turn-navigation`, `error-message-in-terminal`, `home-screen`, `watch-quick-reply`, `workout-session-screen`, `car-now-playing`, `check-in-kiosk`, `kiosk-payment-step`, `watch-face`, `cast-device-picker`, `coding-agent-in-terminal`, `device-pairing`, `terminal-progress-bar`, `up-next-card`, `card-payment-terminal`, `planisphere-star-wheel`, `manual-docking-hud`, `spinning-loop-reels`, `stalked-radar-disc`, `edible-exit-confirm`
 
 Components without a final test: none
 

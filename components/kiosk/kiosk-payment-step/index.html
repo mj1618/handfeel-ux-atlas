@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiosk payment step</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  /* What is not on the screen: the card reader bolted on below it. */
+  .stand-in { padding: 16px 32px 22px; border-top: 3px dashed var(--text-muted); background: var(--surface-2); }
+  .stand-in p { margin: 0 0 12px; font-size: 20px; line-height: 26px; color: var(--text); }
+  .stand-in div { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 14px; }
+  .stand-in button { min-height: 68px; padding: 6px 12px; border: 2px dashed var(--text-muted); border-radius: 14px; background: var(--surface); color: var(--text); font-size: 21px; line-height: 25px; font-weight: 600; cursor: pointer; }
+  .stand-in button:first-child { border: 3px solid var(--text); }
+  .stand-in button:focus-visible { outline-width: 6px; }
+  .stand-in button:disabled { border-color: var(--border); color: var(--text-muted); cursor: default; }
+  html[data-preview] .stand-in { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .kps { position: relative; min-height: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-size: 28px; line-height: 38px; user-select: none; -webkit-user-select: none; }
+  .kps section { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 44px 48px 40px; text-align: center; }
+  .kps [hidden] { display: none !important; }
+  .kps h1 { margin: 0; font-size: 50px; line-height: 58px; font-weight: 800; text-wrap: balance; }
+  .kps h1:focus { outline: 0; }
+  .kps p { margin: 14px 0 0; color: var(--text-muted); text-wrap: balance; }
+  .kps button { min-height: 104px; padding: 12px 24px; border: 0; border-radius: 24px; background: var(--surface-2); color: var(--text); font-size: 30px; line-height: 36px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+  .kps button:active { filter: brightness(.94); }
+  .kps button:focus-visible { outline: 6px solid var(--accent); outline-offset: 4px; }
+  .kps .is-main { background: var(--accent); color: var(--on-accent); }
+  .kps button[aria-disabled=true] { background: var(--surface-2); color: var(--text-muted); cursor: default; }
+  .kps-row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 20px; width: 100%; margin-top: auto; }
+
+  /* pay */
+  .kps-total { font-size: 32px; line-height: 40px; font-weight: 600; color: var(--text-muted); }
+  .kps-total b { display: block; font-size: 116px; line-height: 124px; font-weight: 800; letter-spacing: -.02em; color: var(--text); font-variant-numeric: tabular-nums; }
+  .kps-no { width: 100%; margin: 14px 0 0; padding: 16px 24px; border: 3px solid var(--bad); border-radius: 20px; background: var(--surface); color: var(--text); font-size: 26px; line-height: 34px; }
+  .kps-no b { display: block; color: var(--bad); font-size: 32px; line-height: 40px; }
+  .kps-pic { flex: 1; min-height: 0; width: 100%; margin: 14px 0; }
+  .kps-card { animation: kps-dip 2.4s var(--ease-out) infinite; }
+  .kps[data-at=read] .kps-card { animation: none; transform: translateY(32px); transition: transform var(--dur-3) var(--ease-out); }
+  @keyframes kps-dip { 0%, 15% { transform: none; } 55%, 80% { transform: translateY(32px); } 100% { transform: none; } }
+  .kps-waves path { animation: kps-wave 1.2s linear infinite; opacity: .25; }
+  .kps-waves path:nth-child(2) { animation-delay: .15s; } .kps-waves path:nth-child(3) { animation-delay: .3s; }
+  .kps:not([data-at=read]) .kps-waves path { animation: none; opacity: 1; }
+  @keyframes kps-wave { 0%, 60% { opacity: .25; } 20% { opacity: 1; } }
+
+  .kps #kps-ways { margin-top: 30px; } .kps[data-at=fault] #kps-ways { margin-top: auto; } .kps[data-at=fault] #kps-h { margin-top: 90px; }
+
+  /* order */
+  .kps-list { width: 100%; margin: 28px 0; padding: 0; list-style: none; overflow-y: auto; text-align: left; }
+  .kps-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 24px; align-items: center; min-height: 116px; border-bottom: 2px solid var(--border); font-size: 28px; }
+  .kps-list b { font-weight: 700; } .kps-list span { font-variant-numeric: tabular-nums; min-width: 96px; text-align: right; }
+  .kps-qty { display: flex; align-items: center; gap: 4px; } .kps-qty i { width: 48px; text-align: center; font-style: normal; font-weight: 700; }
+  .kps .kps-qty button { width: 76px; min-height: 76px; padding: 0; border-radius: 50%; font-size: 40px; }
+
+  .kps-mark { width: 200px; height: 200px; margin: 40px 0 28px; border-radius: 50%; background: var(--good); color: var(--bg); padding: 44px; }
+  .kps-big { font-size: 150px; line-height: 160px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+  .kps-label { margin-top: 44px !important; }
+  @media (prefers-reduced-motion: reduce) { .kps-card, .kps-waves path { animation: none !important; transition: none !important; } .kps-waves path { opacity: 1; } }
+</style>
+<main class="kps" id="kps" data-at="pay">
+  <section id="kps-pay" aria-labelledby="kps-h">
+    <div class="kps-total">Total to pay <b id="kps-sum"></b></div>
+    <div class="kps-no" id="kps-no" role="alert" hidden><b></b><span></span></div>
+    <svg class="kps-pic" id="kps-pic" viewBox="0 0 420 300" aria-hidden="true">
+      <rect x="70" y="222" width="280" height="70" rx="18" fill="var(--text)"/>
+      <rect x="150" y="236" width="120" height="8" rx="4" fill="var(--good)"/>
+      <g class="kps-waves" transform="translate(210 218)" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round"><path d="M-22-16q22-16 44 0"/><path d="M-42-36q42-30 84 0"/><path d="M-62-56q62-44 124 0"/></g>
+      <g class="kps-card"><rect x="115" y="8" width="190" height="118" rx="16" fill="var(--accent)" stroke="var(--bg)" stroke-width="6"/><rect x="138" y="42" width="38" height="30" rx="6" fill="var(--on-accent)"/><path d="M138 100h84" stroke="var(--on-accent)" stroke-width="8" stroke-linecap="round" opacity=".7"/></g>
+    </svg>
+    <h1 id="kps-h" tabindex="-1"></h1>
+    <p id="kps-sub"></p>
+    <div class="kps-row" id="kps-ways"><button type="button" id="kps-back">Back to order</button><button type="button" id="kps-counter">Pay at the counter</button></div>
+  </section>
+
+  <section id="kps-order" hidden>
+    <h1 tabindex="-1">Your order</h1>
+    <ul class="kps-list" id="kps-list"></ul>
+    <div class="kps-row"><button type="button" class="is-main" id="kps-topay"></button></div>
+  </section>
+
+  <section id="kps-end" aria-live="polite" hidden></section>
+</main>
+<script>
+(() => {
+  const root = document.getElementById('kps'), $ = (i) => document.getElementById('kps-' + i);
+  const ORDER = 47, IDLE = 60000, LAST = 15;
+  const fresh = () => [['Cheeseburger', 9.5, 2], ['Large fries', 4.5, 1], ['Lemonade', 3.5, 2]].map(([name, price, n]) => ({ name, price, n }));
+  let items = fresh(), timer = 0, ticking = 0, seen = performance.now(), swapped = -1e9, broken = false;
+  const money = (v) => '$' + v.toFixed(2), total = () => items.reduce((s, o) => s + o.n * o.price, 0);
+  const later = (fn, ms) => { clearTimeout(timer); timer = setTimeout(fn, ms); };
+  const focus = (el) => { if (el && !hf.preview) el.focus({ preventScroll: true, focusVisible: false }); };
+  /* A new screen puts other buttons under the same finger: the second half of a double press must not hit them. */
+  root.addEventListener('click', (e) => { if (e.detail && performance.now() - swapped < 450) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+  function show(at) {
+    clearTimeout(timer); clearInterval(ticking); ticking = 0; seen = swapped = performance.now();
+    root.dataset.at = at;
+    $('pay').hidden = !['pay', 'read', 'fault'].includes(at); $('order').hidden = at !== 'order'; $('end').hidden = !$('pay').hidden || !$('order').hidden;
+  }
+  const words = (h, p) => { $('h').textContent = h; $('sub').textContent = p; };
+
+  /* The reader is awake as soon as this screen opens. Nobody has to choose "card" first. */
+  function pay(problem) {
+    if (broken) return fault();
+    ready(problem);
+  }
+  function ready(problem) {
+    show('pay');
+    $('sum').textContent = money(total());
+    words('Hold your card or phone on the reader', 'The reader is just below this screen. You can also put your card in.');
+    $('pic').style.display = ''; $('ways').style.visibility = '';
+    $('counter').className = '';
+    $('no').hidden = true;
+    if (problem === 'declined') warn('Your card was not accepted', 'You have not been charged. Try again, or use another card.');
+    focus($('h'));
+  }
+  function warn(title, text) { $('no').children[0].textContent = title; $('no').children[1].textContent = text; $('no').hidden = false; }
+  function read(ok) {
+    show('read'); $('no').hidden = true; $('ways').style.visibility = 'hidden';
+    words('Keep your card there', 'Reading your card'); hf.announce('Keep your card there');
+    later(() => {
+      words('You can take your card away', 'Asking your bank. This takes a few seconds.'); hf.announce('You can take your card away. Asking your bank.');
+      later(() => ok ? paid() : pay('declined'), 1500);
+    }, 1100);
+  }
+  function fault() {
+    broken = true; ready(); show('fault'); $('pic').style.display = 'none';
+    warn('The card reader is not working', 'You have not been charged.');
+    words('Please pay at the counter', 'We keep your order. Nothing has to be entered again.');
+    $('counter').className = 'is-main';
+  }
+  const tick = '<svg class="kps-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 13 6 6L21 6"/></svg>';
+  function end(at, html, main) { show(at); $('end').innerHTML = html; focus(main ? $('end').querySelector('button') : $('end').querySelector('h1')); }
+  function paid() {
+    end('paid', `${tick}<h1 tabindex="-1">Paid ${money(total())}</h1><p class="kps-label">Your order number</p><div class="kps-big">${ORDER}</div><div class="kps-row"><button type="button">No receipt</button><button type="button" class="is-main">Print receipt</button></div>`);
+    const [no, yes] = $('end').querySelectorAll('button');
+    no.onclick = again;
+    yes.onclick = () => { swapped = performance.now(); $('end').querySelector('.kps-row').innerHTML = '<p style="margin:0;color:var(--text);font-weight:700">Your receipt is printing below</p>'; hf.announce('Your receipt is printing below'); later(again, 5000); };
+    if (!hf.preview) later(again, 20000);
+  }
+  function counter() {
+    end('counter', `<h1 tabindex="-1">Pay at the counter</h1><p>Tell them this number.</p><div class="kps-big" style="font-size:220px;line-height:230px;margin-top:50px">${ORDER}</div><p style="font-size:40px;line-height:50px;color:var(--text);font-weight:700">${money(total())}</p><p>We start making your food once you have paid.</p><div class="kps-row"><button type="button">${broken ? 'Back to order' : 'Pay here by card'}</button><button type="button" class="is-main">Done</button></div>`);
+    const [card, done] = $('end').querySelectorAll('button');
+    card.onclick = broken ? order : () => pay(); done.onclick = again; later(again, 30000);
+  }
+  function again() { items = fresh(); broken = false; end('start', '<h1 tabindex="-1" style="margin-top:auto;font-size:76px;line-height:84px">Order here</h1><p>Eat in or take away</p><div class="kps-row"><button type="button" class="is-main">Start</button></div>'); $('end').querySelector('button').onclick = order; }
+
+  function order() { show('order'); list(); focus($('order').querySelector('h1')); }
+  function list() {
+    $('list').innerHTML = '';
+    items.forEach((o) => {
+      const li = document.createElement('li');
+      li.innerHTML = `<b></b><div class="kps-qty"><button type="button">&minus;</button><i>${o.n}</i><button type="button">+</button></div><span>${money(o.n * o.price)}</span>`;
+      li.firstChild.textContent = o.name;
+      li.querySelectorAll('button').forEach((b, i) => {
+        b.setAttribute('aria-label', (i ? 'One more ' : 'One less ') + o.name); if (!i && !o.n) b.setAttribute('aria-disabled', 'true');
+        b.onclick = () => { o.n = Math.max(0, Math.min(20, o.n + (i ? 1 : -1))); list(); focus($('list').children[items.indexOf(o)].querySelectorAll('button')[i]); hf.announce(`${o.n} ${o.name}, total ${money(total())}`); };
+      });
+      $('list').append(li);
+    });
+    $('topay').textContent = total() ? 'Pay ' + money(total()) : 'Nothing to pay yet'; $('topay').setAttribute('aria-disabled', !total());
+  }
+  $('topay').onclick = () => { if (total()) pay(); };
+  $('back').onclick = order; $('counter').onclick = counter;
+
+  /* An open total must not wait for the next customer's card. */
+  function still() {
+    let n = LAST;
+    end('still', `<h1 tabindex="-1" style="margin-top:90px">Do you need more time?</h1><p>Your order is cleared when this reaches zero.</p><div class="kps-big" aria-hidden="true">${n}</div><div class="kps-row"><button type="button">Cancel order</button><button type="button" class="is-main">Yes, more time</button></div>`);
+    const [stop, more] = $('end').querySelectorAll('button'); stop.onclick = again; more.onclick = () => pay();
+    ticking = setInterval(() => { if (hf.paused) return; if (--n <= 0) return again(); $('end').querySelector('.kps-big').textContent = n; }, 1000);
+  }
+  setInterval(() => { if (hf.preview || hf.paused) seen = performance.now(); if (['pay', 'fault', 'order'].includes(root.dataset.at) && performance.now() - seen > IDLE) still(); }, 500);
+  ['pointerdown', 'keydown'].forEach((t) => addEventListener(t, () => { seen = performance.now(); }, true));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && ['pay', 'fault'].includes(root.dataset.at)) order(); });
+
+  /* The card reader reports here: detail is "ok", "declined" or "fault". */
+  root.addEventListener('kps-reader', (e) => { if (root.dataset.at !== 'pay') return; if (e.detail === 'fault') fault(); else read(e.detail === 'ok'); });
+  pay();
+
+  if (hf.preview && !hf.reducedMotion) {
+    let loop; const go = () => { clearInterval(loop); loop = setInterval(() => root.dataset.at === 'paid' ? pay() : root.dataset.at === 'pay' && read(true), 5200); };
+    hf.on('pause', () => { clearInterval(loop); clearTimeout(timer); }); hf.on('resume', () => { pay(); go(); }); if (!hf.paused) go();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+<aside class="stand-in" aria-label="Stand-in for the card reader">
+  <p>The card reader below the screen, for trying it here</p>
+  <div><button type="button" data-r="ok">Hold a card on it</button><button type="button" data-r="declined">Card is refused</button><button type="button" data-r="fault">Reader breaks</button></div>
+</aside>
+<script>
+  const kiosk = document.getElementById('kps'), sync = () => document.querySelectorAll('.stand-in button').forEach((b) => { b.disabled = kiosk.dataset.at !== 'pay'; });
+  new MutationObserver(sync).observe(kiosk, { attributes: true, attributeFilter: ['data-at'] }); sync();
+  document.querySelector('.stand-in').addEventListener('click', (e) => { const r = e.target.dataset.r; if (r) kiosk.dispatchEvent(new CustomEvent('kps-reader', { detail: r })); });
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Error message in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }
+  .cases { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 24px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .cases span { color: var(--text-muted); margin-right: 6px; }
+  .cases button { min-height: 32px; padding: 0 11px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); cursor: pointer; }
+  .cases button:hover { border-color: var(--text-muted); }
+  .cases button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .emt { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 24px; color: var(--text); font: 17px/26px var(--font-mono); font-variant-ligatures: none; cursor: text; scrollbar-width: thin; }
+  .emt div { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 26px; }
+  .emt em { font-style: normal; color: var(--text-muted); }
+  .emt .bad { color: var(--bad); font-weight: 700; } .emt .good { color: var(--good); font-weight: 700; }
+  .emt .code { margin: 0 0 26px; padding-left: 2ch; border-left: 3px solid var(--border); white-space: pre; overflow-x: auto; }
+  .emt .code b { color: var(--text); }
+  .emt .fix { font: inherit; font-weight: 700; color: var(--accent); background: none; border: 0; padding: 0 0 0 2ch; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+  .emt .fix:hover { text-decoration: underline; }
+  .emt label { display: flex; } .emt label > span { color: var(--text-muted); white-space: pre; }
+  .emt input { flex: 1; min-width: 0; height: 26px; padding: 0; border: 0; outline: 0; background: none; font: inherit; color: inherit; caret-color: var(--accent); caret-shape: block; }
+  .emt input::placeholder { color: var(--text-muted); opacity: 1; }
+  .emt kbd { font: inherit; color: var(--text-muted); border: 1px solid var(--border); border-radius: 4px; padding: 0 .6ch; line-height: 24px; }
+  @media (max-width: 600px) { .emt { padding: 16px; font-size: 14px; } }
+</style>
+<main class="emt" aria-label="Terminal">
+  <div class="log" role="log" aria-live="off"></div>
+  <label><span>~/shop $ </span><input aria-label="Command" autocomplete="off" autocapitalize="off" spellcheck="false"><kbd hidden>Tab</kbd></label>
+</main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), term = $('.emt'), log = $('.emt .log'), box = $('.emt input'), tab = $('.emt kbd');
+  const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const hist = []; let at = 0, reached = false, fix = '';
+  const put = (html, cls = '') => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html || '&nbsp;'; log.append(d); while (log.children.length > 400) log.firstChild.remove(); return d; };
+  const hint = (t) => { fix = t || ''; box.placeholder = fix; key(); };
+  /* The Tab sign stands right behind the suggestion and goes away with the first letter. */
+  const key = () => { tab.hidden = !fix || !!box.value; box.style.flex = tab.hidden ? '' : `0 1 ${fix.length + 1}ch`; };
+
+  /* Order: what failed and what became of the work, where, then the way out. People read the last lines first,
+     so the command to try stands directly above the prompt. Red is only on the word Error and on the exact place. */
+  function fail({ what, kept, code, list, why, next, cmd }) {
+    put('');
+    put(`<span class="bad">Error:</span> <b>${what}</b>`);
+    if (kept) put(kept);
+    put('');
+    if (code) put(code, 'code');
+    if (list) { list.forEach((l) => put('  ' + l)); put(''); }
+    if (why) { put(why); put(''); }
+    put(next); put(`<button type="button" class="fix" data-fix="${esc(cmd)}">${esc(cmd)}</button>`); put('');
+    hint(cmd); hf.announce(`${log.ownerDocument.createRange().createContextualFragment(`Error: ${what} ${kept || ''} ${next} ${esc(cmd)}`).textContent}`);
+  }
+  const ok = (a, b = '') => { put(''); put(`<span class="good">✓ ${a}</span>`); if (b) put(b); put(''); hint(''); hf.announce(a); };
+
+  const FILES = ['march.csv', 'april.csv'], VERBS = { import: 'read orders from a file', check: 'list every mistake in a file', sync: 'send new orders to the shop', export: 'write all orders to a file', report: 'report a fault in this program' };
+  const BAD = Array.from({ length: 38 }, (_, i) => [4 + i * 5 + i % 3, i % 6 === 4 ? 'the amount is not a number' : i === 37 ? 'the customer is not known' : 'the date is missing']);
+  const count = (w) => BAD.filter((b) => b[1].includes(w)), some = (w) => { const l = count(w).map((b) => b[0]); return l.length > 3 ? `lines ${l.slice(0, 3).join(', ')} and ${l.length - 3} more` : `line${l.length > 1 ? 's' : ''} ${l.join(', ')}`; };
+  const far = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) { d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1); } return d[a.length][b.length]; };
+  const near = (w, list) => { const s = list.map((x) => [far(w.toLowerCase(), x), x]).sort((a, b) => a[0] - b[0])[0]; return s[0] <= Math.max(1, Math.ceil(w.length / 3)) ? s[1] : ''; };
+
+  function run(raw) {
+    put(`<em>~/shop $ </em>${esc(raw)}`); const t = raw.trim().replace(/\s+/g, ' '); hint('');
+    if (!t) return; hist.push(t); at = hist.length;
+    const [prog, verb, ...rest] = t.split(' '), skip = rest.includes('--skip-invalid'), file = rest.filter((r) => r[0] !== '-').join(' '), flag = rest.find((r) => r[0] === '-' && r !== '--skip-invalid');
+    if (t === 'clear') return log.replaceChildren();
+    if (t === 'ls') { put(FILES.join('   ')); return put(''); }
+    if (prog !== 'orders') return fail({ what: `There is no program called ${esc(prog)}.`, next: 'To see what works here:', cmd: 'orders help' });
+    if (!verb || verb === 'help') { Object.entries(VERBS).forEach(([k, v]) => put(`  orders ${k.padEnd(8)} <em>${v}</em>`)); return put(''); }
+    if (!VERBS[verb]) { const n = near(verb, Object.keys(VERBS)); return fail({ what: `There is no command “${esc(verb)}”.`, next: n ? 'The nearest one is:' : 'To see all commands:', cmd: n ? ['orders', n, ...rest].join(' ') : 'orders help' }); }
+    if (flag) return fail({ what: `orders ${verb} has no option ${esc(flag)}.`, kept: 'Nothing was changed.', next: 'Without it:', cmd: t.replace(' ' + flag, '') });
+    if (verb === 'import' || verb === 'check') {
+      if (!file) return fail({ what: `orders ${verb} needs a file.`, next: 'For example:', cmd: `orders ${verb} march.csv` });
+      if (!FILES.includes(file)) { const n = near(file, FILES); return fail({ what: `There is no file ${esc(file)} in ~/shop.`, kept: 'Nothing was imported.', next: n ? 'The nearest one is:' : 'To see the files here:', cmd: n ? `orders ${verb} ${n}` : 'ls' }); }
+      if (verb === 'check') { if (file === 'march.csv') put('  line 14   there is no month 13'); else BAD.forEach(([l, w]) => put(`  line ${String(l).padEnd(5)}${w}`)); put(''); return hint(`orders import ${file} --skip-invalid`); }
+      if (skip) return file === 'march.csv' ? ok('211 orders imported', 'Line 14 was left out. It is saved in march-left-out.csv.') : ok('174 orders imported', '38 lines were left out. They are saved in april-left-out.csv.');
+      if (file === 'march.csv') return fail({ what: 'The date in line 14 does not exist.', kept: 'Nothing was imported.',
+        code: '<em>march.csv</em>\n<em>13  1042,2026-03-12,Harbour Bakery,420.00</em>\n<b>14  1043,2026-13-12,Miller &amp; Sons,96.50</b>\n         <span class="bad">^^^^^^^^^^ there is no month 13</span>',
+        next: 'Correct line 14, or import the other 211 orders now:', cmd: 'orders import march.csv --skip-invalid' });
+      return fail({ what: '38 of 212 orders have a mistake.', kept: 'Nothing was imported.',
+        list: [['date', 'have no date'], ['amount', 'have an amount that is not a number'], ['customer', 'has an unknown customer']].map(([w, s]) => `<b>${String(count(w).length).padStart(2)}</b> ${s}  <em>${some(w)}</em>`),
+        next: 'To see every line:', cmd: 'orders check april.csv' });
+    }
+    if (verb === 'sync') { if (reached) return ok('12 orders sent to shop.example'); reached = true; return fail({ what: 'shop.example does not answer.', kept: 'Your 12 new orders are safe on this computer. None was sent.', why: 'Tried 3 times in 30 seconds. Your internet connection may be down.', next: 'When you are online again:', cmd: 'orders sync' }); }
+    if (verb === 'export') return fail({ what: 'orders stopped because of a fault in the program.', kept: 'Your orders are unchanged. No file was written.', why: '<em>Details are in ~/.orders/error.log</em>', next: 'To report it to the makers:', cmd: 'orders report' });
+    if (verb === 'report') return ok('A report is ready in your browser', 'It holds the error and your version, no orders. Nothing is sent until you press Send.');
+  }
+  const settle = () => { term.scrollTop = term.scrollHeight; };
+  const go = (cmd) => { box.value = ''; run(cmd); key(); settle(); };
+  const take = (t) => { box.value = t; key(); box.focus({ preventScroll: true }); box.setSelectionRange(t.length, t.length); settle(); };
+  box.addEventListener('input', key);
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) go(box.value); }
+    else if (e.key === 'Tab' && !e.shiftKey && !box.value && fix) { e.preventDefault(); take(fix); }
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); at = Math.max(0, Math.min(hist.length, at + (e.key === 'ArrowUp' ? -1 : 1))); box.value = hist[at] || ''; key(); }
+    else if (e.ctrlKey && e.key === 'c') { put(`<em>~/shop $ </em>${esc(box.value)}^C`); box.value = ''; hint(fix); settle(); }
+  });
+  term.addEventListener('click', (e) => { const b = e.target.closest('[data-fix]'); if (b) return take(b.dataset.fix); if (!String(getSelection())) box.focus({ preventScroll: true }); });
+  window.emtShow = (cmd) => { log.replaceChildren(); reached = false; go(cmd); };
+  emtShow('orders import march.csv');
+  if (!hf.preview) box.focus({ preventScroll: true });
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="cases" aria-label="Kinds of error"><span>Kind of error</span>
+  <button type="button" data-c="orders import march.csv" aria-pressed="true">Mistake in a file</button><button type="button" data-c="orders import april.csv">Many mistakes</button><button type="button" data-c="orders improt march.csv">Mistyped command</button><button type="button" data-c="orders sync">No connection</button><button type="button" data-c="orders export">Crash</button>
+</nav>
+<script>
+  const cases = document.querySelector('.cases'); cases.hidden = hf.preview; if (hf.preview) cases.style.display = 'none';
+  cases.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; cases.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); emtShow(b.dataset.c); if (e.detail) document.querySelector('.emt input').focus({ preventScroll: true }); });
+</script>
+</body>
+</html>

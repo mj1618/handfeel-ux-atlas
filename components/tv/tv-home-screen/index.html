@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV home screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body style="overflow:hidden">
+<!-- handfeel:component:start -->
+<style>
+  .ths { position: fixed; inset: 0; overflow: hidden; background: var(--bg); font-size: 24px; line-height: 30px; user-select: none; -webkit-user-select: none; }
+  .ths button { font: inherit; color: inherit; border: 0; background: none; padding: 0; text-align: left; cursor: pointer; } .ths button:focus { outline: none; }
+  .ths [hidden] { display: none !important; }
+  .ths svg { display: block; } .ths-ic { width: 40px; height: 40px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+  .ths-top { position: absolute; z-index: 2; left: 64px; right: 64px; top: 28px; height: 60px; display: flex; align-items: center; gap: 12px; }
+  .ths-top button { display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 28px; border-radius: 30px; font-size: 26px; font-weight: 600; color: var(--text-muted); }
+  .ths-top [aria-selected=true] { background: var(--surface-2); color: var(--text); }
+  .ths-top #wifi { margin-left: auto; font-size: 24px; } .ths-top #wifi svg { width: 32px; height: 32px; } .ths-top time { font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .ths-top button.is-cur, .ths .ths-btn.is-cur { background: var(--accent); color: var(--on-accent); }
+
+  .ths-page { position: absolute; inset: 104px 0 0; overflow: hidden auto; scrollbar-width: none; padding-bottom: 80px; } .ths-grid { padding-bottom: 0; }
+  .ths-head { display: flex; align-items: baseline; justify-content: space-between; gap: 40px; height: 40px; margin: 0 64px; } .ths-head h2 { flex: none; margin: 0; font-size: 26px; line-height: 36px; font-weight: 650; }
+  .ths-head span { color: var(--text-muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .ths-row:not(.is-here) .ths-head span { visibility: hidden; }
+  .ths-line { display: flex; gap: 22px; margin: 0; padding: 18px 64px 24px; list-style: none; overflow: auto hidden; scrollbar-width: none; } .ths-line li { flex: none; }
+  .ths-page::-webkit-scrollbar, .ths-line::-webkit-scrollbar { display: none; }
+  .ths-grid .ths-line { display: grid; grid-template-columns: repeat(5, 1fr); padding-bottom: 60px; } .ths-grid .ths-app { width: 100%; }
+
+  /* One look for "you are here": a thick ring with a gap, and the thing comes a little closer. */
+  .ths-hit { transition: transform var(--dur-2) var(--ease-out); } .ths .ths-hit.is-cur { transform: scale(1.05); outline: 6px solid var(--accent); outline-offset: 4px; z-index: 1; }
+  .ths .ths-app { position: relative; display: flex; flex-direction: column; justify-content: space-between; width: 210px; height: 126px; padding: 14px 16px 12px; border-radius: 20px; background: color-mix(in oklab, var(--c) 32%, var(--surface)); font-weight: 650; line-height: 27px; }
+  .ths-app span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+  .ths .ths-app.is-all { background: var(--surface-2); }
+  .ths .ths-app.is-moving { outline-style: dashed; } .ths-app.is-moving::before, .ths-app.is-moving::after { content: ""; position: absolute; top: 50%; width: 18px; height: 18px; margin-top: -9px; border: solid var(--text); border-width: 0 0 5px 5px; }
+  .ths-app.is-moving::before { left: 10px; transform: rotate(45deg); } .ths-app.is-moving::after { right: 10px; transform: rotate(225deg); } .is-moving > * { padding-inline: 18px; box-sizing: content-box; } .ths-app.is-moving svg { padding: 0; margin: 0 auto; } .ths-app.is-moving span { text-align: center; -webkit-line-clamp: 1; }
+
+  .ths .ths-go { position: relative; display: grid; grid-template-columns: 218px 1fr; width: 500px; height: 146px; border-radius: 20px; overflow: hidden; background: var(--surface); } .ths-go > svg, .ths-tip svg { width: 100%; height: 100%; }
+  .ths-go > span { padding: 14px 20px 34px 20px; min-width: 0; } .ths-go b { font-weight: 650; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; } .ths-go i { display: block; font-style: normal; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ths-go em { position: absolute; left: 238px; right: 20px; bottom: 16px; height: 8px; border-radius: 4px; background: var(--surface-2); } .ths-go em::before { content: ""; display: block; width: calc(var(--p) * 1%); height: 100%; border-radius: 4px; background: var(--accent); }
+  .ths .ths-go.is-cur { transform: scale(1.015); }
+  .ths .ths-gone { display: grid; grid-template-columns: 1fr; place-content: center; text-align: center; border: 3px dashed var(--border); } .ths-gone > span { padding: 0; }
+  .ths-tip { display: block; width: 280px; } .ths-tip > span:first-child { display: block; height: 158px; border-radius: 20px; overflow: hidden; background: var(--surface-2); } .ths-tip b { display: block; margin-top: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ths-tip i { display: block; font-style: normal; color: var(--text-muted); }
+  .ths .ths-tip.is-cur { transform: none; outline: none; } .ths-tip.is-cur > span:first-child { outline: 6px solid var(--accent); outline-offset: 4px; }
+
+  .ths-msg { display: flex; align-items: center; gap: 32px; margin: 18px 64px 24px; height: 146px; padding: 0 32px; border-radius: 20px; background: var(--surface); } .ths-msg p { margin: 0; color: var(--text-muted); } .ths-msg b { display: block; font-size: 28px; line-height: 38px; color: var(--text); }
+  .ths .ths-btn { min-height: 68px; padding: 0 32px; border-radius: 34px; background: var(--surface-2); font-weight: 650; white-space: nowrap; } .ths .ths-btn.is-cur { outline: 6px solid var(--accent); outline-offset: 4px; }
+
+  .ths-shade { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; background: rgb(0 0 0 / .6); } .ths-menu { width: 540px; padding: 34px; border-radius: 28px; background: var(--surface); box-shadow: var(--shadow); display: grid; gap: 18px; } .ths-menu h2 { margin: 0 0 4px; font-size: 30px; line-height: 38px; overflow-wrap: anywhere; }
+  .ths-open { position: absolute; inset: 0; z-index: 6; display: grid; place-content: center; justify-items: center; gap: 18px; text-align: center; padding: 64px; background: color-mix(in oklab, var(--c, var(--c1)) 24%, var(--bg)); } .ths-open .ths-ic { width: 120px; height: 120px; stroke-width: 1.4; } .ths-still { width: 520px; height: 292px; border-radius: 24px; overflow: hidden; } .ths-open h1 { margin: 0; font-size: 56px; line-height: 64px; max-width: 1000px; } .ths-open p { margin: 0 0 18px; font-size: 28px; line-height: 36px; }
+  @media (prefers-reduced-motion: reduce) { .ths * { transition: none !important; } }
+</style>
+<main class="ths" id="app">
+  <div class="ths-top" id="top"><div role="tablist" aria-label="Pages" style="display:flex;gap:12px"><button type="button" role="tab" id="t0" aria-controls="page">Home</button><button type="button" role="tab" id="t1" aria-controls="page">All apps</button></div><button type="button" id="wifi"></button><time datetime="19:12">7:12 pm</time></div>
+  <div class="ths-page" id="page" role="tabpanel"></div>
+  <div class="ths-shade" id="shade" hidden><div class="ths-menu" id="menu" role="dialog" aria-modal="true" aria-labelledby="menu-t"></div></div>
+  <section class="ths-open" id="open" hidden></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), PAD = 64;
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), icon = (d) => `<svg class="ths-ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const I = {
+    film: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.500 5v14M16.500 5v14M3 12h18"/>', tv: '<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 3l4 4 4-4"/>', ball: '<circle cx="12" cy="12" r="9"/><path d="M12 8l4 3-1.500 4.500h-5L8 11zM12 3v5M20.500 9.500L16 11M4 9.500L8 11M9.500 15.500L7 19M14.500 15.500L17 19"/>',
+    kids: '<circle cx="12" cy="12" r="9"/><path d="M8.500 14.500a4 4 0 0 0 7 0M9 9.500v.1M15 9.500v.1"/>', news: '<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7.500 9H13M7.500 12.500H13M7.500 16H11"/>', music: '<circle cx="7" cy="17" r="3"/><circle cx="17" cy="15" r="3"/><path d="M10 17V6l10-2v11"/>',
+    photo: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M4 19l6-5 3 2.500 4-4.500 4 4"/>', sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/>', radio: '<rect x="3" y="9" width="18" height="11" rx="2"/><path d="M6 9l11-5"/><circle cx="8.500" cy="14.500" r="2.500"/><path d="M14 13h4M14 16.500h4"/>',
+    game: '<path d="M7 8h10a5 5 0 0 1 4.600 7l-1 2.300a2 2 0 0 1-3.300.5L15 16H9l-2.300 1.800a2 2 0 0 1-3.300-.5l-1-2.300A5 5 0 0 1 7 8zM8 10.500v3M6.500 12h3M16 11v.1M17.500 13v.1"/>', cam: '<rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3"/>', food: '<path d="M7 3v18M4.500 3v5a2.500 2.500 0 0 0 5 0V3M17 21v-7M17 14c-2.500 0-3-3-3-6s1.500-5 3-5z"/>',
+    fit: '<path d="M7 12h10M7 7v10M4 9v6M17 7v10M20 9v6"/>', book: '<path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/>', map: '<path d="M12 21s7-6 7-11.500a7 7 0 0 0-14 0C5 15 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>', gear: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>', grid: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',
+    wifi: '<path d="M3 9.500a13 13 0 0 1 18 0M6.500 13a8 8 0 0 1 11 0M9.700 16.300a3.500 3.500 0 0 1 4.600 0M12 19.500v.1"/>', off: '<path d="M3 9.500a13 13 0 0 1 18 0M6.500 13a8 8 0 0 1 11 0M9.700 16.300a3.500 3.500 0 0 1 4.600 0M12 19.500v.1M4 3l16 18"/>',
+  };
+
+  /* ---- content ---- */
+  const APPS = ('Sofa Films/film,Harbour TV/tv,Live Sport/ball,Kids Corner/kids,Evening News/news,Music/music,Photos/photo,Weather/sun,Radio/radio,Games/game,Home cameras/cam,Recipes/food,Fitness/fit,Audiobooks/book,Maps/map,Settings/gear,Documentaries/film,Cartoons/kids,Football scores/ball,Local news/news,Podcasts/radio,Karaoke/music,Yoga at home/fit,Quiz night/game,Bus times/map,Baking/food,Classic films/film,Concerts/music,Family album/photo,Tennis/ball,Chess/game,Travel films/map,'
+    + 'Harbour Council Community Noticeboard and Rubbish Collection/news,Wettervorhersagedienst/sun,Bedtime stories/book,Language lessons/book,Door camera/cam,Baby monitor/cam,Running/fit,Cycling/fit,Short films/film,World TV/tv,Shopping TV/tv,Nature sounds/music,Card games/game,Puzzle games/game,Gardening/food,Tides/sun,Library/book,School portal/book').split(',').map((s, i) => { const [t, k] = s.split('/'); return { id: 'a' + i, t, k, c: 1 + (i * 5) % 6, app: true }; });
+  const cw = [['The Winter House', 'Harbour TV', 96, 71, 4], ['Night Train, episode 4', 'Sofa Films', 48, 12, 3], ['Two Brothers', 'Sofa Films', 118, 60, 0], ['The Lighthouse Keeper’s Daughter and the Winter Storm of 1953', 'Harbour TV', 131, 97, 2], ['World Weather Tonight', 'Evening News', 30, 21, 1]].map(([t, by, min, at, s], i) => ({ id: 'c' + i, t, by, min, at, s }));
+  const tips = [['City of Bridges', 'Harbour TV', 1], ['The Last Ferry', 'Sofa Films', 2], ['High Ground', 'Documentaries', 0], ['Dinner at Eight', 'Sofa Films', 4], ['Lost Luggage', 'Harbour TV', 3], ['Rovers v United', 'Live Sport', 0], ['Coast Road', 'Sofa Films', 2]].map(([t, by, s], i) => ({ id: 's' + i, t, by, min: 88 + i * 6, at: 0, s }));
+  const HOMEAPPS = APPS.slice(0, 7), ALL = { t: 'All apps', k: 'grid', all: true };
+  const tone = (n, p, to) => `style="fill:color-mix(in oklab,var(--c${n}) ${p}%,${to})"`;
+  const SCENE = [
+    (l, m, d) => `<circle cx="216" cy="50" r="24" ${l}/><path d="M0 120l70-70 60 60 50-40 120 80v18H0z" ${m}/><path d="M0 134q80-30 160-8t140-10v52H0z" ${d}/>`,
+    (l, m, d) => `<path d="M0 118h300v50H0z" ${d}/><path d="M20 118q60-88 120 0zM160 118q60-88 120 0z" ${m}/><path d="M0 104h300v12H0z" ${l}/><path d="M76 44h8v74h-8zM216 44h8v74h-8z" ${l}/>`,
+    (l, m, d) => `<path d="M0 112h300v56H0z" ${m}/><path d="M84 96h132l-20 30h-92z" ${d}/><path d="M112 74h76v22h-76z" ${l}/><path d="M160 48h16v26h-16z" ${d}/><path d="M0 134q38-12 75 0t75 0 75 0 75 0v34H0z" ${d}/>`,
+    (l, m, d) => `<circle cx="240" cy="40" r="18" ${l}/><path d="M0 126h300v42H0z" ${m}/><path d="M0 66h190q34 14 44 58H0z" ${d}/><path d="M16 82h34v22H16zM66 82h34v22H66zM116 82h34v22h-34zM166 82h26q12 8 18 22h-44z" ${l}/>`,
+    (l, m, d) => `<path d="M0 122h300v46H0z" ${l}/><path d="M96 74l54-46 54 46v56H96z" ${d}/><path d="M134 84h32v28h-32z" ${l}/><path d="M34 126l24-62 24 62zM224 126l20-54 20 54z" ${m}/>`,
+  ];
+  const pic = (f) => { const n = 1 + (+f.id.slice(1) + (f.id[0] === 'c' ? 0 : 3)) % 6; return `<svg viewBox="0 0 300 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h300v168H0z" ${tone(n, 58, '#fff')}/>${SCENE[f.s](tone(n, 14, '#fff'), tone(1 + (n + 1) % 6, 76, '#333'), tone(n, 40, '#111'))}</svg>`; };
+
+  /* ---- state ---- */
+  const HOME = [{ name: 'Your apps', kind: 'app' }, { name: 'Continue watching', kind: 'go', items: cw }, { name: 'Suggested for tonight', kind: 'tip', items: tips, state: 'ready' }], GRID = [{ name: 'All apps', kind: 'app', items: APPS, grid: 5 }];
+  let tab = 0, zone = 'rows', topAt = 0, r = 0, menuAt = 0, acts = [], moving = null, wifi = true, opened = null, since = -1e4, loadT = 0; // zone: rows | top | menu | open
+  const rows = () => (tab ? GRID : HOME), row = () => rows()[r];
+  const list = (x) => (x === HOME[0] ? [...HOMEAPPS, ALL] : x.state && x.state !== 'ready' ? [] : x.items);
+  [...HOME, ...GRID].forEach((x) => { x.c = 0; });
+  const left = (f) => `${f.min - f.at} min left`;
+
+  function item(x, f, i) {
+    const n = list(x).length, o = (cls, label, inner, style = '') => `<li><button type="button" class="ths-hit ${cls}" tabindex="-1" data-i="${i}" aria-label="${esc(label)}, ${i + 1} of ${n}"${style}>${inner}</button></li>`;
+    if (x.kind === 'app') return o(`ths-app${f.all ? ' is-all' : ''}${moving === f ? ' is-moving' : ''}`, f.t, `${icon(I[f.k])}<span>${esc(f.t)}</span>`, f.c ? ` style="--c:var(--c${f.c})"` : '');
+    if (f.gone) return o('ths-go ths-gone', `${f.t} taken off. Press OK to put it back`, '<span>Taken off.<br>OK puts it back</span>');
+    if (x.kind === 'go') return o('ths-go', `${f.t}, ${f.by}, ${left(f)}`, `${pic(f)}<span><b>${esc(f.t)}</b><i>${left(f)}</i></span><em style="--p:${f.at / f.min * 100}"></em>`);
+    return o('ths-tip', `${f.t}, ${f.by}`, `<span>${pic(f)}</span><b>${esc(f.t)}</b><i>${f.by}</i>`);
+  }
+  const msg = (t, s, b) => `<div class="ths-msg"><p><b>${t}</b>${s}</p><button type="button" class="ths-btn" tabindex="-1" data-i="0">${b}</button></div>`;
+  function fill(x) {
+    const s = x.line?.scrollLeft || 0, l = list(x);
+    x.body.innerHTML = x.state === 'loading' ? `<ul class="ths-line" aria-label="Loading">${'<li><span class="ths-tip ths-hit"><span></span><b>&nbsp;</b><i>&nbsp;</i></span></li>'.repeat(5)}</ul>`
+      : x.state === 'error' ? msg('No suggestions without Wi-Fi', 'Your apps are still here.', 'Turn Wi-Fi on')
+      : l.length ? `<ul class="ths-line">${l.map((f, i) => item(x, f, i)).join('')}</ul>` : msg('Nothing to continue', 'What you stop halfway waits for you here.', 'See suggestions');
+    x.line = x.body.firstElementChild; x.line.scrollLeft = s;
+  }
+  function draw() {
+    $('page').classList.toggle('ths-grid', !!tab); $('page').setAttribute('aria-labelledby', 't' + tab); $('page').scrollTop = 0;
+    $('page').innerHTML = rows().map((x, i) => `<section class="ths-row" aria-labelledby="h${i}"><div class="ths-head"><h2 id="h${i}">${tab ? `${APPS.length} apps` : x.name}</h2><span></span></div><div></div></section>`).join('');
+    rows().forEach((x, i) => { x.el = $('page').children[i]; x.body = x.el.lastElementChild; x.line = null; fill(x); });
+  }
+
+  /* ---- movement ---- */
+  const run = new Map(); let raf = 0;
+  function glide(el, prop, to, now) { if (now || hf.reducedMotion) { run.delete(el); el[prop] = to; return; } run.set(el, { prop, to, at: el[prop] }); if (!raf) raf = requestAnimationFrame(step); }
+  function step() { raf = 0; run.forEach((g, el) => { g.at += (g.to - g.at) * .24; if (Math.abs(g.to - g.at) < .6) { g.at = g.to; run.delete(el); } el[g.prop] = g.at; }); if (run.size) raf = requestAnimationFrame(step); }
+  addEventListener('pointerdown', () => run.clear(), true); addEventListener('wheel', () => run.clear(), { capture: true, passive: true });
+  function follow(x, now) {
+    const n = x.line.children[x.c], pg = $('page'); if (!n || !list(x).length) return glide(pg, 'scrollTop', r < 2 ? 0 : HOME[1].el.offsetTop, now);
+    if (x.grid) { const y = n.offsetTop - 166; return glide(pg, 'scrollTop', clamp(y, 0, pg.scrollHeight - pg.clientHeight), now); }
+    glide(x.line, 'scrollLeft', clamp(n.offsetLeft - PAD, 0, x.line.scrollWidth - x.line.clientWidth), now);
+    glide(pg, 'scrollTop', r < 2 ? 0 : HOME[1].el.offsetTop, now); // two whole rows are always on the screen
+  }
+  function current() {
+    if (zone === 'menu') return $('menu').querySelectorAll('button')[menuAt];
+    if (zone === 'open') return $('open').querySelector('button');
+    if (zone === 'top') return [$('t0'), $('t1'), $('wifi')][topAt];
+    const x = row(); return list(x).length ? x.line.children[x.c].firstElementChild : x.body.querySelector('button, .ths-hit');
+  }
+  function hint(x) {
+    const f = list(x)[x.c], n = current(); if (!f || f.all || f.gone) return '';
+    if (moving) return 'Left and right move it, OK puts it down';
+    const s = n.querySelector('span, b'), t = n.querySelector('b') || s; if (t && t.scrollHeight > t.clientHeight + 4) return f.t; // a name that does not fit is written out here
+    return x.kind === 'app' ? (tab ? (HOMEAPPS.includes(f) ? 'On your home screen' : 'Hold OK to add it to Home') : 'Hold OK to move it') : x.kind === 'go' ? 'Hold OK for more' : '';
+  }
+  function mark(now) {
+    const x = row(); x.c = clamp(x.c, 0, Math.max(0, list(x).length - 1));
+    document.querySelectorAll('.is-cur').forEach((n) => { n.classList.remove('is-cur'); n.tabIndex = -1; });
+    [$('t0'), $('t1')].forEach((b, i) => { b.setAttribute('aria-selected', i === tab); b.tabIndex = i === tab ? 0 : -1; });
+    $('wifi').innerHTML = `${icon(wifi ? I.wifi : I.off)}${wifi ? 'Wi-Fi is on' : 'Wi-Fi is off'}`; $('wifi').setAttribute('aria-label', wifi ? 'Wi-Fi is on. Turn it off' : 'Wi-Fi is off. Turn it on');
+    $('shade').hidden = zone !== 'menu'; $('open').hidden = zone !== 'open'; $('page').inert = $('top').inert = zone === 'menu' || zone === 'open';
+    rows().forEach((y) => { y.el.classList.toggle('is-here', y === x && zone !== 'top'); });
+    const f = current(); if (zone === 'rows') { x.el.firstElementChild.lastElementChild.textContent = hint(x); follow(x, now); } else if (zone === 'top') glide($('page'), 'scrollTop', 0, now);
+    if (!f) return; f.classList.add('is-cur'); f.tabIndex = 0; if (!hf.preview) f.focus({ preventScroll: true });
+  }
+  function setTab(i) { if (tab === i) return; tab = i; r = 0; draw(); }
+  function setWifi(on) {
+    wifi = on; const x = HOME[2]; clearTimeout(loadT); x.state = on ? 'loading' : 'error'; x.c = 0; if (!tab) fill(x); hf.announce(on ? 'Wi-Fi on. Loading suggestions' : 'Wi-Fi off'); mark();
+    if (on) loadT = setTimeout(() => { x.state = 'ready'; if (!tab) fill(x); if (row() === x && zone === 'rows') mark(true); }, 1300);
+  }
+  function tidy() { const i = cw.findIndex((f) => f.gone); if (i < 0) return false; cw.splice(i, 1); if (!tab) fill(HOME[1]); return true; }
+
+  /* ---- remote ---- */
+  function move(k, held) {
+    since = -1e4; const dx = (k === 'ArrowRight') - (k === 'ArrowLeft'), dy = (k === 'ArrowDown') - (k === 'ArrowUp');
+    if (zone === 'open') return;
+    if (zone === 'menu') { menuAt = clamp(menuAt + dy, 0, acts.length - 1); return mark(); }
+    if (zone === 'top') { if (dy > 0) zone = 'rows'; if (dx) { topAt = clamp(topAt + dx, 0, 2); if (topAt < 2) setTab(topAt); } return mark(); }
+    const x = row();
+    if (moving) { if (!dx) return; const i = HOMEAPPS.indexOf(moving), j = clamp(i + dx, 0, HOMEAPPS.length - 1); HOMEAPPS.splice(i, 1); HOMEAPPS.splice(j, 0, moving); x.c = j; fill(x); hf.announce(`Place ${j + 1} of ${HOMEAPPS.length}`); return mark(); }
+    const gone = tidy(), n = list(x).length, up = () => { if (!held) { zone = 'top'; topAt = tab; } };
+    if (dx) { if (x.grid || !(gone && dx > 0)) x.c = clamp(x.c + dx, 0, Math.max(0, n - 1)); }
+    else if (x.grid) { if (dy < 0 && x.c < x.grid) up(); else if (dy < 0) x.c -= x.grid; else if (Math.floor(x.c / x.grid) < Math.floor((n - 1) / x.grid)) x.c = Math.min(n - 1, x.c + x.grid); }
+    else if (dy < 0 && !r) up(); else r = clamp(r + dy, 0, rows().length - 1);
+    mark();
+  }
+  function back() {
+    since = -1e4;
+    if (zone === 'open') return close();
+    if (zone === 'menu') { zone = 'rows'; return mark(); }
+    if (moving) { const at = moving.from; HOMEAPPS.splice(HOMEAPPS.indexOf(moving), 1); HOMEAPPS.splice(at, 0, moving); moving = null; row().c = at; fill(row()); return mark(); }
+    tidy(); setTab(0); zone = 'rows'; r = 0; HOME[0].c = 0; mark(); // Back always ends on the first app
+  }
+  function ok() {
+    const now = performance.now(); if (now - since < 400) return; since = now; // a double press must not also press what has just appeared
+    if (zone === 'open') return close();
+    if (zone === 'top') { if (topAt === 2) return setWifi(!wifi); zone = 'rows'; return mark(); }
+    if (zone === 'menu') return acts[menuAt][1]();
+    const x = row(), f = list(x)[x.c];
+    if (moving) { moving = null; fill(x); hf.announce('Put down'); return mark(); }
+    if (x.state === 'error') return setWifi(true);
+    if (x.state === 'loading') return;
+    if (!f) { r = 2; return mark(); }
+    if (f.all) { setTab(1); GRID[0].c = 0; return mark(true); }
+    if (f.gone) { f.gone = false; fill(x); return mark(); }
+    open(f);
+  }
+  function menu() {
+    const x = row(), f = list(x)[x.c]; if (zone !== 'rows' || moving || !f || f.all || f.gone || x.kind === 'tip') return false;
+    const shut = (fn) => () => { zone = 'rows'; fn(); mark(); }, on = HOMEAPPS.indexOf(f);
+    acts = x.kind === 'go' ? [[`Go on, ${left(f)}`, () => open(f)], ['Start from the beginning', () => { f.at = 0; open(f); }], ['Take off this row', shut(() => { f.gone = true; fill(x); hf.announce(`${f.t} taken off. Press OK to put it back.`); })]]
+      : [['Open', () => open(f)], ...(tab ? [] : [['Move', shut(() => { moving = f; f.from = on; fill(x); hf.announce('Left and right move it, OK puts it down'); })]]),
+        on >= 0 ? ['Take off Home', shut(() => { HOMEAPPS.splice(on, 1); if (!tab) fill(x); hf.announce(`${f.t} is still in All apps`); })] : ['Add to Home', shut(() => { HOMEAPPS.push(f); hf.announce(`${f.t} added to Home`); })]];
+    menuAt = 0; zone = 'menu'; since = performance.now(); $('menu').innerHTML = `<h2 id="menu-t">${esc(f.t)}</h2>${acts.map((a, i) => `<button type="button" class="ths-btn" data-i="${i}">${a[0]}</button>`).join('')}`; mark(); return true;
+  }
+  function open(f) {
+    opened = f; zone = 'open'; const a = f.app ? f : APPS.find((y) => y.t === f.by); $('open').style.setProperty('--c', `var(--c${a.c})`); $('open').setAttribute('aria-label', f.t);
+    $('open').innerHTML = `${f.app ? icon(I[a.k]) : `<span class="ths-still">${pic(f)}</span>`}<h1>${esc(f.t)}</h1><p>${f.app ? 'The app opens here.' : `Playing in ${f.by}${f.at ? `, ${left(f)}` : ' from the start'}`}</p><button type="button" class="ths-btn">Back to Home</button>`; mark();
+  }
+  function close() { // back on the card you left; what you began is now the first thing to continue
+    const f = opened; zone = 'rows'; if (!f.app) { f.at = Math.min(f.min - 1, f.at + 5); const i = cw.indexOf(f); if (i >= 0) cw.splice(i, 1); cw.unshift(f); HOME[1].c = 0; if (!tab) fill(HOME[1]); HOME[1].line.scrollLeft = 0; } mark(true);
+  }
+
+  /* ---- input ---- */
+  let hold = 0, long = false; const holds = () => zone === 'rows' && !moving && row().kind !== 'tip' && list(row()).length;
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^Arrow/.test(e.key)) { e.preventDefault(); move(e.key, e.repeat); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (e.repeat || hold) return; long = false; if (holds()) hold = setTimeout(() => { hold = 0; long = menu(); }, 550); else { long = true; ok(); } }
+    else if (e.key === 'ContextMenu') { e.preventDefault(); menu(); }
+    else if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); if (!e.repeat) back(); }
+  });
+  addEventListener('keyup', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); if (hold && !long) { clearTimeout(hold); hold = 0; ok(); } });
+  let press = 0, down = null;
+  const go = (b) => { const i = rows().findIndex((x) => x.el.contains(b)); if (i < 0) return false; const x = rows()[i], f = list(x)[+b.dataset.i]; if (x !== row() || +b.dataset.i !== x.c) tidy(); r = i; x.c = Math.max(0, list(x).indexOf(f)); return true; };
+  $('app').addEventListener('pointerdown', (e) => { long = false; down = [e.clientX, e.clientY]; const b = e.target.closest('button'); if (b && (zone === 'rows' || zone === 'top') && !moving) press = setTimeout(() => { if (go(b)) { zone = 'rows'; long = menu(); } }, 550); });
+  addEventListener('pointermove', (e) => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 10) clearTimeout(press); });
+  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { clearTimeout(press); down = null; });
+  $('app').addEventListener('mousedown', (e) => e.preventDefault()); // the ring decides where the focus is, not the mouse
+  addEventListener('contextmenu', (e) => e.preventDefault());
+  $('app').addEventListener('click', (e) => {
+    if (long) { long = false; return; } const b = e.target.closest('button'); if (!b) { if (e.target === $('shade')) back(); return; } since = -1e4;
+    if (moving) { const to = +b.dataset.i; if (HOME[0].el.contains(b)) { const j = Math.min(to, HOMEAPPS.length - 1); HOMEAPPS.splice(HOMEAPPS.indexOf(moving), 1); HOMEAPPS.splice(j, 0, moving); row().c = j; } return ok(); } // pick up with a long press, then tap the new place
+    if (zone === 'menu') menuAt = +b.dataset.i; else if (zone !== 'open') { const t = [$('t0'), $('t1'), $('wifi')].indexOf(b); if (t >= 0) { tidy(); zone = 'top'; topAt = t; if (t < 2) { setTab(t); return mark(); } } else { zone = 'rows'; go(b); mark(); } }
+    since = -1e4; ok();
+  });
+  hf.on('voice', (t) => { const w = t.toLowerCase().replace(/^(go to|open|play|watch|start)\s+/, '').trim(), f = [...APPS, ...cw, ...tips].find((x) => x.t.toLowerCase() === w); moving = null; tidy(); if (w === 'home') { zone = 'rows'; return back(); } if (w === 'all apps' || w === 'apps') { zone = 'rows'; setTab(1); return mark(); } if (f) return open(f); hf.announce(`Nothing here is called ${w}`); });
+  addEventListener('resize', () => mark(true));
+
+  draw();
+  if (hf.preview) { HOME[0].c = 1; let n = 0; const loop = ['Right', 'Right', 'Down', 'Right', 'Left', 'Down', 'Right', 'Up', 'Up', 'Left', 'Left']; if (!hf.reducedMotion) setInterval(() => { if (!hf.paused) move('Arrow' + loop[n++ % loop.length]); }, 1200); }
+  mark(true);
+})();
+</script>
+</body>
+</html>

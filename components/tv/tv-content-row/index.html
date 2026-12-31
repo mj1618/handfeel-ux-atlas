@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV content row with cards</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; }
+  /* The switch between the three ways is for this demo. It is not part of the row. */
+  .way { position: fixed; z-index: 3; top: 24px; right: 64px; display: flex; align-items: center; gap: 6px; font-size: 24px; color: var(--text-muted); }
+  .way span { margin-right: 10px; }
+  .way button { height: 52px; padding: 0 20px; border: 0; border-radius: 10px; background: none; color: var(--text-muted); cursor: pointer; }
+  .way [aria-checked=true] { background: var(--surface-2); color: var(--text); font-weight: 650; }
+  .way button:focus { outline: 5px solid var(--accent); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tcr { position: fixed; inset: 0; overflow: hidden; background: var(--bg); font-size: 24px; line-height: 30px; user-select: none; -webkit-user-select: none; }
+  .tcr button { font: inherit; color: inherit; border: 0; background: none; padding: 0; text-align: left; cursor: pointer; }
+  .tcr [hidden] { display: none !important; }
+  .tcr h1 { position: absolute; left: 64px; top: 26px; margin: 0; font-family: var(--font-display); font-size: 40px; line-height: 48px; letter-spacing: -.02em; }
+  .tcr-page { position: absolute; inset: 96px 0 0; overflow: hidden auto; scrollbar-width: none; padding-bottom: 220px; }
+  .tcr-head { display: flex; align-items: baseline; gap: 18px; height: 36px; margin: 0 64px; padding-top: 4px; }
+  .tcr-head h2 { margin: 0; font-size: 28px; line-height: 34px; font-weight: 650; color: var(--text-muted); }
+  .tcr-row.is-here h2 { color: var(--text); }
+  .tcr-head span { color: var(--text-muted); font-variant-numeric: tabular-nums; } .tcr-head span:last-child { margin-left: auto; }
+  .tcr-row:not(.is-here) .tcr-head span { visibility: hidden; }
+
+  /* The row scrolls by itself, so a finger or a trackpad works too. The padding leaves room for the ring. */
+  .tcr-line { display: flex; gap: 24px; margin: 0; padding: 22px 64px 0; list-style: none; overflow: auto hidden; scrollbar-width: none; }
+  .tcr-page::-webkit-scrollbar, .tcr-line::-webkit-scrollbar { display: none; }
+  .tcr-line li { flex: none; }
+
+  /* The card: picture, name and progress are one button and take the ring together. */
+  .tcr-card { position: relative; display: block; width: var(--w); }
+  .tcr-card:focus { outline: none; }
+  .tcr-pic { position: relative; display: block; width: var(--w); height: var(--h); border-radius: 10px; overflow: hidden; background: var(--surface-2); transition: transform var(--dur-2) var(--ease-out); }
+  .tcr-pic svg { display: block; width: 100%; height: 100%; }
+  .is-cur > .tcr-pic { transform: scale(1.05); outline: 6px solid var(--accent); outline-offset: 4px; }
+  .tcr-text { display: block; padding-top: 14px; } .tcr-text b, .tcr-text i { display: block; font-style: normal; overflow: hidden; }
+  .tcr-text b { font-weight: 600; white-space: nowrap; text-overflow: ellipsis; } .tcr-text i { color: var(--text-muted); white-space: nowrap; }
+  .is-cur > .tcr-text { padding-top: 20px; } .is-cur > .tcr-text b { font-weight: 700; }
+  .tcr-bar { position: absolute; left: 12px; right: 12px; bottom: 12px; height: 10px; padding: 2px; border-radius: 5px; background: var(--bg); }
+  .tcr-bar::before { content: ""; display: block; width: calc(var(--p) * 1%); min-width: 6px; height: 100%; border-radius: 3px; background: var(--accent); }
+  .tcr-gone { display: grid !important; place-content: center; padding: 12px; text-align: center; border: 3px dashed var(--border); background: var(--surface); }
+
+  .is-wide { --w: 268px; --h: 151px; } .is-wide .tcr-line { height: 314px; }
+  .is-wide .is-cur b { white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+  /* Poster: the name is part of the picture. Name and facts come out below when the ring is on it. */
+  .is-poster { --w: 178px; --h: 267px; } .is-poster .tcr-line { height: 392px; }
+  .is-poster .tcr-pic svg { height: 68%; }
+  .tcr-print { position: absolute; inset: 66% 0 0; display: grid; place-content: center; padding: 0 10px; text-align: center; background: var(--surface); font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 26px; }
+  .tcr-print span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
+  .is-poster .tcr-text { visibility: hidden; width: max-content; } .is-poster .is-cur .tcr-text { visibility: visible; }
+  .is-poster .tcr-text b { overflow: visible; }
+  .is-poster .is-flip .tcr-text { position: relative; left: 100%; transform: translateX(-100%); text-align: right; }
+  /* Round for people. No photo: the first letters. */
+  .is-round { --w: 168px; --h: 168px; } .is-round .tcr-line { height: 306px; } .is-round .tcr-pic { border-radius: 50%; } .is-round .tcr-text { text-align: center; }
+  .is-round .tcr-text b { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .tcr-ini { display: grid; place-content: center; height: 100%; font-size: 56px; font-weight: 650; color: var(--text); }
+  /* Name on the picture. The shade under it is what makes it readable. */
+  .is-over { --w: 352px; --h: 198px; } .is-over .tcr-line { height: 256px; }
+  .is-over .tcr-pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 18%, color-mix(in srgb, var(--bg) 92%, transparent) 56%, var(--bg)); }
+  .is-over .tcr-text { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 14px; padding: 0 !important; }
+
+  .tcr-msg { display: flex; align-items: center; gap: 28px; margin: 18px 64px 0; min-height: 151px; } .tcr-msg p { margin: 0; max-width: 640px; color: var(--text-muted); } .tcr-msg b { display: block; color: var(--text); font-size: 28px; line-height: 36px; }
+  .tcr .tcr-btn { min-height: 68px; padding: 0 32px; border-radius: 12px; background: var(--surface-2); font-weight: 650; white-space: nowrap; }
+  .tcr-btn:focus { outline: none; } .tcr .tcr-btn.is-cur { background: var(--accent); color: var(--on-accent); outline: 6px solid var(--accent); outline-offset: 4px; }
+  .tcr-wait .tcr-pic { background: var(--surface-2); }
+
+  .tcr-shade { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; background: rgb(0 0 0 / .6); }
+  .tcr-menu { width: 560px; padding: 32px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); display: grid; gap: 18px; } .tcr-menu h2 { margin: 0 0 6px; font-size: 30px; line-height: 38px; overflow-wrap: anywhere; }
+  .tcr-play { position: absolute; inset: 0; z-index: 6; background: var(--bg); } .tcr-play > svg { width: 100%; height: 100%; }
+  .tcr-play div { position: absolute; left: 64px; right: 64px; bottom: 44px; padding: 24px 30px; border-radius: 16px; background: var(--surface); } .tcr-play h2 { margin: 0; font-size: 36px; line-height: 44px; } .tcr-play p { margin: 6px 0 0; color: var(--text-muted); }
+  .tcr-play .tcr-bar { position: static; display: block; margin-top: 16px; background: var(--surface-2); }
+  .tcr-play .tcr-btn { position: absolute; left: 64px; top: 40px; background: var(--surface); } .tcr-play .tcr-btn.is-cur { background: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .tcr * { transition: none !important; } }
+</style>
+<main class="tcr" id="tcr">
+  <h1>Films</h1>
+  <div class="tcr-page" id="page"></div>
+  <div class="tcr-shade" id="shade" hidden><div class="tcr-menu" id="menu" role="dialog" aria-modal="true" aria-labelledby="menu-t"></div></div>
+  <section class="tcr-play" id="play" aria-label="Playing" hidden></section>
+</main>
+<!-- handfeel:component:end -->
+<div class="way" id="way" role="radiogroup" aria-label="How the ring moves"><span aria-hidden="true">The ring</span></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), PAD = 64;
+
+  /* ---- pictures: 300 x 300, the subject in the middle, so that the same drawing fits a wide and a tall card ---- */
+  const tone = (n, p, to) => `style="fill:color-mix(in oklab,var(--c${n}) ${p}%,${to})"`, rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  const SCENE = [
+    (l, m, d) => `<circle cx="190" cy="118" r="34" ${l}/><path d="M0 190q80-60 160-20t140-30v160H0z" ${m}/><path d="M0 226q90-40 170-6t130-14v94H0z" ${d}/>`,
+    (l, m, d) => rep(7, (i) => `<path d="M${i * 44 - 4} ${120 + (i * 37) % 60}h38v190h-38z" ${i % 2 ? m : d}/>` + rep(3, (k) => `<path d="M${i * 44 + 8} ${140 + (i * 37) % 60 + k * 24}h12v10h-12z" ${l}/>`)),
+    (l, m, d) => `<circle cx="104" cy="112" r="24" ${l}/><path d="M0 188h300v112H0z" ${m}/><path d="M96 184h118l-22 28h-74z" ${d}/><path d="M152 92v86h-48zM160 104v74h38z" ${l}/>`,
+    (l, m, d) => `<path d="M0 206h300v94H0z" ${m}/><path d="M50 126h176q26 26 30 70H50z" ${d}/>${rep(4, (i) => `<path d="M${64 + i * 40} 142h26v22h-26z" ${l}/>`)}${rep(3, (i) => `<circle cx="${84 + i * 62}" cy="200" r="12" ${l}/>`)}`,
+    (l, m, d) => `<path d="M0 204h300v96H0z" ${l}/><path d="M92 146l58-52 58 52v68H92z" ${d}/><path d="M134 160h32v32h-32z" ${l}/><path d="M34 208l24-70 24 70zM222 208l22-60 22 60z" ${m}/>`,
+    (l, m, d) => `<circle cx="150" cy="126" r="46" ${l}/>` + rep(6, (i) => `<path d="M${i * 54 - 20} 300l${34} -${150 + (i % 3) * 22} 34 ${150 + (i % 3) * 22}z" ${i % 2 ? d : m}/>`),
+    (l, m, d) => `<path d="M0 156l90-54 70 40 60-50 80 62v146H0z" ${m}/><path d="M0 168h300v132H0z" ${d}/><path d="M144 168h12l64 132H80z" ${l}/>`,
+    (l, m, d) => `<path d="M160 98L300 60v80z" ${l}/><path d="M0 214h300v86H0z" ${m}/><path d="M134 104h32l12 120h-56z" ${d}/><path d="M132 84h36v22h-36z" ${l}/>`,
+    (l, m, d) => `<circle cx="112" cy="136" r="34" ${l}/><path d="M56 300q0-116 56-116t56 116z" ${m}/><circle cx="188" cy="126" r="34" ${m}/><path d="M130 300q2-126 58-126t58 126z" ${d}/>`,
+  ];
+  const pic = (i) => { const n = 1 + i % 6; return `<svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h300v300H0z" ${tone(n, 62, '#fff')}/>${SCENE[i % 9](tone(n, 16, '#fff'), tone(1 + (i + 1) % 6, 78, '#333'), tone(n, 42, '#111'))}</svg>`; };
+  const face = (i) => { const n = 1 + i % 6; return `<svg viewBox="0 0 168 168" aria-hidden="true"><path d="M0 0h168v168H0z" ${tone(n, 40, '#fff')}/><path d="${i % 2 ? 'M44 132V74a40 42 0 0 1 80 0v58z' : 'M46 82a38 42 0 0 1 76 0z'}" ${tone(1 + (i + 2) % 6, 40, '#1a1a1a')}/><circle cx="84" cy="82" r="31" style="fill:${['#e8b893', '#8a5a3c', '#f2cfb0', '#c98e64'][i % 4]}"/><path d="M26 168q4-48 58-48t58 48z" ${tone(1 + (i + 3) % 6, 70, '#333')}/></svg>`; };
+
+  /* ---- content ---- */
+  const film = (id, t, year, min, at) => ({ id, t, year, min, at });
+  const cw = [film(3, 'Night Train', 2024, 104, 61), film(4, 'The Winter House', 2023, 96, 22), film(8, 'Two Brothers', 2025, 118, 97), film(1, 'City of Bridges', 2022, 88, 40), film(7, 'The Lighthouse Keeper’s Daughter and the Winter Storm of 1953', 2021, 131, 12), film(5, 'Into the Forest', 2024, 92, 70), film(6, 'Open Road', 2020, 99, 9)];
+  const fresh = ['The Last Ferry', 'High Ground', 'Coast Road', 'Snow in April', 'Lost Luggage', 'A Quiet Street', 'The Neighbours', 'The Long Way Home', 'Dinner at Eight', 'Donaudampfschifffahrt', 'Summer in the Hills', 'Second Chance'].map((t, i) => film(i * 7 + 2, t, 2026 - i % 2, 86 + (i * 13) % 50, 0));
+  const people = ['Ana Costa', 'Daniel Okafor', 'Mei Tanaka', 'Tom Whitfield', 'Priya Nair', 'Lucas Berg', 'Grace Mbeki', 'Oliver Stone-Hughes', 'Sofia Marino'].map((t, i) => ({ id: i, t, none: i === 3, films: 2 + i % 4 }));
+  const live = [['Evening News', 'until 7:30 pm'], ['Rovers v United', 'until 9:00 pm'], ['Cooking with Marta', 'until 8:00 pm'], ['World Weather', 'until 7:45 pm'], ['Quiz Night', 'until 8:15 pm']].map(([t, sub], i) => ({ id: i * 4 + 1, t, sub, live: true }));
+  const all = []; for (const a of ['A Little', 'After the', 'Beyond the', 'Every', 'Finding the', 'Golden', 'Hidden', 'Last', 'Lost', 'Midnight', 'My', 'Northern', 'Old', 'One', 'Red', 'Silent', 'Summer', 'The', 'Under the', 'Winter']) for (const b of ['Bridge', 'City', 'Garden', 'Harbour', 'House', 'Island', 'Letter', 'Road', 'Storm', 'Train']) all.push(film(all.length * 7 + 5, `${a} ${b}`, 1998 + (all.length * 11) % 28, 80 + (all.length * 17) % 60, 0));
+  const ROWS = [
+    { name: 'Continue watching', kind: 'wide', items: cw, menu: true },
+    { name: 'New films', kind: 'poster', items: fresh },
+    { name: 'Actors', kind: 'round', items: people },
+    { name: 'On now', kind: 'over', items: live, state: 'idle', fails: true },
+    { name: 'All films, A to Z', kind: 'poster', items: all, state: 'idle' },
+  ];
+  const WAYS = [['stay', 'Stays at the left'], ['move', 'Moves along'], ['round', 'Goes round']];
+
+  /* ---- state ---- */
+  let way = 'stay', r = 0, zone = 'rows', menuAt = 0, since = -1e4, playing = null; // zone: rows | way | menu | play
+  const row = () => ROWS[r], ready = (x) => !x.state || x.state === 'ready', len = (x) => (ready(x) ? x.items.length : 0);
+  ROWS.forEach((x) => { x.c = 0; });
+  const left = (f) => `${f.min - f.at} min left`;
+  const says = (x, f, i) => [f.t, x.kind === 'round' ? `${f.films} films` : f.live ? `live, ${f.sub}` : f.at ? left(f) : `${f.year}, ${f.min} minutes`, `${i + 1} of ${x.items.length}`].join(', ');
+  function card(x, f, i) {
+    const b = `<button type="button" class="tcr-card" tabindex="-1" data-i="${i}" aria-label="${esc(f.gone ? `${f.t} taken off. Press OK to put it back` : says(x, f, i))}">`;
+    if (f.gone) return `<li>${b}<span class="tcr-pic tcr-gone">Taken off.<br>OK puts it back</span></button></li>`;
+    const text = (t, s) => `<span class="tcr-text"><b>${esc(t)}</b><i>${s}</i></span>`;
+    if (x.kind === 'round') return `<li>${b}<span class="tcr-pic">${f.none ? `<span class="tcr-ini">${f.t.split(' ').map((w) => w[0]).join('')}</span>` : face(f.id)}</span>${text(f.t, '')}</button></li>`;
+    if (x.kind === 'poster') return `<li>${b}<span class="tcr-pic">${pic(f.id)}<span class="tcr-print"><span>${esc(f.t)}</span></span></span>${text(f.t, `${f.year} · ${f.min} min`)}</button></li>`;
+    return `<li>${b}<span class="tcr-pic">${pic(f.id)}${f.at ? `<span class="tcr-bar" style="--p:${f.at / f.min * 100}"></span>` : ''}</span>${text(f.t, f.live ? f.sub : left(f))}</button></li>`;
+  }
+  const msg = (t, s, b) => `<div class="tcr-msg"><p><b>${t}</b>${s}</p><button type="button" class="tcr-btn" tabindex="-1" data-i="0">${b}</button></div>`;
+  function fill(x) { // the inside of one row. Its height is the same in every state, so nothing below it jumps
+    const wait = x.state === 'idle' || x.state === 'loading';
+    x.body.innerHTML = wait ? `<ul class="tcr-line tcr-wait" aria-label="Loading">${rep(8, () => '<li><span class="tcr-card"><span class="tcr-pic"></span></span></li>')}</ul>`
+      : x.state === 'error' ? `<div class="tcr-line">${msg('“On now” did not load', 'The other rows still work.', 'Try again')}</div>`
+      : x.items.length ? `<ul class="tcr-line">${x.items.map((f, i) => card(x, f, i)).join('')}</ul>`
+      : `<div class="tcr-line">${msg('Nothing to continue', 'A film you stop halfway waits for you here.', 'Choose a new film')}</div>`;
+    x.line = x.body.firstElementChild; if (x.line.tagName === 'DIV') { x.line.style.padding = 0; x.line.style.display = 'block'; }
+  }
+  $('page').innerHTML = ROWS.map((x, i) => `<section class="tcr-row is-${x.kind}" aria-labelledby="h${i}"><div class="tcr-head"><h2 id="h${i}">${x.name}</h2><span></span><span></span></div><div></div></section>`).join('');
+  ROWS.forEach((x, i) => { x.el = $('page').children[i]; x.body = x.el.lastElementChild; fill(x); });
+  $('way').insertAdjacentHTML('beforeend', WAYS.map(([k, t]) => `<button type="button" role="radio" data-way="${k}">${t}</button>`).join(''));
+
+  /* ---- movement: one eased number per scroller, so a held button runs instead of stuttering ---- */
+  const run = new Map(); let raf = 0;
+  function glide(el, prop, to, now) {
+    if (now || hf.reducedMotion) { run.delete(el); el[prop] = to; return; }
+    run.set(el, { prop, to, at: el[prop] }); if (!raf) raf = requestAnimationFrame(step);
+  }
+  function step() { raf = 0; run.forEach((g, el) => { g.at += (g.to - g.at) * .24; if (Math.abs(g.to - g.at) < .6) { g.at = g.to; run.delete(el); } el[g.prop] = g.at; }); if (run.size) raf = requestAnimationFrame(step); }
+  addEventListener('pointerdown', () => run.clear(), true); addEventListener('wheel', () => run.clear(), { capture: true, passive: true });
+
+  function follow(x, now) { // where the row has to be, so that the card with the ring is in view
+    const n = x.line.children[x.c]; if (!n || !len(x)) return;
+    const w = x.line.clientWidth, a = n.offsetLeft - PAD, max = x.line.scrollWidth - w, cur = run.get(x.line)?.to ?? x.line.scrollLeft;
+    const to = way === 'move' ? clamp(cur, a + PAD + n.offsetWidth + PAD - w, a) : a;
+    glide(x.line, 'scrollLeft', clamp(to, 0, max), now); n.firstElementChild.classList.toggle('is-flip', n.offsetLeft - clamp(to, 0, max) > w * .6);
+  }
+  function current() {
+    if (zone === 'menu') return $('menu').querySelectorAll('button')[menuAt];
+    if (zone === 'play') return $('play').querySelector('button');
+    if (zone === 'way') return $('way').querySelector('[aria-checked=true]');
+    const x = row(); return len(x) ? x.line.children[x.c].firstElementChild : x.body.querySelector('button, .tcr-card'); // while a row loads the ring waits on its first empty card
+  }
+  function mark(now) {
+    const x = row(); x.c = clamp(x.c, 0, Math.max(0, len(x) - 1));
+    document.querySelectorAll('.is-cur').forEach((n) => { n.classList.remove('is-cur'); if (!n.dataset.way) n.tabIndex = -1; });
+    [...$('way').querySelectorAll('button')].forEach((b) => { const on = b.dataset.way === way; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+    $('shade').hidden = zone !== 'menu'; $('play').hidden = zone !== 'play'; $('page').inert = $('way').inert = zone === 'menu' || zone === 'play'; $('way').style.visibility = zone === 'play' || zone === 'menu' ? 'hidden' : '';
+    ROWS.forEach((y, i) => y.el.classList.toggle('is-here', i === r && zone !== 'way'));
+    const [, a, b] = x.el.firstElementChild.children; a.textContent = len(x) > 1 ? `${x.c + 1} of ${len(x)}` : ''; b.textContent = x.menu && len(x) && !x.items[x.c].gone ? 'Hold OK for more' : '';
+    if (zone === 'rows') { glide($('page'), 'scrollTop', clamp(x.el.offsetTop, 0, $('page').scrollHeight - $('page').clientHeight), now); follow(x, now); }
+    load(r); load(r + 1);
+    const f = current(); if (!f) return; f.classList.add('is-cur'); f.tabIndex = 0; if (!hf.preview) f.focus({ preventScroll: true });
+  }
+  function load(i) { // a row is fetched when the ring is one row away from it
+    const x = ROWS[i]; if (!x || (x.state !== 'idle')) return; x.state = 'loading'; fill(x); if (i === r) mark();
+    setTimeout(() => { x.state = x.fails ? 'error' : 'ready'; x.fails = false; fill(x); if (i === r) { mark(true); hf.announce(x.state === 'error' ? 'On now did not load' : `${x.name} loaded`); } }, 1100);
+  }
+  function tidy() { // a card that was taken off leaves once the ring moves on
+    let hit = 0; ROWS.forEach((x) => { const i = x.items.findIndex((f) => f.gone); if (i < 0) return; x.items.splice(i, 1); hit = 1; const s = x.line.scrollLeft; fill(x); x.line.scrollLeft = s; }); return hit;
+  }
+
+  /* ---- what the buttons of the remote do ---- */
+  function move(k, held) {
+    since = -1e4;
+    if (zone === 'play') return;
+    if (zone === 'menu') { menuAt = clamp(menuAt + (k === 'ArrowDown') - (k === 'ArrowUp'), 0, $('menu').querySelectorAll('button').length - 1); return mark(); }
+    if (zone === 'way') { const i = WAYS.findIndex((w) => w[0] === way); if (k === 'ArrowDown') zone = 'rows'; else way = WAYS[clamp(i + (k === 'ArrowRight') - (k === 'ArrowLeft'), 0, 2)][0]; return mark(); }
+    const x = row(), gone = tidy(), n = len(x);
+    if (k === 'ArrowUp') { if (r) r--; else if (!held) zone = 'way'; }
+    if (k === 'ArrowDown') r = Math.min(ROWS.length - 1, r + 1);
+    if (k === 'ArrowRight' && !gone) x.c = x.c < n - 1 ? x.c + 1 : way === 'round' && !held && n > 1 ? 0 : x.c; // a held button stops at the end, so nobody runs in circles
+    if (k === 'ArrowLeft') x.c = x.c > 0 ? x.c - 1 : way === 'round' && !held && n > 1 ? n - 1 : x.c;
+    mark();
+  }
+  function back() {
+    since = -1e4;
+    if (zone === 'play') return stop();
+    if (zone === 'menu' || zone === 'way') { zone = 'rows'; return mark(); }
+    tidy(); if (row().c && len(row())) row().c = 0; else r = 0; mark();
+  }
+  function ok() {
+    const now = performance.now(); if (now - since < 400) return; since = now; // the second half of a double press must not hit what has just appeared
+    if (zone === 'way') { zone = 'rows'; return mark(); }
+    if (zone === 'play') return stop();
+    const x = row();
+    if (zone === 'menu') { const f = x.items[x.c]; if (menuAt === 2) { f.gone = true; zone = 'rows'; const s = x.line.scrollLeft; fill(x); x.line.scrollLeft = s; hf.announce(`${f.t} taken off. Press OK to put it back.`); return mark(); } if (menuAt) f.at = 1; return play(f); }
+    if (x.state === 'error') { x.state = 'idle'; load(r); return; }
+    if (!ready(x)) return;
+    if (!x.items.length) { r = 1; return mark(); }
+    const f = x.items[x.c]; if (f.gone) { f.gone = false; const s = x.line.scrollLeft; fill(x); x.line.scrollLeft = s; return mark(); }
+    play(f);
+  }
+  function menu() {
+    const x = row(), f = x.items[x.c]; if (zone !== 'rows' || !x.menu || !f || f.gone) return false;
+    menuAt = 0; zone = 'menu'; since = performance.now(); $('menu').innerHTML = `<h2 id="menu-t">${esc(f.t)}</h2>` + [`Go on, ${left(f)}`, 'Start from the beginning', 'Take off this row'].map((t, i) => `<button type="button" class="tcr-btn" data-i="${i}">${t}</button>`).join(''); mark(); return true;
+  }
+  function play(f) {
+    playing = f; zone = 'play'; const who = row().kind === 'round';
+    $('play').innerHTML = `${who && f.none ? '' : who ? face(f.id) : pic(f.id)}<button type="button" class="tcr-btn">Back to the row</button><div><h2>${esc(f.t)}</h2><p>${who ? `${f.films} films with ${esc(f.t)}` : f.live ? `Live, ${f.sub}` : f.at > 1 ? `Playing. ${left(f)}` : `Playing from the start. ${f.min} minutes`}</p>${who || f.live ? '' : `<span class="tcr-bar" style="--p:${f.at / f.min * 100}"></span>`}</div>`; mark();
+  }
+  function stop() { // you come back to the card you left, and what you began is first in Continue watching
+    const f = playing; zone = 'rows'; playing = null;
+    if (f.min) { f.at = Math.min(f.min - 1, f.at + 4); const i = cw.indexOf(f); if (i >= 0) cw.splice(i, 1); cw.unshift(f); ROWS[0].c = 0; fill(ROWS[0]); if (r) follow(ROWS[0], true); }
+    mark(true);
+  }
+
+  /* ---- input ---- */
+  let hold = 0, long = false;
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^Arrow/.test(e.key)) { e.preventDefault(); move(e.key, e.repeat); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (e.repeat || hold) return; long = false; if (zone === 'rows' && row().menu && len(row())) hold = setTimeout(() => { hold = 0; long = menu(); }, 550); else { long = true; ok(); } }
+    else if (e.key === 'ContextMenu') { e.preventDefault(); menu(); }
+    else if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); if (!e.repeat) back(); }
+  });
+  addEventListener('keyup', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); if (hold && !long) { clearTimeout(hold); hold = 0; ok(); } });
+  let press = 0, down = null;
+  const at = (n) => { const b = n.closest?.('button'); if (!b) return null; const i = ROWS.findIndex((x) => x.el.contains(b)); return { b, i }; };
+  const go = (p) => { if (p.i < 0) return; if (p.i !== r || +p.b.dataset.i !== row().c) { const f = ROWS[p.i].items[+p.b.dataset.i]; tidy(); r = p.i; row().c = Math.max(0, len(row()) ? row().items.indexOf(f) : 0); } };
+  $('tcr').addEventListener('pointerdown', (e) => { long = false; down = [e.clientX, e.clientY]; const p = at(e.target); if (p && p.i === 0 && (zone === 'rows' || zone === 'way')) press = setTimeout(() => { zone = 'rows'; go(p); long = menu(); }, 550); });
+  addEventListener('pointermove', (e) => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 10) clearTimeout(press); });
+  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { clearTimeout(press); down = null; });
+  $('tcr').addEventListener('mousedown', (e) => e.preventDefault()); // the ring decides where the focus is, not the mouse
+  addEventListener('contextmenu', (e) => e.preventDefault());
+  document.addEventListener('click', (e) => {
+    if (long) { long = false; return; } const w = e.target.closest('[data-way]'); if (w) { way = w.dataset.way; zone = 'way'; return mark(); }
+    const p = at(e.target); if (!p) { if (e.target === $('shade')) back(); return; }
+    if (zone === 'menu') menuAt = +p.b.dataset.i; else if (zone !== 'play') { zone = 'rows'; go(p); mark(); }
+    since = -1e4; ok();
+  });
+  hf.on('voice', (t) => { const w = t.toLowerCase().replace(/^(go to|open|play|show me|show|find)\s+/, '').trim(); if (zone !== 'rows') zone = 'rows'; tidy(); const i = ROWS.findIndex((x) => x.name.toLowerCase().startsWith(w)); if (i >= 0) { r = i; return mark(); } for (let k = 0; k < ROWS.length; k++) { const c = ready(ROWS[k]) ? ROWS[k].items.findIndex((f) => f.t.toLowerCase() === w) : -1; if (c >= 0) { r = k; ROWS[k].c = c; return mark(); } } hf.announce(`Nothing here is called ${w}`); });
+  addEventListener('resize', () => mark(true));
+
+  if (hf.preview) {
+    $('way').hidden = true; $('way').style.display = 'none'; ROWS[0].c = 1; let n = 0; const loop = ['Right', 'Right', 'Down', 'Right', 'Right', 'Right', 'Up', 'Left', 'Left'];
+    if (!hf.reducedMotion) setInterval(() => { if (!hf.paused) move('Arrow' + loop[n++ % loop.length]); }, 1100);
+  }
+  mark(true);
+})();
+</script>
+</body>
+</html>

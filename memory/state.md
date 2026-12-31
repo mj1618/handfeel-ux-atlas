@@ -1,9 +1,9 @@
 # State
 
-As of 2026-12-31. **Nothing is half finished.** 458 web types with 3,247 options and 301 device components are built. Three waves were built that day: 34 types with 54 options from pieces rated 40 to 49, 18 types from pieces rated 37 to 39, and 64 options that are new ways of common pieces, found in rounds 6 and 7 of the map. None of it is reviewed.
+As of 2026-12-31. **Nothing is half finished.** 458 web types with 3,247 options and 325 device components are built. Four waves were built that day: 34 types with 54 options from pieces rated 40 to 49, 18 types from pieces rated 37 to 39, and 64 options that are new ways of common pieces, found in rounds 6 and 7 of the map, and 24 device components for watch, TV, car, kiosk, terminal and phone. None of it is reviewed.
 
 **Where the work stands**
-- **Mapping** is done as far as it pays (`map/README.md`). **Building** covers every piece rated 50 or more, bar three on purpose, and nearly all web pieces rated 40 to 49. **Reviewing** has to be done again: see the next point.
+- **Mapping** is done as far as it pays (`map/README.md`). **Building** covers every piece rated 50 or more, bar three on purpose, and nearly all pieces rated 40 to 49. **Reviewing** has to be done again: see the next point.
 - **The review method changed on 2026-12-30.** Judge as a person, not as a bot: `skills/handfeel-ux-atlas/references/people.md`, `docs/REVIEWING.md`, `scripts/glance.mjs`. No type has been reviewed that way yet, so the first few are also a test of the method: look at what comes back before you start many. 209 types have an older review (`node scripts/status.mjs --again`), 197 none.
 - **What comes next** is in [next.md](next.md).
 

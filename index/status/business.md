@@ -85,7 +85,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Tax return preparation `tax-return-preparation` | screen | 48 | built | `tax-returns` | 5 of 5 | Official boxes filled from the books, drill in, lodge |
 | Team absence calendar `team-absence-calendar` | screen | 48 | reviewed | `leave` | 2 of 2 | Absences of a team |
 | Test result explained `test-result-explained` | page | 48 | reviewed | `health-record-pages` | 1 of 1 | One result, what is normal and what next |
-| Medicine reminder and schedule `medicine-reminder-and-schedule` | component | 47 | mapped |  | 0 of 5 | Tells which medicine now, and records taken, skipped or later |
+| Medicine reminder and schedule `medicine-reminder-and-schedule` | component | 47 | built | `medicine-reminder` | 0 of 6 | Tells which medicine now, and records taken, skipped or later |
 | Notes on a record `notes-on-a-record` | component | 47 | reviewed | `timelines` | 1 of 3 | Adds and tags notes on a record |
 | Team budget and spending limits `team-budget-and-spending-limits` | component | 47 | built | `budgets-forecasts` | 2 of 2 | Shows who looks after a budget, what is left and how to ask for more |
 | Bank accounts and feeds list `bank-accounts-and-feeds-list` | screen | 46 | built | `chart-of-accounts` | 1 of 1 | Linked accounts with balance, last update and a way to reconnect |
@@ -169,7 +169,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | SMS composer `sms-composer` | screen | 40 | built | `post-composers` | 1 of 1 | Letters count, parts, cost |
 | Tenant repair request `tenant-repair-request` | flow | 40 | reviewed | `property-screen` `help-centres` | 2 of 7 | Tenant reports a fault with photo and access times |
 | Video doctor visit `video-doctor-visit` | flow | 40 | built | `patient-forms` | 2 of 3 | Wait room, device check, call, notes beside |
-| Workout session screen `workout-session-screen` | screen | 40 | mapped |  | 0 of 6 | Big live numbers during exercise, paged by swipe |
+| Workout session screen `workout-session-screen` | screen | 40 | built | `workout-session-screen` | 0 of 7 | Big live numbers during exercise, paged by swipe |
 | Candidate profile `candidate-profile` | page | 39 | mapped |  | 0 of 0 | CV, scores and notes |
 | Contract page `contract-page` | page | 39 | built | `contracts` | 2 of 2 | Clauses, parties and signatures |
 | Contracts list `contracts-list` | page | 39 | built | `contracts` | 3 of 3 | Contracts with dates and state |

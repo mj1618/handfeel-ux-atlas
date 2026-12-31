@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car dashboard home</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--surface-2); }
+  .stage { flex: 1; min-height: 0; display: grid; place-items: center; container-type: size; }
+  .stage > * { width: 100%; height: 100%; }
+  .stage[data-w=wide] > * { height: min(100%, max(320px, 37.5cqw)); }
+  .stage[data-w=tall] > * { width: min(100%, max(390px, 75cqh)); }
+  .sizes { flex: none; display: flex; justify-content: center; align-items: center; background: var(--surface-2); border-top: 1px solid var(--border); color: var(--text-muted); font: 600 18px/22px var(--font-ui); }
+  .sizes button { min-width: 116px; min-height: 60px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .sizes button[aria-pressed=true] { color: var(--text); box-shadow: inset 0 4px var(--text); background: var(--surface); }
+  .sizes button:focus-visible { outline-offset: -5px; }
+  html[data-preview] .sizes { display: none; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<!-- handfeel:component:start -->
+<style>
+  .cdh { position: relative; container: cdh / size; overflow: hidden; background: var(--bg); color: var(--text); font: 22px/28px var(--font-ui); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .cdh [hidden] { display: none !important; }
+  .cdh button { border: 0; margin: 0; padding: 0; background: none; font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .cdh button:focus-visible { outline: 5px solid var(--text); outline-offset: 3px; }
+  .cdh svg { fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  /* Three cards: the map gets the most room, what is playing and what is next share the rest. */
+  .cdh-grid { position: absolute; inset: 0; display: grid; gap: 14px; padding: 14px; grid-template: minmax(0, 1fr) minmax(0, 1fr) / minmax(0, 1.62fr) minmax(0, 1fr); grid-template-areas: "map now" "map day"; }
+  .cdh-card { position: relative; min-width: 0; min-height: 0; border-radius: 26px; overflow: hidden; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+  .cdh-map { grid-area: map; } .cdh-now { grid-area: now; } .cdh-day { grid-area: day; }
+  .cdh-open { position: absolute; inset: 0; width: 100%; border-radius: 26px; } .cdh .cdh-open:focus-visible { outline-offset: -5px; }
+  .cdh-open svg { position: absolute; right: 14px; top: 14px; width: 28px; height: 28px; color: var(--text-muted); } .cdh-map .cdh-open svg { width: 56px; height: 56px; padding: 14px; border-radius: 16px; background: var(--surface); color: var(--text); }
+  .cdh-body { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 18px; pointer-events: none; } .cdh-body button { pointer-events: auto; }
+  .cdh h2 { margin: 0; font-size: 28px; line-height: 33px; font-weight: 700; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; } .cdh p { margin: 2px 0 0; color: var(--text-muted); overflow-wrap: anywhere; }
+  .cdh-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cdh-turn { position: absolute; left: 14px; top: 14px; display: flex; align-items: center; gap: 14px; max-width: calc(100% - 28px); padding: 12px 26px 12px 14px; border-radius: 20px; background: var(--accent); color: var(--on-accent); pointer-events: none; } .cdh-turn svg { width: 72px; height: 72px; stroke-width: 2.7; }
+  .cdh-turn b { display: block; font-size: 46px; line-height: 48px; font-weight: 750; letter-spacing: -.02em; white-space: nowrap; } .cdh-turn span { font-size: 25px; font-weight: 600; }
+  .cdh-eta { position: absolute; left: 14px; bottom: 14px; padding: 12px 20px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); font-size: 28px; line-height: 34px; font-weight: 700; pointer-events: none; }
+  .cdh-top { display: flex; align-items: center; gap: 16px; min-width: 0; } .cdh-now .cdh-top { padding-right: 30px; } .cdh-grid:not([data-open]) .cdh-day h2 { -webkit-line-clamp: 1; } .cdh-top > div { min-width: 0; }
+  .cdh-art { width: 84px; height: 84px; border-radius: 16px; overflow: hidden; flex: none; } .cdh-art svg { width: 100%; height: 100%; display: block; stroke: none; }
+  .cdh-ctl { display: grid; grid-template-columns: 1.5fr 1fr; gap: 12px; } .cdh-ctl button, .cdh .cdh-main { min-height: 84px; border-radius: 20px; background: var(--surface-2); display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 26px; font-weight: 700; } .cdh-ctl svg, .cdh-main svg { width: 48px; height: 48px; }
+  .cdh-ctl .cdh-play { background: var(--text); color: var(--bg); } .cdh .cdh-main { width: 100%; background: var(--text); color: var(--bg); }
+  .cdh-when { font-size: 40px; line-height: 44px; font-weight: 750; } .cdh-ok { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 650; color: var(--good); } .cdh-ok svg { width: 34px; height: 34px; stroke-width: 3; }
+  .cdh-more { display: none; } .cdh .cdh-home { position: absolute; right: 14px; top: 14px; z-index: 2; min-width: 150px; height: 76px; padding: 0 24px 0 18px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); display: none; align-items: center; justify-content: center; gap: 10px; font-size: 26px; font-weight: 700; } .cdh-home svg { width: 38px; height: 38px; }
+
+  /* Wide: three columns. */
+  @container cdh (min-aspect-ratio: 2/1) { .cdh-grid { grid-template: minmax(0, 1fr) / minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "map now day"; } .cdh-grid:not([data-open]) .cdh-now .cdh-top { flex-direction: column; align-items: flex-start; gap: 10px; } .cdh-grid:not([data-open]) .cdh-art { width: 76px; height: 76px; } }
+  /* Tall: the map on top, the two others below as flat rows. */
+  @container cdh (max-aspect-ratio: 1/1) {
+    .cdh-grid { grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr); grid-template-areas: "map" "now" "day"; gap: 12px; padding: 12px; }
+    .cdh-grid:not([data-open]) .cdh-body { flex-direction: row; align-items: center; padding: 12px; min-height: 104px; } .cdh-top { flex: 1; } .cdh-now .cdh-open svg, .cdh-day .cdh-open svg { display: none; } .cdh-grid .cdh-now .cdh-top { padding-right: 0; } .cdh-grid:not([data-open]) h2 { font-size: 24px; line-height: 28px; } .cdh-grid:not([data-open]) p { font-size: 19px; line-height: 23px; }
+    .cdh-grid:not([data-open]) .cdh-art { display: none; } .cdh-grid:not([data-open]) .cdh-ctl { grid-template-columns: 80px 80px; gap: 8px; } .cdh-grid:not([data-open]) :is(.cdh-ctl button, .cdh-main) { min-height: 80px; } .cdh-grid:not([data-open]) .cdh-ctl.is-one { grid-template-columns: 130px; } .cdh-grid:not([data-open]) .cdh-main { width: 80px; } .cdh-grid:not([data-open]) .cdh-main svg { display: none; }
+    .cdh-grid:not([data-open]) .cdh-when { font-size: 30px; line-height: 34px; } .cdh-grid:not([data-open]) .cdh-ok { font-size: 20px; line-height: 24px; max-width: 128px; } .cdh-grid:not([data-open]) .cdh-ok svg { width: 28px; height: 28px; }
+  }
+  /* Small and flat, like an 800 by 480 screen or less: smaller words, the same buttons. */
+  @container cdh (max-height: 460px) and (min-aspect-ratio: 1/1) { .cdh h2 { font-size: 25px; line-height: 29px; } .cdh-turn svg { width: 56px; height: 56px; } .cdh-turn b { font-size: 38px; line-height: 40px; } .cdh-body { padding: 14px; } .cdh-ctl button, .cdh .cdh-main { min-height: 76px; } }
+
+  /* One card opened: it takes the whole screen, Home brings the three back. */
+  .cdh-grid[data-open] { grid-template: minmax(0, 1fr) / minmax(0, 1fr); grid-template-areas: "one"; } .cdh-grid[data-open] .cdh-card { display: none; } .cdh-grid[data-open] .cdh-card.is-open { display: block; grid-area: one; }
+  .is-open .cdh-open { display: none; } .cdh .is-open .cdh-home { display: flex; } .cdh .is-open .cdh-body { padding: 24px; } .cdh .is-open .cdh-top { padding-right: 170px; } .cdh .is-open h2 { font-size: 40px; line-height: 46px; } .cdh .is-open p { font-size: 26px; line-height: 32px; } .is-open .cdh-when { font-size: 60px; line-height: 64px; }
+  .is-open .cdh-art { width: min(200px, 34cqh, 24cqw); height: auto; aspect-ratio: 1; } .is-open .cdh-more { display: flex; gap: 14px; } .cdh .is-open :is(.cdh-ctl button, .cdh-main, .cdh-more button) { min-height: 104px; } .cdh-more button { flex: 1; } .cdh-more button { border-radius: 20px; background: var(--surface-2); font-size: 26px; font-weight: 700; } .is-open .cdh-ctl { grid-template-columns: 1fr 1.5fr 1fr; } .is-open .cdh-ctl.is-one { grid-template-columns: 1fr; }
+  .cdh-ctl:not(.is-one) .cdh-prev { display: none; } .cdh .is-open .cdh-prev { display: flex; }
+  .cdh-map .cdh-end { display: none; } .cdh .is-open .cdh-end { position: absolute; right: 14px; bottom: 14px; display: block; min-width: 150px; height: 84px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); font-size: 26px; font-weight: 700; }
+</style>
+<main class="cdh" id="cdh" aria-label="Home">
+  <div class="cdh-grid" id="cdh-grid">
+    <section class="cdh-card cdh-map" id="cdh-map" aria-label="Map"><canvas id="cdh-canvas" role="img" aria-label="Map with your route"></canvas><button type="button" class="cdh-open" data-a="open-map" aria-label="Open the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button><div class="cdh-turn" id="cdh-turn"></div><div class="cdh-eta" id="cdh-eta"></div><button type="button" class="cdh-end" data-a="end">End route</button><button type="button" class="cdh-home" data-a="home"></button></section>
+    <section class="cdh-card cdh-now" id="cdh-now" aria-label="Playing"><button type="button" class="cdh-open" data-a="open-now" aria-label="Open what is playing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button><div class="cdh-body" id="cdh-nowbody"></div><button type="button" class="cdh-home" data-a="home"></button></section>
+    <section class="cdh-card cdh-day" id="cdh-day" aria-label="Next appointment"><button type="button" class="cdh-open" data-a="open-day" aria-label="Open the next appointment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button><div class="cdh-body" id="cdh-daybody"></div><button type="button" class="cdh-home" data-a="home"></button></section>
+  </div>
+</main>
+<script>
+(() => {
+  /* A small street map drawn from the driver's side: ground points are turned, clipped behind the car, then put in perspective. Metres in, pixels out. */
+  function streetMap(cv) {
+    const g = cv.getContext('2d'), route = [[0, 60], [20, -620], [-460, -700], [-500, -1120], [-60, -1040], [-20, -1460]], turnAt = [], path = [], len = [0];
+    route.forEach((p, i) => {
+      if (!i || i === route.length - 1) return path.push(p);
+      const to = (q) => { const d = Math.hypot(q[0] - p[0], q[1] - p[1]); return [p[0] + (q[0] - p[0]) * 26 / d, p[1] + (q[1] - p[1]) * 26 / d]; }, a = to(route[i - 1]), b = to(route[i + 1]);
+      for (let k = 0; k <= 12; k++) { const t = k / 12, u = 1 - t; path.push([0, 1].map((j) => u * u * a[j] + 2 * u * t * p[j] + t * t * b[j])); if (k === 6) turnAt.push(path.length - 1); }
+    });
+    path.forEach((p, i) => { if (i) len[i] = len[i - 1] + Math.hypot(p[0] - path[i - 1][0], p[1] - path[i - 1][1]); });
+    const total = len.at(-1), at = (s) => { s = Math.max(0, Math.min(total, s)); let i = 1; while (i < len.length - 1 && len[i] < s) i++; const t = (s - len[i - 1]) / (len[i] - len[i - 1]), a = path[i - 1], b = path[i]; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; };
+    const dir = (s) => { const a = at(Math.min(s, total - 1) - 8), b = at(Math.min(s, total - 1) + 14); return Math.atan2(b[0] - a[0], a[1] - b[1]); };
+    const roads = [[-14, 520, 34, -1100, 30, 'Park Avenue'], [700, -500, -1300, -833, 26, 'Mill Road'], [-405, -120, -560, -1750, 26, 'Station Street'], [-1300, -1265, 800, -884, 26, 'Canal Street'], [-86, -780, 20, -1900, 26, 'Harbour Lane'], [-900, 130, 900, -90, 18, 'Bridge Street'], [-900, -250, 900, -330, 14, 'Elm Street'], [330, 500, 260, -1900, 18, 'King Street'], [-240, 400, -262, -664, 12, 'Rose Lane'], [170, -120, 150, -590, 12, ''], [-1000, -470, -10, -480, 12, ''], [-300, -676, -270, -1078, 12, 'Church Street'], [-1300, -1520, 900, -1330, 20, 'Station Road'], [-820, 400, -860, -1900, 16, ''], [620, 400, 560, -1900, 16, ''], [30, -830, 900, -800, 12, '']];
+    const park = [[40, -360], [148, -365], [142, -560], [44, -575]], water = [[-1500, -1390], [-600, -1330], [-200, -1290], [900, -1190], [900, -1240], [-200, -1330], [-600, -1375], [-1500, -1450]];
+    const gap = (x, y, r) => { const dx = r[2] - r[0], dy = r[3] - r[1], t = Math.max(0, Math.min(1, ((x - r[0]) * dx + (y - r[1]) * dy) / (dx * dx + dy * dy))); return Math.hypot(x - r[0] - t * dx, y - r[1] - t * dy) - r[4] / 2; };
+    const houses = []; let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    for (let i = 0; i < 900 && houses.length < 230; i++) { const x = -760 + rnd() * 1300, y = 200 - rnd() * 1900, w = 9 + rnd() * 13, h = 9 + rnd() * 13, near = Math.min(...roads.map((r) => gap(x, y, r))); if (near < 20 || near > 60 || (x > 20 && x < 165 && y < -340 && y > -595) || (y < -1180 && y > -1460) || houses.some((q) => Math.abs(q[0][0] + 11 - x) < 34 && Math.abs(q[0][1] + 11 - y) < 34)) continue; houses.push([[x - w, y - h], [x + w, y - h], [x + w, y + h], [x - w, y + h]]); }
+    let C = {}, cam = null, W = 0, H = 0;
+    const probe = document.createElement('i'); probe.hidden = true; cv.after(probe);
+    function colours() { const get = (c) => { probe.style.color = c; return getComputedStyle(probe).color; }, mix = (a, n, b) => get(`color-mix(in srgb, var(--${a}) ${n}%, var(--${b}))`), dark = getComputedStyle(document.documentElement).colorScheme.includes('dark'); C = { ground: mix('text', 9, 'bg'), house: mix('text', 14, 'bg'), edge: mix('text', dark ? 4 : 24, 'bg'), road: dark ? mix('text', 27, 'bg') : get('var(--surface)'), park: mix('good', 24, 'bg'), water: mix('info', 30, 'bg'), route: get('var(--accent)'), on: get('var(--on-accent)'), done: mix('text', 34, 'bg'), text: get('var(--text)'), face: getComputedStyle(cv).fontFamily }; }
+    colours(); hf.on('theme', () => { colours(); });
+    function size() { const k = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; if (W && (cv.width !== Math.round(W * k) || cv.height !== Math.round(H * k))) { cv.width = Math.round(W * k); cv.height = Math.round(H * k); } g.setTransform(k, 0, 0, k, 0, 0); return W > 0; }
+    /* v: { s: metres driven, whole: show all of it, route: is there one, turn: metres where the next turn is, ax, ay: where the car sits, 0 to 1 } */
+    return { total, turns: turnAt.map((i) => len[i]), draw(v, dt) {
+      if (!size()) return;
+      const p = at(v.s), all = v.whole, room = v.room || W, fit = Math.min(room / 760, H / 1900), want = all ? { x: -230, y: -690, r: 0, z: fit, t: 0, ax: v.ax * W, ay: H / 2 } : { x: p[0], y: p[1], r: dir(v.s), z: v.zoom || 1, t: .68, ax: v.ax * W, ay: v.ay * H };
+      if (!cam || hf.reducedMotion) cam = want; else { const e = 1 - Math.exp(-dt / 220), q = (all || cam.z < .9 * want.z) ? e : 1; for (const k of ['z', 't', 'ax', 'ay']) cam[k] += (want[k] - cam[k]) * e; cam.x += (want.x - cam.x) * q; cam.y += (want.y - cam.y) * q; let d = want.r - cam.r; d = Math.atan2(Math.sin(d), Math.cos(d)); cam.r += d * e; }
+      const co = Math.cos(cam.r), si = Math.sin(cam.r), st = Math.sin(cam.t), ct = Math.cos(cam.t), D = 760, LIM = 330;
+      const turn = ([x, y]) => { x = (x - cam.x) * cam.z; y = (y - cam.y) * cam.z; return [x * co + y * si, -x * si + y * co]; };
+      const seen = ([x, y]) => { const f = D / (D - y * st); return [cam.ax + x * f, cam.ay + y * ct * f, f]; };
+      const clip = (q) => { const lim = cam.t > .05 ? LIM : 1e5, o = []; q.forEach((b, i) => { const a = q[(i || q.length) - 1], ia = a[1] < lim, ib = b[1] < lim; if (ia !== ib) { const t = (lim - a[1]) / (b[1] - a[1]); o.push([a[0] + (b[0] - a[0]) * t, lim]); } if (ib) o.push(b); }); return o; };
+      const add = (q) => { const o = clip(q.map(turn)).map(seen); o.forEach((c, i) => i ? g.lineTo(c[0], c[1]) : g.moveTo(c[0], c[1])); if (o.length) g.closePath(); };
+      const fill = (c, list) => { g.fillStyle = c; g.beginPath(); list.forEach(add); g.fill('nonzero'); };
+      const bar = (r, w) => { const d = Math.hypot(r[2] - r[0], r[3] - r[1]), nx = -(r[3] - r[1]) / d * w / 2, ny = (r[2] - r[0]) / d * w / 2; return [[r[0] + nx, r[1] + ny], [r[2] + nx, r[3] + ny], [r[2] - nx, r[3] - ny], [r[0] - nx, r[1] - ny]]; };
+      const ribbon = (a, b, w) => { const l = [], r = [], n = Math.max(2, Math.ceil((b - a) / 7)); for (let i = 0; i <= n; i++) { const s = a + (b - a) * i / n, c = at(s), e = at(s + 2), o = at(s - 2), d = Math.hypot(e[0] - o[0], e[1] - o[1]) || 1, nx = -(e[1] - o[1]) / d * w / 2, ny = (e[0] - o[0]) / d * w / 2; l.push([c[0] + nx, c[1] + ny]); r.unshift([c[0] - nx, c[1] - ny]); } return l.concat(r); };
+      const thick = all ? Math.max(1, 5 / cam.z / 13) : 1;
+      g.fillStyle = C.ground; g.fillRect(0, 0, W, H);
+      fill(C.park, [park]); fill(C.water, [water]); if (cam.z > .5) houses.forEach((h) => fill(C.house, [h]));
+      roads.forEach((r) => fill(C.edge, [bar(r, r[4] + 3 / cam.z)])); roads.forEach((r) => fill(C.road, [bar(r, r[4] * (all ? 1.4 : 1))]));
+      if (v.route) {
+        if (all) fill(C.done, [ribbon(0, v.s, 11 * thick)]);
+        if (v.s < total - 4) fill(C.route, [ribbon(v.s, total, 13 * thick)]);
+        if (v.turn && !all) { const a = v.turn - 34, b = v.turn + 30, h = at(b), r = dir(b), tip = (d, o) => [h[0] + Math.sin(r) * d + Math.cos(r) * o, h[1] - Math.cos(r) * d + Math.sin(r) * o]; fill(C.on, [ribbon(a, b, 6), [tip(-3, -10), tip(17, 0), tip(-3, 10)]]); }
+      }
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.font = `600 20px ${C.face}`; const put = [];
+      if (!all && v.names !== false) roads.forEach((r) => { if (!r[5]) return; for (let k = 1; k < 16; k++) { const c = turn([r[0] + (r[2] - r[0]) * k / 16, r[1] + (r[3] - r[1]) * k / 16]); if (c[1] > 60 || c[1] < -900) continue; const q = seen(c), w = g.measureText(r[5]).width / 2 + 10; if (q[0] < (v.left || 0) + w || q[0] > W - w - (v.right || 0) || q[1] < (v.top || 0) + 26 || Math.abs(q[0] - cam.ax) < w + 26 || put.some((o) => Math.abs(o[1] - q[1]) < 44 && Math.abs(o[0] - q[0]) < o[2] + w)) continue; put.push([q[0], q[1], w]); g.lineWidth = 6; g.strokeStyle = C.road; g.strokeText(r[5], q[0], q[1]); g.fillStyle = C.text; g.fillText(r[5], q[0], q[1]); break; } });
+      if (v.route) { const e = seen(turn(at(total))); if (e[2] > .3) { const k = all ? 1 : Math.max(.7, e[2]); g.fillStyle = C.text; g.beginPath(); g.moveTo(e[0], e[1]); g.arc(e[0], e[1] - 34 * k, 17 * k, Math.PI * .85, Math.PI * .15); g.closePath(); g.fill(); g.fillStyle = C.road; g.beginPath(); g.arc(e[0], e[1] - 34 * k, 7 * k, 0, 7); g.fill(); } }
+      const r = dir(v.s), m = 1.15 / cam.z, me = (x, y) => [p[0] + (x * Math.cos(r) - y * Math.sin(r)) * m, p[1] + (x * Math.sin(r) + y * Math.cos(r)) * m], disc = (R) => Array.from({ length: 28 }, (_, i) => me(Math.cos(i * Math.PI / 14) * R, Math.sin(i * Math.PI / 14) * R));
+      fill(C.done, [disc(31)]); fill(C.road, [disc(28)]); fill(C.route, [[me(0, -20), me(15, 16), me(0, 8), me(-15, 16)]]);
+    } };
+  }
+  const $ = (i) => document.getElementById('cdh-' + i), app = document.getElementById('cdh'), map = streetMap($('canvas'));
+  const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const IC = { left: '<path d="M17 21v-8a4 4 0 0 0-4-4H4M9 4 4 9l5 5"/>', right: '<path d="M7 21v-8a4 4 0 0 1 4-4h9M15 4l5 5-5 5"/>', flag: '<path d="M6 21V4M6 5h12l-3 4 3 4H6"/>', play: '<path d="M8 5v14l11-7z" fill="currentColor"/>', pause: '<path d="M9 6v12M15 6v12" stroke-width="4"/>', next: '<path d="M6 6v12l9-6z" fill="currentColor"/><path d="M18 6v12"/>', prev: '<path d="M18 6v12l-9-6z" fill="currentColor"/><path d="M6 6v12"/>', home: '<path d="M4 11l8-7 8 7M6 10v10h12V10"/>', ok: '<path d="m5 13 4.5 4.5L19 7"/>', go: '<path d="M12 3l7 17-7-4-7 4z"/>' };
+  const ART = [(a, b, c) => `<path fill="${a}" d="M0 0h100v100H0z"/><circle cx="50" cy="56" r="27" fill="${c}"/><path fill="${b}" d="M0 64q25-9 50 0t50 0v36H0z"/>`, (a, b, c) => `<path fill="${a}" d="M0 0h100v100H0z"/><path fill="${b}" d="M22 24h56a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10H50L32 86V70H22a10 10 0 0 1-10-10V34a10 10 0 0 1 10-10z"/><path stroke="${c}" stroke-width="7" stroke-linecap="round" d="M32 42v10M50 36v22M68 41v12"/>`, (a, b, c) => `<path fill="${a}" d="M0 0h100v100H0z"/><circle cx="50" cy="50" r="38" fill="${b}"/><circle cx="50" cy="50" r="15" fill="${c}"/>`];
+  const cover = (t) => `<svg viewBox="0 0 100 100" aria-hidden="true">${ART[t.a](`color-mix(in oklab, var(--c${t.c}) 62%, #0b0f14)`, `var(--c${t.c % 6 + 1})`, `color-mix(in oklab, var(--c${(t.c + 2) % 6 + 1}) 45%, #fff6e6)`)}</svg>`;
+  const SONGS = [{ t: 'Golden Hour', by: 'The Lanterns', a: 0, c: 1 }, { t: 'How to ask for a pay rise, and what to say when the answer is no', by: 'Work Matters', a: 1, c: 5 }, { t: 'Harbour Radio', by: 'Live radio', a: 2, c: 2, late: true }, { t: 'Long Way Home', by: 'Miles & June', a: 0, c: 3 }];
+  const DAY = [{ at: '3:00', t: 'Priya Shah', p: 'Northgate Office', early: 26 }, { at: '4:30', t: 'Pick up the printed brochures', p: 'Harbour Print Shop', early: 18 }];
+  const TURNS = [['left', 'Mill Road'], ['right', 'Station Street'], ['right', 'Canal Street'], ['left', 'Harbour Lane'], ['flag', '']].map((x, i) => ({ d: x[0], r: x[1], s: map.turns[i] ?? map.total })), START = 330;
+  let s = START, going = 0, there = false, song = 0, on = true, st = '', signal = false, ev = 0, open = '', lt, t0 = performance.now(), knob = false, last = [null, 0];
+  const put = (el, h) => { if (el.dataset.h === h) return; const f = el.contains(document.activeElement) && document.activeElement.dataset.a, vis = f && document.activeElement.matches(':focus-visible'); el.dataset.h = h; el.innerHTML = h; if (f) (el.querySelector(`[data-a="${f}"]`) || el.querySelector('button') || el.closest('.cdh-card').querySelector('.cdh-open')).focus({ preventScroll: true, focusVisible: vis }); };
+  const far = (m) => `${Math.max(10, Math.round(m / 10) * 10)} m`;
+  app.querySelectorAll('.cdh-home').forEach((b) => { b.innerHTML = svg(IC.home) + 'Home'; });
+
+  function draw() {
+    const g = $('grid'); if (open) g.dataset.open = open; else delete g.dataset.open; for (const k of ['map', 'now', 'day']) $(k).classList.toggle('is-open', open === k);
+    const n = TURNS.find((x) => x.s > s) || TURNS[4], m = n.s - s, route = going !== null;
+    $('turn').hidden = $('eta').hidden = !route; app.querySelector('.cdh-end').hidden = !route;
+    if (route) { put($('turn'), svg(IC[there ? 'flag' : n.d]) + `<div><b>${there ? 'There' : m < 25 ? 'Now' : far(m)}</b><span>${n.d === 'flag' ? DAY[going].p : n.r}</span></div>`); $('eta').textContent = there ? 'Arrived' : `Arrive ${['2:34', '4:12'][going]}`; app.querySelector('.cdh-end').textContent = there ? 'Done' : 'End route'; }
+    const t = SONGS[song], none = !t;
+    put($('nowbody'), none ? `<div class="cdh-top"><div><h2>Nothing playing</h2><p>The list is over</p></div></div><div class="cdh-ctl is-one"><button type="button" class="cdh-play" data-a="play">Play again</button></div>`
+      : `<div class="cdh-top"><div class="cdh-art">${cover(t)}</div><div><h2>${t.t}</h2><p>${st === 'bad' ? 'No signal here' : st === 'load' ? 'Starting…' : t.by + (on ? '' : ', paused')}</p></div></div><div class="cdh-ctl"><button type="button" class="cdh-prev" data-a="prev" aria-label="Previous">${svg(IC.prev)}</button><button type="button" class="cdh-play" data-a="play"${st === 'bad' ? '>Try again' : ` aria-label="${on ? 'Pause' : 'Play'}">${svg(IC[on ? 'pause' : 'play'])}`}</button><button type="button" data-a="next" aria-label="Next">${svg(IC.next)}</button></div>`);
+    const e = DAY[ev];
+    put($('daybody'), !e ? `<div class="cdh-top"><div><h2>Nothing more today</h2><p>Your next appointment shows here</p></div></div>`
+      : `<div class="cdh-top"><div><div class="cdh-when">${e.at}</div><h2>${e.t}</h2><p>${e.p}</p></div></div>${going === ev ? `<div class="cdh-ok">${svg(IC.ok)}${there ? 'You are there' : `${e.early} min early`}</div>` : `<button type="button" class="cdh-main" data-a="go">${svg(IC.go)}Go</button>`}<div class="cdh-more"><button type="button" data-a="done">Done, show the next</button></div>`);
+    $('day').querySelector('.cdh-open').hidden = !e; $('now').querySelector('.cdh-open').hidden = none;
+  }
+  function play(k) { song = k; clearTimeout(lt); if (k >= SONGS.length) { st = ''; on = false; draw(); return hf.announce('Nothing playing'); } st = 'load'; on = true; draw(); lt = setTimeout(() => { if (SONGS[k].late && !signal) { signal = true; st = 'bad'; on = false; hf.announce('No signal here'); } else { st = ''; hf.announce(`${SONGS[k].t}, ${SONGS[k].by}`); } draw(); }, 500); }
+  const act = {
+    play(v) { if (song >= SONGS.length) return play(0); if (st === 'bad') return play(song); if (st === 'load') return; on = v ?? !on; draw(); hf.announce(on ? 'Playing' : 'Paused'); },
+    next() { if (song < SONGS.length) play(song + 1); }, prev() { play(Math.max(0, song - 1)); },
+    go() { if (!DAY[ev] || going === ev) return; going = ev; there = false; s = START; draw(); hf.announce(`Going to ${DAY[ev].p}`); },
+    end() { if (going === null) return; going = null; there = false; draw(); hf.announce('Route ended'); land('home'); },
+    done() { if (!DAY[ev]) return; if (going === ev) { going = null; there = false; } ev++; open = ''; draw(); hf.announce(DAY[ev] ? `Next: ${DAY[ev].at}, ${DAY[ev].t}` : 'Nothing more today'); land('open-day'); },
+    home() { if (!open) return; const was = open; open = ''; draw(); land('open-' + was); },
+    show(k) { open = k; draw(); land(k === 'now' ? 'play' : 'home'); hf.announce({ map: 'Map', now: 'What is playing', day: 'Next appointment' }[k]); },
+  };
+  /* Only for the knob: a finger does not need the ring. */
+  function land(a) { if (!knob || hf.preview) return; const b = stops().find((x) => x.dataset.a === a) || stops()[0]; b.focus({ preventScroll: true, focusVisible: true }); }
+  const stops = () => [...app.querySelectorAll('button')].filter((b) => b.offsetParent);
+  app.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a, n = performance.now(); if (n - last[1] < 400 && !(last[0] === a && (a === 'next' || a === 'prev'))) return; last = [a, n]; a.startsWith('open-') ? act.show(a.slice(5)) : act[a](); });
+  let turned = 0;
+  function move(d) { knob = true; const all = stops(), i = all.indexOf(document.activeElement); all[i < 0 ? 0 : Math.max(0, Math.min(all.length - 1, i + d))].focus({ preventScroll: true, focusVisible: true }); }
+  addEventListener('pointerdown', () => { knob = false; }, true);
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY; if (Math.abs(turned) >= 40) { move(Math.sign(turned)); turned = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => { if (e.target.closest?.('.sizes')) return; const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === 'Enter' || e.key === ' ') { knob = true; if (e.repeat) e.preventDefault(); } if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape') act.home(); });
+  hf.on('voice', (t) => { const w = t.toLowerCase(); if (/pause|stop the music/.test(w)) act.play(false); else if (/next song|skip/.test(w)) act.next(); else if (/^play/.test(w)) act.play(true); else if (/home|back/.test(w)) act.home(); else if (/map/.test(w)) act.show('map'); else if (/end|stop/.test(w)) act.end(); else if (/^go|take me/.test(w)) act.go(); else if (/appointment|calendar|what.s next/.test(w)) act.show('day'); else if (/music|playing/.test(w)) act.show('now'); else hf.announce('I did not get that'); });
+
+  function frame(t) {
+    const dt = Math.min(100, t - t0); t0 = t;
+    if (!hf.paused) {
+      if (!there && !(hf.preview && hf.reducedMotion)) { const near = Math.min(...TURNS.map((x) => Math.abs(x.s - s))); s += dt / 1000 * (near < 60 ? 13 : 20); if (s >= map.total - 3) { if (going !== null && !hf.preview) { there = true; s = map.total - 1; draw(); hf.announce('You are there'); } else s = START; } }
+      if (going !== null) draw();
+      if (!open || open === 'map') { const n = TURNS.find((x) => x.s > s); map.draw({ s, route: going !== null, turn: n && n.d !== 'flag' ? n.s : 0, ax: $('canvas').clientWidth < 440 ? .76 : .56, ay: .74, zoom: open ? 1 : .86, names: $('canvas').clientHeight > 300 }, dt); }
+    }
+    requestAnimationFrame(frame);
+  }
+  draw(); requestAnimationFrame(frame);
+  if (hf.preview && !hf.reducedMotion) setInterval(() => { if (!hf.paused) act.play(); }, 5000);
+})();
+</script>
+<!-- handfeel:component:end -->
+</div>
+<nav class="sizes" aria-label="Shape of the car screen"><button type="button" aria-pressed="false" data-w="wide">Wide screen</button><button type="button" aria-pressed="true" data-w="">Standard</button><button type="button" aria-pressed="false" data-w="tall">Tall screen</button></nav>
+<script>
+  document.querySelector('.sizes').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('.sizes button').forEach((x) => x.setAttribute('aria-pressed', x === b)); document.getElementById('stage').dataset.w = b.dataset.w; };
+</script>
+</body>
+</html>

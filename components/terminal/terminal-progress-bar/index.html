@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal progress bar and spinner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }
+  .try { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 28px; border-top: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+  .try button { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); cursor: pointer; }
+  .try button:hover { border-color: var(--text-muted); } .try button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tpb { flex: 1; min-height: 0; overflow-y: auto; padding: 22px 28px; color: var(--text); font: 17px/26px var(--font-mono); font-variant-ligatures: none; font-variant-numeric: tabular-nums; scrollbar-width: thin; }
+  .tpb section { margin-bottom: 24px; } .tpb section:last-child { margin: 0; }
+  .tpb h2 { margin: 0 0 2px; font: 600 14px/22px var(--font-ui); color: var(--text-muted); }
+  .tpb .ln { white-space: pre; min-height: 26px; overflow: hidden; } .tpb .ln.wrap { white-space: pre-wrap; }
+  .tpb i { font-style: normal; color: var(--accent); } .tpb u { text-decoration: none; color: var(--text-muted); } .tpb em { font-style: normal; color: var(--text-muted); } .tpb b { font-weight: 700; }
+  .tpb .ok, .tpb .ok i { color: var(--good); } .tpb .bad { color: var(--bad); } .tpb .warn { color: var(--warn); }
+  .tpb .probe { position: absolute; visibility: hidden; }
+  @media (max-width: 600px) { .tpb { padding: 16px; font-size: 14px; } }
+</style>
+<main class="tpb" aria-label="Terminal"><span class="probe" aria-hidden="true">0000000000</span>
+  <section data-way="one"><h2>One bar</h2></section>
+  <section data-way="many"><h2>Several at once</h2></section>
+  <section data-way="steps"><h2>By steps</h2></section>
+  <section data-way="spin"><h2>Spinner, when nobody knows how long</h2></section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.tpb'), probe = root.querySelector('.probe'), FRAMES = '⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏';
+  const FILES = [['invoices.zip', 48], ['customers.csv', 12], ['product-photos-spring-and-summer-collection-2026-original-size.zip', 96]];
+  const STEPS = ['Install packages', 'Build pages', 'Run tests', 'Upload files', 'Start the shop'], STEP_S = [6, 9, 12, 8, 5], STEP_ALL = 40;
+  let s, plain = false, was = performance.now();
+  const fresh = (mid) => ({ one: mid ? 142 : 0, many: mid ? [41, 12, 20] : [0, 0, 0], steps: mid ? 19 : 0, spin: mid ? 3 : 0, spun: false, off: false, quiet: 0, failed: false, said: {} });
+  /* Every row is a div with the text in it; only a row whose words changed is written again. */
+  const rows = {}; for (const sec of root.querySelectorAll('section')) rows[sec.dataset.way] = sec;
+  function put(way, list) {
+    const sec = rows[way]; while (sec.children.length - 1 > list.length) sec.lastChild.remove(); while (sec.children.length - 1 < list.length) { const d = document.createElement('div'); d.className = 'ln'; sec.append(d); }
+    list.forEach((r, k) => { const d = sec.children[k + 1], o = typeof r === 'string' ? { h: r } : r; if (d.dataset.h !== o.h) { d.innerHTML = o.h; d.dataset.h = o.h; } d.classList.toggle('wrap', !!o.wrap); if (o.title) d.title = o.title; else d.removeAttribute('title');
+      if (o.now != null) { d.setAttribute('role', 'progressbar'); d.setAttribute('aria-valuenow', o.now); d.setAttribute('aria-valuemin', 0); d.setAttribute('aria-valuemax', 100); d.setAttribute('aria-label', o.name); d.setAttribute('aria-valuetext', o.text); } else ['role', 'aria-valuenow', 'aria-valuemin', 'aria-valuemax', 'aria-label', 'aria-valuetext'].forEach((a) => d.removeAttribute(a)); });
+  }
+  const cols = () => Math.floor((root.clientWidth - 2 * parseFloat(getComputedStyle(root).paddingLeft)) / (probe.getBoundingClientRect().width / 10));
+  const bar = (p, n) => { const f = p >= 1 ? n : Math.min(n - 1, Math.floor(p * n)); return `<i>${'━'.repeat(f)}</i><u>${'─'.repeat(n - f)}</u>`; };
+  const pct = (p) => `${p >= 1 ? 100 : Math.min(99, Math.floor(p * 100))}%`.padStart(4), left = (t) => t < 1 ? 'almost done' : `${Math.ceil(t)} s left`;
+  const cut = (t, n) => t.length <= n ? t.padEnd(n) : t.slice(0, Math.ceil((n - 1) / 2)) + '…' + t.slice(t.length - Math.floor((n - 1) / 2));
+  const speed = () => 8.2 + Math.sin(performance.now() / 1700) * .6;
+  const say = (k, t) => { if (!s.said[k]) { s.said[k] = 1; if (!hf.preview) hf.announce(t); } };
+
+  function paint() {
+    const w = cols(), small = w < 62, spin = hf.reducedMotion ? '•' : FRAMES[Math.floor(performance.now() / 90) % 10], still = s.off && s.quiet > 1.5;
+    if (plain) return paintPlain();
+    /* One: percent first, then amount, speed, time left. The speed goes first when there is no room. */
+    const p = s.one / 240, tail = still ? `${Math.floor(s.one)} of 240 MB  <span class="warn">no data for ${Math.floor(s.quiet)} s</span>` : small ? left((240 - s.one) / 8.2) : `${String(Math.floor(s.one)).padStart(3)} of 240 MB   <em>${speed().toFixed(1)} MB/s</em>   <b>${left((240 - s.one) / 8.2)}</b>`;
+    if (s.failed) put('one', [`<span class="bad">✗ Connection lost at ${pct(p).trim()}.</span>`, { h: `${Math.floor(s.one)} MB are kept. Reconnect to carry on from there.`, wrap: true }]);
+    else if (p >= 1) put('one', [`<span class="ok">✓</span> backup.zip  <em>240 MB in 29 s</em>`]);
+    else { const l = 'backup.zip'; put('one', small ? [`${l}  ${still ? '<span class="warn">no data</span>' : tail}`, { h: `${bar(p, w - 6)} ${pct(p)}`, now: Math.floor(p * 100), name: l, text: `${pct(p).trim()}, ${left((240 - s.one) / 8.2)}` }] : [{ h: `${l}  ${bar(p, Math.min(28, w - 57))} ${pct(p)}   ${tail}`, now: Math.floor(p * 100), name: l, text: `${pct(p).trim()}, ${left((240 - s.one) / 8.2)}` }]); }
+    /* Many: names in one column, so the bars start and end together. The last line is the sum. */
+    const nw = small ? 14 : 26, bw = Math.max(6, Math.min(28, w - nw - (small ? 7 : 22))), got = s.many.reduce((a, b) => a + b, 0), all = 156;
+    put('many', [...FILES.map(([n, size], k) => { const q = s.many[k] / size, d = q >= 1; return { h: `${cut(n, nw)} <span class="${d ? 'ok' : ''}">${bar(q, bw)}</span> ${pct(q)}${small ? '' : d ? '   <span class="ok">✓ done</span>' : s.failed ? '   <span class="bad">✗ stopped</span>' : still ? '   <span class="warn">no data</span>' : `   <em>${Math.floor(s.many[k])} of ${size} MB</em>`}`, title: n.length > nw ? n : '', now: Math.floor(q * 100), name: n, text: pct(q).trim() }; }), got >= all ? '<span class="ok">✓ 3 of 3 files</span>' : `<b>${s.many.filter((m, k) => m >= FILES[k][1]).length} of 3 files</b>${s.failed || still ? '' : `   <em>${left((all - got) / 9)}</em>`}`]);
+    /* Steps: counts what can be counted. The bar moves with whole steps, never with invented percentages. */
+    let t = s.steps, k = 0; while (k < 5 && t >= STEP_S[k]) t -= STEP_S[k++];
+    put('steps', k > 4 ? ['<span class="ok">✓ 5 of 5 steps</span>  <em>the shop is running, 40 s</em>'] : [{ h: `<i>${'━━━━ '.repeat(k)}</i><u>${'──── '.repeat(5 - k)}</u>${small ? '' : `  Step ${k + 1} of 5   <b>${STEPS[k]}</b>   <em>${Math.floor(t)} s</em>`}`, now: k * 20, name: 'Start the shop', text: `Step ${k + 1} of 5, ${STEPS[k]}` }, ...(small ? [`${k + 1} of 5  <b>${STEPS[k]}</b>`] : [])]);
+    /* Spinner: says what it waits for and how long already. After ten seconds it says that this is unusual. */
+    put('spin', s.spun ? ['<span class="ok">✓</span> Signed in to shop.example  <em>14 s</em>'] : [{ h: `<i>${spin}</i> Waiting for shop.example to answer  <em>${Math.floor(s.spin)} s</em>${s.spin > 9 ? '\n  <em>This usually takes 5 s. Ctrl+C stops it.</em>' : ''}`, wrap: true }]);
+    if (p >= 1) say('one', 'backup.zip is downloaded'); if (got >= all) say('many', '3 of 3 files are downloaded'); if (k > 4) say('steps', 'All 5 steps are done'); if (s.spun) say('spin', 'Signed in'); if (s.failed) say('fail', 'Connection lost. What was downloaded is kept.');
+  }
+  /* The output goes to a file or another program: no redrawing, a plain line now and then. */
+  function paintPlain() {
+    const q = Math.floor(s.one / 60), l = []; for (let k = 1; k <= Math.min(3, q); k++) l.push(`backup.zip ${k * 25}%`); if (s.one >= 240) l.push('backup.zip done, 240 MB'); put('one', l.length ? l : ['backup.zip started']);
+    const m = FILES.filter((f, k) => s.many[k] >= f[1]).map((f) => ({ h: `${f[0]} done`, wrap: true })); put('many', m.length ? m : ['3 files started']);
+    let t = s.steps, k = 0; while (k < 5 && t >= STEP_S[k]) t -= STEP_S[k++]; put('steps', STEPS.slice(0, k + 1).map((n, j) => `${j + 1}/5 ${n}`)); put('spin', ['Waiting for shop.example to answer', ...(s.spun ? ['Signed in to shop.example'] : [])]);
+  }
+  function tick() {
+    const n = performance.now(), d = Math.min(.5, (n - was) / 1000); was = n; if (hf.paused || document.hidden) return;
+    if (s.off) { s.quiet += d; if (s.quiet > 8) s.failed = true; } else { s.one = Math.min(240, s.one + d * speed()); s.many = s.many.map((m, k) => Math.min(FILES[k][1], m + d * [2.2, 1.6, 5][k])); }
+    s.steps = Math.min(STEP_ALL, s.steps + d); s.spin += d; if (s.spin > 14) s.spun = true;
+    if (hf.preview && s.one > 225) s = fresh(true); paint();
+  }
+  s = fresh(true); if (hf.preview) s.one = 120; paint(); setInterval(tick, 90); addEventListener('resize', paint);
+  window.tpb = { again() { s = fresh(false); paint(); }, cut(off) { s.off = off; s.quiet = 0; if (!off) { s.failed = false; s.said.fail = 0; } paint(); }, plain(on) { plain = on; Object.values(rows).forEach((r) => { while (r.children.length > 1) r.lastChild.remove(); }); paint(); } };
+})();
+</script>
+<!-- handfeel:component:end -->
+<nav class="try" aria-label="Try it"><button type="button" data-a="again">Start again</button><button type="button" data-a="cut">Cut the connection</button><button type="button" data-a="plain" aria-pressed="false">Output to a file</button></nav>
+<script>
+  const bar = document.querySelector('.try'), by = (a) => bar.querySelector(`[data-a=${a}]`); let off = false, flat = false; if (hf.preview) bar.style.display = 'none';
+  const net = (v) => { off = v; tpb.cut(v); by('cut').textContent = v ? 'Reconnect' : 'Cut the connection'; };
+  const ACT = { again() { net(false); tpb.again(); }, cut() { net(!off); }, plain() { flat = !flat; by('plain').setAttribute('aria-pressed', flat); tpb.plain(flat); } };
+  bar.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) ACT[b.dataset.a](); });
+  addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return; const a = { r: 'again', c: 'cut', f: 'plain' }[e.key.toLowerCase()]; if (a) ACT[a](); });
+</script>
+</body>
+</html>

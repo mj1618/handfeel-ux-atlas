@@ -28,7 +28,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Stock media search `stock-media-search` | component | 42 | built | `media-library-pages` | 1 of 4 | Find licensed photos, video or sounds from inside the editor |
 | Font picker `font-picker` | component | 41 | built | `font-pickers` | 6 of 9 | Find a font by name, look or use |
 | Screenshot markup `screenshot-markup` | component | 41 | built | `image-editors` | 1 of 2 | Arrows, boxes, numbers and blur on a picture |
-| Turn-by-turn navigation `turn-by-turn-navigation` | screen | 41 | mapped |  | 0 of 6 | The next turn, large, and when you arrive |
+| Turn-by-turn navigation `turn-by-turn-navigation` | screen | 41 | built | `turn-by-turn-navigation` | 0 of 7 | The next turn, large, and when you arrive |
 | Whiteboard `whiteboard` | screen | 41 | built | `canvas-editors` | 2 of 4 | Think together on an endless board |
 | Background remover `background-remover` | component | 40 | built | `image-editors` | 1 of 3 | Cut out the main thing and drop the rest |
 | Live cursors `live-cursors` | component | 40 | reviewed | `sync-presence` `live-cursor-chat` | 1 of 3 | See the named pointers of others on the same surface |

@@ -17,8 +17,8 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | TV search with letter grid `tv-search-with-letter-grid` | screen | 47 | reviewed | `search-boxes-on-tv` | 0 of 3 | Type on a grid with results updating beside |
 | Watch confirm and undo `watch-confirm-and-undo` | component | 47 | reviewed | `confirmations-on-watch` | 0 of 2 | One full-screen question, or Undo in the place of the row |
 | Watch dictation and note entry `watch-dictation-and-note-entry` | component | 47 | reviewed | `text-fields-on-watch` | 0 of 3 | Get words into a watch by voice, letters or tiny keys, and fix them |
-| Watch notification `watch-notification` | component | 47 | mapped |  | 0 of 3 | Wrist alert: a glance first, detail if you keep looking |
-| TV home screen `tv-home-screen` | screen | 46 | mapped |  | 0 of 3 | Rows of apps and things to continue, moved through with a remote |
+| Watch notification `watch-notification` | component | 47 | built | `watch-notification` | 0 of 4 | Wrist alert: a glance first, detail if you keep looking |
+| TV home screen `tv-home-screen` | screen | 46 | built | `tv-home-screen` | 0 of 4 | Rows of apps and things to continue, moved through with a remote |
 | Watch figures page `watch-figures-page` | screen | 46 | reviewed | `stat-tiles-on-watch` | 0 of 0 | One figure per screen with a word for better or worse |
 | Watch task list `watch-task-list` | screen | 46 | reviewed | `task-lists-on-watch` | 0 of 0 | Tick, put off or say a task on the wrist |
 | Command line sign-in `command-line-sign-in` | flow | 45 | reviewed | `sign-in-on-terminal` | 0 of 3 | Run login, say yes in the browser, carry on; code or token for servers |
@@ -29,11 +29,11 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | TV settings `tv-settings` | screen | 45 | reviewed | `settings-pages-on-tv` | 0 of 0 | Settings in a side panel with the effect visible beside it |
 | Car app layout `car-app-layout` | layout | 44 | reviewed | `app-shells-on-car` | 0 of 4 | Few large places, few large rows, what plays always in reach |
 | Kiosk large on-screen keyboard `kiosk-large-on-screen-keyboard` | component | 44 | reviewed | `text-fields-on-kiosk` | 0 of 3 | Full-width keyboard with only needed keys |
-| TV content row `tv-content-row` | section | 44 | mapped |  | 0 of 3 | Titled sideways row of posters, one of many stacked |
-| Watch complication `watch-complication` | component | 44 | mapped |  | 0 of 10 | Tiny live value from an app inside a watch face |
+| TV content row `tv-content-row` | section | 44 | built | `tv-content-row` | 0 of 4 | Titled sideways row of posters, one of many stacked |
+| Watch complication `watch-complication` | component | 44 | built | `watch-complication` | 0 of 11 | Tiny live value from an app inside a watch face |
 | Watch order tracker `watch-order-tracker` | screen | 44 | reviewed | `status-trackers-on-watch` | 0 of 0 | How far an order, ride or delivery is, at a glance |
 | Alarm time by voice or dial `alarm-time-by-voice-or-dial` | component | 43 | reviewed | `date-time-fields-on-home` | 0 of 0 | Say or turn to a wake-up time and see it in huge figures |
-| Are you still there (kiosk timeout) `are-you-still-there` | component | 43 | mapped |  | 0 of 0 | Countdown that clears the screen for privacy |
+| Are you still there (kiosk timeout) `are-you-still-there` | component | 43 | reviewed | `confirmations-on-kiosk` | 0 of 1 | Countdown that clears the screen for privacy |
 | Car toast `car-toast` | component | 43 | reviewed | `toasts-on-car` | 0 of 0 | One short spoken line that waits until the turn is over |
 | Rotating wall dashboard `rotating-wall-dashboard` | screen | 43 | reviewed | `dashboards-on-tv` | 0 of 0 | Dashboards that take turns on an office wall, with alarms always on |
 | Terminal single choice `terminal-single-choice` | component | 43 | reviewed | `selects-on-terminal` | 0 of 0 | Arrow to one of a few lines |
@@ -43,46 +43,46 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Live task list in terminal `live-task-list-in-terminal` | component | 42 | reviewed | `status-trackers-on-terminal` | 0 of 0 | Steps tick off, output folds when done |
 | Seek preview thumbnails `seek-preview-thumbnails` | component | 42 | reviewed | `trick-play-filmstrip` `video-pages` | 1 of 5 | Pictures above the timeline while you seek |
 | Self-order kiosk `self-order-kiosk` | page | 42 | reviewed | `app-shells-on-kiosk` | 0 of 3 | Category rail, big pictures and running total |
-| Software update page `software-update` | page | 42 | mapped |  | 1 of 4 | Check, install or put off a new version |
+| Software update page `software-update` | page | 42 | built | `software-update` | 1 of 5 | Check, install or put off a new version |
 | Watch search `watch-search` | component | 42 | reviewed | `search-boxes-on-watch` | 0 of 0 | Find one name or place by voice or a few letters |
-| Watch tile `watch-tile` | screen | 42 | mapped |  | 0 of 4 | One swipe-away glanceable screen with a single job |
-| Car dashboard home `car-dashboard-home` | layout | 41 | mapped |  | 0 of 3 | Map with media and next event beside it |
+| Watch tile `watch-tile` | screen | 42 | built | `watch-tile` | 0 of 5 | One swipe-away glanceable screen with a single job |
+| Car dashboard home `car-dashboard-home` | layout | 41 | built | `car-dashboard-home` | 0 of 4 | Map with media and next event beside it |
 | Car search `car-search` | screen | 41 | reviewed | `search-boxes-on-car` | 0 of 3 | Keyboard when parked, voice when moving |
 | Date of birth at a kiosk `date-of-birth-at-a-kiosk` | component | 41 | reviewed | `date-time-fields-on-kiosk` | 0 of 0 | Day, month, year on one big pad at a time, read back |
-| Kiosk attract screen `kiosk-attract-screen` | screen | 41 | mapped |  | 0 of 3 | Loop that invites people to touch and says what it does |
+| Kiosk attract screen `kiosk-attract-screen` | screen | 41 | built | `kiosk-attract-screen` | 0 of 4 | Loop that invites people to touch and says what it does |
 | Watch confirmation overlay `watch-confirmation-overlay` | screen | 41 | reviewed | `toasts-on-watch` | 0 of 3 | Brief full-screen result that closes by itself |
-| Error message in terminal `error-message-in-terminal` | component | 40 | mapped |  | 0 of 0 | What failed, where, what to try |
+| Error message in terminal `error-message-in-terminal` | component | 40 | built | `error-message-in-terminal` | 0 of 1 | What failed, where, what to try |
 | Hold to confirm button `hold-button` | component | 40 | reviewed | `confirmations-on-console` | 0 of 3 | Acts only after it is held for a moment |
 | Settings in a terminal `settings-in-a-terminal` | screen | 40 | reviewed | `settings-pages-on-terminal` | 0 of 0 | Filter settings, see which file a value comes from, change it here or everywhere |
 | Terminal status notice `terminal-status-notice` | component | 40 | reviewed | `toasts-on-terminal` | 0 of 0 | Short note in the corner that goes |
-| Watch quick reply `watch-quick-reply` | component | 40 | mapped |  | 0 of 5 | Answer with a preset, voice, emoji or letters |
+| Watch quick reply `watch-quick-reply` | component | 40 | built | `watch-quick-reply` | 0 of 6 | Answer with a preset, voice, emoji or letters |
 | Watch trend chart `watch-trend-chart` | component | 40 | reviewed | `trend-charts-on-watch` | 0 of 0 | A small line chart read point by point with the crown |
 | Console game settings `console-game-settings` | screen | 39 | reviewed | `settings-pages-on-console` | 0 of 0 | Pages on the shoulder buttons, values changed in place |
 | Wall figures `wall-figures` | screen | 39 | reviewed | `stat-tiles-on-tv` | 0 of 0 | The few figures of today, readable across the room |
 | Watch time picker `watch-time-picker` | component | 39 | reviewed | `date-time-fields-on-watch` | 0 of 3 | Set hours and minutes on a tiny screen |
-| Car now playing `car-now-playing` | screen | 38 | mapped |  | 0 of 0 | Art and four or five very large controls |
-| Card payment terminal `card-payment-terminal` | screen | 38 | mapped |  | 0 of 0 | Amount, tap and result |
-| Check-in kiosk `check-in-kiosk` | screen | 38 | mapped |  | 0 of 0 | Scan code or type name, print |
+| Car now playing `car-now-playing` | screen | 38 | built | `car-now-playing` | 0 of 1 | Art and four or five very large controls |
+| Card payment terminal `card-payment-terminal` | screen | 38 | built | `card-payment-terminal` | 0 of 1 | Amount, tap and result |
+| Check-in kiosk `check-in-kiosk` | screen | 38 | built | `check-in-kiosk` | 0 of 1 | Scan code or type name, print |
 | Console app layout `console-app-layout` | layout | 38 | reviewed | `app-shells-on-console` | 0 of 0 | Top pages switched with the shoulder buttons from anywhere |
 | Hear message and reply `hear-message-and-reply` | flow | 38 | reviewed | `mail-inbox-on-car` | 0 of 0 | Car reads a message, you answer by voice |
 | House to-do and shopping list by voice `house-to-do-and-shopping-list-by-voice` | screen | 38 | reviewed | `task-lists-on-home` | 0 of 0 | Say several things in one breath and see them as separate items |
-| Kiosk payment step `kiosk-payment-step` | screen | 38 | mapped |  | 0 of 0 | Total, how to pay, where to hold the card, and a way back |
+| Kiosk payment step `kiosk-payment-step` | screen | 38 | built | `kiosk-payment-step` | 0 of 1 | Total, how to pay, where to hold the card, and a way back |
 | Plan approval in a terminal `plan-approval-in-a-terminal` | screen | 38 | reviewed | `plan-approval-prompt` | 0 of 0 | Read an agent's plan, comment on a line, choose how free it is |
 | Product finder kiosk `product-finder-kiosk` | screen | 38 | reviewed | `search-boxes-on-kiosk` | 0 of 0 | Type or pick a shelf and see the aisle and the way |
 | Terminal app frame `terminal-app-frame` | page | 38 | reviewed | `app-shells-on-terminal` | 0 of 3 | Panes with borders, focus and keys |
-| TV card (poster with title) `tv-card` | component | 38 | mapped |  | 0 of 6 | Poster, title and progress that focus as one unit |
-| Watch face `watch-face` | screen | 38 | mapped |  | 0 of 5 | The always-there clock screen, made of time plus small data slots |
+| TV card (poster with title) `tv-card` | component | 38 | built | `tv-content-row` | 0 of 7 | Poster, title and progress that focus as one unit |
+| Watch face `watch-face` | screen | 38 | built | `watch-face` | 0 of 6 | The always-there clock screen, made of time plus small data slots |
 | Watch list (scaling list) `watch-list` | layout | 38 | reviewed | `stacked-lists-on-watch` | 0 of 0 | Short list turned with the crown; rows may shrink towards the round edges |
 | Car list template `car-list-template` | screen | 37 | reviewed | `driving-state-list` | 0 of 0 | Short list capped while moving |
-| Cast device picker `cast-device-picker` | component | 37 | mapped |  | 0 of 5 | Choose which screen or speaker plays |
-| Coding agent in terminal `coding-agent-in-terminal` | page | 37 | mapped |  | 0 of 0 | Talk, tool steps, approve, diff |
+| Cast device picker `cast-device-picker` | component | 37 | built | `cast-device-picker` | 0 of 6 | Choose which screen or speaker plays |
+| Coding agent in terminal `coding-agent-in-terminal` | page | 37 | built | `coding-agent-in-terminal` | 0 of 1 | Talk, tool steps, approve, diff |
 | Find your host at reception `find-your-host-at-reception` | component | 37 | reviewed | `comboboxes-on-kiosk` | 0 of 0 | A few letters of a name, without showing the staff list |
 | Kiosk accessibility bar `kiosk-accessibility-bar` | component | 37 | reviewed | `settings-pages-on-kiosk` | 0 of 3 | Moves controls down, enlarges, adds contrast or speech |
 | Open on phone from a watch `open-on-phone-from-a-watch` | component | 37 | mapped |  | 0 of 0 | Sends a job too big for the wrist to the phone; only one message in toasts-on-watch shows it |
 | Smart home dashboard `smart-home-dashboard` | page | 37 | reviewed | `dashboards-on-home` | 0 of 6 | Rooms, scenes and devices at a glance |
-| Terminal progress bar `terminal-progress-bar` | element | 37 | mapped |  | 0 of 3 | Bar with percent, speed, time left |
-| Terminal spinner `terminal-spinner` | element | 37 | mapped |  | 0 of 0 | Turning mark with what is happening |
-| Up next card `up-next-card` | component | 37 | mapped |  | 0 of 4 | Countdown to the next episode with cancel |
+| Terminal progress bar `terminal-progress-bar` | element | 37 | built | `terminal-progress-bar` | 0 of 4 | Bar with percent, speed, time left |
+| Terminal spinner `terminal-spinner` | element | 37 | built | `terminal-progress-bar` | 0 of 1 | Turning mark with what is happening |
+| Up next card `up-next-card` | component | 37 | built | `up-next-card` | 0 of 5 | Countdown to the next episode with cancel |
 | What the house waits for `what-the-house-waits-for` | screen | 37 | reviewed | `status-trackers-on-home` | 0 of 0 | Deliveries, guests, washing and bins on one line of time |
 | Activity rings `activity-rings` | component | 36 | mapped |  | 0 of 3 | Nested rings that fill as daily goals are met |
 | App notification channels `app-notification-channels` | component | 36 | mapped |  | 0 of 0 | Choose which kinds of notice an app may send |

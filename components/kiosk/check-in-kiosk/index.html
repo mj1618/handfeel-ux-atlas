@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check-in kiosk</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cik { position: relative; height: 100%; min-height: 1080px; display: grid; grid-template-rows: auto 1fr 88px; gap: 22px; padding: 52px 40px 34px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 28px; line-height: 38px; user-select: none; -webkit-user-select: none; }
+  .cik [hidden] { display: none !important; }
+  .cik button { border: 0; margin: 0; padding: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .cik button:focus-visible { outline: 6px solid var(--accent); outline-offset: 4px; } .cik button:active { filter: brightness(.92); }
+  .cik h1, .cik p { margin: 0; } .cik h1 { font-size: 66px; line-height: 72px; font-weight: 800; letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere; } .cik h1.is-long { font-size: 44px; line-height: 50px; }
+  .cik header p { margin-top: 12px; font-size: 31px; line-height: 40px; color: var(--text-muted); text-wrap: pretty; }
+  .cik-body { min-height: 0; display: flex; flex-direction: column; }
+  .cik-foot { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 16px; } .cik .cik-foot button { border-radius: 20px; box-shadow: inset 0 0 0 3px var(--border); font-size: 28px; font-weight: 650; }
+  .cik .cik-main { flex: none; min-height: 132px; padding: 12px 30px; border-radius: 28px; background: var(--accent); color: var(--on-accent); font-size: 42px; line-height: 48px; font-weight: 750; letter-spacing: -.015em; }
+
+  .cik .cik-scan { flex: 1; min-height: 0; display: grid; place-items: center; border-radius: 36px; background: color-mix(in oklab, var(--accent) 12%, var(--surface)); overflow: hidden; } .cik-scan svg { width: 100%; height: 100%; }
+  .cik-phone { animation: cik-hold 3.6s var(--ease-out) infinite; } .cik-ray { animation: cik-ray 3.6s infinite; }
+  @keyframes cik-hold { 0% { transform: translateY(-64px); } 35%, 85% { transform: none; } 100% { transform: translateY(-64px); } }
+  @keyframes cik-ray { 0%, 32% { opacity: .25; } 42%, 80% { opacity: 1; } 100% { opacity: .25; } }
+  .cik-or { flex: none; margin: 20px 0 14px !important; text-align: center; font-size: 28px; color: var(--text-muted); }
+
+  .cik-in { flex: none; width: 100%; height: 104px; padding: 0 28px; border: 0; border-radius: 22px; outline: 0; background: var(--surface); box-shadow: inset 0 0 0 4px var(--accent); font-size: 46px; font-weight: 650; caret-color: var(--accent); }
+  .cik-hits { flex: 1; min-height: 0; margin: 14px 0 0; padding: 0; list-style: none; } .cik-hits p { padding: 8px 6px; color: var(--text-muted); font-size: 27px; line-height: 36px; } .cik-hits p strong { display: block; color: var(--text); font-size: 34px; line-height: 44px; }
+  .cik .cik-hits button { width: 100%; height: 86px; margin-bottom: 8px; padding: 0 22px 0 26px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 3px var(--border); text-align: left; } .cik-hits b, .cik-hits small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cik-hits b { font-size: 32px; line-height: 40px; } .cik-hits b.is-long { font-size: 23px; line-height: 27px; white-space: normal; } .cik-hits small { font-size: 23px; line-height: 30px; color: var(--text-muted); }
+  .cik-kb { flex: none; margin: 0 -22px; } .cik-line { display: flex; justify-content: center; } .cik .cik-k { flex: 0 0 10%; height: 86px; padding: 4px 3px; } .cik-k span { display: grid; place-items: center; height: 100%; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); font-size: 34px; font-weight: 600; } .cik .cik-k:active { filter: none; } .cik-k:active span { background: var(--accent); color: var(--on-accent); } .cik .is-del { flex-basis: 20%; } .cik .is-sp { flex-basis: 50%; } .cik .is-del span, .cik .is-sp span { font-size: 26px; }
+
+  /* The badge comes out of a slot at the bottom, where the real one does. */
+  .cik-out { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; overflow: hidden; }
+  .cik-slot { flex: none; z-index: 1; width: 100%; height: 26px; border-radius: 13px; background: var(--text); }
+  .cik-badge { width: 540px; min-height: 480px; display: flex; flex-direction: column; margin-top: -8px; padding: 36px 34px 34px; border-radius: 0 0 24px 24px; background: #fff; color: #15191c; box-shadow: var(--shadow); text-align: center; } .cik-badge i { display: block; margin: 0 auto 22px; width: 76px; height: 14px; border-radius: 7px; background: #c9ced1; }
+  .cik-badge b { display: block; margin-top: auto; font-size: 84px; line-height: 84px; letter-spacing: -.03em; overflow-wrap: anywhere; } .cik-badge b.is-long { font-size: 46px; line-height: 52px; } .cik-badge span { display: block; margin-top: 12px; font-size: 32px; line-height: 40px; color: #4b555b; } .cik-badge em { display: block; margin: auto -34px -34px; padding: 20px; border-radius: 0 0 24px 24px; background: var(--accent); color: var(--on-accent); font-style: normal; font-size: 30px; line-height: 38px; font-weight: 650; }
+  .cik-out.is-run .cik-badge { animation: cik-print 2.6s linear both; } @keyframes cik-print { from { transform: translateY(-104%); } 30% { transform: translateY(-72%); } 38% { transform: translateY(-72%); } 70% { transform: translateY(-26%); } 77% { transform: translateY(-26%); } to { transform: none; } }
+  .cik-out.is-look { justify-content: center; } .is-look .cik-slot { display: none; } .is-look .cik-badge { margin: 0; border-radius: 24px; } .is-look em { border-radius: 0 0 24px 24px; }
+  .cik-next { flex: none; margin: 0 0 22px !important; padding: 22px 28px; border-radius: 22px; background: var(--surface); font-size: 30px; line-height: 40px; } header + .cik-body > .cik-next:last-child { margin: 22px 0 0 !important; } .cik-next b { display: block; font-size: 38px; line-height: 46px; letter-spacing: -.02em; }
+  .cik-mark { display: grid; justify-items: center; align-content: center; flex: 1; color: var(--warn); }
+
+  .cik-over { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; justify-content: center; gap: 24px; padding: 60px; text-align: center; background: var(--bg); font-size: 34px; line-height: 44px; } .cik-over strong { font-size: 66px; line-height: 74px; letter-spacing: -.03em; } .cik-over b { font-size: 170px; line-height: 180px; font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { .cik * { animation: none !important; } }
+</style>
+<main class="cik" id="cik">
+  <header><h1 id="cik-h"></h1><p id="cik-p"></p></header>
+  <div class="cik-body" id="cik-body"></div>
+  <div class="cik-foot" id="cik-foot"></div>
+  <div class="cik-over" id="cik-over" role="alertdialog" aria-labelledby="cik-ot" hidden><strong id="cik-ot">Still there?</strong><span>Touch the screen to carry on.</span><b id="cik-left"></b><button type="button" class="cik-main">Yes, carry on</button></div>
+</main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById('cik-' + i), body = $('body'), esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const P = (name, org, type = 'Guest', more = {}) => ({ name, org, type, ...more });
+  const PEOPLE = [P('Priya Shah', 'Harbour Bakery', 'Guest', { code: '1042' }), P('Marcus Webb', 'Webb & Sons Plumbing', 'Speaker', { code: '1043', used: '8:42 am' }), P('Oliver Bennett', 'Bennett Accounting', 'Guest', { jam: 1 }),
+    P('Daniel Kim', 'Northside Dental'), P('Daniel Kim', 'Kim Print Studio', 'Speaker'), P('Danielle Moreau', 'Moreau Interiors'), P('Maximiliana Alexandra Featherstonehaugh-Wolfeschlegelstein', 'Featherstonehaugh Property Management and Partners', 'Speaker')];
+  const A = 'Anna Ben Carla David Elena Frank Grace Henry Isabel Jonas Karen Liam Maria Noah Olivia Peter Rosa Samuel Tara Victor'.split(' '), B = 'Adams Brown Carter Diaz Evans Fischer Green Hughes Jensen Khan Lopez Martin'.split(' '), C = ['Fresh Fields Grocers', 'City Physio', 'Lakeside Hotel', 'Bright Cleaning', 'Oak Furniture', 'Ruiz Legal', 'Corner Books'];
+  A.forEach((a, i) => B.forEach((b, j) => PEOPLE.push(P(`${a} ${b}`, C[(i * 5 + j * 3) % C.length]))));
+  /* What the next code held under the reader is. A real reader types the code and presses Enter, which works here too. */
+  const HELD = ['1042', '1043', '7710']; let held = 0;
+  let step = 'start', who = null, text = '', timer = 0, touched = performance.now(), left = 0, guard = 0;
+  const say = (h, p) => { $('h').textContent = h; $('h').classList.toggle('is-long', h.length > 34); $('p').textContent = p; $('p').hidden = !p; }, foot = (...b) => { $('foot').innerHTML = b.map(([a, t]) => `<button type="button" data-a="${a}">${t}</button>`).join(''); };
+  const main = (a, t) => `<button type="button" class="cik-main" data-a="${a}">${t}</button>`, first = (p) => p.name.split(' ')[0], long = (p) => p.name.length > 26 ? 'is-long' : '';
+  const badge = (p, c) => `<div class="cik-out ${c}"><div class="cik-slot"></div><div class="cik-badge"><i></i><b class="${long(p)}">${esc(p.name)}</b><span>${esc(p.org)}</span><em>${p.type}</em></div></div>`;
+  const SCAN = `<svg viewBox="0 0 640 520" aria-hidden="true"><g class="cik-phone"><rect x="222" y="44" width="196" height="330" rx="30" fill="var(--text)"/><rect x="234" y="56" width="172" height="306" rx="20" fill="#fff"/><g fill="#15191c" transform="translate(255 176)"><path d="M0 0h42v42H0zM8 8v26h26V8zM88 0h42v42H88zM96 8v26h26V8zM0 88h42v42H0zM8 96v26h26V96z" fill-rule="evenodd"/><path d="M15 15h12v12H15zM103 15h12v12h-12zM15 103h12v12H15zM52 0h12v12H52zM64 12h12v18H64zM52 34h14v14H52zM0 52h14v12H0zM24 52h24v10H24zM60 58h18v12H60zM88 52h12v18H88zM110 52h20v10h-20zM52 78h12v22H52zM74 84h14v12H74zM98 80h12v14H98zM118 76h12v24h-12zM70 106h16v24H70zM52 112h10v18H52zM98 106h14v10H98zM104 120h26v10h-26z"/></g><rect x="276" y="92" width="88" height="14" rx="7" fill="#c9ced1"/><rect x="258" y="118" width="124" height="10" rx="5" fill="#dfe3e5"/></g><path class="cik-ray" d="M262 432 240 386h160l-22 46z" fill="var(--accent)" fill-opacity=".45"/><rect x="180" y="430" width="280" height="90" rx="26" fill="var(--text)"/><rect x="250" y="446" width="140" height="16" rx="8" fill="var(--accent-2)"/></svg>`;
+
+  const DRAW = {
+    start() { who = null; text = ''; say('Check in here', 'Hold the code from your email under the reader.'); body.innerHTML = `<button type="button" class="cik-scan" data-a="scan" aria-label="Hold your code under the reader">${SCAN}</button><p class="cik-or">No code with you?</p>${main('type', 'Type my name')}`; foot(['help', 'Get help']); },
+    name() {
+      say('What is your name?', ''); const k = (t, c = '', v = t, l = '') => `<button type="button" tabindex="-1" class="cik-k ${c}" data-k="${v}"${l ? ` aria-label="${l}"` : ''}><span>${t}</span></button>`, row = (s) => [...s].map((x) => k(x)).join('');
+      body.innerHTML = `<input class="cik-in" id="cik-in" aria-label="Your name" inputmode="none" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="60" placeholder="First or last name"><ul class="cik-hits" id="cik-hits"></ul><div class="cik-kb"><div class="cik-line">${row('QWERTYUIOP')}</div><div class="cik-line">${row('ASDFGHJKL')}</div><div class="cik-line">${row('ZXCVBNM')}${k('Delete', 'is-del', 'del')}</div><div class="cik-line">${k('-')}${k('Space', 'is-sp', ' ')}${k('’', '', '’', 'Apostrophe')}</div></div>`;
+      foot(['home', 'Back'], ['help', 'Get help']); $('in').value = text; $('in').oninput = () => { text = $('in').value; hits(); }; hits();
+    },
+    sure() { say('Is this you?', who.used ? '' : 'Your badge will look like this.'); body.innerHTML = badge(who, 'is-look') + main('print', 'Yes, print my badge'); foot(['type', 'No, go back'], ['help', 'Something is wrong']); },
+    print() { say(`Welcome, ${first(who)}`, 'You are checked in. Your badge is printing.'); body.innerHTML = badge(who, 'is-run'); foot(['help', 'Get help']); timer = setTimeout(() => { if (who.jam) { who.jam = 0; go('jam'); } else { who.used = 'just now'; go('take'); } }, 2700); },
+    take() { say('Take your badge', 'It is in the slot below this screen.'); body.innerHTML = `${badge(who, '')}<p class="cik-next"><b>Hall B, straight ahead</b>The first talk starts at 9:30 am.</p>`; foot(['help', 'Badge is wrong'], ['home', 'Done']); },
+    jam() { say('Your badge did not print', 'You are checked in. Only the badge is missing.'); body.innerHTML = `<div class="cik-mark">${JAM}</div>` + main('print', 'Print it again'); foot(['help', 'Get help'], ['home', 'Leave without it']); },
+    used() { say('Already checked in', `${first(who)}, this badge was printed ${who.used === 'just now' ? 'a moment ago' : 'at ' + who.used}.`); body.innerHTML = `<div class="cik-mark">${MARK}</div><p class="cik-next"><b>Lost your badge?</b>Somebody from our desk can print a new one.</p>${main('help', 'Call somebody')}`; foot(['home', 'Back to the start']); },
+    wrong() { say('This code is not for today', 'Open the email named “Small Business Day” and try that code.'); body.innerHTML = `<button type="button" class="cik-scan" data-a="scan" aria-label="Hold another code under the reader">${SCAN}</button><p class="cik-or">Cannot find it?</p>${main('type', 'Type my name')}`; foot(['home', 'Back'], ['help', 'Get help']); },
+    help() { say('We called the desk', 'Please wait here. Somebody will come to you.'); body.innerHTML = `<div class="cik-mark" style="color:var(--accent)">${BELL}</div><p class="cik-next"><b>In a hurry?</b>The desk is on your left, beside the stairs.</p>`; foot(['cancel', 'I do not need help']); }
+  };
+  const big = (d) => `<svg width="230" height="230" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const JAM = big('<path d="M7 8.500V3.500h10v5M7 17.500H4.500v-9h15v9H17M7 14.500h10v2.500M9.500 18.500l5 3.500M14.500 18.500l-5 3.500"/>'), MARK = big('<rect x="5" y="6.500" width="14" height="14" rx="2.500"/><path d="M10 6.500V3h4v3.500M8.500 13.500l2.500 2.500 4.500-5"/>'), BELL = big('<path d="M4 17.500h16M5.500 17.500a6.500 6.500 0 0 1 13 0M12 11V8.500M10 8.500h4M3.500 20.500h17"/>');
+
+  /* Names of other guests stay hidden until three letters are typed, and never more than three are shown. */
+  const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, "'").trim();
+  function hits() {
+    const q = plain(text), box = $('hits'); if (q.replace(/[^\p{L}]/gu, '').length < 3) { box.innerHTML = `<p>${q ? 'Go on, three letters or more.' : 'Three letters are enough to find you.'}</p>`; return; }
+    const parts = q.split(/\s+/), all = PEOPLE.filter((p) => { const w = plain(p.name).split(/[\s-]+/); return parts.every((x) => x.split('-').every((y) => w.some((n) => n.startsWith(y)))); });
+    if (!all.length) { box.innerHTML = '<p><strong>We cannot find that name</strong>Check the spelling, try your last name, or press Get help.</p>'; return hf.announce('We cannot find that name'); }
+    const show = all.slice(0, 3);
+    box.innerHTML = show.map((p) => `<li><button type="button" data-who="${PEOPLE.indexOf(p)}"><span><b class="${long(p)}">${esc(p.name)}</b><small>${esc(p.org)}</small></span></button></li>`).join('') + (all.length > 3 ? `<li><p>${all.length - 3} more. Type your last name too.</p></li>` : ''); hf.announce(all.length === 1 ? '1 person found' : `${all.length} people found`);
+  }
+  function key(k) { const i = $('in'); if (k === 'del') text = [...text].slice(0, -1).join(''); else if (text.length < 60) text += /(^|[\s’-])$/.test(text) ? k : k.toLowerCase(); i.value = text; if (!hf.preview) { i.focus({ preventScroll: true }); i.setSelectionRange(text.length, text.length); } i.scrollLeft = 9999; hits(); }
+  let before = 'start';
+  /* A new screen puts other buttons under the same finger: the second half of a double tap does nothing. */
+  function go(s) { clearTimeout(timer); if (s === 'help' && step !== 'help') before = step === 'print' ? 'take' : step; step = s; touched = performance.now(); guard = touched + 450; DRAW[s](); hf.announce(`${$('h').textContent}. ${$('p').textContent}`); if (!hf.preview) (s === 'name' ? $('in') : body.querySelector('.cik-main') || $('foot').lastChild).focus({ preventScroll: true, focusVisible: false }); }
+  function scan(code) { const p = PEOPLE.find((x) => x.code === code); who = p || null; go(!p ? 'wrong' : p.used ? 'used' : 'print'); }
+  const ACT = { scan: () => scan(HELD[held++ % HELD.length]), type: () => go('name'), home: () => go('start'), help: () => go('help'), print: () => go('print'), cancel: () => go(before) };
+  const root = $('body').parentNode; let ate = false;
+  body.addEventListener('pointerdown', (e) => { const b = e.target.closest('.cik-k'); if (b && !e.button && performance.now() > guard) key(b.dataset.k); });
+  body.addEventListener('mousedown', (e) => { if (e.target.closest('.cik-kb')) e.preventDefault(); });
+  root.addEventListener('click', (e) => {
+    if (ate && e.detail) { ate = false; return; } const b = e.target.closest('button'); if (!b || performance.now() < guard) return;
+    if (b.dataset.k) { if (!e.detail) key(b.dataset.k); } else if (b.dataset.who) { who = PEOPLE[b.dataset.who]; go(who.used ? 'used' : 'sure'); } else if (b.dataset.a) ACT[b.dataset.a]();
+  });
+
+  /* Somebody walked away: names and badges never wait for the next person. */
+  const LEAVE = { start: Infinity, print: Infinity, take: 10000, used: 15000, wrong: 20000, help: 45000 };
+  setInterval(() => {
+    if (hf.preview) return; if (hf.paused) { touched = performance.now(); return; }
+    if (left) { if (--left) return void ($('left').textContent = left); $('over').hidden = true; return go('start'); }
+    if (performance.now() - touched < (LEAVE[step] || 30000)) return; if (LEAVE[step] || (step === 'name' && !text)) return go('start');
+    left = 10; $('left').textContent = left; $('over').hidden = false; $('over').querySelector('button').focus({ preventScroll: true, focusVisible: false }); hf.announce('Still there? Touch the screen to carry on.');
+  }, 1000);
+  function here(e) { touched = performance.now(); ate = false; if (!left) return; left = 0; $('over').hidden = true; ate = true; e.stopPropagation(); if (e.type === 'keydown') e.preventDefault(); (step === 'name' ? $('in') : body.querySelector('button') || $('foot').lastChild).focus({ preventScroll: true }); }
+  addEventListener('pointerdown', here, true); addEventListener('keydown', here, true);
+  let digits = '', lastDigit = 0;
+  addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return; const now = performance.now();
+    if (/^\d$/.test(e.key) && step !== 'print') { if (now - lastDigit > 1500) digits = ''; digits += e.key; lastDigit = now; e.preventDefault(); return; }
+    if (e.key === 'Enter' && digits.length > 2 && now - lastDigit < 1500) { e.preventDefault(); const c = digits; digits = ''; return scan(c); } digits = '';
+    if (e.key === 'Escape' && step !== 'start' && step !== 'print') return step === 'help' ? ACT.cancel() : step === 'sure' ? go('name') : go('start');
+    if (e.key === 'Enter' && document.activeElement?.id === 'cik-in') { const only = $('hits').querySelectorAll('button'); if (only.length) only[0].focus(); return e.preventDefault(); }
+    if (/^Arrow(Up|Down)$/.test(e.key) || (/^Arrow/.test(e.key) && document.activeElement?.id !== 'cik-in')) { e.preventDefault(); const all = [...root.querySelectorAll('button:not(.cik-k), input')].filter((b) => b.offsetParent), i = all.indexOf(document.activeElement); all[Math.max(0, Math.min(all.length - 1, i + (/Down|Right/.test(e.key) ? 1 : -1)))]?.focus(); }
+  });
+  go('start');
+  if (hf.preview) { touched = 0; }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

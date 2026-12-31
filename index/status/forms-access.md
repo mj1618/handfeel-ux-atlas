@@ -141,7 +141,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Faces scale `mood-scale` | component | 38 | built | `health-diaries` | 1 of 6 | Say how you feel with a face |
 | Accessibility issue report `accessibility-issue-report` | screen | 37 | mapped |  | 0 of 0 | Problem, place, fix |
 | Continue on another device `device-handoff` | flow | 37 | reviewed | `identity-checks` `uploads` `signature-fields` | 3 of 8 | Carry on the same task on the phone or the computer |
-| Pair a device `device-pairing` | flow | 37 | mapped |  | 0 of 7 | Connect a new accessory or gadget by code, camera or nearness |
+| Pair a device `device-pairing` | flow | 37 | built | `device-pairing` | 0 of 8 | Connect a new accessory or gadget by code, camera or nearness |
 | Join two accounts `account-linking` | flow | 36 | mapped |  | 0 of 3 | Bring two sign-ins of one person together, with nothing lost |
 | Get in with an invite code `beta-access` | flow | 36 | mapped |  | 0 of 3 | Open a closed product with a code or as a tester |
 | Child account set-up `child-account` | flow | 36 | mapped |  | 0 of 3 | Make and supervise an account for a child |

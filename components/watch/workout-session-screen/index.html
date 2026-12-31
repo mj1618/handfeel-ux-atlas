@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workout session screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .wss { position: relative; width: 100%; height: 100%; min-height: 248px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; touch-action: none; font-size: 15px; line-height: 18px; }
+  .wss [hidden] { display: none !important; }
+  .wss button { border: 0; margin: 0; padding: 0; background: var(--surface-2); color: var(--text); font: inherit; font-size: 18px; font-weight: 700; height: 46px; border-radius: 23px; cursor: pointer; touch-action: none; } .wss button.go { background: var(--accent); color: var(--on-accent); }
+  .wss :focus-visible { outline: 3px solid var(--text); outline-offset: -4px; }
+  .wss-top { position: absolute; z-index: 2; inset: 0 0 auto; height: 28px; padding: 7px 14px 0; display: flex; justify-content: space-between; font-size: 14px; font-weight: 650; background: var(--bg); } .wss-top span { color: var(--good); } .wss-top time { color: var(--text-muted); font-weight: 500; }
+  .is-off .wss-top span { color: var(--warn); } .wss-top span { white-space: nowrap; }
+  .wss-view { position: absolute; inset: 28px 0 56px; overflow: hidden; } .wss-col { height: 100%; transition: transform .28s var(--ease-out); } .wss-col.held { transition: none; }
+  .wss-p { height: 100%; padding: 0 24px 0 14px; display: flex; flex-direction: column; justify-content: center; }
+  .wss-foot { position: absolute; inset: auto 8px 7px; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+  .wss-dots { position: absolute; right: 6px; top: 50%; translate: 0 -65%; display: grid; gap: 5px; } .wss-dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--text-muted); opacity: .55; } .wss-dots i.on { height: 16px; background: var(--text); opacity: 1; }
+  .wss b { font-variant-numeric: tabular-nums; }
+  /* four figures, the time in the strong colour */
+  .wss-n { display: flex; align-items: baseline; gap: 7px; height: 41px; } .wss-n b { font-size: 41px; line-height: 41px; font-weight: 700; letter-spacing: -.035em; } .wss-n span { font-size: 15px; font-weight: 600; color: var(--text-muted); } .wss-n.t b { color: var(--accent); }
+  .is-off .wss-n.t b { animation: wss-blink 1.2s steps(2, jump-none) infinite; } @keyframes wss-blink { to { opacity: .35; } }
+  .wss-n.none span { color: var(--warn); }
+  /* zones */
+  .wss-big { font-size: 40px; line-height: 42px; letter-spacing: -.03em; font-weight: 700; } .wss-sub { font-size: 18px; line-height: 23px; font-weight: 600; color: var(--text-muted); }
+  .wss-z { display: flex; gap: 4px; align-items: flex-end; height: 58px; margin: 8px 0 0; } .wss-z i { flex: 1; height: 22px; border-radius: 6px; display: grid; place-items: center; font-style: normal; font-size: 14px; font-weight: 700; color: var(--text-muted); background: var(--surface-2); transition: flex .3s, height .3s; } .wss-z i.on { flex: 2.4; height: 54px; font-size: 28px; background: var(--accent); color: var(--on-accent); }
+  /* ring */
+  .wss-ring { position: relative; align-self: center; width: 160px; height: 160px; display: grid; place-content: center; text-align: center; } .wss-ring svg { position: absolute; inset: 0; rotate: -90deg; fill: none; stroke: var(--surface-2); stroke-width: 13; stroke-linecap: round; } .wss-ring circle + circle { stroke: var(--accent); }
+  /* map */
+  .wss-map { position: absolute; inset: 0; } .wss-p.m { position: relative; } .wss-map svg { width: 100%; height: 100%; display: block; fill: none; stroke-linecap: round; stroke-linejoin: round; } .wss-map .st { stroke: var(--surface-2); stroke-width: 9; } .wss-map .park { fill: color-mix(in srgb, var(--good) 20%, var(--bg)); } .wss-map .lake { fill: color-mix(in srgb, var(--info) 28%, var(--bg)); } .wss-map .all { stroke: var(--text-muted); stroke-width: 4; stroke-dasharray: 1 8; } .wss-map .ran { stroke: var(--accent); stroke-width: 6; } .wss-map .me { fill: var(--accent); stroke: var(--text); stroke-width: 3; } .wss-map .home { fill: var(--bg); stroke: var(--text); stroke-width: 3; }
+  .wss-tag { position: absolute; right: 8px; bottom: 5px; padding: 4px 10px; border-radius: 12px; background: var(--bg); font-size: 16px; font-weight: 700; }
+  /* whole face: a kilometre done, start, end */
+  .wss-km { position: absolute; z-index: 3; inset: 0 0 56px; background: var(--accent); color: var(--on-accent); display: grid; place-content: center; text-align: center; border-radius: 0 0 26px 26px; font-size: 18px; line-height: 24px; font-weight: 650; pointer-events: none; } .wss-km b { font-size: 60px; line-height: 64px; letter-spacing: -.04em; }
+  .wss-full { position: absolute; z-index: 4; inset: 0; padding: 12px 10px 8px; background: var(--bg); display: flex; flex-direction: column; gap: 6px; } .wss-full button { flex: none; width: 100%; } .wss-mid { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 8px; } .wss-mid h2 { margin: 0; font-size: 22px; line-height: 27px; } .wss-mid h2.good { color: var(--good); } .wss-mid dl { margin: 4px 0 0; } .wss-mid div { display: flex; justify-content: space-between; font-size: 17px; line-height: 24px; } .wss-mid dt { color: var(--text-muted); } .wss-mid dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .wss-three { margin: auto; font-size: 130px; line-height: 1; font-weight: 750; color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .wss *, .wss-col { transition: none !important; animation: none !important; } }
+</style>
+<main class="wss" id="wss">
+  <div class="wss-top"><span role="status"></span><time>7:42</time></div>
+  <div class="wss-view" aria-label="Your run"><div class="wss-col">
+    <section class="wss-p" aria-label="Figures">
+      <div class="wss-n t"><b data-f="time"></b></div>
+      <div class="wss-n"><b data-f="km"></b><span data-u="km">km</span></div>
+      <div class="wss-n"><b data-f="pace"></b><span>per km</span></div>
+      <div class="wss-n"><b data-f="heart"></b><span data-u="heart">heart</span></div>
+    </section>
+    <section class="wss-p" aria-label="Heart rate zone"><b class="wss-big" data-f="effort"></b><span class="wss-sub" data-f="beats"></span><div class="wss-z" role="img"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div></section>
+    <section class="wss-p" aria-label="Goal"><div class="wss-ring"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="72"/><circle cx="80" cy="80" r="72" pathLength="100" stroke-dasharray="0 200"/></svg><b class="wss-big" data-f="km2"></b><span class="wss-sub" data-f="goal"></span></div></section>
+    <section class="wss-p m" aria-label="Map"><div class="wss-map" role="img" aria-label="Map of the way so far"><svg viewBox="0 0 208 164" preserveAspectRatio="xMidYMid slice"><path class="park" d="M58 30h84v66H58z"/><ellipse class="lake" cx="104" cy="60" rx="22" ry="13"/><path class="st" d="M-5 20h220M-5 106h220M48-5v175M152-5v175M100 106v64M-5 142h220"/><path class="all" d="M48 142V20h104v86h-52v36H52"/><path class="ran" d="M48 142V20h104v86h-52v36H52"/><circle class="home" cx="48" cy="142" r="6"/><circle class="me" r="8"/></svg></div><span class="wss-tag" data-f="left"></span></section>
+  </div></div>
+  <div class="wss-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wss-km" hidden></div>
+  <div class="wss-foot"></div>
+  <div class="wss-full" hidden></div>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('wss'), $ = (s) => app.querySelector(s), col = $('.wss-col'), dots = [...$('.wss-dots').children], full = $('.wss-full'), foot = $('.wss-foot'), km = $('.wss-km'), route = $('.ran'), L = route.getTotalLength();
+  const PAGES = ['Figures', 'Heart rate zone', 'Goal', 'Map'], ZONES = [['Easy', 0], ['Light', 118], ['Steady', 137], ['Hard', 155], ['Maximum', 172]], GOAL = 5;
+  const mmss = (s) => { s = Math.floor(s); const h = Math.floor(s / 3600); return (h ? h + ':' + String(Math.floor(s / 60) % 60).padStart(2, '0') : Math.floor(s / 60)) + ':' + String(s % 60).padStart(2, '0'); };
+  let page = 0, state = 'run', time = 1281, dist = 3.965, lap = 3, lapAt = 968, lapLast = 331, wall = 0, gps = 0, lost = false, calm = 0, moved = false, kmOff;
+
+  const f = (k, t) => { const e = $(`[data-f="${k}"]`); if (e.textContent !== t) e.textContent = t; };
+  function draw() {
+    const live = state === 'run', pace = 322 + 7 * Math.sin(wall / 9) + 3 * Math.sin(wall / 3.1), beat = Math.round((state === 'run' ? 151 : 128) + 5 * Math.sin(wall / 11) + 2 * Math.sin(wall / 2.3)), z = ZONES.filter((x) => beat >= x[1]).length, wait = gps > 0;
+    f('time', mmss(time)); f('km', wait ? '--' : dist.toFixed(2)); f('pace', !live || wait ? '--' : mmss(pace)); f('heart', lost ? '--' : String(beat));
+    $('[data-u="km"]').textContent = wait ? 'finding you' : 'km'; $('[data-u="km"]').parentNode.classList.toggle('none', wait); $('[data-u="heart"]').textContent = lost ? 'tighten strap' : 'heart'; $('[data-u="heart"]').parentNode.classList.toggle('none', lost);
+    f('effort', lost ? 'No pulse' : ZONES[z - 1][0]); f('beats', lost ? 'Tighten the strap' : `Heart ${beat}, zone ${z}`); $('.wss-z').setAttribute('aria-label', lost ? 'No reading' : `Zone ${z} of 5`); [...$('.wss-z').children].forEach((i, n) => i.classList.toggle('on', !lost && n === z - 1));
+    f('km2', wait ? '--' : dist.toFixed(2)); f('goal', dist >= GOAL ? 'Goal reached' : `of ${GOAL} km`); $('.wss-ring circle + circle').setAttribute('stroke-dasharray', `${Math.min(100, dist / GOAL * 100)} 200`);
+    const at = Math.min(1, dist / GOAL) * L, p = route.getPointAtLength(at); route.style.strokeDasharray = `${at} ${L * 2}`; $('.me').setAttribute('cx', p.x); $('.me').setAttribute('cy', p.y); f('left', dist >= GOAL ? 'Back at the start' : `${(GOAL - dist).toFixed(1)} km to go`);
+  }
+  function set(s) { // run, still = paused by itself, pause = paused by hand
+    const key = foot.contains(document.activeElement); state = s; calm = performance.now() + 450; app.classList.toggle('is-off', s !== 'run');
+    $('.wss-top span').textContent = { run: 'Running', still: 'Paused until you move', pause: 'Paused' }[s] || '';
+    foot.innerHTML = s === 'run' ? '<button data-do="pause">Pause</button>' : '<button data-do="end">End</button><button class="go" data-do="resume">Go on</button>'; $('.wss-top time').hidden = s === 'still'; draw();
+    if (key) foot.lastChild.focus({ preventScroll: true, focusVisible: true });
+  }
+  function cover(html, name) { full.innerHTML = html; full.hidden = !html; calm = performance.now() + 450; [$('.wss-view'), foot].forEach((e) => { e.inert = !!html; }); if (html) { km.hidden = true; if (name) hf.announce(name); if (app.dataset.keys) full.querySelector('button')?.focus({ preventScroll: true, focusVisible: true }); } }
+  function go(n) { n = Math.max(0, Math.min(3, n)); if (n !== page) hf.announce(PAGES[n]); page = n; col.style.transform = `translateY(${-n * 100}%)`; dots.forEach((d, i) => d.classList.toggle('on', i === n)); [...col.children].forEach((p, i) => p.setAttribute('aria-hidden', i !== n)); }
+
+  let was = performance.now();
+  setInterval(() => {
+    const now = performance.now(), dt = Math.min(1.5, (now - was) / 1000); was = now; if (hf.paused || !full.hidden) return; wall += dt;
+    const c = wall % 80, still = c > 24 && c < 32, gone = c > 46 && c < 54;
+    if (still && state === 'run' && gps <= 0) set('still'); else if (!still && state === 'still') { set('run'); hf.announce('Running again'); }
+    if (gone !== lost) { lost = gone; if (lost) hf.announce('No heart reading. Tighten the strap.'); }
+    if (state === 'run') { time += dt; if (gps > 0) gps -= dt; else dist += dt / 322;
+      if (Math.floor(dist) > lap) { const t = Math.floor(time - lapAt), d = Math.round(lapLast - t); lap++; lapAt = time; km.innerHTML = `Kilometre ${lap}<b>${mmss(t)}</b>${lap > 1 && d ? `${Math.abs(d)} s ${d > 0 ? 'faster' : 'slower'}` : ''}`; lapLast = t; km.hidden = false; hf.announce(`Kilometre ${lap} in ${mmss(t)}`); clearTimeout(kmOff); kmOff = setTimeout(() => { km.hidden = true; }, 4000); } }
+    draw();
+  }, 250);
+
+  const act = {
+    pause: () => { km.hidden = true; set('pause'); hf.announce('Paused'); }, resume: () => { if (state === 'still') wall += 32 - wall % 80; set('run'); hf.announce('Running'); },
+    end: () => { if (state === 'still') set('pause'); time < 60 ? cover(`<div class="wss-mid"><h2>Only ${mmss(time)} long. Keep this run?</h2></div><button data-do="keep">Keep</button><button class="go" data-do="drop">Delete</button>`, 'Very short run. Keep it?') : act.keep(); },
+    keep: () => cover(`<div class="wss-mid"><h2 class="good">Run saved</h2><dl><div><dt>Distance</dt><dd>${dist.toFixed(2)} km</dd></div><div><dt>Time</dt><dd>${mmss(time)}</dd></div><div><dt>Per km</dt><dd>${dist > .02 ? mmss(time / dist) : '--'}</dd></div></dl></div><button data-do="more">Not finished yet</button><button class="go" data-do="ready">Close</button>`, 'Run saved'),
+    more: () => { cover(''); set('pause'); }, drop: () => { act.ready(); hf.announce('Run deleted'); },
+    ready: () => cover('<div class="wss-mid"><h2>Outdoor run</h2><span class="wss-sub">Goal: 5 km</span></div><button class="go" data-do="start">Start</button>', 'Outdoor run'),
+    start: () => { let n = 3; cover('<b class="wss-three">3</b>', 'Starting in 3 seconds'); const t = setInterval(() => { if (--n) { $('.wss-three').textContent = n; return; } clearInterval(t); time = 0; dist = 0; lap = 0; lapAt = 0; wall = 0; gps = 5; lost = false; go(0); cover(''); set('run'); was = performance.now(); if (app.dataset.keys) foot.firstChild.focus({ preventScroll: true, focusVisible: true }); hf.announce('Run started'); }, 900); },
+  };
+  app.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || moved || performance.now() < calm) return; if (b.matches(':focus-visible')) app.dataset.keys = 1; else delete app.dataset.keys; const k = app.dataset.keys; act[b.dataset.do](); if (k && full.hidden && !app.contains(document.activeElement)) foot.lastChild.focus({ preventScroll: true, focusVisible: true }); });
+  /* one step, one page: crown, finger up or sideways, arrow keys */
+  let g = null, sum = 0, last = 0, rest = 0;
+  app.addEventListener('pointerdown', (e) => { moved = false; if (!e.button && full.hidden) g = { x: e.clientX, y: e.clientY, id: e.pointerId, t: performance.now() }; });
+  app.addEventListener('pointermove', (e) => { if (!g || e.pointerId !== g.id) return; const dx = e.clientX - g.x, dy = e.clientY - g.y; if (!moved && Math.hypot(dx, dy) > 8) { moved = true; g.up = Math.abs(dy) > Math.abs(dx); try { app.setPointerCapture(g.id); } catch {} } if (moved && g.up) { col.classList.add('held'); col.style.transform = `translateY(calc(${-page * 100}% + ${(page === 0 && dy > 0) || (page === 3 && dy < 0) ? dy / 3 : dy}px))`; } });
+  const up = (e) => { if (!g || e.pointerId !== g.id) return; const d = g.up ? e.clientY - g.y : e.clientX - g.x, fast = Math.abs(d) / (performance.now() - g.t) > .3; g = null; col.classList.remove('held'); if (moved) setTimeout(() => { moved = false; }, 30); go(moved && e.type === 'pointerup' && (Math.abs(d) > 45 || (fast && Math.abs(d) > 16)) ? page - Math.sign(d) : page); };
+  app.addEventListener('pointerup', up); app.addEventListener('pointercancel', up);
+  addEventListener('wheel', (e) => { e.preventDefault(); if (!full.hidden) return; const now = performance.now(); if (now - last > 200) sum = 0; last = now; if (now < rest) return; sum += e.deltaY || e.deltaX; if (Math.abs(sum) >= 30) { go(page + Math.sign(sum)); sum = 0; rest = now + 260; } }, { passive: false });
+  addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); if (full.hidden) go(page + d); } else if (e.key === 'Escape') { if (!full.hidden) full.querySelector('[data-do=more]')?.click(); else act[state === 'run' ? 'pause' : 'resume'](); } });
+
+  go(0); set('run'); calm = 0;
+  if (hf.preview) { let loop; const run = () => { clearInterval(loop); loop = setInterval(() => go((page + 1) % 4), 2600); }; hf.on('pause', () => clearInterval(loop)); hf.on('resume', run); if (!hf.paused) run(); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

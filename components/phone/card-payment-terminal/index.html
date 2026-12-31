@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card payment terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  /* What is not on the screen: the customer's card. */
+  .stand-in { padding: 12px 16px 26px; border-top: 2px dashed var(--text-muted); background: var(--surface-2); }
+  .stand-in p { margin: 0 0 8px; font-size: 14px; line-height: 20px; color: var(--text); }
+  .stand-in div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stand-in button { min-height: 48px; padding: 4px 6px; border: 2px dashed var(--text-muted); border-radius: 10px; background: var(--surface); color: var(--text); font-size: 14px; line-height: 18px; font-weight: 600; cursor: pointer; }
+  .stand-in button:disabled { border-color: var(--border); color: var(--text-muted); cursor: default; }
+  .stand-in .is-next { border: 2px solid var(--text); }
+  html[data-preview] .stand-in { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cpt { position: relative; min-height: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .cpt section { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 52px 20px 24px; text-align: center; }
+  .cpt [hidden] { display: none !important; }
+  .cpt h1 { margin: 0; font-size: 30px; line-height: 36px; font-weight: 700; text-wrap: balance; } .cpt h1:focus { outline: 0; }
+  .cpt p { margin: 8px 0 0; font-size: 17px; line-height: 24px; text-wrap: balance; }
+  .cpt button { min-height: 60px; border: 0; border-radius: 16px; background: var(--surface-2); color: var(--text); font-size: 18px; line-height: 24px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+  .cpt button:active { filter: brightness(.93); }
+  .cpt-amount { font-size: 72px; line-height: 84px; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .cpt-amount.is-long { font-size: 54px; }
+  .cpt-foot { display: grid; gap: 10px; width: 100%; margin-top: auto; }
+
+  /* staff: the amount */
+  .cpt-staff .cpt-amount { margin: 18px 0 auto; }
+  .cpt-staff.is-zero .cpt-amount { color: var(--text-muted); }
+  .cpt-staff h1 { font-size: 18px; line-height: 24px; color: var(--text-muted); font-weight: 600; }
+  .cpt-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; margin-bottom: 14px; }
+  .cpt .cpt-keys button { min-height: 66px; font-size: 28px; font-weight: 600; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+  .cpt .cpt-keys button svg { display: block; width: 28px; margin: auto; }
+  .cpt .is-main { width: 100%; background: var(--accent); color: var(--on-accent); font-size: 20px; }
+  .cpt .is-main[aria-disabled=true] { background: var(--surface-2); color: var(--text-muted); cursor: default; }
+
+  /* customer: one colour, one amount, one thing to do. It has to read upside down and from across a counter. */
+  .cpt-pay { background: var(--accent); color: var(--on-accent); }
+  .cpt-pay button, .cpt-result button { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+  .cpt-pay button:focus-visible, .cpt-result button:focus-visible { outline-color: currentColor; }
+  .cpt-pay .cpt-shop { margin: 0; }
+  .cpt-tap { position: relative; width: 210px; height: 210px; margin: auto; }
+  .cpt-tap svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cpt-ring { transform-origin: 50% 50%; animation: cpt-ring 2s linear infinite; } .cpt-ring:nth-child(2) { animation-delay: -1s; }
+  @keyframes cpt-ring { from { transform: scale(.62); opacity: .8; } to { transform: scale(1); opacity: 0; } }
+  .cpt[data-at=busy] .cpt-ring, .cpt[data-at=chip] .cpt-ring { animation: none; opacity: .3; }
+  .cpt-arc { display: none; transform-origin: 50% 50%; animation: cpt-turn 1s linear infinite; }
+  .cpt[data-at=busy] .cpt-arc, .cpt[data-at=chip] .cpt-arc { display: block; }
+  @keyframes cpt-turn { to { transform: rotate(360deg); } }
+
+  .cpt-result { background: var(--good); color: var(--bg); }
+  .cpt-result.is-bad { background: var(--bad); }
+  .cpt-result svg { width: 128px; height: 128px; margin: 26px 0 14px; }
+  .cpt-result h1 { font-size: 44px; line-height: 50px; font-weight: 800; }
+  .cpt-result .cpt-amount { font-size: 40px; line-height: 50px; margin-top: 4px; letter-spacing: 0; }
+  .cpt-result p { font-size: 20px; line-height: 27px; }
+  .cpt-result .is-solid { background: var(--bg); color: var(--text); box-shadow: none; }
+  .cpt-result .cpt-out { margin-top: 26px; font-size: 26px; line-height: 32px; font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) { .cpt-ring, .cpt-arc { animation: none; opacity: .6; } .cpt-ring:nth-child(2) { transform: scale(.8); } }
+</style>
+<main class="cpt" id="cpt" data-at="ready">
+  <section class="cpt-staff" id="cpt-staff" hidden>
+    <h1 tabindex="-1">Amount to charge</h1>
+    <div class="cpt-amount" id="cpt-typed" role="status"></div>
+    <div class="cpt-keys" id="cpt-keys"></div>
+    <button type="button" class="is-main" id="cpt-charge"></button>
+  </section>
+  <section class="cpt-pay" id="cpt-pay">
+    <p class="cpt-shop">Harbour Bakery</p>
+    <div class="cpt-amount" id="cpt-sum"></div>
+    <div class="cpt-tap" aria-hidden="true">
+      <svg viewBox="0 0 210 210" fill="none" stroke="currentColor" stroke-width="4"><circle class="cpt-ring" cx="105" cy="105" r="102"/><circle class="cpt-ring" cx="105" cy="105" r="102"/><path class="cpt-arc" d="M105 12a93 93 0 0 1 93 93" stroke-width="8" stroke-linecap="round"/>
+        <g transform="rotate(-10 105 105)"><rect x="54" y="72" width="102" height="66" rx="9" fill="currentColor" stroke="none"/><rect x="66" y="90" width="20" height="16" rx="3" fill="var(--accent)" stroke="none"/><path d="M66 124h42" stroke="var(--accent)" stroke-linecap="round"/></g></svg>
+    </div>
+    <h1 id="cpt-do" tabindex="-1"></h1>
+    <p id="cpt-sub"></p>
+    <div class="cpt-foot"><button type="button" id="cpt-cancel">Cancel</button></div>
+  </section>
+  <section class="cpt-result" id="cpt-result" hidden></section>
+</main>
+<script>
+(() => {
+  const root = document.getElementById('cpt'), $ = (i) => document.getElementById('cpt-' + i);
+  let cents = 4250, chip = false, timer = 0, swapped = -1e9;
+  const money = () => '$' + (cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2 });
+  const later = (fn, ms) => { clearTimeout(timer); timer = setTimeout(fn, ms); };
+  const focus = (el) => { if (el && !hf.preview) el.focus({ preventScroll: true, focusVisible: false }); };
+  /* Screens change under the finger: ignore the second half of a double press. */
+  root.addEventListener('click', (e) => { if (e.detail && performance.now() - swapped < 400) { e.preventDefault(); e.stopPropagation(); } }, true);
+  function show(at) {
+    clearTimeout(timer); swapped = performance.now(); root.dataset.at = at;
+    $('staff').hidden = at !== 'amount'; $('pay').hidden = !['ready', 'busy', 'chip'].includes(at); $('result').hidden = !$('staff').hidden || !$('pay').hidden;
+  }
+  const put = (el) => { el.textContent = money(); el.classList.toggle('is-long', money().length > 8); };
+
+  function amount() { show('amount'); typed(); focus($('staff').querySelector('h1')); }
+  function typed() { put($('typed')); $('staff').classList.toggle('is-zero', !cents); $('charge').textContent = cents ? 'Charge ' + money() : 'Enter an amount'; $('charge').setAttribute('aria-disabled', !cents); }
+  /* Cents first, like every till: 4 2 5 0 is 42.50, and nobody has to find a decimal point. */
+  function key(k) { if (k === 'C') cents = 0; else if (k === '<') cents = Math.floor(cents / 10); else if (cents < 1e6) cents = cents * 10 + +k; typed(); }
+  '123456789C0<'.split('').forEach((k) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = k;
+    if (k === 'C') { b.textContent = 'Clear'; b.style.fontSize = '18px'; }
+    if (k === '<') { b.setAttribute('aria-label', 'Delete last digit'); b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13v14H8l-6-7zM12 9.5l5 5M17 9.5l-5 5"/></svg>'; }
+    b.onclick = () => key(k); $('keys').append(b);
+  });
+  $('charge').onclick = () => { if (cents) ready(); };
+
+  function ready() { chip = false; show('ready'); put($('sum')); $('do').textContent = 'Tap, insert or swipe'; $('sub').textContent = 'Card, phone or watch'; $('cancel').style.visibility = ''; focus($('do')); hf.announce(`${money()}. Tap, insert or swipe.`); }
+  function busy(ok, inserted) {
+    chip = inserted; show(inserted ? 'chip' : 'busy'); $('cancel').style.visibility = 'hidden';
+    $('do').textContent = inserted ? 'Leave your card in' : 'One moment'; $('sub').textContent = 'Asking your bank';
+    hf.announce($('do').textContent + '. Asking your bank.');
+    later(() => result(ok), inserted ? 2600 : 1500);
+  }
+  const MARK = { ok: '<path d="m4 12.5 5.2 5.2L20 7"/>', no: '<path d="M6 6l12 12M18 6 6 18"/>' };
+  function result(ok, title, why) {
+    show(ok ? 'approved' : 'declined'); $('result').className = 'cpt-result' + (ok ? '' : ' is-bad');
+    $('result').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ok ? MARK.ok : MARK.no}</svg><h1 tabindex="-1">${title || (ok ? 'Approved' : 'Declined')}</h1><div class="cpt-amount">${money()}</div><p></p><div class="cpt-out" ${chip ? '' : 'hidden'}>Take your card out</div><div class="cpt-foot"></div>`;
+    $('result').querySelector('p').textContent = why || (ok ? '' : 'You have not been charged.');
+    const foot = $('result').querySelector('.cpt-foot'), add = (label, fn, solid) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = fn; if (solid) b.className = 'is-solid'; foot.append(b); return b; };
+    if (ok) {
+      const slip = add('Print receipt', () => { slip.textContent = 'Receipt printed'; slip.disabled = true; hf.announce('Receipt printed'); focus(next); });
+      const next = add('New payment', () => { cents = 0; amount(); }, true);
+    } else { add('Cancel payment', amount); add('Try another card', ready, true); }
+    foot.hidden = chip; /* nothing goes on while a card is still inside */
+    focus($('result').querySelector('h1')); hf.announce($('result').querySelector('h1').textContent + ' ' + money() + (chip ? '. Take your card out.' : ''));
+  }
+  function out() {
+    if (!chip) return; chip = false;
+    if (root.dataset.at === 'chip') return result(false, 'Card out too early', 'You have not been charged. Leave the card in until you are told to take it out.');
+    $('result').querySelector('.cpt-out').hidden = true; $('result').querySelector('.cpt-foot').hidden = false; swapped = performance.now(); hf.announce('Card taken out');
+    root.dispatchEvent(new Event('cpt-change'));
+  }
+  $('cancel').onclick = amount;
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (root.dataset.at === 'ready' && e.key === 'Escape') return amount();
+    if (root.dataset.at !== 'amount') return;
+    if (/^\d$/.test(e.key)) { key(e.key); focus($('charge')); } else if (e.key === 'Backspace') key('<'); else if (e.key === 'Escape') key('C');
+    else if (e.key === 'Enter' && !e.target.closest?.('button') && cents) { e.preventDefault(); ready(); }
+  });
+
+  /* The reader reports here: detail is "tap", "insert", "declined" or "out". */
+  root.addEventListener('cpt-reader', (e) => { if (e.detail === 'out') out(); else if (root.dataset.at === 'ready') busy(e.detail !== 'declined', e.detail === 'insert'); });
+  Object.defineProperty(root, 'cardInside', { get: () => chip });
+  ready();
+
+  if (hf.preview && !hf.reducedMotion) {
+    let loop; const go = () => { clearInterval(loop); loop = setInterval(() => root.dataset.at === 'ready' ? busy(true, false) : ready(), 4200); };
+    hf.on('pause', () => { clearInterval(loop); clearTimeout(timer); }); hf.on('resume', () => { ready(); go(); }); if (!hf.paused) go();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+<aside class="stand-in" aria-label="Stand-in for the customer's card">
+  <p>The customer’s card, for trying it here</p>
+  <div><button type="button" data-r="tap" class="is-next">Tap card</button><button type="button" data-r="insert">Insert card</button><button type="button" data-r="declined">Refused card</button></div>
+</aside>
+<script>
+  const term = document.getElementById('cpt'), [tap, insert, refuse] = document.querySelectorAll('.stand-in button');
+  const sync = () => { const inside = term.cardInside; tap.disabled = refuse.disabled = term.dataset.at !== 'ready'; insert.disabled = tap.disabled && !inside; insert.textContent = inside ? 'Take card out' : 'Insert card'; insert.dataset.r = inside ? 'out' : 'insert'; insert.classList.toggle('is-next', inside); tap.classList.toggle('is-next', !tap.disabled); };
+  new MutationObserver(sync).observe(term, { attributes: true, attributeFilter: ['data-at'] }); term.addEventListener('cpt-change', sync); sync();
+  document.querySelector('.stand-in').addEventListener('click', (e) => { const r = e.target.dataset.r; if (r) { term.dispatchEvent(new CustomEvent('cpt-reader', { detail: r })); sync(); } });
+</script>
+</body>
+</html>

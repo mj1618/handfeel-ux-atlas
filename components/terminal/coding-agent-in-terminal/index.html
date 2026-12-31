@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding agent in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; background: var(--bg); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cat { height: 100%; overflow-y: auto; padding: 18px 24px; color: var(--text); font: 16px/24px var(--font-mono); font-variant-ligatures: none; scrollbar-width: thin; }
+  .cat .log > div { white-space: pre-wrap; overflow-wrap: anywhere; margin-bottom: 12px; }
+  .cat em { font-style: normal; color: var(--text-muted); } .cat .good { color: var(--good); font-weight: 700; } .cat .bad { color: var(--bad); font-weight: 700; } .cat .warn { color: var(--warn); }
+  .cat button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+  .cat .log .you { padding: 5px 1.5ch; background: var(--surface-2); border-left: 3px solid var(--accent); font-weight: 600; }
+  .cat .log .step { margin: 0 0 2px; color: var(--text-muted); } .cat .step + :not(.step) { margin-top: 12px; }
+  .cat .step button:hover { color: var(--text); text-decoration: underline; } .cat .step pre { margin: 2px 0 6px; padding-left: 3ch; font: inherit; white-space: pre-wrap; }
+  .cat .diff { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: var(--surface); }
+  .cat .diff header { padding: 5px 1.5ch; border-bottom: 1px solid var(--border); font-weight: 700; } .cat .diff header em { font-weight: 400; }
+  .cat .diff p { display: grid; grid-template-columns: 4ch 2ch minmax(0, 1fr); margin: 0; padding: 0 1.5ch; } .cat .diff p > :first-child { color: var(--text-muted); }
+  .cat .diff .add { background: color-mix(in srgb, var(--good) 13%, var(--surface)); } .cat .diff .del { background: color-mix(in srgb, var(--bad) 11%, var(--surface)); }
+  .cat .ask h2 { margin: 0 0 4px; font: inherit; font-weight: 700; }
+  .cat .ask button { display: block; width: 100%; padding: 3px 1.5ch; border-radius: 4px; } .cat .ask button::before { content: attr(data-n) '  '; color: var(--text-muted); white-space: pre; }
+  .cat .ask button[aria-checked=true] { background: var(--accent); color: var(--on-accent); } .cat .ask button[aria-checked=true]::before { color: inherit; }
+  .cat .busy { display: flex; gap: 1ch; } .cat .busy i { font-style: normal; color: var(--accent); } .cat .busy button { margin-left: auto; color: var(--text-muted); } .cat .busy button:hover { color: var(--text); text-decoration: underline; }
+  .cat .say { display: flex; gap: 1ch; margin-top: 12px; padding: 8px 1.5ch; border: 1px solid var(--border); border-radius: 6px; } .cat .say:focus-within { border-color: var(--accent); } .cat .say span { color: var(--accent); font-weight: 700; }
+  .cat .say input { flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: none; font: inherit; } .cat .say input::placeholder { color: var(--text-muted); opacity: 1; }
+  .cat footer { display: flex; justify-content: space-between; gap: 2ch; margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--text-muted); } .cat footer button:hover { color: var(--text); text-decoration: underline; }
+  .cat [hidden] { display: none; }
+  @media (max-width: 600px) { .cat { padding: 14px; font-size: 14px; line-height: 22px; } .cat .keys { display: none; } }
+</style>
+<main class="cat" aria-label="Coding agent">
+  <div class="log" role="log" aria-live="off"></div>
+  <div class="ask" role="radiogroup" aria-labelledby="cat-q" hidden><h2 id="cat-q"></h2></div>
+  <div class="busy" hidden><i aria-hidden="true"></i><span></span><button type="button">Esc stops</button></div>
+  <label class="say"><span aria-hidden="true">&gt;</span><input aria-label="Message to the agent" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <footer><button type="button" class="mode"></button><span class="keys"></span></footer>
+</main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector('.cat ' + s), root = document.querySelector('.cat'), log = $('.log'), ask = $('.ask'), busy = $('.busy'), say = $('.say'), box = $('.say input'), mode = $('.mode');
+  const esc = (t) => t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]), FRAMES = '⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏';
+  /* The shop's code as far as the demo knows it, and what the agent may do without asking. */
+  let code = { free: null, cart: false }, undo = [], may = { edit: false, test: false }, job = 0, working = false, since = 0, queue = [], choose = null, redo = null, told = '', hist = [], at = 0;
+  const bottom = () => { root.scrollTop = root.scrollHeight; };
+  const put = (html, cls = '') => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; log.append(d); while (log.children.length > 200) log.firstChild.remove(); bottom(); return d; };
+  const talk = (t) => { put(t); if (!hf.preview) hf.announce(t.replace(/<[^>]+>/g, '')); };
+  const STOP = Symbol('stop'), alive = (id) => { if (id !== job) throw STOP; };
+  const wait = async (ms, id) => { let left = ms; while (left > 0) { await new Promise((r) => setTimeout(r, 60)); alive(id); if (!hf.paused) left -= 60; } };
+  /* One quiet line for each step. Pressing it opens what the step saw. */
+  function step(name, what, more) { const d = put(`<button type="button" aria-expanded="false"><span class="good">✓</span> ${name} ${what}</button><pre hidden>${more}</pre>`, 'step'); d.firstChild.onclick = () => { const o = d.lastChild.hidden; d.lastChild.hidden = !o; d.firstChild.setAttribute('aria-expanded', o); }; }
+  async function doing(text, ms, id) { told = text; await wait(ms, id); }
+
+  function show(file, lines) {
+    const n = (k) => lines.filter((l) => l[1] === k).length;
+    return put(`<header>${file}  <em>${n('+') ? `<span class="good">+${n('+')}</span>` : ''}${n('-') ? ` <span class="bad">-${n('-')}</span>` : ''}</em></header>` + lines.map(([no, k, t]) => `<p class="${k === '+' ? 'add' : k === '-' ? 'del' : ''}"><span>${no}</span><b class="${k === '+' ? 'good' : k === '-' ? 'bad' : ''}">${k || ' '}</b><span>${esc(t)}</span></p>`).join(''), 'diff');
+  }
+  const rule = (n) => `  if (order.total >= ${n}) return 0;`;
+  const shipDiff = (from, to) => [[11, '', 'export function shippingCost(order) {'], ...(from != null ? [[12, '-', rule(from)]] : []), ...(to != null ? [[12, '+', rule(to)]] : []), [to != null ? 13 : 12, '', '  return 8;'], [to != null ? 14 : 13, '', '}']];
+  const cartDiff = (n, back) => [[27, '', '<Total value={cart.total} />'], ...(back ? [[28, '-', `<FreeShippingHint missing={${n} - cart.total} />`]] : [[28, '+', `<FreeShippingHint missing={${n} - cart.total} />`]]), [back ? 28 : 29, '', '<CheckoutButton />']];
+
+  /* The question takes the place of the input. 1 is allowed once, 2 is allowed from now on, 3 is no and says what instead. */
+  function question(q, kinds, id) {
+    working = false; ask.querySelectorAll('button').forEach((b) => b.remove()); $('#cat-q').textContent = q;
+    ask.append(...['Yes', kinds, /change/.test(q) ? 'No, do something else' : 'No'].map((t, k) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.n = k + 1; b.textContent = t; b.setAttribute('role', 'radio'); b.onclick = () => pick(k); return b; }));
+    const born = performance.now(); let sel = 0;
+    return new Promise((res, rej) => { choose = { move: (d) => { sel = (sel + d + 3) % 3; mark(sel); }, enter: () => pick(sel), born, res, rej, id }; layout(); mark(0); if (!hf.preview) hf.announce(q); });
+  }
+  const mark = (k) => [...ask.querySelectorAll('button')].forEach((b, j) => { b.setAttribute('aria-checked', j === k); b.tabIndex = j === k ? 0 : -1; if (j === k && !hf.preview) b.focus({ preventScroll: true }); });
+  function pick(k) { const c = choose; if (!c || performance.now() - c.born < 250) return; choose = null; working = k < 2; since = performance.now(); layout(); c.res(k); }
+  async function allowed(kind, q, always, id) {
+    if (may[kind]) return true; const k = await question(q, always, id); alive(id);
+    if (k === 1) { may[kind] = true; layout(); } if (k < 2) return true;
+    put('<em>You said no. Nothing was done.</em>'); return false;
+  }
+  function layout() {
+    ask.hidden = !choose; say.hidden = !!choose; busy.hidden = !working;
+    box.placeholder = redo ? 'What should it do instead?' : working ? 'Add something while it works' : next();
+    mode.textContent = may.edit ? 'Edits files without asking' : 'Asks before it edits files'; $('.keys').textContent = choose ? '↑↓ and Enter, or 1 2 3' : working ? '' : '/help';
+    if (!choose && !hf.preview) box.focus({ preventScroll: true }); bottom();
+  }
+  const next = () => redo ? '' : code.free == null ? 'Make shipping free for orders of $100 or more' : code.cart ? `Make shipping free for orders of $${code.free === 150 ? 200 : 150} or more` : 'Show in the cart how much is missing for free shipping';
+
+  async function tests(id) {
+    if (!await allowed('test', 'Run npm test?', 'Yes, and don’t ask again for npm test', id)) { talk('The change is saved, but not tested. <em>/undo takes it back.</em>'); return false; }
+    await doing('Running npm test', 2600, id); step('Ran', 'npm test, 24 passed', 'cart.test       9 passed\nshipping.test   6 passed\ncheckout.test   9 passed\n24 passed in 2.4 s'); return true;
+  }
+  async function ship(n, id, again) {
+    if (!again) {
+      await doing('Reading your code', 900, id); step('Searched', '“shippingCost”, 3 places', 'src/shipping.js   11\nsrc/cart.js       19\nsrc/checkout.js   42');
+      await wait(500, id); step('Read', 'src/shipping.js', `11  export function shippingCost(order) {\n${code.free != null ? `12  ${rule(code.free)}\n13` : '12'}    return 8;`);
+    }
+    if (code.free === n) return talk(`Shipping is already free from $${n}. Nothing to change.`);
+    await doing('Writing the change', 700, id); talk(`Orders of $${n} or more will ship free. All others still pay $8.`); show('src/shipping.js', shipDiff(code.free, n));
+    if (!await allowed('edit', 'Make this change?', 'Yes, and don’t ask again for edits', id)) { redo = 'ship'; return; }
+    undo.push({ file: 'src/shipping.js', code: { ...code } }); code = { ...code, free: n }; step('Changed', 'src/shipping.js', `12  ${esc(rule(n))}`);
+    if (await tests(id)) talk(`<span class="good">Done.</span> Orders of $${n} or more ship free, and all 24 tests pass. <em>/undo takes it back.</em>`);
+  }
+  async function cart(id) {
+    if (code.free == null) return talk('There is no free shipping yet. From which amount should it be free?');
+    await doing('Reading your code', 900, id); step('Read', 'src/cart.js', '27  &lt;Total value={cart.total} /&gt;\n28  &lt;CheckoutButton /&gt;');
+    if (code.cart) return talk('The cart already shows it. Nothing to change.');
+    await doing('Writing the change', 700, id); talk(`Under the total it will say, for example: “$12 more for free shipping”.`); show('src/cart.js', cartDiff(code.free));
+    if (!await allowed('edit', 'Make this change?', 'Yes, and don’t ask again for edits', id)) { redo = 'cart'; return; }
+    undo.push({ file: 'src/cart.js', code: { ...code } }); code = { ...code, cart: true }; step('Changed', 'src/cart.js', '28  &lt;FreeShippingHint /&gt;');
+    if (await tests(id)) talk('<span class="good">Done.</span> The cart shows what is missing, and all 24 tests pass. <em>/undo takes it back.</em>');
+  }
+  const HELP = [['/diff', 'everything changed so far'], ['/undo', 'take the last change back'], ['/new', 'start again with an empty conversation'], ['Esc', 'stop it, or say no'], ['Shift+Tab', 'edit with or without asking']];
+  function command(t) {
+    if (t === '/help') return put(HELP.map(([a, b]) => `${a.padEnd(11)}<em>${b}</em>`).join('\n'));
+    if (t === '/new') { code = { free: null, cart: false }; undo = []; may = { edit: false, test: false }; redo = null; log.replaceChildren(); return put('<b>What should I change in ~/shop?</b>\n<em>I read your code, show you each change, and ask before I make it.</em>'); }
+    if (t === '/undo') { const u = undo.pop(); if (!u) return put('There is nothing to take back.'); code = u.code; return put(`<span class="good">✓</span> ${u.file} is as it was before.${undo.length ? `\n<em>${undo.length} earlier change${undo.length > 1 ? 's' : ''} still there.</em>` : ''}`); }
+    if (t === '/diff') { if (code.free == null) return put('Nothing is changed.'); show('src/shipping.js', shipDiff(null, code.free)); if (code.cart) show('src/cart.js', cartDiff(code.free)); return; }
+    put(`There is no command ${esc(t)}. <em>/help shows them all.</em>`);
+  }
+  async function send(raw) {
+    const t = raw.trim(); if (!t) return; hist.push(t); at = hist.length;
+    if (working) { queue.push([t, put(`${esc(t)}  <em>next, when this is done</em>`, 'you')]); return; }
+    put(esc(t), 'you'); if (t[0] === '/') { redo = null; command(t); return layout(); }
+    const id = ++job, num = t.match(/\d[\d,]*/), n = num && +num[0].replace(/,/g, ''), was = redo; redo = null; working = true; since = performance.now(); told = 'Thinking'; layout();
+    try {
+      await wait(500, id);
+      if (/cart|basket|missing/i.test(t) && !(was === 'ship' && n)) await cart(id);
+      else if (n && (was || /ship|deliver|free|order|\$|from/i.test(t) || /^\D{0,3}\d+\D{0,3}$/.test(t))) await ship(n, id, was === 'ship');
+      else if (/ship|deliver|free/i.test(t) || was === 'ship') { talk('From which amount should shipping be free?'); redo = 'ship'; }
+      else talk('In this demo I can change two things: from which amount shipping is free, and whether the cart shows what is missing.');
+    } catch (e) { if (e !== STOP) throw e; return; }
+    done();
+  }
+  function done() { working = false; layout(); const q = queue.shift(); if (q) { q[1].remove(); hist.pop(); send(q[0]); } }
+  function stop() {
+    if (choose) return pick(2); if (!working) { if (redo) { redo = null; layout(); } return; }
+    job++; talk(undo.length ? '<span class="warn">Stopped.</span> Changes you allowed are still there. <em>/undo takes the last one back.</em>' : '<span class="warn">Stopped.</span> Nothing was changed.'); done();
+  }
+  const toggle = () => { may.edit = !may.edit; if (choose && may.edit && /change/.test($('#cat-q').textContent)) pick(0); layout(); if (choose) mark(0); };
+
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); if (e.repeat) return; const v = box.value; box.value = ''; send(v); }
+    else if (e.key === 'Tab' && !e.shiftKey && !box.value && !working && !redo) { e.preventDefault(); box.value = box.placeholder; }
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); at = Math.max(0, Math.min(hist.length, at + (e.key === 'ArrowUp' ? -1 : 1))); box.value = hist[at] || ''; }
+  });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' || (e.ctrlKey && e.key === 'c' && !String(getSelection()))) { e.preventDefault(); if (e.key !== 'Escape' && !working && !choose) box.value = ''; return stop(); }
+    if (e.key === 'Tab' && e.shiftKey) { e.preventDefault(); return toggle(); }
+    if (!choose || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); choose.move(e.key === 'ArrowDown' ? 1 : -1); }
+    else if (/^[123]$/.test(e.key)) { e.preventDefault(); pick(e.key - 1); }
+    else if (e.key === 'Enter' && !e.target.closest?.('.log, footer')) { e.preventDefault(); choose.enter(); }
+  });
+  busy.querySelector('button').onclick = stop; mode.onclick = toggle;
+  setInterval(() => { if (!working || hf.paused) return; busy.firstChild.textContent = hf.reducedMotion ? '•' : FRAMES[Math.floor(performance.now() / 90) % 10]; const t = `${told}  ${Math.floor((performance.now() - since) / 1000)} s`; if (busy.children[1].textContent !== t) busy.children[1].textContent = t; }, 90);
+
+  /* Opens in the middle of the work: the request, what it looked at, and the first change to decide on. */
+  async function begin() {
+    log.replaceChildren(); put('Make shipping free for orders of $100 or more', 'you'); hist = ['Make shipping free for orders of $100 or more']; at = 1;
+    step('Searched', '“shippingCost”, 3 places', 'src/shipping.js   11\nsrc/cart.js       19\nsrc/checkout.js   42'); step('Read', 'src/shipping.js', '11  export function shippingCost(order) {\n12    return 8;');
+    const id = ++job; since = performance.now(); working = true; told = 'Writing the change'; try { talk('Orders of $100 or more will ship free. All others still pay $8.'); show('src/shipping.js', shipDiff(null, 100)); if (!await allowed('edit', 'Make this change?', 'Yes, and don’t ask again for edits', id)) { redo = 'ship'; return done(); }
+      undo.push({ file: 'src/shipping.js', code: { ...code } }); code.free = 100; step('Changed', 'src/shipping.js', `12  ${esc(rule(100))}`); if (await tests(id)) talk('<span class="good">Done.</span> Orders of $100 or more ship free, and all 24 tests pass. <em>/undo takes it back.</em>'); } catch (e) { if (e !== STOP) throw e; return; } done();
+  }
+  begin();
+  if (hf.preview) { let n = 0; setInterval(() => { if (hf.paused) return; if (choose && ++n >= 5) { n = 0; choose.enter(); } else if (!choose && !working && ++n >= 6) { n = 0; code = { free: null, cart: false }; undo = []; begin(); } }, 1000); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software update page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; }
+  /* Only for this demo: the situation the phone is in. */
+  .demo-set { position: fixed; z-index: 1; right: 16px; top: 50px; }
+  .demo-set select { height: 44px; padding: 0 10px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--text); font-size: 15px; cursor: pointer; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .swu { position: fixed; inset: 0; overflow-y: auto; padding: 108px 16px 40px; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.35; scrollbar-width: none; } .swu::-webkit-scrollbar { display: none; }
+  .swu [hidden] { display: none !important; }
+  .swu button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+  .swu h1 { margin: 0 4px 16px; font-size: 28px; line-height: 1.2; letter-spacing: -.02em; }
+  .swu-card { padding: 20px; border-radius: 18px; background: var(--surface); margin-bottom: 22px; }
+  .swu-card h2 { margin: 0; font-size: 23px; line-height: 1.2; outline: 0; } .swu-card > p { margin: 6px 0 0; color: var(--text-muted); } .swu-card > p.is-bad { color: var(--bad); }
+  .swu-mark { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 14px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--accent); } .swu-mark.is-good { background: color-mix(in srgb, var(--good) 14%, var(--surface)); color: var(--good); } .swu-mark.is-bad { background: color-mix(in srgb, var(--bad) 14%, var(--surface)); color: var(--bad); }
+  .swu svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .swu-new { margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid var(--border); list-style: none; } .swu-new li { position: relative; padding: 3px 0 3px 20px; } .swu-new li::before { content: ''; position: absolute; left: 3px; top: 12px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .swu-btns { display: grid; gap: 10px; margin-top: 18px; }
+  .swu-b { min-height: 56px; padding: 7px 16px !important; border-radius: 14px; background: var(--surface-2) !important; font-weight: 650; text-align: center; } .swu-b small { display: block; font-size: 14px; font-weight: 400; color: var(--text-muted); }
+  .swu-b.is-main { background: var(--accent) !important; color: var(--on-accent); } .is-main small { color: inherit; }
+  .swu-l { min-height: 44px; color: var(--accent); font-weight: 600; } .swu-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .swu-bar { height: 10px; margin: 18px 0 8px; border-radius: 5px; background: var(--surface-2); overflow: hidden; } .swu-bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 5px; }
+  .swu-num { display: flex; justify-content: space-between; font-size: 14px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .swu-spin { width: 26px; height: 26px; border-radius: 50%; border: 3px solid color-mix(in srgb, var(--accent) 25%, var(--surface)); border-top-color: var(--accent); animation: swu-turn 900ms linear infinite; } @keyframes swu-turn { to { transform: rotate(1turn); } }
+
+  .swu-sub { margin: 0 16px 7px; font-size: 14px; font-weight: 600; color: var(--text-muted); }
+  .swu-group { margin-bottom: 22px; border-radius: 16px; background: var(--surface); overflow: hidden; }
+  .swu-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 9px 16px !important; text-align: left; } .swu-row > span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; } .swu-row small { display: block; font-size: 14px; color: var(--text-muted); }
+  .swu-it + .swu-it { border-top: 1px solid var(--border); } .swu-group :focus-visible { outline-offset: -3px; border-radius: 16px; }
+  .swu-row .swu-l { padding: 0 4px !important; }
+  .swu-sw { flex: none; width: 50px; height: 30px; border-radius: 15px; background: var(--text-muted); position: relative; } .swu-sw i { position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 12px; background: var(--surface); transition: transform var(--dur-2) var(--ease-out); } [aria-checked=true] .swu-sw { background: var(--accent); } [aria-checked=true] .swu-sw i { transform: translateX(20px); background: var(--on-accent); }
+  .swu-sure { padding: 0 16px 16px; } .swu-sure p { margin: 0 0 12px; }
+
+  /* The phone cannot be used now, so nothing else is on the screen. */
+  .swu-full { position: fixed; inset: 0; z-index: 3; display: flex; flex-direction: column; justify-content: center; padding: 0 36px 60px; background: var(--bg); text-align: center; } .swu-full h2 { margin: 0 0 6px; font-size: 26px; outline: 0; } .swu-full p { margin: 0; color: var(--text-muted); } .swu-full .swu-bar { margin: 30px 0 10px; } .swu-full b { font-size: 17px; }
+  @media (prefers-reduced-motion: reduce) { .swu-sw i { transition: none; } .swu-spin { animation-duration: 3s; } }
+</style>
+
+<main class="swu" id="swu">
+  <h1>Software update</h1>
+  <section class="swu-card" id="swu-card" aria-label="This phone"></section>
+  <div class="swu-group"><button type="button" class="swu-row" id="swu-auto" role="switch" aria-checked="false"><span>Update by itself at night<small>While charging and on Wi-Fi. We tell you the evening before.</small></span><span class="swu-sw"><i></i></span></button></div>
+  <h2 class="swu-sub">Earlier updates</h2>
+  <div class="swu-group" id="swu-past"></div>
+  <section class="swu-full" id="swu-full" aria-label="Installing" hidden><h2 id="swu-fh" tabindex="-1"></h2><p id="swu-fp"></p><div class="swu-bar" role="progressbar" aria-label="Installing" aria-valuemin="0" aria-valuemax="100" id="swu-fbar"><i></i></div><b id="swu-fn"></b></section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('swu-' + id), ICON = { down: '<path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/>', tick: '<path d="m5 12.500 4.500 4.500L19 7.500"/>', moon: '<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/>', bad: '<path d="M12 6.500v7M12 17.500h.01"/>' };
+  const NEW = ['Maps work without a signal', 'Photos can be sorted by place', 'Closes two security gaps'], SIZE = 1.4;
+  const OLD = [['9.1', '3 December', 'New keyboard, longer battery life'], ['9.0.2', '11 October', 'Security update for calls, messages and the shared family calendar on older phones'], ['9.0.1', '20 September', 'Wi-Fi works again after flight mode'], ['9.0', '9 September', 'New lock screen']];
+  for (let i = 9; i > 0; i--) OLD.push([`8.${i}`, ['8 August', '2 July', '5 June', '7 May', '3 April', '6 March', '5 February', '9 January', '1 December 2025'][9 - i], 'Repairs and security']);
+
+  let st = 'ready', done = false, got = 0, inst = 0, back = false, target = '9.2', past = OLD.slice(), all = false, sure = false, fails = false, freed = false, off = 0, wait = 0;
+  const btn = (k, t, cls, sub) => `<button type="button" class="${cls}" data-do="${k}">${t}${sub ? `<small>${sub}</small>` : ''}</button>`;
+  const mark = (i, c) => `<div class="swu-mark ${c || ''}">${i === 'spin' ? '<span class="swu-spin"></span>' : `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[i]}</svg>`}</div>`;
+  const news = () => `<ul class="swu-new" aria-label="What is new">${NEW.map((n) => `<li>${n}</li>`).join('')}</ul>`;
+  const auto = () => $('auto').getAttribute('aria-checked') === 'true', gb = (p) => (SIZE * p / 100).toFixed(1), now = () => past[0][0];
+
+  function draw(focus) {
+    const h = (t) => `<h2 tabindex="-1">${t}</h2>`, c = {
+      checking: () => mark('spin') + h('Looking for an update') + `<p>This phone has version ${now()}.</p>`,
+      latest: () => mark('tick', 'is-good') + h('Your phone is up to date') + `<p>Version ${now()}. Checked just now.</p><div class="swu-btns">${btn('check', 'Check again', 'swu-b')}</div>`,
+      offline: () => mark('bad', 'is-bad') + h('Could not check for updates') + `<p>There is no internet connection. This phone has version ${now()}.</p><div class="swu-btns">${btn('online', 'Try again', 'swu-b is-main')}</div>`,
+      ready: () => mark('down') + h('Version 9.2 is ready') + `<p>${freed ? 'The bin is empty and there is enough space now.' : `You have ${now()}. Your photos and apps stay.`}</p>` + news() + `<div class="swu-btns">${btn('now', 'Update now', 'swu-b is-main', 'You cannot use the phone for 12 minutes')}${btn('night', 'Update tonight', 'swu-b', 'Between 2 and 4, while it charges')}${btn('later', 'Later', 'swu-l')}</div>`,
+      later: () => mark('down') + h('When should we ask again?') + `<p>Version 9.2 waits here. You can start it at any time.</p><div class="swu-btns">${btn('tom', 'Tomorrow', 'swu-b')}${btn('week', 'In a week', 'swu-b')}${btn('ready', 'Back', 'swu-l')}</div>`,
+      put: () => mark('down') + h(`We ask again ${off === 1 ? 'tomorrow' : 'in a week'}`) + `<p>Version 9.2 waits here until then.</p><div class="swu-btns"><div class="swu-two">${btn('now', 'Update now', 'swu-b')}${btn('ready', 'Undo', 'swu-b')}</div></div>`,
+      night: () => mark('moon') + h('Updates tonight between 2 and 4') + `<p>Leave the phone on the charger and on Wi-Fi. If it is not charging, nothing happens and we ask again.</p><div class="swu-btns"><div class="swu-two">${btn('now', 'Update now', 'swu-b')}${auto() ? btn('tom', 'Not tonight', 'swu-b') : btn('ready', 'Do not update', 'swu-b')}</div></div>`,
+      loading: () => mark('down') + h('Downloading version 9.2') + '<p>You can go on using the phone.</p>' + bar() + `<div class="swu-btns">${btn('stop', 'Cancel', 'swu-b')}</div>`,
+      broken: () => mark('bad', 'is-bad') + h('The download stopped') + `<p>The Wi-Fi dropped. What has arrived is kept, and version ${now()} still works.</p>` + bar() + `<div class="swu-btns">${btn('resume', 'Try again', 'swu-b is-main')}${btn('stop', 'Cancel', 'swu-l')}</div>`,
+      restart: () => mark('down') + h('Ready to install') + `<p>The phone restarts and cannot be used for 12 minutes. Calls do not come through.</p><div class="swu-btns">${btn('install', 'Restart and install', 'swu-b is-main')}${btn('night', 'Install tonight', 'swu-b', 'Between 2 and 4, while it charges')}</div>`,
+      space: () => mark('bad', 'is-bad') + h('Not enough space for 9.2') + '<p>It needs 1.4 GB, and 0.6 GB is free. Deleted films can make room: 2.1 GB are still in the bin.</p>' + `<div class="swu-btns">${btn('bin', 'Empty the bin', 'swu-b is-main', 'Frees 2.1 GB, cannot be undone')}${btn('later', 'Later', 'swu-l')}</div>`,
+      done: () => mark('tick', 'is-good') + h(back ? `You are back on version ${now()}` : 'Updated to version 9.2') + `<p>${back ? 'Your photos and apps are still here.' : 'Everything is where it was.'}</p>` + (back ? `<div class="swu-btns">${btn('check', 'Check for updates', 'swu-b')}</div>` : news()),
+    }[st];
+    $('card').innerHTML = c(); paint(); const shown = all ? past : past.slice(0, 3);
+    const canUndo = past.length > 1 && !['loading', 'broken', 'checking'].includes(st);
+    $('past').innerHTML = shown.map(([v, d, t], i) => `<div class="swu-it"><div class="swu-row"><span>${v}${i ? '' : ', on this phone now'}<small>${d}. ${t}</small></span>${!i && canUndo && !sure ? btn('undo', 'Undo', 'swu-l').replace('>Undo', ` aria-label="Undo update ${v}">Undo`) : ''}</div>`
+      + (!i && sure ? `<div class="swu-sure"><p>Go back to version ${past[1][0]}? It takes 12 minutes. Photos and apps stay.</p><div class="swu-two">${btn('goback', `Go back to ${past[1][0]}`, 'swu-b is-main')}${btn('keep', `Keep ${v}`, 'swu-b')}</div></div>` : '') + '</div>').join('')
+      + (past.length > 3 ? `<div class="swu-it">${btn('all', all ? 'Show fewer' : `Show all ${past.length}`, 'swu-row swu-l')}</div>` : '');
+    if (focus && !hf.preview) { const el = $('card').querySelector('h2'); el.focus({ preventScroll: true }); document.getElementById('swu').scrollTo({ top: 0 }); }
+    if (focus) hf.announce($('card').querySelector('h2').textContent);
+  }
+  const bar = () => `<div class="swu-bar" role="progressbar" aria-label="Download" aria-valuemin="0" aria-valuemax="100" id="swu-bar"><i></i></div><div class="swu-num"><span id="swu-got"></span><span id="swu-min"></span></div>`;
+  function paint() {
+    if ($('bar')) { $('bar').firstChild.style.width = got + '%'; $('bar').setAttribute('aria-valuenow', Math.round(got)); $('got').textContent = `${gb(got)} of ${SIZE} GB`; const m = Math.max(1, Math.ceil((100 - got) / 25)); $('min').textContent = st === 'broken' ? 'Stopped' : `About ${m} ${m === 1 ? 'minute' : 'minutes'}`; }
+    if (!$('full').hidden) { const m = Math.max(1, Math.ceil((100 - inst) / 100 * 12)); $('fbar').firstChild.style.width = inst + '%'; $('fbar').setAttribute('aria-valuenow', Math.round(inst)); $('fn').textContent = `About ${m} ${m === 1 ? 'minute' : 'minutes'} left`; }
+  }
+  const to = (s, focus = true) => { st = s; sure = false; wait = 0; draw(focus); };
+  const cover = (v) => { $('full').hidden = !v; [...$('full').parentNode.children].forEach((x) => { if (x !== $('full')) x.inert = v; }); };   // nothing behind it can be reached
+  function install(undo) { back = undo; inst = 0; target = undo ? past[1][0] : '9.2'; sure = false; st = 'installing'; cover(true); $('fh').textContent = undo ? `Going back to ${target}` : `Installing ${target}`; $('fp').textContent = 'The phone restarts by itself. Leave it switched on.'; paint(); if (!hf.preview) $('fh').focus(); hf.announce($('fh').textContent + '. About 12 minutes.'); }
+
+  const DO = {
+    check: () => to('checking'), online: () => to('checking'), ready: () => to('ready'), now: () => { got = got >= 100 ? 100 : got; to(got >= 100 ? 'restart' : 'loading'); }, night: () => to('night'), later: () => to('later'),
+    tom: () => { off = 1; to('put'); }, week: () => { off = 7; to('put'); }, stop: () => { got = 0; to('ready'); }, resume: () => { fails = false; to('loading'); }, install: () => install(false), bin: () => { freed = true; to('ready'); },
+    undo: () => { sure = true; draw(); $('past').querySelector('[data-do=keep]').focus({ preventScroll: true }); }, keep: () => { sure = false; draw(); $('past').querySelector('[data-do=undo]').focus({ preventScroll: true }); }, goback: () => install(true),
+    all: () => { all = !all; draw(); $('past').querySelector('[data-do=all]').focus({ preventScroll: true }); },
+  };
+  document.getElementById('swu').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b) DO[b.dataset.do](); });
+  $('auto').onclick = () => { const v = $('auto').getAttribute('aria-checked') !== 'true'; $('auto').setAttribute('aria-checked', v); if (v && ['ready', 'put', 'later'].includes(st)) to('night', false); else if (!v && st === 'night') to('ready', false); };
+
+  let was = performance.now();
+  setInterval(() => {   // minutes pass as seconds here
+    const t = performance.now(), dt = Math.min(.3, (t - was) / 1000); was = t; if (hf.paused) return;
+    if (st === 'checking' && (wait += dt) > 1.4) to(done ? 'latest' : 'ready');
+    if (st === 'loading') { got = Math.min(100, got + dt * 18); if (fails && got > 62) return to('broken'); if (got >= 100) return to('restart'); paint(); }
+    if (st === 'installing') {
+      inst += dt * 17; if (inst < 100) return paint();
+      cover(false); if (back) past = past.slice(1); else past = [['9.2', 'Today', 'Maps without a signal, photos by place'], ...past]; done = !back; got = 0; to('done');
+    }
+  }, 60);
+
+  document.getElementById('swu').set = (s) => { cover(false); past = OLD.slice(); got = 0; back = freed = false; all = false; done = s === 'latest'; fails = s === 'broken'; if (s === 'broken') got = 48; $('auto').setAttribute('aria-checked', 'false'); to(s === 'broken' ? 'loading' : s, false); };
+  draw();
+  if (hf.preview && !hf.reducedMotion) { let n = 0; setInterval(() => { if (hf.paused) return; if (st === 'ready' && ++n % 4 === 0) DO.now(); else if (st === 'restart') { got = 0; to('ready', false); } }, 1000); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<label class="demo-set" id="set"><select aria-label="Situation of the phone"><option value="ready">Update is ready</option><option value="latest">Up to date</option><option value="broken">Wi-Fi drops</option><option value="offline">No internet</option><option value="space">Phone is full</option></select></label>
+<script>
+(() => { const s = document.getElementById('set'); if (hf.preview) return s.remove(); s.firstElementChild.onchange = (e) => document.getElementById('swu').set(e.target.value); })();
+</script>
+</body>
+</html>

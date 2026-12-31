@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch tile</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .wti { position: relative; width: 100%; height: 100%; min-height: 248px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 15px; line-height: 19px; user-select: none; -webkit-user-select: none; touch-action: none; }
+  .wti [hidden] { display: none !important; }
+  .wti button { border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: none; }
+  .wti :focus-visible { outline: 3px solid var(--text); outline-offset: -4px; }
+  .wti-row { position: absolute; inset: 0; display: flex; transition: transform .28s var(--ease-out); will-change: transform; }
+  .wti-row.held { transition: none; }
+  .wti-t { position: relative; flex: 0 0 100%; height: 100%; padding: 8px 10px 18px; display: flex; flex-direction: column; }
+  .wti-h { margin: 0; padding: 0 8px; display: flex; justify-content: space-between; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--accent); }
+  .wti-h time { color: var(--text-muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .wti-c { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 8px; }
+  .wti-edge.wti-edge { flex: none; width: 100%; height: 50px; border-radius: 20px 20px 34px 34px; background: var(--accent); color: var(--on-accent); font-size: 17px; font-weight: 700; }
+  .wti-edge.quiet { background: var(--surface-2); color: var(--text); }
+  .wti-dots { position: absolute; left: 0; right: 0; bottom: 6px; display: flex; justify-content: center; gap: 5px; pointer-events: none; }
+  .wti-dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--text-muted); opacity: .55; transition: width .2s; }
+  .wti-dots i.on { width: 16px; background: var(--text); opacity: 1; }
+  .wti small { font-size: 14px; line-height: 18px; color: var(--text-muted); }
+  /* one task */
+  .wti .wti-task { flex: 1; min-height: 0; padding: 0 8px; display: flex; flex-direction: column; justify-content: center; gap: 5px; text-align: left; border-radius: 16px; }
+  .wti-task b { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; font-size: 23px; line-height: 26px; letter-spacing: -.01em; }
+  .wti-task b.long { font-size: 19px; line-height: 23px; }
+  .wti-ok { color: var(--good); font-size: 23px; line-height: 27px; font-weight: 700; }
+  /* a few choices */
+  .wti-four { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+  .wti .wti-four button { border-radius: 30px; background: var(--surface-2); font-size: 15px; line-height: 17px; }
+  .wti-four b { display: block; font-size: 34px; line-height: 36px; font-variant-numeric: tabular-nums; }
+  /* ring */
+  .wti-ring { position: relative; align-self: center; width: 142px; height: 142px; display: grid; place-content: center; justify-items: center; text-align: center; }
+  .wti-ring svg { position: absolute; inset: 0; rotate: -90deg; fill: none; stroke-width: 11; stroke-linecap: round; }
+  .wti-ring circle + circle { stroke: var(--accent); transition: stroke-dashoffset .6s linear; } .wti-ring circle { stroke: var(--surface-2); }
+  .wti-ring b { font-size: 31px; line-height: 34px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .wti-ring .good { color: var(--good); font-weight: 650; }
+  /* graph */
+  .wti-say { font-size: 22px; line-height: 25px; letter-spacing: -.01em; }
+  .wti-bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; height: 76px; margin-top: 8px; }
+  .wti-bars span { display: flex; flex-direction: column; justify-content: flex-end; text-align: center; font-size: 12px; line-height: 16px; color: var(--text-muted); }
+  .wti-bars i { display: block; border-radius: 5px; background: var(--surface-2); min-height: 4px; box-shadow: inset 0 0 0 1px var(--border); } .wti-bars .wet i { background: var(--accent); box-shadow: none; }
+  .wti-wait { border-radius: 8px; background: var(--surface-2); color: transparent; } .wti-bad { color: var(--bad) !important; }
+  /* watch face and the page behind a tile */
+  .wti-face { align-items: center; justify-content: center; }
+  .wti-face b { font-size: 68px; line-height: 70px; font-weight: 600; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .wti .wti-next { position: absolute; left: 50%; translate: -50% 0; bottom: 14px; height: 44px; padding: 0 20px; border-radius: 22px; background: var(--surface-2); font-weight: 600; }
+  .wti-more { position: absolute; inset: 0; background: var(--bg); overflow: hidden auto; scrollbar-width: none; padding: 0 12px 20px; } .wti-more::-webkit-scrollbar { display: none; }
+  .wti .wti-back { position: sticky; top: 0; z-index: 1; width: 100%; height: 42px; text-align: left; font-weight: 650; font-size: 16px; color: var(--accent); background: var(--bg); }
+  .wti-more ul { list-style: none; margin: 0; padding: 0; } .wti-more li { padding: 9px 4px; border-top: 1px solid var(--border); font-size: 16px; line-height: 20px; overflow-wrap: anywhere; } .wti-more li small { display: block; }
+  @media (prefers-reduced-motion: reduce) { .wti *, .wti-row { transition: none !important; } }
+</style>
+<main class="wti" id="wti">
+  <div class="wti-row">
+    <section class="wti-t wti-face" aria-label="Watch face"><b>2:50</b><small>Thursday 31 December</small><button class="wti-next" data-do="tiles">Tiles &rsaquo;</button></section>
+    <section class="wti-t" aria-label="Tile 1 of 4, next task"></section>
+    <section class="wti-t" aria-label="Tile 2 of 4, timer"></section>
+    <section class="wti-t" aria-label="Tile 3 of 4, steps"></section>
+    <section class="wti-t" aria-label="Tile 4 of 4, rain"></section>
+  </div>
+  <div class="wti-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wti-more" role="dialog" aria-label="Tasks" hidden></div>
+</main>
+<script>
+(() => {
+  const app = document.getElementById('wti'), row = app.querySelector('.wti-row'), tiles = [...app.querySelectorAll('.wti-t')], dots = app.querySelector('.wti-dots'), more = app.querySelector('.wti-more');
+  const esc = (t) => t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  const head = (t) => `<h2 class="wti-h">${t}<time>2:50</time></h2>`, edge = (t, what, quiet) => `<button class="wti-edge ${quiet ? 'quiet' : ''}" data-do="${what}">${t}</button>`;
+  const ring = (part, inside) => `<div class="wti-c"><div class="wti-ring"><svg viewBox="0 0 142 142" aria-hidden="true"><circle cx="71" cy="71" r="64"/><circle cx="71" cy="71" r="64" stroke-dasharray="402.1" stroke-dashoffset="${402.1 * (1 - Math.min(1, part))}"/></svg>${inside}</div></div>`;
+  let at = 1, calm = 0, moved = false;
+
+  /* ---- 1: one thing and one button ---- */
+  const tasks = [['Call Harbour Bakery', 'by 3:30 pm'], ['Send invoice 1042', 'by 5 pm'], ['Send the signed rental agreement for the Riverside warehouse to Alexandra Papadopoulos-Whitfield', 'by 6 pm']];
+  const tomorrow = [['Team meeting', '9:00 am'], ['Order printer paper', 'any time']];
+  let done = 0, justDone = false, back;
+  function drawTask() {
+    const t = tasks[done], left = tasks.length - done;
+    if (justDone) tiles[1].innerHTML = head('Next task') + `<div class="wti-c"><span class="wti-ok">Done</span><small>${esc(tasks[done - 1][0].length > 60 ? tasks[done - 1][0].slice(0, 56) + '…' : tasks[done - 1][0])}</small></div>` + edge('Undo', 'undo', true);
+    else if (!t) tiles[1].innerHTML = head('Next task') + '<div class="wti-c"><b class="wti-say">All done for today</b></div>' + edge('See tomorrow', 'tomorrow', true);
+    else tiles[1].innerHTML = head('Next task') + `<button class="wti-task" data-do="list"><b class="${t[0].length > 40 ? 'long' : ''}">${esc(t[0])}</b><small>${t[1]}${left > 1 ? `, ${left - 1} more today` : ', the last one'}</small></button>` + edge('Done', 'done');
+  }
+  function list(which) {
+    const rows = which ? tomorrow : tasks.slice(done);
+    more.innerHTML = `<button class="wti-back" data-do="close">&lsaquo; ${which ? 'Tomorrow' : 'Today'}</button><ul>${rows.map((r) => `<li>${esc(r[0])}<small>${r[1]}</small></li>`).join('')}</ul>`;
+    more.hidden = false; more.scrollTop = 0; row.inert = true;
+  }
+  /* ---- 2: a few choices ---- */
+  let end = 0, len = 0, over = false, shownTimer = '';
+  const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  function drawTimer() {
+    const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+    if (end && !left && !over) { over = true; hf.announce(`${len} minute timer is over`); go(2); }
+    const key = over ? 'over' : end ? 'run' : 'idle';
+    if (key !== shownTimer) {
+      shownTimer = key; calm = performance.now() + 450;
+      tiles[2].innerHTML = head('Timer') + (over ? `<div class="wti-c"><b class="wti-say">Time is up</b><small>${len} minute timer</small></div>` + edge('OK', 'stop') : end ? ring(1, '<b></b><small>left</small>') + edge('Stop', 'stop', true)
+        : `<div class="wti-four" role="group" aria-label="Start a timer">${[1, 3, 5, 10].map((m) => `<button data-min="${m}" aria-label="Start ${m} minute timer"><b>${m}</b>min</button>`).join('')}</div>`);
+    }
+    if (key === 'run') { tiles[2].querySelector('.wti-ring b').textContent = clock(left); tiles[2].querySelector('circle + circle').style.strokeDashoffset = 402.1 * (1 - left / len / 60); }
+  }
+  /* ---- 3: a goal ---- */
+  let steps = 6240, walk = 0, walking = false;
+  function drawSteps() {
+    const r = tiles[3].querySelector('.wti-ring'), hit = steps >= 8000, line = hit ? 'Goal reached' : 'of 8,000';
+    if (!r) tiles[3].innerHTML = head('Steps') + ring(steps / 8000, '<b></b><small></small>') + edge('', 'walk');
+    const el = (s) => tiles[3].querySelector(s), b = el('.wti-edge');
+    el('.wti-ring b').textContent = steps.toLocaleString('en-US'); el('.wti-ring small').textContent = line; el('.wti-ring small').className = hit ? 'good' : '';
+    el('circle + circle').style.strokeDashoffset = 402.1 * (1 - Math.min(1, steps / 8000));
+    b.textContent = walking ? `Stop walk, ${walk} min` : 'Start a walk'; b.classList.toggle('quiet', walking);
+  }
+  /* ---- 4: a small graph with the answer above it ---- */
+  const rain = [5, 10, 60, 80, 70, 30]; let sky = 'new', tries = 0;
+  function drawRain() {
+    const w = sky === 'new' || sky === 'wait', first = w && !tries;
+    if (!tiles[4].firstChild) tiles[4].innerHTML = head('Rain') + '<div class="wti-c"><b class="wti-say"><span></span></b><small></small><div class="wti-bars" role="img"></div></div>' + edge('', 'update', true);
+    const el = (s) => tiles[4].querySelector(s);
+    el('.wti-say span').textContent = first ? 'Rain from' : 'Rain from 5 pm'; el('.wti-say span').classList.toggle('wti-wait', first);
+    el('.wti-c small').textContent = w ? 'Checking' : sky === 'bad' ? 'Phone out of reach. This is from 2:10 pm' : 'Stops around 8 pm'; el('.wti-c small').classList.toggle('wti-bad', sky === 'bad');
+    el('.wti-bars').setAttribute('aria-label', first ? 'Checking' : 'Chance of rain: 3 pm 5 %, 4 pm 10 %, 5 pm 60 %, 6 pm 80 %, 7 pm 70 %, 8 pm 30 %');
+    el('.wti-bars').innerHTML = rain.map((p, i) => `<span class="${!first && p >= 50 ? 'wet' : ''}"><i style="height:${first ? 24 : p * .6}px"></i>${i + 3}</span>`).join('');
+    el('.wti-edge').textContent = sky === 'bad' ? 'Try again' : sky === 'fresh' ? 'Updated' : 'Update';
+  }
+  function load() { if (sky === 'wait') return; const first = !tries; sky = 'wait'; drawRain(); setTimeout(() => { tries++; sky = !first && tries === 2 ? 'bad' : first ? 'ok' : 'fresh'; drawRain(); if (!first) hf.announce(sky === 'bad' ? 'Not updated. Phone out of reach.' : 'Updated'); if (sky === 'fresh') setTimeout(() => { if (sky === 'fresh') { sky = 'ok'; drawRain(); } }, 2000); }, first ? 700 : 900); }
+
+  /* ---- moving between tiles: a finger, the crown or the arrow keys ---- */
+  function place(dx = 0) { row.style.transform = `translateX(calc(${-at * 100}% + ${dx}px))`; }
+  function go(n, quiet) {
+    n = Math.max(0, Math.min(4, n)); const same = n === at; at = n; place(); dots.hidden = !at; [...dots.children].forEach((d, i) => d.classList.toggle('on', i === at - 1));
+    if (same) return; calm = performance.now() + 250; if (at === 4 && sky === 'new') load(); if (!quiet) hf.announce(tiles[at].getAttribute('aria-label'));
+    if (app.contains(document.activeElement) && !tiles[at].contains(document.activeElement) && !hf.preview) tiles[at].querySelector('button')?.focus({ preventScroll: true });
+  }
+  const act = {
+    tiles: () => go(1), list: () => list(0), tomorrow: () => list(1), close: () => { more.hidden = true; row.inert = false; },
+    done: () => { done++; justDone = true; drawTask(); hf.announce('Done. Undo is possible for five seconds.'); clearTimeout(back); back = setTimeout(() => { justDone = false; calm = performance.now() + 450; const f = tiles[1].contains(document.activeElement); drawTask(); if (f) tiles[1].querySelector('.wti-edge').focus({ preventScroll: true }); }, 5000); },
+    undo: () => { clearTimeout(back); done--; justDone = false; drawTask(); hf.announce('Back on the list'); },
+    stop: () => { end = 0; over = false; drawTimer(); }, update: load,
+    walk: () => { walking = !walking; if (walking) walk = 0; drawSteps(); hf.announce(walking ? 'Walk started' : `Walk saved, ${walk} minutes`); },
+  };
+  app.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || moved || performance.now() < calm) return;
+    const tile = b.closest('.wti-t'), key = b.matches(':focus-visible');
+    if (b.dataset.min) { len = +b.dataset.min; end = Date.now() + len * 6e4; drawTimer(); hf.announce(`${len} minute timer started`); } else act[b.dataset.do]();
+    if (!b.isConnected || b.dataset.do === 'close') calm = performance.now() + 450; // the next button under the same finger waits
+    if (key) (!more.hidden ? more.querySelector('button') : b.isConnected && b.dataset.do !== 'close' && b.dataset.do !== 'tiles' ? b : (tiles[at] === tile || !tile ? tiles[at] : tile).querySelector(b.dataset.do === 'undo' || b.dataset.do === 'done' ? '.wti-edge' : 'button'))?.focus({ preventScroll: true, focusVisible: true });
+  });
+  let g = null;
+  app.addEventListener('pointerdown', (e) => { moved = false; if (e.button) return; g = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, s: more.scrollTop }; });
+  app.addEventListener('pointermove', (e) => {
+    if (!g || e.pointerId !== g.id) return; const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (!moved && Math.hypot(dx, dy) > 7) { moved = true; g.side = Math.abs(dx) > Math.abs(dy); try { app.setPointerCapture(g.id); } catch {} }
+    if (!moved) return; if (!more.hidden) { if (!g.side) more.scrollTop = g.s - dy; return; }
+    if (g.side) { row.classList.add('held'); place((at === 0 && dx > 0) || (at === 4 && dx < 0) ? dx / 3 : dx); }
+  });
+  const up = (e) => { if (!g || e.pointerId !== g.id) return; const dx = e.clientX - g.x, fast = Math.abs(dx) / (performance.now() - g.t) > .35, was = g; g = null; row.classList.remove('held'); if (moved) setTimeout(() => { moved = false; }, 30);
+    if (moved && was.side && e.type === 'pointerup' && (Math.abs(dx) > 60 || (fast && Math.abs(dx) > 18))) { if (!more.hidden) { if (dx > 0) act.close(); } else go(at - Math.sign(dx)); } else place(); };
+  app.addEventListener('pointerup', up); app.addEventListener('pointercancel', up);
+  let sum = 0, last = 0, rest = 0;
+  addEventListener('wheel', (e) => { e.preventDefault(); const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; if (!more.hidden) { more.scrollTop += d; return; }
+    const now = performance.now(); if (now - last > 200) sum = 0; last = now; if (now < rest) return; sum += d; if (Math.abs(sum) >= 30) { go(at + Math.sign(sum)); sum = 0; rest = now + 260; } }, { passive: false });
+  addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); if (!more.hidden) more.scrollTop += d * 40; else go(at + d); } else if (e.key === 'Escape') { if (!more.hidden) { act.close(); tiles[1].querySelector('button').focus({ preventScroll: true }); } else go(0); } });
+  /* Tab reaches a button in the next tile: bring that tile in */
+  app.addEventListener('focusin', (e) => { const i = tiles.indexOf(e.target.closest('.wti-t')); app.scrollLeft = 0; if (i >= 0 && i !== at) go(i); });
+
+  drawTask(); drawTimer(); drawSteps(); drawRain(); go(1); row.classList.add('held'); requestAnimationFrame(() => requestAnimationFrame(() => row.classList.remove('held')));
+  setInterval(() => { if (hf.paused) return; if (end && !over) drawTimer(); if (walking) { walk++; steps += 104; drawSteps(); } }, 1000);
+  if (hf.preview) { let i = 1, loop; const run = () => { clearInterval(loop); loop = setInterval(() => { i = i % 4 + 1; go(i, true); }, 2400); }; hf.on('pause', () => clearInterval(loop)); hf.on('resume', run); if (!hf.paused) run(); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car now playing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cnp { position: fixed; inset: 0; overflow: hidden; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 22px; padding: 26px; background: var(--bg); color: var(--text); font: 24px/30px var(--font-ui); user-select: none; -webkit-user-select: none; }
+  .cnp::before { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, color-mix(in srgb, var(--cnp-c) 26%, var(--bg)), var(--bg) 62%); transition: opacity var(--dur-3); }
+  .cnp > * { position: relative; } .cnp [hidden] { display: none !important; }
+  .cnp button { border: 0; margin: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .cnp button:focus-visible { outline: 6px solid var(--text); outline-offset: 3px; }
+  .cnp svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .cnp-now { min-height: 0; display: flex; align-items: center; gap: 36px; }
+  .cnp-art { height: 100%; max-height: 330px; aspect-ratio: 1; border-radius: 24px; overflow: hidden; flex: none; box-shadow: var(--shadow); } .cnp-art svg { display: block; width: 100%; height: 100%; stroke: none; }
+  .cnp-words { flex: 1; min-width: 0; }
+  .cnp-words h1 { margin: 0; font-size: 50px; line-height: 56px; font-weight: 750; letter-spacing: -.02em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .cnp-words p { margin: 10px 0 0; font-size: 30px; line-height: 38px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cnp-words p.is-bad { color: var(--text); font-weight: 600; white-space: normal; }
+  .cnp-bar { height: 10px; margin-top: 30px; border-radius: 5px; background: color-mix(in srgb, var(--text) 18%, transparent); overflow: hidden; } .cnp-bar i { display: block; height: 100%; border-radius: 5px; background: var(--text); }
+  .cnp-left { margin-top: 10px; font-size: 24px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .cnp-ctl { display: grid; grid-template-columns: 1fr 1.15fr 1.5fr 1.15fr 1fr; gap: 14px; }
+  .cnp-ctl button { min-width: 0; height: 140px; border-radius: 28px; background: color-mix(in srgb, var(--text) 8%, var(--surface)); display: grid; place-items: center; align-content: center; gap: 4px; font-size: 24px; font-weight: 650; }
+  .cnp-ctl svg { width: 72px; height: 72px; } .cnp-ctl button:has(span) svg { width: 58px; height: 58px; } .cnp-ctl .cnp-play svg { width: 96px; height: 96px; }
+  .cnp-ctl button:active { transform: scale(.97); } .cnp .cnp-play { background: var(--accent); color: var(--on-accent); }
+  .cnp-ctl button[aria-disabled=true] { background: none; color: var(--text-muted); opacity: .55; cursor: default; }
+  .cnp-ctl [aria-pressed=true] svg { fill: currentColor; } .cnp-ctl [aria-pressed=true] { color: var(--accent); }
+  .cnp-spin { transform-origin: center; animation: cnp-spin 1s linear infinite; } @keyframes cnp-spin { to { transform: rotate(360deg); } }
+  /* Up next: four rows and no scrolling. */
+  .cnp-next { position: absolute !important; inset: 0; z-index: 1; display: grid; grid-template-rows: 76px repeat(4, minmax(0, 1fr)); gap: 14px; padding: 26px; background: var(--bg); }
+  .cnp-next header { display: flex; align-items: center; gap: 24px; } .cnp-next h2 { margin: 0; font-size: 34px; }
+  .cnp .cnp-back { height: 76px; padding: 0 30px 0 18px; border-radius: 22px; background: var(--surface-2); display: flex; align-items: center; gap: 8px; font-size: 28px; font-weight: 700; } .cnp-back svg { width: 40px; height: 40px; }
+  .cnp .cnp-row { display: grid; grid-template-columns: 70px minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 0 26px 0 9px; border-radius: 22px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); text-align: left; } .cnp-row > i { width: 70px; height: 70px; border-radius: 15px; overflow: hidden; } .cnp-row > i svg { width: 100%; height: 100%; stroke: none; display: block; }
+  .cnp-row b { display: block; font-size: 28px; line-height: 34px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cnp-row small { display: block; font-size: 22px; line-height: 27px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cnp-row > svg { width: 44px; height: 44px; fill: currentColor; }
+  @media (prefers-reduced-motion: reduce) { .cnp-spin { animation-duration: 4s; } }
+  @media (max-width: 700px) { .cnp-now { flex-direction: column; justify-content: center; } .cnp-art { height: auto; width: min(100%, 300px); } .cnp-words { flex: none; width: 100%; } .cnp-words h1 { font-size: 36px; line-height: 42px; } .cnp-ctl { grid-template-columns: repeat(6, 1fr); } .cnp-ctl button { grid-column: span 2; height: 110px; } .cnp-ctl [data-a=like], .cnp-ctl [data-a=list] { grid-column: span 3; grid-row: 2; } }
+</style>
+<main class="cnp" id="cnp" aria-label="Now playing">
+  <section class="cnp-now"><div class="cnp-art" id="cnp-art"></div><div class="cnp-words"><h1 id="cnp-title"></h1><p id="cnp-by"></p><div class="cnp-bar" id="cnp-bar" role="img"><i></i></div><div class="cnp-left" id="cnp-left"></div></div></section>
+  <div class="cnp-ctl" id="cnp-ctl" role="group" aria-label="Controls"></div>
+  <section class="cnp-next" id="cnp-next" aria-label="Up next" hidden></section>
+</main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById('cnp-' + i), app = document.getElementById('cnp');
+  const svg = (d, c = '') => `<svg viewBox="0 0 24 24" aria-hidden="true"${c}>${d}</svg>`;
+  const IC = { play: '<path d="M8 5v14l11-7z" fill="currentColor"/>', pause: '<path d="M8.5 6v12M15.5 6v12" stroke-width="4.4"/>', prev: '<path d="M18.5 6v12L9 12z" fill="currentColor"/><path d="M5.5 6v12"/>', next: '<path d="M5.5 6v12l9.5-6z" fill="currentColor"/><path d="M18.5 6v12"/>', like: '<path d="M12 20s-8-4.6-8-10a4.3 4.3 0 0 1 8-2.2A4.3 4.3 0 0 1 20 10c0 5.4-8 10-8 10z"/>', list: '<path d="M4 6h16M4 12h16M4 18h9"/>', back: '<path d="M15 5l-7 7 7 7"/>', wait: '<path class="cnp-spin" d="M12 4a8 8 0 1 1-8 8"/>', again: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9M19.5 4v5h-5"/>', b15: '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9M4.5 4v5h5"/>', f30: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9M19.5 4v5h-5"/>' };
+  /* Covers: a few shapes each, in the chart colours of the theme. */
+  const ART = [
+    (a, b, c) => `<path fill="${a}" d="M0 0h100v100H0z"/><circle cx="50" cy="56" r="27" fill="${c}"/><path fill="${b}" d="M0 62q25-9 50 0t50 0v38H0z"/><path fill="${a}" opacity=".45" d="M0 76q25-8 50 0t50 0v24H0z"/>`,
+    (a, b, c) => `<path fill="${a}" d="M0 0h100v100H0z"/><path fill="${b}" d="M0 100V52h16V34h15v28h14V20h17v36h13V42h25v58z"/><g fill="${c}"><path d="M21 42h5v6h-5zM51 30h6v7h-6zM51 44h6v7h-6zM82 52h7v7h-7zM5 62h5v6H5z"/></g>`,
+    (a, b, c) => `<path fill="${a}" d="M0 0h100v100H0z"/><path fill="${b}" d="M0 100 36 34l22 36 12-18 30 48z"/><path fill="${c}" d="m36 34 10 17-9 5-9-6zM70 52l7 11-8 3-5-5z"/>`,
+    (a, b, c) => `<path fill="${a}" d="M0 0h100v100H0z"/><path fill="${b}" d="M22 24h56a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10H50L32 86V70H22a10 10 0 0 1-10-10V34a10 10 0 0 1 10-10z"/><path stroke="${c}" stroke-width="6" stroke-linecap="round" d="M30 42v10M43 36v22M56 41v12M69 38v18"/>`,
+    (a, b, c) => `<path fill="${a}" d="M0 0h100v100H0z"/><circle cx="50" cy="50" r="38" fill="${b}"/><circle cx="50" cy="50" r="26" fill="${a}"/><circle cx="50" cy="50" r="13" fill="${c}"/>`];
+  const dark = (n) => `color-mix(in oklab, var(--c${n}) 62%, #0b0f14)`, light = (n) => `color-mix(in oklab, var(--c${n}) 45%, #fff6e6)`;
+  const cover = (t) => `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[t.a](dark(t.c), `var(--c${t.c % 6 + 1})`, light(t.c % 5 + 2))}</svg>`;
+  const Q = [
+    { t: 'Golden Hour', by: 'The Lanterns', len: 214, a: 0, c: 1 },
+    { t: 'City Lights', by: 'Nora Field', len: 187, a: 1, c: 3 },
+    { t: 'Long Way Home', by: 'Miles & June', len: 241, a: 2, c: 6 },
+    { t: 'How to ask for a pay rise, and what to say when the answer is no', by: 'Work Matters', len: 1680, from: 540, a: 3, c: 5, talk: true },
+    { t: 'Round and Round', by: 'The Lanterns', len: 202, a: 4, c: 2, late: true },
+  ];
+  let i = 0, at = 72, on = true, st = '', liked = new Set(), signal = false, open = false, lt, t0 = performance.now(), knob = false, last = [null, 0];
+  const time = (s) => s >= 600 ? `${Math.round(s / 60)} minutes left` : `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')} left`;
+  const put = (el, h) => { if (el.dataset.h !== h) { el.dataset.h = h; el.innerHTML = h; } };
+  function draw() {
+    const t = Q[i], end = st === 'end', bad = st === 'bad';
+    app.style.setProperty('--cnp-c', `var(--c${t.c})`); put($('art'), cover(t));
+    $('title').textContent = t.t; $('by').textContent = bad ? 'No signal here' : t.by; $('by').classList.toggle('is-bad', bad);
+    $('bar').hidden = bad; tick();
+    const b = (a, ic, label, word = '', extra = '') => `<button type="button" data-a="${a}" aria-label="${label}"${extra}>${svg(IC[ic])}${word ? `<span>${word}</span>` : ''}</button>`;
+    const f = app.querySelector('.cnp-ctl :focus')?.dataset.a, vis = !!app.querySelector('.cnp-ctl :focus-visible');
+    const h = b('like', 'like', 'Like', liked.has(i) ? 'Liked' : 'Like', ` aria-pressed="${liked.has(i)}"`)
+      + (t.talk ? b('less', 'b15', 'Back 15 seconds', '15 s') : b('prev', 'prev', 'Previous'))
+      + `<button type="button" class="cnp-play" data-a="play" aria-label="${bad ? 'Try again' : st === 'load' ? 'Starting' : on ? 'Pause' : end ? 'Play again' : 'Play'}">${svg(IC[bad ? 'again' : st === 'load' ? 'wait' : on ? 'pause' : 'play'])}</button>`
+      + (t.talk ? b('more', 'f30', 'Forward 30 seconds', '30 s') : b('next', 'next', 'Next', '', i === Q.length - 1 ? ' aria-disabled="true"' : ''))
+      + b('list', 'list', 'Up next', 'Up next');
+    if ($('ctl').dataset.h !== h) { put($('ctl'), h); if (f) $('ctl').querySelector(`[data-a=${f}], [data-a=${{ less: 'prev', more: 'next', prev: 'less', next: 'more' }[f] || f}]`)?.focus({ preventScroll: true, focusVisible: vis }); }
+    $('next').hidden = !open; for (const x of [$('ctl'), app.querySelector('.cnp-now')]) x.inert = open;
+    if (open) put($('next'), `<header><button type="button" class="cnp-back" data-a="close">${svg(IC.back)}Back</button><h2>Up next</h2></header>` + rows().map((k) => `<button type="button" class="cnp-row" data-a="r${k}"><i>${cover(Q[k])}</i><span><b>${Q[k].t}</b><small>${Q[k].by}</small></span>${svg(IC.play)}</button>`).join(''));
+  }
+  const rows = () => Q.map((_, k) => (i + 1 + k) % Q.length).slice(0, 4);
+  function tick() { const t = Q[i]; $('left').textContent = st === 'bad' ? 'Try again, or pick something else from Up next.' : st === 'load' ? 'Starting…' : st === 'end' ? 'That was the last one' : `${time(t.len - at)}${on ? '' : ', paused'}`; $('bar').firstElementChild.style.width = `${at / t.len * 100}%`; $('bar').setAttribute('aria-label', time(t.len - at)); }
+  /* The words change at once; the sound may need a moment. */
+  function play(k, from = Q[k].from || 0) { i = k; at = from; st = 'load'; on = true; open = false; clearTimeout(lt); draw(); lt = setTimeout(() => { if (Q[i].late && !signal) { st = 'bad'; on = false; signal = true; hf.announce('No signal here. Try again, or pick something else'); } else { st = ''; hf.announce(`${Q[i].t}, ${Q[i].by}`); } draw(); }, 550); }
+  const act = {
+    play(v) { if (st === 'load') return; if (st === 'bad' || st === 'end') return play(i); on = v ?? !on; hf.announce(on ? 'Playing' : 'Paused'); draw(); },
+    next() { if (i < Q.length - 1) play(i + 1); else hf.announce('This is the last one'); },
+    prev() { if (at > 5 || !i) play(i); else play(i - 1); },
+    less() { at = Math.max(0, at - 15); draw(); hf.announce(time(Q[i].len - at)); }, more() { at = Math.min(Q[i].len - 1, at + 30); draw(); hf.announce(time(Q[i].len - at)); },
+    like() { liked.has(i) ? liked.delete(i) : liked.add(i); draw(); hf.announce(liked.has(i) ? 'Liked' : 'No longer liked'); },
+    list() { open = true; draw(); if (knob) $('next').querySelector('.cnp-row').focus({ preventScroll: true, focusVisible: true }); },
+    close() { if (!open) return; open = false; draw(); if (knob) $('ctl').querySelector('[data-a=list]').focus({ preventScroll: true, focusVisible: true }); },
+  };
+  app.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a, n = performance.now(); if (n - last[1] < 350 && !(last[0] === a && ['next', 'prev', 'less', 'more'].includes(a))) return; last = [a, n]; if (a[0] === 'r') { play(+a.slice(1)); if (knob) $('ctl').querySelector('.cnp-play').focus({ preventScroll: true, focusVisible: true }); } else act[a](); });
+
+  /* The knob goes from button to button, and starts at play. */
+  let turned = 0;
+  function move(d) { knob = true; const all = [...(open ? $('next') : $('ctl')).querySelectorAll('button')], k = all.indexOf(document.activeElement); all[k < 0 ? (open ? 1 : 2) : Math.max(0, Math.min(all.length - 1, k + d))].focus({ preventScroll: true, focusVisible: true }); }
+  addEventListener('pointerdown', () => { knob = false; }, true);
+  addEventListener('wheel', (e) => { e.preventDefault(); turned += e.deltaY; if (Math.abs(turned) >= 40) { move(Math.sign(turned)); turned = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], body = document.activeElement === document.body; if (e.key === 'Enter' || e.key === ' ') { knob = true; if (e.repeat) e.preventDefault(); else if (body) { e.preventDefault(); act.play(); } } if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape') act.close(); });
+  hf.on('voice', (t) => { const w = t.toLowerCase(), k = Q.findIndex((q) => w.includes(q.t.toLowerCase().slice(0, 18)) || w.includes(q.by.toLowerCase())); if (k >= 0) play(k); else if (/up next|list/.test(w)) act.list(); else if (/pause|stop/.test(w)) act.play(false); else if (/next|skip/.test(w)) act.next(); else if (/previous|last|again/.test(w)) act.prev(); else if (/unlike/.test(w)) { if (liked.has(i)) act.like(); } else if (/like|love/.test(w)) { if (!liked.has(i)) act.like(); } else if (/^(play|go on|resume)$/.test(w.trim())) act.play(true); else if (/back|close/.test(w)) act.close(); else hf.announce('I did not get that. Nothing changed'); });
+
+  setInterval(() => { const n = performance.now(), dt = hf.paused ? 0 : Math.min(1000, n - t0) / 1000; t0 = n; if (!on || st || (hf.preview && hf.reducedMotion)) return; at += dt; if (at >= Q[i].len) { if (i < Q.length - 1) return play(i + 1); at = Q[i].len; on = false; st = 'end'; draw(); hf.announce('That was the last one'); } tick(); }, 250);
+  draw();
+  if (hf.preview && !hf.reducedMotion) { let k = 0; setInterval(() => { if (!hf.paused) { k = (k + 1) % 3; play(k, 40); } }, 6000); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

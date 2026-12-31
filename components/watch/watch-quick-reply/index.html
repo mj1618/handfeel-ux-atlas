@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick reply on a watch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .wqr { position: relative; width: 100%; height: 100%; min-height: 248px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 16px; line-height: 20px; user-select: none; -webkit-user-select: none; }
+  .wqr [hidden] { display: none !important; }
+  .wqr button { border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: pan-y; }
+  .wqr svg { display: block; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .wqr :focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .wqr-flow { position: absolute; inset: 0 0 60px; overflow: hidden auto; padding: 9px 10px 10px; scrollbar-width: none; } .wqr-flow::-webkit-scrollbar { display: none; }
+  .wqr-from { display: flex; gap: 8px; justify-content: space-between; margin: 0 8px 2px; font-size: 14px; line-height: 17px; font-weight: 700; color: var(--accent); } .wqr-from span { min-width: 0; overflow-wrap: anywhere; } .wqr-from time { color: var(--text-muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .wqr-msg { margin: 0 8px 9px; font-size: 17px; line-height: 21px; font-weight: 500; overflow-wrap: anywhere; }
+  .wqr-list { display: grid; gap: 5px; }
+  .wqr .wqr-list button { width: 100%; min-height: 44px; padding: 8px 15px; border-radius: 22px; background: var(--surface-2); text-align: left; font-weight: 650; line-height: 19px; }
+  .wqr-bar { position: absolute; inset: auto 0 0; height: 60px; padding: 4px 8px 8px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; background: var(--bg); } .wqr-bar::before { content: ""; position: absolute; inset: -14px 0 auto; height: 14px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+  .wqr .wqr-bar button { display: grid; justify-items: center; align-content: center; gap: 1px; border-radius: 18px; color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--bg)); font-size: 12px; line-height: 14px; font-weight: 650; }
+  .wqr-page { position: absolute; inset: 0; padding: 0 10px 10px; display: flex; flex-direction: column; gap: 6px; }
+  .wqr .wqr-back { flex: none; align-self: flex-start; height: 40px; min-width: 60px; padding: 0 12px 0 2px; display: flex; align-items: center; gap: 2px; color: var(--accent); font-weight: 650; }
+  .wqr-mid { flex: 1; min-height: 0; overflow: auto; scrollbar-width: none; display: flex; flex-direction: column; } .wqr-mid > div { margin: auto; text-align: center; display: grid; gap: 5px; justify-items: center; max-width: 100%; padding: 0 4px; }
+  .wqr-mid h2 { margin: 0; font-size: 21px; line-height: 25px; overflow-wrap: anywhere; } .wqr-mid p { margin: 0; font-size: 14px; line-height: 18px; color: var(--text-muted); overflow-wrap: anywhere; } .wqr-mid .good { color: var(--good); } .wqr-mid .bad { color: var(--bad); } .wqr-mid h2.icon { font-size: 60px; line-height: 70px; }
+  .wqr .wqr-big { position: relative; overflow: hidden; flex: none; min-height: 48px; border-radius: 24px; font-size: 17px; font-weight: 700; background: var(--surface-2); } .wqr .wqr-big.go { background: var(--accent); color: var(--on-accent); } .wqr-big span { position: relative; }
+  .wqr-big.left::before { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--accent) 30%, transparent); transform-origin: left; animation: wqr-drain 4s linear both; } @keyframes wqr-drain { to { transform: scaleX(0); } }
+  .wqr-two { flex: none; display: grid; grid-template-columns: 2fr 3fr; gap: 6px; }
+  .wqr .wqr-mic { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); animation: wqr-beat 1.4s ease-in-out infinite; } @keyframes wqr-beat { 50% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--accent) 26%, transparent); } }
+  .wqr-emo { flex: 1; min-height: 0; overflow: hidden auto; scrollbar-width: none; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 60px; gap: 4px; margin: 0 -2px -10px; padding-bottom: 12px; } .wqr .wqr-emo button { border-radius: 20px; font-size: 38px; line-height: 1; background: var(--surface-2); }
+  /* letters */
+  .wqr-abc { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .wqr-line { flex: none; height: 40px; display: flex; align-items: center; padding-right: 12px; } .wqr .wqr-line button { width: 38px; height: 40px; display: grid; place-items: center; color: var(--accent); }
+  .wqr-text { flex: 1; min-width: 0; overflow: hidden; display: flex; justify-content: flex-end; font-size: 17px; white-space: pre; } .wqr-text.fits { justify-content: flex-start; } .wqr-text u { text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--accent); } .wqr-text i { width: 2px; height: 20px; margin-left: 1px; background: var(--accent); flex: none; } .wqr-text em { font-style: normal; color: var(--text-muted); }
+  .wqr-sug { flex: none; height: 38px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; padding: 0 5px; } .wqr .wqr-sug button { border-radius: 11px; background: var(--surface-2); font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 2px; } .wqr .wqr-sug .on { background: color-mix(in srgb, var(--accent) 20%, var(--bg)); box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .wqr-keys { position: relative; flex: 1; touch-action: none; cursor: pointer; } .wqr-keys b { position: absolute; translate: -50% -50%; font-size: 18px; font-weight: 550; line-height: 20px; pointer-events: none; } .wqr-keys b.hit { color: var(--accent); scale: 1.5; } .wqr-keys svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .wqr-keys polyline { stroke: var(--accent); stroke-width: 6; opacity: .55; }
+  .wqr-foot { flex: none; height: 46px; display: grid; grid-template-columns: 40px 40px 1fr 58px; gap: 4px; padding: 0 7px 7px; } .wqr .wqr-foot button { border-radius: 14px; background: var(--surface-2); display: grid; place-items: center; font-size: 13px; font-weight: 650; } .wqr .wqr-foot .go { border-radius: 14px 14px 26px 14px; background: var(--accent); color: var(--on-accent); font-size: 16px; } .wqr .wqr-foot .go[aria-disabled=true] { background: var(--surface-2); color: var(--text-muted); } .wqr .wqr-foot button:first-child { border-radius: 14px 14px 14px 26px; }
+  @media (prefers-reduced-motion: reduce) { .wqr *, .wqr *::before { animation: none !important; } .wqr-big.left::before { opacity: 0; } }
+</style>
+<main class="wqr" id="wqr"></main>
+<script>
+(() => {
+  const app = document.getElementById('wqr'), $ = (s) => app.querySelector(s), esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const I = (d, w = 22) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const MIC = '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>', FACE = '<circle cx="12" cy="12" r="8.500"/><path d="M8.500 14a4 4 0 0 0 7 0M9 9.500h.1M15 9.500h.1"/>', KEYS = '<rect x="2.500" y="6" width="19" height="12.500" rx="2.500"/><path d="M6 10h.1M10 10h.1M14 10h.1M18 10h.1M8 14.500h8"/>', BACK = '<path d="m14.500 6-6 6 6 6"/>', DEL = '<path d="M9 6h11v12H9l-5.500-6zM12 9.500l5 5M17 9.500l-5 5"/>';
+  const EMO = [['👍', 'Thumbs up'], ['❤️', 'Heart'], ['😂', 'Laughing'], ['🙏', 'Thank you'], ['😊', 'Smile'], ['🎉', 'Celebrate'], ['👌', 'OK'], ['😢', 'Sad'], ['😮', 'Surprised'], ['👋', 'Wave'], ['🤔', 'Thinking'], ['😍', 'In love'], ['👎', 'Thumbs down'], ['😴', 'Asleep'], ['☕', 'Coffee'], ['🍕', 'Pizza'], ['🚗', 'Car'], ['🏠', 'Home']];
+  const inbox = [
+    { who: 'Priya', h: '2:41', t: 'Lunch at 1 tomorrow?', say: ['Yes, see you at 1', 'Can we do 1:30?', 'Sorry, not tomorrow', 'I’ll call you'], spoken: 'Yes, but can we go somewhere quiet?' },
+    { who: 'Alexandra Papadopoulos-Whitfield', h: '2:38', t: 'Two of the twelve chairs came with a broken leg. Send them back today, or wait for you?', say: ['Send them back', 'Wait for me', 'I’ll call you'], spoken: 'Send them back and ask for new ones.' },
+    { who: 'Dad', h: '2:15', t: 'Did you get home safely?', say: ['Yes, all good', 'Almost there', 'I’ll call you later'], spoken: 'Yes, I got home ten minutes ago.' },
+  ];
+  let n = 0, view = '', from = 'msg', heard = '', timer, tick, sent = 0, calm = 0;
+  const m = () => inbox[n], first = () => m().who.split(' ')[0];
+  function put(v, html) { view = v; clearTimeout(timer); clearInterval(tick); app.innerHTML = html; calm = performance.now() + 400; } // a second tap must not land on the next screen
+  const back = (t) => `<button class="wqr-back" data-do="back">${I(BACK)}${t}</button>`;
+
+  function msg() {
+    if (!m()) return put('none', '<div class="wqr-page"><div class="wqr-mid"><div><h2>All answered</h2><p>New messages appear here.</p></div></div><button class="wqr-big" data-do="reset">Show them again</button></div>');
+    put('msg', `<div class="wqr-flow"><div class="wqr-from"><span>${esc(m().who)}</span><time>${m().h}</time></div><p class="wqr-msg">${esc(m().t)}</p><div class="wqr-list" role="group" aria-label="Ready answers">${m().say.map((s) => `<button data-say="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>
+      <div class="wqr-bar" role="group" aria-label="Answer in your own way"><button data-do="speak">${I(MIC)}Speak</button><button data-do="emoji">${I(FACE)}Emoji</button><button data-do="abc">${I(KEYS)}Type</button></div>`);
+  }
+  /* ---- by voice: the words are shown before they go ---- */
+  function speak() {
+    put('speak', `<div class="wqr-page">${back('Back')}<div class="wqr-mid"><div><button class="wqr-mic" data-do="heard" aria-label="Listening. Tap when you are finished">${I(MIC, 36)}</button><p style="margin-top:8px" class="wqr-live">Listening. Tap when finished.</p></div></div></div>`);
+    const w = m().spoken.split(' '); let i = 0; timer = setTimeout(() => { tick = setInterval(() => { i++; $('.wqr-live').textContent = w.slice(0, i).join(' '); if (i >= w.length) { clearInterval(tick); timer = setTimeout(() => check(m().spoken), 700); } }, 260); }, 1300);
+  }
+  function check(t) { heard = t.charAt(0).toUpperCase() + t.slice(1); put('check', `<div class="wqr-page">${back('Back')}<div class="wqr-mid" tabindex="0" aria-label="What you said"><div><h2>${esc(heard)}</h2></div></div><div class="wqr-two"><button class="wqr-big" data-do="speak">Again</button><button class="wqr-big go" data-do="ok">Send</button></div></div>`); hf.announce(`You said: ${heard}`); }
+  const emoji = () => put('emoji', `<div class="wqr-page">${back('Back')}<div class="wqr-emo" role="group" aria-label="Emoji">${EMO.map(([e, l]) => `<button data-say="${e}" aria-label="${l}">${e}</button>`).join('')}</div></div>`);
+
+  /* ---- sending: four seconds to take it back ---- */
+  const icon = (t) => EMO.some(([e]) => e === t) ? 'icon' : '';
+  function send(t) { from = view; heard = t; put('undo', `<div class="wqr-page" style="padding-top:12px"><div class="wqr-mid"><div><p>To ${esc(first())}</p><h2 class="${icon(t)}">${esc(t)}</h2></div></div><button class="wqr-big left" data-do="undo"><span>Undo</span></button></div>`); hf.announce('Sending in 4 seconds. Undo is on the screen.'); timer = setTimeout(go, 4000); }
+  function go() {
+    put('go', `<div class="wqr-page"><div class="wqr-mid" role="status"><div><h2>Sending</h2><p>To ${esc(first())}</p></div></div></div>`);
+    timer = setTimeout(() => { sent++;
+      if (sent === 2) { put('bad', `<div class="wqr-page"><button class="wqr-back" data-do="undo">${I(BACK)}Back</button><div class="wqr-mid" role="alert"><div><h2 class="bad">Not sent</h2><p>Your phone is out of reach. “${esc(heard)}” is kept.</p></div></div><button class="wqr-big go" data-do="again">Try again</button></div>`); return; }
+      const next = inbox[n + 1]; text = []; word = []; put('sent', `<div class="wqr-page" style="padding-top:12px"><div class="wqr-mid" role="status"><div><h2 class="good">Sent</h2><p>To ${esc(m().who)}</p></div></div><button class="wqr-big" data-do="next">${next ? 'Next message' : 'Close'}</button></div>`); hf.announce('Sent'); }, 800);
+  }
+
+  /* ---- letters: tap roughly, or slide through the word. Both are matched against words, so keys may be small ---- */
+  const WORDS = 'the to you i a and it is in that we me for of on not have be can will are this do no yes ok so but at with my what go get was if just your all up out there now thanks thank please sorry good great see call later today tomorrow soon home here late time how when where who why he she they them him her his our us one two three ten five more some any maybe sure think know need want like love back down come coming going leave leaving left lunch dinner coffee meet meeting work office car bus train way wait minute minutes hour hours morning evening night week monday tuesday wednesday thursday friday saturday sunday send sent message phone text talk tell told ask say said let make made take bring buy pick pay money check look looking sounds sound nice fine happy hope hello hi hey bye done right wrong really very much many too also then than from by about after before again always never still already almost first last next new old big small other same thing things something nothing everything everyone people place house door key shop store food eat drink water milk bread table book order chairs chair broken replace new ones quiet perfect awesome cool welcome problem worries busy free ready safe safely careful drive driving walk walking running stuck traffic arrive arrived there early quick quickly best better don’t can’t won’t i’m i’ll it’s that’s didn’t isn’t we’ll you’re let’s'.split(' ').filter((w, i, a) => a.indexOf(w) === i);
+  const ROWS = { abc: ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'], num: ['12345', '67890', ':-,.?'] };
+  let mode = 'abc', pos = {}, kw = 20, kh = 38, text = [], word = [], sug = [], sel = 0, slid = false;
+  const lit = () => word.map((p) => p.c).join(''), cap = (w) => (!text.length || /[.?!]$/.test(text.at(-1)) || /^i(’|$)/.test(w)) ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+  const dist = (p, q) => Math.hypot((p.x - q.x) / kw, (p.y - q.y) / kh), bare = (w) => w.replace('’', '');
+  function abc() {
+    put('abc', `<div class="wqr-abc"><div class="wqr-line"><button data-do="back" aria-label="Back">${I(BACK)}</button><div class="wqr-text" role="textbox" aria-readonly="true" aria-label="Your answer"></div></div><div class="wqr-sug" role="group" aria-label="Words"></div><div class="wqr-keys" role="img" aria-label="Letters. Tap them, slide through a word, or type on a keyboard"></div>
+      <div class="wqr-foot"><button data-do="del" aria-label="Delete">${I(DEL)}</button><button data-do="mode" aria-label="Numbers"></button><button data-do="space">space</button><button class="go" data-do="ok">Send</button></div></div>`);
+    keys(); show();
+  }
+  function keys() {
+    const k = $('.wqr-keys'), w = k.clientWidth - 6, h = k.clientHeight, rows = ROWS[mode], cols = rows[0].length; kw = w / cols; kh = h / 3; pos = {};
+    rows.forEach((r, y) => [...r].forEach((c, x) => { pos[c] = { x: 3 + (x + .5 + (cols - r.length) / 2) * kw, y: (y + .5) * kh }; }));
+    k.innerHTML = '<svg><polyline points=""/></svg>' + Object.entries(pos).map(([c, p]) => `<b style="left:${p.x}px;top:${p.y}px" data-k="${c}">${c}</b>`).join(''); const b = $('[data-do=mode]'); b.textContent = mode === 'abc' ? '123' : 'abc'; b.setAttribute('aria-label', mode === 'abc' ? 'Numbers' : 'Letters');
+  }
+  const near = (p) => Object.entries(pos).reduce((a, [c, q]) => dist(p, q) < dist(p, pos[a]) ? c : a, Object.keys(pos)[0]);
+  function guess() { // what the taps may have meant
+    const n = word.length, l = lit(); if (!/^[a-z]+$/.test(l)) return [l];
+    const r = WORDS.map((w, i) => { const b = bare(w); if (b.length < n) return null; let s = 0; for (let j = 0; j < n; j++) { const d = dist(word[j], pos[b[j]]); if (d > 1.7) return null; s += d * d; } return [w, s / n + .22 * Math.sqrt(b.length - n) + i * .0012]; }).filter(Boolean).sort((a, b) => a[1] - b[1]).map((x) => x[0]);
+    return r[0] && bare(r[0]).length === n || !r.length ? [...new Set([r[0] || l, ...r, l])].slice(0, 3) : [...new Set([l, ...r])].slice(0, 3); // never finish a word unasked
+  }
+  const even = (pts, k = 24) => { const len = [0]; for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y)); const L = len.at(-1) || 1, out = []; let j = 0; for (let i = 0; i < k; i++) { const at = L * i / (k - 1); while (j < pts.length - 2 && len[j + 1] < at) j++; const f = pts.length > 1 ? (at - len[j]) / ((len[j + 1] - len[j]) || 1) : 0, a = pts[j], b = pts[j + 1] || a; out.push({ x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f }); } return out; };
+  function slide(path) { // which word has a path like this one
+    const u = even(path); return WORDS.map((w, i) => { const c = [...bare(w)].map((x) => pos[x]); if (c.length < 2 || dist(path[0], c[0]) > 1.6 || dist(path.at(-1), c.at(-1)) > 1.6) return null; const v = even(c); return [w, v.reduce((s, p, j) => s + Math.hypot(p.x - u[j].x, p.y - u[j].y) / kw, 0) / 24 + (dist(path[0], c[0]) + dist(path.at(-1), c.at(-1))) * .25 + i * .0008]; }).filter((x) => x && x[1] < 2.4).sort((a, b) => a[1] - b[1]).map((x) => x[0]).slice(0, 3);
+  }
+  function show() {
+    if (!word.length && !slid) sug = text.length ? ['.', '?', '!'] : ['Yes', 'No', 'Thanks']; sel = Math.min(sel, sug.length - 1);
+    const t = $('.wqr-text'), all = text.join(' '), w = lit(); t.innerHTML = all || w ? `<span>${esc(all + (all && w ? ' ' : ''))}${w ? `<u>${esc(cap(w))}</u>` : ''}</span><i></i>` : '<i></i><em> Tap or slide</em>'; t.classList.toggle('fits', t.scrollWidth <= t.clientWidth && (t.firstElementChild.offsetWidth + 12 < t.clientWidth));
+    $('.wqr-sug').innerHTML = sug.map((s, i) => `<button data-w="${esc(s)}" class="${(word.length || slid) && i === sel ? 'on' : ''}">${esc(slid || word.length ? cap2(s) : s)}</button>`).join(''); $('.wqr-foot .go').setAttribute('aria-disabled', !(all || w));
+  }
+  const cap2 = (s) => { if (!slid) return cap(s); const last = text.pop(), c = cap(s); text.push(last); return c; };
+  function commit(w) {
+    if (/^[.?!]$/.test(w)) { if (text.length && !/[.?!]$/.test(text.at(-1))) text.push(text.pop() + w); } else { if (slid) text.pop(); text.push(cap(w)); }
+    word = []; slid = false; sel = 0; show(); hf.announce(text.join(' '));
+  }
+  function tap(p) { if (slid) slid = false; word.push({ ...p, c: near(p) }); sug = guess(); sel = 0; show(); }
+  function del() { if (word.length) { word.pop(); if (word.length) sug = guess(); } else text.pop(); slid = false; sel = 0; show(); }
+  const whole = () => { if (word.length) commit(sug[sel]); return text.join(' '); };
+  let path = null;
+  app.addEventListener('pointerdown', (e) => { const k = e.target.closest('.wqr-keys'); if (!k || e.button || performance.now() < calm) return; const r = k.getBoundingClientRect(); path = { id: e.pointerId, r, p: [{ x: e.clientX - r.left, y: e.clientY - r.top }], len: 0 }; k.setPointerCapture(e.pointerId); if (e.pointerType === 'mouse') e.preventDefault(); $(`[data-k="${CSS.escape(near(path.p[0]))}"]`).classList.add('hit'); });
+  app.addEventListener('pointermove', (e) => { if (!path || e.pointerId !== path.id) return; const q = { x: e.clientX - path.r.left, y: e.clientY - path.r.top }, l = path.p.at(-1); path.len += Math.hypot(q.x - l.x, q.y - l.y); path.p.push(q); if (mode === 'abc' && path.len > 12) $('.wqr-keys polyline').setAttribute('points', path.p.map((p) => `${p.x},${p.y}`).join(' ')); });
+  const lift = (e) => {
+    if (!path || e.pointerId !== path.id) return; const s = path; path = null; app.querySelectorAll('.hit').forEach((b) => b.classList.remove('hit')); $('.wqr-keys polyline')?.setAttribute('points', ''); if (e.type !== 'pointerup' || view !== 'abc') return;
+    if (mode === 'num' || Math.max(...s.p.map((p) => Math.hypot(p.x - s.p[0].x, p.y - s.p[0].y))) < 17) return tap(s.p[0]);
+    if (word.length) commit(sug[sel]); const f = slide(s.p); if (!f.length) { slid = false; show(); hf.announce('No word found'); return; } slid = false; text.push(cap(f[0])); slid = true; sug = f; sel = 0; show(); hf.announce(f[0]);
+  };
+  app.addEventListener('pointerup', lift); app.addEventListener('pointercancel', lift);
+
+  const act = {
+    speak, emoji, abc, del, heard: () => check(m().spoken), again: go, next: () => { n++; msg(); }, reset: () => { n = 0; msg(); }, undo: () => { hf.announce('Not sent'); from === 'check' ? check(heard) : from === 'emoji' ? emoji() : from === 'abc' ? abc() : msg(); },
+    ok: () => { if (view === 'check') send(heard); else { const t = whole(); if (t) send(t); } }, space: () => { if (word.length) commit(sug[sel]); else { slid = false; show(); } }, mode: () => { if (word.length) commit(sug[sel]); mode = mode === 'abc' ? 'num' : 'abc'; keys(); show(); },
+    back: () => { if (['speak', 'check', 'emoji', 'abc'].includes(view)) msg(); },
+  };
+  let moved = false, g = null;
+  app.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || moved || performance.now() < calm) return; const d = b.dataset, key = b.matches(':focus-visible'), was = view;
+    if (d.say) send(d.say); else if (d.w) commit(d.w); else act[d.do]();
+    if (key && !b.isConnected) (view === was ? $('.wqr-sug button') : $('.wqr-big') || $('.wqr-list button') || $('.wqr-emo button') || $('.wqr-mic') || $('.wqr-sug button'))?.focus({ preventScroll: true, focusVisible: true });
+  });
+  /* the crown scrolls; among letters it goes through the offered words */
+  let turn = 0;
+  function crown(dy) { if (view === 'abc') { if (!word.length && !slid) return; turn += dy; if (Math.abs(turn) < 30) return; sel = Math.max(0, Math.min(sug.length - 1, sel + Math.sign(turn))); turn = 0; if (slid) { text.pop(); text.push(cap(sug[sel])); } show(); return; } const s = $('.wqr-flow, .wqr-emo, .wqr-mid'); if (s) s.scrollTop += dy; }
+  addEventListener('wheel', (e) => { e.preventDefault(); crown(e.deltaY); }, { passive: false });
+  app.addEventListener('pointerdown', (e) => { moved = false; const s = $('.wqr-flow, .wqr-emo'); if (e.pointerType === 'mouse' && s) g = { y: e.clientY, s, t: s.scrollTop }; });
+  addEventListener('pointermove', (e) => { if (!g) return; const dy = e.clientY - g.y; if (Math.abs(dy) > 6) moved = true; if (moved) g.s.scrollTop = g.t - dy; });
+  addEventListener('pointerup', () => { if (moved) setTimeout(() => { moved = false; }, 40); g = null; }); addEventListener('pointercancel', () => { g = null; moved = false; });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { if (view === 'undo' || view === 'bad') act.undo(); else act.back(); return; } if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); crown(e.key === 'ArrowDown' ? 40 : -40); return; }
+    if (view !== 'abc') return; const c = e.key.toLowerCase(), onButton = document.activeElement?.closest?.('.wqr button');
+    if (/^[a-z]$/.test(c) || /^[0-9]$/.test(c)) { if (!pos[c]) { if (word.length) commit(sug[sel]); mode = mode === 'abc' ? 'num' : 'abc'; keys(); } tap(pos[c]); } else if (/^[.?!]$/.test(c)) { whole(); slid = false; commit(c); } else if (e.key === 'Backspace') { e.preventDefault(); del(); } else if (e.key === ' ' && !onButton) { e.preventDefault(); act.space(); } else if (e.key === 'Enter' && !onButton) act.ok();
+  });
+  hf.on('voice', (t) => { if (m() && ['msg', 'speak', 'check', 'emoji', 'abc'].includes(view)) check(t); });
+
+  msg(); calm = 0;
+  if (hf.preview) { let i = 0, loop; const steps = [emoji, () => { text = ['Yes']; abc(); }, speak, () => { clearTimeout(timer); clearInterval(tick); check(inbox[0].spoken); }, () => { text = []; msg(); }], run = () => { clearInterval(loop); loop = setInterval(() => steps[i++ % 5](), 2400); }; hf.on('pause', () => { clearInterval(loop); clearInterval(tick); clearTimeout(timer); }); hf.on('resume', run); if (!hf.paused) run(); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

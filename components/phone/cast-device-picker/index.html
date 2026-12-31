@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cast device picker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; }
+  /* Only for this demo: what is playing, and what is switched on nearby. */
+  .demo-set { position: fixed; z-index: 1; left: 16px; right: 16px; top: 50px; display: flex; gap: 10px; }
+  .demo-set button, .demo-set select { height: 44px; border: 0; background: var(--surface-2); color: var(--text-muted); font-size: 15px; padding: 0 12px; cursor: pointer; }
+  .demo-set div { display: flex; border-radius: 12px; overflow: hidden; background: var(--surface-2); }
+  .demo-set [aria-pressed=true] { color: var(--text); font-weight: 700; box-shadow: inset 0 -3px 0 var(--accent); }
+  .demo-set select { flex: 1; min-width: 0; border-radius: 12px; color: var(--text); }
+  .demo-set :focus-visible { outline-offset: -3px; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cdp { position: fixed; inset: 0; overflow: hidden; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.3; }
+  .cdp [hidden] { display: none !important; }
+  .cdp button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+  .cdp svg.i { flex: none; width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  .cdp-play { position: absolute; inset: 0; padding: 118px 16px 24px; display: flex; flex-direction: column; }
+  .cdp-art { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 10; } .cdp-art > svg { display: block; width: 100%; height: 100%; }
+  .is-music .cdp-art { width: 290px; align-self: center; aspect-ratio: 1; }
+  /* While it plays elsewhere the picture is on the other screen, and this one says so. */
+  .cdp-there { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; padding: 20px; text-align: center; background: var(--surface-2); color: var(--text); font-size: 17px; overflow-wrap: anywhere; } .cdp-there svg.i { width: 60px; height: 60px; stroke-width: 1.2; color: var(--accent); } .cdp-there b { display: block; font-size: 21px; line-height: 1.25; }
+  .cdp h1 { margin: 20px 0 2px; font-size: 24px; line-height: 1.2; } .cdp-by { margin: 0; color: var(--text-muted); }
+  .cdp-line { margin: 18px 0 6px; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; } .cdp-line i { display: block; height: 100%; background: var(--text-muted); }
+  .cdp-clock { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .cdp-ctl { display: flex; justify-content: center; align-items: center; gap: 30px; margin: 10px 0; } .cdp-ctl button { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 650; }
+  .cdp-ctl .cdp-pp { width: 72px; height: 72px; background: var(--text); color: var(--bg); } .cdp-pp svg { width: 30px; height: 30px; fill: currentColor; }
+  .cdp-open { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; margin-top: auto; padding: 8px 16px !important; border-radius: 16px; background: var(--surface) !important; box-shadow: inset 0 0 0 1px var(--border); text-align: left; }
+  .cdp-open span { flex: 1; min-width: 0; } .cdp-open small { display: block; font-size: 13px; color: var(--text-muted); } .cdp-open b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cdp-open.is-away { background: var(--accent) !important; color: var(--on-accent); box-shadow: none; } .is-away small { color: inherit; }
+  .cdp-back { min-height: 44px; margin-top: 6px; color: var(--accent); font-weight: 650; }
+
+  .cdp-dim { position: absolute; inset: 0; z-index: 2; background: rgb(0 0 0 / .5); animation: cdp-fade 180ms; } @keyframes cdp-fade { from { opacity: 0; } }
+  .cdp-sheet { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 640px; max-height: calc(100% - 60px); display: flex; flex-direction: column; border-radius: 24px 24px 0 0; background: var(--bg); animation: cdp-up 260ms var(--ease-out); } @keyframes cdp-up { from { transform: translateY(100%); } }
+  .cdp-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 8px 20px; } .cdp-head h2 { margin: 0; font-size: 22px; } .cdp-head button { min-width: 64px; min-height: 44px; font-weight: 650; color: var(--accent); }
+  .cdp-find { margin: 0 16px 10px; height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--surface-2); font-size: 16px; } .cdp-find::placeholder { color: var(--text-muted); opacity: 1; }
+  .cdp-list { flex: 1; overflow-y: auto; padding: 0 16px 28px; overscroll-behavior: contain; }
+  .cdp-card { border-radius: 16px; background: var(--surface); margin-bottom: 8px; } .cdp-card.is-on { box-shadow: inset 0 0 0 2px var(--accent); }
+  .cdp-row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 9px 16px !important; text-align: left; border-radius: 16px; }
+  .cdp-row > span:nth-of-type(1) { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; } .cdp-row small { display: block; margin-top: 1px; font-size: 14px; font-weight: 400; color: var(--text-muted); } .cdp-row small.bad { color: var(--bad); }
+  .cdp-mark { flex: none; width: 26px; height: 26px; display: grid; place-items: center; color: var(--accent); } .cdp-mark svg.i { stroke-width: 2.6; }
+  .is-music .cdp-mark { border-radius: 8px; box-shadow: inset 0 0 0 2px var(--text-muted); } .is-music .is-on .cdp-mark { background: var(--accent); color: var(--on-accent); box-shadow: none; } .is-music .cdp-mark.is-busy { box-shadow: none; }
+  .cdp-spin { width: 24px; height: 24px; border-radius: 50%; border: 3px solid var(--surface-2); border-top-color: var(--accent); animation: cdp-turn 900ms linear infinite; } @keyframes cdp-turn { to { transform: rotate(1turn); } }
+  .cdp-vol { display: flex; align-items: center; gap: 14px; padding: 0 16px 6px; color: var(--text-muted); } .cdp-vol output { width: 26px; text-align: right; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .cdp-vol input { flex: 1; min-width: 0; height: 44px; margin: 0; appearance: none; -webkit-appearance: none; background: none; cursor: pointer; touch-action: pan-y; }
+  .cdp-vol input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--accent) var(--v), var(--surface-2) var(--v)); } .cdp-vol input::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--accent) var(--v), var(--surface-2) var(--v)); }
+  .cdp-vol input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -9px; border-radius: 50%; background: var(--accent); border: 4px solid var(--surface); box-shadow: 0 0 0 1px var(--border); } .cdp-vol input::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--accent); border: 4px solid var(--surface); }
+  .cdp-all { padding-top: 10px; background: var(--surface-2); } .cdp-all b { padding: 0 16px; } .cdp-all input::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--accent) var(--v), var(--bg) var(--v)); }
+  .cdp-ask { padding: 0 16px 14px 56px; } .cdp-ask p { margin: 0 0 10px; font-size: 15px; } .cdp-ask div { display: flex; gap: 8px; } .cdp-ask button, .cdp-none button { min-height: 44px; padding: 0 16px; border-radius: 12px; font-weight: 650; background: var(--surface-2); } .cdp-ask button:first-child, .cdp-none button { background: var(--accent); color: var(--on-accent); }
+  .cdp-ghost { height: 64px; border-radius: 16px; margin-bottom: 8px; background: var(--surface); display: flex; align-items: center; padding: 0 16px; gap: 14px; color: var(--text-muted); }
+  .cdp-none { padding: 26px 16px; text-align: center; } .cdp-none b { font-size: 18px; } .cdp-none p { margin: 6px 0 16px; color: var(--text-muted); }
+  .cdp-again { width: 100%; min-height: 48px; color: var(--accent); font-weight: 650; }
+  @media (prefers-reduced-motion: reduce) { .cdp-sheet, .cdp-dim { animation: none; } .cdp-spin { animation-duration: 3s; } }
+</style>
+
+<main class="cdp" id="cdp">
+  <section class="cdp-play" id="cdp-play" aria-label="Player">
+    <div class="cdp-art"><svg id="cdp-pic" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="cdp-there" id="cdp-there" hidden></div></div>
+    <h1 id="cdp-t"></h1><p class="cdp-by" id="cdp-by"></p>
+    <div class="cdp-line" aria-hidden="true"><i id="cdp-prog"></i></div><div class="cdp-clock"><span id="cdp-now"></span><span id="cdp-len"></span></div>
+    <div class="cdp-ctl"><button type="button" id="cdp-b" aria-label="Back 10 seconds">−10 s</button><button type="button" class="cdp-pp" id="cdp-pp"></button><button type="button" id="cdp-f" aria-label="Forward 10 seconds">+10 s</button></div>
+    <div class="cdp-vol" id="cdp-main" hidden></div>
+    <button type="button" class="cdp-open" id="cdp-open" aria-haspopup="dialog"></button>
+    <button type="button" class="cdp-back" id="cdp-back" hidden>Play on this phone again</button>
+  </section>
+  <div class="cdp-dim" id="cdp-dim" hidden></div>
+  <section class="cdp-sheet" id="cdp-sheet" role="dialog" aria-modal="true" aria-labelledby="cdp-h" hidden>
+    <div class="cdp-head"><h2 id="cdp-h">Play on</h2><button type="button" id="cdp-done">Done</button></div>
+    <input class="cdp-find" id="cdp-find" type="search" placeholder="Search by name" aria-label="Search by name" autocomplete="off" hidden>
+    <div class="cdp-list" id="cdp-list"></div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('cdp-' + id), root = document.getElementById('cdp');
+  const I = { phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>', tv: '<rect x="2.5" y="4.5" width="19" height="12.5" rx="2"/><path d="M8 20.5h8"/>', sound: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><circle cx="12" cy="14.5" r="3.5"/><path d="M12 6.5h.01"/>', tick: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', vol: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>', cast: '<path d="M3 8V6.5A1.5 1.5 0 0 1 4.500 5h15A1.500 1.500 0 0 1 21 6.500v11a1.500 1.500 0 0 1-1.500 1.500H14M3 19.500h.01M3 15.500a4 4 0 0 1 4 4M3 11.500a8 8 0 0 1 8 8"/>' };
+  const icon = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`, esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const PIC = {
+    film: '<rect width="320" height="200" fill="#e6a066"/><circle cx="220" cy="92" r="26" fill="#fff0c9"/><path d="M0 120 60 70l50 40 60-58 70 66 40-26 40 34v74H0z" fill="#8b5a5c"/><path d="M0 150q80-30 160-8t160-14v72H0z" fill="#3e3350"/><path d="M96 200q30-46 66-52t40-34" fill="none" stroke="#f2c891" stroke-width="5"/><path d="M92 150l12-34 12 34zM120 158l10-28 10 28z" fill="#241f35"/>',
+    music: '<rect width="320" height="200" fill="#2f5d62"/><circle cx="160" cy="100" r="78" fill="#e8c07d"/><circle cx="160" cy="100" r="54" fill="#cc704b"/><circle cx="160" cy="100" r="30" fill="#2f5d62"/><path d="M60 156h200" stroke="#f3e9d8" stroke-width="7" stroke-linecap="round"/>' };
+  const PLAY = { film: ['The Long Way Up', 'Film, 1 h 52 min', 6720, 1450], music: ['Slow Morning', 'The Paper Boats', 214, 48] };
+  const HOME = {
+    film: [['Living room TV'], ['Bedroom TV', { fails: 1 }], ['Children’s room TV', { busy: 'a cartoon' }], ['Projector with the long cable in the guest room upstairs']],
+    music: [['Kitchen'], ['Living room'], ['Bathroom', { vol: 25 }], ['Bedroom', { fails: 1 }], ['Garden speakers beside the terrace door, left and right']] };
+
+  let kind = 'film', place = 'home', on = ['phone'], open = false, look = 'idle', busy = {}, bad = {}, ask = null, q = '', playing = true, at = PLAY.film[3], token = 0, devs = [];
+  const what = () => kind === 'film' ? 'screens' : 'speakers', dev = (id) => devs.find((d) => d.id === id), away = () => on[0] !== 'phone';
+  function make() {
+    const many = Array.from({ length: 40 }, (_, i) => [`Room ${101 + (i % 10) + Math.floor(i / 10) * 100} ${kind === 'film' ? 'screen' : 'speaker'}`]);
+    const list = place === 'none' ? [] : place === 'many' ? many : HOME[kind];
+    devs = [{ id: 'phone', name: 'This phone', icon: 'phone', vol: 50 }, ...list.map(([name, o], i) => ({ id: 'd' + i, name, icon: kind === 'film' ? 'tv' : 'sound', vol: 40, ...o }))];
+  }
+  function reset() { token++; make(); on = ['phone']; busy = {}; bad = {}; ask = null; q = ''; look = 'idle'; at = PLAY[kind][3]; }
+
+  const slider = (id, name, v) => `<div class="cdp-vol">${icon('vol')}<input type="range" min="0" max="100" value="${v}" style="--v:${v}%" data-vol="${id}" aria-label="Volume, ${esc(name)}"><output>${v}</output></div>`;
+  const sum = () => on.length > 2 ? `${on.length} speakers` : on.map((id) => dev(id).name).join(' and ');
+  const clock = (s) => (s >= 3600 ? Math.floor(s / 3600) + ':' + String(Math.floor(s / 60) % 60).padStart(2, '0') : Math.floor(s / 60)) + ':' + String(Math.floor(s) % 60).padStart(2, '0');
+
+  function player() {
+    const p = PLAY[kind], film = kind === 'film'; root.className = `cdp is-${kind}`;
+    $('pic').innerHTML = PIC[kind]; $('t').textContent = p[0]; $('by').textContent = p[1]; tick();
+    $('pp').innerHTML = playing ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>'; $('pp').setAttribute('aria-label', playing ? 'Pause' : 'Play');
+    $('there').hidden = !(film && away()); if (film && away()) $('there').innerHTML = `${icon('tv')}<span>${playing ? 'Playing' : 'Paused'} on<b>${esc(sum())}</b></span>`;
+    $('main').hidden = !(film && away()); if (film && away()) $('main').outerHTML = slider(on[0], dev(on[0]).name, dev(on[0]).vol).replace('class="cdp-vol"', 'class="cdp-vol" id="cdp-main"');
+    $('open').className = 'cdp-open' + (away() ? ' is-away' : ''); $('open').innerHTML = `${icon('cast')}<span><small>${away() ? 'Playing on' : 'Now on this phone'}</small><b>${away() ? esc(sum()) : film ? 'Play on a TV' : 'Play on speakers'}</b></span><span style="flex:none;font-weight:650">${away() ? 'Change' : 'Choose'}</span>`;
+    $('back').hidden = !away();
+  }
+  function tick() { const p = PLAY[kind]; $('prog').style.width = at / p[2] * 100 + '%'; $('now').textContent = clock(at); $('len').textContent = clock(p[2]); }
+
+  function row(d) {
+    const sel = on.includes(d.id), wait = busy[d.id], film = kind === 'film', err = bad[d.id];
+    const sub = wait ? 'Connecting' : err ? 'It did not answer. Is it on? Press to try again.' : sel ? (playing ? 'Playing now' : 'Paused here') : d.busy ? `Playing ${d.busy}` : '';
+    return `<div class="cdp-card ${sel ? 'is-on' : ''}"><button type="button" class="cdp-row" data-id="${d.id}" role="${film ? 'radio' : 'checkbox'}" aria-checked="${sel}">${icon(d.icon)}<span>${esc(d.name)}${sub ? `<small class="${err && !wait ? 'bad' : ''}">${sub}</small>` : ''}</span><span class="cdp-mark ${wait ? 'is-busy' : ''}">${wait ? '<span class="cdp-spin"></span>' : sel ? icon('tick') : ''}</span></button>`
+      + (sel && !film ? slider(d.id, d.name, d.vol) : '')
+      + (ask === d.id ? `<div class="cdp-ask"><p>Somebody is watching ${d.busy} there. Stop it and play your film?</p><div><button type="button" data-do="take">Play my film</button><button type="button" data-do="leave">Leave it</button></div></div>` : '') + '</div>';
+  }
+  function list() {
+    if (!open) return;
+    const had = document.activeElement, key = had && had.closest && had.closest('#cdp-list') ? (had.dataset.id ? `[data-id="${had.dataset.id}"]` : had.dataset.vol ? `[data-vol="${had.dataset.vol}"]` : '') : null, top = $('list').scrollTop;
+    $('h').textContent = kind === 'film' ? 'Play film on' : 'Play music on';
+    $('find').hidden = !(devs.length > 9 && look === 'done');
+    const shown = look === 'done' ? devs.filter((d) => d.name.toLowerCase().includes(q.trim().toLowerCase())) : devs.slice(0, 1);
+    let h = '';
+    if (kind === 'music' && on.length > 1 && !q) { const m = Math.max(...on.map((id) => dev(id).vol)); h += `<div class="cdp-card cdp-all"><b>All ${on.length} speakers</b>${slider('all', 'all speakers', m)}</div>`; }
+    h += `<div role="${kind === 'film' ? 'radiogroup' : 'group'}" aria-labelledby="cdp-h">${shown.map(row).join('')}</div>`;
+    if (look === 'looking') h += `<div class="cdp-ghost"><span class="cdp-spin"></span>Looking for ${what()} nearby</div>` + '<div class="cdp-ghost"></div>'.repeat(3);
+    else if (devs.length < 2) h += `<div class="cdp-none"><b>No ${what()} found</b><p>They show up here when they are switched on and use the same Wi-Fi as this phone.</p><button type="button" data-do="look">Look again</button></div>`;
+    else if (!shown.length) h += `<div class="cdp-none"><b>Nothing called “${esc(q)}”</b><p>${devs.length - 1} ${what()} are nearby.</p><button type="button" data-do="clear">Show all</button></div>`;
+    else if (!q) h += '<button type="button" class="cdp-again" data-do="look">Missing one? Look again</button>';
+    $('list').innerHTML = h; $('list').scrollTop = top;
+    if (key !== null && !hf.preview) { const el = (key && $('list').querySelector(key)) || $('list').querySelector('[data-id]') || $('done'); el.focus({ preventScroll: true }); }
+  }
+  function search(then) { look = 'looking'; list(); const t = ++token; hf.announce(`Looking for ${what()}`); setTimeout(() => { if (t !== token) return; if (then) then(); look = 'done'; list(); hf.announce(devs.length > 1 ? `${devs.length - 1} ${what()} found` : `No ${what()} found`); }, 1100); }
+  function show(v) {
+    open = v; $('dim').hidden = $('sheet').hidden = !v; $('play').inert = v; const set = document.getElementById('set'); if (set) set.inert = v;
+    if (v) { ask = null; q = ''; $('find').value = ''; $('list').scrollTop = 0; if (look !== 'done') search(); else list(); if (!hf.preview) ($('list').querySelector('[aria-checked=true]') || $('done')).focus({ preventScroll: true }); }
+    else { player(); if (!hf.preview) $('open').focus({ preventScroll: true }); }
+  }
+  function toPhone() { on = ['phone']; busy = {}; list(); player(); hf.announce('Playing on this phone'); }
+  function pick(id) {
+    const d = dev(id), film = kind === 'film'; if (busy[id]) return;
+    if (id === 'phone') { if (away() || Object.keys(busy).length) toPhone(); if (film) show(false); return; }
+    if (on.includes(id)) { if (film) return show(false); on = on.filter((x) => x !== id); if (!on.length) return toPhone(); list(); player(); hf.announce(`${d.name} is off`); return; }
+    if (d.busy && ask !== id) { ask = id; list(); return; }
+    ask = null; delete bad[id]; if (film) busy = {}; const mine = busy[id] = {}; list(); hf.announce(`Connecting to ${d.name}`);   // until it answers, it goes on playing where it was
+    setTimeout(() => {
+      if (busy[id] !== mine) return; delete busy[id];
+      if (d.fails) { d.fails--; bad[id] = 1; list(); hf.announce(`${d.name} did not answer. Still playing on ${away() ? sum() : 'this phone'}.`); return; }
+      if (d.busy) d.busy = ''; on = film ? [id] : [...on.filter((x) => x !== 'phone'), id]; list(); player(); hf.announce(`Playing on ${sum()}`);
+      if (film && open) setTimeout(() => { if (open && on[0] === id && !Object.keys(busy).length) show(false); }, 650);
+    }, 1100);
+  }
+
+  root.addEventListener('click', (e) => {
+    const r = e.target.closest('[data-id]'), a = e.target.closest('[data-do]');
+    if (r) return pick(r.dataset.id); if (!a) return;
+    if (a.dataset.do === 'take') pick(ask); if (a.dataset.do === 'leave') { ask = null; list(); }
+    if (a.dataset.do === 'clear') { q = $('find').value = ''; list(); $('find').focus(); }
+    if (a.dataset.do === 'look') search(place === 'none' ? () => { place = 'home'; const s = document.getElementById('near'); if (s) s.value = place; make(); } : null);
+  });
+  const paint = (el, v) => { el.value = v; el.style.setProperty('--v', v + '%'); el.nextElementSibling.textContent = v; };
+  root.addEventListener('input', (e) => {
+    const id = e.target.dataset.vol; if (!id) return; const v = +e.target.value;
+    if (id === 'all') {   // all move together and keep their proportions
+      const l = on.map(dev); if (!l[0].keep) { const m = Math.max(...l.map((d) => d.vol)); l.forEach((d) => { d.keep = m ? d.vol / m : 1; }); }
+      l.forEach((d) => { d.vol = Math.round(v * d.keep); paint($('list').querySelector(`[data-vol="${d.id}"]`), d.vol); });
+    } else { devs.forEach((d) => { d.keep = 0; }); dev(id).vol = v; const m = $('list').querySelector('[data-vol=all]'); if (m && open) paint(m, Math.max(...on.map((x) => dev(x).vol))); }
+    paint(e.target, v);
+  });
+  root.addEventListener('change', (e) => { if (e.target.dataset.vol === 'all') devs.forEach((d) => { d.keep = 0; }); });
+  $('find').addEventListener('input', () => { q = $('find').value; $('list').scrollTop = 0; list(); });
+  $('open').onclick = () => show(true); $('done').onclick = $('dim').onclick = () => show(false); $('back').onclick = () => { toPhone(); $('open').focus({ preventScroll: true }); };
+  $('pp').onclick = () => { playing = !playing; player(); }; $('b').onclick = () => { at = Math.max(0, at - 10); tick(); }; $('f').onclick = () => { at = Math.min(PLAY[kind][2], at + 10); tick(); };
+  addEventListener('keydown', (e) => {
+    if (!open) return; if (e.key === 'Escape') { e.preventDefault(); return show(false); }
+    const rows = [...$('list').querySelectorAll('[data-id]')], i = rows.indexOf(document.activeElement);
+    if (i >= 0 && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); const n = rows[Math.max(0, Math.min(rows.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))]; n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' }); }
+  });
+  setInterval(() => { if (playing && !hf.paused) { at = at < PLAY[kind][2] ? at + 1 : 0; tick(); } }, 1000);
+
+  root.set = (k, p) => { kind = k; place = p; reset(); player(); };
+  reset(); player();
+  if (hf.preview) {
+    look = 'done'; show(true); let n = 0;
+    if (!hf.reducedMotion) setInterval(() => { if (hf.paused) return; n = (n + 1) % 3; if (n === 1) pick('d0'); if (n === 0) { on = ['phone']; look = 'done'; player(); show(true); } }, 2600);
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="demo-set" id="set"><div role="group" aria-label="What is playing"><button type="button" data-k="film" aria-pressed="true">Film</button><button type="button" data-k="music" aria-pressed="false">Music</button></div>
+<select id="near" aria-label="What is nearby"><option value="home">At home</option><option value="none">Nothing nearby</option><option value="many">Office with 40</option></select></div>
+<script>
+(() => {
+  const set = document.getElementById('set'), near = document.getElementById('near'), b = [...set.querySelectorAll('button')], cdp = document.getElementById('cdp');
+  if (hf.preview) return set.remove();
+  const go = () => cdp.set(b.find((x) => x.getAttribute('aria-pressed') === 'true').dataset.k, near.value);
+  b.forEach((x) => { x.onclick = () => { b.forEach((o) => o.setAttribute('aria-pressed', o === x)); go(); }; }); near.onchange = go;
+})();
+</script>
+</body>
+</html>

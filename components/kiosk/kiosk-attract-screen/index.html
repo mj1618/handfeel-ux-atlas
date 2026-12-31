@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiosk attract screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  /* Not part of the piece: chooses what the loop shows. */
+  body { display: flex; flex-direction: column; }
+  .pick { flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 16px; background: var(--surface-2); border-top: 2px solid var(--border); font-size: 19px; }
+  .pick span { flex: 1; color: var(--text); } .pick button { min-height: 60px; padding: 0 16px; border: 2px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer; }
+  .pick button[aria-pressed=true] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  [data-preview] .pick { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .kas { position: relative; flex: 1; min-height: 0; width: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-size: 26px; line-height: 34px; user-select: none; -webkit-user-select: none; }
+  .kas [hidden] { display: none !important; }
+  .kas button { border: 0; margin: 0; padding: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .kas button:focus-visible { outline: 6px solid var(--text); outline-offset: 4px; } .kas button:active { filter: brightness(.9); }
+  .kas h1, .kas h2, .kas p { margin: 0; }
+
+  .kas-idle { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 48px 40px 30px; cursor: pointer; }
+  .kas-idle h1 { font-size: 118px; line-height: 118px; font-weight: 850; letter-spacing: -.045em; text-align: center; }
+  .kas-stage { position: relative; flex: 1; min-height: 0; margin: 28px 0; border-radius: 44px; overflow: hidden; background: color-mix(in oklab, var(--accent) 13%, var(--surface)); }
+  .kas-slide { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 24px 36px 34px; opacity: 0; transform: translateX(60px); transition: opacity 600ms var(--ease-out), transform 700ms var(--ease-out); }
+  .kas-slide.is-on { opacity: 1; transform: none; } .kas-slide.is-past { transform: translateX(-60px); }
+  .kas-slide > svg { flex: 1; min-height: 0; width: 100%; }
+  .kas-cap { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 20px; font-size: 44px; line-height: 52px; font-weight: 750; letter-spacing: -.02em; }
+  .kas-deal { justify-content: space-between; } .kas-deal > div { width: 100%; } .kas-deal h2 { font-size: 60px; line-height: 66px; letter-spacing: -.03em; } .kas-deal p { font-size: 28px; line-height: 38px; }
+  .kas-deal b { font-size: 92px; line-height: 96px; letter-spacing: -.04em; } .kas-deal .kas-cap { align-items: flex-end; } .kas-deal .kas-cap p { font-weight: 500; letter-spacing: 0; text-align: right; }
+  .kas-how { display: grid; grid-template-rows: repeat(3, 1fr); height: 100%; padding: 14px 40px; margin: 0; list-style: none; }
+  .kas-how li { display: flex; align-items: center; gap: 34px; font-size: 46px; line-height: 54px; font-weight: 750; letter-spacing: -.02em; } .kas-how li + li { border-top: 2px solid color-mix(in oklab, var(--text) 14%, transparent); }
+  .kas-how span { flex: none; display: grid; place-items: center; width: 116px; height: 116px; border-radius: 50%; background: var(--surface); transition: background var(--dur-3), color var(--dur-3), transform var(--dur-3) var(--ease-spring); } .kas-how .is-on span { background: var(--accent); color: var(--on-accent); transform: scale(1.1); }
+  .kas .kas-go { position: relative; flex: none; height: 142px; border-radius: 40px; background: var(--accent); color: var(--on-accent); font-size: 54px; font-weight: 800; letter-spacing: -.02em; display: flex; align-items: center; justify-content: center; gap: 26px; }
+  .kas-hand { position: relative; display: grid; } .kas-hand::before { content: ""; position: absolute; left: 2px; top: -16px; width: 50px; height: 50px; border-radius: 50%; border: 5px solid currentColor; opacity: 0; animation: kas-tap 2.2s infinite; } .kas-hand svg { animation: kas-press 2.2s infinite; }
+  @keyframes kas-tap { 0%, 22% { opacity: 0; transform: scale(.3); } 32% { opacity: .9; } 65%, 100% { opacity: 0; transform: scale(1.5); } }
+  @keyframes kas-press { 0%, 45%, 100% { transform: translateY(7px); } 22% { transform: none; } 30% { transform: translateY(9px); } }
+  .kas-lang { flex: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0; } .kas .kas-lang button { height: 80px; border-radius: 22px; background: var(--surface); box-shadow: inset 0 0 0 3px var(--border); font-size: 28px; font-weight: 700; }
+  .kas-note { flex: none; text-align: center; font-size: 24px; color: var(--text-muted); }
+  .kas-off { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 44px; text-align: center; } .kas-off strong { font-size: 54px; line-height: 64px; letter-spacing: -.02em; text-wrap: balance; } .kas-off p { font-size: 30px; line-height: 54px; color: var(--text-muted); }
+
+  .kas-menu { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto; background: var(--bg); } .kas-menu h2 { padding: 52px 40px 24px; font-size: 56px; line-height: 64px; letter-spacing: -.03em; }
+  .kas-menu ul { margin: 0; padding: 0 40px; list-style: none; } .kas-menu li { display: grid; grid-template-columns: 130px minmax(0, 1fr) auto; gap: 22px; align-items: center; height: 164px; border-top: 2px solid var(--border); } .kas-menu li svg.kas-pic { width: 130px; height: 120px; } .kas-menu li b { display: block; font-size: 34px; line-height: 40px; }
+  .kas-n { display: flex; align-items: center; } .kas-n span { width: 60px; text-align: center; font-size: 34px; font-weight: 750; } .kas .kas-n button { width: 80px; height: 80px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); } .kas .kas-n button:last-child { background: var(--accent); color: var(--on-accent); }
+  .kas-foot { display: grid; grid-template-columns: 260px 1fr; gap: 18px; padding: 24px 40px 40px; } .kas .kas-foot button { height: 116px; padding: 0 20px; line-height: 36px; border-radius: 30px; font-size: 30px; font-weight: 700; background: var(--surface-2); } .kas .kas-foot .kas-pay { font-size: 40px; background: var(--accent); color: var(--on-accent); } .kas .kas-foot .kas-pay[aria-disabled=true] { background: var(--surface-2); color: var(--text-muted); }
+  .kas-full { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 20px; padding: 50px; text-align: center; background: var(--bg); font-size: 36px; line-height: 46px; } .kas-full strong { font-size: 70px; line-height: 78px; letter-spacing: -.03em; } .kas-full b { font-size: 190px; line-height: 200px; font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { .kas *, .kas *::before { animation: none !important; transition: none !important; } .kas-slide { transform: none !important; } }
+</style>
+<main class="kas" id="kas">
+  <section class="kas-idle" id="kas-idle"></section>
+  <section class="kas-menu" id="kas-menu" hidden></section>
+  <div class="kas-full" id="kas-full" role="alertdialog" aria-labelledby="kas-ft" hidden></div>
+</main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById('kas-' + i), idle = $('idle'), menu = $('menu'), full = $('full');
+  const SLIDE = 4500, STEP = 2200, LEAVE = 25000, LAST = 10;
+  const ART = {
+    burger: '<ellipse cx="200" cy="272" rx="150" ry="12" fill="#000" opacity=".12"/><path d="M66 214h268v18c0 20-14 32-34 32H100c-20 0-34-12-34-32z" fill="#d9943f"/><rect x="56" y="180" width="288" height="42" rx="21" fill="#643a26"/><path d="M62 168h276l-46 14-22 26-26-26z" fill="#f6bd3a"/><rect x="66" y="150" width="268" height="22" rx="11" fill="#d8452f"/><path d="M52 146q18-18 37 0t37 0 37 0 37 0 37 0 37 0 37 0 37 0v6q-18 22-37 4t-37 4-37-4-37 4-37-4-37 4-37-4-37-4z" fill="#79b045"/><path d="M62 132C62 62 126 30 200 30s138 32 138 102c0 6-5 10-11 10H73c-6 0-11-4-11-10z" fill="#e5a24b"/><path d="M92 104c10-32 44-50 84-54" stroke="#f4c884" stroke-width="12" stroke-linecap="round" fill="none"/><g fill="#fbeccb"><ellipse cx="206" cy="62" rx="10" ry="6"/><ellipse cx="252" cy="78" rx="10" ry="6" transform="rotate(24 252 78)"/><ellipse cx="170" cy="92" rx="10" ry="6" transform="rotate(-18 170 92)"/><ellipse cx="222" cy="108" rx="10" ry="6"/><ellipse cx="288" cy="112" rx="10" ry="6" transform="rotate(34 288 112)"/></g>',
+    fries: '<ellipse cx="200" cy="276" rx="100" ry="10" fill="#000" opacity=".12"/><g stroke-width="20" stroke-linecap="round"><path d="M136 150 116 62M176 140 170 34M216 140 222 24M254 140 266 48M282 150 304 78" stroke="#eab038"/><path d="M156 150 146 46M196 140 198 60M236 140 246 72M268 150 286 40" stroke="#f8cf62"/></g><path d="M104 122q96 52 192 0l-22 142q-2 12-14 12H140q-12 0-14-12z" fill="#d23c2c"/><path d="M150 190q50 26 100 0l-6 34q-44 20-88 0z" fill="#fff" opacity=".9"/>',
+    drink: '<ellipse cx="200" cy="278" rx="80" ry="9" fill="#000" opacity=".12"/><path d="M218 90 250 12" stroke="#d23c2c" stroke-width="12" stroke-linecap="round"/><path d="M122 70h156l-18 192q-2 14-16 14h-88q-14 0-16-14z" fill="#fff"/><path d="M127 104h146l-15 154q-1 10-12 10h-92q-11 0-12-10z" fill="#f7d455"/><g fill="#fff" opacity=".65"><rect x="146" y="120" width="40" height="40" rx="8" transform="rotate(-12 166 140)"/><rect x="204" y="134" width="40" height="40" rx="8" transform="rotate(16 224 154)"/></g><path d="M122 70h156l-18 192q-2 14-16 14h-88q-14 0-16-14z" fill="none" stroke="#8aa7ae" stroke-width="5"/><g><circle cx="126" cy="72" r="36" fill="#eebc22"/><circle cx="126" cy="72" r="28" fill="#fbeb9d"/><path d="M126 46v52M103 59l46 26M103 85l46-26" stroke="#eebc22" stroke-width="5"/></g>'
+  };
+  const art = (k, c = '', box = '0 0 400 300') => `<svg class="${c}" viewBox="${box}" aria-hidden="true">${ART[k]}</svg>`;
+  const trio = `<svg viewBox="0 0 640 260" aria-hidden="true"><g transform="translate(372 -6) scale(.84)">${ART.drink}</g><g transform="translate(-54 4) scale(.82)">${ART.fries}</g><g transform="translate(142 32) scale(.82)">${ART.burger}</g></svg>`;
+  const ic = (d, w = 60) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const HAND = ic('<path d="M8.500 12.500V4.800a1.700 1.700 0 0 1 3.400 0v5.700l5.400 1.100a2.300 2.300 0 0 1 1.800 2.600l-.8 4.600a2.500 2.500 0 0 1-2.500 2h-4.300a3 3 0 0 1-2.400-1.200l-4-5.300a1.600 1.600 0 0 1 2.400-2.100z"/>', 72);
+  const PRICE = { deal: 14.5, burger: 9.5, fries: 4.5, drink: 4 };
+  const T = {
+    en: { tag: 'en', name: 'English', what: 'What would you like?', again: 'Start over', pay: 'Pay', still: 'Still there?', keep: 'Touch to keep your order', thanks: 'Thank you', num: 'Your number', deal: 'Lunch deal', burger: 'Cheeseburger', fries: 'Large fries', drink: 'Lemonade' },
+    es: { tag: 'es', name: 'Español', what: '¿Qué desea?', again: 'Empezar de nuevo', pay: 'Pagar', still: '¿Sigue ahí?', keep: 'Toque para conservar su pedido', thanks: 'Gracias', num: 'Su número', deal: 'Menú del mediodía', burger: 'Hamburguesa con queso', fries: 'Patatas fritas', drink: 'Limonada', off: 'Pida en el mostrador, por favor.' },
+    fr: { tag: 'fr', name: 'Français', what: 'Que désirez-vous ?', again: 'Recommencer', pay: 'Payer', still: 'Toujours là ?', keep: 'Touchez pour garder votre commande', thanks: 'Merci', num: 'Votre numéro', deal: 'Formule midi', burger: 'Cheeseburger', fries: 'Grande frites', drink: 'Citronnade', off: 'Commandez au comptoir, s’il vous plaît.' },
+    de: { tag: 'de', name: 'Deutsch', what: 'Was möchten Sie?', again: 'Von vorn', pay: 'Bezahlen', still: 'Sind Sie noch da?', keep: 'Berühren, um die Bestellung zu behalten', thanks: 'Danke', num: 'Ihre Nummer', deal: 'Mittagsmenü', burger: 'Cheeseburger', fries: 'Große Pommes', drink: 'Limonade', off: 'Bitte an der Theke bestellen.' },
+    zh: { tag: 'zh', name: '中文', what: '您想点什么？', again: '重新开始', pay: '付款', still: '您还在吗？', keep: '触摸屏幕保留订单', thanks: '谢谢', num: '您的号码', deal: '午餐套餐', burger: '芝士汉堡', fries: '大份薯条', drink: '柠檬水', off: '请到柜台点餐。' }
+  };
+  const money = (v) => '$' + v.toFixed(2), focus = (el) => { if (el && !hf.preview) el.focus({ preventScroll: true, focusVisible: false }); };
+  let mode = 'dishes', at = 0, shownAt = performance.now(), lang = 'en', cart = {}, touched = 0, opened = -1e9, left = 0;
+
+  function attract() {
+    cart = {}; lang = 'en'; left = 0; at = 0; shownAt = performance.now(); full.hidden = menu.hidden = true; idle.hidden = false;
+    if (mode === 'closed') {
+      idle.innerHTML = `<div class="kas-off"><h1>Closed</h1><strong>Please order at the counter.</strong><p>${['es', 'fr', 'de', 'zh'].map((l) => `<span lang="${l}">${T[l].off}</span>`).join('<br>')}</p></div>`; return;
+    }
+    const slide = (k, i) => `<div class="kas-slide ${i ? '' : 'is-on'}">${art(k)}<div class="kas-cap"><span>${T.en[k]}</span><span>${money(PRICE[k])}</span></div></div>`;
+    const stage = { dishes: ['burger', 'fries', 'drink'].map(slide).join(''),
+      offer: `<div class="kas-slide kas-deal is-on"><div><h2>Lunch deal</h2><p>Every day until 2 pm</p></div>${trio}<div class="kas-cap"><b>${money(PRICE.deal)}</b><p>Burger, fries and lemonade<br>instead of ${money(18)}</p></div></div>`,
+      steps: `<ol class="kas-how">${[['Choose your food', '<path d="M4 6h16M4 12h16M4 18h10"/>'], ['Pay by card', '<rect x="3" y="5.500" width="18" height="13" rx="2.500"/><path d="M3 10h18"/>'], ['Take your number', '<path d="M4 7.500h16v3a1.700 1.700 0 0 0 0 3.400v3H4v-3a1.700 1.700 0 0 0 0-3.400z"/><path d="M12 10v4.500"/>']].map(([t, d], i) => `<li class="${i ? '' : 'is-on'}"><span>${ic(d)}</span>${t}</li>`).join('')}</ol>` }[mode];
+    idle.innerHTML = `<h1>Order here</h1><div class="kas-stage">${stage}</div><button type="button" class="kas-go" data-lang="en"><span class="kas-hand">${HAND}</span>Touch to start</button>
+      <div class="kas-lang" role="group" aria-label="Start in another language">${['es', 'fr', 'de', 'zh'].map((l) => `<button type="button" lang="${l}" data-lang="${l}">${T[l].name}</button>`).join('')}</div><p class="kas-note">Card or phone only. Cash at the counter.</p>`;
+  }
+  /* The words and the button never move. Only the picture changes. */
+  setInterval(() => {
+    if (hf.paused || idle.hidden) { shownAt = performance.now(); return; }
+    const all = [...idle.querySelectorAll(mode === 'steps' ? '.kas-how li' : '.kas-slide')]; if (all.length < 2 || performance.now() - shownAt < (mode === 'steps' ? STEP : SLIDE)) return;
+    shownAt = performance.now(); const was = at; at = (at + 1) % all.length; all.forEach((s, i) => { s.classList.toggle('is-on', i === at); s.classList.toggle('is-past', i === was); });
+  }, 200);
+
+  /* The first touch opens the menu, and the second half of a double tap must not order anything. */
+  function start(l) { if (mode === 'closed') return; lang = l; cart = {}; touched = opened = performance.now(); idle.hidden = true; menu.hidden = false; menu.lang = T[l].tag; draw(); focus(menu.querySelector('li button')); hf.announce(T[l].what); }
+  function draw() {
+    const t = T[lang], keys = [...(mode === 'offer' ? ['deal'] : []), 'burger', 'fries', 'drink'], sum = keys.reduce((s, k) => s + (cart[k] || 0) * PRICE[k], 0);
+    menu.innerHTML = `<h2>${t.what}</h2><ul>${keys.map((k) => `<li>${k === 'deal' ? trio.replace('<svg', '<svg class="kas-pic"') : art(k, 'kas-pic')}<div><b>${t[k]}</b>${money(PRICE[k])}</div><div class="kas-n">${cart[k] ? `<button type="button" data-less="${k}" aria-label="− ${t[k]}">${ic('<path d="M5 12h14"/>', 38)}</button><span>${cart[k]}</span>` : ''}<button type="button" data-more="${k}" aria-label="+ ${t[k]}">${ic('<path d="M5 12h14M12 5v14"/>', 38)}</button></div></li>`).join('')}</ul>
+      <div class="kas-foot"><button type="button" data-do="over">${t.again}</button><button type="button" class="kas-pay" data-do="pay" aria-disabled="${!sum}">${t.pay}${sum ? ' ' + money(sum) : ''}</button></div>`;
+  }
+  function cover(title, sub, big) { full.lang = T[lang].tag; full.innerHTML = `<strong id="kas-ft">${title}</strong><span>${sub}</span><b>${big}</b>`; full.hidden = false; hf.announce(`${title}. ${sub} ${big}`); }
+
+  idle.addEventListener('click', (e) => start(e.target.closest('button')?.dataset.lang || 'en'));
+  menu.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || performance.now() - opened < 450) return; const { more, less } = b.dataset, k = more || less;
+    if (k) { cart[k] = Math.min(9, Math.max(0, (cart[k] || 0) + (more ? 1 : -1))); draw(); focus(menu.querySelector(less && cart[k] ? `[data-less=${k}]` : `[data-more=${k}]`)); hf.announce(`${T[lang][k]}: ${cart[k]}`); }
+    else if (b.dataset.do === 'over') home(); else if (b.getAttribute('aria-disabled') !== 'true') { cover(T[lang].thanks, T[lang].num, 48); left = -1; paidAt = performance.now(); clearTimeout(bye); bye = setTimeout(home, 6000); }
+  });
+  /* The number stays for a moment even when Pay was pressed twice. */
+  let bye = 0, paidAt = 0; const leave = () => { if (performance.now() - paidAt > 1200) home(); };
+  const home = () => { clearTimeout(bye); attract(); opened = performance.now(); focus(idle.querySelector('button')); };
+  /* Walked away: an empty order goes at once, a started one asks first. */
+  setInterval(() => {
+    if (hf.paused || hf.preview) { touched = performance.now(); return; } if (menu.hidden || left < 0) return;
+    if (left) { if (!--left) return home(); full.querySelector('b').textContent = left; return; }
+    if (performance.now() - touched < LEAVE) return; if (!Object.values(cart).some(Boolean)) return home(); left = LAST; cover(T[lang].still, T[lang].keep, left);
+  }, 1000);
+  /* Any touch or key keeps the order, and that touch does nothing else. */
+  let eat = false;
+  function here(e) { touched = performance.now(); eat = false; if (full.hidden) return; eat = true; if (e.type === 'keydown') { e.preventDefault(); e.stopPropagation(); if (left < 0) return leave(); } if (left < 0) return; left = 0; full.hidden = true; }
+  addEventListener('pointerdown', here, true); addEventListener('keydown', here, true);
+  document.getElementById('kas').addEventListener('click', (e) => { if (eat && e.detail) { eat = false; e.stopPropagation(); e.preventDefault(); if (left < 0) leave(); } }, true);
+  addEventListener('keydown', (e) => {
+    if (e.defaultPrevented) return;
+    const own = document.getElementById('kas').contains(document.activeElement) || document.activeElement === document.body; if (!own) return;
+    if (/^Arrow/.test(e.key)) { e.preventDefault(); const all = [...document.querySelectorAll('#kas button')].filter((b) => b.offsetParent), i = all.indexOf(document.activeElement); all[Math.max(0, Math.min(all.length - 1, i + (/Down|Right/.test(e.key) ? 1 : -1)))]?.focus(); }
+    else if (e.key === 'Escape' && !menu.hidden) home();
+    else if ((e.key === 'Enter' || e.key === ' ') && document.activeElement === document.body && !idle.hidden) { e.preventDefault(); start('en'); }
+  });
+  window.kasShow = (m) => { mode = m; attract(); };
+  attract();
+})();
+</script>
+<!-- handfeel:component:end -->
+<div class="pick" role="group" aria-label="What the loop shows"><span>The loop shows</span><button type="button" data-m="dishes" aria-pressed="true">Dishes</button><button type="button" data-m="offer" aria-pressed="false">An offer</button><button type="button" data-m="steps" aria-pressed="false">How it works</button><button type="button" data-m="closed" aria-pressed="false">Closed</button></div>
+<script>
+  document.querySelector('.pick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('.pick button').forEach((x) => x.setAttribute('aria-pressed', x === b)); kasShow(b.dataset.m); });
+</script>
+</body>
+</html>

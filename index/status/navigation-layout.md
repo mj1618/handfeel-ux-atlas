@@ -149,7 +149,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Full-height cover `cover-page` | layout | 40 | built | `page-layouts` | 1 of 5 | One message or picture that fills the first screen |
 | Floating header `floating-header` | component | 40 | built | `navbars` | 1 of 1 | Header that floats |
 | Greeting header `greeting-header` | section | 40 | built | `app-home-pages` | 1 of 3 | Hello with the main facts of the day |
-| Home screen of a phone `home-screen` | screen | 40 | mapped |  | 0 of 4 | Pages of app icons and widgets |
+| Home screen of a phone `home-screen` | screen | 40 | built | `home-screen` | 0 of 5 | Pages of app icons and widgets |
 | Next step at the end `next-step-link` | component | 40 | built | `text-links` | 2 of 3 | Says what to do next where a page or task ends |
 | Controls over a picture or video `overlay-controls` | component | 40 | built | `media-players` | 1 of 4 | Buttons that float on a picture or video and fade when unused |
 | Edge-to-edge and safe areas `safe-area-layout` | layout | 40 | built | `page-layouts` | 1 of 3 | Content runs under system bars yet nothing sits below a notch or corner |

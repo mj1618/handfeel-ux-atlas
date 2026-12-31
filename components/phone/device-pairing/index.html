@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pair a device</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  /* What is not on the phone's screen: which way is shown, and the other device. */
+  .stand-in { padding: 10px 14px 22px; border-top: 2px dashed var(--text-muted); background: var(--surface-2); font-size: 14px; line-height: 20px; }
+  .stand-in fieldset { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 0; padding: 0; border: 0; }
+  .stand-in label { position: relative; display: grid; place-items: center; min-height: 44px; border-radius: 10px; text-align: center; line-height: 17px; font-weight: 600; cursor: pointer; }
+  .stand-in input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .stand-in label:has(:checked) { background: var(--text); color: var(--bg); }
+  .stand-in label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .stand-in div { display: flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 6px; text-align: center; }
+  .stand-in button { min-height: 48px; width: 100%; border: 2px dashed var(--text); border-radius: 10px; background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer; }
+  .stand-in b { font-size: 20px; font-variant-numeric: tabular-nums; margin-left: 6px; }
+  html[data-preview] .stand-in { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dvp { position: relative; min-height: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-size: 17px; line-height: 22px; }
+  .dvp [hidden] { display: none !important; }
+  .dvp-screen { position: absolute; inset: 0; overflow-y: auto; padding: 50px 16px 24px; }
+  .dvp h1 { margin: 0; font-size: 30px; line-height: 36px; font-weight: 700; }
+  .dvp h2 { margin: 24px 16px 8px; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--text-muted); }
+  .dvp button { border: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .dvp-top { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+  .dvp-switch { position: relative; width: 64px; height: 44px; }
+  .dvp-switch::before { content: ""; position: absolute; inset: 6px 4px; border-radius: 16px; background: var(--text-muted); transition: background var(--dur-2); }
+  .dvp-switch::after { content: ""; position: absolute; left: 7px; top: 9px; width: 26px; height: 26px; border-radius: 50%; background: var(--bg); transition: transform var(--dur-2) var(--ease-out); }
+  .dvp-switch[aria-checked=true]::before { background: var(--accent); } .dvp-switch[aria-checked=true]::after { transform: translateX(24px); }
+
+  .dvp-list { margin: 0; padding: 0; list-style: none; border-radius: 14px; background: var(--surface); overflow: hidden; }
+  .dvp-list li + li { border-top: 1px solid var(--border); }
+  .dvp-list button { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; min-height: 62px; padding: 8px 16px; text-align: left; }
+  .dvp-list button:focus-visible { outline-offset: -3px; border-radius: 14px; }
+  .dvp-list svg { width: 30px; height: 30px; } .dvp-list b { display: block; font-weight: 600; overflow-wrap: anywhere; }
+  .dvp-list small { display: block; font-size: 14px; line-height: 19px; color: var(--text-muted); } .dvp-list small.is-on { color: var(--good); font-weight: 600; }
+  .dvp-list em { font-style: normal; font-weight: 600; color: var(--accent); } .dvp-list li.is-new { animation: dvp-in var(--dur-3) var(--ease-out); }
+  @keyframes dvp-in { from { opacity: 0; } }
+  .dvp-note { padding: 18px 16px; color: var(--text-muted); }
+  .dvp-spin { width: 24px; height: 24px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: dvp-turn .9s linear infinite; }
+  @keyframes dvp-turn { to { transform: rotate(360deg); } }
+  .dvp-link { min-height: 48px; padding: 0 16px; margin-top: 6px; color: var(--accent) !important; font-weight: 600; }
+
+  .dvp-shade { position: absolute; inset: 0; z-index: 2; background: rgb(0 0 0 / .45); animation: dvp-in var(--dur-2); }
+  .dvp-sheet { position: absolute; z-index: 3; left: 8px; right: 8px; bottom: 8px; padding: 26px 20px 20px; border-radius: 26px; background: var(--surface); box-shadow: var(--shadow); text-align: center; animation: dvp-up var(--dur-3) var(--ease-out); }
+  @keyframes dvp-up { from { transform: translateY(105%); } }
+  .dvp-sheet h3 { margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; text-wrap: balance; } .dvp-sheet h3:focus { outline: 0; }
+  .dvp-sheet p { margin: 8px 0 0; color: var(--text-muted); text-wrap: balance; }
+  .dvp-pic { display: block; width: 120px; height: 120px; margin: 14px auto 6px; color: var(--text); }
+  .dvp-num { margin: 18px 0 4px; font-size: 48px; line-height: 56px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .03em; }
+  .dvp-acts { display: grid; gap: 8px; margin-top: 22px; }
+  .dvp-acts button { min-height: 52px; border-radius: 14px; background: var(--surface-2); font-weight: 600; } .dvp-acts .is-main { background: var(--accent); color: var(--on-accent); } .dvp-acts .is-bad { color: var(--bad); }
+  .dvp-sheet .dvp-spin { margin: 26px auto 14px; width: 36px; height: 36px; }
+  .dvp-light { fill: var(--accent); animation: dvp-blink 1s steps(2, jump-none) infinite; } @keyframes dvp-blink { from { opacity: 1; } to { opacity: .15; } }
+
+  .dvp-toast { position: absolute; z-index: 2; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 4px 6px 4px 18px; border-radius: 14px; background: var(--text); color: var(--bg); }
+  .dvp-toast button { min-height: 48px; padding: 0 16px; font-weight: 700; text-decoration: underline; } .dvp-toast button:focus-visible { outline-color: var(--bg); outline-offset: -4px; }
+
+  /* the phone's home screen, behind the pop-up */
+  .dvp-home { background: color-mix(in srgb, var(--accent) 22%, var(--bg)); text-align: center; }
+  .dvp-home time { display: block; margin: 24px 0 34px; font-size: 76px; line-height: 84px; font-weight: 600; }
+  .dvp-apps { display: grid; grid-template-columns: repeat(4, 60px); justify-content: space-between; gap: 24px 0; padding: 0 12px; } .dvp-apps i { height: 60px; border-radius: 15px; background: var(--c1); }
+
+  .dvp-cam { position: relative; height: 300px; margin: 18px 0; border-radius: 20px; overflow: hidden; background: color-mix(in srgb, var(--text) 12%, var(--surface-2)); display: grid; place-items: center; }
+  .dvp-cam > svg { width: 220px; height: 220px; color: var(--text); }
+  .dvp-field { display: grid; gap: 8px; margin: 22px 0 0; } .dvp-field label { font-weight: 600; }
+  .dvp-field input { width: 100%; height: 60px; padding: 0 16px; border: 2px solid var(--text-muted); border-radius: 14px; background: var(--surface); font-size: 26px; font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+  .dvp-field input[aria-invalid=true] { border-color: var(--bad); } .dvp-field p { margin: 0; color: var(--bad); min-height: 44px; }
+  .dvp-field button { min-height: 52px; border-radius: 14px; background: var(--accent); color: var(--on-accent); font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { .dvp *, .dvp *::before, .dvp *::after { animation: none !important; transition: none !important; } .dvp-spin { border-style: dotted; } }
+</style>
+<main class="dvp" id="dvp">
+  <div class="dvp-screen" id="dvp-list">
+    <div class="dvp-top"><h1 id="dvp-t">Bluetooth</h1><button type="button" class="dvp-switch" id="dvp-power" role="switch" aria-checked="true" aria-labelledby="dvp-t"></button></div>
+    <div id="dvp-off" class="dvp-note" hidden>Turn on Bluetooth to connect headphones, speakers and other devices.</div>
+    <div id="dvp-on">
+      <h2>Your devices</h2><ul class="dvp-list" id="dvp-mine"></ul>
+      <h2>Nearby</h2><ul class="dvp-list" id="dvp-near"></ul>
+      <button type="button" class="dvp-link" id="dvp-help">My device is not here</button>
+    </div>
+  </div>
+  <div class="dvp-screen dvp-home" id="dvp-home" hidden><time>9:41</time><div class="dvp-apps" id="dvp-apps" aria-hidden="true"></div></div>
+  <div class="dvp-screen" id="dvp-code" hidden></div>
+  <div class="dvp-shade" id="dvp-shade" hidden></div>
+  <div class="dvp-sheet" id="dvp-sheet" role="dialog" aria-modal="true" aria-labelledby="dvp-h" hidden></div>
+  <div class="dvp-toast" id="dvp-toast" hidden><span></span><button type="button">Undo</button></div>
+</main>
+<script>
+(() => {
+  const root = document.getElementById('dvp'), $ = (i) => document.getElementById('dvp-' + i), sheet = $('sheet');
+  const svg = (inner, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+  const ICON = {
+    speaker: '<rect x="6" y="3" width="12" height="18" rx="3"/><circle cx="12" cy="14.5" r="3.5"/><path d="M12 7h.01"/>',
+    headphones: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.6"/><rect x="17" y="14" width="4" height="6" rx="1.6"/>',
+    car: '<path d="M4 12l2-5.5A2 2 0 0 1 7.900 5h8.200a2 2 0 0 1 1.900 1.500L20 12M4 12h16v6H4zM6 18v2M18 18v2M7.500 15h.01M16.500 15h.01"/>',
+    printer: '<path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/>',
+    keyboard: '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+    plug: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9.500 10v3M14.500 10v3"/>'
+  };
+  const NUMBER = '042 719', CODE = '34829175';
+  const dev = (id, name, icon, o = {}) => ({ id, name, icon, ...o });
+  let mine = [dev('speaker', 'Kitchen speaker', 'speaker', { on: true }), dev('old', 'Anna’s headphones', 'headphones')];
+  const all = [dev('headphones', 'Headphones', 'headphones'), dev('car', 'Car stereo', 'car', { number: true }), dev('printer', 'Office printer', 'printer', { fails: 1 })];
+  const keyboard = dev('keyboard', 'Wireless keyboard', 'keyboard'), plug = dev('plug', 'Smart plug', 'plug'), buds = all[0];
+  let near = [], power = true, busy = null, way = 'list', back = null, timer = 0, toastTimer = 0, swapped = -1e9;
+  const later = (fn, ms) => { clearTimeout(timer); timer = setTimeout(fn, ms); };
+  const focus = (el) => { if (el && !hf.preview) el.focus({ preventScroll: true, focusVisible: false }); };
+  root.addEventListener('click', (e) => { if (e.detail && performance.now() - swapped < 350) { e.preventDefault(); e.stopPropagation(); } }, true);
+  /* Says what the other device is doing, for whoever plays it. */
+  const other = (state) => root.dispatchEvent(new CustomEvent('dvp-other', { detail: state }));
+
+  /* ---- the list ---- */
+  function row(d, paired, fresh) {
+    const li = document.createElement('li'), wait = busy === d; if (fresh) li.className = 'is-new';
+    li.innerHTML = `<button type="button" data-id="${d.id}">${svg(ICON[d.icon])}<span><b></b>${paired ? `<small class="${d.on ? 'is-on' : ''}">${wait ? 'Connecting' : d.on ? 'Connected' : 'Not connected'}</small>` : wait ? '<small>Connecting</small>' : ''}</span>${wait ? '<span class="dvp-spin"></span>' : paired ? svg('<path d="m9 5 7 7-7 7"/>') : '<em>Connect</em>'}</button>`;
+    li.querySelector('b').textContent = d.name; if (paired) li.querySelector('button').lastElementChild.style.width = '18px';
+    if (wait && paired) li.querySelector('.dvp-spin').style.width = '';
+    li.firstChild.onclick = () => { if (busy) return; paired ? manage(d) : connect(d); };
+    return li;
+  }
+  function draw(fresh) {
+    const had = document.activeElement?.dataset?.id;
+    $('power').setAttribute('aria-checked', power); $('on').hidden = !power; $('off').hidden = power;
+    $('mine').replaceChildren(...mine.map((d) => row(d, true))); if (!mine.length) $('mine').innerHTML = '<li class="dvp-note">No devices yet. Pick one below.</li>';
+    $('near').replaceChildren(...near.map((d) => row(d, false, d === fresh)));
+    if (near.length < 3) { const li = document.createElement('li'); li.className = 'dvp-note'; li.textContent = near.length ? 'Looking for more' : 'Looking for devices'; $('near').append(li); }
+    if (had) focus(root.querySelector(`.dvp-list [data-id="${had}"]`));
+  }
+  const find = (d) => { if (mine.includes(d) || near.includes(d)) return; near.push(d); draw(d); hf.announce('Found ' + d.name); };
+  function search() { near = []; draw(); all.filter((d) => !mine.includes(d)).forEach((d, i) => hf.preview ? find(d) : setTimeout(() => { if (power) find(d); }, 500 + i * 600)); }
+  $('power').onclick = () => { power = !power; if (!power) { clearTimeout(timer); busy = null; mine.forEach((d) => { d.on = false; }); } else mine[0] && (mine[0].on = true); search(); hf.announce(power ? 'Bluetooth on' : 'Bluetooth off'); };
+
+  function connect(d) {
+    busy = d; draw(); hf.announce('Connecting to ' + d.name);
+    later(() => {
+      if (d.fails) { d.fails--; busy = null; draw(); return open(d.name + ' did not connect', 'Bring it closer and check that its light is blinking.', [['Try again', () => { close(); connect(d); }, 'is-main'], ['Cancel', close]], svg(ICON[d.icon], 'dvp-pic')); }
+      if (d.number && !d.known) return compare(d);
+      done(d);
+    }, 1300);
+  }
+  function done(d) { busy = null; d.on = d.known = true; near = near.filter((x) => x !== d); if (!mine.includes(d)) mine.unshift(d); draw(); focus(root.querySelector(`[data-id="${d.id}"]`)); hf.announce(d.name + ' connected'); }
+  /* The same number on both screens proves that this is the car in front of you, and not the one beside it. */
+  function compare(d) {
+    const no = () => { busy = null; close(); draw(); open('Not connected', 'It may have been another device with the same name. Nothing was shared.', [['OK', close, 'is-main']]); };
+    open(`Does the ${d.name.toLowerCase()} show this number?`, '', [['Yes, same number', () => { close(); done(d); }, 'is-main'], ['No', no]], '', `<div class="dvp-num">${NUMBER}</div>`, () => { busy = null; close(); draw(); });
+    other('number');
+  }
+  function manage(d) {
+    open(d.name, d.on ? 'Connected' : 'Not connected', [
+      d.on ? ['Disconnect', () => { d.on = false; close(); draw(); hf.announce(d.name + ' disconnected'); }] : ['Connect', () => { close(); connect(d); }, 'is-main'],
+      ['Forget this device', () => { const at = mine.indexOf(d), was = d.on; mine.splice(at, 1); d.on = d.known = false; if (was) near.push(d); close(); draw(); focus($('help')); toast(`${d.name} forgotten`, () => { near = near.filter((x) => x !== d); mine.splice(at, 0, d); d.on = d.known = was; draw(); focus(root.querySelector(`[data-id="${d.id}"]`)); }); }, 'is-bad'],
+      ['Close', close]], svg(ICON[d.icon], 'dvp-pic'));
+  }
+  function toast(text, undo) { clearTimeout(toastTimer); const t = $('toast'); t.firstChild.textContent = text; t.hidden = false; hf.announce(text); t.lastChild.onclick = () => { t.hidden = true; undo(); }; toastTimer = setTimeout(() => { t.hidden = true; }, 8000); }
+  $('help').onclick = () => {
+    open('Make it blink', 'Hold the Bluetooth button on your device for 3 seconds, until its light blinks.', [['Close', close]],
+      '<svg class="dvp-pic" viewBox="0 0 120 120" aria-hidden="true"><rect x="12" y="34" width="96" height="60" rx="14" fill="var(--surface-2)" stroke="currentColor" stroke-width="3"/><circle cx="42" cy="64" r="13" fill="none" stroke="currentColor" stroke-width="3"/><circle class="dvp-light" cx="82" cy="64" r="7"/><path d="M42 6v34m-9-9 9 9 9-9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    if (!mine.includes(keyboard) && !near.includes(keyboard)) other('button');
+  };
+
+  /* ---- one sheet for every question ---- */
+  function open(title, text, acts, pic = '', extra = '', cancel = close) {
+    if (sheet.hidden) back = document.activeElement?.dataset?.id || document.activeElement;
+    swapped = performance.now(); sheet.hidden = true; sheet.innerHTML = `<h3 id="dvp-h" tabindex="-1"></h3>${pic}${extra}<p></p><div class="dvp-acts"></div>`;
+    $('h').textContent = title; const p = sheet.querySelector('p'); p.textContent = text; p.hidden = !text;
+    acts.forEach(([label, fn, cls]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (cls) b.className = cls; b.onclick = fn; sheet.lastChild.append(b); });
+    sheet.cancel = cancel; sheet.hidden = $('shade').hidden = false; root.querySelectorAll('.dvp-screen').forEach((s) => { s.inert = true; }); focus($('h'));
+  }
+  function close() {
+    swapped = performance.now(); sheet.hidden = $('shade').hidden = true; root.querySelectorAll('.dvp-screen').forEach((s) => { s.inert = false; });
+    const to = typeof back === 'string' ? root.querySelector(`[data-id="${back}"]`) : back; if (to?.isConnected && to !== document.body) focus(to); other(way);
+  }
+  $('shade').onclick = () => sheet.cancel(); addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) sheet.cancel(); });
+  sheet.addEventListener('keydown', (e) => { /* Tab stays in the sheet */
+    if (e.key !== 'Tab') return; const b = [...sheet.querySelectorAll('button')], end = e.shiftKey ? b[0] : b.at(-1);
+    if (document.activeElement === end || (e.shiftKey && document.activeElement === $('h'))) { e.preventDefault(); (e.shiftKey ? b.at(-1) : b[0]).focus(); }
+  });
+
+  /* ---- found by nearness or by code: the device itself comes up ---- */
+  function meet(d, after, text) {
+    open(d.name, text, [['Connect', () => {
+      open('Connecting', '', [['Cancel', close]], '', '<div class="dvp-spin"></div>'); hf.announce('Connecting to ' + d.name);
+      later(() => { if (sheet.hidden || $('h').textContent !== 'Connecting') return; d.on = true; near = near.filter((x) => x !== d); if (!mine.includes(d)) mine.unshift(d); draw(); open('Connected', after, [['Done', () => { close(); if (way === 'code') root.dispatchEvent(new CustomEvent('dvp-way', { detail: 'list' })); }, 'is-main']], svg(ICON[d.icon], 'dvp-pic')); hf.announce(d.name + ' connected'); }, 1400);
+    }, 'is-main'], ['Not now', close]], svg(ICON[d.icon], 'dvp-pic'));
+  }
+  const popup = () => { if (!sheet.hidden) return; mine = mine.filter((d) => d !== buds); buds.on = false; draw(); meet(buds, 'Battery 80%', 'New headphones near your phone'); };
+  $('apps').innerHTML = [1, 2, 3, 4, 5, 6, 1, 3].map((n) => `<i style="background:var(--c${n})"></i>`).join('');
+
+  const QR = (() => { let s = ''; for (let y = 0; y < 9; y++) for (let x = 0; x < 9; x++) { const corner = (x < 3 && y < 3) || (x > 5 && y < 3) || (x < 3 && y > 5); if (corner ? !(x % 6 === 1 && y % 6 === 1) : (x * 7 + y * 5 + x * y) % 3 === 0) s += `M${x} ${y}h1v1h-1z`; } return s; })();
+  function camera() {
+    $('code').innerHTML = `<h1 tabindex="-1">Scan the code</h1><p style="margin:8px 0 0;color:var(--text-muted)">It is on the device or in its box.</p><div class="dvp-cam"><svg viewBox="0 0 220 220" aria-hidden="true"><path d="M10 50V26a16 16 0 0 1 16-16h24M170 10h24a16 16 0 0 1 16 16v24M210 170v24a16 16 0 0 1-16 16h-24M50 210H26a16 16 0 0 1-16-16v-24" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/><g transform="rotate(-5 110 110)"><rect x="46" y="46" width="128" height="128" rx="10" fill="#fff"/><path transform="translate(56 56) scale(12)" d="${QR}" fill="#111"/></g></svg></div><button type="button" class="dvp-link" style="display:block;margin:0 auto">Type the code instead</button>`;
+    $('code').querySelector('button').onclick = typing; other('code');
+  }
+  function typing() {
+    $('code').innerHTML = '<h1 tabindex="-1">Type the code</h1><form class="dvp-field" novalidate><label for="dvp-in">8 digits, next to the square code</label><input id="dvp-in" inputmode="numeric" autocomplete="off" maxlength="9" aria-describedby="dvp-err"><p id="dvp-err" role="alert"></p><button type="submit">Find device</button></form><button type="button" class="dvp-link">Scan it instead</button>';
+    const input = $('in'), bad = (t) => { $('err').textContent = t; input.setAttribute('aria-invalid', !!t); };
+    input.oninput = () => { bad(''); const at = input.selectionStart === input.value.length, d = input.value.replace(/\D/g, '').slice(0, 8); if (at) input.value = d.length > 4 ? d.slice(0, 4) + ' ' + d.slice(4) : d; };
+    $('code').querySelector('form').onsubmit = (e) => { e.preventDefault(); const d = input.value.replace(/\D/g, ''); if (d === CODE) return found(); bad(d.length < 8 ? `That is ${d.length} of 8 digits.` : 'No device has this code. Check each digit.'); focus(input); };
+    $('code').querySelector('.dvp-link').onclick = () => { camera(); focus($('code').querySelector('h1')); };
+    focus(input); other('typing');
+  }
+  const found = () => meet(plug, 'You can now switch it from your phone.', 'Found by its code');
+
+  function show(next) {
+    way = next; clearTimeout(timer); busy = null; if (!sheet.hidden) close();
+    $('list').hidden = way !== 'list'; $('home').hidden = way !== 'popup'; $('code').hidden = way !== 'code'; $('toast').hidden = true;
+    draw(); if (way === 'code') camera(); other(way); if (way === 'popup') later(popup, hf.preview ? 0 : 500);
+  }
+  root.addEventListener('dvp-show', (e) => show(e.detail));
+  root.addEventListener('dvp-do', (e) => { /* the other device does something */
+    if (e.detail === 'button') { close(); find(keyboard); $('near').lastChild.scrollIntoView({ block: 'nearest' }); focus(root.querySelector('[data-id=keyboard]')); }
+    if (e.detail === 'popup') popup(); if (e.detail === 'code' && sheet.hidden) found();
+  });
+  search();
+
+  if (hf.preview) {
+    const car = all[1]; let loop, step = 0;
+    const play = () => { step = (step + 1) % 3; if (step === 1) connect(car); if (step === 2) { close(); done(car); } if (!step) { car.known = false; mine = mine.filter((d) => d !== car); near = [...all]; draw(); } };
+    const go = () => { clearInterval(loop); if (!hf.reducedMotion) loop = setInterval(play, 3600); };
+    hf.on('pause', () => clearInterval(loop)); hf.on('resume', go); if (!hf.paused) go();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+<aside class="stand-in" aria-label="Ways to pair, and a stand-in for the other device">
+  <fieldset><legend style="position:absolute;clip-path:inset(50%)">Way to pair</legend>
+    <label><input type="radio" name="way" value="list" checked>From a list</label><label><input type="radio" name="way" value="popup">Pop-up when near</label><label><input type="radio" name="way" value="code">Scan or type a code</label></fieldset>
+  <div id="other"></div>
+</aside>
+<script>
+  const phone = document.getElementById('dvp'), other = document.getElementById('other'), say = (d, v) => phone.dispatchEvent(new CustomEvent(d, { detail: v }));
+  const act = (label, what) => { other.innerHTML = '<button type="button"></button>'; other.firstChild.textContent = label; other.firstChild.onclick = () => say('dvp-do', what); };
+  const OTHER = { list: () => { other.textContent = 'Tap a device under Nearby'; }, number: () => { other.innerHTML = 'The car stereo shows <b>042 719</b>'; }, button: () => act('Hold the button on the keyboard', 'button'), popup: () => act('Open the headphones case', 'popup'), code: () => act('Point the camera at the code', 'code'), typing: () => { other.innerHTML = 'Printed on the plug: <b>3482 9175</b>'; } };
+  phone.addEventListener('dvp-other', (e) => OTHER[e.detail]()); OTHER.list();
+  document.querySelectorAll('.stand-in input').forEach((i) => { i.onchange = () => say('dvp-show', i.value); });
+  phone.addEventListener('dvp-way', (e) => { const i = document.querySelector(`.stand-in input[value=${e.detail}]`); i.checked = true; say('dvp-show', i.value); });
+</script>
+</body>
+</html>

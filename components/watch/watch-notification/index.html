@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch notification</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .wno { position: fixed; inset: 0; overflow: hidden; background: var(--bg); color: var(--text); font: 15px/1.25 var(--font-ui); user-select: none; -webkit-user-select: none; }
+  .wno [hidden] { display: none !important; }
+  .wno section { position: absolute; inset: 0; background: var(--bg); outline: 0; }
+  .wno button { display: block; width: 100%; min-height: 46px; margin: 0 0 6px; padding: 4px 12px; border: 0; border-radius: 23px; background: var(--surface-2); color: var(--text); font: 600 16px/1.15 var(--font-ui); cursor: pointer; touch-action: none; }
+  .wno button.is-main { background: var(--accent); color: var(--on-accent); }
+  .wno button.is-plain { background: none; box-shadow: inset 0 0 0 1px var(--border); }
+  .wno button:focus-visible { outline: 3px solid var(--text); outline-offset: -5px; }
+  .wno button.is-main:focus-visible { outline-color: var(--on-accent); }
+
+  /* App mark: large in the short look, small in the long one */
+  .wno-app { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 12px; }
+  .wno-app.is-b { background: var(--accent-2); color: var(--on-accent-2); } .wno-app.is-c { background: var(--good); color: var(--bg); }
+  .wno-app svg { width: 62%; height: 62%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+  .wno-short { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px 14px 16px; text-align: center; touch-action: none; cursor: pointer; }
+  .wno-short .wno-app { width: 88px; height: 88px; margin-bottom: 12px; font-size: 34px; }
+  .wno-short h1 { margin: 0; font-size: 21px; line-height: 24px; font-weight: 700; text-wrap: balance; }
+  .wno-short p { margin: 4px 0 0; color: var(--text-muted); font-size: 15px; }
+
+  .wno-long { overflow: hidden; touch-action: none; }
+  .wno-in { isolation: isolate; padding: 12px 8px 26px; }
+  .wno-sash { display: flex; align-items: center; gap: 7px; padding: 0 10px 0 8px; font-size: 14px; font-weight: 600; }
+  .wno-sash time { margin-left: auto; color: var(--text-muted); font-weight: 400; }
+  .wno-long h1 { margin: 7px 10px 2px; font-size: 19px; line-height: 22px; font-weight: 700; overflow-wrap: anywhere; }
+  .wno-long p { margin: 0 10px 10px; font-size: 16px; line-height: 20px; overflow-wrap: anywhere; }
+  .wno-pile { position: relative; margin: 6px 2px 18px; padding: 9px 12px; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+  .wno-pile::before, .wno-pile::after { content: ""; position: absolute; z-index: -1; left: 8px; right: 8px; bottom: -6px; height: 20px; border-radius: 0 0 13px 13px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); }
+  .wno-pile::after { z-index: -2; left: 18px; right: 18px; bottom: -11px; }
+  .wno-pile b, .wno-rows b { display: block; font-weight: 600; overflow-wrap: anywhere; } .wno-pile span, .wno-rows span { color: var(--text-muted); font-size: 14px; }
+  .wno-rows { margin: 4px 10px 12px; padding: 0; list-style: none; } .wno-rows li { padding: 7px 0; border-bottom: 1px solid var(--border); }
+
+  .wno-face { display: flex; flex-direction: column; justify-content: center; padding: 16px 12px 12px; text-align: center; }
+  .wno-face time { font-size: 62px; line-height: 62px; font-weight: 600; letter-spacing: -2px; font-variant-numeric: tabular-nums; }
+  .wno-face p { margin: 2px 0 14px; color: var(--text-muted); }
+  .wno-dot { position: absolute; top: 9px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--bad); }
+
+  .wno-done { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px; text-align: center; }
+  .wno-mark { width: 60px; height: 60px; margin-bottom: 8px; border-radius: 50%; background: var(--good); color: var(--bg); display: grid; place-items: center; }
+  .wno-mark svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .is-bad .wno-mark { background: var(--bad); } .is-busy .wno-mark { background: none; border: 5px solid var(--border); border-top-color: var(--accent); animation: wno-turn 1s linear infinite; }
+  @keyframes wno-turn { to { transform: rotate(360deg); } }
+  .wno-done h1 { margin: 0; font-size: 21px; line-height: 24px; } .wno-done p { margin: 2px 0 10px; color: var(--text-muted); overflow-wrap: anywhere; }
+  .wno-done div:last-child { width: 100%; } .wno-done button:last-child { margin: 0; }
+  @media (prefers-reduced-motion: reduce) { .is-busy .wno-mark { animation-duration: 6s; } }
+</style>
+
+<main class="wno" id="wno">
+  <section class="wno-face" id="wno-face" aria-label="Clock">
+    <i class="wno-dot" id="wno-dot" hidden></i>
+    <time>10:09</time><p id="wno-wait"></p>
+    <button type="button" id="wno-unread" class="is-main" hidden></button>
+    <button type="button" id="wno-next">Next alert</button>
+  </section>
+  <section class="wno-short" id="wno-short" tabindex="-1" hidden><span class="wno-app"></span><h1></h1><p></p></section>
+  <section class="wno-long" id="wno-long" tabindex="-1" aria-label="Notification" hidden><div class="wno-in" id="wno-in"></div></section>
+  <section class="wno-done" id="wno-done" tabindex="-1" hidden><div class="wno-mark" aria-hidden="true"></div><h1></h1><p></p><div></div></section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('wno-' + id), root = document.getElementById('wno');
+  const SHORT = 2000;   // how long the short look stands before the details open
+  const ICON = {
+    bill: '<svg viewBox="0 0 20 20"><path d="M4.5 3h11v14l-2.2-1.5-2.2 1.5-2.2-1.5L6.7 17l-2.2-1.5z"/><path d="M7.5 7h5M7.5 10.5h5"/></svg>',
+    day: '<svg viewBox="0 0 20 20"><rect x="3.2" y="4.5" width="13.6" height="12.2" rx="1.5"/><path d="M3.2 8.5h13.6M7 2.8v3.4M13 2.8v3.4"/></svg>',
+    bag: '<svg viewBox="0 0 20 20"><path d="M4 7h12l-.8 10H4.8zM7 9V6a3 3 0 0 1 6 0v3"/></svg>',
+    yes: '<svg viewBox="0 0 20 20"><path d="M4.5 10.5l3.8 3.8 7.2-8"/></svg>', no: '<svg viewBox="0 0 20 20"><path d="M10 4v7.5M10 15.6v.1"/></svg>',
+  };
+  const orders = [['Maya Chen', 84], ['Tom Okafor', 36], ['Lindqvist and Daughters Joinery and Partners', 1280], ['Ana Ruiz', 52], ['Bright Dental', 210], ['Sam Porter', 19], ['Oak Street Books', 145], ['Leila Haddad', 64], ['Jonas Weber', 28], ['Harbour Bakery', 320], ['Priya Shah', 47], ['Ben Carter', 75]];
+
+  /* short: the title says what kind of thing it is and no more, because others can see a wrist. full: what the long look adds. */
+  const alerts = [
+    { app: 'Invoices', look: '', icon: ICON.bill, short: 'Invoice to approve', title: 'Harbour Bakery, $420', text: 'Due Friday 8 January',
+      acts: [['Approve', 'Approved'], ['Keep for later', null]] },
+    { app: 'Messages', look: 'is-b', icon: 'PS', short: 'Message from Priya Shah', title: 'Priya Shah', text: 'Are you still coming at three? We moved to the big room on the second floor, next to the kitchen.',
+      acts: [['On my way', 'Reply sent', true], ['5 minutes late', 'Reply sent', true]] },
+    { app: 'Calendar', look: '', icon: ICON.day, short: 'Meeting in 10 minutes', title: 'Quarterly planning with Lindqvist and Daughters Joinery', text: '10:20, Room 2',
+      acts: [['Remind me at 10:15', 'Reminder set']] },
+    { app: 'Shop', look: 'is-c', icon: ICON.bag, short: `${orders.length} new orders`, title: `${orders.length} new orders`, pile: true, acts: [] },
+  ];
+
+  let at = null, next = 0, unread = [], timer = 0, changed = -1e9, offline = true;
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const now = () => performance.now();
+  /* Waits only while the screen can be seen. */
+  function later(ms, fn) {
+    clearInterval(timer); let left = ms, t = now();
+    timer = setInterval(() => { const n = now(); if (!hf.paused && !grab) left -= Math.min(200, n - t); t = n; if (left <= 0) { clearInterval(timer); fn(); } }, 50);
+  }
+  function show(id) {
+    clearInterval(timer);
+    for (const s of ['face', 'short', 'long', 'done']) $(s).hidden = s !== id;
+    changed = now();
+    if (!hf.preview && id !== 'face') $(id).focus({ preventScroll: true });
+  }
+  const btn = (label, fn, cls = '') => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.className = cls; b.onclick = fn; return b; };
+
+  function face() {
+    show('face'); at = null;
+    $('dot').hidden = $('unread').hidden = !unread.length;
+    $('unread').textContent = `${unread.length} unread`;
+    $('wait').textContent = unread.length ? 'Thu 31 Dec' : 'No unread alerts';
+    if (!hf.preview) (unread.length ? $('unread') : $('next')).focus({ preventScroll: true });
+  }
+  function shortLook(a) {
+    at = a; const s = $('short'), [mark, h, p] = s.children;
+    mark.className = `wno-app ${a.look}`; mark.innerHTML = a.icon; h.textContent = a.short; p.textContent = a.app;
+    show('short'); hf.announce(`${a.app}. ${a.short}`);
+    if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.([30, 60, 30]);
+    if (!hf.reducedMotion) mark.animate([{ transform: 'scale(.5)' }, { transform: 'scale(1.06) rotate(-7deg)' }, { transform: 'rotate(6deg)' }, { transform: 'rotate(-3deg)' }, { transform: 'none' }], { duration: 480, easing: 'ease-out' });
+    later(SHORT, () => longLook(a));
+  }
+  function longLook(a, open) {
+    const from = $('short').hidden ? null : $('short').children[0].getBoundingClientRect();
+    at = a; const box = $('in');
+    box.innerHTML = `<div class="wno-sash"><span class="wno-app ${a.look}" aria-hidden="true">${a.icon}</span>${a.app}<time>now</time></div><h1>${esc(a.title)}</h1>` +
+      (!a.pile ? `<p>${esc(a.text)}</p>` : open ? `<ul class="wno-rows">${orders.map(([n, v]) => `<li><b>${esc(n)}</b><span>$${v.toLocaleString('en-US')}</span></li>`).join('')}</ul>`
+        : `<div class="wno-pile"><b>${orders[0][0]}</b><span>$${orders[0][1]}, just now</span></div>`);
+    if (a.pile && !open) box.append(btn(`Show all ${orders.length}`, () => longLook(a, true), 'is-main'));
+    a.acts.forEach(([label, said, sends], i) => box.append(btn(label, () => act(a, label, said, sends), i ? '' : 'is-main')));
+    box.append(btn(a.pile ? 'Dismiss all' : 'Dismiss', () => clear(a), 'is-plain'));
+    show('long'); $('long').scrollTop = 0;
+    unread = unread.filter((x) => x !== a);
+    hf.announce(`${a.title}. ${a.text ?? ''}`);
+    if (from && !hf.reducedMotion) {   // the mark shrinks into its place, so both looks read as one alert
+      const m = box.querySelector('.wno-app'), to = m.getBoundingClientRect();
+      m.animate([{ transform: `translate(${from.x + from.width / 2 - to.x - to.width / 2}px, ${from.y + from.height / 2 - to.y - to.height / 2}px) scale(${from.width / to.width})` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      [...box.children].slice(1).forEach((el) => el.animate([{ opacity: 0, transform: 'translateY(26px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' }));
+    }
+  }
+  function answer(kind, title, text, buttons, ms, then) {
+    const d = $('done'), [mark, h, p, row] = d.children;
+    d.className = `wno-done is-${kind}`; mark.innerHTML = kind === 'busy' ? '' : kind === 'bad' ? ICON.no : ICON.yes;
+    h.textContent = title; p.textContent = text; row.replaceChildren(...buttons);
+    show('done'); hf.announce(`${title}. ${text}`);
+    if (ms) later(ms, then);
+  }
+  const keep = (a) => { if (!unread.includes(a)) unread.push(a); face(); };
+  const clear = (a) => answer('ok', 'Dismissed', a.pile ? a.title : a.app, [btn('Undo', () => longLook(a))], 4000, face);
+  function act(a, label, said, sends) {
+    if (said === null) return keep(a);
+    const ok = () => answer('ok', said, sends ? `“${label}”` : a.title, sends ? [] : [btn('Undo', () => longLook(a))], sends ? 1800 : 4000, face);
+    if (!sends) return ok();
+    answer('busy', 'Sending', `“${label}”`, [], 1200, () => {
+      if (!offline) return ok();
+      offline = false;   // the first reply finds no connection
+      answer('bad', 'Not sent', 'No connection', [btn('Try again', () => act(a, label, said, sends), 'is-main'), btn('Later', () => keep(a))]);
+    });
+  }
+  const arrive = () => { const a = alerts[next++ % alerts.length]; unread = unread.filter((x) => x !== a); shortLook(a); };
+  $('next').onclick = arrive;
+  $('unread').onclick = () => longLook(unread[unread.length - 1]);
+
+  /* ---- finger: scrolls the long look; pulled down from its top it dismisses the alert ---- */
+  let grab = null, moved = false, glide = 0;
+  root.addEventListener('pointerdown', (e) => {
+    if (e.button || grab) return;
+    cancelAnimationFrame(glide); moved = false;
+    grab = { id: e.pointerId, y: e.clientY, last: e.clientY, t: e.timeStamp, v: 0, top: $('long').scrollTop, pull: 0 };
+  });
+  addEventListener('pointermove', (e) => {
+    if (e.pointerId !== grab?.id || !$('done').hidden || !$('face').hidden) return;
+    const dy = e.clientY - grab.y, dt = e.timeStamp - grab.t;
+    if (!moved && Math.abs(dy) < 7) return;
+    if (!moved) { moved = true; root.setPointerCapture(e.pointerId); }
+    if (dt > 0) { grab.v += ((e.clientY - grab.last) / dt - grab.v) * .5; grab.last = e.clientY; grab.t = e.timeStamp; }
+    if ($('short').hidden) $('long').scrollTop = grab.top - dy;
+    grab.pull = Math.max(0, dy - ($('short').hidden ? grab.top : 0));
+    const el = $('short').hidden ? $('in') : $('short'); el.style.transform = grab.pull ? `translateY(${grab.pull * .7}px)` : ''; el.style.opacity = grab.pull ? 1 - Math.min(.6, grab.pull / 200) : '';
+  });
+  const drop = (e) => {
+    if (e.pointerId !== grab?.id) return;
+    const { pull, v } = grab; grab = null;
+    for (const el of [$('in'), $('short')]) el.style.transform = el.style.opacity = '';
+    if (!moved || e.type === 'pointercancel') return;
+    if (pull > 70) return clear(at);
+    let speed = v * 16, long = $('long');
+    const roll = () => { if (Math.abs(speed) < .4 || long.hidden) return; long.scrollTop -= speed; speed *= .94; glide = requestAnimationFrame(roll); };
+    if ($('short').hidden && !hf.reducedMotion) roll();
+  };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  /* A press that ends a drag is no tap, and one within 0.4 s of a change was meant for what stood there before. */
+  root.addEventListener('click', (e) => {
+    if ((moved && e.detail) || now() - changed < 400) { e.stopPropagation(); e.preventDefault(); moved = false; return; }
+    if ($('short').contains(e.target)) longLook(at);
+  }, true);
+
+  /* ---- crown and keys ---- */
+  addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); if (!$('short').hidden) longLook(at); else $('long').scrollTop += e.deltaY; }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (e.key === 'Escape') { if (!$('short').hidden || !$('long').hidden) keep(at); else if (!$('done').hidden && !$('done').classList.contains('is-busy')) $('done').classList.contains('is-bad') ? keep(at) : face(); }
+    else if (!$('short').hidden && (d || e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); longLook(at); }
+    else if (d) { e.preventDefault(); $('long').scrollTop += d * 48; }
+    else if (e.key === 'Enter' && e.repeat) e.preventDefault();
+  });
+  root.addEventListener('focusin', (e) => { if (e.target.matches('.wno-long button:focus-visible')) e.target.scrollIntoView({ block: 'nearest' }); });
+
+  /* ---- start ---- */
+  if (hf.preview) {   // the card shows both looks of three alerts, in turn
+    longLook(alerts[0]);
+    let i = 0;
+    const loop = () => later(3200, () => { shortLook(alerts[[1, 3, 0][i++ % 3]]); later(SHORT, () => { longLook(at); loop(); }); });
+    loop();
+  } else { face(); later(900, arrive); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>
