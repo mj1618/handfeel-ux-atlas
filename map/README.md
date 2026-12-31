@@ -133,6 +133,14 @@ From round 3 on, every round uses the same four kinds of source, so that the rou
 
 **Round 7** (2026-12-31) looked only for new ways of common pieces, those rated 55 or more, in 57 sources: 664 look-ups gave 9 new pieces, none above 29, and 120 new ways. About 35 of the addresses behind the ways were opened a second time. It is not in the table, because it did not measure how complete the map is.
 
+**Round 8** (2026-12-31) looked at five fields in 67 sources: back offices, trouble and trust, everyday apps as they are in 2026, tools for making things, and more ways of common pieces. 1,004 look-ups gave 43 new pieces, the most useful rated 36, and 160 new ways. The second agent tried 40 addresses: 35 opened and showed the thing, 5 refused automatic reading. The other addresses were not opened twice. It is not in the table, because one of the five looked only for ways. The map was thin in:
+
+- AI agents on a computer: where a job may work, what waits for me next, what was forgotten
+- looking after what was given out: open links, entries colleagues still owe, records somebody else holds
+- the safety of ordinary people: checking a scam, accounts that lapse, locked old data
+- agreements between buyer and seller after the order, and proof in live selling
+- desks of schools, law firms, payroll offices and insurers
+
 ## Add a piece
 
 1. Search by name, by other names and by what it does: `node scripts/map.mjs seat map`. If the piece is there, add your name to `aka`, your address to `refs` or your way to `ways`.
