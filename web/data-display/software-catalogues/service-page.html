@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } .ui-page { margin-inline: auto; } .ui-page h1 { overflow-wrap: anywhere; }
+  .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--line-field); } .dot.is-warn { background: var(--warn); } .dot.is-bad { background: var(--bad); border-radius: 2px; transform: rotate(45deg); }
+  .note { margin: 0; font-size: var(--fs-13); color: var(--text-muted); } :is(h1, h2)[tabindex="-1"]:focus { outline: none; }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; } .body h2 { margin: 0 0 8px; font-size: var(--fs-16); line-height: 24px; } .body section + section { margin-top: 32px; }
+  .duty { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .duty .ui-person { flex: 1 1 200px; min-width: 0; } .facts { margin-top: 12px; } .facts .ui-link { min-height: 24px; } .dep { display: flex; align-items: center; gap: 10px; width: 100%; } .ui-timeline time { display: block; }
+  .doc { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; } .doc a { display: flex; align-items: center; gap: 10px; min-height: 52px; box-sizing: border-box; padding: 6px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); color: inherit; text-decoration: none; } .doc a:hover { background: var(--wash-1); } .doc .ui-icon { flex: none; color: var(--text-muted); }
+  @media (max-width: 859px) { .body { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" style="max-width:1080px">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x" data-soon="The list of services">Services</a></li></ol></nav><div class="ui-pagehead__title"><h1 id="name" tabindex="-1"></h1><span id="state"></span></div><p class="ui-pagehead__lead" id="what"></p></header>
+  <div class="ui-alert ui-alert--bad" id="trouble" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title" id="t-t"></p><p id="t-p"></p></div><button class="ui-btn ui-btn--sm" id="t-b"></button></div>
+  <div class="body"><div>
+    <section aria-labelledby="h1"><h2 id="h1">Who looks after it</h2><div id="owner"></div></section>
+    <section aria-labelledby="h2"><h2 id="h2">Documents</h2><ul class="doc" id="docs"></ul><p class="note" id="nodocs" hidden></p></section>
+    <section aria-labelledby="h3"><h2 id="h3">Latest changes</h2><ol class="ui-timeline" id="log"></ol><p class="note" id="nolog" hidden>Nothing has been released yet.</p></section>
+  </div><aside><section aria-labelledby="h4"><h2 id="h4">Needed by</h2><ul class="ui-list ui-list--flush" id="by"></ul></section><section aria-labelledby="h5"><h2 id="h5">Needs</h2><ul class="ui-list ui-list--flush" id="to"></ul></section></aside></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="own" popover aria-label="Choose an owner"></div>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)], esc = ui.escape, plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+/* the software of one online shop, the same in every option: id | name | layer | kind | what it does | team | health | errors % | ms | documents it has */
+const LAYERS = ['What people use', 'Front services', 'Shared services', 'Data and other firms'];
+const TEAMS = { shop: ['Storefront', 'Imogen Kerr'], pay: ['Payments', 'Priya Raghunathan'], ord: ['Orders and delivery', 'Malik Osei'], cus: ['Customer accounts', 'Rosa Lindholm'], plat: ['Platform', 'Tomasz Wieczorek'] };
+const ALL = `web|Online shop|0|Website|The shop customers see|shop|0|0.4|210|runbook design code
+app|Phone app|0|App|Shop and order tracking for phones|shop|0|0.3|180|runbook design code
+admin|Shop admin|0|Website|Where staff handle orders and stock|ord|0|0.1|240|runbook code
+help|Help centre|0|Website|Answers and contact form|cus|0|0.0|160|code
+checkout|Checkout|1|Service|Turns a basket into an order|shop|1|3.1|840|runbook design api code
+search|Product search|1|Service|Finds products while people type|shop|0|0.0|95|runbook api code
+accounts|Accounts|1|Service|Sign-in, addresses and permissions|cus|0|0.1|120|runbook design api code
+orders|Orders|1|Service|Keeps every order and its state|ord|0|0.2|180|runbook design api code
+reviews|Reviews|1|Service|Stars and comments on products||0|0.2|140|code
+payments|Payments|2|Service|Charges cards and pays refunds|pay|2|8.4|2300|runbook design api code
+discounts|Discounts|2|Service|Works out codes and sale prices|shop|0|0.0|40|api code
+stock|Stock|2|Service|Knows what is left in each warehouse|ord|0|0.1|60|runbook api code
+delivery|Delivery|2|Service|Prices, dates and tracking of parcels|ord|0|0.3|310|runbook api code
+messages|Emails and texts|2|Service|Sends order news to customers|cus|0|0.2|150|runbook api code
+invoices|Invoices and credit notes for business customers|2|Service|Makes the PDF and sends it|pay|0|0.0|420|api code
+cards|Card processor|3|Other firm|Takes the money from the card|pay|0|0.1|380|runbook
+orders-db|Orders database|3|Database|Orders, lines and payments|plat|0|0.0|8|runbook design
+products-db|Products database|3|Database|Products, prices and stock|plat|0|0.0|6|runbook design
+accounts-db|Accounts database|3|Database|Customers and staff|plat|0|0.0|5|runbook design
+courier|Courier|3|Other firm|Carries the parcels|ord|0|0.4|510|
+mail|Email provider|3|Other firm|Delivers emails and texts|cus|0|0.1|220|runbook`.split('\n').map((l) => { const [id, name, layer, kind, what, team, bad, err, ms, docs] = l.split('|'); return { id, name, layer: +layer, kind, what, team, bad: +bad, err: +err, ms: +ms, docs: docs.split(' ').filter(Boolean) }; });
+const get = (id) => ALL.find((s) => s.id === id), team = (s) => TEAMS[s.team]?.[0] ?? '', duty = (s) => TEAMS[s.team]?.[1] ?? '';
+/* who calls whom: from, to, requests a minute, errors in %, ms */
+const LINKS = `web checkout 38 2.9 860|web search 410 0 95|web accounts 120 0.1 120|web reviews 260 0.2 140|app checkout 21 3.4 810|app search 190 0 90|app accounts 74 0 110|app orders 66 0.1 170|admin orders 44 0.2 190|admin accounts 9 0 120|help accounts 6 0 130|help orders 5 0 180|checkout payments 31 9.8 2300|checkout discounts 58 0 40|checkout stock 59 0.1 60|checkout delivery 57 0.3 310|search products-db 600 0 6|accounts accounts-db 209 0 5|accounts messages 12 0.2 150|orders payments 3 1.2 1900|orders delivery 29 0.2 300|orders invoices 8 0 420|orders messages 41 0.1 140|orders orders-db 230 0 8|reviews messages 2 0 160|payments cards 34 0.1 380|payments orders-db 68 0 9|discounts products-db 58 0 6|stock products-db 118 0 7|delivery courier 86 0.4 510|messages mail 55 0.1 220|invoices orders-db 16 0 11`.split('|').map((l) => { const [from, to, rate, err, ms] = l.split(' '); return { from, to, rate: +rate, err: +err, ms: +ms }; });
+const needs = (id) => LINKS.filter((l) => l.from === id).map((l) => l.to), neededBy = (id) => LINKS.filter((l) => l.to === id).map((l) => l.from);
+/* everything that is hit when one part fails, nearest first */
+const hitBy = (id) => { const out = []; let ring = neededBy(id); while (ring.length) { ring = [...new Set(ring)].filter((x) => x !== id && !out.flat().includes(x)); if (ring.length) out.push(ring); ring = ring.flatMap(neededBy); } return out; };
+const HEALTH = ['Well', 'Slow', 'Failing'], dot = (s) => `<span class="dot${s.bad ? ` is-${s.bad > 1 ? 'bad' : 'warn'}` : ''}" aria-hidden="true"></span>`, badge = (s) => s.bad ? `<span class="ui-badge ui-badge--${s.bad > 1 ? 'bad' : 'warn'}">${HEALTH[s.bad]}</span>` : '<span class="ui-muted">Well</span>';
+const DOCS = { runbook: 'Runbook', design: 'Design', api: 'API reference', code: 'Code' }, initials = (n) => n.split(' ').map((w) => w[0]).join('').slice(0, 2);
+/* rows were drawn again: put them back into the order the person chose in the heading */
+const resort = (table) => { const th = $$('th', table), i = th.findIndex((h) => ['ascending', 'descending'].includes(h.getAttribute('aria-sort'))); if (i < 0) return; const up = th[i].getAttribute('aria-sort') === 'ascending' ? 1 : -1, v = (r) => { const c = r.cells[i]; return c.dataset.value ?? c.textContent.trim(); }, b = table.tBodies[0]; b.append(...[...b.rows].sort((x, y) => up * v(x).localeCompare(v(y), 'en', { numeric: true }))); };
+let S, paged = false;
+$('#own').innerHTML = '<div class="ui-menu__label">Who looks after it?</div>' + Object.entries(TEAMS).map(([k, [n]]) => `<button class="ui-menu__item" data-team="${k}"><span>${n}</span></button>`).join('');
+const WHY = { runbook: 'What to do when it fails', design: 'Why it is built this way', api: 'How to call it', code: 'The source and its tests' }, ICON = { runbook: 'list-check', design: 'file', api: 'code', code: 'folder' };
+const CHANGES = { payments: [['Release 88: new retry rules for cards', 'Today, 2:05 pm, by Jonah Whitlock', 1], ['Release 87: refunds in part', 'Tue 22 Dec, by Priya Raghunathan'], ['Card processor key replaced', 'Mon 14 Dec, by Priya Raghunathan']] };
+const dep = (id) => { const s = get(id); return `<li><a class="ui-list__row" href="#${id}" data-go="${id}">${dot(s)}<span class="ui-list__main">${esc(s.name)}</span>${s.bad ? badge(s) : ''}</a></li>`; };
+const draw = () => {
+  $('#name').textContent = S.name; document.title = S.name; $('#state').innerHTML = S.bad ? badge(S) : ''; $('#what').textContent = `${S.what}. ${S.fresh ? 'Not released yet' : `${S.kind}${S.kind === 'Service' ? ' since 2021' : ''}`}.`;
+  $('#trouble').hidden = !S.bad; if (S.bad) { const cause = S.bad === 1; $('#trouble').className = `ui-alert ui-alert--${cause ? 'warn' : 'bad'}`; $('#t-t').textContent = cause ? `Slow, because Payments is failing` : `${S.err}% of card payments fail since 2:05 pm`; $('#t-p').textContent = cause ? `${S.err}% of orders do not go through.` : 'It began with release 88. The runbook says: go back to release 87.'; $('#t-b').textContent = cause ? 'Open Payments' : 'Open runbook'; }
+  $('#owner').innerHTML = S.team ? `<div class="duty"><span class="ui-person"><span class="ui-avatar ui-avatar--5">${initials(duty(S))}</span><span class="ui-two"><span>${duty(S)}</span><small>On duty until tomorrow, 9 am</small></span></span><button class="ui-btn ${S.bad > 1 && !paged ? 'ui-btn--primary' : ''}" id="call" ${paged ? 'aria-disabled="true"' : ''}>${paged ? `${ui.icon('check')}Called just now` : `${ui.icon('bell')}Call ${duty(S).split(' ')[0]}`}</button></div><dl class="ui-dl ui-dl--start facts"><dt>Team</dt><dd>${team(S)}</dd><dt>Questions</dt><dd><button class="ui-link" data-soon="The team chat">#${team(S).toLowerCase().replace(/ /g, '-')}</button></dd></dl>` : `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Nobody looks after ${esc(S.name)}</p><p>The team that built it was closed in August. When it fails, nobody is called.</p></div><button class="ui-btn ui-btn--sm" data-ui-menu="own" data-ui-align="end">Choose an owner</button></div>`;
+  $('#docs').innerHTML = S.docs.map((d) => `<li><a href="#${d}" data-soon="${DOCS[d]}">${ui.icon(ICON[d])}<span class="ui-two"><span>${DOCS[d]}</span><small>${WHY[d]}</small></span></a></li>`).join(''); const miss = ['runbook', 'api'].filter((d) => !S.docs.includes(d) && (d !== 'api' || S.kind === 'Service')); $('#nodocs').hidden = !miss.length; $('#nodocs').textContent = `Missing: ${miss.map((d) => DOCS[d]).join(' and ')}`; $('#nodocs').style.marginTop = S.docs.length ? '8px' : '';
+  const log = S.fresh ? [] : CHANGES[S.id] ?? [['Release 41: small repairs', `Thu 17 Dec, by ${duty(S) || 'Jonah Whitlock'}`], ['Release 40: faster start', `Wed 2 Dec, by ${duty(S) || 'Jonah Whitlock'}`]]; $('#log').innerHTML = log.map(([a, b, now]) => `<li class="${now ? 'is-now' : 'is-done'}"><span>${a}</span><time>${b}</time></li>`).join(''); $('#log').hidden = !log.length; $('#nolog').hidden = !!log.length;
+  const b = S.fresh ? [] : neededBy(S.id), a = S.fresh ? [] : needs(S.id), nil = (t) => `<li class="note" style="padding:8px 0">${t}</li>`; $('#by').innerHTML = b.map(dep).join('') || nil(S.layer === 0 ? 'People, directly' : 'Nothing yet'); $('#to').innerHTML = a.map(dep).join('') || nil('Nothing we know of');
+};
+const go = (id) => { S = { ...get(id) }; paged = false; draw(); scrollTo(0, 0); $('#name').focus(); };
+document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'), x = e.target.closest('[data-soon]'), t = e.target.closest('[data-team]'); if (g) { e.preventDefault(); history.pushState(g.dataset.go, ''); go(g.dataset.go); } if (x) { e.preventDefault(); ui.toast(`${x.dataset.soon} opens here`); }
+  if (t) { ui.hide($('#own')); S.team = t.dataset.team; draw(); $('#call').focus(); ui.toast(`${team(S)} now looks after ${S.name}`, { action: 'Undo', onAction() { S.team = ''; draw(); } }); }
+  if (e.target.closest('#call') && !paged) { paged = true; draw(); $('#call').focus(); ui.toast(`${duty(S)} is being called. If there is no answer in 5 minutes, the next person is.`, { action: 'Cancel', ms: 10000, onAction() { paged = false; draw(); } }); } });
+$('#t-b').onclick = () => { if (S.bad === 1) { history.pushState('payments', ''); go('payments'); } else ui.toast('Runbook opens here'); };
+let first = 'payments'; addEventListener('popstate', (e) => go(e.state ?? first));
+const start = () => { const k = ui.state; first = { well: 'delivery', 'no-owner': 'reviews', new: 'discounts' }[k] ?? 'payments'; S = { ...get(first) }; if (k === 'new') Object.assign(S, { name: 'Gift cards', what: 'Sells and redeems gift cards', docs: ['code'], fresh: true, team: 'pay' }); paged = false; draw(); };
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

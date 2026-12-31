@@ -85,3 +85,4 @@ Under 860 px each time is a block: day and count on top, three wide buttons belo
 - [Meeting time finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/find-a-time-for-all.md) in Event forms and repeats: Add people and a length. It offers the best times and shows everybody’s day side by side.
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
 - Alternative to [Open poll with names](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/names-beside-answers.md): Tick your answers and see everybody’s names beside theirs. Anyone can add an answer.
+- Alternative to [Can you play? Yes, maybe, no](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/can-you-play.md) in Sports fixtures and who can play: Each coming game has three buttons, and says how many can play and how many are needed.

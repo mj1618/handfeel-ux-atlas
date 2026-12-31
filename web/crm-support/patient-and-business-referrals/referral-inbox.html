@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referral inbox</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } h1:focus, h2:focus { outline: 0; }
+html { --bar-bottom: 0px; } .ui-page { max-width: 1160px; margin-inline: auto; width: 100%; } .lay { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); } .lst { border-right: 1px solid var(--line); padding: 8px 12px 8px 0; min-width: 0; min-height: 560px; }
+.lst button { width: 100%; padding-inline: 12px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); } .lst .ui-two small { white-space: normal; } .one { padding: 24px 0 24px 32px; display: grid; gap: 24px; align-content: start; min-width: 0; } .one h2 { font-size: var(--fs-20); line-height: 28px; } .ques { font-size: var(--fs-16); line-height: 26px; max-width: 60ch; } .acts { display: flex; flex-wrap: wrap; gap: 8px; } .one h3 { font-size: var(--fs-14); margin-bottom: 8px; } .slots { display: flex; flex-wrap: wrap; gap: 8px; } .back { display: none; justify-self: start; }
+.docs .ui-link { padding: 4px 0; } .docs li { display: flex; gap: 8px; align-items: center; min-height: 36px; }
+@media (max-width: 860px) { .lay { grid-template-columns: minmax(0, 1fr); } .lst { border: 0; padding-right: 0; min-height: 0; } .one { padding: 16px 0 88px; } .back { display: inline-flex; } .lay[data-at="list"] .one, .lay[data-at="one"] .lst { display: none; } .acts { position: fixed; inset: auto 0 0; z-index: 3; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); flex-wrap: nowrap; } .acts .ui-btn { flex: 1; min-width: 0; padding-inline: 8px; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">New referrals</h1></div><p class="ui-pagehead__lead" id="lead" role="status"></p></header>
+<div id="no" hidden></div><div class="lay" id="lay" data-at="list"><nav class="lst" aria-label="New referrals"><ul class="ui-list" id="lst"></ul></nav><section class="one" id="one" aria-label="Referral"></section></div>
+<p class="ui-small ui-muted">Example data, not medical advice.</p></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="acc" aria-labelledby="acc-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="acc-t"></h2></div><div class="ui-dialog__body ui-stack"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="First appointment" id="sl"></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="acc-go">Accept</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="dec" aria-labelledby="dec-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dec-t">Decline this referral</h2></div><div class="ui-dialog__body ui-stack"><fieldset class="ui-choices"><legend>Why? They will see this.</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="No room in time"><span>No room in time</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="Not our field"><span>Not our field</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="Already a patient elsewhere"><span>Already a patient elsewhere</span></label></fieldset><p class="ui-error" id="w-e" hidden>Choose a reason, so they can send the patient on</p><div class="ui-field"><label class="ui-label" for="w2">Who could help instead? <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="w2" placeholder="Bayview Cardiology"></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--danger" id="dec-go">Decline</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="mor" aria-labelledby="mor-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mor-t">Ask for more</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="m1" id="m1l"></label><textarea class="ui-textarea" id="m1" rows="3"></textarea></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="mor-go">Send question</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, T = ui.date, NOW = T.iso(T.today());
+const day = (s, y = false) => T.text(T.fromIso(s), y), gap = (a, b = NOW) => Math.round((T.fromIso(b) - T.fromIso(a)) / 864e5), plus = (s, n) => T.iso(T.addDays(T.fromIso(s), n)), some = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+const DATA = () => [
+  { id: 1, name: 'Ailsa McKinnon', age: 58, urgent: true, from: 'Dr Rosa Lindqvist', clinic: 'Harbour Street Clinic', on: '2026-12-17', q: 'Palpitations for six weeks, mostly at night. Is a heart monitor needed?', docs: ['ECG, 14 December', 'Blood test, 9 December', 'Medicines she takes'] },
+  { id: 2, name: 'Oliver Tran', age: 44, from: 'Dr Femi Balogun', clinic: 'Marsh Lane Surgery', on: '2026-12-21', q: 'Short of breath on stairs since October. Heart or lungs?', docs: ['Letter, 21 December'], miss: 'No ECG was sent' },
+  { id: 3, name: 'Alexandria Papadopoulos-Whitfield', age: 71, from: 'Dr Rosa Lindqvist', clinic: 'Harbour Street Clinic', on: '2026-12-23', q: 'Yearly check of her valve. Last one was with you in January.', docs: ['Medicines she takes'] },
+  { id: 4, name: 'Kenji Watanabe', age: 36, from: 'Dr Femi Balogun', clinic: 'Marsh Lane Surgery', on: '2026-12-28', q: 'Fainted twice during sport. May he train again?', docs: ['ECG, 28 December', 'Letter, 28 December'] }];
+const SLOTS = [['Tue 5 January', '9:30 am, Dr Okafor'], ['Wed 6 January', '2:00 pm, Dr Lam'], ['', 'We call the patient']];
+let rows = [], at = null; const wait = (r) => gap(r.on) ? `Waiting ${some(gap(r.on), 'day')}` : 'Came today';
+const cur = () => rows.find((r) => r.id === at);
+function draw() {
+  const n = rows.filter((r) => !r.asked).length; $('#lead').textContent = rows.length ? `${n} to answer${rows.length - n ? `, ${rows.length - n} waiting for more details` : ''}` : '';
+  $('#lay').hidden = !rows.length; const no = $('#no'); no.hidden = !!rows.length; no.innerHTML = rows.length ? '' : '<div class="ui-empty"><i data-ui-art="done"></i><h3>All referrals are answered</h3><p>New ones turn up here. Urgent ones also send a text to the front desk.</p></div>';
+  if (!rows.length) return; if (!cur()) at = rows[0].id;
+  $('#lst').innerHTML = rows.map((r) => `<li><button class="ui-list__row" data-id="${r.id}" ${r.id === at ? 'aria-current="true"' : ''}><span class="ui-two"><span>${E(r.name)}</span><small>${E(r.asked ? 'Asked for more details' : wait(r))}</small></span>${r.urgent ? '<span class="ui-list__end"><span class="ui-badge ui-badge--bad">Urgent</span></span>' : ''}</button></li>`).join('');
+  const r = cur(); $('#one').innerHTML = `<button class="ui-btn ui-btn--ghost back" id="back"><i data-ui-icon="arrow-left"></i>All referrals</button><div><h2 tabindex="-1">${E(r.name)}, ${r.age}</h2><p class="ui-muted">${E(r.from)}, ${E(r.clinic)}</p></div><p class="ques">${E(r.q)}</p>${r.miss ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p>${r.miss}</p></div></div>` : ''}<div><h3>Sent along</h3><ul class="docs">${r.docs.map((d) => `<li>${ui.icon('file', 'sm')}<a class="ui-link" href="#doc">${E(d)}</a></li>`).join('')}</ul></div>${r.asked ? `<p class="ui-muted">You asked today: ${E(r.asked)}</p>` : ''}<div class="acts" data-ui-foot><button class="ui-btn ui-btn--primary" data-ui-dialog="acc">Accept</button><button class="ui-btn" data-ui-dialog="mor">Ask for more</button><button class="ui-btn" data-ui-dialog="dec">Decline</button></div>`;
+}
+const show = (w) => { $('#lay').dataset.at = w; };
+$('#lst').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; at = +b.dataset.id; draw(); show('one'); if (matchMedia('(max-width: 860px)').matches) { $('#one h2').focus(); scrollTo(0, 0); } else $('#lst [aria-current]').focus(); };
+$('#lst').onkeydown = (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; const b = $$('#lst button'), i = b.indexOf(document.activeElement) + d; if (b[i]) { e.preventDefault(); b[i].click(); } };
+document.addEventListener('click', (e) => { if (e.target.closest('#back')) { show('list'); $('#lst [aria-current]').focus(); } });
+$('#acc').addEventListener('ui:open', () => { $('#acc-t').textContent = `See ${cur().name}`; $('#sl').innerHTML = SLOTS.map(([a, b], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="s" value="${i}" ${i ? '' : 'checked'}><span class="ui-choice__text"><span>${a || 'No date yet'}</span><span class="ui-small ui-muted">${b}</span></span></label>`).join(''); });
+$('#mor').addEventListener('ui:open', () => { const r = cur(); $('#m1l').textContent = `Question to ${r.from}`; $('#m1').value = r.miss ? 'Could you send an ECG?' : ''; });
+$('#dec').addEventListener('ui:open', () => { $$('[name=w]').forEach((x) => { x.checked = false; }); $('#w-e').hidden = true; $('#w2').value = ''; });
+function answer(d, msg, fn) { const was = structuredClone(rows), old = at, i = rows.indexOf(cur()); fn(cur()); ui.close(d); if (!cur()) at = (rows[i] ?? rows[0])?.id; draw(); show('list'); ui.settle($('#lay')); ($('#lst [aria-current]') ?? $('h1')).focus(); ui.toast(msg, { action: 'Undo', ms: 10000, onAction() { rows = was; at = old; draw(); } }); }
+$('#acc-go').onclick = () => { const r = cur(), s = SLOTS[$('[name=s]:checked').value]; answer('acc', s[0] ? `${r.name} is booked for ${s[0]}. ${r.from} is told.` : `Accepted. ${r.from} is told that you call the patient.`, () => { rows = rows.filter((x) => x !== r); }); };
+$('#dec-go').onclick = () => { const r = cur(); if (!$('[name=w]:checked')) { $('#w-e').hidden = false; $('[name=w]').focus(); return; } answer('dec', `Declined. ${r.from} is told why.`, () => { rows = rows.filter((x) => x !== r); }); };
+$('#mor-go').onclick = () => { const t = $('#m1').value.trim(); if (!t) return $('#m1').focus(); const r = cur(); answer('mor', `Question sent to ${r.from}`, () => { r.asked = t; rows = [...rows.filter((x) => x !== r), r]; }); };
+document.addEventListener('ui:state', () => { const s = ui.state; rows = s === 'empty' ? [] : DATA(); at = s === 'something-missing' ? 2 : 1; draw(); show(s === 'something-missing' ? 'one' : 'list'); });
+</script>
+</body>
+</html>

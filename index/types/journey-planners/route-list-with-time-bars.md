@@ -80,6 +80,7 @@ The same order. The time switch fills the width, every second mark on the axis g
 - watch: The next departure only: line, minutes, and when to leave.
 - kiosk: Large rows on a screen in the hall, for the next three ways.
 - voice: Says the best way in one sentence and offers the next one.
+- Equivalent to [Train website with from and to first](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites/train-website-from-and-to-first.md) in Airline, airport, train and bus websites: Write from and to, and see the next trains with time, changes, delay and price. Buy there.
 
 ## Also consider
 
@@ -87,3 +88,4 @@ The same order. The time switch fills the width, every second mark on the axis g
 - [Step-by-step directions](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/step-by-step-directions.md): One journey as a vertical line: each stop, platform, walk and change in order.
 - [Where, when, who search bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/where-when-who-bar.md) in Travel search forms: Three parts in one bar. Finish one and the next opens. It shrinks to one line above the results.
 - Alternative to [Next departures near me](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/next-departures-near-me.md) in Public timetables: The lines close to where you stand, with minutes to go, the walk to the stop and when to leave.
+- Alternative to [Transit website with line status first](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites/transit-website-line-status-first.md) in Airline, airport, train and bus websites: The headline says how many lines have problems. Those come first, with what to do instead.

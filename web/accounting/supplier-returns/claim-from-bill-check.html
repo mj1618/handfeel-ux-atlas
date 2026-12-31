@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claim from an order, delivery and bill check</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl { margin: 0; } ul.plain, ol.plain { padding: 0; list-style: none; }
+  h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .wrap[hidden] { display: none; }
+  .head { display: grid; gap: 4px; min-width: 0; } .head h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; overflow-wrap: anywhere; } .head p { color: var(--text-muted); }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4); } .top > .head { flex: 1 1 300px; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); min-width: 0; } .part[hidden] { display: none; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); } .r { text-align: right; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+  .foot { position: sticky; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-5); padding: var(--sp-4) 0; border-top: 1px solid var(--line-press); background: var(--surface); } .foot[hidden] { display: none; } .foot > div { min-width: 0; }
+  html:has(.foot) { --bar-bottom: 92px; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .head h1 { font-size: 22px; line-height: 28px; } .foot { padding: var(--sp-3) 0; } }
+  @media (max-width: 640px) { .foot > .ui-btn, .foot > .acts { flex: 1 1 100%; } .foot .acts .ui-btn { flex: 1 1 auto; } html:has(.foot) { --bar-bottom: 132px; } }
+
+  .wrap { max-width: 1040px; } .ck td, .ck th { vertical-align: middle; } .ck .off { color: var(--bad); font-weight: var(--fw-strong); } .ck .cl { background: var(--wash-accent); } .ck td.cl { padding-block: 9px; min-width: 150px; } .ck td small { display: block; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  .lb { display: none; } .ck td:first-child { white-space: normal; }
+  @media (max-width: 760px) { .foot > .ui-btn.ui-btn { flex: 1 1 100%; } }
+  .cards { display: none; } .cards li { display: grid; gap: 8px; padding: 14px 0; border-top: 1px solid var(--line); } .cards dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .cards dt { color: var(--text-muted); font-size: var(--fs-13); } .cards dd { margin: 0; } .cards .off { color: var(--bad); font-weight: var(--fw-strong); }
+  @media (max-width: 700px) { .tw { display: none; } .cards { display: grid; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="w">
+  <header class="head"><h1 id="t" tabindex="-1"></h1><p>Marlowe Ceramics, bill MC-7715 for $2,587.20, against order PO-0231</p></header>
+  <div class="ui-tablewrap tw"><table class="ui-table ck" id="tab"></table></div><ul class="plain cards" id="cards"></ul>
+  <div class="foot" id="ft"><div><b id="sum" style="font-size:var(--fs-20);line-height:28px"></b><div class="ui-small ui-muted" id="sub" role="status"></div></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div>
+</main>
+<script>
+/* Fernhill Homewares, an invented shop, bought stoneware from Marlowe Ceramics on order PO-0231. Every option of this type follows bill MC-7715. */
+  const $ = id => document.getElementById(id), esc = ui.escape, D = ui.date, ic = (n, s) => ui.icon(n, s);
+  const m = n => ui.money(n, ''), M = n => ui.money(n), cents = n => Math.round(n * 100) / 100;
+  const num = v => { const s = String(v).replace(/[$,\s]/g, ''); return /^\d*\.?\d+$|^\d+\.$/.test(s) ? cents(parseFloat(s)) : null; };
+  const bad = (id, text) => { const e = $(id + '-e'), i = $(id); if (e) { e.hidden = !text; e.querySelector('span').textContent = text || ''; } if (i) { text ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); } return !text; };
+
+  const st = ui.state, paid = st === 'already-paid';
+  /* ordered, received, billed, agreed price, billed price */
+  const L = [['Stoneware dinner plate, white', 48, 48, 48, 14.5, 14.5], ['Stoneware bowl, white', 60, 54, 60, 11.2, 11.2], ['Serving platter, large', 12, 12, 12, 34, 38], ['Espresso cups, set of 4', 24, 24, 24, 22, 22]].map(([n, o, r, b, ap, bp]) => { if (st === 'all-match') { r = b; bp = ap; } const s = Math.max(0, b - r), v = cents(s * bp + (b - s) * Math.max(0, bp - ap)); return { n, o, r, b, ap, bp, v, on: v > 0, why: s ? `${s} not delivered` : v ? `${m(cents(bp - ap))} too much each` : '' }; });
+  let done = st === 'claimed'; const tot = () => cents(L.reduce((t, l) => t + (l.on ? l.v : 0), 0) * 1.1), BILL = cents(L.reduce((t, l) => t + l.b * l.bp, 0) * 1.1);
+  function draw() {
+    const bad = L.filter(l => l.v), t = tot(), n = L.filter(l => l.on).length;
+    $('t').textContent = done ? 'Claim DN-0031 is sent' : !bad.length ? 'Order, delivery and bill agree' : `${bad.length} of ${L.length} lines are billed wrongly`;
+    document.querySelector('#w > .head p').textContent = `Marlowe Ceramics, bill MC-7715 for ${M(BILL)}, against order PO-0231`;
+    const box = (l, i, p) => l.v ? `<label class="ui-choice"><input class="ui-check" type="checkbox" data-c="${i}"${l.on ? ' checked' : ''}${done ? ' disabled' : ''} aria-label="Claim ${m(l.v)}, ${l.n}"><span class="ui-choice__text"><span class="ui-num">${p ? 'Claim ' : ''}${m(l.v)}</span><span class="ui-small ui-muted">${l.why}</span></span></label>` : `<span class="ui-muted">${p ? 'All agree' : '–'}</span>`;
+    $('tab').innerHTML = `<thead><tr><th>Item</th><th class="is-num">Ordered</th><th class="is-num">Received</th><th class="is-num">Billed</th><th class="is-num">Agreed price</th><th class="is-num">Billed price</th><th class="cl">Claim</th></tr></thead><tbody>${L.map((l, i) => `<tr><td>${l.n}</td><td class="is-num">${l.o}</td><td class="is-num${l.r < l.b ? ' off' : ''}">${l.r}</td><td class="is-num">${l.b}</td><td class="is-num">${m(l.ap)}</td><td class="is-num${l.bp > l.ap ? ' off' : ''}">${m(l.bp)}</td><td class="cl">${box(l, i)}</td></tr>`).join('')}</tbody>`;
+    $('cards').innerHTML = L.map((l, i) => `<li><b>${l.n}</b><dl><div><dt>Received</dt><dd class="ui-num${l.r < l.b ? ' off' : ''}">${l.r}</dd></div><div><dt>Billed</dt><dd class="ui-num">${l.b}</dd></div><div><dt>Price</dt><dd class="ui-num${l.bp > l.ap ? ' off' : ''}">${m(l.bp)}</dd></div></dl>${l.v ? box(l, i, 1) : ''}</li>`).join('');
+    foot(); }
+  function foot() { const bad = L.filter(l => l.v), t = tot(), n = L.filter(l => l.on).length; const g = $('go'); g.hidden = done;
+    $('sum').textContent = done ? (paid ? M(t) + ' to come back' : M(cents(BILL - t)) + ' to pay on 16 January') : !bad.length ? M(BILL) + ' to pay' : n ? 'Claim ' + M(t) : 'Nothing claimed';
+    $('sub').textContent = done ? (paid ? 'Marlowe has to send it, or a credit note' : M(t) + ' is on hold until Marlowe answers') : !bad.length ? 'Due 16 January' : paid ? 'The bill was paid on 21 December' : n ? `and pay ${M(cents(BILL - t))}, both with tax` : `Pay the full ${M(BILL)}`;
+    g.textContent = !bad.length ? 'Approve bill' : !n ? 'Approve as billed' : paid ? 'Send claim' : 'Send claim, approve the rest'; }
+  $('w').addEventListener('change', e => { const i = e.target.dataset.c; if (i == null) return; L[i].on = e.target.checked; document.querySelectorAll(`[data-c="${i}"]`).forEach(x => x.checked = L[i].on); foot(); });
+  $('go').onclick = () => { const n = L.filter(l => l.on).length; if (!n) { const g = $('go'); g.className = 'ui-btn ui-btn--lg ui-btn--done'; g.innerHTML = ic('check') + 'Approved'; g.setAttribute('aria-disabled', 'true'); ui.toast('Bill MC-7715 approved for ' + M(BILL), { kind: 'good', action: 'Undo', onAction: reset }); return; } done = true; draw(); $('t').focus(); ui.toast('Debit note DN-0031 sent to Marlowe Ceramics', { kind: 'good', action: 'Undo', ms: 10000, onAction: reset }); };
+  function reset() { done = false; const g = $('go'); g.className = 'ui-btn ui-btn--primary ui-btn--lg'; g.removeAttribute('aria-disabled'); draw(); }
+  draw();
+</script>
+</body>
+</html>

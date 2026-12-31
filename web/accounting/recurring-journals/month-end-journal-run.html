@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Month-end journal run</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl { margin: 0; } ul.plain, ol.plain { padding: 0; list-style: none; }
+  h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .wrap[hidden] { display: none; }
+  .head { display: grid; gap: 4px; min-width: 0; } .head h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; overflow-wrap: anywhere; } .head p { color: var(--text-muted); }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4); } .top > .head { flex: 1 1 300px; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); min-width: 0; } .part[hidden] { display: none; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); } .r { text-align: right; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+  .foot { position: sticky; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-5); padding: var(--sp-4) 0; border-top: 1px solid var(--line-press); background: var(--surface); } .foot[hidden] { display: none; } .foot > div { min-width: 0; }
+  html:has(.foot) { --bar-bottom: 92px; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .head h1 { font-size: 22px; line-height: 28px; } .foot { padding: var(--sp-3) 0; } }
+  @media (max-width: 640px) { .foot > .ui-btn, .foot > .acts { flex: 1 1 100%; } .foot .acts .ui-btn { flex: 1 1 auto; } html:has(.foot) { --bar-bottom: 132px; } }
+
+  .wrap { max-width: 960px; } .rows { display: grid; } .g { display: flex; align-items: baseline; gap: 8px; padding: 0 0 8px; } .g .ui-muted { font-size: var(--fs-13); }
+  .rw { display: grid; grid-template-columns: 24px minmax(0, 1fr) 120px 150px 36px; gap: 12px; align-items: center; min-height: 60px; padding: 8px 0; border-top: 1px solid var(--line); } .rw > .ui-num { text-align: right; } .rw .amt { padding-right: 12px; } .rw .pv { color: var(--text-muted); font-size: var(--fs-13); }
+  .rw p { grid-column: 2 / -1; font-size: var(--fs-13); line-height: 18px; } .off .ui-two > span { color: var(--text-muted); text-decoration: line-through; } .rw svg { flex: none; }
+  .box + .box { margin-top: 12px; }
+  @media (max-width: 640px) { .ac.ac { display: none; } .rw { grid-template-columns: 20px minmax(0, 1fr) 116px 40px; gap: 8px; } .rw .pv { grid-column: 2 / 3; grid-row: 2; text-align: left; margin-top: -8px; } .rw > .ui-num.pv { text-align: left; } .rw p { grid-row: 3; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><h1 id="t" tabindex="-1"></h1><p id="lead"></p></header>
+  <div class="part" id="l" style="gap:28px"></div>
+  <div class="foot" id="ft"><span id="rest" class="ui-small ui-muted" role="status"></span><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="mn" popover><div class="ui-menu__label" id="mn-l"></div><button class="ui-menu__item" id="m-skip"><i data-ui-icon="x"></i><span></span></button><button class="ui-menu__item" id="m-see"><i data-ui-icon="list"></i><span>See the lines</span></button></div>
+<dialog class="ui-dialog" id="see" aria-labelledby="see-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="see-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="see-b"></div></dialog>
+<script>
+/* Fernhill Homewares, an invented shop, closes December 2026. Every option of this type books entries of the same month and business. */
+  const $ = id => document.getElementById(id), esc = ui.escape, D = ui.date, ic = (n, s) => ui.icon(n, s);
+  const m = n => ui.money(n, ''), M = n => ui.money(n), cents = n => Math.round(n * 100) / 100;
+  const num = v => { const s = String(v).replace(/[$,\s]/g, ''); return /^\d*\.?\d+$|^\d+\.$/.test(s) ? cents(parseFloat(s)) : null; };
+  const bad = (id, text) => { const e = $(id + '-e'), i = $(id); if (e) { e.hidden = !text; e.querySelector('span').textContent = text || ''; } if (i) { text ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); } return !text; };
+
+  const st = ui.state;
+  let R = [
+    { n: 'Wages owed at month end', d: '6-2100 Wages', c: '2-1200 Wages payable', p: 3705, ask: true },
+    { n: 'Broken and lost stock', d: '5-1300 Stock written off', c: '1-1300 Stock on hand', p: 214.6, ask: true },
+    { n: 'Shop rent', d: '6-1300 Rent', c: '1-1400 Prepayments', p: 3200, v: 3200 },
+    { n: 'Depreciation of shop fittings', d: '6-1700 Depreciation', c: '1-2190 Accumulated depreciation', p: 585, v: 585 },
+    { n: 'Business insurance', d: '6-1200 Insurance', c: '1-1400 Prepayments', p: 400, v: 400 },
+    { n: 'Van loan interest', d: '6-1900 Loan interest', c: '2-2100 Van loan', p: 187.6, v: 183.1, why: 'Worked out from the balance' } ];
+  if (st === 'ready') { R[0].v = 3180; R[1].v = 96.4; } if (st === 'problem') R[4].err = '6-1200 Insurance was archived on 12 December.'; if (st === 'nothing-due') R = [];
+  let done = st === 'posted' ? 6 : 0, cur = 0, P = []; if (done) { R[0].v = 3180; R[1].v = 96.4; }
+  const ok = r => !r.off && !r.err && r.v > 0, wait = r => !r.off && r.ask && !(r.v > 0), tot = () => cents(R.filter(ok).reduce((t, r) => t + r.v, 0));
+  function row(r) { const i = R.indexOf(r), mark = r.off ? ic('minus') : r.err ? `<span class="bad">${ic('alert')}</span>` : ic(r.v > 0 ? 'check' : 'edit');
+    return `<div class="rw${r.off ? ' off' : ''}" data-r="${i}"><span class="mk">${mark}</span><span class="ui-two ui-two--wrap"><span>${esc(r.n)}</span><small${r.why ? '' : ' class="ac"'}>${r.why || r.d.slice(7) + ', from ' + r.c.slice(7)}</small></span><span class="ui-num pv">Nov ${m(r.p)}</span>${r.ask && !r.off && !done ? `<input class="ui-input ui-input--num" inputmode="decimal" id="a${i}" data-a="${i}" aria-label="December amount, ${esc(r.n)}" value="${r.v ? m(r.v) : ''}" placeholder="Amount">` : `<span class="ui-num amt">${r.off ? 'Skipped' : m(r.v)}</span>`}${done ? '<span></span>' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="mn" data-ui-align="end" data-m="${i}" aria-label="More for ${esc(r.n)}">${ic('more')}</button>`}${r.err ? `<p class="bad">${r.err} <button class="ui-link" data-fix="${i}" type="button">Use 6-1210 Insurance, business</button></p>` : ''}${r.ask ? `<p class="warn" data-odd="${i}" hidden></p>` : ''}</div>`; }
+  const grp = (h, s, l) => l.length ? `<section aria-label="${h}"><div class="g"><h2 class="h">${h}</h2><span class="ui-muted">${s}</span></div><div class="rows">${l.map(row).join('')}</div></section>` : '';
+  function draw() {
+    if (!R.length) { $('t').textContent = 'December journals'; $('lead').textContent = ''; $('ft').hidden = true; $('l').innerHTML = `<div class="ui-empty">${ui.art('calendar')}<h3>Nothing repeats in December</h3><p>Set a journal to repeat, and it turns up here at the end of each month.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="bring">Bring back last month’s journals</button></div></div>`; $('bring').onclick = () => location.search = ''; return; }
+    $('t').textContent = done ? `${done} December ${done === 1 ? 'journal' : 'journals'} posted` : 'December journals'; $('lead').textContent = done ? 'All on 31 December. They come back for January, with the same accounts.' : 'They come back every month. Type what changed, then post them together.'; $('ft').hidden = !!done;
+    $('l').innerHTML = done ? grp('Posted', '31 December 2026', R) + '<div><button class="ui-btn" id="un">Undo all</button></div>' : grp('Needs an amount', 'different every month', R.filter(r => r.ask)) + grp('Same as set', 'nothing to do', R.filter(r => !r.ask));
+    R.forEach((r, i) => odd(i)); foot(); if ($('un')) $('un').onclick = back;
+  }
+  const back = () => { done = 0; draw(); $('t').focus(); };
+  function odd(i) { const e = document.querySelector(`[data-odd="${i}"]`), r = R[i]; if (!e) return; const far = r.v && !r.off && !done && (r.v > r.p * 3 || r.v < r.p / 3); e.hidden = !far; e.textContent = far ? `Far from November, ${m(r.p)}. Is a digit or the decimal point wrong?` : ''; }
+  function foot() { const a = R.filter(ok).length, w = R.filter(wait).length, e = R.filter(r => r.err && !r.off).length; $('go').textContent = a ? `Post ${a} ${a === 1 ? 'journal' : 'journals'}, ${M(tot())}` : 'Post journals'; $('go').disabled = !a; $('rest').textContent = [w && `${w} still ${w === 1 ? 'needs' : 'need'} an amount`, e && `${e} has a problem`].filter(Boolean).join(', ') || 'All ready'; }
+  $('l').addEventListener('input', e => { const i = e.target.dataset.a; if (i == null) return; R[i].v = num(e.target.value) || 0; e.target.removeAttribute('aria-invalid'); document.querySelector(`[data-r="${i}"] .mk`).innerHTML = ic(R[i].v ? 'check' : 'edit'); foot(); });
+  $('l').addEventListener('change', e => { const i = e.target.dataset.a; if (i == null) return; if (R[i].v) ui.write(e.target, m(R[i].v)); else if (e.target.value.trim()) e.target.setAttribute('aria-invalid', 'true'); setTimeout(() => odd(i), 220); /* later, so that a button being pressed does not move away */ });
+  $('l').addEventListener('keydown', e => { if (e.key !== 'Enter' || e.target.dataset.a == null) return; e.preventDefault(); const a = [...document.querySelectorAll('[data-a]')]; (a[a.indexOf(e.target) + 1] || $('go')).focus(); });
+  $('l').addEventListener('click', e => { const b = e.target.closest('[data-m]'), f = e.target.closest('[data-fix]'); if (b) { cur = +b.dataset.m; const r = R[cur]; $('mn-l').textContent = r.n; $('m-skip').querySelector('span').textContent = r.off ? 'Post it in December after all' : 'Skip in December'; } if (f) { const r = R[f.dataset.fix]; r.err = ''; r.d = '6-1210 Insurance, business'; draw(); $('go').focus(); ui.say('Account replaced'); } });
+  $('m-skip').onclick = () => { ui.hide($('mn')); R[cur].off = !R[cur].off; draw(); document.querySelector(`[data-m="${cur}"]`).focus(); };
+  $('m-see').onclick = () => { ui.hide($('mn')); const r = R[cur], v = r.v ? m(r.v) : '–'; $('see-t').textContent = r.n; $('see-b').innerHTML = `<table class="ui-table ui-table--compact"><thead><tr><th>Account</th><th class="is-num">Debit</th><th class="is-num">Credit</th></tr></thead><tbody><tr><td>${r.d}</td><td class="is-num">${v}</td><td></td></tr><tr><td>${r.c}</td><td></td><td class="is-num">${v}</td></tr></tbody></table>`; ui.open('see', document.querySelector(`[data-m="${cur}"]`)); };
+  $('go').onclick = () => { const was = [R.map(r => ({ ...r })), P], t = tot(), ready = R.filter(ok), rest = R.filter(r => !ok(r)), undo = () => { [R, P] = was; done = 0; draw(); $('t').focus(); };
+    P = [...P, ...ready]; if (rest.every(r => r.off)) { done = P.length; R = [...P, ...rest]; P = []; } else R = rest; draw(); (done ? $('t') : document.querySelector('[data-a]') || $('t')).focus();
+    ui.toast(`${ready.length} posted, ${M(t)}`, { kind: 'good', action: 'Undo', ms: 10000, onAction: undo }); };
+  draw();
+</script>
+</body>
+</html>

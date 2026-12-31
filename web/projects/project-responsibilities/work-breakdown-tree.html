@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work breakdown structure as a tree chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; } ul, ol { margin: 0; padding: 0; list-style: none; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; } h1:focus, h2:focus { outline: 0; }
+  .muted { color: var(--text-muted); } .late { color: var(--bad); }
+  .ui-page { max-width: 1360px; margin-inline: auto; padding-bottom: 120px; gap: var(--sp-6); }
+  .b { display: grid; gap: 2px; width: 100%; min-height: 60px; align-content: center; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; } .b:hover { background: var(--wash-1); } .b b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .b small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-variant-numeric: tabular-nums; } .b[aria-expanded="true"]:not(.b--0) { border-color: var(--accent); }
+  .b--0 { width: 300px; margin-inline: auto; background: var(--primary); border-color: var(--primary); color: var(--on-primary); text-align: center; } .b--0:hover { background: var(--primary); } .b--0 b { font-size: var(--fs-16); line-height: 24px; } .b--0 small { color: inherit; }
+  .b--1 { background: color-mix(in oklab, var(--accent) 14%, var(--surface)); border-color: color-mix(in oklab, var(--accent) 45%, var(--surface)); } .b--1:hover { background: color-mix(in oklab, var(--accent) 20%, var(--surface)); } .b--1 small { color: var(--text); }
+  .tree { --w: 1.5px; --c: var(--line-field); } .cols { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding-top: 24px; position: relative; } .cols::before { content: ""; position: absolute; top: 0; left: 50%; height: 12px; border-left: var(--w) solid var(--c); }
+  .col { position: relative; padding: 12px var(--sp-2) 0; margin-top: -12px; } .col::before { content: ""; position: absolute; top: 0; left: 50%; height: 12px; border-left: var(--w) solid var(--c); } .col::after { content: ""; position: absolute; top: 0; left: 0; right: 0; border-top: var(--w) solid var(--c); } .col:first-child::after { left: 50%; } .col:last-child::after { right: 50%; } .col:only-child::after { display: none; }
+  .kids { margin-left: var(--sp-3); } .kids > li { position: relative; padding: var(--sp-2) 0 0 var(--sp-4); } .kids > li::before { content: ""; position: absolute; left: 0; top: 0; height: 100%; border-left: var(--w) solid var(--c); } .kids > li:last-child::before { height: 38px; } .kids > li::after { content: ""; position: absolute; left: 0; top: 38px; width: var(--sp-4); border-top: var(--w) solid var(--c); }
+  .kids .kids .b { min-height: 40px; padding-block: var(--sp-1); } .kids .kids .b b { font-weight: var(--fw-regular); } .kids .kids > li:last-child::before { height: 28px; } .kids .kids > li::after { top: 28px; }
+  .drill { display: none; } .pop { width: 300px; display: grid; gap: var(--sp-4); }
+  @media (max-width: 640px) { .pop { width: 100%; } }
+  @media (max-width: 860px) { .tree, #lv { display: none; } .drill { display: grid; gap: var(--sp-3); } .drill .kids { margin-left: var(--sp-4); } .drill .kids li { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 4px; } .drill .b { min-height: 60px; } .drill .b--0 { width: 100%; text-align: left; } .drill .kids > li:last-child::before { height: 38px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>What the office move is made of</h1></div>
+    <div class="ui-pagehead__actions"><span class="ui-segment" role="group" aria-label="Levels to show" id="lv"><button type="button" aria-pressed="false" data-value="2">2 levels</button><button type="button" aria-pressed="false" data-value="3">3 levels</button><button type="button" aria-pressed="false" data-value="9">All</button></span></div></header>
+  <div class="tree" id="tree"></div><div class="drill" id="drill"></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-label="Part"><form class="pop" id="pf" novalidate>
+  <div class="ui-field"><label class="ui-label" for="p-t" id="p-no">Part</label><input class="ui-input" id="p-t"></div>
+  <div class="ui-field"><label class="ui-label" for="p-w">Who answers for it</label><span class="ui-select"><select id="p-w"></select></span></div>
+  <div class="ui-field" id="p-df"><label class="ui-label" for="p-d">Days of work</label><input class="ui-input ui-input--num" id="p-d" inputmode="decimal"></div><p class="ui-help" id="p-s"></p>
+  <button class="ui-btn ui-btn--primary" id="p-ok">Done</button><button class="ui-btn" type="button" id="p-add"><i data-ui-icon="plus"></i>Split into parts</button><button class="ui-btn ui-btn--danger-quiet" type="button" id="p-del">Delete</button></form></div>
+<script>
+{
+  /* ---- the same project in every option of this type: moving the office on Friday 26 February 2027 ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], $id = (s) => document.getElementById(s);
+  const { icon, toast } = ui, h = ui.escape, many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  const TEAM = { hannah: ['Hannah Reid', 'HR', 1, 'Project lead'], marcus: ['Marcus Bell', 'MB', 2, 'IT'], grace: ['Grace Lin', 'GL', 4, 'Finance'], daniel: ['Daniel Okafor', 'DO', 3, 'Facilities'], priya: ['Priya Nair', 'PN', 5, 'People'] };
+  const face = (p, size = 'xs') => (p ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[p][2]}" aria-hidden="true">${TEAM[p][1]}</span>` : `<span class="ui-avatar ui-avatar--${size} ui-avatar--none" aria-hidden="true">${icon('user', 'sm')}</span>`);
+  const first = (p) => TEAM[p][0].split(' ')[0];
+  /* a part: name, who, days, cost in dollars, parts below. Only the lowest parts hold days and cost; the rest is added up */
+  const n = (t, who = '', days = 0, cost = 0, kids = []) => ({ id: `n${++uid}`, t, who, days, cost, kids, open: true }); let uid = 0;
+  const g = (t, who, ...kids) => n(t, who, 0, 0, kids);
+  const ROOT = g('Office move', 'hannah',
+    g('New office', 'daniel', g('Lease', 'grace', n('Contract checked', 'grace', 2, 1800), n('Start date agreed', 'hannah', 1)), g('Room plan', 'daniel', n('Rooms measured', 'daniel', 1), n('Seating plan', 'priya', 3), n('Teams asked', 'priya', 2)), g('Furniture', 'daniel', n('Desks and chairs chosen', 'daniel', 2), n('Furniture delivered', 'daniel', 1, 24600))),
+    g('IT and phones', 'marcus', g('Internet', 'marcus', n('Line ordered', 'marcus', 1, 900), n('Cables laid', 'daniel', 3, 5200), n('Connection tested', 'marcus', 1)), g('Servers', 'marcus', n('Everything backed up', 'marcus', 1), n('Servers moved', 'marcus', 2, 1400)), n('Meeting room screens', 'marcus', 3, 6300)),
+    g('Moving day', 'daniel', n('Movers booked', 'daniel', 2, 7800), n('Desks packed and labelled', 'priya', 4, 350), g('Old office handed back', 'daniel', n('Repairs', 'daniel', 3, 2100), n('Cleaning', '', 1, 640), n('Keys returned', 'hannah', 1))),
+    g('Telling people', 'priya', n('Staff told', 'priya', 2), g('New address', 'grace', n('List of who has our address', 'grace', 2), n('Letter to customers and suppliers', 'grace', 1, 280), n('Website and invoices', 'marcus', 1))));
+  const sum = (x, k) => (x.kids.length ? x.kids.reduce((a, c) => a + sum(c, k), 0) : x[k]);
+  const walk = (x, f, no = '', up = null, i = 0) => { f(x, no, up, i); x.kids.forEach((c, j) => walk(c, f, no ? `${no}.${j + 1}` : `${j + 1}`, x, j)); };
+  const find = (id) => { let r = null; walk(ROOT, (x, no, up, i) => { if (x.id === id) r = { x, no, up, i }; }); return r; };
+  const cash = (v) => (v ? `$${v.toLocaleString('en-AU')}` : '');
+  let editing = '', depth = ui.state === 'all-levels' ? 9 : 3, sel = '', here = ROOT.id;
+  if (ui.state === 'start') ROOT.kids = [];
+  if (ui.state === 'missing') { find(ROOT.kids[1].id).x.kids[2].days = 0; ROOT.kids[2].kids[0].who = ''; }
+  const box = (x, no, lv, hide) => `<button type="button" class="b b--${lv}" data-n="${x.id}" data-ui-popover="pop" aria-expanded="false" tabindex="${x.id === (sel || ROOT.id) ? 0 : -1}"><b>${no ? `${no} ` : ''}${h(x.t)}</b><small>${!x.kids.length && lv && !x.days ? '<span class="late">No days yet</span>' : many(sum(x, 'days'), 'day')}${lv === 0 ? ' of work' : x.who ? `, ${first(x.who)}` : ', <span class="late">nobody yet</span>'}${hide ? `, ${many(x.kids.length, 'part')}` : ''}</small></button>`;
+  const kids = (x, no, lv) => (x.kids.length && lv < depth ? `<ul class="kids">${x.kids.map((c, i) => `<li>${box(c, `${no}.${i + 1}`, lv + 1 > 2 ? 3 : 2, lv + 1 >= depth && c.kids.length)}${kids(c, `${no}.${i + 1}`, lv + 1)}</li>`).join('')}</ul>` : '');
+  function draw(focus) {
+    /* the root counts as level 1, so "3 levels" shows two below it */
+    $id('tree').innerHTML = `${box(ROOT, '', 0)}${ROOT.kids.length ? `<div class="cols">${ROOT.kids.map((c, i) => `<div class="col">${box(c, `${i + 1}`, 1, depth <= 2 && c.kids.length)}${depth > 2 ? kids(c, `${i + 1}`, 2) : ''}</div>`).join('')}</div>` : '<div class="ui-empty"><h3>Start with 3 to 6 large parts</h3><p>Name what will be there at the end, not what you do: “Lease”, not “Read the lease”.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-first>Add the first part</button></div></div>'}`;
+    const f = find(here) || find(here = ROOT.id), lv = f.no ? f.no.split('.').length : 0;
+    $id('drill').innerHTML = `${f.up ? `<button class="ui-btn ui-btn--ghost" style="justify-self:start" data-go="${f.up.id}">${icon('arrow-left')}${h(f.up.t)}</button>` : ''}<div>${box(f.x, f.no, lv > 1 ? 2 : lv)}<ul class="kids">${f.x.kids.map((c, i) => `<li>${box(c, f.no ? `${f.no}.${i + 1}` : `${i + 1}`, lv ? 2 : 1)}${c.kids.length ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" style="height:60px" data-go="${c.id}" aria-label="Open the parts of ${h(c.t)}">${icon('chevron-right')}</button>` : ''}</li>`).join('')}</ul></div>${f.x.kids.length ? '' : `<button class="ui-btn" data-addto="${f.x.id}">${icon('plus')}Add a part</button>`}`;
+    for (const b of $$('#lv button')) b.setAttribute('aria-pressed', String(+b.dataset.value === depth));
+    if (focus) at(focus)?.focus();
+  }
+  const at = (id) => $$(`[data-n="${id}"]`).find((b) => b.offsetParent);
+  function fill() { editing = sel; const { x, no, up } = find(sel); $id('p-no').textContent = no ? `Part ${no}` : 'Project'; $id('p-t').value = x.t; $id('p-w').innerHTML = `<option value="">Nobody yet</option>${Object.keys(TEAM).map((k) => `<option value="${k}" ${x.who === k ? 'selected' : ''}>${TEAM[k][0]}</option>`).join('')}`; $id('p-df').hidden = !!x.kids.length; $id('p-d').value = x.days || ''; $id('p-d').removeAttribute('aria-invalid'); $id('p-s').textContent = x.kids.length ? `${many(sum(x, 'days'), 'day')}, added up from ${many(x.kids.length, 'part')} below` : x.days > 10 ? 'More than 10 days. Split it, so you can see how far it is.' : ''; $id('p-add').lastChild.textContent = x.kids.length ? 'Add a part below' : 'Split into parts'; $id('p-del').hidden = !up; }
+  const save = () => { const f = find(sel); if (!f) return true; const d = $id('p-d').value.trim().replace(',', '.'); if (!f.x.kids.length && d && !(+d >= 0)) { $id('p-d').setAttribute('aria-invalid', 'true'); $id('p-s').textContent = 'Write a number, such as 2 or 0.5'; $id('p-d').focus(); return false; } f.x.t = $id('p-t').value.trim() || f.x.t; f.x.who = $id('p-w').value; if (!f.x.kids.length) f.x.days = +d || 0; return true; };
+  function add(id) { const { x, no } = find(id), lv = no ? no.split('.').length : 0, c = n('New part', x.who && lv ? x.who : ''); if (!x.kids.length) { c.days = x.days; x.days = 0; } x.kids.push(c); if (lv + 2 > depth) depth = 9; here = innerWidth <= 860 ? x.id : here; sel = c.id; draw(); const b = at(c.id); b.scrollIntoView({ block: 'nearest' }); b.click(); $id('p-t').select(); }
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (b) { sel = b.dataset.n; fill(); } }, true);
+  $id('pf').addEventListener('submit', (e) => { e.preventDefault(); if (!save()) return; editing = ''; ui.hide($id('pop')); draw(sel); });
+  $id('p-add').onclick = () => { if (!save()) return; const id = sel; editing = ''; ui.hide($id('pop')); add(id); };
+  $id('p-del').onclick = () => { const { x, up, i } = find(sel); editing = ''; ui.hide($id('pop')); up.kids.splice(i, 1); sel = up.id; draw(up.id); toast(`${x.t} deleted${x.kids.length ? `, with ${many(x.kids.length, 'part')}` : ''}`, { action: 'Undo', onAction() { up.kids.splice(i, 0, x); sel = x.id; draw(x.id); } }); };
+  $id('pop').addEventListener('toggle', (e) => { if (e.newState === 'closed' && editing && editing === sel && find(sel)) { editing = ''; const s = JSON.stringify(ROOT); if (save() && s !== JSON.stringify(ROOT)) draw(); } });
+  document.addEventListener('click', (e) => { const go = e.target.closest('[data-go]'), a = e.target.closest('[data-addto]'); if (e.target.closest('[data-first]')) add(ROOT.id); if (a) add(a.dataset.addto); if (go) { here = go.dataset.go; draw(); at(here).focus(); scrollTo(0, 0); } });
+  $id('lv').addEventListener('ui:change', (e) => { depth = +e.detail.value; draw(); });
+  $id('tree').addEventListener('keydown', (e) => {
+    const b = e.target.closest('[data-n]'); if (!b) return; const f = find(b.dataset.n), lv = f.no ? f.no.split('.').length : 0, sib = f.up?.kids ?? [];
+    const flat = $$('#tree [data-n]').map((x) => x.dataset.n), col = b.closest('.col'), inCol = col ? $$('[data-n]', col).map((x) => x.dataset.n) : [];
+    const to = { ArrowDown: lv ? inCol[inCol.indexOf(f.x.id) + 1] : ROOT.kids[0]?.id, ArrowUp: lv < 2 ? f.up?.id : inCol[inCol.indexOf(f.x.id) - 1], ArrowRight: lv === 1 ? sib[f.i + 1]?.id : lv ? ROOT.kids[+f.no.split('.')[0]]?.id : '', ArrowLeft: lv === 1 ? sib[f.i - 1]?.id : lv ? ROOT.kids[+f.no.split('.')[0] - 2]?.id : '', Home: flat[0], End: flat.at(-1) }[e.key];
+    if (e.key.startsWith('Arrow') || e.key === 'Home' || e.key === 'End') { e.preventDefault(); if (to) { b.tabIndex = -1; const t = at(to); t.tabIndex = 0; t.focus(); } }
+    if (e.key === '+' ) { e.preventDefault(); add(f.x.id); }
+    if (e.key === 'Delete' && f.up) { e.preventDefault(); sel = f.x.id; $id('p-del').click(); }
+  });
+  draw();
+}
+</script>
+</body>
+</html>

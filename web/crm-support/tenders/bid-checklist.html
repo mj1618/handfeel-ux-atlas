@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bid checklist with a deadline, then send</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+main { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); box-sizing: border-box; }
+main > *, .two > * { min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; margin-top: var(--sp-6); }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.lead { color: var(--text-muted); margin-top: 4px; max-width: 62ch; text-wrap: pretty; }
+.foot { margin-top: var(--sp-8); }
+.gap { display: grid; gap: var(--sp-4); } .gap > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.done { display: grid; gap: var(--sp-3); justify-items: start; max-width: 560px; } .done > .ui-icon { width: 32px; height: 32px; color: var(--good); }
+.num { font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 760px) { main { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .two { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.when { font-variant-numeric: tabular-nums; } .when small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .when .is-soon { color: var(--warn); }
+.btnrow { border: 0; background: none; padding: 2px 0; margin: -2px 0; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .btnrow:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* ---- this option ---- */
+main { max-width: 760px; }
+.top { display: grid; gap: var(--sp-1); } .top .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .top .is-soon { color: var(--warn); }
+.ls { border-top: 1px solid var(--line); } .ls li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 14px; align-items: center; padding: 12px 0; min-height: 40px; border-bottom: 1px solid var(--line); } .ls li > .ui-icon { color: var(--good); align-self: start; margin-top: 1px; } .ls .ring { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--line-field); box-sizing: border-box; align-self: start; margin-top: 1px; } .ls b { font-weight: var(--fw-medium); } .ls small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.sec { margin-top: var(--sp-6); } .sec h2 { margin-bottom: var(--sp-2); }
+.send { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); margin-top: var(--sp-6); padding: 14px 0; border-top: 1px solid var(--line-press); background: var(--surface); } .send b { font-variant-numeric: tabular-nums; }
+main { padding-bottom: 0; } html { scroll-padding-bottom: 90px; }
+.pick { border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: hidden; } .pick button { display: flex; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; align-items: center; padding: 8px 12px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .pick li + li button { border-top: 1px solid var(--line); } .pick button:hover { background: var(--wash-1); } .pick button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (max-width: 760px) { .top .big { font-size: 28px; line-height: 36px; } .send .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main id="m"></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ed"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ed-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><form id="ef" novalidate style="display:contents"><div class="ui-dialog__body gap" id="ed-b"></div><div class="ui-dialog__foot" id="ed-f"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save price</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="sd"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Send this bid?</h2></div><div class="ui-dialog__body gap"><dl class="ui-dl ui-dl--start"><dt>To</dt><dd>Merrick City Council</dd><dt>For</dt><dd>Lot 1, libraries<br>Lot 2, community centres</dd><dt>Price</dt><dd class="num" id="sd-p"></dd></dl><p class="quiet">You can change it until it closes. The buyer opens all bids after that.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not yet</button><button class="ui-btn ui-btn--primary" id="sd-go">Send bid</button></div></dialog>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), D = ui.date, st = ui.state, esc = ui.escape, NOW = D.today();
+const M = (n) => ui.money(n).replace('.00', ''), big = (n) => n >= 1e6 ? `$${(n / 1e6).toFixed(1).replace('.0', '')} million` : M(n);
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const left = (iso) => Math.round((D.fromIso(iso) - NOW) / 864e5), inDays = (iso) => { const n = left(iso); return n < 0 ? 'Closed' : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `In ${n} days`; };
+/* the tender in every option */
+const TENDER = { title: 'Cleaning of libraries, community centres and pools', buyer: 'Merrick City Council', closes: '2027-01-14', at: '2:00 pm' };
+/* ---- this option ---- */
+/* id, name, where it counts, kind, value when ready, note while it is missing */
+let I = [['p2', 'Price for lot 2', 'Lot 2, community centres', 'price', '', 'The buyer expects about $510,000'], ['ref', 'Second reference', 'Whole bid', 'file', '', 'Imogen asked Port Merrick Library Trust on 22 Dec'], ['dec', 'Signed declaration', 'Whole bid', 'file', '', 'Must be signed by a director'], ['ins', 'Insurance certificate', 'Whole bid', 'file', 'Insurance 2027.pdf'], ['ans', 'Answers to 8 questions', 'Whole bid', 'file', 'Answers, final.docx'], ['r1', 'First reference', 'Whole bid', 'file', 'Eastvale Health Service.pdf'], ['p1', 'Price for lot 1', 'Lot 1, libraries', 'price', '398400'], ['s1', 'Staff plan for lot 1', 'Lot 1, libraries', 'file', 'Staff plan libraries.xlsx'], ['s2', 'Staff plan for lot 2', 'Lot 2, community centres', 'file', 'Staff plan centres.xlsx']].map((a) => ({ id: a[0], name: a[1], where: a[2], kind: a[3], v: a[4], note: a[5] }));
+const FILES = { ref: ['Reference Port Merrick.pdf', 'Reference Lowan Shire.pdf'], dec: ['Declaration, signed.pdf', 'Declaration, empty.pdf'], ins: ['Insurance 2027.pdf'], ans: ['Answers, final.docx'], r1: ['Eastvale Health Service.pdf'], s1: ['Staff plan libraries.xlsx'], s2: ['Staff plan centres.xlsx'] };
+let sent = st === 'sent', cur; const late = st === 'closed', soon = st === 'last-hours', of = (id) => I.find((i) => i.id === id); if (st === 'ready' || sent) { of('p2').v = '486900'; of('ref').v = FILES.ref[0]; of('dec').v = FILES.dec[0]; }
+const price = () => Number(of('p1').v || 0) + Number(of('p2').v || 0), val = (i) => i.kind === 'price' ? M(Number(i.v)) : i.v;
+const row = (i) => `<li id="i-${i.id}">${i.v ? ui.icon('check') : '<span class="ring"></span>'}<span><b>${i.name}</b><small>${i.v ? esc(val(i)) : i.note}</small></span>${late ? '' : i.v ? `<button class="ui-btn ui-btn--ghost" data-e="${i.id}" aria-label="Change ${i.name.toLowerCase()}">Change</button>` : `<button class="ui-btn" data-e="${i.id}" aria-label="Add ${i.name.toLowerCase()}">${i.kind === 'price' ? 'Enter price' : 'Add file'}</button>`}</li>`;
+function draw(focus) { const need = I.filter((i) => !i.v), ok = I.filter((i) => i.v), dl = `${day(TENDER.closes)}, ${TENDER.at}`;
+  const head = late ? ['Too late: this bid was not sent', 'It closed today at 2:00 pm with 3 things missing.'] : need.length ? [`${need.length} thing${need.length > 1 ? 's' : ''} missing`, ''] : ['Ready to send', ''];
+  $('m').innerHTML = `<div class="top"><p class="quiet">Bid to ${TENDER.buyer}: ${TENDER.title.toLowerCase()}, lots 1 and 2</p><h1 class="big" tabindex="-1" id="t">${head[0]}</h1><p${soon ? ' class="is-soon"' : ''}>${head[1] || (soon ? 'Closes today at 2:00 pm, in 1 hour 40 minutes' : `Closes ${dl}, ${inDays(TENDER.closes).toLowerCase()}`)}</p></div>
+    ${need.length ? `<section class="sec"><h2 class="h2">${late ? 'Was missing' : 'Still to do'}</h2><ul class="ls">${need.map(row).join('')}</ul></section>` : ''}<section class="sec"><h2 class="h2">Ready</h2><ul class="ls">${ok.map(row).join('')}</ul></section>
+    <div class="send"><span>${late ? 'Your work is kept. Use it for the next tender.' : of('p2').v ? `<b>${M(price())}</b> for both lots` : `<b>${M(price())}</b> for lot 1, lot 2 has no price yet`}</span><button class="ui-btn ui-btn--lg${need.length && !late ? '' : ' ui-btn--primary'}" id="go">${late ? 'See open tenders' : 'Send bid'}</button></div>`;
+  if (focus) $(focus)?.focus(); $('go').addEventListener('click', () => { if (late) return ui.toast('The list of open tenders opens here'); if (need.length) { const b = document.querySelector(`[data-e="${need[0].id}"]`); b.focus(); b.scrollIntoView({ block: 'center' }); return ui.toast(`${need.length === 1 ? 'One thing is' : `${need.length} things are`} missing. First: ${need[0].name.toLowerCase()}.`, { kind: 'warn' }); } $('sd-p').textContent = M(price()); ui.open('sd'); }); }
+function receipt(by) { $('m').innerHTML = `<div class="gap" id="ok" style="max-width:560px;padding-bottom:48px"><div class="done">${ui.icon('check-circle')}<h1 class="h1" tabindex="-1" id="ok-t">Your bid is with Merrick City Council</h1></div><dl class="ui-dl ui-dl--start"><dt>Sent</dt><dd>Mon 28 Dec, 2:10 pm, by Imogen Kerr</dd><dt>Receipt</dt><dd>MCC-118-0417 <button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="MCC-118-0417">Copy</button></dd><dt>Price</dt><dd class="num">${M(price())}</dd><dt>Decision</dt><dd>Around Fri 12 Feb</dd></dl><p class="quiet">Until Thu 14 Jan, 2:00 pm you can change it. The one sent last counts.</p><div class="acts"><button class="ui-btn" id="ch">Change the bid</button><button class="ui-btn ui-btn--danger-quiet" id="wd">Take it back</button></div></div>`; if (by) { $('ok-t').focus(); ui.settle($('ok')); scrollTo(0, 0); }
+  $('ch').addEventListener('click', () => { draw('t'); ui.toast('The bid you sent still counts until you send a new one'); }); $('wd').addEventListener('click', () => { draw('t'); ui.toast('Taken back. Merrick City Council has no bid from you now.', { action: 'Undo', onAction: () => receipt(true), ms: 10000 }); }); }
+$('sd-go').addEventListener('click', () => { const b = $('sd-go'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.close('sd'); setTimeout(() => receipt(true), 30); }, 900); });
+const done = (v) => { const was = cur.v; cur.v = v; const c = cur; ui.close('ed'); setTimeout(() => { draw(); const n = I.find((i) => !i.v), b = n ? document.querySelector(`[data-e="${n.id}"]`) : $('go'); b.focus(); ui.settle($('m')); ui.toast(`${c.name}: ${val(c)}`, { action: 'Undo', onAction: () => { c.v = was; draw('t'); } }); }, 30); };
+$('m').addEventListener('click', (e) => { const b = e.target.closest('[data-e]'); if (!b) return; cur = of(b.dataset.e); $('ed-t').textContent = cur.name; const p = cur.kind === 'price'; $('ed-f').hidden = !p; $('ed-b').innerHTML = p ? `<div class="ui-field"><label class="ui-label" for="pr">Price for three years, without tax</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="pr" inputmode="decimal" autocomplete="off" autofocus value="${cur.v ? Number(cur.v).toLocaleString('en-AU') : ''}" aria-describedby="pr-h pr-e"></div><p class="ui-help" id="pr-h">${cur.id === 'p2' ? 'The buyer expects about $510,000' : 'The buyer expects about $420,000'}</p><p class="ui-error" id="pr-e" hidden>Write a price, such as 486,900</p></div>` : `<ul class="pick">${FILES[cur.id].map((f) => `<li><button type="button" data-p="${f}"><span>${f}</span><span class="quiet">From your files</span></button></li>`).join('')}</ul><label class="ui-drop ui-drop--sm">${ui.icon('upload')}<b>Another file</b><span>PDF, up to 20 MB</span><input type="file" aria-label="Choose another file"></label><p class="ui-error" id="fe" hidden></p>`; ui.open('ed'); });
+$('ed-b').addEventListener('click', (e) => { const p = e.target.closest('[data-p]'); if (!p) return; if (/empty/.test(p.dataset.p)) { $('fe').textContent = 'This declaration is not signed yet. Choose the signed one.'; $('fe').hidden = false; return; } done(p.dataset.p); }); $('ed-b').addEventListener('ui:files', (e) => { const f = e.detail.files[0]; if (f) done(f.name); });
+$('ef').addEventListener('submit', (e) => { e.preventDefault(); if (cur.kind !== 'price') return; const n = Number($('pr').value.replace(/[$,\s]/g, '')); if (!(n > 0)) { $('pr-e').hidden = false; $('pr').setAttribute('aria-invalid', 'true'); return $('pr').focus(); } done(String(Math.round(n))); });
+if (sent) receipt(); else draw();
+</script>
+</body>
+</html>

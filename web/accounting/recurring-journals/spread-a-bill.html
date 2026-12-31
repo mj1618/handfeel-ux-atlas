@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spread a bill over months</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl { margin: 0; } ul.plain, ol.plain { padding: 0; list-style: none; }
+  h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .wrap[hidden] { display: none; }
+  .head { display: grid; gap: 4px; min-width: 0; } .head h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; overflow-wrap: anywhere; } .head p { color: var(--text-muted); }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4); } .top > .head { flex: 1 1 300px; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); min-width: 0; } .part[hidden] { display: none; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); } .r { text-align: right; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+  .foot { position: sticky; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-5); padding: var(--sp-4) 0; border-top: 1px solid var(--line-press); background: var(--surface); } .foot[hidden] { display: none; } .foot > div { min-width: 0; }
+  html:has(.foot) { --bar-bottom: 92px; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .head h1 { font-size: 22px; line-height: 28px; } .foot { padding: var(--sp-3) 0; } }
+  @media (max-width: 640px) { .foot > .ui-btn, .foot > .acts { flex: 1 1 100%; } .foot .acts .ui-btn { flex: 1 1 auto; } html:has(.foot) { --bar-bottom: 132px; } }
+
+  .wrap { max-width: 980px; } .two { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 64px; align-items: start; }
+  .bill { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); } .bill > :last-child { flex: none; }
+  .dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .big { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  .ms { display: grid; max-height: 520px; overflow-y: auto; } .ms li { display: grid; grid-template-columns: 86px minmax(0, 1fr) 84px; gap: 12px; align-items: center; min-height: 32px; } .ms .ui-num { text-align: right; }
+  .bar { height: 14px; border-radius: 3px; background: var(--c1); min-width: 2px; } .ms .is-first .bar { background: var(--accent); }
+  .note { padding: 0 0 6px 98px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } } #how { justify-self: start; } @media (max-width: 640px) { .foot > .ui-btn.ui-btn { flex: 1 1 auto; } html:has(.foot) { --bar-bottom: 84px; } } @media (max-width: 420px) { .dates { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main><form class="wrap" id="f" novalidate autocomplete="off">
+  <header class="head"><h1>Spread a bill over months</h1></header>
+  <div class="two">
+    <div class="part" style="gap:20px">
+      <div class="bill"><span class="ui-two ui-two--wrap"><b id="bn"></b><small id="bs"></small></span><b class="ui-num" id="ba"></b></div>
+      <div class="dates"><div class="ui-field"><label class="ui-label" for="from">Covers from</label><div class="ui-control" data-ui-date id="from-box"><input class="ui-input" id="from" data-value="2026-12-15"  aria-describedby="from-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="from-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="to">Until</label><div class="ui-control" data-ui-date id="to-box"><input class="ui-input" id="to" data-value="2027-12-14"  aria-describedby="to-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="to-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div>
+      <div class="ui-field"><span class="ui-label" id="sl">Share it out</span><span class="ui-segment" role="group" aria-labelledby="sl" id="how"><button type="button" aria-pressed="true" data-value="even">Equal months</button><button type="button" aria-pressed="false" data-value="days">By days</button></span></div>
+      <div class="ui-field"><label class="ui-label" for="acc">Cost account</label><span class="ui-select"><select id="acc"><option>6-1200 Insurance</option><option>6-1300 Rent</option><option>6-1400 Software</option><option>6-1850 Trade fairs</option></select></span><p class="ui-help">Until then it waits in 1-1400 Prepayments.</p></div>
+    </div>
+    <section class="part" aria-labelledby="big"><h2 class="big" id="big" role="status"></h2><p class="ui-muted" id="sub"></p><ol class="plain ms" id="ms" tabindex="0" aria-label="Cost by month"></ol></section>
+  </div>
+  <div class="foot"><button class="ui-btn ui-btn--ghost" type="button" id="all"></button><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div>
+</form></main>
+<script>
+/* Fernhill Homewares, an invented shop, closes December 2026. Every option of this type books entries of the same month and business. */
+  const $ = id => document.getElementById(id), esc = ui.escape, D = ui.date, ic = (n, s) => ui.icon(n, s);
+  const m = n => ui.money(n, ''), M = n => ui.money(n), cents = n => Math.round(n * 100) / 100;
+  const num = v => { const s = String(v).replace(/[$,\s]/g, ''); return /^\d*\.?\d+$|^\d+\.$/.test(s) ? cents(parseFloat(s)) : null; };
+  const bad = (id, text) => { const e = $(id + '-e'), i = $(id); if (e) { e.hidden = !text; e.querySelector('span').textContent = text || ''; } if (i) { text ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); } return !text; };
+
+  const st = ui.state, FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const late = st === 'late-bill', B = late ? { n: 'Coastline Insurance', s: 'Bill CI-88104, business insurance, dated 14 Dec', a: 4800, f: '2026-10-01', t: '2027-09-30' } : { n: 'Coastline Insurance', s: 'Bill CI-90215, public liability, dated 15 Dec', a: 1260, f: '2026-12-15', t: '2027-12-14' };
+  const OPEN = '2026-12'; let how = 'even', saved = false;
+  $('bn').textContent = B.n; $('bs').textContent = B.s; $('ba').textContent = M(B.a);
+  const key = d => D.iso(d).slice(0, 7), name = k => FULL[+k.slice(5) - 1].slice(0, 3) + ' ' + k.slice(0, 4), days = (a, b) => Math.round((b - a) / 864e5) + 1;
+  function months() {
+    const f = $('from-box').uiValue, t = $('to-box').uiValue; if (!f || !t || t < f) return null; const a = D.fromIso(f), b = D.fromIso(t); let r = [];
+    if (how === 'even') { let i = 0; while (D.addMonths(a, i) <= b && i < 120) { r.push([key(D.addMonths(D.fromIso(f.slice(0, 8) + '01'), i)), 0]); i++; } const each = cents(B.a / r.length); r = r.map(([k], i) => [k, i === r.length - 1 ? cents(B.a - each * (r.length - 1)) : each]); }
+    else { const all = days(a, b); let c = D.fromIso(f.slice(0, 8) + '01'), u = 0; while (c <= b) { const e = D.addDays(D.addMonths(c, 1), -1), n = days(c < a ? a : c, e > b ? b : e); const v = cents(B.a * n / all); r.push([key(c), v, n]); u += v; c = D.addMonths(c, 1); } r[r.length - 1][1] = cents(r[r.length - 1][1] + B.a - u); }
+    const locked = r.filter(x => x[0] < OPEN); if (locked.length) { const rest = r.filter(x => x[0] >= OPEN), sum = cents(locked.reduce((s, x) => s + x[1], 0)); if (rest[0]?.[0] === OPEN) { rest[0] = [OPEN, cents(rest[0][1] + sum), rest[0][2], locked, sum]; } else rest.unshift([OPEN, sum, 0, locked, sum]); r = rest; }
+    return r;
+  }
+  function draw() {
+    const r = months(), f = $('from-box').uiValue, t = $('to-box').uiValue; bad('to', f && t && t < f ? 'This is before the first day' : '');
+    $('all').hidden = !r; if (!r) { $('big').textContent = 'Choose both days'; $('sub').textContent = 'The months appear here.'; $('ms').innerHTML = ''; $('go').textContent = 'Spread'; return; }
+    const max = Math.max(...r.map(x => x[1])), n = r.length, typical = r[1]?.[1] ?? r[0][1];
+    $('big').textContent = n === 1 ? M(r[0][1]) + ' in one month' : how === 'even' ? `${M(typical)} a month` : `${M(cents(B.a / days(D.fromIso(f), D.fromIso(t))))} a day`;
+    $('sub').textContent = `${name(r[0][0])} to ${name(r[n - 1][0])}, booked on the last day of each month.`;
+    $('ms').innerHTML = r.map((x, i) => `<li class="${i ? '' : 'is-first'}"><span>${name(x[0])}</span><span class="bar" style="width:${(x[1] / max * 100).toFixed(1)}%"></span><span class="ui-num">${m(x[1])}</span></li>${x[3] ? `<li class="note" style="display:block">With ${m(x[4])} for ${x[3].length === 1 ? name(x[3][0][0]) : name(x[3][0][0]) + ' to ' + name(x[3][x[3].length - 1][0])}. Those months are locked.</li>` : ''}`).join('');
+    $('go').className = 'ui-btn ui-btn--lg ' + (saved ? 'ui-btn--done' : 'ui-btn--primary'); $('go').innerHTML = saved ? ic('check') + `Spread over ${n} ${n === 1 ? 'month' : 'months'}` : `Spread over ${n} ${n === 1 ? 'month' : 'months'}`; saved ? $('go').setAttribute('aria-disabled', 'true') : $('go').removeAttribute('aria-disabled');
+    $('all').textContent = saved ? 'Change' : 'Book it all in December'; ['from', 'to', 'acc'].forEach(i => $(i).disabled = saved); document.querySelectorAll('#how button, .dates .ui-btn').forEach(b => b.disabled = saved);
+  }
+  $('how').addEventListener('ui:change', e => { how = e.detail.value; draw(); });
+  ['from', 'to'].forEach(i => $(i + '-box').addEventListener('ui:change', () => draw()));
+  $('f').onsubmit = e => { e.preventDefault(); if (saved) return; if (!months()) { const w = !$('from-box').uiValue ? 'from' : 'to'; if (!$(w + '-box').uiValue) bad(w, 'Choose a day'); return $(w).focus(); } saved = true; draw(); const r = months(); ui.toast(`${M(r[0][1])} is a cost in ${FULL[+r[0][0].slice(5) - 1]}. ${M(cents(B.a - r[0][1]))} waits in Prepayments.`, { kind: 'good', action: 'Undo', ms: 10000, onAction() { saved = false; draw(); } }); };
+  $('all').onclick = () => { if (saved) { saved = false; draw(); $('from').focus(); return; } const o = [$('from-box').uiValue, $('to-box').uiValue]; $('from-box').uiSet('2026-12-01'); $('to-box').uiSet('2026-12-31'); draw(); ui.toast('The whole bill is a cost in December', { action: 'Undo', onAction() { $('from-box').uiSet(o[0]); $('to-box').uiSet(o[1]); draw(); } }); };
+  addEventListener('load', () => { $('from-box').uiSet(B.f); $('to-box').uiSet(st === 'wrong-dates' ? '2026-11-14' : B.t); if (st === 'by-days') { how = 'days'; document.querySelectorAll('#how button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === 'days')); } saved = st === 'saved'; draw(); if (st === 'wrong-dates') bad('to', 'This is before the first day'); });
+</script>
+</body>
+</html>

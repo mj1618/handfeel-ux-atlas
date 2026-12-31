@@ -79,3 +79,4 @@ Map on top, photos below in 40 % of the height, four in a row. One finger moves,
 - [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
 - [Markers, pop-ups and map controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts.md): Mark places on a map, show their facts and move around it.
 - [People, places and things](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries/people-places-things.md): Press a face, a place or a thing. Then add another to narrow it down.
+- Alternative to [Journal calendar and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/journals/calendar-and-map.md) in Journals and memories: Days with an entry are filled with their photo; switch to a map to look by place.

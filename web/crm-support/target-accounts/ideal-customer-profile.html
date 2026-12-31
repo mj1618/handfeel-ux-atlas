@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ideal customer profile (ICP) finder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 280px; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.two { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .two > * { min-width: 0; } .set { display: grid; gap: var(--sp-6); } fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } legend, .lg { padding: 0; margin-bottom: var(--sp-2); font-weight: var(--fw-medium); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .chips .ui-btn { flex: none; }
+.big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-3); } .big b { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.02em; } .big span { font-size: var(--fs-16); }
+.res { display: grid; gap: var(--sp-5); } .test { display: grid; gap: var(--sp-2); } .test progress { width: 100%; }
+.co { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); } .co label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: 10px 0; border-top: 1px solid var(--line); cursor: pointer; } .co b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .co small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; } .co .now { font-size: var(--fs-13); color: var(--text); font-weight: var(--fw-medium); }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .res { display: contents; } .sum { order: 0; position: sticky; top: 0; z-index: 2; background: var(--surface); padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); } .set { order: 1; } .test { order: 2; } #list { order: 3; } .foot .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1">Who is your ideal customer?</h1></div></header>
+  <div class="two"><section class="set" aria-label="Your ideal customer">
+    <fieldset><legend>Trade</legend><div class="chips" id="trades"></div></fieldset>
+    <div><div class="ui-spread lg"><span id="st-l">Staff</span><output id="st" class="ui-num"></output></div><div class="ui-range2" data-ui-range2><input class="ui-range" type="range" id="lo" min="0" max="10" aria-label="Fewest staff"><input class="ui-range" type="range" id="hi" min="0" max="10" aria-label="Most staff"></div></div>
+    <fieldset class="ui-choices"><legend>Also</legend><label class="ui-choice"><input class="ui-check" type="checkbox" id="shift"><span>Staff work in shifts</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="sites"><span>More than one address</span></label></fieldset></section>
+  <section class="res" aria-label="Companies like that"><div class="sum"><div class="big" aria-live="polite"><b id="n"></b><span id="n2"></span></div><p class="quiet" id="size"></p></div>
+    <div class="test" id="test"></div><div id="list"></div></section></div>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+/* We sell rostering and payroll software. fit: 0 to 100 against the customers we have. read: topic, how many times as much as this company usually reads */
+const TOPICS = ['Rostering software', 'Payroll software', 'Award pay rates', 'Timesheet apps', 'Changing payroll provider', 'Staff turnover'];
+const co = (id, name, trade, town, staff, fit, owner, last, target, people, ...r) => ({ id, name, trade, town, staff, fit, owner, last, target, people, read: Object.fromEntries(TOPICS.map((t, i) => [t, r[i] ?? 1])) });
+const COS = [
+  co('bell', 'Bellbird Logistics', 'Transport', 'Dandenong', 220, 91, 'Priya Raghunathan', '12 Oct', true, 6, 4.1, 3.2, 1.1, 1.8, 2.6, .9),
+  co('marr', 'Marrabel Aged Care', 'Aged care', 'Ballarat', 610, 94, '', '', true, 9, 1.2, 1.4, 3.4, 1.1, .8, 2.7),
+  co('harb', 'Harbourline Hotels', 'Hotels', 'Sydney', 480, 88, 'Malik Osei', '3 Dec', true, 4, 2.8, .9, 1.6, 1, .7, 1.2),
+  co('ston', 'Stonefield Security', 'Security', 'Parramatta', 420, 86, 'Malik Osei', '18 Nov', true, 2, 1.6, 1.1, .8, 1.2, 1, 1.1),
+  co('nort', 'Northgate Cleaning Services', 'Cleaning', 'Adelaide', 340, 83, 'Priya Raghunathan', '9 Sep', true, 1, .8, 1, 1.2, .9, 1, .7),
+  co('oakh', 'Oakhaven Childcare', 'Childcare', 'Geelong', 260, 79, 'Priya Raghunathan', '24 Nov', true, 0, 1, .6, 1, .9, 1, 1),
+  co('quil', 'Quillam Bakeries', 'Food', 'Bendigo', 190, 76, '', '', false, 5, 1.3, 2.9, 1.7, 2.2, 3.6, 1),
+  co('iron', 'Ironbark Construction', 'Construction', 'Newcastle', 310, 71, 'Malik Osei', '2 Jul', true, 1, .9, 1, .7, 1.4, .8, 1),
+  co('fern', 'Fernhill Veterinary Hospital and Specialist Centre', 'Animal health', 'Bendigo', 65, 58, '', '', false, 3, 2.6, 1, 1, 1.9, .9, 1.3),
+  co('tama', 'Tamar Valley Produce', 'Farming', 'Launceston', 150, 66, '', '', false, 0, 1, .9, 1.1, 1, .8, 1),
+  co('watt', 'Wattle Grove Medical', 'Health', 'Perth', 90, 46, '', '', false, 2, .9, 1.8, 1, 1, 1, 1),
+  co('kest', 'Kestrel Print', 'Printing', 'Geelong', 40, 34, '', '', false, 3, 1, 3.1, 1, 2.4, 2.8, 1),
+  co('salt', 'Saltbush Travel', 'Travel', 'Melbourne', 12, 15, '', '', false, 0, 1, 1, .8, 1, .9, 1),
+  co('cast', 'Castellan Freight', 'Transport', 'Laverton', 130, 81, 'Malik Osei', '9 Dec', true, 3, 1.9, 1.2, 1, 2.1, 1, .8)
+];
+/* 1.5 times the usual is worth knowing, 2.5 times is worth a call today */
+const HIGH = 2.5, SOME = 1.5, about = (c) => `${c.trade}, ${c.town}, ${c.staff} staff`, most = (c) => Object.entries(c.read).sort((a, b) => b[1] - a[1])[0], best = (c) => most(c)[1], heat = (c) => best(c) >= HIGH ? 2 : best(c) >= SOME ? 1 : 0;
+const times = (v) => `${v.toFixed(1).replace('.0', '')}×`, fitWord = (c) => c.fit >= 75 ? 'Great fit' : c.fit >= 50 ? 'Fair fit' : 'Poor fit', heatWord = (c) => ['Quiet', 'Some interest', 'Looking now'][heat(c)];
+const byNeed = (a, b) => heat(b) - heat(a) || b.fit - a.fit;
+
+/* ---- this option ---- */
+const S = ui.state, STEPS = [1, 10, 20, 50, 100, 200, 300, 500, 1000, 2000, 5000], TR = ['Transport', 'Aged care', 'Hotels', 'Cleaning', 'Childcare', 'Security', 'Health', 'Construction', 'Shops', 'Offices'];
+/* 300 invented companies, the same on every visit, and 38 customers won so far */
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, pick = (a) => a[Math.floor(rnd() * a.length)];
+const A = ['Ashgrove', 'Banksia', 'Cooper Street', 'Delmont', 'Elderslie', 'Fairhaven', 'Glenrowe', 'Hollis', 'Inverleigh', 'Jarrah', 'Kingsmere', 'Lowan', 'Merriton', 'Norwood', 'Orana', 'Pinnacle Road', 'Redfern Lane', 'Silverton', 'Tarwin', 'Westhaven'], Z = { Transport: ['Freight', 'Couriers', 'Haulage'], 'Aged care': ['Aged Care', 'Home Care'], Hotels: ['Hotels', 'Resorts'], Cleaning: ['Cleaning', 'Facility Services'], Childcare: ['Early Learning', 'Childcare'], Security: ['Security', 'Guarding'], Health: ['Medical', 'Physiotherapy'], Construction: ['Constructions', 'Builders'], Shops: ['Homewares', 'Grocers'], Offices: ['Accounting', 'Legal'] }, TOWN = ['Melbourne', 'Geelong', 'Sydney', 'Newcastle', 'Brisbane', 'Adelaide', 'Perth', 'Hobart'], SHIFT = { Transport: .8, 'Aged care': .95, Hotels: .95, Cleaning: .8, Childcare: .7, Security: .95, Health: .5, Construction: .3, Shops: .6, Offices: .03 };
+const make = (trade, staff) => ({ trade, staff, name: `${pick(A)} ${pick(Z[trade])}`, town: pick(TOWN), shift: rnd() < SHIFT[trade], sites: staff > 80 ? rnd() < .75 : rnd() < .2, hot: rnd() < .06 });
+const DB = [], seen = new Set(); while (DB.length < 300) { const c = make(pick(TR), Math.round(5 * Math.exp(rnd() * 6))); if (!seen.has(c.name)) { seen.add(c.name); DB.push(c); } }
+const WON = [...Array(38)].map((_, i) => { const c = make(i < 31 ? TR[i % 6] : pick(TR), Math.round(i < 33 ? 60 + rnd() * 700 : 12 + rnd() * 40)); c.shift = i < 34; return c; });
+const on = new Set(S === 'too-narrow' ? ['Hotels'] : ['Transport', 'Aged care', 'Hotels', 'Cleaning', 'Security']), off = new Set();
+$('#lo').value = S === 'too-narrow' ? 9 : 4; $('#hi').value = S === 'too-narrow' ? 10 : 8; $('#shift').checked = true; if (S === 'too-narrow') $('#sites').checked = true;
+$('#trades').innerHTML = TR.map((t) => `<button class="ui-btn ui-btn--sm ui-btn--toggle" data-t="${t}" aria-pressed="${on.has(t)}">${t}</button>`).join('');
+const num = (n) => n.toLocaleString('en-AU');
+function fits(c, but) { return (but === 'trade' || !on.size || on.has(c.trade)) && (but === 'staff' || (c.staff >= STEPS[$('#lo').value] && (+$('#hi').value === 10 || c.staff <= STEPS[$('#hi').value]))) && (but === 'shift' || !$('#shift').checked || c.shift) && (but === 'sites' || !$('#sites').checked || c.sites); }
+let found = [];
+function draw() { const lo = STEPS[$('#lo').value], hi = STEPS[$('#hi').value]; found = DB.filter((c) => fits(c)).sort((a, b) => b.hot - a.hot || b.staff - a.staff); const n = found.length, w = S === 'no-customers' ? 0 : WON.filter((c) => fits(c)).length, show = found.slice(0, 6), k = show.filter((c) => !off.has(c.name)).length;
+  $('#st').textContent = +$('#hi').value === 10 ? `${num(lo)} or more` : `${num(lo)} to ${num(hi)}`; $('#n').textContent = num(n); $('#n2').textContent = n === 1 ? 'company fits' : 'companies fit';
+  $('#size').textContent = !n ? 'Widen the staff range, or choose more trades.' : n > 150 ? 'More than a small team can work through. Narrow it down.' : n < 15 ? 'Very few. Widen something, unless each is worth a lot.' : 'A good number for one team of three.';
+  /* which of the wishes throws out most of the customers already won */
+  const loss = [['trade', 'their trade'], ['staff', 'their size'], ['shift', 'no shifts'], ['sites', 'one address only']].map(([key, word]) => [word, WON.filter((c) => fits(c, key)).length - w]).sort((a, b) => b[1] - a[1])[0];
+  $('#test').innerHTML = S === 'no-customers' ? '<p class="quiet">After your first ten customers we test this profile against them.</p>' : `<div class="ui-spread"><b>Finds ${w} of the 38 customers you have</b></div><progress class="ui-progress ui-progress--thick" max="38" value="${w}" aria-label="Customers found"></progress><p class="quiet">${w >= 28 ? 'The profile describes who really buys from you.' : loss[1] ? `${loss[1]} are left out because of ${loss[0]}.` : 'Several things together leave the others out.'}</p>`;
+  $('#list').innerHTML = !n ? '' : `<ul class="co">${show.map((c, i) => `<li><label><input class="ui-check" type="checkbox" data-n="${esc(c.name)}" ${off.has(c.name) ? '' : 'checked'}><span><b>${esc(c.name)}</b><small>${c.trade}, ${c.town}, ${num(c.staff)} staff</small></span>${c.hot ? '<span class="now">Looking now</span>' : ''}</label></li>`).join('')}</ul><div class="foot" style="margin-top:var(--sp-4)"><span class="quiet">${n > 6 ? `and ${num(n - 6)} more` : ''}</span><button class="ui-btn ui-btn--primary" id="add" ${k ? '' : 'disabled'}>Add ${k} to targets</button></div>`; }
+$('#trades').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const t = b.dataset.t; on.has(t) ? on.delete(t) : on.add(t); b.setAttribute('aria-pressed', on.has(t)); draw(); });
+$('.set').addEventListener('input', () => draw());
+$('#list').addEventListener('change', (e) => { const c = e.target; c.checked ? off.delete(c.dataset.n) : off.add(c.dataset.n); const k = $$('#list input:checked').length; $('#add').textContent = `Add ${k} to targets`; $('#add').disabled = !k; });
+$('#list').addEventListener('click', (e) => { if (!e.target.closest('#add')) return; const names = $$('#list input:checked').map((i) => i.dataset.n), gone = DB.filter((c) => names.includes(c.name)); gone.forEach((c) => DB.splice(DB.indexOf(c), 1)); draw(); $('#add')?.focus(); ui.settle($('#list')); ui.toast(`${names.length} ${names.length === 1 ? 'company' : 'companies'} added to targets`, { action: 'Undo', onAction() { DB.push(...gone); draw(); } }); });
+draw();
+</script>
+</body>
+</html>

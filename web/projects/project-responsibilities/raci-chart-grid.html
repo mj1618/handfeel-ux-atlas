@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RACI chart: letters in a grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; } ul, ol { margin: 0; padding: 0; list-style: none; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; } h1:focus, h2:focus { outline: 0; }
+  .muted { color: var(--text-muted); } .late { color: var(--bad); }
+  .ui-page { max-width: 1160px; margin-inline: auto; padding-bottom: 96px; gap: var(--sp-5); }
+  .key { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); } .key li { display: flex; align-items: center; gap: var(--sp-2); }
+  .l { display: inline-grid; place-items: center; min-width: 28px; height: 28px; border-radius: var(--r-sm); font-weight: var(--fw-strong); font-size: var(--fs-14); padding-inline: 4px; } .l--A, .l--AR { background: var(--primary); color: var(--on-primary); } .l--R { background: color-mix(in oklab, var(--accent) 18%, var(--surface)); color: var(--text); } .l--C, .l--I { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .fix { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); min-height: 36px; } .fix b { display: inline-flex; align-items: center; gap: var(--sp-2); }
+  .tw { overflow-x: auto; scroll-padding-left: 300px; } table { border-collapse: collapse; width: 100%; min-width: 820px; } th { font-weight: var(--fw-regular); text-align: left; } thead th { vertical-align: bottom; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line-press); } thead th:not(:first-child) { text-align: center; width: 108px; } thead b { display: block; font-weight: var(--fw-strong); } thead small { color: var(--text-muted); font-size: var(--fs-13); }
+  .grp th { padding: var(--sp-5) 0 var(--sp-1); font-weight: var(--fw-strong); } tbody tr:not(.grp) > * { border-bottom: 1px solid var(--line); } .task { padding: var(--sp-2) var(--sp-3) var(--sp-2) 0; min-width: 0; position: sticky; left: 0; background: var(--surface); z-index: 1; overflow-wrap: anywhere; } .task .late { display: block; font-size: var(--fs-13); line-height: 18px; }
+  td { padding: 4px; text-align: center; } .cell { width: 100%; height: 40px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; cursor: pointer; } .cell:hover { background: var(--wash-1); border-color: var(--line-press); } tr.is-bad .cell .l--A { background: var(--surface); color: var(--bad); box-shadow: inset 0 0 0 1.5px var(--bad); }
+  .ui-menu .l { flex: none; width: 36px; }
+  .cards { display: none; }
+  @media (max-width: 720px) { .tw { display: none; } .cards { display: grid; } .cards h2 { font: var(--fw-strong) var(--fs-16)/24px var(--font-ui); padding: var(--sp-6) 0 var(--sp-1); } .cd { border-top: 1px solid var(--line); padding: var(--sp-3) 0; } .cd h3 { font: var(--fw-strong) var(--fs-14)/20px var(--font-ui); } .cd .late { font-size: var(--fs-13); } .cd .r { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: var(--sp-2); } .cd .cell { height: 60px; display: grid; justify-items: center; align-content: center; gap: 2px; border-color: var(--line); padding: 0; } .cd .cell small { font-size: 12px; line-height: 16px; color: var(--text-muted); } .cd.is-bad .cell .l--A { background: var(--surface); color: var(--bad); box-shadow: inset 0 0 0 1.5px var(--bad); } .key { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Who does what: office move</h1></div></header>
+  <ul class="key" aria-label="What the letters mean"><li><span class="l l--R">R</span>Does it</li><li><span class="l l--A">A</span>Decides, one per task</li><li><span class="l l--C">C</span>Is asked before</li><li><span class="l l--I">I</span>Is told after</li></ul>
+  <div class="fix" id="fix" aria-live="polite"></div>
+  <div class="tw" tabindex="0" role="region" aria-label="Chart"><table id="t"></table></div>
+  <div class="cards" id="cards"></div>
+  <form class="ui-row" id="add" style="max-width:460px"><input class="ui-input" aria-label="New task" placeholder="Add a task" id="nt"><button class="ui-btn ui-btn--lg">Add</button></form>
+</main>
+<div class="ui-menu ui-menu--sheet" id="m" popover aria-label="Part in this task"></div>
+<script>
+{
+  /* ---- the same project in every option of this type: moving the office on Friday 26 February 2027 ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], $id = (s) => document.getElementById(s);
+  const { icon, toast } = ui, h = ui.escape, many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  const TEAM = { hannah: ['Hannah Reid', 'HR', 1, 'Project lead'], marcus: ['Marcus Bell', 'MB', 2, 'IT'], grace: ['Grace Lin', 'GL', 4, 'Finance'], daniel: ['Daniel Okafor', 'DO', 3, 'Facilities'], priya: ['Priya Nair', 'PN', 5, 'People'] };
+  const face = (p, size = 'xs') => (p ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[p][2]}" aria-hidden="true">${TEAM[p][1]}</span>` : `<span class="ui-avatar ui-avatar--${size} ui-avatar--none" aria-hidden="true">${icon('user', 'sm')}</span>`);
+  const first = (p) => TEAM[p][0].split(' ')[0];
+  /* each task: Hannah, Marcus, Grace, Daniel, Priya. R does it, A decides, C is asked before, I is told after, AR does and decides */
+  const WHO = Object.keys(TEAM), PARTS = [
+    ['New office', [['Sign the lease', 'A', '', 'R', 'C', 'I'], ['Plan the rooms', 'C', 'C', '', 'AR', 'C'], ['Order the furniture', '', '', 'C', 'R', 'I']]],
+    ['IT and phones', [['Get the internet connected', 'I', 'AR', '', 'C', ''], ['Move the servers', 'A', 'A', 'I', 'R', ''], ['Set up the meeting rooms', '', 'AR', '', 'C', 'I']]],
+    ['Moving day', [['Book the movers', 'A', 'I', 'C', 'R', 'I'], ['Pack and label the desks', 'I', 'C', '', 'A', 'R'], ['Hand back the old office', 'A', '', 'C', 'R', '']]],
+    ['Telling people', [['Tell the staff', 'C', 'I', 'I', 'C', 'AR'], ['Change the address with customers and suppliers', 'A', '', 'R', 'I', 'C']]]
+  ];
+  const WORD = { R: 'Does it', A: 'Decides', C: 'Is asked before', I: 'Is told after', AR: 'Decides and does it', '': 'Not involved' };
+  let T = PARTS.flatMap(([p, ts]) => ts.map(([t, ...r]) => ({ p, t, r }))), only = false, cur = [0, 0];
+  if (ui.state === 'complete') { T[2].r[0] = 'A'; T[4].r[0] = 'C'; }
+  if (ui.state === 'empty') { T = [{ p: 'New office', t: 'Sign the lease', r: ['', '', '', '', ''] }]; }
+  if (ui.state === 'only-problems') only = true;
+  const bad = (x) => { const a = x.r.filter((l) => l.includes('A')).length, d = x.r.some((l) => l.includes('R')); return !a ? 'Nobody decides' : a > 1 ? `${a} people decide` : !d ? 'Nobody does it' : ''; };
+  const L = (l) => (l === 'AR' ? '<span class="l l--AR">A R</span>' : l ? `<span class="l l--${l}">${l}</span>` : '');
+  const btn = (i, j, small) => `<button class="cell" data-i="${i}" data-j="${j}" data-ui-menu="m" tabindex="${!small && (cur[0] !== i || cur[1] !== j) ? -1 : 0}" aria-label="${h(T[i].t)}, ${TEAM[WHO[j]][0]}: ${WORD[T[i].r[j]]}">${L(T[i].r[j]) || (small ? '<span class="l"></span>' : '')}${small ? `<small>${first(WHO[j])}</small>` : ''}</button>`;
+  function draw(focus) {
+    const n = T.filter(bad).length; if (!n) only = false; const rows = T.map((x, i) => [x, i]).filter(([x]) => !only || bad(x)), ps = [...new Set(rows.map(([x]) => x.p))];
+    if (!rows.some(([, i]) => i === cur[0])) cur = [rows[0][1], 0];
+    $id('fix').innerHTML = n ? `<b class="late">${icon('alert')}${n === 1 ? '1 task needs' : `${n} tasks need`} one person who decides</b><button class="ui-btn ui-btn--sm" id="only" aria-pressed="${only}">${only ? 'Show all tasks' : n === 1 ? 'Show it' : `Show these ${n}`}</button>` : `<b>${icon('check-circle')}Every task has one person who decides</b>`;
+    if (n && T.some((x) => bad(x) === 'Nobody does it')) $('b', $id('fix')).lastChild.textContent = `${n === 1 ? '1 task is' : `${n} tasks are`} not settled`;
+    $id('t').innerHTML = `<thead><tr><th>Task</th>${WHO.map((w) => `<th scope="col"><b>${first(w)}</b><small>${TEAM[w][3]}</small></th>`).join('')}</tr></thead><tbody>${ps.map((p) => `<tr class="grp"><th colspan="6" scope="rowgroup">${p}</th></tr>${rows.filter(([x]) => x.p === p).map(([x, i]) => `<tr class="${bad(x) ? 'is-bad' : ''}"><th class="task" scope="row">${h(x.t)}${bad(x) ? `<span class="late">${bad(x)}</span>` : ''}</th>${WHO.map((_, j) => `<td>${btn(i, j)}</td>`).join('')}</tr>`).join('')}`).join('')}</tbody>`;
+    $id('cards').innerHTML = ps.map((p) => `<h2>${p}</h2>${rows.filter(([x]) => x.p === p).map(([x, i]) => `<div class="cd ${bad(x) ? 'is-bad' : ''}"><h3>${h(x.t)}</h3>${bad(x) ? `<p class="late">${bad(x)}</p>` : ''}<div class="r">${WHO.map((_, j) => btn(i, j, true)).join('')}</div></div>`).join('')}`).join('');
+    if (focus) at(...cur)?.focus();
+  }
+  const at = (i, j) => $$(`[data-i="${i}"][data-j="${j}"]`).find((b) => b.offsetParent);
+  function set(i, j, l) {
+    const was = T.map((x) => [...x.r]), had = bad(T[i]); T[i].r[j] = l; cur = [i, j]; const now = bad(T[i]); draw(true);
+    ui.say(`${first(WHO[j])}: ${WORD[l]}. ${now || 'This task is settled'}`);
+    if (l.includes('A') && T[i].r.filter((x) => x.includes('A')).length === 2) { const o = T[i].r.findIndex((x, k) => k !== j && x.includes('A')); toast(`${first(WHO[o])} decided this before. Only one can.`, { kind: 'warn', action: `Only ${first(WHO[j])}`, ms: 10000, onAction() { T[i].r[o] = T[i].r[o] === 'AR' ? 'R' : 'C'; draw(true); } }); }
+    else if (had !== now && !now) toast('Settled', { action: 'Undo', onAction() { T.forEach((x, k) => { if (was[k]) x.r = was[k]; }); draw(true); } });
+  }
+  document.addEventListener('click', (e) => {
+    const c = e.target.closest('.cell'); if (c) { cur = [+c.dataset.i, +c.dataset.j]; const v = T[cur[0]].r[cur[1]]; $id('m').innerHTML = ['A', 'R', 'AR', 'C', 'I', ''].map((l) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${v === l}" data-l="${l}">${L(l) || '<span class="l"></span>'}<span>${WORD[l]}</span></button>`).join(''); }
+    if (e.target.closest('#only')) { only = !only; draw(); $id('only')?.focus(); }
+  }, true);
+  $id('m').addEventListener('click', (e) => { const b = e.target.closest('[data-l]'); if (!b) return; ui.hide($id('m')); set(...cur, b.dataset.l); });
+  $id('t').addEventListener('keydown', (e) => {
+    const c = e.target.closest('.cell'); if (!c || e.metaKey || e.ctrlKey || e.altKey) return; const i = +c.dataset.i, j = +c.dataset.j, k = e.key;
+    const rows = [...new Set($$('.cell', $id('t')).map((b) => +b.dataset.i))], y = rows.indexOf(i);
+    const go = { ArrowRight: [i, Math.min(4, j + 1)], ArrowLeft: [i, Math.max(0, j - 1)], ArrowDown: [rows[Math.min(rows.length - 1, y + 1)], j], ArrowUp: [rows[Math.max(0, y - 1)], j], Home: [i, 0], End: [i, 4] }[k];
+    if (go) { e.preventDefault(); e.stopPropagation(); c.tabIndex = -1; cur = go; const n = at(...go); n.tabIndex = 0; n.focus(); return; }
+    const l = k.toUpperCase(); if ('RACI'.includes(l) && k.length === 1) { e.preventDefault(); const v = T[i].r[j]; set(i, j, (l === 'R' && v === 'A') || (l === 'A' && v === 'R') ? 'AR' : l); }
+    if (k === 'Backspace' || k === 'Delete') { e.preventDefault(); set(i, j, ''); }
+  }, true);
+  $id('add').addEventListener('submit', (e) => { e.preventDefault(); const t = $id('nt'); if (!t.value.trim()) return t.focus(); T.push({ p: T.at(-1).p, t: t.value.trim(), r: ['', '', '', '', ''] }); t.value = ''; only = false; cur = [T.length - 1, 0]; draw(); ui.say('Task added. Nobody decides yet.'); });
+  draw();
+}
+</script>
+</body>
+</html>

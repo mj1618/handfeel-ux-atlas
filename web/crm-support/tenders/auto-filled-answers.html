@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto-filled answers to check</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+main { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); box-sizing: border-box; }
+main > *, .two > * { min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; margin-top: var(--sp-6); }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.lead { color: var(--text-muted); margin-top: 4px; max-width: 62ch; text-wrap: pretty; }
+.foot { margin-top: var(--sp-8); }
+.gap { display: grid; gap: var(--sp-4); } .gap > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.done { display: grid; gap: var(--sp-3); justify-items: start; max-width: 560px; } .done > .ui-icon { width: 32px; height: 32px; color: var(--good); }
+.num { font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 760px) { main { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .two { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.when { font-variant-numeric: tabular-nums; } .when small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .when .is-soon { color: var(--warn); }
+.btnrow { border: 0; background: none; padding: 2px 0; margin: -2px 0; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .btnrow:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* ---- this option ---- */
+.ui-figs { margin: var(--sp-5) 0 var(--sp-4); }
+.rw { border-top: 1px solid var(--line); } .rw:last-child { border-bottom: 1px solid var(--line); } .rw__h { display: grid; grid-template-columns: 24px minmax(0, 1fr) 208px 104px; gap: 0 var(--sp-3); align-items: start; padding: 14px 0; } .rw__h > * { min-width: 0; } .rw__n { color: var(--text-muted); font-variant-numeric: tabular-nums; } .rw b { font-weight: var(--fw-medium); } .rw__a { color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .rw__a.is-1 { -webkit-line-clamp: 1; } .rw__s { font-size: var(--fs-13); line-height: 20px; } .rw__h .ui-btn { justify-self: end; margin-top: -4px; }
+
+.rw__e { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); padding: 0 0 var(--sp-5) 36px; max-width: 720px; } .rw__e textarea { min-height: 150px; } .is-over { color: var(--bad); font-weight: var(--fw-medium); }
+.fillg { display: grid; gap: var(--sp-3); max-width: 440px; margin-top: var(--sp-6); }
+@media (max-width: 760px) { .rw__h { grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-3); } .rw__n { display: none; } .rw__h > div:nth-child(2) { grid-column: 1 / -1; } .rw__s { align-self: center; } .rw__e { padding-left: 0; } .rw__e .acts .ui-btn { flex: 1; } .hd .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main id="m"><div class="ui-spread hd"><div><h1 class="h1" tabindex="-1" id="t"></h1><p class="lead">Merrick City Council, closes Thu 14 Jan, 2:00 pm</p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="all"></button></div><div id="bd"></div></main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), D = ui.date, st = ui.state, esc = ui.escape, NOW = D.today();
+const M = (n) => ui.money(n).replace('.00', ''), big = (n) => n >= 1e6 ? `$${(n / 1e6).toFixed(1).replace('.0', '')} million` : M(n);
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const left = (iso) => Math.round((D.fromIso(iso) - NOW) / 864e5), inDays = (iso) => { const n = left(iso); return n < 0 ? 'Closed' : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `In ${n} days`; };
+/* the tender in every option */
+const TENDER = { title: 'Cleaning of libraries, community centres and pools', buyer: 'Merrick City Council', closes: '2027-01-14', at: '2:00 pm' };
+/* the firm's past answers: question, answer, buyer it was written for, result, last checked, owner, times used, topic */
+const LIB = [
+  { id: 'open', q: 'How do you clean buildings that stay open to the public?', a: 'We clean busy areas before 8 am and after closing. During the day one cleaner keeps toilets, entrances and spills under control, with quiet machines and wet floor signs. Every building of Lowan Shire Council has its own hour-by-hour plan, agreed with the site manager and changed for events and school holidays.', buyer: 'Lowan Shire Council', won: true, on: '2026-10-12', who: 'Malik Osei', used: 9, topic: 'How we work' },
+  { id: 'train', q: 'How are new cleaners trained?', a: 'New cleaners spend their first three days beside a trained colleague. In the first month they pass five short tests: products, machines, safety, keys and working around the public. The supervisor signs off each one. Everybody repeats safety and products once a year.', buyer: 'Eastvale Health Service', won: true, on: '2026-11-03', who: 'Imogen Kerr', used: 12, topic: 'People' },
+  { id: 'check', q: 'How do you control quality?', a: 'The supervisor checks every building once a week against a list of 24 points and takes photos of anything below standard. It is put right within one working day. You see the scores and photos online, and we go through them together every month.', buyer: 'Port Merrick Library Trust', won: true, on: '2026-09-21', who: 'Malik Osei', used: 14, topic: 'Quality' },
+  { id: 'audit', q: 'How often are sites inspected, and by whom?', a: 'A supervisor inspects each site weekly and the area manager once a month without notice. Both use the same list, so the scores can be compared.', buyer: 'Department of Schools, Western Region', won: false, on: '2026-06-08', who: 'Malik Osei', used: 4, topic: 'Quality' },
+  { id: 'ill', q: 'What happens when a cleaner is absent?', a: 'We keep six trained people on call. If a cleaner reports ill before 5 am, a replacement who knows the building is there at the usual time. If it is later, the supervisor starts the work and the replacement arrives within two hours. You get a message with the name.', buyer: 'Eastvale Health Service', won: true, on: '2026-11-03', who: 'Imogen Kerr', used: 11, topic: 'People' },
+  { id: 'green', q: 'Which cleaning products do you use, and how do they affect the environment?', a: 'Nine of our eleven products carry an independent environmental label. They come as concentrates, which saves about four in five bottles. We measure with dosing pumps, wash cloths at 60 degrees and use no bleach where people are present.', buyer: 'Lowan Shire Council', won: true, on: '2025-10-20', who: 'Rosa Whitlam', used: 8, topic: 'Environment' },
+  { id: 'same', q: 'Describe two similar contracts from the last three years.', a: 'Since 2024 we clean eleven public buildings for a council, with 14 people and no missed day. The contract was extended early. Since 2025 we clean four libraries with long opening hours for a library trust. There we moved most of the work to the early morning, and complaints fell from nine a month to one. For both we have the same supervisor, weekly checks and a fixed deputy, and both have agreed to speak to you about our work. We can also arrange a visit to one of the buildings while a team is working there, at a time that suits you.', buyer: 'Department of Schools, Western Region', won: false, on: '2026-08-17', who: 'Imogen Kerr', used: 6, topic: 'References' },
+  { id: 'keys', q: 'How are keys and alarm codes protected?', a: 'Keys carry a number, never an address, and stay in a locked cabinet that records who takes them. Alarm codes are given to two people per building and changed when one of them leaves. A lost key is reported to you within one hour.', buyer: 'Port Merrick Library Trust', won: true, on: '2026-09-21', who: 'Rosa Whitlam', used: 10, topic: 'Safety' }];
+const L = (id) => LIB.find((e) => e.id === id), words = (t) => t.trim() ? t.trim().split(/\s+/).length : 0, month = (iso) => { const d = D.fromIso(iso); return `${D.MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`; }, old = (iso) => left(iso) < -365;
+/* the tender's questions, with a limit in words and the past answers that come closest */
+const ASK = [['How will you clean the libraries while they are open to visitors?', 80, [['open', 2], ['check', 0]]], ['How do you train new cleaners in their first month?', 80, [['train', 2]]], ['How do you check the quality of your work?', 80, [['check', 2], ['audit', 1]]], ['What do you do when a cleaner is ill?', 80, [['ill', 2]]], ['Which products do you use, and what do they do to the environment?', 80, [['green', 2]]], ['Describe two similar contracts.', 80, [['same', 2], ['open', 0]]], ['How do you keep keys and alarm codes safe?', 80, [['keys', 2]]], ['How will you take on the staff of the present contractor?', 120, []]];
+const BUYERS = [...new Set(LIB.map((e) => e.buyer))], foreign = (t) => BUYERS.find((b) => t.includes(b));
+/* ---- this option ---- */
+const R = ASK.map((q, i) => { const e = q[2][0]?.[1] === 2 ? L(q[2][0][0]) : null; return { i, q: q[0], max: q[1], e, t: e ? e.a : '', ok: false }; });
+R.forEach((r) => { if (r.e && r.i !== 0) r.t = r.t.replaceAll(r.e.buyer, TENDER.buyer); });
+/* one reason per answer, the worst first */
+const why = (r) => !r.t.trim() ? 'No past answer' : foreign(r.t) ? `Names ${foreign(r.t)}` : words(r.t) > r.max ? `${words(r.t) - r.max} words too long` : r.e && old(r.e.on) && !r.seen ? 'Not checked for a year' : '';
+const kind = (r) => r.ok ? 'ok' : !r.t.trim() ? 'none' : why(r) ? 'check' : 'ready'; let tab = 'all', open = null, tabsReady = false;
+const LAB = { ready: ['Ready', ''], check: ['To check', 'warn'], none: ['No answer', 'bad'], ok: ['Accepted', ''] };
+if (st === 'all-accepted') R.forEach((r) => { r.ok = true; r.t = r.t.replaceAll(r.e?.buyer, TENDER.buyer).split('. ').slice(0, 5).join('. '); if (!/\.$/.test(r.t) && r.t) r.t += '.'; if (!r.t) r.t = 'We offer every present cleaner a job on the same hours and pay.'; });
+const row = (r) => { const k = kind(r); return `<li class="rw" id="r${r.i}"><div class="rw__h"><span class="rw__n">${r.i + 1}</span><div><b>${r.q}</b>${open === r.i ? '' : `<p class="rw__a${k === 'ready' || k === 'ok' ? ' is-1' : ''}">${esc(r.t) || 'Nobody has asked us this before.'}</p>`}</div><div class="rw__s">${k === 'ok' ? '<span class="ui-status ui-status--done">Accepted</span>' : k === 'ready' ? r.e ? `From ${r.e.buyer}` : 'Written by you' : `<span class="ui-badge ui-badge--${LAB[k][1]}">${why(r)}</span>`}</div><button class="ui-btn ui-btn--fold" data-o="${r.i}" aria-expanded="${open === r.i}" aria-label="${open === r.i ? 'Close' : k === 'none' ? 'Write' : 'Open'} question ${r.i + 1}">${open === r.i ? 'Close' : k === 'none' ? 'Write' : 'Open'}</button></div>
+  ${open === r.i ? `<div class="rw__e"><textarea class="ui-textarea" id="tx" rows="6" aria-label="Answer to question ${r.i + 1}">${esc(r.t)}</textarea><p class="quiet" id="ct"></p><div class="acts"><button class="ui-btn" id="ac">Accept</button><button class="ui-btn ui-btn--ghost ui-btn--wrap" id="sw" hidden></button></div></div>` : ''}</li>`; };
+function figs() { const n = (k) => R.filter((r) => kind(r) === k).length, F = [['all', R.length, 'All', ''], ['ready', n('ready'), 'Ready', ''], ['check', n('check'), 'To check', ''], ['none', n('none'), 'No answer', n('none') ? 'bad' : ''], ['ok', n('ok'), 'Accepted', '']]; return F; }
+function draw() { const F = figs(), done = F[4][1] === 8, rd = F[1][1]; $('t').textContent = done ? 'All 8 answers are accepted' : rd === 8 ? '8 answers are ready' : `${8 - F[2][1] - F[3][1]} of 8 answers are ${rd ? 'ready' : 'done'}`; $('all').textContent = done ? 'Download as Word' : `Accept the ${rd} ready ones`; $('all').hidden = !done && !rd;
+  if (!$('fg')) { $('bd').innerHTML = `<div class="ui-figs" id="fg" role="tablist" aria-label="Answers">${F.map((f) => `<button class="ui-fig" role="tab" aria-controls="ls" aria-selected="${f[0] === tab}" data-value="${f[0]}"><b>${f[1]}</b><span>${f[2]}</span></button>`).join('')}</div><ol id="ls"></ol>`; $('fg').addEventListener('ui:change', (e) => { tab = e.detail.value; open = null; rows(); }); }
+  F.forEach((f, i) => { const b = $('fg').children[i]; b.querySelector('b').textContent = f[1]; b.classList.toggle('ui-fig--bad', !!f[3]); }); rows(); }
+function rows() { const X = R.filter((r) => tab === 'all' || kind(r) === tab || r.i === open).sort((a, b) => ['none', 'check', 'ready', 'ok'].indexOf(kind(a)) - ['none', 'check', 'ready', 'ok'].indexOf(kind(b)) || a.i - b.i); $('ls').innerHTML = X.length ? X.map(row).join('') : '<li class="rw"><div style="padding:24px 0" class="quiet">None here.</div></li>'; if (open !== null) look(); }
+function look() { const r = R[open], n = words(r.t), who = foreign(r.t); $('ct').textContent = n > r.max ? `${n} of ${r.max} words, ${n - r.max} too many` : `${n} of ${r.max} words${r.e && old(r.e.on) ? `. Last checked ${month(r.e.on)} by ${r.e.who}` : ''}`; $('ct').classList.toggle('is-over', n > r.max); $('sw').hidden = !who; if (who) $('sw').textContent = `Change ${who} to ${TENDER.buyer}`; }
+$('bd').addEventListener('click', (e) => { const o = e.target.closest('[data-o]'); if (o) { const i = Number(o.dataset.o); open = open === i ? null : i; draw(); if (open !== null) { $('tx').focus({ preventScroll: true }); $('tx').setSelectionRange(0, 0); $(`r${i}`).scrollIntoView({ block: 'nearest' }); } else document.querySelector(`[data-o="${i}"]`)?.focus(); return; }
+  if (e.target.closest('#sw')) { const r = R[open]; ui.write($('tx'), r.t.replaceAll(foreign(r.t), TENDER.buyer)); r.t = $('tx').value; look(); $('ac').focus(); }
+  if (e.target.closest('#ac')) { const r = R[open]; r.seen = true; const w = why(r); if (w) { ui.toast(!r.t.trim() ? 'Write an answer first' : `Not yet: ${w.replace(/^N/, 'n')}`, { kind: 'warn' }); return $('tx').focus(); } r.ok = true; open = null; tab === 'all' || 0; draw(); const nx = R.find((x) => ['none', 'check'].includes(kind(x))), b = (nx && document.querySelector(`[data-o="${nx.i}"]`)) || $('all'); (b.hidden ? $('t') : b).focus(); ui.settle($('bd')); ui.toast(`Question ${r.i + 1} accepted`, { action: 'Undo', onAction: () => { r.ok = false; draw(); } }); } });
+$('bd').addEventListener('input', (e) => { if (e.target.id === 'tx') { R[open].t = e.target.value; look(); } });
+$('all').addEventListener('click', () => { const X = R.filter((r) => kind(r) === 'ready'); if (!X.length) return ui.toast('Answers, Merrick City Council.docx downloaded'); X.forEach((r) => { r.ok = true; }); open = null; draw(); const b = document.querySelector('[data-o]'); b?.focus(); ui.settle($('m')); ui.toast(`${X.length} answers accepted`, { action: 'Undo', onAction: () => { X.forEach((r) => { r.ok = false; }); draw(); } }); });
+function fillIn() { $('all').hidden = true; $('t').textContent = 'Looking for past answers'; $('bd').innerHTML = '<div class="fillg"><progress class="ui-progress" id="pr" max="8" value="3" aria-label="Questions matched"></progress><p id="pt">3 of 8 questions. You can leave this page.</p></div>'; }
+if (st === 'filling-in') fillIn(); else { if (st === 'one-open') open = 0; draw(); }
+</script>
+</body>
+</html>

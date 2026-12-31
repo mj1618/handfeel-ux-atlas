@@ -89,3 +89,4 @@ One column. Each line is its name with quantity, price and amount below. A bar a
 - [Full-page invoice form](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/full-page-form.md): Fill in customer, dates and a wide table of lines on one page, then review and send.
 - [Send invoice panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/send-invoice-panel.md): The finished invoice stays in view while a panel beside it asks who gets it, what to say and when.
 - [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md): Take something back and return the right amount of money.
+- Alternative to [Debit note](https://mj1618.github.io/handfeel-ux-atlas/index/types/supplier-returns/debit-note.md) in Returns and claims to suppliers: List what you claim on the left and watch the finished debit note on the right.

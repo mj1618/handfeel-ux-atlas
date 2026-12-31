@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto-reversing accrual</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl { margin: 0; } ul.plain, ol.plain { padding: 0; list-style: none; }
+  h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .wrap[hidden] { display: none; }
+  .head { display: grid; gap: 4px; min-width: 0; } .head h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; overflow-wrap: anywhere; } .head p { color: var(--text-muted); }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4); } .top > .head { flex: 1 1 300px; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); min-width: 0; } .part[hidden] { display: none; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); } .r { text-align: right; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+  .foot { position: sticky; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-5); padding: var(--sp-4) 0; border-top: 1px solid var(--line-press); background: var(--surface); } .foot[hidden] { display: none; } .foot > div { min-width: 0; }
+  html:has(.foot) { --bar-bottom: 92px; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .head h1 { font-size: 22px; line-height: 28px; } .foot { padding: var(--sp-3) 0; } }
+  @media (max-width: 640px) { .foot > .ui-btn, .foot > .acts { flex: 1 1 100%; } .foot .acts .ui-btn { flex: 1 1 auto; } html:has(.foot) { --bar-bottom: 132px; } }
+
+  .rows { display: grid; } .rw { display: grid; grid-template-columns: 24px minmax(0, 1fr) 84px 84px 84px 140px; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); min-height: 60px; } .rw .ui-num { text-align: right; color: var(--text-muted); }
+  .rw--h { min-height: 0; padding: 0 0 8px; border: 0; font-size: var(--fs-13); color: var(--text-muted); } .rw--h span { text-align: right; } .rw--h span:nth-child(2) { text-align: left; } .rw--h span:last-child { padding-right: 12px; } .rw--h b { color: var(--text); }
+  .rw .ui-help, .rw .ui-error { grid-column: 2 / -1; margin: -4px 0 0; } .small, .lb { display: none; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding: 0; margin: 0; list-style: none; } .three li { display: grid; gap: 2px; align-content: start; padding: 14px 20px 0; border-left: 1px solid var(--line); } .three li:first-child { padding-left: 0; border: 0; } .three b { font-size: var(--fs-20); line-height: 28px; }
+  .bk { display: grid; grid-template-columns: minmax(0, 1fr) 110px 110px 130px; } .bk > * { gap: 12px; }
+  @media (max-width: 760px) { .rw { grid-template-columns: 24px minmax(0, 1fr) 124px; } .rw > .ui-num { display: none; } .rw--h { display: none; } .small { display: block; } .lb { display: inline; } .three { grid-template-columns: minmax(0, 1fr); } .three li, .three li:first-child { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 0; border: 0; border-top: 1px solid var(--line); } .three b { font-size: var(--fs-16); grid-row: 1 / 3; grid-column: 2; align-self: center; } .three li > :nth-child(3) { grid-row: 2; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="w"></main>
+<script>
+/* Fernhill Homewares, an invented shop, closes December 2026. Every option of this type books entries of the same month and business. */
+  const $ = id => document.getElementById(id), esc = ui.escape, D = ui.date, ic = (n, s) => ui.icon(n, s);
+  const m = n => ui.money(n, ''), M = n => ui.money(n), cents = n => Math.round(n * 100) / 100;
+  const num = v => { const s = String(v).replace(/[$,\s]/g, ''); return /^\d*\.?\d+$|^\d+\.$/.test(s) ? cents(parseFloat(s)) : null; };
+  const bad = (id, text) => { const e = $(id + '-e'), i = $(id); if (e) { e.hidden = !text; e.querySelector('span').textContent = text || ''; } if (i) { text ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); } return !text; };
+
+  let R = [
+    { n: 'Swiftline Couriers', a: '6-1550 Freight out', h: [1180, 1240, 1420], est: 1280, on: true, bill: 1245 },
+    { n: 'Brightwell Energy', a: '6-1500 Electricity', h: [612, 655, 640], est: 640, on: true, bill: 688.5 },
+    { n: 'Tidewell Cleaning', a: '6-1420 Cleaning', h: [380, 380, 380], est: 380, on: true, bill: 380 },
+    { n: 'Yarrow Water', a: '6-1510 Water', h: [318, 0, 0], est: 320, on: true, note: 'Every three months. The last one was September.' },
+    { n: 'Ines Halloran, photographer', a: '6-1700 Marketing', h: [450, 0, 0], est: 450, on: false, note: 'Not every month. Tick it if she worked in December.' } ];
+  let stage = { booked: 'booked', 'bills-arrived': 'later', 'nothing-missing': 'none' }[ui.state] || 'new';
+  const picked = () => R.filter(r => r.on), total = () => cents(picked().reduce((t, r) => t + (r.est || 0), 0)), n = () => picked().length;
+  const steps = () => { const t = M(total()); return `<li><span>31 December</span><b class="ui-num">+${t}</b><span class="ui-small ui-muted">Cost in December, owed to suppliers</span></li><li><span>1 January</span><b class="ui-num">−${t}</b><span class="ui-small ui-muted">Taken back by itself</span></li><li><span>When the bills come</span><b>Only the difference</b><span class="ui-small ui-muted">stays as a cost in January</span></li>`; };
+  const label = () => n() ? `Accrue ${n()} ${n() === 1 ? 'cost' : 'costs'}, ${M(total())}` : 'Accrue costs';
+  function draw(focus) {
+    if (stage === 'none') { $('w').innerHTML = `<header class="head"><h1>Bills missing for December</h1></header><div class="ui-empty">${ui.art('done')}<h3>Every usual bill is in</h3><p>Suppliers who billed you in the last three months have all sent one for December.</p><div class="ui-empty__actions"><button class="ui-btn" id="more">Accrue something else</button></div></div>`; $('more').onclick = () => { stage = 'new'; R = R.slice(4).map(r => ({ ...r, on: true })); draw(1); }; return; }
+    if (stage === 'new') {
+      $('w').innerHTML = `<header class="head"><h1 id="t" tabindex="-1">Bills missing for December</h1><p>These suppliers usually send one. Book an estimate now, and the real bill replaces it.</p></header>
+      <form id="f" class="part" style="gap:28px" novalidate autocomplete="off"><div class="rows" role="group" aria-label="Missing bills"><div class="rw rw--h" aria-hidden="true"><span></span><span>Supplier</span><span>Sep</span><span>Oct</span><span>Nov</span><span><b>Dec, estimate</b></span></div>${R.map((r, i) => `<div class="rw"><input class="ui-check" type="checkbox" id="c${i}" data-c="${i}"${r.on ? ' checked' : ''} aria-label="Accrue ${esc(r.n)}"><label class="ui-two ui-two--wrap" for="c${i}"><span>${esc(r.n)}</span><small>${r.a}</small><small class="small">${['Sep', 'Oct', 'Nov'].map((k, j) => r.h[j] ? k + ' ' + m(r.h[j]) : '').filter(Boolean).join(', ')}</small></label>${r.h.map(v => `<span class="ui-num">${v ? m(v) : '–'}</span>`).join('')}<input class="ui-input ui-input--num" inputmode="decimal" id="e${i}" data-e="${i}" value="${r.est ? m(r.est) : ''}" aria-label="Estimate for ${esc(r.n)}" aria-describedby="e${i}-e"${r.on ? '' : ' disabled'}>${r.note ? `<p class="ui-help">${r.note}</p>` : ''}<p class="ui-error" id="e${i}-e" hidden>${ic('alert', 'sm')}<span></span></p></div>`).join('')}</div>
+      <section class="part" aria-labelledby="wh"><h2 class="h" id="wh">What gets booked</h2><ol class="three" id="three"></ol></section>
+      <div class="foot"><span class="ui-small ui-muted">Estimates: the average of the last bills, rounded</span><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div></form>`;
+      sums(); $('f').onsubmit = save; $('f').addEventListener('input', e => { const i = e.target.dataset.e; if (i != null) { R[i].est = num(e.target.value); bad('e' + i, ''); sums(); } });
+      $('f').addEventListener('change', e => { const d = e.target.dataset; if (d.c != null) { R[d.c].on = e.target.checked; $('e' + d.c).disabled = !e.target.checked; bad('e' + d.c, ''); sums(); } if (d.e != null) { const v = num(e.target.value); if (v) ui.write(e.target, m(v)); } });
+    } else if (stage === 'booked') {
+      $('w').innerHTML = `<header class="head"><h1 id="t" tabindex="-1">${n()} ${n() === 1 ? 'cost' : 'costs'} accrued for December</h1><p>They are taken back on 1 January. When a bill comes in, book it as usual.</p></header><ol class="three">${steps()}</ol><section class="part"><h2 class="h">Waiting for the bill</h2><ul class="ui-list ui-list--flush">${picked().map(r => `<li class="ui-list__row"><span class="ui-two"><span>${esc(r.n)}</span><small>${r.a}</small></span><span class="ui-list__end ui-num">${m(r.est)}</span></li>`).join('')}</ul></section><div class="acts"><button class="ui-btn" id="undo">Undo and change</button><button class="ui-btn ui-btn--ghost" id="jan">Show January, with the bills</button></div>`;
+      $('undo').onclick = () => { stage = 'new'; draw(1); }; $('jan').onclick = () => { stage = 'later'; draw(1); };
+    } else {
+      const L = picked().filter(r => r.bill), W = picked().filter(r => !r.bill), dif = cents(L.reduce((t, r) => t + r.bill - r.est, 0)), sg = v => v ? (v > 0 ? '+' : '−') + m(Math.abs(v)) : '0.00';
+      $('w').innerHTML = `<header class="head"><h1 id="t" tabindex="-1">${L.length} of ${n()} December bills are in</h1><p>The estimates were ${dif ? M(Math.abs(dif)) + (dif > 0 ? ' too low' : ' too high') : 'exactly right'}. That is all that touches January.</p></header><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Supplier</th><th class="is-num">Estimate</th><th class="is-num">Bill</th><th class="is-num">Cost in January</th></tr></thead><tbody>${L.map(r => `<tr><td data-m="title">${esc(r.n)}</td><td class="is-num" data-m="meta"><span class="lb">Estimate </span>${m(r.est)}<span class="lb">, bill ${m(r.bill)}</span></td><td class="is-num">${m(r.bill)}</td><td class="is-num" data-m="end"><b>${sg(cents(r.bill - r.est))}</b></td></tr>`).join('')}</tbody></table></div>${W.length ? `<section class="part"><h2 class="h">Still no bill</h2><ul class="ui-list ui-list--flush">${W.map(r => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${esc(r.n)}</span><small>${m(r.est)} was taken back on 1 January, so it is missing again</small></span><span class="ui-list__end"><button class="ui-btn" data-again="${R.indexOf(r)}">${r.again ? 'Accrued for January' : 'Accrue for January'}</button></span></li>`).join('')}</ul></section>` : ''}`;
+      $('w').onclick = e => { const b = e.target.closest('[data-again]'); if (!b || b.getAttribute('aria-disabled')) return; b.className = 'ui-btn ui-btn--done'; b.innerHTML = ic('check') + 'Accrued for January'; b.setAttribute('aria-disabled', 'true'); ui.say('Accrued for January'); };
+    }
+    if (focus) { $('t')?.focus(); scrollTo(0, 0); }
+  }
+  function sums() { $('three').innerHTML = steps(); $('go').textContent = label(); }
+  function save(e) { e.preventDefault(); const i = R.findIndex(r => r.on && !r.est); if (i >= 0) { bad('e' + i, 'Type an estimate, or take the tick away'); return $('e' + i).focus(); } if (!n()) { ui.toast('Tick at least one cost', { kind: 'warn' }); return $('c0').focus(); } stage = 'booked'; draw(1); ui.toast('Posted on 31 December and 1 January', { kind: 'good' }); }
+  draw();
+</script>
+</body>
+</html>

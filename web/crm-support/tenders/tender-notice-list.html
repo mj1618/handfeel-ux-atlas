@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tender notice list with filters</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+main { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); box-sizing: border-box; }
+main > *, .two > * { min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; margin-top: var(--sp-6); }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.lead { color: var(--text-muted); margin-top: 4px; max-width: 62ch; text-wrap: pretty; }
+.foot { margin-top: var(--sp-8); }
+.gap { display: grid; gap: var(--sp-4); } .gap > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.done { display: grid; gap: var(--sp-3); justify-items: start; max-width: 560px; } .done > .ui-icon { width: 32px; height: 32px; color: var(--good); }
+.num { font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 760px) { main { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .two { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.when { font-variant-numeric: tabular-nums; } .when small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .when .is-soon { color: var(--warn); }
+.btnrow { border: 0; background: none; padding: 2px 0; margin: -2px 0; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .btnrow:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* ---- this option ---- */
+.bar { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; margin: var(--sp-5) 0 var(--sp-3); } .bar .ui-control { flex: 1 1 260px; } .bar .ui-select { flex: 0 1 auto; }
+.res { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-2); min-height: 36px; margin-bottom: var(--sp-2); }
+.ui-table td { vertical-align: top; padding-block: 12px; } .ui-table td .ui-two { white-space: normal; } .ui-table small { white-space: normal; }
+.fo { margin: -6px 0; } .fo[aria-pressed="true"] .ui-icon { fill: currentColor; }
+.lots { border-top: 1px solid var(--line); } .lots li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 10px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 760px) { .bar .ui-control { flex: 1 1 100%; } .bar .ui-select { flex: 1 1 40%; min-width: 0; } }
+</style>
+</head>
+<body>
+<main><h1 class="h1">Tenders</h1>
+  <div class="bar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find a tender" placeholder="Work, buyer or place" value="cleaning"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <span class="ui-select"><select id="rg" aria-label="Region"><option value="">All regions</option><option>Merrick</option><option>Eastvale</option><option>Western Region</option></select></span><span class="ui-select"><select id="vl" aria-label="Value"><option value="0-1e12">Any value</option><option value="0-250000">Up to $250,000</option><option value="250000-1000000">$250,000 to $1 million</option><option value="1000000-1e12">Over $1 million</option></select></span></div>
+  <div class="res"><span id="n" role="status"></span><button class="ui-btn" id="sv" data-ui-popover="al"><i data-ui-icon="bell"></i><span id="sv-t">Email me new ones</span></button></div>
+  <div id="ls"></div></main>
+<div class="ui-popover ui-popover--sheet" id="al" popover><div class="gap"><fieldset class="ui-choices"><legend>Email me new tenders like these</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="al" value="every morning" checked><span>Every morning</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="al" value="every Monday"><span>Every Monday</span></label></fieldset><p class="quiet" id="al-w"></p><div class="acts"><button class="ui-btn ui-btn--primary" id="al-go">Save</button><button class="ui-btn" id="al-no" hidden>Stop the emails</button></div></div></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="dr" aria-labelledby="dr-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dr-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body gap" id="dr-b"></div><div class="ui-dialog__foot"><button class="ui-btn" id="dr-f"></button><button class="ui-btn ui-btn--primary" id="dr-g">Open the notice</button></div></dialog>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), D = ui.date, st = ui.state, esc = ui.escape, NOW = D.today();
+const M = (n) => ui.money(n).replace('.00', ''), big = (n) => n >= 1e6 ? `$${(n / 1e6).toFixed(1).replace('.0', '')} million` : M(n);
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const left = (iso) => Math.round((D.fromIso(iso) - NOW) / 864e5), inDays = (iso) => { const n = left(iso); return n < 0 ? 'Closed' : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `In ${n} days`; };
+/* the tender in every option */
+const TENDER = { title: 'Cleaning of libraries, community centres and pools', buyer: 'Merrick City Council', closes: '2027-01-14', at: '2:00 pm' };
+/* ---- this option ---- */
+/* title, buyer, region, value, lots, closes, time, what it is */
+const N = [['Window cleaning of town hall and depot', 'Lowan Shire Council', 'Western Region', 48000, 1, '2027-01-04', '12 noon', 'Outside and inside, four times a year.'], ['Cleaning of 14 primary schools', 'Department of Schools, Western Region', 'Western Region', 2300000, 4, '2027-01-08', '5:00 pm', 'Daily cleaning in term time, and one deep clean each summer.'], [TENDER.title, TENDER.buyer, 'Merrick', 1200000, 3, TENDER.closes, TENDER.at, 'Daily cleaning of 17 public buildings for three years.'], ['Laundry and cleaning of day clinics', 'Eastvale Health Service', 'Eastvale', 640000, 2, '2027-01-19', '2:00 pm', 'Two clinics, six days a week. Clinical areas need a trained team.'], ['Graffiti removal and pressure cleaning', 'Merrick City Council', 'Merrick', 180000, 1, '2027-01-22', '2:00 pm', 'On call, within one working day.'], ['Office cleaning, regional headquarters', 'Eastvale Water', 'Eastvale', 210000, 1, '2027-01-28', '4:00 pm', 'One building, 220 desks, evenings only.'], ['Cleaning and care of public toilets', 'Port Merrick Harbour Authority', 'Merrick', 390000, 2, '2027-02-05', '2:00 pm', 'Eleven sites, twice a day in summer.'], ['Grounds care and mowing of parks', 'Lowan Shire Council', 'Western Region', 860000, 3, '2027-01-15', '12 noon', 'Parks, verges and two sports grounds.'], ['Security patrols, library buildings', 'Port Merrick Library Trust', 'Merrick', 150000, 1, '2027-01-12', '2:00 pm', 'Two rounds each night.']]
+  .map((a, id) => ({ id, title: a[0], buyer: a[1], region: a[2], value: a[3], lots: a[4], closes: a[5], at: a[6], what: a[7] })).sort((a, b) => a.closes < b.closes ? -1 : 1);
+const fol = new Set([2]); let alert_ = st === 'email-on' ? 'every morning' : '', cur;
+const found = () => { const [lo, hi] = $('vl').value.split('-').map(Number); return N.filter((t) => ui.matches(`${t.title} ${t.buyer} ${t.region} ${t.what}`, $('q').value) && (!$('rg').value || t.region === $('rg').value) && t.value >= lo && t.value <= hi); };
+const star = (t) => `<button class="ui-btn ui-btn--ghost ui-btn--icon fo" data-f="${t.id}" aria-pressed="${fol.has(t.id)}" aria-label="Follow ${t.title}">${ui.icon('star')}</button>`;
+function draw() { const L = found(), Q = $('q').value; $('n').textContent = `${L.length} open${L.length ? ', closing first' : ''}`;
+  $('ls').innerHTML = L.length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Tender</th><th class="is-num">Value</th><th class="is-num">Lots</th><th>Closes</th><th><span class="ui-sr">Follow</span></th></tr></thead><tbody>${L.map((t) => `<tr><td data-m="title"><button class="btnrow" data-o="${t.id}">${ui.mark(t.title, Q)}</button><small class="quiet" style="display:block">${ui.mark(t.buyer, Q)}</small></td><td class="is-num" data-m="meta">${big(t.value)}</td><td class="is-num"><span>${t.lots}</span></td><td class="when" data-m="status">${day(t.closes)}, ${t.at}<small class="${left(t.closes) < 8 ? 'is-soon' : ''}">${inDays(t.closes)}</small></td><td data-m="end">${star(t)}</td></tr>`).join('')}</tbody></table></div>`
+    : `<div class="ui-empty"><h3>No open tenders for “${esc(Q)}”${$('rg').value ? ` in ${$('rg').value}` : ''}</h3><p>Save the search and we email you when one is published.</p><div class="ui-empty__actions"><button class="ui-btn" id="cl">Clear the search</button></div></div>`; $('cl')?.addEventListener('click', () => { $('q').value = ''; $('rg').value = ''; $('vl').selectedIndex = 0; draw(); $('q').focus(); }); $('sv-t').textContent = alert_ ? `Email ${alert_}` : 'Email me new ones'; }
+for (const id of ['q', 'rg', 'vl']) $(id).addEventListener('input', draw);
+const follow = (id) => { const on = !fol.has(id); if (on) fol.add(id); else fol.delete(id); document.querySelector(`[data-f="${id}"]`)?.setAttribute('aria-pressed', on); ui.toast(on ? 'Following. We tell you when anything changes.' : 'No longer following', { action: 'Undo', onAction: () => { if (on) fol.delete(id); else fol.add(id); document.querySelector(`[data-f="${id}"]`)?.setAttribute('aria-pressed', !on); } }); };
+function open(id) { cur = N.find((t) => t.id === id); const LOT = { 2: [['Libraries', 420000], ['Community centres', 510000], ['Swimming pools', 270000]] }[id]; $('dr-t').textContent = cur.title; $('dr-b').innerHTML = `<p class="quiet">${cur.buyer}</p><p>${cur.what}</p><dl class="ui-dl"><dt>Closes</dt><dd>${day(cur.closes)}, ${cur.at}</dd><dt>Value</dt><dd>${big(cur.value)}</dd><dt>Region</dt><dd>${cur.region}</dd><dt>Lots</dt><dd>${cur.lots}</dd></dl>${LOT ? `<ul class="lots">${LOT.map((l, i) => `<li><span>Lot ${i + 1}: ${l[0]}</span><span class="num">${M(l[1])}</span></li>`).join('')}</ul>` : ''}`; $('dr-f').textContent = fol.has(id) ? 'Stop following' : 'Follow'; ui.open('dr'); }
+$('ls').addEventListener('click', (e) => { const f = e.target.closest('[data-f]'), o = e.target.closest('[data-o]'); if (f) follow(Number(f.dataset.f)); else if (o) open(Number(o.dataset.o)); });
+$('dr-f').addEventListener('click', () => { ui.close('dr'); follow(cur.id); }); $('dr-g').addEventListener('click', () => { ui.close('dr'); ui.toast('The notice opens here, with its lots and papers'); });
+$('al').addEventListener('beforetoggle', (e) => { if (e.newState !== 'open') return; const w = [$('q').value.trim() && `“${$('q').value.trim()}”`, $('rg').value || 'all regions', $('vl').selectedOptions[0].text.toLowerCase()].filter(Boolean); $('al-w').textContent = `Search: ${w.join(', ')}`; $('al-no').hidden = !alert_; });
+$('al-go').addEventListener('click', () => { alert_ = document.querySelector('[name=al]:checked').value; ui.hide($('al')); draw(); ui.toast(`Saved. New ones come by email ${alert_}.`); }); $('al-no').addEventListener('click', () => { alert_ = ''; ui.hide($('al')); draw(); ui.toast('No more emails for this search'); });
+if (st === 'nothing-found') { $('q').value = 'asbestos'; $('rg').value = 'Eastvale'; } if (st === 'all-work') $('q').value = ''; draw(); if (st === 'one-open') document.addEventListener('DOMContentLoaded', () => open(2));
+</script>
+</body>
+</html>

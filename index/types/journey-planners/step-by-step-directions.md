@@ -76,8 +76,10 @@ The same line with narrower columns. The platform goes under the stop name.
 - phone: The same line, opened from the route list.
 - email: The steps as plain text in a visit confirmation.
 - watch: One step per screen, turned with the crown.
+- Equivalent to [Airport or station map with floors and search](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites/airport-map-with-floors-and-search.md) in Airline, airport, train and bus websites: Search a gate, shop or toilet; see it on its floor with the minutes to walk there.
 
 ## Also consider
 
 - [Live directions with a get-off alert](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/get-off-alert.md): One instruction at a time. It counts the stops and calls you before yours.
 - [Route list with time bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/route-list-with-time-bars.md): Ways from A to B as coloured bars on one time axis. The first line says when to leave.
+- Alternative to [Airport website, step by step to the gate](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites/airport-website-way-to-the-gate.md) in Airline, airport, train and bus websites: Give your flight number: when to be at the airport, then each step to the gate with its time.

@@ -81,3 +81,4 @@ The list fills the screen, the sentence opens in a panel over it.
 - [Contract renewal queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/contract-renewal-queue.md): Contracts that need an answer, one at a time: let it renew, ask for new terms or end it.
 - [Contract timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/contract-timeline.md): Contracts as bars on a calendar, with a mark on the last day to give notice.
 - Alternative to [Service contract visits by month](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/visits-over-the-year.md): A row of twelve months per contract: visits done, planned, late or without a job.
+- Alternative to [Bid checklist with a deadline, then send](https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders/bid-checklist.md) in Tenders and answers to them: What is missing stands on top, what is ready below. Send the bid when nothing is missing.

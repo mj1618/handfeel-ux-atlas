@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You said, we did: public list of what changed</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, blockquote, figure { margin: 0; text-wrap: pretty; } ul, ol { margin: 0; padding: 0; list-style: none; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; } h1:focus, h2:focus { outline: 0; }
+  .muted { color: var(--text-muted); } .late { color: var(--bad); } .said { overflow-wrap: anywhere; }
+  .ui-page { max-width: 960px; margin-inline: auto; padding-bottom: 96px; gap: var(--sp-6); }
+  h1 { font-size: var(--fs-32); line-height: 40px; }
+  .m { font: var(--fw-strong) var(--fs-14)/20px var(--font-ui); color: var(--text-muted); padding: var(--sp-6) 0 var(--sp-2); } section:first-child > .m { padding-top: 0; }
+  .it { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-2) var(--sp-8); padding: var(--sp-5) 0 var(--sp-6); border-top: 1px solid var(--line); }
+  .cap { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .you p { margin-top: var(--sp-1); } .we { display: grid; gap: var(--sp-1); justify-items: start; align-content: start; }
+  .we h3 { font: var(--fw-strong) var(--fs-20)/28px var(--font-display); overflow-wrap: anywhere; }
+  .ask { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: var(--sp-3); min-height: 32px; font-size: var(--fs-13); } .ask form { display: grid; gap: var(--sp-2); width: 100%; justify-items: start; }
+  .ui-segment { justify-self: start; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); padding-top: var(--sp-6); border-top: 1px solid var(--line-press); }
+  @media (max-width: 640px) { h1 { font-size: var(--fs-24); line-height: 32px; } .it { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header><h1>You said, we did</h1><p class="muted">What changed in Pellrowe because customers told us.</p></header>
+  <span class="ui-segment" role="group" aria-label="Show" id="seg"><button type="button" aria-pressed="true" data-value="all">All</button><button type="button" aria-pressed="false" data-value="done">Changed</button><button type="button" aria-pressed="false" data-value="next">Under way</button><button type="button" aria-pressed="false" data-value="no">Not doing</button></span>
+  <div id="list"></div>
+  <div class="foot"><p>Something else on your mind?</p><button class="ui-btn ui-btn--primary" data-ui-dialog="new">Tell us</button></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="new"><button class="ui-sheet__grip" type="button"></button>
+  <form id="nf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">What should change?</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="idea">Your idea or problem</label><textarea class="ui-textarea" id="idea" autofocus></textarea></div><p class="ui-help">We write to you when something comes of it, also when we say no.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary">Send</button></div></form></dialog>
+<script>
+{
+  /* ---- the same company in every option of this type: Pellrowe, an invoicing app ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape, many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  const TEAM = { malik: ['Malik Osei', 'MO', 2], priya: ['Priya Raghunathan', 'PR', 5], imogen: ['Imogen Kerr', 'IK', 1] };
+  const face = (p, size = 'sm') => (p ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[p][2]}" aria-hidden="true">${TEAM[p][1]}</span>` : `<span class="ui-avatar ui-avatar--${size} ui-avatar--none" aria-hidden="true">${icon('user', 'sm')}</span>`);
+  const IT = [
+    ['done', 'December 2026', 'I write my invoices on Sunday night. I do not want them to go out on Sunday night.', 46, 'You can send an invoice on a later date', 'Press Send later and choose the day. We send it at 8 am.'],
+    ['done', 'December 2026', 'My customers ask how much GST is on each line.', 31, 'GST shows on every line', 'Switch it on under Settings, Invoice layout.'],
+    ['done', 'November 2026', 'The app signs me out while I am still typing.', 27, 'You stay signed in while you type', 'Before we sign you out, your draft is saved and we ask first.'],
+    ['done', 'October 2026', 'I should not have to pay for my accountant to look at the books.', 22, 'Your accountant gets in free', 'Invite one accountant. It does not count as a seat.'],
+    ['next', 'Under way', 'The white screen is hard on the eyes in the evening.', 64, 'Dark colours come in February', 'The invoice list is ready. Reports are next.'],
+    ['no', 'Not doing', 'Let my customers pay in Bitcoin.', 9, 'No Bitcoin payments for now', 'Its value can change between invoice and payment. We look at it again in June 2027.'],
+    ['no', 'Not doing', 'Please bring back the old invoice list.', 14, 'The old invoice list does not come back', 'Two lists meant fixing everything twice. The compact view shows as many rows as the old one.']
+  ];
+  let show = 'all'; const given = {};
+  const list = document.getElementById('list');
+  const ask = (i) => (given[i] ? `<span class="muted">${given[i]}</span>` : `<span class="muted" id="q${i}">Does this solve it for you?</span><button class="ui-btn ui-btn--sm" data-yes="${i}" aria-describedby="q${i}">Yes</button><button class="ui-btn ui-btn--sm" data-not="${i}" aria-describedby="q${i}">Not yet</button>`);
+  function draw() {
+    const rows = ui.state === 'first-day' ? [] : IT.map((r, i) => [...r, i]).filter((r) => show === 'all' || r[0] === show), months = [...new Set(rows.map((r) => r[1]))];
+    list.innerHTML = months.map((m) => `<section><h2 class="m">${m}</h2>${rows.filter((r) => r[1] === m).map(([k, , said, n, title, text, i]) => `<article class="it"><div class="you"><span class="cap">You said</span><p class="said">“${h(said)}”</p><p class="cap">${n} people asked</p></div><div class="we"><span class="cap">${k === 'done' ? 'We did' : k === 'next' ? 'We are on it' : 'Why not'}</span><h3>${h(title)}</h3><p>${h(text)}</p>${k === 'done' ? `<div class="ask" data-i="${i}">${ask(i)}</div>` : ''}</div></article>`).join('')}</section>`).join('') || '<div class="ui-empty"><h3>Nothing to show yet</h3><p>We have just started to ask. The first changes will be here in January.</p></div>';
+  }
+  document.getElementById('seg').addEventListener('ui:change', (e) => { show = e.detail.value; draw(); });
+  list.addEventListener('click', (e) => {
+    const y = e.target.closest('[data-yes]'), n = e.target.closest('[data-not]'); if (!y && !n) return; const i = (y || n).closest('.ask').dataset.i, box = (y || n).closest('.ask');
+    if (y) { given[i] = 'Good to know. Thank you.'; box.innerHTML = ask(i); ui.say(given[i]); }
+    else { box.innerHTML = `<form><label class="ui-label" for="t${i}">What is still missing?</label><textarea class="ui-textarea" id="t${i}" rows="2"></textarea><button class="ui-btn ui-btn--sm">Send</button></form>`; $('textarea', box).focus(); }
+  });
+  list.addEventListener('submit', (e) => { e.preventDefault(); const t = $('textarea', e.target), box = t.closest('.ask'); if (!t.value.trim()) return t.focus(); given[box.dataset.i] = 'Sent. We answer you by email.'; box.innerHTML = ask(box.dataset.i); ui.say(given[box.dataset.i]); });
+  document.getElementById('nf').addEventListener('submit', (e) => { e.preventDefault(); const t = document.getElementById('idea'); if (!t.value.trim()) return t.focus(); t.value = ''; ui.close('new'); toast('Sent. We write to you when something comes of it.'); });
+  draw();
+  if (ui.state === 'first-day') document.getElementById('seg').hidden = true;
+  if (ui.state === 'not-doing') document.addEventListener('DOMContentLoaded', () => $('[data-value="no"]').click());
+}
+</script>
+</body>
+</html>

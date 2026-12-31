@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff training list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+main { max-width: 1120px; margin-inline: auto; padding: 32px 32px 72px; } main *, dialog * { min-width: 0; }
+h1 { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.014em; text-wrap: balance; } h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+h2, legend { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 4px; color: var(--text-muted); max-width: 62ch; text-wrap: pretty; } .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: 16px; } .stack > .ui-btn { justify-self: start; } .acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { main { padding: 20px 16px 48px; } }
+/* This option */
+.bar { margin: 16px 0 8px; } .bar .ui-control { width: 260px; } .none { padding: 40px 0; } .c { min-height: 24px; border: 0; background: none; padding: 0; font: inherit; font-weight: var(--fw-medium); color: var(--text); text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; } .c:hover { text-decoration-color: currentColor; }
+.ui-table td { vertical-align: middle; } .cell { display: grid; gap: 1px; } .who { display: flex; align-items: center; gap: 8px; white-space: nowrap; } .act { text-align: right; white-space: nowrap; } .ph { display: none; } .few { color: var(--text); font-weight: var(--fw-medium); }
+.people { display: grid; gap: 10px; } .facts { margin: 4px 0; } #side .ui-dialog__body { display: grid; gap: 20px; align-content: start; } .line { display: grid; gap: 6px; padding-left: 18px; list-style: disc; }
+@media (max-width: 640px) { .bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .bar .ui-control { width: auto; } .ph { display: block; } .c { min-height: 32px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 tabindex="-1">Training</h1>
+  <div class="ui-tabs" role="tablist" aria-label="Courses" style="margin-top:12px"><button class="ui-tab" role="tab" aria-controls="panel" data-value="open" id="t-open">Open to join</button><button class="ui-tab" role="tab" aria-controls="panel" data-value="mine" id="t-mine">My courses <span class="ui-tab__n" id="n"></span></button></div>
+  <div id="panel">
+    <div class="ui-toolbar bar" id="bar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Search" aria-label="Find a course or a trainer"></div><span class="ui-select"><select id="topic" aria-label="Topic"><option value="">All topics</option><option>Customers</option><option>Office skills</option><option>Leading people</option><option>Safety</option></select></span></div>
+    <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--roomy ui-table--reflow"><thead><tr><th>Course</th><th>When</th><th>Trainer</th><th>Who joins</th><th>Places</th><th><span class="ui-sr">Join</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="none" id="none" hidden></div>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="side" aria-labelledby="st"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="st"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="sb"></div><div class="ui-dialog__foot" id="sf"></div></dialog>
+<dialog class="ui-dialog" id="clash" aria-labelledby="ct"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ct">You already have a course then</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p id="cb"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus id="keep"></button><button class="ui-btn ui-btn--primary" data-ui-close="swap">Swap</button></div></dialog>
+<script>
+(() => {
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], E = ui.escape, M0 = (n) => ui.money(n).replace('.00', '');
+/** Shows one view and hides its neighbours. With focus, the heading is read out and the new buttons rest for half a second. */
+const view = (name, focus = true) => { $$('[data-view]').forEach((v) => { v.hidden = v.dataset.view !== name; }); if (!focus) return; const v = $(`[data-view="${name}"]`); scrollTo(0, 0); $('h1', v)?.focus({ preventScroll: true }); ui.settle(v); };
+
+  const START = [
+    { id: 'calls', name: 'Handling difficult calls', topic: 'Customers', day: 'Tue 12 Jan', time: '9:00 am to 12:00 pm', at: 'Room 2', by: 'Hannah Weiss', role: 'Head of support', who: ['Malik Osei', 'Susan Mbeki', 'Kate Lindqvist', 'Ravi Menon', 'Ailsa McKinnon', 'Jonas Beck', 'Mei Tan', 'Carla Duarte'], max: 12, wait: 0, get: ['Calm a caller in the first minute', 'Say no without losing the customer', 'Know when to hand a call over'] },
+    { id: 'aid', name: 'First aid at work', topic: 'Safety', day: 'Tue 12 Jan', time: '9:00 am to 5:00 pm', at: 'Canteen', by: 'Owen Marsh', role: 'Safe Hands Training', who: ['Dale Kowalski', 'Imogen Kerr', 'Ben Achterberg', 'Lucy Harte', 'Omar Said', 'Nina Falk', 'Tom Reyes', 'Aisha Noor', 'Peter Holm', 'Grace Ito'], max: 10, wait: 2, get: ['Help somebody who has collapsed', 'Treat cuts and burns', 'Get a certificate the same day'] },
+    { id: 'excel', name: 'Excel: formulas and pivot tables', topic: 'Office skills', day: 'Thu 14 Jan', time: '1:00 to 3:00 pm', at: 'Online', by: 'Tomas Lindqvist', role: 'Finance analyst', who: ['Lucy Harte', 'Jonas Beck', 'Nina Falk', 'Peter Holm', 'Mei Tan', 'Ravi Menon', 'Omar Said'], max: 20, wait: 0, get: ['Add up a list by month and by person', 'Look up a price in another sheet', 'Build a pivot table'] },
+    { id: 'lead', name: 'Leading your first team', topic: 'Leading people', day: 'Thu 14 Jan', time: '1:00 to 5:00 pm', at: 'Room 4', by: 'Farah Siddiqui', role: 'People and culture', who: ['Carla Duarte', 'Ben Achterberg', 'Kate Lindqvist'], max: 8, wait: 0, get: ['Run a useful one-to-one', 'Give feedback people can use', 'Share out work fairly'] },
+    { id: 'mail', name: 'Writing emails customers understand', topic: 'Customers', day: 'Thu 21 Jan', time: '10:00 to 11:30 am', at: 'Online', by: 'Hannah Weiss', role: 'Head of support', who: ['Susan Mbeki', 'Aisha Noor', 'Grace Ito', 'Tom Reyes'], max: 15, wait: 0, get: ['Put the answer in the first line', 'Leave out what nobody needs'] },
+    { id: 'fire', name: 'Fire warden training', topic: 'Safety', day: 'Wed 27 Jan', time: '2:00 to 4:00 pm', at: 'Warehouse', by: 'Owen Marsh', role: 'Safe Hands Training', who: ['Omar Said', 'Dale Kowalski', 'Peter Holm', 'Mei Tan', 'Lucy Harte'], max: 6, wait: 0, get: ['Clear your floor in three minutes', 'Use the right extinguisher'] },
+    { id: 'talk', name: 'Presenting with confidence', topic: 'Office skills', day: 'Tue 9 Feb', time: '9:30 am to 12:30 pm', at: 'Room 2', by: 'Farah Siddiqui', role: 'People and culture', who: [], max: 8, wait: 0, get: ['Start and end well', 'Answer hard questions'] }];
+  const ME = 'Priya Raghunathan', HALF = { 'Thu 14 Jan': 'pm', 'Tue 12 Jan': 'am' };
+  let C, mine, wait, tab = 'open', shown = null, wanted = null;
+  const ini = (n) => n.split(' ').map((w) => w[0]).join('').slice(0, 2), tone = (n) => 1 + [...n].reduce((a, c) => a + c.charCodeAt(0), 0) % 6, av = (n) => `<span class="ui-avatar ui-avatar--sm ui-avatar--${tone(n)}">${ini(n)}</span>`;
+  const people = (c) => mine.has(c.id) ? [ME, ...c.who] : c.who, left = (c) => c.max - people(c).length, get = (id) => C.find((c) => c.id === id);
+  const places = (c) => mine.has(c.id) ? '<span class="ui-status ui-status--done">You are in</span>' : wait.has(c.id) ? `You are number ${c.wait + 1} in line` : left(c) ? `<span class="${left(c) < 3 ? 'few' : ''}">${left(c)} ${left(c) === 1 ? 'place' : 'places'} left</span>` : `Full, ${c.wait} waiting`;
+  const btn = (c, big = '') => mine.has(c.id) ? `<button class="ui-btn ${big || 'ui-btn--sm'}" data-act="leave" data-id="${c.id}">Leave</button>` : wait.has(c.id) ? `<button class="ui-btn ${big || 'ui-btn--sm'}" data-act="unwait" data-id="${c.id}">Leave the line</button>` : left(c) ? `<button class="ui-btn ${big ? big + ' ui-btn--primary' : 'ui-btn--sm'}" data-act="join" data-id="${c.id}" aria-label="Join ${E(c.name)}">Join</button>` : `<button class="ui-btn ${big ? big + ' ui-btn--primary' : 'ui-btn--sm'}" data-act="wait" data-id="${c.id}" aria-label="Join the waiting list for ${E(c.name)}">${big ? 'Join the waiting list' : 'Wait for a place'}</button>`;
+  function draw() {
+    const q = $('#find').value.trim(), t = $('#topic').value, my = C.filter((c) => mine.has(c.id) || wait.has(c.id)); $('#n').textContent = my.length || ''; $('#bar').hidden = tab === 'mine';
+    const list = tab === 'mine' ? my : C.filter((c) => (!t || c.topic === t) && ui.matches(`${c.name} ${c.by} ${c.topic}`, q));
+    $('#wrap').hidden = !list.length; $('#none').hidden = !!list.length;
+    $('#none').innerHTML = tab === 'mine' ? '<div class="ui-empty"><h3>You have not joined a course yet</h3><p>Pick one from the list. You can leave it again until two days before.</p><div class="ui-empty__actions"><button class="ui-btn" data-act="all">See open courses</button></div></div>' : `<div class="ui-empty"><h3>No course ${q ? `for “${E(q)}”` : 'on this topic'}</h3><p>Ask Farah Siddiqui, who plans the training, and she will tell you when there is one.</p><div class="ui-empty__actions"><button class="ui-btn" data-act="clear">Show all courses</button></div></div>`;
+    $('#rows').innerHTML = list.map((c) => { const p = people(c); return `<tr><td data-m="title"><button class="c" data-act="open" data-id="${c.id}">${ui.mark(c.name, tab === 'open' ? q : '')}</button></td><td data-m="meta"><span class="cell"><span>${c.day}</span><small class="q">${c.time}, ${c.at}</small><small class="q ph">${c.by}, ${p.length ? `${p.length} ${p.length === 1 ? 'person' : 'people'}` : 'nobody yet'}</small></span></td><td>${ui.mark(c.by, tab === 'open' ? q : '')}</td><td><span class="who">${p.length ? `<span class="ui-avatars" aria-hidden="true">${p.slice(0, 3).map(av).join('')}</span><span class="q">${p.length} ${p.length === 1 ? 'person' : 'people'}</span>` : '<span class="q">Be the first</span>'}</span></td><td data-m="status">${places(c)}</td><td class="act" data-m="status-end">${btn(c)}</td></tr>`; }).join('');
+  }
+  function side(id) {
+    const c = get(id), p = people(c); shown = id; $('#st').textContent = c.name;
+    $('#sb').innerHTML = `<dl class="ui-dl ui-dl--start facts"><dt>When</dt><dd>${c.day}, ${c.time}</dd><dt>Where</dt><dd>${c.at}</dd><dt>Trainer</dt><dd>${c.by}<br><span class="q">${c.role}</span></dd><dt>Places</dt><dd>${places(c)}</dd></dl><div class="stack" style="gap:8px"><h3 class="ui-heading">Afterwards you can</h3><ul class="line">${c.get.map((g) => `<li>${g}</li>`).join('')}</ul></div><div class="stack" style="gap:10px"><h3 class="ui-heading">Who joins <span class="ui-count">${p.length}</span></h3><ul class="people">${p.map((n) => `<li class="ui-person">${av(n)}<span>${n === ME ? 'You' : n}</span></li>`).join('') || '<li class="q">Nobody yet. Be the first.</li>'}</ul></div>`;
+    $('#sf').innerHTML = btn(c, 'ui-btn--lg');
+  }
+  const back = (id) => { draw(); if ($('#side').open) { side(id); ui.settle($('#sf')); $('#st').tabIndex = -1; $('#st').focus(); } else { const b = $(`#rows .c[data-id="${id}"]`); (b ?? $('h1')).focus(); if (b) ui.settle(b.closest('tr')); } };
+  const change = (id, set, on, text) => { const m = new Set(mine), w = new Set(wait); set[on ? 'add' : 'delete'](id); back(id); ui.toast(text, { kind: on ? 'good' : undefined, action: 'Undo', onAction: () => { mine = m; wait = w; back(id); } }); };
+  function join(id) {
+    const c = get(id), other = C.find((o) => o.id !== id && mine.has(o.id) && o.day === c.day);
+    if (other) { wanted = [id, other.id]; $('#cb').textContent = `${other.name} is on ${other.day}, ${other.time}. ${c.name} is at the same time.`; $('#keep').textContent = `Keep ${other.name.split(':')[0]}`; return ui.open('clash'); }
+    change(id, mine, true, `You are in: ${c.name}, ${c.day}. It is in your calendar.`);
+  }
+  $('#clash').addEventListener('close', () => { if ($('#clash').returnValue !== 'swap') return; const [to, from] = wanted, m = new Set(mine); mine.delete(from); mine.add(to); back(to); ui.toast(`Swapped. You are in ${get(to).name}.`, { kind: 'good', action: 'Undo', onAction: () => { mine = m; back(to); } }); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (!b) return; const { act, id } = b.dataset;
+    if (act === 'open') { side(id); ui.open('side', b); } if (act === 'join') join(id); if (act === 'leave') change(id, mine, false, `You left ${get(id).name}. Your place is free again.`); if (act === 'wait') change(id, wait, true, `You are number ${get(id).wait + 1} in line. If a place comes free you are in, and we write to you.`); if (act === 'unwait') change(id, wait, false, 'You left the waiting list');
+    if (act === 'clear') { $('#find').value = ''; $('#topic').value = ''; draw(); $('#find').focus(); } if (act === 'all') $('#t-open').click(); });
+  $('#find').oninput = draw; $('#topic').onchange = draw; $('.ui-tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; draw(); });
+  document.addEventListener('ui:state', () => { const s = ui.state; C = START; mine = new Set(['excel']); wait = new Set(s === 'my-courses' ? ['aid'] : []); $('#find').value = s === 'nothing-found' ? 'welding' : ''; $('#topic').value = ''; draw();
+    queueMicrotask(() => { if (s === 'my-courses') $('#t-mine').click(); if (s === 'course-open') { side('calls'); ui.open('side', $('.c')); } if (s === 'same-time') join('lead'); }); });
+})();
+</script>
+</body>
+</html>

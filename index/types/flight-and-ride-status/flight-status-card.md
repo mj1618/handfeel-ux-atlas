@@ -84,6 +84,7 @@ One column. The three facts stay side by side, the boarding pass button takes th
 - watch: Gate and minutes to boarding on one screen. See [Order tracking on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/status-trackers-on-watch/component.json): One order fills the screen: minutes left in a ring of steps. Turn the crown for the next, answer a delay with a tap. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/status-trackers-on-watch/)
 - kiosk: Departures board: all flights by time, late ones marked.
 - voice: "Is my flight on time?" answered with the new time and the gate.
+- Equivalent to [Airline website with book, check-in and status tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites/airline-website-with-task-tabs.md) in Airline, airport, train and bus websites: One box with three tabs: book a flight, check in, or see if your flight is on time.
 
 ## Also consider
 

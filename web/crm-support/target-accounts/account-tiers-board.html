@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account tiers board</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 280px; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); align-items: start; } .tier { min-width: 0; padding: var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); display: grid; gap: var(--sp-3); align-content: start; min-height: 420px; } .tier.is-over { box-shadow: inset 0 0 0 2px var(--accent); }
+.th { display: grid; gap: 2px; } .th .ui-spread { flex-wrap: nowrap; } .cnt { font-variant-numeric: tabular-nums; color: var(--text-muted); white-space: nowrap; } .cnt.full { color: var(--warn); font-weight: var(--fw-strong); }
+.cards { display: grid; gap: var(--sp-2); list-style: none; margin: 0; padding: 0; } .card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-2); padding: var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); cursor: grab; } .card.is-up { position: fixed; z-index: 20; cursor: grabbing; box-shadow: var(--shadow); pointer-events: none; } .card b { overflow-wrap: anywhere; } .card small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; } .card .now { color: var(--accent); font-weight: var(--fw-medium); } .card .ui-btn { margin: -4px -6px 0 0; }
+.gap { border: 1px dashed var(--line-press); border-radius: var(--r-md); }
+.over { display: grid; gap: var(--sp-2); justify-items: start; } .none { margin: 0; color: var(--text-muted); font-size: var(--fs-13); padding: var(--sp-4) 0; }
+.pick { display: none; }
+@media (max-width: 760px) { .pick { display: flex; } .pick button { flex: 1; } .board { grid-template-columns: minmax(0, 1fr); } .tier { padding: 0; background: none; min-height: 0; } .tier:not(.is-shown) { display: none; } .card { cursor: default; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1" id="title"></h1><p class="quiet">Tier 1 gets the most time. The numbers are what the team can look after.</p></div></header>
+  <span class="ui-segment pick" role="group" aria-label="Tier" id="pick"></span>
+  <div class="board" id="board"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="to" popover></div>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+/* We sell rostering and payroll software. fit: 0 to 100 against the customers we have. read: topic, how many times as much as this company usually reads */
+const TOPICS = ['Rostering software', 'Payroll software', 'Award pay rates', 'Timesheet apps', 'Changing payroll provider', 'Staff turnover'];
+const co = (id, name, trade, town, staff, fit, owner, last, target, people, ...r) => ({ id, name, trade, town, staff, fit, owner, last, target, people, read: Object.fromEntries(TOPICS.map((t, i) => [t, r[i] ?? 1])) });
+const COS = [
+  co('bell', 'Bellbird Logistics', 'Transport', 'Dandenong', 220, 91, 'Priya Raghunathan', '12 Oct', true, 6, 4.1, 3.2, 1.1, 1.8, 2.6, .9),
+  co('marr', 'Marrabel Aged Care', 'Aged care', 'Ballarat', 610, 94, '', '', true, 9, 1.2, 1.4, 3.4, 1.1, .8, 2.7),
+  co('harb', 'Harbourline Hotels', 'Hotels', 'Sydney', 480, 88, 'Malik Osei', '3 Dec', true, 4, 2.8, .9, 1.6, 1, .7, 1.2),
+  co('ston', 'Stonefield Security', 'Security', 'Parramatta', 420, 86, 'Malik Osei', '18 Nov', true, 2, 1.6, 1.1, .8, 1.2, 1, 1.1),
+  co('nort', 'Northgate Cleaning Services', 'Cleaning', 'Adelaide', 340, 83, 'Priya Raghunathan', '9 Sep', true, 1, .8, 1, 1.2, .9, 1, .7),
+  co('oakh', 'Oakhaven Childcare', 'Childcare', 'Geelong', 260, 79, 'Priya Raghunathan', '24 Nov', true, 0, 1, .6, 1, .9, 1, 1),
+  co('quil', 'Quillam Bakeries', 'Food', 'Bendigo', 190, 76, '', '', false, 5, 1.3, 2.9, 1.7, 2.2, 3.6, 1),
+  co('iron', 'Ironbark Construction', 'Construction', 'Newcastle', 310, 71, 'Malik Osei', '2 Jul', true, 1, .9, 1, .7, 1.4, .8, 1),
+  co('fern', 'Fernhill Veterinary Hospital and Specialist Centre', 'Animal health', 'Bendigo', 65, 58, '', '', false, 3, 2.6, 1, 1, 1.9, .9, 1.3),
+  co('tama', 'Tamar Valley Produce', 'Farming', 'Launceston', 150, 66, '', '', false, 0, 1, .9, 1.1, 1, .8, 1),
+  co('watt', 'Wattle Grove Medical', 'Health', 'Perth', 90, 46, '', '', false, 2, .9, 1.8, 1, 1, 1, 1),
+  co('kest', 'Kestrel Print', 'Printing', 'Geelong', 40, 34, '', '', false, 3, 1, 3.1, 1, 2.4, 2.8, 1),
+  co('salt', 'Saltbush Travel', 'Travel', 'Melbourne', 12, 15, '', '', false, 0, 1, 1, .8, 1, .9, 1),
+  co('cast', 'Castellan Freight', 'Transport', 'Laverton', 130, 81, 'Malik Osei', '9 Dec', true, 3, 1.9, 1.2, 1, 2.1, 1, .8)
+];
+/* 1.5 times the usual is worth knowing, 2.5 times is worth a call today */
+const HIGH = 2.5, SOME = 1.5, about = (c) => `${c.trade}, ${c.town}, ${c.staff} staff`, most = (c) => Object.entries(c.read).sort((a, b) => b[1] - a[1])[0], best = (c) => most(c)[1], heat = (c) => best(c) >= HIGH ? 2 : best(c) >= SOME ? 1 : 0;
+const times = (v) => `${v.toFixed(1).replace('.0', '')}×`, fitWord = (c) => c.fit >= 75 ? 'Great fit' : c.fit >= 50 ? 'Fair fit' : 'Poor fit', heatWord = (c) => ['Quiet', 'Some interest', 'Looking now'][heat(c)];
+const byNeed = (a, b) => heat(b) - heat(a) || b.fit - a.fit;
+
+/* ---- this option ---- */
+const S = ui.state, T = [{ n: 1, name: 'Tier 1', what: 'A plan of its own, a call every two weeks', max: 4 }, { n: 2, name: 'Tier 2', what: 'Letters and events for their trade', max: 6 }, { n: 3, name: 'Tier 3', what: 'Newsletter and adverts only', max: 200 }];
+const list = COS.filter((c) => c.fit >= 40); list.forEach((c) => c.tier = S === 'empty' ? 3 : ['bell', 'marr', 'harb'].includes(c.id) ? 1 : ['ston', 'nort', 'oakh', 'iron', 'cast'].includes(c.id) ? 2 : 3); if (S === 'over') ['quil', 'iron'].forEach((k) => list.find((c) => c.id === k).tier = 1);
+/* the same worth orders the cards and names the one to move down */
+const worth = (c) => c.fit + heat(c) * 12, of = (n) => list.filter((c) => c.tier === n).sort((a, b) => worth(b) - worth(a)); let shown = 1, forId = '';
+function draw() {
+  const over = T.find((t) => of(t.n).length > t.max), up = of(2).concat(of(3)).filter((c) => heat(c) === 2 && c.fit >= 75).sort((a, b) => worth(b) - worth(a))[0];
+  $('#title').textContent = S === 'empty' && !of(1).length ? 'Choose your Tier 1 accounts' : over ? `${over.name} has ${of(over.n).length - over.max} more than you can look after` : up && of(1).length < T[0].max ? `${up.name} is ready for Tier 1` : `${of(1).length} accounts get your best time`;
+  $('#pick').innerHTML = T.map((t) => `<button aria-pressed="${t.n === shown}" data-value="${t.n}">${t.name}, ${of(t.n).length}</button>`).join('');
+  $('#board').innerHTML = T.map((t) => { const l = of(t.n), more = l.length > t.max, low = l.at(-1); return `<section class="tier${t.n === shown ? ' is-shown' : ''}" data-t="${t.n}" aria-label="${t.name}"><header class="th"><div class="ui-spread"><h2 class="h2">${t.name}</h2><span class="cnt${more ? ' full' : ''}">${t.max > 99 ? l.length : `${l.length} of ${t.max}`}</span></div><p class="quiet">${t.what}</p></header>
+    ${more ? `<div class="over"><button class="ui-btn ui-btn--sm ui-btn--wrap" data-mv="${low.id}" data-n="${t.n + 1}">Move ${esc(low.name)} down</button><p class="quiet">Lowest fit and interest here</p></div>` : t.n === 1 && up && l.length < t.max && S !== 'empty' ? `<div class="over"><button class="ui-btn ui-btn--sm ui-btn--wrap" data-mv="${up.id}" data-n="1">Move ${esc(up.name)} up</button><p class="quiet">Great fit, and looking now</p></div>` : ''}
+    <ul class="cards">${l.map((c) => `<li class="card" data-c="${c.id}"><div><b>${esc(c.name)}</b><small>${fitWord(c)}, ${c.staff} staff</small>${heat(c) === 2 ? '<small class="now">Looking now</small>' : ''}</div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-m="${c.id}" aria-haspopup="menu" aria-label="Move ${esc(c.name)}">${ui.icon('more')}</button></li>`).join('')}</ul>${l.length ? '' : '<p class="none">Nobody yet. Move companies here with the menu on their card.</p>'}</section>`; }).join('');
+}
+function move(id, n, focus = true) { const c = list.find((x) => x.id === id), was = c.tier; if (n === was) return draw(); c.tier = n; draw(); if (focus) $(`[data-m="${id}"]`)?.focus(); ui.settle($('#board')); ui.toast(`${c.name} is in Tier ${n}`, { action: 'Undo', onAction() { c.tier = was; draw(); } }); }
+$('#pick').addEventListener('ui:change', (e) => { shown = +e.detail.value; draw(); $(`#pick [data-value="${shown}"]`).focus(); });
+$('#board').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.mv) return move(b.dataset.mv, +b.dataset.n, false); if (!b.dataset.m) return; forId = b.dataset.m; const c = list.find((x) => x.id === forId); $('#to').setAttribute('aria-label', `Move ${c.name}`); $('#to').innerHTML = T.map((t) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${c.tier === t.n}" data-n="${t.n}">${ui.icon('check')}<span>${t.name}</span><span class="ui-menu__end">${t.max > 99 ? of(t.n).length : `${of(t.n).length} of ${t.max}`}</span></button>`).join(''); ui.show($('#to'), b, { align: 'end' }); });
+$('#to').addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (!b) return; ui.hide($('#to')); move(forId, +b.dataset.n); });
+/* dragging with the mouse only; a finger scrolls, and uses the menu */
+let d = null; const under = (x, y) => document.elementFromPoint(x, y)?.closest('.tier');
+$('#board').addEventListener('pointerdown', (e) => { const el = e.target.closest('.card'); if (!el || e.pointerType === 'touch' || e.button || e.target.closest('button')) return; const r = el.getBoundingClientRect(); d = { el, x: e.clientX, y: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, h: r.height }; e.preventDefault(); });
+addEventListener('pointermove', (e) => { if (!d) return; if (!d.on && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 5) return; if (!d.on) { d.on = true; d.gap = document.createElement('li'); d.gap.className = 'gap'; d.gap.style.height = d.h + 'px'; d.el.before(d.gap); d.el.classList.add('is-up'); d.el.style.width = d.w + 'px'; } d.el.style.left = e.clientX - d.dx + 'px'; d.el.style.top = e.clientY - d.dy + 'px'; const t = under(e.clientX, e.clientY); $$('.tier').forEach((x) => x.classList.toggle('is-over', x === t)); });
+const end = (e) => { if (!d) return; const g = d; d = null; if (!g.on) return; const t = e.type === 'pointerup' && under(e.clientX, e.clientY); if (t) move(g.el.dataset.c, +t.dataset.t); else draw(); }; addEventListener('pointerup', end); addEventListener('pointercancel', end);
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && d) { d = null; draw(); } });
+draw();
+</script>
+</body>
+</html>

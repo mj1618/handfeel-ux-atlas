@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher dashboard with students who need help</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); box-sizing: border-box; }
+.wrap > * { min-width: 0; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.bad { color: var(--bad); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 72px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--sp-12); align-items: start; } .cols > * { display: grid; gap: var(--sp-6); min-width: 0; }
+.bar { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; justify-content: space-between; }
+.kid { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 2px var(--sp-4); align-items: center; padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); } .kid:first-child { border-top: 1px solid var(--line); }
+.kid .ui-avatar { grid-row: span 2; align-self: start; } .kid h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .kid .why { grid-column: 2; } .kid .act { grid-column: 3; grid-row: 1 / span 2; }
+.day li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: var(--sp-2); padding: 7px 0; } .day .is-now { font-weight: var(--fw-strong); }
+.fold summary { cursor: pointer; padding: 10px 0; font-weight: var(--fw-medium); } .names { columns: 3; gap: var(--sp-6); } .names li { padding: 5px 0; break-inside: avoid; }
+aside section { display: grid; gap: var(--sp-2); }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } }
+@media (max-width: 640px) { .kid .act { grid-column: 2; grid-row: auto; justify-self: start; margin-top: var(--sp-2); } .kid .ui-avatar { grid-row: span 3; } .names { columns: 1; } .fold summary { min-height: 24px; } .bar .ui-select { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="bar"><h1 class="h1" id="h"></h1><span class="ui-select"><select id="room" aria-label="Class"><option value="8B">8B, maths</option><option value="7A">7A, maths</option><option value="10C">10C, maths</option></select></span></header>
+  <div class="cols">
+    <div id="main"></div>
+    <aside><section><h2 class="h2">Today</h2><ul class="day"><li class="quiet"><span class="num">8:15</span><span>7A, room 12</span></li><li class="is-now"><span class="num">10:40</span><span>8B, room 12</span></li><li><span class="num">1:15</span><span>10C, room 9</span></li></ul></section>
+      <section><h2 class="h2">To mark</h2><p>12 tests from 7A</p><p class="quiet">Due back on Monday.</p></section></aside>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="did" popover><div class="ui-menu__label" id="did-l">What will you do?</div>
+  <button class="ui-menu__item" data-did="Extra lesson on Thursday"><i data-ui-icon="calendar"></i><span>Extra lesson on Thursday</span></button>
+  <button class="ui-menu__item" data-did="Talk after class today"><i data-ui-icon="chat"></i><span>Talk after class today</span></button>
+  <button class="ui-menu__item" data-did="Message to the family"><i data-ui-icon="mail"></i><span>Write to the family</span></button>
+  <div class="ui-menu__sep"></div>
+  <button class="ui-menu__item" data-did="off"><i data-ui-icon="x"></i><span>No help needed</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="mail"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mail-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="msg">Message</label><textarea class="ui-textarea" id="msg" rows="7"></textarea><p class="ui-help">They get it by email and in the app.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="send">Send message</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const CLASS = ['Amara Boateng', 'Ben Castellano', 'Chloe Dufresne', 'Daniel Eriksen', 'Elif Aydin', 'Felix Grant', 'Grace Holloway', 'Hugo Ibarra', 'Isla Jankowski', 'Jonah Keller', 'Kiran Lal', 'Lucy Marchetti', 'Mateo Navarro', 'Nina Okafor', 'Noah Lindqvist', 'Olivia Pemberton-Hughes', 'Pavel Quist', 'Rosa Santangelo', 'Samuel Tran', 'Tara Underwood', 'Umar Vahidi', 'Violet Winters', 'Xander Young', 'Zoe Abrahams'];
+const initials = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+const K = (name, why, more, parent, fact) => ({ name, why, more, parent, fact, help: '' });
+const ROOMS = {
+  '8B': { all: CLASS, kids: [K('Noah Lindqvist', 'Maths fell from 74 to 51 since September', 'Fractions, in every test since 23 October', 'Karin', 'his maths marks have fallen since September, mostly because of fractions'), K('Tara Underwood', 'Away 6 of the last 10 days', 'She missed all of percent', 'Joy', 'Tara was away on 6 of the last 10 school days and missed all lessons about percent'), K('Jonah Keller', '4 tasks not handed in', 'The last one came on 13 November', 'Marta', 'four of his homework tasks are missing'), K('Olivia Pemberton-Hughes', 'Below 50 in two tests in a row', '48 and 44. She had 71 before', 'Simon', 'Olivia had fewer than 50 points in the last two tests')], helped: [K('Umar Vahidi', 'Extra lesson on Thursdays', 'Since 26 November. 52, then 63', '', '')] },
+  '7A': { all: ['Mia Rourke', 'Arlo Finch', 'Bea Lindholm', 'Cyrus Adeleke', 'Dora Maric', 'Evan Prescott', 'Freya Solberg', 'Gus Romano'], kids: [K('Cyrus Adeleke', '3 tasks not handed in', 'All from this month', 'Folake', 'three homework tasks are missing')], helped: [] },
+  '10C': { all: ['Leila Vahidi', 'Marcus Doyle', 'Ines Carvalho', 'Jude Rahman', 'Kaya Brandt', 'Liam Ostrowski'], kids: [], helped: [] },
+};
+let room = '8B', now = null;
+const av = (n) => `<span class="ui-avatar ui-avatar--${n.length % 6 + 1}" aria-hidden="true">${initials(n)}</span>`;
+function draw() {
+  const r = ROOMS[room], n = r.kids.length, busy = new Set([...r.kids, ...r.helped].map((k) => k.name)), rest = r.all.filter((x) => !busy.has(x));
+  $('h').textContent = n ? `${n} ${n > 1 ? 'students' : 'student'} in ${room} ${n > 1 ? 'need' : 'needs'} help` : r.helped.length ? `Everybody in ${room} who needs help has a plan` : `Nobody in ${room} needs help right now`;
+  $('main').innerHTML = (n ? `<ul id="need">${r.kids.map((k) => `<li class="kid">${av(k.name)}<h3>${esc(k.name)}</h3><p class="why">${esc(k.why)}<br><span class="quiet">${esc(k.more)}</span></p><button class="ui-btn act" data-ui-menu="did" data-ui-align="end" data-kid="${esc(k.name)}" aria-label="Help ${esc(k.name)}">Help${ui.icon('chevron-down', 'sm')}</button></li>`).join('')}</ul>` : r.helped.length ? '' : `<p>Marks, absences and homework are all as usual. Anybody who drops turns up here the same day.</p>`)
+    + (r.helped.length ? `<section><h2 class="h2">Being helped</h2><ul class="ui-list ui-list--flush">${r.helped.map((k) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap" style="flex:1"><span>${esc(k.name)}</span><small>${esc(k.help || k.why)}. ${k.help ? 'Checked again in two weeks' : esc(k.more)}</small></span><button class="ui-btn ui-btn--ghost" data-done="${esc(k.name)}" aria-label="${esc(k.name)} is back on track">Back on track</button></li>`).join('')}</ul></section>` : '')
+    + `<details class="fold"><summary>${rest.length} others are doing fine</summary><ul class="names">${rest.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>`
+    + '<p class="quiet">A student turns up here after a drop of 15 points, two tests below 50, 5 days away in two weeks, or 3 missing tasks.</p>';
+}
+function move(k, help) {
+  const r = ROOMS[room], at = r.kids.indexOf(k), was = [...r.helped]; r.kids.splice(at, 1); if (help) { k.help = help; r.helped.unshift(k); }
+  draw(); const nextBtn = document.querySelectorAll('#need .act')[Math.min(at, r.kids.length - 1)]; if (nextBtn) { nextBtn.focus({ preventScroll: true }); ui.settle($('need')); }
+  ui.toast(help ? `${k.name}: ${help.toLowerCase()}` : `${k.name} is off the list until something changes`, { action: 'Undo', onAction() { k.help = ''; r.helped = was; r.kids.splice(at, 0, k); draw(); } });
+}
+document.addEventListener('click', (e) => {
+  const o = e.target.closest('[data-kid]'), d = e.target.closest('[data-did]'), b = e.target.closest('[data-done]'), r = ROOMS[room];
+  if (o) { now = r.kids.find((k) => k.name === o.dataset.kid); $('did-l').textContent = now.name; }
+  if (d && now) { const v = d.dataset.did; ui.hide($('did')); const k = now;
+    if (v === 'Message to the family') { const f = k.name.split(' ')[0]; $('mail-t').textContent = `Write to ${k.parent} ${k.name.split(' ').at(-1)}`; $('msg').value = `Dear ${k.parent},\n\nI want to let you know early that ${k.fact}. I would like to help ${f} catch up. Do you have ten minutes for a call this week?\n\nTom Farrell`; ui.open('mail', document.querySelector(`[data-kid="${k.name}"]`)); }
+    else move(k, v === 'off' ? '' : v); }
+  if (b) { const at = r.helped.findIndex((k) => k.name === b.dataset.done), k = r.helped.splice(at, 1)[0]; draw(); ui.toast(`${k.name} is back on track`, { action: 'Undo', onAction() { r.helped.splice(at, 0, k); draw(); } }); }
+});
+$('mail').addEventListener('close', () => { if ($('mail').returnValue === 'send' && now) move(now, 'Message to the family'); $('mail').returnValue = ''; });
+$('room').addEventListener('change', () => { room = $('room').value; draw(); });
+if (ui.state === 'nobody') { room = '10C'; $('room').value = room; }
+if (ui.state === 'all-helped') { const r = ROOMS['8B'], w = ['Extra lesson on Thursday', 'Message to the family', 'Talk after class today', 'Extra lesson on Thursday']; r.kids.forEach((k, i) => { k.help = w[i]; }); r.helped = [...r.kids, ...r.helped]; r.kids = []; }
+draw();
+</script>
+</body>
+</html>

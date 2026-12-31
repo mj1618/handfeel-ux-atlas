@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Was it fixed? A question after the repair</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, blockquote, figure { margin: 0; text-wrap: pretty; } ul, ol { margin: 0; padding: 0; list-style: none; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; } h1:focus, h2:focus { outline: 0; }
+  .muted { color: var(--text-muted); } .late { color: var(--bad); } .said { overflow-wrap: anywhere; }
+  body { background: var(--surface-2); }
+  main { width: min(100%, 600px); margin: 0 auto; padding: var(--sp-8) var(--sp-4) var(--sp-10); display: grid; gap: var(--sp-4); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-8); display: grid; gap: var(--sp-6); } .card[hidden] { display: none; }
+  h1 { font-size: var(--fs-32); line-height: 40px; }
+  .rep { display: grid; gap: var(--sp-4); } .rep > div { display: grid; gap: 2px; } .rep small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .big { display: grid; gap: var(--sp-2); } .big .ui-btn { justify-content: flex-start; min-height: 56px; font-size: var(--fs-16); padding-inline: var(--sp-4); gap: var(--sp-3); white-space: normal; text-align: left; }
+  form { display: grid; gap: var(--sp-4); justify-items: start; } form .ui-field { width: 100%; } .end { display: grid; gap: var(--sp-2); }
+  .head { display: grid; gap: 2px; padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 640px) { main { padding: var(--sp-4) var(--sp-3) var(--sp-8); } .card { padding: var(--sp-5) var(--sp-4); } h1 { font-size: var(--fs-24); line-height: 32px; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="card" id="card">
+    <div class="head" id="env" hidden><span>From Pellrowe, 28 December</span><span>To Rosa Delgado</span></div>
+    <div class="rep"><div><small>You reported on 16 November</small><p class="said">“The app signs me out while I am still typing.”</p></div><div><small>We changed this on 14 December</small><p>Your draft is saved, and we ask before we sign you out.</p></div></div>
+    <div id="ask" aria-live="polite"></div>
+  </section>
+</main>
+<script>
+{
+  /* ---- the same company in every option of this type: Pellrowe, an invoicing app ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape, many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  const TEAM = { malik: ['Malik Osei', 'MO', 2], priya: ['Priya Raghunathan', 'PR', 5], imogen: ['Imogen Kerr', 'IK', 1] };
+  const face = (p, size = 'sm') => (p ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[p][2]}" aria-hidden="true">${TEAM[p][1]}</span>` : `<span class="ui-avatar ui-avatar--${size} ui-avatar--none" aria-hidden="true">${icon('user', 'sm')}</span>`);
+  const box = document.getElementById('ask'); let was = '';
+  const Q = (small = '') => `<div class="end" style="gap:var(--sp-4)"><h1 tabindex="-1">Is it fixed?</h1><div class="big"><button class="ui-btn" data-a="yes">${icon('check')}Yes, it is fixed</button><button class="ui-btn" data-a="part">${icon('minus')}Better, but not quite</button><button class="ui-btn" data-a="no">${icon('x')}No, it still happens</button></div><p><button class="ui-btn ui-btn--link" data-a="later">I cannot tell yet</button></p>${small}</div>`;
+  const put = (html, quiet) => { box.innerHTML = html; const t = $('h1', box); if (!quiet) { ui.settle(box); t?.focus({ preventScroll: true }); } };
+  const end = (title, text, more = '') => put(`<div class="end"><h1 tabindex="-1">${title}</h1><p>${text}</p>${more}<p><button class="ui-btn ui-btn--link" data-a="back">Change my answer</button></p></div>`);
+  const why = (a) => { was = a; put(`<form novalidate><h1 tabindex="-1">${a === 'no' ? 'Sorry. What still happens?' : 'What is still not right?'}</h1><div class="ui-field"><label class="ui-label" for="t">When did you see it last?</label><textarea class="ui-textarea" id="t" aria-describedby="t-e" placeholder="Today, after about ten minutes on a long invoice"></textarea><p class="ui-error" id="t-e" hidden>${icon('alert', 'sm')}<span>A few words help us find it</span></p></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary">Open my report again</button><button class="ui-btn ui-btn--ghost" type="button" data-a="back">Back</button></div></form>`); document.getElementById('t').focus(); };
+  const go = (a) => ({
+    yes: () => end('Good. Your report is closed.', 'Thank you for telling us. If it comes back within 30 days, this page opens it again.'),
+    part: () => why('part'), no: () => why('no'), back: () => put(Q()),
+    later: () => end('We ask once more on 11 January', 'After that we close the report. You can open it again at any time.')
+  }[a]());
+  box.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b) go(b.dataset.a); });
+  box.addEventListener('submit', (e) => { e.preventDefault(); const t = document.getElementById('t'); if (!t.value.trim()) { t.setAttribute('aria-invalid', 'true'); document.getElementById('t-e').hidden = false; return t.focus(); } again(t.value.trim()); });
+  const again = (text) => end('Your report is open again', 'Malik Osei had it before and has it again. He answers you by Wednesday 30 December.', `<blockquote class="said muted">“${h(text)}”</blockquote>`);
+  put(Q(), true);
+  if (ui.state === 'email') { document.getElementById('env').hidden = false; put(Q('<p class="ui-small muted">One press is enough. We ask this only once for each report.</p>'), true); }
+  if (ui.state === 'still-happens') why('no');
+  if (ui.state === 'open-again') again('Today, after about ten minutes on a long invoice.');
+  if (ui.state === 'closed') go('yes');
+}
+</script>
+</body>
+</html>

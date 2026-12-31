@@ -89,6 +89,7 @@ Field and button on one line. The list is 300 px high with rows of 48 px and scr
 - [Native select](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects/system-list.md) in Selects: A styled field that opens the device's own list.
 - Alternative to [Delivery and pickup options](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/delivery-and-pickup-options.md) in Checkouts: One list of all ways to get it, each with its day and price, collecting included.
 - Alternative to [Delivery area check](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/delivery-area-check.md): Type only your postcode to see if we deliver to you, when, and for how much.
+- Alternative to [Self storage website: nearest place first](https://mj1618.github.io/handfeel-ux-atlas/index/types/coworking-and-storage-websites/storage-website-nearest-place.md) in Coworking and self storage websites: Type a suburb. Places come by minutes in the car, each with gate hours and the price.
 
 ## Tested by agents, not by people
 

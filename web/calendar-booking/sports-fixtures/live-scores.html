@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live scores by day</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 720px; margin: 0 auto; padding: 16px 24px 64px; } .crest { flex: none; display: block; }
+  .strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-bottom: 24px; } .strip button { min-height: 52px; padding: 6px 2px; border: 0; border-radius: var(--r-md); background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-13); line-height: 1.3; cursor: pointer; } .strip b { display: block; color: var(--text); font-size: 16px; font-variant-numeric: tabular-nums; } .strip button:hover { background: var(--wash-1); } .strip [aria-pressed="true"] { background: var(--wash-accent); color: var(--text); }
+  section.sec { margin-top: 28px; } section.sec:first-child { margin-top: 0; } .sec h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: var(--fs-16); } .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--bad); animation: pulse 1.6s infinite; } @keyframes pulse { 50% { opacity: .35; } }
+  .lg { margin: 16px 0 0; font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-medium); }
+  .g { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto 44px; align-items: center; border-top: 1px solid var(--line); } .g__m { width: 100%; grid-column: 1 / 4; display: grid; grid-template-columns: subgrid; align-items: center; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .g__m:hover { background: var(--wash-1); } .g__t { font-size: var(--fs-14); font-variant-numeric: tabular-nums; color: var(--text-muted); } .is-live .g__t { color: var(--bad); font-weight: var(--fw-strong); } .tm { display: flex; align-items: center; gap: 10px; min-height: 28px; overflow-wrap: anywhere; } .g__s { display: grid; justify-items: end; padding: 0 12px; font-variant-numeric: tabular-nums; } .g__s span { min-height: 28px; line-height: 28px; font-size: 16px; } .is-live .g__s { font-weight: var(--fw-strong); } .is-live .g__s span { font-size: 20px; } .g .lo { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .g .hit { padding: 0 8px; margin-right: -8px; border-radius: 6px; background: var(--strong); color: var(--on-strong); } .goal { font-size: var(--fs-12); font-weight: var(--fw-strong); }
+  .star[aria-pressed="true"]:not(:hover) { background: none; } .star[aria-pressed="true"] svg { fill: currentColor; } .g__x { grid-column: 2 / -1; padding: 0 0 14px; margin: 0; list-style: none; font-size: var(--fs-14); } .g__x li { display: grid; grid-template-columns: 40px minmax(0, 1fr); padding: 3px 0; } .g__x li > span { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) { main { padding: 8px 16px 40px; } .strip { gap: 0; margin-bottom: 16px; } .g { grid-template-columns: 64px minmax(0, 1fr) auto 44px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Scores</h1>
+  <div class="strip" id="strip" role="group" aria-label="Day"></div>
+  <div id="old"></div>
+  <div id="list"></div>
+</main>
+<script>
+(() => {
+    /* One league of eight teams, 14 rounds, and the players of our team. */
+  const D = ui.date, today = D.iso(D.today()), $ = (id) => document.getElementById(id), esc = ui.escape;
+  const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const at = (iso) => D.fromIso(iso), short = (iso) => `${DAY[at(iso).getDay()].slice(0, 3)} ${+iso.slice(8)} ${MONTH[iso.slice(5, 7) - 1].slice(0, 3)}`, long = (iso) => `${DAY[at(iso).getDay()]} ${+iso.slice(8)} ${MONTH[iso.slice(5, 7) - 1]}`;
+  const TEAMS = { har: ['Harbour United', 'Harbour Park, field 2', 1, 0], nor: ['Northgate Rovers', 'Northgate Oval', 5, 1], mil: ['Millbrook Athletic', 'Mill Lane Reserve', 3, 2], eas: ['Eastfield Town', 'Eastfield Sports Ground', 2, 0], kin: ['Kingsway Rangers', 'Kingsway Recreation Centre', 4, 1], wes: ['Westbrook City', 'Westbrook Stadium, field 1', 6, 2], par: ['Parkside Albion', 'Parkside, east gate', 1, 1], stm: ['St Mary’s Old Scholars', 'St Mary’s College, back field', 5, 0] };
+  const name = (t) => TEAMS[t][0], US = 'har';
+  /* A small shield in the team's colour: plain, halved or with a band. */
+  const crest = (t, s = 24) => { const [, , c, k] = TEAMS[t], id = 'M12 1.500 21 4.500V12c0 5.500-4 9-9 10.700C7 21 3 17.500 3 12V4.500Z'; return `<svg class="crest" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="${id}" fill="var(--c${c})"/>${k === 1 ? '<path d="M12 1.500 21 4.500V12c0 5.500-4 9-9 10.700Z" fill="var(--surface)" opacity=".55"/>' : k === 2 ? '<path d="M3 8.500h18v5H3Z" fill="var(--surface)" opacity=".7"/>' : ''}<path d="${id}" fill="none" stroke="var(--text)" stroke-opacity=".25"/></svg>`; };
+  const DATES = ['2026-10-31', '2026-11-07', '2026-11-14', '2026-11-21', '2026-11-28', '2026-12-05', '2026-12-12', '2026-12-19', '2027-01-09', '2027-01-16', '2027-01-23', '2027-01-30', '2027-02-06', '2027-02-13'];
+  const TIMES = ['10:00 am', '12:00 pm', '2:00 pm', '4:00 pm'], GOALS = [[2, 1, 0, 0, 1, 3, 2, 2], [1, 1, 3, 1, 0, 2, 1, 0], [2, 0, 1, 1, 2, 3, 0, 1], [0, 1, 2, 2, 4, 1, 1, 0], [3, 1, 0, 2, 1, 1, 2, 0], [1, 2, 1, 0, 2, 2, 0, 3], [2, 2, 0, 1, 3, 0, 1, 1], [1, 0, 2, 1, 0, 0, 5, 2]];
+  const GAMES = (() => { const ids = ['har', 'eas', 'nor', 'mil', 'kin', 'wes', 'par', 'stm'], out = []; for (let r = 0; r < 14; r++) { const rest = ids.slice(1), k = r % 7, rot = [...rest.slice(k), ...rest.slice(0, k)], c = ['har', ...rot]; for (let i = 0; i < 4; i++) { let h = c[i], a = c[7 - i]; if ((r % 2 === 1) === (i === 0 || i === 2)) [h, a] = [a, h]; if (r >= 7) { const f = out.find((g) => g.r === r - 6 && [g.h, g.a].includes(c[i]) && [g.h, g.a].includes(c[7 - i])); [h, a] = [f.a, f.h]; } const G = GOALS[r]; out.push({ r: r + 1, id: `r${r + 1}-${i}`, day: DATES[r], time: TIMES[(i + r) % 4], h, a, comp: 'League', score: G ? [G[i * 2], G[i * 2 + 1]] : null }); } } return out; })();
+  const X = (id, comp, h, a, st, score, ev = []) => ({ id, comp, h, a, st, score, ev });
+  const CUP = 'Cup, quarter-finals', YOUTH = 'Under 18s';
+  const base = () => [X('a', CUP, 'har', 'eas', 62, [2, 1], [[14, 'har', 'Nadia Rahman'], [38, 'eas', 'Leah Brandt'], [55, 'har', 'Rosa Delgado']]), X('b', CUP, 'nor', 'wes', 58, [0, 0]), X('c', YOUTH, 'mil', 'kin', 71, [1, 3], [[9, 'kin', 'Ines Carrow'], [22, 'kin', 'Ines Carrow'], [40, 'mil', 'Jo Hartley'], [66, 'kin', 'Dana Whitby']]), X('d', CUP, 'mil', 'stm', '4:00 pm', null), X('e', CUP, 'par', 'kin', '4:30 pm', null), X('f', YOUTH, 'har', 'par', '5:00 pm', null), X('g', YOUTH, 'eas', 'stm', 'end', [2, 2], [[11, 'eas', 'Mia Forde'], [30, 'stm', 'Kate Lowry'], [51, 'stm', 'Kate Lowry'], [88, 'eas', 'Mia Forde']])];
+  let games, day = 0, star = new Set(['har']), open = new Set(), hit = null, stale = false, timer, step = 0;
+  const live = (g) => typeof g.st === 'number' || g.st === 'half';
+  const days = () => { $('strip').innerHTML = [-3, -2, -1, 0, 1, 2, 3].map((d) => { const x = D.addDays(D.today(), d); return `<button data-d="${d}" aria-pressed="${d === day}" aria-label="${long(D.iso(x))}">${d === 0 ? 'Today' : DAY[x.getDay()].slice(0, 3)}<b>${x.getDate()}</b></button>`; }).join(''); };
+  const mine = (g) => star.has(g.h) || star.has(g.a);
+  function row(g) { const s = g.score, lo = (i) => (s && s[i] < s[1 - i] ? 'lo' : ''), t = g.st === 'end' ? 'Ended' : g.st === 'half' ? 'Half-time' : typeof g.st === 'number' ? `${g.st}′` : g.st, team = (k, i) => `<span class="tm ${lo(i)}">${crest(g[k])}<span>${name(g[k])}</span>${hit && hit.id === g.id && hit.i === i ? '<span class="goal">Goal</span>' : ''}</span>`, on = open.has(g.id);
+    return `<div class="g ${live(g) ? 'is-live' : ''}"><button class="g__m" data-g="${g.id}" aria-expanded="${on}"><span class="g__t">${t}</span><span>${team('h', 0)}${team('a', 1)}</span><span class="g__s">${s ? s.map((n, i) => `<span class="${lo(i)} ${hit && hit.id === g.id && hit.i === i ? 'hit' : ''}">${n}</span>`).join('') : ''}</span></button><button class="ui-btn ui-btn--ghost ui-btn--icon star" data-s="${g.id}" aria-pressed="${mine(g)}" aria-label="${mine(g) ? 'Stop following' : 'Follow'} ${name(star.has(g.a) && !star.has(g.h) ? g.a : g.h)}">${ui.icon('star')}</button>${on ? `<ul class="g__x">${g.ev.length ? [...g.ev].reverse().map(([m, k, who]) => `<li><span>${m}′</span><span>${who}, ${name(k)}</span></li>`).join('') : `<li style="display:block">${!s ? TEAMS[g.h][1] : s[0] + s[1] ? 'Nobody has entered the scorers' : g.st === 'end' ? 'No goals' : 'No goals yet'}</li>`}</ul>` : ''}</div>`; }
+  const sort = (l) => [...l].sort((a, b) => mine(b) - mine(a)), byComp = (l) => [...new Set(l.map((g) => g.comp))].map((c) => `<p class="lg">${c}</p>` + sort(l.filter((g) => g.comp === c)).map(row).join('')).join('');
+  function draw() { days(); $('old').innerHTML = stale ? `<div class="ui-alert ui-alert--warn" style="margin-bottom:20px">${ui.icon('offline')}<div class="ui-alert__body"><p class="ui-alert__title">Scores from 4 minutes ago</p><p>No connection. We keep trying.</p></div></div>` : '';
+    const keep = document.activeElement?.dataset, k = keep?.g ? `[data-g="${keep.g}"]` : keep?.s ? `[data-s="${keep.s}"]` : null;
+    if (day !== 0) { const l = other(day); $('list').innerHTML = l.length ? `<section class="sec"><h2>${long(D.iso(D.addDays(D.today(), day)))}</h2>${byComp(l)}</section>` : `<div class="ui-empty"><h3>No games on ${long(D.iso(D.addDays(D.today(), day)))}</h3><p>${day > 0 ? 'The next round is on Saturday 9 January.' : 'The last round was on Saturday 19 December.'}</p><div class="ui-empty__actions"><button class="ui-btn" data-d="0">Back to today</button></div></div>`; }
+    else { const L = games.filter(live), N = games.filter((g) => !live(g) && g.st !== 'end'), E = games.filter((g) => g.st === 'end'); $('list').innerHTML = (L.length ? `<section class="sec"><h2>${stale ? '' : '<span class="dot"></span>'}Live now</h2>${byComp(L)}</section>` : '') + (N.length ? `<section class="sec"><h2>Later today</h2>${byComp(N)}</section>` : '') + (E.length ? `<section class="sec"><h2>Finished</h2>${byComp(E)}</section>` : ''); }
+    if (k) document.querySelector(k)?.focus({ preventScroll: true }); }
+  const other = (d) => (d === -2 ? [X('p1', YOUTH, 'par', 'nor', 'end', [0, 1], [[73, 'nor', 'Cleo Hart']]), X('p2', YOUTH, 'wes', 'har', 'end', [1, 1], [[20, 'har', 'Wren Castle'], [64, 'wes', 'Orla Finch']])] : d === 2 ? [X('n1', YOUTH, 'kin', 'eas', '11:00 am', null), X('n2', YOUTH, 'stm', 'mil', '1:00 pm', null)] : []);
+  function goal() { const g = games.find((x) => x.id === 'b'); if (!live(g)) return; g.score[1]++; g.ev.push([g.st, 'wes', 'Holly Marsh']); hit = { id: 'b', i: 1 }; draw(); ui.say(`Goal. ${name('nor')} ${g.score[0]}, ${name('wes')} ${g.score[1]}`); setTimeout(() => { hit = null; draw(); }, 6000); }
+  function clock() { if (window.hf?.paused || stale || !games.some(live)) return; step++; games.forEach((g) => { if (typeof g.st === 'number') { g.st++; if (g.st > 90) g.st = 'end'; } }); if (step === 2) goal(); else draw(); }
+  document.addEventListener('click', (e) => { const d = e.target.closest('[data-d]'); if (d) { day = +d.dataset.d; draw(); $('strip').querySelector('[aria-pressed=true]').focus(); return; } const s = e.target.closest('[data-s]'); if (s) { const g = [...games, ...other(day)].find((x) => x.id === s.dataset.s), t = star.has(g.a) && !star.has(g.h) ? g.a : g.h, on = star.has(t); on ? star.delete(t) : star.add(t); draw(); ui.toast(on ? `${name(t)} no longer comes first` : `${name(t)} now comes first`, { action: 'Undo', onAction() { on ? star.add(t) : star.delete(t); draw(); } }); return; } const g = e.target.closest('[data-g]'); if (g) { open.has(g.dataset.g) ? open.delete(g.dataset.g) : open.add(g.dataset.g); draw(); } });
+  $('strip').addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const b = document.activeElement.parentElement.children[[...$('strip').children].indexOf(document.activeElement) + d]; b?.focus(); });
+  document.addEventListener('ui:state', () => { const s = ui.state; clearInterval(timer); games = base(); day = 0; open = new Set(); hit = null; step = 0; stale = s === 'no-connection'; star = new Set(['har']); if (s === 'no-games') day = 1; if (s === 'goals-open') open.add('a'); if (s === 'all-finished') games.forEach((g) => { g.score ??= [[1, 0], [2, 3], [3, 1]]['def'.indexOf(g.id)]; if (g.id === 'b') { g.score = [0, 1]; g.ev = [[74, 'wes', 'Holly Marsh']]; } g.st = 'end'; }); draw(); if (s === 'goal') { step = 5; goal(); } timer = setInterval(clock, 8000); });
+})();
+</script>
+</body>
+</html>

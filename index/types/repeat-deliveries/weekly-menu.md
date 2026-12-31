@@ -79,3 +79,4 @@ Weeks scroll sideways, things stand in two columns. The bar at the bottom shows 
 
 - [Subscription management page](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages/subscription-control-page.md) in My account pages: Opens on the next delivery: swap, skip, reschedule or pause it, and see the price.
 - [Picture menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/picture-menu.md) in Restaurant menus and dish options: Large pictures with name and price, one course at a time; press one to see it full size.
+- Alternative to [Weekly farm box website](https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-and-winery-websites/weekly-farm-box.md) in Farm, brewery and winery websites: Pick a box size, type your postcode, and see the delivery day. Swap two things you don’t like.

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purchase return form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl { margin: 0; } ul.plain, ol.plain { padding: 0; list-style: none; }
+  h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .wrap[hidden] { display: none; }
+  .head { display: grid; gap: 4px; min-width: 0; } .head h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; overflow-wrap: anywhere; } .head p { color: var(--text-muted); }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4); } .top > .head { flex: 1 1 300px; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); min-width: 0; } .part[hidden] { display: none; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); } .r { text-align: right; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+  .foot { position: sticky; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-5); padding: var(--sp-4) 0; border-top: 1px solid var(--line-press); background: var(--surface); } .foot[hidden] { display: none; } .foot > div { min-width: 0; }
+  html:has(.foot) { --bar-bottom: 92px; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .head h1 { font-size: 22px; line-height: 28px; } .foot { padding: var(--sp-3) 0; } }
+  @media (max-width: 640px) { .foot > .ui-btn, .foot > .acts { flex: 1 1 100%; } .foot .acts .ui-btn { flex: 1 1 auto; } html:has(.foot) { --bar-bottom: 132px; } }
+
+  .wrap { max-width: 960px; } .rows { display: grid; }
+  .rw { display: grid; grid-template-columns: minmax(0, 1fr) 132px 190px 96px; gap: 8px 16px; align-items: center; min-height: 64px; padding: 10px 0; border-top: 1px solid var(--line); } .rw--h { min-height: 0; padding: 0 0 8px; border: 0; color: var(--text-muted); font-size: var(--fs-13); } .rw .ui-num { text-align: right; } .rw .ui-error { grid-column: 1 / -1; margin: 0; }
+  .rw .z { color: var(--text-muted); }
+  .want { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .sent { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; align-items: start; }
+  @media (max-width: 860px) { .sent { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+  @media (max-width: 640px) { .rw--h { display: none; } .rw { grid-template-columns: minmax(0, 1fr) 132px; } .rw > .ui-select { grid-column: 1; } .rw > .ui-num { grid-column: 2; } .rw:not(.on) > .ui-select, .rw:not(.on) > .ui-num { display: none; } .want { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+</style>
+</head>
+<body>
+<main>
+<form class="wrap" id="f" novalidate autocomplete="off">
+  <header class="head"><h1>Send goods back</h1><p>Marlowe Ceramics, bill MC-7715, delivered 17 December</p></header>
+  <div class="rows" role="group" aria-label="Goods on this bill"><div class="rw rw--h" aria-hidden="true"><span>Item</span><span>Send back</span><span>Why</span><span class="ui-num">Worth</span></div><div id="rows"></div></div>
+  <fieldset class="ui-choices" style="gap:12px"><legend class="h">What do you want for them?</legend><div class="want">
+    <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="w" value="credit" checked><span class="ui-choice__text"><b>Take it off the bill</b><span class="ui-small ui-muted">$2,587.20 is still to pay</span></span></label>
+    <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="w" value="swap"><span class="ui-choice__text"><b>The same goods again</b><span class="ui-small ui-muted">A new order at no charge</span></span></label>
+    <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="w" value="money"><span class="ui-choice__text"><b>Money back</b><span class="ui-small ui-muted">If the bill is already paid</span></span></label></div></fieldset>
+  <div class="foot"><div><b class="ui-num" id="sum" style="font-size:var(--fs-20);line-height:28px"></b><div class="ui-small ui-muted" id="sub" role="status"></div></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Create return</button></div>
+</form>
+<section class="wrap" id="done" hidden></section>
+</main>
+<script>
+/* Fernhill Homewares, an invented shop, bought stoneware from Marlowe Ceramics on order PO-0231. Every option of this type follows bill MC-7715. */
+  const $ = id => document.getElementById(id), esc = ui.escape, D = ui.date, ic = (n, s) => ui.icon(n, s);
+  const m = n => ui.money(n, ''), M = n => ui.money(n), cents = n => Math.round(n * 100) / 100;
+  const num = v => { const s = String(v).replace(/[$,\s]/g, ''); return /^\d*\.?\d+$|^\d+\.$/.test(s) ? cents(parseFloat(s)) : null; };
+  const bad = (id, text) => { const e = $(id + '-e'), i = $(id); if (e) { e.hidden = !text; e.querySelector('span').textContent = text || ''; } if (i) { text ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); } return !text; };
+
+  const st = ui.state;
+  const I = [ { n: 'Stoneware dinner plate, white', p: 14.5, q: 48, back: 0 }, { n: 'Stoneware bowl, white', p: 11.2, q: 54, back: 0 }, { n: 'Serving platter, large', p: 38, q: 12, back: 2 }, { n: 'Espresso cups, set of 4', p: 22, q: 24, back: 0 } ].map(x => ({ ...x, s: 0, why: '' }));
+  const WHY = ['Broken', 'Faulty', 'Wrong item', 'Not as ordered', 'Too many', 'Other'];
+  if (!['empty'].includes(st)) { I[0].s = 8; I[0].why = 'Not as ordered'; I[3].s = 5; I[3].why = 'Broken'; } if (st === 'error') { I[2].s = 11; I[2].why = 'Broken'; I[3].why = ''; }
+  $('rows').innerHTML = I.map((x, i) => `<div class="rw" data-r="${i}"><span class="ui-two ui-two--wrap"><span id="n${i}">${x.n}</span><small>${x.q} received at ${m(x.p)}${x.back ? `, ${x.back} already sent back` : ''}</small></span><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer, ${x.n}">${ic('minus', 'sm')}</button><input class="ui-input" type="number" id="q${i}" min="0" value="${x.s}" aria-label="Send back, ${x.n}" aria-describedby="q${i}-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more, ${x.n}">${ic('plus', 'sm')}</button></div><span class="ui-select"><select id="y${i}" aria-label="Why, ${x.n}"><option value="">Choose a reason</option>${WHY.map(w => `<option${w === x.why ? ' selected' : ''}>${w}</option>`).join('')}</select></span><span class="ui-num" id="v${i}"></span><p class="ui-error" id="q${i}-e" hidden>${ic('alert', 'sm')}<span></span></p></div>`).join('');
+  const net = () => cents(I.reduce((t, x) => t + x.s * x.p, 0)), pcs = () => I.reduce((t, x) => t + x.s, 0), want = () => document.querySelector('[name=w]:checked').value;
+  const check = i => { const x = I[i], max = x.q - x.back; return bad('q' + i, x.s > max ? `Only ${max} are left to send back` : ''); };
+  function sums() { I.forEach((x, i) => { document.querySelector(`[data-r="${i}"]`).classList.toggle('on', x.s > 0); $('y' + i).disabled = !x.s; $('v' + i).textContent = x.s ? m(cents(x.s * x.p)) : '–'; $('v' + i).classList.toggle('z', !x.s); });
+    const t = net(), g = cents(t * .1), all = cents(t + g), w = want(); $('sum').textContent = !t ? 'Nothing to send back yet' : w === 'swap' ? `${pcs()} pieces to be replaced` : M(all) + (w === 'credit' ? ' off the bill' : ' back');
+    $('sub').textContent = !t ? 'Set how many of an item go back' : w === 'swap' ? `Worth ${M(all)} with tax` : `${pcs()} pieces, with ${m(g)} tax${w === 'credit' ? `. Then ${M(cents(2587.2 - all))} is left to pay` : ''}`; }
+  $('rows').addEventListener('input', e => { if (e.target.id[0] !== 'q') return; const i = +e.target.id.slice(1); I[i].s = Math.max(0, Math.floor(+e.target.value || 0)); check(i); sums(); });
+  $('rows').addEventListener('change', e => { const i = +e.target.id.slice(1); if (e.target.id[0] === 'y') { I[i].why = e.target.value; e.target.removeAttribute('aria-invalid'); } if (e.target.id[0] === 'q') { I[i].s = Math.max(0, Math.floor(+e.target.value || 0)); check(i); if (!I[i].s) { I[i].why = ''; $('y' + i).value = ''; $('y' + i).removeAttribute('aria-invalid'); } sums(); } });
+  document.querySelectorAll('[name=w]').forEach(r => r.onchange = sums);
+  function validate() { let first = null; I.forEach((x, i) => { if (!check(i)) first ||= $('q' + i); if (x.s && !x.why) { $('y' + i).setAttribute('aria-invalid', 'true'); bad('q' + i, x.s > x.q - x.back ? `Only ${x.q - x.back} are left to send back` : ''); const p = $('q' + i + '-e'); if (p.hidden) { p.hidden = false; p.querySelector('span').textContent = 'Choose why it goes back'; } first ||= $('y' + i); } }); return first; }
+  $('rows').addEventListener('change', e => { if (e.target.id[0] === 'y' && e.target.value) check(+e.target.id.slice(1)); });
+  $('f').onsubmit = e => { e.preventDefault(); if (!pcs()) { $('q0').focus(); return ui.toast('Set how many of an item go back', { kind: 'warn' }); } const f = validate(); if (f) return f.focus(); made(true); };
+  function made(go) {
+    const t = cents(net() * 1.1), w = want(); $('f').hidden = true; $('done').hidden = false;
+    $('done').innerHTML = `<header class="head"><h1 id="dt" tabindex="-1">Return PR-0042 is ready to pack</h1><p>${pcs()} pieces for Marlowe Ceramics, ${w === 'swap' ? 'to be replaced' : M(t) + (w === 'credit' ? ' to come off bill MC-7715' : ' to come back')}</p></header><div class="sent"><div class="part" style="gap:20px"><ul class="ui-list ui-list--flush">${I.filter(x => x.s).map(x => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${x.s} × ${x.n}</span><small>${x.why}</small></span><span class="ui-list__end ui-num">${m(cents(x.s * x.p))}</span></li>`).join('')}</ul><div class="ui-field" style="max-width:320px"><label class="ui-label" for="rma">Their return number</label><input class="ui-input" id="rma" placeholder="RMA-" aria-describedby="rma-h"><p class="ui-help" id="rma-h">Marlowe sends it by email. It goes on the packing slip.</p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="slip" type="button">${ic('printer')}Print packing slip</button><button class="ui-btn ui-btn--lg" id="change" type="button">Change</button></div></div><ol class="ui-timeline"><li class="is-done"><span>Return created</span><time>Today</time></li><li class="is-now"><b>Pack and send</b><time>Stock goes down when it leaves</time></li><li class="is-next"><span>Marlowe receives it</span></li><li class="is-next"><span>${w === 'credit' ? 'Credit note comes off the bill' : w === 'swap' ? 'New goods arrive' : 'Money arrives'}</span></li></ol></div>`;
+    $('change').onclick = () => { $('done').hidden = true; $('f').hidden = false; $('q0').focus(); }; $('slip').onclick = () => ui.toast('Packing slip for PR-0042 sent to the printer', { kind: 'good' }); if (go) { $('dt').focus(); scrollTo(0, 0); }
+  }
+  if (st === 'replacement') document.querySelector('[value=swap]').checked = true; sums(); if (st === 'error') validate(); if (st === 'created') made();
+</script>
+</body>
+</html>

@@ -78,3 +78,4 @@ The queue is the first screen. Choosing one opens its page with "All contracts" 
 - [Contracts list](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/contracts-list.md): All contracts in a table that says what comes next for each, with the soonest date on top.
 - [Approvals inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
 - Alternative to [Contract obligations list](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/duties-and-dates.md): What each side has promised and by when, each with the sentence it comes from.
+- Alternative to [Service agreement](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-service-plans/service-agreement.md) in Customer equipment and service agreements: The year’s visits as boxes: done, late or still owed. Below them cover, price and renewal.

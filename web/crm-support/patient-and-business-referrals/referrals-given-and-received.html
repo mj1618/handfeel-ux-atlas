@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business referrals given and received</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } h1:focus, h2:focus { outline: 0; }
+.ui-page { max-width: 1160px; margin-inline: auto; width: 100%; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; } .two > section { min-width: 0; } .hd { padding-bottom: 12px; border-bottom: 1px solid var(--line-press); } .hd h2 { font-size: var(--fs-24); line-height: 32px; } .hd p { color: var(--text-muted); }
+.r { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); min-height: 60px; } .r .end { display: flex; gap: 8px; align-items: center; justify-content: flex-end; } .r .ui-two small { white-space: normal; } .r .ui-two > span { white-space: normal; } .st { border: 0; background: none; font: inherit; color: inherit; cursor: pointer; padding: 4px 6px; margin-right: -6px; border-radius: var(--r-sm); min-height: 32px; display: inline-flex; align-items: center; gap: 4px; } .st:hover { background: var(--wash-1); }
+.gh { font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-medium); padding: 20px 0 4px; } #sw { display: none; } @media (max-width: 480px) { .r:has([data-do]) { grid-template-columns: minmax(0, 1fr); } .r:has([data-do]) .end { justify-content: space-between; flex-direction: row-reverse; } }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } #sw { display: flex; } #sw button { flex: 1; } .two[data-at="in"] .out, .two[data-at="out"] .in { display: none; } .st { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">Referrals in 2026</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" data-ui-dialog="add">Add referral</button></div></header>
+<span class="ui-segment" role="group" aria-label="Direction" id="sw"><button aria-pressed="true" data-value="in">They sent us</button><button aria-pressed="false" data-value="out">We sent</button></span>
+<div class="two" id="two" data-at="in"><section class="in" aria-labelledby="h-in"><div class="hd"><h2 id="h-in"></h2><p id="p-in"></p></div><div id="l-in"></div></section><section class="out" aria-labelledby="h-out"><div class="hd"><h2 id="h-out"></h2><p id="p-out"></p></div><div id="l-out"></div></section></div></main>
+<div class="ui-menu" id="oc" popover><div class="ui-menu__label">What came of it</div><button class="ui-menu__item" role="menuitemradio" data-s="talk"><i data-ui-icon="check"></i><span>Talking</span></button><button class="ui-menu__item" role="menuitemradio" data-s="won"><i data-ui-icon="check"></i><span>Became a client</span></button><button class="ui-menu__item" role="menuitemradio" data-s="lost"><i data-ui-icon="check"></i><span>Did not work out</span></button><button class="ui-menu__item" role="menuitemradio" data-s="none"><i data-ui-icon="check"></i><span>No news yet</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="add" aria-labelledby="add-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><form id="af" novalidate style="display:contents"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="add-t">Add referral</h2></div><div class="ui-dialog__body ui-stack"><span class="ui-segment" role="group" aria-label="Direction" id="dir"><button type="button" aria-pressed="true" data-value="in">They sent us</button><button type="button" aria-pressed="false" data-value="out">We sent</button></span>
+<div class="ui-field"><label class="ui-label" for="cl">Client</label><input class="ui-input" id="cl" autofocus placeholder="Person or company" aria-describedby="cl-e"><p class="ui-error" id="cl-e" hidden>Write who was referred</p></div>
+<div class="ui-field"><label class="ui-label" for="pa" id="pal">Sent by</label><div class="ui-combo" data-ui-combo data-ui-create="Add “{}” as a partner" id="pab"><div class="ui-control"><input class="ui-input" id="pa" placeholder="Find or add" aria-describedby="pa-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show partners"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Partners" id="pas"></div></div><p class="ui-error" id="pa-e" hidden>Choose the partner</p></div>
+<div class="ui-field"><label class="ui-label" for="wh">What they need</label><input class="ui-input" id="wh" placeholder="Bookkeeping for two shops"></div></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add referral</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, T = ui.date, NOW = T.iso(T.today());
+const day = (s, y = false) => T.text(T.fromIso(s), y), gap = (a, b = NOW) => Math.round((T.fromIso(b) - T.fromIso(a)) / 864e5), plus = (s, n) => T.iso(T.addDays(T.fromIso(s), n)), some = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+const PART = ['Okafor Legal', 'Brightwater Home Loans', 'Tillman Insurance Brokers', 'Fern Street Financial Planning', 'Quill IT Services'];
+$('#pas').innerHTML = PART.map((p) => `<div class="ui-option" role="option"><span class="ui-option__text">${p}</span></div>`).join('');
+const DATA = () => [
+  ['in', 'Bellbird Primary School', PART[0], 'Yearly accounts', '2026-12-14', 'won', 6200, false], ['in', 'Marsh and Sons Plumbing', PART[1], 'Bookkeeping, two vans', '2026-12-09', 'talk', 0, true], ['in', 'Harrow Street Ceramics', PART[1], 'Tax return', '2026-10-20', 'won', 1850, false], ['in', 'Lakeside Eye Specialists and Day Surgery', PART[0], 'Payroll for 34 people', '2026-08-03', 'won', 9400, true], ['in', 'Castellano Bakery', PART[3], 'New company', '2026-06-17', 'lost', 0, true], ['in', 'Duarte Dental', PART[1], 'Tax return', '2026-03-05', 'won', 2100, true],
+  ['out', 'Whitlock Joinery', PART[0], 'Contract with a supplier', '2026-11-04', 'none', 0], ['out', 'Osei Transport', PART[2], 'Cover for three trucks', '2026-11-16', 'none', 0], ['out', 'Adeyemi Design', PART[1], 'Loan for a studio', '2026-12-18', 'talk', 0], ['out', 'Bellbird Primary School', PART[4], 'New server', '2026-09-22', 'won', 0], ['out', 'Tran Family Trust', PART[3], 'Retirement plan', '2026-07-11', 'won', 0], ['out', 'Harrow Street Ceramics', PART[2], 'Shop insurance', '2026-05-28', 'lost', 0], ['out', 'Wieczorek Motors', PART[0], 'Selling the business', '2026-02-10', 'won', 0]].map(([dir, who, by, need, d, s, worth, thanked], id) => ({ id, dir, who, by, need, d, s, worth, thanked }));
+let rows = [], cur = null; const S = { talk: ['Talking', '--part'], won: ['Became a client', '--done'], lost: ['Did not work out', '--stopped'], none: ['No news yet', ''] };
+const todo = (r) => r.dir === 'in' ? r.s === 'won' && !r.thanked : r.s === 'none' && gap(r.d) > 30 && !r.asked;
+const line = (r) => `<li class="r" data-id="${r.id}"><span class="ui-two"><span><b>${E(r.who)}</b></span><small>${r.dir === 'in' ? 'from' : 'to'} ${E(r.by)}, ${day(r.d)}${r.need && todo(r) ? `<br>${E(r.need)}` : ''}</small></span><span class="end">${todo(r) ? `<button class="ui-btn ui-btn--sm" data-do>${r.dir === 'in' ? 'Say thanks' : 'Ask them'}<span class="ui-sr"> about ${E(r.who)}</span></button>` : ''}<button class="st" data-ui-menu="oc" data-ui-align="end" aria-label="${S[r.s][0]}, change what came of ${E(r.who)}"><span class="ui-status ${S[r.s][1] ? 'ui-status' + S[r.s][1] : ''}">${r.asked && r.s === 'none' ? 'Asked today' : S[r.s][0]}</span></button></span></li>`;
+function draw() {
+  for (const k of ['in', 'out']) {
+    const l = rows.filter((r) => r.dir === k).sort((a, b) => a.d < b.d ? 1 : -1), a = l.filter(todo), b = l.filter((r) => !todo(r)), won = l.filter((r) => r.s === 'won'), sum = won.reduce((n, r) => n + r.worth, 0);
+    $('#h-' + k).textContent = `${k === 'in' ? 'They sent us' : 'We sent'} ${l.length}`; $('#p-' + k).textContent = l.length ? `${won.length} became clients${k === 'in' && sum ? `, worth ${ui.money(sum).replace('.00', '')} a year` : ''}` : '';
+    $('#l-' + k).innerHTML = l.length ? (a.length ? `<h3 class="gh">${k === 'in' ? 'Not thanked yet' : 'No news for over a month'}</h3><ul>${a.map(line).join('')}</ul>${b.length ? '<h3 class="gh">All others</h3>' : ''}` : '') + `<ul>${b.map(line).join('')}</ul>` : `<div class="ui-empty"><h3>${k === 'in' ? 'Nobody was sent to you yet' : 'You have not sent anybody yet'}</h3><p>${k === 'in' ? 'When a new client says who told them about you, add it here.' : 'Pass a client on, and note here who has them now.'}</p></div>`;
+  }
+}
+const undo = (msg, was) => ui.toast(msg, { action: 'Undo', onAction() { rows = was; draw(); } }), back = (id) => ($(`[data-id="${id}"] .st`) ?? $('h1')).focus();
+$('#two').addEventListener('click', (e) => { const li = e.target.closest('.r'); if (!li) return; cur = rows.find((r) => r.id === +li.dataset.id);
+  if (e.target.closest('[data-do]')) { const was = structuredClone(rows); if (cur.dir === 'in') { cur.thanked = true; undo(`Thank-you note to ${cur.by} is ready to send`, was); } else { cur.asked = true; undo(`Asked ${cur.by} what came of ${cur.who}`, was); } draw(); ui.settle($('#two')); back(cur.id); }
+  $$('#oc [data-s]').forEach((b) => b.setAttribute('aria-checked', b.dataset.s === cur.s)); });
+$('#oc').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (!b) return; const was = structuredClone(rows); cur.s = b.dataset.s; if (cur.s === 'won' && cur.dir === 'in' && !cur.worth) cur.thanked = false; ui.hide($('#oc')); draw(); back(cur.id); undo(`${cur.who}: ${S[cur.s][0].toLowerCase()}`, was); });
+$('#sw').addEventListener('ui:change', (e) => { $('#two').dataset.at = e.detail.value; });
+let dir = 'in'; const setDir = (d) => { dir = d; $('#pal').textContent = d === 'in' ? 'Sent by' : 'Sent to'; $$('#dir button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === d)); };
+$('#dir').addEventListener('ui:change', (e) => setDir(e.detail.value)); $('#add').addEventListener('ui:open', () => { $('#af').reset(); $('#pab').uiSet(''); for (const x of ['cl', 'pa']) { $(`#${x}-e`).hidden = true; $('#' + x).removeAttribute('aria-invalid'); } setDir(matchMedia('(max-width: 860px)').matches ? $('#two').dataset.at : 'in'); });
+$('#af').onsubmit = (e) => { e.preventDefault(); const v = { cl: $('#cl').value.trim(), pa: $('#pa').value.trim() }; let first; for (const k of ['cl', 'pa']) { $(`#${k}-e`).hidden = !!v[k]; if (v[k]) $('#' + k).removeAttribute('aria-invalid'); else { $('#' + k).setAttribute('aria-invalid', 'true'); first ??= $('#' + k); } } if (first) return first.focus();
+  const was = structuredClone(rows), id = Math.max(-1, ...rows.map((r) => r.id)) + 1; rows.push({ id, dir, who: v.cl, by: v.pa, need: $('#wh').value.trim(), d: NOW, s: dir === 'in' ? 'talk' : 'none', worth: 0, thanked: true }); ui.close('add'); $('#two').dataset.at = dir; $$('#sw button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === dir)); draw(); back(id); undo(`${v.cl} added`, was); };
+document.addEventListener('ui:state', () => { const s = ui.state; rows = s === 'empty' ? [] : DATA(); if (s === 'nothing-open') rows.forEach((r) => { r.thanked = true; if (r.s === 'none') r.s = 'won'; }); if (s === 'only-received') rows = rows.filter((r) => r.dir === 'in'); draw(); });
+</script>
+</body>
+</html>

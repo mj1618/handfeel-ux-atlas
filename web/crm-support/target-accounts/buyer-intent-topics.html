@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buyer intent by topic (topic surge)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 280px; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 760px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); } .top .ui-btn-group { flex: none; }
+.tp { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); } .tp li { display: grid; grid-template-columns: 200px minmax(0, 1fr) 52px; gap: var(--sp-4); align-items: center; padding: 14px 0; border-top: 1px solid var(--line); } .tp li > * { min-width: 0; } .tp .n { text-align: right; font-variant-numeric: tabular-nums; } .tp .on, .tp .on + * + .n { font-weight: var(--fw-strong); } .tp .off { color: var(--text-muted); }
+.bar { position: relative; height: 18px; } .bar i { position: absolute; inset: 0 auto 0 0; border-radius: var(--r-sm); background: color-mix(in oklab, var(--text) 24%, var(--surface)); } .bar i.up { background: var(--accent); } .bar u { position: absolute; top: -14px; bottom: -14px; left: 22.7%; width: 0; border-left: 2px dashed var(--text-muted); }
+.key { display: grid; grid-template-columns: 200px minmax(0, 1fr) 52px; gap: var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; margin-bottom: 6px; } .key span { grid-column: 2; padding-left: calc(22.7% - 60px); }
+.wk { display: grid; gap: var(--sp-2); } .wk svg { display: block; width: 100%; height: 84px; } .wk .ui-spread { color: var(--text-muted); font-size: var(--fs-13); }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); }
+@media (max-width: 640px) { .tp li { grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--sp-3); } .tp .bar { grid-column: 1 / -1; grid-row: 2; } .bar u { top: -4px; bottom: -4px; } .key { display: block; } .key span { padding-left: calc(22.7% - 60px); display: block; } .foot .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><p class="quiet" id="about"></p><span class="ui-btn-group" role="group" aria-label="Company"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Company before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon" id="next" aria-label="Next company"><i data-ui-icon="chevron-right"></i></button></span></div>
+  <header class="head"><div aria-live="polite"><h1 class="h1" id="title"></h1><p class="quiet" id="lead"></p></div></header>
+  <section aria-label="Topics this week"><div class="key"><span>Usual for them</span></div><ul class="tp" id="tp"></ul></section>
+  <section class="wk" id="wk" aria-label="Last 12 weeks"></section>
+  <div class="foot" id="foot"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="who" popover aria-label="Give to"><button class="ui-menu__item"><span>Priya Raghunathan</span></button><button class="ui-menu__item"><span>Malik Osei</span></button><button class="ui-menu__item"><span>Imogen Kerr (you)</span></button></div>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+/* We sell rostering and payroll software. fit: 0 to 100 against the customers we have. read: topic, how many times as much as this company usually reads */
+const TOPICS = ['Rostering software', 'Payroll software', 'Award pay rates', 'Timesheet apps', 'Changing payroll provider', 'Staff turnover'];
+const co = (id, name, trade, town, staff, fit, owner, last, target, people, ...r) => ({ id, name, trade, town, staff, fit, owner, last, target, people, read: Object.fromEntries(TOPICS.map((t, i) => [t, r[i] ?? 1])) });
+const COS = [
+  co('bell', 'Bellbird Logistics', 'Transport', 'Dandenong', 220, 91, 'Priya Raghunathan', '12 Oct', true, 6, 4.1, 3.2, 1.1, 1.8, 2.6, .9),
+  co('marr', 'Marrabel Aged Care', 'Aged care', 'Ballarat', 610, 94, '', '', true, 9, 1.2, 1.4, 3.4, 1.1, .8, 2.7),
+  co('harb', 'Harbourline Hotels', 'Hotels', 'Sydney', 480, 88, 'Malik Osei', '3 Dec', true, 4, 2.8, .9, 1.6, 1, .7, 1.2),
+  co('ston', 'Stonefield Security', 'Security', 'Parramatta', 420, 86, 'Malik Osei', '18 Nov', true, 2, 1.6, 1.1, .8, 1.2, 1, 1.1),
+  co('nort', 'Northgate Cleaning Services', 'Cleaning', 'Adelaide', 340, 83, 'Priya Raghunathan', '9 Sep', true, 1, .8, 1, 1.2, .9, 1, .7),
+  co('oakh', 'Oakhaven Childcare', 'Childcare', 'Geelong', 260, 79, 'Priya Raghunathan', '24 Nov', true, 0, 1, .6, 1, .9, 1, 1),
+  co('quil', 'Quillam Bakeries', 'Food', 'Bendigo', 190, 76, '', '', false, 5, 1.3, 2.9, 1.7, 2.2, 3.6, 1),
+  co('iron', 'Ironbark Construction', 'Construction', 'Newcastle', 310, 71, 'Malik Osei', '2 Jul', true, 1, .9, 1, .7, 1.4, .8, 1),
+  co('fern', 'Fernhill Veterinary Hospital and Specialist Centre', 'Animal health', 'Bendigo', 65, 58, '', '', false, 3, 2.6, 1, 1, 1.9, .9, 1.3),
+  co('tama', 'Tamar Valley Produce', 'Farming', 'Launceston', 150, 66, '', '', false, 0, 1, .9, 1.1, 1, .8, 1),
+  co('watt', 'Wattle Grove Medical', 'Health', 'Perth', 90, 46, '', '', false, 2, .9, 1.8, 1, 1, 1, 1),
+  co('kest', 'Kestrel Print', 'Printing', 'Geelong', 40, 34, '', '', false, 3, 1, 3.1, 1, 2.4, 2.8, 1),
+  co('salt', 'Saltbush Travel', 'Travel', 'Melbourne', 12, 15, '', '', false, 0, 1, 1, .8, 1, .9, 1),
+  co('cast', 'Castellan Freight', 'Transport', 'Laverton', 130, 81, 'Malik Osei', '9 Dec', true, 3, 1.9, 1.2, 1, 2.1, 1, .8)
+];
+/* 1.5 times the usual is worth knowing, 2.5 times is worth a call today */
+const HIGH = 2.5, SOME = 1.5, about = (c) => `${c.trade}, ${c.town}, ${c.staff} staff`, most = (c) => Object.entries(c.read).sort((a, b) => b[1] - a[1])[0], best = (c) => most(c)[1], heat = (c) => best(c) >= HIGH ? 2 : best(c) >= SOME ? 1 : 0;
+const times = (v) => `${v.toFixed(1).replace('.0', '')}×`, fitWord = (c) => c.fit >= 75 ? 'Great fit' : c.fit >= 50 ? 'Fair fit' : 'Poor fit', heatWord = (c) => ['Quiet', 'Some interest', 'Looking now'][heat(c)];
+const byNeed = (a, b) => heat(b) - heat(a) || b.fit - a.fit;
+
+/* ---- this option ---- */
+const S = ui.state, at = (id) => COS.findIndex((c) => c.id === id), LIST = COS.filter((c) => c.fit >= 50).sort(byNeed); let i = S === 'quiet' ? LIST.findIndex((c) => c.id === 'oakh') : S === 'one-person' ? LIST.findIndex((c) => c.id === 'fern') : 0;
+if (S === 'one-person') LIST[i].people = 1;
+const SAY = { 'Rostering software': 'how they plan their rosters today', 'Payroll software': 'what they would change about payroll', 'Award pay rates': 'how they keep up with award rates', 'Timesheet apps': 'how staff hand in their hours', 'Changing payroll provider': 'when their payroll contract ends', 'Staff turnover': 'how they keep their staff' };
+/* twelve weeks that end at this week's value, the same each time */
+const weeks = (c) => [...Array(12)].map((_, k) => k === 11 ? best(c) : k === 10 ? 1 + (best(c) - 1) * .45 : Math.max(.5, 1 + Math.sin(k * 2.3 + c.fit) * .28));
+function draw() { const c = LIST[i], l = Object.entries(c.read).sort((a, b) => b[1] - a[1]), [t, v] = l[0], up = l.filter((x) => x[1] >= SOME), thin = c.people === 1 && up.length, w = weeks(c), mx = Math.max(4.4, ...w);
+  $('#about').textContent = `${about(c)}. ${fitWord(c)}.`; $('#prev').disabled = !i; $('#next').disabled = i === LIST.length - 1;
+  $('#title').textContent = thin ? `One person at ${c.name} reads about ${t.toLowerCase()}` : up.length ? `${c.name} reads ${times(v).replace('×', '')} times as much as usual about ${t.toLowerCase()}` : `${c.name} is not looking at the moment`;
+  $('#lead').textContent = thin ? 'Too little to call it a sign from the company. Wait for a second person.' : up.length ? `${c.people} ${c.people === 1 ? 'person' : 'people'} there in the last 7 days. We know the company, not the names.` : 'It reads as much as usual about your topics.';
+  $('#tp').innerHTML = l.map(([n, x]) => `<li><span class="${x >= SOME ? 'on' : 'off'}">${n}</span><div class="bar" role="img" aria-label="${times(x)} the usual"><i class="${x >= SOME && !thin ? 'up' : ''}" style="width:${x / 4.4 * 100}%"></i><u></u></div><span class="n${x >= SOME ? '' : ' off'}">${times(x)}</span></li>`).join('');
+  $('#wk').innerHTML = `<h2 class="h2">${t}, last 12 weeks</h2><svg viewBox="0 0 120 84" preserveAspectRatio="none" role="img" aria-label="${w.map((x) => times(x)).join(', ')}">${w.map((x, k) => `<rect x="${k * 10 + .5}" width="9" y="${84 - x / mx * 82}" height="${x / mx * 82}" style="fill:${x >= SOME && !thin ? 'var(--accent)' : 'color-mix(in oklab, var(--text) 24%, var(--surface))'}"/>`).join('')}</svg><div class="ui-spread"><span>12 Oct</span><span>This week</span></div>`;
+  $('#foot').innerHTML = c.given ? `<span class="p">${ui.icon('check', 'sm')} Given to ${c.given}</span>` : thin ? '<button class="ui-btn" id="wait">Tell me when a second person reads</button>' : up.length ? `<button class="ui-btn ui-btn--primary" data-ui-menu="who">Give to a salesperson</button><p class="quiet">Good first question: ${SAY[t]}.</p>` : `<button class="ui-btn" id="wait">${c.wait ? 'Stop telling me' : 'Tell me when this changes'}</button>`; if (c.wait && $('#wait')) $('#wait').textContent = 'Stop telling me'; }
+const go = (n) => { i = Math.max(0, Math.min(LIST.length - 1, i + n)); draw(); }; $('#prev').addEventListener('click', () => go(-1)); $('#next').addEventListener('click', () => go(1));
+$('#foot').addEventListener('click', (e) => { if (!e.target.closest('#wait')) return; const c = LIST[i]; c.wait = !c.wait; draw(); $('#wait').focus(); ui.toast(c.wait ? 'We will send you an email' : 'No email about this company'); });
+$('#who').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const c = LIST[i]; c.given = b.textContent.replace(' (you)', ''); ui.hide($('#who')); draw(); $('#next').focus(); ui.toast(`${c.name} given to ${c.given}`, { action: 'Undo', onAction() { delete c.given; draw(); } }); });
+draw();
+</script>
+</body>
+</html>

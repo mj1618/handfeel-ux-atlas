@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice role play</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } h1, h2, h3, p, ol, ul, dl, dd { margin: 0; } ol, ul { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: 0; } .muted { color: var(--text-muted); } .eq { font-family: "STIX Two Text", "Times New Roman", Times, serif; font-variant-numeric: lining-nums; } .eq i { font-style: italic; padding: 0 1px; }
+  body { background: var(--bg); } main { min-height: 100dvh; width: min(720px, 100% - 32px); margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 24px 0 32px; } .goal { color: var(--text-muted); } .goal b { color: var(--text); font-weight: var(--fw-medium); }
+  .face { --hair: color-mix(in oklab, var(--c4) 45%, var(--text)); --skin: color-mix(in oklab, var(--c4) 45%, var(--surface)); --neck: color-mix(in oklab, var(--c4) 62%, var(--surface)); } [data-theme$=dark] .face { --hair: color-mix(in oklab, var(--c4) 45%, var(--surface)); --skin: color-mix(in oklab, var(--c4) 45%, var(--text)); --neck: color-mix(in oklab, var(--c4) 62%, var(--text)); } .face { position: relative; width: 148px; height: 148px; margin: 32px 0 16px; border-radius: 50%; } .face svg { width: 100%; height: 100%; border-radius: 50%; display: block; } .face::before { content: ""; position: absolute; inset: -10px; border-radius: 50%; border: 3px solid transparent; } .is-talk .face::before { border-color: var(--accent); animation: pulse 1.4s ease-in-out infinite; } @keyframes pulse { 50% { inset: -18px; border-color: color-mix(in oklab, var(--accent) 35%, transparent); } } @media (prefers-reduced-motion: reduce) { .face::before, .bars i { animation: none !important; } }
+  h1 { font-size: 22px; line-height: 30px; } .now { min-height: 24px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .line { font-size: 24px; line-height: 34px; margin: 28px 0 0; min-height: 102px; max-width: 34em; text-wrap: balance; } .line.me { color: var(--accent); } .say { width: 100%; margin-top: auto; padding-top: 24px; } .say h2 { font-size: var(--fs-13); line-height: var(--lh-13); font-weight: var(--fw-medium); color: var(--text-muted); margin-bottom: 8px; } .say li + li { margin-top: 8px; } #ideas .ui-btn { width: 100%; justify-content: flex-start; text-align: left; white-space: normal; height: auto; min-height: 44px; padding: 8px 16px; font-weight: 400; }
+  .ctl { display: flex; align-items: flex-start; justify-content: center; gap: 32px; margin-top: 28px; } .ctl button { display: grid; justify-items: center; gap: 8px; background: none; border: 0; font: 500 var(--fs-13)/var(--lh-13) var(--font-ui); color: var(--text); cursor: pointer; min-width: 84px; padding: 0; } .ctl span.o { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line-press); } .ctl .mic .o { background: var(--primary); color: var(--on-primary); border: 0; } .ctl .end .o { color: var(--bad); } .ctl button:focus-visible { outline: 0; } .ctl button:focus-visible .o { outline: 2px solid var(--accent); outline-offset: 3px; } .ctl button:disabled { color: var(--text-muted); cursor: default; } .ctl button:disabled .o { background: var(--surface-2); color: var(--text-muted); }
+  .bars { display: flex; gap: 3px; align-items: center; height: 24px; } .bars i { width: 4px; height: 100%; border-radius: 2px; background: currentColor; animation: lvl .9s ease-in-out infinite; transform: scaleY(.3); } .bars i:nth-child(2) { animation-delay: -.6s; } .bars i:nth-child(3) { animation-delay: -.3s; } .bars i:nth-child(4) { animation-delay: -.75s; } @keyframes lvl { 50% { transform: scaleY(1); } }
+  .type { display: flex; gap: 8px; width: 100%; margin-top: 16px; } .type .ui-input { flex: 1; min-width: 0; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; width: min(480px, 100%); text-align: left; margin-top: 28px; } .card dl { display: grid; gap: 12px; } .card dt { color: var(--text-muted); font-size: var(--fs-13); } .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; justify-content: center; }
+  @media (max-width: 640px) { main { padding: 16px 0; } .face { width: 104px; height: 104px; margin: 32px 0 14px; } .line { font-size: 20px; line-height: 29px; margin-top: 16px; min-height: 87px; } .say { padding-top: 12px; } .ctl { margin-top: 16px; } }
+  .goals li { display: flex; gap: 10px; padding: 8px 0; } .goals .ui-icon { flex: none; color: var(--text-muted); } .goals .ok .ui-icon { color: var(--good); }
+</style>
+</head>
+<body>
+<main id="m">
+  <p class="goal" id="goal"><b>Your goal:</b> sell for $1,080 or more and agree on the next step.</p>
+  <div class="face" aria-hidden="true"><svg viewBox="0 0 120 120"><rect width="120" height="120" fill="var(--surface-2)"/><path d="M34 62c-4-34 10-46 27-46s31 12 26 48c-1 10 4 18 4 24H30c1-8 5-14 4-26z" style="fill:var(--hair)"/><path d="M50 72h20v18H50z" style="fill:var(--neck)"/><path d="M18 124c2-26 18-36 42-36s40 10 42 36z" style="fill:var(--c2)"/><ellipse cx="60" cy="56" rx="19" ry="23" style="fill:var(--skin)"/><path d="M41 50c10-2 20-8 24-16 4 8 9 13 15 15 2-14-6-24-20-24S38 36 41 50z" style="fill:var(--hair)"/></svg></div>
+  <h1 id="who">Dana Whitlock</h1><p class="now" id="now" role="status"></p>
+  <p class="line" id="line" aria-live="polite"></p>
+  <div id="extra" style="width:100%;display:grid;justify-items:center"></div>
+  <section class="say" id="say"><h2>You could say</h2><ul id="ideas"></ul><form class="type" id="type" hidden><input class="ui-input" id="in" aria-label="Type what you say" placeholder="Type what you say" autocomplete="off"><button class="ui-btn ui-btn--primary ui-btn--lg">Say</button></form></section>
+  <div class="ctl" id="ctl"><button id="kb" aria-pressed="false"><span class="o"><i data-ui-icon="chat"></i></span>Type</button><button class="mic" id="mic"><span class="o" id="mic-o"></span><span id="mic-l">Speak</span></button><button class="end" id="end"><span class="o"><i data-ui-icon="phone"></i></span>End call</button></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+/* numbers and equations as people write them */
+const N = (n) => { const r = Math.round(n * 1e6) / 1e6; return (r < 0 ? '−' : '') + Math.abs(r).toLocaleString('en-AU', { maximumFractionDigits: 4 }); };
+const eq = (t) => `<span class="eq">${esc(t).replace(/x/g, '<i>x</i>')}</span>`;
+/* the person in the role play. She wants 30% off, and tells more only when asked */
+const LIST = 1200, FLOOR = 1080;
+const OPEN = 'Hi, this is Dana from Harbour Bakery. I like your two coffee machines, but $1,200 each is too much. Give me 30% off and I will order today.';
+const GOALS = [['ask', 'Ask why before you talk about price'], ['price', 'Stay at $1,080 or more each'], ['offer', 'Offer something other than money'], ['next', 'Agree on the next step and the day']];
+function hearing(t) { const s = t.toLowerCase().replace(/[−–]/g, '-').replace(/’/g, "'"), no = /(can't|cannot|can not|won't|not able|not possible|unable|no way|isn't possible|never)[^.!?]*(%|\$|price|lower|that)/.test(s), pct = /(\d+)\s*(%|per ?cent)/.exec(s), usd = /\$\s?([\d,]{3,})/.exec(s), asks = s.includes('?') || /^(what|why|when|how|who|where|which|tell me)\b/.test(s);
+  let price = null; if (pct && +pct[1] < 100) price = LIST * (1 - pct[1] / 100); if (usd) price = +usd[1].replace(/,/g, ''); const about = asks && pct && /(why|where|behind|made you|reason|based|how did|come from)/.test(s); if (no || about || (asks && !/(\bi\b|we|how about|what about|would)/.test(s))) price = null; if (/\b(ok|okay|fine|deal|yes|agreed)\b/.test(s) && /30/.test(s) && !no) price = 840;
+  return { asks: asks && !/^(ok|okay|deal)\b/.test(s), no, price, offer: /(set ?-?up|install|train|deliver|deliv|warrant|service|include|throw in|for free|support|loan)/.test(s) && !(asks && /(do|when do|would) you (need|want)/.test(s) && !/(we|i) (can|could|will|would)|we'll|i'll/.test(s)), day: /(today|tonight|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|this (morning|afternoon|week)|next week|\d ?(am|pm))/.test(s), act: /(send|email|call|ring|quote|order|sign|deliver|bring|meet|book|visit|come)/.test(s), kind: /(understand|i see|sorry|thank|happy|glad|makes sense|fair)/.test(s) }; }
+function newTalk() { return { asked: 0, did: {}, price: null, offered: false, settled: false, over: false, turns: 0 }; }
+/* one line in, one line back. "did" keeps in which line each goal was reached, or missed */
+function answer(k, t) { const h = hearing(t), n = k.turns++; const end = (x) => { k.over = true; return x; };
+  if (h.asks && k.price == null && h.price == null && k.did.ask == null) k.did.ask = n; if (h.price != null) { if (k.did.ask == null) k.did.ask = -1 - n; k.price = Math.min(k.price ?? 9999, h.price); if (h.price < FLOOR && k.did.price == null) k.did.price = -1 - n; } if (h.offer) { k.offered = true; k.did.offer ??= n; }
+  if (h.price != null && h.price <= 900) return end('Done, I will take it. That was easy.');
+  if (k.turns >= 10 && !k.settled) return end('We are going round in circles. I will think about it. Goodbye.');
+  if (k.settled && h.act && h.day) { k.did.next ??= n; return end('Good. Send it to accounts@harbourbakery.example and I will sign it. Thanks, bye.'); }
+  if (h.asks && h.price == null && !k.asked) { k.asked = 1; if (h.offer && /(before|11|monday)/i.test(t)) { k.settled = true; return 'Yes, before Monday the 11th would be perfect, that is when we open. The other shop cannot do that. I can pay close to your price then. What happens next?'; } return 'Another shop gives me 30% off. But they cannot deliver before February, and we open on Monday the 11th.'; }
+  if (h.price != null && h.price < FLOOR) return `$${Math.round(h.price).toLocaleString('en-AU')}? You are getting closer. Make it 30% and we are done.`;
+  if (h.offer && k.asked) { k.settled = true; return h.price != null ? 'Delivered in time, set up, and a bit off the price. That works for me. What happens next?' : 'If you really get them here and running before the 11th, I will pay close to your price. What happens next?'; }
+  if (h.price != null) { if (k.offered || k.asked) { k.settled = true; return `$${Math.round(h.price).toLocaleString('en-AU')} each. All right, if they are here before we open. What happens next?`; } return h.price >= LIST ? 'That is the same price as before. What else can you do?' : `Only ${Math.round(100 - h.price / 12)}%? The other shop gives me 30%.`; }
+  if (h.offer) return 'That is nice, but it does not help me if the machines come too late.';
+  if (h.asks) { k.asked++; return k.asked === 2 ? 'There are four of us, and nobody has used a machine like that before.' : 'I have told you what I need. What can you do for me?'; }
+  if (h.no) return 'Then I will go to the other shop. They give me 30%.';
+  if (k.settled) return h.day ? 'And what will you do then?' : 'All right. And when?';
+  return h.kind ? 'Thank you. So what can you do for me?' : k.asked ? 'So can you do something for me or not?' : ['I still think it is too much.', 'Is that a yes or a no?', 'I have a shop to open. What can you offer?'][n % 3]; }
+const IDEAS = (k) => k.settled ? ['I will send you the quote today, and we deliver on Thursday 7 January.', 'Great, I will be in touch.', 'Thank you. When can I call you tomorrow?'] : k.asked ? ['We can deliver and set them up on Thursday 7 January, with training for your team.', 'I can take 10% off, so $1,080 each.', 'How many of you will use the machines?'] : ['I understand. What made you think of 30%?', 'When do you need the machines?', 'I can take 10% off, so $1,080 each.'];
+const verdict = (k) => GOALS.map(([id, text]) => { const d = k.did[id]; return { id, text, ok: id === 'price' ? !(d < 0) && k.settled : d >= 0, at: d == null ? null : d < 0 ? -1 - d : d }; });
+/* going under the price is the worst miss, then the first in the list */
+const worst = (v) => v.find((g) => g.id === 'price' && !g.ok && g.at != null) ?? v.find((g) => !g.ok);
+const LESS = { ask: 'Ask one question before you name a price', price: 'Do not go under $1,080', offer: 'Offer delivery, set-up or training', next: 'End with what happens next, and the day' };
+const goalList = (v) => v.map((g) => `<li class="${g.ok ? 'ok' : ''}">${ui.icon(g.ok ? 'check-circle' : 'circle')}<span>${g.text}</span></li>`).join('');
+const m = $('#m'), line = $('#line'), BARS = '<span class="bars"><i></i><i></i><i></i><i></i></span>';
+let k = newTalk(), phase = '', secs = 0, tick = 0, job = 0, heard = false, blocked = false, sound = false, last = OPEN;
+const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+function set(p) { phase = p; m.classList.toggle('is-talk', p === 'talk'); const call = ['talk', 'you', 'listen'].includes(p); $('#ctl').hidden = $('#say').hidden = !call; $('#mic-o').innerHTML = p === 'listen' ? BARS : ui.icon('mic'); $('#mic-l').textContent = { talk: 'Interrupt', listen: 'Done' }[p] ?? 'Speak'; $('#mic').disabled = blocked; clock(); if (call) ideas(); }
+const clock = () => { $('#now').textContent = { talk: `${mmss(secs)}, Dana is talking`, you: `${mmss(secs)}, your turn`, listen: `${mmss(secs)}, listening to you` }[phase] ?? ''; };
+setInterval(() => { if (['talk', 'you', 'listen'].includes(phase) && !hf.paused) { secs++; clock(); } }, 1000);
+function ideas() { $('#ideas').innerHTML = IDEAS(k).map((t) => `<li><button class="ui-btn" data-t="${esc(t)}">${esc(t)}</button></li>`).join(''); }
+/* a voice of this computer reads Dana's lines when there is one. No request leaves the page */
+const hush = () => { try { speechSynthesis.cancel(); } catch {} };
+function aloud(t) { if (!sound || !window.speechSynthesis) return; hush(); const v = speechSynthesis.getVoices().find((x) => x.localService && /^en/i.test(x.lang)); if (!v) return; const u = new SpeechSynthesisUtterance(t); u.voice = v; u.rate = 1.05; speechSynthesis.speak(u); }
+/* words appear as they are spoken */
+function flow(t, ms, end) { const id = ++job, w = t.split(' '); let i = 0; const go = () => { if (id !== job) return; line.textContent = w.slice(0, ++i).join(' '); if (i < w.length) setTimeout(go, ms); else setTimeout(() => id === job && end(), 500); }; go(); }
+function dana(t) { last = t; line.className = 'line'; line.setAttribute('aria-live', 'off'); set('talk'); aloud(t); ui.say(`Dana: ${t}`); flow(t, 190, () => k.over ? finish() : set('you')); }
+/* what you say arrives from the microphone, from a suggestion you read out, or typed */
+function me(t, quick) { hush(); heard = true; line.className = 'line me'; set('listen'); const done = () => { const r = answer(k, t); setTimeout(() => dana(r), 350); }; if (quick) { job++; line.textContent = t; done(); } else flow(t, 130, done); }
+function listen() { job++; hush(); heard = false; line.className = 'line me'; line.textContent = 'Go ahead, I am listening'; set('listen'); const id = job; setTimeout(() => { if (id === job && phase === 'listen' && !heard) me(IDEAS(k)[0]); }, 2600); }
+$('#mic').onclick = () => { if (phase === 'listen') { if (!heard) { job++; line.className = 'line'; line.textContent = last; set('you'); } return; } listen(); };
+$('#ideas').onclick = (e) => { const b = e.target.closest('[data-t]'); if (b && phase !== 'listen') { me(b.dataset.t); $('#mic').focus({ preventScroll: true }); } };
+hf.on('voice', (t) => { if (['you', 'talk', 'listen'].includes(phase)) me(t); });
+const typing = (on) => { $('#type').hidden = !on; $('#kb').setAttribute('aria-pressed', on); };
+$('#kb').onclick = () => { typing($('#type').hidden); if (!$('#type').hidden) $('#in').focus(); };
+$('#type').onsubmit = (e) => { e.preventDefault(); const v = $('#in').value.trim(); if (!v || phase === 'listen') return; $('#in').value = ''; me(v, true); };
+$('#end').onclick = () => finish();
+document.addEventListener('keydown', (e) => { if (e.code === 'Space' && !e.repeat && !e.target.closest('input, button') && ['you', 'talk', 'listen'].includes(phase)) { e.preventDefault(); $('#mic').click(); } });
+function brief() { job++; hush(); k = newTalk(); secs = 0; set('brief'); $('#goal').hidden = true; $('#line').hidden = true; $('#who').textContent = 'Dana Whitlock'; $('#extra').innerHTML = `<div class="card"><dl><div><dt>She is</dt><dd>Owner of Harbour Bakery, friendly but in a hurry</dd></div><div><dt>She wants</dt><dd>30% off two coffee machines at $1,200 each</dd></div><div><dt>Your goal</dt><dd>Sell for $1,080 or more and agree on the next step</dd></div></dl></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" id="go">Start the call</button></div><p class="ui-small muted" style="margin-top:12px">About 2 minutes. Dana is played by AI.</p>`; $('#go').onclick = () => { sound = true; call(); $('#mic').focus({ preventScroll: true }); }; }
+function call(quick) { k = newTalk(); secs = 0; $('#goal').hidden = false; $('#line').hidden = false; $('#extra').innerHTML = ''; if (quick) { secs = 9; line.className = 'line'; line.textContent = last = OPEN; set('you'); } else dana(OPEN); }
+function finish() { job++; hush(); const v = verdict(k), n = v.filter((g) => g.ok).length, miss = worst(v); set('done'); $('#line').hidden = false; $('#goal').hidden = true; $('#now').textContent = `Call ended after ${mmss(secs)}`; line.className = 'line'; line.style.minHeight = 0; line.textContent = !k.turns ? 'You hung up before you said anything' : miss ? `Next time: ${LESS[miss.id][0].toLowerCase()}${LESS[miss.id].slice(1)}` : 'You reached all four goals'; $('#extra').innerHTML = `${k.turns ? `<div class="card"><h2 style="font-size:16px;line-height:24px;margin-bottom:4px">${n} of 4 done</h2><ul class="goals">${goalList(v)}</ul></div>` : ''}<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" id="again">Call again</button></div>`; $('#again').onclick = () => { line.style.minHeight = ''; call(); $('#mic').focus({ preventScroll: true }); }; }
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'briefing') return brief(); call(true); if (s === 'talking') { dana(OPEN); job++; line.textContent = OPEN.slice(0, 78); } if (s === 'listening') { listen(); job++; line.textContent = 'I understand. What made you think of'; } if (s === 'no-microphone') { blocked = true; set('you'); typing(true); $('#extra').innerHTML = '<div class="ui-alert ui-alert--warn" style="text-align:left;margin-top:16px"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The microphone is blocked</p><p>Allow it in the address bar of your browser, or type what you say.</p></div></div>'; } if (s === 'ended') { for (const t of ['I can take 10% off, so $1,080 each.', 'When do you need the machines?', 'We can deliver and set them up on Thursday 7 January.', 'I will send you the quote today.']) answer(k, t); secs = 94; finish(); } });
+</script>
+</body>
+</html>

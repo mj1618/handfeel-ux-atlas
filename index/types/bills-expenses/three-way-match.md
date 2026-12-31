@@ -84,6 +84,7 @@ The three papers are rows. Each line is a block with ordered, received and bille
 - [Bill capture with document view](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/bill-capture-beside-document.md): The bill is on the left, the fields read from it are on the right, ready to check.
 - [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md): Say what each bank line was, and prove that the books and the bank agree.
 - [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
+- Alternative to [Claim from a three-way bill check](https://mj1618.github.io/handfeel-ux-atlas/index/types/supplier-returns/claim-from-bill-check.md) in Returns and claims to suppliers: Ordered, received and billed stand side by side. Each mistake is a claim you can tick.
 
 ## Tested by agents, not by people
 

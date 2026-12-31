@@ -79,3 +79,4 @@ The photo on top, matches below. “Take a photo” opens the camera. Handles ha
 - [Camera search](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-shopping/camera-search.md): Point the camera; a dot appears on everything it knows. Press one to see it in the shop.
 - [Circle to search](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-shopping/circle-to-search.md): Press one button, draw a ring round anything on the page, and see what it is.
 - [Faceted media search](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages/faceted-media-search.md) in Media library pages: Search on top, ticks at the side for subject, shape, colour and licence, each with a count.
+- Alternative to [Photo math solver with steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-tutors/photo-math-solver.md) in AI tutors and practice partners: Take a photo of a problem and get the answer, with every step ready to open.

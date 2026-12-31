@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk level scale, 1 to 7</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+main { max-width: 920px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); box-sizing: border-box; }
+main > *, .two > * { min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; margin-top: var(--sp-6); }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.lead { color: var(--text-muted); margin-top: 4px; max-width: 62ch; text-wrap: pretty; }
+.foot { margin-top: var(--sp-8); }
+.gap { display: grid; gap: var(--sp-4); } .gap > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.done { display: grid; gap: var(--sp-3); justify-items: start; max-width: 560px; } .done > .ui-icon { width: 32px; height: 32px; color: var(--good); }
+.num { font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 760px) { main { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .two { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.mix { display: grid; gap: var(--sp-2); } .mix .ui-shares { height: 16px; }
+.figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-6); } .figs dt { color: var(--text-muted); }
+/* ---- this option ---- */
+.scale { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; border: 0; padding: 0; margin: var(--sp-6) 0 0; min-width: 0; }
+.lv { position: relative; display: grid; justify-items: center; align-content: start; gap: 6px; cursor: pointer; min-width: 0; text-align: center; } .lv input { position: absolute; opacity: 0; width: 100%; height: 56px; margin: 0; cursor: inherit; }
+.lv b { display: grid; place-items: center; width: 100%; height: 56px; box-sizing: border-box; border: 1px solid var(--line-press); font-size: var(--fs-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.lv:first-of-type b { border-radius: var(--r-lg) 0 0 var(--r-lg); } .lv:last-of-type b { border-radius: 0 var(--r-lg) var(--r-lg) 0; }
+.lv:hover b { background: var(--wash-1); } .lv input:checked + b { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .lv input:focus-visible + b { outline: 2px solid var(--accent); outline-offset: 2px; } .lv input:disabled + b { background: var(--surface-2); color: var(--text-muted); border-color: var(--line); } .lv:has(:disabled) { cursor: not-allowed; }
+.lv span { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .lv.is-sug span { color: var(--text); font-weight: var(--fw-medium); }
+.ends { display: none; justify-content: space-between; margin-top: 6px; }
+#over { margin-top: var(--sp-5); } #over .ui-choice { margin-top: var(--sp-3); }
+.fan { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 128px; gap: var(--sp-3); height: 232px; } .fan svg { width: 100%; height: 100%; display: block; overflow: visible; } .fan__l { position: relative; }
+.fan__l div { position: absolute; left: 0; right: 0; line-height: 18px; transform: translateY(-50%); } .fan__l b { display: block; font-variant-numeric: tabular-nums; } .fan__l small { color: var(--text-muted); font-size: var(--fs-13); }
+.fan .area { fill: color-mix(in oklab, var(--accent) 16%, var(--surface)); } .fan .mid { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; } .fan .put { stroke: var(--line-press); stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+.x { display: flex; justify-content: space-between; margin-right: 140px; }
+@media (max-width: 760px) { .lv span { display: none; } .lv.is-sug span { display: block; font-size: 12px; line-height: 16px; white-space: nowrap; } .ends { display: flex; } #go { width: 100%; } .fan { grid-template-columns: minmax(0, 1fr) 112px; height: 200px; } .x { margin-right: 124px; } }
+</style>
+</head>
+<body>
+<main id="m"><h1 class="h1">Level <span id="lv">4</span>: <span id="nm">Balanced</span></h1><p class="lead" id="ld"></p>
+  <fieldset class="scale" id="sc" aria-label="Risk level, 1 is the calmest"></fieldset><div class="ends quiet" aria-hidden="true"><span>Calmer</span><span>Riskier</span></div><p class="quiet" style="margin-top:8px">Level 7 is closed to you: you need the money within 10 years.</p>
+  <div id="over" class="ui-alert ui-alert--warn" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" id="ov-t"></p><p id="ov-p"></p><label class="ui-choice"><input class="ui-check" type="checkbox" id="sure" aria-describedby="sure-e"><span id="sure-t"></span></label><p class="ui-error" id="sure-e" hidden>Tick this first, or choose level 4 or lower</p></div></div>
+  <div class="two"><section class="gap"><dl class="figs"><div><dt>In a bad year</dt><dd class="big" id="bad"></dd></div><div><dt>In an average year</dt><dd class="big" id="avg"></dd></div></dl><div class="mix" id="mix"></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Use level 4</button></div></section>
+  <section class="gap" style="gap:8px"><h2 class="h2">$20,000 after 10 years</h2><div class="fan"><svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" id="svg"></svg><div class="fan__l" id="fl"></div></div><div class="x quiet"><span>Today</span><span>10 years</span></div></section></div><p class="quiet foot">Example figures, not financial advice.</p></main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), D = ui.date, st = ui.state, esc = ui.escape;
+const M = (n) => ui.money(Math.round(n)).replace('.00', ''), PM = (n) => (n > 0 ? '+' : '') + M(n);
+const SUM = 20000;
+/* shares, bonds, cash in percent; an average year and a bad year in percent; years with a loss in 20; years to keep it; yearly cost */
+const MIX = [null, ['Very calm', 15, 45, 40, 3.4, -4, 1, 2], ['Calm', 30, 50, 20, 4.1, -9, 2, 3], ['Moderate', 45, 45, 10, 4.8, -14, 3, 4], ['Balanced', 60, 35, 5, 5.5, -20, 4, 5], ['Growth', 75, 22, 3, 6.1, -26, 5, 7], ['High growth', 88, 10, 2, 6.6, -32, 6, 9], ['All shares', 100, 0, 0, 7, -38, 6, 10]]
+  .map((m) => m && ({ name: m[0], parts: [['Shares', m[1], 's1'], ['Bonds', m[2], 's2'], ['Cash', m[3], 's0']].filter((p) => p[1]), avg: m[4], bad: m[5], lose: m[6], keep: m[7] }));
+const bar = (l) => `<div class="ui-shares" role="img" aria-label="${MIX[l].parts.map((p) => `${p[0]} ${p[1]}%`).join(', ')}">${MIX[l].parts.map((p) => `<span class="ui-${p[2]}" style="--v:${p[1]}"></span>`).join('')}</div>`;
+const legend = (l) => `<ul class="ui-legend">${MIX[l].parts.map((p) => `<li class="ui-${p[2]}">${p[0]} <b>${p[1]}%</b></li>`).join('')}</ul>`;
+/* the page after an answer: what happened, and one way on */
+function finish(icon, title, text, more) { $('m').innerHTML = `<div class="done" id="ok">${ui.icon(icon)}<h1 class="h1" tabindex="-1" id="ok-t">${title}</h1><p>${text}</p>${more || ''}</div>`; $('ok-t').focus(); ui.settle($('ok')); }
+/* ---- this option ---- */
+/* the answers suggest 4; two more can be chosen with a tick; 7 is closed because the money is needed in 6 to 10 years */
+const SUG = 4, MAX = 6; let level = 4;
+$('sc').innerHTML = MIX.map((m, i) => m && `<label class="lv${i === SUG ? ' is-sug' : ''}"><input type="radio" name="lv" value="${i}"${i > MAX ? ' disabled' : ''} aria-label="${i}, ${m.name}${i === SUG ? ', fits your answers' : ''}"><b>${i}</b><span>${i === SUG ? 'Fits you' : m.name}</span></label>`).filter(Boolean).join('');
+const TOP = 70000, y = (v) => 100 - v / TOP * 100;
+const curve = (m, z) => Array.from({ length: 21 }, (_, i) => i / 2).map((t) => [t * 10, SUM * Math.pow(1 + m.avg / 100, t) * Math.exp(z * (-m.bad / 220) * Math.sqrt(t))]);
+function draw() { const m = MIX[level], up = level > SUG;
+  $('lv').textContent = level; $('nm').textContent = m.name; $('ld').textContent = level === SUG ? 'This fits your answers. Press another level to see what changes.' : up ? 'Riskier than your answers suggest.' : 'Calmer than your answers suggest. That is fine.';
+  $('bad').textContent = M(SUM * m.bad / 100); $('avg').textContent = PM(SUM * m.avg / 100); $('mix').innerHTML = bar(level) + legend(level); $('go').textContent = `Use level ${level}`;
+  $('over').hidden = !up; $('sure-e').hidden = true; $('sure').removeAttribute('aria-invalid'); if (up) { $('ov-t').textContent = `Could you lose ${M(-SUM * m.bad / 100)} in one year and not sell?`; $('ov-p').textContent = 'You said you would sell some after a fall of $5,000.'; $('sure-t').textContent = 'Yes, I would leave it invested'; }
+  const lo = curve(m, -1.28), hi = curve(m, 1.28), mid = curve(m, 0), P = (a) => a.map((p) => `${p[0].toFixed(1)} ${y(p[1]).toFixed(1)}`).join(' L');
+  $('svg').innerHTML = `<path class="area" d="M${P(lo)} L${P([...hi].reverse())} Z"/><line class="put" x1="0" x2="100" y1="${y(SUM)}" y2="${y(SUM)}"/><path class="mid" d="M${P(mid)}"/>`;
+  const E = [['If it goes well', hi], ['Typical', mid], ['If it goes badly', lo]].map((r) => [r[0], Math.round(r[1][20][1] / 100) * 100]), h = $('fl').clientHeight || 232, at = E.map((r) => y(r[1]) / 100 * h); at[1] = Math.max(66, Math.min(h - 66, at[1])); at[0] = Math.max(18, Math.min(at[0], at[1] - 44)); at[2] = Math.min(h - 18, Math.max(at[2], at[1] + 44));
+  $('fl').innerHTML = E.map((r, i) => `<div style="top:${at[i]}px"><b>${M(r[1])}</b><small>${r[0]}</small></div>`).join(''); $('svg').setAttribute('aria-label', E.map((r) => `${r[0]}: ${M(r[1])}`).join(', ')); }
+const set = (l) => { level = l; $('sc').querySelector(`[value="${l}"]`).checked = true; draw(); };
+$('sc').addEventListener('change', (e) => { level = Number(e.target.value); $('sure').checked = false; draw(); ui.say(`Level ${level}, ${MIX[level].name}. Bad year ${$('bad').textContent}`); });
+$('sure').addEventListener('change', () => { $('sure-e').hidden = true; $('sure').removeAttribute('aria-invalid'); });
+$('go').addEventListener('click', () => { if (level > SUG && !$('sure').checked) { $('sure-e').hidden = false; $('sure').setAttribute('aria-invalid', 'true'); $('sure').focus(); return; } saved(); });
+function saved() { finish('check-circle', `Your money goes into level ${level}, ${MIX[level].name}`, 'You can change the level at any time. After a fall, wait a day first: most people regret selling then.', '<button class="ui-btn" id="re">Change the level</button>'); $('re').addEventListener('click', () => { location.href = location.pathname; }); }
+addEventListener('resize', () => { if ($('svg')) draw(); });
+set({ calmer: 2, riskier: 6 }[st] || SUG); if (st === 'saved') saved();
+</script>
+</body>
+</html>

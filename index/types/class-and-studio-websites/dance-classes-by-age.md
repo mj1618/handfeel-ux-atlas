@@ -78,3 +78,4 @@ Ages in rows of six, no chart, then the list. The dialog comes up from the botto
 
 - [Times by class](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/times-by-class.md) in Public timetables: One row per class, days across, times in the cells. Good for "when is yoga?"
 - [Timetable with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/timetable-with-filters.md) in Public timetables: All classes of the next seven days as a list. Narrow it by kind, teacher or time of day.
+- Alternative to [Swimming pool website with lessons first](https://mj1618.github.io/handfeel-ux-atlas/index/types/leisure-and-attraction-websites/swimming-pool-website-lessons-first.md) in Attraction, swimming pool and escape room websites: Choose an age and what the swimmer can do. The level and its free places appear.

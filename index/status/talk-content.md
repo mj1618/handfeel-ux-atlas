@@ -464,7 +464,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Look and contents of a book `book-reader-controls` | component | 27 | reviewed | `settings-pages-on-eink` | 0 of 2 | Letters, colours, chapters and time left |
 | Bookshelf `bookshelf` | screen | 27 | mapped |  | 0 of 6 | Your books by cover or list |
 | Breakout rooms `breakout-rooms` | component | 27 | mapped |  | 0 of 3 | Split a call into small groups and bring them back |
-| Clipboard history `clipboard-history` | component | 27 | mapped |  | 0 of 3 | Paste something copied earlier |
+| Clipboard history `clipboard-history` | component | 27 | built | `copy-and-paste` | 4 of 4 | Paste something copied earlier |
 | Code exercise with tests `code-exercise` | screen | 27 | reviewed | `lesson-pages` | 1 of 2 | Write code and see which checks pass |
 | Fact check under a post `community-notes` | component | 27 | mapped |  | 0 of 2 | Add context or a check to a claim |
 | Credits and thanks `contributor-credits` | section | 27 | mapped |  | 0 of 2 | Name everyone who had a part |
@@ -475,22 +475,22 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Teacher page `instructor-page` | page | 27 | mapped |  | 0 of 0 | Who teaches, what and how well |
 | Email you can act in `interactive-email` | component | 27 | reviewed | `transactional-emails` `ratings` | 2 of 3 | Answer, rate or pick without leaving the mail |
 | Video with questions or choices `interactive-video` | component | 27 | mapped |  | 0 of 2 | Stop, answer or choose the way |
-| Journal `journal` | screen | 27 | mapped |  | 0 of 4 | Write a dated entry, helped by a question |
+| Journal `journal` | screen | 27 | built | `journals` | 5 of 5 | Write a dated entry, helped by a question |
 | Let someone else handle your mail `mail-delegation` | screen | 27 | built | `connected-app-access` | 1 of 3 | An assistant reads and answers in your name |
 | Match the pairs `matching-question` | component | 27 | mapped |  | 0 of 3 | Join things that belong together |
-| Paste clean-up `paste-cleanup` | component | 27 | mapped |  | 0 of 2 | Bring text from elsewhere without its odd look |
+| Paste clean-up `paste-cleanup` | component | 27 | built | `copy-and-paste` | 2 of 2 | Bring text from elsewhere without its odd look |
 | Photo details `photo-info` | component | 27 | mapped |  | 0 of 2 | When, where and with what a picture was taken |
 | Poster or flyer `poster-maker` | page | 27 | built | `logo-and-card-makers` | 1 of 2 | One sheet that says what, when and where |
 | Letter to post `printed-letter` | flow | 27 | mapped |  | 0 of 2 | Send a real letter from the screen |
-| Removal reason picker `removal-reason-picker` | component | 27 | mapped |  | 0 of 3 | Says why a post was taken down, from saved reasons, and tells its writer |
-| Parent portal `school-parent-portal` | screen | 27 | mapped |  | 0 of 2 | News, dates, marks and permission in one place |
+| Removal reason picker `removal-reason-picker` | component | 27 | built | `moderator-tools` | 1 of 3 | Says why a post was taken down, from saved reasons, and tells its writer |
+| Parent portal `school-parent-portal` | screen | 27 | built | `parent-portals` | 4 of 4 | News, dates, marks and permission in one place |
 | Tag people in a photo `social-photo-tagging` | component | 27 | mapped |  | 0 of 2 | Say who is in the picture |
-| Endless mix from one song `song-radio` | component | 27 | mapped |  | 0 of 3 | Starts from a song, artist or list and keeps adding music like it |
+| Endless mix from one song `song-radio` | component | 27 | built | `play-queue` | 2 of 3 | Starts from a song, artist or list and keeps adding music like it |
 | Send us your story `testimonial-form` | flow | 27 | mapped |  | 0 of 2 | Collect praise and stories with consent |
 | Edit sound by its text `transcript-editor` | screen | 27 | built | `video-editors` | 1 of 3 | Delete words and the sound goes too |
 | Watch or listen together `watch-together` | flow | 27 | mapped |  | 0 of 3 | Play the same thing in sync with friends elsewhere |
 | WordArt `word-art` | component | 27 | built | `text-on-photos` | 1 of 3 | Ready shaped and styled lettering for a title in a document or slide |
-| Artwork or exhibition page `artwork-page` | page | 26 | mapped |  | 0 of 3 | Look closely at a work and read about it |
+| Artwork or exhibition page `artwork-page` | page | 26 | built | `encyclopedia-pages` | 4 of 4 | Look closely at a work and read about it |
 | Audiobook player `audiobook-player` | screen | 26 | built | `music-podcast-players` | 1 of 1 | Long listening with chapters and places kept |
 | Message by email and chat in one thread `bridge-chat-email` | component | 26 | mapped |  | 0 of 2 | One talk, whatever channel each person uses |
 | End of call screen `call-end-feedback` | screen | 26 | mapped |  | 0 of 2 | Rate the call, rejoin, or open the notes |
@@ -501,7 +501,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Clause or text block library `clause-library` | screen | 26 | built | `contracts` | 1 of 4 | Take approved passages into a document |
 | Community page and sidebar editor `community-page-editor` | screen | 26 | mapped |  | 0 of 2 | Lets the people who run a community choose its picture, colours, rules box and side blocks |
 | Contact key check `contact-key-check` | flow | 26 | mapped |  | 0 of 2 | Compare codes to be sure who you talk to |
-| Convert text to table `convert-text-to-table` | component | 26 | mapped |  | 0 of 0 | Turn separated lines into a table, or a table back into text |
+| Convert text to table `convert-text-to-table` | component | 26 | built | `copy-and-paste` | 1 of 1 | Turn separated lines into a table, or a table back into text |
 | Data room `data-room` | screen | 26 | mapped |  | 0 of 5 | Many confidential papers for a deal, with rights and log |
 | Date mention in text `date-mention` | component | 26 | mapped |  | 0 of 2 | Type a date in a note and it becomes a chip that reads as today or tomorrow when the day is near |
 | Digital magazine or newspaper `digital-magazine` | screen | 26 | mapped |  | 0 of 2 | An issue with pages, as printed |
@@ -510,9 +510,9 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Friends on a map `live-location-friends` | screen | 26 | mapped |  | 0 of 4 | See where people who agreed are now |
 | Notes with live values `living-document` | component | 26 | mapped |  | 0 of 2 | Sums, places and times inside a text stay up to date |
 | Floating reactions `meeting-reactions` | component | 26 | mapped |  | 0 of 0 | React in a call without interrupting |
-| Memories `memories` | component | 26 | mapped |  | 0 of 2 | Bring back what happened on this day years ago |
-| Message the moderators `message-the-moderators` | component | 26 | mapped |  | 0 of 2 | One shared inbox between a member and the whole team of a community |
-| Moderator action log `moderator-action-log` | screen | 26 | mapped |  | 0 of 2 | Lists who of the team removed, closed or blocked what, and when |
+| Memories `memories` | component | 26 | built | `journals` | 2 of 2 | Bring back what happened on this day years ago |
+| Message the moderators `message-the-moderators` | component | 26 | built | `moderator-tools` | 2 of 3 | One shared inbox between a member and the whole team of a community |
+| Moderator action log `moderator-action-log` | screen | 26 | built | `moderator-tools` | 2 of 2 | Lists who of the team removed, closed or blocked what, and when |
 | Text beside its questions `passage-beside-questions` | layout | 26 | mapped |  | 0 of 3 | A long text stays on one side while its questions change on the other |
 | Birthday or anniversary message `personal-greeting-email` | page | 26 | mapped |  | 0 of 0 | A friendly mark of a date |
 | Photo essay `photo-essay` | page | 26 | reviewed | `article-pages` | 1 of 2 | Tell a story mainly in pictures |
@@ -520,9 +520,9 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Highlights on a profile `profile-highlights` | component | 26 | built | `stories` | 1 of 4 | Keep chosen posts or stories at the top of your page |
 | Highlight to share or keep `quote-share` | component | 26 | mapped |  | 0 of 3 | Mark words and save, quote or post them |
 | Radio `radio-player` | component | 26 | mapped |  | 0 of 3 | Play a live station |
-| Shuffle and repeat `shuffle-repeat` | element | 26 | mapped |  | 0 of 0 | Change the order, or play again |
-| Song menu `song-actions` | component | 26 | mapped |  | 0 of 0 | Queue, add, share or go to the artist |
-| Encyclopedia entry `species-reference` | page | 26 | mapped |  | 0 of 2 | Facts about one thing in a fixed order |
+| Shuffle and repeat `shuffle-repeat` | element | 26 | built | `play-queue` | 1 of 1 | Change the order, or play again |
+| Song menu `song-actions` | component | 26 | built | `play-queue` | 2 of 2 | Queue, add, share or go to the artist |
+| Encyclopedia entry `species-reference` | page | 26 | built | `encyclopedia-pages` | 3 of 3 | Facts about one thing in a fixed order |
 | Overlay on a live picture `stream-overlay` | component | 26 | mapped |  | 0 of 3 | Names, scores and messages laid over the video |
 | Study planner `study-planner` | screen | 26 | built | `education-screen` | 1 of 4 | Spread work over the weeks before an exam |
 | League table by week `weekly-league` | component | 26 | built | `stacked-lists` | 1 of 1 | Compare with a small group |
@@ -533,9 +533,9 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Present a document as slides `document-as-slides` | screen | 25 | mapped |  | 0 of 2 | Shows a written page full screen in parts, one after another, without making a deck |
 | Equation editor `equation-editor` | component | 25 | mapped |  | 0 of 5 | Write formulas properly |
 | Linked notes and graph `linked-notes` | screen | 25 | mapped |  | 0 of 6 | Notes that point to each other |
-| Member history for moderators `member-history-for-moderators` | component | 25 | mapped |  | 0 of 2 | Shows what a member had removed or was warned for, with notes of the team |
+| Member history for moderators `member-history-for-moderators` | component | 25 | built | `moderator-tools` | 2 of 2 | Shows what a member had removed or was warned for, with notes of the team |
 | Not available in your country `not-available-here` | screen | 25 | mapped |  | 0 of 7 | Say that sign-up is not open here, and what is |
-| School report `report-card` | page | 25 | mapped |  | 0 of 2 | Marks and comments of a term |
+| School report `report-card` | page | 25 | built | `parent-portals` | 3 of 3 | Marks and comments of a term |
 | Subpages block `subpages-list-block` | component | 25 | mapped |  | 0 of 2 | A block in a page that lists the pages under it and stays up to date by itself |
 | Term base beside the text `term-base` | component | 25 | mapped |  | 0 of 3 | Shows agreed, untranslatable and forbidden terms found in the text at hand |
 | Account standing `account-standing-page` | page | 24 | mapped |  | 0 of 2 | Shows a member their strikes, limits now in force, when they end and how to object |

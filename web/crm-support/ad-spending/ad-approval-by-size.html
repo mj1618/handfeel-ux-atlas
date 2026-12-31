@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ad approval by size</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 280px; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.ads { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-6); } .ad { min-width: 0; margin: 0; grid-column: span 2; display: grid; grid-template-rows: 1fr auto; gap: var(--sp-3); } .ad.wide { grid-column: span 3; }
+.shot { display: grid; place-items: center; width: 100%; height: 300px; margin: 0; padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-2); cursor: zoom-in; } .wide .shot { height: 120px; } .shot:hover { border-color: var(--line-press); }
+.shot svg, .big svg { display: block; max-width: 100%; max-height: 100%; min-width: 0; min-height: 0; box-shadow: 0 0 0 1px var(--line); }
+.shot { --h: 266; } .wide .shot { --h: 86; } .shot svg { width: min(100%, calc(var(--h) * var(--r) * 1px)); height: auto; overflow: hidden; }
+.ad.first { grid-column: 1 / -1; } .cap { display: grid; gap: var(--sp-2); align-content: start; } .cap .ui-spread { align-items: baseline; } .cap b { overflow-wrap: anywhere; } .cap .ui-row { flex-wrap: wrap; min-height: var(--h-md); }
+.yes { display: flex; align-items: center; gap: 6px; font-weight: var(--fw-medium); color: var(--good); } .no { margin: 0; line-height: 20px; } .no b { color: var(--warn); }
+.bar { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--sp-3); padding: var(--sp-3) 0; background: var(--surface); border-top: 1px solid var(--line); } .bar p { flex: 1 1 160px; }
+.big { overflow: auto; display: grid; justify-items: center; } .big svg { max-width: none; max-height: none; height: auto; }
+.why { display: grid; gap: var(--sp-4); width: 300px; max-width: 100%; }
+@media (max-width: 760px) { .ad, .ad.wide { grid-column: 1 / -1; } .shot { height: 260px; --h: 226; } .wide .shot { height: 104px; padding: var(--sp-2); --h: 86; } .cap .ui-btn { flex: 1; } .why { width: auto; } .bar .ui-btn { flex: 1 1 auto; } .bar p { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><p class="quiet" id="over"></p><h1 class="h1" id="title" tabindex="-1"></h1><p class="quiet" id="lead"></p></div></header>
+  <section class="ads" id="ads" aria-label="Sizes"></section>
+  <div class="bar" id="bar" data-ui-foot><p class="p" id="count" aria-live="polite"></p><button class="ui-btn" id="rest"></button><button class="ui-btn ui-btn--primary" id="send">Send answers</button></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="ask" popover aria-label="Ask for a change"><form class="why" id="form" novalidate></form></div>
+<dialog class="ui-dialog ui-dialog--lg" id="zoom"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="z-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="big" id="z-b" tabindex="0" role="region" aria-label="The advert"></div></div></dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const cash = (n) => (n < 0 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-AU'), D = ui.date, TODAY = D.today();
+const day = (iso) => D.fromIso(iso), plus = (d, n) => D.addDays(d, n), gap = (a, b) => Math.round((b - a) / 864e5);
+const short = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+/* "12,400", "$12.4k" and "12400" are all read; anything else is NaN */
+const readMoney = (t) => { const m = /^\$?\s*([\d,\s]*\.?\d+)\s*(k?)$/i.exec(t.trim()); return m ? Math.round(+m[1].replace(/[,\s]/g, '') * (m[2] ? 1000 : 1)) : NaN; };
+
+/* ---- this option ---- */
+const S = ui.state, SECOND = S === 'second-round';
+/* the advert itself, drawn once per size. (w, h) is the real size */
+const plate = (x, y, r) => `<g transform="translate(${x} ${y}) scale(${r / 100})"><circle r="100" style="fill:var(--surface)"/><circle r="70" style="fill:none;stroke:var(--c2);stroke-width:5"/><path d="M-26 34C-34-2-12-34 30-42 34-2 12 30-26 34ZM-34 46 10-16" style="fill:color-mix(in oklab, var(--c3) 60%, var(--surface));stroke:var(--text);stroke-width:4;stroke-linecap:round"/></g><g style="stroke:var(--text);stroke-width:${r * .06};stroke-linecap:round;fill:none"><path d="M${x + r * 1.22} ${y - r * .7}v${r * 1.4}M${x - r * 1.22} ${y - r * .7}v${r * 1.4}M${x - r * 1.34} ${y - r * .7}v${r * .36}q${r * .12} ${r * .16} ${r * .24} 0v${-r * .36}"/></g>`;
+const txt = (x, y, s, t, w = 400, a = 'start') => `<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" text-anchor="${a}" style="fill:var(--text);font-family:var(--font-ui)">${t}</text>`;
+const btn = (x, y, w, h, s) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 6}" style="fill:var(--text)"/><text x="${x + w / 2}" y="${y + h / 2 + s * .35}" font-size="${s}" font-weight="600" text-anchor="middle" style="fill:var(--surface);font-family:var(--font-ui)">Shop now</text>`;
+const art = (w, h, body, alt, px) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${alt}" style="--r:${w / h}" ${px ? `width="${px}"` : ''}><rect width="${w}" height="${h}" style="fill:color-mix(in oklab, var(--c2) 26%, var(--surface))"/>${body}</svg>`;
+const H = 'Set the table for autumn', O = 'Up to 30% off plates and linen';
+const sizes = [
+  { id: 'square', name: 'Square post', size: '1080 × 1080', px: 360, alt: 'Square advert with a plate', d: (px) => art(1080, 1080, txt(80, 170, 96, 'Set the table', 700) + txt(80, 280, 96, 'for autumn', 700) + plate(540, 610, 230) + txt(80, 990, 46, O) + btn(790, 930, 220, 88, 40), 'Square advert: ' + H, px) },
+  { id: 'story', name: 'Story', size: '1080 × 1920', px: 300, alt: 'Story', d: (px) => art(1080, 1920, txt(90, 330, 108, 'Set the table', 700) + txt(90, 455, 108, 'for autumn', 700) + plate(540, 960, 320) + txt(540, 1470, 58, O, 400, 'middle') + btn(340, 1560, 400, 130, 56), 'Story advert: ' + H, px) },
+  { id: 'rect', name: 'Rectangle', size: '300 × 250', px: 300, alt: 'Rectangle', d: (px) => art(300, 250, txt(18, 38, 23, H, 700) + plate(150, 120, 52) + txt(18, 226, 12.5, O) + btn(206, 208, 78, 28, 13), 'Rectangle advert: ' + H, px) },
+  { id: 'wide', name: 'Wide banner', size: '728 × 90', px: 728, wide: true, d: (px) => art(728, 90, plate(66, 45, 34) + txt(134, 41, 23, H, 700) + txt(134, 66, 15, O) + btn(606, 25, 104, 40, 17), 'Wide banner: ' + H, px) },
+  { id: 'phone', name: 'Phone banner', size: '320 × 100', px: 320, wide: true, d: (px) => art(320, 100, SECOND ? plate(54, 50, 32) + txt(110, 34, 17, 'Set the table', 700) + txt(110, 55, 17, 'for autumn', 700) + btn(110, 66, 84, 25, 13) : plate(54, 50, 32) + txt(110, 42, 23, H, 700) + txt(110, 62, 14, O) + btn(110, 70, 78, 23, 12), SECOND ? 'Phone banner: ' + H : 'Phone banner: the headline runs off the edge', px) }
+];
+const WHY = ['Text is cut off', 'Hard to read', 'Wrong price or offer', 'Wrong picture', 'Something else'];
+const ans = {}; if (SECOND) ['square', 'story', 'rect', 'wide'].forEach((k) => ans[k] = { ok: true, old: true });
+let sent = S === 'sent'; if (sent) { sizes.forEach((s) => ans[s.id] = { ok: true }); ans.phone = { ok: false, why: WHY[0], note: 'The last word of the headline is missing.' }; }
+const list = SECOND ? [sizes[4], ...sizes.slice(0, 4)] : sizes;
+$('#ads').innerHTML = list.map((s) => `<figure class="ad${s.wide ? ' wide' : ''}${SECOND && s.id === 'phone' ? ' first' : ''}" id="a-${s.id}"><button class="shot" data-z="${s.id}" aria-label="Look at ${s.name} larger">${s.d()}</button><figcaption class="cap"><div class="ui-spread"><b>${s.name}</b><span class="quiet ui-num">${s.size}</span></div><div data-a></div></figcaption></figure>`).join('');
+function draw(only) {
+  list.filter((s) => !only || s.id === only).forEach((s) => { const a = ans[s.id], el = $(`#a-${s.id} [data-a]`);
+    el.innerHTML = !a ? `${SECOND ? '<p class="no quiet">You asked: text is cut off. Malik shortened it.</p>' : ''}<div class="ui-row"><button class="ui-btn" data-ok="${s.id}">Approve</button><button class="ui-btn" data-no="${s.id}">Ask for a change</button></div>`
+      : a.ok ? `<div class="ui-row"><span class="yes">${ui.icon('check')}Approved${a.old ? ' on 22 Dec' : ''}</span>${sent || a.old ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-un="${s.id}" aria-label="Undo approval of ${s.name}">Undo</button>`}</div>`
+      : `<p class="no"><b>Change:</b> ${esc(a.why)}${a.note ? '. ' + esc(a.note) : ''}</p>${sent ? '' : `<div class="ui-row"><button class="ui-btn ui-btn--sm" data-no="${s.id}">Edit</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-un="${s.id}" aria-label="Undo change for ${s.name}">Undo</button></div>`}`; });
+  const open = list.filter((s) => !ans[s.id]), bad = list.filter((s) => ans[s.id]?.ok === false).length, left = open.length;
+  $('#over').textContent = 'Autumn launch, advert 1 of 3. From Malik Osei'; $('#title').textContent = sent ? (bad ? `${bad} ${bad === 1 ? 'size goes' : 'sizes go'} back to Malik` : 'All sizes approved') : SECOND ? 'Approve the new phone banner' : 'Approve “Set the table” in 5 sizes';
+  $('#lead').textContent = sent ? (bad ? `The other ${5 - bad} are ready to run on 1 Feb. Malik has your reason.` : 'They run from 1 Feb.') : 'Runs from Monday 1 February. Press a picture to see it at its real size.';
+  $('#bar').hidden = sent; $('#rest').hidden = !left; $('#rest').textContent = left === 5 ? 'Approve all 5' : `Approve the other ${left === 1 ? 'one' : left}`; if (SECOND) $('#rest').hidden = true; $('#send').disabled = !!left; $('#count').textContent = left ? `${5 - left} of 5 answered` : bad ? `${5 - bad} approved, ${bad} to change` : 'All 5 approved';
+}
+$('#ads').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const { z, ok, no, un } = b.dataset;
+  if (z) { const s = sizes.find((x) => x.id === z); $('#z-t').textContent = `${s.name}, ${s.px === +s.size.split(' ')[0] ? 'real size' : 'as large as on a phone'}`; $('#z-b').innerHTML = s.d(s.px); ui.open('zoom', b); }
+  if (ok) { ans[ok] = { ok: true }; draw(ok); $(`[data-un="${ok}"]`).focus(); ui.settle($(`#a-${ok} [data-a]`)); }
+  if (un) { delete ans[un]; draw(un); $(`[data-ok="${un}"]`).focus(); }
+  if (no) ask(no, b); });
+function ask(id, by) { const s = sizes.find((x) => x.id === id), a = ans[id] || {};
+  $('#form').innerHTML = `<fieldset class="ui-choices"><legend>What is wrong with the ${s.name.toLowerCase()}?</legend>${WHY.map((w) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="${w}" ${a.why === w ? 'checked' : ''}><span>${w}</span></label>`).join('')}</fieldset><div class="ui-field"><label class="ui-label" for="note">Tell Malik more <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" rows="2">${esc(a.note || '')}</textarea></div><p class="ui-error" id="why-e" hidden>${ui.icon('alert', 'sm')}<span></span></p><button class="ui-btn ui-btn--primary">Ask for this change</button>`;
+  $('#form').onsubmit = (e) => { e.preventDefault(); const w = $('[name=why]:checked')?.value, n = $('#note').value.trim(), er = !w ? 'Choose what is wrong' : w === WHY[4] && !n ? 'Write what is wrong' : ''; $('#why-e').hidden = !er; if (er) { $('#why-e span').textContent = er; (w ? $('#note') : $('[name=why]')).focus(); return; }
+    ans[id] = { ok: false, why: w, note: n }; ui.hide($('#ask')); draw(id); $(`#a-${id} [data-no]`).focus(); };
+  ui.show($('#ask'), by); }
+$('#rest').addEventListener('click', () => { const open = list.filter((s) => !ans[s.id]).map((s) => s.id); open.forEach((k) => ans[k] = { ok: true }); draw(); $('#send').focus(); ui.settle($('#bar')); ui.toast(`${open.length} approved`, { action: 'Undo', onAction() { open.forEach((k) => delete ans[k]); draw(); } }); });
+$('#send').addEventListener('click', () => { sent = true; draw(); $('#title').focus(); ui.toast.clear(); });
+draw();
+</script>
+</body>
+</html>

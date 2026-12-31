@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixtures by round with the league table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 1120px; margin: 0 auto; padding: 24px 24px 64px; } .crest { flex: none; display: block; }
+  .round { display: flex; align-items: center; gap: 8px; margin-bottom: 24px; } .round h1 { margin: 0; } .round .pick { font-size: var(--fs-24); font-weight: var(--fw-strong); height: auto; min-height: 44px; padding: 4px 12px; margin-left: -12px; } .round p { margin: 0 0 0 auto; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 48px; align-items: start; }
+  .m { display: grid; grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr); align-items: center; gap: 8px; padding: 14px 0; border-top: 1px solid var(--line); } .m__t { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .m__t:first-child { justify-content: flex-end; text-align: right; } .m > b { text-align: center; font-size: var(--fs-20); font-variant-numeric: tabular-nums; white-space: nowrap; } .m > b.is-time { font-size: var(--fs-14); font-weight: var(--fw-medium); } .m small { grid-column: 1 / -1; text-align: center; font-size: var(--fs-13); color: var(--text-muted); } .m.is-us { background: var(--wash-accent); margin-inline: -12px; padding-inline: 12px; border-radius: var(--r-md); border-color: transparent; } .m.is-us + .m { border-color: transparent; } .m .is-lost { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .days h2 { margin: 0 0 8px; font-size: var(--fs-16); }
+  table.t { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .t caption { text-align: left; font-size: var(--fs-16); font-weight: var(--fw-strong); padding-bottom: 8px; } .t th { white-space: nowrap; font-size: var(--fs-12); font-weight: var(--fw-medium); color: var(--text-muted); text-align: right; padding: 4px 6px; } .t td { border-top: 1px solid var(--line); height: 44px; padding: 0 6px; text-align: right; } .t th:nth-child(2), .t td:nth-child(2) { text-align: left; width: 100%; } .t td:last-child { font-weight: var(--fw-strong); } .t tr.is-us td { background: var(--wash-accent); } .t button { display: flex; align-items: center; gap: 10px; min-height: 44px; width: 100%; border: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .t button:hover span { text-decoration: underline; } .t .mv { color: var(--text-muted); font-size: var(--fs-12); }
+  @media (max-width: 860px) { main { padding: 12px 16px 40px; } .two { grid-template-columns: 1fr; gap: 32px; } .round { flex-wrap: wrap; margin-bottom: 16px; } .round p { width: 100%; margin: 0; } .round .pick { font-size: 20px; } .m { grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+  <header class="round"><h1><button class="ui-btn ui-btn--ghost pick" data-ui-menu="rounds" aria-label="Choose a round"><span id="r"></span><i data-ui-icon="chevron-down sm"></i></button></h1><button class="ui-btn ui-btn--icon" id="prev" aria-label="Round before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon" id="next" aria-label="Next round"><i data-ui-icon="chevron-right"></i></button><p class="ui-muted" id="note"></p></header>
+  <div class="two"><section class="days" id="games" aria-live="polite"></section><section id="table"></section></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="rounds" popover style="max-height:360px;overflow:auto"></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="team"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="t-n"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="ui-list ui-list--flush" id="t-l"></ul></div></dialog>
+<script>
+(() => {
+    /* One league of eight teams, 14 rounds, and the players of our team. */
+  const D = ui.date, today = D.iso(D.today()), $ = (id) => document.getElementById(id), esc = ui.escape;
+  const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const at = (iso) => D.fromIso(iso), short = (iso) => `${DAY[at(iso).getDay()].slice(0, 3)} ${+iso.slice(8)} ${MONTH[iso.slice(5, 7) - 1].slice(0, 3)}`, long = (iso) => `${DAY[at(iso).getDay()]} ${+iso.slice(8)} ${MONTH[iso.slice(5, 7) - 1]}`;
+  const TEAMS = { har: ['Harbour United', 'Harbour Park, field 2', 1, 0], nor: ['Northgate Rovers', 'Northgate Oval', 5, 1], mil: ['Millbrook Athletic', 'Mill Lane Reserve', 3, 2], eas: ['Eastfield Town', 'Eastfield Sports Ground', 2, 0], kin: ['Kingsway Rangers', 'Kingsway Recreation Centre', 4, 1], wes: ['Westbrook City', 'Westbrook Stadium, field 1', 6, 2], par: ['Parkside Albion', 'Parkside, east gate', 1, 1], stm: ['St Mary’s Old Scholars', 'St Mary’s College, back field', 5, 0] };
+  const name = (t) => TEAMS[t][0], US = 'har';
+  /* A small shield in the team's colour: plain, halved or with a band. */
+  const crest = (t, s = 24) => { const [, , c, k] = TEAMS[t], id = 'M12 1.500 21 4.500V12c0 5.500-4 9-9 10.700C7 21 3 17.500 3 12V4.500Z'; return `<svg class="crest" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="${id}" fill="var(--c${c})"/>${k === 1 ? '<path d="M12 1.500 21 4.500V12c0 5.500-4 9-9 10.700Z" fill="var(--surface)" opacity=".55"/>' : k === 2 ? '<path d="M3 8.500h18v5H3Z" fill="var(--surface)" opacity=".7"/>' : ''}<path d="${id}" fill="none" stroke="var(--text)" stroke-opacity=".25"/></svg>`; };
+  const DATES = ['2026-10-31', '2026-11-07', '2026-11-14', '2026-11-21', '2026-11-28', '2026-12-05', '2026-12-12', '2026-12-19', '2027-01-09', '2027-01-16', '2027-01-23', '2027-01-30', '2027-02-06', '2027-02-13'];
+  const TIMES = ['10:00 am', '12:00 pm', '2:00 pm', '4:00 pm'], GOALS = [[2, 1, 0, 0, 1, 3, 2, 2], [1, 1, 3, 1, 0, 2, 1, 0], [2, 0, 1, 1, 2, 3, 0, 1], [0, 1, 2, 2, 4, 1, 1, 0], [3, 1, 0, 2, 1, 1, 2, 0], [1, 2, 1, 0, 2, 2, 0, 3], [2, 2, 0, 1, 3, 0, 1, 1], [1, 0, 2, 1, 0, 0, 5, 2]];
+  const GAMES = (() => { const ids = ['har', 'eas', 'nor', 'mil', 'kin', 'wes', 'par', 'stm'], out = []; for (let r = 0; r < 14; r++) { const rest = ids.slice(1), k = r % 7, rot = [...rest.slice(k), ...rest.slice(0, k)], c = ['har', ...rot]; for (let i = 0; i < 4; i++) { let h = c[i], a = c[7 - i]; if ((r % 2 === 1) === (i === 0 || i === 2)) [h, a] = [a, h]; if (r >= 7) { const f = out.find((g) => g.r === r - 6 && [g.h, g.a].includes(c[i]) && [g.h, g.a].includes(c[7 - i])); [h, a] = [f.a, f.h]; } const G = GOALS[r]; out.push({ r: r + 1, id: `r${r + 1}-${i}`, day: DATES[r], time: TIMES[(i + r) % 4], h, a, comp: 'League', score: G ? [G[i * 2], G[i * 2 + 1]] : null }); } } return out; })();
+  let r = 9, games = GAMES; const NEXT = 9;
+  const table = (upTo) => { const T = Object.fromEntries(Object.keys(TEAMS).map((t) => [t, { t, p: 0, w: 0, d: 0, l: 0, f: 0, a: 0, pts: 0 }])); games.filter((g) => g.score && g.r <= upTo).forEach((g) => { [[g.h, 0], [g.a, 1]].forEach(([t, i]) => { const x = T[t], f = g.score[i], a = g.score[1 - i]; x.p++; x.f += f; x.a += a; if (f > a) { x.w++; x.pts += 3; } else if (f === a) { x.d++; x.pts++; } else x.l++; }); }); return Object.values(T).sort((x, y) => y.pts - x.pts || (y.f - y.a) - (x.f - x.a) || y.f - x.f || name(x.t).localeCompare(name(y.t))); };
+  function draw() {
+    const l = games.filter((g) => g.r === r).sort((a, b) => a.day.localeCompare(b.day) || parseInt(a.time) % 12 - parseInt(b.time) % 12 || 0), order = (g) => TIMES.indexOf(g.time), played = l.some((g) => g.score), done = l.every((g) => g.score); l.sort((a, b) => a.day.localeCompare(b.day) || order(a) - order(b));
+    $('r').textContent = `Round ${r} of 14`; $('prev').setAttribute('aria-disabled', r <= 1); $('next').setAttribute('aria-disabled', r >= 14); $('note').textContent = r === NEXT ? 'The next round' : done ? 'All played' : r > NEXT ? 'Times can still change' : '';
+    let d = ''; $('games').innerHTML = l.map((g) => { const h = g.day === d ? '' : `<h2 ${d ? 'style="margin-top:24px"' : ''}>${long(d = g.day)}</h2>`, s = g.score, us = [g.h, g.a].includes(US);
+      return `${h}<div class="m ${us ? 'is-us' : ''}"><span class="m__t ${s && s[0] < s[1] ? 'is-lost' : ''}">${name(g.h)}${crest(g.h, 28)}</span>${s ? `<b>${s[0]}–${s[1]}</b>` : g.off ? '<b class="is-time"><span class="ui-badge ui-badge--bad">Off</span></b>' : `<b class="is-time">${g.time}</b>`}<span class="m__t ${s && s[1] < s[0] ? 'is-lost' : ''}">${crest(g.a, 28)}${name(g.a)}</span>${s ? '' : `<small>${g.off || TEAMS[g.h][1]}</small>`}</div>`; }).join('');
+    const upTo = Math.min(r, NEXT - 1), now = table(upTo), was = upTo > 1 ? table(upTo - 1).map((x) => x.t) : null, empty = !games.some((g) => g.score && g.r <= upTo);
+    $('table').innerHTML = `<table class="t"><caption>${empty ? 'Table before the first game' : `Table after round ${upTo}`}</caption><thead><tr><th><span class="ui-sr">Place</span></th><th>Team</th><th><abbr title="Played" style="text-decoration:none">Pl</abbr></th><th><abbr title="Goal difference" style="text-decoration:none">+/−</abbr></th><th>Points</th></tr></thead><tbody>${now.map((x, i) => { const mv = was && !empty ? was.indexOf(x.t) - i : 0, gd = x.f - x.a; return `<tr class="${x.t === US ? 'is-us' : ''}"><td>${i + 1}</td><td><button data-team="${x.t}">${crest(x.t)}<span>${name(x.t)}</span>${mv ? `<small class="mv" aria-label="${mv > 0 ? 'up' : 'down'} ${Math.abs(mv)}">${mv > 0 ? '▲' : '▼'}${Math.abs(mv)}</small>` : ''}</button></td><td>${x.p}</td><td>${gd > 0 ? '+' : gd < 0 ? '−' : ''}${Math.abs(gd)}</td><td>${x.pts}</td></tr>`; }).join('')}</tbody></table>`;
+    $('rounds').innerHTML = Array.from({ length: 14 }, (_, i) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${i + 1 === r}" data-r="${i + 1}">${ui.icon('check')}<span>Round ${i + 1}</span><span class="ui-menu__end">${i + 1 === NEXT ? 'Next, ' : ''}${short(DATES[i])}</span></button>`).join('');
+  }
+  const go = (n) => { r = Math.max(1, Math.min(14, n)); draw(); };
+  $('prev').onclick = () => go(r - 1); $('next').onclick = () => go(r + 1); $('rounds').addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (b) { ui.hide($('rounds')); go(+b.dataset.r); } });
+  document.addEventListener('keydown', (e) => { if (document.querySelector('.ui-menu:popover-open, dialog[open]') || e.altKey || e.metaKey || e.ctrlKey) return; if (e.key === 'ArrowLeft') go(r - 1); if (e.key === 'ArrowRight') go(r + 1); });
+  function team(t, el) { $('t-n').textContent = name(t); $('t-l').innerHTML = games.filter((g) => g.h === t || g.a === t).map((g) => { const h = g.h === t, o = h ? g.a : g.h, s = g.score && (h ? g.score : [...g.score].reverse()); return `<li><div class="ui-list__row">${crest(o)}<span class="ui-two"><span>${name(o)}</span><small>${short(g.day)}, ${h ? 'home' : 'away'}</small></span><span class="ui-list__end ui-num">${s ? `${s[0] > s[1] ? 'Won' : s[0] < s[1] ? 'Lost' : 'Drew'} <b>${s[0]}–${s[1]}</b>` : g.time}</span></div></li>`; }).join(''); ui.open('team', el); }
+  $('table').addEventListener('click', (e) => { const b = e.target.closest('[data-team]'); if (b) team(b.dataset.team, b); });
+  document.addEventListener('ui:state', () => { const s = ui.state; games = GAMES.map((g) => ({ ...g })); r = { 'last-round': 8, 'last-of-season': 14 }[s] || NEXT; if (s === 'game-moved') { const l = games.filter((g) => g.r === 9); l[2].day = '2027-01-13'; l[2].time = '4:00 pm'; l[3].off = 'Field under water, new date to come'; } if (s === 'before-the-season') { games.forEach((g) => { g.score = null; }); r = 1; } draw(); if (s === 'before-the-season') $('note').textContent = 'Starts on ' + long(DATES[0]); if (s === 'one-team') team('nor'); });
+})();
+</script>
+</body>
+</html>

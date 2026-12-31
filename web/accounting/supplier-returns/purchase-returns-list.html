@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purchase returns list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl { margin: 0; } ul.plain, ol.plain { padding: 0; list-style: none; }
+  h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .wrap[hidden] { display: none; }
+  .head { display: grid; gap: 4px; min-width: 0; } .head h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; overflow-wrap: anywhere; } .head p { color: var(--text-muted); }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4); } .top > .head { flex: 1 1 300px; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); min-width: 0; } .part[hidden] { display: none; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); } .r { text-align: right; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+  .foot { position: sticky; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-5); padding: var(--sp-4) 0; border-top: 1px solid var(--line-press); background: var(--surface); } .foot[hidden] { display: none; } .foot > div { min-width: 0; }
+  html:has(.foot) { --bar-bottom: 92px; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .head h1 { font-size: 22px; line-height: 28px; } .foot { padding: var(--sp-3) 0; } }
+  @media (max-width: 640px) { .foot > .ui-btn, .foot > .acts { flex: 1 1 100%; } .foot .acts .ui-btn { flex: 1 1 auto; } html:has(.foot) { --bar-bottom: 132px; } }
+
+  .wrap { max-width: 1120px; } .rt .ui-link { text-align: left; min-height: 24px; } .rt td:last-child { text-align: right; }
+  .d .ui-dl { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><header class="head"><h1>Returns and claims</h1><p id="lead"></p></header><button class="ui-btn ui-btn--primary" id="new"><i data-ui-icon="plus"></i>New return</button></div>
+  <div class="ui-figs" role="tablist" aria-label="Show" id="figs"></div>
+  <div id="pan"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="one-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body d ui-stack ui-stack--lg" id="one-b"></div><div class="ui-dialog__foot" id="one-f"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="nw" aria-labelledby="nw-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="nw-t">Which bill is it from?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="ui-list ui-list--flush" id="bills"></ul></div></dialog>
+<script>
+/* Fernhill Homewares, an invented shop, bought stoneware from Marlowe Ceramics on order PO-0231. Every option of this type follows bill MC-7715. */
+  const $ = id => document.getElementById(id), esc = ui.escape, D = ui.date, ic = (n, s) => ui.icon(n, s);
+  const m = n => ui.money(n, ''), M = n => ui.money(n), cents = n => Math.round(n * 100) / 100;
+  const num = v => { const s = String(v).replace(/[$,\s]/g, ''); return /^\d*\.?\d+$|^\d+\.$/.test(s) ? cents(parseFloat(s)) : null; };
+  const bad = (id, text) => { const e = $(id + '-e'), i = $(id); if (e) { e.hidden = !text; e.querySelector('span').textContent = text || ''; } if (i) { text ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); } return !text; };
+
+  const st = ui.state;
+  /* step 0 to send, 1 waiting for the supplier, 2 credit to use, 3 done */
+  const START = [
+    { id: 'PR-0038', s: 'Larkfield Packaging', w: '400 small boxes, wrong size', a: 312.4, k: 1, d: 34, sent: '24 Nov', bill: 'LP-1182' },
+    { id: 'DN-0029', s: 'Pallister Linen Company', w: 'Billed twice, tea towels', a: 486.2, k: 1, d: 21, sent: '7 Dec', bill: '20417', claim: 1 },
+    { id: 'PR-0041', s: 'Marlowe Ceramics', w: '2 serving platters, cracked', a: 83.6, k: 1, d: 6, sent: '22 Dec', bill: 'MC-7715' },
+    { id: 'PR-0042', s: 'Marlowe Ceramics', w: '8 plates and 5 cup sets', a: 248.6, k: 0, d: 0, sent: '', bill: 'MC-7715' },
+    { id: 'DN-0027', s: 'Swiftline Couriers', w: 'Late delivery, freight refund', a: 64.9, k: 2, d: 0, sent: '30 Nov', bill: 'SW-5521', claim: 1, cn: 'SW-C118' },
+    { id: 'PR-0035', s: 'Northgate Paper and Board', w: '3 rolls of paper, water damage', a: 118.8, k: 3, d: 0, sent: '3 Nov', bill: 'NG-908', cn: 'NG-C44' },
+    { id: 'PR-0033', s: 'Larkfield Packaging', w: '1 pallet of mailers, too many', a: 742.5, k: 3, d: 0, sent: '20 Oct', bill: 'LP-1090', cn: 'LP-C27' } ];
+  let R = START.map(x => ({ ...x })), tab = st === 'to-send' ? '0' : st === 'nothing-open' ? 'open' : 'open'; if (st === 'nothing-open') R.forEach(r => r.k = 3); if (st === 'empty') R = [];
+  const sum = l => cents(l.reduce((t, r) => t + r.a, 0)), of = t => R.filter(r => t === 'open' ? r.k < 3 : r.k === +t);
+  const TABS = [['open', 'All open'], ['1', 'Supplier to answer'], ['0', 'To send'], ['2', 'Credit to use'], ['3', 'Done']];
+  const stat = r => r.k === 0 ? ['', 'To send'] : r.k === 1 ? r.asked ? ['ui-status--part', 'Asked today'] : r.d > 14 ? ['ui-status--part ui-status--bad', r.d + ' days, no answer'] : ['ui-status--part', 'Sent ' + r.sent] : r.k === 2 ? ['ui-status--part ui-status--good', 'Credit is here'] : ['ui-status--done', 'Money is back'];
+  const act = r => r.k === 0 ? 'Mark as sent' : r.k === 1 ? (r.d > 14 && !r.asked ? 'Ask again' : '') : r.k === 2 ? 'Use credit' : '';
+  function figs() { $('figs').innerHTML = TABS.map(([v, l]) => { const o = of(v); return `<button class="ui-fig" role="tab" data-value="${v}" aria-controls="pan" aria-selected="${v === tab}"><b>${v === '3' ? o.length : ui.money(sum(o))}</b><span>${l}</span></button>`; }).join(''); }
+  function rows() {
+    const late = R.filter(r => r.k === 1 && r.d > 14 && !r.asked); $('lead').innerHTML = !R.length ? 'What suppliers still owe you.' : late.length ? `${late.length} ${late.length === 1 ? 'supplier has' : 'suppliers have'} not answered for more than two weeks.` : of('open').length ? 'Nobody is late with an answer.' : 'Nothing is open.';
+    if (!R.length) { $('figs').hidden = true; $('pan').innerHTML = `<div class="ui-empty">${ui.art('box')}<h3>Nothing to send back</h3><p>When goods are wrong or a bill is too high, start here. The money stays on this page until it is back.</p></div>`; return; }
+    const l = of(tab).sort((a, b) => (act(b) ? 1 : 0) - (act(a) ? 1 : 0) || b.d - a.d);
+    $('pan').innerHTML = l.length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow rt"><thead><tr><th>Supplier</th><th>What</th><th>Where it stands</th><th class="is-num">Amount</th><th><span class="ui-sr">Next step</span></th></tr></thead><tbody>${l.map(r => `<tr><td data-m="title"><span class="ui-two"><button class="ui-link ui-link--quiet" data-o="${r.id}">${r.s}</button><small>${r.id}, bill ${r.bill}</small></span></td><td data-m="meta">${r.w}</td><td data-m="status"><span class="ui-status ${stat(r)[0]}">${stat(r)[1]}</span></td><td class="is-num" data-m="end">${M(r.a)}</td><td data-m="status-end">${act(r) ? `<button class="ui-btn ui-btn--sm" data-a="${r.id}" aria-label="${act(r)}, ${r.id}">${act(r)}</button>` : ''}</td></tr>`).join('')}</tbody></table></div>` : `<div class="ui-empty">${ic('check-circle')}<h3>${tab === 'open' ? 'All the money is back' : 'Nothing here'}</h3><p>${tab === 'open' ? M(sum(of('3'))) + ' came back in three months.' : 'Look under All open.'}</p></div>`;
+  }
+  const draw = () => { figs(); rows(); };
+  $('figs').addEventListener('ui:change', e => { if (e.detail.value) { tab = e.detail.value; rows(); } });
+  function go(id) { const r = R.find(x => x.id === id), was = { ...r }; let msg; if (r.k === 0) { r.k = 1; r.sent = '28 Dec'; msg = id + ' is on its way. Stock went down'; } else if (r.k === 1) { r.asked = 1; msg = 'Reminder sent to ' + r.s; } else { r.k = 3; msg = `${M(r.a)} comes off the next bill from ${r.s}`; } draw(); ui.toast(msg, { kind: 'good', action: 'Undo', onAction() { Object.assign(r, was); draw(); } }); }
+  function show(id, by) { const r = R.find(x => x.id === id), c = r.claim, late = r.k === 1 && r.d > 14 && !r.asked; $('one-t').textContent = `${r.id}, ${M(r.a)}`; const S = [[c ? 'Claim written' : 'Return created', r.sent || 'Today'], [c ? 'Sent to the supplier' : 'Goods sent', r.sent || 'Next step'], ['Credit note', r.cn || (late ? `Waiting for ${r.d} days` : 'Not yet')], ['Money is back', r.k > 2 ? 'Off the next bill' : 'Not yet']], at = r.k === 0 ? 1 : r.k === 1 ? 2 : r.k === 2 ? 3 : 4;
+    $('one-b').innerHTML = `<dl class="ui-dl"><dt>Supplier</dt><dd>${r.s}</dd><dt>${c ? 'Claim' : 'Goods'}</dt><dd>${r.w}</dd><dt>Bill</dt><dd>${r.bill}</dd></dl><ol class="ui-timeline">${S.map(([a, b], i) => `<li class="${i < at ? 'is-done' : i === at ? 'is-now' : 'is-next'}">${i === at ? '<b>' + a + '</b>' : '<span>' + a + '</span>'}<time>${b}</time></li>`).join('')}</ol>`; $('one-f').innerHTML = act(r) ? `<button class="ui-btn ui-btn--primary" id="one-a">${act(r)}</button>` : '<button class="ui-btn" data-ui-close>Close</button>'; if ($('one-a')) $('one-a').onclick = () => { ui.close('one'); go(id); }; ui.open('one', by); }
+  $('pan').addEventListener('click', e => { const o = e.target.closest('[data-o]'), a = e.target.closest('[data-a]'); if (o) show(o.dataset.o, o); if (a) { go(a.dataset.a); (document.querySelector('#pan [data-a], #pan [data-o]') || $('new')).focus(); } });
+  $('bills').innerHTML = [['Marlowe Ceramics', 'MC-7715, 17 Dec', 'Stoneware', 0], ['Larkfield Packaging', 'LP-1201, 11 Dec', 'Boxes and tape', 0], ['Pallister Linen Company', '20502, 2 Dec', 'Tea towels', 0]].map(([s, b, w], i) => `<li><button class="ui-list__row" style="width:100%;text-align:left" data-b="${i}"><span class="ui-two"><span>${s}</span><small>${b}, ${w.toLowerCase()}</small></span><span class="ui-list__end">${ic('chevron-right', 'sm')}</span></button></li>`).join('');
+  $('new').onclick = () => ui.open('nw', $('new'));
+  $('bills').onclick = e => { const b = e.target.closest('[data-b]'); if (!b) return; const [s, bill] = [['Marlowe Ceramics', 'MC-7715'], ['Larkfield Packaging', 'LP-1201'], ['Pallister Linen Company', '20502']][b.dataset.b], id = 'PR-00' + (43 + R.length - (st === 'empty' ? 0 : 7)); ui.close('nw'); R.unshift({ id, s, w: 'Choose the goods', a: 0, k: 0, d: 0, sent: '', bill }); tab = 'open'; $('figs').hidden = false; draw(); ui.toast(`Return ${id} started`, { kind: 'good', action: 'Undo', onAction() { R = R.filter(x => x.id !== id); draw(); } }); };
+  draw(); if (st === 'one-return') addEventListener('load', () => show('PR-0038'));
+</script>
+</body>
+</html>

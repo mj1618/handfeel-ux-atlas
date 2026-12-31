@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget pacing chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 280px; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.plot { position: relative; } .plot svg { display: block; width: 100%; height: 340px; overflow: visible; }
+.plot text { font-size: 12px; fill: var(--text-muted); font-family: var(--font-ui); } .plot text.k { fill: var(--text); font-weight: 600; font-size: 13px; } .plot text.off { fill: var(--warn); }
+.halo { paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
+.grid { stroke: var(--line); } .cap { stroke: var(--text); stroke-width: 1.5; } .plan { stroke: var(--text-muted); stroke-width: 1.5; stroke-dasharray: 2 5; fill: none; stroke-linecap: round; }
+.real { stroke: var(--c1); stroke-width: 3; fill: none; stroke-linejoin: round; } .area { fill: color-mix(in oklab, var(--c1) 14%, transparent); } .fore { stroke: var(--c1); stroke-width: 3; stroke-dasharray: 7 6; fill: none; } .fore.off { stroke: var(--warn); } .dot { fill: var(--c1); stroke: var(--surface); stroke-width: 2; } .dot.off { fill: var(--warn); }
+.key { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); margin: 0 0 var(--sp-3); padding: 0; list-style: none; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .key li { display: flex; align-items: center; gap: var(--sp-2); } .key svg { width: 26px; height: 6px; }
+.set { display: grid; grid-template-columns: 168px minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-6); align-items: end; border-top: 1px solid var(--line); padding-top: var(--sp-5); }
+.set > * { min-width: 0; } .slide { padding-bottom: 6px; } .ends { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); grid-column: 1 / -1; min-height: 32px; }
+@media (max-width: 720px) { .set { grid-template-columns: minmax(0, 1fr); } .plot svg { height: 280px; } .set .ui-btn--primary { width: 100%; } .slide { padding: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><p class="quiet">Summer sale, search ads. 14 Dec to 17 Jan.</p><h1 class="h1" id="title" aria-live="polite"></h1><p class="quiet" id="lead"></p></div></header>
+  <section aria-label="Spending day by day"><ul class="key"><li><svg aria-hidden="true"><line class="real" x2="26" y1="3" y2="3"/></svg>Spent</li><li id="kf"><svg aria-hidden="true"><line class="fore" x2="26" y1="3" y2="3"/></svg>Expected</li><li><svg aria-hidden="true"><line class="plan" x1="1" x2="26" y1="3" y2="3"/></svg>Even spending</li></ul>
+  <div class="plot" id="plot"></div></section>
+  <form class="set" id="set" novalidate>
+    <div class="ui-field"><label class="ui-label" for="amt">Budget a day</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="numeric"></div></div>
+    <div class="slide"><input class="ui-range" type="range" id="rng" min="0" max="1000" step="5" aria-label="Budget a day, slider"></div>
+    <button class="ui-btn ui-btn--primary ui-btn--lg" id="save" disabled>Save new budget</button>
+    <div class="ends" id="ends"></div>
+  </form>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const cash = (n) => (n < 0 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-AU'), D = ui.date, TODAY = D.today();
+const day = (iso) => D.fromIso(iso), plus = (d, n) => D.addDays(d, n), gap = (a, b) => Math.round((b - a) / 864e5);
+const short = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+/* "12,400", "$12.4k" and "12400" are all read; anything else is NaN */
+const readMoney = (t) => { const m = /^\$?\s*([\d,\s]*\.?\d+)\s*(k?)$/i.exec(t.trim()); return m ? Math.round(+m[1].replace(/[,\s]/g, '') * (m[2] ? 1000 : 1)) : NaN; };
+
+/* ---- this option ---- */
+const S = ui.state, FROM = day('2026-12-14'), TO = day('2027-01-17'), BUDGET = 14000, DAYS = 35, START = S === 'first-day';
+/* what was spent on each full day; Saturdays and the days before Christmas cost more */
+const slow = [180, 195, 170, 205, 240, 260, 175, 190, 185, 150, 90, 60, 110, 170];
+let daily = START ? [] : S === 'too-slow' ? slow : [520, 545, 560, 590, 640, 700, 610, 620, 660, 720, 590, 480, 555, 630];
+const GONE = daily.length, spent = daily.reduce((a, b) => a + b, 0), LEFT = DAYS - GONE, best = Math.floor((BUDGET - spent) / LEFT / 5) * 5;
+let saved = START ? 400 : S === 'too-slow' ? 170 : 610, now = saved;
+const amt = $('#amt'), rng = $('#rng');
+const outcome = (d) => { const end = spent + d * LEFT, lasts = Math.floor((BUDGET - spent) / Math.max(d, 1)); return end > BUDGET * 1.01 ? { off: true, k: 'early', date: plus(FROM, GONE + lasts), days: LEFT - lasts - 1 } : end < BUDGET * .95 ? { off: true, k: 'left', sum: BUDGET - end } : { k: 'ok' }; };
+const words = (o) => o.k === 'early' ? `Money runs out ${short(o.date)}, ${o.days} ${o.days === 1 ? 'day' : 'days'} early` : o.k === 'left' ? `${cash(o.sum)} will be left over on 17 Jan` : 'The budget lasts until 17 Jan';
+let W = 0;
+function draw() {
+  const o = outcome(now), w = $('#plot').clientWidth || 900, h = w < 640 ? 280 : 340, L = 48, R = 12, T = 26, B = 28, top = 16000, x = (i) => L + i / DAYS * (w - L - R), y = (v) => T + (1 - v / top) * (h - T - B);
+  const cum = daily.reduce((a, v) => [...a, a.at(-1) + v], [0]), pts = cum.map((v, i) => `${x(i)},${y(v)}`).join(' '), hit = now ? Math.min(LEFT, (BUDGET - spent) / now) : LEFT, ex = GONE + hit, ey = spent + now * hit, right = x(ex) > w - 150;
+  const ticks = w < 640 ? [0, 14, 28] : [0, 7, 14, 21, 28, 35];
+  $('#plot').innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(`${cash(spent)} of ${cash(BUDGET)} spent. At ${cash(now)} a day: ${words(o)}.`)}">
+    ${[0, 5000, 10000].map((v) => `<line class="grid" x1="${L}" x2="${w - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v ? '$' + v / 1000 + 'k' : '$0'}</text>`).join('')}
+    ${ticks.map((i) => `<text x="${x(i)}" y="${h - 6}" text-anchor="${i === 0 ? 'start' : i === 35 ? 'end' : 'middle'}">${short(plus(FROM, Math.min(i, 34)))}</text>`).join('')}
+    <line class="cap" x1="${L}" x2="${w - R}" y1="${y(BUDGET)}" y2="${y(BUDGET)}"/><text class="k" x="${L}" y="${y(BUDGET) - 9}">Budget ${cash(BUDGET)}</text>
+    <line class="plan" x1="${x(0)}" y1="${y(0)}" x2="${x(DAYS)}" y2="${y(BUDGET)}"/>
+    ${GONE ? `<polygon class="area" points="${x(0)},${y(0)} ${pts} ${x(GONE)},${y(0)}"/><polyline class="real" points="${pts}"/>` : ''}
+    <polyline class="fore${o.off ? ' off' : ''}" points="${x(GONE)},${y(spent)} ${x(ex)},${y(ey)}${hit < LEFT ? ` ${x(DAYS)},${y(BUDGET)}` : ''}"/>
+    ${GONE ? `<circle class="dot" cx="${x(GONE)}" cy="${y(spent)}" r="5"/><text class="k halo" x="${x(GONE) + 12}" y="${y(spent) + 20}">${cash(spent)} so far</text>` : ''}
+    ${o.k === 'ok' ? '' : `<circle class="dot off" cx="${x(ex)}" cy="${y(ey)}" r="6"/><text class="k off halo" x="${x(ex)}" y="${o.k === 'left' ? y(ey) + 24 : y(ey) - 11}" text-anchor="${right ? 'end' : 'middle'}">${o.k === 'early' ? 'Empty ' + short(o.date) : 'Ends at ' + cash(spent + now * LEFT)}</text>`}</svg>`;
+  $('#title').textContent = words(o); $('#kf line').setAttribute('class', 'fore' + (o.off ? ' off' : ''));
+  $('#lead').textContent = `At ${cash(now)} a day${now === saved ? ', the budget now' : `, instead of ${cash(saved)}`}`;
+  $('#save').disabled = now === saved;
+  $('#ends').innerHTML = now === best ? `<p class="quiet">${cash(best)} a day spends all of it by the last day.</p>` : `<button class="ui-btn ui-btn--sm" type="button" id="best">Use ${cash(best)} a day</button><p class="quiet">Spends all of it by the last day.</p>`;
+}
+function set(v, from) { now = Math.max(0, Math.min(1000, v)); if (from !== 'rng') { rng.value = now; } if (from !== 'amt') amt.value = now; draw(); }
+rng.addEventListener('input', () => { clear(); set(+rng.value, 'rng'); });
+const clear = () => { amt.removeAttribute('aria-invalid'); $('#amt-e')?.remove(); };
+amt.addEventListener('input', () => { const v = readMoney(amt.value); if (v >= 0 && v <= 1000) { clear(); set(v, 'amt'); } });
+amt.addEventListener('change', check);
+function check() { const v = readMoney(amt.value); clear(); if (v >= 0 && v <= 1000) return true; amt.setAttribute('aria-invalid', 'true'); amt.setAttribute('aria-describedby', 'amt-e'); amt.closest('.ui-field').insertAdjacentHTML('beforeend', `<p class="ui-error" id="amt-e">${ui.icon('alert', 'sm')}<span>${v > 1000 ? 'At most $1,000 a day' : 'Write an amount, such as 260'}</span></p>`); return false; }
+$('#set').addEventListener('click', (e) => { if (e.target.closest('#best')) { clear(); set(best); amt.focus(); } });
+$('#set').addEventListener('submit', (e) => { e.preventDefault(); if (!check()) return amt.focus(); if (now === saved) return; const was = saved; saved = now; draw(); ui.toast(`Budget is ${cash(now)} a day from tomorrow`, { action: 'Undo', onAction() { saved = was; set(was); } }); });
+new ResizeObserver(() => { const w = $('#plot').clientWidth; if (w !== W) { W = w; draw(); } }).observe($('#plot'));
+set(saved);
+</script>
+</body>
+</html>

@@ -209,17 +209,17 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Labelled picture `labelled-picture` | component | 27 | mapped |  | 0 of 3 | A picture with its parts named |
 | Patient dashboard `patient-dashboard` | page | 27 | reviewed | `health-record-pages` | 2 of 4 | A patient's vitals, visits and results at a glance |
 | Purchasing dashboard `purchasing-dashboard` | page | 27 | mapped |  | 0 of 3 | What is bought, from whom and what is owed |
-| School dashboard `school-dashboard` | page | 27 | mapped |  | 0 of 3 | Pupils, staff, fees and notices |
+| School dashboard `school-dashboard` | page | 27 | built | `school-reports` | 3 of 3 | Pupils, staff, fees and notices |
 | Scrolling data story `scrolling-data-story` | layout | 27 | mapped |  | 0 of 3 | A chart changes step by step as you read |
 | SLA report `sla-report` | page | 27 | mapped |  | 0 of 3 | How often you answered or delivered in the time promised |
-| Student results report `student-results-report` | page | 27 | mapped |  | 0 of 2 | Marks by pupil, subject and over time |
+| Student results report `student-results-report` | page | 27 | built | `school-reports` | 2 of 2 | Marks by pupil, subject and over time |
 | Swimlane diagram `swimlane-diagram` | component | 27 | built | `diagram-editors` | 1 of 3 | Steps in lanes by who does them |
 | Uptime monitor details `uptime-monitor-details` | screen | 27 | mapped |  | 0 of 2 | One checked address: up or down, speed, past outages |
 | Written report with live numbers `written-report-with-live-numbers` | screen | 27 | mapped |  | 0 of 3 | Text whose figures update from the data |
 | Candlestick chart `candlestick-chart` | component | 26 | mapped |  | 0 of 4 | Open, high, low and close of a price per period |
 | Case dashboard `case-dashboard` | page | 25 | mapped |  | 0 of 2 | Counts, late cases and next work for staff |
 | Choose a chart by question `choose-a-chart-by-question` | component | 25 | mapped |  | 0 of 3 | Finds the right chart from what you want to show |
-| Class progress grid `class-progress-grid` | component | 25 | mapped |  | 0 of 2 | Which pupil has reached which goal |
+| Class progress grid `class-progress-grid` | component | 25 | built | `school-reports` | 1 of 3 | Which pupil has reached which goal |
 | Donations dashboard `donations-dashboard` | page | 25 | mapped |  | 0 of 3 | Gifts, givers and campaigns, and who has lapsed |
 | Error bars `error-bars` | element | 25 | mapped |  | 0 of 3 | Margin of error on a point or bar |
 | Health measure page `health-measure-page` | screen | 25 | mapped |  | 0 of 3 | One body measure over day, week, month and year |

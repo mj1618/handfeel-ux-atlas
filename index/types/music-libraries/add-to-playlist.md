@@ -80,3 +80,4 @@ A sheet from the bottom, at most 80% high, without opening the on-screen keyboar
 - [Song list](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries/song-table.md): Every song is a row with artist, album, date and time. Sort by any column, tick several.
 - [Playlist editor with suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries/playlist-editor.md): One playlist to drag into order. Below it stand songs that fit, each with an Add button.
 - [Read later and saved things](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading.md): Put something aside and find it again.
+- Alternative to [Song menu (three dots)](https://mj1618.github.io/handfeel-ux-atlas/index/types/play-queue/song-menu.md) in Play queue: what plays next: The three dots on a song open a menu: play next, add to queue, add to playlist, go to artist, share.

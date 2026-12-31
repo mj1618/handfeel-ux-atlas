@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convert text to table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); } [hidden] { display: none !important; } .sheet h1, .sheet h2, .sheet p, .sheet ul { margin: 0; }
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 24px; background: var(--surface); border-bottom: 1px solid var(--line); } .bar b { flex: 1; min-width: 0; font-weight: var(--fw-strong); }
+  .sheet { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); min-width: 0; padding: 48px 64px 64px; font-size: 16px; line-height: 26px; outline: 0; overflow-wrap: anywhere; caret-color: var(--accent); min-height: 560px; }
+  .sheet h1 { font-size: 26px; line-height: 34px; margin-bottom: 16px; } .sheet h2 { font-size: 18px; line-height: 26px; margin: 24px 0 6px; } .sheet p { margin-bottom: 12px; } .sheet ul { margin-bottom: 12px; padding-left: 24px; } .sheet a { color: var(--accent); }
+  .sheet table { border-collapse: collapse; width: 100%; margin: 4px 0 16px; font-size: var(--fs-14); line-height: var(--lh-14); } .sheet td, .sheet th { border: 1px solid var(--line-press); padding: 8px 12px; text-align: left; } .sheet td.n, .sheet th.n { text-align: right; font-variant-numeric: tabular-nums; } .sheet td, .sheet th { overflow-wrap: normal; } .sheet td.n, .sheet th.n { white-space: nowrap; } @media (max-width: 640px) { .sheet td, .sheet th { padding: 8px; } [data-k] { display: none; } } .sheet th { background: var(--surface-2); font-weight: var(--fw-strong); }
+  .sheet pre { margin: 0 0 12px; padding: 12px; background: var(--surface-2); border-radius: var(--r-md); font: 13px/20px var(--font-mono); white-space: pre-wrap; }
+  .web { font-family: Georgia, "Times New Roman", serif; color: color-mix(in oklab, var(--c4) 45%, var(--text)); background: color-mix(in oklab, var(--c4) 14%, var(--surface)); font-size: 19px; line-height: 30px; padding: 16px 20px; margin: 0 0 16px; } .web h2 { font: 700 27px/34px Georgia, "Times New Roman", serif; margin: 0 0 8px; text-transform: none; } .web p, .web ul { margin: 0 0 8px; } .web ul { padding-left: 24px; } .web a { color: inherit; }
+  .muted { color: var(--text-muted); } .shot { display: block; width: 180px; height: 128px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 24px; width: min(1200px, 100% - 48px); margin: 24px auto; align-items: start; } .sheet { padding: 40px 48px; } .sheet p.sel { background: var(--wash-accent); margin: 0; padding: 3px 8px; margin-inline: -8px; } .sheet p.sel:has(+ p:not(.sel)) { margin-bottom: 12px; } .sheet p.raw { margin-bottom: 0; } .sheet p.raw:has(+ p:not(.raw)) { margin-bottom: 12px; } .sheet table.on { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .side { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; position: sticky; top: 80px; } .side h2 { margin: 0 0 12px; font-size: var(--fs-16); line-height: var(--lh-16); } .side .sheet { min-height: 0; padding: 0; border: 0; overflow-x: auto; } .side .sheet table { margin: 0; } .side .ui-choices { margin: 20px 0 0; } .seps { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; } .seps > span { display: flex; align-items: center; gap: 8px; } .side td.n { white-space: nowrap; } .side .sheet { overflow-wrap: normal; } .txt { tab-size: 18; } .side .foot { display: flex; align-items: center; gap: 8px; margin-top: 20px; } .size { margin: 8px 0 0; } td.bad { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); } #own { width: 64px; } .ui-alert { margin-top: 12px; }
+  .txt { margin: 0; font-size: var(--fs-14); line-height: 24px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  @media (max-width: 960px) { .two { grid-template-columns: minmax(0, 1fr); gap: 0; width: 100%; margin: 0; } .two > .sheet { padding: 20px 16px; min-height: 0; border-width: 0; border-radius: 0; } .bar { padding: 8px 16px; } .side { position: static; border-width: 1px 0 0; border-radius: 0; padding: 20px 16px 0; } .side .foot { position: sticky; bottom: 0; background: var(--surface); padding: 12px 0 16px; margin-top: 8px; } .side .foot .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<header class="bar"><b>Quote for Harbour Bakery</b><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" aria-label="Undo"><i data-ui-icon="undo"></i></button></header>
+<main class="two"><div class="sheet " id="doc" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Quote for Harbour Bakery" spellcheck="false"><h1>Quote for Harbour Bakery</h1><p>Hello Dana, here is the quote for the coffee machines in your new shop on Station Road.</p><div id="mid"></div><p>The price is fixed until 31 January 2027.</p><p>Imogen Blake, Harrow Supplies</p></div><aside class="side" id="side" aria-label="Convert"></aside></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, doc = $('#doc');
+/* the place of the text cursor is remembered, because menus and search boxes take the focus */
+let caret = null, hold = false;
+document.addEventListener('selectionchange', () => { const s = getSelection(); if (!hold && s.rangeCount && doc.contains(s.anchorNode)) caret = s.getRangeAt(0).cloneRange(); });
+const setCaret = (node, at = 0) => { caret = document.createRange(); caret.setStart(node, at); caret.collapse(true); };
+const back = () => { doc.focus({ preventScroll: true }); if (caret && doc.contains(caret.startContainer)) { const s = getSelection(); s.removeAllRanges(); s.addRange(caret); } };
+const spot = () => { const r = caret?.getClientRects()[0] ?? (caret?.startContainer.nodeType === 1 ? caret.startContainer : caret?.startContainer.parentElement)?.getBoundingClientRect() ?? doc.getBoundingClientRect(); return { x: r.left, y: r.top, h: Math.min(r.height || 26, 30) }; };
+/* the browser's own insert, so Ctrl+Z takes it back like typing */
+const insert = (html) => { back(); document.execCommand('insertHTML', false, html); const s = getSelection(); if (s.rangeCount && doc.contains(s.anchorNode)) caret = s.getRangeAt(0).cloneRange(); };
+const undo = () => { doc.focus({ preventScroll: true }); document.execCommand('undo'); };
+$('#undo')?.addEventListener('click', undo);
+const LINES = ['Item, Quantity, Price', 'Espresso machine, 2, 1200.00', 'Coffee grinder, 2, 340.00', 'Set-up and training, 1, 180.00'], UNEVEN = LINES.map((l) => l.replace('1200.00', '1,200.00'));
+const SEPS = { Comma: ',', Tab: '\t', Semicolon: ';', Dash: ' - ' }, side = $('#side');
+const isNum = (t) => /^\$?[\d.,]+$/.test(t.trim());
+let lines = [], tab = null, sep = ',', own = '', head = true, glue = false, out = '\t', mode = '';
+/* 1,200.00 is one number: with "glue" a comma between a digit and three digits does not split */
+const split = (t) => (glue && sep === ',' ? t.split(/,(?!\d{3}(?!\d))/) : t.split(sep || '\u0000')).map((x) => x.trim());
+const text = (p) => p.textContent.replace(/\u00a0/g, ' ');
+const guess = (ls) => ['\t', ';', ',', ' - '].find((s) => { const n = ls.map((l) => l.split(s).length); return n[0] > 1 && n.every((x) => x > 1); }) ?? '';
+function grid(rows, mark) { const w = Math.max(...rows.map((r) => r.length)), usual = Math.min(...rows.map((r) => r.length)), full = rows.map((r) => [...r, ...Array(w - r.length).fill('')]), n = Array.from({ length: w }, (_, i) => full.slice(head ? 1 : 0).every((r) => isNum(r[i]) || r[i] === '') && full.some((r) => isNum(r[i])));
+  return `<table><tbody>${full.map((r, j) => `<tr>${r.map((c, i) => { const t = head && !j ? 'th' : 'td', k = [n[i] ? 'n' : '', mark && rows[j].length > usual && i >= usual - 1 ? 'bad' : ''].filter(Boolean).join(' '); return `<${t}${k ? ` class="${k}"` : ''}>${esc(c) || '<br>'}</${t}>`; }).join('')}</tr>`).join('')}</tbody></table>`; }
+const radio = (name, now) => `<fieldset class="ui-choices"><legend>${name}</legend><div class="seps">${Object.entries(SEPS).map(([n, s]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="sep" value="${n}" ${s === now ? 'checked' : ''}><span>${n}</span></label>`).join('')}<span><label class="ui-choice"><input class="ui-radio" type="radio" name="sep" value="own" ${!Object.values(SEPS).includes(now) ? 'checked' : ''}><span>Other</span></label><input class="ui-input ui-input--sm" id="own" aria-label="Other character" maxlength="3" value="${esc(own)}"></span></div></fieldset>`;
+/* the side is drawn once per situation; after that only the result inside it changes, so the focus stays */
+function draw() { const m = tab ? 'text' : lines.length ? 'table' : 'none'; if (m !== mode || m === 'none') { mode = m; side.innerHTML = m === 'none' ? '<h2>Convert text to table</h2><p class="muted" style="margin:0">Put the cursor in lines with commas, tabs or semicolons, or select them. In a table, you can turn it back into text.</p>'
+    : `<h2>Convert ${m === 'table' ? 'text to table' : 'table to text'}</h2><div id="res"></div>${radio(m === 'table' ? 'Split at' : 'Put between columns', m === 'table' ? sep : out)}${m === 'table' ? '<label class="ui-choice" style="margin-top:12px"><input class="ui-check" type="checkbox" id="head"><span>First line is the heading</span></label>' : ''}<div class="foot"><button class="ui-btn ui-btn--primary" id="go">${m === 'table' ? 'Convert to table' : 'Convert to text'}</button></div>`; } result(); }
+const tabText = () => [...tab.rows].map((r) => [...r.cells].map((c) => c.textContent.trim()).join(out === ',' ? ', ' : out === ';' ? '; ' : out));
+function result() { if (mode !== 'table' && mode !== 'text') return; const res = $('#res');
+  if (mode === 'text') { res.innerHTML = `<div class="sheet"><p class="txt">${tabText().map(esc).join('<br>')}</p></div>`; return; }
+  $('#head').checked = head; const rows = lines.map((p) => split(text(p))), n = rows.map((r) => r.length), min = Math.min(...n), max = Math.max(...n), odd = n.findIndex((x) => x === max), can = sep === ',' && rows.some((r) => r.length > min) && lines.some((p) => /\d,\d{3}(?!\d)/.test(text(p)));
+  res.innerHTML = `<div class="sheet">${grid(rows, min !== max)}</div>${min !== max ? `<div class="ui-alert ui-alert--warn"><div class="ui-alert__body"><p class="ui-alert__title">Line ${odd + 1} has ${max} parts, others have ${min}</p>${can ? '<p>The comma in 1,200.00 splits the number.</p>' : '<p>Check the line, or convert and tidy the table.</p>'}</div>${can ? '<button class="ui-btn ui-btn--sm" id="glue">Keep numbers whole</button>' : ''}</div>` : `<p class="size ui-small muted">${rows.length} rows, ${max} column${max === 1 ? '' : 's'}</p>`}`; $('#go').disabled = max < 2; }
+/* where the cursor is decides what can be converted: the lines around it, or the table */
+function look() { const s = getSelection(); if (!s.rangeCount || !doc.contains(s.anchorNode)) return; const r = s.getRangeAt(0), el = r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement, t = el.closest('table'); let ls = [];
+  if (!t) { const ps = $$('p', doc); ls = r.collapsed ? [] : ps.filter((p) => r.intersectsNode(p) && text(p).trim()); if (r.collapsed) { const p = el.closest('p'), g = p && guess([text(p)]); const ok = (x) => x?.matches?.('p') && text(x).split(g).length === n && text(x).length < 90, n = p && g ? text(p).split(g).length : 0; if (n > 2 || p?.classList.contains('raw')) { ls = [p]; const like = (x) => p.classList.contains('raw') ? x?.classList?.contains('raw') : ok(x); while (like(ls[0].previousElementSibling)) ls.unshift(ls[0].previousElementSibling); while (like(ls.at(-1).nextElementSibling)) ls.push(ls.at(-1).nextElementSibling); if (ls.length < 2) ls = []; } } }
+  const same = t === tab && ls.length === lines.length && ls.every((x, i) => x === lines[i]); if (same) return result(); $$('.sel', doc).forEach((x) => x.classList.remove('sel')); $$('table.on', doc).forEach((x) => x.classList.remove('on')); tab = t; lines = ls; lines.forEach((p) => p.classList.add('sel')); t?.classList.add('on'); if (lines.length) { sep = guess(lines.map(text)); if (!sep) { sep = own; } glue = false; } mode = ''; draw(); }
+let due = 0; document.addEventListener('selectionchange', () => { clearTimeout(due); due = setTimeout(look, 60); }); doc.addEventListener('input', () => setTimeout(look, 0));
+side.addEventListener('change', (e) => { if (e.target.name === 'sep') { const v = e.target.value === 'own' ? own : SEPS[e.target.value]; if (mode === 'table') { sep = v; glue = false; } else out = v; if (e.target.value === 'own') $('#own').focus(); result(); } if (e.target.id === 'head') { head = e.target.checked; result(); } });
+side.addEventListener('input', (e) => { if (e.target.id !== 'own') return; own = e.target.value; $('[value=own]', side).checked = true; if (mode === 'table') sep = own; else out = own; result(); });
+side.addEventListener('click', (e) => { if (e.target.closest('#glue')) { glue = true; result(); $('#go').focus(); } if (e.target.closest('#go')) convert(); });
+function convert() { const r = document.createRange(), s = getSelection(); let html;
+  if (mode === 'table') { html = grid(lines.map((p) => split(text(p)))); r.setStart(lines[0], 0); r.setEnd(lines.at(-1), lines.at(-1).childNodes.length); } else { html = `<div>${tabText().map((l) => `<p class="raw">${esc(l).replace(/\t/g, '<span style="white-space:pre">\t</span>')}</p>`).join('')}</div>`; r.selectNode(tab); }
+  const was = mode, first = was === 'table'; clearTimeout(due); lines.forEach((p) => p.classList.remove('sel')); tab?.classList.remove('on'); lines = []; tab = null; mode = ''; doc.focus({ preventScroll: true }); s.removeAllRanges(); s.addRange(r); document.execCommand('insertHTML', false, html);
+  const at = first ? $$('table', doc).at(-1)?.querySelector('th, td') : $('p.raw', doc); if (at) { const c = document.createRange(); c.selectNodeContents(at); c.collapse(true); s.removeAllRanges(); s.addRange(c); } look(); ui.toast(first ? 'Text is now a table' : 'Table is now text', { action: 'Undo', onAction() { undo(); } }); }
+document.addEventListener('ui:state', () => { const s = ui.state, src = s === 'uneven' ? UNEVEN : LINES; $('#mid').outerHTML = s === 'table-to-text' ? `<div>${grid(LINES.map((l) => l.split(', ')))}</div>` : src.map((l) => `<p class="raw">${l}</p>`).join(''); const at = s === 'table-to-text' ? $('td', doc) : s === 'nothing-selected' ? $('p', doc) : $('p.raw', doc); setCaret(at.firstChild); back(); mode = ''; look(); draw(); });
+</script>
+</body>
+</html>

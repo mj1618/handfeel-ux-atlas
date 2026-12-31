@@ -77,3 +77,4 @@ The table without the earlier numbers. A theme opens as its own page with a way 
 - [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md): Tell people the few things worth doing or knowing, and let them act right there.
 - [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md): See what changed in the numbers and find the reason without asking an analyst.
 - [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/reviews-with-spread.md) in Ratings and reviews: The average, a bar for each star, and the reviews. Press a bar to read only those.
+- Alternative to [Repeated causes become an action plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-follow-up/causes-action-plan.md) in Follow-up on feedback: Low scores counted by cause, and for each one a plan with an owner, a date and a goal.

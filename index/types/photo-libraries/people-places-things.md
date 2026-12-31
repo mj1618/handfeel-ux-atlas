@@ -75,3 +75,4 @@ Each row scrolls sideways and shows a cut-off item, so that is clear. The chips 
 - [Photo search by content](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries/photo-search-by-content.md): Type what is in the picture, such as "dog at the beach" or a word on a receipt.
 - [Photo map](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries/photo-map.md): Each photo stands where it was taken; press a stack to zoom in on it.
 - [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
+- Alternative to [On this day card](https://mj1618.github.io/handfeel-ux-atlas/index/types/journals/on-this-day.md) in Journals and memories: A card on top of the journal shows what you wrote on this date in earlier years.

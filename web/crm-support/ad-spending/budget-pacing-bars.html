@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget pacing bars</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 280px; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: var(--sp-2) var(--sp-8); padding: var(--sp-5) 0; border-bottom: 1px solid var(--line); align-items: center; }
+.row > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--sp-4); }
+.top b { overflow-wrap: anywhere; } .top span { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.bar { position: relative; height: 16px; margin: 10px 0 8px; border-radius: var(--r-sm); background: var(--wash-2); }
+.bar i { position: absolute; inset: 0 auto 0 0; border-radius: var(--r-sm); background: color-mix(in oklab, var(--text) 42%, var(--surface)); }
+.row.is-off .bar i { background: var(--warn); }
+.bar u { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--text); box-shadow: 0 0 0 2px var(--surface); }
+.say { margin: 0; line-height: 21px; } .row:not(.is-off) .say { color: var(--text-muted); }
+.act { display: grid; justify-items: end; gap: 2px; text-align: right; }
+.key { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); margin: 0; padding: 0; list-style: none; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.key li { display: flex; align-items: center; gap: var(--sp-2); } .key i { width: 22px; height: 10px; border-radius: 3px; background: color-mix(in oklab, var(--text) 42%, var(--surface)); } .key u { width: 3px; height: 16px; border-radius: 2px; background: var(--text); }
+@media (max-width: 720px) { .row { grid-template-columns: minmax(0, 1fr); } .act { justify-items: stretch; text-align: left; } .act:empty { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1" id="title" tabindex="-1"></h1><p class="quiet" id="lead"></p></div></header>
+  <div id="note"></div>
+  <ul class="key" id="key"><li><i></i>Spent so far</li><li><u></u>Where it should be today</li></ul>
+  <ul class="rows" id="rows"></ul>
+  <div id="none" hidden></div>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const cash = (n) => (n < 0 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-AU'), D = ui.date, TODAY = D.today();
+const day = (iso) => D.fromIso(iso), plus = (d, n) => D.addDays(d, n), gap = (a, b) => Math.round((b - a) / 864e5);
+const short = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+/* "12,400", "$12.4k" and "12400" are all read; anything else is NaN */
+const readMoney = (t) => { const m = /^\$?\s*([\d,\s]*\.?\d+)\s*(k?)$/i.exec(t.trim()); return m ? Math.round(+m[1].replace(/[,\s]/g, '') * (m[2] ? 1000 : 1)) : NaN; };
+
+/* ---- this option ---- */
+/* perDay: what it spent a day over the last 7 days. Yesterday is the last full day. */
+let all = [
+  { id: 'sale', name: 'Summer sale, search ads', from: '2026-12-14', to: '2027-01-17', budget: 14000, spent: 8420, perDay: 610 },
+  { id: 'new', name: 'New arrivals, social feed', from: '2026-12-01', to: '2026-12-31', budget: 6200, spent: 3910, perDay: 130 },
+  { id: 'gift', name: 'Gift cards, social stories', from: '2026-12-07', to: '2027-01-03', budget: 2400, spent: 1765, perDay: 88 },
+  { id: 'basket', name: 'Basket reminders, banners', from: '2026-12-01', to: '2027-01-31', budget: 3100, spent: 1392, perDay: 49 },
+  { id: 'garden', name: 'Outdoor dining and garden furniture, regional Victoria and Tasmania', from: '2026-12-01', to: '2027-02-28', budget: 9000, spent: 2610, perDay: 101 }
+];
+const S = ui.state;
+if (S === 'on-course') all = all.map((c) => c.id === 'sale' ? { ...c, spent: 5710, perDay: 398 } : c.id === 'new' ? { ...c, spent: 5360, perDay: 206 } : c);
+if (S === 'used-up') Object.assign(all[0], { spent: 14000, perDay: 0 });
+if (S === 'empty') all = [];
+/* everything the bar says comes from here */
+function read(c) {
+  const days = gap(day(c.from), day(c.to)) + 1, gone = Math.max(0, Math.min(days, gap(day(c.from), TODAY))), leftDays = days - gone, left = c.budget - c.spent;
+  const plan = c.budget * gone / days, need = Math.floor(left / Math.max(1, leftDays)), end = c.spent + c.perDay * leftDays, over = end - c.budget;
+  const out = plus(TODAY, Math.floor(left / Math.max(1, c.perDay))), state = left <= 0 ? 'out' : c.set ? 'set' : over > c.budget * .05 ? 'fast' : over < -c.budget * .05 ? 'slow' : 'ok';
+  return { days, gone, leftDays, left, plan, need, over, out, state };
+}
+const rank = { out: 0, fast: 1, slow: 2, set: 3, ok: 4 };
+const order = [...all].sort((a, b) => rank[read(a).state] - rank[read(b).state] || Math.abs(read(b).over) - Math.abs(read(a).over)).map((c) => c.id);
+function sentence(c, r) {
+  if (r.state === 'out') return `<b>Used up.</b> These adverts stopped, ${r.leftDays} days before the end.`;
+  if (r.state === 'fast') return `<b>Too fast.</b> Runs out ${short(r.out)}, ${gap(r.out, day(c.to))} days early.`;
+  if (r.state === 'slow') return `<b>Too slow.</b> About ${cash(-r.over)} will be left over on ${short(day(c.to))}.`;
+  if (r.state === 'set') return `${cash(c.set)} a day from tomorrow. Lasts until ${short(day(c.to))}.`;
+  return `On course for ${short(day(c.to))}.`;
+}
+function draw() {
+  $('#rows').innerHTML = order.map((id) => { const c = all.find((x) => x.id === id), r = read(c), off = ['out', 'fast', 'slow'].includes(r.state);
+    return `<li class="row${off ? ' is-off' : ''}"><div><div class="top"><b>${esc(c.name)}</b><span class="ui-num">${cash(c.spent)} of ${cash(c.budget)}</span></div>
+      <div class="bar" role="img" aria-label="Spent ${Math.round(c.spent / c.budget * 100)}%. Should be ${Math.round(r.plan / c.budget * 100)}% today."><i style="width:${Math.min(100, c.spent / c.budget * 100)}%"></i><u style="left:${r.plan / c.budget * 100}%"></u></div>
+      <p class="say">${sentence(c, r)}</p></div>
+      <div class="act">${S === 'old-figures' ? '' : r.state === 'out' ? `<button class="ui-btn" data-add="${id}">Add ${cash(Math.ceil(r.leftDays * 400 / 100) * 100)}</button><span class="quiet">Enough for $400 a day</span>` : r.state === 'fast' || r.state === 'slow' ? `<button class="ui-btn" data-fix="${id}">${r.state === 'fast' ? 'Lower' : 'Raise'} to ${cash(r.need)} a day</button><span class="quiet">Now ${cash(c.perDay)} a day</span>` : r.state === 'set' ? `<button class="ui-btn ui-btn--ghost" data-undo="${id}">Undo</button>` : ''}</div></li>`; }).join('');
+  const n = all.filter((c) => ['out', 'fast', 'slow'].includes(read(c).state)).length;
+  $('#title').textContent = !all.length ? 'Ad spending' : n ? `${n} of ${all.length} campaigns ${n === 1 ? 'needs' : 'need'} a change` : `All ${all.length} campaigns are on course`;
+  $('#lead').textContent = !all.length ? '' : S === 'old-figures' ? 'Figures up to Friday 25 December' : 'Spent up to last night, Sunday 27 December';
+}
+$('#rows').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  const id = b.dataset.fix || b.dataset.undo || b.dataset.add, c = all.find((x) => x.id === id), was = { ...c }, back = () => { Object.keys(c).forEach((k) => delete c[k]); Object.assign(c, was); draw(); };
+  if (b.dataset.undo) { c.perDay = c.was; delete c.set; delete c.was; draw(); $(`[data-fix="${id}"]`)?.focus(); return; }
+  if (b.dataset.add) { const r = read(c); c.budget += Math.ceil(r.leftDays * 400 / 100) * 100; c.was = 0; c.perDay = c.set = 400; }
+  else { const r = read(c); c.was = c.perDay; c.perDay = c.set = r.need; }
+  draw(); const next = $(`[data-undo="${id}"]`); if (b.dataset.add) next.remove(); else { next.focus(); ui.settle(next.parentElement); }
+  ui.toast(b.dataset.add ? `Budget of ${c.name} is now ${cash(c.budget)}` : `${c.name}: ${cash(c.set)} a day from tomorrow`, { action: 'Undo', onAction: back }); });
+if (S === 'old-figures') $('#note').innerHTML = `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">No new figures since Friday</p><p>The ad accounts did not answer. The adverts keep running, so more is spent than you see here.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>`; else $('#note').hidden = true;
+$('#again')?.addEventListener('click', (e) => { const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.toast('Still no answer. We try again every hour.', { kind: 'warn' }); }, 900); });
+if (!all.length) { $('#key').hidden = $('#rows').hidden = true; $('#none').hidden = false; $('#none').innerHTML = `<div class="ui-empty">${ui.art('money')}<h3>No campaign is running</h3><p>Give a campaign a budget and an end date. Its bar appears here on the first day.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" onclick="ui.toast('This would open a new campaign')">New campaign</button></div></div>`; }
+draw();
+</script>
+</body>
+</html>

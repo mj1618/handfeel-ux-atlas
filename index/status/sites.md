@@ -387,43 +387,43 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Wedding venue and planner website `wedding-venue-website` | page | 28 | built | `wedding-and-catering-websites` | 4 of 4 | Whole site: rooms, packages, free dates, visit |
 | Wholesale and trade page `wholesale-page` | page | 28 | built | `wholesale-accounts` | 2 of 2 | Terms for shops that want to resell, and asking for an account |
 | Advertise with us page `advertise-page` | page | 27 | mapped |  | 0 of 2 | Reach, formats and prices for advertisers |
-| Airline and airport website `airline-airport-website` | page | 27 | mapped |  | 0 of 3 | Whole site: flights, times, check-in, help |
+| Airline and airport website `airline-airport-website` | page | 27 | built | `airline-train-and-bus-websites` | 3 of 3 | Whole site: flights, times, check-in, help |
 | Benchmark section `benchmark-section` | section | 27 | mapped |  | 0 of 3 | Measured speed or quality against others, with the method |
-| Brewery and winery website `brewery-winery-website` | page | 27 | mapped |  | 0 of 3 | Whole site: drinks, tasting, tours, club, shop |
-| Bus and train line website `bus-train-website` | page | 27 | mapped |  | 1 of 3 | Whole site: routes, times, tickets, delays |
+| Brewery and winery website `brewery-winery-website` | page | 27 | built | `farm-and-winery-websites` | 3 of 3 | Whole site: drinks, tasting, tours, club, shop |
+| Bus and train line website `bus-train-website` | page | 27 | built | `airline-train-and-bus-websites` | 3 of 3 | Whole site: routes, times, tickets, delays |
 | Waiting times for care `care-waiting-times` | page | 27 | mapped |  | 0 of 3 | How long people wait for a treatment or emergency care, by hospital |
 | Course comparison `course-comparison` | component | 27 | mapped |  | 0 of 2 | Puts a few degrees or courses side by side: fees, length, entry grades and jobs |
-| Coworking space website `coworking-website` | page | 27 | mapped |  | 1 of 2 | Whole site: desks, prices, tour, events |
+| Coworking space website `coworking-website` | page | 27 | built | `coworking-and-storage-websites` | 3 of 3 | Whole site: desks, prices, tour, events |
 | Driving school website `driving-school-website` | page | 27 | mapped |  | 1 of 2 | Whole site: lessons, packages, prices, tests |
 | Financial adviser website `financial-adviser-website` | page | 27 | mapped |  | 0 of 2 | Whole site: services, approach, fees, meeting |
 | Related service prompt `intervention-banner` | component | 27 | mapped |  | 0 of 2 | Offers the next service that fits the page being read |
 | New here page `new-visitor-page` | page | 27 | built | `local-business-pages` | 1 of 3 | What to expect the first time at a gym, church, clinic or class |
 | Career guide page `occupation-guide-page` | page | 27 | mapped |  | 0 of 2 | What a job is like, what it pays, what to learn, and courses that lead to it |
 | Open day page `open-day-page` | page | 27 | built | `school-and-club-websites` | 2 of 3 | Dates to visit a school or place, with sign-up |
-| Pet shop and groomer website `pet-shop-groomer-website` | page | 27 | mapped |  | 0 of 2 | Whole site: products, grooming by size, booking |
+| Pet shop and groomer website `pet-shop-groomer-website` | page | 27 | built | `garden-and-pet-shops` | 3 of 4 | Whole site: products, grooming by size, booking |
 | Print shop website `printing-website` | page | 27 | mapped |  | 0 of 2 | Whole site: products, files, price by amount |
 | New development website `property-developer-website` | page | 27 | mapped |  | 0 of 2 | One project: homes, plans, place, progress, enquiry |
 | Roofer website `roofer-website` | page | 27 | built | `trades-websites` | 2 of 3 | Repairs, new roofs, proof, inspection |
-| Tourist attraction website `tourist-attraction-website` | page | 27 | mapped |  | 0 of 2 | What to see, tickets, times and the way there |
+| Tourist attraction website `tourist-attraction-website` | page | 27 | built | `leisure-and-attraction-websites` | 2 of 2 | What to see, tickets, times and the way there |
 | Skippable video ad `video-ad` | component | 27 | mapped |  | 0 of 3 | An ad before or inside a video, with skip and time left |
-| Appliance and phone repair website `appliance-repair-website` | page | 26 | mapped |  | 0 of 2 | Brand, fault, price, booking |
-| Bookshop website `bookshop-website` | page | 26 | mapped |  | 0 of 2 | Whole site: books, staff picks, events |
+| Appliance and phone repair website `appliance-repair-website` | page | 26 | built | `repair-bookings` | 2 of 2 | Brand, fault, price, booking |
+| Bookshop website `bookshop-website` | page | 26 | built | `book-toy-and-sports-shops` | 2 of 2 | Whole site: books, staff picks, events |
 | Car wash and detailing website `car-wash-website` | page | 26 | built | `services-pages` | 3 of 4 | Whole site: packages, prices, booking |
 | Stock photo and digital goods website `digital-goods-website` | page | 26 | mapped |  | 1 of 2 | Whole site: search, licence, download |
-| Energy supplier website `energy-supplier-website` | page | 26 | mapped |  | 0 of 2 | Tariffs, moving home, meter reading, faults |
+| Energy supplier website `energy-supplier-website` | page | 26 | built | `energy-and-solar-websites` | 2 of 2 | Tariffs, moving home, meter reading, faults |
 | Handyman website `handyman-website` | page | 26 | mapped |  | 1 of 2 | Small jobs, hourly price, booking |
 | Web hosting website `hosting-website` | page | 26 | reviewed | `heroes` | 1 of 2 | Whole site: plans, domain search, uptime |
-| Escape room and leisure venue website `leisure-venue-website` | page | 26 | mapped |  | 1 of 2 | Whole site: rooms or games, free times, vouchers |
+| Escape room and leisure venue website `leisure-venue-website` | page | 26 | built | `leisure-and-attraction-websites` | 2 of 2 | Whole site: rooms or games, free times, vouchers |
 | Local price offer by country `local-price-offer` | component | 26 | mapped |  | 0 of 2 | Offers visitors from some countries a lower price that suits what people earn there |
 | Motorcycle and bicycle shop website `motorcycle-bicycle-website` | page | 26 | built | `garage-and-car-dealer-websites` | 2 of 3 | Whole site: stock, workshop, tours |
 | Overlapping images `overlapping-images` | component | 26 | mapped |  | 0 of 0 | Two or more pictures laid partly over each other |
 | Painter and decorator website `painter-website` | page | 26 | built | `trades-websites` | 2 of 3 | Work, colours, price by room, quote |
 | Property manager website `property-manager-website` | page | 26 | mapped |  | 1 of 1 | Whole site: homes, tenant sign-in, repairs |
 | Recent activity note `social-proof-popup` | component | 26 | mapped |  | 0 of 7 | Small note that somebody just bought or joined; often seen as pushy |
-| Solar installer website `solar-installer-website` | page | 26 | mapped |  | 1 of 2 | Whole site: savings, systems, projects, quote |
-| Sports shop website `sports-shop-website` | page | 26 | mapped |  | 0 of 2 | Whole site: by sport, size help |
+| Solar installer website `solar-installer-website` | page | 26 | built | `energy-and-solar-websites` | 4 of 4 | Whole site: savings, systems, projects, quote |
+| Sports shop website `sports-shop-website` | page | 26 | built | `book-toy-and-sports-shops` | 2 of 2 | Whole site: by sport, size help |
 | Tattoo studio website `tattoo-studio-website` | page | 26 | mapped |  | 1 of 3 | Whole site: artists, styles, enquiry with idea |
-| Toy and baby shop website `toy-baby-shop-website` | page | 26 | mapped |  | 0 of 2 | Whole site: by age, safety, gift list |
+| Toy and baby shop website `toy-baby-shop-website` | page | 26 | built | `book-toy-and-sports-shops` | 2 of 2 | Whole site: by age, safety, gift list |
 | Animal shelter website `animal-shelter-website` | page | 25 | mapped |  | 1 of 2 | Whole site: animals to adopt, give, volunteer |
 | Commercial art gallery website `art-gallery-website` | page | 25 | built | `cinema-and-theatre-websites` | 1 of 3 | Whole site: shows, artists, works, enquiry |
 | Campsite website `campsite-website` | page | 25 | mapped |  | 0 of 2 | Whole site: pitches, map, prices, booking |
@@ -431,17 +431,17 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Have your say page `consultation-page` | page | 25 | mapped |  | 0 of 7 | A plan open for comments, with dates and what came of it |
 | Engineering firm website `engineering-website` | page | 25 | built | `services-pages` | 2 of 3 | Whole site: fields, projects, standards |
 | Event planner website `event-planner-website` | page | 25 | reviewed | `local-business-pages` | 1 of 2 | Whole site: kinds of events, gallery, enquiry |
-| Farm and farm shop website `farm-website` | page | 25 | mapped |  | 0 of 3 | Whole site: season, boxes, visits, farm story |
+| Farm and farm shop website `farm-website` | page | 25 | built | `farm-and-winery-websites` | 3 of 3 | Whole site: season, boxes, visits, farm story |
 | Food truck and kiosk website `food-truck-website` | page | 25 | built | `restaurant-page-designs` | 1 of 2 | Whole site: where today, menu, hire |
-| Garden centre and plant shop website `garden-centre-website` | page | 25 | mapped |  | 0 of 2 | Whole site: plants, care tips, delivery |
+| Garden centre and plant shop website `garden-centre-website` | page | 25 | built | `garden-and-pet-shops` | 3 of 3 | Whole site: plants, care tips, delivery |
 | Laundry and dry cleaning website `laundry-website` | page | 25 | reviewed | `local-business-pages` | 2 of 2 | Pick-up, prices per piece, booking |
 | Martial arts and dance school website `martial-arts-website` | page | 25 | built | `class-and-studio-websites` | 2 of 3 | Whole site: styles, levels, timetable, trial |
 | Mortgage broker website `mortgage-broker-website` | page | 25 | mapped |  | 1 of 2 | Whole site: calculator, kinds of loan, first talk |
 | Night club and live venue website `nightclub-website` | page | 25 | built | `local-business-pages` | 1 of 3 | Whole site: line-up, tickets, tables, rules |
 | Optician website `optician-website` | page | 25 | built | `clinic-websites` | 2 of 3 | Whole site: eye tests, frames, booking |
 | Showreel section `showreel-section` | section | 25 | built | `videos-in-pages` | 1 of 1 | A fast film of past work, playing silently until opened |
-| Self storage website `storage-website` | page | 25 | mapped |  | 0 of 2 | Whole site: sizes, prices, access, reserve |
-| Swimming pool and leisure centre website `swimming-pool-website` | page | 25 | mapped |  | 0 of 2 | Opening times per pool, lessons, prices, how busy |
+| Self storage website `storage-website` | page | 25 | built | `coworking-and-storage-websites` | 3 of 3 | Whole site: sizes, prices, access, reserve |
+| Swimming pool and leisure centre website `swimming-pool-website` | page | 25 | built | `leisure-and-attraction-websites` | 2 of 2 | Opening times per pool, lessons, prices, how busy |
 | Travel blog `travel-blog` | page | 25 | mapped |  | 0 of 3 | Whole site: places on a map, stories, tips |
 | Auction house website `auction-website` | page | 24 | mapped |  | 0 of 3 | Whole site: sales, lots, bids, results |
 | Shaped section divider `brand-divider-shape` | element | 24 | mapped |  | 0 of 10 | An edge that is not straight between two bands |

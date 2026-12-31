@@ -97,7 +97,7 @@ One block per line: account, then debit and credit side by side, then the note. 
 - [General ledger account view](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/general-ledger-account-view.md): One account at a time: every entry in date order, with the balance after it.
 - Alternative to [Depreciation run](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/depreciation-run.md) in Asset registers: The month’s depreciation as one amount, what differs from last month, and one button to post.
 - Alternative to [Income spread over months](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/income-spread-over-months.md): Money paid up front, one row per sale and one column per month: earned so far, next, still to come.
-- Alternative to [Opening balances](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books/opening-balances.md) in Closing the books: Type or paste the old closing balances until debits and credits are equal.
+- Alternative to [Journal template picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/recurring-journals/journal-template-picker.md) in Repeating and spread journal entries: Pick a saved journal from a list. Accounts and text are filled in, you type the amounts.
 
 ## Tested by agents, not by people
 

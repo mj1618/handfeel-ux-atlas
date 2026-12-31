@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training matrix</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+main { max-width: 1120px; margin-inline: auto; padding: 32px 32px 72px; } main *, dialog * { min-width: 0; }
+h1 { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.014em; text-wrap: balance; } h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+h2, legend { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 4px; color: var(--text-muted); max-width: 62ch; text-wrap: pretty; } .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: 16px; } .stack > .ui-btn { justify-self: start; } .acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { main { padding: 20px 16px 48px; } }
+/* This option */
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; margin-bottom: 20px; }
+.mx { width: 100%; border-collapse: collapse; table-layout: fixed; } .mx th { text-align: left; font-weight: var(--fw-medium); vertical-align: bottom; padding: 8px; } .mx thead th:first-child { width: 200px; } .mx tbody th { font-weight: var(--fw-regular); padding: 6px 8px 6px 0; } .mx td { padding: 3px; } .mx tbody tr { border-top: 1px solid var(--line); } .hd { display: grid; gap: 6px; justify-items: start; line-height: 20px; }
+.x { width: 100%; min-height: 44px; border: 1px solid transparent; border-radius: var(--r-md); padding: 4px 8px; font: inherit; font-size: var(--fs-13); line-height: 17px; text-align: left; display: flex; align-items: center; gap: 6px; color: var(--text-muted); background: none; } .x .ui-icon { flex: none; } button.x { cursor: pointer; } button.x:hover { border-color: var(--text-muted); }
+.x.gap { background: color-mix(in oklab, var(--bad) 13%, var(--surface)); color: var(--text); font-weight: var(--fw-medium); } .x.gap .ui-icon { color: var(--bad); } .x.soon { background: color-mix(in oklab, var(--warn) 16%, var(--surface)); color: var(--text); } .x.book { color: var(--text); } .x.book .ui-icon { color: var(--accent); }
+.phone { display: none; } .phone > li { border-top: 1px solid var(--line); padding: 14px 0; display: grid; gap: 10px; } .phone .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; } .bad { color: var(--bad); }
+.done { padding: 48px 0; } #pp { display: grid; gap: 12px; } #pick .ui-dialog__body { display: grid; gap: 16px; }
+@media (max-width: 860px) { .wide { display: none; } .phone { display: block; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="head"><div><h1 tabindex="-1" id="h"></h1><p class="lead" id="l"></p></div><span class="ui-segment" role="group" aria-label="Who to show"><button aria-pressed="false" data-value="all">Everybody</button><button aria-pressed="false" data-value="gaps">Only gaps</button></span></div>
+  <div class="wide" id="wide"></div><ul class="phone" id="phone"></ul><div class="done" id="done" hidden></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="pick" aria-labelledby="pt"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><fieldset class="ui-choices" id="pw"><legend class="ui-label">Who</legend><div id="pp"></div></fieldset><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Date" id="pd"></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ok"></button></div></dialog>
+<script>
+(() => {
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], E = ui.escape, M0 = (n) => ui.money(n).replace('.00', '');
+/** Shows one view and hides its neighbours. With focus, the heading is read out and the new buttons rest for half a second. */
+const view = (name, focus = true) => { $$('[data-view]').forEach((v) => { v.hidden = v.dataset.view !== name; }); if (!focus) return; const v = $(`[data-view="${name}"]`); scrollTo(0, 0); $('h1', v)?.focus({ preventScroll: true }); ui.settle(v); };
+
+  const COLS = [['aid', 'First aid', [['Tue 12 Jan', 1], ['Tue 16 Feb', 9]]], ['fire', 'Fire safety', [['Wed 27 Jan', 6], ['Wed 24 Feb', 12]]], ['data', 'Data protection', [['Online, any day', 99]]], ['calls', 'Difficult calls', [['Tue 12 Jan', 4], ['Tue 9 Mar', 12]]], ['lift', 'Safe lifting', [['Fri 22 Jan', 5], ['Fri 19 Feb', 10]]]];
+  const P = [['Ailsa McKinnon', 'Support', 'ok Mar 2028', 'ok Sep 2027', 'ok Oct 2027', 'ok', '-'], ['Ben Achterberg', 'Warehouse', 'soon 18 Jan', 'ok Sep 2027', 'gap', '-', 'gap'], ['Carla Duarte', 'Support', '-', 'ok Sep 2027', 'ok Oct 2027', 'book Tue 12 Jan', '-'], ['Jonas Beck', 'Support, since December', '-', 'gap', 'gap', 'gap', '-'], ['Malik Osei', 'Team lead', 'ok Jul 2027', 'ok Sep 2027', 'ok Oct 2027', 'ok', '-'], ['Mei Tan', 'Warehouse', '-', 'gap', 'ok Oct 2027', '-', 'ok May 2027'], ['Omar Said', 'Warehouse', 'ok Jul 2027', 'ok Sep 2027', 'soon 25 Jan', '-', 'ok May 2027'], ['Susan Mbeki', 'Support', '-', 'ok Sep 2027', 'ok Oct 2027', 'ok', '-']];
+  let A, only = 'all', now;
+  const need = (v) => /^(gap|soon)/.test(v), words = (v) => v === 'gap' ? 'Missing' : v.startsWith('soon') ? `Runs out ${v.slice(5)}` : v.startsWith('book') ? `Booked ${v.slice(5)}` : v === '-' ? 'Not needed' : v === 'ok' ? 'Done' : `Until ${v.slice(3)}`;
+  const short = (n) => n.split(' ')[0], missing = (c) => A.filter((p) => need(p[c + 2]));
+  const cell = (p, c) => { const v = p[c + 2], k = v.split(' ')[0]; if (k === '-') return '<span class="x"><span class="ui-sr">Not needed</span></span>'; const ic = { gap: 'alert', soon: 'clock', book: 'calendar-check', ok: 'check' }[k]; return need(v) ? `<button class="x ${k}" data-p="${p[0]}" data-c="${c}" aria-label="${short(p[0])}, ${COLS[c][1]}: ${words(v)}. Book">${ui.icon(ic, 'sm')}<span>${words(v)}</span></button>` : `<span class="x ${k}">${ui.icon(ic, 'sm')}<span>${words(v)}</span></span>`; };
+  function draw() {
+    const gaps = A.flatMap((p) => p.slice(2)).filter((v) => v === 'gap').length, soon = A.flatMap((p) => p.slice(2)).filter((v) => v.startsWith('soon')).length, list = only === 'gaps' ? A.filter((p) => p.slice(2).some(need)) : A;
+    $('#h').textContent = gaps ? `${gaps} trainings are missing in your team` : soon ? 'Nothing is missing' : 'Everybody is trained'; $('#l').textContent = [soon && `${soon} more run out in January`, gaps + soon ? 'Press one to book a place.' : 'You get a message 60 days before something runs out.'].filter(Boolean).join('. ').replace('..', '.');
+    if (gaps === 1) $('#h').textContent = '1 training is missing in your team'; if (soon === 1) $('#l').textContent = $('#l').textContent.replace('run out', 'runs out');
+    $$('.ui-segment button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === only)); const none = !list.length; $('#done').hidden = !none; $('#wide').hidden = $('#phone').hidden = none; $('#done').innerHTML = none ? '<div class="ui-empty"><i data-ui-art="done"></i><h3>No gaps</h3><p>Booked places count as soon as the person has been there.</p></div>' : '';
+    $('#wide').innerHTML = `<table class="mx"><thead><tr><th>Person</th>${COLS.map(([, n], c) => { const m = missing(c).length; return `<th><span class="hd"><span>${n}</span>${m > 1 ? `<button class="ui-btn ui-btn--sm" data-c="${c}" aria-label="Book ${m} people for ${n}">Book ${m}</button>` : ''}</span></th>`; }).join('')}</tr></thead><tbody>${list.map((p) => `<tr><th scope="row"><span class="ui-two"><span>${p[0]}</span><small>${p[1]}</small></span></th>${COLS.map((_, c) => `<td>${cell(p, c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    $('#phone').innerHTML = [...list].sort((a, b) => b.slice(2).filter(need).length - a.slice(2).filter(need).length).map((p) => { const g = COLS.map((_, c) => c).filter((c) => need(p[c + 2])), b = COLS.map((_, c) => c).filter((c) => p[c + 2].startsWith('book')); return `<li><span class="ui-two"><span class="ui-strong">${p[0]}</span><small>${g.length ? p[1] : b.length ? `${COLS[b[0]][1]}: ${words(p[b[0] + 2])}` : 'Nothing missing'}</small></span>${g.map((c) => `<div class="row"><span>${COLS[c][1]}<br><span class="q ${p[c + 2] === 'gap' ? 'bad' : ''}">${words(p[c + 2])}</span></span><button class="ui-btn" data-p="${p[0]}" data-c="${c}" aria-label="Book ${COLS[c][1]} for ${short(p[0])}">Book</button></div>`).join('')}</li>`; }).join('');
+  }
+  const chosen = () => now.p ? [now.p] : $$('#pp input:checked').map((i) => i.value);
+  function foot() { const n = chosen().length, free = COLS[now.c][2]; $$('#pd input').forEach((r, i) => { const few = free[i][1] < n; r.disabled = few; r.closest('label').querySelector('.q').textContent = free[i][1] === 99 ? 'About 40 minutes' : few ? `Only ${free[i][1]} left, you need ${n}` : `${free[i][1]} places left`; if (few && r.checked) { const o = $$('#pd input').find((x, j) => free[j][1] >= n); if (o) o.checked = true; } }); $('#ok').disabled = !n; $('#ok').textContent = now.p ? `Book ${short(now.p)}` : n ? `Book ${n} ${n === 1 ? 'person' : 'people'}` : 'Tick at least one'; }
+  function open(c, p, by) { now = { c, p }; $('#pt').textContent = p ? `${COLS[c][1]} for ${short(p)}` : COLS[c][1]; $('#pw').hidden = !!p; $('#pp').innerHTML = p ? '' : missing(c).map((q) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${q[0]}" checked><span>${q[0]} <span class="q">${words(q[c + 2])}</span></span></label>`).join(''); $('#pd').innerHTML = COLS[c][2].map(([d], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="d" value="${d}" ${i ? '' : 'checked'}><span class="ui-choice__text"><span>${d}</span><span class="q"></span></span></label>`).join(''); foot(); ui.open('pick', by); }
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b) open(+b.dataset.c, b.dataset.p, b); }); $('#pick').addEventListener('change', foot);
+  $('#ok').onclick = () => { const who = chosen(), d = $('#pd input:checked').value, old = A, c = now.c; A = A.map((p) => who.includes(p[0]) ? p.map((v, i) => i === c + 2 ? `book ${d.replace('Online, any day', 'online')}` : v) : p); ui.close('pick'); draw(); $('#h').focus(); ui.toast(`${COLS[c][1]}: ${who.length === 1 ? `${short(who[0])} is` : `${who.length} people are`} booked and told by email`, { kind: 'good', action: 'Undo', onAction: () => { A = old; draw(); } }); };
+  $('.ui-segment').addEventListener('ui:change', (e) => { only = e.detail.value; draw(); });
+  document.addEventListener('ui:state', () => { const s = ui.state; A = P; only = s === 'only-gaps' || s === 'no-gaps' ? 'gaps' : 'all'; if (s === 'no-gaps') A = P.map((p) => p.map((v) => need(v) ? 'ok Jan 2028' : v)); draw(); if (s === 'book-one') queueMicrotask(() => open(1, 'Jonas Beck', $('[data-c="1"][data-p="Jonas Beck"]'))); if (s === 'book-many') queueMicrotask(() => open(2, undefined, $('[data-c="2"]'))); });
+})();
+</script>
+</body>
+</html>

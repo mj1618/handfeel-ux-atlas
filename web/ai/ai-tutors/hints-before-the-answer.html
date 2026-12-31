@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homework helper with hints first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } h1, h2, h3, p, ol, ul, dl, dd { margin: 0; } ol, ul { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: 0; } .muted { color: var(--text-muted); } .eq { font-family: "STIX Two Text", "Times New Roman", Times, serif; font-variant-numeric: lining-nums; } .eq i { font-style: italic; padding: 0 1px; }
+  main { width: min(640px, 100% - 32px); margin: 0 auto; padding: 32px 0 48px; } .prog { display: flex; align-items: center; gap: 16px; margin-bottom: 56px; } .prog progress { flex: 1; } .task { font-size: 44px; font-weight: 400; line-height: 52px; margin-bottom: 32px; text-wrap: balance; } .task.words { font: 400 24px/34px var(--font-ui); }
+  .row { display: flex; gap: 8px; align-items: end; } .row .ui-field { flex: 1; min-width: 0; } .row .ui-input { font-size: 20px; } .say { margin-top: 12px; min-height: 48px; } .say p { display: flex; gap: 8px; } .say .ui-icon { flex: none; margin-top: 1px; } .good { color: var(--good); } .hints { margin-top: 12px; border-top: 1px solid var(--line); } .hints li { display: grid; grid-template-columns: 64px minmax(0, 1fr); padding: 14px 0; border-bottom: 1px solid var(--line); gap: 8px; } .hints li b { font-weight: var(--fw-medium); color: var(--text-muted); } .ask { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; } #end-t { font-size: 28px; line-height: 36px; } .sum li { display: flex; gap: 16px; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--line); } .sum li span:last-child { flex: none; }
+  @media (max-width: 640px) { main { padding-top: 16px; } .prog { margin-bottom: 32px; } .task { font-size: 34px; line-height: 44px; margin-bottom: 24px; } .task.words { font-size: 20px; line-height: 30px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="prog"><progress class="ui-progress" id="bar" max="4" value="0" aria-label="Problems done"></progress><span class="ui-num muted" id="count"></span></div>
+  <div id="one"><h1 class="task" id="task" tabindex="-1"></h1>
+    <form class="row" id="f"><div class="ui-field"><label class="ui-label" for="in" id="lab">x =</label><input class="ui-input ui-input--xl" id="in" inputmode="decimal" autocomplete="off" aria-describedby="say"></div><button class="ui-btn ui-btn--primary ui-btn--xl" id="go">Check</button></form>
+    <div class="say" id="say" role="status"></div><ol class="hints" id="hints" hidden></ol><div class="ask"><button class="ui-btn" id="hint">Give me a hint</button></div></div>
+  <div id="end" hidden><h1 id="end-t" tabindex="-1" style="margin-bottom:16px"></h1><ul class="sum" id="sum"></ul><div class="ask"><button class="ui-btn ui-btn--primary" id="redo"></button></div></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+/* numbers and equations as people write them */
+const N = (n) => { const r = Math.round(n * 1e6) / 1e6; return (r < 0 ? '−' : '') + Math.abs(r).toLocaleString('en-AU', { maximumFractionDigits: 4 }); };
+const eq = (t) => `<span class="eq">${esc(t).replace(/x/g, '<i>x</i>')}</span>`;
+/* slip: wrong answers people really give, each with what went wrong. Hints go from a nudge to the last step but one */
+const TASKS = [
+  { t: '3(x + 4) = 27', x: 5, slip: [[23 / 3, 'You took 4 away first. The 4 is inside the brackets, so the 3 multiplies it too.'], [13, 'You added the 4. It is already added, so take it away.'], [9, 'That is x + 4. One more step.'], [15, 'That is 3x. One more step.']], hints: ['What is the 3 doing to the bracket?', 'Divide both sides by 3. The brackets are gone then.', 'You have x + 4 = 9. What is x?'], end: '27 ÷ 3 = 9, and 9 − 4 = 5.' },
+  { t: '5x − 7 = 2x + 11', x: 6, slip: [[18, 'That is 3x. One more step.'], [4 / 3, 'You took 7 away. It is −7 on the left, so add 7 to both sides.']], hints: ['There is x on both sides. Which one would you move?', 'Take 2x away from both sides: 3x − 7 = 11.', 'Add 7 to both sides: 3x = 18. What is x?'], end: '3x = 18, so x = 6.' },
+  { t: 'x/4 − 1 = 6', x: 28, slip: [[24, 'You multiplied before moving the 1. The 1 has to be multiplied too, or moved first.'], [7, 'That is x/4. One more step.'], [1.75, 'You divided by 4. x is already divided by 4, so multiply.'], [20, 'You took 1 away. It is −1 on the left, so add 1.']], hints: ['Which number stands alone, outside the fraction?', 'Add 1 to both sides: x/4 = 7.', 'x divided by 4 is 7. What is x?'], end: '7 × 4 = 28.' },
+  { t: 'A coffee machine costs $840 after 30% off. What did it cost before?', words: true, x: 1200, slip: [[1092, 'You added 30% of $840. The 30% was taken from the old price, not from the new one.'], [588, 'That is another 30% off. The old price must be higher than $840.'], [252, 'That is 30% of $840. The question asks for the old price.'], [360, 'That is how much was taken off. What was the price?']], hints: ['Is $840 the whole old price, or a part of it?', '30% is gone, so $840 is 70% of the old price.', '10% of the old price is $840 ÷ 7 = $120. What is 100%?'], end: '840 ÷ 0.7 = 1,200.' }
+];
+let i = 0, used = 0, tries = 0, phase = 'try', res = [];
+const read = (t) => { const s = t.replace(/x\s*=|[$,\s]/gi, '').replace(/[−–]/g, '-'), m = /^(-?\d+(?:\.\d+)?)\/(\d+)$/.exec(s); return m ? m[1] / m[2] : /^-?\d*\.?\d+$/.test(s) ? +s : NaN; };
+const say = (t, kind) => { $('#say').innerHTML = t ? `<p class="${kind === 'good' ? 'good' : ''}">${kind ? ui.icon(kind === 'good' ? 'check-circle' : 'info') : ''}<span>${t}</span></p>` : ''; };
+function load(n) { i = n; used = tries = 0; phase = 'try'; const t = TASKS[i]; $('#one').hidden = false; $('#end').hidden = true; $('#task').className = `task${t.words ? ' words' : ''}`; $('#task').innerHTML = t.words ? esc(t.t) : eq(t.t); $('#lab').textContent = t.words ? 'Price before' : 'x ='; $('#in').value = ''; $('#in').readOnly = false; $('#in').removeAttribute('aria-invalid'); say(''); $('#hints').innerHTML = ''; $('#hints').hidden = true; paint(); }
+function paint() { $('#count').textContent = `${i + 1} of ${TASKS.length}`; $('#bar').value = phase === 'done' ? i + 1 : i; $('#go').textContent = phase === 'done' ? (i + 1 < TASKS.length ? 'Next problem' : 'See how it went') : 'Check'; $('#hint').hidden = phase === 'done'; $('#hint').textContent = used < 3 ? (used ? 'Next hint' : 'Give me a hint') : 'Show the answer'; }
+function hint() { if (used === 3) { phase = 'done'; $('#in').value = N(TASKS[i].x); $('#in').readOnly = true; $('#in').removeAttribute('aria-invalid'); say(`The answer is ${TASKS[i].words ? '$' : ''}${N(TASKS[i].x)}. ${esc(TASKS[i].end)}`, 'info'); res[i] = 'Answer shown'; paint(); $('#go').focus(); return; } const h = TASKS[i].hints[used++]; $('#hints').hidden = false; $('#hints').insertAdjacentHTML('beforeend', `<li><b>Hint ${used}</b><span>${esc(h).replace(/x/g, '<i class="eq">x</i>').replace(/e<i class="eq">x<\/i>/g, 'ex')}</span></li>`); ui.say(h); paint(); }
+$('#hint').onclick = hint;
+$('#f').onsubmit = (e) => { e.preventDefault(); if (phase === 'done') { if (i + 1 < TASKS.length) { load(i + 1); $('#in').focus(); ui.settle($('#f')); } else finish(); return; }
+  const v = read($('#in').value), t = TASKS[i], close = (a, b) => Math.abs(a - b) < 0.011; if (Number.isNaN(v)) { say('Type a number, such as 12 or 3.5.', 'info'); $('#in').focus(); return; }
+  if (close(v, t.x)) { phase = 'done'; res[i] = used ? `${used} hint${used > 1 ? 's' : ''}` : 'No hints'; $('#in').readOnly = true; $('#in').removeAttribute('aria-invalid'); say(`Right${used ? '' : ', without a hint'}. ${esc(t.end)}`, 'good'); paint(); $('#go').focus(); ui.settle($('#go')); return; }
+  tries++; $('#in').setAttribute('aria-invalid', true); say(esc(t.slip.find(([x]) => close(x, v))?.[1] ?? (tries > 1 ? 'Not yet. A hint may help.' : 'Not yet. Go through your steps once more.')), 'info'); $('#in').focus(); $('#in').select(); };
+$('#in').addEventListener('input', () => { $('#in').removeAttribute('aria-invalid'); });
+function finish() { $('#one').hidden = true; $('#end').hidden = false; $('#bar').value = 4; $('#count').textContent = 'Done'; const alone = res.filter((r) => r === 'No hints').length, weak = res.map((r, k) => [r, k]).filter(([r]) => r !== 'No hints').map(([, k]) => k); $('#end-t').textContent = `${alone} of ${TASKS.length} without help`; $('#sum').innerHTML = TASKS.map((t, k) => `<li><span>${t.words ? esc(t.t) : eq(t.t)}</span><span class="muted">${res[k] ?? 'Skipped'}</span></li>`).join(''); $('#redo').textContent = weak.length ? `Try ${weak.length === 1 ? 'that one' : `those ${weak.length}`} again` : 'Do them again'; $('#redo').onclick = () => { res = []; load(weak[0] ?? 0); $('#in').focus(); }; $('#end-t').focus({ preventScroll: true }); }
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'finished') { res = ['1 hint', 'No hints', 'No hints', 'Answer shown']; i = 3; return finish(); } load(s === 'word-problem' ? 3 : 0); if (s === 'start') return; if (s === 'default') { $('#in').value = '13'; $('#f').requestSubmit(); hint(); } if (s === 'word-problem') { $('#in').value = '1092'; $('#f').requestSubmit(); } if (s === 'right') { hint(); $('#in').value = '5'; $('#f').requestSubmit(); } if (s === 'answer-shown') { hint(); hint(); hint(); hint(); } });
+</script>
+</body>
+</html>

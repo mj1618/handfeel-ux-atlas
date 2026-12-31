@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work breakdown structure as a numbered outline</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; } ul, ol { margin: 0; padding: 0; list-style: none; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; } h1:focus, h2:focus { outline: 0; }
+  .muted { color: var(--text-muted); } .late { color: var(--bad); }
+  .ui-page { max-width: 1040px; margin-inline: auto; padding-bottom: 120px; gap: var(--sp-4); }
+  .bar { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; } .bar .ui-segment { margin-left: auto; }
+  .r { display: grid; grid-template-columns: 28px 60px minmax(0, 1fr) 160px 84px 104px; align-items: center; gap: 0 var(--sp-1); border-bottom: 1px solid var(--line); min-height: 44px; } .r--h { min-height: 36px; color: var(--text-muted); font-size: var(--fs-13); border-bottom-color: var(--line-press); } .r--h > :nth-child(n+5), .num { text-align: right; font-variant-numeric: tabular-nums; } .r--h > * { padding-inline: var(--sp-2); }
+  .r.is-on { background: var(--wash-accent); } .no { color: var(--text-muted); font-variant-numeric: tabular-nums; padding-left: var(--sp-2); } .r--1 { margin-top: var(--sp-3); } .r--1 .no, .r--1 .t, .r--1 .num { font-weight: var(--fw-strong); color: var(--text); } .r--g .num { padding-right: var(--sp-2); }
+  .t, .f { width: 100%; height: 36px; min-width: 0; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; padding: 0 var(--sp-2); } .t { width: calc(100% - var(--in)); margin-left: var(--in); text-overflow: ellipsis; } .f { text-align: right; font-variant-numeric: tabular-nums; } select.f { text-align: left; appearance: none; cursor: pointer; } select.f option { color: var(--text); background: var(--surface); } .t:hover, .f:hover { border-color: var(--line-press); } .t:focus, .f:focus { border-color: var(--accent); background: var(--surface); outline: 2px solid var(--accent); outline-offset: -1px; }
+  .fo { display: grid; place-items: center; width: 28px; height: 32px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); cursor: pointer; } .fo:hover { background: var(--wash-2); } .fo .ui-icon { transition: rotate var(--dur-2); } .fo[aria-expanded="true"] .ui-icon { rotate: 90deg; }
+  .c-cost::placeholder { color: transparent; } .is-on .c-cost::placeholder { color: var(--text-muted); }
+  .f.is-none { color: var(--bad); } .sum { border-top: 1px solid var(--line-press); border-bottom: 3px double var(--line-field); margin-top: var(--sp-4); font-weight: var(--fw-strong); } .sum .num { padding-right: var(--sp-2); }
+  .keys { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 720px) { .keys { display: none; } .r { grid-template-columns: 36px 48px minmax(0, 1fr) 56px; min-height: 48px; } .r > .c-who, .r > .c-cost { display: none; } .r.is-on { grid-template-rows: auto auto; padding-bottom: var(--sp-2); } .r.is-on > .c-who, .r.is-on > .c-cost { display: block; } .r > :nth-child(5) { grid-column: 4; grid-row: 1; } .r.is-on > .c-who { grid-column: 2 / 4; grid-row: 2; width: calc(100% - 48px); } .r.is-on > .c-cost { grid-column: 3 / 5; grid-row: 2; justify-self: end; width: 104px; } .t, .f { height: 44px; font-size: 16px; } .t { --in2: calc(var(--in) / 2); width: calc(100% - var(--in2)); margin-left: var(--in2); } .fo { width: 36px; height: 44px; } .bar { position: sticky; bottom: 0; z-index: 2; order: 9; background: var(--surface); border-top: 1px solid var(--line); padding: var(--sp-2) var(--sp-4); margin-inline: calc(var(--sp-4) * -1); } .bar .ui-segment { display: none; } .bar .w { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Office move: numbered parts</h1></div></header>
+  <div class="bar" data-ui-foot><button class="ui-btn" id="b-add"><i data-ui-icon="plus"></i>Add</button><button class="ui-btn ui-btn--icon" id="b-out" data-ui-tip="One level out"><i data-ui-icon="chevrons-left"></i></button><button class="ui-btn ui-btn--icon" id="b-in" data-ui-tip="One level in"><i data-ui-icon="chevrons-right"></i></button><button class="ui-btn ui-btn--icon" id="b-up" data-ui-tip="Move up"><i data-ui-icon="arrow-up"></i></button><button class="ui-btn ui-btn--icon" id="b-down" data-ui-tip="Move down"><i data-ui-icon="arrow-down"></i></button><button class="ui-btn ui-btn--icon" id="b-del" data-ui-tip="Delete"><i data-ui-icon="trash"></i></button>
+    <span class="ui-segment" role="group" aria-label="Levels to show" id="lv"><button type="button" aria-pressed="false" data-value="1">1 level</button><button type="button" aria-pressed="false" data-value="2">2 levels</button><button type="button" aria-pressed="true" data-value="9">All</button></span></div>
+  <div><div class="r r--h" aria-hidden="true"><span></span><span>No.</span><span>Part</span><span class="c-who">Who</span><span>Days</span><span class="c-cost">Cost</span></div><div id="list"></div><div class="r sum"><span></span><span></span><span style="padding-left:var(--sp-2)">Whole project</span><span class="c-who"></span><span class="num" id="s-days"></span><span class="num c-cost" id="s-cost"></span></div></div>
+  <p class="keys"><span><kbd class="ui-kbd">Enter</kbd> next part</span><span><kbd class="ui-kbd">Tab</kbd> one level in</span><span><kbd class="ui-kbd" data-ui-kbd="shift+tab"></kbd> one level out</span><span><kbd class="ui-kbd">Escape</kbd> leaves the name, then Tab moves on</span></p>
+</main>
+<script>
+{
+  /* ---- the same project in every option of this type: moving the office on Friday 26 February 2027 ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], $id = (s) => document.getElementById(s);
+  const { icon, toast } = ui, h = ui.escape, many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  const TEAM = { hannah: ['Hannah Reid', 'HR', 1, 'Project lead'], marcus: ['Marcus Bell', 'MB', 2, 'IT'], grace: ['Grace Lin', 'GL', 4, 'Finance'], daniel: ['Daniel Okafor', 'DO', 3, 'Facilities'], priya: ['Priya Nair', 'PN', 5, 'People'] };
+  const face = (p, size = 'xs') => (p ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[p][2]}" aria-hidden="true">${TEAM[p][1]}</span>` : `<span class="ui-avatar ui-avatar--${size} ui-avatar--none" aria-hidden="true">${icon('user', 'sm')}</span>`);
+  const first = (p) => TEAM[p][0].split(' ')[0];
+  /* a part: name, who, days, cost in dollars, parts below. Only the lowest parts hold days and cost; the rest is added up */
+  const n = (t, who = '', days = 0, cost = 0, kids = []) => ({ id: `n${++uid}`, t, who, days, cost, kids, open: true }); let uid = 0;
+  const g = (t, who, ...kids) => n(t, who, 0, 0, kids);
+  const ROOT = g('Office move', 'hannah',
+    g('New office', 'daniel', g('Lease', 'grace', n('Contract checked', 'grace', 2, 1800), n('Start date agreed', 'hannah', 1)), g('Room plan', 'daniel', n('Rooms measured', 'daniel', 1), n('Seating plan', 'priya', 3), n('Teams asked', 'priya', 2)), g('Furniture', 'daniel', n('Desks and chairs chosen', 'daniel', 2), n('Furniture delivered', 'daniel', 1, 24600))),
+    g('IT and phones', 'marcus', g('Internet', 'marcus', n('Line ordered', 'marcus', 1, 900), n('Cables laid', 'daniel', 3, 5200), n('Connection tested', 'marcus', 1)), g('Servers', 'marcus', n('Everything backed up', 'marcus', 1), n('Servers moved', 'marcus', 2, 1400)), n('Meeting room screens', 'marcus', 3, 6300)),
+    g('Moving day', 'daniel', n('Movers booked', 'daniel', 2, 7800), n('Desks packed and labelled', 'priya', 4, 350), g('Old office handed back', 'daniel', n('Repairs', 'daniel', 3, 2100), n('Cleaning', '', 1, 640), n('Keys returned', 'hannah', 1))),
+    g('Telling people', 'priya', n('Staff told', 'priya', 2), g('New address', 'grace', n('List of who has our address', 'grace', 2), n('Letter to customers and suppliers', 'grace', 1, 280), n('Website and invoices', 'marcus', 1))));
+  const sum = (x, k) => (x.kids.length ? x.kids.reduce((a, c) => a + sum(c, k), 0) : x[k]);
+  const walk = (x, f, no = '', up = null, i = 0) => { f(x, no, up, i); x.kids.forEach((c, j) => walk(c, f, no ? `${no}.${j + 1}` : `${j + 1}`, x, j)); };
+  const find = (id) => { let r = null; walk(ROOT, (x, no, up, i) => { if (x.id === id) r = { x, no, up, i }; }); return r; };
+  const cash = (v) => (v ? `$${v.toLocaleString('en-AU')}` : '');
+  let cur = '', free = false; const list = $id('list');
+  if (ui.state === 'start') { ROOT.kids = [n('')]; }
+  if (ui.state === 'two-levels') walk(ROOT, (x, no) => { if (no.split('.').length > 1) x.open = false; });
+  if (ui.state === 'missing') { const r = ROOT.kids[0].kids; r[1].kids[1].who = ''; r[1].kids[1].days = 0; r[2].kids[0].days = 0; }
+  const row = (x, no) => { const lv = no.split('.').length, g2 = x.kids.length > 0; return `<div class="r r--${lv} ${g2 ? 'r--g' : ''} ${x.id === cur ? 'is-on' : ''}" data-n="${x.id}" role="group" aria-label="${no} ${h(x.t)}">${g2 ? `<button class="fo" aria-expanded="${x.open}" aria-label="Parts of ${no}">${icon('chevron-right', 'sm')}</button>` : '<span></span>'}<span class="no">${no}</span><input class="t" style="--in:${(lv - 1) * 24}px" value="${h(x.t)}" aria-label="Name of ${no}" placeholder="What will be there at the end" autocomplete="off"><select class="f c-who ${x.who ? '' : 'is-none'}" aria-label="Who answers for ${no}"><option value="">Nobody yet</option>${Object.keys(TEAM).map((k) => `<option value="${k}" ${x.who === k ? 'selected' : ''}>${TEAM[k][0]}</option>`).join('')}</select>${g2 ? `<span class="num" data-s="days"></span><span class="num c-cost" data-s="cost"></span>` : `<input class="f" data-k="days" inputmode="decimal" value="${x.days || ''}" aria-label="Days for ${no}" placeholder="Days"><input class="f c-cost" data-k="cost" inputmode="numeric" value="${x.cost ? cash(x.cost) : ''}" aria-label="Cost of ${no}" placeholder="Cost">`}</div>`; };
+  const seen = () => { const a = []; const go = (x, no) => x.kids.forEach((c, i) => { const m = no ? `${no}.${i + 1}` : `${i + 1}`; a.push([c, m]); if (c.open) go(c, m); }); go(ROOT, ''); return a; };
+  const add = () => { for (const s of $$('[data-s]', list)) { const v = sum(find(s.closest('[data-n]').dataset.n).x, s.dataset.s); s.textContent = s.dataset.s === 'days' ? v || '' : cash(v); } $id('s-days').textContent = sum(ROOT, 'days'); $id('s-cost').textContent = cash(sum(ROOT, 'cost')) || '$0'; };
+  function draw(id, sel = '.t', pos) { list.innerHTML = seen().map(([x, no]) => row(x, no)).join(''); add(); tools(); if (id) { const t = $(`[data-n="${id}"] ${sel}`); t?.focus(); if (t?.setSelectionRange && sel === '.t') { const p = pos ?? t.value.length; t.setSelectionRange(p, p); } } }
+  const tools = () => { const f = cur && find(cur); $id('b-in').disabled = !f || !f.i || f.no.split('.').length > 3; $id('b-out').disabled = !f || f.up === ROOT; $id('b-up').disabled = !f || !f.i; $id('b-down').disabled = !f || f.i >= f.up.kids.length - 1; $id('b-del').disabled = !f; };
+  const mark = (id) => { cur = id; for (const r of $$('.r[data-n]', list)) r.classList.toggle('is-on', r.dataset.n === id); tools(); };
+  const pos = () => (document.activeElement?.classList.contains('t') ? document.activeElement.selectionStart : undefined);
+  const deep = (x) => 1 + Math.max(0, ...x.kids.map(deep));
+  function shift(dir) {
+    const f = find(cur); if (!f) return; const p = pos();
+    if (dir === 'in') { if (!f.i) return ui.say('The first part of a group cannot go further in'); if (f.no.split('.').length + deep(f.x) > 4) return toast('Four levels are enough. Deeper parts are tasks.'); const to = f.up.kids[f.i - 1]; f.up.kids.splice(f.i, 1); if (!to.kids.length) { to.days = 0; to.cost = 0; } to.kids.push(f.x); to.open = true; }
+    if (dir === 'out') { if (f.up === ROOT) return; const u = find(f.up.id); f.up.kids.splice(f.i, 1); u.up.kids.splice(u.i + 1, 0, f.x); }
+    if (dir === 'up' || dir === 'down') { const j = f.i + (dir === 'up' ? -1 : 1); if (j < 0 || j >= f.up.kids.length) return; f.up.kids.splice(f.i, 1); f.up.kids.splice(j, 0, f.x); }
+    draw(cur, '.t', p); ui.say(`Now ${find(cur).no}`);
+  }
+  function next() { const f = cur ? find(cur) : null, c = n(''); if (!f) ROOT.kids.push(c); else if (f.x.kids.length && f.x.open) f.x.kids.unshift(c); else f.up.kids.splice(f.i + 1, 0, c); cur = c.id; draw(c.id); }
+  function del() { const f = find(cur); if (!f) return; const a = seen().map(([x]) => x.id), k = a.indexOf(cur); f.up.kids.splice(f.i, 1); const b = seen().map(([x]) => x.id); cur = b[Math.max(0, k - 1)] ?? ''; draw(cur); if (f.x.t) toast(`${f.x.t} deleted`, { action: 'Undo', onAction() { f.up.kids.splice(f.i, 0, f.x); cur = f.x.id; draw(cur); } }); }
+  list.addEventListener('focusin', (e) => { const r = e.target.closest('[data-n]'); if (r && r.dataset.n !== cur) mark(r.dataset.n); if (e.target.classList.contains('t')) free = false; });
+  list.addEventListener('input', (e) => { const x = find(e.target.closest('[data-n]').dataset.n).x, k = e.target.dataset.k; if (e.target.classList.contains('t')) x.t = e.target.value; if (k) { const v = parseFloat(e.target.value.replace(/[$,\s]/g, '')); x[k] = v >= 0 ? v : 0; add(); } });
+  list.addEventListener('change', (e) => { const x = find(e.target.closest('[data-n]').dataset.n).x, k = e.target.dataset.k; if (e.target.matches('select')) { x.who = e.target.value; e.target.classList.toggle('is-none', !x.who); } if (k) ui.write(e.target, k === 'cost' ? cash(x.cost) : `${x.days || ''}`); });
+  list.addEventListener('click', (e) => { const b = e.target.closest('.fo'); if (!b) return; const x = find(b.closest('[data-n]').dataset.n).x; x.open = !x.open; cur = x.id; draw(x.id, '.fo'); });
+  list.addEventListener('keydown', (e) => {
+    if (!e.target.classList.contains('t')) return; const id = cur, a = seen().map(([x]) => x.id), k = a.indexOf(id);
+    if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); next(); }
+    else if (e.key === 'Escape') { free = true; ui.say('Tab moves on to the next field'); }
+    else if (e.key === 'Tab' && !free) { const f = find(id); if (e.shiftKey ? f.up !== ROOT : f.i) { e.preventDefault(); shift(e.shiftKey ? 'out' : 'in'); } }
+    else if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); shift(e.key === 'ArrowUp' ? 'up' : 'down'); }
+    else if (e.key === 'ArrowDown' && a[k + 1]) { e.preventDefault(); $(`[data-n="${a[k + 1]}"] .t`).focus(); }
+    else if (e.key === 'ArrowUp' && k) { e.preventDefault(); $(`[data-n="${a[k - 1]}"] .t`).focus(); }
+    else if (e.key === 'Backspace' && !e.target.value && !find(id).x.kids.length && a.length > 1) { e.preventDefault(); del(); }
+  });
+  for (const k of ['in', 'out', 'up', 'down']) $id(`b-${k}`).onclick = () => shift(k); $id('b-add').onclick = next; $id('b-del').onclick = del;
+  for (const b of $$('.bar .ui-btn')) b.addEventListener('pointerdown', (e) => e.preventDefault());
+  const lv = (d) => { walk(ROOT, (x, no) => { if (no) x.open = no.split('.').length < d; }); cur = ''; draw(); };
+  $id('lv').addEventListener('ui:change', (e) => lv(+e.detail.value));
+  if (ui.state === 'two-levels') for (const b of $$('#lv button')) b.setAttribute('aria-pressed', String(b.dataset.value === '2'));
+  draw(ui.state === 'start' ? ROOT.kids[0].id : '');
+}
+</script>
+</body>
+</html>

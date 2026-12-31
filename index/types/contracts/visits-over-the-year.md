@@ -80,3 +80,5 @@ Each contract is a block: name and count, then two rows of six months with their
 
 - [Contract obligations list](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/duties-and-dates.md): What each side has promised and by when, each with the sentence it comes from.
 - [Contract timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/contract-timeline.md): Contracts as bars on a calendar, with a mark on the last day to give notice.
+- Alternative to [Service agreement](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-service-plans/service-agreement.md) in Customer equipment and service agreements: The year’s visits as boxes: done, late or still owed. Below them cover, price and renewal.
+- Alternative to [List of service visits owed](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-service-plans/visits-owed.md) in Customer equipment and service agreements: Every visit that is agreed but not booked, by area. Choose some and book them for one day.

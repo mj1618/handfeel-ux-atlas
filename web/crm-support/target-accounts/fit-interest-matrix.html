@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit and interest matrix</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 280px; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-8); align-items: start; } .two > * { min-width: 0; }
+.fig { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--sp-2); } .ax { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; display: flex; justify-content: space-between; } .ax.y { writing-mode: vertical-rl; transform: rotate(180deg); } .ax.x { grid-column: 2; } .ax b { font-weight: var(--fw-medium); color: var(--text); }
+.map { position: relative; height: 520px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 4px; }
+.q { margin: 0; padding: var(--sp-3); border: 0; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); font: inherit; font-weight: var(--fw-strong); text-align: left; display: flex; align-items: flex-start; justify-content: space-between; cursor: pointer; } .q:hover { background: var(--wash-2); } .q[aria-pressed="true"] { background: var(--wash-accent); color: var(--text); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.dot { position: absolute; transform: translate(-9px, -50%); display: flex; align-items: center; gap: 6px; margin: 0; padding: 3px; border: 0; border-radius: 99px; background: none; font: inherit; font-size: var(--fs-13); line-height: 18px; color: var(--text); cursor: pointer; white-space: nowrap; } .dot i { flex: none; width: 13px; height: 13px; border-radius: 50%; background: color-mix(in oklab, var(--text) 50%, var(--surface)); } .dot.hot i { background: var(--accent); } .dot:hover span { text-decoration: underline; } .dot.left { transform: translate(calc(-100% + 9px), -50%); flex-direction: row-reverse; }
+/* no room left for its name: the list beside has it */ .dot.bare span { display: none; } .dot[aria-pressed="true"] i { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--accent); }
+.co { list-style: none; margin: var(--sp-3) 0 var(--sp-5); padding: 0; border-bottom: 1px solid var(--line); } .co li { padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .co li.is-on { background: var(--wash-accent); margin-inline: calc(var(--sp-3) * -1); padding-inline: var(--sp-3); } .co b { overflow-wrap: anywhere; } .co small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+@media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .map { height: 400px; } }
+@media (max-width: 640px) { .map { height: 330px; } .q { padding: var(--sp-2); font-size: var(--fs-13); line-height: 18px; } .dot { width: 32px; height: 32px; padding: 0; justify-content: center; transform: translate(-50%, -50%) !important; } .dot span { display: none; } .side .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1" id="title"></h1><p class="quiet" id="lead"></p></div></header>
+  <div class="two"><section class="fig" aria-label="Companies by fit and interest"><div class="ax y"><span>Poor fit</span><b>Fit</b><span>Great fit</span></div><div class="map" id="map"></div><div class="ax x"><span>Quiet</span><b>Interest this week</b><span>Looking now</span></div></section>
+  <section class="side" id="side" aria-live="polite"></section></div>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+/* We sell rostering and payroll software. fit: 0 to 100 against the customers we have. read: topic, how many times as much as this company usually reads */
+const TOPICS = ['Rostering software', 'Payroll software', 'Award pay rates', 'Timesheet apps', 'Changing payroll provider', 'Staff turnover'];
+const co = (id, name, trade, town, staff, fit, owner, last, target, people, ...r) => ({ id, name, trade, town, staff, fit, owner, last, target, people, read: Object.fromEntries(TOPICS.map((t, i) => [t, r[i] ?? 1])) });
+const COS = [
+  co('bell', 'Bellbird Logistics', 'Transport', 'Dandenong', 220, 91, 'Priya Raghunathan', '12 Oct', true, 6, 4.1, 3.2, 1.1, 1.8, 2.6, .9),
+  co('marr', 'Marrabel Aged Care', 'Aged care', 'Ballarat', 610, 94, '', '', true, 9, 1.2, 1.4, 3.4, 1.1, .8, 2.7),
+  co('harb', 'Harbourline Hotels', 'Hotels', 'Sydney', 480, 88, 'Malik Osei', '3 Dec', true, 4, 2.8, .9, 1.6, 1, .7, 1.2),
+  co('ston', 'Stonefield Security', 'Security', 'Parramatta', 420, 86, 'Malik Osei', '18 Nov', true, 2, 1.6, 1.1, .8, 1.2, 1, 1.1),
+  co('nort', 'Northgate Cleaning Services', 'Cleaning', 'Adelaide', 340, 83, 'Priya Raghunathan', '9 Sep', true, 1, .8, 1, 1.2, .9, 1, .7),
+  co('oakh', 'Oakhaven Childcare', 'Childcare', 'Geelong', 260, 79, 'Priya Raghunathan', '24 Nov', true, 0, 1, .6, 1, .9, 1, 1),
+  co('quil', 'Quillam Bakeries', 'Food', 'Bendigo', 190, 76, '', '', false, 5, 1.3, 2.9, 1.7, 2.2, 3.6, 1),
+  co('iron', 'Ironbark Construction', 'Construction', 'Newcastle', 310, 71, 'Malik Osei', '2 Jul', true, 1, .9, 1, .7, 1.4, .8, 1),
+  co('fern', 'Fernhill Veterinary Hospital and Specialist Centre', 'Animal health', 'Bendigo', 65, 58, '', '', false, 3, 2.6, 1, 1, 1.9, .9, 1.3),
+  co('tama', 'Tamar Valley Produce', 'Farming', 'Launceston', 150, 66, '', '', false, 0, 1, .9, 1.1, 1, .8, 1),
+  co('watt', 'Wattle Grove Medical', 'Health', 'Perth', 90, 46, '', '', false, 2, .9, 1.8, 1, 1, 1, 1),
+  co('kest', 'Kestrel Print', 'Printing', 'Geelong', 40, 34, '', '', false, 3, 1, 3.1, 1, 2.4, 2.8, 1),
+  co('salt', 'Saltbush Travel', 'Travel', 'Melbourne', 12, 15, '', '', false, 0, 1, 1, .8, 1, .9, 1),
+  co('cast', 'Castellan Freight', 'Transport', 'Laverton', 130, 81, 'Malik Osei', '9 Dec', true, 3, 1.9, 1.2, 1, 2.1, 1, .8)
+];
+/* 1.5 times the usual is worth knowing, 2.5 times is worth a call today */
+const HIGH = 2.5, SOME = 1.5, about = (c) => `${c.trade}, ${c.town}, ${c.staff} staff`, most = (c) => Object.entries(c.read).sort((a, b) => b[1] - a[1])[0], best = (c) => most(c)[1], heat = (c) => best(c) >= HIGH ? 2 : best(c) >= SOME ? 1 : 0;
+const times = (v) => `${v.toFixed(1).replace('.0', '')}×`, fitWord = (c) => c.fit >= 75 ? 'Great fit' : c.fit >= 50 ? 'Fair fit' : 'Poor fit', heatWord = (c) => ['Quiet', 'Some interest', 'Looking now'][heat(c)];
+const byNeed = (a, b) => heat(b) - heat(a) || b.fit - a.fit;
+
+/* ---- this option ---- */
+const S = ui.state; if (S === 'quiet') COS.forEach((c) => TOPICS.forEach((t) => c.read[t] = Math.min(c.read[t], 1.3)));
+const list = S === 'empty' ? [] : COS;
+/* the corners: fit 60 and up is the top half, 2.5 times the usual interest is the right half */
+const Q = { call: ['Call now', 'Good fit, and looking', 'Give all to a salesperson'], warm: ['Keep warm', 'Good fit, not looking yet', 'Send the newsletter'], check: ['Check first', 'Looking, but a poor fit', 'Send a price list'], leave: ['Leave', 'Poor fit, not looking', ''] };
+const FIT = 60, INT = HIGH, where = (c) => c.fit >= FIT ? (best(c) >= INT ? 'call' : 'warm') : best(c) >= INT ? 'check' : 'leave', of = (k) => list.filter((c) => where(c) === k).sort((a, b) => b.fit * best(b) - a.fit * best(a));
+let now = of('call').length || !list.length ? 'call' : 'warm', one = '', done = {};
+/* each half of the picture is stretched so its line stands in the middle */
+const half = (v, lo, mid, hi) => Math.max(4, Math.min(96, v < mid ? 4 + (v - lo) / (mid - lo) * 44 : 52 + (v - mid) / (hi - mid) * 44));
+$('#map').innerHTML = ['warm', 'call', 'leave', 'check'].map((k) => `<button class="q" data-q="${k}" aria-label="${Q[k][0]}, ${of(k).length} companies"><span>${Q[k][0]}</span><span>${of(k).length}</span></button>`).join('') + list.map((c) => { const x = half(best(c), .9, INT, 4.2); return `<button class="dot${where(c) === 'call' ? ' hot' : ''}" data-c="${c.id}" aria-label="${esc(c.name)}: ${fitWord(c)}, ${times(best(c))} the usual interest"><i></i><span>${esc(c.name.split(' ').slice(0, 2).join(' '))}</span></button>`; }).join('');
+function lay() { /* push dots apart until no two names overlap */
+  const m = $('#map'), W = m.clientWidth, H = m.clientHeight, tiny = innerWidth <= 640, put = [];
+  [...list].sort((a, b) => b.fit - a.fit).forEach((c) => { const el = $(`[data-c="${c.id}"]`); el.classList.remove('bare'); const px = half(best(c), .9, INT, 4.2) / 100 * W, w = tiny ? 32 : el.offsetWidth, h = tiny ? 32 : 23, mid = W / 2, left = !tiny && (px < mid ? px + w > mid - 6 : px + w > W - 4); el.classList.toggle('left', left);
+    const x0 = tiny ? px - 16 : left ? px - w + 9 : px - 9, half2 = c.fit >= FIT, lo = half2 ? 44 : H / 2 + 46, hi = half2 ? H / 2 - 18 : H - 18; let y = Math.max(lo, Math.min(hi, (1 - half(c.fit, 10, FIT, 98) / 100) * H)), d = 0, t = y; const hit = (v) => put.some((p) => x0 < p.x + p.w && x0 + w > p.x && Math.abs(v - p.y) < h); while (hit(t) && d < H) { d += 4; t = !hit(y + d) && y + d <= hi ? y + d : !hit(y - d) && y - d >= lo ? y - d : t; if (t === y) t = y; }
+    const bare = !tiny && hit(t); el.classList.toggle('bare', bare); if (bare) { const px2 = px + 150 + put.filter((p) => p.bare).length * 24; el.style.left = px2 + 'px'; el.style.top = t + 'px'; return put.push({ x: px2 - 9, y: t, w: 20, bare }); }
+    put.push({ x: x0, y: t, w }); el.style.left = px + 'px'; el.style.top = t + 'px'; }); }
+function draw() { const l = of(now), n = of('call').length; $('#title').textContent = !list.length ? 'No companies to place yet' : n ? `Call these ${n} companies first` : 'Nobody to call today'; $('#lead').textContent = !list.length ? 'Add target accounts, and each gets its place here.' : n ? 'They are like your best customers, and read far more than usual about payroll and rosters.' : 'No good fit reads more than usual this week. Keep the top left ones warm.';
+  $$('.q').forEach((b) => b.setAttribute('aria-pressed', b.dataset.q === now)); $$('.dot').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === one));
+  $('#side').innerHTML = `<h2 class="h2">${Q[now][0]}</h2><p class="quiet">${Q[now][1]}</p>${l.length ? `<ul class="co">${l.map((c) => `<li class="${c.id === one ? 'is-on' : ''}"><b>${esc(c.name)}</b><small>${best(c) >= SOME ? `${most(c)[0]}, ${times(best(c))} the usual` : 'Reads as usual'}</small><small>${esc(about(c))}</small></li>`).join('')}</ul>${done[now] ? `<p class="p">${ui.icon('check', 'sm')} ${done[now]}</p>` : Q[now][2] ? `<button class="ui-btn${now === 'call' ? ' ui-btn--primary' : ''}" id="go">${now === 'call' ? `Give ${l.length === 1 ? 'it' : `all ${l.length}`} to Priya` : Q[now][2]}</button>` : ''}` : '<p class="p" style="margin-top:var(--sp-4)">No company here.</p>'}`; }
+$('#map').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b.dataset.q) { now = b.dataset.q; one = ''; } else { one = b.dataset.c; now = where(COS.find((c) => c.id === one)); } draw(); });
+$('#side').addEventListener('click', (e) => { if (!e.target.closest('#go')) return; const k = now; done[k] = { call: 'Given to Priya', warm: 'Newsletter goes out tomorrow', check: 'Price list sent' }[k]; draw(); $(`[data-q="${k}"]`).focus(); ui.toast(done[k], { action: 'Undo', onAction() { delete done[k]; draw(); } }); });
+draw(); lay(); new ResizeObserver(lay).observe($('#map'));
+</script>
+</body>
+</html>

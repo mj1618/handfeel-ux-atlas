@@ -75,6 +75,7 @@ The card fills most of the first screen. Also belongs on the lock screen, with t
 - phone: A live activity on the lock screen with stops left.
 - watch: A tap on the wrist one stop before, with the name of the stop.
 - voice: Spoken through headphones one stop before.
+- Equivalent to [Train website with from and to first](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites/train-website-from-and-to-first.md) in Airline, airport, train and bus websites: Write from and to, and see the next trains with time, changes, delay and price. Buy there.
 
 ## Also consider
 

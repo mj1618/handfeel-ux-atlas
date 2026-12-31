@@ -87,3 +87,4 @@ Figures scroll sideways. Each asset is a card: name and tag, place and date, the
 - [Stock by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/counts-by-place.md) in Stock and receiving: Every product shows what can be sold; open it to see where it is and what is promised.
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - Alternative to [Fixed asset register](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/fixed-asset-register.md): Every asset with its cost, depreciation so far and book value, with a total per class.
+- Alternative to [Customer equipment record](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-service-plans/customer-equipment-record.md) in Customer equipment and service agreements: All machines at one address with their age. Press one for its details and history.

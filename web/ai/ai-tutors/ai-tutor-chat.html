@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI tutor chat</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } h1, h2, h3, p, ol, ul, dl, dd { margin: 0; } ol, ul { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: 0; } .muted { color: var(--text-muted); } .eq { font-family: "STIX Two Text", "Times New Roman", Times, serif; font-variant-numeric: lining-nums; } .eq i { font-style: italic; padding: 0 1px; }
+  main { display: grid; grid-template-columns: 380px minmax(0, 1fr); height: 100dvh; } .board { padding: 40px 32px; border-right: 1px solid var(--line); background: var(--bg); overflow-y: auto; } .board h1 { font-size: var(--fs-13); line-height: var(--lh-13); font-weight: var(--fw-medium); color: var(--text-muted); margin-bottom: 8px; } .board li { font-size: 28px; line-height: 40px; padding: 10px 0; border-bottom: 1px solid var(--line); } .board li + li { font-size: 22px; line-height: 32px; } .board li.todo { color: var(--text-muted); font-size: var(--fs-14); line-height: 32px; border-bottom: 0; } .board li small { display: block; font: 400 var(--fs-13)/var(--lh-13) var(--font-ui); color: var(--text-muted); }
+  .talk { display: flex; flex-direction: column; min-width: 0; min-height: 0; } .log { flex: 1; overflow-y: auto; padding: 32px 32px 16px; } .log .ui-chat { max-width: 680px; margin: 0 auto; } .log .ui-bubble { font-size: 16px; line-height: 24px; } .log .eq { font-size: 1.12em; white-space: nowrap; }
+  .foot { padding: 8px 32px 24px; } .foot > * { max-width: 680px; margin: 0 auto; } .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; } .foot form { display: flex; gap: 8px; } .foot .ui-input { flex: 1; min-width: 0; }
+  @media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); } .board { padding: 10px 16px; border-right: 0; border-bottom: 1px solid var(--line); overflow: visible; } .board h1, .board li.todo, .board li small, .board li:not(:first-child):not(.last) { display: none; } .board ol { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; } .board li, .board li + li { border: 0; padding: 0; font-size: 21px; line-height: 30px; } .board li.last:not(:first-child)::before { content: "→ "; color: var(--text-muted); } .log { padding: 16px; } .foot { padding: 8px 16px 16px; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="board" aria-label="Your working"><h1>Your working</h1><ol id="work"></ol></section>
+  <section class="talk" aria-label="Tutor"><div class="log" id="log" tabindex="0" role="log" aria-label="Talk with the tutor"><div class="ui-chat" id="chat"></div></div>
+  <div class="foot"><div class="chips" id="chips"></div><form id="f"><input class="ui-input ui-input--xl" id="in" aria-label="Your answer" placeholder="Type your idea" autocomplete="off"><button class="ui-btn ui-btn--primary ui-btn--xl" aria-label="Send"><i data-ui-icon="arrow-up"></i></button></form></div></section>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+/* numbers and equations as people write them */
+const N = (n) => { const r = Math.round(n * 1e6) / 1e6; return (r < 0 ? '−' : '') + Math.abs(r).toLocaleString('en-AU', { maximumFractionDigits: 4 }); };
+const eq = (t) => `<span class="eq">${esc(t).replace(/x/g, '<i>x</i>')}</span>`;
+/* one kind of problem, a(x + b) = c, that the tutor knows in both usual ways */
+const TASKS = [[3, 4, 27], [2, 3, 16], [5, 1, 40], [4, 2, 36]];
+let a, b, c, step, stuck, work, shown = false, busy = 0, no = 0, tries;
+const chat = $('#chat'), rich = (t) => esc(t).replace(/\[(.+?)\]/g, (_, x) => eq(x));
+const put = (t, me) => { chat.insertAdjacentHTML('beforeend', `<div class="ui-bubble${me ? ' ui-bubble--me' : ''}">${rich(t)}</div>`); $('#log').scrollTop = 1e6; };
+/* the tutor takes a moment, as people do. Pressing on meanwhile is fine */
+function tutor(t, now) { const id = ++busy; if (now) { put(t); return; } chat.insertAdjacentHTML('beforeend', '<div class="ui-bubble muted" id="dots">Thinking</div>'); $('#log').scrollTop = 1e6; setTimeout(() => { if (id !== busy) return; $('#dots')?.remove(); put(t); }, 500); }
+const flush = () => { const d = $('#dots'); if (d) d.remove(); busy++; };
+/* each step: what is asked, what counts as right, what a known slip gets, and three hints, the last of which does the step */
+const STEPS = {
+  start: { ask: () => `What would you do first with [${a}(x + ${b}) = ${c}]?`, todo: 'First: what undoes the brackets?', test(t) {
+      if (new RegExp(`(divid|÷|/|split|share)`).test(t)) return go('div', `Yes. Dividing by ${a} undoes the ${a} in front.`, `[x + ${b} = ?]`);
+      if (/(expand|multipl|brackets|open|times|distribut)/.test(t)) return go('exp', `That works too: multiply everything in the brackets by ${a}.`);
+      if (/(minus|subtract|take|−|-)/.test(t) && t.includes(b)) return tutor(`The ${b} is inside the brackets, so the ${a} multiplies it as well. If you take ${b} away now, you take away too little. What is being done to the whole bracket?`);
+      if (num(t) === c / a - b) return go('why', `[x = ${c / a - b}] is right. How did you get there?`);
+      return null; }, hints: () => [`Look at the ${a}. What does it do to the bracket?`, `[${a}(x + ${b})] means ${a} times the bracket. What is the opposite of “times ${a}”?`, () => go('div', `Let us do this one together: divide both sides by ${a}.`)] },
+  div: { ask: () => `What is left on both sides after dividing by ${a}?`, todo: `Then: divide both sides`, test(t) { if (num(t) === c / a || t.replace(/\s/g, '').endsWith(`=${c / a}`)) { add(`x + ${b} = ${c / a}`, `Divided both sides by ${a}`); return go('sub', 'Right.'); } if (num(t) === c / a - b) { add(`x + ${b} = ${c / a}`, `Divided both sides by ${a}`); return done(); } return null; }, hints: () => [`On the left the ${a} is gone: [x + ${b}]. Now the right side: ${c} divided by ${a}?`, `How many times does ${a} go into ${c}?`, () => { add(`x + ${b} = ${c / a}`, `Divided both sides by ${a}`); go('sub', `${c} ÷ ${a} is ${c / a}.`); }] },
+  exp: { ask: () => `What do you get for [${a}(x + ${b})]?`, todo: 'Then: multiply out', test(t) { const s = t.replace(/\s/g, ''); if (s.includes(`${a}x+${a * b}`)) { add(`${a}x + ${a * b} = ${c}`, 'Multiplied out the brackets'); return go('exp2', 'Right.'); } if (s.includes(`${a}x+${b}`)) return tutor(`Nearly. The ${a} multiplies the ${b} too, not only the x. What is ${a} times ${b}?`); if (num(t) === a * b) { add(`${a}x + ${a * b} = ${c}`, 'Multiplied out the brackets'); return go('exp2', `Yes, so it becomes [${a}x + ${a * b} = ${c}].`); } return null; }, hints: () => [`Multiply each part inside by ${a}: first the x, then the ${b}.`, `${a} times x is [${a}x]. And ${a} times ${b}?`, () => { add(`${a}x + ${a * b} = ${c}`, 'Multiplied out the brackets'); go('exp2', `It is [${a}x + ${a * b} = ${c}].`); }] },
+  exp2: { ask: () => `What is [${a}x] on its own?`, todo: 'Then: get the x part alone', test(t) { if (num(t) === c - a * b) { add(`${a}x = ${c - a * b}`, `Subtracted ${a * b}`); return go('exp3', 'Right.'); } if (num(t) === c + a * b) return tutor(`You added ${a * b}. It is already added on the left, so what undoes it?`); return null; }, hints: () => [`Something is added to [${a}x]. How do you undo adding?`, `Take ${a * b} away from both sides. What is ${c} − ${a * b}?`, () => { add(`${a}x = ${c - a * b}`, `Subtracted ${a * b}`); go('exp3', `${c} − ${a * b} is ${c - a * b}.`); }] },
+  exp3: { ask: () => `So [${a}x = ${c - a * b}]. What is x?`, todo: 'Last: x', test(t) { return num(t) === c / a - b ? done() : null; }, hints: () => [`${a} times something is ${c - a * b}.`, `Divide ${c - a * b} by ${a}.`, () => done(true)] },
+  sub: { ask: () => `Now [x + ${b} = ${c / a}]. What is x?`, todo: 'Last: x', test(t) { if (num(t) === c / a - b) return done(); if (num(t) === c / a + b) return tutor(`You added ${b}. Try it: ${c / a + b} + ${b} is not ${c / a}. What do you have to add ${b} to, to get ${c / a}?`); return null; }, hints: () => [`Which number plus ${b} makes ${c / a}?`, `Take ${b} away from both sides.`, () => done(true)] },
+  why: { ask: () => '', todo: 'Say how you got there', test() { return done(false, 'Good, that makes sense.'); }, hints: () => ['Did you divide first, or multiply out the brackets?', 'Tell me the first thing you did.', () => done(true)] }
+};
+const num = (t) => { const m = t.replace(/[−–]/g, '-').match(/-?\d+(\.\d+)?/g); return m ? +m.at(-1) : NaN; };
+function add(t, how) { work.push([t, how]); board(); }
+function board() { const l = step === 'end' ? '' : `<li class="todo">${STEPS[step].todo}</li>`; $('#work').innerHTML = work.map(([t, how], i) => `<li class="${i === work.length - 1 ? 'last' : ''}">${eq(t)}${how ? `<small>${how}</small>` : ''}</li>`).join('') + l; }
+function go(to, first) { step = to; stuck = 0; tries = 0; board(); chips(); tutor(`${first} ${STEPS[to].ask()}`.trim()); return true; }
+function done(helped, say) { const x = c / a - b; if (work.at(-1)[0] !== `x = ${x}`) work.push([`x = ${x}`, 'Found x']); step = 'end'; board(); chips(); tutor(`${say ?? (helped ? `x is ${x}.` : 'Right.')} Check it: [${a}(${x} + ${b}) = ${a} × ${x + b} = ${c}]. It fits. ${helped || shown ? 'Try the next one with fewer hints.' : 'You found every step yourself.'}`); return true; }
+function chips() { $('#chips').innerHTML = (step === 'end' ? [['next', 'Another one like it']] : [['stuck', stuck < 2 ? 'I’m stuck' : 'Show me this step'], ['why', 'Explain it another way']]).map(([k, t]) => `<button class="ui-btn" type="button" data-c="${k}">${t}</button>`).join(''); }
+const OTHER = () => ({ start: `Think of ${a} bags. In each bag are x apples and ${b} more. All together that is ${c}. How much is in one bag?`, div: `${a} equal bags hold ${c}. How many are in one bag?`, exp: `${a} bags, each with x and ${b}. How many x, and how many extra, is that in total?`, exp2: `${c} in total, and ${a * b} of them are the extras. How many are left?`, exp3: `${a} equal parts make ${c - a * b}. How big is one?`, sub: `One bag holds ${c / a}, and ${b} of them are the extras. How many are x?`, why: 'You can say it in everyday words, such as “I shared it out first”.' })[step];
+function hint() { const h = STEPS[step].hints()[stuck]; stuck = Math.min(stuck + 1, 2); if (typeof h === 'function') { shown = true; h(); } else tutor(h); chips(); }
+function hear(t) { flush(); put(t, true); const s = t.toLowerCase(); if (step === 'end') return tutor('This one is done. Press “Another one like it” to go on.'); if (/(just|tell|give).*(answer|solution)|what('?s| is) the answer/.test(s)) return tutor(`You will find it yourself. ${STEPS[step].ask() || 'Tell me your first step.'} If you want, press “${stuck < 2 ? 'I’m stuck' : 'Show me this step'}”.`); if (/stuck|don'?t know|no idea|help|hint/.test(s)) return hint(); if (STEPS[step].test(s) != null) return; if (step === 'end') return; const said = chat.lastElementChild; if (said && !said.classList.contains('ui-bubble--me')) return; tries++; tutor(tries > 1 ? `Not that either. Press “I’m stuck” for a hint.` : `That does not fit yet. ${OTHER()}`); }
+$('#f').onsubmit = (e) => { e.preventDefault(); const v = $('#in').value.trim(); if (!v) return; $('#in').value = ''; hear(v); };
+$('#chips').onclick = (e) => { const k = e.target.closest('[data-c]')?.dataset.c; if (!k) return; flush(); if (k === 'next') { begin((no + 1) % TASKS.length); $('#in').focus({ preventScroll: true }); return; } put(e.target.textContent, true); k === 'stuck' ? hint() : tutor(OTHER()); $(`[data-c=${k}]`)?.focus({ preventScroll: true }); };
+function begin(i, quiet) { no = i; [a, b, c] = TASKS[i]; chat.innerHTML = ''; work = [[`${a}(x + ${b}) = ${c}`]]; step = 'start'; stuck = tries = 0; shown = false; board(); chips(); tutor(STEPS.start.ask(), true); }
+document.addEventListener('ui:state', () => { const s = ui.state, say = (t) => { hear(t); const d = $('#dots'); if (d) finish(); }; begin(0); if (s === 'start') return; hear('Take away the 4'); finish(); if (s === 'default') return; if (s === 'stuck') { flush(); put('I’m stuck', true); hint(); finish(); flush(); put('I’m stuck', true); hint(); finish(); return; } for (const t of ['Divide by 3', 'x + 4 = 9', '5']) { hear(t); finish(); } });
+/* for a state opened by its address: no waiting */
+let last = ''; const slow = tutor; tutor = (t, now) => { last = t; slow(t, now); }; function finish() { if ($('#dots')) { flush(); put(last); } }
+</script>
+</body>
+</html>

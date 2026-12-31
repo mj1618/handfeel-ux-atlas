@@ -78,3 +78,4 @@ Pros above, cons below, full width. Do not put them side by side: the lines get 
 - [Verdict-first comparison page](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/verdict-first-comparison-page.md): Says which one is best for whom at the top; table and reasons follow.
 - [Feature sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md): Show visitors what a product does for them, so they can find the part they care about.
 - [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md): Let someone say how good something was, or see what others thought and why.
+- Alternative to [Bid or no bid score](https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders/bid-or-no-bid.md) in Tenders and answers to them: Three must-haves and six points for and against add up to bid, talk it over or do not bid.

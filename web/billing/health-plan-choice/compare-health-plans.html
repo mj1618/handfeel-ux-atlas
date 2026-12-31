@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side-by-side health plan comparison</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); box-sizing: border-box; }
+.wrap > * { min-width: 0; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.bad { color: var(--bad); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 72px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.bar { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: center; justify-content: space-between; }
+.t { width: 100%; border-collapse: collapse; table-layout: fixed; } .t col:first-child { width: 220px; }
+.t th, .t td { text-align: left; vertical-align: top; padding: 12px var(--sp-4); border-bottom: 1px solid var(--line); font-weight: var(--fw-regular); overflow-wrap: break-word; } .t th:first-child { padding-left: 0; }
+.t thead th { border-bottom: 1px solid var(--line-press); padding-block: var(--sp-4); background: var(--surface); } .t thead h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .t thead .big { display: block; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin-top: 4px; } .t thead .ui-btn { margin-top: var(--sp-3); }
+.t .is-on { background: var(--wash-accent); } .t thead th.is-on { background: color-mix(in oklab, var(--accent) 9%, var(--surface)); }
+.t tbody th small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .v { display: flex; gap: var(--sp-2); } .v .ui-icon { flex: none; margin-top: 2px; } .v.no { color: var(--bad); }
+.people { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); }
+@media (max-width: 720px) {
+  .t col:first-child { width: 0; } .t, .t tbody, .t thead, .t tr { display: block; } .t tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); } .t thead { position: sticky; top: 0; z-index: 1; background: var(--surface); }
+  .t th, .t td { border: 0; padding: 4px 8px 12px; font-size: var(--fs-13); } .t tbody th { grid-column: 1 / -1; padding: 12px 0 2px; font-weight: var(--fw-medium); } .t tbody th small { display: inline; margin-left: 4px; font-weight: var(--fw-regular); } .t thead th:first-child { display: none; } .t thead th { padding: 10px 8px; border: 0; } .t thead h2 { font-size: var(--fs-13); line-height: 18px; min-height: 36px; } .t thead .big { font-size: var(--fs-16); line-height: 22px; } .t thead .ui-btn { width: 100%; padding-inline: 4px; margin-top: 6px; } .v { gap: 4px; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1 class="h1" id="h">Three plans, side by side</h1><p class="quiet" id="lead"></p></header>
+  <div class="bar"><div class="people" role="group" aria-label="Who is covered"><label class="ui-choice"><input class="ui-check" type="checkbox" checked disabled><span>You</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="tom"><span>Tom</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="ella"><span>Ella</span></label></div>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="diff"><span>Only differences</span></label></div>
+  <table class="t" id="t"></table>
+  <p class="quiet">Example data, not insurance advice.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+// The example plans. care = what the visits, medicines and stays of a year would cost without cover.
+const PLANS = [
+  { id: 'basic', name: 'Northway Basic', month: 212, ded: 3500, share: .3, max: 8000, docs: ['okoye'], meds: ['metformin', 'inhaler'], visit: 'All of it until $3,500' },
+  { id: 'select', name: 'Alder Select', month: 318, ded: 1500, share: .2, max: 5000, docs: ['okoye', 'haddad'], meds: ['metformin', 'inhaler', 'cream'], visit: '$30' },
+  { id: 'plus', name: 'Harbor Plus', month: 436, ded: 500, share: .1, max: 3000, docs: ['okoye', 'haddad', 'lindgren'], meds: ['metformin', 'cream'], visit: '$15' }];
+const DOCS = { okoye: ['Dr. Helen Okoye', 'Family doctor'], haddad: ['Dr. Samir Haddad', 'Skin specialist'], lindgren: ['Dr. Eva Lindgren', 'Physiotherapist'], moreau: ['Dr. Paul Moreau', 'Eye specialist'] };
+const MEDS = { metformin: ['Metformin', 'Tablets'], inhaler: ['Albuterol', 'Inhaler'], cream: ['Hydrocortisone', 'Cream'] };
+const usd = (n) => `$${Math.round(n).toLocaleString('en')}`;
+const paid = (p, care) => Math.min(p.max, Math.min(care, p.ded) + Math.max(0, care - p.ded) * p.share);
+const PAY = { basic: [38, 46, 22], select: [64, 72, 34], plus: [98, 104, 48] };
+const yes = (w) => ({ ok: true, w }), no = (w) => ({ ok: false, w });
+const ROWS = [
+  ['Dr. Okoye', 'Your family doctor', yes('Covered'), yes('Covered'), yes('Covered')],
+  ['Dr. Haddad', 'Your skin specialist', no('Not covered'), yes('Covered'), yes('Covered')],
+  ['Albuterol inhaler', 'Your medicine', yes('$10 a month'), yes('$10 a month'), no('Not covered')],
+  ['You pay first', 'Each year, before the plan pays', '$3,500', '$1,500', '$500'],
+  ['Then your part', 'Of each bill', '30%', '20%', '10%'],
+  ['Most you can pay', 'In a very bad year', '$8,000', '$5,000', '$3,000'],
+  ['Visit to a doctor', '', 'All of it until $3,500', '$30', '$15'],
+  ['Emergency room', '', 'All of it until $3,500', '$250', '$150'],
+  ['Check-up each year', '', yes('Free'), yes('Free'), yes('Free')],
+  ['Vaccinations', '', yes('Free'), yes('Free'), yes('Free')],
+  ['Hospitals abroad', '', no('Not covered'), yes('Emergencies only'), yes('Emergencies only')]];
+let chosen = ui.state === 'chosen' ? 'select' : '';
+const cell = (v) => typeof v === 'string' ? `<span class="num" style="white-space:normal">${v}</span>` : `<span class="v ${v.ok ? '' : 'no'}">${ui.icon(v.ok ? 'check' : 'x', 'sm')}<span>${v.w}</span></span>`;
+const key = (v) => typeof v === 'string' ? v : `${v.ok}${v.w}`;
+function draw() {
+  const tom = $('tom').checked, ella = $('ella').checked, price = (p) => PAY[p.id][0] + (tom ? PAY[p.id][1] : 0) + (ella ? PAY[p.id][2] : 0), on = (p) => p.id === (chosen || 'select') ? 'is-on' : '';
+  const rows = ROWS.filter((r) => !$('diff').checked || new Set(r.slice(2).map(key)).size > 1), hid = ROWS.length - rows.length;
+  $('h').textContent = chosen ? `You chose ${PLANS.find((p) => p.id === chosen).name}` : 'Only Alder Select covers your doctors and your medicine';
+  $('lead').textContent = chosen ? `${usd(price(PLANS.find((p) => p.id === chosen)))} each pay from 1 February. You can change it until Friday 8 January.` : `Prices are what leaves your pay every two weeks. ${hid ? `${hid} rows that are the same everywhere are hidden.` : ''}`;
+  $('t').innerHTML = `<colgroup><col><col><col><col></colgroup><thead><tr><th><span class="ui-sr">What</span></th>${PLANS.map((p) => `<th scope="col" class="${on(p)}"><h2>${p.name}</h2><span class="big">${usd(price(p))}</span><span class="quiet">each pay</span><div>${chosen === p.id ? `<span class="ui-btn ui-btn--done">${ui.icon('check', 'sm')}Chosen</span>` : `<button class="ui-btn ${on(p) && !chosen ? 'ui-btn--primary' : ''}" data-c="${p.id}" aria-label="Choose ${p.name}">Choose</button>`}</div></th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${r[0]}${r[1] ? ` <small>${r[1]}</small>` : ''}</th>${PLANS.map((p, i) => `<td class="${on(p)}">${cell(r[i + 2])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+}
+['tom', 'ella', 'diff'].forEach((id) => $(id).addEventListener('change', draw));
+document.addEventListener('click', (e) => { const c = e.target.closest('[data-c]'); if (c) { const was = chosen; chosen = c.dataset.c; draw(); $('h').tabIndex = -1; $('h').focus(); ui.toast(`${PLANS.find((p) => p.id === chosen).name} chosen`, { action: 'Undo', onAction() { chosen = was; draw(); } }); } });
+if (ui.state === 'only-differences') $('diff').checked = true; if (ui.state === 'family') $('tom').checked = $('ella').checked = true;
+draw();
+</script>
+</body>
+</html>

@@ -88,3 +88,4 @@ No bars. One section per month: name, amount, meter, left or over, then its camp
 - [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.
 - [Project timeline by team](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/bars-by-team.md) in Gantt charts, roadmaps and goals: One lane per team, whole projects as bars. See what runs side by side and where there is a gap.
 - [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md): Set up a discount that does what you mean, and see what it costs.
+- Alternative to [Media plan table](https://mj1618.github.io/handfeel-ux-atlas/index/types/ad-spending/media-plan-table.md) in Advert plans, approval and spending: A row per channel with dates, reach and cost; the money left is worked out as you type.

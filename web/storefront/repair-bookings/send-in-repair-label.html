@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send-in repair with a label</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+main { max-width: 1120px; margin-inline: auto; padding: 32px 32px 72px; } main *, dialog * { min-width: 0; }
+h1 { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.014em; text-wrap: balance; } h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+h2, legend { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 4px; color: var(--text-muted); max-width: 62ch; text-wrap: pretty; } .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: 16px; } .stack > .ui-btn { justify-self: start; } .acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { main { padding: 20px 16px 48px; } }
+.pic { display: block; width: 100%; height: auto; } .two { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 32px 64px; align-items: start; } .price { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: var(--fw-medium); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+/* This option */
+.two { grid-template-columns: minmax(0, 1fr) minmax(320px, 440px); margin-top: 24px; } .ways { margin-bottom: 16px; } .sheet { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; background: var(--surface-2); } .label { background: oklch(1 0 0); color: oklch(.2 0 0); padding: 20px; display: grid; gap: 14px; border-radius: 2px; box-shadow: var(--shadow); font-size: var(--fs-13); line-height: 19px; } .label .hd { display: flex; justify-content: space-between; border-bottom: 2px solid currentColor; padding-bottom: 8px; font-weight: 600; font-size: var(--fs-16); } .label .to { font-size: var(--fs-16); line-height: 23px; font-weight: 600; } .label svg { width: 100%; height: 64px; display: block; } .label .n { text-align: center; font-family: var(--font-mono); font-size: 12px; } .code svg { width: min(220px, 100%); height: auto; margin: auto; } .code { justify-items: center; text-align: center; } .box { background: var(--surface); padding: 20px; border-radius: 2px; display: grid; gap: 4px; }
+.steps { display: grid; gap: 28px; } .steps h2 { margin-bottom: 10px; } .ck { display: grid; } .ck label { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); cursor: pointer; } .ck label:last-child { border-bottom: 1px solid var(--line); } .ck span { display: grid; } .doit { margin-top: 16px; } .narrow { max-width: 620px; } .narrow .ui-timeline { margin: 28px 0 24px; }
+@media (max-width: 860px) { .two > .lab { order: -1; } .two { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 640px) { .sheet { padding: 14px; } .ways { display: flex; } .ways button { flex: 1; } .doit .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <section data-view="send"><h1 tabindex="-1">Post your phone by Mon 4 January</h1><p class="lead">Free and insured both ways. It is back about five days after you post it.</p>
+    <div class="two"><div class="steps"><section><h2>Before you post it</h2><div class="ck" id="ck"><label><input class="ui-check" type="checkbox"><span>Back up your phone<span class="q">Most repairs keep your data, but not all.</span></span></label><label><input class="ui-check" type="checkbox"><span>Sign out of your account on the phone<span class="q">We cannot repair a phone that is locked to an account.</span></span></label><label><input class="ui-check" type="checkbox"><span>Take out the SIM card and take off the case</span></label><label><input class="ui-check" type="checkbox"><span>Pack it in a firm box with soft paper around it</span></label></div></section><section><h2>Then hand it in</h2><p id="hand"></p><button class="ui-btn" style="margin-top:12px" id="posted">I have posted it</button></section></div>
+      <div class="lab"><span class="ui-segment ways" role="group" aria-label="How to send it"><button aria-pressed="true" data-value="print">Print label</button><button aria-pressed="false" data-value="code">Show a code</button><button aria-pressed="false" data-value="box">Send me a box</button></span><div class="sheet" id="sheet"></div><div class="acts doit" id="doit"></div></div></div></section>
+  <section class="narrow" data-view="way" hidden><h1 tabindex="-1" id="wh"></h1><p class="lead" id="wl"></p><ol class="ui-timeline" id="tl"></ol><div class="acts" id="wa"></div></section>
+</main>
+<script>
+(() => {
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], E = ui.escape, M0 = (n) => ui.money(n).replace('.00', '');
+/** Shows one view and hides its neighbours. With focus, the heading is read out and the new buttons rest for half a second. */
+const view = (name, focus = true) => { $$('[data-view]').forEach((v) => { v.hidden = v.dataset.view !== name; }); if (!focus) return; const v = $(`[data-view="${name}"]`); scrollTo(0, 0); $('h1', v)?.focus({ preventScroll: true }); ui.settle(v); };
+
+  let how = 'print', old = false, box = false, seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const bars = () => { seed = 11; let x = 0, d = ''; while (x < 300) { const w = 1 + Math.floor(rnd() * 4); d += `M${x} 0h${w}v64h-${w}z`; x += w + 1 + Math.floor(rnd() * 4); } return `<svg viewBox="0 0 300 64" preserveAspectRatio="none" role="img" aria-label="Barcode"><path d="${d}" fill="currentColor"/></svg>`; };
+  const code = () => { seed = 5; let d = ''; const eye = (x, y) => `M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5zM${x + 2} ${y + 2}h3v3h-3z`; for (let y = 0; y < 25; y++) for (let x = 0; x < 25; x++) if (!((x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16)) && rnd() > .52) d += `M${x} ${y}h1v1h-1z`; return `<svg viewBox="0 0 25 25" role="img" aria-label="Code for the post office" shape-rendering="crispEdges"><path fill-rule="evenodd" d="${d}${eye(0, 0)}${eye(18, 0)}${eye(0, 18)}" fill="currentColor"/></svg>`; };
+  function draw() {
+    $$('.ways button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === how));
+    $('#sheet').innerHTML = old ? '<div class="box"><p class="ui-strong">This label ran out on 21 December</p><p class="q">The post office no longer takes it. A new one is free, and your repair and its price stay as they are.</p></div>' : how === 'print' ? `<div class="label"><div class="hd"><span>Free post</span><span>Insured</span></div><div><span>To</span><p class="to">Marlow Repairs<br>212 Sydney Road<br>Brunswick VIC 3056</p></div><div>${bars()}<p class="n" style="margin-top:6px">MR 2041 8000 7731</p></div><div>Repair R-20418, Norden 14</div></div>` : how === 'code' ? `<div class="label code">${code()}<div><p class="to">R-20418</p><p>They print the label for you</p></div></div>` : `<div class="box"><p class="ui-strong">${box ? 'Your box is on its way' : 'A padded box, label already on it'}</p><p class="q">${box ? 'It arrives on Wed 30 December' : 'Arrives on Wed 30 December'}, 18 Albert Street, Brunswick VIC 3056.</p></div>`;
+    $('#doit').innerHTML = old ? '<button class="ui-btn ui-btn--primary ui-btn--lg" data-do="renew">Get a new label</button>' : how === 'print' ? '<button class="ui-btn ui-btn--primary ui-btn--lg" data-do="print"><i data-ui-icon="printer"></i>Print label</button><button class="ui-btn ui-btn--lg" data-do="file">Save as PDF</button>' : how === 'code' ? '<button class="ui-btn ui-btn--primary ui-btn--lg" data-do="wallet">Save to my phone</button>' : box ? '<button class="ui-btn ui-btn--lg" data-do="nobox">Do not send the box</button>' : '<button class="ui-btn ui-btn--primary ui-btn--lg" data-do="box">Send me the box</button>';
+    $('#hand').textContent = how === 'code' ? 'Show the code at any post office. You need no printer.' : how === 'box' ? 'Put the phone in the box, close it and leave it at any post office or in a parcel box.' : 'Stick the label on the largest side. Leave it at any post office or in a parcel box.'; $('.ways').hidden = old;
+  }
+  function way() { $('#wh').textContent = 'Your phone is on its way to us'; $('#wl').textContent = 'We write to you when it arrives. Repair R-20418.'; $('#tl').innerHTML = '<li class="is-done"><span>You posted it</span><time>Today</time></li><li class="is-now"><b>With the post</b><time>Here by Wed 30 Dec</time></li><li class="is-next"><span>We check it and repair it, $189</span><time>Thu 31 Dec</time></li><li class="is-next"><span>Back at your door</span><time>Mon 4 Jan</time></li>'; $('#wa').innerHTML = '<button class="ui-btn" data-do="notyet">I have not posted it yet</button>'; }
+  const DO = { print: () => ui.toast('Label sent to your printer', { kind: 'good' }), file: () => ui.toast('Label saved', { kind: 'good' }), wallet: () => ui.toast('Code saved on your phone', { kind: 'good' }), box: () => { box = true; draw(); ui.settle($('#doit')); ui.toast('Box ordered. It arrives on Wed 30 December.', { kind: 'good' }); }, nobox: () => { box = false; draw(); ui.settle($('#doit')); ui.toast('No box will be sent'); }, renew: () => { old = false; draw(); ui.settle($('#doit')); ui.toast('New label, good until Mon 4 January', { kind: 'good' }); }, notyet: () => view('send') };
+  document.addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; DO[d](); if (!document.activeElement || document.activeElement === document.body) $('#doit button')?.focus(); }); $('.ways').addEventListener('ui:change', (e) => { how = e.detail.value; draw(); });
+  $('#posted').onclick = () => { const o = $$('#ck input').filter((i) => !i.checked); if (o.length && !$('#posted').dataset.sure) { $('#posted').dataset.sure = 1; $('#hand').textContent = `Not ticked yet: ${o.map((i) => i.parentNode.querySelector('span').firstChild.textContent.trim().toLowerCase()).join(', ')}. Did you do that too?`; $('#posted').textContent = 'Yes, all done and posted'; ui.settle($('#posted')); return ui.say($('#hand').textContent); } view('way'); };
+  $('#ck').onchange = () => { delete $('#posted').dataset.sure; $('#posted').textContent = 'I have posted it'; draw(); };
+  document.addEventListener('ui:state', () => { const s = ui.state; how = { 'counter-code': 'code', 'box-by-post': 'box' }[s] ?? 'print'; old = s === 'label-ran-out'; box = false; draw(); way(); view(s === 'posted' ? 'way' : 'send', false); });
+})();
+</script>
+</body>
+</html>

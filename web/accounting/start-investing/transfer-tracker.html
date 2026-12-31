@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transfer tracker, day by day</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+main { max-width: 920px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); box-sizing: border-box; }
+main > *, .two > * { min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; margin-top: var(--sp-6); }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.lead { color: var(--text-muted); margin-top: 4px; max-width: 62ch; text-wrap: pretty; }
+.foot { margin-top: var(--sp-8); }
+.gap { display: grid; gap: var(--sp-4); } .gap > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.done { display: grid; gap: var(--sp-3); justify-items: start; max-width: 560px; } .done > .ui-icon { width: 32px; height: 32px; color: var(--good); }
+.num { font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 760px) { main { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .two { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.mix { display: grid; gap: var(--sp-2); } .mix .ui-shares { height: 16px; }
+.figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-6); } .figs dt { color: var(--text-muted); }
+/* ---- this option ---- */
+.top { display: grid; gap: var(--sp-2); } .top .big { text-wrap: balance; }
+.days { margin: var(--sp-6) 0 0; } .days ol { display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); gap: 3px; } .days li { height: 28px; border-radius: 3px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); } .days .is-past { background: var(--text); box-shadow: none; } .days .is-today { background: var(--accent); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); } .days .is-late { background: var(--warn); box-shadow: none; }
+.days__x { position: relative; height: 24px; margin-top: 8px; } .days__x span { position: absolute; white-space: nowrap; } .days__x .is-t { color: var(--text); font-weight: var(--fw-strong); transform: translateX(-50%); }
+.ui-timeline { margin-top: var(--sp-3); }
+.hold { border-top: 1px solid var(--line); margin-top: var(--sp-3); } .hold li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 12px 0; border-bottom: 1px solid var(--line); } .hold small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+#al { margin-top: var(--sp-5); }
+@media (max-width: 760px) { .days ol { gap: 2px; } .days li { height: 22px; border-radius: 2px; } .days__x .is-e { display: none; } #al .ui-btn { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main id="m"></main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), D = ui.date, st = ui.state, esc = ui.escape;
+const M = (n) => ui.money(Math.round(n)).replace('.00', ''), PM = (n) => (n > 0 ? '+' : '') + M(n);
+const SUM = 20000;
+/* shares, bonds, cash in percent; an average year and a bad year in percent; years with a loss in 20; years to keep it; yearly cost */
+const MIX = [null, ['Very calm', 15, 45, 40, 3.4, -4, 1, 2], ['Calm', 30, 50, 20, 4.1, -9, 2, 3], ['Moderate', 45, 45, 10, 4.8, -14, 3, 4], ['Balanced', 60, 35, 5, 5.5, -20, 4, 5], ['Growth', 75, 22, 3, 6.1, -26, 5, 7], ['High growth', 88, 10, 2, 6.6, -32, 6, 9], ['All shares', 100, 0, 0, 7, -38, 6, 10]]
+  .map((m) => m && ({ name: m[0], parts: [['Shares', m[1], 's1'], ['Bonds', m[2], 's2'], ['Cash', m[3], 's0']].filter((p) => p[1]), avg: m[4], bad: m[5], lose: m[6], keep: m[7] }));
+const bar = (l) => `<div class="ui-shares" role="img" aria-label="${MIX[l].parts.map((p) => `${p[0]} ${p[1]}%`).join(', ')}">${MIX[l].parts.map((p) => `<span class="ui-${p[2]}" style="--v:${p[1]}"></span>`).join('')}</div>`;
+const legend = (l) => `<ul class="ui-legend">${MIX[l].parts.map((p) => `<li class="ui-${p[2]}">${p[0]} <b>${p[1]}%</b></li>`).join('')}</ul>`;
+/* the page after an answer: what happened, and one way on */
+function finish(icon, title, text, more) { $('m').innerHTML = `<div class="done" id="ok">${ui.icon(icon)}<h1 class="h1" tabindex="-1" id="ok-t">${title}</h1><p>${text}</p>${more || ''}</div>`; $('ok-t').focus(); ui.settle($('ok')); }
+/* ---- this option ---- */
+/* sent on Monday 21 December; day 1 is that day, day 25 is Thursday 14 January */
+const START = D.fromIso('2026-12-21'), day = (n) => D.addDays(START, n - 1), W = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+const HOLD = [['Global Shares Fund', '142 units', 9840], ['Local Shares ETF', '60 units', 4380], ['Harbour Bank shares', '120 shares', 3612], ['Cash', 'With the $2,204 from the Property Fund', 2768]];
+const S = {
+  default: { t: 'Arrives around Thursday 14 January', d: 'Northline is getting it ready. There is nothing for you to do.', at: 8, step: 2, in: 0 },
+  arriving: { t: '3 of 4 have arrived', d: 'The cash comes last, around Thursday 14 January.', at: 21, step: 3, in: 3 },
+  'needs-you': { t: 'Northline needs your signature', d: 'The transfer waits until you sign. Every day you wait makes it a day later.', at: 8, step: 1, in: 0, need: 1 },
+  late: { t: 'Four days late', d: 'It should have been here on Thursday 14 January. We called Northline this morning. They promise Thursday 21 January.', at: 29, step: 2, in: 0, late: 1 },
+  done: { t: 'All $20,600 is here', d: 'It took 24 days. You can buy and sell again.', at: 24, step: 5, in: 4 } };
+let c = { ...(S[st] || S.default) };
+const STEP = [['You asked us to move it', 1], ['Northline said yes', 3], ['Northline gets it ready', 8], ['Your investments arrive', 18], ['The cash arrives', 25]];
+function draw(by) { const LEN = c.len || 25, add = LEN - 25, n = Math.max(LEN, c.at), x = (k) => (k - .5) / n * 100;
+  const steps = STEP.map((s, i) => { const done = i < c.step, now = i === c.step; let text = s[0], when = W(day(s[1] + (i > 1 && !done ? add : 0))); if (now) when = i === 3 ? `${W(day(18))} to today` : c.late ? `Since ${W(day(8))}` : i === 2 ? `Now, until about ${W(day(18 + add))}` : 'Now'; else if (!done) when = c.late ? '' : `Around ${when}`; if (c.need && i === 1) { text = 'Northline checks your signature'; when = 'Waiting for you'; } if (st === 'done' && i === 4) when = W(day(24)); return `<li class="${done ? 'is-done' : now ? 'is-now' : 'is-next'}">${now ? `<b>${text}</b>` : `<span>${text}</span>`}<time>${when}</time></li>`; }).join('');
+  $('m').innerHTML = `<div class="top"><p class="quiet">Transfer from Northline Securities, ${M(20600)}</p><h1 class="big" tabindex="-1" id="t">${c.t}</h1><p>${c.d}</p></div>
+    ${c.need ? '<div class="acts" style="margin-top:16px"><button class="ui-btn ui-btn--primary ui-btn--lg" id="sign">Sign now</button></div>' : c.late ? '<div class="acts" style="margin-top:16px"><button class="ui-btn ui-btn--primary ui-btn--lg" id="call">Ask us to call you</button></div>' : ''}
+    ${st === 'done' ? '' : `<div class="days" role="img" aria-label="Day ${c.at} of about ${LEN}"><ol style="grid-template-columns:repeat(${n},minmax(0,1fr))">${Array.from({ length: n }, (_, i) => `<li class="${i + 1 === c.at ? 'is-today' : i + 1 > LEN ? 'is-late' : i + 1 < c.at ? 'is-past' : ''}"></li>`).join('')}</ol><div class="days__x quiet"><span style="left:0" class="is-e">${W(day(1))}</span><span class="is-t" style="left:clamp(62px, ${x(c.at)}%, calc(100% - 62px))">Day ${c.at} of about ${LEN}</span>${c.at < 20 ? `<span style="right:0">${W(day(LEN))}</span>` : ''}</div></div>`}
+    <div class="two"><section><h2 class="h2">Step by step</h2><ol class="ui-timeline">${steps}</ol></section><section><h2 class="h2">${st === 'done' ? 'What has moved' : 'What is moving'}</h2><ul class="hold">${HOLD.map((h, i) => `<li><span>${h[0]}<small>${h[1]}</small></span><span class="num" style="text-align:right">${M(h[2])}<small>${i < c.in ? '<span class="ui-status ui-status--done">Here</span>' : c.step > 2 ? '<span class="ui-status ui-status--part">On its way</span>' : '<span class="ui-status">At Northline</span>'}</small></span></li>`).join('')}</ul>${st === 'done' ? '' : '<p class="quiet" style="margin-top:12px">You cannot buy or sell these until they are here.</p>'}</section></div>`;
+  if (by) { $('t').focus(); ui.settle($('m')); }
+  $('sign')?.addEventListener('click', () => ui.open('sg')); $('call')?.addEventListener('click', (e) => { const b = e.currentTarget; if (b.getAttribute('aria-disabled')) return; b.className = 'ui-btn ui-btn--lg ui-btn--done'; b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${ui.icon('check')}We call you today before 5 pm`; }); }
+document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sheet" id="sg"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Sign for Northline</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div><form id="sf" novalidate style="display:contents"><div class="ui-dialog__body gap"><p>I ask Northline Securities to move everything in account 40718826 and then close it.</p><div class="ui-field"><label class="ui-label" for="sn">Your full name, as your signature</label><input class="ui-input" id="sn" autocomplete="name" autofocus aria-describedby="sn-e"><p class="ui-error" id="sn-e" hidden>Write your name as on the account: Priya Raghunathan</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary">Sign</button></div></form></dialog>`);
+$('sf').addEventListener('submit', (e) => { e.preventDefault(); if ($('sn').value.trim().toLowerCase() !== 'priya raghunathan') { $('sn-e').hidden = false; $('sn').setAttribute('aria-invalid', 'true'); return $('sn').focus(); } ui.close('sg'); c = { ...S.default, len: 29, t: 'Signed. Arrives around Monday 18 January', d: 'Northline has your signature. There is nothing more for you to do.' }; setTimeout(() => draw(true), 30); });
+$('sn').addEventListener('input', () => { $('sn-e').hidden = true; $('sn').removeAttribute('aria-invalid'); });
+draw();
+</script>
+</body>
+</html>

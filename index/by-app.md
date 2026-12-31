@@ -11,22 +11,22 @@ For somebody starting a product. These types have options made for that kind of 
 ## Accounting: invoices, bills, bank, reports
 
 - Screens: approvals, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, pay-runs, automation-runs, stock-dashboards
-- Parts: invoice-editors, bank-reconciliation, financial-reports, chart-of-accounts, tax-returns, expense-logs, closing-the-books, correct-transactions
+- Parts: invoice-editors, bank-reconciliation, chart-of-accounts, tax-returns, closing-the-books, correct-transactions, recurring-journals, supplier-returns
 
 ## CRM: contacts, deals, quotes
 
 - Screens: customer-profiles, support-inboxes, report-library-pages, quotes, customer-lists, crm-screen, review-management, automation-runs
-- Parts: pipelines, campaigns, funnel-retention-charts, lead-handling, sales-targets, customer-paths, call-centre, complaints-and-warranty
+- Parts: pipelines, campaigns, lead-handling, sales-targets, call-centre, target-accounts, tenders, patient-and-business-referrals
 
 ## Help desk: inbox, tickets, help centre
 
 - Screens: help-centres, customer-profiles, support-inboxes, team-wiki-pages, help-desk-screen, content-screen, forum-home-pages, community-groups
-- Parts: kanban, ai-answers, returns-refunds, automation-builders, content-moderation, call-centre, complaints-and-warranty, on-call-schedules
+- Parts: kanban, ai-answers, returns-refunds, content-moderation, call-centre, complaints-and-warranty, on-call-schedules, repair-bookings
 
 ## Projects: tasks, boards, plans
 
 - Screens: app-home-pages, task-lists, project-home-pages, approvals, quotes, projects-screen, template-gallery-pages, discussion-pages
-- Parts: gantt, project-settings, hours-reports, job-sheets, sales-targets, linked-tasks, prioritise-ideas, job-costing
+- Parts: gantt, project-settings, hours-reports, job-sheets, sales-targets, prioritise-ideas, job-costing, project-responsibilities
 
 ## Booking: appointments, reservations, calendars
 
@@ -36,21 +36,21 @@ For somebody starting a product. These types have options made for that kind of 
 ## Banking: accounts, payments, cards
 
 - Screens: faq-pages, contact-pages, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, rewards-referrals, selling-forms
-- Parts: company-cards, send-money, savings-goals, expense-logs, scheduled-payments, virtual-cards, account-top-ups, bank-card-help
+- Parts: company-cards, send-money, savings-goals, scheduled-payments, virtual-cards, account-top-ups, bank-card-help, start-investing
 
 ## HR: staff, leave, rosters, pay
 
 - Screens: team-wiki-pages, pay-runs, hiring, hr-screen, job-board-pages, course-home-pages, candidate-pages, attendance
-- Parts: change-history, leave, rosters, performance-reviews, staff-news, quizzes, course-builders, staff-recognition
+- Parts: change-history, leave, performance-reviews, staff-news, quizzes, course-builders, staff-recognition, staff-training
 
 ## Analytics: reports, charts, metrics
 
 - Screens: dashboards, dashboard-designs, docs-pages, analytics-report-pages, report-library-pages, analytics-screen, template-gallery-pages, social-dashboards
-- Parts: data-tables, share-dialogs, pipelines, funnel-retention-charts, live-charts, session-replays, customer-paths, dashboard-filters
+- Parts: data-tables, share-dialogs, pipelines, funnel-retention-charts, session-replays, customer-paths, dashboard-filters, ad-spending
 
 ## Content: articles, pages, media
 
-- Screens: content-screen, page-builders, site-settings, draft-previews, streaming-homes, quiz-and-campaign-pages, music-libraries, book-pages
+- Screens: content-screen, page-builders, site-settings, draft-previews, streaming-homes, music-libraries, journals, encyclopedia-pages
 - Parts: text-editors, share-dialogs, content-moderation, image-editors, media-players, design-editors, rulers-and-guides, meal-planners
 
 ## Health: patients, records, appointments
@@ -60,13 +60,13 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Education: courses, lessons, students
 
-- Screens: social-feeds, event-pages, page-builders, hiring, education-screen, course-home-pages, forum-home-pages, lesson-pages
-- Parts: text-editors, share-dialogs, content-moderation, campaigns, media-players, quizzes, door-check-in, student-records
+- Screens: social-feeds, event-pages, page-builders, hiring, education-screen, course-home-pages, lesson-pages, encyclopedia-pages
+- Parts: share-dialogs, content-moderation, campaigns, media-players, quizzes, door-check-in, student-records, parent-portals
 
 ## Property: listings, tenants, viewings
 
 - Screens: project-home-pages, quotes, saved-items-pages, client-portal-pages, map-search-pages, listing-detail-pages, review-management, property-screen
-- Parts: getting-paid, bills-expenses, map-parts, inspections, job-sheets, model-and-plan-viewers, place-facts-and-photos, price-history-and-advice
+- Parts: getting-paid, bills-expenses, inspections, job-sheets, model-and-plan-viewers, place-facts-and-photos, price-history-and-advice, equipment-service-plans
 
 ## Logistics: shipments, routes, warehouse
 

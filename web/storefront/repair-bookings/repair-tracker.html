@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track the repair</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+main { max-width: 1120px; margin-inline: auto; padding: 32px 32px 72px; } main *, dialog * { min-width: 0; }
+h1 { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.014em; text-wrap: balance; } h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+h2, legend { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 4px; color: var(--text-muted); max-width: 62ch; text-wrap: pretty; } .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: 16px; } .stack > .ui-btn { justify-self: start; } .acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { main { padding: 20px 16px 48px; } }
+.pic { display: block; width: 100%; height: auto; } .two { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 32px 64px; align-items: start; } .price { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: var(--fw-medium); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+/* This option */
+main { max-width: 960px; } .two { margin-top: 28px; } @media (min-width: 861px) { .two { grid-template-columns: minmax(0, 1.4fr) minmax(260px, 1fr); } } h1 { font-size: 28px; line-height: 36px; } .askbox { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px; display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 20px 24px; align-items: center; margin-top: 20px; } .askbox .cost { display: grid; gap: 2px; margin: 10px 0 16px; } .bat { width: 100%; height: auto; } .bat text { font: 600 22px var(--font-ui); fill: var(--text); } .code { font-size: 48px; line-height: 56px; font-weight: var(--fw-strong); letter-spacing: .08em; font-variant-numeric: tabular-nums; } .pickup { display: flex; flex-wrap: wrap; gap: 16px 48px; margin-top: 20px; } .side { display: grid; gap: 14px; }
+@media (max-width: 640px) { .askbox { grid-template-columns: minmax(0, 1fr); padding: 16px; } .bat { max-width: 160px; } h1 { font-size: 24px; line-height: 32px; } .askbox .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="q">Repair R-20418, Norden 14</p><h1 tabindex="-1" id="h"></h1><p class="lead" id="l"></p><div id="act"></div>
+  <div class="two"><ol class="ui-timeline" id="tl"></ol><aside class="side"><dl class="ui-totals" id="cost"></dl><p class="q" id="note"></p><div class="acts"><button class="ui-btn" id="ask"><i data-ui-icon="chat"></i>Ask the shop</button></div></aside></div>
+</main>
+<dialog class="ui-dialog" id="msgd" data-ui-strict aria-labelledby="mt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mt">Ask about this repair</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="msg">Your question to Elif, who repairs your phone</label><textarea class="ui-textarea" id="msg" rows="3"></textarea><p class="ui-help">Answers within an hour while the shop is open, until 6 pm.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="send">Send</button></div></dialog>
+<script>
+(() => {
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], E = ui.escape, M0 = (n) => ui.money(n).replace('.00', '');
+/** Shows one view and hides its neighbours. With focus, the heading is read out and the new buttons rest for half a second. */
+const view = (name, focus = true) => { $$('[data-view]').forEach((v) => { v.hidden = v.dataset.view !== name; }); if (!focus) return; const v = $(`[data-view="${name}"]`); scrollTo(0, 0); $('h1', v)?.focus({ preventScroll: true }); ui.settle(v); };
+
+  let st = 'default', battery = null;
+  const BAT = '<svg class="bat" viewBox="0 0 200 100" role="img" aria-label="The battery holds 71 percent of what it held when new"><rect x="4" y="14" width="176" height="72" rx="12" fill="none" stroke="currentColor" stroke-width="4"/><path d="M190 38v24" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><rect x="14" y="24" width="111" height="52" rx="5" fill="color-mix(in oklab, var(--warn) 45%, var(--surface))"/><text x="70" y="58" text-anchor="middle">71%</text></svg>';
+  const S = {
+    default: ['Your phone is ready tomorrow from 4:30 pm', 'Elif is putting the new screen in.', [['is-done', 'You brought it in', 'Today, 10:05 am'], ['is-done', 'Checked: screen broken, the rest works', 'Today, 11:20 am'], ['is-now', 'New screen goes in', 'Now'], ['is-next', 'Tested and cleaned', 'Tomorrow morning'], ['is-next', 'Ready to pick up', 'Tomorrow from 4:30 pm']]],
+    'needs-answer': ['Shall we change the battery too?', 'Your phone is open right now. We go on with the screen in any case.', [['is-done', 'You brought it in', 'Today, 10:05 am'], ['is-done', 'Checked: the battery is weak as well', 'Today, 11:20 am'], ['is-now', 'We need your answer about the battery', 'By 5:00 pm today'], ['is-next', 'New screen goes in', 'Tomorrow morning'], ['is-next', 'Ready to pick up', 'Tomorrow from 4:30 pm']]],
+    ready: ['Your phone is ready', 'Show this number at the counter and bring some ID.', [['is-done', 'You brought it in', 'Mon 28 Dec'], ['is-done', 'New screen went in', 'Tue 29 Dec, 9:40 am'], ['is-done', 'Tested: touch, cameras, sound, charging', 'Tue 29 Dec, 1:15 pm'], ['is-now', 'Ready to pick up', 'Until Tue 26 Jan']]],
+    late: ['It takes two days longer: Thu 31 December', 'The screen we were sent had a fault. A new one arrives on Wednesday.', [['is-done', 'You brought it in', 'Today, 10:05 am'], ['is-done', 'Checked: screen broken, the rest works', 'Today, 11:20 am'], ['is-now', 'Waiting for the new screen', 'Wed 30 Dec'], ['is-next', 'Ready to pick up', 'Thu 31 Dec from 2:00 pm, not tomorrow']]],
+    'cannot-fix': ['We could not repair it. You pay nothing.', 'Water has damaged the main board, and there is no part for it.', [['is-done', 'You brought it in', 'Mon 28 Dec'], ['is-done', 'Checked twice, by Elif and Marlow', 'Tue 29 Dec'], ['is-now', 'You decide what happens to it', 'By Tue 12 Jan']]] };
+  function draw() {
+    const [h, l, t] = S[st], done = st === 'needs-answer' && battery !== null; $('#h').textContent = done ? 'Your phone is ready tomorrow from 4:30 pm' : h; $('#l').textContent = done ? (battery ? 'It gets a new screen and a new battery.' : 'It gets a new screen. The battery stays as it is.') : l;
+    $('#tl').innerHTML = (done ? [t[0], t[1], ['is-done', battery ? 'You said yes to the battery' : 'You said no to the battery', 'Just now'], ['is-now', battery ? 'New screen and battery go in' : t[3][1], 'Tomorrow morning'], t[4]] : t).map(([c, a, b]) => `<li class="${c}">${c === 'is-now' ? `<b>${a}</b>` : `<span>${a}</span>`}<time>${b}</time></li>`).join('');
+    const none = st === 'cannot-fix', b = battery === true; $('#cost').innerHTML = none ? '<dt>Check</dt><dd>0.00</dd><div class="ui-totals__sum"><dt>To pay</dt><dd>$0.00</dd></div>' : `<dt>New screen</dt><dd>189.00</dd>${b ? '<dt>New battery</dt><dd>69.00</dd>' : ''}${st === 'late' ? '<dt>Sorry for the wait</dt><dd>−20.00</dd>' : ''}<div class="ui-totals__sum"><dt>To pay</dt><dd>$${189 + (b ? 69 : 0) - (st === 'late' ? 20 : 0)}.00</dd></div>`; $('#note').textContent = none ? '' : 'You pay when you pick it up. 12 months guarantee.';
+    $('#act').innerHTML = st === 'needs-answer' && !done ? `<div class="askbox">${BAT}<div><p>Your battery holds 71% of what it did when new. That is why it runs down by the afternoon.</p><p class="cost"><span class="big">$69 more</span><span class="q">$20 less than on its own, because the phone is open. Same pick-up time.</span></p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="yes">Yes, change it for $69</button><button class="ui-btn ui-btn--lg" data-do="no">No, only the screen</button></div></div></div>` : st === 'ready' ? '<div class="pickup"><div><p class="q">Your number</p><p class="code">418</p></div><div><p class="q">Where</p><p class="ui-strong">212 Sydney Road, Brunswick</p><p>Open today until 6 pm, tomorrow from 9 am</p></div></div><div class="acts" style="margin-top:16px"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="pay">Pay $189 now</button><button class="ui-btn ui-btn--lg" data-do="map">Directions</button></div>' : st === 'late' ? '<div class="acts" style="margin-top:16px"><button class="ui-btn ui-btn--lg" data-do="lend">Borrow a phone until then, free</button><button class="ui-btn ui-btn--lg" data-do="stop">Take mine back unrepaired</button></div>' : none ? '<div class="acts" style="margin-top:16px"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="data">Save my photos first, free</button><button class="ui-btn ui-btn--lg" data-do="back">Give it back to me</button><button class="ui-btn ui-btn--lg" data-do="bin">Wipe and recycle it</button></div>' : '';
+  }
+  const say = (t, undo) => ui.toast(t, { kind: 'good', ...(undo ? { action: 'Undo', onAction: undo, ms: 10000 } : {}) });
+  $('#act').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b || b.getAttribute('aria-disabled')) return; const d = b.dataset.do;
+    if (d === 'yes' || d === 'no') { battery = d === 'yes'; draw(); $('#h').focus(); return say(battery ? 'Yes sent. Elif orders nothing, the battery is here.' : 'No sent. We only change the screen.', () => { battery = null; draw(); }); }
+    if (d === 'map') return ui.toast('Your map opens here'); const T = { pay: ['Paid $189', 'Paid. The receipt is in your email.'], lend: ['Phone put aside for you', 'A phone is waiting for you at the counter'], stop: ['We stop. Pick it up today', 'Repair stopped. Nothing to pay.'], data: ['We save your photos', 'Elif copies your photos. You get a link by tomorrow.'], back: ['Ready for you from 4 pm', 'You can pick it up from 4 pm'], bin: ['We wipe and recycle it', 'You get a note by email when it is wiped'] }[d];
+    const keep = $('#act').innerHTML; b.closest('.acts').innerHTML = `<p class="ui-status ui-status--done ui-status--good" tabindex="-1">${T[0]}</p>`; $('#act .ui-status').focus(); if (d === 'pay') { $('#cost .ui-totals__sum').innerHTML = '<dt>Paid</dt><dd>$189.00</dd>'; $('#note').textContent = '12 months guarantee.'; } say(T[1], d === 'pay' ? null : () => { $('#act').innerHTML = keep; }); });
+  $('#ask').onclick = (e) => ui.open('msgd', e.currentTarget); $('#msgd').addEventListener('close', () => { if ($('#msgd').returnValue === 'send' && $('#msg').value.trim()) { $('#msg').value = ''; say('Sent to Elif. The answer comes by text message.'); } });
+  document.addEventListener('ui:state', () => { st = S[ui.state] ? ui.state : 'default'; battery = null; draw(); });
+})();
+</script>
+</body>
+</html>

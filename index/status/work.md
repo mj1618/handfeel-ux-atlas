@@ -257,7 +257,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Velocity chart `velocity-chart` | component | 28 | built | `sales-targets` | 1 of 4 | Planned against finished work in the last periods |
 | Approve from an e-mail `approve-from-an-e-mail` | component | 27 | reviewed | `transactional-emails` | 1 of 1 | Approves or refuses from inside the mail |
 | Event organiser page `event-organiser-page` | page | 27 | mapped |  | 0 of 2 | One host with coming and past events, to follow |
-| Fixture list `fixture-list` | component | 27 | mapped |  | 0 of 4 | Games by date with teams, place and result |
+| Fixture list `fixture-list` | component | 27 | built | `sports-fixtures` | 3 of 5 | Games by date with teams, place and result |
 | Go or no-go review `go-no-go` | screen | 27 | mapped |  | 1 of 3 | All checks must be yes before the next stage starts |
 | Turn a message into a task `message-to-task` | flow | 27 | built | `task-project-creation` | 1 of 2 | An e-mail, chat line or comment becomes a task with a link back |
 | Online programme `online-programme` | page | 27 | reviewed | `course-home-pages` | 1 of 5 | Steps over some weeks, opened day by day, with others |
@@ -265,14 +265,14 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Personal goal `personal-goal` | component | 27 | mapped |  | 0 of 3 | Set an aim, see progress and lower it without shame |
 | Baseline compare `plan-baseline` | component | 27 | mapped |  | 0 of 2 | The first plan behind the present one, to see what moved |
 | Schedule an accepted job `quote-to-schedule` | flow | 27 | built | `team-schedulers` | 1 of 1 | An accepted quote becomes a job with people and days |
-| Responsibility chart `raci-chart` | component | 27 | mapped |  | 0 of 2 | Who does, decides, advises and hears, by task |
-| Risks, issues and decisions log `raid-log` | screen | 27 | mapped |  | 0 of 2 | One place for what may go wrong, what did, and what was decided |
+| Responsibility chart `raci-chart` | component | 27 | built | `project-responsibilities` | 2 of 3 | Who does, decides, advises and hears, by task |
+| Risks, issues and decisions log `raid-log` | screen | 27 | built | `project-responsibilities` | 2 of 2 | One place for what may go wrong, what did, and what was decided |
 | Request board for a service team `request-tracker` | screen | 27 | reviewed | `kanban` | 1 of 2 | Requests from asked to delivered, seen by both sides |
 | Order in which rules apply `rule-priority` | element | 27 | mapped |  | 0 of 3 | Decide which rule goes first when several fit at once |
 | Save the date `save-the-date` | page | 27 | mapped |  | 0 of 2 | Early notice of a date before the real invitation |
 | Several services in one visit `several-services-in-one-visit` | flow | 27 | mapped |  | 0 of 0 | Treatments one after another with people |
 | Visit packs and credits `visit-packs-and-credits` | component | 27 | mapped |  | 0 of 0 | Prepaid visits, what is left and until when |
-| Work breakdown structure `work-breakdown` | component | 27 | mapped |  | 1 of 2 | Splits a project into parts, down to tasks |
+| Work breakdown structure `work-breakdown` | component | 27 | built | `project-responsibilities` | 2 of 2 | Splits a project into parts, down to tasks |
 | Hold an appointment aside `appointment-pinboard` | component | 26 | mapped |  | 0 of 2 | Park an appointment while you look for a new time in another week |
 | Construction schedule `construction-schedule` | screen | 26 | built | `gantt` | 1 of 2 | Linked activities with critical path, baseline and trades |
 | Copy to several places `copy-to-several-places` | element | 26 | mapped |  | 0 of 1 | While making something, tick other classes, projects or lists that should get a copy too |
@@ -285,7 +285,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Table seating plan `seating-plan` | component | 26 | mapped |  | 0 of 3 | Place guests at tables with who should or should not sit together |
 | Second time zone beside the hours `second-time-zone-column` | component | 26 | mapped |  | 0 of 3 | Shows the hours of another place next to your own in a day or week |
 | Deputy for my tasks while away `task-deputy-while-away` | flow | 26 | mapped |  | 0 of 3 | New and open tasks go to a colleague between two dates, in a list of their own |
-| Who can play `team-availability` | component | 26 | mapped |  | 0 of 3 | Yes, no or maybe for each game, with a count |
+| Who can play `team-availability` | component | 26 | built | `sports-fixtures` | 3 of 3 | Yes, no or maybe for each game, with a count |
 | Import a calendar file `calendar-import` | flow | 25 | mapped |  | 0 of 3 | Bring events from a file or another app and check doubles |
 | Garage job board `garage-job-board` | screen | 25 | reviewed | `kanban` | 1 of 2 | Cars as cards from drop-off to ready |
 | Days left to a legal deadline `legal-deadline` | component | 25 | built | `countdowns` | 1 of 2 | Counts working days to a date set by law, with pauses |

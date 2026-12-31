@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remind players who have not answered</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 680px; margin: 0 auto; padding: 24px 24px 64px; } .crest { flex: none; display: block; }
+  .g { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; color: var(--text-muted); } h1 { margin: 0; font-size: var(--fs-32); line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
+  .fill { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; margin: 20px 0 8px; } .fill i { height: 12px; border-radius: 3px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-press); } .fill i.on { background: var(--text); box-shadow: none; } .fill i.new { background: var(--good); box-shadow: none; } .sum { margin: 0 0 28px; }
+  .p { display: flex; align-items: center; gap: 12px; min-height: 60px; border-top: 1px solid var(--line); } label.p { cursor: pointer; } .p .ui-two { flex: 1; min-width: 0; } .p__e { font-size: var(--fs-14); text-align: right; } .p__e .ui-badge { font-size: var(--fs-13); }
+  .msg { margin: 20px 0 0; } .msg textarea { min-height: 84px; } .send { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 16px; }
+  h2 { margin: 36px 0 8px; font-size: var(--fs-16); } .auto { display: flex; align-items: center; gap: 12px; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line-press); } .auto .ui-two { flex: 1; }
+  @media (max-width: 640px) { main { padding: 16px 16px 40px; } h1 { font-size: 26px; } .send .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="g" id="g"></p><h1 id="h"></h1>
+  <div class="fill" id="fill" aria-hidden="true"></div><p class="sum" id="sum"></p>
+  <form id="f"><div id="list" role="group" aria-label="Players without an answer"></div>
+    <div id="write"><div class="ui-field msg"><label class="ui-label" for="m">Message</label><textarea class="ui-textarea" id="m"></textarea><p class="ui-help">Each player can answer in the message with Yes, Maybe or No.</p></div>
+    <div class="send"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div></div></form>
+  <section id="more" hidden><h2>Ask somebody from the second team</h2><div id="res"></div></section>
+  <label class="auto" id="auto"><span class="ui-two ui-two--wrap"><span>Remind again by itself</span><small>Thursday 7 January, 6 pm, only those still missing</small></span><input class="ui-switch" type="checkbox" role="switch" id="sw" checked></label>
+</main>
+<script>
+(() => {
+    /* One league of eight teams, 14 rounds, and the players of our team. */
+  const D = ui.date, today = D.iso(D.today()), $ = (id) => document.getElementById(id), esc = ui.escape;
+  const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const at = (iso) => D.fromIso(iso), short = (iso) => `${DAY[at(iso).getDay()].slice(0, 3)} ${+iso.slice(8)} ${MONTH[iso.slice(5, 7) - 1].slice(0, 3)}`, long = (iso) => `${DAY[at(iso).getDay()]} ${+iso.slice(8)} ${MONTH[iso.slice(5, 7) - 1]}`;
+  const TEAMS = { har: ['Harbour United', 'Harbour Park, field 2', 1, 0], nor: ['Northgate Rovers', 'Northgate Oval', 5, 1], mil: ['Millbrook Athletic', 'Mill Lane Reserve', 3, 2], eas: ['Eastfield Town', 'Eastfield Sports Ground', 2, 0], kin: ['Kingsway Rangers', 'Kingsway Recreation Centre', 4, 1], wes: ['Westbrook City', 'Westbrook Stadium, field 1', 6, 2], par: ['Parkside Albion', 'Parkside, east gate', 1, 1], stm: ['St Mary’s Old Scholars', 'St Mary’s College, back field', 5, 0] };
+  const name = (t) => TEAMS[t][0], US = 'har';
+  /* A small shield in the team's colour: plain, halved or with a band. */
+  const crest = (t, s = 24) => { const [, , c, k] = TEAMS[t], id = 'M12 1.500 21 4.500V12c0 5.500-4 9-9 10.700C7 21 3 17.500 3 12V4.500Z'; return `<svg class="crest" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="${id}" fill="var(--c${c})"/>${k === 1 ? '<path d="M12 1.500 21 4.500V12c0 5.500-4 9-9 10.700Z" fill="var(--surface)" opacity=".55"/>' : k === 2 ? '<path d="M3 8.500h18v5H3Z" fill="var(--surface)" opacity=".7"/>' : ''}<path d="${id}" fill="none" stroke="var(--text)" stroke-opacity=".25"/></svg>`; };
+  const DATES = ['2026-10-31', '2026-11-07', '2026-11-14', '2026-11-21', '2026-11-28', '2026-12-05', '2026-12-12', '2026-12-19', '2027-01-09', '2027-01-16', '2027-01-23', '2027-01-30', '2027-02-06', '2027-02-13'];
+  const TIMES = ['10:00 am', '12:00 pm', '2:00 pm', '4:00 pm'], GOALS = [[2, 1, 0, 0, 1, 3, 2, 2], [1, 1, 3, 1, 0, 2, 1, 0], [2, 0, 1, 1, 2, 3, 0, 1], [0, 1, 2, 2, 4, 1, 1, 0], [3, 1, 0, 2, 1, 1, 2, 0], [1, 2, 1, 0, 2, 2, 0, 3], [2, 2, 0, 1, 3, 0, 1, 1], [1, 0, 2, 1, 0, 0, 5, 2]];
+  const GAMES = (() => { const ids = ['har', 'eas', 'nor', 'mil', 'kin', 'wes', 'par', 'stm'], out = []; for (let r = 0; r < 14; r++) { const rest = ids.slice(1), k = r % 7, rot = [...rest.slice(k), ...rest.slice(0, k)], c = ['har', ...rot]; for (let i = 0; i < 4; i++) { let h = c[i], a = c[7 - i]; if ((r % 2 === 1) === (i === 0 || i === 2)) [h, a] = [a, h]; if (r >= 7) { const f = out.find((g) => g.r === r - 6 && [g.h, g.a].includes(c[i]) && [g.h, g.a].includes(c[7 - i])); [h, a] = [f.a, f.h]; } const G = GOALS[r]; out.push({ r: r + 1, id: `r${r + 1}-${i}`, day: DATES[r], time: TIMES[(i + r) % 4], h, a, comp: 'League', score: G ? [G[i * 2], G[i * 2 + 1]] : null }); } } return out; })();
+  const SQUAD = [['Asha Bennett', 'Goalkeeper', 'yynyy'], ['Tess Moreau', 'Goalkeeper', 'ymn..'], ['Priya Nair', 'Defence', 'yyyy.'], ['Imogen Kerr', 'Defence', 'yyy..'], ['Hannah Osei', 'Defence', '.ym..'], ['Lucia Ferraro', 'Defence', 'ynyy.'], ['Mei Tanaka', 'Defence', 'yy...'], ['Zoe Whitlam', 'Midfield', '.....'], ['Rosa Delgado', 'Midfield', 'yyyyy'], ['Freya Lindqvist', 'Midfield', '.my..'], ['Amara Obi', 'Midfield', 'yyyy.'], ['Claire Dunstan-Whitehead', 'Midfield', 'my...'], ['Nadia Rahman', 'Attack', 'yyyn.'], ['Ellie Park', 'Attack', '.....'], ['Georgia Vella', 'Attack', 'nyy..']].map(([n, pos, a], i) => ({ n, pos, a: [...a], c: i % 6 + 1, i: n.split(' ').map((w) => w[0]).slice(0, 2).join('') }));
+  const NEED = 11, MINE = GAMES.filter((g) => g.h === US || g.a === US).filter((g) => !g.score).slice(0, 5), foe = (g) => (g.h === US ? g.a : g.h), home = (g) => g.h === US, face = (p, m = 'ui-avatar--sm') => `<span class="ui-avatar ${m} ui-avatar--${p.c}" aria-hidden="true">${p.i}</span>`;
+  const G = MINE[0], NOTE = { 'Hannah Osei': 'Usually answers the same day', 'Zoe Whitlam': 'Reminded yesterday', 'Freya Lindqvist': 'Has not seen it yet', 'Ellie Park': 'Did not answer for the last 3 games' };
+  const RES = [['Ada Quinn', 'Defence, played twice this season'], ['Bea Lunt', 'Midfield, free on 9 January'], ['Tia Moss', 'Attack, free on 9 January']];
+  let squad, pick, sent, fresh, asked, timers = [];
+  const y = () => squad.filter((p) => p.a[0] === 'y').length + asked.filter((a) => a.ok).length, open = () => squad.filter((p) => p.a[0] === '.'), first = (p) => p.n.split(' ')[0];
+  const face1 = (p) => face(p, ''), num = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+  function draw() { const o = open(), have = y(), short_ = NEED - have; $('g').innerHTML = `${crest(foe(G))}<span>${short(G.day)}, ${home(G) ? 'home to' : 'away at'} ${name(foe(G))}</span>`;
+    $('h').textContent = short_ <= 0 ? `You have a team: ${have} can play` : o.length ? `${o.length === squad.length ? 'Nobody has' : `${o.length} ${o.length > 1 ? 'players have' : 'player has'} not`} answered` : `Everybody answered, you are ${short_} short`;
+    $('fill').innerHTML = Array.from({ length: NEED }, (_, i) => `<i class="${i < have ? (i >= have - fresh ? 'new' : 'on') : ''}"></i>`).join(''); $('sum').innerHTML = `<b>${have} can play</b>${short_ > 0 ? `, you need ${short_} more` : ''}`;
+    const l = squad.filter((p) => o.includes(p) || sent.has(p)); $('list').innerHTML = l.map((p) => { const done = p.a[0] !== '.', w = sent.has(p); return `<${w ? 'div' : 'label'} class="p">${w ? '' : `<input class="ui-check ui-check--lg" type="checkbox" data-p="${squad.indexOf(p)}" ${pick.has(p) ? 'checked' : ''}>`}${face1(p)}<span class="ui-two ui-two--wrap"><span>${p.n}</span><small>${done ? p.pos : w ? 'Reminded just now' : `${p.pos}. ${NOTE[p.n] || 'Asked on Saturday'}`}</small></span><span class="p__e">${done ? `<span class="ui-badge ${p.a[0] === 'y' ? 'ui-badge--good' : ''}">${{ y: 'Yes', n: 'No', m: 'Maybe' }[p.a[0]]}</span>` : w ? '<span class="ui-muted">Waiting</span>' : ''}</span></${w ? 'div' : 'label'}>`; }).join('');
+    $('list').hidden = !l.length; go(); $('auto').hidden = !o.length; const came = [...sent].some((p) => p.a[0] !== '.');
+    $('more').hidden = short_ <= 0 || o.length > 0 && !came && !asked.length; $('res').innerHTML = RES.map(([n, d], i) => { const a = asked.find((x) => x.i === i); return `<div class="p"><span class="ui-avatar ui-avatar--${i + 2}" aria-hidden="true">${n.split(' ').map((w) => w[0]).join('')}</span><span class="ui-two ui-two--wrap"><span>${n}</span><small>${d}</small></span>${a ? (a.ok ? '<span class="ui-badge ui-badge--good">Yes</span>' : '<span class="ui-muted">Asked</span>') : `<button class="ui-btn" type="button" data-ask="${i}" aria-label="Ask ${n}">Ask</button>`}</div>`; }).join(''); }
+  const go = () => { const k = pick.size; $('write').hidden = !open().some((p) => !sent.has(p)) || (!k && sent.size > 0); $('go').textContent = k ? `Remind ${k} ${k > 1 ? 'players' : 'player'}` : 'Choose a player'; $('go').setAttribute('aria-disabled', !k); };
+  const answer = (n, v, ms) => timers.push(setTimeout(() => { const p = squad.find((x) => x.n === n); if (!p || !sent.has(p) || p.a[0] !== '.') return; p.a[0] = v; if (v === 'y') fresh++; draw(); ui.say(`${p.n}: ${{ y: 'yes', n: 'no', m: 'maybe' }[v]}`); }, ms));
+  $('list').addEventListener('change', (e) => { const p = squad[e.target.dataset.p]; e.target.checked ? pick.add(p) : pick.delete(p); go(); });
+  $('f').onsubmit = (e) => { e.preventDefault(); if (!pick.size) return; if (!$('m').value.trim()) { $('m').focus(); return; } const k = pick.size; pick.forEach((p) => sent.add(p)); pick = new Set(); draw(); ui.toast(`${k} ${k > 1 ? 'players' : 'player'} reminded`, { kind: 'good' }); $('h').tabIndex = -1; $('h').focus({ preventScroll: true }); answer('Hannah Osei', 'y', 2500); answer('Zoe Whitlam', 'n', 5000); answer('Freya Lindqvist', 'n', 7500); };
+  $('res').addEventListener('click', (e) => { const b = e.target.closest('[data-ask]'); if (!b) return; const a = { i: +b.dataset.ask }; asked.push(a); draw(); ui.toast(`${RES[a.i][0]} asked`); ($('res').querySelector('button') || $('h')).focus({ preventScroll: true }); timers.push(setTimeout(() => { a.ok = true; fresh++; draw(); ui.say(`${RES[a.i][0]}: yes`); }, 2500)); });
+  $('sw').onchange = () => ui.say($('sw').checked ? 'On' : 'Off');
+  document.addEventListener('ui:state', () => { const s = ui.state; timers.forEach(clearTimeout); timers = []; squad = SQUAD.map((p) => ({ ...p, a: [...p.a] })); sent = new Set(); asked = []; fresh = 0; const set = (n, v) => { const p = squad.find((x) => x.n === n); p.a[0] = v; sent.add(p); };
+    if (s === 'nobody-answered') squad.forEach((p) => { p.a[0] = '.'; }); if (s === 'reminded') open().forEach((p) => sent.add(p)); if (s === 'still-short') { set('Hannah Osei', 'y'); set('Zoe Whitlam', 'n'); set('Freya Lindqvist', 'n'); sent.add(squad[13]); fresh = 1; } if (s === 'enough') { set('Hannah Osei', 'y'); set('Zoe Whitlam', 'y'); set('Freya Lindqvist', 'n'); set('Ellie Park', 'm'); fresh = 2; }
+    pick = new Set(open().filter((p) => !sent.has(p) && p.n !== 'Zoe Whitlam')); if (s === 'nobody-answered') pick = new Set(squad); $('m').value = `Can you play on ${long(G.day)}, ${G.time}, ${home(G) ? 'home to' : 'at'} ${name(foe(G))}? We are still two short.`; if (s === 'nobody-answered') $('m').value = `Can you play on ${long(G.day)}, ${G.time}, ${home(G) ? 'home to' : 'at'} ${name(foe(G))}?`; draw(); });
+})();
+</script>
+</body>
+</html>

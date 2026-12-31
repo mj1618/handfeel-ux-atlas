@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training request with approval</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+main { max-width: 1120px; margin-inline: auto; padding: 32px 32px 72px; } main *, dialog * { min-width: 0; }
+h1 { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.014em; text-wrap: balance; } h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+h2, legend { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 4px; color: var(--text-muted); max-width: 62ch; text-wrap: pretty; } .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: 16px; } .stack > .ui-btn { justify-self: start; } .acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { main { padding: 20px 16px 48px; } }
+/* This option */
+.two { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1fr); gap: 32px 72px; align-items: start; margin-top: 24px; } .send { justify-self: start; } .two { row-gap: 24px; } .money { border-top: 2px solid var(--text); padding-top: 16px; display: grid; gap: 10px; } .bar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--surface-2); gap: 2px; } .bar span { background: var(--text-muted); } .bar .new { background: var(--accent); } .bar.over .new { background: var(--bad); }
+.lg { display: grid; gap: 4px; } .lg li { display: flex; justify-content: space-between; gap: 12px; } .narrow { max-width: 620px; } .narrow .ui-timeline { margin: 28px 0 24px; } .quote { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .ask { display: grid; gap: 28px; } .checks { display: grid; gap: 14px; } .checks li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; } .checks .ui-icon { margin-top: 1px; color: var(--good); } .checks .w .ui-icon { color: var(--warn); } .dec { border-top: 1px solid var(--line); padding-top: 20px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 640px) { .dec .ui-btn { flex: 1 1 40%; } .dec .ui-btn--primary { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <section data-view="form"><h1 tabindex="-1">Ask for a course</h1><p class="lead">Dale Kowalski, your manager, decides. Most answers come within three days.</p>
+    <form class="two" id="f" novalidate><div class="ui-fields">
+      <div class="ui-field"><label class="ui-label" for="course">Course</label><input class="ui-input" id="course" placeholder="Name of the course, or its web address"><p class="ui-error" id="course-e" hidden><i data-ui-icon="alert sm"></i><span>Write which course you mean</span></p></div>
+      <div class="ui-field is-half"><label class="ui-label" for="when">Dates</label><div class="ui-control" data-ui-date="range"><input class="ui-input" id="when" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+      <div class="ui-field is-half"><label class="ui-label" for="price">Price</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="price" inputmode="decimal" aria-describedby="price-e"></div><p class="ui-error" id="price-e" hidden><i data-ui-icon="alert sm"></i><span>Write the price as a number, 0 if it is free</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="why">What will you do better afterwards?</label><textarea class="ui-textarea" id="why" rows="3" placeholder="One or two sentences"></textarea><p class="ui-error" id="why-e" hidden><i data-ui-icon="alert sm"></i><span>One sentence is enough. Dale decides on this.</span></p></div>
+      </div>
+      <aside class="money" aria-label="Your training budget"><p class="q" id="bl">Left of your $2,000 for 2027</p><p class="big" id="left" aria-live="polite"></p><div class="bar" id="bar" aria-hidden="true"><span id="b1"></span><span class="new" id="b2"></span></div><ul class="lg q"><li><span>Already booked</span><span class="ui-num">$640</span></li><li><span>This course</span><span class="ui-num" id="now"></span></li></ul><p class="q" id="bn" hidden></p></aside><button class="ui-btn ui-btn--primary ui-btn--lg send">Send to Dale</button></form></section>
+  <section class="narrow" data-view="sent" hidden><h1 tabindex="-1" id="s1"></h1><p class="lead" id="s2"></p><ol class="ui-timeline" id="tl"></ol><div class="acts" id="sa"></div></section>
+  <section class="narrow" data-view="manager" hidden><p class="q" style="margin-bottom:4px">Dale’s view</p><h1 tabindex="-1" id="m1"></h1><p class="lead" id="m2"></p>
+    <div class="ask" style="margin-top:24px"><div class="stack" style="gap:4px"><h2>What Priya will do better</h2><p class="quote" id="m3"></p></div><ul class="checks" id="mc"></ul><div class="dec stack"><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="yes">Approve</button><button class="ui-btn ui-btn--lg" data-ui-dialog="no">Say no</button><button class="ui-btn ui-btn--lg" data-ui-dialog="askd">Ask Priya</button></div></div></div></section>
+</main>
+<dialog class="ui-dialog" id="no" data-ui-strict aria-labelledby="nt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="nt">Say no to this course?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body stack"><fieldset class="ui-choices"><legend class="ui-label">Reason Priya will read</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="The dates do not suit the team" checked><span>The dates do not suit the team</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="Too expensive this year"><span>Too expensive this year</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="We run a course like this ourselves"><span>We run a course like this ourselves</span></label></fieldset><div class="ui-field"><label class="ui-label" for="instead">What she could do instead <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="instead"></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--danger" data-ui-close="no">Say no</button></div></dialog>
+<dialog class="ui-dialog" id="askd" data-ui-strict aria-labelledby="qt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="qt">Ask Priya</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="qq">Your question</label><textarea class="ui-textarea" id="qq" rows="3"></textarea></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="ask">Send question</button></div></dialog>
+<script>
+(() => {
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], E = ui.escape, M0 = (n) => ui.money(n).replace('.00', '');
+/** Shows one view and hides its neighbours. With focus, the heading is read out and the new buttons rest for half a second. */
+const view = (name, focus = true) => { $$('[data-view]').forEach((v) => { v.hidden = v.dataset.view !== name; }); if (!focus) return; const v = $(`[data-view="${name}"]`); scrollTo(0, 0); $('h1', v)?.focus({ preventScroll: true }); ui.settle(v); };
+
+  const TOTAL = 2000, USED = 640, EX = { name: 'Workforce planning for support teams', span: '2027-02-04/2027-02-05', price: 890, why: 'Plan the shifts from call numbers instead of by feel, so we stop having nine people on a quiet Tuesday.' };
+  const D = ui.date, box = $('[data-ui-date]'), num = () => { const t = $('#price').value.replace(/[$,\s]/g, ''); return t === '' || isNaN(t) ? null : Math.max(0, +t); };
+  let req = EX;
+  const when = (v) => { if (!v) return 'dates still open'; const [a, b] = v.split('/').map((x) => D.fromIso(x)), f = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; return !b || +a === +b ? f(a) : `${f(a)} to ${f(b)}`; };
+  function budget() { const p = num() ?? 0, l = TOTAL - USED - p, over = l < 0; $('#left').textContent = over ? `${M0(-l)} over` : M0(l); $('#left').style.color = over ? 'var(--bad)' : ''; $('#now').textContent = M0(p); $('#b1').style.width = `${USED / Math.max(TOTAL, USED + p) * 100}%`; $('#b2').style.width = `${p / Math.max(TOTAL, USED + p) * 100}%`; $('#bar').classList.toggle('over', over); $('#bl').textContent = over ? 'More than your $2,000 for 2027' : 'Left of your $2,000 for 2027'; $('#bn').hidden = !over; $('#bn').textContent = 'You can still ask. Finance has to agree as well, which takes about a week.'; }
+  const bad = (id, on) => { $(`#${id}-e`).hidden = !on; $(`#${id}`).setAttribute('aria-invalid', on); $(`#${id}`).setAttribute('aria-describedby', `${id}-e`); return on; };
+  $('#price').addEventListener('input', budget); $('#price').addEventListener('change', () => { const n = num(); if (n !== null) ui.write($('#price'), ui.money(n, '')); bad('price', $('#price').value !== '' && n === null); });
+  ['course', 'why'].forEach((id) => $(`#${id}`).addEventListener('input', () => bad(id, false)));
+  $('#f').addEventListener('submit', (e) => { e.preventDefault(); const wrong = [bad('course', !$('#course').value.trim()) && 'course', bad('price', num() === null) && 'price', bad('why', $('#why').value.trim().length < 8) && 'why'].filter(Boolean); if (wrong[0]) return $(`#${wrong[0]}`).focus(); if ($('#when').getAttribute('aria-invalid') === 'true') return $('#when').focus(); req = { name: $('#course').value.trim(), span: box.uiValue, price: num(), why: $('#why').value.trim() }; sent('waiting'); view('sent'); });
+  const TL = (a) => $('#tl').innerHTML = a.map(([c, t, d]) => `<li class="${c}">${c === 'is-now' ? `<b>${t}</b>` : `<span>${t}</span>`}${d ? `<time>${d}</time>` : ''}</li>`).join('');
+  function sent(kind, reason = 'The dates do not suit the team', instead = '') {
+    const over = USED + req.price > TOTAL, n = E(req.name);
+    if (kind === 'waiting') { $('#s1').textContent = 'Dale has your request'; $('#s2').textContent = `${req.name}, ${when(req.span)}, ${M0(req.price)}. Nothing is booked or paid yet.`; TL([['is-done', 'Sent to Dale Kowalski', 'Today'], ['is-now', 'Dale decides', 'By Thu 31 Dec'], ...(over ? [['is-next', 'Finance agrees', 'About a week']] : []), ['is-next', 'Farah Siddiqui books your place']]); $('#sa').innerHTML = '<button class="ui-btn" data-go="manager">See it as Dale</button><button class="ui-btn ui-btn--ghost" data-go="edit">Change or take back</button>'; }
+    if (kind === 'yes') { $('#s1').textContent = 'Approved: your place is being booked'; $('#s2').textContent = `${req.name}, ${when(req.span)}. ${M0(req.price)} comes off your budget.`; TL([['is-done', 'Sent to Dale Kowalski', 'Today'], ['is-done', 'Approved by Dale', 'Today'], ['is-now', 'Farah Siddiqui books your place', 'You get the tickets by email'], ['is-next', 'The course', when(req.span)]]); $('#sa').innerHTML = '<button class="ui-btn" data-go="cal">Add to calendar</button>'; }
+    if (kind === 'no') { $('#s1').textContent = 'Dale said no this time'; $('#s2').textContent = `${reason}.${instead ? ` He suggests: ${instead}` : ''} Your budget is unchanged.`; TL([['is-done', 'Sent to Dale Kowalski', 'Today'], ['is-done', `Not approved: ${n}`, 'Today']]); $('#sa').innerHTML = '<button class="ui-btn ui-btn--primary" data-go="edit">Ask for another date</button><button class="ui-btn" data-go="list">See our own courses</button>'; }
+  }
+  function boss() { const l = TOTAL - USED - req.price; $('#m1').textContent = `Priya asks for ${M0(req.price)} and ${req.span?.includes('/') && req.span.split('/')[0] !== req.span.split('/')[1] ? 'the days' : 'a day'} of ${when(req.span)}`.replace('the days of dates still open', 'time, dates still open').replace('a day of dates still open', 'time, dates still open'); $('#m2').textContent = req.name; $('#m3').textContent = `“${req.why}”`; $('#mc').innerHTML = `<li class="${l < 0 ? 'w' : ''}">${ui.icon(l < 0 ? 'alert' : 'check')}<div>${l < 0 ? `${M0(-l)} over her budget` : `Inside her budget`}<p class="q">${l < 0 ? 'Finance has to agree as well.' : `${M0(l)} of $2,000 stays for the rest of 2027.`}</p></div></li><li class="w">${ui.icon('alert')}<div>Malik Osei is also away on Thu 4 Feb<p class="q">Three of five people are left on the phones that day.</p></div></li><li>${ui.icon('check')}<div>Her last course was in March 2026<p class="q">Handling complaints, one day.</p></div></li>`; }
+  $('#yes').onclick = () => { sent('yes'); view('sent'); ui.toast('Approved. Priya and Farah have been told.', { kind: 'good', action: 'Undo', onAction: () => { boss(); view('manager'); } }); };
+  $('#no').addEventListener('close', () => { if ($('#no').returnValue === 'no') { sent('no', $('[name=r]:checked').value, $('#instead').value.trim()); view('sent'); } });
+  $('#askd').addEventListener('close', () => { if ($('#askd').returnValue === 'ask') ui.toast('Question sent. The request waits for her answer.', { kind: 'good' }); });
+  $('#sa').onclick = (e) => { const g = e.target.closest('[data-go]')?.dataset.go; if (g === 'manager') { boss(); view('manager'); } if (g === 'edit') { fill(req); view('form'); } if (g === 'cal') ui.toast('In your calendar', { kind: 'good' }); if (g === 'list') ui.toast('The staff training list opens here'); };
+  const fill = (r) => { $('#course').value = r?.name ?? ''; $('#price').value = r ? ui.money(r.price, '') : ''; $('#why').value = r?.why ?? ''; queueMicrotask(() => box.uiSet(r?.span ?? '')); budget(); };
+  document.addEventListener('ui:state', () => { const s = ui.state; req = s === 'over-budget' ? { ...EX, name: 'Service management certificate', price: 1900 } : EX; ['course', 'price', 'why'].forEach((i) => bad(i, false)); fill(s === 'empty' ? null : req); boss(); sent({ approved: 'yes', declined: 'no' }[s] ?? 'waiting', 'The dates do not suit the team', 'the same course on 4 March'); view({ sent: 'sent', manager: 'manager', approved: 'sent', declined: 'sent' }[s] ?? 'form', false); });
+})();
+</script>
+</body>
+</html>

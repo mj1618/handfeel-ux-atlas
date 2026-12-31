@@ -354,7 +354,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Saved package sizes `package-presets` | component | 27 | built | `shipments` | 1 of 4 | Keeps the boxes a shop uses, with size and empty weight, to pick when shipping |
 | Prescription upload `prescription-upload` | flow | 27 | mapped |  | 0 of 4 | Send a prescription for medicine, glasses or lenses |
 | Product data completeness `product-data-quality` | screen | 27 | mapped |  | 0 of 3 | What is missing before a product can go live per channel |
-| Repair request `repair-booking` | flow | 27 | mapped |  | 0 of 4 | Say what is broken, get a price and send or bring it |
+| Repair request `repair-booking` | flow | 27 | built | `repair-bookings` | 4 of 4 | Say what is broken, get a price and send or bring it |
 | Safety tips for meeting a stranger `safe-meeting-tips` | component | 27 | built | `seller-offers` | 1 of 2 | Short advice before a buyer and seller or two members meet in person |
 | Season pass and multi-visit card `season-pass` | component | 27 | mapped |  | 0 of 3 | Pays off after some visits; shows what is left |
 | Seller standards `seller-performance` | screen | 27 | mapped |  | 0 of 2 | How well you do against the rules of the marketplace |
@@ -389,7 +389,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Offer for a driver to accept `driver-offer` | component | 25 | mapped |  | 0 of 6 | A job with pay, distance and a few seconds to decide |
 | Delayed or damaged bag report `lost-baggage-report` | flow | 25 | mapped |  | 0 of 3 | Report a bag that did not come or is broken, describe it and follow the search |
 | Video call with a shop adviser `video-call-with-shop-adviser` | flow | 25 | mapped |  | 0 of 2 | One shopper sees goods shown live by an adviser, who puts them in the cart during the call |
-| Airport or station map `airport-map` | screen | 24 | mapped |  | 0 of 2 | Find the gate, food and the time to walk |
+| Airport or station map `airport-map` | screen | 24 | built | `airline-train-and-bus-websites` | 2 of 2 | Find the gate, food and the time to walk |
 | Carbon contribution add-on `carbon-contribution-add-on` | element | 24 | built | `basket-extras` | 1 of 5 | Offers to pay towards the climate cost of a trip or parcel |
 | Carpool search and offer `carpool` | flow | 24 | mapped |  | 0 of 3 | Share a ride with people going the same way |
 | Buying inside a chat `checkout-in-chat` | component | 24 | built | `ai-shopping` | 1 of 4 | An assistant shows products and takes the order in the talk |

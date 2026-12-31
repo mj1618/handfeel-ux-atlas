@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guided questions that recommend a health plan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); box-sizing: border-box; }
+.wrap > * { min-width: 0; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.bad { color: var(--bad); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 72px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 680px; }
+.q { display: grid; gap: var(--sp-6); } .q > * { min-width: 0; } .q fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.q legend { padding: 0; margin-bottom: var(--sp-5); }
+.big { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; }
+.picks { display: grid; gap: var(--sp-3); } .picks .ui-choice { min-height: 32px; }
+.nav { display: flex; gap: var(--sp-3); align-items: center; }
+.res { display: grid; gap: var(--sp-6); } .price { font-size: var(--fs-16); }
+.why { border-top: 1px solid var(--line); } .why li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.other { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: center; justify-content: space-between; } .other > div { flex: 1 1 300px; }
+@media (max-width: 640px) { .big { font-size: 24px; line-height: 31px; } .res > .ui-btn, .other .ui-btn { width: 100%; } .nav .ui-btn--primary { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div id="prog"><p class="quiet" id="step" style="margin-bottom:var(--sp-2)"></p><progress class="ui-progress" id="bar" max="4" value="1" aria-label="Questions"></progress></div>
+  <div id="view"></div>
+  <p class="quiet">Example data, not insurance advice.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+// The example plans. care = what the visits, medicines and stays of a year would cost without cover.
+const PLANS = [
+  { id: 'basic', name: 'Northway Basic', month: 212, ded: 3500, share: .3, max: 8000, docs: ['okoye'], meds: ['metformin', 'inhaler'], visit: 'All of it until $3,500' },
+  { id: 'select', name: 'Alder Select', month: 318, ded: 1500, share: .2, max: 5000, docs: ['okoye', 'haddad'], meds: ['metformin', 'inhaler', 'cream'], visit: '$30' },
+  { id: 'plus', name: 'Harbor Plus', month: 436, ded: 500, share: .1, max: 3000, docs: ['okoye', 'haddad', 'lindgren'], meds: ['metformin', 'cream'], visit: '$15' }];
+const DOCS = { okoye: ['Dr. Helen Okoye', 'Family doctor'], haddad: ['Dr. Samir Haddad', 'Skin specialist'], lindgren: ['Dr. Eva Lindgren', 'Physiotherapist'], moreau: ['Dr. Paul Moreau', 'Eye specialist'] };
+const MEDS = { metformin: ['Metformin', 'Tablets'], inhaler: ['Albuterol', 'Inhaler'], cream: ['Hydrocortisone', 'Cream'] };
+const usd = (n) => `$${Math.round(n).toLocaleString('en')}`;
+const paid = (p, care) => Math.min(p.max, Math.min(care, p.ded) + Math.max(0, care - p.ded) * p.share);
+const Q = [
+  { id: 'who', t: 'Who else needs cover?', many: true, o: [['tom', 'Tom, your partner'], ['ella', 'Ella, your child']], none: 'Only me' },
+  { id: 'keep', t: 'What do you want to keep?', many: true, o: [['okoye', 'Dr. Okoye', 'Your family doctor'], ['haddad', 'Dr. Haddad', 'Your skin specialist'], ['inhaler', 'Albuterol inhaler', 'Your medicine']], none: 'None of these matter' },
+  { id: 'care', t: 'How much care do you expect in 2027?', o: [['800', 'Little', 'A check-up and two or three visits'], ['3000', 'Some', 'A visit every month or two'], ['20000', 'A lot', 'An operation, a birth or a long illness']] },
+  { id: 'shock', t: 'Could you pay a bill of $3,500 at once?', o: [['yes', 'Yes'], ['hard', 'With difficulty'], ['no', 'No']] }];
+let a = { who: ['tom', 'ella'], keep: ['okoye', 'haddad', 'inhaler'], care: '', shock: '' }, at = 0, back = false, chosen = '';
+const SIZE = () => 1 + (a.who.includes('tom') ? 1 : 0) + (a.who.includes('ella') ? .5 : 0);
+const has = (p, x) => p.docs.includes(x) || p.meds.includes(x), NAME = { okoye: 'Dr. Okoye', haddad: 'Dr. Haddad', inhaler: 'your inhaler' };
+function rank() { return PLANS.map((p) => { const gaps = a.keep.filter((x) => !has(p, x)), own = paid(p, Number(a.care)), year = (p.month * SIZE()) * 12 + own; const fear = (a.shock === 'no' && p.ded > 1500) || (a.shock === 'hard' && p.ded > 3000); return { p, gaps, own, year, fear, score: year + gaps.length * 1800 + (fear ? 2500 : 0) }; }).sort((x, y) => x.score - y.score); }
+const join = (l) => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`;
+function question() {
+  const q = Q[at]; $('prog').hidden = false; $('step').textContent = `Question ${at + 1} of 4`; $('bar').value = at + 1;
+  const v = a[q.id], opt = ([k, w, s]) => `<label class="ui-choice"><input class="${q.many ? 'ui-check ui-check--lg' : 'ui-radio ui-radio--lg'}" type="${q.many ? 'checkbox' : 'radio'}" name="q" value="${k}" ${q.many ? v.includes(k) ? 'checked' : '' : v === k ? 'checked' : ''}><span class="ui-choice__text"><span>${w}</span>${s ? `<span class="ui-small ui-muted">${s}</span>` : ''}</span></label>`;
+  $('view').innerHTML = `<form class="q" id="qf"><fieldset><legend><h1 class="big" tabindex="-1" id="qt">${q.t}</h1></legend><div class="ui-choices ui-choices--list">${q.o.map(opt).join('')}</div></fieldset><p class="ui-error" id="qe" hidden>${ui.icon('alert', 'sm')}<span>Choose one to go on. A guess is fine.</span></p><div class="nav">${at || back ? '<button class="ui-btn ui-btn--lg" type="button" id="prev">Back</button>' : ''}<button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div></form>`;
+  label();
+}
+const label = () => { const q = Q[at], none = q.many && !document.querySelectorAll('#qf :checked').length; $('go').textContent = none ? q.none : back ? 'Show my plan' : at === 3 ? 'Show my plan' : 'Next'; };
+const take = () => { const q = Q[at], c = [...document.querySelectorAll('#qf :checked')].map((x) => x.value); a[q.id] = q.many ? c : c[0] || ''; };
+function result() {
+  back = true; $('prog').hidden = true; const [one, two] = rank(), p = one.p, o = two.p, kept = a.keep.filter((x) => has(p, x)).map((x) => NAME[x]), W = [];
+  if (a.keep.length) W.push([!one.gaps.length, one.gaps.length ? `Leaves out ${join(one.gaps.map((x) => NAME[x]))}${kept.length ? `, keeps ${join(kept)}` : ''}` : `Keeps ${join(kept)}`, 1]);
+  W.push([true, `About ${usd(one.year)} for the year with ${{ 800: 'little', 3000: 'some', 20000: 'a lot of' }[a.care]} care`, 2]);
+  W.push([!one.fear, `The first ${usd(p.ded)} of bills are yours${one.fear ? ', which you said is hard' : ''}`, 3]);
+  W.push([true, `Covers ${a.who.length ? join(['you', ...a.who.map((x) => ({ tom: 'Tom', ella: 'Ella' })[x])]) : 'only you'}`, 0]);
+  const diff = two.year - one.year, lose = two.gaps.filter((x) => !one.gaps.includes(x)).map((x) => NAME[x]), gain = one.gaps.filter((x) => !two.gaps.includes(x)).map((x) => NAME[x]);
+  const txt = [`About ${usd(Math.abs(diff))} ${diff > 0 ? 'more' : 'less'} for the year`, lose.length ? `without ${join(lose)}` : gain.length ? `with ${join(gain)}` : `you pay the first ${usd(o.ded)}`].join(', ') + '.';
+  $('view').innerHTML = `<section class="res"><div><p class="quiet">${chosen ? 'You chose' : 'Our suggestion'}</p><h1 class="big" tabindex="-1" id="qt">${chosen || p.name}</h1><p class="price">${usd((PLANS.find((x) => x.name === chosen) || p).month * SIZE())} a month</p></div>${chosen ? `<p>Next you sign up. Nothing is signed yet.</p><div><button class="ui-btn" id="undo">Look at the suggestion again</button></div>` : `<button class="ui-btn ui-btn--primary ui-btn--lg" data-take="${p.name}" style="justify-self:start">Choose ${p.name}</button><div><h2 class="h2" style="margin-bottom:var(--sp-2)">Why this one</h2><ul class="why">${W.map(([ok, w, i]) => `<li>${ui.icon(ok ? 'check' : 'alert')}<span>${w}</span><button class="ui-btn ui-btn--ghost" data-q="${i}" aria-label="Change: ${Q[i].t}">Change</button></li>`).join('')}</ul></div><div class="other"><div><h2 class="h2">Next best: ${o.name}</h2><p class="quiet">${txt}</p></div><button class="ui-btn" data-take="${o.name}">Choose ${o.name}</button></div>`}</section>`;
+}
+const show = (fn) => { fn(); $('qt').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle($('view')); };
+document.addEventListener('submit', (e) => { e.preventDefault(); take(); const q = Q[at]; if (!q.many && !a[q.id]) { $('qe').hidden = false; $('qf').querySelector('input').focus(); return; } if (back || at === 3) show(result); else { at++; show(question); } });
+document.addEventListener('change', (e) => { if (e.target.name === 'q') { label(); $('qe').hidden = true; } });
+document.addEventListener('click', (e) => { const c = e.target.closest('[data-q]'), t = e.target.closest('[data-take]'); if (e.target.closest('#prev')) { if (back) show(result); else { take(); at--; show(question); } } if (c) { at = Number(c.dataset.q); show(question); } if (t) { chosen = t.dataset.take; show(result); } if (e.target.closest('#undo')) { chosen = ''; show(result); } });
+if (ui.state === 'question-3') at = 2;
+if (['result', 'gap', 'chosen'].includes(ui.state)) { a.care = '3000'; a.shock = 'hard'; if (ui.state === 'gap') { a = { who: [], keep: ['okoye', 'haddad'], care: '800', shock: 'yes' }; PLANS[1].docs = ['okoye']; PLANS[2].docs = ['okoye']; } if (ui.state === 'chosen') chosen = 'Alder Select'; result(); } else question();
+</script>
+</body>
+</html>

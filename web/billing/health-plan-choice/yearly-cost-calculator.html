@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yearly cost calculator for health plans</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); box-sizing: border-box; }
+.wrap > * { min-width: 0; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.bad { color: var(--bad); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 72px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.cols { display: grid; grid-template-columns: 288px minmax(0, 1fr); gap: var(--sp-12); align-items: start; } .cols > * { min-width: 0; }
+.in { display: grid; gap: var(--sp-5); } .steps { display: grid; } .st { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: 8px 0; border-top: 1px solid var(--line); min-height: 40px; } .st .ui-stepper { width: 116px; flex: none; }
+.ui-segment { width: 100%; } .ui-segment button { flex: 1; }
+.bars { display: grid; gap: var(--sp-6); } .pl { display: grid; gap: var(--sp-2); } .pl__h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--sp-3); } .pl__h b { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; } .pl.is-low .pl__h b { font-size: var(--fs-24); line-height: 32px; }
+.lane { position: relative; display: flex; height: 28px; } .lane i { display: block; transition: width var(--dur-3) var(--ease-out); } .lane .fix { background: var(--c1); border-radius: 4px 0 0 4px; } .lane .own { background: color-mix(in oklab, var(--c1) 38%, var(--surface)); border-radius: 0 4px 4px 0; margin-left: 2px; } .lane s { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text); }
+.key { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); } .key span { display: inline-flex; align-items: center; gap: var(--sp-2); } .key i { width: 16px; height: 12px; border-radius: 3px; background: var(--c1); } .key i + i, .key .own { background: color-mix(in oklab, var(--c1) 38%, var(--surface)); } .key s { width: 2px; height: 16px; background: var(--text); }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .cols > .out { order: -1; } .in { order: 1; } }
+@media (max-width: 860px) { .quick { order: -1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1 class="h1" id="h" aria-live="polite"></h1><p class="quiet">What you pay in a whole year: the fixed price, and your part of the bills.</p></header>
+  <span class="ui-segment" role="group" aria-label="Kind of year" id="kind" style="max-width:420px"><button aria-pressed="false" data-value="quiet">Quiet year</button><button aria-pressed="true" data-value="normal">Normal year</button><button aria-pressed="false" data-value="bad">Bad year</button></span>
+  <div class="cols">
+    <section class="in"><h2 class="h2">What might happen</h2><div class="steps" id="steps"></div></section>
+    <section class="out ui-stack ui-stack--lg"><div class="bars" id="bars"></div><p class="quiet key"><span><i></i>Fixed price</span><span><i class="own"></i>Your part of the bills</span><span><s></s>The most it can be</span></p></section>
+  </div>
+  <p class="quiet">Example data, not insurance advice.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+// The example plans. care = what the visits, medicines and stays of a year would cost without cover.
+const PLANS = [
+  { id: 'basic', name: 'Northway Basic', month: 212, ded: 3500, share: .3, max: 8000, docs: ['okoye'], meds: ['metformin', 'inhaler'], visit: 'All of it until $3,500' },
+  { id: 'select', name: 'Alder Select', month: 318, ded: 1500, share: .2, max: 5000, docs: ['okoye', 'haddad'], meds: ['metformin', 'inhaler', 'cream'], visit: '$30' },
+  { id: 'plus', name: 'Harbor Plus', month: 436, ded: 500, share: .1, max: 3000, docs: ['okoye', 'haddad', 'lindgren'], meds: ['metformin', 'cream'], visit: '$15' }];
+const DOCS = { okoye: ['Dr. Helen Okoye', 'Family doctor'], haddad: ['Dr. Samir Haddad', 'Skin specialist'], lindgren: ['Dr. Eva Lindgren', 'Physiotherapist'], moreau: ['Dr. Paul Moreau', 'Eye specialist'] };
+const MEDS = { metformin: ['Metformin', 'Tablets'], inhaler: ['Albuterol', 'Inhaler'], cream: ['Hydrocortisone', 'Cream'] };
+const usd = (n) => `$${Math.round(n).toLocaleString('en')}`;
+const paid = (p, care) => Math.min(p.max, Math.min(care, p.ded) + Math.max(0, care - p.ded) * p.share);
+const WHAT = [['visit', 'Family doctor', 'visits', 150, 30], ['spec', 'Specialist', 'visits', 260, 20], ['med', 'Medicines', 'packs', 45, 60], ['er', 'Emergency room', 'visits', 1900, 5], ['stay', 'Nights in hospital', 'nights', 4200, 14]];
+const KIND = { quiet: [2, 0, 2, 0, 0], normal: [4, 3, 12, 0, 0], bad: [8, 10, 24, 1, 4] };
+let n = [...KIND.normal];
+const TOP = Math.max(...PLANS.map((p) => p.month * 12 + p.max)) * 1.01;
+$('steps').innerHTML = WHAT.map(([id, t, u, c, max], i) => `<div class="st"><label for="s-${id}"><span class="ui-two ui-two--wrap"><span>${t}</span><small>About ${usd(c)} each</small></span></label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Fewer: ${t}">${ui.icon('minus', 'sm')}</button><input class="ui-input" id="s-${id}" data-i="${i}" type="number" min="0" max="${max}" value="${n[i]}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="More: ${t}">${ui.icon('plus', 'sm')}</button></div></div>`).join('');
+$('bars').innerHTML = PLANS.map((p) => `<article class="pl" id="b-${p.id}"><div class="pl__h"><h3 class="h2">${p.name}</h3><b></b></div><div class="lane" aria-hidden="true"><i class="fix"></i><i class="own"></i><s style="left:${(p.month * 12 + p.max) / TOP * 100}%"></s></div><p class="quiet"></p></article>`).join('');
+function draw() {
+  const care = n.reduce((s, x, i) => s + x * WHAT[i][3], 0), R = PLANS.map((p) => ({ p, own: paid(p, care), year: p.month * 12 + paid(p, care) })).sort((a, b) => a.year - b.year), low = R[0];
+  $('h').textContent = `${low.p.name} costs least: ${usd(low.year)} a year`;
+  R.forEach((r) => { const b = $(`b-${r.p.id}`); b.classList.toggle('is-low', r === low); b.querySelector('b').textContent = usd(r.year); b.querySelector('.fix').style.width = `${r.p.month * 12 / TOP * 100}%`; b.querySelector('.own').style.width = `${r.own / TOP * 100}%`; b.querySelector('p').textContent = `${usd(r.p.month * 12)} fixed and ${usd(r.own)} of ${usd(care)} in bills. Never more than ${usd(r.p.month * 12 + r.p.max)}.`; });
+  const k = Object.keys(KIND).find((x) => KIND[x].join() === n.join()); $('kind').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === k));
+}
+$('kind').addEventListener('ui:change', (e) => { n = [...KIND[e.detail.value]]; WHAT.forEach(([id], i) => { const x = $(`s-${id}`); x.value = n[i]; x.dispatchEvent(new Event('input', { bubbles: true })); }); draw(); });
+$('steps').addEventListener('input', (e) => { const i = Number(e.target.dataset.i), v = Math.round(Number(e.target.value)); n[i] = Math.max(0, Math.min(WHAT[i][4], v || 0)); draw(); });
+$('steps').addEventListener('change', (e) => { const i = Number(e.target.dataset.i), v = Math.round(Number(e.target.value)); n[i] = Math.max(0, Math.min(WHAT[i][4], v || 0)); if (String(n[i]) !== e.target.value) e.target.value = n[i]; draw(); });
+const start = { quiet: 'quiet', 'bad-year': 'bad' }[ui.state]; if (start) { n = [...KIND[start]]; WHAT.forEach(([id], i) => { const x = $(`s-${id}`); x.value = n[i]; x.dispatchEvent(new Event('input', { bubbles: true })); }); }
+draw();
+</script>
+</body>
+</html>

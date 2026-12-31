@@ -86,4 +86,5 @@ Days fill the screen. Pages and the calendar are in a drawer behind “Pages”,
 - [Wiki page with page tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/wiki-page-with-page-tree.md) in Team wiki pages: All pages in a folding tree at the left, the open page beside it.
 - [Block editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/block-editor.md) in Text and block editors: Every paragraph, list point and picture is a block you can add with /, move or change.
 - Alternative to [Tags sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/tags-sidebar.md): All tags with their number of notes on the left. Press one to see its notes, then narrow down.
+- Alternative to [Journal page and timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/journals/journal-page.md) in Journals and memories: An empty page with today’s date; all earlier days stand beside it, newest first.
 - Alternative to [Lines under lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/outliner.md): Every thought is a line, and any line can hold more lines. Fold them, or open one as its own page.

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recurring visit plan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } h1:focus, h2:focus { outline: 0; }
+.ui-crumbs { flex-wrap: wrap; } .ui-page { max-width: 1040px; margin-inline: auto; width: 100%; } .lay { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 56px; align-items: start; } .lay > * { min-width: 0; } .lay h2 { font-size: var(--fs-16); line-height: 24px; } .rule { display: grid; gap: 20px; } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .pair .ui-field { min-width: 0; } .ui-cal { margin-inline: auto; }
+.v { display: grid; grid-template-columns: 116px minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; min-height: 60px; padding: 8px 0; border-bottom: 1px solid var(--line); } .v .d { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .v.off .d { text-decoration: line-through; font-weight: var(--fw-regular); color: var(--text-muted); } .v .n { color: var(--text-muted); } .v .b { display: flex; gap: 4px; margin-right: -8px; } .v .b .ui-btn { text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 4px; } .gapl { padding: 16px 0; color: var(--text-muted); display: flex; gap: 10px; align-items: center; }
+.hd { padding-bottom: 12px; border-bottom: 1px solid var(--line-press); }
+@media (max-width: 860px) { .lay { grid-template-columns: minmax(0, 1fr); gap: 32px; } .right { order: -1; } } @media (max-width: 480px) { .v { grid-template-columns: minmax(0, 1fr) auto; } .v .n:not(:empty) { grid-area: 2 / 1; } .v .b { grid-area: 1 / 2 / span 2; } .v .n { font-size: var(--fs-13); } }
+</style>
+</head>
+<body>
+<main class="ui-page"><header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#c">Customers</a></li><li><a href="#b">Bellbird Primary School</a></li><li aria-current="page">Filter clean</li></ol></nav><div class="ui-pagehead__title"><h1 tabindex="-1">Filter clean</h1><span id="bdg"></span></div><div class="ui-pagehead__actions"><button class="ui-btn" id="pause"></button></div><p class="ui-pagehead__lead" id="lead" role="status"></p></header>
+<div class="lay"><form class="rule" id="f"><h2>The rule</h2><div class="pair"><div class="ui-field"><label class="ui-label" for="ev">Every</label><span class="ui-select"><select id="ev"><option value="1">Week</option><option value="2">2 weeks</option><option value="3">3 weeks</option><option value="4">4 weeks</option></select></span></div><div class="ui-field"><label class="ui-label" for="wd">On</label><span class="ui-select"><select id="wd"><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option></select></span></div></div>
+<div class="pair"><div class="ui-field"><label class="ui-label" for="m1">Season from</label><span class="ui-select"><select id="m1"></select></span></div><div class="ui-field"><label class="ui-label" for="m2">Until end of</label><span class="ui-select"><select id="m2"></select></span></div></div>
+<div class="ui-field"><label class="ui-label" for="cl">Customer closed</label><div class="ui-control" data-ui-date="range" id="clb"><input class="ui-input" id="cl" data-value="2026-12-19/2027-01-10" aria-describedby="cl-h"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-help" id="cl-h">Visits in these days are skipped</p></div>
+<div class="ui-field"><label class="ui-label" for="te">Technician</label><span class="ui-select"><select id="te"><option>Bruno Castellano</option><option>Hana Sorensen</option></select></span></div></form>
+<section class="right" aria-labelledby="nh"><div class="hd"><h2 id="nh">Next visits</h2></div><ul id="lst"></ul></section></div>
+<div class="ui-savebar" id="bar" hidden><p id="bar-t"></p><button class="ui-btn" id="dis">Discard</button><button class="ui-btn ui-btn--primary" id="sav">Save rule</button></div></main>
+<div class="ui-popover ui-popover--sheet" id="mv" popover aria-label="Move visit"><div class="ui-stack ui-stack--sm"><b id="mv-t"></b><div class="ui-cal" data-ui-calendar id="mc" data-min="2026-12-28"></div></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, T = ui.date, NOW = T.iso(T.today());
+const day = (s, y = false) => T.text(T.fromIso(s), y), gap = (a, b = NOW) => Math.round((T.fromIso(b) - T.fromIso(a)) / 864e5), plus = (s, n) => T.iso(T.addDays(T.fromIso(s), n)), some = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+const RULE = { ev: 2, wd: 2, m1: 9, m2: 3, cl: '2026-12-19/2027-01-10', te: 'Bruno Castellano' }, WD = (s) => T.DAYS ? T.fromIso(s).toLocaleDateString('en-AU', { weekday: 'short' }) : '', D = (s) => `${WD(s)} ${day(s)}`;
+for (const k of ['m1', 'm2']) $('#' + k).innerHTML = T.MONTHS.map((m, i) => `<option value="${i}">${m}</option>`).join('');
+let rule = { ...RULE }, draft = { ...RULE }, ex = {}, paused = false, ended = false, at = null, exSaved = {};
+const inSeason = (s, r) => { const m = +s.slice(5, 7) - 1; return r.m1 <= r.m2 ? m >= r.m1 && m <= r.m2 : m >= r.m1 || m <= r.m2; };
+function dates(r) { const out = []; let d = plus('2026-10-05', r.wd - 1), again = null, left = false; const [a, b] = (r.cl || '/').split('/'); for (let i = 0; i < 80; i++, d = plus(d, 7 * r.ev)) { const s = inSeason(d, r); if (d < NOW) continue; if (!s) { if (out.length) left = true; continue; } if (left) { again = d; break; } out.push({ d, shut: d >= a && d <= (b || a) }); if (out.length > 60) break; } return { out, again }; }
+const same = () => Object.keys(rule).every((k) => String(rule[k]) === String(draft[k]));
+// A moved or skipped visit belongs to its turn, not to its date: with a new rule it goes to the nearest new date.
+const carry = (list) => { const m = {}; for (const [d, x] of Object.entries(ex)) { const o = list.filter((y) => !m[y.d]).sort((a, b) => Math.abs(gap(a.d, d)) - Math.abs(gap(b.d, d)))[0]; if (o && Math.abs(gap(o.d, d)) <= Math.max(3, draft.ev * 3.5)) m[o.d] = { ...x, from: x.from ?? d }; } return m; };
+function draw() {
+  const live = !paused && !ended, { out, again } = dates(draft), was = new Set(dates(rule).out.filter((x) => !x.shut).map((x) => x.d)), dirty = !same(), seen = new Set();
+  const mine = carry(out), l = out.map((x) => ({ ...x, ...mine[x.d] })); l.sort((a, b) => (a.to ?? a.d) < (b.to ?? b.d) ? -1 : 1);
+  const on = l.filter((x) => !x.skip && (x.to || !x.shut)), first = on[0];
+  $('#bdg').innerHTML = paused ? '<span class="ui-badge ui-badge--warn">Paused</span>' : ended ? '<span class="ui-badge">Ended</span>' : ''; $('#pause').textContent = paused ? 'Resume plan' : ended ? 'Start again' : 'Pause plan';
+  $('#lead').textContent = paused ? 'No visits until you resume it' : ended ? 'The last visit was on 1 December 2026' : first ? `Next visit ${D(first.to ?? first.d)}, ${some(on.length, 'visit')} left this season` : 'No visits left this season';
+  $('#nh').textContent = ended ? 'No more visits' : paused ? 'Waiting' : 'Next visits';
+  $('#lst').innerHTML = !live ? `<li class="gapl">${paused ? `${on.length} visits wait. When you resume, they go on from the next date in the rule.` : 'The history stays with the customer.'}</li>` : l.map((x) => { const off = x.skip || (x.shut && !x.to), s = x.to ?? x.d, near = !off && on.some((o) => o !== x && Math.abs(gap(o.to ?? o.d, s)) < 4 && (x.to || o.to)); return `<li class="v ${off ? 'off' : ''}" data-d="${x.d}"><span class="d">${D(s)}</span><span class="n">${x.skip ? 'Skipped, not charged' : off ? 'Customer closed' : x.to ? `Moved from ${D(x.from ?? x.d)}${near ? '. <span class="ui-badge ui-badge--warn">Close to another visit</span>' : ''}` : dirty && !was.has(x.d) ? '<span class="ui-badge ui-badge--accent">New date</span>' : ''}</span><span class="b">${x.skip || x.to ? `<button class="ui-btn ui-btn--sm ui-btn--ghost" data-a="back">${x.skip ? 'Put back' : 'Move back'}<span class="ui-sr"> ${D(s)}</span></button>` : ''}${x.skip ? '' : `${off ? '' : `<button class="ui-btn ui-btn--sm ui-btn--ghost" data-a="skip">Skip<span class="ui-sr"> ${D(s)}</span></button>`}<button class="ui-btn ui-btn--sm ui-btn--ghost" data-ui-popover="mv" data-ui-align="end" data-a="move">Move<span class="ui-sr"> ${D(s)}</span></button>`}</span></li>`; }).join('') + (again ? `<li class="gapl">${ui.icon('pause', 'sm')}<span>Pause until the next season starts on ${D(again)} ${again.slice(0, 4)}</span></li>` : '');
+  $('#bar').hidden = !dirty; const n = out.filter((x) => !x.shut && !was.has(x.d)).length, gone = [...was].filter((d) => !out.some((o) => o.d === d && !o.shut)).length, kept = Object.values(mine).length;
+  $('#bar-t').textContent = `${n || gone ? [n && `${some(n, 'new date')}`, gone && `${gone} fall away`].filter(Boolean).join(', ') : 'No date changes'}.${kept && (n || gone) ? ` What you moved or skipped stays.` : ''}`;
+}
+const fill = () => { for (const k of ['ev', 'wd', 'm1', 'm2', 'te']) $('#' + k).value = draft[k]; };
+$('#f').addEventListener('change', (e) => { if (e.target.id in draft && e.target.id !== 'cl') { draft[e.target.id] = e.target.id === 'te' ? e.target.value : +e.target.value; draw(); } }); $('#f').onsubmit = (e) => e.preventDefault();
+$('#clb').addEventListener('ui:change', (e) => { if (e.detail.bad) return; draft.cl = e.detail.value || ''; draw(); });
+const change = (fn) => { ex = carry(dates(draft).out); fn(); if (same()) exSaved = ex; draw(); };
+$('#dis').onclick = () => { draft = { ...rule }; ex = exSaved; fill(); $('#clb').uiSet(rule.cl); draw(); $('#ev').focus(); };
+$('#sav').onclick = () => { const was = rule, wasEx = exSaved; ex = exSaved = carry(dates(draft).out); rule = { ...draft }; draw(); $('h1').focus(); ui.toast('Rule saved', { action: 'Undo', onAction() { rule = was; ex = exSaved = wasEx; draft = { ...was }; fill(); $('#clb').uiSet(was.cl); draw(); } }); };
+const focusRow = (d) => ($(`[data-d="${d}"] button`) ?? $('h1')).focus();
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-a="move"]'); if (b) { at = b.closest('li').dataset.d; $('#mv-t').textContent = `Move ${D(ex[at]?.to ?? at)} to`; $('#mc').uiSet(ex[at]?.to ?? at); } }, true);
+$('#lst').addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (!b || b.dataset.a === 'move') return; const d = b.closest('li').dataset.d; change(() => { if (b.dataset.a === 'skip') ex[d] = { skip: true }; else delete ex[d]; }); focusRow(d); ui.say(b.dataset.a === 'skip' ? `${D(d)} skipped` : `${D(d)} is back`); });
+$('#mv').addEventListener('toggle', (e) => { if (e.newState === 'open') setTimeout(() => $('#mc .ui-cal__day[tabindex="0"]')?.focus()); });
+$('#mc').addEventListener('ui:change', (e) => { const v = e.detail.value; if (!v) return; const d = at; ui.hide($('#mv')); change(() => { if (v === d) delete ex[d]; else ex[d] = { to: v, from: ex[d]?.from ?? d }; }); focusRow(d); ui.say(`Moved to ${D(v)}`); });
+$('#pause').onclick = () => { const was = [paused, ended]; if (ended) ended = false; else paused = !paused; draw(); ui.toast(paused ? 'Plan paused' : 'Plan runs again', { action: 'Undo', onAction() { [paused, ended] = was; draw(); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state; rule = { ...RULE }; draft = { ...RULE }; ex = { '2027-01-26': { to: '2027-01-27' }, '2027-03-09': { skip: true } }; exSaved = ex; paused = s === 'paused'; ended = s === 'ended'; if (s === 'rule-changed') draft.wd = 4; fill(); draw(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referral reply link, no account</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } h1:focus, h2:focus { outline: 0; }
+body { background: var(--surface-2); min-height: 100vh; } main { max-width: 560px; margin: 0 auto; padding: 40px 16px; display: grid; gap: 20px; } .from { font-size: var(--fs-13); color: var(--text-muted); text-align: center; } .box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 32px; display: grid; gap: 24px; } .box h1 { font-size: var(--fs-24); line-height: 32px; } .q { font-size: var(--fs-16); line-height: 24px; }
+.big { display: grid; gap: 10px; } .big .ui-btn { min-height: 52px; font-size: var(--fs-16); height: auto; white-space: normal; } .docs .ui-link { padding: 4px 0; } .docs { display: grid; gap: 4px; } .docs li { display: flex; gap: 8px; align-items: center; min-height: 32px; } form { display: grid; gap: 20px; } @media (max-width: 640px) { main { padding: 16px 12px; } .box { padding: 24px 20px; } .docs li { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main><p class="from">Harbour Street Clinic, 03 5550 0100</p><div class="box" id="box"></div><p class="from">This page is only for Northside Heart Centre. It closes when the report is in.<br>Example data, not medical advice.</p></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, T = ui.date, NOW = T.iso(T.today());
+const day = (s, y = false) => T.text(T.fromIso(s), y), gap = (a, b = NOW) => Math.round((T.fromIso(b) - T.fromIso(a)) / 864e5), plus = (s, n) => T.iso(T.addDays(T.fromIso(s), n)), some = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+let v = 'ask', on = null, why = '', n = 0;
+const who = 'Ailsa McKinnon', DOCS = `<ul class="docs">${['ECG, 14 December', 'Blood test, 9 December', 'Medicines she takes'].map((d) => `<li>${ui.icon('file', 'sm')}<a class="ui-link" href="#doc">${d}</a></li>`).join('')}</ul>`;
+const change = '<button class="ui-btn ui-btn--ghost" data-go="ask" style="justify-self:start">Change the answer</button>';
+const V = {
+  code: () => `<h1 tabindex="-1">Enter the code we sent you</h1><p>It went to reception@northside.example, because this is a new device.</p><form id="cf" novalidate><div class="ui-field"><label class="ui-label" for="code">6-digit code</label><input class="ui-input ui-input--code" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="code-e"><p class="ui-error" id="code-e" hidden>The code has 6 digits</p></div><button class="ui-btn ui-btn--primary ui-btn--lg">Open referral</button></form>`,
+  ask: () => `<div class="ui-stack ui-stack--sm"><h1 tabindex="-1">Can you see ${who}?</h1><p class="ui-muted">58, cardiology. <span class="ui-badge ui-badge--bad">Urgent</span> Sent by Dr Rosa Lindqvist on 17 December.</p></div><p class="q">Palpitations for six weeks, mostly at night. Is a heart monitor needed?</p>${DOCS}<div class="big"><button class="ui-btn ui-btn--primary" data-go="date">Yes, we have a date</button><button class="ui-btn" data-go="call">Yes, we will call her</button><button class="ui-btn" data-go="no">No, we cannot</button></div>`,
+  date: () => `<h1 tabindex="-1">When will you see her?</h1><form id="df" novalidate><div class="ui-field"><label class="ui-label" for="on">Date</label><div class="ui-control" data-ui-date id="onb"><input class="ui-input" id="on" data-min="2026-12-28" ${on ? `data-value="${on}"` : ''} aria-describedby="on-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="on-e" hidden>Enter the date</p></div><div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--lg">Send answer</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--lg" data-go="ask">Back</button></div></form>`,
+  no: () => `<h1 tabindex="-1">Why not?</h1><p>Harbour Street sends her on to somebody else today.</p><div class="big"><button class="ui-btn" data-why="No room in time">No room in time</button><button class="ui-btn" data-why="Not our field">Not our field</button><button class="ui-btn" data-why="Already a patient elsewhere">Already a patient elsewhere</button></div><button class="ui-btn ui-btn--ghost" data-go="ask" style="justify-self:start">Back</button>`,
+  booked: () => `<h1 tabindex="-1">Thank you. She is booked for ${day(on)}.</h1><p>Harbour Street and the patient have been told. After the visit you get this link again, to add your report.</p>${change}`,
+  call: () => `<h1 tabindex="-1">Thank you. You will call her.</h1><p>Her number is <b class="ui-num">0491 570 156</b>. When there is a date, add it here, so nobody has to ask.</p><button class="ui-btn ui-btn--primary ui-btn--lg" data-go="date" style="justify-self:start">Add the date</button>${change}`,
+  said: () => `<h1 tabindex="-1">Thank you for telling us.</h1><p>Your answer: ${E(why)}. There is nothing more to do.</p>${change}`,
+  after: () => `<div class="ui-stack ui-stack--sm"><h1 tabindex="-1">Did you see ${who}?</h1><p class="ui-muted">She was booked for ${day(on)}.</p></div><label class="ui-drop"><i data-ui-icon="upload"></i><b>Yes: drop the report here</b><span>or choose a file, PDF up to 20 MB</span><input type="file" accept=".pdf" id="file" aria-label="Choose the report"></label><div class="big"><button class="ui-btn" data-go="later">Yes, the report comes later</button><button class="ui-btn" data-go="missed">She did not come</button></div>`,
+  report: () => `<h1 tabindex="-1">The report has arrived.</h1><p>${E(why || 'Report.pdf')} is with Dr Rosa Lindqvist. This page is now closed.</p>`,
+  later: () => `<h1 tabindex="-1">Thank you. We wait for the report.</h1><p>This link stays open. You are reminded once, in 7 days.</p><button class="ui-btn" data-go="after" style="justify-self:start">Add the report now</button>`,
+  missed: () => `<h1 tabindex="-1">Thank you. We will ask her.</h1><p>Harbour Street calls her today. If you already have a new date, add it here.</p><button class="ui-btn" data-go="date" style="justify-self:start">Add a new date</button>`,
+  closed: () => `<h1 tabindex="-1">This link is closed</h1><p>The report came in on 14 December, so there is nothing left to answer. Is something wrong? Call Harbour Street on <b class="ui-num">03 5550 0100</b>.</p>` };
+function go(x, quiet) { v = x; $('#box').innerHTML = V[x](); if (!quiet) { $('#box h1').focus(); ui.settle($('#box')); scrollTo(0, 0); } }
+$('#box').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'), w = e.target.closest('[data-why]'); if (b) go(b.dataset.go); if (w) { why = w.dataset.why; go('said'); } });
+$('#box').addEventListener('submit', (e) => { e.preventDefault(); if (e.target.id === 'cf') { if (/^\d{6}$/.test($('#code').value)) go('ask'); else { $('#code-e').hidden = false; $('#code').setAttribute('aria-invalid', 'true'); $('#code').focus(); } } else { const d = $('#onb').uiValue; if (d) { on = d; go('booked'); } else { $('#on-e').hidden = false; $('#on').setAttribute('aria-invalid', 'true'); $('#on').focus(); } } });
+$('#box').addEventListener('ui:files', (e) => { why = e.detail.files[0]?.name ?? ''; if (why) go('report'); });
+document.addEventListener('ui:state', () => { const s = ui.state; on = s === 'after-the-visit' ? '2026-12-22' : s === 'booked' ? '2027-01-05' : null; go({ booked: 'booked', 'after-the-visit': 'after', 'new-device': 'code', closed: 'closed' }[s] ?? 'ask', true); });
+</script>
+</body>
+</html>

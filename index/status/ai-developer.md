@@ -251,15 +251,15 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Terminal replay `terminal-replay` | component | 28 | built | `code-blocks` | 1 of 3 | Show how a command line tool works without running it |
 | Text to speech studio `text-to-speech-studio` | screen | 28 | built | `ai-generators` | 1 of 5 | Turn a script into spoken sound, line by line |
 | Wait or approval in a flow `wait-step` | component | 28 | built | `automation-steps` | 2 of 3 | Hold until a time or until someone says yes |
-| Role play with an AI `ai-role-play` | screen | 27 | mapped |  | 0 of 3 | Practise a hard talk and see how it went |
+| Role play with an AI `ai-role-play` | screen | 27 | built | `ai-tutors` | 3 of 3 | Practise a hard talk and see how it went |
 | Backup and restore dialog `backup-and-restore-dialog` | screen | 27 | mapped |  | 0 of 0 | Choose parts, format and place |
 | Intents and use cases of a bot `bot-intent-list` | screen | 27 | mapped |  | 0 of 2 | Lists what people come for, with examples and what the bot does for each |
 | Escalation policy `escalation-policy` | component | 27 | built | `alert-watch` | 1 of 3 | Who is called next when nobody answers |
 | Grant access wizard `grant-access-wizard` | flow | 27 | mapped |  | 0 of 0 | Pick things, people and rights |
-| Problem solver from a photo `homework-solver` | flow | 27 | mapped |  | 0 of 3 | Photo of a task gives steps, or hints first |
+| Problem solver from a photo `homework-solver` | flow | 27 | built | `ai-tutors` | 4 of 4 | Photo of a task gives steps, or hints first |
 | Merge conflict resolver `merge-conflict-resolver` | screen | 27 | mapped |  | 0 of 3 | Choose between two versions of the same lines |
 | Reference picture for a prompt `reference-picture-input` | component | 27 | mapped |  | 0 of 2 | Show a picture and say what to copy from it |
-| Service map `service-map` | screen | 27 | mapped |  | 0 of 6 | How services depend on each other and which one hurts |
+| Service map `service-map` | screen | 27 | built | `software-catalogues` | 3 of 6 | How services depend on each other and which one hurts |
 | AI video maker `video-generator` | screen | 27 | mapped |  | 0 of 3 | Make a short clip from words or a picture |
 | Agent status sign `agent-status-glyph` | element | 26 | built | `avatars` | 1 of 4 | Tiny sign for working, needs you, done or failed |
 | Live sound visualizer `audio-visualizer` | component | 26 | reviewed | `device-permission-prompts` | 1 of 4 | Prove that the microphone hears something |
@@ -283,7 +283,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Release approval `release-approval` | component | 26 | mapped |  | 0 of 3 | Hold a release until checks and people agree |
 | Search test for AI sources `retrieval-test` | screen | 26 | mapped |  | 0 of 2 | See which passages a question finds, with their scores |
 | Runbook `runbook` | screen | 26 | mapped |  | 0 of 3 | Steps to follow under stress, some with a button |
-| Software service catalogue `software-service-catalogue` | screen | 26 | mapped |  | 0 of 3 | What runs here, who owns it, where the documents are |
+| Software service catalogue `software-service-catalogue` | screen | 26 | built | `software-catalogues` | 3 of 3 | What runs here, who owns it, where the documents are |
 | Output fields for an AI `structured-output-builder` | component | 26 | mapped |  | 0 of 3 | Say which fields to pull out and of what kind |
 | Command output view `terminal-output` | component | 26 | built | `browser-ide` | 1 of 3 | Read coloured machine output in a page |
 | Virtual machines `virtual-machines` | screen | 26 | mapped |  | 0 of 0 | Start, stop, copy and size machines |

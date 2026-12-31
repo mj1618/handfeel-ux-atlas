@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge check before a risky product</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+main { max-width: 920px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); box-sizing: border-box; }
+main > *, .two > * { min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; margin-top: var(--sp-6); }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.lead { color: var(--text-muted); margin-top: 4px; max-width: 62ch; text-wrap: pretty; }
+.foot { margin-top: var(--sp-8); }
+.gap { display: grid; gap: var(--sp-4); } .gap > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.done { display: grid; gap: var(--sp-3); justify-items: start; max-width: 560px; } .done > .ui-icon { width: 32px; height: 32px; color: var(--good); }
+.num { font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 760px) { main { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .two { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.mix { display: grid; gap: var(--sp-2); } .mix .ui-shares { height: 16px; }
+.figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-6); } .figs dt { color: var(--text-muted); }
+/* ---- this option ---- */
+main { max-width: 720px; }
+.qs { display: grid; gap: var(--sp-8); margin-top: var(--sp-6); } .qs > * { min-width: 0; }
+.kq { border: 0; padding: 0; margin: 0; min-width: 0; } .kq legend { padding: 0; margin-bottom: var(--sp-3); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); text-wrap: pretty; } .kq .ui-error { margin-top: var(--sp-2); }
+.exp { display: grid; gap: var(--sp-3); } .exp > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); }
+.rev { border-top: 1px solid var(--line); margin-top: var(--sp-3); } .rev li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 2px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); } .rev li > * { min-width: 0; } .rev b { font-weight: var(--fw-medium); } .rev .is-no .ui-icon { color: var(--bad); } .rev .is-yes .ui-icon { color: var(--good); } .rev p { grid-column: 2; }
+.res { display: grid; gap: var(--sp-6); }
+@media (max-width: 760px) { .end .ui-btn, .res .acts .ui-btn { width: 100%; } .exp .ui-segment { width: 100%; } .exp .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main id="m"></main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), D = ui.date, st = ui.state, esc = ui.escape;
+const M = (n) => ui.money(Math.round(n)).replace('.00', ''), PM = (n) => (n > 0 ? '+' : '') + M(n);
+const SUM = 20000;
+/* shares, bonds, cash in percent; an average year and a bad year in percent; years with a loss in 20; years to keep it; yearly cost */
+const MIX = [null, ['Very calm', 15, 45, 40, 3.4, -4, 1, 2], ['Calm', 30, 50, 20, 4.1, -9, 2, 3], ['Moderate', 45, 45, 10, 4.8, -14, 3, 4], ['Balanced', 60, 35, 5, 5.5, -20, 4, 5], ['Growth', 75, 22, 3, 6.1, -26, 5, 7], ['High growth', 88, 10, 2, 6.6, -32, 6, 9], ['All shares', 100, 0, 0, 7, -38, 6, 10]]
+  .map((m) => m && ({ name: m[0], parts: [['Shares', m[1], 's1'], ['Bonds', m[2], 's2'], ['Cash', m[3], 's0']].filter((p) => p[1]), avg: m[4], bad: m[5], lose: m[6], keep: m[7] }));
+const bar = (l) => `<div class="ui-shares" role="img" aria-label="${MIX[l].parts.map((p) => `${p[0]} ${p[1]}%`).join(', ')}">${MIX[l].parts.map((p) => `<span class="ui-${p[2]}" style="--v:${p[1]}"></span>`).join('')}</div>`;
+const legend = (l) => `<ul class="ui-legend">${MIX[l].parts.map((p) => `<li class="ui-${p[2]}">${p[0]} <b>${p[1]}%</b></li>`).join('')}</ul>`;
+/* the page after an answer: what happened, and one way on */
+function finish(icon, title, text, more) { $('m').innerHTML = `<div class="done" id="ok">${ui.icon(icon)}<h1 class="h1" tabindex="-1" id="ok-t">${title}</h1><p>${text}</p>${more || ''}</div>`; $('ok-t').focus(); ui.settle($('ok')); }
+/* ---- this option ---- */
+/* 10 % down, then back to the start: a fund that doubles each day ends at 0.8 x 1.222 = 0.978 */
+const K = [['The market falls 10% in a day. What does a fund with double daily moves do?', ['It falls about 5%', 'It falls about 20%', 'It rises about 20%'], 1, 'It doubles each day’s move, down as well as up. 10% becomes about 20%.'],
+  ['The market falls 10%, and the next day it is back where it was. Your double fund is', ['back where it was', 'higher than before', 'lower than before'], 2, 'After a fall of 20%, the next day’s rise starts from less money. $100 becomes $80, then about $98.'],
+  ['How long are these funds made to be held?', ['A day, or a few days', 'About five years', 'Until I retire'], 0, 'They follow single days. Over months the result can be far from double, even in a rising market.'],
+  ['How much of the money you put in can you lose?', ['At most 10% of it', 'At most half of it', 'All of it'], 2, 'A few very bad days can take nearly everything, and the fund can be closed for good.']];
+const HAVE = ['Single shares', 'Funds with double or triple moves'], HOW = ['Never', '1 to 10 times', 'More often']; const said = [null, null, null, null], had = [null, null];
+function form(miss) { $('m').innerHTML = `<h1 class="h1" tabindex="-1" id="t">4 questions before you buy a double-move fund</h1><p class="lead">It is easy to lose money with these. We check that you know how they work.</p><form class="qs" id="f" novalidate>${K.map((k, i) => `<fieldset class="kq" id="k${i}"><legend>${i + 1}. ${k[0]}</legend><div class="ui-choices ui-choices--list">${[...k[1], 'I don’t know'].map((a, n) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="k${i}" value="${n}"${said[i] === n ? ' checked' : ''}><span>${a}</span></label>`).join('')}</div><p class="ui-error" hidden>Choose an answer. “I don’t know” is fine.</p></fieldset>`).join('')}
+    <fieldset class="kq" id="h"><legend>How often did you buy these in the last 3 years?</legend><div class="exp">${HAVE.map((h, i) => `<div><span id="h${i}">${h}</span><span class="ui-segment" role="group" aria-labelledby="h${i}" data-h="${i}">${HOW.map((w, n) => `<button type="button" data-value="${n}" aria-pressed="${had[i] === n}">${w}</button>`).join('')}</span></div>`).join('')}</div><p class="ui-error" hidden>Choose one for each line</p></fieldset>
+    <div class="acts end"><button class="ui-btn ui-btn--primary ui-btn--lg">Check my answers</button></div><p class="quiet">Example fund. General facts, not financial advice.</p></form>`;
+  $('f').addEventListener('change', (e) => { const i = Number(e.target.name?.slice(1)); if (e.target.type === 'radio') { said[i] = Number(e.target.value); e.target.closest('.kq').querySelector('.ui-error').hidden = true; } });
+  $('f').addEventListener('ui:change', (e) => { const g = e.target.closest('[data-h]'); if (g) { had[g.dataset.h] = Number(e.detail.value); if (!had.includes(null)) $('h').querySelector('.ui-error').hidden = true; } });
+  $('f').addEventListener('submit', (e) => { e.preventDefault(); if (!check()) return; result(true); }); if (miss) check(true); }
+function check(still) { const gone = K.map((k, i) => said[i] === null && $(`k${i}`)).concat(had.includes(null) && $('h')).filter(Boolean); K.forEach((k, i) => { $(`k${i}`).querySelector('.ui-error').hidden = said[i] !== null; }); $('h').querySelector('.ui-error').hidden = !had.includes(null); if (gone[0] && !still) gone[0].querySelector('input:checked, input, button').focus(); return !gone.length; }
+function result(by) { const right = K.map((k, i) => said[i] === k[2]), n = right.filter(Boolean).length, ok = n === 4;
+  $('m').innerHTML = `<div class="res"><div><h1 class="h1" tabindex="-1" id="t">${ok ? 'You can buy double-move funds' : 'Not yet: these funds are closed for you'}</h1><p class="lead">${ok ? `All 4 answers are right. ${had[1] ? 'You have bought them before.' : 'You have never bought one, so your first order is limited to $1,000.'}` : `${n} of 4 answers are right. You can try again tomorrow, Tuesday 29 December.`}</p></div>
+    <div class="acts">${ok ? '<button class="ui-btn ui-btn--primary ui-btn--lg" id="a">Go to the fund</button>' : '<button class="ui-btn ui-btn--primary ui-btn--lg" id="a">See ordinary funds</button><button class="ui-btn ui-btn--lg" id="b">Remind me tomorrow</button>'}</div>
+    <section><h2 class="h2">${ok ? 'Your answers' : 'What to know'}</h2><ul class="rev">${K.map((k, i) => [k, i]).sort((a, b) => right[a[1]] - right[b[1]]).map(([k, i]) => `<li class="${right[i] ? 'is-yes' : 'is-no'}">${ui.icon(right[i] ? 'check' : 'x')}<b>${k[0]} ${k[1][k[2]]}${/[.?]$/.test(k[1][k[2]]) ? '' : '.'}</b>${right[i] ? '' : `<p class="quiet">You chose: ${k[1][said[i]] || 'I don’t know'}</p><p>${k[3]}</p>`}</li>`).join('')}</ul></section><p class="quiet">Example fund. General facts, not financial advice.</p></div>`;
+  if (by) { $('t').focus(); ui.settle($('m')); scrollTo(0, 0); }
+  $('a').addEventListener('click', () => ui.toast(ok ? 'The fund page opens here' : 'The list of ordinary funds opens here')); $('b')?.addEventListener('click', (e) => { const b = e.currentTarget; b.classList.add('ui-btn--done'); b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${ui.icon('check')}Reminder set for tomorrow`; }, { once: true }); }
+if (st === 'not-passed') { said.splice(0, 4, 1, 0, 1, 2); had.splice(0, 2, 1, 0); result(); } else if (st === 'passed') { said.splice(0, 4, 1, 2, 0, 2); had.splice(0, 2, 2, 0); result(); } else if (st === 'missing') { said[0] = 1; said[1] = 3; form(true); } else form();
+</script>
+</body>
+</html>

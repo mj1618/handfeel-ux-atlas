@@ -80,3 +80,4 @@ Two columns. The film opens as a sheet from the bottom, with the days as a strip
 
 - [Cinema website with today’s times](https://mj1618.github.io/handfeel-ux-atlas/index/types/cinema-and-theatre-websites/cinema-website-times-today.md): Today’s films below each other, each with its times as big buttons; one press opens the seats.
 - [Film page with trailer first](https://mj1618.github.io/handfeel-ux-atlas/index/types/cinema-and-theatre-websites/film-page-trailer-first.md): The trailer fills the top; below it the story, today’s times, watching at home, and the cast.
+- Alternative to [Escape room website, choose a room first](https://mj1618.github.io/handfeel-ux-atlas/index/types/leisure-and-attraction-websites/escape-room-website-choose-a-room-first.md) in Attraction, swimming pool and escape room websites: Rooms as large pictures with how hard and who fits. Press one for its story and free times.

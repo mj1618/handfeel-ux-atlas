@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget split by channel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 280px; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.mix { display: flex; gap: 2px; height: 36px; border-radius: var(--r-md); overflow: hidden; } .mix i { flex: 0 1 auto; min-width: 0; background: var(--c); }
+.rows { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 176px minmax(0, 1fr) 84px 150px 40px; gap: var(--sp-1) var(--sp-5); align-items: center; padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
+.row > * { min-width: 0; } .nm { display: flex; align-items: center; gap: var(--sp-2); font-weight: var(--fw-strong); } .nm i { flex: none; width: 12px; height: 12px; border-radius: 3px; background: var(--c); }
+.amt { text-align: right; font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); } .nx { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; text-align: right; } .nx b { display: block; color: var(--text); font-size: var(--fs-14); font-weight: 400; } .nx .best { color: var(--good); font-weight: var(--fw-medium); }
+.th { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; border: 0; padding: 0 0 var(--sp-2); } .th span { text-align: right; } .th span:first-child { text-align: left; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3) var(--sp-6); } .foot .ui-row { flex-wrap: wrap; }
+@media (max-width: 760px) { .th { display: none; } .row { grid-template-columns: minmax(0, 1fr) auto 44px; gap: 0 var(--sp-3); } .row .s { grid-column: 1 / -1; grid-row: 2; } .row .nx { grid-column: 1 / -1; grid-row: 3; text-align: left; } .row .nx b { display: inline; font-size: inherit; } .nx .un::before { content: ' from the next $1,000'; } .un { font-size: 0; } .un::before { font-size: var(--fs-13); } .foot > *, .foot .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><p class="quiet">Autumn launch, $40,000 to split</p><h1 class="h1" id="title" aria-live="polite"></h1><p class="quiet" id="lead"></p></div></header>
+  <div class="mix" id="mix" role="img"></div>
+  <section aria-label="Budget by channel"><div class="row th" id="th"><span>Channel</span><i></i><span>Budget</span><span>Next $1,000 brings</span><i></i></div><ul class="rows" id="rows"></ul></section>
+  <div class="foot"><div id="hint"></div><button class="ui-btn ui-btn--primary" id="use">Use this split</button></div>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const cash = (n) => (n < 0 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-AU'), D = ui.date, TODAY = D.today();
+const day = (iso) => D.fromIso(iso), plus = (d, n) => D.addDays(d, n), gap = (a, b) => Math.round((b - a) / 864e5);
+const short = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+/* "12,400", "$12.4k" and "12400" are all read; anything else is NaN */
+const readMoney = (t) => { const m = /^\$?\s*([\d,\s]*\.?\d+)\s*(k?)$/i.exec(t.trim()); return m ? Math.round(+m[1].replace(/[,\s]/g, '') * (m[2] ? 1000 : 1)) : NaN; };
+
+/* ---- this option ---- */
+/* orders = k * thousands ^ p: the more a channel already gets, the less the next dollar brings */
+const TOTAL = 400, S = ui.state, KNOWN = S !== 'no-history'; /* money in hundreds of dollars */
+const ch = [{ id: 'search', name: 'Search ads', v: 110, k: 52, p: .62 }, { id: 'social', name: 'Social feed ads', v: 95, k: 38, p: .66 }, { id: 'video', name: 'Short video ads', v: 75, k: 21, p: .7 }, { id: 'radio', name: 'Local radio', v: 75, k: 17, p: .55 }, { id: 'poster', name: 'Street posters', v: 45, k: 14, p: .5 }];
+if (S === 'locked') ch.forEach((c) => c.lock = c.id === 'poster' || c.id === 'radio');
+if (S === 'no-history') ch.forEach((c) => c.v = 80);
+const orders = (c, v = c.v) => c.k * (v / 10) ** c.p, next = (c) => orders(c, c.v + 10) - orders(c), all = () => ch.reduce((a, c) => a + orders(c), 0);
+$('#rows').innerHTML = ch.map((c, i) => `<li class="row" style="--c:var(--c${i + 1})" data-id="${c.id}"><span class="nm"><i></i>${c.name}</span><div class="s"><input class="ui-range" type="range" min="0" max="${TOTAL}" step="5" value="${c.v}" aria-label="${c.name}"></div><span class="amt"></span><span class="nx"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-press aria-pressed="${!!c.lock}" aria-label="Keep ${c.name} as it is" data-ui-tip="Keep this amount"></button></li>`).join('');
+$('#mix').innerHTML = ch.map((c, i) => `<i style="--c:var(--c${i + 1})"></i>`).join('');
+/* the best split: hand out the free money in steps, each to the channel that gains most */
+function best() { const v = Object.fromEntries(ch.map((c) => [c.id, c.lock ? c.v : 0])); let free = TOTAL - ch.reduce((a, c) => a + (c.lock ? c.v : 0), 0); const open = ch.filter((c) => !c.lock); while (free > 0 && open.length) { const st = Math.min(5, free), g = open.map((c) => orders(c, v[c.id] + st) - orders(c, v[c.id])); v[open[g.indexOf(Math.max(...g))].id] += st; free -= st; } return v; }
+const FIRST = Math.round(all());
+function draw(skip) {
+  const top = Math.max(...ch.filter((c) => !c.lock).map(next));
+  $$('#rows .row').forEach((el, i) => { const c = ch[i], r = $('input', el); if (r !== skip) r.value = c.v; r.disabled = !!c.lock || ch.filter((x) => !x.lock).length < 2; r.setAttribute('aria-valuetext', cash(c.v * 100)); $('.amt', el).textContent = cash(c.v * 100);
+    $('.nx', el).innerHTML = KNOWN ? `<b class="${next(c) === top && !c.lock ? 'best' : ''}">${Math.round(next(c))} orders</b><span class="un"></span>` : ''; const b = $('button', el); b.innerHTML = c.lock ? ui.icon('lock') : '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="4.5" y="9" width="11" height="8" rx="1.5"/><path d="M7 9V6a3 3 0 0 1 5.8-1"/></svg>'; });
+  $$('#mix i').forEach((el, i) => el.style.width = ch[i].v / TOTAL * 100 + '%'); $('#mix').setAttribute('aria-label', ch.map((c) => `${c.name} ${Math.round(c.v / 4)}%`).join(', '));
+  const n = Math.round(all()); $('#th').style.visibility = KNOWN ? '' : 'hidden';
+  $('#title').textContent = KNOWN ? `About ${n} orders` : 'Split the money by channel'; $('#lead').textContent = KNOWN ? (n === FIRST ? 'Estimated from your last three campaigns' : `${Math.abs(n - FIRST)} ${n > FIRST ? 'more' : 'fewer'} than the first split`) : 'We can estimate orders after your first campaign';
+  const b = best(), gain = Math.round(ch.reduce((a, c) => a + orders(c, b[c.id]), 0)) - n;
+  $('#hint').innerHTML = !KNOWN ? '' : gain > 0 ? `<div class="ui-row"><button class="ui-btn" id="best">Move to the best split</button><span class="quiet">${gain} more ${gain === 1 ? 'order' : 'orders'} for the same money</span></div>` : `<p class="quiet">${ch.some((c) => c.lock) ? 'The best split with what is locked' : 'This split brings the most orders'}</p>`;
+}
+/* the others give or take in proportion to what they had when this slider was first moved, so going back brings everything back */
+let base = null, baseOf = '';
+function move(c, v) { if (!base || baseOf !== c.id) { base = ch.map((x) => x.v); baseOf = c.id; } const others = ch.filter((x) => x !== c && !x.lock), fixed = ch.filter((x) => x !== c && x.lock).reduce((a, x) => a + x.v, 0); v = Math.min(v, TOTAL - fixed); let pool = TOTAL - fixed - v; const was = others.map((x) => base[ch.indexOf(x)]), sum = was.reduce((a, b) => a + b, 0); c.v = v;
+  others.forEach((x, i) => x.v = Math.floor((sum ? pool * was[i] / sum : pool / others.length) / 5) * 5); others[was.indexOf(Math.max(...was))].v += TOTAL - ch.reduce((a, x) => a + x.v, 0); }
+const rowOf = (el) => ch.find((c) => c.id === el.closest('.row').dataset.id);
+$('#rows').addEventListener('input', (e) => { const c = rowOf(e.target); move(c, +e.target.value); if (c.v !== +e.target.value) e.target.value = c.v; draw(e.target); });
+$('#rows').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) queueMicrotask(() => { rowOf(b).lock = b.getAttribute('aria-pressed') === 'true'; base = null; draw(); }); });
+$('.foot').addEventListener('click', (e) => { if (e.target.closest('#best')) { const was = ch.map((c) => c.v), v = best(); ch.forEach((c) => c.v = v[c.id]); base = null; draw(); $('#use').focus(); ui.settle($('.foot')); ui.toast('Moved to the best split', { action: 'Undo', onAction() { ch.forEach((c, i) => c.v = was[i]); base = null; draw(); } }); }
+  if (e.target.closest('#use')) ui.toast('Split saved to the media plan', { kind: 'good', replace: true }); });
+draw();
+</script>
+</body>
+</html>

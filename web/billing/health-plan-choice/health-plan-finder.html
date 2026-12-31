@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health plan finder with your doctors and medicines</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); box-sizing: border-box; }
+.wrap > * { min-width: 0; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.bad { color: var(--bad); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 72px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.cols { display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: var(--sp-12); align-items: start; } .cols > * { min-width: 0; }
+.mine { display: grid; gap: var(--sp-6); } .edit { display: none; } .mine section { display: grid; gap: var(--sp-2); }
+.it { display: flex; align-items: center; gap: var(--sp-2); padding: 6px 0; border-bottom: 1px solid var(--line); } .it .ui-two { flex: 1; min-width: 0; }
+.plan { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-6); padding: var(--sp-5) 0; border-top: 1px solid var(--line); } .plan:first-child { border-top: 0; padding-top: 0; }
+.plan h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .cost { text-align: right; } .cost b { display: block; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.fit { display: grid; gap: 4px; } .fit li { display: flex; gap: var(--sp-2); align-items: flex-start; } .fit .ui-icon { flex: none; margin-top: 2px; } .fit .no { color: var(--bad); }
+.plan .ui-row { align-self: end; justify-content: flex-end; }
+.sum { grid-column: 1 / -1; } .group { padding: var(--sp-6) 0 var(--sp-4); border-top: 1px solid var(--line-press); margin-top: var(--sp-2); }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .edit { display: flex; justify-content: space-between; } .mine:not(.is-open) { display: none; } }
+@media (max-width: 640px) { .plan { grid-template-columns: minmax(0, 1fr); } .cost { text-align: left; } .plan .ui-row { justify-content: stretch; } .plan .ui-row .ui-btn { flex: 1; } .ui-segment { width: 100%; } .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1 class="h1" id="h" aria-live="polite"></h1><p class="quiet" id="lead"></p></header>
+  <div class="cols">
+    <button class="ui-btn ui-btn--block edit" id="edit" aria-expanded="false" aria-controls="mine"><span id="edit-t"></span><i data-ui-icon="chevron-down sm"></i></button>
+    <div class="mine" id="mine">
+      <section><h2 class="h2">Your doctors</h2><ul id="docs"></ul><div class="ui-combo" data-ui-combo id="add-doc"><div class="ui-control"><i data-ui-icon="plus sm"></i><input class="ui-input" aria-label="Add a doctor" placeholder="Add a doctor"></div><div class="ui-listbox" role="listbox" aria-label="Doctors"></div></div></section>
+      <section><h2 class="h2">Your medicines</h2><ul id="meds"></ul><div class="ui-combo" data-ui-combo id="add-med"><div class="ui-control"><i data-ui-icon="plus sm"></i><input class="ui-input" aria-label="Add a medicine" placeholder="Add a medicine"></div><div class="ui-listbox" role="listbox" aria-label="Medicines"></div></div></section>
+      <section><h2 class="h2" id="use-l">How often you need care</h2><span class="ui-segment" role="group" aria-labelledby="use-l" id="use"><button aria-pressed="false" data-value="800">Rarely</button><button aria-pressed="true" data-value="3000">Sometimes</button><button aria-pressed="false" data-value="20000">Often</button></span><p class="quiet" id="use-h"></p></section>
+    </div>
+    <div id="list"></div>
+  </div>
+  <p class="quiet">Example data, not insurance advice.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+// The example plans. care = what the visits, medicines and stays of a year would cost without cover.
+const PLANS = [
+  { id: 'basic', name: 'Northway Basic', month: 212, ded: 3500, share: .3, max: 8000, docs: ['okoye'], meds: ['metformin', 'inhaler'], visit: 'All of it until $3,500' },
+  { id: 'select', name: 'Alder Select', month: 318, ded: 1500, share: .2, max: 5000, docs: ['okoye', 'haddad'], meds: ['metformin', 'inhaler', 'cream'], visit: '$30' },
+  { id: 'plus', name: 'Harbor Plus', month: 436, ded: 500, share: .1, max: 3000, docs: ['okoye', 'haddad', 'lindgren'], meds: ['metformin', 'cream'], visit: '$15' }];
+const DOCS = { okoye: ['Dr. Helen Okoye', 'Family doctor'], haddad: ['Dr. Samir Haddad', 'Skin specialist'], lindgren: ['Dr. Eva Lindgren', 'Physiotherapist'], moreau: ['Dr. Paul Moreau', 'Eye specialist'] };
+const MEDS = { metformin: ['Metformin', 'Tablets'], inhaler: ['Albuterol', 'Inhaler'], cream: ['Hydrocortisone', 'Cream'] };
+const usd = (n) => `$${Math.round(n).toLocaleString('en')}`;
+const paid = (p, care) => Math.min(p.max, Math.min(care, p.ded) + Math.max(0, care - p.ded) * p.share);
+PLANS.push({ id: 'local', name: 'Alder Local', month: 246, ded: 2500, share: .25, max: 6500, docs: ['okoye'], meds: ['metformin'] }, { id: 'open', name: 'Harbor Open', month: 372, ded: 1000, share: .2, max: 4500, docs: ['okoye', 'haddad'], meds: ['metformin', 'inhaler', 'cream'] }, { id: 'saver', name: 'Northway Saver', month: 268, ded: 2800, share: .2, max: 6000, docs: ['haddad'], meds: ['metformin', 'inhaler'] });
+const USE = { 800: 'A check-up and two or three visits a year.', 3000: 'A visit every month or two.', 20000: 'An operation, a birth or a long illness.' };
+let docs = ['okoye', 'haddad'], meds = ['metformin', 'inhaler'], care = 3000, chosen = '', open = '';
+if (ui.state === 'nothing-added') docs = meds = []; if (ui.state === 'no-full-match') docs.push('moreau'); if (ui.state === 'chosen') chosen = 'select';
+const EXTRA = 540;
+function cost(p) { const gaps = docs.filter((d) => !p.docs.includes(d)).length + meds.filter((m) => !p.meds.includes(m)).length, own = paid(p, care); return { year: p.month * 12 + own + gaps * EXTRA, own, gaps }; }
+const line = (ok, yes, no) => `<li class="${ok ? '' : 'no'}">${ui.icon(ok ? 'check' : 'x', 'sm')}<span>${ok ? yes : no}</span></li>`;
+const names = (a, M) => a.map((x) => M[x][0]).join(' and ');
+function fit(p) {
+  const nd = docs.filter((d) => !p.docs.includes(d)), nm = meds.filter((m) => !p.meds.includes(m)), out = [];
+  if (docs.length) out.push(line(!nd.length, docs.length > 1 ? `${docs.length === 2 ? 'Both' : 'All'} doctors` : names(docs, DOCS), `Not ${names(nd, DOCS)}`));
+  if (meds.length) out.push(line(!nm.length, meds.length > 1 ? `${meds.length === 2 ? 'Both' : 'All'} medicines` : names(meds, MEDS), `Not ${names(nm, MEDS)}`));
+  return out.join('');
+}
+function card(p) { const c = cost(p); return `<article class="plan" id="p-${p.id}"><div><h3>${p.name}</h3><ul class="fit">${fit(p)}</ul></div><div class="cost"><b>${usd(c.year)}</b><span class="quiet">a year, estimated<br>${usd(p.month)} a month plus your care</span></div>
+  <div class="sum" ${open === p.id ? '' : 'hidden'} id="s-${p.id}"><dl class="ui-totals"><dt>Fixed price, 12 months</dt><dd>${usd(p.month * 12)}</dd><dt>Your part of the care</dt><dd>${usd(c.own)}</dd>${c.gaps ? `<dt>${c.gaps} not covered, paid by you</dt><dd>${usd(c.gaps * EXTRA)}</dd>` : ''}<div class="ui-totals__sum"><dt>About, for the year</dt><dd>${usd(c.year)}</dd></div></dl><p class="quiet" style="margin-top:var(--sp-2)">You pay the first ${usd(p.ded)} yourself, then ${p.share * 100}%. Never more than ${usd(p.max)} for covered care.</p></div>
+  <div class="ui-row" style="grid-column:1/-1"><button class="ui-btn ui-btn--ghost ui-btn--fold" data-sum="${p.id}" aria-expanded="${open === p.id}" aria-controls="s-${p.id}">${open === p.id ? 'Hide the sum' : 'How we got there'}</button>${chosen === p.id ? `<span class="ui-btn ui-btn--done">${ui.icon('check')}Chosen</span>` : `<button class="ui-btn ${p === best && !chosen ? 'ui-btn--primary' : ''}" data-choose="${p.id}" aria-label="Choose ${p.name}">Choose</button>`}</div></article>`; }
+let best = null;
+function draw() {
+  const s = [...PLANS].sort((a, b) => cost(a).year - cost(b).year), full = s.filter((p) => !cost(p).gaps), part = s.filter((p) => cost(p).gaps).sort((a, b) => cost(a).gaps - cost(b).gaps || cost(a).year - cost(b).year), any = docs.length + meds.length;
+  best = full[0] || part[0];
+  $('h').textContent = chosen ? `You chose ${PLANS.find((p) => p.id === chosen).name}` : !any ? `${s.length} plans, cheapest year first` : full.length ? `${full.length} of ${s.length} plans cover everything you need` : 'No plan covers everything you need';
+  $('lead').textContent = chosen ? 'Next you tell us who is covered. Nothing is signed yet.' : !any ? 'Add your doctors and medicines to see which plans cover them.' : full.length ? 'Cheapest for the whole year first.' : 'The plans with the fewest gaps are first. What is not covered you pay yourself.';
+  $('list').innerHTML = full.map(card).join('') + (part.length && full.length ? `<h2 class="h2 group">These leave something out</h2>` : '') + part.map(card).join('');
+  const mine = (a, M, k) => a.map((x) => `<li class="it"><span class="ui-two"><span>${M[x][0]}</span><small>${M[x][1]}</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-off="${k}:${x}" aria-label="Remove ${M[x][0]}">${ui.icon('x', 'sm')}</button></li>`).join('');
+  const nr = (n, w) => `${n || 'No'} ${w}${n === 1 ? '' : 's'}`; $('edit-t').textContent = any ? `${nr(docs.length, 'doctor')}, ${nr(meds.length, 'medicine')}` : 'Add doctors and medicines'; $('docs').innerHTML = mine(docs, DOCS, 'd'); $('meds').innerHTML = mine(meds, MEDS, 'm'); $('use-h').textContent = USE[care];
+  opts('add-doc', DOCS, docs); opts('add-med', MEDS, meds);
+}
+function opts(id, M, a) { const left = Object.keys(M).filter((k) => !a.includes(k)); $(id).hidden = !left.length; $(id).querySelector('.ui-listbox').innerHTML = left.map((k) => `<div class="ui-option" role="option" data-value="${k}" data-label="${M[k][0]}"><span class="ui-two"><span>${M[k][0]}</span><small>${M[k][1]}</small></span></div>`).join(''); if ($(id).uiRefresh) $(id).uiRefresh(); }
+[['add-doc', () => docs], ['add-med', () => meds]].forEach(([id, a]) => $(id).addEventListener('ui:change', (e) => { const v = e.detail.value; if (!v || a().includes(v) || !(v in (id === 'add-doc' ? DOCS : MEDS))) return; a().push(v); queueMicrotask(() => { $(id).uiSet(''); draw(); }); }));
+$('use').addEventListener('ui:change', (e) => { care = Number(e.detail.value); draw(); });
+document.addEventListener('click', (e) => {
+  const o = e.target.closest('[data-off]'), s = e.target.closest('[data-sum]'), c = e.target.closest('[data-choose]');
+  if (o) { const [k, x] = o.dataset.off.split(':'), a = k === 'd' ? docs : meds, at = a.indexOf(x); a.splice(at, 1); draw(); ui.toast(`${(k === 'd' ? DOCS : MEDS)[x][0]} removed`, { action: 'Undo', onAction() { a.splice(at, 0, x); draw(); } }); $(k === 'd' ? 'add-doc' : 'add-med').querySelector('input').focus(); }
+  if (s) { open = open === s.dataset.sum ? '' : s.dataset.sum; draw(); document.querySelector(`[data-sum="${s.dataset.sum}"]`).focus(); }
+  if (c) { const was = chosen; chosen = c.dataset.choose; draw(); scrollTo(0, 0); ui.toast(`${PLANS.find((p) => p.id === chosen).name} chosen`, { action: 'Undo', onAction() { chosen = was; draw(); } }); }
+});
+$('edit').addEventListener('click', () => { const o = $('mine').classList.toggle('is-open'); $('edit').setAttribute('aria-expanded', o); });
+if (ui.state === 'nothing-added') { $('mine').classList.add('is-open'); $('edit').setAttribute('aria-expanded', true); }
+if (ui.state === 'the-sum') open = 'select';
+draw();
+</script>
+</body>
+</html>

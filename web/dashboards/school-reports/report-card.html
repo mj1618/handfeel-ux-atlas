@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report card with comments</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); box-sizing: border-box; }
+.wrap > * { min-width: 0; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.bad { color: var(--bad); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 72px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 960px; }
+.bar { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; justify-content: space-between; }
+.say { font-size: var(--fs-20); line-height: 30px; max-width: 34em; text-wrap: pretty; } .say + .quiet { margin-top: var(--sp-2); }
+.mark { font-size: var(--fs-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.rep { width: 100%; border-collapse: collapse; } .rep th { text-align: left; font-weight: var(--fw-medium); font-size: var(--fs-13); color: var(--text-muted); padding: 0 var(--sp-4) var(--sp-2) 0; border-bottom: 1px solid var(--line-press); }
+.rep td { padding: 14px var(--sp-4) 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; } .rep td:last-child { padding-right: 0; max-width: 420px; text-wrap: pretty; }
+.rep .next { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; margin-top: 2px; } .rep .next b { color: var(--text); font-weight: var(--fw-medium); }
+.n { text-align: right !important; } .was { white-space: nowrap; } .is-first :is(th:nth-child(3), .c-was) { display: none; }
+.sign { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); align-items: center; justify-content: space-between; border-top: 1px solid var(--line-press); padding-top: var(--sp-4); }
+@media (max-width: 720px) {
+  .rep thead { position: absolute; clip-path: inset(50%); height: 1px; overflow: hidden; } .rep, .rep tbody { display: block; }
+  .rep tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--sp-4); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); } .rep td { padding: 0; border: 0; max-width: none; }
+  .rep .c-mark { grid-column: 2; grid-row: 1; } .rep .c-was { grid-column: 2; grid-row: 2; } .rep .c-eff { grid-column: 1; grid-row: 2; font-size: var(--fs-13); color: var(--text-muted); } .c-eff::before { content: "Effort: "; } .rep .c-say { grid-column: 1 / -1; margin-top: var(--sp-2); }
+  .sign .ui-btn { width: 100%; }
+}
+@media print { .bar .ui-btn, .bar .ui-select, .sign .ui-btn { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="bar"><div><h1 class="h1">Noah Lindqvist</h1><p class="quiet" id="room"></p></div>
+    <div class="ui-row ui-row--wrap"><span class="ui-select"><select id="term" aria-label="Report"><option value="now">Semester 1, December 2026</option><option value="before">Semester 2, June 2026</option></select></span><button class="ui-btn" id="print"><i data-ui-icon="printer"></i>Print</button></div></header>
+  <section><p class="say" id="say"></p><p class="quiet" id="from"></p></section>
+  <table class="rep" id="rep"><thead><tr><th scope="col">Subject</th><th scope="col" class="n">Mark</th><th scope="col" class="n">Since last report</th><th scope="col">Effort</th><th scope="col">Comment</th></tr></thead><tbody id="rows"></tbody></table>
+  <p class="quiet">Marks are out of 100. 60 or more is expected. Effort says how he works, and does not change the mark.</p>
+  <section class="sign" id="sign" tabindex="-1"></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const R = {
+  now: { say: 'Noah does well in five subjects. Maths needs help before the test in March.', from: 'Joan Abbey, class teacher. He was here 71 of 74 days.', rows: [
+    ['Maths', 'Mr. Farrell', 58, 74, 'Mostly', 'Fractions hold him back: he knows the steps and loses them in longer tasks.', 'ten minutes of fractions, three evenings a week. The sheets are in his folder.'],
+    ['English', 'Ms. Adeyemi', 81, 78, 'Always', 'His essays have a clear point and he backs it up.', 'read his text aloud once before handing it in.'],
+    ['Science', 'Mr. Vrba', 76, 75, 'Always', 'Careful in the lab, and a good partner for others.', 'write down why, not only what happened.'],
+    ['History', 'Ms. Marsh', 84, 80, 'Always', 'Asks the questions that move the whole class on.', 'choose his own topic for the spring project.'],
+    ['French', 'M. Perrin', 71, 66, 'Mostly', 'Speaks more freely than in June.', 'learn ten words a week with the past tense.'],
+    ['Art', 'Ms. Clarke', null, 79, '', 'Marked after the exhibition on 17 December.', ''],
+    ['Sport', 'Mr. Osei', 88, 85, 'Always', 'Reliable, fair and always ready to help set up.', 'try for the relay team.']] },
+  before: { say: 'A good first year at Elmfield. Noah has settled in and found friends.', from: 'Joan Abbey, class teacher. He was here 88 of 91 days.', rows: [
+    ['Maths', 'Mr. Farrell', 74, null, 'Always', 'Quick and exact with whole numbers.', 'practise fractions over the summer.'],
+    ['English', 'Ms. Adeyemi', 78, null, 'Mostly', 'Good ideas, sometimes in a hurry.', 'plan three points before writing.'],
+    ['Science', 'Mr. Vrba', 75, null, 'Always', 'Curious and tidy.', 'learn the units by heart.'],
+    ['History', 'Ms. Marsh', 80, null, 'Always', 'Reads more than he has to.', 'quote the source.'],
+    ['French', 'M. Perrin', 66, null, 'Mostly', 'Understands well, speaks little.', 'say one sentence in every lesson.'],
+    ['Art', 'Ms. Clarke', 79, null, 'Mostly', 'A strong eye for colour.', 'finish the sketchbook.'],
+    ['Sport', 'Mr. Osei', 85, null, 'Always', 'A pleasure to have in the team.', 'keep going.']] } };
+let signed = { now: '', before: 'Signed by Karin Lindqvist on 24 June' }, term = 'now';
+function sign() { $('sign').innerHTML = signed[term] ? `<p class="ui-row">${ui.icon('check')}<span>${signed[term]}</span></p>${term === 'now' ? '<button class="ui-btn" id="talk">Ask for a talk</button>' : ''}` : '<div><h2 class="h2">Have you read it?</h2><p class="quiet">Please sign by Friday 18 December. Signing means read, not agreed.</p></div><button class="ui-btn ui-btn--primary" id="do-sign">Sign as Karin Lindqvist</button>'; }
+function draw() {
+  const r = R[term]; $('say').textContent = r.say; $('from').textContent = r.from; $('room').textContent = `Class ${term === 'now' ? '8B' : '7B'}, Elmfield School`; $('rep').classList.toggle('is-first', r.rows.every((x) => x[3] === null));
+  $('rows').innerHTML = r.rows.map(([s, t, m, was, eff, c, next]) => { const d = m !== null && was !== null ? m - was : null;
+    return `<tr><td><span class="ui-two ui-two--wrap"><b>${s}</b><small>${t}</small></span></td><td class="n c-mark">${m === null ? '<span class="quiet">Not yet</span>' : `<span class="mark ${m < 60 ? 'bad' : ''}">${m}</span>`}</td><td class="n was num c-was">${was === null ? '' : d === null ? `<span class="quiet">was ${was}</span>` : `<span class="${d < -5 ? 'bad' : ''}">${d > 0 ? 'up' : 'down'} ${Math.abs(d)}</span> <span class="quiet">from ${was}</span>`}</td><td class="c-eff" ${eff ? '' : 'hidden'}>${eff}</td>${eff ? '' : '<td class="c-none"></td>'}<td class="c-say">${c}${next ? `<span class="next"><b>Next:</b> ${next}</span>` : ''}</td></tr>`; }).join('');
+  document.querySelectorAll('.c-none').forEach((x) => { x.style.display = matchMedia('(max-width: 720px)').matches ? 'none' : ''; });
+  sign();
+}
+$('term').addEventListener('change', () => { term = $('term').value; draw(); ui.say($('term').selectedOptions[0].text); });
+$('print').addEventListener('click', () => window.print());
+document.addEventListener('click', (e) => {
+  if (e.target.closest('#do-sign')) { signed.now = 'Signed by Karin Lindqvist on 11 December'; sign(); $('sign').focus(); ui.toast('Signed. Ms. Abbey can see it.', { action: 'Undo', onAction() { signed.now = ''; sign(); } }); }
+  if (e.target.closest('#talk')) { e.target.closest('#talk').outerHTML = '<span class="ui-status ui-status--part">Ms. Abbey will suggest a time</span>'; ui.say('Ms. Abbey will suggest a time'); }
+});
+if (ui.state === 'signed') signed.now = 'Signed by Karin Lindqvist on 11 December';
+if (ui.state === 'last-report') { term = 'before'; $('term').value = term; }
+draw();
+</script>
+</body>
+</html>

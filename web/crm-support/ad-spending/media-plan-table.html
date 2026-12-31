@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media plan table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 280px; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.plan { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.plan th { font-weight: var(--fw-medium); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-align: left; padding: 0 var(--sp-3) var(--sp-2); } .plan .n { text-align: right; font-variant-numeric: tabular-nums; }
+.plan td { border-top: 1px solid var(--line); padding: var(--sp-3); vertical-align: middle; } .plan th:first-child, .plan td:first-child { padding-left: 0; }
+.plan tbody tr:last-child td { border-bottom: 1px solid var(--line); }
+.plan .name { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .c-when { width: 222px; } .c-reach { width: 118px; } .c-per { width: 132px; } .c-share { width: 74px; } .c-cost { width: 144px; } .c-x { width: 44px; }
+.plan .n.q { color: var(--text-muted); } .plan td.x { padding: 0; text-align: right; } .bad { color: var(--bad); }
+.unit { display: none; }
+.sum { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-5) var(--sp-8); align-items: start; } .sum .ui-totals { margin: 0; width: 100%; max-width: none; } .sum > div { display: grid; gap: var(--sp-3); justify-items: start; min-width: 0; }
+.send:not([hidden]) { display: grid; } .send { gap: var(--sp-2); justify-items: end; } .send .quiet { text-align: right; }
+@media (max-width: 860px) {
+  .plan, .plan tbody { display: block; } .plan thead { display: none; } .plan tr { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: var(--sp-2) var(--sp-3); padding: var(--sp-4) 0; border-top: 1px solid var(--line); align-items: center; }
+  .plan td, .plan tbody tr:last-child td { display: block; border: 0; padding: 0; width: auto; } .plan tbody tr td.c-per, .plan tbody tr td.c-share { display: none; } .plan td.name { padding-right: 44px; } .plan tr { position: relative; } .plan td.x { position: absolute; top: 8px; right: -8px; } .plan .name { grid-column: 1 / -1; } .plan .c-when { grid-column: 1 / -1; } .plan .c-reach { grid-column: 1; grid-row: 3; text-align: left; color: var(--text-muted); } .unit { display: inline; }
+  .sum { grid-template-columns: minmax(0, 1fr); } .send { justify-items: stretch; } .send .quiet { text-align: left; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><p class="quiet">Media plan, 1 Feb to 28 Mar 2027</p><h1 class="h1">Autumn launch</h1></div></header>
+  <div id="note" hidden></div>
+  <table class="plan" id="plan"><thead><tr><th>Channel</th><th class="c-when">Dates</th><th class="n c-reach">People reached</th><th class="n c-per">Per 1,000 people</th><th class="n c-share">Share</th><th class="n c-cost">Cost</th><th class="c-x"><span class="ui-sr">Remove</span></th></tr></thead><tbody id="body"></tbody></table>
+  <div id="none" class="ui-empty" hidden><i data-ui-icon="layers"></i><h3>No channels yet</h3><p>Add the first place to advertise. We estimate how many people it reaches.</p></div>
+  <div class="sum"><div><button class="ui-btn" id="add" data-ui-menu="kinds"><i data-ui-icon="plus"></i>Add channel</button><p class="quiet" id="twice">Reach is an estimate. Somebody who sees two channels is counted in both.</p></div>
+    <div class="ui-stack ui-stack--sm"><dl class="ui-totals"><dt>Planned</dt><dd id="t1"></dd><dt>Budget</dt><dd id="t2"></dd><div class="ui-totals__sum"><dt id="t3l"></dt><dd id="t3"></dd></div></dl></div></div>
+  <div class="send"><button class="ui-btn ui-btn--primary" id="send">Send plan to Priya</button><p class="quiet" id="why" aria-live="polite"></p></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="kinds" popover aria-label="Add a channel"></div>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const cash = (n) => (n < 0 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-AU'), D = ui.date, TODAY = D.today();
+const day = (iso) => D.fromIso(iso), plus = (d, n) => D.addDays(d, n), gap = (a, b) => Math.round((b - a) / 864e5);
+const short = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+/* "12,400", "$12.4k" and "12400" are all read; anything else is NaN */
+const readMoney = (t) => { const m = /^\$?\s*([\d,\s]*\.?\d+)\s*(k?)$/i.exec(t.trim()); return m ? Math.round(+m[1].replace(/[,\s]/g, '') * (m[2] ? 1000 : 1)) : NaN; };
+
+/* ---- this option ---- */
+/* per: dollars to reach 1,000 people, from the last campaigns of this shop */
+const KINDS = { 'Search ads': 140, 'Social feed ads': 60, 'Short video ads': 48, 'Local radio': 50, 'Street posters': 30, 'Newsletter sponsorship': 75, 'Display banners': 22, 'Podcast adverts': 68 };
+const BUDGET = 40000, S = ui.state; let seq = 0, sent = S === 'sent';
+const make = (name, span, cost) => ({ id: 'r' + ++seq, name, span, cost });
+let plan = S === 'empty' ? [] : [make('Search ads', '2027-02-01/2027-03-28', 11200), make('Social feed ads', '2027-02-08/2027-03-21', 9600), make('Short video ads', '2027-02-15/2027-03-28', S === 'over' ? 10400 : 7200), make('Local radio', '2027-02-22/2027-03-14', 6000), make('Street posters', '2027-02-15/2027-03-07', 4500)];
+const num = (n) => Math.round(n).toLocaleString('en-AU'), total = () => plan.reduce((a, r) => a + (r.cost || 0), 0);
+const spanText = (s) => { const [a, b] = s.split('/').map(day); return `${short(a)} to ${short(b)}`; };
+const row = (r) => `<tr id="${r.id}"><td class="name">${esc(r.name)}</td>
+  <td class="c-when">${sent ? spanText(r.span) : `<div class="ui-control" data-ui-date="range"><input class="ui-input" aria-label="Dates for ${esc(r.name)}" data-value="${r.span}" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar for ${esc(r.name)}">${ui.icon('calendar')}</button></div>`}</td>
+  <td class="n c-reach"><span data-r></span><span class="unit"> people</span></td><td class="n q c-per">$${KINDS[r.name].toFixed(2)}</td><td class="n q c-share" data-s></td>
+  <td class="n c-cost">${sent ? cash(r.cost) : `<div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" inputmode="decimal" data-cost aria-label="Cost of ${esc(r.name)}" value="${r.cost ? num(r.cost) : ''}"></div>`}</td>
+  <td class="x c-x">${sent ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-x aria-label="Remove ${esc(r.name)}">${ui.icon('x', 'sm')}</button>`}</td></tr>`;
+/* only the worked-out cells change while somebody types */
+function sums() {
+  const t = total(), left = BUDGET - t;
+  plan.forEach((r) => { const el = document.getElementById(r.id); $('[data-r]', el).textContent = num(Math.round((r.cost || 0) / KINDS[r.name] * 10) * 100); $('[data-s]', el).textContent = t ? Math.round((r.cost || 0) / t * 100) + '%' : ''; });
+  $('#t1').textContent = cash(t); $('#t2').textContent = cash(BUDGET); $('#t3l').textContent = left < 0 ? 'Over budget' : 'Left to plan'; $('#t3').textContent = cash(Math.abs(left)); $('#t3l').className = $('#t3').className = left < 0 ? 'bad' : '';
+  const empty = plan.filter((r) => !r.cost), late = $('#plan [aria-invalid="true"]');
+  const why = sent ? '' : !plan.length ? 'Add a channel first' : left < 0 ? `Take off ${cash(-left)} first` : empty.length ? `${empty[0].name} has no cost yet` : late ? 'One field cannot be read' : '';
+  $('#send').disabled = !!why || sent; $('#send').hidden = sent; $('#why').textContent = why; $('#none').hidden = !!plan.length; $('#plan').hidden = !plan.length; $('#twice').hidden = plan.length < 2; $('#add').hidden = sent; if (!plan.length) $('#none').append($('#add')); else if ($('#none').contains($('#add'))) $('#twice').before($('#add')); $('.send').hidden = !plan.length;
+}
+function draw() { $('#body').innerHTML = plan.map(row).join(''); ui.enhance($('#body'));
+  $('#note').hidden = !sent; if (sent) $('#note').innerHTML = `<div class="ui-alert ui-alert--info">${ui.icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">Waiting for Priya</p><p>Nobody can change the plan until she answers.</p></div><button class="ui-btn ui-btn--sm" id="back">Take it back</button></div>`;
+  $('#back')?.addEventListener('click', () => { sent = false; draw(); $('#send').focus(); }); sums(); }
+const of = (el) => plan.find((r) => r.id === el.closest('tr').id);
+$('#body').addEventListener('input', (e) => { if (!e.target.matches('[data-cost]')) return; const v = readMoney(e.target.value || '0'); e.target.removeAttribute('aria-invalid'); if (v >= 0) { of(e.target).cost = v; sums(); } });
+$('#body').addEventListener('change', (e) => { const i = e.target; if (!i.matches('[data-cost]')) return; const v = readMoney(i.value || '0');
+  if (v >= 0) { if (i.value) ui.write(i, num(v)); } else { i.setAttribute('aria-invalid', 'true'); ui.toast('Write a cost such as 4,500', { kind: 'bad' }); } sums(); });
+$('#body').addEventListener('ui:change', (e) => { if (e.target.closest('tr')) { if (e.detail.value) of(e.target).span = e.detail.value; sums(); } });
+$('#body').addEventListener('click', (e) => { const b = e.target.closest('[data-x]'); if (!b) return; const r = of(b), i = plan.indexOf(r); plan.splice(i, 1); draw(); ($$('[data-x]')[Math.min(i, plan.length - 1)] || $('#add')).focus();
+  ui.toast(`${r.name} removed`, { action: 'Undo', onAction() { plan.splice(i, 0, r); draw(); } }); });
+$('#kinds').innerHTML = Object.entries(KINDS).map(([k, v]) => `<button class="ui-menu__item" data-k="${k}"><span>${k}</span><span class="ui-menu__end">$${v} per 1,000</span></button>`).join('');
+$('#kinds').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; const r = make(b.dataset.k, '2027-02-01/2027-03-28', 0); plan.push(r); draw(); setTimeout(() => $('[data-cost]', document.getElementById(r.id)).focus(), 60); });
+$('#send').addEventListener('click', () => { sent = true; draw(); $('#back').focus(); ui.settle($('#note')); });
+document.addEventListener('DOMContentLoaded', draw);
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moderator action log</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+  h1, h2, h3, p, ul, ol, dl, dd, blockquote, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .muted { color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; }
+  .wrap { width: 100%; max-width: 820px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-16); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); align-content: start; }
+  .top { display: grid; gap: 4px; } .top h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.01em; text-wrap: balance; } .top p { color: var(--text-muted); text-wrap: pretty; }
+  .post { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .post > .ui-avatar { margin-top: 2px; } .post__body { min-width: 0; display: grid; gap: 6px; justify-items: start; }
+  .post__head { width: 100%; display: flex; align-items: center; gap: 2px 8px; min-height: 28px; } .post__who { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 0 8px; align-items: center; } .post__who > span { color: var(--text-muted); font-size: var(--fs-13); }
+  .post__text { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; overflow-wrap: anywhere; max-width: 65ch; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 88px; } .top h1 { font-size: 22px; line-height: 28px; } }
+
+/* This option */
+  .wrap { max-width: 1060px; } .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; } .bar .ui-control { flex: 1 1 240px; max-width: 320px; } #sum { margin-left: auto; }
+  .day { font-size: var(--fs-13); font-weight: var(--fw-strong); padding: 20px 0 8px; border-bottom: 1px solid var(--line-press); } .log > li { border-bottom: 1px solid var(--line); } .row { display: grid; grid-template-columns: 76px 172px minmax(0, 1fr) 190px 44px; gap: 2px 16px; align-items: center; min-height: 52px; padding: 8px 0; } .row time { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .by { display: flex; gap: 8px; align-items: center; min-width: 0; } .did { min-width: 0; overflow-wrap: anywhere; } .why { color: var(--text-muted); font-size: var(--fs-13); } .more { padding: 0 60px 16px 264px; display: grid; gap: 10px; justify-items: start; } .more blockquote { padding-left: 12px; border-left: 2px solid var(--line-press); overflow-wrap: anywhere; } .more .ui-row { flex-wrap: wrap; } .bot { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--surface-2); color: var(--text-muted); flex: none; } .row [aria-expanded=true] svg { transform: rotate(180deg); }
+  @media (max-width: 860px) { .bar .ui-control { flex-basis: 100%; max-width: none; } .bar .ui-select { flex: 1 1 0; min-width: 0; } #sum { margin: 0; flex-basis: 100%; } .row { grid-template-columns: minmax(0, 1fr) auto 44px; padding: 12px 0; } .by { grid-column: 1; grid-row: 1; font-size: var(--fs-13); } .row time { grid-column: 2 / 4; grid-row: 1; text-align: right; } .did { grid-column: 1 / 3; } .why { grid-column: 1 / 3; grid-row: 3; } .row > .ui-btn { grid-column: 3; grid-row: 2 / 4; } .more { padding: 0 0 16px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="top"><h1>What the team did</h1><p>Nobody can change or delete a line here. Undoing something adds a new one.</p></header>
+  <div class="bar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a member or words of a post" placeholder="Member or words of a post"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><span class="ui-select"><select id="by" aria-label="Moderator"></select></span><span class="ui-select"><select id="act" aria-label="Action"></select></span><span class="muted ui-small" id="sum" role="status"></span></div>
+  <div id="log"></div><div class="ui-empty" id="none" hidden><h3>Nothing like that in the last 90 days</h3><p id="nt"></p><div class="ui-empty__actions"><button class="ui-btn" id="all">Show everything</button></div></div>
+  <div><button class="ui-btn" id="old">Show last week</button></div></main>
+<script>
+/* ---- Shared by every option of this type ---- */
+/* A community where customers of an accounting app help each other. Monday 28 December, 10:25 am. You are Imogen, one of four moderators. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const PEOPLE = { priya: ['Priya Raghunathan', 'PR', 5], marcus: ['Marcus Whitlam', 'MW', 3], dean: ['Dean Corrigan', 'DC', 2], hyejin: ['Hye-jin Park', 'HP', 4], tomasz: ['Tomasz Wierzbicki', 'TW', 6], nadia: ['Nadia Haddad', 'NH', 1], owen: ['Owen Achterberg-Lindqvist', 'OA', 2], bea: ['Bea Stanhope', 'BS', 6], tess: ['Tess Vandermeer', 'TV', 3], malik: ['Malik Osei', 'MO', 2], imogen: ['Imogen Kearney', 'IK', 1], ruth: ['Ruth Delacroix', 'RD', 4] };
+const face = (id, size = '') => `<span class="ui-avatar ${size && 'ui-avatar--' + size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${PEOPLE[id][1]}</span>`, nameOf = (id) => PEOPLE[id][0], first = (id) => nameOf(id).split(' ')[0];
+const TEAM = ['imogen', 'tess', 'malik', 'ruth'], RULES = { rude: 'Rude or abusive', spam: 'Spam or advertising', priv: 'Private details', off: 'Wrong place', twice: 'Asked before' };
+const post = (who, at, words, { by = '', end = '', under = '' } = {}) => `<article class="post">${face(who)}<div class="post__body"><div class="post__head"><div class="post__who"><b>${nameOf(who)}</b>${by}<span>${at}</span></div>${end}</div><p class="post__text">${esc(words)}</p>${under}</div></article>`;
+
+/* ---- This option ---- */
+/* day, time, who, kind, what it says (with {} for the member), member, reason, words of the post, asked */
+const K = { removed: 'Removed', closed: 'Closed a thread', warned: 'Warned', blocked: 'Blocked', back: 'Put back', moved: 'Moved', edited: 'Changed a rule' };
+let L = [
+  ['Today', '10:14 am', 'tess', 'removed', 'Removed a post by {}', 'dean', RULES.spam, 'Why wait for customers to pay? We buy your unpaid invoices for cash, 3% fee.'],
+  ['Today', '9:48 am', 'tess', 'blocked', 'Blocked {} for good', 'dean', 'Third advert in one day', ''],
+  ['Today', '9:31 am', 'malik', 'back', 'Put back a post by {}', 'priya', 'It names no real person', 'The invoice for “Test Customer” shows a zero. Where do I look?'],
+  ['Today', '8:32 am', 'bot', 'removed', 'Hid a post by {}', 'hyejin', RULES.priv, 'Mine looks like this and it works: BSB 000-000, account 1234 5678.'],
+  ['Today', '8:05 am', 'ruth', 'warned', 'Warned {}', 'owen', 'Six private messages about a job offer', ''],
+  ['Yesterday', '7:02 pm', 'imogen', 'removed', 'Removed a post by {}', 'marcus', RULES.rude, 'Are you really this stupid? It is on the first page of the manual.'],
+  ['Yesterday', '4:45 pm', 'malik', 'closed', 'Closed “When will the app do payroll?”', '', '48 answers, now about something else', ''],
+  ['Yesterday', '2:20 pm', 'ruth', 'removed', 'Removed 14 posts by {}', 'owen', RULES.spam, 'Earn $900 a week from home. 14 posts in 6 minutes, all the same.'],
+  ['Yesterday', '11:05 am', 'tess', 'moved', 'Moved a post by {} to Everything else', 'tomasz', RULES.off, 'Different question: does anybody know a good plumber in Fitzroy?'],
+  ['Saturday 26 December', '5:18 pm', 'ruth', 'edited', 'Changed rule 3, Private details', '', 'Phone numbers count too', ''],
+  ['Saturday 26 December', '10:40 am', 'imogen', 'closed', 'Closed “Opening hours at Christmas”', '', 'Christmas is over', '']].map((a, i) => ({ id: i, a }));
+const OLD = [['Friday 18 December', '3:12 pm', 'tess', 'removed', 'Removed a post by {}', 'marcus', RULES.rude, 'Read the manual before you bother people.'], ['Friday 18 December', '9:20 am', 'malik', 'removed', 'Removed a post by {}', 'bea', RULES.twice, 'How do I change my logo?'], ['Thursday 17 December', '1:04 pm', 'ruth', 'closed', 'Closed “Bank feed is down”', '', 'It works again', '']].map((a, i) => ({ id: 50 + i, a }));
+const actor = (k) => (k === 'bot' ? 'Automatic rule' : k === 'imogen' ? 'You' : nameOf(k)); let open = null, more = false; const q = () => $('#q').value.trim();
+$('#by').innerHTML = `<option value="">All moderators</option>${['imogen', 'tess', 'malik', 'ruth', 'bot'].map((k) => `<option value="${k}">${actor(k)}</option>`).join('')}`; $('#act').innerHTML = `<option value="">All actions</option>${Object.entries(K).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}`;
+function draw() { const src = more ? [...L, ...OLD] : L, F = src.filter(({ a }) => (!$('#by').value || a[2] === $('#by').value) && (!$('#act').value || a[3] === $('#act').value) && (!q() || ui.matches(`${a[5] ? nameOf(a[5]) : ''} ${a[4]} ${a[7]}`, q()))), on = q() || $('#by').value || $('#act').value; let d = '', h = '';
+  F.forEach(({ id, a, undone }) => { if (a[0] !== d) { h += `${d ? '</ul>' : ''}<h2 class="day">${a[0]}</h2><ul class="log">`; d = a[0]; } const txt = esc(a[4]).replace('{}', a[5] ? `<b>${ui.mark(nameOf(a[5]), q())}</b>` : ''), o = open === id;
+    h += `<li data-id="${id}"><div class="row"><time>${a[1]}</time><span class="by">${a[2] === 'bot' ? `<span class="bot">${icon('bolt', 'sm')}</span>` : face(a[2], 'xs')}<span class="ui-truncate">${actor(a[2])}</span></span><span class="did">${txt}</span><span class="why">${undone ? 'Undone by you' : esc(a[6])}</span>${a[7] || a[5] ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--fold" data-o aria-expanded="${o}" aria-label="Details: ${esc(a[4].replace('{}', a[5] ? nameOf(a[5]) : ''))}">${icon('chevron-down', 'sm')}</button>` : ''}</div>${o ? `<div class="more">${a[7] ? `<blockquote>${ui.mark(a[7], q())}</blockquote>` : ''}<div class="ui-row">${a[3] === 'back' || a[3] === 'warned' || undone ? '' : `<button class="ui-btn ui-btn--sm" data-back>${a[3] === 'blocked' ? 'Unblock' : 'Put back'}</button>`}${a[5] ? `<button class="ui-btn ui-btn--sm" data-who="${a[5]}">All about ${esc(first(a[5]))}</button>` : ''}</div></div>` : ''}</li>`; });
+  $('#log').innerHTML = h + (d ? '</ul>' : ''); $('#none').hidden = !!F.length; $('#log').hidden = !F.length; $('#nt').textContent = 'Older lines are deleted after 90 days.'; $('#sum').textContent = on && F.length ? `${F.length} of ${src.length}` : ''; $('#old').hidden = more || (on && !F.length); }
+$('#q').oninput = draw; $('#by').onchange = $('#act').onchange = draw; $('#old').onclick = () => { more = true; draw(); $$('.day').find((x) => x.textContent.startsWith('Friday 18'))?.scrollIntoView({ block: 'nearest' }); }; const clear = () => { $('#q').value = $('#by').value = $('#act').value = ''; draw(); }; $('#all').onclick = () => { clear(); $('#q').focus(); };
+$('#log').onclick = (e) => { const li = e.target.closest('[data-id]'), b = e.target.closest('button'); if (!b) return; const id = +li.dataset.id, x = [...L, ...OLD].find((y) => y.id === id);
+  if ('o' in b.dataset) { open = open === id ? null : id; draw(); $(`[data-id="${id}"] [data-o]`).focus(); }
+  if (b.dataset.who) { $('#by').value = $('#act').value = ''; $('#q').value = nameOf(b.dataset.who); more = true; open = null; draw(); $('#q').focus(); }
+  if ('back' in b.dataset) { x.undone = true; const nid = 100 + L.length; const who = x.a[5]; L.unshift({ id: nid, a: ['Today', '10:25 am', 'imogen', 'back', x.a[3] === 'blocked' ? 'Unblocked {}' : who ? 'Put back a post by {}' : x.a[4].replace('Closed', 'Opened again'), who, `Undoes ${actor(x.a[2])}, ${x.a[1]}`, x.a[7]] }); open = null; draw(); $(`[data-id="${id}"] [data-o]`)?.focus(); ui.toast(`Put back. ${x.a[2] === 'imogen' || x.a[2] === 'bot' ? 'It is' : `${first(x.a[2])} is told, and it is`} in the log`, { action: 'Undo', onAction() { L = L.filter((y) => y.id !== nid); x.undone = false; draw(); } }); } };
+if (ui.state === 'one-member') { $('#q').value = 'Marcus Whitlam'; more = true; open = 5; } if (ui.state === 'one-moderator') $('#by').value = 'tess'; if (ui.state === 'details') open = 0; if (ui.state === 'nothing-found') $('#q').value = 'Harriet'; draw();
+</script>
+</body>
+</html>

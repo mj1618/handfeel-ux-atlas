@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five-year diary, one line a day</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 24px 64px; }
+  .head { display: flex; align-items: center; gap: 4px; margin-bottom: 16px; } .head h1 { margin: 0 auto 0 0; font-size: var(--fs-32); letter-spacing: -.01em; line-height: 1.2; }
+  .years { margin: 0; padding: 0; list-style: none; }
+  .year { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 20px 0; border-top: 1px solid var(--line); } .year:first-child { border-top: 0; padding-top: 8px; }
+  .year__n { line-height: 1.3; } .year__n b { display: block; font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .year__n small { font-size: var(--fs-13); color: var(--text-muted); }
+  .year p { margin: 0; font-size: 18px; line-height: 1.55; overflow-wrap: anywhere; } .year .none { font-size: var(--fs-14); color: var(--text-muted); line-height: 24px; }
+  .now .year__n { padding-top: 14px; } .now textarea { width: 100%; min-height: 84px; font-size: 18px; line-height: 1.55; padding: 13px 16px; resize: none; }
+  .under { display: flex; align-items: center; gap: 12px; margin-top: 8px; min-height: 36px; } .under .ui-num { margin-left: auto; }
+  .now p { padding: 12px 0 0; } .is-over { color: var(--bad); }
+  @media (max-width: 640px) { main { padding: 12px 16px 40px; } .head h1 { font-size: 26px; } .year { grid-template-columns: 52px minmax(0, 1fr); gap: 12px; } .now { grid-template-columns: 1fr; gap: 8px; } .now .year__n { padding: 0; display: flex; gap: 8px; align-items: baseline; } .year p { font-size: 16px; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="head"><h1 id="date"></h1><button class="ui-btn ui-btn--ghost" id="now" hidden>Today</button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Day before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="Day after"><i data-ui-icon="chevron-right"></i></button></header>
+  <ol class="years" id="years"></ol>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), D = ui.date, today = D.today(), MAX = 140, MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  /* month-day: what was written in each year */
+  const LINES = {
+    '12-24': { 2026: 'Wrapped everything at midnight, as every year. Found last year’s missing scissors.', 2025: 'Drove to Mum’s with a cake on my knees.', 2024: 'Theo left a note for the postman and a carrot for nobody in particular.', 2023: 'Quiet. Rain on the tin roof all day.', 2022: 'First tree in the new house. It leans.' },
+    '12-25': { 2026: 'Eleven people around a table for eight, and it worked.', 2025: 'Theo gave me a stone. It is a very good stone.', 2024: 'Lunch at four, nobody minded.', 2023: 'Just the four of us, in pyjamas until dark.' },
+    '12-26': { 2025: 'Packed for the lake. Forgot the matches.', 2024: 'Leftovers, a jigsaw, and a nap I did not plan.', 2023: 'Said yes to the puppy. Two more sleeps.', 2022: 'Beach with the cousins, sand in everything.' },
+    '12-27': { 2026: 'Theo swam past the second buoy and told everybody on the beach.', 2025: 'Tent up in nine minutes, a family record.', 2024: 'Mum packed a bag before anybody asked her to come.', 2022: '39 degrees. Sat in the paddling pool with a book.' },
+    '12-28': { 2025: 'Theo learned to row, but only in circles.', 2024: 'Mum walked to the end of the pier and back, the first time since her hip.', 2023: 'Biscuit came home. He slept on my shoe and cried at two, four and five.' },
+    '12-29': { 2025: 'Home from the lake with wet shoes and no plans.', 2024: 'Fish and chips again. No regrets.', 2023: 'Biscuit ate a sock.', 2022: 'Cool change at last. Slept nine hours.' },
+  };
+  const FIRST = 2022; let off = 0, edit = null, first = false, was = '';
+  const day = () => D.addDays(today, off), key = (d) => `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, of = () => LINES[key(day())] ??= {};
+  const ago = (y) => (y === day().getFullYear() ? (off === 0 ? 'Today' : DAY[day().getDay()].slice(0, 3)) : DAY[new Date(y, day().getMonth(), day().getDate()).getDay()].slice(0, 3));
+  function draw(focus) {
+    const d = day(), y0 = d.getFullYear(), l = first ? (LINES.first ??= {}) : of(); $('date').textContent = `${d.getDate()} ${MONTH[d.getMonth()]}`; $('now').hidden = off === 0; $('next').setAttribute('aria-disabled', off >= 1);
+    if (edit === null && !l[y0] && off <= 0) edit = y0;
+    $('years').innerHTML = Array.from({ length: Math.max(1, y0 - FIRST + 1) }, (_, i) => y0 - i).map((y) => { const head = `<div class="year__n"><b>${y}</b><small>${ago(y)}</small></div>`;
+      if (y === edit) return `<li class="year now">${head}<div><textarea class="ui-textarea" id="t" aria-label="One line for ${d.getDate()} ${MONTH[d.getMonth()]} ${y}" aria-describedby="n" placeholder="${y === y0 && !off ? 'One line about today' : 'One line about that day'}">${ui.escape(l[y] || '')}</textarea><div class="under"><button class="ui-btn ui-btn--primary" id="save">Save line</button><span class="ui-small ui-muted ui-num" id="n"></span></div></div></li>`;
+      if (y === y0 && off > 0) return `<li class="year">${head}<p class="none">Tomorrow. You can write here when it comes.</p></li>`;
+      return `<li class="year">${head}<div>${l[y] ? `<p>${ui.escape(l[y])}</p>${y === y0 ? `<button class="ui-btn ui-btn--link" data-edit="${y}">Edit</button>` : ''}` : first ? `<p class="none">${y < y0 ? 'Before you started' : ''}</p>` : `<p class="none">Nothing written <button class="ui-btn ui-btn--link" data-edit="${y}" aria-label="Add a line for ${y}">Add a line</button></p>`}</div></li>`; }).filter((h, i) => !first || i === 0).join('') + (first ? `<li class="year"><div class="year__n"><b>${y0 + 1}</b></div><p class="none">Next year on this day, your line from today stands here.</p></li>` : '');
+    if ($('t')) { was = l[edit] || ''; count(); if (focus) $('t').focus(); }
+  }
+  const count = () => { $('t').style.height = 'auto'; $('t').style.height = $('t').scrollHeight + 2 + 'px'; const left = MAX - $('t').value.length; $('n').textContent = left < 0 ? `${-left} too many` : left > 40 ? '' : `${left} left`; $('n').classList.toggle('is-over', left < 0); $('n').classList.toggle('ui-muted', left >= 0); };
+  function save() { const t = $('t').value.trim().replace(/\s*\n\s*/g, ' '); if (t.length > MAX) { ui.say('Too long'); $('t').focus(); return; } if (!t && !was) { $('t').focus(); return; } const l = first ? LINES.first : of(), y = edit; if (t) l[y] = t; else delete l[y]; edit = null; const old = was; draw(); if (!t) edit = null; ui.toast(t ? 'Line saved' : 'Line removed', { action: 'Undo', onAction() { if (old) l[y] = old; else delete l[y]; edit = old ? null : y; draw(); } }); $('years').querySelector('[data-edit]')?.focus({ preventScroll: true }); }
+  const go = (n) => { if (off + n > 1) return; off += n; edit = null; draw(); ui.say($('date').textContent); };
+  $('years').addEventListener('input', count);
+  $('years').addEventListener('keydown', (e) => { if (e.target.id !== 't') return; if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); save(); } if (e.key === 'Escape' && (of()[edit] || edit !== day().getFullYear())) { edit = null; draw(); } });
+  $('years').addEventListener('click', (e) => { if (e.target.closest('#save')) save(); const b = e.target.closest('[data-edit]'); if (b) { edit = +b.dataset.edit; draw(1); } });
+  $('prev').onclick = () => go(-1); $('next').onclick = () => go(1); $('now').onclick = () => { off = 0; edit = null; draw(1); };
+  document.addEventListener('keydown', (e) => { if (/TEXTAREA|INPUT/.test(e.target.tagName) || e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
+  document.addEventListener('ui:state', () => { const s = ui.state; off = 0; edit = null; first = s === 'first-year'; delete LINES['12-28'][2026];
+    if (s === 'written') LINES['12-28'][2026] = 'Walked to the lighthouse before it got hot. Theo counted 212 steps, twice.'; if (s === 'missed-day') off = -2; if (s === 'full-line') { draw(); $('t').value = 'Walked to the lighthouse before it got hot, had lunch with Jun, who has found a flat with a view of the harbour, or of the car park, and then the harbour.'; count(); return; } draw(); });
+})();
+</script>
+</body>
+</html>

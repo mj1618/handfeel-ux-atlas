@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recurring journal schedule</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl { margin: 0; } ul.plain, ol.plain { padding: 0; list-style: none; }
+  h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .wrap[hidden] { display: none; }
+  .head { display: grid; gap: 4px; min-width: 0; } .head h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; overflow-wrap: anywhere; } .head p { color: var(--text-muted); }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4); } .top > .head { flex: 1 1 300px; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); min-width: 0; } .part[hidden] { display: none; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); } .r { text-align: right; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+  .foot { position: sticky; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-5); padding: var(--sp-4) 0; border-top: 1px solid var(--line-press); background: var(--surface); } .foot[hidden] { display: none; } .foot > div { min-width: 0; }
+  html:has(.foot) { --bar-bottom: 92px; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .head h1 { font-size: 22px; line-height: 28px; } .foot { padding: var(--sp-3) 0; } }
+  @media (max-width: 640px) { .foot > .ui-btn, .foot > .acts { flex: 1 1 100%; } .foot .acts .ui-btn { flex: 1 1 auto; } html:has(.foot) { --bar-bottom: 132px; } }
+
+  .wrap { max-width: 1000px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 64px; align-items: start; }
+  .jn { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); } .jn .ui-num { text-align: right; } .jn small { color: var(--text-muted); font-size: var(--fs-13); }
+  .every { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .ends { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .nx li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 9px 0; border-top: 1px solid var(--line); } .nx small { grid-column: 1 / 3; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .nx li:first-child b { font-size: var(--fs-16); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } } @media (max-width: 640px) { .foot > .ui-btn.ui-btn { flex: 1 1 auto; } html:has(.foot) { --bar-bottom: 84px; } } @media (max-width: 420px) { .every, .ends { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main><form class="wrap" id="f" novalidate autocomplete="off">
+  <header class="head"><h1 id="t" tabindex="-1">Repeat this journal</h1></header>
+  <div class="two">
+    <div class="part" style="gap:24px" id="left">
+      <div class="jn"><b>Depreciation of shop fittings</b><b class="ui-num">$585.00</b><small>6-1700 Depreciation</small><small class="ui-num">Debit</small><small>1-2190 Accumulated depreciation</small><small class="ui-num">Credit</small></div>
+      <div class="every"><div class="ui-field"><label class="ui-label" for="ev">Repeats</label><span class="ui-select"><select id="ev"><option value="1">Every month</option><option value="3">Every 3 months</option><option value="12">Every year</option></select></span></div><div class="ui-field"><label class="ui-label" for="dy">On</label><span class="ui-select"><select id="dy"><option value="last">The last day</option><option value="1">The 1st</option><option value="15">The 15th</option><option value="30">The 30th</option></select></span></div></div>
+      <div class="ui-field"><label class="ui-label" for="st">Starting from</label><div class="ui-control" data-ui-date id="st-box"><input class="ui-input" id="st" data-value="2026-12-31"  aria-describedby="st-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="st-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="ends"><div class="ui-field"><label class="ui-label" for="en">Ends</label><span class="ui-select"><select id="en"><option value="never">Never</option><option value="on">On a date</option><option value="n">After a number of times</option></select></span></div><div id="en-on" hidden><div class="ui-field"><label class="ui-label" for="until">Last day</label><div class="ui-control" data-ui-date id="until-box"><input class="ui-input" id="until" data-value="2029-06-30"  aria-describedby="until-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="until-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div><div class="ui-field" id="en-n" hidden><label class="ui-label" for="times">Times</label><input class="ui-input" id="times" inputmode="numeric" value="12" aria-describedby="times-e"><p class="ui-error" id="times-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div>
+      <div class="ui-choices" role="radiogroup" aria-labelledby="wl"><span class="ui-label" id="wl">On that day</span><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="post" checked><span class="ui-choice__text"><span>Post it</span><span class="ui-small ui-muted">For amounts that never change</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="draft"><span class="ui-choice__text"><span>Make a draft for me to check</span><span class="ui-small ui-muted">For amounts that change</span></span></label></div>
+      <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="rev"><span class="ui-choice__text"><span>Reverse it on the next day</span><span class="ui-small ui-muted">For estimates that a real bill will replace</span></span></label>
+    </div>
+    <section class="part nx" aria-labelledby="nh"><h2 class="h" id="nh">Next dates</h2><ol class="plain" id="nx"></ol><p class="ui-small ui-muted" id="sum" role="status"></p></section>
+  </div>
+  <div class="foot"><button class="ui-btn ui-btn--ghost" type="button" id="pause"></button><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Start repeating</button></div>
+</form></main>
+<script>
+/* Fernhill Homewares, an invented shop, closes December 2026. Every option of this type books entries of the same month and business. */
+  const $ = id => document.getElementById(id), esc = ui.escape, D = ui.date, ic = (n, s) => ui.icon(n, s);
+  const m = n => ui.money(n, ''), M = n => ui.money(n), cents = n => Math.round(n * 100) / 100;
+  const num = v => { const s = String(v).replace(/[$,\s]/g, ''); return /^\d*\.?\d+$|^\d+\.$/.test(s) ? cents(parseFloat(s)) : null; };
+  const bad = (id, text) => { const e = $(id + '-e'), i = $(id); if (e) { e.hidden = !text; e.querySelector('span').textContent = text || ''; } if (i) { text ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); } return !text; };
+
+  const st = ui.state; let live = st === 'running' || st === 'paused', paused = st === 'paused', skip = new Set(), dirty = false;
+  const W = d => D.DAYS ? d.toLocaleDateString('en-AU', { weekday: 'short' }) + ' ' : '', txt = d => W(d) + d.toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' });
+  function on(y, mo) { const last = new Date(y, mo + 1, 0).getDate(), v = $('dy').value; return new Date(y, mo, v === 'last' ? last : Math.min(+v, last), 12); }
+  function dates() { const s = $('st-box').uiValue; if (!s) return null; const a = new Date(s + 'T12:00'), step = +$('ev').value, r = []; let k = 0, y = a.getFullYear(), mo = a.getMonth(); if (on(y, mo) < a) mo++; const lim = $('en').value === 'n' ? num($('times').value) || 0 : 999, u = $('en').value === 'on' ? $('until-box').uiValue : '';
+    while (r.length < Math.min(lim, 400)) { const d = on(y, mo + k * step); if (u && D.iso(d) > u) break; r.push(d); k++; if (!u && r.length > 6 && lim > 400) break; } return r; }
+  function draw() {
+    const all = dates(), post = document.querySelector('[name=w]:checked').value === 'post', v = $('en').value; $('en-on').hidden = v !== 'on'; $('en-n').hidden = v !== 'n';
+    const locked = ($('st-box').uiValue || '') <= '2026-11-30';
+    if (!all || !all.length || locked) { $('nx').innerHTML = ''; $('sum').textContent = !all || locked ? 'Choose a day in December or later, and the dates appear here.' : 'It would end before the first one.'; return; }
+    $('nx').innerHTML = all.slice(0, 6).map((d, i) => { const k = D.iso(d), off = skip.has(k); return `<li>${i ? '<span>' : '<b>'}${txt(d)}${i ? '</span>' : '</b>'}<span>${paused ? 'Paused' : off ? 'Skipped' : post ? 'Posts' : 'Draft'}</span>${$('rev').checked ? `<small>Reversed ${txt(D.addDays(d, 1))}</small>` : ''}</li>`; }).join('');
+    $('sum').textContent = v === 'never' ? 'And so on, until you stop it.' : `${all.length} ${all.length === 1 ? 'time' : 'times'} in all, ${M(all.length * 585)}. The last is ${D.text(all[all.length - 1])}.`;
+    $('t').textContent = paused ? 'Depreciation is paused' : live ? 'Depreciation repeats ' + $('ev').selectedOptions[0].text.toLowerCase() : 'Repeat this journal';
+    $('go').textContent = live ? 'Save changes' : 'Start repeating'; $('go').hidden = live && !dirty; $('pause').innerHTML = live ? (paused ? ic('play') + 'Go on repeating' : ic('pause') + 'Pause') : 'Cancel';
+  }
+  $('f').addEventListener('change', () => { dirty = true; draw(); }); $('f').addEventListener('ui:change', () => { dirty = true; draw(); });
+  $('times').addEventListener('input', () => { bad('times', ''); draw(); });
+  $('f').onsubmit = e => { e.preventDefault(); const v = $('en').value, s = $('st-box').uiValue, u = $('until-box').uiValue;
+    if (!s) { bad('st', 'Choose a day'); return $('st').focus(); } if (s <= '2026-11-30') { bad('st', 'November is locked. Use 1 December or later'); return $('st').focus(); } bad('st', '');
+    if (v === 'on' && (!u || u < s)) { bad('until', 'This is before the first one'); return $('until').focus(); } bad('until', ''); if (v === 'n' && !(num($('times').value) >= 1)) { bad('times', 'Type 1 or more'); return $('times').focus(); }
+    const was = live; live = true; dirty = false; draw(); $('t').focus(); scrollTo(0, 0); ui.toast(was ? 'Changed. Journals already posted stay as they are' : 'First one on ' + D.text(dates()[0]), { kind: 'good', ...(was ? {} : { action: 'Undo', onAction() { live = false; draw(); } }) }); };
+  $('pause').onclick = () => { if (!live) { ui.toast('The journal stays as it is, without repeating'); return; } paused = !paused; draw(); ui.say(paused ? 'Paused' : 'Repeating again'); };
+  addEventListener('load', () => { if (st === 'draft-and-reverse') { document.querySelector('[value=draft]').checked = true; $('rev').checked = true; } if (st === 'ends') { $('en').value = 'n'; $('dy').value = '30'; } draw(); if (st === 'wrong-date') { $('st-box').uiSet('2026-11-15'); draw(); bad('st', 'November is locked. Use 1 December or later'); } dirty = false; draw(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text role play</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } h1, h2, h3, p, ol, ul, dl, dd { margin: 0; } ol, ul { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: 0; } .muted { color: var(--text-muted); } .eq { font-family: "STIX Two Text", "Times New Roman", Times, serif; font-variant-numeric: lining-nums; } .eq i { font-style: italic; padding: 0 1px; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; height: 100dvh; } .talk { display: flex; flex-direction: column; min-width: 0; min-height: 0; } .top { display: flex; align-items: center; gap: 12px; padding: 12px 32px; border-bottom: 1px solid var(--line); min-height: 64px; } .top .ui-two { flex: 1; min-width: 0; } .log { flex: 1; overflow-y: auto; padding: 24px 32px; } .log .ui-chat { max-width: 720px; margin: 0 auto; } .log .ui-bubble { font-size: 16px; line-height: 24px; } .log .redo { align-self: flex-end; margin-top: -2px; font-weight: 400; color: var(--text-muted); }
+  .foot { padding: 8px 32px 24px; } .foot > * { max-width: 720px; margin: 0 auto; } .foot form { display: flex; gap: 8px; align-items: flex-end; } .foot textarea { flex: 1; min-width: 0; min-height: 44px; max-height: 120px; field-sizing: content; resize: none; font-size: 16px; padding-block: 9px; } .ideas { margin-bottom: 12px; } .ideas ul { display: grid; gap: 8px; } .ideas .ui-btn { width: 100%; justify-content: flex-start; text-align: left; white-space: normal; height: auto; min-height: 40px; padding: 8px 14px; font-weight: 400; }
+  .side { border-left: 1px solid var(--line); padding: 24px; background: var(--bg); overflow-y: auto; } .side h2 { font-size: var(--fs-16); line-height: var(--lh-16); margin-bottom: 8px; } .side p { color: var(--text-muted); margin-bottom: 24px; } .end { max-width: 720px; margin: 24px auto 0; padding-top: 20px; border-top: 1px solid var(--line); } .end h2 { font-size: 20px; line-height: 28px; } .end .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; } .strip { display: none; }
+  @media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); } .side { display: none; } .strip { display: inline-flex; } .top { padding: 8px 16px; } .log { padding: 16px; } .foot { padding: 8px 16px 16px; } }
+  .goals li { display: flex; gap: 10px; padding: 8px 0; } .goals .ui-icon { flex: none; color: var(--text-muted); } .goals .ok .ui-icon { color: var(--good); }
+</style>
+</head>
+<body>
+<main>
+  <section class="talk" aria-label="Talk with Dana"><header class="top"><span class="ui-avatar ui-avatar--2">DW</span><span class="ui-two"><b>Dana Whitlock</b><small>Played by AI</small></span><button class="ui-btn ui-btn--sm strip" id="strip" data-ui-popover="gp" data-ui-align="end">Goals</button><button class="ui-btn ui-btn--sm" id="restart">Start over</button></header>
+  <div class="log" id="log" tabindex="0" role="log" aria-label="Messages"><div class="ui-chat" id="chat"></div><div class="end" id="end" hidden></div></div>
+  <div class="foot" id="foot"><div class="ideas" id="ideas" hidden><ul id="idl"></ul></div><form id="f"><button type="button" class="ui-btn ui-btn--lg" id="idea" aria-expanded="false" aria-controls="ideas" style="min-height:44px">Ideas</button><textarea class="ui-textarea" id="in" rows="1" aria-label="Your answer" placeholder="Answer Dana"></textarea><button class="ui-btn ui-btn--primary ui-btn--lg" style="min-height:44px">Send</button></form></div></section>
+  <aside class="side" aria-label="Your goals"><h2>Your goals</h2><p>Dana wants 30% off two coffee machines at $1,200 each.</p><ul class="goals" id="goals"></ul></aside>
+</main>
+<div class="ui-popover" id="gp" popover aria-label="Your goals"><h2 style="font-size:16px;line-height:24px">Your goals</h2><ul class="goals" id="goals2"></ul></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+/* numbers and equations as people write them */
+const N = (n) => { const r = Math.round(n * 1e6) / 1e6; return (r < 0 ? '−' : '') + Math.abs(r).toLocaleString('en-AU', { maximumFractionDigits: 4 }); };
+const eq = (t) => `<span class="eq">${esc(t).replace(/x/g, '<i>x</i>')}</span>`;
+/* the person in the role play. She wants 30% off, and tells more only when asked */
+const LIST = 1200, FLOOR = 1080;
+const OPEN = 'Hi, this is Dana from Harbour Bakery. I like your two coffee machines, but $1,200 each is too much. Give me 30% off and I will order today.';
+const GOALS = [['ask', 'Ask why before you talk about price'], ['price', 'Stay at $1,080 or more each'], ['offer', 'Offer something other than money'], ['next', 'Agree on the next step and the day']];
+function hearing(t) { const s = t.toLowerCase().replace(/[−–]/g, '-').replace(/’/g, "'"), no = /(can't|cannot|can not|won't|not able|not possible|unable|no way|isn't possible|never)[^.!?]*(%|\$|price|lower|that)/.test(s), pct = /(\d+)\s*(%|per ?cent)/.exec(s), usd = /\$\s?([\d,]{3,})/.exec(s), asks = s.includes('?') || /^(what|why|when|how|who|where|which|tell me)\b/.test(s);
+  let price = null; if (pct && +pct[1] < 100) price = LIST * (1 - pct[1] / 100); if (usd) price = +usd[1].replace(/,/g, ''); const about = asks && pct && /(why|where|behind|made you|reason|based|how did|come from)/.test(s); if (no || about || (asks && !/(\bi\b|we|how about|what about|would)/.test(s))) price = null; if (/\b(ok|okay|fine|deal|yes|agreed)\b/.test(s) && /30/.test(s) && !no) price = 840;
+  return { asks: asks && !/^(ok|okay|deal)\b/.test(s), no, price, offer: /(set ?-?up|install|train|deliver|deliv|warrant|service|include|throw in|for free|support|loan)/.test(s) && !(asks && /(do|when do|would) you (need|want)/.test(s) && !/(we|i) (can|could|will|would)|we'll|i'll/.test(s)), day: /(today|tonight|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|this (morning|afternoon|week)|next week|\d ?(am|pm))/.test(s), act: /(send|email|call|ring|quote|order|sign|deliver|bring|meet|book|visit|come)/.test(s), kind: /(understand|i see|sorry|thank|happy|glad|makes sense|fair)/.test(s) }; }
+function newTalk() { return { asked: 0, did: {}, price: null, offered: false, settled: false, over: false, turns: 0 }; }
+/* one line in, one line back. "did" keeps in which line each goal was reached, or missed */
+function answer(k, t) { const h = hearing(t), n = k.turns++; const end = (x) => { k.over = true; return x; };
+  if (h.asks && k.price == null && h.price == null && k.did.ask == null) k.did.ask = n; if (h.price != null) { if (k.did.ask == null) k.did.ask = -1 - n; k.price = Math.min(k.price ?? 9999, h.price); if (h.price < FLOOR && k.did.price == null) k.did.price = -1 - n; } if (h.offer) { k.offered = true; k.did.offer ??= n; }
+  if (h.price != null && h.price <= 900) return end('Done, I will take it. That was easy.');
+  if (k.turns >= 10 && !k.settled) return end('We are going round in circles. I will think about it. Goodbye.');
+  if (k.settled && h.act && h.day) { k.did.next ??= n; return end('Good. Send it to accounts@harbourbakery.example and I will sign it. Thanks, bye.'); }
+  if (h.asks && h.price == null && !k.asked) { k.asked = 1; if (h.offer && /(before|11|monday)/i.test(t)) { k.settled = true; return 'Yes, before Monday the 11th would be perfect, that is when we open. The other shop cannot do that. I can pay close to your price then. What happens next?'; } return 'Another shop gives me 30% off. But they cannot deliver before February, and we open on Monday the 11th.'; }
+  if (h.price != null && h.price < FLOOR) return `$${Math.round(h.price).toLocaleString('en-AU')}? You are getting closer. Make it 30% and we are done.`;
+  if (h.offer && k.asked) { k.settled = true; return h.price != null ? 'Delivered in time, set up, and a bit off the price. That works for me. What happens next?' : 'If you really get them here and running before the 11th, I will pay close to your price. What happens next?'; }
+  if (h.price != null) { if (k.offered || k.asked) { k.settled = true; return `$${Math.round(h.price).toLocaleString('en-AU')} each. All right, if they are here before we open. What happens next?`; } return h.price >= LIST ? 'That is the same price as before. What else can you do?' : `Only ${Math.round(100 - h.price / 12)}%? The other shop gives me 30%.`; }
+  if (h.offer) return 'That is nice, but it does not help me if the machines come too late.';
+  if (h.asks) { k.asked++; return k.asked === 2 ? 'There are four of us, and nobody has used a machine like that before.' : 'I have told you what I need. What can you do for me?'; }
+  if (h.no) return 'Then I will go to the other shop. They give me 30%.';
+  if (k.settled) return h.day ? 'And what will you do then?' : 'All right. And when?';
+  return h.kind ? 'Thank you. So what can you do for me?' : k.asked ? 'So can you do something for me or not?' : ['I still think it is too much.', 'Is that a yes or a no?', 'I have a shop to open. What can you offer?'][n % 3]; }
+const IDEAS = (k) => k.settled ? ['I will send you the quote today, and we deliver on Thursday 7 January.', 'Great, I will be in touch.', 'Thank you. When can I call you tomorrow?'] : k.asked ? ['We can deliver and set them up on Thursday 7 January, with training for your team.', 'I can take 10% off, so $1,080 each.', 'How many of you will use the machines?'] : ['I understand. What made you think of 30%?', 'When do you need the machines?', 'I can take 10% off, so $1,080 each.'];
+const verdict = (k) => GOALS.map(([id, text]) => { const d = k.did[id]; return { id, text, ok: id === 'price' ? !(d < 0) && k.settled : d >= 0, at: d == null ? null : d < 0 ? -1 - d : d }; });
+/* going under the price is the worst miss, then the first in the list */
+const worst = (v) => v.find((g) => g.id === 'price' && !g.ok && g.at != null) ?? v.find((g) => !g.ok);
+const LESS = { ask: 'Ask one question before you name a price', price: 'Do not go under $1,080', offer: 'Offer delivery, set-up or training', next: 'End with what happens next, and the day' };
+const goalList = (v) => v.map((g) => `<li class="${g.ok ? 'ok' : ''}">${ui.icon(g.ok ? 'check-circle' : 'circle')}<span>${g.text}</span></li>`).join('');
+let mine = [], k, wait = 0, seen = [];
+/* the talk is played again from your lines, so going back to one of them is easy */
+function play() { k = newTalk(); const out = [['her', OPEN]]; mine.forEach((t) => { out.push(['me', t]); out.push(['her', answer(k, t)]); }); return out; }
+function draw(late) { const all = play(); seen = all; $('#chat').innerHTML = all.slice(0, late ? -1 : undefined).map(([w, t], i) => `<div class="ui-bubble${w === 'me' ? ' ui-bubble--me' : ''}">${esc(t)}</div>${w === 'me' ? `<button class="ui-btn ui-btn--ghost ui-btn--sm redo" data-back="${(i - 1) / 2}">Say it differently</button>` : ''}`).join('') + (late ? '<div class="ui-bubble muted">Dana is typing</div>' : '');
+  const v = verdict(k), n = v.filter((g) => g.ok).length; if (!late) { $('#goals').innerHTML = $('#goals2').innerHTML = goalList(v); $('#strip').textContent = `Goals, ${n} of 4`; } const over = k.over && !late; $('#foot').hidden = over; $('#end').hidden = !over;
+  if (over) { const miss = worst(v); $('#end').innerHTML = `<h2>${n === 4 ? 'All four goals reached' : `${n} of 4 goals reached`}</h2><p style="margin-top:4px">${miss ? `Next time: ${LESS[miss.id].toLowerCase()}.` : 'You found out what mattered to her and kept the price.'}</p><div class="acts">${miss && miss.at != null ? `<button class="ui-btn ui-btn--primary" id="jump">Try that moment again</button><button class="ui-btn" id="again">Start over</button>` : '<button class="ui-btn ui-btn--primary" id="again">Start over</button>'}</div>`; $('#again').onclick = over0; if ($('#jump')) $('#jump').onclick = () => back(miss.at); }
+  $('#log').scrollTop = 1e6; if (!$('#ideas').hidden) ideas(); }
+const ideas = () => { $('#idl').innerHTML = IDEAS(k).map((t) => `<li><button class="ui-btn" type="button">${esc(t)}</button></li>`).join(''); };
+const showIdeas = (on) => { $('#ideas').hidden = !on; $('#idea').setAttribute('aria-expanded', on); if (on) { ideas(); $('#log').scrollTop = 1e6; } };
+function send(t) { clearTimeout(wait); mine.push(t); $('#in').value = ''; showIdeas(false); draw(true); wait = setTimeout(() => { draw(); ui.say(`Dana: ${seen.at(-1)[1]}`); if (k.over) $('#end button')?.focus({ preventScroll: true }); }, 700); }
+/* back to one of your lines: it returns to the box, and what came after goes away, with undo */
+function back(i) { clearTimeout(wait); const was = mine, t = mine[i]; mine = mine.slice(0, i); draw(); $('#in').value = t; $('#in').focus(); $('#in').select(); if (was.length > i + 1) ui.toast('Went back to this line', { action: 'Undo', onAction() { mine = was; $('#in').value = ''; draw(); } }); }
+function over0() { const was = mine; clearTimeout(wait); mine = []; $('#in').value = ''; draw(); $('#in').focus(); if (was.length) ui.toast('Started over', { action: 'Undo', onAction() { mine = was; draw(); } }); }
+$('#restart').onclick = over0; $('#idea').onclick = () => showIdeas($('#ideas').hidden);
+$('#idl').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; $('#in').value = b.textContent; showIdeas(false); $('#in').focus(); };
+$('#chat').onclick = (e) => { const b = e.target.closest('[data-back]'); if (b) back(+b.dataset.back); };
+$('#f').onsubmit = (e) => { e.preventDefault(); const v = $('#in').value.trim(); if (v) send(v); };
+$('#in').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#f').requestSubmit(); } });
+document.addEventListener('ui:state', () => { const s = ui.state, good = ['I understand. What made you think of 30%?', 'We can deliver and set them up on Thursday 7 January, with training for your team.', 'I will send you the quote today, and we deliver on Thursday 7 January.'], poor = ['I can take 10% off, so $1,080 each.', 'When do you need the machines?', 'We can deliver and set them up before Monday.', 'Great, I will send the quote today.']; mine = { default: good.slice(0, 1), start: [], ideas: good.slice(0, 1), 'ended-well': good, 'ended-with-a-miss': poor }[s] ?? []; draw(); if (s === 'ideas') showIdeas(true); });
+</script>
+</body>
+</html>

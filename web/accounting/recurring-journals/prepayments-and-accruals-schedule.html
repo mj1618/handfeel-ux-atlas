@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prepayments and accruals schedule</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl { margin: 0; } ul.plain, ol.plain { padding: 0; list-style: none; }
+  h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .wrap[hidden] { display: none; }
+  .head { display: grid; gap: 4px; min-width: 0; } .head h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; overflow-wrap: anywhere; } .head p { color: var(--text-muted); }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4); } .top > .head { flex: 1 1 300px; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); min-width: 0; } .part[hidden] { display: none; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); } .r { text-align: right; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+  .foot { position: sticky; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-5); padding: var(--sp-4) 0; border-top: 1px solid var(--line-press); background: var(--surface); } .foot[hidden] { display: none; } .foot > div { min-width: 0; }
+  html:has(.foot) { --bar-bottom: 92px; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .head h1 { font-size: 22px; line-height: 28px; } .foot { padding: var(--sp-3) 0; } }
+  @media (max-width: 640px) { .foot > .ui-btn, .foot > .acts { flex: 1 1 100%; } .foot .acts .ui-btn { flex: 1 1 auto; } html:has(.foot) { --bar-bottom: 132px; } }
+
+  .wrap { max-width: 1180px; }
+  .sch td, .sch th { white-space: nowrap; } .sch th:first-child { width: 30%; } .sch td:first-child { white-space: normal; }
+  .sch .is-now { background: var(--wash-accent); font-weight: var(--fw-strong); } .sch .is-past { color: var(--text-muted); } .sch thead .ui-icon { display: inline-block; vertical-align: -3px; margin-right: 4px; }
+  .sch .left { border-left: 1px solid var(--line-press); } .sch tr.sum td { font-weight: var(--fw-strong); border-top: 1px solid var(--line-press); }
+  .sch .ui-link { text-align: left; min-height: 28px; } .ph { display: none; }
+  .tie { display: grid; gap: 0; } .tie li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 10px 0; border-top: 1px solid var(--line); } .tie li > span:first-of-type { flex: 1 1 260px; min-width: 0; }
+  .d ol li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); }
+  .nav { display: flex; gap: 4px; align-items: center; }
+  @media (max-width: 760px) { .sch-wrap { display: none; } .ph { display: grid; gap: 20px; } .mth { display: flex; align-items: center; justify-content: space-between; } .ph .ui-list__row { text-align: left; width: 100%; } .wide { display: none; } .top > .acts, .top .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><header class="head"><h1>Prepayments and accruals</h1><p id="lead"></p></header><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="post"></button></div></div>
+  <section class="part" id="sched"><div class="nav wide"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Earlier months"><i data-ui-icon="chevron-left"></i></button><b id="span"></b><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="Later months"><i data-ui-icon="chevron-right"></i></button></div>
+    <div class="ui-tablewrap ui-tablewrap--scroll sch-wrap" tabindex="0" role="region" aria-label="Schedule by month"><table class="ui-table ui-table--compact sch" id="tab"></table></div>
+    <div class="ph" id="ph"></div></section>
+  <section class="part" id="tie" aria-labelledby="th"><h2 class="h" id="th">Does it match the ledger?</h2><ul class="plain tie" id="ties"></ul></section>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="calendar"></i><h3>Nothing spread yet</h3><p>Open a bill that covers several months and choose Spread. It turns up here with its months.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="first">Add the insurance bill</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="one-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body d ui-stack" id="one-b"></div><div class="ui-dialog__foot"><button class="ui-btn" id="end"></button></div></dialog>
+<script>
+/* Fernhill Homewares, an invented shop, closes December 2026. Every option of this type books entries of the same month and business. */
+  const $ = id => document.getElementById(id), esc = ui.escape, D = ui.date, ic = (n, s) => ui.icon(n, s);
+  const m = n => ui.money(n, ''), M = n => ui.money(n), cents = n => Math.round(n * 100) / 100;
+  const num = v => { const s = String(v).replace(/[$,\s]/g, ''); return /^\d*\.?\d+$|^\d+\.$/.test(s) ? cents(parseFloat(s)) : null; };
+  const bad = (id, text) => { const e = $(id + '-e'), i = $(id); if (e) { e.hidden = !text; e.querySelector('span').textContent = text || ''; } if (i) { text ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); } return !text; };
+
+  /* Months count from July 2026 = 0. December is 5. */
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const mi = i => (i + 6) % 12, yr = i => 2026 + Math.floor((i + 6) / 12), lab = i => MON[mi(i)], full = i => FULL[mi(i)];
+  let IT = [
+    { id: 'rent', k: 'p', name: 'Shop rent, Harrow Street', from: 4, n: 3, total: 9600, doc: 'Bill 2291, Pallister Property', acc: '6-1300 Rent' },
+    { id: 'ins', k: 'p', name: 'Business insurance', from: 3, n: 12, total: 4800, doc: 'Bill CI-88104, Coastline Insurance', acc: '6-1200 Insurance' },
+    { id: 'soft', k: 'p', name: 'Till and stock software', from: 0, n: 12, total: 1188, doc: 'Bill 50017, Tillwise', acc: '6-1400 Software' },
+    { id: 'fair', k: 'p', name: 'Stand at the February trade fair', from: 7, n: 1, total: 2400, doc: 'Bill 0344, Southbank Events', acc: '6-1850 Trade fairs' },
+    { id: 'elec', k: 'a', name: 'Electricity', from: 3, n: 3, total: 1920, doc: 'Bill expected in January, Brightwell Energy', acc: '6-1500 Electricity' },
+    { id: 'accy', k: 'a', name: 'Accountant, yearly accounts', from: 0, n: 12, total: 3600, doc: 'Bill expected in July, Osei and Partners', acc: '6-1600 Accounting fees' } ];
+  const PARK = { id: 'park', k: 'p', name: 'Loading zone permit', from: 5, n: 12, total: 240, doc: 'Bill 7120, City of Yarrow', acc: '6-1350 Permits' };
+  const st = ui.state; let posted = 4, win = 3, see = 5, extra = st === 'not-matching' ? 240 : 0, sel = null;
+  const amt = (x, i) => { const e = x.from + x.n - 1; if (x.stop != null) { if (i > x.stop || i < x.from) return 0; if (i === x.stop) { let u = 0; for (let k = x.from; k < i; k++) u += amt(x, k); return cents(x.total - u); } }
+    if (i < x.from || i > e) return 0; const each = cents(x.total / x.n); return i === e ? cents(x.total - each * (x.n - 1)) : each; };
+  const used = (x, to) => { let t = 0; for (let i = x.from; i <= to; i++) t += amt(x, i); return cents(t); };
+  const left = x => x.k === 'p' ? cents(x.total - used(x, posted)) : used(x, posted);
+  const tot = (k, i) => cents(IT.filter(x => !k || x.k === k).reduce((t, x) => t + amt(x, i), 0));
+  const bal = k => cents(IT.filter(x => x.k === k).reduce((t, x) => t + left(x), 0));
+  const G = [['p', 'Paid in advance', 'Still to use'], ['a', 'Owed, no bill yet', 'Built up']];
+  function draw() {
+    const none = !IT.length, cols = [0, 1, 2, 3, 4, 5].map(i => win + i), nx = posted + 1; $('sched').hidden = $('tie').hidden = none; $('none').hidden = !none; $('post').hidden = none;
+    $('lead').textContent = none ? 'Costs booked in the month they belong to.' : posted > 4 ? 'December is booked. January can be posted from 31 January.' : 'December is next. Press an item to see its months.';
+    const b = $('post'); b.className = 'ui-btn ui-btn--lg ' + (posted > 4 ? 'ui-btn--done' : 'ui-btn--primary'); b.innerHTML = posted > 4 ? ic('check') + 'December posted' : 'Post December, ' + M(tot('', 5)); b.toggleAttribute('aria-disabled', false); if (posted > 4) b.setAttribute('aria-disabled', 'true');
+    if (none) return;
+    $('span').textContent = `${lab(win)} ${yr(win)} to ${lab(win + 5)} ${yr(win + 5)}`; $('prev').disabled = win <= 0; $('next').disabled = win >= 11;
+    const cls = i => i <= posted ? 'is-past' : i === nx && posted < 5 ? 'is-now' : '', cell = v => v ? m(v) : '';
+    $('tab').innerHTML = `<thead><tr><th>Item</th>${cols.map(i => `<th class="is-num ${cls(i)}">${i <= posted ? ic('check', 'sm') + '<span class="ui-sr">Posted </span>' : ''}${lab(i)}</th>`).join('')}<th class="is-num left">At end of ${lab(posted)}</th></tr></thead><tbody>` + G.map(([k, h, l]) => `<tr class="ui-table__group"><td colspan="7"><b>${h}</b></td><td class="is-num left ui-small ui-muted">${l}</td></tr>` + IT.filter(x => x.k === k).map(x => `<tr><td><button class="ui-link ui-link--quiet" data-x="${x.id}">${esc(x.name)}</button></td>${cols.map(i => `<td class="is-num ${cls(i)}">${cell(amt(x, i))}</td>`).join('')}<td class="is-num left">${m(left(x))}</td></tr>`).join('')).join('') + `<tr class="sum"><td>Cost in the month</td>${cols.map(i => `<td class="is-num ${cls(i)}">${m(tot('', i))}</td>`).join('')}<td class="left"></td></tr></tbody>`;
+    $('ph').innerHTML = `<div class="mth"><button class="ui-btn ui-btn--icon" data-go="-1" aria-label="Month before"${see <= 0 ? ' disabled' : ''}>${ic('chevron-left')}</button><span class="ui-two" style="text-align:center"><b>${full(see)} ${yr(see)}</b><small>${see <= posted ? 'Posted' : see === nx && posted < 5 ? 'Next to post' : 'Later'}, ${M(tot('', see))}</small></span><button class="ui-btn ui-btn--icon" data-go="1" aria-label="Month after"${see >= 16 ? ' disabled' : ''}>${ic('chevron-right')}</button></div>` + G.map(([k, h]) => { const r = IT.filter(x => x.k === k && amt(x, see)); return `<div><h3 class="ui-list__group"><b>${h}</b> <span class="ui-num">${M(tot(k, see))}</span></h3><ul class="ui-list ui-list--flush">${r.map(x => `<li><button class="ui-list__row" data-x="${x.id}"><span class="ui-two ui-two--wrap"><span>${esc(x.name)}</span><small>${k === 'p' ? 'Still to use' : 'Built up'} ${m(left(x))}</small></span><span class="ui-list__end"><span class="ui-num">${m(amt(x, see))}</span>${ic('chevron-right', 'sm')}</span></button></li>`).join('') || '<li class="ui-small ui-muted" style="padding:12px 0">Nothing in this month</li>'}</ul></div>`; }).join('');
+    $('ties').innerHTML = [['1-1400 Prepayments', bal('p'), extra], ['2-1300 Accrued expenses', bal('a'), 0]].map(([a, v, x]) => `<li>${x ? `<i class="bad">${ic('alert')}</i>` : `<i class="good">${ic('check-circle')}</i>`}<span>${a}: <span class="ui-num">${m(v)}</span> here, <span class="ui-num">${m(v + x)}</span> in the ledger</span>${x ? `<span class="ui-small">Loading zone permit, 9 Dec, <span class="ui-num">${m(x)}</span> has no months yet</span><button class="ui-btn ui-btn--sm" id="fix">Spread over 12 months</button>` : '<span class="ui-small ui-muted">Equal</span>'}</li>`).join('');
+  }
+  function show(id, by) {
+    sel = IT.find(x => x.id === id); const x = sel; $('one-t').textContent = x.name; const e = x.stop ?? x.from + x.n - 1, rows = []; for (let i = x.from; i <= e; i++) rows.push(i);
+    $('one-b').innerHTML = `<dl class="ui-dl"><dt>${x.k === 'p' ? 'Paid' : 'Expected'}</dt><dd class="ui-num">${M(x.total)}</dd><dt>${x.k === 'p' ? 'Still to use' : 'Built up so far'}</dt><dd class="ui-num">${M(left(x))}</dd><dt>Cost account</dt><dd>${x.acc}</dd><dt>From</dt><dd>${esc(x.doc)}</dd></dl><ol class="plain">${rows.map(i => `<li><span>${full(i)} ${yr(i)}</span><span class="${i <= posted ? 'ui-muted' : ''}">${i <= posted ? 'Posted ' : ''}<span class="ui-num">${m(amt(x, i))}</span></span></li>`).join('')}</ol>`;
+    const rest = cents(x.total - used(x, posted)); $('end').hidden = e <= posted + 1 || x.from > posted + 1 || posted > 4 || x.k === 'a'; $('end').textContent = `End it now: book ${M(rest)} in December`; ui.open('one', by);
+  }
+  document.addEventListener('click', e => { const x = e.target.closest('[data-x]'), g = e.target.closest('[data-go]'); if (x) show(x.dataset.x, x); if (g) { const d = g.dataset.go; see += +d; draw(); const f = document.querySelector(`[data-go="${d}"]`); (f.disabled ? document.querySelector('[data-go]:not(:disabled)') : f).focus(); }
+    if (e.target.id === 'fix') { extra = 0; IT.push({ ...PARK }); draw(); ui.toast('Permit spread over 12 months, 20.00 each', { kind: 'good', action: 'Undo', onAction() { IT = IT.filter(i => i.id !== 'park'); extra = 240; draw(); } }); } });
+  $('end').onclick = () => { const x = sel; x.stop = posted + 1; ui.close('one'); draw(); ui.toast(`${x.name} ends in December`, { action: 'Undo', onAction() { delete x.stop; draw(); } }); };
+  $('prev').onclick = () => { win = Math.max(0, win - 3); draw(); }; $('next').onclick = () => { win = Math.min(11, win + 3); draw(); };
+  $('post').onclick = () => { if (posted > 4) return; const n = IT.filter(x => amt(x, 5)).length, t = tot('', 5); posted = 5; draw(); ui.toast(`${n} entries posted on 31 December, ${M(t)}`, { kind: 'good', action: 'Undo', ms: 10000, onAction() { posted = 4; draw(); } }); };
+  $('first').onclick = () => { IT = [{ id: 'ins', k: 'p', name: 'Business insurance', from: 3, n: 12, total: 4800, doc: 'Bill CI-88104, Coastline Insurance', acc: '6-1200 Insurance' }]; draw(); };
+  if (st === 'empty') IT = []; if (st === 'posted') posted = 5; draw(); if (st === 'one-item') addEventListener('load', () => show('ins'));
+</script>
+</body>
+</html>

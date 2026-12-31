@@ -66,6 +66,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - social-dashboards (creator analytics; influencer dashboard): post-composers, social-posts, campaigns, stat-tiles, trend-charts, funnel-retention-charts
 - subscription-metrics (Subscription and sales figures; MRR): stat-tiles, chart-cards, funnel-retention-charts, subscription-changes
 - booking-reports (utilisation report; fill rate): team-schedulers, event-editors, queues-check-in, date-ranges
+- school-reports (school admin dashboard; student performance report): student-records, stat-tiles, trend-charts
 
 ## Marketing pages
 
@@ -104,6 +105,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - call-recordings (recent calls; callback list): meeting-notes, media-players, search-boxes, transcription
 - meeting-controls (Waiting room, people, screen sharing and webinar controls; lobby): polls, meeting-notes
 - add-friends (Finding and adding friends; friend requests): device-permission-prompts, message-threads
+- moderator-tools (Tools for a team of moderators; removal reasons): content-moderation, change-history, message-threads, triage-queues
 
 ## Projects
 
@@ -149,6 +151,8 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - save-from-the-web (bookmarklet; browser extension): saved-reading, comboboxes, share-dialogs
 - screenshot-tools (Screenshots and drawing on the; snipping tool): toolbars, image-editors
 - code-package-pages (npm page; library page): code-blocks, security-vulnerabilities, tabs
+- journals (diary; journal): photo-libraries, text-editors, calendars
+- encyclopedia-pages (reference entry; species page): pan-and-zoom, sync-presence
 
 ## Forms
 

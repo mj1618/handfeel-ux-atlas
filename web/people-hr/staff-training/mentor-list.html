@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mentor and coach list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+main { max-width: 1120px; margin-inline: auto; padding: 32px 32px 72px; } main *, dialog * { min-width: 0; }
+h1 { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.014em; text-wrap: balance; } h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+h2, legend { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 4px; color: var(--text-muted); max-width: 62ch; text-wrap: pretty; } .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: 16px; } .stack > .ui-btn { justify-self: start; } .acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { main { padding: 20px 16px 48px; } }
+/* This option */
+.bar { margin: 16px 0 8px; } .bar .ui-control { width: 240px; } .split { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 40px; align-items: start; }
+.m { width: 100%; display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 2px 16px; align-items: center; padding: 14px 12px; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } li:first-child > .m { border-top: 0; } .m:hover { background: var(--wash-1); } .m[aria-current] { background: var(--wash-accent); border-radius: var(--r-md); } .m[aria-current], li:has(> [aria-current]) + li > .m { border-top-color: transparent; }
+.m b { font-weight: var(--fw-strong); } .m .mid { display: grid; gap: 1px; } .m .r { text-align: right; display: grid; gap: 1px; justify-items: end; } .rate { font-size: var(--fs-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; } .rate small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } .star { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; } .star .ui-icon { fill: currentColor; }
+.one { position: sticky; top: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 20px; } .top { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; align-items: center; } .slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .slots .ui-choice { padding: 10px 12px; } .back { display: none; justify-self: start; margin-left: -8px; } .sum { display: grid; gap: 8px; } .sent { display: grid; gap: 14px; justify-items: start; }
+@media (max-width: 960px) { .split { grid-template-columns: minmax(0, 1fr); } .one { display: none; } .solo .list, .solo .intro { display: none; } .solo .one { display: grid; border: 0; padding: 0; position: static; } .back { display: inline-flex; } .m[aria-current] { background: none; } }
+@media (max-width: 640px) { .bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .bar .ui-control, .bar .ui-segment { grid-column: 1 / -1; width: auto; } .bar .ui-segment button { flex: 1; } .bar .ui-toolbar__end { margin: 0; grid-column: 1 / -1; } .m .jb { display: none; } .m .mid .q::first-letter { text-transform: uppercase; } .m { padding-inline: 0; column-gap: 12px; } .m .star { font-size: 12px; } }
+</style>
+</head>
+<body>
+<main id="page">
+  <div class="intro"><h1 tabindex="-1">Learn from somebody</h1><p class="lead">Colleagues are free. Outside coaches come off your training budget.</p>
+  <div class="ui-toolbar bar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Skill or name" aria-label="Find a skill or a name"></div><span class="ui-segment" id="kind" role="group" aria-label="Who"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="in">Colleagues</button><button aria-pressed="false" data-value="out">Coaches</button></span><div class="ui-toolbar__end"><span class="ui-select"><select id="sort" aria-label="Order"><option value="rate">Lowest rate first</option><option value="stars">Best rated first</option><option value="soon">Soonest free first</option></select></span></div></div></div>
+  <div class="split"><div class="list"><ul id="rows"></ul><div id="none" hidden></div></div><section class="one" id="one" aria-label="Person"></section></div>
+</main>
+<script>
+(() => {
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], E = ui.escape, M0 = (n) => ui.money(n).replace('.00', '');
+/** Shows one view and hides its neighbours. With focus, the heading is read out and the new buttons rest for half a second. */
+const view = (name, focus = true) => { $$('[data-view]').forEach((v) => { v.hidden = v.dataset.view !== name; }); if (!focus) return; const v = $(`[data-view="${name}"]`); scrollTo(0, 0); $('h1', v)?.focus({ preventScroll: true }); ui.settle(v); };
+
+  const P = [
+    { id: 'malik', n: 'Malik Osei', job: 'Team lead, support', in: 1, rate: 0, star: 4.9, talks: 23, soon: 1, free: 'Tue 5 Jan', helps: ['Leading a team', 'Hard conversations'], line: 'I led my first team here in 2021 and made most of the usual mistakes.', slots: ['Tue 5 Jan, 2:00 pm', 'Thu 7 Jan, 10:30 am', 'Tue 12 Jan, 2:00 pm', 'Fri 15 Jan, 9:00 am'] },
+    { id: 'tomas', n: 'Tomas Lindqvist', job: 'Finance analyst', in: 1, rate: 0, star: 4.8, talks: 41, soon: 2, free: 'Wed 6 Jan', helps: ['Excel', 'Reading a budget'], line: 'Bring your own spreadsheet and we fix it together.', slots: ['Wed 6 Jan, 11:00 am', 'Wed 13 Jan, 11:00 am'] },
+    { id: 'hannah', n: 'Hannah Weiss', job: 'Head of support', in: 1, rate: 0, star: 4.7, talks: 12, soon: 5, free: 'Mon 18 Jan', helps: ['Career steps', 'Hard conversations'], line: 'Good for: what next, and how to ask for it.', slots: ['Mon 18 Jan, 4:00 pm', 'Mon 25 Jan, 4:00 pm'] },
+    { id: 'farah', n: 'Farah Siddiqui', job: 'People and culture', in: 1, rate: 0, star: null, talks: 0, soon: 9, free: '', helps: ['Presenting', 'Career steps'], line: 'New as a mentor. I have trained presenters for eight years.', slots: [] },
+    { id: 'joy', n: 'Joy Adeyemi-Castellanos', job: 'Communication coach', in: 0, rate: 95, star: 4.8, talks: 64, soon: 3, free: 'Thu 7 Jan', helps: ['Presenting', 'Speaking up in meetings'], line: 'We practise your real talk, on video, and watch it back.', slots: ['Thu 7 Jan, 5:00 pm', 'Fri 8 Jan, 12:00 pm', 'Thu 14 Jan, 5:00 pm'] },
+    { id: 'marc', n: 'Marc Delorme', job: 'Leadership coach', in: 0, rate: 140, star: 4.9, talks: 118, soon: 4, free: 'Fri 8 Jan', helps: ['Leading a team', 'Handling conflict'], line: 'Fifteen years of running support centres before I became a coach.', slots: ['Fri 8 Jan, 8:30 am', 'Mon 11 Jan, 1:00 pm', 'Wed 20 Jan, 8:30 am'] }];
+  const LEFT = 1360, key = { rate: (a, b) => a.rate - b.rate || a.soon - b.soon, stars: (a, b) => (b.star ?? 0) - (a.star ?? 0), soon: (a, b) => a.soon - b.soon };
+  let kind = 'all', cur = 'malik', asked = {};
+  const get = (id) => P.find((p) => p.id === id), av = (p, s) => `<span class="ui-avatar ui-avatar--${s} ui-avatar--${1 + P.indexOf(p) % 6}">${p.n.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>`, rate = (p) => p.rate ? `<span class="rate">$${p.rate} <small>an hour</small></span>` : '<span class="rate">Free</span>', stars = (p) => p.star ? `<span class="q star">${ui.icon('star', 'sm')}${p.star} from ${p.talks} talks</span>` : '<span class="q">New mentor</span>', first = (p) => p.n.split(' ')[0];
+  function rows() {
+    const q = $('#find').value.trim(), l = P.filter((p) => (kind === 'all' || (kind === 'in') === !!p.in) && ui.matches(`${p.n} ${p.job} ${p.helps.join(' ')}`, q)).sort(key[$('#sort').value]);
+    $('#rows').innerHTML = l.map((p) => `<li><button class="m" data-id="${p.id}" ${p.id === cur ? 'aria-current="true"' : ''}>${av(p, 'lg')}<span class="mid"><b>${ui.mark(p.n, q)}</b><span>${ui.mark(p.helps.join(', '), q)}</span><span class="q">${asked[p.id] ? 'Asked, waiting for an answer' : p.free ? `<span class="jb">${p.job}, </span>next time ${p.free}` : `<span class="jb">${p.job}, </span>full until March`}</span></span><span class="r">${rate(p)}${stars(p)}</span></button></li>`).join('');
+    $('#none').hidden = !!l.length; $('#none').innerHTML = `<div class="ui-empty"><h3>Nobody for “${E(q)}” yet</h3><p>Try a wider word, such as “leading” or “Excel”.</p><div class="ui-empty__actions"><button class="ui-btn" id="clear">Show everybody</button></div></div>`;
+    if (l.length && !l.some((p) => p.id === cur)) { cur = l[0].id; $(`.m[data-id="${cur}"]`).setAttribute('aria-current', 'true'); one(); } $('#one').hidden = !l.length;
+  }
+  function one() {
+    const p = get(cur), a = asked[cur], head = `<button class="ui-btn ui-btn--ghost back" id="back">${ui.icon('arrow-left')}Everybody</button><div class="top">${av(p, 'xl')}<div><h2 class="ui-title" tabindex="-1">${p.n}</h2><p class="q">${p.job}</p></div></div>`;
+    $('#one').innerHTML = head + (a ? `<div class="sent"><div><p class="ui-strong">You asked ${first(p)} for ${a.slot}</p><p class="q">${p.in ? 'Most colleagues answer within two days.' : `Marked for your budget: $${p.rate}. It is charged after the talk.`} The time is held for you until then.</p></div><button class="ui-btn" id="take">Take it back</button></div>` : `<div class="stack" style="gap:6px"><p>${p.line}</p><p class="q">Helps with ${p.helps.join(', ').toLowerCase().replace('excel', 'Excel')}</p></div>` + (p.slots.length ? `<fieldset><legend style="margin-bottom:10px">Pick a time, one hour</legend><div class="slots">${p.slots.map((s, i) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="slot" value="${s}" ${i ? '' : 'checked'}><span class="ui-choice__text"><span>${s.split(', ')[0]}</span><span class="q">${s.split(', ')[1]}</span></span></label>`).join('')}</div></fieldset><div class="ui-field"><label class="ui-label" for="msg">What would you like help with?</label><textarea class="ui-textarea" id="msg" rows="2" aria-describedby="msg-e"></textarea><p class="ui-error" id="msg-e" hidden>${ui.icon('alert', 'sm')}<span>One line is enough, so ${first(p)} can prepare</span></p></div><div class="sum"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="ask">Ask ${first(p)} for a talk</button>${p.rate ? `<p class="q">$${p.rate} for one hour. $${ui.money(LEFT - p.rate).slice(1).replace('.00', '')} of your budget is left then.</p>` : ''}</div>` : `<div class="sent"><div><p class="ui-strong">Full until March</p><p class="q">${first(p)} helps three people at a time.</p></div><button class="ui-btn" id="tell">Tell me when a place is free</button></div>`));
+  }
+  $('#rows').onclick = (e) => { const b = e.target.closest('.m'); if (!b) return; cur = b.dataset.id; $$('.m').forEach((m) => m === b ? m.setAttribute('aria-current', 'true') : m.removeAttribute('aria-current')); one(); $('#page').classList.add('solo'); if (getComputedStyle($('.list')).display === 'none') { scrollTo(0, 0); $('#one h2').focus(); ui.settle($('#one')); } };
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'back') { $('#page').classList.remove('solo'); $(`.m[data-id="${cur}"]`).focus(); } if (b.id === 'clear') { $('#find').value = ''; rows(); $('#find').focus(); }
+    if (b.id === 'ask') { const t = $('#msg').value.trim(); if (!t) { $('#msg-e').hidden = false; $('#msg').setAttribute('aria-invalid', 'true'); return $('#msg').focus(); } asked[cur] = { slot: $('[name=slot]:checked').value, t }; const id = cur; one(); rows(); ui.settle($('#one')); $('#one h2').focus(); ui.toast(`Sent to ${first(get(id))}`, { kind: 'good', action: 'Undo', onAction: () => { delete asked[id]; one(); rows(); $('#msg').value = t; } }); }
+    if (b.id === 'take') { delete asked[cur]; one(); rows(); ui.settle($('#one')); $('#one h2').focus(); ui.toast('Taken back. The time is free again.'); } if (b.id === 'tell') { b.className = 'ui-btn ui-btn--done'; b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${ui.icon('check')}We will write to you`; } });
+  document.addEventListener('input', (e) => { if (e.target.id === 'msg') { $('#msg-e').hidden = true; e.target.removeAttribute('aria-invalid'); } });
+  $('#find').oninput = rows; $('#sort').onchange = rows; $('#kind').addEventListener('ui:change', (e) => { kind = e.detail.value; rows(); });
+  document.addEventListener('ui:state', () => { const s = ui.state; asked = s === 'asked' ? { malik: { slot: 'Tue 12 Jan, 2:00 pm', t: '' } } : {}; cur = { coach: 'marc', full: 'farah' }[s] ?? 'malik'; $('#find').value = s === 'nobody' ? 'Portuguese' : ''; $('#page').classList.toggle('solo', ['asked', 'coach', 'full'].includes(s)); rows(); one(); });
+})();
+</script>
+</body>
+</html>

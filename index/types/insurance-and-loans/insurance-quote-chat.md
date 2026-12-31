@@ -75,3 +75,4 @@ The same, with the answers at the bottom under the thumb.
 - [Step-by-step insurance quote](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans/insurance-quote-steps.md): A few risk questions on each page, then the price with cover, excess and extras to change.
 - [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
+- Alternative to [Guided questions with a recommendation](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-plan-choice/guided-plan-questions.md) in Choosing a health plan and benefits: Four plain questions, then one plan with the reasons and the next best.

@@ -144,9 +144,9 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Points and levels `points-levels` | component | 28 | built | `badges-and-streaks` | 1 of 4 | Rank and points earned by use, and what they bring |
 | Research invitation `research-invite` | component | 28 | built | `feedback-forms` | 1 of 3 | Asks people to join a study or an interview |
 | Tip of the day `tips` | component | 28 | built | `product-tours` | 1 of 4 | A small lesson shown now and then |
-| Your idea was built `feedback-follow-up` | component | 27 | mapped, brief ready |  | 0 of 3 | Tells people what became of their feedback |
+| Your idea was built `feedback-follow-up` | component | 27 | built | `feedback-follow-up` | 3 of 3 | Tells people what became of their feedback |
 | Leaving this site notice `leaving-site` | component | 27 | built | `in-between-pages` | 1 of 6 | Says that a link goes to another site |
-| Follow-up of a low score `low-score-follow-up` | flow | 27 | mapped |  | 0 of 3 | A bad rating goes to a person who answers, puts it right and notes the outcome |
+| Follow-up of a low score `low-score-follow-up` | flow | 27 | built | `feedback-follow-up` | 3 of 3 | A bad rating goes to a person who answers, puts it right and notes the outcome |
 | Give support access `support-access` | component | 27 | mapped, brief ready |  | 0 of 3 | Lets a support person look at your account for a time |
 | Something is blocked in your browser `blocked-by-browser` | component | 26 | mapped |  | 0 of 3 | Pop-up, script or storage is off, and how to allow it |
 | Device idle status `device-idle-status` | element | 26 | mapped |  | 0 of 0 | Shows that someone is away |

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send a referral</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } h1:focus, h2:focus { outline: 0; }
+.ui-page { max-width: 1040px; margin-inline: auto; width: 100%; } .lay { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; align-items: start; } form, .main { display: grid; gap: 32px; min-width: 0; } .grp { display: grid; gap: 12px; min-width: 0; border: 0; padding: 0; } .grp > h2, .grp > legend { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); padding: 0; } .grp > legend { margin-bottom: 12px; }
+.cl .ui-choice { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 16px; } .cl .ui-choice__text { min-width: 0; } .cl b { font-weight: var(--fw-strong); } .cl .free { text-align: right; display: grid; } .cl .free small { font-size: var(--fs-13); color: var(--text-muted); }
+.send { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 4px 16px; } .sum { display: grid; gap: 16px; padding-top: 4px; position: sticky; top: 24px; } .sum h2 { font-size: var(--fs-16); } .sent { max-width: 520px; display: grid; gap: 24px; }
+@media (max-width: 860px) { .lay { grid-template-columns: minmax(0, 1fr); gap: 32px; } .sum { position: static; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1" id="h">Refer Ailsa McKinnon</h1></div><p class="ui-pagehead__lead" id="lead">Born 14 March 1968, Coastline Health member</p></header>
+<div class="lay" id="lay"><form id="f" novalidate>
+  <div class="grp"><div class="ui-field" style="max-width:320px"><label class="ui-label" for="sp">Refer to</label><span class="ui-select"><select id="sp"><option>Cardiology</option><option>Dermatology</option><option>Physiotherapy</option><option>Sleep medicine</option></select></span></div>
+    <div class="ui-field"><span class="ui-label" id="ul">How soon</span><span class="ui-segment" role="group" aria-labelledby="ul" id="ur"><button type="button" aria-pressed="true" data-value="routine">Routine</button><button type="button" aria-pressed="false" data-value="soon">Within 2 weeks</button><button type="button" aria-pressed="false" data-value="urgent">Urgent</button></span></div></div>
+  <fieldset class="grp"><legend>Choose a clinic</legend><div id="cl"></div><p class="ui-error" id="cl-e" hidden></p></fieldset>
+  <div class="grp"><div class="ui-field"><label class="ui-label" for="q">What should they find out?</label><textarea class="ui-textarea" id="q" rows="3" aria-describedby="q-e">Palpitations for six weeks, mostly at night. Is a heart monitor needed?</textarea><p class="ui-error" id="q-e" hidden></p></div></div>
+  <fieldset class="grp ui-choices"><legend>Send along</legend><div class="send"><label class="ui-choice"><input class="ui-check" type="checkbox" checked name="d"><span class="ui-choice__text"><span>ECG</span><span class="ui-small ui-muted">14 December</span></span></label><label class="ui-choice"><input class="ui-check" type="checkbox" checked name="d"><span class="ui-choice__text"><span>Blood test</span><span class="ui-small ui-muted">9 December</span></span></label><label class="ui-choice"><input class="ui-check" type="checkbox" checked name="d"><span class="ui-choice__text"><span>Medicines she takes</span><span class="ui-small ui-muted">4 on the list</span></span></label></div></fieldset>
+  <div class="ui-form__actions"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Send referral</button></div>
+</form><aside class="sum" aria-label="What happens next"><h2>What happens next</h2><ol class="ui-timeline" id="nx"></ol></aside></div>
+<div class="sent" id="sent" hidden></div><p class="ui-small ui-muted">Example data, not medical advice.</p></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, T = ui.date, NOW = T.iso(T.today());
+const day = (s, y = false) => T.text(T.fromIso(s), y), gap = (a, b = NOW) => Math.round((T.fromIso(b) - T.fromIso(a)) / 864e5), plus = (s, n) => T.iso(T.addDays(T.fromIso(s), n)), some = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+const C = { Cardiology: [['n', 'Northside Heart Centre', '3.2 km', '5 January', 2, true], ['b', 'Bayview Cardiology', '11 km', '18 January', 1, true], ['c', 'City Heart Rooms', '6.4 km', '4 January', 6, false]],
+  Dermatology: [['e', 'Eastgate Skin Clinic', '4.8 km', '12 January', 2, true], ['l', 'Lakeside Dermatology', '9 km', '2 February', 3, true]], Physiotherapy: [['q', 'Quay Street Physio', '0.6 km', '30 December', 1, true], ['m', 'Marsh Lane Physio', '2.1 km', '31 December', 1, false]], 'Sleep medicine': [] };
+let pick = 'n', how = 'routine';
+const cur = () => C[$('#sp').value].find((c) => c[0] === pick);
+function clinics() {
+  const l = C[$('#sp').value]; if (!l.some((c) => c[0] === pick)) pick = l[0]?.[0] ?? null;
+  $('#cl').innerHTML = l.length ? `<div class="ui-choices ui-choices--list cl" role="radiogroup" aria-label="Clinic">${l.map(([id, n, km, free, ans, ins]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="c" value="${id}" ${id === pick ? 'checked' : ''}><span class="ui-choice__text"><b>${n}</b><span class="ui-small ui-muted">${km}, ${ins ? 'covered by her insurer' : 'not covered, she pays herself'}</span></span><span class="free"><b>${free}</b><small>first free</small></span></label>`).join('')}</div>`
+    : `<div class="ui-alert"><i data-ui-icon="info"></i><div class="ui-alert__body"><p>No clinic for sleep medicine in your list yet.</p></div><a class="ui-btn ui-btn--sm" href="#add">Add a clinic</a></div>`;
+  next();
+}
+function next() { const c = cur(); $('#nx').innerHTML = c ? `<li class="is-now"><b>${how === 'urgent' ? 'You call them today' : 'They answer'}</b><time>${how === 'urgent' ? 'Urgent referrals are never only sent' : `Usually in ${some(c[4], 'day')}`}</time></li><li class="is-next"><span>Ailsa gets the date by text</span></li><li class="is-next"><span>You are told if nothing happens</span><time>First check on ${day(plus(NOW, how === 'urgent' ? 1 : 5))}</time></li>` : '<li class="is-next"><span>Choose a clinic first</span></li>'; }
+$('#sp').onchange = clinics; $('#cl').onchange = (e) => { pick = e.target.value; next(); }; $('#ur').addEventListener('ui:change', (e) => { how = e.detail.value; next(); });
+const bad = (id, t) => { const p = $('#' + id); p.hidden = !t; p.textContent = t || ''; return !!t; };
+$('#q').oninput = () => { if ($('#q').value.trim() && !$('#q-e').hidden) { bad('q-e'); $('#q').removeAttribute('aria-invalid'); } };
+$('#f').onsubmit = (e) => { e.preventDefault(); const c = cur(), a = bad('cl-e', c ? '' : 'Choose or add a clinic'), b = bad('q-e', $('#q').value.trim() ? '' : 'Write the question for the specialist'); $('#q').toggleAttribute('aria-invalid', b); if (b) $('#q').setAttribute('aria-invalid', 'true'); if (a) return $('#sp').focus(); if (b) return $('#q').focus();
+  const g = $('#go'); g.setAttribute('aria-busy', 'true'); setTimeout(() => { g.removeAttribute('aria-busy'); done(); }, 700); };
+function done() {
+  const c = cur(), n = $$('[name=d]:checked').length; $('#lay').hidden = true; $('#sent').hidden = false; $('#lead').hidden = true; $('#h').textContent = 'Referral sent'; $('#h').focus();
+  $('#sent').innerHTML = `<p>Ailsa McKinnon to <b>${c[1]}</b>${n ? `, with ${some(n, 'document')}` : ''}.</p>${how === 'urgent' ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="phone"></i><div class="ui-alert__body"><p class="ui-alert__title">Call them now</p><p>It is urgent, so make sure somebody has read it.</p></div><a class="ui-btn ui-btn--sm" href="#call">Call</a></div>` : ''}<ol class="ui-timeline"><li class="is-done"><span>Sent</span><time>Today</time></li><li class="is-now"><b>Waiting for their answer</b><time>You are told on ${day(plus(NOW, how === 'urgent' ? 1 : 5))} if there is none</time></li></ol><div class="ui-row ui-row--wrap"><a class="ui-btn" href="#track">See all referrals</a><button class="ui-btn ui-btn--ghost" id="undo">Take it back</button></div>`;
+  $('#undo').onclick = () => { form(); $('#h').focus(); ui.toast('Taken back. Nothing was read yet.'); };
+}
+function form() { $('#lay').hidden = false; $('#sent').hidden = true; $('#lead').hidden = false; $('#h').textContent = 'Refer Ailsa McKinnon'; }
+const urg = (v) => { how = v; $$('#ur button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); };
+document.addEventListener('ui:state', () => { const s = ui.state; form(); $('#sp').value = s === 'no-clinic' ? 'Sleep medicine' : 'Cardiology'; urg(s === 'urgent' ? 'urgent' : 'routine'); clinics(); if (s === 'sent') done(); if (s === 'something-missing') { $('#q').value = ''; bad('q-e', 'Write the question for the specialist'); $('#q').setAttribute('aria-invalid', 'true'); } });
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low score opens a ticket with an owner and a due time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, blockquote, figure { margin: 0; text-wrap: pretty; } ul, ol { margin: 0; padding: 0; list-style: none; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; } h1:focus, h2:focus { outline: 0; }
+  .muted { color: var(--text-muted); } .late { color: var(--bad); } .said { overflow-wrap: anywhere; }
+  html, body { height: 100%; } .wrap { display: grid; grid-template-columns: 360px minmax(0, 1fr); height: 100vh; height: 100dvh; }
+  .side { border-right: 1px solid var(--line); display: grid; grid-template-rows: auto auto minmax(0, 1fr); min-width: 0; } .side h1 { padding: var(--sp-5) var(--sp-5) var(--sp-3); font-size: var(--fs-20); line-height: 28px; } .side .ui-tabs { margin-inline: var(--sp-5); }
+  #rows { overflow-y: auto; } .row { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 0 var(--sp-3); width: 100%; padding: var(--sp-3) var(--sp-5); border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .row:hover { background: var(--wash-1); } .row[aria-current="true"] { background: var(--wash-accent); }
+  .sc { font: var(--fw-strong) var(--fs-20)/24px var(--font-display); font-variant-numeric: tabular-nums; } .row b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .row .t { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .row .t.late { color: var(--bad); }
+  .det { overflow-y: auto; min-width: 0; } .in { max-width: 720px; padding: var(--sp-6) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); }
+  .due { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: space-between; } .due b { font-size: var(--fs-16); line-height: 24px; }
+  .q { font: var(--fw-regular) var(--fs-24)/34px var(--font-display); letter-spacing: -.01em; } .who { display: flex; flex-wrap: wrap; gap: 0 var(--sp-3); margin-top: var(--sp-3); }
+  .step { display: grid; gap: var(--sp-3); justify-items: start; border-top: 1px solid var(--line); padding-top: var(--sp-5); } .step h2 { font: var(--fw-strong) var(--fs-16)/24px var(--font-ui); } .step form, .step .ui-field { width: 100%; } form { display: grid; gap: var(--sp-4); justify-items: start; } .step textarea { min-height: 120px; }
+  .log li { padding: var(--sp-1) 0; } .log time { color: var(--text-muted); font-size: var(--fs-13); margin-left: var(--sp-2); } .log blockquote { margin: var(--sp-1) 0 0; color: var(--text-muted); overflow-wrap: anywhere; white-space: pre-line; }
+  .back { display: none; }
+  @media (max-width: 860px) { html, body { height: auto; } .wrap { display: block; height: auto; } .side { border: 0; } .wrap.is-open .side, .wrap:not(.is-open) .det { display: none; } .in { padding: var(--sp-3) var(--sp-4) var(--sp-16); } .back { display: inline-flex; justify-self: start; margin-left: calc(var(--sp-2) * -1); } .q { font-size: var(--fs-20); line-height: 28px; } .side h1 { padding-inline: var(--sp-4); } .side .ui-tabs { margin-inline: var(--sp-4); } .row { padding-inline: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="wrap" id="wrap">
+  <section class="side" aria-label="Low scores"><h1>Low scores</h1>
+    <div class="ui-tabs" role="tablist" aria-label="Tickets"><button class="ui-tab" role="tab" data-value="open" aria-controls="rows">To answer <span class="ui-tab__n" id="n-open"></span></button><button class="ui-tab" role="tab" data-value="wait" aria-controls="rows">Waiting <span class="ui-tab__n" id="n-wait"></span></button><button class="ui-tab" role="tab" data-value="closed" aria-controls="rows">Closed <span class="ui-tab__n" id="n-closed"></span></button></div>
+    <div id="rows"></div></section>
+  <section class="det" id="det" aria-label="Ticket"></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="who" popover aria-label="Who answers"></div>
+<script>
+{
+  /* ---- the same company in every option of this type: Pellrowe, an invoicing app ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape, many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  const TEAM = { malik: ['Malik Osei', 'MO', 2], priya: ['Priya Raghunathan', 'PR', 5], imogen: ['Imogen Kerr', 'IK', 1] };
+  const face = (p, size = 'sm') => (p ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[p][2]}" aria-hidden="true">${TEAM[p][1]}</span>` : `<span class="ui-avatar ui-avatar--${size} ui-avatar--none" aria-hidden="true">${icon('user', 'sm')}</span>`);
+  /* due is in hours from now; now is 28 Dec, 10 am */
+  const L = [
+    { id: 'aiko', name: 'Aiko Tanaka', co: 'Tanaka Ceramics', n: 3, said: 'I was charged twice in December and nobody has answered me.', due: -1, at: 'was due today, 9 am', own: '', st: 'open', plan: 'Plus, $49 a month', since: 'customer for 8 months' },
+    { id: 'rosa', name: 'Rosa Delgado', co: 'Delgado Plumbing', n: 2, said: 'Two invoices went out with the wrong GST. I had to ring both customers and apologise.', due: 6, at: 'by today, 4 pm', own: 'malik', st: 'open', plan: 'Plus, $49 a month', since: 'customer for 3 years' },
+    { id: 'greg', name: 'Greg Sutherland', co: 'Sutherland Electrical', n: 1, said: '', due: 23, at: 'by tomorrow, 9 am', own: 'priya', st: 'open', plan: 'Solo, $19 a month', since: 'customer for 5 weeks' },
+    { id: 'nadia', name: 'Nadia Haddad', co: 'Haddad and Finch Interior Architecture', n: 5, said: 'The import lost all my customer notes.', due: 26, at: 'by tomorrow, 12 noon', own: 'malik', st: 'open', plan: 'Plus, $49 a month', since: 'customer for 2 weeks' },
+    { id: 'tom', name: 'Tom Whitcombe', co: 'Whitcombe Joinery', n: 4, said: 'Waited three days for an answer.', due: 90, at: 'Ask again on 4 January', own: 'priya', st: 'wait', plan: 'Solo, $19 a month', since: 'customer for 1 year', log: [['Priya answered by email', 'Yesterday, 3:10 pm', 'Sorry about the wait, Tom. Three days is too long. I have your question and the answer is below.']] },
+    { id: 'lena', name: 'Lena Novak', co: 'Novak Translations', n: 3, said: 'The total on the PDF was cut off.', due: 0, at: 'Closed 23 December', own: 'malik', st: 'closed', plan: 'Solo, $19 a month', since: 'customer for 2 years', log: [['Malik called', '22 Dec, 11:20 am', ''], ['Closed: PDF layout. Mistake corrected. Lena is happy with it.', '23 Dec, 2:05 pm', '']] }
+  ].map((t) => ({ log: [], ...t }));
+  if (ui.state === 'all-answered') for (const t of L) if (t.st === 'open') Object.assign(t, { st: 'closed', at: 'Closed today' });
+  let tab = 'open', cur = ''; const $id = (s) => document.getElementById(s), wide = () => innerWidth > 860;
+  const first = (t) => t.name.split(' ')[0], get = () => L.find((t) => t.id === cur), drafts = {};
+  const DRAFT = { aiko: 'Hello Aiko,\n\nyou are right, December was taken twice. That is our mistake. I have sent $49 back to your card. It takes up to 5 working days.', rosa: 'Hello Rosa,\n\nI am sorry you had to ring your customers because of us. I have looked at both invoices: a copied invoice kept the old GST. I will correct both and call you today.', greg: 'Hello Greg,\n\nyou gave us 1 out of 10. I would like to know what went wrong. A few words are enough, or tell me when I can call you.', nadia: 'Hello Nadia,\n\nyour notes are not lost, they are still in the file you sent. I will add them again today and write to you when they are there.' };
+  function rows() {
+    for (const k of ['open', 'wait', 'closed']) $id(`n-${k}`).textContent = L.filter((t) => t.st === k).length;
+    const r = L.filter((t) => t.st === tab).sort((a, b) => a.due - b.due);
+    $id('rows').innerHTML = r.map((t) => `<button class="row" data-id="${t.id}" ${t.id === cur ? 'aria-current="true"' : ''}><span class="sc" aria-label="${t.n} of 10">${t.n}</span><span><b>${h(t.name)}</b><span class="t ui-truncate" style="display:block">${h(t.said) || 'No words left'}</span><span class="t ${t.due < 0 && t.st === 'open' ? 'late' : ''}">${t.st === 'open' ? (t.due < 0 ? 'Late, ' : 'Answer ') : ''}${t.at}${t.own ? '' : ', nobody has it'}</span></span></button>`).join('') || `<div class="ui-empty"><h3>${tab === 'open' ? 'Every low score is answered' : 'Nothing here'}</h3><p>${tab === 'open' ? 'A score of 6 or less turns up here by itself.' : ''}</p></div>`;
+  }
+  const FIX = ['Money back', 'Mistake corrected', 'Showed how it works', 'Nothing to put right'], CAUSE = ['Slow answer from support', 'Wrong GST on copied invoices', 'Charged twice', 'Import lost data', 'PDF layout', 'Something else'];
+  const opts = (name, a) => a.map((x, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${name}" value="${x}"><span>${x}</span></label>`).join('');
+  function detail(focus) {
+    const t = get(); $id('wrap').classList.toggle('is-open', !!t);
+    if (!t) { $id('det').innerHTML = ''; return; }
+    const late = t.st === 'open' && t.due < 0;
+    $id('det').innerHTML = `<div class="in"><button class="ui-btn ui-btn--ghost back" data-back>${icon('arrow-left')}Low scores</button>
+      <div class="due"><b class="${late ? 'late' : ''}">${t.st === 'open' ? (late ? 'Late: was due today, 9 am' : `Answer ${t.at}`) : t.st === 'wait' ? `Waiting for ${first(t)}` : t.at}</b><button class="ui-btn" data-ui-menu="who" data-ui-align="end" aria-label="Who answers: ${t.own ? TEAM[t.own][0] : 'nobody yet'}">${face(t.own, 'xs')}${t.own ? TEAM[t.own][0] : 'Nobody yet'}${icon('chevron-down', 'sm')}</button></div>
+      <div><h2 class="q said" tabindex="-1">${t.said ? `“${h(t.said)}”` : `${t.n} of 10, and no words. Ask what happened.`}</h2><p class="who muted"><span><b style="color:var(--text)">${t.n} of 10</b> from ${h(t.name)}, ${h(t.co)}</span><span>${t.plan}, ${t.since}</span></p></div>
+      ${t.log.length ? `<ul class="log">${t.log.map(([a, w, x]) => `<li>${h(a)}<time>${w}</time>${x ? `<blockquote>${h(x)}</blockquote>` : ''}</li>`).join('')}</ul>` : ''}
+      ${t.st === 'open' ? `<div class="step"><h2>1. Answer ${first(t)}</h2><form id="ans" novalidate><div class="ui-field"><textarea class="ui-textarea" id="re" rows="7" aria-label="Your answer to ${h(t.name)}"></textarea></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary">Send answer</button><button class="ui-btn" type="button" data-call>${icon('phone')}I called instead</button></div></form></div>` : ''}
+      ${t.st !== 'closed' ? `<div class="step"><h2>${t.st === 'open' ? '2. ' : ''}Note how it ended</h2>${t.st === 'open' ? `<p class="muted">Opens once ${first(t)} has an answer.</p>` : `<form id="end" novalidate><div class="ui-field"><label class="ui-label" for="cause">What was the cause?</label><span class="ui-select"><select id="cause" aria-describedby="cause-e"><option value="">Choose</option>${CAUSE.map((c) => `<option>${c}</option>`).join('')}</select></span><p class="ui-error" id="cause-e" hidden>${icon('alert', 'sm')}<span>Choose a cause, so repeated ones show up</span></p></div>
+        <fieldset class="ui-choices"><legend>What did you do?</legend>${opts('fix', FIX)}</fieldset><fieldset class="ui-choices"><legend>Is ${first(t)} happy with it?</legend>${opts('ok', ['Yes', 'No', 'No answer'])}</fieldset><p class="ui-error" id="end-e" hidden>${icon('alert', 'sm')}<span>Answer both questions to close it</span></p><button class="ui-btn ui-btn--primary">Close ticket</button></form>`}</div>` : `<p><button class="ui-btn" data-again>Open again</button></p>`}</div>`;
+    const re = $id('re'); if (re) { re.value = drafts[t.id] ?? DRAFT[t.id] ?? ''; re.oninput = () => { drafts[t.id] = re.value; }; }
+    $id('det').scrollTop = 0; if (focus) $('.q', $id('det')).focus({ preventScroll: true }); if (!wide()) scrollTo(0, 0);
+  }
+  const all = (f) => { rows(); detail(f); };
+  const snap = () => { const a = structuredClone(L), c = cur, b = tab; return () => { a.forEach((t, i) => Object.assign(L[i], t)); if (b !== tab) setTab(b); cur = c; all(true); }; };
+  const setTab = (k) => { const b = $(`[role="tab"][data-value="${k}"]`); if (b.getAttribute('aria-selected') !== 'true') b.click(); tab = k; };
+  const answered = (what, text) => { const t = get(), back = snap(); if (!t.own) t.own = 'imogen'; t.log.push([`${TEAM[t.own][0].split(' ')[0]} ${what}`, 'Today, 10:00 am', text]); t.st = 'wait'; t.at = 'Ask again on 4 January'; setTab('wait'); cur = t.id; all(true); ui.settle($id('det')); toast(what === 'called' ? 'Call noted' : `Answer sent to ${first(t)}`, { action: 'Undo', onAction: back }); };
+  $id('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) { cur = b.dataset.id; all(true); } });
+  document.addEventListener('ui:change', (e) => { const b = e.target.closest?.('[role="tab"]') ?? null, v = e.detail?.value; if (['open', 'wait', 'closed'].includes(v) && v !== tab) { tab = v; cur = wide() ? (L.filter((t) => t.st === tab).sort((a, c) => a.due - c.due)[0]?.id ?? '') : ''; all(); } });
+  $id('det').addEventListener('click', (e) => {
+    if (e.target.closest('[data-back]')) { const id = cur; cur = ''; all(); $(`[data-id="${id}"]`)?.focus(); }
+    if (e.target.closest('[data-call]')) answered('called', '');
+    if (e.target.closest('[data-again]')) { const t = get(); t.st = 'open'; t.due = 24; t.at = 'by tomorrow, 10 am'; setTab('open'); cur = t.id; all(true); }
+  });
+  $id('det').addEventListener('submit', (e) => {
+    e.preventDefault(); const t = get();
+    if (e.target.id === 'ans') { const x = $id('re').value.trim(); if (!x) return $id('re').focus(); return answered('answered by email', x); }
+    const c = $id('cause'), fix = $('[name="fix"]:checked')?.value, ok = $('[name="ok"]:checked')?.value;
+    $id('cause-e').hidden = !!c.value; c.setAttribute('aria-invalid', String(!c.value)); $id('end-e').hidden = !!(fix && ok);
+    if (!c.value) return c.focus(); if (!fix) return $('[name="fix"]').focus(); if (!ok) return $('[name="ok"]').focus();
+    const back = snap(); t.log.push([`Closed: ${c.value}. ${fix}. ${ok === 'Yes' ? `${first(t)} is happy with it` : ok === 'No' ? `${first(t)} is still not happy` : `No answer from ${first(t)}`}.`, 'Today, 10:00 am', '']); t.st = 'closed'; t.at = 'Closed today'; setTab('closed'); cur = t.id; all(true); toast('Ticket closed', { action: 'Undo', onAction: back });
+  });
+  $id('who').addEventListener('ui:open', () => { $id('who').innerHTML = Object.entries(TEAM).map(([k, p]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${get()?.own === k}" data-p="${k}">${icon('check')}<span>${p[0]}</span></button>`).join(''); });
+  $id('who').innerHTML = Object.entries(TEAM).map(([k, p]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-p="${k}">${icon('check')}<span>${p[0]}</span></button>`).join('');
+  $id('who').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (!b) return; get().own = b.dataset.p; ui.hide($id('who')); all(); toast(`${TEAM[b.dataset.p][0]} was told`); });
+  const start = () => { tab = 'open'; if (ui.state === 'no-words') cur = 'greg'; else if (ui.state === 'answered') { tab = 'wait'; cur = 'tom'; } else if (ui.state !== 'all-answered' && wide()) cur = 'aiko'; const want = tab; if (want !== 'open') $(`[role="tab"][data-value="${want}"]`).click(); tab = want; all(); };
+  rows(); if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+}
+</script>
+</body>
+</html>

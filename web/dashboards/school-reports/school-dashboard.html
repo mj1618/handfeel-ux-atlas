@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School dashboard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); box-sizing: border-box; }
+.wrap > * { min-width: 0; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.bad { color: var(--bad); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 72px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.two { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--sp-10); align-items: start; } .two > * { display: grid; gap: var(--sp-3); min-width: 0; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3) var(--sp-4); } .top .h2 { font-size: var(--fs-20); line-height: 28px; flex: 1 1 300px; }
+.grade { display: grid; grid-template-columns: 64px 1fr 44px; gap: var(--sp-3); align-items: center; padding: 9px 0; }
+.track { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .track i { display: block; height: 100%; border-radius: 4px; background: var(--c1); }
+.grade.is-low .num { color: var(--bad); font-weight: var(--fw-strong); }
+.ui-list__row > .ui-two { flex: 1; min-width: 0; }
+.panel { display: grid; gap: var(--sp-5); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
+@media (max-width: 640px) { .ui-figs { display: grid; grid-template-columns: 1fr 1fr; } .ui-fig:nth-child(3) { box-shadow: none; } .ui-fig:nth-child(n+3) { border-top: 1px solid var(--line); } .top > .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1 class="h1">Elmfield School</h1><p class="quiet" id="when">Friday 11 December, 9:20 am</p></header>
+  <div class="ui-figs" role="tablist" aria-label="Today" id="figs">
+    <button class="ui-fig" role="tab" data-value="students" aria-controls="panel"><b></b><span></span></button>
+    <button class="ui-fig" role="tab" data-value="staff" aria-controls="panel"><b></b><span></span></button>
+    <button class="ui-fig" role="tab" data-value="fees" aria-controls="panel"><b></b><span></span></button>
+    <button class="ui-fig" role="tab" data-value="notices" aria-controls="panel"><b></b><span></span></button>
+  </div>
+  <section class="panel" id="panel"></section>
+</main>
+<div class="ui-menu" id="why" popover><div class="ui-menu__label">Reason</div><button class="ui-menu__item" data-why="Ill"><span>Ill</span></button><button class="ui-menu__item" data-why="Appointment"><span>Appointment</span></button><button class="ui-menu__item" data-why="Family reason"><span>Family reason</span></button></div>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const GRADES = [['Grade 7', 98, 102], ['Grade 8', 97, 101], ['Grade 9', 86, 104], ['Grade 10', 100, 103], ['Grade 11', 98, 101], ['Grade 12', 99, 101]];
+let absent = [['Hugo Ibarra', '9A', 'Lucia Ibarra'], ['Kiran Lal', '9A', 'Meera Lal'], ['Rosa Santangelo', '9B', 'Paolo Santangelo'], ['Theo Whitcombe', '9B', 'Jane Whitcombe'], ['Yasmin El-Sayed', '9C', 'Nadia El-Sayed'], ['Felix Grant', '8B', 'Owen Grant'], ['Mia Rourke', '7A', 'Declan Rourke'], ['Leon Petrov', '11C', 'Vera Petrov'], ['Ada Nwosu', '12A', 'Chidi Nwosu']].map(([name, room, parent]) => ({ name, room, parent, sent: false }));
+let cover = '';
+const FREE = [['Helen Marsh', 'Maths, free until 12:00'], ['Tomas Vrba', 'Physics, free until 11:30'], ['Priya Nair', 'English, free all morning']];
+const AWAY = [['Grade 7 science', '9:50', 'Joan Abbey'], ['Grade 11 French', '11:40', 'Luc Perrin'], ['Grade 8 sport', '1:15', 'Dan Osei']];
+let fees = [['Whitcombe family', 'Theo, 9B', 1840, 41], ['Petrov family', 'Leon, 11C', 1620, 34], ['Vahidi family', 'Umar, 8B, and Leila, 10A', 1480, 27], ['Rourke family', 'Mia, 7A', 920, 12], ['Boateng family', 'Amara, 8B', 740, 9]].map(([name, kids, sum, days]) => ({ name, kids, sum, days, sent: false }));
+let notices = [{ t: 'Winter concert: doors open at 5:30 pm', by: 'Joan Abbey', to: 'All families, 598', ok: false }, { t: 'Grade 10 science trip needs a signed form', by: 'Tomas Vrba', to: 'Grade 10, 101 families', ok: false }];
+const SENT = [['School closes at noon on 18 December', 'Sent Wednesday', 'Read by 512 of 598'], ['Lost property is in room 4', 'Sent Monday', 'Read by 340 of 598']];
+const UNMARKED = [['7B', 'Mina Clarke'], ['9C', 'Oscar Bell'], ['12A', 'Ruth Adler']];
+let early = false, all = false, tab = 'students';
+const row = (a, b, end) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${esc(a)}</span><small>${esc(b)}</small></span><span class="ui-list__end">${end}</span></li>`;
+const done = (w) => `<span class="ui-status ui-status--done">${w}</span>`;
+const head = (t, sub, btn = '') => `<div class="top"><div style="flex:1 1 300px"><h2 class="h2">${t}</h2>${sub ? `<p class="quiet">${sub}</p>` : ''}</div>${btn}</div>`;
+const grades = () => `<div><h3 class="h2">Here today, by grade</h3><div>${GRADES.map(([g, a, b]) => { const p = Math.round(a / b * 100); return `<div class="grade ${p < 90 ? 'is-low' : ''}"><span>${g}</span><span class="track"><i style="width:${p}%"></i></span><span class="num" style="text-align:right">${p}%</span></div>`; }).join('')}</div><p class="quiet">Grade 9 is usually at 95%. Ten of its 18 are at a chess tournament.</p></div>`;
+const VIEW = {
+  students() {
+    if (early) return head('3 classes have not marked the roll', 'The full picture is there when all 24 classes are in, usually by 9:15.', '<button class="ui-btn ui-btn--primary" data-do="nudge">Remind 3 teachers</button>') + `<ul class="ui-list ui-list--flush">${UNMARKED.map(([c, t]) => row(`Class ${c}`, t, '<span class="ui-status">Not marked</span>')).join('')}</ul>`;
+    const open = absent.filter((a) => !a.sent), list = all ? absent : absent.slice(0, 5);
+    return head(open.length ? `${open.length} students are absent and nobody has said why` : 'Every absence has a reason, or its family has been asked', open.length ? '' : 'Answers come in here.', open.length ? `<button class="ui-btn ui-btn--primary" data-do="ask">Message ${open.length} families</button>` : '') + `<div class="two"><div><ul class="ui-list ui-list--flush">${list.map((a) => row(a.name, `${a.room}, ${a.parent}`, a.sent ? done(a.sent === true ? 'Asked 9:20' : a.sent) : `<button class="ui-btn ui-btn--ghost" data-ui-menu="why" data-ui-align="end" data-kid="${esc(a.name)}" aria-label="Add a reason for ${esc(a.name)}">Add reason</button>`)).join('')}</ul>${absent.length > 5 && !all ? `<div><button class="ui-btn ui-btn--ghost" data-do="all">Show all ${absent.length}</button></div>` : ''}</div>${grades()}</div>`;
+  },
+  staff() {
+    return head(cover ? `${esc(cover)} takes Grade 9 maths at 10:40` : 'Grade 9 maths at 10:40 has no teacher', 'Room 12, 26 students. Mr. Farrell is ill.', cover ? '<button class="ui-btn" data-do="uncover">Change</button>' : '') + `<div class="two"><div>${cover ? '' : `<h3 class="h2">Who is free then</h3><ul class="ui-list ui-list--flush">${FREE.map(([n, w]) => row(n, w, `<button class="ui-btn" data-cover="${n}">Ask ${n.split(' ')[0]}</button>`)).join('')}</ul>`}${cover ? '<p class="quiet">All lessons today have a teacher.</p>' : ''}</div><div><h3 class="h2">Covered today</h3><ul class="ui-list ui-list--flush">${AWAY.map(([l, t, w]) => row(l, `${t}, with ${w}`, done('Covered'))).join('')}</ul></div></div>`;
+  },
+  fees() {
+    const open = fees.filter((f) => !f.sent), sum = fees.reduce((s, f) => s + f.sum, 0);
+    return head(fees.length ? `${fees.length} families owe $${sum.toLocaleString('en')} that is late` : 'Nobody is late with fees', fees.length ? '$181,200 of $187,800 for this term is paid.' : 'All of this term, $187,800, is paid.', open.length ? `<button class="ui-btn ui-btn--primary" data-do="remind">Remind ${open.length} families</button>` : '') + `<progress class="ui-progress" max="187800" value="${187800 - sum}" aria-label="Fees paid this term"></progress><ul class="ui-list ui-list--flush">${fees.map((f) => row(f.name, `${f.kids}. ${f.days} days late${f.sent ? ', reminded today' : ''}`, `<span class="num">$${f.sum.toLocaleString('en')}</span>`)).join('')}</ul>`;
+  },
+  notices() {
+    const open = notices.filter((n) => !n.ok);
+    return head(open.length ? `${open.length} ${open.length > 1 ? 'notices wait' : 'notice waits'} for your yes` : 'No notice is waiting', 'Families get them by email and in the app.') + `<div class="two"><div><ul class="ui-list ui-list--flush">${notices.map((n, i) => row(n.t, `${n.by}, to ${n.to}`, n.ok ? done('Sent') : `<button class="ui-btn" data-ok="${i}" aria-label="Send: ${esc(n.t)}">Send</button>`)).join('')}</ul></div><div><h3 class="h2">Sent this week</h3><ul class="ui-list ui-list--flush">${SENT.map(([t, d, r]) => row(t, `${d}. ${r}`, '')).join('')}</ul></div></div>`;
+  },
+};
+function figs() {
+  const late = fees.reduce((s, f) => s + f.sum, 0), wait = notices.filter((n) => !n.ok).length, ask = absent.filter((a) => !a.sent).length;
+  const F = { students: early ? ['21 of 24', 'Classes marked', 0] : ['94%', 'Students here', ask], staff: [cover ? '0' : '1', cover ? 'Lessons without a teacher' : 'Lesson without a teacher', !cover], fees: [`$${late.toLocaleString('en')}`, 'Fees late', 0], notices: [wait, 'Notices to send', 0] };
+  document.querySelectorAll('.ui-fig').forEach((b) => { const [n, w, bad] = F[b.dataset.value]; b.firstElementChild.textContent = n; b.lastElementChild.textContent = w; b.classList.toggle('ui-fig--bad', b.dataset.value === 'staff' && !!bad); });
+}
+function draw() { figs(); $('panel').innerHTML = VIEW[tab](); }
+$('figs').addEventListener('ui:change', (e) => { tab = e.detail.value; draw(); });
+const change = (text, undo) => { draw(); $('panel').tabIndex = -1; $('panel').focus(); ui.toast(text, { action: 'Undo', onAction() { undo(); draw(); } }); };
+let kid = null;
+document.addEventListener('click', (e) => {
+  const k = e.target.closest('[data-kid]'), w = e.target.closest('[data-why]');
+  if (k) kid = absent.find((a) => a.name === k.dataset.kid);
+  if (w && kid) { const a = kid; ui.hide($('why')); a.sent = w.dataset.why; change(`${a.name}: ${a.sent.toLowerCase()}`, () => { a.sent = false; }); }
+  const b = e.target.closest('[data-do], [data-cover], [data-ok]'); if (!b) return;
+  const d = b.dataset;
+  if (d.do === 'all') { all = true; draw(); }
+  if (d.do === 'ask') { const was = absent.filter((a) => !a.sent); was.forEach((a) => { a.sent = true; }); change(`${was.length} families asked for the reason`, () => was.forEach((a) => { a.sent = false; })); }
+  if (d.do === 'nudge') { b.replaceWith(Object.assign(document.createElement('span'), { className: 'ui-status ui-status--done', textContent: '3 teachers reminded' })); ui.say('3 teachers reminded'); }
+  if (d.do === 'remind') { const was = fees.filter((a) => !a.sent); was.forEach((a) => { a.sent = true; }); change(`${was.length} families reminded`, () => was.forEach((a) => { a.sent = false; })); }
+  if (d.do === 'uncover') { cover = ''; draw(); }
+  if (d.cover) { cover = d.cover; change(`${cover} is asked to take the lesson`, () => { cover = ''; }); }
+  if (d.ok) { notices[d.ok].ok = true; change(`Sent to ${notices[d.ok].to}`, () => { notices[d.ok].ok = false; }); }
+});
+early = ui.state === 'early'; if (early) $('when').textContent = 'Friday 11 December, 8:55 am';
+if (ui.state === 'all-clear') { absent.forEach((a) => { a.sent = true; }); cover = 'Helen Marsh'; fees = []; notices.forEach((n) => { n.ok = true; }); }
+if (VIEW[ui.state]) tab = ui.state;
+document.querySelectorAll('.ui-fig').forEach((b) => b.setAttribute('aria-selected', b.dataset.value === tab)); draw();
+</script>
+</body>
+</html>

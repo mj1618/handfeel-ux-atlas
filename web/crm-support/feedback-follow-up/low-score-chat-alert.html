@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low score alert in the team chat</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, blockquote, figure { margin: 0; text-wrap: pretty; } ul, ol { margin: 0; padding: 0; list-style: none; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; } h1:focus, h2:focus { outline: 0; }
+  .muted { color: var(--text-muted); } .late { color: var(--bad); } .said { overflow-wrap: anywhere; }
+  html, body { height: 100%; } .chan { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100vh; height: 100dvh; max-width: 860px; margin-inline: auto; }
+  .chan > header { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-3); padding: var(--sp-4) var(--sp-6); border-bottom: 1px solid var(--line); } h1 { font-size: var(--fs-20); line-height: 28px; }
+  #feed { overflow-y: auto; padding: var(--sp-5) var(--sp-6); display: flex; flex-direction: column; gap: var(--sp-5); } #feed > :first-child { margin-top: auto; }
+  .msg { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 0 var(--sp-3); } .msg > div { min-width: 0; } .by { font-size: var(--fs-14); } .by time { color: var(--text-muted); font-size: var(--fs-13); margin-left: var(--sp-2); font-weight: var(--fw-regular); } .msg p { overflow-wrap: anywhere; }
+  .al { margin-top: var(--sp-2); border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-4) var(--sp-5) var(--sp-5); display: grid; gap: var(--sp-3); max-width: 600px; } .al h2 { font: var(--fw-strong) var(--fs-20)/28px var(--font-display); } .al form { display: grid; gap: var(--sp-4); justify-items: start; } .al .ui-field { width: 100%; }
+  .al.is-over { border-color: var(--line); padding: var(--sp-3) var(--sp-4); } .al.is-over h2 { font: var(--fw-strong) var(--fs-14)/20px var(--font-ui); } .own { display: flex; align-items: center; gap: var(--sp-2); }
+  .say { padding: var(--sp-3) var(--sp-6) var(--sp-5); display: flex; gap: var(--sp-2); } .say .ui-input { flex: 1; min-width: 0; }
+  @media (max-width: 640px) { .chan > header, #feed, .say { padding-inline: var(--sp-4); } .al { margin: var(--sp-5) 0 0 -48px; padding-inline: var(--sp-4); } .al .ui-row { display: grid; grid-template-columns: 1fr; width: 100%; } }
+</style>
+</head>
+<body>
+<main class="chan">
+  <header><h1># low-scores</h1><span class="muted ui-small">A score of 6 or less is posted here within a minute</span></header>
+  <div id="feed" role="log" aria-label="Messages" tabindex="0"></div>
+  <form class="say" id="say" data-ui-foot><input class="ui-input" id="txt" aria-label="Message to low-scores" placeholder="Message to #low-scores" autocomplete="off"><button class="ui-btn ui-btn--icon" style="height:var(--h-lg);width:var(--h-lg)" aria-label="Send message"><i data-ui-icon="send"></i></button></form>
+</main>
+<div class="ui-menu ui-menu--sheet" id="give" popover aria-label="Give it to"></div>
+<script>
+{
+  /* ---- the same company in every option of this type: Pellrowe, an invoicing app ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape, many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  const TEAM = { malik: ['Malik Osei', 'MO', 2], priya: ['Priya Raghunathan', 'PR', 5], imogen: ['Imogen Kerr', 'IK', 1] };
+  const face = (p, size = 'sm') => (p ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[p][2]}" aria-hidden="true">${TEAM[p][1]}</span>` : `<span class="ui-avatar ui-avatar--${size} ui-avatar--none" aria-hidden="true">${icon('user', 'sm')}</span>`);
+  document.documentElement.dataset.uiToasts = 'top';
+  const ME = 'imogen', feed = document.getElementById('feed');
+  const rosa = { id: 'rosa', al: 1, at: '9:41 am', first: 'Rosa', head: 'Rosa Delgado gave 2 of 10', said: 'Two invoices went out with the wrong GST. I had to ring both customers and apologise.', who: 'Delgado Plumbing, customer for 3 years, $49 a month', own: '', by: 'today, 4 pm' };
+  const lena = { id: 'lena', al: 1, at: '8:55 am', first: 'Lena', head: 'Lena Novak gave 3 of 10', own: 'malik', over: 'Mistake corrected' };
+  const talk = { who: 'malik', at: '9:12 am', text: 'Lena is sorted. The PDF cut off the total when the business name was long.' };
+  const nag = { bot: 1, at: '11:41 am', text: 'Nobody has taken Rosa Delgado for 2 hours. @Priya Raghunathan, can you give it to somebody?' };
+  const many6 = { id: 'six', al: 1, at: '9:41 am', first: 'them', group: 1, head: '6 low scores in one hour, all about the same thing', said: 'I was charged twice in December.', who: 'Aiko Tanaka, Paul Farah, Beth Whitcombe and 3 more', own: '', by: 'today, 12 noon' };
+  let M = { default: [lena, talk, rosa], 'nobody-took-it': [lena, talk, rosa, nag], taken: [lena, talk, { ...rosa, own: ME }], 'many-at-once': [lena, talk, many6] }[ui.state] ?? [lena, talk, rosa], giving = '';
+  M = structuredClone(M);
+  const bot = `<span class="ui-avatar ui-avatar--square" aria-hidden="true">${icon('chart', 'sm')}</span>`;
+  const card = (m) => m.over ? `<article class="al is-over" data-c="${m.id}"><h2 tabindex="-1">${h(m.head)}</h2><p class="own">${face(m.own, 'xs')}<span>${m.own === ME ? 'You' : TEAM[m.own][0]}: ${h(m.over)}</span></p></article>`
+    : `<article class="al" data-c="${m.id}"><h2 tabindex="-1">${h(m.head)}</h2><p class="said">“${h(m.said)}”</p><p class="muted ui-small">${h(m.who)}</p>${m.own ? `<p class="own">${face(m.own, 'xs')}<span><b>${m.own === ME ? 'You have it' : `${TEAM[m.own][0]} has it`}</b>, answer by ${m.by}</span></p>` : ''}
+      ${m.ending ? `<form novalidate><fieldset class="ui-choices"><legend>How did it end?</legend>${['Mistake corrected', 'Money back', 'Showed how it works', 'No answer'].map((x) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="e-${m.id}" value="${x}"><span>${x}</span></label>`).join('')}</fieldset><p class="ui-error" hidden>${icon('alert', 'sm')}<span>Choose one</span></p><div class="ui-row"><button class="ui-btn ui-btn--primary">Post the outcome</button><button class="ui-btn ui-btn--ghost" type="button" data-a="stay">Not yet</button></div></form>`
+      : m.own ? `<div class="ui-row">${m.own === ME ? `<button class="ui-btn ui-btn--primary" data-a="write">${m.group ? 'Write to all 6' : `Write to ${m.first}`}</button>` : ''}<button class="ui-btn" data-a="end">Say how it ended</button><button class="ui-btn ui-btn--ghost" data-a="free">Give it back</button></div>`
+      : `<div class="ui-row"><button class="ui-btn ui-btn--primary" data-a="take">I’ll take it</button><button class="ui-btn" data-ui-menu="give" data-id="${m.id}">Give it to${icon('chevron-down', 'sm')}</button></div>`}</article>`;
+  const line = (m) => `<div class="msg">${m.al || m.bot ? bot : face(m.who, 'md')}<div><p class="by"><b>${m.al || m.bot ? 'Customer scores' : m.who === ME ? 'You' : TEAM[m.who][0]}</b><time>${m.at}</time></p>${m.al ? card(m) : `<p>${h(m.text).replace(/@[A-Z]\w+ [A-Z]\w+/, '<span class="ui-mention">$&</span>')}</p>`}</div></div>`;
+  const draw = (end) => { feed.innerHTML = M.map(line).join(''); if (end) feed.scrollTop = feed.scrollHeight; };
+  const one = (id) => M.find((m) => m.id === id);
+  const redo = (m) => { const el = $(`[data-c="${m.id}"]`); el.outerHTML = card(m); const n = $(`[data-c="${m.id}"]`); ui.settle(n); (n.querySelector('.ui-radio') || $('h2', n)).focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' }); };
+  const own = (m, p) => { const was = m.own; m.own = p; redo(m); toast(p === ME ? 'It is yours. Everybody here can see that.' : `${TEAM[p][0]} was told`, { action: 'Undo', onAction() { m.own = was; redo(m); } }); };
+  feed.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-a]'); if (!b) return; const m = one(b.closest('[data-c]').dataset.c), a = b.dataset.a;
+    if (a === 'take') own(m, ME);
+    if (a === 'free') { m.own = ''; redo(m); ui.say('Nobody has it now'); }
+    if (a === 'end' || a === 'stay') { m.ending = a === 'end'; redo(m); }
+    if (a === 'write') { const d = document.getElementById('mail'); document.getElementById('mt').textContent = m.group ? 'Write to all 6' : `Write to ${m.first}`; document.getElementById('mb').value = m.group ? 'Hello,\n\nyou are right, December was taken twice. That is our mistake. We have sent the second payment back to your card.' : 'Hello Rosa,\n\nI am sorry you had to ring your customers because of us. I will correct both invoices today and call you when it is done.'; d.dataset.for = m.id; ui.open('mail'); }
+  });
+  feed.addEventListener('submit', (e) => { e.preventDefault(); const m = one(e.target.closest('[data-c]').dataset.c), r = $('input:checked', e.target); if (!r) { $('.ui-error', e.target).hidden = false; return $('input', e.target).focus(); } m.ending = false; m.over = r.value; redo(m); toast('Outcome posted', { action: 'Undo', onAction() { m.over = ''; redo(m); } }); });
+  const give = document.getElementById('give'); give.innerHTML = Object.entries(TEAM).filter(([k]) => k !== ME).map(([k, p]) => `<button class="ui-menu__item" data-p="${k}">${face(k, 'xs')}<span>${p[0]}</span></button>`).join('');
+  document.addEventListener('click', (e) => { const o = e.target.closest('[data-ui-menu="give"]'); if (o) giving = o.dataset.id; }, true);
+  give.addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) { ui.hide(give); own(one(giving), b.dataset.p); } });
+  document.getElementById('say').addEventListener('submit', (e) => { e.preventDefault(); const t = document.getElementById('txt'); if (!t.value.trim()) return; M.push({ who: ME, at: 'now', text: t.value.trim() }); t.value = ''; feed.insertAdjacentHTML('beforeend', line(M.at(-1))); feed.scrollTop = feed.scrollHeight; });
+  draw(true); addEventListener('load', () => { feed.scrollTop = feed.scrollHeight; });
+  document.addEventListener('submit', (e) => { if (e.target.id !== 'mf') return; e.preventDefault(); const t = document.getElementById('mb'); if (!t.value.trim()) return t.focus(); const m = one(document.getElementById('mail').dataset.for); ui.close('mail'); m.who = m.who.replace(/ ?Answered.*/, ''); m.who += '. Answered by you, just now'; redo(m); toast('Sent. The card in the chat says so.'); });
+}
+</script>
+<dialog class="ui-dialog ui-dialog--sheet" id="mail" data-ui-strict><button class="ui-sheet__grip" type="button"></button><form id="mf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mt">Write</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><textarea class="ui-textarea" id="mb" rows="7" aria-label="Message" autofocus></textarea></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary">Send email</button></div></form></dialog>
+</body>
+</html>

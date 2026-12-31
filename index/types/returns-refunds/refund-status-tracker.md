@@ -95,7 +95,7 @@ One column: title, steps downwards with their dates, statement, button, then the
 - [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
 - Alternative to [Return without an account](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/return-without-an-account.md): Order number and email open the return. No sign-in, and a return number at the end.
 - Alternative to [QR return code without printing](https://mj1618.github.io/handfeel-ux-atlas/index/types/pickup-dropoff/qr-return-code.md) in Pick-up points and drop-off: One large code on your phone. The counter scans it and prints the label.
-- Alternative to [Dispute decision page](https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty/dispute-decision.md) in Complaints, disputes and warranty cases: Who gets what in one line, then what to do, why, and how to object.
+- Alternative to [Purchase returns list](https://mj1618.github.io/handfeel-ux-atlas/index/types/supplier-returns/purchase-returns-list.md) in Returns and claims to suppliers: Every return and claim with its amount, where it stands and the next step. Late answers on top.
 
 ## Tested by agents, not by people
 

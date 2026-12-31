@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your idea was built: message to those who asked</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, blockquote, figure { margin: 0; text-wrap: pretty; } ul, ol { margin: 0; padding: 0; list-style: none; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; } h1:focus, h2:focus { outline: 0; }
+  .muted { color: var(--text-muted); } .late { color: var(--bad); } .said { overflow-wrap: anywhere; }
+  .ui-page { max-width: 1160px; margin-inline: auto; padding-bottom: 96px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .two[hidden] { display: none; }
+  form { display: grid; gap: var(--sp-5); } .ui-segment { justify-self: start; } #msg { min-height: 172px; }
+  .ui-choice .n { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .pre { background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-4) var(--sp-5) var(--sp-6); }
+  .pre__h { display: flex; align-items: center; gap: var(--sp-1); min-height: 36px; margin-bottom: var(--sp-3); } .pre__h h2 { font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); margin-right: auto; min-width: 0; overflow-wrap: anywhere; }
+  .mail { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--sp-6); display: grid; gap: var(--sp-4); justify-items: start; }
+  .mail h3 { font: var(--fw-strong) var(--fs-20)/28px var(--font-display); overflow-wrap: anywhere; } .mail p { white-space: pre-line; overflow-wrap: anywhere; }
+  .own { background: var(--surface-2); border-radius: var(--r-md); padding: var(--sp-3) var(--sp-4); width: 100%; } .own small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .sent { max-width: 680px; display: grid; gap: var(--sp-6); } .sent[hidden] { display: none; }
+  .ans li { padding: var(--sp-4) 0; border-top: 1px solid var(--line); display: grid; gap: var(--sp-2); justify-items: start; } .ans form { width: 100%; gap: var(--sp-2); justify-items: start; } .ans textarea { min-height: 72px; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .pre { margin-inline: calc(var(--sp-4) * -1); border-radius: 0; padding-inline: var(--sp-4); } .mail { padding: var(--sp-4); }
+    .go { position: sticky; bottom: 0; z-index: 2; background: var(--surface); margin-inline: calc(var(--sp-4) * -1); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); } .go .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead" id="top"><div class="ui-pagehead__title"><h1>Tell the people who asked</h1></div><p class="ui-pagehead__lead">Idea: Send an invoice on a later date</p></header>
+
+  <div class="two" id="write">
+    <form id="f" novalidate>
+      <div class="ui-field"><span class="ui-label" id="k-l">What became of it</span><span class="ui-segment" role="group" aria-labelledby="k-l" id="kind"><button type="button" aria-pressed="true" data-value="built">Built</button><button type="button" aria-pressed="false" data-value="doing">Under way</button><button type="button" aria-pressed="false" data-value="no">Not doing</button></span></div>
+      <fieldset class="ui-choices"><legend>Send to</legend>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" id="g-vote" checked><span>People who voted</span><span class="n muted">38</span></label>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" id="g-help" checked><span>People who wrote to support</span><span class="n muted">8</span></label>
+        <p class="ui-help" id="off"></p><p class="ui-error" id="g-e" hidden></p></fieldset>
+      <div class="ui-field"><label class="ui-label" for="sub">Subject</label><input class="ui-input" id="sub" maxlength="90" aria-describedby="sub-e"><p class="ui-error" id="sub-e" hidden></p></div>
+      <div class="ui-field"><label class="ui-label" for="msg">Message</label><textarea class="ui-textarea" id="msg" aria-describedby="msg-e"></textarea><p class="ui-error" id="msg-e" hidden></p></div>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" id="own" checked><span>Repeat what each person wrote</span></label>
+      <div class="go" data-ui-foot><button class="ui-btn ui-btn--primary" id="send">Send</button></div>
+    </form>
+    <section class="pre" aria-label="Preview">
+      <div class="pre__h"><h2 id="who"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Person before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="Next person"><i data-ui-icon="chevron-right"></i></button></div>
+      <article class="mail"><h3 id="m-sub"></h3><p id="m-hi"></p><p id="m-msg"></p><blockquote class="own" id="m-own"><small id="m-when"></small><span id="m-said"></span></blockquote><span class="ui-btn" id="m-try" aria-hidden="true">Try it</span><p class="ui-small muted" id="m-why"></p></article>
+    </section>
+  </div>
+
+  <section class="sent" id="sent" hidden>
+    <div><h1 tabindex="-1" id="s-h"></h1><p class="muted" id="s-p"></p></div>
+    <div><h2 class="ui-heading">Answers</h2><ul class="ans" id="ans"></ul></div>
+    <div id="bounce"></div>
+    <div><button class="ui-btn" id="pub"><i data-ui-icon="globe"></i>Add to the public list of changes</button></div>
+  </section>
+
+  <div class="ui-empty" id="none" hidden><i data-ui-art="people"></i><h3>Nobody to write to</h3><p>This idea came from your own team. Customers can still read about it on the public list.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="pub2">Add to the public list</button></div></div>
+</main>
+<script>
+{
+  /* ---- the same company in every option of this type: Pellrowe, an invoicing app ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape, many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  const TEAM = { malik: ['Malik Osei', 'MO', 2], priya: ['Priya Raghunathan', 'PR', 5], imogen: ['Imogen Kerr', 'IK', 1] };
+  const face = (p, size = 'sm') => (p ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[p][2]}" aria-hidden="true">${TEAM[p][1]}</span>` : `<span class="ui-avatar ui-avatar--${size} ui-avatar--none" aria-hidden="true">${icon('user', 'sm')}</span>`);
+  const DRAFT = {
+    built: ['You can now send an invoice on a later date', 'You asked for it, and since 21 December it is there. Open an invoice, press Send later and choose the day. We send it at 8 am.'],
+    doing: ['We are building your idea: send an invoice on a later date', 'We have started on it and expect it in February. You do not have to do anything. We write once more when it is ready.'],
+    no: ['About your idea: send an invoice on a later date', 'We looked at this and will not build it for now. Few invoices are written ahead, and faster payments help more people.\n\nWhat works today: save the invoice as a draft and set a reminder for the day.']
+  };
+  const FIRST = 'Rosa Tom Aiko Greg Nadia Lena Omar Beth Yusuf Clara Ivan Mei Paul Ana Sean Ruth Hugo Dara Kofi Elsa Ned Zoe'.split(' '), LAST = 'Delgado Whitcombe Tanaka Sutherland Haddad Novak Farah'.split(' ');
+  const SAID = ['I write all my invoices on Sunday night. I do not want them to go out on Sunday night.', 'Please let me choose the day an invoice is sent.', 'Rent invoices should go out on the 1st, also when I am on holiday.'];
+  const WHEN = ['14 August', '2 September', '27 June', '9 October'];
+  const ALL = Array.from({ length: 43 }, (_, i) => ({ first: FIRST[i % 22], name: `${FIRST[i % 22]} ${LAST[i % 7]}`, by: i % 6 === 1 && i < 42 ? 'help' : 'vote', said: i % 6 === 1 || i % 3 === 0 ? SAID[i % 3 === 0 ? (i / 3) % 3 : 1] : '', when: WHEN[i % 4] }));
+  let kind = 'built', at = 0; const kept = structuredClone(DRAFT);
+  const v = (id) => document.getElementById(id), group = () => ALL.filter((p) => v(p.by === 'vote' ? 'g-vote' : 'g-help').checked);
+  function look() {
+    const g = group(), p = g[at = Math.min(at, Math.max(0, g.length - 1))];
+    v('send').textContent = g.length ? `Send to ${many(g.length, 'person', 'people')}` : 'Send';
+    const off = (v('g-vote').checked ? 2 : 0) + (v('g-help').checked ? 1 : 0); v('off').textContent = off ? `${off} of them have turned emails off. They see the news in the app.` : '';
+    if (g.length) v('g-e').hidden = true;
+    v('m-sub').textContent = v('sub').value; v('m-msg').textContent = v('msg').value; v('m-try').hidden = kind !== 'built';
+    v('prev').disabled = !at; v('next').disabled = at >= g.length - 1;
+    v('who').textContent = p ? `What ${p.name} gets` : 'What people get'; v('m-hi').textContent = p ? `Hello ${p.first},` : 'Hello,';
+    v('m-own').hidden = !p?.said || !v('own').checked; v('m-when').textContent = p ? `You wrote on ${p.when}` : ''; v('m-said').textContent = p?.said || '';
+    v('m-why').textContent = p?.by === 'help' ? 'You get this because you wrote to us about it.' : 'You get this because you voted for this idea.';
+  }
+  const fill = () => { v('sub').value = kept[kind][0]; v('msg').value = kept[kind][1]; look(); };
+  v('kind').addEventListener('ui:change', (e) => { kind = e.detail.value; fill(); });
+  for (const [id, n] of [['sub', 0], ['msg', 1]]) v(id).addEventListener('input', () => { kept[kind][n] = v(id).value; if (v(id).value.trim()) bad(id, ''); look(); });
+  for (const id of ['g-vote', 'g-help', 'own']) v(id).addEventListener('change', look);
+  v('prev').onclick = () => { at--; look(); if (v('prev').disabled) v('next').focus(); }; v('next').onclick = () => { at++; look(); if (v('next').disabled) v('prev').focus(); };
+  function bad(id, text) { v(id).toggleAttribute('aria-invalid', !!text); if (text) v(id).setAttribute('aria-invalid', 'true'); const e = v(`${id}-e`); e.hidden = !text; e.innerHTML = text ? `${icon('alert', 'sm')}<span>${text}</span>` : ''; }
+  v('f').addEventListener('submit', (e) => {
+    e.preventDefault(); const g = group();
+    bad('sub', v('sub').value.trim() ? '' : 'Write a subject'); bad('msg', v('msg').value.trim() ? '' : 'Write the message');
+    v('g-e').hidden = !!g.length; if (!g.length) v('g-e').innerHTML = `${icon('alert', 'sm')}<span>Choose who gets it</span>`;
+    if (!g.length) return v('g-vote').focus(); const first = $('[aria-invalid="true"]', v('f')); if (first) return first.focus();
+    sent(g.length, false); toast(`Goes out in 10 seconds`, { action: 'Undo', ms: 10000, onAction() { show('write'); v('send').focus(); } });
+  });
+  function show(what) { for (const id of ['write', 'sent', 'none']) v(id).hidden = id !== what; v('top').hidden = what === 'sent'; }
+  function sent(n, later) {
+    show('sent'); ui.settle(v('sent')); v('s-h').textContent = `${many(n, 'person was', 'people were')} told`; v('s-p').textContent = `Send an invoice on a later date, ${later ? '21 December' : 'today'}`;
+    v('ans').innerHTML = later ? [['Tom Whitcombe', 'Does this work for repeat invoices too?'], ['Rosa Delgado', 'Thank you! My Sunday nights are saved.']].map(([w, t], i) => `<li><b>${w}</b><p>${t}</p><button class="ui-btn ui-btn--sm" data-r="${i}">Reply</button></li>`).join('') : '<li class="muted">Nobody has answered yet. Answers come here, not into a no-reply mailbox.</li>';
+    v('bounce').innerHTML = later ? '<h2 class="ui-heading">Did not arrive</h2><p><b>Omar Farah</b>: the address no longer works.</p>' : ''; v('s-h').focus({ preventScroll: true }); scrollTo(0, 0);
+  }
+  v('ans').addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (!b) return; const li = b.parentElement; b.remove(); li.insertAdjacentHTML('beforeend', `<form><textarea class="ui-textarea" aria-label="Reply to ${$('b', li).textContent}"></textarea><button class="ui-btn ui-btn--sm">Send reply</button></form>`); $('textarea', li).focus(); });
+  v('ans').addEventListener('submit', (e) => { e.preventDefault(); const t = $('textarea', e.target); if (!t.value.trim()) return t.focus(); const p = document.createElement('p'); p.className = 'muted'; p.textContent = `You: ${t.value.trim()}`; e.target.replaceWith(p); toast('Reply sent'); });
+  for (const b of [v('pub'), v('pub2')]) b.onclick = () => { b.innerHTML = `${icon('check')}On the public list`; b.classList.add('ui-btn--done'); b.setAttribute('aria-disabled', 'true'); ui.say('Added to the public list'); };
+  fill();
+  if (ui.state === 'sent') sent(43, true); else if (ui.state === 'nobody') show('none'); else if (ui.state === 'not-doing') $('[data-value="no"]', v('kind')).click();
+  document.addEventListener('DOMContentLoaded', () => { if (ui.state === 'not-doing' && kind !== 'no') $('[data-value="no"]', v('kind')).click(); });
+}
+</script>
+</body>
+</html>

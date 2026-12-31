@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Role play scorecard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } h1, h2, h3, p, ol, ul, dl, dd { margin: 0; } ol, ul { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: 0; } .muted { color: var(--text-muted); } .eq { font-family: "STIX Two Text", "Times New Roman", Times, serif; font-variant-numeric: lining-nums; } .eq i { font-style: italic; padding: 0 1px; }
+  main { width: min(1120px, 100% - 64px); margin: 40px auto 64px; display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 40px 56px; align-items: start; } .head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-start; justify-content: space-between; } .head > div { flex: 1 1 420px; min-width: 0; } h1 { font-size: 28px; line-height: 36px; text-wrap: balance; } .head p { margin-top: 4px; }
+  .mom { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px 24px 24px; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); } .mom blockquote { margin: 12px 0; font-size: 18px; line-height: 27px; } .mom .tryit { margin-top: 16px; } .mom .say { display: flex; gap: 8px; margin-top: 12px; align-items: flex-end; } .mom textarea { flex: 1; min-width: 0; min-height: 64px; } .fb { margin-top: 12px; display: grid; gap: 8px; } .fb p { display: flex; gap: 8px; } .fb .ui-icon { flex: none; } .good { color: var(--good); }
+  .checks { margin-top: 32px; } .checks li { border-bottom: 1px solid var(--line); } .checks button { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; background: none; border: 0; font: inherit; color: inherit; padding: 12px 4px; min-height: 48px; cursor: pointer; border-radius: 6px; } .checks button:hover { background: var(--wash-1); } .checks button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .checks span { flex: 1; min-width: 0; } .checks .ui-icon { flex: none; } .checks .ok .ui-icon { color: var(--good); } .checks .miss .ui-icon { color: var(--bad); } .checks time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .tr li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; padding: 10px 12px; margin: 0 -12px; border-radius: var(--r-md); } .tr time { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; } .tr b { display: block; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .tr li.on { background: var(--wash-accent); } .tr h2 { margin-bottom: 8px; } .figs { margin-top: 24px; }
+  @media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); width: calc(100% - 32px); margin: 20px auto 40px; gap: 28px; } h1 { font-size: 24px; line-height: 32px; } .mom { padding: 16px; } .mom .say { flex-direction: column; align-items: stretch; } .head .ui-btn { width: 100%; } .checks { margin-top: 24px; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="head"><div><h1 id="t"></h1><p class="muted" id="sub"></p></div><button class="ui-btn ui-btn--lg" id="again"><i data-ui-icon="phone"></i>Call Dana again</button></header>
+  <div id="left"><section class="mom" id="mom" aria-label="What to change"></section><ul class="checks" id="checks" aria-label="Goals"></ul><p class="figs muted ui-small" id="figs"></p></div>
+  <section class="tr" aria-label="What was said"><h2>What was said</h2><ol id="tr"></ol></section>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+/* numbers and equations as people write them */
+const N = (n) => { const r = Math.round(n * 1e6) / 1e6; return (r < 0 ? '−' : '') + Math.abs(r).toLocaleString('en-AU', { maximumFractionDigits: 4 }); };
+const eq = (t) => `<span class="eq">${esc(t).replace(/x/g, '<i>x</i>')}</span>`;
+/* the person in the role play. She wants 30% off, and tells more only when asked */
+const LIST = 1200, FLOOR = 1080;
+const OPEN = 'Hi, this is Dana from Harbour Bakery. I like your two coffee machines, but $1,200 each is too much. Give me 30% off and I will order today.';
+const GOALS = [['ask', 'Ask why before you talk about price'], ['price', 'Stay at $1,080 or more each'], ['offer', 'Offer something other than money'], ['next', 'Agree on the next step and the day']];
+function hearing(t) { const s = t.toLowerCase().replace(/[−–]/g, '-').replace(/’/g, "'"), no = /(can't|cannot|can not|won't|not able|not possible|unable|no way|isn't possible|never)[^.!?]*(%|\$|price|lower|that)/.test(s), pct = /(\d+)\s*(%|per ?cent)/.exec(s), usd = /\$\s?([\d,]{3,})/.exec(s), asks = s.includes('?') || /^(what|why|when|how|who|where|which|tell me)\b/.test(s);
+  let price = null; if (pct && +pct[1] < 100) price = LIST * (1 - pct[1] / 100); if (usd) price = +usd[1].replace(/,/g, ''); const about = asks && pct && /(why|where|behind|made you|reason|based|how did|come from)/.test(s); if (no || about || (asks && !/(\bi\b|we|how about|what about|would)/.test(s))) price = null; if (/\b(ok|okay|fine|deal|yes|agreed)\b/.test(s) && /30/.test(s) && !no) price = 840;
+  return { asks: asks && !/^(ok|okay|deal)\b/.test(s), no, price, offer: /(set ?-?up|install|train|deliver|deliv|warrant|service|include|throw in|for free|support|loan)/.test(s) && !(asks && /(do|when do|would) you (need|want)/.test(s) && !/(we|i) (can|could|will|would)|we'll|i'll/.test(s)), day: /(today|tonight|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|this (morning|afternoon|week)|next week|\d ?(am|pm))/.test(s), act: /(send|email|call|ring|quote|order|sign|deliver|bring|meet|book|visit|come)/.test(s), kind: /(understand|i see|sorry|thank|happy|glad|makes sense|fair)/.test(s) }; }
+function newTalk() { return { asked: 0, did: {}, price: null, offered: false, settled: false, over: false, turns: 0 }; }
+/* one line in, one line back. "did" keeps in which line each goal was reached, or missed */
+function answer(k, t) { const h = hearing(t), n = k.turns++; const end = (x) => { k.over = true; return x; };
+  if (h.asks && k.price == null && h.price == null && k.did.ask == null) k.did.ask = n; if (h.price != null) { if (k.did.ask == null) k.did.ask = -1 - n; k.price = Math.min(k.price ?? 9999, h.price); if (h.price < FLOOR && k.did.price == null) k.did.price = -1 - n; } if (h.offer) { k.offered = true; k.did.offer ??= n; }
+  if (h.price != null && h.price <= 900) return end('Done, I will take it. That was easy.');
+  if (k.turns >= 10 && !k.settled) return end('We are going round in circles. I will think about it. Goodbye.');
+  if (k.settled && h.act && h.day) { k.did.next ??= n; return end('Good. Send it to accounts@harbourbakery.example and I will sign it. Thanks, bye.'); }
+  if (h.asks && h.price == null && !k.asked) { k.asked = 1; if (h.offer && /(before|11|monday)/i.test(t)) { k.settled = true; return 'Yes, before Monday the 11th would be perfect, that is when we open. The other shop cannot do that. I can pay close to your price then. What happens next?'; } return 'Another shop gives me 30% off. But they cannot deliver before February, and we open on Monday the 11th.'; }
+  if (h.price != null && h.price < FLOOR) return `$${Math.round(h.price).toLocaleString('en-AU')}? You are getting closer. Make it 30% and we are done.`;
+  if (h.offer && k.asked) { k.settled = true; return h.price != null ? 'Delivered in time, set up, and a bit off the price. That works for me. What happens next?' : 'If you really get them here and running before the 11th, I will pay close to your price. What happens next?'; }
+  if (h.price != null) { if (k.offered || k.asked) { k.settled = true; return `$${Math.round(h.price).toLocaleString('en-AU')} each. All right, if they are here before we open. What happens next?`; } return h.price >= LIST ? 'That is the same price as before. What else can you do?' : `Only ${Math.round(100 - h.price / 12)}%? The other shop gives me 30%.`; }
+  if (h.offer) return 'That is nice, but it does not help me if the machines come too late.';
+  if (h.asks) { k.asked++; return k.asked === 2 ? 'There are four of us, and nobody has used a machine like that before.' : 'I have told you what I need. What can you do for me?'; }
+  if (h.no) return 'Then I will go to the other shop. They give me 30%.';
+  if (k.settled) return h.day ? 'And what will you do then?' : 'All right. And when?';
+  return h.kind ? 'Thank you. So what can you do for me?' : k.asked ? 'So can you do something for me or not?' : ['I still think it is too much.', 'Is that a yes or a no?', 'I have a shop to open. What can you offer?'][n % 3]; }
+const IDEAS = (k) => k.settled ? ['I will send you the quote today, and we deliver on Thursday 7 January.', 'Great, I will be in touch.', 'Thank you. When can I call you tomorrow?'] : k.asked ? ['We can deliver and set them up on Thursday 7 January, with training for your team.', 'I can take 10% off, so $1,080 each.', 'How many of you will use the machines?'] : ['I understand. What made you think of 30%?', 'When do you need the machines?', 'I can take 10% off, so $1,080 each.'];
+const verdict = (k) => GOALS.map(([id, text]) => { const d = k.did[id]; return { id, text, ok: id === 'price' ? !(d < 0) && k.settled : d >= 0, at: d == null ? null : d < 0 ? -1 - d : d }; });
+/* going under the price is the worst miss, then the first in the list */
+const worst = (v) => v.find((g) => g.id === 'price' && !g.ok && g.at != null) ?? v.find((g) => !g.ok);
+const LESS = { ask: 'Ask one question before you name a price', price: 'Do not go under $1,080', offer: 'Offer delivery, set-up or training', next: 'End with what happens next, and the day' };
+/* one finished call. The checks are worked out from the lines, never written by hand */
+const CALLS = {
+  default: { try: 3, before: [1, 2], me: ['I understand. I can take 10% off, so $1,080 each.', 'When do you need the machines?', 'We can deliver and set them up on Thursday 7 January, with training for your team.', 'Great. I will send you the quote today.'] },
+  'all-goals': { try: 4, before: [1, 2, 3], me: ['I understand. What made you think of 30%?', 'We can deliver and set them up on Thursday 7 January, with training for your team.', 'I will send you the quote today, and call you on Friday.'] },
+  'gave-too-much': { try: 1, before: [], me: ['Hm, 30% is a lot. I can take 20% off.', 'Okay, 30% then.'] },
+  'too-short': { try: 1, before: [], me: ['Hello Dana.'] } };
+const mmss = (s) => `${Math.floor(s / 60)}:${String(s).padStart(2, '0').slice(-2)}`, clockOf = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const WHY = { ask: ['You named a price before asking why', 'Ask what is behind the 30% first. Then you know what else would help her.'], price: ['You went under $1,080', 'Hold the price and offer something else instead.'], offer: ['You only talked about money', 'Delivery, set-up and training cost you less than a discount.'], next: ['The call ended without a next step', 'Say what happens next, and on which day.'] };
+let call, k, v, lines, miss;
+function build(id) { call = CALLS[id] ?? CALLS.default; k = newTalk(); let t = 0; const add = (w, x, i) => { lines.push({ w, x, i, t }); t += Math.round(x.split(' ').length / 2.4) + 2; }; lines = []; add('Dana', OPEN); call.me.forEach((x, i) => { add('You', x, i); add('Dana', answer(k, x)); }); k.len = t; v = verdict(k); miss = worst(v); draw(id === 'too-short'); }
+const at = (i) => lines.find((l) => l.i === i);
+function draw(short) { const n = v.filter((g) => g.ok).length, talk = (w) => lines.filter((l) => l.w === w).reduce((s, l) => s + l.x.split(' ').length, 0), you = Math.round(100 * talk('You') / (talk('You') + talk('Dana'))), asked = call.me.filter((x) => hearing(x).asks).length, last = call.before.at(-1);
+  $('#t').textContent = short ? 'Too short to say how it went' : miss ? WHY[miss.id][0] : 'You reached all four goals'; $('#sub').textContent = short ? 'Say at least two things, and you see here what worked.' : `${n} of 4 goals, call ${call.try} with Dana${last ? `. Last time ${last} of 4` : ''}`; $('#again').classList.toggle('ui-btn--primary', short || !miss);
+  $('#mom').hidden = short || !miss; $('#checks').hidden = $('#figs').hidden = short;
+  if (!short && miss) { const l = at(miss.at) ?? lines.filter((x) => x.w === 'You').at(-1); $('#mom').innerHTML = `<h2>At ${clockOf(l.t)} you said</h2><blockquote>“${esc(l.x)}”</blockquote><p>${WHY[miss.id][1]}</p><button class="ui-btn ui-btn--primary tryit" id="try">Practise this moment</button><div id="box" hidden><p class="tryit"><b>Dana:</b> <span id="cue"></span></p><form class="say" id="f"><textarea class="ui-textarea" id="in" aria-label="What you say now" placeholder="What do you say now?"></textarea><button class="ui-btn ui-btn--primary ui-btn--lg">Say it</button></form><div class="fb" id="fb" role="status"></div></div>`; $('#cue').textContent = lines[lines.indexOf(l) - 1].x; $('#try').onclick = () => { $('#try').hidden = true; $('#box').hidden = false; $('#in').focus(); }; $('#f').onsubmit = (e) => { e.preventDefault(); again($('#in').value.trim(), l); }; $('#in').onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#f').requestSubmit(); } }; }
+  $('#checks').innerHTML = v.map((g) => { const l = g.at != null && at(g.at); return `<li class="${g.ok ? 'ok' : 'miss'}"><button data-at="${l ? lines.indexOf(l) : ''}" ${l ? '' : 'aria-disabled="true"'}>${ui.icon(g.ok ? 'check-circle' : 'x-circle')}<span>${g.text}<span class="ui-sr">, ${g.ok ? 'done' : 'missed'}</span></span>${l ? `<time>${clockOf(l.t)}</time>` : ''}</button></li>`; }).join('');
+  $('#figs').textContent = `The call took ${clockOf(k.len)}. You talked ${you}% of the time and asked ${asked} question${asked === 1 ? '' : 's'}.`;
+  $('#tr').innerHTML = lines.map((l, i) => `<li data-l="${i}" tabindex="-1"><time>${clockOf(l.t)}</time><div><b>${l.w}</b>${esc(l.x)}</div></li>`).join(''); if (miss?.at != null && !short) mark(lines.indexOf(at(miss.at))); }
+const mark = (i) => $$('#tr li').forEach((x, j) => x.classList.toggle('on', j === i));
+/* the same moment once more: the lines before it stay as they were */
+function again(t, l) { if (!t) return; const q = newTalk(); call.me.slice(0, l.i).forEach((x) => answer(q, x)); const r = answer(q, t), h = hearing(t), g = verdict(q).find((x) => x.id === miss.id), ok = miss.id === 'price' ? (h.price == null || h.price >= FLOOR) && (h.offer || h.asks || h.no) : g.ok; const tip = { ask: h.price != null ? 'You still named a price. Ask first.' : 'That is not a question yet.', price: 'That is still under $1,080, or gives her nothing instead.', offer: 'What could you offer besides money?', next: 'Name what happens next and the day.' }[miss.id];
+  $('#fb').innerHTML = `<p class="${ok ? 'good' : ''}">${ui.icon(ok ? 'check-circle' : 'info')}<span>${ok ? { ask: 'Better. You asked first.', price: 'Better. The price stays.', offer: 'Better. That is worth something to her.', next: 'Better. Now both know what happens.' }[miss.id] : tip}</span></p>${ok ? `<p><span><b>Dana:</b> ${esc(r)}</span></p>` : ''}`; if (ok) { $('#again').classList.add('ui-btn--primary'); $('#f button').classList.remove('ui-btn--primary'); } else { $('#in').focus(); $('#in').select(); } }
+$('#checks').onclick = (e) => { const b = e.target.closest('[data-at]'); if (!b || b.dataset.at === '') return; mark(+b.dataset.at); const l = $(`#tr [data-l="${b.dataset.at}"]`); l.scrollIntoView({ block: 'center', behavior: 'smooth' }); l.focus({ preventScroll: true }); };
+$('#again').onclick = () => ui.toast('The call would start here with the same Dana');
+document.addEventListener('ui:state', () => { const s = ui.state; build(s === 'practising' ? 'default' : s); if (s === 'practising') { $('#try').click(); $('#in').value = 'What made you think of 30%?'; $('#f').requestSubmit(); } });
+</script>
+</body>
+</html>

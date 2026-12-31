@@ -80,3 +80,5 @@ Cards, length, then message, one below the other. Both buttons stay at the botto
 - [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md): Decide who may see and do what, and check that it is right.
 - [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md): See who has access, let people in, and take access away cleanly.
 - Alternative to [Close a thread](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/close-a-thread.md): The thread stays readable but takes no more replies: now, on a day, or after days of silence.
+- Alternative to [Removal reason picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools/removal-reason-picker.md) in Tools for a team of moderators: Pick a saved reason, change its message, and choose who sees it, before the post goes.
+- Alternative to [Member history page](https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools/member-history-page.md) in Tools for a team of moderators: Everything about one member: a sentence, the months, every step with its words, the notes.

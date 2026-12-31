@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service visits owed</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } h1:focus, h2:focus { outline: 0; }
+.ui-page { max-width: 1080px; margin-inline: auto; width: 100%; } .ui-figs { max-width: 560px; } .tb .ui-table__group td { padding-top: 22px; background: none; } .tb .ui-table__group .g { display: flex; align-items: center; gap: 10px; } .tb .ui-table__group b { font-size: var(--fs-16); } .tb .ui-table__group button { margin-left: auto; } .ui-bulk { position: sticky; bottom: 16px; z-index: 3; }
+.days .ui-choice { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 16px; }
+@media (max-width: 640px) { .ui-page { padding-bottom: 88px; } .ui-figs { max-width: none; } .ui-fig { flex: 1 0 96px; } .ui-table--reflow.tb tbody tr.ui-table__group { background: none; padding: 16px 0 4px; } .tb .ui-table__group td { padding: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">Visits owed</h1></div><p class="ui-pagehead__lead">Agreed in a service plan and not booked yet</p></header>
+<div class="ui-figs" role="tablist" aria-label="When due" id="figs"></div><div id="out" role="tabpanel" aria-label="Visits"></div>
+<div class="ui-bulk" id="bulk" hidden data-ui-foot><b id="cnt"></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" id="bk">Book on one day</button><button class="ui-btn ui-btn--sm ui-btn--ghost" id="clr">Clear</button></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="day" aria-labelledby="day-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="day-t"></h2></div><div class="ui-dialog__body ui-stack"><div class="ui-choices ui-choices--list days" role="radiogroup" aria-label="Day and technician" id="days"></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="txt" checked><span>Text the customers the day</span></label></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="day-go"></button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, T = ui.date, NOW = T.iso(T.today());
+const day = (s, y = false) => T.text(T.fromIso(s), y), gap = (a, b = NOW) => Math.round((T.fromIso(b) - T.fromIso(a)) / 864e5), plus = (s, n) => T.iso(T.addDays(T.fromIso(s), n)), some = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+const V = (who, what, area, by, h) => ({ who, what, area, by, h });
+const DATA = () => [V('Bellbird Primary School', 'Spring service, 5 machines', 'Thornbury', '2026-11-30', 3.5), V('Harrow Street Ceramics', 'Kiln room fans', 'Thornbury', '2026-12-15', 1.5), V('Marsh Property Group', 'Heat pump check', 'Preston', '2026-12-20', 1), V('Duarte Dental', 'Yearly service, 3 machines', 'Fitzroy', '2026-12-23', 2),
+  V('Whitlock Joinery', 'Dust filters', 'Thornbury', '2027-01-15', 1), V('Lakeside Eye Specialists and Day Surgery', 'Air handling, theatre 1 and 2', 'Preston', '2027-01-22', 4.5), V('Castellano Bakery', 'Cool room', 'Fitzroy', '2027-01-29', 1.5), V('Tran Family Trust', 'Boiler check', 'Preston', '2027-01-31', 1), V('Okafor Legal', 'Air conditioners, 2 floors', 'Fitzroy', '2027-01-31', 2.5),
+  V('Bellbird Primary School', 'Summer service, 5 machines', 'Thornbury', '2027-02-28', 3.5), V('Quill IT Services', 'Server room cooling', 'Fitzroy', '2027-02-14', 2), V('Osei Transport', 'Office heat pump', 'Preston', '2027-02-26', 1)].map((v, id) => ({ id, ...v }));
+const DAYS = [['Tue 5 January', 'Bruno Castellano', 5], ['Wed 6 January', 'Hana Sorensen', 7.5], ['Fri 8 January', 'Bruno Castellano', 3]], KEY = [['late', 'Late'], ['01', 'January'], ['02', 'February']];
+let rows = [], tab = 'late', pick = new Set(), days = [];
+const of = (k) => rows.filter((r) => k === 'late' ? r.by < NOW : r.by >= NOW && r.by.slice(5, 7) === k), hrs = (l) => l.reduce((n, r) => n + r.h, 0), H = (n) => some(n, 'hour');
+function figs() { $('#figs').innerHTML = KEY.map(([k, t]) => { const n = of(k).length; return `<button class="ui-fig ${k === 'late' && n ? 'ui-fig--bad' : ''}" role="tab" data-value="${k}" aria-selected="${k === tab}" tabindex="${k === tab ? 0 : -1}" aria-controls="out"><b>${n}</b><span>${t}</span></button>`; }).join(''); }
+function draw() {
+  figs(); const l = of(tab), g = [...new Set(l.map((r) => r.area))].map((a) => [a, l.filter((r) => r.area === a).sort((x, y) => x.by < y.by ? -1 : 1)]).sort((a, b) => a[1][0].by < b[1][0].by ? -1 : 1);
+  $('#out').innerHTML = !l.length ? `<div class="ui-empty">${rows.length ? '' : '<i data-ui-art="calendar"></i>'}<h3>${tab === 'late' ? 'No visit is late' : `Nothing left to book for ${KEY.find((k) => k[0] === tab)[1]}`}</h3><p>${rows.length ? 'Look at the next month to fill quiet days.' : 'Visits appear here from the service plans, two months ahead.'}</p></div>`
+    : `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow tb"><thead><tr><th class="is-check"><span class="ui-sr">Choose</span></th><th>Customer</th><th>Visit</th><th>Due by</th><th class="is-num">Hours</th></tr></thead><tbody>${g.map(([a, v]) => `<tr class="ui-table__group"><td colspan="5"><span class="g"><b>${a}</b><span class="ui-muted">${some(v.length, 'visit')}, ${H(hrs(v))}</span><button class="ui-btn ui-btn--sm" data-area="${a}">${v.every((r) => pick.has(r.id)) ? 'Clear' : v.length > 1 ? `Choose all ${v.length}` : 'Choose'}<span class="ui-sr"> in ${a}</span></button></span></td></tr>${v.map((r) => `<tr ${pick.has(r.id) ? 'aria-selected="true"' : ''}><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" value="${r.id}" ${pick.has(r.id) ? 'checked' : ''} aria-label="Choose ${E(r.who)}, ${E(r.what)}"></td><td data-m="title"><b>${E(r.who)}</b></td><td data-m="meta">${E(r.what)}</td><td data-m="status">${r.by < NOW ? `<span class="ui-badge ui-badge--warn">${some(gap(r.by), 'day')} late</span>` : day(r.by)}</td><td class="is-num" data-m="end">${r.h}<span class="ui-sr"> hours</span></td></tr>`).join('')}`).join('')}</tbody></table></div>`;
+  const p = rows.filter((r) => pick.has(r.id)); $('#bulk').hidden = !p.length; $('#cnt').textContent = `${some(p.length, 'visit')}, ${H(hrs(p))}`;
+}
+$('#figs').addEventListener('click', (e) => { const b = e.target.closest('[data-value]'); if (b && b.dataset.value !== tab) { tab = b.dataset.value; draw(); $(`#figs [data-value="${tab}"]`).focus(); } });
+$('#figs').addEventListener('ui:change', (e) => { if (e.detail.value !== tab) { tab = e.detail.value; draw(); $(`#figs [data-value="${tab}"]`).focus(); } });
+$('#out').addEventListener('change', (e) => { const i = +e.target.value; pick[e.target.checked ? 'add' : 'delete'](i); draw(); $(`#out input[value="${i}"]`).focus(); });
+$('#out').addEventListener('click', (e) => { const b = e.target.closest('[data-area]'); if (!b) return; const l = of(tab).filter((r) => r.area === b.dataset.area), all = l.every((r) => pick.has(r.id)); l.forEach((r) => pick[all ? 'delete' : 'add'](r.id)); draw(); $(`[data-area="${b.dataset.area}"]`).focus(); });
+$('#clr').onclick = () => { pick.clear(); draw(); $('#out input').focus(); };
+$('#bk').onclick = (e) => { const p = rows.filter((r) => pick.has(r.id)), n = hrs(p), ok = days.findIndex((d) => d[2] >= n); $('#day-t').textContent = `When? ${H(n)} of work`; $('#days').innerHTML = days.map(([d, t, f], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="d" value="${i}" ${i === ok ? 'checked autofocus' : ''} ${f < n ? 'disabled' : ''}><span class="ui-choice__text"><span>${d}</span><span class="ui-small ui-muted">${t}</span></span><span class="ui-small ui-muted ui-num">${f < n ? `${H(n - f)} too short` : `${H(f)} free`}</span></label>`).join('') + (ok < 0 ? '<p class="ui-error" style="padding:12px 16px">Too much for one day. Choose fewer visits.</p>' : ''); $('#day-go').textContent = `Book ${some(p.length, 'visit')}`; $('#day-go').disabled = ok < 0; ui.open('day', e.currentTarget); };
+$('#day-go').onclick = () => { const i = +$('[name=d]:checked').value, p = rows.filter((r) => pick.has(r.id)), was = [rows, structuredClone(days), new Set(pick)]; days[i][2] -= hrs(p); rows = rows.filter((r) => !pick.has(r.id)); pick = new Set(); ui.close('day'); draw(); ui.settle($('#out')); $('h1').focus(); ui.toast(`${some(p.length, 'visit')} booked for ${days[i][0]}, ${days[i][1]}`, { action: 'Undo', ms: 10000, onAction() { [rows, days, pick] = was; draw(); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state; rows = s === 'empty' ? [] : DATA(); days = structuredClone(DAYS); pick = new Set(); tab = 'late'; if (s === 'nothing-late') rows = rows.filter((r) => r.by >= NOW); if (s === 'chosen') pick = new Set([0, 1]); if (s === 'too-much') { tab = '01'; pick = new Set([4, 5, 6, 7, 8]); } draw(); });
+</script>
+</body>
+</html>

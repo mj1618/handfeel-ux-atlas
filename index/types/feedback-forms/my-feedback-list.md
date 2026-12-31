@@ -76,3 +76,5 @@ The list fills the screen. A row opens the message as its own page with a way ba
 - [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
 - [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md): Let a client see how their work is going, answer what is asked and find their papers.
 - [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md): Show people what is new, and take them to it.
+- Alternative to [“Your idea was built” message](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-follow-up/idea-built-message.md) in Follow-up on feedback: Write one message; everybody who asked gets it with their own words repeated.
+- Alternative to [“Was it fixed?” question](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-follow-up/was-it-fixed.md) in Follow-up on feedback: Some weeks after a repair the reporter gets one question; a no opens the report again.

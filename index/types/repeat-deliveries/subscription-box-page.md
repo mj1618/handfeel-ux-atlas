@@ -77,4 +77,6 @@ Picture first but low, then the questions in the same order. How often stands in
 
 - [Subscribe or buy once](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/subscribe-or-once.md) in Subscribe, offer, bid, name a price and ask on a product: Two choices with their prices: only this time, or again by itself for less.
 - [Taste quiz](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries/taste-quiz.md): Four easy questions with pictures, then a box made for you with a reason for each thing.
+- Alternative to [Pet shop website by pet](https://mj1618.github.io/handfeel-ux-atlas/index/types/garden-and-pet-shops/shop-for-your-pet.md) in Garden centre and pet shop websites: Press your animal, then its size and age. The shop shows only what fits it.
 - Alternative to [Gift subscription](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries/gift-subscription.md): Choose how many boxes, write the card, pay once. The other person does the rest.
+- Alternative to [Winery shop with mix-your-own case](https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-and-winery-websites/wine-shop-mixed-case.md) in Farm, brewery and winery websites: Each bottle you add stands in a case of six. It says how many are missing for 10% off.

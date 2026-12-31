@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parent dashboard for each child</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); box-sizing: border-box; }
+.wrap > * { min-width: 0; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.bad { color: var(--bad); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 72px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 760px; }
+.todo { display: grid; } .todo li { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); align-items: center; justify-content: space-between; padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .todo li > div { flex: 1 1 260px; min-width: 0; } .todo b { font-size: var(--fs-16); line-height: 24px; }
+.part { display: grid; gap: var(--sp-3); } .sub { border-top: 1px solid var(--line); } .sub summary { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto 16px; gap: var(--sp-4); align-items: center; padding: 12px 0; cursor: pointer; list-style: none; } .sub summary::-webkit-details-marker { display: none; } .sub summary .ui-icon { color: var(--text-muted); transition: rotate var(--dur-2); } .sub .ui-badge { justify-self: start; } .sub[open] summary .ui-icon { rotate: 180deg; } .sub p { padding: 0 0 14px 108px; text-wrap: pretty; }
+.say { display: grid; gap: var(--sp-2); } .say blockquote { margin: 0; text-wrap: pretty; }
+@media (max-width: 640px) { .sub summary { grid-template-columns: minmax(0, 1fr) auto 16px; gap: 0 var(--sp-3); } .sub summary > :nth-child(2) { grid-column: 1; grid-row: 2; font-size: var(--fs-13); } .sub summary > :nth-child(3), .sub summary > :nth-child(4) { grid-row: 1 / span 2; } .sub p { padding-left: 0; } .todo .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1 class="ui-sr">My children at Elmfield School</h1><div class="ui-tabs" role="tablist" aria-label="Child" id="kids"><button class="ui-tab" role="tab" aria-controls="panel" data-value="noah">Noah</button><button class="ui-tab" role="tab" aria-controls="panel" data-value="ella">Ella</button></div></header>
+  <div id="panel" class="ui-stack ui-stack--lg"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="form"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Science trip on 14 January</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p>Class 8B visits the water works from 8:30 am to 2:00 pm, by bus. Mr. Vrba and Ms. Abbey go with them.</p><div class="ui-field"><label class="ui-label" for="al">Anything they should know? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="al" rows="2"></textarea></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close="no">He stays at school</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Yes, Noah may go</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="pay"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Lunch account</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><dl class="ui-totals"><dt>Left now</dt><dd>$4.50</dd><dt>You add</dt><dd>$40.00</dd></dl><p class="quiet">From the card ending 4471. Enough for about 10 lunches.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Not now</button><button class="ui-btn ui-btn--primary" data-ui-close="paid">Pay $40.00</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="reply"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="reply-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="txt">Your message</label><textarea class="ui-textarea" id="txt" rows="4" autofocus></textarea><p class="ui-error" id="txt-e" hidden><i data-ui-icon="alert sm"></i><span>Write something first</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="send">Send</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const KIDS = {
+  noah: { name: 'Noah', room: '8B', todo: [{ id: 'form', t: 'Say yes or no to the science trip', by: 'By Monday 14 December', go: 'Open the form' }, { id: 'pay', t: 'Top up his lunch account', by: '$4.50 left, enough for one lunch', go: 'Add $40.00', after: 'There is $44.50 on it now' }],
+    subs: [['Maths', 'Needs help', 58, 'warn', 'He was at 74 in June. Fractions are the hard part. Ten minutes, three evenings a week, will do a lot. The sheets are in his folder.'], ['French', 'Getting better', 71, '', 'Up from 66 in June. He speaks more freely now. Ten new words a week keep it going.'], ['Science', 'Doing well', 76, '', 'Steady all year. Careful in the lab.'], ['English', 'Doing well', 81, '', 'His essays have a clear point. Let him read them to you once before he hands them in.'], ['History', 'Doing well', 84, '', 'His best subject. He chooses his own project in spring.']],
+    away: 'Here 71 of 74 days this semester. All 3 absences have a reason.', from: 'Joan Abbey', role: 'Class teacher', when: 'Wednesday', msg: 'Noah has been quiet in maths lately. Mr. Farrell offers an extra lesson on Thursdays at 2:30. Would that suit you?', reply: '' },
+  ella: { name: 'Ella', room: '5A', todo: [], subs: [['Reading', 'Doing well', 88, '', 'She reads far beyond her grade.'], ['Maths', 'Doing well', 79, '', 'Quick with numbers. Asks when she is stuck.'], ['Nature', 'Doing well', 83, '', 'She looked after the class garden.']], away: 'Here all 74 days this semester.', from: 'Mina Clarke', role: 'Class teacher', when: 'Monday', msg: 'Ella plays the fox in the winter concert. Please send brown clothes by Thursday.', reply: '' },
+};
+let kid = 'noah';
+const badge = (w, k) => k ? `<span class="ui-badge ui-badge--${k}">${w}</span>` : `<span>${w}</span>`;
+function draw() {
+  const k = KIDS[kid], open = k.todo.filter((t) => !t.done);
+  $('panel').innerHTML = `<section class="part"><h2 class="h1">${open.length ? `${open.length} ${open.length > 1 ? 'things' : 'thing'} to do for ${k.name}` : `Nothing to do for ${k.name}`}</h2>${k.todo.length ? `<ul class="todo">${k.todo.map((t) => `<li><div><b>${t.t}</b><p class="quiet">${t.done && t.after || t.by}</p></div>${t.done ? `<span class="ui-status ui-status--done">${t.done}</span>` : `<button class="ui-btn" data-ui-dialog="${t.id}">${t.go}</button>`}</li>`).join('')}</ul>` : ''}</section>
+  <section class="part"><h2 class="h2">How ${k.name} is doing</h2><div>${k.subs.map(([s, w, m, c, more]) => `<details class="sub"><summary><b>${s}</b>${badge(w, c)}<span class="num">${m}</span>${ui.icon('chevron-down', 'sm')}</summary><p>${more}</p></details>`).join('')}</div><p class="quiet">Marks out of 100. ${k.away}</p></section>
+  <section class="say"><h2 class="h2">Message from ${k.from}</h2><blockquote>${k.msg}</blockquote><p class="quiet">${k.role}, ${k.when}</p>${k.reply ? `<div class="ui-chat"><div class="ui-bubble ui-bubble--me">${esc(k.reply)}</div><span class="ui-chat__meta ui-chat__meta--me">Sent just now</span></div>` : `<div><button class="ui-btn" data-ui-dialog="reply">Reply</button></div>`}</section>`;
+  $('reply-t').textContent = `Reply to ${k.from}`;
+}
+const finish = (id, done, toast) => { const t = KIDS.noah.todo.find((x) => x.id === id); t.done = done; draw(); ui.toast(toast, id === 'pay' ? {} : { action: 'Undo', onAction() { t.done = ''; draw(); } }); };
+$('kids').addEventListener('ui:change', (e) => { kid = e.detail.value; draw(); });
+$('form').addEventListener('close', () => { const v = $('form').returnValue; $('form').returnValue = ''; if (v === 'yes') finish('form', 'He may go', 'Signed. The school has your yes.'); if (v === 'no') finish('form', 'He stays at school', 'The school knows that Noah stays.'); });
+$('pay').addEventListener('close', () => { const v = $('pay').returnValue; $('pay').returnValue = ''; if (v === 'paid') finish('pay', 'Paid $40.00', 'Paid $40.00. There is $44.50 on the account.'); });
+$('send').addEventListener('click', () => { const v = $('txt').value.trim(); $('txt-e').hidden = !!v; if (!v) { $('txt').setAttribute('aria-invalid', 'true'); $('txt').focus(); return; } $('txt').removeAttribute('aria-invalid'); const k = KIDS[kid]; k.reply = v; $('txt').value = ''; ui.close('reply'); draw(); ui.toast(`Sent to ${k.from}`); });
+if (ui.state === 'nothing-to-do') { kid = 'ella'; }
+if (ui.state === 'all-done') { KIDS.noah.todo[0].done = 'He may go'; KIDS.noah.todo[1].done = 'Paid $40.00'; }
+if (ui.state === 'answered') KIDS.noah.reply = 'Yes, Thursday works. Thank you for telling us so early.';
+$('kids').querySelector(`[data-value="${kid}"]`).setAttribute('aria-selected', 'true'); draw();
+</script>
+</body>
+</html>

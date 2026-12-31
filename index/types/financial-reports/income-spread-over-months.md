@@ -84,3 +84,4 @@ The names stay in place and the months scroll sideways; it opens at the month to
 
 - [Journal entry form](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/journal-entry-form.md): Lines with debit and credit that must come out equal; what is missing is always shown.
 - [Period close checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/period-close-checklist.md): A list of checks with proof under each, and a lock on the month when all are done.
+- Alternative to [Prepayments and accruals schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/recurring-journals/prepayments-and-accruals-schedule.md) in Repeating and spread journal entries: Costs down, months across. The next month is marked and posts with one button.

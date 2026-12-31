@@ -85,6 +85,7 @@ The question stands above the photo and name, and an open row fills the width wi
 - [Ask the wiki, with sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/ask-the-wiki-page.md) in Team wiki pages: Ask a question. The answer is on the left, the page it comes from is marked on the right.
 - [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
 - Alternative to [Team status board](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/team-status-board.md) in Status and availability: The whole team sorted by who can answer now, later today or not today.
+- Alternative to [Mentor and coach list](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-training/mentor-list.md) in Staff courses and mentors: People to learn from, with rate, rating and next free day. Pick a time and ask.
 
 ## Tested by agents, not by people
 

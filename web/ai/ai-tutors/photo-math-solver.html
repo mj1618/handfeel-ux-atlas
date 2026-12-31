@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo math solver</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } h1, h2, h3, p, ol, ul, dl, dd { margin: 0; } ol, ul { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: 0; } .muted { color: var(--text-muted); } .eq { font-family: "STIX Two Text", "Times New Roman", Times, serif; font-variant-numeric: lining-nums; } .eq i { font-style: italic; padding: 0 1px; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100dvh; } .photo { background: color-mix(in oklab, var(--text) 82%, var(--surface)); padding: 48px 32px; display: grid; place-items: center; position: relative; } [data-theme$=dark] .photo { background: var(--bg); }
+  .paper { width: min(440px, 100%); background: color-mix(in oklab, var(--c4) 5%, var(--surface)); color: var(--text); padding: 36px 32px 44px; transform: rotate(-1.5deg); box-shadow: var(--shadow); } .paper h2 { font: 400 16px/22px "STIX Two Text", "Times New Roman", Times, serif; margin-bottom: 20px; color: var(--text-muted); } .q { position: relative; display: flex; gap: 14px; width: 100%; background: none; border: 0; text-align: left; color: inherit; cursor: pointer; padding: 14px 16px; margin: 6px 0; font: 400 22px/30px "STIX Two Text", "Times New Roman", Times, serif; border-radius: 6px; } .q:hover { background: var(--wash-1); } .q:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .q[aria-pressed=true] { outline: 3px solid var(--accent); outline-offset: 0; background: var(--wash-accent); } .q > span:first-child { color: var(--text-muted); }
+  .smudge .q[aria-pressed=true] .eq { mask: linear-gradient(90deg, currentColor calc(100% - 22px), transparent calc(100% - 12px)); } .again { position: absolute; left: 16px; bottom: 16px; } .res { padding: 40px 48px; max-width: 640px; min-width: 0; } .read { display: flex; align-items: center; gap: 8px; min-height: 44px; } .read .eq { font-size: 24px; line-height: 32px; } .read form { display: flex; gap: 8px; flex: 1; flex-wrap: wrap; } .read form .ui-input { flex: 1; min-width: 160px; font-family: "STIX Two Text", "Times New Roman", Times, serif; font-size: 20px; } .ans { font-size: 44px; line-height: 56px; margin: 12px 0 4px; } .steps { margin-top: 28px; border-top: 1px solid var(--line); } .steps > li { border-bottom: 1px solid var(--line); }
+  .st { display: grid; grid-template-columns: 24px minmax(0, 1fr) 20px; gap: 4px 12px; width: 100%; text-align: left; background: none; border: 0; color: inherit; font: inherit; padding: 14px 4px; cursor: pointer; align-items: center; border-radius: 6px; } .st:hover { background: var(--wash-1); } .st:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .st b { font-weight: var(--fw-strong); } .st .n { color: var(--text-muted); font-variant-numeric: tabular-nums; } .st .eq { grid-column: 2; font-size: 19px; line-height: 28px; } .st .ui-icon { grid-row: 1; grid-column: 3; color: var(--text-muted); transition: transform var(--dur-1); } .st[aria-expanded=true] .ui-icon { transform: rotate(180deg); } .why { padding: 0 32px 16px 40px; max-width: 60ch; }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin-top: 16px; } .start { width: min(560px, 100% - 32px); margin: 64px auto; display: grid; gap: 20px; } .bad { text-decoration: underline wavy var(--bad); text-underline-offset: 6px; }
+  @media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); } .photo { padding: 20px 16px 64px; } .paper { padding: 16px 12px 16px; } .paper h2 { display: none; } .q { font-size: 18px; line-height: 26px; padding: 9px 12px; margin: 2px 0; } .res { padding: 20px 16px 40px; } .ans { font-size: 36px; line-height: 46px; margin-top: 4px; } .steps { margin-top: 16px; } .start { margin-top: 32px; } }
+</style>
+</head>
+<body>
+<main id="solved">
+  <section class="photo" aria-label="Your photo"><div class="paper"><h2>Equations. Find x.</h2><div id="qs"></div></div><button class="ui-btn again" id="again"><i data-ui-icon="image"></i>New photo</button></section>
+  <section class="res" aria-label="Solution"><div class="read" id="read"></div><div id="out"></div></section>
+</main>
+<div class="start" id="start" hidden><h1 class="ui-title">Solve a math problem</h1><label class="ui-drop" id="drop"><i data-ui-icon="image"></i><b>Take or drop a photo of it</b><span>One page, straight from above</span><input type="file" accept="image/*" capture="environment" aria-label="Choose a photo"></label><form id="typed" class="ui-field"><label class="ui-label" for="type-in">Or type it</label><div style="display:flex;gap:8px"><input class="ui-input" id="type-in" placeholder="2x + 5 = 17" autocomplete="off" style="flex:1;min-width:0"><button class="ui-btn ui-btn--primary ui-btn--lg">Solve</button></div></form><button class="ui-btn ui-btn--link" id="sample" style="justify-self:start">Use the sample page</button></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+/* numbers and equations as people write them */
+const N = (n) => { const r = Math.round(n * 1e6) / 1e6; return (r < 0 ? '−' : '') + Math.abs(r).toLocaleString('en-AU', { maximumFractionDigits: 4 }); };
+const eq = (t) => `<span class="eq">${esc(t).replace(/x/g, '<i>x</i>')}</span>`;
+/* a side of an equation as p·x + q. Brackets, decimals, percentages and fractions work */
+function side(src) { const s = src.toLowerCase().replace(/\s|,/g, '').replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/'); let i = 0; const bad = () => { throw Error('read'); };
+  const mul = (a, b) => a.p && b.p ? (() => { throw Error('power'); })() : { p: a.p * b.q + b.p * a.q, q: a.q * b.q };
+  function atom() { if (s[i] === '-') { i++; const a = atom(); return { p: -a.p, q: -a.q }; } if (s[i] === '+') { i++; return atom(); } if (s[i] === '(') { i++; const a = sum(); if (s[i++] !== ')') bad(); return a; } if (s[i] === 'x') { i++; if (/[\^²]/.test(s[i] ?? '')) throw Error('power'); return { p: 1, q: 0 }; } const m = /^\d+(\.\d+)?/.exec(s.slice(i)); if (!m) bad(); i += m[0].length; let q = +m[0]; if (s[i] === '%') { i++; q /= 100; return { p: 0, q, pc: true }; } return { p: 0, q }; }
+  function term() { let a = atom(); for (;;) { if (s[i] === '*') { i++; a = mul(a, atom()); } else if (s[i] === '/') { i++; const b = atom(); if (b.p) throw Error('power'); if (!b.q) bad(); a = { p: a.p / b.q, q: a.q / b.q }; } else if (s[i] === '(' || s[i] === 'x') a = mul(a, atom()); else return a; } }
+  function sum() { let a = term(); while (s[i] === '+' || s[i] === '-') { const m = s[i++] === '-' ? -1 : 1, b = term(), f = 1 + m * b.q; a = b.pc ? { p: a.p * f, q: a.q * f } : { p: a.p + m * b.p, q: a.q + m * b.q }; } /* x − 30% means 30% of x */ return a; }
+  const r = sum(); if (i < s.length) bad(); return r; }
+const near = (a, b = 0) => Math.abs(a - b) < 1e-9, co = (p) => near(p, 1) ? 'x' : near(p, -1) ? '−x' : Math.abs(p) < 1 && near(1 / p, Math.round(1 / p)) && ![2, 4, 5, 10, 20].some((k) => k === Math.abs(Math.round(1 / p)) && !quarter) ? `${p < 0 ? '−' : ''}x/${Math.abs(Math.round(1 / p))}` : `${N(p)}x`;
+let quarter = false;
+const lin = ({ p, q }) => near(p) ? N(q) : co(p) + (near(q) ? '' : ` ${q < 0 ? '−' : '+'} ${N(Math.abs(q))}`);
+/* the steps, each with what is done, why, and what is left */
+function solve(text) { const parts = text.split('='); if (parts.length !== 2) throw Error('read'); quarter = /\//.test(text); let [a, b] = parts.map(side); const steps = [], add = (title, why) => steps.push({ title, why, now: `${lin(a)} = ${lin(b)}` });
+  const br = /^\s*(\d+)\s*\(x\s*([+−-])\s*(\d+)\)\s*$/i.exec(parts[0]);
+  if (br && near(b.p) && Number.isInteger(b.q / +br[1])) { const k = +br[1]; a = { p: a.p / k, q: a.q / k }; b = { p: 0, q: b.q / k }; add(`Divide both sides by ${k}`, `The ${k} multiplies everything in the brackets. Dividing by ${k} undoes that, and the brackets are no longer needed.`); }
+  else if (/[(]/.test(text)) add('Multiply out the brackets', 'The number in front multiplies each part inside the brackets, not only the first one.');
+  if (!near(b.p)) { const t = co(Math.abs(b.p)), up = b.p < 0; a = { ...a, p: a.p - b.p }; b = { p: 0, q: b.q }; add(`${up ? 'Add' : 'Subtract'} ${t} ${up ? 'to' : 'from'} both sides`, 'This brings every x to the left, so there is only one to deal with.'); }
+  if (near(a.p)) return { steps, none: near(a.q, b.q) ? 'Every number fits' : 'No number fits' };
+  if (!near(a.q)) { const v = N(Math.abs(a.q)), up = a.q < 0; b = { p: 0, q: b.q - a.q }; a = { ...a, q: 0 }; add(`${up ? 'Add' : 'Subtract'} ${v} ${up ? 'to' : 'from'} both sides`, `On the left, ${up ? `−${v} and +${v}` : `+${v} and −${v}`} cancel out, so x stands alone. Doing the same on the right keeps both sides equal.`); }
+  if (!near(a.p, 1)) { const inv = 1 / a.p, k = Math.abs(a.p) < 1 && Number.isInteger(Math.round(inv * 1e9) / 1e9) && quarter, r = b.q / a.p, v = k ? N(inv) : N(a.p); a = { p: 1, q: 0 }; b = { p: 0, q: r }; add(k ? `Multiply both sides by ${v}` : `Divide both sides by ${v}`, k ? `x is divided by ${v}. Multiplying by ${v} undoes that.` : `x is multiplied by ${v}. Dividing by ${v} undoes that and leaves one x.`); }
+  return { steps, x: b.q, check: () => { const v = side(parts[0]); return v.p * b.q + v.q; }, left: parts[0].trim(), right: parts[1].trim() }; }
+const pretty = (t) => t.replace(/\s+/g, '').replace(/[-–]/g, '−').replace(/([\dx)%])([+−=])/gi, '$1 $2 ').replace(/=\s*/g, '= ').toLowerCase();
+const QS = [{ t: '3(x + 4) = 27' }, { t: '5x − 7 = 2x + 11' }, { t: 'x/4 − 1 = 6' }, { t: '0.7x = 840', words: 'A coffee machine costs $840 after 30% off. What did it cost before?', pre: { title: 'Write it as an equation', why: 'After 30% off, 70% of the old price is left. Call the old price x. 70% of x is 840.', now: '0.7x = 840' }, unit: '$' }];
+let cur = 0, text = QS[0].t, open = new Set([0]), all = false, unclear = false;
+$('#qs').innerHTML = QS.map((q, i) => `<button class="q" data-q="${i}"><span>${i + 1}.</span><span>${q.words ? esc(q.words) : eq(q.t)}</span></button>`).join('');
+const fill = (t, x) => t.replace(/(\d)x/g, '$1 × x').replace(/x/g, N(x));
+const SAY = { read: ['This is not an equation yet', 'Write both sides with an equals sign, such as 2x + 5 = 17.'], power: ['This solver only does equations with a plain x', 'Take out x², or type a different problem.'] };
+function draw(edit) { $$('.q').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.q === cur)); const q = QS[cur];
+  $('#read').innerHTML = edit ? `<form id="fix"><input class="ui-input" id="fix-in" aria-label="The problem" value="${esc(text)}" autocomplete="off"><button class="ui-btn ui-btn--primary ui-btn--lg">Solve</button></form>` : `<span>${eq(text)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="edit" data-ui-tip="Correct what was read">${ui.icon('edit')}</button>`;
+  $('.paper').classList.toggle('smudge', unclear); if (unclear) { $('#out').innerHTML = `<div class="ui-alert ui-alert--warn" style="margin-top:16px"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">One sign is hard to read</p><p>Write it in place of the question mark, or take a sharper photo.</p></div></div>`; return; }
+  let r; try { r = solve(text); } catch (e) { const [a, b] = SAY[e.message] ?? SAY.read; $('#out').innerHTML = `<div class="ui-alert ui-alert--warn" style="margin-top:16px"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">${a}</p><p>${b}</p></div></div>`; return; }
+  const steps = q?.pre && text === q.t ? [q.pre, ...r.steps] : r.steps, money = q?.unit && text === q.t;
+  $('#out').innerHTML = `<p class="ans">${r.none ? r.none : `${eq('x = ')}${eq((money ? '$' : '') + N(r.x))}`}</p>${r.none ? '' : `<p class="muted">Check: ${eq(`${fill(r.left, r.x)} = ${N(r.check())}${/x/.test(r.right) ? ` = ${fill(r.right, r.x)}` : ''}`)}</p>`}<ol class="steps">${steps.map((s, i) => `<li><button class="st" data-s="${i}" aria-expanded="${open.has(i)}"><span class="n">${i + 1}</span><b>${s.title}</b>${ui.icon('chevron-down', 'sm')}${eq(s.now)}</button><p class="why" ${open.has(i) ? '' : 'hidden'}>${esc(s.why)}</p></li>`).join('')}</ol><div class="foot"><button class="ui-btn" id="all">${open.size === steps.length ? 'Close all steps' : 'Explain all steps'}</button></div>`; }
+function pick(i) { cur = i; text = QS[i].t; unclear = false; open = new Set([0]); draw(); ui.say(`Problem ${i + 1} solved`); }
+$('#qs').onclick = (e) => { const b = e.target.closest('.q'); if (b) { pick(+b.dataset.q); if (innerWidth < 860) $('#read').scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
+$('#read').addEventListener('click', (e) => { if (e.target.closest('#edit')) { draw(true); $('#fix-in').focus(); } });
+$('#read').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#fix-in').value.trim(); if (/\?/.test(v)) { $('#fix-in').focus(); return; } text = pretty(v); unclear = false; open = new Set([0]); let ok = true; try { solve(v); } catch { ok = false; } draw(!ok); ($('#edit') ?? $('#fix-in')).focus(); });
+$('#read').addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#fix-in') && !unclear) { draw(); $('#edit').focus(); } });
+$('#out').addEventListener('click', (e) => { const s = e.target.closest('.st'); if (s) { const i = +s.dataset.s, on = !open.has(i); on ? open.add(i) : open.delete(i); s.setAttribute('aria-expanded', on); s.nextElementSibling.hidden = !on; $('#all').textContent = open.size === $$('.st').length ? 'Close all steps' : 'Explain all steps'; } if (e.target.closest('#all')) { const n = $$('.st').length; open = open.size === n ? new Set() : new Set(Array.from({ length: n }, (_, i) => i)); draw(); $('#all').focus(); } });
+const show = (start) => { $('#start').hidden = !start; $('#solved').hidden = start; scrollTo(0, 0); };
+$('#again').onclick = () => { show(true); $('#type-in').focus(); };
+$('#sample').onclick = () => { show(false); pick(0); };
+$('#drop').addEventListener('ui:files', () => { show(false); pick(0); ui.toast('This demo reads its own sample page, not your photo'); });
+$('#typed').onsubmit = (e) => { e.preventDefault(); const v = $('#type-in').value.trim(); if (!v) return; show(false); cur = -1; text = pretty(v); unclear = false; open = new Set([0]); let ok = true; try { solve(v); } catch { ok = false; } draw(!ok); };
+document.addEventListener('ui:state', () => { const s = ui.state; show(s === 'start'); if (s === 'word-problem') return pick(3); pick(0); if (s === 'all-steps') { open = new Set([0, 1]); draw(); } if (s === 'unclear') { cur = 1; unclear = true; text = '5x − 7 = 2x + ?'; draw(true); } });
+</script>
+</body>
+</html>

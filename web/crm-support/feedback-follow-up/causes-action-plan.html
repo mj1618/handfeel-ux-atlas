@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repeated causes become an action plan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, blockquote, figure { margin: 0; text-wrap: pretty; } ul, ol { margin: 0; padding: 0; list-style: none; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; } h1:focus, h2:focus { outline: 0; }
+  .muted { color: var(--text-muted); } .late { color: var(--bad); } .said { overflow-wrap: anywhere; }
+  .ui-page { max-width: 960px; margin-inline: auto; padding-bottom: 96px; }
+  .c { border-top: 1px solid var(--line-press); } .c:last-child { border-bottom: 1px solid var(--line-press); }
+  .c__h { display: grid; grid-template-columns: 20px minmax(0, 1fr) 220px 200px; gap: var(--sp-4); align-items: center; width: 100%; min-height: 72px; padding: var(--sp-3) var(--sp-2); border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .c__h:hover { background: var(--wash-1); } .c__h > .ui-icon { color: var(--text-muted); transition: rotate var(--dur-2); } .c__h[aria-expanded="true"] > .ui-icon { rotate: 90deg; }
+  .c__h b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .bar { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--sp-3); align-items: center; font: var(--fw-strong) var(--fs-20)/24px var(--font-display); font-variant-numeric: tabular-nums; } .bar i { display: block; height: 12px; border-radius: 3px; background: var(--accent); width: var(--w); }
+  .pl { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .pl.late { color: var(--bad); } .pl.need { color: var(--text); font-weight: var(--fw-strong); }
+  .in { padding: var(--sp-2) var(--sp-2) var(--sp-8) 44px; display: grid; gap: var(--sp-6); max-width: 700px; } .in[hidden] { display: none; } .in h3 { font: var(--fw-strong) var(--fs-14)/20px var(--font-ui); margin-bottom: var(--sp-2); }
+  .quo li { padding: var(--sp-1) 0; overflow-wrap: anywhere; } .in form { display: grid; gap: var(--sp-5); justify-items: start; } .in form .ui-field, .in form .ui-fields { width: 100%; } .goal { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-6); } .res { font: var(--fw-strong) var(--fs-20)/28px var(--font-display); }
+  .plan { display: grid; gap: var(--sp-4); justify-items: start; }
+  @media (max-width: 640px) { .c__h { grid-template-columns: 20px minmax(0, 1fr); gap: var(--sp-1) var(--sp-2); padding-block: var(--sp-4); } .bar, .pl { grid-column: 2; } .in { padding-left: 0; padding-right: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Why customers give low scores</h1></div><p class="ui-pagehead__lead" id="lead">41 low scores in the last 90 days, most common cause first</p></header>
+  <div id="list"></div>
+</main>
+<script>
+{
+  /* ---- the same company in every option of this type: Pellrowe, an invoicing app ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape, many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  const TEAM = { malik: ['Malik Osei', 'MO', 2], priya: ['Priya Raghunathan', 'PR', 5], imogen: ['Imogen Kerr', 'IK', 1] };
+  const face = (p, size = 'sm') => (p ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[p][2]}" aria-hidden="true">${TEAM[p][1]}</span>` : `<span class="ui-avatar ui-avatar--${size} ui-avatar--none" aria-hidden="true">${icon('user', 'sm')}</span>`);
+  const C = [
+    { id: 'slow', t: 'Slow answer from support', n: 14, was: 8, q: ['Waited three days for an answer.', 'Still waiting.', 'I solved it myself in the end.'], plan: null },
+    { id: 'gst', t: 'Wrong GST on copied invoices', n: 9, was: 7, q: ['Two invoices went out with the wrong GST.', 'The copy kept last year’s rate.'], plan: { do: 'A copied invoice takes the GST of today', own: 'malik', by: '15 January', goal: 2, steps: [['Find every invoice that is wrong', 1], ['Change how copies work', 1], ['Correct the 23 invoices', 0]] } },
+    { id: 'twice', t: 'Charged twice', n: 6, was: 1, q: ['I was charged twice in December.'], plan: { do: 'Stop the second try when the bank is slow', own: 'imogen', by: '22 December', late: 1, goal: 0, steps: [['Pay everybody back', 1], ['Wait for the bank before trying again', 0]] } },
+    { id: 'import', t: 'Import lost data', n: 5, was: 5, q: ['The import lost all my customer notes.'], plan: null },
+    { id: 'none', t: 'No reason given', n: 7, was: 9, q: [], note: 1 }
+  ];
+  const worked = { id: 'signed', t: 'Signed out while typing', n: 2, was: 16, q: ['Today, after about ten minutes on a long invoice.'], plan: { do: 'Save the draft and ask before signing out', own: 'priya', by: '14 December', goal: 4, done: 1, steps: [['Save drafts by themselves', 1], ['Ask before signing out', 1]] } };
+  if (ui.state === 'it-worked') C.splice(4, 0, worked);
+  if (ui.state === 'no-low-scores') C.length = 0;
+  const list = document.getElementById('list'), id = (s) => document.getElementById(s), max = 14; let open = { 'write-a-plan': 'slow', 'it-worked': 'signed' }[ui.state] ?? (C.length ? 'gst' : ''), writing = ui.state === 'write-a-plan' ? 'slow' : '';
+  const short = (c) => (c.note ? 'Ask for words next time' : !c.plan ? 'No plan yet' : c.plan.done ? 'It worked' : `${c.plan.late ? 'Late: ' : ''}${TEAM[c.plan.own][0].split(' ')[0]}, by ${c.plan.by}`);
+  const inside = (c) => {
+    const p = c.plan, less = c.n - c.was;
+    let s = `<p>${less > 0 ? `<b>${less} more</b> than in the 90 days before (${c.was}).` : less < 0 ? `<b>${-less} fewer</b> than in the 90 days before (${c.was}).` : `As many as in the 90 days before.`}</p>`;
+    if (c.q.length) s += `<div><h3>In their words</h3><ul class="quo">${c.q.map((q) => `<li>“${h(q)}”</li>`).join('')}</ul></div>`;
+    if (c.note) return `${s}<p class="muted">Most of these came from the phone app, where the comment field is on a second page.</p>`;
+    if (writing === c.id) return `${s}<form data-f="${c.id}" novalidate><div class="ui-field"><label class="ui-label" for="p-do">What will you change?</label><input class="ui-input" id="p-do" aria-describedby="p-e" placeholder="Everybody gets a first answer the same day"><p class="ui-error" id="p-e" hidden>${icon('alert', 'sm')}<span>Write one thing that will be different</span></p></div>
+      <div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="p-own">Who does it</label><span class="ui-select"><select id="p-own">${Object.entries(TEAM).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('')}</select></span></div><div class="ui-field is-half"><label class="ui-label" for="p-by">By</label><div class="ui-control" data-ui-date><input class="ui-input" id="p-by" data-value="2027-01-29" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div>
+      <div class="ui-field"><label class="ui-label" for="p-goal">It worked when there are at most</label><div class="ui-control" style="max-width:220px"><input class="ui-input ui-input--num" id="p-goal" inputmode="numeric" value="4"><span class="ui-control__affix">in 90 days</span></div></div>
+      <div class="ui-row"><button class="ui-btn ui-btn--primary">Start the plan</button><button class="ui-btn ui-btn--ghost" type="button" data-no>Cancel</button></div></form>`;
+    if (!p) return `${s}<div><button class="ui-btn ui-btn--primary" data-plan="${c.id}">Make a plan</button></div>`;
+    const ready = p.steps.every((x) => x[1]);
+    return `${s}<div class="plan"><div><h3>${p.done ? 'What we changed' : 'The plan'}</h3><p class="res">${h(p.do)}</p><p class="goal muted"><span>${TEAM[p.own][0]}</span><span class="${p.late ? 'late' : ''}">${p.done ? 'Finished' : p.late ? 'Late, was due' : 'By'} ${p.by}</span><span>Goal: at most ${p.goal} in 90 days</span></p></div>
+      ${p.done ? `<p><b>From ${c.was} to ${c.n}.</b> The goal is reached.</p>${p.told ? `<p class="muted">The ${c.was} people were told today.</p>` : `<button class="ui-btn ui-btn--primary" data-tell="${c.id}">Tell the ${c.was} people</button>`}` : `<fieldset class="ui-choices"><legend class="ui-sr">Steps</legend>${p.steps.map(([x, d], i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-step="${i}" ${d ? 'checked' : ''}><span>${h(x)}</span></label>`).join('')}</fieldset><form data-add="${c.id}" style="grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-2);width:min(100%,420px)"><input class="ui-input ui-input--sm" aria-label="Add a step" placeholder="Add a step"><button class="ui-btn ui-btn--sm">Add</button></form>${ready ? `<p class="ui-help">All steps done. The count is checked again after 90 days.</p>` : ''}`}</div>`;
+  };
+  const row = (c) => `<section class="c" data-c="${c.id}"><h2 style="font:inherit"><button class="c__h" aria-expanded="${open === c.id}" aria-controls="in-${c.id}">${icon('chevron-right')}<b>${h(c.t)}</b><span class="bar" aria-label="${c.n} low scores"><span>${c.n}</span><i style="--w:${(c.n / max) * 100}%"></i></span><span class="pl ${!c.plan && !c.note ? 'need' : ''} ${c.plan?.late ? 'late' : ''}">${short(c)}</span></button></h2><div class="in" id="in-${c.id}" ${open === c.id ? '' : 'hidden'}>${open === c.id ? inside(c) : ''}</div></section>`;
+  const draw = () => { list.innerHTML = C.map(row).join('') || '<div class="ui-empty"><i data-ui-art="done"></i><h3>No low scores in 90 days</h3><p>126 customers answered. When a score of 6 or less comes in, its cause is counted here.</p></div>'; };
+  const again = (c, sel) => { const el = $(`[data-c="${c.id}"]`); el.outerHTML = row(c); const n = $(`[data-c="${c.id}"]`); ui.settle($('.in', n)); (sel ? $(sel, n) : null)?.focus(); };
+  const of = (e) => C.find((c) => c.id === e.target.closest('[data-c]').dataset.c);
+  list.addEventListener('click', (e) => {
+    if (e.target.closest('.c__h')) { const c = of(e), was = open; open = open === c.id ? '' : c.id; writing = ''; if (was && was !== c.id) again(C.find((x) => x.id === was)); return again(c, '.c__h'); }
+    if (e.target.closest('[data-plan]')) { const c = of(e); writing = c.id; return again(c, '#p-do'); }
+    if (e.target.closest('[data-no]')) { const c = of(e); writing = ''; return again(c, '[data-plan]'); }
+    if (e.target.closest('[data-tell]')) { const c = of(e); c.plan.told = 1; again(c, '.c__h'); toast(`${c.was} people get an email`, { action: 'Undo', onAction() { c.plan.told = 0; again(c, '[data-tell]'); } }); }
+  });
+  list.addEventListener('change', (e) => { if (e.target.dataset.step == null) return; const c = of(e), i = e.target.dataset.step; c.plan.steps[i][1] = e.target.checked ? 1 : 0; again(c, `[data-step="${i}"]`); });
+  list.addEventListener('submit', (e) => {
+    e.preventDefault(); const c = of(e);
+    if (e.target.dataset.add) { const t = $('input', e.target); if (!t.value.trim()) return t.focus(); c.plan.steps.push([t.value.trim(), 0]); return again(c, '[data-add] input'); }
+    const t = id('p-do'); if (!t.value.trim()) { t.setAttribute('aria-invalid', 'true'); id('p-e').hidden = false; return t.focus(); }
+    if (id('p-by').getAttribute('aria-invalid') === 'true') return id('p-by').focus();
+    const g = parseInt(id('p-goal').value, 10); if (!(g >= 0)) { id('p-goal').setAttribute('aria-invalid', 'true'); return id('p-goal').focus(); }
+    const day = $('[data-ui-date]', e.target).uiValue || '2027-01-29', d = ui.date.fromIso(day);
+    c.plan = { do: t.value.trim(), own: id('p-own').value, by: `${d.getDate()} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getMonth()]}`, goal: g, steps: [] }; writing = ''; again(c, '.c__h'); toast('Plan started', { action: 'Undo', onAction() { c.plan = null; again(c, '.c__h'); } });
+  });
+  if (ui.state === 'no-low-scores') id('lead').textContent = 'The last 90 days';
+  if (ui.state === 'it-worked') id('lead').textContent = '43 low scores in the last 90 days, most common cause first';
+  draw();
+}
+</script>
+</body>
+</html>

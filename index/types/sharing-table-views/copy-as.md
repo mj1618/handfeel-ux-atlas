@@ -78,3 +78,4 @@ Comes up from the bottom. The tabs scroll sideways, the preview scrolls inside i
 - [Copy table button](https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-table-views/copy-table-button.md): One button copies the whole table, every page of it, ready for a spreadsheet.
 - [Copy selected rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-table-views/copy-selected-rows.md): Tick rows, press Ctrl+C or Copy, and paste them as a table or as links.
 - [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
+- Alternative to [Paste as (paste special)](https://mj1618.github.io/handfeel-ux-atlas/index/types/copy-and-paste/paste-as.md) in Copy and paste: Choose the form before pasting: table, list, plain text, picture, Markdown or JSON, with a preview.

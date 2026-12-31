@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intent heatmap by topic</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 280px; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.hm { width: 100%; border-collapse: separate; border-spacing: 3px; table-layout: fixed; margin: 0 -3px; } .hm th { font-weight: 400; text-align: left; } .hm thead th { vertical-align: bottom; padding: 0; } .hm thead th:first-child { width: 27%; }
+.hd { width: 100%; min-height: 48px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; margin: 0; padding: var(--sp-1); border: 0; border-radius: var(--r-md); background: none; font: inherit; font-size: var(--fs-13); line-height: 17px; color: var(--text-muted); text-align: center; cursor: pointer; } .hd:hover { background: var(--wash-1); color: var(--text); } .hd[aria-pressed="true"] { color: var(--text); font-weight: var(--fw-strong); } .hd svg { opacity: 0; } .hd[aria-pressed="true"] svg { opacity: 1; }
+.hm tbody th b { display: block; overflow-wrap: anywhere; line-height: 20px; font-weight: var(--fw-medium); } .hm tbody th small { color: var(--text-muted); font-size: var(--fs-13); } .hm td { padding: 0; height: 46px; }
+.cell { width: 100%; height: 100%; min-height: 46px; margin: 0; border: 0; border-radius: var(--r-sm); font: inherit; font-variant-numeric: tabular-nums; background: var(--surface-2); color: var(--text-muted); cursor: pointer; } .cell:hover { box-shadow: inset 0 0 0 2px var(--line-press); } .cell.a { background: color-mix(in oklab, var(--accent) 22%, var(--surface)); color: var(--text); } .cell.b { background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3) var(--sp-6); } .key { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); list-style: none; margin: 0; padding: 0; color: var(--text-muted); font-size: var(--fs-13); } .key li { display: flex; align-items: center; gap: 6px; } .key i { width: 18px; height: 14px; border-radius: 3px; background: var(--surface-2); border: 1px solid var(--line); } .key .a i { background: color-mix(in oklab, var(--accent) 22%, var(--surface)); } .key .b i { background: var(--primary); }
+.sm { display: none; }
+@media (max-width: 760px) { .big { display: none; } .sm { display: grid; gap: var(--sp-4); } .co { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); } .co .r { display: grid; grid-template-columns: minmax(0, 1fr) 64px; gap: var(--sp-3); align-items: center; width: 100%; padding: var(--sp-2) 0; border-top: 1px solid var(--line); } .co b { display: block; overflow-wrap: anywhere; font-weight: var(--fw-medium); } .co small { color: var(--text-muted); font-size: var(--fs-13); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1" id="title" aria-live="polite"></h1><p class="quiet">How much more than usual each company read in the last 7 days</p></div></header>
+  <div class="bar" id="bar"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="two"><span>Two topics or more</span></label><ul class="key"><li class="b"><i></i>2.5× and up</li><li class="a"><i></i>1.5× and up</li><li><i></i>As usual</li></ul></div>
+  <table class="hm big" id="hm"><thead><tr id="hr"></tr></thead><tbody id="hb"></tbody></table>
+  <div class="sm" id="sm"><div class="ui-field"><label class="ui-label" for="tp">Topic</label><span class="ui-select"><select id="tp"></select></span></div><ul class="co" id="co"></ul></div>
+  <div id="none" hidden></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover><div class="ui-stack" id="pb" style="max-width:280px"></div></div>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+/* We sell rostering and payroll software. fit: 0 to 100 against the customers we have. read: topic, how many times as much as this company usually reads */
+const TOPICS = ['Rostering software', 'Payroll software', 'Award pay rates', 'Timesheet apps', 'Changing payroll provider', 'Staff turnover'];
+const co = (id, name, trade, town, staff, fit, owner, last, target, people, ...r) => ({ id, name, trade, town, staff, fit, owner, last, target, people, read: Object.fromEntries(TOPICS.map((t, i) => [t, r[i] ?? 1])) });
+const COS = [
+  co('bell', 'Bellbird Logistics', 'Transport', 'Dandenong', 220, 91, 'Priya Raghunathan', '12 Oct', true, 6, 4.1, 3.2, 1.1, 1.8, 2.6, .9),
+  co('marr', 'Marrabel Aged Care', 'Aged care', 'Ballarat', 610, 94, '', '', true, 9, 1.2, 1.4, 3.4, 1.1, .8, 2.7),
+  co('harb', 'Harbourline Hotels', 'Hotels', 'Sydney', 480, 88, 'Malik Osei', '3 Dec', true, 4, 2.8, .9, 1.6, 1, .7, 1.2),
+  co('ston', 'Stonefield Security', 'Security', 'Parramatta', 420, 86, 'Malik Osei', '18 Nov', true, 2, 1.6, 1.1, .8, 1.2, 1, 1.1),
+  co('nort', 'Northgate Cleaning Services', 'Cleaning', 'Adelaide', 340, 83, 'Priya Raghunathan', '9 Sep', true, 1, .8, 1, 1.2, .9, 1, .7),
+  co('oakh', 'Oakhaven Childcare', 'Childcare', 'Geelong', 260, 79, 'Priya Raghunathan', '24 Nov', true, 0, 1, .6, 1, .9, 1, 1),
+  co('quil', 'Quillam Bakeries', 'Food', 'Bendigo', 190, 76, '', '', false, 5, 1.3, 2.9, 1.7, 2.2, 3.6, 1),
+  co('iron', 'Ironbark Construction', 'Construction', 'Newcastle', 310, 71, 'Malik Osei', '2 Jul', true, 1, .9, 1, .7, 1.4, .8, 1),
+  co('fern', 'Fernhill Veterinary Hospital and Specialist Centre', 'Animal health', 'Bendigo', 65, 58, '', '', false, 3, 2.6, 1, 1, 1.9, .9, 1.3),
+  co('tama', 'Tamar Valley Produce', 'Farming', 'Launceston', 150, 66, '', '', false, 0, 1, .9, 1.1, 1, .8, 1),
+  co('watt', 'Wattle Grove Medical', 'Health', 'Perth', 90, 46, '', '', false, 2, .9, 1.8, 1, 1, 1, 1),
+  co('kest', 'Kestrel Print', 'Printing', 'Geelong', 40, 34, '', '', false, 3, 1, 3.1, 1, 2.4, 2.8, 1),
+  co('salt', 'Saltbush Travel', 'Travel', 'Melbourne', 12, 15, '', '', false, 0, 1, 1, .8, 1, .9, 1),
+  co('cast', 'Castellan Freight', 'Transport', 'Laverton', 130, 81, 'Malik Osei', '9 Dec', true, 3, 1.9, 1.2, 1, 2.1, 1, .8)
+];
+/* 1.5 times the usual is worth knowing, 2.5 times is worth a call today */
+const HIGH = 2.5, SOME = 1.5, about = (c) => `${c.trade}, ${c.town}, ${c.staff} staff`, most = (c) => Object.entries(c.read).sort((a, b) => b[1] - a[1])[0], best = (c) => most(c)[1], heat = (c) => best(c) >= HIGH ? 2 : best(c) >= SOME ? 1 : 0;
+const times = (v) => `${v.toFixed(1).replace('.0', '')}×`, fitWord = (c) => c.fit >= 75 ? 'Great fit' : c.fit >= 50 ? 'Fair fit' : 'Poor fit', heatWord = (c) => ['Quiet', 'Some interest', 'Looking now'][heat(c)];
+const byNeed = (a, b) => heat(b) - heat(a) || b.fit - a.fit;
+
+/* ---- this option ---- */
+const S = ui.state; let by = '', two = false; const picked = {};
+if (S === 'one-topic') by = 'Changing payroll provider';
+const SRC = S === 'no-topics' ? [] : COS.filter((c) => c.fit >= 30), many = (c) => TOPICS.filter((t) => c.read[t] >= SOME).length, cls = (v) => v >= HIGH ? 'b' : v >= SOME ? 'a' : '';
+$('#hr').innerHTML = '<th><button class="hd" data-by="" style="align-items:flex-start">Company' + ui.icon('arrow-down', 'sm') + '</button></th>' + TOPICS.map((t) => `<th><button class="hd" data-by="${t}">${t}${ui.icon('arrow-down', 'sm')}</button></th>`).join('');
+$('#tp').innerHTML = '<option value="">Strongest topic of each</option>' + TOPICS.map((t) => `<option>${t}</option>`).join('');
+const cell = (c, t) => `<button class="cell ${cls(c.read[t])}" data-c="${c.id}" data-t="${t}" aria-label="${esc(c.name)}, ${t}: ${times(c.read[t])} the usual">${times(c.read[t])}</button>`;
+function draw() { const l = SRC.filter((c) => !two || many(c) > 1).sort((a, b) => by ? b.read[by] - a.read[by] : many(b) - many(a) || best(b) - best(a)), n = l.filter((c) => by ? c.read[by] >= SOME : many(c)).length;
+  $('#title').textContent = !SRC.length ? 'Which topics should we watch?' : by ? `${n} ${n === 1 ? 'company reads' : 'companies read'} more about ${by.toLowerCase()}` : `${n} of ${l.length} companies read more than usual`;
+  $$('.hd').forEach((b) => b.setAttribute('aria-pressed', b.dataset.by === by)); $('#tp').value = by; $('#hm').hidden = $('#sm').hidden = $('#bar').hidden = !SRC.length;
+  $('#hb').innerHTML = l.map((c) => `<tr><th scope="row"><b>${esc(c.name)}</b><small>${fitWord(c)}${picked[c.id] ? ', on your call list' : ''}</small></th>${TOPICS.map((t) => `<td>${cell(c, t)}</td>`).join('')}</tr>`).join('');
+  $('#co').innerHTML = l.map((c) => { const t = by || most(c)[0]; return `<li class="r"><div><b>${esc(c.name)}</b><small>${by ? fitWord(c) : t}${picked[c.id] ? ', on your call list' : ''}</small></div>${cell(c, t)}</li>`; }).join('');
+  $('#none').hidden = !!SRC.length; if (!SRC.length) $('#none').innerHTML = `<form class="ui-stack" id="f" style="max-width:480px"><fieldset class="ui-choices"><legend>Tick what people read before they buy from you</legend>${TOPICS.map((t, i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" ${i < 2 ? 'checked' : ''}><span>${t}</span></label>`).join('')}</fieldset><button class="ui-btn ui-btn--primary" style="justify-self:start">Watch these topics</button><p class="quiet" id="fm" role="status"></p></form>`; }
+$('#hr').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { by = b.dataset.by; draw(); } }); $('#tp').addEventListener('change', (e) => { by = e.target.value; draw(); }); $('#two').addEventListener('change', (e) => { two = e.target.checked; draw(); });
+document.addEventListener('submit', (e) => { e.preventDefault(); const n = $$('#f :checked').length; $('#fm').textContent = n ? `Watching ${n} ${n === 1 ? 'topic' : 'topics'}. The first signs arrive on Monday 4 January, when we know what is usual.` : 'Tick at least one topic.'; });
+$('main').addEventListener('click', (e) => { const b = e.target.closest('.cell'); if (!b) return; const c = COS.find((x) => x.id === b.dataset.c), t = b.dataset.t, v = c.read[t];
+  $('#pb').innerHTML = `<div><h2 class="h2">${esc(c.name)}</h2><p class="quiet">${esc(about(c))}</p></div><p class="p">${v >= SOME ? `Reads ${times(v).replace('×', '')} times as much as usual about ${t.toLowerCase()}. ${c.people} ${c.people === 1 ? 'person' : 'people'} there.` : `Reads about as much as usual about ${t.toLowerCase()}.`}</p><button class="ui-btn" id="put" data-c="${c.id}">${picked[c.id] ? 'Take off the call list' : 'Add to call list'}</button>`; $('#pop').setAttribute('aria-label', c.name); ui.show($('#pop'), b); });
+$('#pop').addEventListener('click', (e) => { const b = e.target.closest('#put'); if (!b) return; const id = b.dataset.c, on = !picked[id]; picked[id] = on; ui.hide($('#pop')); draw(); ui.toast(`${COS.find((c) => c.id === id).name} ${on ? 'is on' : 'is off'} your call list`, { action: 'Undo', onAction() { picked[id] = !on; draw(); } }); });
+draw();
+</script>
+</body>
+</html>

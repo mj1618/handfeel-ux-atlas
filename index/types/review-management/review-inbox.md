@@ -83,3 +83,4 @@ The list fills the screen. A review opens as its own page with a way back.
 - [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
 - [Drafted replies to approve](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management/drafted-replies.md): Each review already has a draft; change what you want and post the ticked ones.
 - Alternative to [Public reply preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management/public-reply-preview.md): You write the answer inside the public page, and a check finds private details.
+- Alternative to [Low score opens a ticket](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-follow-up/low-score-ticket.md) in Follow-up on feedback: Each low score is a ticket with one owner, a time to answer and a noted outcome.

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use a supplier credit</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl { margin: 0; } ul.plain, ol.plain { padding: 0; list-style: none; }
+  h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .wrap[hidden] { display: none; }
+  .head { display: grid; gap: 4px; min-width: 0; } .head h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; overflow-wrap: anywhere; } .head p { color: var(--text-muted); }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4); } .top > .head { flex: 1 1 300px; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); min-width: 0; } .part[hidden] { display: none; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); } .r { text-align: right; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+  .foot { position: sticky; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-5); padding: var(--sp-4) 0; border-top: 1px solid var(--line-press); background: var(--surface); } .foot[hidden] { display: none; } .foot > div { min-width: 0; }
+  html:has(.foot) { --bar-bottom: 92px; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .head h1 { font-size: 22px; line-height: 28px; } .foot { padding: var(--sp-3) 0; } }
+  @media (max-width: 640px) { .foot > .ui-btn, .foot > .acts { flex: 1 1 100%; } .foot .acts .ui-btn { flex: 1 1 auto; } html:has(.foot) { --bar-bottom: 132px; } }
+
+  .wrap { max-width: 880px; } .lft { display: grid; gap: 2px; } .lft b { font-size: 32px; line-height: 40px; letter-spacing: -.02em; }
+  .rw { display: grid; grid-template-columns: minmax(0, 1fr) 110px 130px 110px; gap: 16px; align-items: center; min-height: 64px; padding: 8px 0; border-top: 1px solid var(--line); } .rw .ui-num { text-align: right; } .rw--h { min-height: 0; padding: 0 0 8px; border: 0; color: var(--text-muted); font-size: var(--fs-13); } .rw--h span:nth-child(3) { text-align: right; padding-right: 12px; } .rw .ui-error { grid-column: 1 / -1; margin: 0; } .lb { display: none; }
+  @media (max-width: 640px) { .rw--h { display: none; } .rw { grid-template-columns: minmax(0, 1fr) 130px; gap: 4px 16px; } .rw > .o { grid-column: 1; grid-row: 2; text-align: left; } .rw > div { grid-column: 2; grid-row: 1; } .rw > .n { grid-column: 2; grid-row: 2; } .rw .o, .rw .n { font-size: var(--fs-13); } .lb { display: inline; } }
+</style>
+</head>
+<body>
+<main>
+<form class="wrap" id="f" novalidate autocomplete="off">
+  <header class="head"><h1 id="t" tabindex="-1">Credit note from Marlowe Ceramics</h1><p id="p"></p></header>
+  <div id="cmp"></div>
+  <span class="ui-segment" role="group" aria-label="What to do with it" id="way" style="justify-self:start"><button type="button" aria-pressed="true" data-value="bills">Take off bills</button><button type="button" aria-pressed="false" data-value="money">Ask for the money</button></span>
+  <section class="part" id="bills" aria-label="Open bills"><div class="rw rw--h" aria-hidden="true"><span>Open bill</span><span class="ui-num">Open</span><span>Take off</span><span class="ui-num">Then to pay</span></div><div id="rows"></div></section>
+  <section class="part" id="money" hidden style="max-width:420px"><p>Marlowe gets an email with your bank account and pays it back. The credit stays open here until the money is in the bank.</p><div class="ui-field"><label class="ui-label" for="am">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="am" inputmode="decimal" aria-describedby="am-e"></div><p class="ui-error" id="am-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></section>
+  <div class="foot"><div class="lft"><span class="ui-small ui-muted">Left on the credit note</span><b class="ui-num" id="left" role="status" style="font-size:var(--fs-20);line-height:28px"></b></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div>
+</form>
+<section class="wrap" id="done" hidden></section>
+</main>
+<script>
+/* Fernhill Homewares, an invented shop, bought stoneware from Marlowe Ceramics on order PO-0231. Every option of this type follows bill MC-7715. */
+  const $ = id => document.getElementById(id), esc = ui.escape, D = ui.date, ic = (n, s) => ui.icon(n, s);
+  const m = n => ui.money(n, ''), M = n => ui.money(n), cents = n => Math.round(n * 100) / 100;
+  const num = v => { const s = String(v).replace(/[$,\s]/g, ''); return /^\d*\.?\d+$|^\d+\.$/.test(s) ? cents(parseFloat(s)) : null; };
+  const bad = (id, text) => { const e = $(id + '-e'), i = $(id); if (e) { e.hidden = !text; e.querySelector('span').textContent = text || ''; } if (i) { text ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); } return !text; };
+
+  const st = ui.state, CR = st === 'less-than-claimed' ? 193.6 : st === 'more-than-bills' ? 3420 : 248.6, CLAIM = st === 'more-than-bills' ? 3420 : 248.6;
+  const B = [{ n: 'MC-7690', due: 'was due 22 Dec', o: 96.8, late: 1 }, { n: 'MC-7715', due: 'due 16 Jan', o: 2587.2 }, { n: 'MC-7741', due: 'due 28 Jan', o: 412.5 }].map(b => ({ ...b, u: 0 }));
+  if (st === 'no-open-bills') B.length = 0; let way = 'bills', rest = CR; B.forEach(b => { b.u = cents(Math.min(rest, b.o)); rest = cents(rest - b.u); });
+  const used = () => cents(B.reduce((t, b) => t + (b.u || 0), 0));
+  $('p').textContent = 'CN-558, 28 December, for return PR-0042';
+  const cmp = () => { const d = cents(CLAIM - CR); $('cmp').innerHTML = d ? `<div class="ui-alert ui-alert--warn">${ic('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${M(d)} less than you claimed</p><p>You claimed ${M(CLAIM)}, they credited ${M(CR)}. The restocking fee was not agreed.</p></div><button class="ui-btn ui-btn--sm" type="button" id="ask">Claim the rest</button></div>` : `<p class="acts"><span class="good">${ic('check-circle')}</span><span><b class="ui-num">${M(CR)}</b>, the same as you claimed</span></p>`; if ($('ask')) $('ask').onclick = e => { const b = e.currentTarget; b.className = 'ui-btn ui-btn--sm ui-btn--done'; b.innerHTML = ic('check', 'sm') + 'Claimed'; b.setAttribute('aria-disabled', 'true'); ui.say('Claim for the rest sent'); }; };
+  $('rows').innerHTML = B.map((b, i) => `<div class="rw"><span class="ui-two"><span>${b.n}</span><small class="${b.late ? 'bad' : ''}">${b.due}</small></span><span class="ui-num o"><span class="lb">Open </span>${m(b.o)}</span><div><input class="ui-input ui-input--num" id="u${i}" data-u="${i}" inputmode="decimal" value="${b.u ? m(b.u) : ''}" aria-label="Take off ${b.n}" aria-describedby="u${i}-e"></div><span class="ui-num n"><span class="lb">Then </span><b id="n${i}"></b></span><p class="ui-error" id="u${i}-e" hidden>${ic('alert', 'sm')}<span></span></p></div>`).join('') || `<p class="ui-muted">No bill from Marlowe is open. Keep the credit for the next one, or ask for the money.</p>`;
+  if (!B.length) document.querySelector('.rw--h').hidden = true;
+  const amount = () => way === 'money' ? num($('am').value) || 0 : used(), over = () => amount() > CR;
+  function sums() { B.forEach((b, i) => { $('n' + i).textContent = m(Math.max(0, cents(b.o - (b.u || 0)))); }); const l = cents(CR - amount()); $('left').textContent = l < 0 ? M(-l) + ' too much' : M(l); $('left').classList.toggle('bad', l < 0); const n = B.filter(b => b.u > 0).length;
+    $('go').textContent = way === 'money' ? 'Ask for ' + M(amount()) : n ? `Take ${M(used())} off ${n} ${n === 1 ? 'bill' : 'bills'}` : 'Keep for the next bill'; }
+  const chk = i => bad('u' + i, B[i].u > B[i].o ? `Only ${m(B[i].o)} is open on this bill` : '');
+  $('rows').addEventListener('input', e => { const i = e.target.dataset.u; B[i].u = num(e.target.value) || 0; chk(i); sums(); });
+  $('rows').addEventListener('change', e => { const v = num(e.target.value), i = e.target.dataset.u; if (v) ui.write(e.target, m(v)); else if (e.target.value.trim() && v !== 0) bad('u' + i, 'Write an amount, like 96.80'); });
+  $('rows').addEventListener('keydown', e => { if (e.key !== 'Enter') return; e.preventDefault(); ($('u' + (+e.target.dataset.u + 1)) || $('go')).focus(); });
+  $('am').value = m(CR); $('am').oninput = () => { bad('am', ''); sums(); }; $('am').onchange = () => { if (num($('am').value)) ui.write($('am'), m(num($('am').value))); };
+  function setWay(v) { way = v; $('bills').hidden = v !== 'bills'; $('money').hidden = v === 'bills'; sums(); }
+  $('way').addEventListener('ui:change', e => setWay(e.detail.value));
+  $('f').onsubmit = e => { e.preventDefault(); if (way === 'money') { const a = num($('am').value); if (!a || a > CR) { bad('am', a ? `The credit is only ${M(CR)}` : 'Type an amount'); return $('am').focus(); } } else { const w = B.findIndex((b, i) => !chk(i)), x = document.querySelector('#rows [aria-invalid]'); if (w >= 0 || x) return (x || $('u' + w)).focus(); if (over()) { const i = B.findLastIndex(b => b.u); bad('u' + i, `Together that is more than the credit of ${M(CR)}`); return $('u' + i).focus(); } } finish(true); };
+  function finish(go) { const l = cents(CR - amount()), n = B.filter(b => b.u > 0); $('f').hidden = true; $('done').hidden = false; $('done').innerHTML = `<header class="head"><h1 id="dt" tabindex="-1">${way === 'money' ? M(amount()) + ' asked for' : n.length ? M(used()) + ' taken off' : M(CR) + ' kept for the next bill'}</h1><p>${way === 'money' ? 'It counts as back when the payment is in the bank.' : l ? M(l) + ' stays on credit note CN-558 for the next bill.' : 'Credit note CN-558 is used up. Return PR-0042 is done.'}</p></header>${way === 'bills' && n.length ? `<dl class="ui-dl ui-dl--rows">${n.map(b => `<div><dt>${b.n}, ${b.o === b.u ? 'settled' : b.due}</dt><dd class="ui-num">${b.o === b.u ? '0.00' : m(cents(b.o - b.u)) + ' to pay'}</dd></div>`).join('')}</dl>` : ''}<div><button class="ui-btn" id="un">Undo</button></div>`; $('un').onclick = () => { $('done').hidden = true; $('f').hidden = false; $('t').focus(); }; if (go) { $('dt').focus(); scrollTo(0, 0); } }
+  cmp(); sums(); if (st === 'ask-for-money') { document.querySelectorAll('#way button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === 'money')); setWay('money'); } if (st === 'used') finish();
+</script>
+</body>
+</html>

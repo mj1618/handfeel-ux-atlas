@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class progress grid: students by goal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); box-sizing: border-box; }
+.wrap > * { min-width: 0; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.bad { color: var(--bad); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 72px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 1240px; gap: var(--sp-5); }
+.bar { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: center; justify-content: space-between; } .bar > div:first-child { flex: 1 1 320px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); align-items: start; } .split.is-open { grid-template-columns: minmax(0, 1fr) 320px; }
+.scroll { overflow-x: auto; }
+.g { border-collapse: collapse; width: 100%; table-layout: fixed; } .g th:first-child { width: 184px; } .g th:last-child, .g td:last-child { width: 60px; }
+.g thead th { vertical-align: bottom; padding: 0 4px 6px; font-weight: var(--fw-regular); }
+.goal { width: 100%; display: grid; gap: 4px; padding: 6px 4px; border: 0; border-radius: var(--r-md); background: none; font: inherit; font-size: var(--fs-12); line-height: 16px; color: var(--text); text-align: center; cursor: pointer; align-content: end; } .goal:hover { background: var(--wash-1); } .goal[aria-pressed="true"] { background: var(--wash-accent); } .goal b { font-size: var(--fs-14); line-height: 20px; font-variant-numeric: tabular-nums; } .goal.is-low b { color: var(--bad); }
+.g tbody th { text-align: left; font-weight: var(--fw-regular); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: var(--sp-2); }
+.g tbody tr { border-top: 1px solid var(--line); } .g tbody tr:hover { background: var(--wash-1); } .g td { padding: 0; text-align: center; }
+.cell { display: grid; place-items: center; width: 100%; height: 32px; border: 0; background: none; padding: 0; cursor: pointer; border-radius: 6px; } .cell:hover { background: var(--wash-2); } .cell[aria-pressed="true"] { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.lv { width: 18px; height: 18px; display: block; } .lv circle, .lv path { stroke: none; } .lv .ring { fill: none; stroke: var(--c1); stroke-width: 2; } .lv .half, .lv .full { fill: var(--c1); } .lv .tick { fill: none; stroke: var(--on-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .lv .dash { stroke: var(--line-field); stroke-width: 2; stroke-linecap: round; }
+.key { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); } .key span { display: inline-flex; gap: var(--sp-2); align-items: center; }
+.work { display: grid; gap: var(--sp-4); } .side { position: sticky; top: var(--sp-6); border-left: 1px solid var(--line); padding-left: var(--sp-6); }
+.sheet { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-2) var(--sp-4); } .sheet li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); padding: 10px 0; } .sheet li + li { border-top: 1px solid var(--line); } .sheet small { grid-column: 1 / -1; }
+.phone { display: none; } .pick { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 48px; border: 0; border-top: 1px solid var(--line); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; padding: 0; } .pick > span { flex: 1; min-width: 0; }
+@media (max-width: 860px) { .desk { display: none; } .phone { display: grid; gap: var(--sp-5); } .split.is-open { grid-template-columns: minmax(0, 1fr); } .side { display: none; } .bar .ui-btn, .bar .ui-segment { width: 100%; } .bar .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="bar"><div><h1 class="h1" id="h"></h1><p class="quiet">8B, maths, September to December</p></div><button class="ui-btn ui-btn--primary" id="group"></button></header>
+  <div class="split" id="split">
+    <div>
+      <div class="desk"><div class="bar" style="margin-bottom:var(--sp-4)"><p class="quiet key" id="key"></p><span class="ui-segment" role="group" aria-label="Order" id="order"><button aria-pressed="true" data-value="name">By name</button><button aria-pressed="false" data-value="few">Fewest goals first</button></span></div>
+        <div class="scroll" tabindex="-1"><table class="g" id="grid" aria-label="Students by goal"><thead><tr id="hd"></tr></thead><tbody id="rows"></tbody></table></div></div>
+      <div class="phone"><div class="ui-field"><label class="ui-label" for="goal">Goal</label><span class="ui-select"><select id="goal"></select></span></div><div id="lists"></div></div>
+    </div>
+    <aside class="side" id="side" hidden aria-label="The work"></aside>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" aria-label="The work"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__body" id="dlg-b"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="gd"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="gd-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><fieldset class="ui-choices" id="gd-b"></fieldset></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="make" id="gd-go"></button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const CLASS = ['Amara Boateng', 'Ben Castellano', 'Chloe Dufresne', 'Daniel Eriksen', 'Elif Aydin', 'Felix Grant', 'Grace Holloway', 'Hugo Ibarra', 'Isla Jankowski', 'Jonah Keller', 'Kiran Lal', 'Lucy Marchetti', 'Mateo Navarro', 'Nina Okafor', 'Noah Lindqvist', 'Olivia Pemberton-Hughes', 'Pavel Quist', 'Rosa Santangelo', 'Samuel Tran', 'Tara Underwood', 'Umar Vahidi', 'Violet Winters', 'Xander Young', 'Zoe Abrahams'];
+const initials = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+const GOALS = [
+  ['Add fractions', [['1/2 + 1/4', '3/4', '2/6'], ['2/3 + 1/6', '5/6', '3/9'], ['3/8 + 1/4', '5/8', '4/12']]],
+  ['Multiply fractions', [['1/2 × 2/3', '1/3', '3/5'], ['3/4 × 1/5', '3/20', '4/9'], ['2/5 × 5', '2', '2/25']]],
+  ['Percent of an amount', [['25% of 80', '20', '25'], ['10% of 45', '4.5', '35'], ['60% of 50', '30', '110']]],
+  ['Percent change', [['From 40 to 50', '25%', '10%'], ['From 80 to 60', '−25%', '−20%'], ['From 20 to 40', '100%', '20%']]],
+  ['One-step equations', [['x + 7 = 12', '5', '19'], ['4x = 28', '7', '24'], ['x / 3 = 6', '18', '2']]],
+  ['Two-step equations', [['2x + 3 = 11', '4', '7'], ['5x − 4 = 21', '5', '3.4'], ['x / 2 + 1 = 6', '10', '2.5']]],
+  ['Area of a triangle', [['Base 6, height 4', '12', '24'], ['Base 10, height 3', '15', '30'], ['Base 5, height 8', '20', '40']]],
+  ['Read a line graph', [['Speed at 2 pm', '40', '35'], ['Fastest hour', '3 pm', '5 pm'], ['Distance by 4 pm', '110', '60']]]];
+const LEVEL = ['Not tried', 'Still learning', 'Reached'];
+const seed = (i, g) => Math.abs(Math.sin((i + 3) * 17.13 + g * 5.71) * 9973.7) % 1, HARD = [.18, .3, .22, .5, .1, .68, .35, .15];
+let lv = CLASS.map((n, i) => GOALS.map((g, k) => { const r = seed(i, k); return r < HARD[k] * .28 ? 0 : r < HARD[k] ? 1 : 2; }));
+lv[CLASS.indexOf('Noah Lindqvist')] = [1, 1, 2, 1, 2, 1, 2, 2];
+if (ui.state === 'new-goal') lv.forEach((r) => { r[7] = 0; });
+if (ui.state === 'all-reached') lv = lv.map((r) => r.map(() => 2));
+const proof = lv.map((r) => [...r]); // what the work showed: a level set by hand does not change it
+let order = 'name', sel = null, picked = null, at = [0, 0];
+const icon = (v) => `<svg class="lv" viewBox="0 0 18 18" aria-hidden="true">${v === 2 ? '<circle class="full" cx="9" cy="9" r="8"/><path class="tick" d="M5.5 9.3l2.4 2.4 4.6-5"/>' : v === 1 ? '<circle class="ring" cx="9" cy="9" r="7"/><path class="half" d="M9 2a7 7 0 0 1 0 14z"/>' : '<path class="dash" d="M6 9h6"/>'}</svg>`;
+const count = (g) => lv.filter((r) => r[g] === 2).length, sum = (i) => lv[i].filter((x) => x === 2).length;
+const ids = () => { const a = CLASS.map((n, i) => i); if (picked !== null) return a.sort((x, y) => lv[x][picked] - lv[y][picked] || x - y); return order === 'few' ? a.sort((x, y) => sum(x) - sum(y) || x - y) : a; };
+const low = () => GOALS.map((g, k) => k).filter((k) => lv.some((r) => r[k])).sort((a, b) => count(a) - count(b))[0];
+function work(i, g) {
+  const v = lv[i][g], had = proof[i][g], q = GOALS[g][1], wrong = had === 2 ? [] : [[0, 2], [1, 2], [0, 1]][(i + g) % 3], ok = 3 - wrong.length;
+  return `<div class="work"><div class="ui-row" style="align-items:flex-start"><div style="flex:1;min-width:0"><h2 class="h2">${esc(CLASS[i])}</h2><p>${GOALS[g][0]}</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-shut aria-label="Close">${ui.icon('x')}</button></div>
+  ${had ? `<div><p class="quiet" style="margin-bottom:var(--sp-2)">Short quiz, 4 December: ${ok} of 3 right</p><ul class="sheet">${q.map(([t, r, w], n) => wrong.includes(n) ? `<li><span>${t}</span><b class="bad num">${w}</b><small class="quiet">Wrong. Right is ${r}</small></li>` : `<li><span>${t}</span><b class="num">${r}</b></li>`).join('')}</ul></div>` : '<p class="quiet">No work on this goal yet.</p>'}
+  <fieldset class="ui-choices"><legend>Level</legend>${LEVEL.map((l, n) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="lvl" value="${n}" ${n === v ? 'checked' : ''}><span>${l}</span></label>`).join('')}</fieldset></div>`;
+}
+function head() {
+  const g = picked ?? low(), n = 24 - count(g), done = !n;
+  $('h').textContent = picked === null ? done ? 'All 24 have reached every goal' : `${GOALS[g][0]} is the weakest goal: ${count(g)} of 24 reached it` : `${GOALS[g][0]}: ${count(g)} of 24 reached it`;
+  $('group').hidden = done; $('group').textContent = `Make a group of ${n}`; $('group').dataset.g = g;
+}
+function draw() {
+  head(); const worst = low(), list = ids();
+  $('hd').innerHTML = `<th scope="col"><span class="ui-sr">Student</span></th>${GOALS.map(([t], k) => `<th scope="col"><button class="goal ${k === worst && count(k) < 24 ? 'is-low' : ''}" data-goal="${k}" aria-pressed="${picked === k}" aria-label="${t}, ${count(k)} of 24 reached. Put who has not first">${t}<b>${count(k)}</b></button></th>`).join('')}<th scope="col" class="quiet">Of 8</th>`;
+  $('rows').innerHTML = list.map((i, r) => `<tr><th scope="row">${esc(CLASS[i])}</th>${lv[i].map((v, k) => `<td><button class="cell" data-i="${i}" data-g="${k}" data-r="${r}" tabindex="${at[0] === r && at[1] === k ? 0 : -1}" aria-pressed="${!!sel && sel[0] === i && sel[1] === k}" aria-label="${esc(CLASS[i])}, ${GOALS[k][0]}: ${LEVEL[v]}">${icon(v)}</button></td>`).join('')}<td class="num">${sum(i)}</td></tr>`).join('');
+  const g = picked ?? worst; $('goal').innerHTML = GOALS.map(([t], k) => `<option value="${k}" ${k === g ? 'selected' : ''}>${t}, ${count(k)} of 24</option>`).join('');
+  $('lists').innerHTML = [1, 0, 2].map((v) => { const who = CLASS.map((n, i) => i).filter((i) => lv[i][g] === v); return who.length ? `<section style="margin-bottom:var(--sp-5)"><h2 class="h2" style="padding-bottom:6px">${LEVEL[v]} <span class="quiet">${who.length}</span></h2>${who.map((i) => `<button class="pick" data-i="${i}" data-g="${g}">${icon(v)}<span>${esc(CLASS[i])}</span>${ui.icon('chevron-right', 'sm')}</button>`).join('')}</section>` : ''; }).join('');
+  $('split').classList.toggle('is-open', !!sel); $('side').hidden = !sel; if (sel) $('side').innerHTML = work(...sel);
+}
+const small = () => matchMedia('(max-width: 1160px)').matches;
+function show(i, g, focus) { if (small()) { $('dlg-b').innerHTML = work(i, g); sheet = [i, g]; ui.open('dlg'); return; } sel = [i, g]; at = [ids().indexOf(i), g]; draw(); if (focus) cell(at).focus(); }
+let sheet = null; const cell = ([r, k]) => $('rows').children[r].children[k + 1].firstElementChild;
+document.addEventListener('click', (e) => {
+  const c = e.target.closest('[data-i]'), g = e.target.closest('[data-goal]');
+  if (c) show(Number(c.dataset.i), Number(c.dataset.g), true);
+  if (g) { const k = Number(g.dataset.goal); picked = picked === k ? null : k; at = [0, k]; draw(); document.querySelector(`[data-goal="${k}"]`).focus(); }
+  if (e.target.closest('[data-shut]')) { if ($('dlg').open) ui.close('dlg'); else { sel = null; draw(); cell(at).focus(); } }
+  if (e.target.closest('#group')) { const k = Number($('group').dataset.g), who = CLASS.map((n, i) => i).filter((i) => lv[i][k] < 2); $('gd-t').textContent = GOALS[k][0]; $('gd-b').innerHTML = `<legend class="ui-sr">Students in the group</legend>${who.map((i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" checked value="${i}"><span>${esc(CLASS[i])}</span></label>`).join('')}`; many(); ui.open('gd', $('group')); }
+});
+const many = () => { const n = $('gd-b').querySelectorAll(':checked').length; $('gd-go').textContent = `Make a group of ${n}`; $('gd-go').disabled = !n; };
+$('gd-b').addEventListener('change', many);
+$('gd').addEventListener('close', () => { if ($('gd').returnValue === 'make') ui.toast(`Group “${$('gd-t').textContent}” made with ${$('gd-b').querySelectorAll(':checked').length} students`, { action: 'Undo', onAction() {} }); $('gd').returnValue = ''; });
+document.addEventListener('change', (e) => { if (e.target.name !== 'lvl') return; const [i, g] = $('dlg').open ? sheet : sel, was = lv[i][g], v = Number(e.target.value), inSheet = $('dlg').open; const set = (x) => { lv[i][g] = x; if (inSheet && $('dlg').open) $('dlg-b').innerHTML = work(i, g); draw(); }; set(v); at = [ids().indexOf(i), g]; const again = (inSheet ? $('dlg-b') : $('side')).querySelector(`[name=lvl][value="${v}"]`); if (again) again.focus(); ui.toast(`${CLASS[i]}: ${LEVEL[v].toLowerCase()}`, { action: 'Undo', at: inSheet ? 'top center' : undefined, onAction() { set(was); } }); });
+$('grid').addEventListener('keydown', (e) => {
+  const c = e.target.closest('.cell'); if (!c) return; let [r, k] = [Number(c.dataset.r), Number(c.dataset.g)];
+  const m = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+  if (e.key === 'Home') k = 0; else if (e.key === 'End') k = 7; else if (m) { r += m[0]; k += m[1]; } else if (e.key === 'Escape' && sel) { sel = null; draw(); cell([r, k]).focus(); return; } else return;
+  e.preventDefault(); r = Math.max(0, Math.min(23, r)); k = Math.max(0, Math.min(7, k)); at = [r, k];
+  if (sel) { sel = [ids()[r], k]; draw(); } else { c.tabIndex = -1; cell(at).tabIndex = 0; } cell(at).focus();
+});
+$('order').addEventListener('ui:change', (e) => { order = e.detail.value; picked = null; draw(); });
+$('goal').addEventListener('change', () => { picked = Number($('goal').value); draw(); });
+$('key').innerHTML = [2, 1, 0].map((v) => `<span>${icon(v)}${LEVEL[v]}</span>`).join('');
+if (ui.state === 'one-goal') picked = 5;
+draw();
+if (ui.state === 'work') queueMicrotask(() => show(CLASS.indexOf('Noah Lindqvist'), 5));
+</script>
+</body>
+</html>

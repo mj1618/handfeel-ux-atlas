@@ -83,3 +83,4 @@ Rebuild it with the product's own components. Not tested yet.
 
 - [Playback speed control](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players/playback-speed.md): Set the speed with buttons or a slider, skip the silence, and it is remembered for each show.
 - [Audio player with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
+- Alternative to [Shuffle and repeat buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/play-queue/shuffle-repeat.md) in Play queue: what plays next: Two buttons beside play. One mixes the order, the other repeats the list or the song.

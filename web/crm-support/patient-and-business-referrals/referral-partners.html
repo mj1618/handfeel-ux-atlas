@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referral partners</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } h1:focus, h2:focus { outline: 0; }
+.ui-page { max-width: 1040px; margin-inline: auto; width: 100%; } .row, .hdr { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr) 132px 16px; gap: 24px; align-items: center; } .row > .ui-icon { color: var(--text-muted); } .hdr { color: var(--text-muted); font-size: var(--fs-13); padding: 0 12px 8px; border-bottom: 1px solid var(--line-press); } .hdr .mid { display: grid; grid-template-columns: 1fr 1fr; } .hdr .mid span:first-child { text-align: right; padding-right: 12px; } .hdr .mid span:last-child { padding-left: 12px; }
+.row { width: 100%; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; padding: 14px 12px; min-height: 68px; } .row:hover { background: var(--wash-1); } .row b { font-weight: var(--fw-strong); } .row .ui-two > span, .row .ui-two small { white-space: normal; }
+.bars { display: grid; grid-template-columns: 1fr 1fr; align-items: center; } .bars > span { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); min-width: 0; } .bars > span:first-child { justify-content: flex-end; border-right: 2px solid var(--line-press); min-height: 28px; } .bars i { height: 20px; width: calc(var(--n) / var(--m) * (100% - 28px)); } .bars > span:first-child i { background: var(--c2); border-radius: var(--r-sm) 0 0 var(--r-sm); } .bars > span:last-child i { background: var(--c1); border-radius: 0 var(--r-sm) var(--r-sm) 0; margin-left: 0; }
+.last { font-size: var(--fs-13); color: var(--text-muted); } .body { display: grid; gap: 24px; align-content: start; } .body h3 { font-size: var(--fs-14); } .hist li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); } .hist .ui-two > span { white-space: normal; }
+@media (max-width: 700px) { .hdr { grid-template-columns: 1fr; padding-inline: 0; } .hdr > :not(.mid) { display: none; } .row { grid-template-columns: minmax(0, 1fr) 16px; gap: 8px; padding-inline: 0; } .row .bars, .row .last { grid-column: 1 / -1; } .row > .ui-icon { grid-area: 1 / 2; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">Referral partners</h1></div><p class="ui-pagehead__lead" id="lead" role="status"></p></header>
+<div id="full"><div class="ui-toolbar"><span class="ui-select"><select id="so" aria-label="Order"><option value="in">Most sent to us</option><option value="owe">Who we owe</option><option value="old">Quiet the longest</option></select></span><span class="ui-select"><select id="pe" aria-label="Period"><option value="1">Since 2023</option><option value="0">In 2026</option></select></span></div>
+<div style="margin-top:20px"><div class="hdr"><span>Partner</span><span class="mid"><span>We sent</span><span>They sent us</span></span><span>Last contact</span></div><ul id="lst"></ul></div></div><div id="no" hidden></div></main>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="one-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body body" id="one-b"></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, T = ui.date, NOW = T.iso(T.today());
+const day = (s, y = false) => T.text(T.fromIso(s), y), gap = (a, b = NOW) => Math.round((T.fromIso(b) - T.fromIso(a)) / 864e5), plus = (s, n) => T.iso(T.addDays(T.fromIso(s), n)), some = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+const H = { b: { in: [['Marsh and Sons Plumbing', 'Bookkeeping, two vans', 1], ['Harrow Street Ceramics', 'Tax return', 2], ['Duarte Dental', 'Tax return', 2]], out: [['Adeyemi Design', 'Loan for a studio', 1]] }, o: { in: [['Bellbird Primary School', 'Yearly accounts', 2], ['Lakeside Eye Specialists and Day Surgery', 'Payroll for 34 people', 2]], out: [['Whitlock Joinery', 'Contract with a supplier', 0], ['Wieczorek Motors', 'Selling the business', 2]] }, f: { in: [['Castellano Bakery', 'New company', 3]], out: [['Tran Family Trust', 'Retirement plan', 2]] }, t: { in: [], out: [['Osei Transport', 'Cover for three trucks', 0], ['Harrow Street Ceramics', 'Shop insurance', 3]] }, q: { in: [], out: [['Bellbird Primary School', 'New server', 2]] }, m: { in: [], out: [] } };
+const OUT = [['', 'No news yet'], ['--part', 'Talking'], ['--done', 'Became a client'], ['--stopped', 'Did not work out']];
+const DATA = () => [['b', 'Brightwater Home Loans', 'Mortgage broker', 'Hana Sorensen', [4, 15], '2026-12-18'], ['o', 'Okafor Legal', 'Law firm', 'Chidi Okafor', [11, 9], '2026-12-14'], ['f', 'Fern Street Financial Planning and Retirement Advice', 'Financial planner', 'Joel Abbott', [3, 2], '2026-07-11'], ['t', 'Tillman Insurance Brokers', 'Insurance broker', 'Meera Tillman', [9, 1], '2026-11-16'], ['q', 'Quill IT Services', 'IT company', 'Tom Quill', [6, 2], '2026-09-22'], ['m', 'Marsh Property Group', 'Estate agent', 'Lena Marsh', [2, 5], '2026-02-24']].map(([id, name, job, who, all, last]) => ({ id, name, job, who, n: [[H[id].out.length, H[id].in.length], all], last }));
+let rows = [], open = null; const per = () => +$('#pe').value, N = (r) => r.n[per()], owe = (r) => N(r)[1] - N(r)[0];
+const ago = (s) => { const d = gap(s); return d < 1 ? 'Today' : d < 14 ? `${some(d, 'day')} ago` : d < 60 ? `${Math.round(d / 7)} weeks ago` : `${Math.round(d / 30.4)} months ago`; };
+function draw() {
+  $('#full').hidden = !rows.length; $('#no').hidden = !!rows.length; $('#no').innerHTML = rows.length ? '' : '<div class="ui-empty"><i data-ui-art="people"></i><h3>No partners yet</h3><p>A partner appears here after the first referral, in either direction.</p><div class="ui-empty__actions"><a class="ui-btn ui-btn--primary" href="#add">Add referral</a></div></div>';
+  if (!rows.length) { $('#lead').textContent = ''; return; }
+  const m = Math.max(...rows.flatMap(N)), k = $('#so').value, l = [...rows].sort(k === 'in' ? (a, b) => N(b)[1] - N(a)[1] : k === 'owe' ? (a, b) => owe(b) - owe(a) : (a, b) => a.last < b.last ? -1 : 1);
+  const top = [...rows].sort((a, b) => owe(b) - owe(a))[0]; $('#lead').textContent = owe(top) > 2 ? `${top.name} sent ${N(top)[1]} and got ${N(top)[0]} back` : 'Giving and getting are about even';
+  $('#lst').innerHTML = l.map((r) => `<li><button class="row" data-id="${r.id}"><span class="ui-two"><span><b>${E(r.name)}</b></span><small>${r.job}</small></span><span class="bars" style="--m:${m}"><span><span class="ui-sr">We sent </span>${N(r)[0]}<i style="--n:${N(r)[0]}"></i></span><span><i style="--n:${N(r)[1]}"></i>${N(r)[1]}<span class="ui-sr"> they sent us</span></span></span><span class="last">${gap(r.last) > 180 ? `<span class="ui-badge ui-badge--warn">${ago(r.last)}</span>` : ago(r.last)}</span>${ui.icon('chevron-right', 'sm')}</button></li>`).join('');
+}
+function card() {
+  const r = open, [g, t] = N(r), list = (k, n) => `<ul class="hist">${H[r.id][k].map(([c, need, o]) => `<li><span class="ui-two"><span>${E(c)}</span><small>${need}</small></span><span class="ui-status ${OUT[o][0] ? 'ui-status' + OUT[o][0] : ''}">${OUT[o][1]}</span></li>`).join('')}${n > H[r.id][k].length ? `<li><a class="ui-link" href="#all">${n - H[r.id][k].length} before 2026</a></li>` : ''}</ul>`;
+  $('#one-t').textContent = r.name; $('#one-b').innerHTML = `<div class="ui-spread"><span class="ui-two"><span>${r.who}</span><small>Last contact: ${ago(r.last).toLowerCase()}</small></span><button class="ui-btn" id="call"><i data-ui-icon="phone"></i>Note a call</button></div>${owe(r) > 2 ? `<p>They sent ${t}, you sent ${g}. Who among your clients could use a ${r.job.toLowerCase()}?</p>` : ''}<a class="ui-btn ui-btn--primary" href="#send" style="justify-self:start">Send them a client</a>
+  <section><h3>They sent us ${t}</h3>${t ? list('in', t) : '<p class="ui-muted">Nobody yet</p>'}</section><section><h3>We sent ${g}</h3>${g ? list('out', g) : '<p class="ui-muted">Nobody yet</p>'}</section>`;
+}
+$('#lst').onclick = (e) => { const b = e.target.closest('.row'); if (!b) return; open = rows.find((r) => r.id === b.dataset.id); card(); ui.open('one', b); };
+$('#one-b').addEventListener('click', (e) => { if (!e.target.closest('#call')) return; const r = open, was = r.last; r.last = NOW; draw(); card(); $('#call').focus(); ui.toast(`Call with ${r.who} noted`, { action: 'Undo', onAction() { r.last = was; draw(); if ($('#one').open) card(); } }); });
+$('#so').onchange = draw; $('#pe').onchange = draw;
+document.addEventListener('ui:state', () => { const s = ui.state; rows = s === 'empty' ? [] : DATA(); $('#so').value = s === 'who-we-owe' ? 'owe' : s === 'quiet' ? 'old' : 'in'; draw(); });
+</script>
+</body>
+</html>

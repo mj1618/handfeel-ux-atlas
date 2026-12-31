@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warning that an investment does not suit you</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+main { max-width: 920px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); box-sizing: border-box; }
+main > *, .two > * { min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; margin-top: var(--sp-6); }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.lead { color: var(--text-muted); margin-top: 4px; max-width: 62ch; text-wrap: pretty; }
+.foot { margin-top: var(--sp-8); }
+.gap { display: grid; gap: var(--sp-4); } .gap > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.done { display: grid; gap: var(--sp-3); justify-items: start; max-width: 560px; } .done > .ui-icon { width: 32px; height: 32px; color: var(--good); }
+.num { font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 760px) { main { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .two { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.mix { display: grid; gap: var(--sp-2); } .mix .ui-shares { height: 16px; }
+.figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-6); } .figs dt { color: var(--text-muted); }
+/* ---- this option ---- */
+main { max-width: 640px; }
+.w { display: grid; gap: var(--sp-6); } .w > * { min-width: 0; } .w__i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: color-mix(in oklab, var(--warn) 16%, var(--surface)); color: var(--warn); }
+.w h1 { font-size: 28px; line-height: 36px; } .hit { font-size: var(--fs-20); line-height: 28px; text-wrap: balance; } .hit b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.vs { width: 100%; border-collapse: collapse; } .vs :is(th, td) { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: var(--fw-regular); width: 50%; } .vs thead th { font-size: var(--fs-13); color: var(--text-muted); padding-block: 0 6px; }
+.still { display: grid; gap: var(--sp-4); padding-top: var(--sp-6); border-top: 1px solid var(--line); }
+@media (max-width: 760px) { .w h1 { font-size: 24px; line-height: 31px; } .hit { font-size: 18px; line-height: 26px; } .w .acts { display: grid; } }
+</style>
+</head>
+<body>
+<main id="m"></main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), D = ui.date, st = ui.state, esc = ui.escape;
+const M = (n) => ui.money(Math.round(n)).replace('.00', ''), PM = (n) => (n > 0 ? '+' : '') + M(n);
+const SUM = 20000;
+/* shares, bonds, cash in percent; an average year and a bad year in percent; years with a loss in 20; years to keep it; yearly cost */
+const MIX = [null, ['Very calm', 15, 45, 40, 3.4, -4, 1, 2], ['Calm', 30, 50, 20, 4.1, -9, 2, 3], ['Moderate', 45, 45, 10, 4.8, -14, 3, 4], ['Balanced', 60, 35, 5, 5.5, -20, 4, 5], ['Growth', 75, 22, 3, 6.1, -26, 5, 7], ['High growth', 88, 10, 2, 6.6, -32, 6, 9], ['All shares', 100, 0, 0, 7, -38, 6, 10]]
+  .map((m) => m && ({ name: m[0], parts: [['Shares', m[1], 's1'], ['Bonds', m[2], 's2'], ['Cash', m[3], 's0']].filter((p) => p[1]), avg: m[4], bad: m[5], lose: m[6], keep: m[7] }));
+const bar = (l) => `<div class="ui-shares" role="img" aria-label="${MIX[l].parts.map((p) => `${p[0]} ${p[1]}%`).join(', ')}">${MIX[l].parts.map((p) => `<span class="ui-${p[2]}" style="--v:${p[1]}"></span>`).join('')}</div>`;
+const legend = (l) => `<ul class="ui-legend">${MIX[l].parts.map((p) => `<li class="ui-${p[2]}">${p[0]} <b>${p[1]}%</b></li>`).join('')}</ul>`;
+/* the page after an answer: what happened, and one way on */
+function finish(icon, title, text, more) { $('m').innerHTML = `<div class="done" id="ok">${ui.icon(icon)}<h1 class="h1" tabindex="-1" id="ok-t">${title}</h1><p>${text}</p>${more || ''}</div>`; $('ok-t').focus(); ui.settle($('ok')); }
+/* ---- this option ---- */
+const TILL = 'Tuesday 29 December, 2:10 pm';
+const why = '<table class="vs"><thead><tr><th scope="col">You told us</th><th scope="col">This fund</th></tr></thead><tbody><tr><td>You would sell after losing a quarter</td><td>Lost three quarters in its worst year</td></tr><tr><td>You need the money in 3 to 5 years</td><td>Made to be held for days</td></tr><tr><td>You have never bought one</td><td>For people who trade every week</td></tr></tbody></table>';
+const top_ = (t) => `<div class="gap" style="gap:12px"><span class="w__i">${ui.icon('alert')}</span><h1 class="h1" tabindex="-1" id="t">${t}</h1><p class="hit">In a bad year, your <b>$5,000</b> could become <b>$1,250</b>.</p></div>`;
+const foot = '<p class="quiet">Example fund and figures, not financial advice.</p>';
+function warn(by) { $('m').innerHTML = `<div class="w" id="w">${top_('This fund does not suit you')}${why}<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="no">See funds that suit me</button><button class="ui-btn ui-btn--ghost ui-btn--lg" id="yes">I still want this one</button></div>${foot}</div>`; if (by) { $('t').focus(); ui.settle($('w')); }
+  $('no').addEventListener('click', () => finish('check-circle', 'You did not buy the double-move fund', 'Your $5,000 is still in your account. Here come the funds that fit your answers.', '<button class="ui-btn" id="re">Back</button>') || $('re').addEventListener('click', () => warn(true))); $('yes').addEventListener('click', () => still(true)); }
+function still(by, miss) { $('m').innerHTML = `<div class="w" id="w">${top_('We advise against it')}<form class="still" id="f" novalidate><div class="ui-field"><label class="ui-label" for="why">Why do you want it all the same?</label><textarea class="ui-textarea" id="why" rows="3" aria-describedby="why-e"></textarea><p class="ui-error" id="why-e" hidden>Write a few words, so that you can read them again tomorrow</p></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="ok" aria-describedby="ok-e"><span>I can afford to lose the whole $5,000</span></label><p class="ui-error" id="ok-e" hidden>Tick this if it is true. If not, this fund is not for you.</p>
+    <p>You can buy it from ${TILL}. We will not take any money before you come back.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="bk">Leave it</button><button class="ui-btn ui-btn--lg">Ask me again tomorrow</button></div></form>${foot}</div>`;
+  if (by) { $('t').focus(); ui.settle($('w')); } $('bk').addEventListener('click', () => warn(true));
+  const bad = (id, b) => { $(`${id}-e`).hidden = !b; if (b) $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid'); return b; };
+  const check = () => { const a = bad('why', $('why').value.trim().length < 5), b = bad('ok', !$('ok').checked); return a ? $('why') : b ? $('ok') : null; };
+  $('why').addEventListener('input', () => { if ($('why').value.trim().length >= 5) bad('why', false); }); $('ok').addEventListener('change', () => bad('ok', false));
+  $('f').addEventListener('submit', (e) => { e.preventDefault(); const b = check(); if (b) return b.focus(); wait($('why').value.trim(), true); }); if (miss) check(); }
+function wait(text, by) { $('m').innerHTML = `<div class="w" id="w"><div><h1 class="h1" tabindex="-1" id="t">You have a day to think about it</h1><p class="lead">You can buy the fund from ${TILL}. We send you one email then. If you do nothing, nothing happens.</p></div><div><p class="quiet">You wrote</p><p>${esc(text)}</p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="no">Drop it now</button></div>${foot}</div>`; if (by) { $('t').focus(); ui.settle($('w')); } $('no').addEventListener('click', () => finish('check-circle', 'Dropped', 'You will not hear about this fund again. Your $5,000 is still in your account.')); }
+function closed() { $('m').innerHTML = `<div class="w" id="w"><div><h1 class="h1" tabindex="-1" id="t">We cannot sell you this fund</h1><p class="lead">You told us that this $5,000 is nearly all your savings. For this fund that rules it out, with no way round.</p></div>${why}<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="no">See funds that suit me</button><button class="ui-btn ui-btn--lg" id="up">My savings have changed</button></div>${foot}</div>`; $('no').addEventListener('click', () => ui.toast('The list of funds that fit opens here')); $('up').addEventListener('click', () => ui.toast('Your answers open here, to change them')); }
+const W = 'I follow this market every day and only want to hold it for a week.';
+({ 'still-want-it': () => still(false), 'waiting': () => wait(W), 'not-allowed': closed }[st] || warn)();
+</script>
+</body>
+</html>

@@ -87,6 +87,7 @@ The form first, then the dates below it. The bar at the bottom says when the fir
 - [Full-page invoice form](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/full-page-form.md): Fill in customer, dates and a wide table of lines on one page, then review and send.
 - Alternative to [Recurrence editor with date preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/repeats-as-dates.md) in Event forms and repeats: Set how often it repeats and see every real date beside it. Fix the odd one right there.
 - Alternative to [Payment terms in parts](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/terms-in-parts.md): Say how much is due when, such as 30% now and the rest in 30 days, and see dates and sums.
+- Alternative to [Recurring journal schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/recurring-journals/recurring-journal-schedule.md) in Repeating and spread journal entries: Set how often a journal repeats, when it ends, and whether it posts by itself. See the dates.
 
 ## Tested by agents, not by people
 

@@ -78,3 +78,4 @@ The answer comes first, the fields below it. Before the first question the field
 
 - [Batch eligibility check](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/batch-eligibility-check.md): All of tomorrow’s patients are checked overnight. The few with a problem stand on top.
 - [New patient form at the front desk](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/front-desk-registration.md) in Patient registration and requests: One page with everything, and a list of what is needed now and what can follow.
+- Alternative to [Accepted insurance](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-plan-choice/accepted-insurance.md) in Choosing a health plan and benefits: Type the plan on your card and read yes, no, or which doctor takes it.

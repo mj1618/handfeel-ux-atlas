@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal page and timeline</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { height: 100dvh; display: grid; grid-template-columns: 340px minmax(0, 1fr); overflow: hidden; }
+  .side { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); background: var(--surface); }
+  .side__top { display: flex; align-items: center; gap: 8px; padding: 16px 16px 12px 24px; } .side__top h1 { margin: 0 auto 0 0; font-size: var(--fs-20); }
+  .find { padding: 0 16px 8px; }
+  .days { overflow: auto; flex: 1; padding: 0 8px 88px; } .days h2 { position: sticky; top: 0; z-index: 1; margin: 0; padding: 12px 16px 6px; font-size: var(--fs-13); font-weight: var(--fw-strong); color: var(--text-muted); background: var(--surface); }
+  .day { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; min-height: 68px; padding: 8px 12px 8px 16px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .day:hover { background: var(--wash-1); } .day[aria-current] { background: var(--wash-accent); }
+  .day__n { text-align: center; line-height: 1.15; } .day__n b { display: block; font-size: var(--fs-20); font-variant-numeric: tabular-nums; } .day__n small { font-size: var(--fs-12); color: var(--text-muted); }
+  .day__t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--fs-14); line-height: 1.4; } .day[data-new] .day__t { font-weight: var(--fw-strong); }
+  .day img { width: 44px; height: 44px; object-fit: cover; border-radius: var(--r-sm); display: block; }
+  .page { min-width: 0; overflow: auto; display: flex; flex-direction: column; background: var(--surface); }
+  .bar { display: flex; align-items: center; gap: 4px; padding: 12px 24px; min-height: 60px; } .bar .ui-small { margin-right: auto; } #back { display: none; }
+  .sheet { flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: 24px 32px 48px; display: flex; flex-direction: column; }
+  .sheet h2 { margin: 0 0 4px; font-size: var(--fs-32); line-height: 1.2; letter-spacing: -.01em; }
+  .sheet textarea { width: 100%; margin: 20px 0 0; padding: 0; border: 0; outline: 0; resize: none; overflow: hidden; background: none; color: var(--text); font: inherit; font-size: 18px; line-height: 1.65; min-height: 150px; caret-color: var(--accent); }
+  .sheet textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .shots { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; } .shots li { position: relative; flex: 1 1 150px; max-width: 320px; } .shots img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-md); display: block; }
+  .shots button { position: absolute; top: 8px; right: 8px; background: var(--surface-float); }
+  .start { margin-top: 32px; border-top: 1px solid var(--line); padding-top: 16px; } .start h3 { margin: 0 0 4px; font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-medium); }
+  .start .ui-list__row img { width: 40px; height: 40px; object-fit: cover; border-radius: var(--r-sm); } .start button.ui-list__row { width: 100%; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  @media (max-width: 860px) { body { display: block; } .side, .page { height: 100dvh; border: 0; } .page { display: none; } body.is-page .side { display: none; } body.is-page .page { display: flex; } #back { display: inline-flex; } .bar { padding: 8px; } .bar .ui-small { flex: 1; } .sheet { padding: 8px 20px 40px; } .sheet h2 { font-size: 26px; } .side__top { padding-left: 20px; } }
+</style>
+</head>
+<body>
+<aside class="side" aria-label="Entries">
+  <div class="side__top"><h1>Journal</h1><button class="ui-btn ui-btn--ghost ui-btn--icon" id="seek" aria-label="Find in the journal" aria-expanded="false"><i data-ui-icon="search"></i></button><button class="ui-btn ui-btn--primary" id="new" data-ui-key="n"><i data-ui-icon="edit"></i>Write</button></div>
+  <div class="find" id="find" hidden><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find in the journal" placeholder="A word or a place"></div></div>
+  <div class="days" id="days"></div>
+</aside>
+<main class="page" id="page">
+  <div class="bar"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="back" aria-label="All entries"><i data-ui-icon="arrow-left"></i></button><span class="ui-small ui-muted" id="saved" role="status"></span>
+    <button class="ui-btn ui-btn--ghost" id="photo"><i data-ui-icon="image"></i>Add photo</button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="m-del" data-ui-tip="Delete entry"><i data-ui-icon="trash"></i></button></div>
+  <article class="sheet"><h2 id="date"></h2><div class="ui-muted" id="place"></div>
+    <textarea id="text" aria-labelledby="date" placeholder="What happened today?"></textarea>
+    <ul class="shots" id="shots" aria-label="Photos"></ul>
+    <section class="start" id="start" aria-label="Start from your day"><h3>Or start with something from today</h3><ul class="ui-list ui-list--flush" id="starts"></ul></section></article>
+</main>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<script>
+(() => {
+    /* Drawn pictures, so the page needs no files. pic(kind, options, seed) gives an <img> source. */
+  const pic = (() => {
+    const c = (h, s, l, a = 1) => 'hsl(' + h + ' ' + s + '% ' + l + '% / ' + a + ')';
+    let defs, n;
+    const grad = (list, x = 0) => { const id = 'g' + ++n; defs += `<linearGradient id="${id}" x2="${x}" y2="${1 - x}">${list.map((v, i) => `<stop offset="${i / (list.length - 1)}" stop-color="${v}"/>`).join('')}</linearGradient>`; return `url(#${id})`; };
+    const glow = (a, b) => { const id = 'g' + ++n; defs += `<radialGradient id="${id}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`; return `url(#${id})`; };
+    const R = (x, y, w, h, f, r = 0, m = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${m}/>`;
+    const E = (x, y, a, b, f, m = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${m}/>`;
+    const P = (d, f, m = '') => `<path d="${d}" fill="${f}" ${m}/>`;
+    const L = (d, s, w = 3) => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const G = (x, y, s, b, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${b}</g>`;
+    const many = (k, f) => Array.from({ length: k }, (_, i) => f(i)).join('');
+    const rnd = (seed) => { let a = seed * 7919 + 13; return () => (a = (a * 16807) % 2147483647) / 2147483647; };
+    const sky = (h = 205) => R(0, 0, 480, 360, grad([c(h, 62, 62), c(h - 4, 62, 80), c(38, 70, 92)]));
+    const cloud = (x, y, s) => G(x, y, s, E(0, 0, 60, 12, c(0, 0, 100, .85)) + E(-18, -9, 28, 15, c(0, 0, 100, .85)) + E(18, -7, 32, 13, c(0, 0, 100, .85)));
+    const pine = (x, y, s, h = 150, l = 24) => G(x, y, s, R(-4, -10, 8, 14, c(24, 30, 24)) + P('M0 -110 L26 -58 H14 L34 -8 H-34 L-14 -58 H-26Z', c(h, 30, l)));
+    const dog = (x, y, s, t = [28, 52, 46]) => G(x, y, s, P('M-70 170 C-78 90 -46 56 0 56 C46 56 78 90 70 170Z', grad([col(t, 4), col(t, -8)])) + P('M-24 170 C-28 110 -16 84 0 84 C16 84 28 110 24 170Z', col([38, 50, 86])) + E(0, 0, 52, 50, grad([col(t, 7), col(t, -2)])) + P('M-40 -34 C-78 -44 -86 10 -66 42 C-50 46 -44 6 -34 -20Z', col(t, -14)) + P('M40 -34 C78 -44 86 10 66 42 C50 46 44 6 34 -20Z', col(t, -14)) + P('M0 -50 C10 -20 16 0 30 14 C34 48 -34 48 -30 14 C-16 0 -10 -20 0 -50Z', col([38, 50, 88])) + E(-20, -6, 6, 7, c(20, 30, 10)) + E(20, -6, 6, 7, c(20, 30, 10)) + E(-18, -8, 2, 2, c(0, 0, 100)) + E(22, -8, 2, 2, c(0, 0, 100)) + E(0, 14, 11, 8, c(20, 20, 12)) + P('M-9 32 H9 C10 58 -10 58 -9 32Z', c(354, 62, 66)) + L('M0 22 V30 M-16 28 Q-6 36 0 30 Q6 36 16 28', c(20, 24, 18), 3) + R(-40, 52, 80, 11, c(200, 60, 42), 5) + E(0, 68, 8, 8, c(46, 74, 58)));
+    const col = (t, by = 0) => c(t[0], t[1], Math.max(4, Math.min(97, t[2] + by)));
+    const scene = {
+      beach: (r, p) => sky(204) + cloud(120 + r() * 160, 54, .9) + cloud(380, 84, .6) + E(70 + r() * 340, 60, 24, 24, c(46, 100, 90)) + R(0, 150, 480, 80, grad([c(198, 58, 44), c(184, 52, 58)])) + P('M330 152 C360 118 420 112 480 122 V152Z', c(150, 20, 44)) + P('M0 222 C90 204 170 236 260 220 C350 206 420 226 480 214 V360 H0Z', grad([c(38, 58, 84), c(34, 48, 72)])) + L('M0 221 C90 203 170 235 260 219 C350 205 420 225 480 213', c(0, 0, 100, .9), 7) + (p.umbrella ? G(360, 300, 1, L('M0 0 L-16 -120', c(36, 20, 92), 5) + P('M-86 -98 C-70 -166 40 -170 62 -116 C10 -134 -40 -130 -86 -98Z', c(8, 66, 58)) + P('M-44 -112 C-34 -146 -20 -152 -18 -152 C-8 -148 8 -134 14 -124 C-6 -128 -26 -122 -44 -112Z', c(40, 60, 94)) + R(-60, -6, 96, 12, c(200, 48, 58), 4)) : ''),
+      sunset: (r) => R(0, 0, 480, 360, grad([c(256, 34, 34), c(330, 48, 54), c(20, 86, 64), c(42, 94, 74)])) + E(180 + r() * 140, 212, 90, 90, glow(c(48, 100, 90, .95), c(40, 100, 70, 0))) + E(240, 206, 30, 30, c(48, 100, 90)) + R(0, 212, 480, 148, grad([c(24, 60, 48), c(262, 34, 24)])) + many(9, (i) => R(240 - 12 - i * 9 + r() * 20, 220 + i * 14, 34 + i * 12, 3, c(44, 96, 76, .75 - i * .06), 2)) + P('M0 212 V178 C40 168 90 186 130 212Z M480 212 V150 C430 156 390 186 346 212Z', c(262, 32, 20)),
+      lake: (r, p) => sky(208) + cloud(330, 50, .8) + P('M0 196 L90 92 L150 148 L236 48 L330 150 L388 104 L480 196Z', grad([c(214, 24, 64), c(210, 22, 46)])) + P('M236 48 L264 80 L244 90 L228 78 L206 86Z M90 92 L110 112 L92 116 L74 112Z', c(210, 30, 96)) + P('M0 176 C90 158 170 190 260 178 C360 164 420 184 480 172 V214 H0Z', c(150, 26, 30)) + R(0, 206, 480, 154, grad([c(200, 38, 52), c(204, 44, 32)])) + P('M150 206 L236 296 L330 206Z', c(210, 30, 66, .3)) + many(6, (i) => R(r() * 400, 224 + i * 20, 60 + r() * 60, 2, c(200, 50, 84, .4))) + pine(40, 232, .9) + pine(84, 226, .7) + pine(430, 236, 1.1) + (p.tent ? P('M0 300 C120 270 240 300 480 280 V360 H0Z', c(96, 26, 36)) + P('M140 330 L210 236 L290 330Z', c(30, 82, 58)) + P('M210 236 L290 330 H226Z', c(26, 70, 44)) + P('M206 248 L190 330 H222Z', c(26, 30, 22)) : ''),
+      forest: (r) => R(0, 0, 480, 360, grad([c(74, 46, 82), c(96, 32, 58), c(110, 28, 34)])) + many(9, (i) => R(i * 56 + r() * 20, 0, 10 + r() * 8, 250, c(100, 20, 46, .7))) + P('M0 230 C120 206 360 206 480 230 V360 H0Z', c(100, 30, 28)) + P('M206 360 C226 300 262 268 236 222 H254 C296 268 318 310 336 360Z', c(36, 40, 62)) + many(6, (i) => R([14, 78, 146, 338, 396, 446][i], 0, 22 + r() * 16, 270 + r() * 60, grad([c(26, 26, 18), c(26, 24, 32), c(26, 26, 16)], 1))) + many(16, () => E(r() * 480, r() * 80 - 10, 50, 26, c(104 + r() * 20, 36, 28 + r() * 16, .9))) + P('M250 0 L330 0 L220 360 H90Z', c(56, 90, 86, .16)),
+      city: (r) => R(0, 0, 480, 360, grad([c(232, 42, 14), c(250, 34, 30), c(320, 34, 42)])) + many(11, (i) => { const h = 110 + r() * 150, x = i * 45 - 8; return R(x, 290 - h, 42, h, c(232, 28, 14 + r() * 10)) + many(Math.floor(h / 17) - 1, (k) => many(3, (j) => (r() > .42 ? R(x + 6 + j * 11, 298 - h + k * 17, 6, 8, c(44, 92, 58 + r() * 20), 1) : ''))); }) + R(0, 286, 480, 74, grad([c(230, 34, 18), c(230, 40, 10)])) + many(18, () => R(r() * 480, 294 + r() * 56, 4, 14 + r() * 22, c([44, 340, 200][Math.floor(r() * 3)], 90, 66, .5), 2)),
+      dog: (r, p) => (p.beach ? scene.beach(r, {}) : R(0, 0, 480, 360, grad([c(88, 40, 72), c(100, 36, 46)])) + many(16, () => E(r() * 480, r() * 120, 30, 30, c(80 + r() * 40, 46, 70, .4)))) + dog(240, 176, 1.12),
+      cake: (r, p) => R(0, 0, 480, 360, grad([c(24, 34, 26), c(22, 36, 36)])) + many(9, (i) => E(30 + i * 54, 50 + r() * 70, 16, 16, c(40, 90, 70, .28))) + E(240, 150, 210, 130, glow(c(42, 100, 76, .5), c(42, 100, 60, 0))) + R(0, 292, 480, 68, c(28, 34, 58)) + E(240, 306, 164, 20, c(200, 14, 92)) + P('M116 214 V294 C116 316 364 316 364 294 V214Z', grad([c(20, 44, 42), c(18, 46, 30)], 1)) + P('M116 214 C116 186 364 186 364 214 V236 C350 258 336 230 318 246 C300 264 288 232 268 248 C248 264 236 232 216 246 C196 260 184 232 164 246 C146 258 132 236 116 238Z', c(346, 62, 86)) + E(240, 212, 122, 20, c(346, 70, 92)) + many(p.n || 7, (i) => { const x = 240 + (i - ((p.n || 7) - 1) / 2) * 26; return R(x - 3, 160, 6, 50, c([200, 46, 150][i % 3], 60, 62), 2) + E(x, 148, 13, 18, glow(c(46, 100, 76, .9), c(40, 100, 60, 0))) + P(`M${x} 136 q9 12 0 22 q-9 -10 0 -22Z`, c(46, 100, 68)); }),
+      food: (r, p) => R(0, 0, 480, 360, grad([c(26, 40, 40), c(24, 42, 32)], 1)) + many(6, (i) => L(`M0 ${30 + i * 62} H480`, c(24, 40, 26, .6), 2)) + E(244, 190, 150, 150, c(20, 30, 14, .35)) + E(240, 180, 150, 150, c(38, 20, 94)) + (p.pizza ? E(240, 180, 132, 132, c(32, 62, 52)) + E(240, 180, 116, 116, c(12, 72, 48)) + many(16, () => { const a = r() * 6.3, d = r() * 88; return E(240 + Math.cos(a) * d, 180 + Math.sin(a) * d, 18, 14, c(46, 70, 86)); }) + many(9, () => { const a = r() * 6.3, d = 20 + r() * 80; return P(`M${240 + Math.cos(a) * d} ${180 + Math.sin(a) * d} q14 -18 28 0 q-14 14 -28 0Z`, c(118, 44, 32)); }) + L('M240 48 V312 M126 114 L354 246 M354 114 L126 246', c(30, 50, 40, .6), 2.5) : E(240, 180, 118, 118, c(40, 40, 86)) + many(22, () => { const a = r() * 6.3, d = r() * 84; return E(240 + Math.cos(a) * d, 180 + Math.sin(a) * d, 12 + r() * 18, 10 + r() * 12, c([8, 92, 46, 120, 30][Math.floor(r() * 5)], 60, 40 + r() * 20)); })) + R(424, 70, 9, 220, c(210, 10, 78), 4),
+      coffee: () => R(0, 0, 480, 360, grad([c(32, 28, 74), c(30, 26, 62)], 1)) + E(250, 194, 142, 136, c(24, 30, 30, .28)) + E(240, 180, 140, 134, c(195, 24, 90)) + P('M322 160 C400 120 420 210 330 214Z', c(195, 24, 84)) + E(240, 180, 98, 94, c(195, 20, 97)) + E(240, 180, 86, 82, grad([c(24, 58, 36), c(22, 56, 26)])) + P('M240 236 C180 198 186 138 214 136 C230 136 238 148 240 158 C242 148 250 136 266 136 C294 138 300 198 240 236Z', c(34, 60, 86)) + R(40, 250, 120, 14, c(210, 10, 80), 7),
+      bike: () => R(0, 0, 480, 360, c(16, 38, 58)) + many(10, (i) => L(`M0 ${i * 28} H480`, c(16, 30, 68), 2) + many(9, (j) => L(`M${j * 60 + (i % 2) * 30} ${i * 28} v28`, c(16, 30, 68), 2))) + R(0, 280, 480, 80, c(40, 8, 62)) + [138, 344].map((x) => `<circle cx="${x}" cy="242" r="62" fill="none" stroke="${c(220, 10, 16)}" stroke-width="7"/>` + many(8, (i) => L(`M${x} 242 l${(Math.cos(i * .785) * 58).toFixed(1)} ${(Math.sin(i * .785) * 58).toFixed(1)}`, c(0, 0, 84), 1.4))).join('') + L('M138 242 L196 160 H306 L232 242 H138 M196 160 L232 242 M184 138 L196 160 M344 242 L300 138 H330', c(176, 62, 32), 8) + R(160, 128, 48, 11, c(24, 40, 24), 6) + E(232, 242, 12, 12, c(0, 0, 70)),
+      boat: (r) => sky(200) + cloud(100, 60, .9) + cloud(340, 96, .6) + R(0, 206, 480, 154, grad([c(200, 56, 42), c(208, 58, 26)])) + P('M0 206 C60 180 120 190 170 206Z', c(150, 20, 40)) + many(12, () => R(r() * 440, 220 + r() * 120, 40 + r() * 40, 2.4, c(195, 60, 80, .4), 1)) + G(280, 252, 1, P('M4 -30 L4 -190 L96 -34Z', c(40, 30, 98)) + P('M-6 -34 L-6 -164 L-70 -34Z', c(8, 68, 56)) + L('M0 0 V-198', c(28, 34, 30), 5) + P('M-90 -20 H104 C94 18 70 26 40 26 H-46 C-72 26 -84 8 -90 -20Z', c(0, 0, 98)) + P('M-86 -4 H98 L92 6 H-82Z', c(212, 54, 36))),
+      flowers: (r) => R(0, 0, 480, 360, grad([c(100, 34, 56), c(112, 36, 28)])) + many(40, () => L(`M${r() * 480} 360 q${r() * 30 - 15} -60 ${r() * 30 - 15} -140`, c(110 + r() * 20, 36, 34 + r() * 12), 4)) + many(15, () => { const x = r() * 460 + 10, y = 50 + r() * 260, s = .7 + r() * .8, h = [344, 46, 270, 18][Math.floor(r() * 4)]; return G(x, y, s, many(7, (k) => `<ellipse rx="10" ry="24" cy="-22" fill="${c(h, 70, 66)}" transform="rotate(${k * 51.4})"/>`) + E(0, 0, 11, 11, c(40, 80, 46))); }),
+      snow: (r, p) => R(0, 0, 480, 360, grad([c(212, 52, 66), c(206, 50, 88)])) + P('M0 210 L110 84 L190 170 L290 60 L480 220 V260 H0Z', c(212, 26, 80)) + P('M290 60 L330 94 L300 110 L282 96 L256 106Z M110 84 L134 110 L104 118 L88 108Z', c(0, 0, 100)) + P('M0 236 C120 196 260 246 480 206 V360 H0Z', grad([c(210, 40, 98), c(210, 34, 88)])) + pine(60, 262, 1, 170, 26) + pine(112, 252, .7, 170, 30) + pine(420, 256, 1.1, 170, 24) + (p.cabin === false ? '' : G(262, 262, 1, R(-50, -50, 100, 56, c(20, 44, 32)) + P('M-66 -46 L0 -96 L66 -46Z', c(0, 0, 100)) + R(-14, -30, 24, 36, c(20, 40, 18)) + R(20, -34, 20, 18, c(44, 96, 66)))) + many(40, () => E(r() * 480, r() * 360, 2.4, 2.4, c(0, 0, 100, .9))),
+    };
+    const made = {};
+    return (kind, o = {}, seed = 3) => made[kind + JSON.stringify(o) + seed] ??= (() => { defs = ''; n = 0; const b = scene[kind](rnd(seed), o); return 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="960" height="720"><defs>${defs}</defs>${b}</svg>`); })();
+  })();
+  /* One person's journal: day, place, what they wrote, pictures. Newest first. */
+  const D = ui.date, today = D.iso(D.today()), DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const at = (iso) => D.fromIso(iso), wday = (iso) => DAY[at(iso).getDay()], dnum = (iso) => +iso.slice(8), mon = (iso) => MONTH[iso.slice(5, 7) - 1], yr = (iso) => iso.slice(0, 4);
+  const full = (iso) => `${wday(iso)} ${dnum(iso)} ${mon(iso)}` + (yr(iso) === yr(today) ? '' : ' ' + yr(iso));
+  const ENTRIES = [
+    ['2026-12-27', 'Port Ellery', 'Theo swam past the second buoy for the first time and told everybody on the beach. We had chips on the wall and Biscuit stole two of them.\n\nI did not look at my phone until dinner.', [['beach', { umbrella: 1 }, 5], ['dog', { beach: 1 }, 7], ['sunset', {}, 9]]],
+    ['2026-12-25', 'Home', 'Eleven people around a table for eight, and it worked. Mum made the pudding and forgot the coin again. Amir washed every plate and would not let anybody help.', [['cake', { n: 3 }, 4], ['food', {}, 6]]],
+    ['2026-12-21', 'Home', 'Last day of work this year. I closed the laptop at four and walked home the long way, past the river.', []],
+    ['2026-12-12', 'Home', 'Theo is eight. He asked for pizza, a football and no singing. We sang.', [['cake', { n: 8 }, 3], ['food', { pizza: 1 }, 8]]],
+    ['2026-12-03', 'Harwick', 'Two days at the Harwick office. Good to see the whole team in one room. We fixed in an hour what had taken three weeks of emails.', [['city', {}, 5]]],
+    ['2026-11-21', 'Lake Merrin', 'It rained all night and the tent held. In the morning the lake was completely flat and we were the only people there.', [['lake', { tent: 1 }, 3], ['forest', {}, 4]]],
+    ['2026-11-08', 'Home', 'Planted the front bed with Mum. She named every flower in it and I have already forgotten half.', [['flowers', {}, 3]]],
+    ['2026-10-03', 'Harwick', 'Coffee with Jun, who is moving back in the spring. Two hours went by like ten minutes.', [['coffee', {}, 3]]],
+    ['2026-08-15', 'Home', 'The washing machine gave up in the middle of a wash. New one on Tuesday. Rode to the laundrette with a bag on each side of the bike.', [['bike', {}, 3]]],
+    ['2026-07-11', 'Falls Ridge', 'First snow for Theo. He said it was louder than he expected. Hot chocolate twice.', [['snow', {}, 3]]],
+    ['2026-04-18', 'Port Ellery', 'Out on the boat with Amir. No wind at all, so we drifted and talked, which was better.', [['boat', {}, 3]]],
+    ['2025-12-28', 'Lake Merrin', 'Theo learned to row, but only in circles. Amir read a whole book without a shirt on and is now two colours. Nobody asked what day it was.', [['lake', {}, 6], ['forest', {}, 9]]],
+    ['2024-12-28', 'Port Ellery', 'Mum came along for the first time since her hip. She walked to the end of the pier and back, and did not say a word about it.', [['sunset', {}, 4], ['boat', {}, 5]]],
+    ['2023-12-28', 'Home', 'Biscuit came home today. He is eleven weeks old, slept on my shoe and cried at two, at four and at five.', [['dog', {}, 3]]],
+    ['2022-12-28', 'Home', 'Too hot to cook. Cold rice and mangoes on the back step, all four of us in a row.', []],
+  ].map(([day, place, text, photos]) => ({ day, place, text, photos: photos.map(([k, o, s]) => ({ src: pic(k, o, s), alt: ({ beach: 'The beach with an umbrella', dog: 'Biscuit the dog', sunset: 'Sunset over the sea', cake: 'A cake with candles', food: 'Food on the table', city: 'The city at night', lake: 'The lake and the mountains', forest: 'A path in the forest', flowers: 'Flowers in the garden', coffee: 'A cup of coffee', bike: 'A bicycle at a wall', snow: 'A cabin in the snow', boat: 'A sailing boat' })[k] })) }));
+  const $ = (id) => document.getElementById(id), esc = ui.escape, by = (iso) => ENTRIES.find((e) => e.day === iso);
+  const img = (p, more = '') => `<img src="${p.src}" alt="${p.alt}" draggable="false" ${more}>`;
+  let list = [...ENTRIES], open = today, timer, offline = false;
+  const draft = { day: today, place: 'Port Ellery', text: '', photos: [], isNew: 1 };
+  const START = [['image', '3 photos from the pier', 'Taken between 10:12 and 11:40 am', (e) => { e.photos = [{ src: pic('boat', {}, 8), alt: 'A sailing boat' }, { src: pic('beach', {}, 11), alt: 'The beach' }, { src: pic('food', {}, 12), alt: 'Lunch' }]; }, () => pic('boat', {}, 8)], ['map-pin', 'A walk of 5.2 km', 'Port Ellery to the lighthouse, 1 hr 20', (e) => { e.text += (e.text ? '\n\n' : '') + 'We walked to the lighthouse. '; }], ['calendar', 'Lunch with Jun', '12:30 pm, from your calendar', (e) => { e.text += (e.text ? '\n\n' : '') + 'Lunch with Jun. '; }]];
+  let used = new Set();
+  const cur = () => list.find((e) => e.day === open);
+  function days() {
+    const q = $('q').value.trim(), hit = list.filter((e) => !q || ui.matches(e.text + ' ' + e.place + ' ' + full(e.day), q)); let m = '';
+    $('days').innerHTML = hit.map((e) => { const k = `${mon(e.day)} ${yr(e.day)}`, head = k === m ? '' : `<h2>${m = k}</h2>`; const t = e.text || (e.photos.length ? `${e.photos.length} photos` : 'Write about today');
+      return `${head}<button class="day" data-day="${e.day}" ${e.day === open ? 'aria-current="true"' : ''} ${e.text || e.photos.length ? '' : 'data-new'}><span class="day__n"><b>${dnum(e.day)}</b><small>${wday(e.day).slice(0, 3)}</small></span><span class="day__t">${q ? ui.mark(t, q) : esc(t)}</span>${e.photos[0] ? `<img src="${e.photos[0].src}" alt="">` : ''}</button>`; }).join('') || `<div class="ui-empty"><h3>Nothing about “${esc(q)}”</h3><p>Try a place, a name or a month.</p></div>`;
+  }
+  const size = () => { const t = $('text'); t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
+  function shots() { const e = cur(); $('shots').innerHTML = e.photos.map((p, i) => `<li>${img(p)}<button class="ui-btn ui-btn--icon ui-btn--sm" data-off="${i}" aria-label="Take out: ${p.alt}"><i data-ui-icon="x sm"></i></button></li>`).join(''); $('shots').hidden = !e.photos.length; }
+  function starts() { const show = open === today && used.size < START.length; $('start').hidden = !show; $('starts').innerHTML = START.map((s, i) => (used.has(i) ? '' : `<li><button class="ui-list__row" data-start="${i}">${s[4] ? `<img src="${s[4]()}" alt="">` : ui.icon(s[0])}<span class="ui-two"><span>${s[1]}</span><small>${s[2]}</small></span><span class="ui-list__end">${ui.icon('plus')}</span></button></li>`)).join(''); }
+  function page() { const e = cur(); $('date').textContent = full(e.day); $('place').textContent = e.place; $('text').value = e.text; $('text').placeholder = e.day === today ? 'What happened today?' : 'What happened that day?'; $('m-del').hidden = !e.text && !e.photos.length; $('saved').textContent = ''; shots(); starts(); size(); }
+  function go(day, write) { const e = cur(); open = day; if (e && e.day !== today && !e.text.trim() && !e.photos.length) list = list.filter((x) => x !== e); days(); page(); document.body.classList.add('is-page'); $('page').scrollTop = 0; if (write) $('text').focus(); }
+  function save() { clearTimeout(timer); $('saved').textContent = 'Saving'; $('m-del').hidden = !cur().text && !cur().photos.length; timer = setTimeout(() => { $('saved').textContent = offline ? 'Kept on this computer. Saves when you are online.' : 'Saved'; days(); }, 600); }
+  $('text').addEventListener('input', () => { cur().text = $('text').value; size(); save(); });
+  $('days').addEventListener('click', (ev) => { const b = ev.target.closest('.day'); if (b) go(b.dataset.day, b.hasAttribute('data-new')); });
+  $('days').addEventListener('keydown', (ev) => { const d = { ArrowDown: 1, ArrowUp: -1 }[ev.key]; if (!d) return; ev.preventDefault(); const all = [...$('days').querySelectorAll('.day')]; all[all.indexOf(document.activeElement) + d]?.focus(); });
+  $('new').onclick = () => { if (!list.some((e) => e.day === today)) { draft.text = ''; draft.photos = []; list.unshift(draft); } $('q').value = ''; go(today, 1); };
+  $('starts').addEventListener('click', (ev) => { const b = ev.target.closest('[data-start]'); if (!b) return; const i = +b.dataset.start; used.add(i); START[i][3](cur()); $('text').value = cur().text; shots(); starts(); size(); save(); $('text').focus(); $('text').setSelectionRange(9e9, 9e9); });
+  $('shots').addEventListener('click', (ev) => { const b = ev.target.closest('[data-off]'); if (!b) return; const e = cur(), i = +b.dataset.off, [p] = e.photos.splice(i, 1); shots(); save(); ui.toast('Photo taken out', { action: 'Undo', onAction() { e.photos.splice(i, 0, p); if (cur() === e) shots(); save(); } }); });
+  $('photo').onclick = () => $('file').click();
+  $('file').onchange = () => { const e = cur(); [...$('file').files].forEach((f) => e.photos.push({ src: URL.createObjectURL(f), alt: esc(f.name) })); $('file').value = ''; shots(); save(); };
+  $('m-del').onclick = () => { const e = cur(), i = list.indexOf(e); list.splice(i, 1); const next = list[i] || list[i - 1]; if (next) { open = next.day; days(); page(); } else { list.push(draft); open = today; days(); page(); } document.body.classList.remove('is-page'); ui.toast('Entry deleted', { ms: 10000, action: 'Undo', onAction() { if (!list.includes(e)) list.splice(i, 0, e); open = e.day; days(); page(); } }); };
+  $('seek').onclick = () => { const on = $('find').hidden; $('find').hidden = !on; $('seek').setAttribute('aria-expanded', on); $('q').value = ''; days(); if (on) $('q').focus(); };
+  $('q').oninput = days; $('q').onkeydown = (ev) => { if (ev.key === 'Escape') { $('seek').click(); $('seek').focus(); } };
+  $('back').onclick = () => { document.body.classList.remove('is-page'); $('days').querySelector('[aria-current]')?.focus(); };
+  document.addEventListener('ui:state', (ev) => { const s = ev.detail?.state || ui.state; list = [draft, ...ENTRIES]; draft.text = ''; draft.photos = []; used = new Set(); offline = false; open = today; document.body.classList.remove('is-page');
+    if (s === 'written') { draft.text = 'A slow day. We walked to the lighthouse before it got hot and Theo counted 212 steps, twice.\n\nLunch with Jun. She has found a flat with a view of the harbour, or of the car park and then the harbour.'; START[0][3](draft); used = new Set([0, 1, 2]); }
+    if (s === 'first-entry') list = [draft];
+    if (s === 'old-entry') open = '2026-12-12';
+    if (s === 'offline') { offline = true; draft.text = 'No signal at the lighthouse, so this is written on the bench outside.'; }
+    days(); page(); if (s === 'offline') $('saved').textContent = 'Kept on this computer. Saves when you are online.'; if (s === 'written') $('saved').textContent = 'Saved'; if (s !== 'default' && s !== 'first-entry') document.body.classList.add('is-page'); queueMicrotask(size); });
+  addEventListener('resize', size);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mentor matching</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+main { max-width: 1120px; margin-inline: auto; padding: 32px 32px 72px; } main *, dialog * { min-width: 0; }
+h1 { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.014em; text-wrap: balance; } h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+h2, legend { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 4px; color: var(--text-muted); max-width: 62ch; text-wrap: pretty; } .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: 16px; } .stack > .ui-btn { justify-self: start; } .acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { main { padding: 20px 16px 48px; } }
+/* This option */
+main { max-width: 760px; } .qs { display: grid; gap: 28px; margin: 28px 0 32px; } legend { margin-bottom: 10px; } #q1 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .best { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 24px; margin: 24px 0 32px; display: grid; gap: 18px; } .top { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; align-items: center; } .top .ui-avatar { width: 64px; height: 64px; font-size: var(--fs-20); } .why { display: grid; gap: 10px; } .why li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; } .why .ui-icon { color: var(--good); } .why .no .ui-icon { color: var(--text-muted); }
+.oth li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); } .oth { margin-top: 8px; } .wait { margin: 28px 0 24px; } #edit { min-height: 24px; } .crit { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin-top: 4px; }
+@media (max-width: 640px) { .best { padding: 16px; } .qs .ui-cards { gap: 8px; } }
+</style>
+</head>
+<body>
+<main>
+  <section data-view="ask"><h1 tabindex="-1">Find a mentor</h1><p class="lead">Three answers, then we suggest three colleagues.</p>
+    <div class="qs">
+      <fieldset><legend>What do you want to get better at?</legend><div class="ui-cards" role="radiogroup" aria-label="What do you want to get better at?" id="q1"></div></fieldset>
+      <fieldset><legend>Where are you now?</legend><div class="ui-cards" role="radiogroup" aria-label="Where are you now?" id="q2"></div></fieldset>
+      <fieldset><legend>How would you like to meet?</legend><div class="ui-cards" role="radiogroup" aria-label="How would you like to meet?" id="q3"></div></fieldset></div>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Show my matches</button><span class="ui-error" id="miss" role="alert" hidden></span></div></section>
+  <section data-view="match" hidden><h1 tabindex="-1" id="mh"></h1><p class="lead crit"><span id="mc"></span><button class="ui-link" id="edit">Change my answers</button></p><article class="best" id="best"></article><div id="more"></div></section>
+  <section data-view="sent" hidden><h1 tabindex="-1" id="sh"></h1><p class="lead" id="sl"></p><ol class="ui-timeline wait" id="tl"></ol><div class="acts" id="sa"></div></section>
+</main>
+<dialog class="ui-dialog" id="req" data-ui-strict aria-labelledby="rt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body stack"><div class="ui-field"><label class="ui-label" for="msg">Your message</label><textarea class="ui-textarea" id="msg" rows="5"></textarea><p class="ui-help">We wrote a start from your answers. Change what you like.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="send">Send request</button></div></dialog>
+<script>
+(() => {
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], E = ui.escape, M0 = (n) => ui.money(n).replace('.00', '');
+/** Shows one view and hides its neighbours. With focus, the heading is read out and the new buttons rest for half a second. */
+const view = (name, focus = true) => { $$('[data-view]').forEach((v) => { v.hidden = v.dataset.view !== name; }); if (!focus) return; const v = $(`[data-view="${name}"]`); scrollTo(0, 0); $('h1', v)?.focus({ preventScroll: true }); ui.settle(v); };
+
+  const Q = { q1: [['lead', 'Leading a team', ''], ['talk', 'Presenting', ''], ['career', 'My next job here', ''], ['data', 'Working with figures', '']], q2: [['new', 'Just starting', 'I have not done it yet'], ['some', 'I do it, unsure', 'I want to know if I do it well'], ['good', 'Good, want more', 'I am after the hard cases']], q3: [['call', 'Video call', ''], ['room', 'In person', 'Melbourne office'], ['any', 'Either is fine', '']] };
+  const TOPIC = { lead: 'leading a team', talk: 'presenting', career: 'my next job here', data: 'working with figures' }, LEVEL = { new: 'I am just starting', some: 'I already do it but I am unsure', good: 'I do it well and want the hard cases' };
+  const P = [
+    { n: 'Malik Osei', job: 'Team lead, support', t: { lead: 'Led his first team in 2021, from five people to twelve' }, l: ['new', 'some'], m: ['call', 'room'], free: 'Has time from Tue 5 Jan' }, { n: 'Hannah Weiss', job: 'Head of support', t: { lead: 'Leads 48 people through four team leads', career: 'Moved from the phones to head of support in nine years' }, l: ['some', 'good'], m: ['call', 'room'], free: 'Has time from Mon 18 Jan' },
+    { n: 'Ingrid Solberg', job: 'Warehouse manager', t: { lead: 'Runs two shifts and trains every new shift lead' }, l: ['new', 'some', 'good'], m: ['room'], free: 'Has time from Fri 8 Jan' }, { n: 'Farah Siddiqui', job: 'People and culture', t: { talk: 'Trained presenters for eight years', career: 'Sees every job here before it is posted' }, l: ['new', 'some'], m: ['call', 'room'], free: 'Has time from Thu 7 Jan' },
+    { n: 'Tomas Lindqvist', job: 'Finance analyst', t: { data: 'Builds the monthly figures everybody uses' }, l: ['new', 'some', 'good'], m: ['call'], free: 'Has time from Wed 6 Jan' }];
+  for (const [id, o] of Object.entries(Q)) $(`#${id}`).innerHTML = o.map(([v, a, b]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="${id}" value="${v}"><span class="ui-choice__text"><b>${a}</b>${b ? `<span class="q">${b}</span>` : ''}</span></label>`).join('');
+  const val = (n) => $(`[name=${n}]:checked`)?.value, first = (p) => p.n.split(' ')[0], av = (p, c = '') => `<span class="ui-avatar ${c} ui-avatar--${1 + P.indexOf(p) % 6}">${p.n.split(' ').map((w) => w[0]).join('')}</span>`; let who = P[0], text = '', skip = [];
+  const WHERE = { call: 'by video call', room: 'in person', any: 'in person or by video' };
+  /** Topic is a must. Level and way of meeting move people up or down, and a miss is said, not hidden. */
+  function found() { const [t, l, m] = [val('q1'), val('q2'), val('q3')]; return P.filter((p) => p.t[t] && !skip.includes(p.n)).map((p) => { const lv = p.l.includes(l), mt = m === 'any' || p.m.includes(m); return { p, score: 2 * lv + mt, why: [[1, p.t[t]], [lv, { new: lv ? 'Likes to help people who are just starting' : 'Prefers people with some experience', some: 'Has been unsure at the same point', good: lv ? 'Takes the hard cases' : 'Better for people who are starting out' }[l]], [mt, mt ? `Meets ${WHERE[m]}. ${p.free}` : `Meets ${p.m.map((x) => WHERE[x]).join(' or ')} only. ${p.free}`]] }; }).sort((a, b) => b.score - a.score); }
+  function match() {
+    const f = found(), t = val('q1'); $('#mc').textContent = `For ${TOPIC[t]}, ${WHERE[val('q3')]}.`;
+    if (!f.length) { $('#mh').textContent = 'Nobody is free for this right now'; $('#best').innerHTML = `<p>Everybody who helps with ${TOPIC[t]} already has as many people as they can take.</p><div class="acts"><button class="ui-btn ui-btn--primary" id="note">Tell me when somebody is free</button></div>`; $('#more').innerHTML = ''; return; }
+    const b = f[0]; $('#mh').textContent = `${first(b.p)} is your best match`;
+    $('#best').innerHTML = `<div class="top">${av(b.p)}<div><h2 class="ui-title">${b.p.n}</h2><p class="q">${b.p.job}</p></div></div><ul class="why">${b.why.map(([ok, w]) => `<li class="${ok ? '' : 'no'}">${ui.icon(ok ? 'check' : 'info')}<span>${w}</span></li>`).join('')}</ul><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-ask="${b.p.n}">Ask ${first(b.p)}</button></div>`;
+    $('#more').innerHTML = f.length > 1 ? `<h2>Also a good fit</h2><ul class="oth">${f.slice(1, 3).map(({ p, why }) => `<li>${av(p, 'ui-avatar--lg')}<span class="ui-two ui-two--wrap"><span class="ui-strong">${p.n}</span><small>${(why.find(([ok]) => !ok) ?? why[0])[1]}</small></span><button class="ui-btn" data-ask="${p.n}">Ask ${first(p)}</button></li>`).join('')}</ul>` : '';
+  }
+  function sent(no) { const f = first(who); $('#sh').textContent = no ? `${f} cannot take anybody right now` : `${f} has your request`; $('#sl').textContent = no ? 'He has three people already. Your answers and your message are kept.' : 'You hear back by Mon 4 Jan. If not, we suggest the next person.'; $('#tl').hidden = no; $('#tl').innerHTML = `<li class="is-done"><span>Request sent</span><time>Today</time></li><li class="is-now"><b>${f} says yes or no</b><time>By Mon 4 Jan</time></li><li class="is-next"><span>First talk, 30 minutes</span></li><li class="is-next"><span>Both decide whether to go on for six months</span></li>`; $('#sa').innerHTML = no ? '<button class="ui-btn ui-btn--primary ui-btn--lg" data-do="next">Show the next match</button>' : '<button class="ui-btn" data-do="back">Take it back</button>'; $('#sa').style.marginTop = no ? '24px' : ''; }
+  $('#go').onclick = () => { const m = ['q1', 'q2', 'q3'].find((q) => !val(q)); $('#miss').hidden = !m; if (m) { $('#miss').textContent = { q1: 'Choose what you want to get better at', q2: 'Choose where you are now', q3: 'Choose how you would like to meet' }[m]; return $(`[name=${m}]`).focus(); } skip = []; text = ''; match(); view('match'); };
+  $('[data-view=ask]').addEventListener('change', () => { $('#miss').hidden = true; }); $('#edit').onclick = () => view('ask');
+  document.addEventListener('click', (e) => { const a = e.target.closest('[data-ask]'), d = e.target.closest('[data-do]')?.dataset.do;
+    if (a) { who = P.find((p) => p.n === a.dataset.ask); $('#rt').textContent = `Ask ${first(who)} to be your mentor`; const t = val('q1'); $('#msg').value = text ? text.replace(/^Hi \S+,/, `Hi ${first(who)},`) : `Hi ${first(who)},\n\nI would like to get better at ${t === 'career' ? 'planning my next job here' : TOPIC[t]}. ${LEVEL[val('q2')]}. Could we start with 30 minutes and see if it fits?\n\nPriya`; ui.open('req', a); }
+    if (d === 'back') { match(); view('match'); ui.toast(`Taken back. ${first(who)} no longer sees it.`); } if (d === 'next') { skip.push(who.n); match(); view('match'); } if (e.target.closest('#note')) { const b = e.target.closest('#note'); b.className = 'ui-btn ui-btn--done'; b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${ui.icon('check')}We will write to you`; } });
+  $('#req').addEventListener('close', () => { if ($('#req').returnValue !== 'send') return; text = $('#msg').value; sent(false); view('sent'); });
+  document.addEventListener('ui:state', () => { const s = ui.state, set = s !== 'default'; $$('.ui-radio').forEach((r) => { r.checked = set && ['lead', 'new', 'room'].includes(r.value); }); who = P[0]; skip = s === 'nobody-free' ? P.map((p) => p.n) : []; if (set) match(); sent(s === 'said-no'); view({ matches: 'match', 'nobody-free': 'match', asked: 'sent', 'said-no': 'sent' }[s] ?? 'ask', false); });
+})();
+</script>
+</body>
+</html>

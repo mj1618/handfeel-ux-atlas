@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benefits enrolment with the cost per pay</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); box-sizing: border-box; }
+.wrap > * { min-width: 0; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.bad { color: var(--bad); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 72px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-12); align-items: start; } .cols > * { min-width: 0; }
+.parts { display: grid; gap: var(--sp-8); } .parts > section { display: grid; gap: var(--sp-3); }
+.opt { display: flex; gap: var(--sp-3); align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--line); cursor: pointer; } .opt input { flex: none; margin-top: 1px; } .opt > span { flex: 1; min-width: 0; } .opt small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .opt b { font-weight: var(--fw-medium); } .opt > .num { flex: none; }
+.pay { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); } .pay .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.people { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); align-items: center; }
+.save { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; } .save .ui-control { width: 150px; }
+.foot { display: none; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } .pay .ui-btn--primary { display: none; } .pay { position: static; } .foot { display: flex; position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--line-press); margin: 0 calc(var(--sp-8) * -1); padding: var(--sp-3) var(--sp-8); align-items: center; justify-content: space-between; gap: var(--sp-3); z-index: 2; } .foot[hidden] { display: none; } .foot b { font-size: var(--fs-20); font-variant-numeric: tabular-nums; } }
+@media (max-width: 640px) { .foot { margin: 0 calc(var(--sp-4) * -1); padding: var(--sp-3) var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1 class="h1" id="h"></h1><p class="quiet" id="lead"></p></header>
+  <div class="cols">
+    <form class="parts" id="f"></form>
+    <aside class="pay" aria-label="Cost per pay" id="pay"></aside>
+  </div>
+  <p class="quiet">Example data, not insurance advice.</p>
+  <div class="foot" id="foot" data-ui-foot><span><b id="foot-n"></b> <span class="quiet">each pay</span></span><button class="ui-btn ui-btn--primary" data-go>Submit choices</button></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="who"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><form id="wf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add someone</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="nm">Full name</label><input class="ui-input" id="nm" autofocus autocomplete="off"><p class="ui-error" id="nm-e" hidden><i data-ui-icon="alert sm"></i><span>Write the name as on their ID</span></p></div><div class="ui-field"><label class="ui-label" for="rel">They are your</label><span class="ui-select"><select id="rel"><option value="kid">Child</option><option value="adult">Partner</option></select></span></div><div class="ui-field"><label class="ui-label" for="bd">Date of birth</label><input class="ui-input" id="bd" placeholder="4 March 2019" autocomplete="off"><p class="ui-error" id="bd-e" hidden><i data-ui-icon="alert sm"></i><span>Write it like 4 March 2019</span></p></div></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="sure"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Go without medical cover?</h2></div><div class="ui-dialog__body"><p>From 1 February you would pay every doctor and hospital yourself. You can join again next December, or sooner after a marriage, a birth or a lost job.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Choose a plan</button><button class="ui-btn" data-ui-close="yes">Submit without cover</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+// Price for each pay: you alone, plus a partner, plus each child
+const OPT = {
+  medical: { t: 'Medical', list: [['basic', 'Northway Basic', 'Low price. You pay the first $3,500 a year yourself.', 38, 46, 22], ['select', 'Alder Select', 'What you have now. You pay the first $1,500.', 64, 72, 34], ['plus', 'Harbor Plus', 'High price. You pay the first $500.', 98, 104, 48], ['none', 'No medical cover', '', 0, 0, 0]] },
+  dental: { t: 'Dental', list: [['yes', 'Alder Dental', 'Two check-ups a year free. Half of crowns and braces.', 9, 9, 6], ['none', 'No dental cover', '', 0, 0, 0]] },
+  vision: { t: 'Glasses and eyes', list: [['yes', 'Harbor Vision', 'An eye test each year, and $150 for glasses.', 4, 4, 2], ['none', 'No cover for eyes', '', 0, 0, 0]] },
+};
+let people = [{ id: 1, n: 'Tom Whitlock', k: 'adult', on: true }, { id: 2, n: 'Ella Whitlock', k: 'kid', on: true }], pick = { medical: 'select', dental: 'yes', vision: 'none' }, save = 0, submitted = false, closed = ui.state === 'closed', bad = false;
+if (ui.state === 'only-you') people.forEach((p) => { p.on = false; }); if (ui.state === 'no-cover') pick = { medical: 'none', dental: 'none', vision: 'none' }; if (ui.state === 'submitted') submitted = true;
+const m = (n) => `$${n.toFixed(2)}`, NOW = closed ? 194 : 187;
+const price = (o) => o[3] + people.filter((p) => p.on).reduce((s, p) => s + (p.k === 'adult' ? o[4] : o[5]), 0), cur = (k) => OPT[k].list.find((o) => o[0] === pick[k]);
+const total = () => Object.keys(OPT).reduce((s, k) => s + price(cur(k)), 0) + save / 26;
+function form() {
+  $('f').innerHTML = `<section><h2 class="h2">Who is covered</h2><div class="people"><label class="ui-choice"><input class="ui-check" type="checkbox" checked disabled><span>You</span></label>${people.map((p) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-p="${p.id}" ${p.on ? 'checked' : ''}><span>${esc(p.n)}</span></label>`).join('')}<button class="ui-btn" type="button" data-ui-dialog="who">${ui.icon('plus')}Add someone</button></div></section>`
+    + Object.entries(OPT).map(([k, g]) => `<section role="radiogroup" aria-labelledby="t-${k}"><h2 class="h2" id="t-${k}">${g.t}</h2><div>${g.list.map((o) => `<label class="opt"><input class="ui-radio" type="radio" name="${k}" value="${o[0]}" ${pick[k] === o[0] ? 'checked' : ''}><span><b>${o[1]}</b>${o[2] ? `<small>${o[2]}</small>` : ''}</span><span class="num" data-n="${k}:${o[0]}"></span></label>`).join('')}</div></section>`).join('')
+    + `<section><h2 class="h2">Savings account for health costs</h2><p class="quiet">Taken from your pay before tax. Use it for anything the plans do not pay.</p><div class="save"><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="save" inputmode="numeric" aria-label="Savings for the year" value="${save}" aria-describedby="save-e"></div><span>a year</span></div><p class="ui-error" id="save-e" hidden>${ui.icon('alert', 'sm')}<span>Write a whole amount up to $3,000</span></p></section>`;
+}
+function sums() {
+  document.querySelectorAll('[data-n]').forEach((x) => { const [k, o] = x.dataset.n.split(':'), v = price(OPT[k].list.find((y) => y[0] === o)); x.textContent = v ? m(v) : ''; });
+  const t = total(), d = t - NOW, n = 1 + people.filter((p) => p.on).length;
+  $('h').textContent = closed ? 'The time to choose is over' : submitted ? 'Your choices are in' : 'Choose your benefits for 2027'; $('lead').textContent = closed ? 'It ended on Friday 8 January. What you had stays. After a marriage, a birth or a lost job you can change it.' : submitted ? 'They start on 1 February. You can change them until Friday 8 January.' : 'Until Friday 8 January. They start on 1 February.';
+  $('pay').innerHTML = `<div><h2 class="h2">You pay</h2><p class="big">${m(t)}</p><p class="quiet">each pay, every two weeks, for ${n === 1 ? 'you alone' : `${n} people`}. ${Math.abs(d) < .005 ? 'The same as now.' : `${m(Math.abs(d))} ${d > 0 ? 'more' : 'less'} than now.`}</p></div><dl class="ui-totals">${Object.keys(OPT).map((k) => `<dt>${pick[k] === 'none' ? OPT[k].t : cur(k)[1]}</dt><dd>${pick[k] === 'none' ? 'None' : m(price(cur(k)))}</dd>`).join('')}${save ? `<dt>Savings</dt><dd>${m(save / 26)}</dd>` : ''}</dl>${closed ? '' : submitted ? '<button class="ui-btn" id="again">Change my choices</button>' : '<button class="ui-btn ui-btn--primary ui-btn--lg" data-go>Submit choices</button>'}`;
+  $('foot-n').textContent = m(t); $('foot').hidden = submitted || closed; $('f').querySelectorAll('input:not([data-fixed]), button').forEach((x) => { x.disabled = submitted || closed || (x.type === 'checkbox' && !x.dataset.p); });
+}
+const all = () => { form(); sums(); };
+$('f').addEventListener('change', (e) => { const x = e.target; if (x.dataset.p) people.find((p) => p.id === Number(x.dataset.p)).on = x.checked; if (x.type === 'radio') pick[x.name] = x.value;
+  if (x.id === 'save') { const v = Number(x.value.replace(/[$,\s]/g, '') || 0); bad = !Number.isInteger(v) || v < 0 || v > 3000; $('save-e').hidden = !bad; bad ? x.setAttribute('aria-invalid', 'true') : x.removeAttribute('aria-invalid'); if (!bad) save = v; } sums(); });
+$('f').addEventListener('submit', (e) => e.preventDefault());
+const send = () => { submitted = true; sums(); scrollTo(0, 0); $('h').tabIndex = -1; $('h').focus(); };
+document.addEventListener('click', (e) => { if (e.target.closest('[data-go]')) { if (bad) $('save').focus(); else if (pick.medical === 'none') ui.open('sure', e.target.closest('[data-go]')); else send(); } if (e.target.closest('#again')) { submitted = false; sums(); $('f').querySelector('[data-p]').focus(); } });
+$('sure').addEventListener('close', () => { if ($('sure').returnValue === 'yes') send(); else $('f').querySelector('[name=medical]').focus(); $('sure').returnValue = ''; });
+$('wf').addEventListener('submit', (e) => { e.preventDefault(); const n = $('nm').value.trim(), okD = ui.date.parse($('bd').value) && /\d{4}/.test($('bd').value); $('nm-e').hidden = !!n; $('bd-e').hidden = !!okD; [['nm', n], ['bd', okD]].forEach(([id, ok]) => ok ? $(id).removeAttribute('aria-invalid') : $(id).setAttribute('aria-invalid', 'true')); if (!n || !okD) { $(n ? 'bd' : 'nm').focus(); return; }
+  const p = { id: Date.now(), n, k: $('rel').value, on: true }; people.push(p); $('wf').reset(); ui.close('who'); all(); ui.toast(`${n} is covered too. We need a birth or marriage certificate by 31 January.`, { action: 'Undo', onAction() { people = people.filter((x) => x !== p); all(); } }); });
+all();
+</script>
+</body>
+</html>

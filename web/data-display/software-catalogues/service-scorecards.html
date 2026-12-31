@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service scorecards with grades</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } .ui-page { margin-inline: auto; } .ui-page h1 { overflow-wrap: anywhere; }
+  .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--line-field); } .dot.is-warn { background: var(--warn); } .dot.is-bad { background: var(--bad); border-radius: 2px; transform: rotate(45deg); }
+  .note { margin: 0; font-size: var(--fs-13); color: var(--text-muted); } :is(h1, h2)[tabindex="-1"]:focus { outline: none; }
+  .grade { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--r-md); font-weight: var(--fw-strong); font-size: var(--fs-16); background: var(--surface-2); color: var(--text); } .grade.is-d { background: color-mix(in oklab, var(--bad) 14%, var(--surface)); color: var(--bad); }
+  .line { display: grid; grid-template-columns: 32px minmax(0, 1.1fr) minmax(0, 1.6fr) 72px 20px; align-items: center; gap: 16px; width: 100%; box-sizing: border-box; padding: 10px 8px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); } .line:hover { background: var(--wash-1); } .line .ui-icon { transition: transform var(--dur-1); } .line[aria-expanded=true] .ui-icon { transform: rotate(90deg); }
+  .rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: 2px 0; } .open { padding: 4px 8px 16px 56px; } .rules { margin: 0; padding: 0; list-style: none; } .rules li { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; } .rules .ui-icon { flex: none; margin-top: 1px; color: var(--text-muted); } .rules .is-no .ui-icon { color: var(--bad); } .rules .ui-btn { flex: none; margin-left: auto; } .rules h4 { margin: 0; font-size: var(--fs-13); font-weight: var(--fw-strong); } .rules .is-head { padding-top: 12px; }
+  .share { display: flex; align-items: center; gap: 10px; } .share .ui-progress { flex: 1; } .cap { margin: 0 8px 8px; } .top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; } .who { display: flex; flex-wrap: wrap; gap: 6px; } .who a { padding: 2px 0; margin-right: 10px; }
+  @media (max-width: 640px) { .line { grid-template-columns: 32px minmax(0, 1fr) 20px; gap: 2px 12px; } .line .n { display: none; } .line .fix { grid-column: 2; grid-row: 2; font-size: var(--fs-13); color: var(--text-muted); } .line .grade { grid-row: span 2; } .line > .ui-icon { grid-column: 3; grid-row: 1 / span 2; } .open { padding-left: 8px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:960px">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="head" tabindex="-1"></h1></div><p class="ui-pagehead__lead">A grade counts only when every check up to it is passed. Checked every four hours.</p></header>
+  <div class="top"><span class="ui-segment" role="group" aria-label="Show" id="view"><button data-value="service">By service</button><button data-value="rule">By check</button></span><span class="ui-select"><select id="team" aria-label="Team"></select></span></div>
+  <div id="list"></div>
+</main>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)], esc = ui.escape, plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+/* the software of one online shop, the same in every option: id | name | layer | kind | what it does | team | health | errors % | ms | documents it has */
+const LAYERS = ['What people use', 'Front services', 'Shared services', 'Data and other firms'];
+const TEAMS = { shop: ['Storefront', 'Imogen Kerr'], pay: ['Payments', 'Priya Raghunathan'], ord: ['Orders and delivery', 'Malik Osei'], cus: ['Customer accounts', 'Rosa Lindholm'], plat: ['Platform', 'Tomasz Wieczorek'] };
+const ALL = `web|Online shop|0|Website|The shop customers see|shop|0|0.4|210|runbook design code
+app|Phone app|0|App|Shop and order tracking for phones|shop|0|0.3|180|runbook design code
+admin|Shop admin|0|Website|Where staff handle orders and stock|ord|0|0.1|240|runbook code
+help|Help centre|0|Website|Answers and contact form|cus|0|0.0|160|code
+checkout|Checkout|1|Service|Turns a basket into an order|shop|1|3.1|840|runbook design api code
+search|Product search|1|Service|Finds products while people type|shop|0|0.0|95|runbook api code
+accounts|Accounts|1|Service|Sign-in, addresses and permissions|cus|0|0.1|120|runbook design api code
+orders|Orders|1|Service|Keeps every order and its state|ord|0|0.2|180|runbook design api code
+reviews|Reviews|1|Service|Stars and comments on products||0|0.2|140|code
+payments|Payments|2|Service|Charges cards and pays refunds|pay|2|8.4|2300|runbook design api code
+discounts|Discounts|2|Service|Works out codes and sale prices|shop|0|0.0|40|api code
+stock|Stock|2|Service|Knows what is left in each warehouse|ord|0|0.1|60|runbook api code
+delivery|Delivery|2|Service|Prices, dates and tracking of parcels|ord|0|0.3|310|runbook api code
+messages|Emails and texts|2|Service|Sends order news to customers|cus|0|0.2|150|runbook api code
+invoices|Invoices and credit notes for business customers|2|Service|Makes the PDF and sends it|pay|0|0.0|420|api code
+cards|Card processor|3|Other firm|Takes the money from the card|pay|0|0.1|380|runbook
+orders-db|Orders database|3|Database|Orders, lines and payments|plat|0|0.0|8|runbook design
+products-db|Products database|3|Database|Products, prices and stock|plat|0|0.0|6|runbook design
+accounts-db|Accounts database|3|Database|Customers and staff|plat|0|0.0|5|runbook design
+courier|Courier|3|Other firm|Carries the parcels|ord|0|0.4|510|
+mail|Email provider|3|Other firm|Delivers emails and texts|cus|0|0.1|220|runbook`.split('\n').map((l) => { const [id, name, layer, kind, what, team, bad, err, ms, docs] = l.split('|'); return { id, name, layer: +layer, kind, what, team, bad: +bad, err: +err, ms: +ms, docs: docs.split(' ').filter(Boolean) }; });
+const get = (id) => ALL.find((s) => s.id === id), team = (s) => TEAMS[s.team]?.[0] ?? '', duty = (s) => TEAMS[s.team]?.[1] ?? '';
+/* who calls whom: from, to, requests a minute, errors in %, ms */
+const LINKS = `web checkout 38 2.9 860|web search 410 0 95|web accounts 120 0.1 120|web reviews 260 0.2 140|app checkout 21 3.4 810|app search 190 0 90|app accounts 74 0 110|app orders 66 0.1 170|admin orders 44 0.2 190|admin accounts 9 0 120|help accounts 6 0 130|help orders 5 0 180|checkout payments 31 9.8 2300|checkout discounts 58 0 40|checkout stock 59 0.1 60|checkout delivery 57 0.3 310|search products-db 600 0 6|accounts accounts-db 209 0 5|accounts messages 12 0.2 150|orders payments 3 1.2 1900|orders delivery 29 0.2 300|orders invoices 8 0 420|orders messages 41 0.1 140|orders orders-db 230 0 8|reviews messages 2 0 160|payments cards 34 0.1 380|payments orders-db 68 0 9|discounts products-db 58 0 6|stock products-db 118 0 7|delivery courier 86 0.4 510|messages mail 55 0.1 220|invoices orders-db 16 0 11`.split('|').map((l) => { const [from, to, rate, err, ms] = l.split(' '); return { from, to, rate: +rate, err: +err, ms: +ms }; });
+const needs = (id) => LINKS.filter((l) => l.from === id).map((l) => l.to), neededBy = (id) => LINKS.filter((l) => l.to === id).map((l) => l.from);
+/* everything that is hit when one part fails, nearest first */
+const hitBy = (id) => { const out = []; let ring = neededBy(id); while (ring.length) { ring = [...new Set(ring)].filter((x) => x !== id && !out.flat().includes(x)); if (ring.length) out.push(ring); ring = ring.flatMap(neededBy); } return out; };
+const HEALTH = ['Well', 'Slow', 'Failing'], dot = (s) => `<span class="dot${s.bad ? ` is-${s.bad > 1 ? 'bad' : 'warn'}` : ''}" aria-hidden="true"></span>`, badge = (s) => s.bad ? `<span class="ui-badge ui-badge--${s.bad > 1 ? 'bad' : 'warn'}">${HEALTH[s.bad]}</span>` : '<span class="ui-muted">Well</span>';
+const DOCS = { runbook: 'Runbook', design: 'Design', api: 'API reference', code: 'Code' }, initials = (n) => n.split(' ').map((w) => w[0]).join('').slice(0, 2);
+/* rows were drawn again: put them back into the order the person chose in the heading */
+const resort = (table) => { const th = $$('th', table), i = th.findIndex((h) => ['ascending', 'descending'].includes(h.getAttribute('aria-sort'))); if (i < 0) return; const up = th[i].getAttribute('aria-sort') === 'ascending' ? 1 : -1, v = (r) => { const c = r.cells[i]; return c.dataset.value ?? c.textContent.trim(); }, b = table.tBodies[0]; b.append(...[...b.rows].sort((x, y) => up * v(x).localeCompare(v(y), 'en', { numeric: true }))); };
+/* a grade is a ladder: D, then C, B, A. Each step has its own checks */
+const RULES = [['owner', 'C', 'Has an owner', 'Choose an owner', 'Choose the team that looks after it'], ['duty', 'C', 'Somebody is on duty for it', 'Add to a rota', 'Add it to the rota of its team'], ['runbook', 'C', 'Has a runbook', 'Write one', 'Write what to do when it fails'], ['alarm', 'B', 'An alarm goes off when it fails', 'Set an alarm', 'Set an alarm for errors above 2%'], ['back', 'B', 'The last release can be taken back', 'Mark as done', 'Keep the last three releases ready'], ['fresh', 'B', 'Runbook read in the last 6 months', 'Mark as done', 'Read the runbook and correct it'], ['backup', 'B', 'A backup was restored as a test', 'Mark as done', 'Restore last night’s backup once', (s) => s.kind === 'Database'], ['load', 'A', 'Tested with twice the usual load', 'Mark as done', 'Test it with twice the usual load'], ['holes', 'A', 'No serious security holes', 'Update them', 'Update two outdated packages']].map(([id, g, name, act, fix, only]) => ({ id, g, name, act, fix, only }));
+const FAIL = { web: '', app: 'load', admin: 'fresh load holes', help: 'runbook alarm fresh load', checkout: 'load', search: '', accounts: 'holes', orders: 'load', reviews: 'owner duty runbook alarm back fresh load holes', payments: 'back load', discounts: 'runbook fresh load', stock: 'load', delivery: 'fresh load', messages: 'alarm', invoices: 'runbook fresh back load', 'orders-db': 'load', 'products-db': '', 'accounts-db': 'backup load' };
+let list = [], view = 'service', open = '', openRule = '', t = '';
+const rulesOf = (s) => RULES.filter((r) => !r.only || r.only(s)), fails = (s) => rulesOf(s).filter((r) => s.fail.has(r.id)), grade = (s) => { const f = fails(s).map((r) => r.g); return f.includes('C') ? 'D' : f.includes('B') ? 'C' : f.includes('A') ? 'B' : 'A'; };
+const cell = (g) => `<span class="grade is-${g.toLowerCase()}"><span class="ui-sr">Grade </span>${g}</span>`;
+const detail = (s) => ['C', 'B', 'A'].map((g) => `<li class="is-head"><h4>For ${/[A]/.test(g) ? 'an' : 'a'} ${g}</h4></li>${RULES.filter((r) => r.g === g).map((r) => { const na = r.only && !r.only(s), no = !na && s.fail.has(r.id); return `<li class="${no ? 'is-no' : ''}">${ui.icon(na ? 'minus' : no ? 'x-circle' : 'check')}<span>${r.name}${na ? ' <span class="ui-muted">Does not apply</span>' : no ? '<span class="ui-sr">, not passed</span>' : ''}</span>${no ? `<button class="ui-btn ui-btn--sm" data-fix="${r.id}" data-of="${s.id}">${r.act}</button>` : ''}</li>`; }).join('')}`).join('');
+const draw = () => {
+  const a = list.filter((s) => !t || s.team === t || (t === '-' && !s.team)).sort((x, y) => grade(y).localeCompare(grade(x)) || fails(y).length - fails(x).length || x.name.localeCompare(y.name)), low = list.filter((s) => grade(s) === 'D').length; $('#head').textContent = low ? `${plural(low, 'service')} ${low === 1 ? 'has' : 'have'} grade D` : 'Every service has at least grade C'; $$('#view button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === view));
+  $('#list').innerHTML = view === 'service' ? `<ul class="rows">${a.map((s) => { const f = fails(s), o = open === s.id; return `<li><button class="line" data-s="${s.id}" aria-expanded="${o}">${cell(grade(s))}<span class="ui-two"><span>${esc(s.name)}</span><small>${team(s) || 'No owner'}</small></span><span class="fix">${f.length ? `<span class="ui-muted">Next:</span> ${f[0].fix}` : '<span class="ui-muted">Nothing to do</span>'}</span><span class="n ui-num ui-muted">${rulesOf(s).length - f.length} of ${rulesOf(s).length}</span>${ui.icon('chevron-right', 'sm')}</button>${o ? `<div class="open"><ul class="rules">${detail(s)}</ul></div>` : ''}</li>`; }).join('')}</ul>`
+    : `<ul class="rows">${RULES.map((r) => { const all = a.filter((s) => !r.only || r.only(s)), bad = all.filter((s) => s.fail.has(r.id)), o = openRule === r.id; return { r, all, bad, o }; }).filter((x) => x.all.length).sort((x, y) => y.bad.length / y.all.length - x.bad.length / x.all.length).map(({ r, all, bad, o }) => `<li><button class="line" data-r="${r.id}" aria-expanded="${o}"><span class="grade"><span class="ui-sr">Needed for grade </span>${r.g}</span><span>${r.name}</span><span class="fix share"><progress class="ui-progress" max="${all.length}" value="${all.length - bad.length}" aria-label="Passed"></progress></span><span class="n ui-num ui-muted">${all.length - bad.length} of ${all.length}</span>${ui.icon('chevron-right', 'sm')}</button>${o ? `<div class="open">${bad.length ? `<p class="note">Not passed by</p><div class="who">${bad.map((s) => `<button class="ui-btn ui-btn--sm" data-see="${s.id}">${esc(s.name)}</button>`).join('')}</div>` : '<p class="note">Every service passes this check.</p>'}</div>` : ''}</li>`).join('')}</ul>`;
+};
+$('#view').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); $(`#view [data-value="${view}"]`).focus(); });
+$('#team').innerHTML = '<option value="">All teams</option>' + Object.entries(TEAMS).map(([k, [n]]) => `<option value="${k}">${n}</option>`).join('') + '<option value="-">No owner</option>'; $('#team').onchange = (e) => { t = e.target.value; draw(); };
+$('#list').addEventListener('click', (e) => {
+  const s = e.target.closest('[data-s]'), r = e.target.closest('[data-r]'), see = e.target.closest('[data-see]'), fix = e.target.closest('[data-fix]');
+  if (s) { open = open === s.dataset.s ? '' : s.dataset.s; draw(); $(`[data-s="${s.dataset.s}"]`).focus(); }
+  if (r) { openRule = openRule === r.dataset.r ? '' : r.dataset.r; draw(); $(`[data-r="${r.dataset.r}"]`).focus(); }
+  if (see) { view = 'service'; open = see.dataset.see; draw(); const b = $(`[data-s="${open}"]`); b.focus(); b.scrollIntoView({ block: 'center' }); }
+  if (fix) { const x = list.find((q) => q.id === fix.dataset.of), was = grade(x); x.fail.delete(fix.dataset.fix); const now = grade(x); draw(); const rest = $(`[data-s="${x.id}"]`); rest.focus(); ui.toast(now !== was ? `${x.name} goes from ${was} to ${now}` : `Passed. ${x.name} stays at ${now} until the rest is done`, { kind: now !== was ? 'good' : undefined, action: 'Undo', onAction() { x.fail.add(fix.dataset.fix); draw(); } }); }
+});
+const start = () => { const k = ui.state; t = ''; $('#team').value = ''; list = ALL.filter((s) => s.id in FAIL).map((s) => ({ ...s, fail: new Set((k === 'all-good' ? { app: 'load' }[s.id] ?? '' : FAIL[s.id]).split(' ').filter(Boolean)) })); view = k === 'by-check' ? 'rule' : 'service'; open = k === 'one-open' ? 'discounts' : ''; openRule = k === 'by-check' ? 'runbook' : ''; draw(); };
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

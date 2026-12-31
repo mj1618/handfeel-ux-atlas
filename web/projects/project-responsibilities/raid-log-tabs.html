@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAID log with a tab for risks, issues and decisions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; } ul, ol { margin: 0; padding: 0; list-style: none; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; } h1:focus, h2:focus { outline: 0; }
+  .muted { color: var(--text-muted); } .late { color: var(--bad); }
+  .ui-page { max-width: 1160px; margin-inline: auto; padding-bottom: 96px; gap: var(--sp-5); }
+  .ui-table td { vertical-align: baseline; padding-block: var(--sp-3); } .nm { min-height: 24px; border: 0; background: none; padding: 0; font: inherit; font-weight: var(--fw-strong); color: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; } .nm:hover { text-decoration: underline; text-underline-offset: 3px; } .own { display: inline-flex; align-items: center; gap: var(--sp-2); white-space: nowrap; } .nw { white-space: nowrap; } td.n { width: 34%; } td.w { width: 32%; } .is-over .nm { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .sz { white-space: nowrap; } .sz--High { color: var(--bad); font-weight: var(--fw-strong); }
+  .cards { display: none; }
+  @media (max-width: 860px) { .ui-tablewrap { display: none; } .cards { display: grid; } .cards li { border-top: 1px solid var(--line); padding: var(--sp-4) 0; display: grid; gap: var(--sp-1); justify-items: start; } .cards li:first-child { border-top: 0; padding-top: 0; } .cards .nm { min-height: 32px; font-size: var(--fs-16); line-height: 24px; } .cards .ui-btn { margin-top: var(--sp-2); } .cards p { overflow-wrap: anywhere; } .meta { display: flex; flex-wrap: wrap; gap: 0 var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Office move: risks, issues, decisions</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="new">Add risk</button></div></header>
+  <div class="ui-tabs" role="tablist" aria-label="Log"><button class="ui-tab" role="tab" data-value="risk" aria-controls="pan">Risks <span class="ui-tab__n" id="n-risk"></span></button><button class="ui-tab" role="tab" data-value="issue" aria-controls="pan">Issues <span class="ui-tab__n" id="n-issue"></span></button><button class="ui-tab" role="tab" data-value="decision" aria-controls="pan">Decisions <span class="ui-tab__n" id="n-decision"></span></button></div>
+  <div id="pan"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ed" data-ui-strict><button class="ui-sheet__grip" type="button"></button><form id="ef" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="e-h"></h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-fields">
+    <div class="ui-field"><label class="ui-label" for="e-t" id="e-tl"></label><input class="ui-input" id="e-t" aria-describedby="e-te" autofocus><p class="ui-error" id="e-te" hidden><i data-ui-icon="alert sm"></i><span>Write it in one sentence</span></p></div>
+    <div class="ui-field is-half is-keep" data-risk><label class="ui-label" for="e-c">How likely</label><span class="ui-select"><select id="e-c"><option value="1">Low</option><option value="2">Medium</option><option value="3">High</option></select></span></div>
+    <div class="ui-field is-half is-keep" data-risk><label class="ui-label" for="e-g">How bad</label><span class="ui-select"><select id="e-g"><option value="1">Low</option><option value="2">Medium</option><option value="3">High</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="e-n" id="e-nl"></label><textarea class="ui-textarea" id="e-n" rows="2"></textarea></div>
+    <div class="ui-field is-half"><label class="ui-label" for="e-w" id="e-wl"></label><span class="ui-select"><select id="e-w"></select></span></div>
+    <div class="ui-field is-half"><label class="ui-label" for="e-d" id="e-dl"></label><div class="ui-control" data-ui-date id="e-db"><input class="ui-input" id="e-d"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+  </div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn is-start" type="button" id="e-x"></button><button class="ui-btn ui-btn--primary" id="e-ok"></button></div></form></dialog>
+<script>
+{
+  /* ---- the same project in every option of this type: moving the office on Friday 26 February 2027 ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], $id = (s) => document.getElementById(s);
+  const { icon, toast } = ui, h = ui.escape, many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  const TEAM = { hannah: ['Hannah Reid', 'HR', 1, 'Project lead'], marcus: ['Marcus Bell', 'MB', 2, 'IT'], grace: ['Grace Lin', 'GL', 4, 'Finance'], daniel: ['Daniel Okafor', 'DO', 3, 'Facilities'], priya: ['Priya Nair', 'PN', 5, 'People'] };
+  const face = (p, size = 'xs') => (p ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[p][2]}" aria-hidden="true">${TEAM[p][1]}</span>` : `<span class="ui-avatar ui-avatar--${size} ui-avatar--none" aria-hidden="true">${icon('user', 'sm')}</span>`);
+  const first = (p) => TEAM[p][0].split(' ')[0];
+  /* kind, text, who, date (days from today), what we do or why, and for risks chance and harm from 1 to 3 */
+  const D = ui.date, plus = (k) => D.iso(D.addDays(D.today(), k)), day = (s) => (s ? D.text(D.fromIso(s), false) : ''), NOW = plus(0);
+  const KIND = { risk: 'Risk', issue: 'Issue', decision: 'Decision' }, LEVEL = ['', 'Low', 'Medium', 'High'];
+  let seq = 0; const item = (kind, t, who, d, note, chance = 0, harm = 0, over = '') => ({ id: `i${++seq}`, kind, t, who, on: plus(d), note, chance, harm, over });
+  const LOG = [
+    item('risk', 'The internet line is not ready on moving day', 'marcus', 7, 'Two mobile routers are booked for the first week', 3, 3),
+    item('risk', 'Furniture arrives late', 'daniel', 11, 'Order by 8 January, keep the old desks one more month', 2, 3),
+    item('risk', 'The old landlord keeps the deposit', 'grace', 30, 'Take photos of every room before we leave', 2, 2),
+    item('risk', 'The lift in the old building breaks down', 'daniel', 52, 'The movers bring two more people', 1, 2),
+    item('issue', 'The server room has no cooling', 'marcus', -3, 'Get two quotes for an air conditioner'),
+    item('issue', 'The seating plan is two desks short', 'priya', 4, 'Ask sales who works from home on Mondays'),
+    item('issue', 'No parking permit for the moving vans yet', 'daniel', 16, 'Ask the council again, with the form they wanted'),
+    item('decision', 'We move on a Friday, not on a weekend', 'hannah', -14, 'The movers cost half as much, and IT has two days to test'),
+    item('decision', 'Sales has no fixed desks', 'priya', -10, 'They are out three days a week. It saves 6 desks'),
+    item('decision', 'The old printers stay behind', 'marcus', -6, 'Moving them costs more than they are worth')
+  ];
+  const size = (x) => x.chance * x.harm, word = (x) => (size(x) >= 6 ? 'High' : size(x) >= 3 ? 'Medium' : 'Low'), isLate = (x) => x.kind !== 'decision' && !x.over && x.on < NOW;
+  let tab = 'risk';
+  if (ui.state === 'empty') LOG.length = 0;
+  const HEAD = { risk: ['What may go wrong', 'Risk', 'What we do about it', 'Who watches it', 'Look again', ''], issue: ['What went wrong', 'What happens next', 'Who', 'By', ''], decision: ['What was decided', 'Why', 'Who decided', 'When'] };
+  const NONE = { risk: ['No risks yet', 'What could stop you from moving on 26 February? Write down three things.'], issue: ['No open issues', 'When a risk happens it moves here by itself.'], decision: ['No decisions yet', 'Write down what was decided and why, so nobody has to ask again in March.'] };
+  const own = (x) => `<span class="own">${face(x.who)}${TEAM[x.who][0]}</span>`, when = (x) => `<span class="nw ${isLate(x) ? 'late' : ''}">${x.over ? 'Solved' : isLate(x) ? `Late, ${day(x.on)}` : day(x.on)}</span>`, sz = (x) => `<span class="sz sz--${word(x)}">${word(x)}</span>`;
+  const act = (x) => (x.over || x.kind === 'decision' ? '' : `<button class="ui-btn ui-btn--sm" data-do="${x.id}" aria-label="${x.kind === 'risk' ? 'It happened' : 'Solved'}: ${h(x.t)}">${x.kind === 'risk' ? 'It happened' : 'Solved'}</button>`), nm = (x) => `<button class="nm" data-ed="${x.id}">${h(x.t)}</button>${x.was ? '<br><small class="muted">Was a risk before</small>' : ''}`;
+  function draw() {
+    for (const k in KIND) $id(`n-${k}`).textContent = LOG.filter((x) => x.kind === k && !x.over).length; $id('new').textContent = `Add ${tab}`;
+    const r = LOG.filter((x) => x.kind === tab).sort((a, b) => !!a.over - !!b.over || (tab === 'risk' ? size(b) - size(a) || (a.on < b.on ? -1 : 1) : tab === 'issue' ? (a.on < b.on ? -1 : 1) : (a.on > b.on ? -1 : 1)));
+    $id('pan').innerHTML = !r.length ? `<div class="ui-empty"><h3>${NONE[tab][0]}</h3><p>${NONE[tab][1]}</p></div>` : `<div class="ui-tablewrap"><table class="ui-table"><thead><tr>${HEAD[tab].map((t) => (t ? `<th>${t}</th>` : '<th><span class="ui-sr">Action</span></th>')).join('')}</tr></thead><tbody>${r.map((x) => `<tr class="${x.over ? 'is-over' : ''}"><td class="n">${nm(x)}</td>${tab === 'risk' ? `<td>${sz(x)}</td>` : ''}<td class="w">${h(x.note)}</td><td>${own(x)}</td><td>${tab === 'decision' ? `<span class="nw">${day(x.on)}</span>` : when(x)}</td>${tab === 'decision' ? '' : `<td class="nw">${act(x)}</td>`}</tr>`).join('')}</tbody></table></div>
+      <ul class="cards">${r.map((x) => `<li class="${x.over ? 'is-over' : ''}">${nm(x)}<p>${h(x.note)}</p><p class="meta">${tab === 'risk' ? `<span>${sz(x)} risk</span>` : ''}<span>${TEAM[x.who][0]}</span>${tab === 'risk' ? `<span>Look again ${day(x.on)}</span>` : when(x)}</p>${act(x)}</li>`).join('')}</ul>`;
+  }
+  const go = (k) => { if (tab !== k) { tab = k; const b = $(`[role="tab"][data-value="${k}"]`); if (b.getAttribute('aria-selected') !== 'true') b.click(); } draw(); };
+  function changed(x, text, undo) { go(x.kind); const b = $$(`[data-ed="${x.id}"]`).find((n) => n.offsetParent); ui.settle($id('pan')); setTimeout(() => b?.focus(), 30); if (text) toast(text, undo ? { action: 'Undo', onAction: undo } : {}); }
+  /* one form for all three kinds: the labels change with the kind */
+  const LAB = { risk: ['What may go wrong', 'What we do about it', 'Who watches it', 'Look at it again on'], issue: ['What went wrong', 'What happens next', 'Who sorts it out', 'By'], decision: ['What was decided', 'Why', 'Who decided', 'Decided on'] };
+  let ed = null, ek = 'risk';
+  function edit(kind, x) {
+    ed = x; ek = kind; const l = LAB[kind]; $id('e-h').textContent = x ? KIND[kind] : `Add ${kind === 'issue' ? 'an' : 'a'} ${kind}`; ['e-tl', 'e-nl', 'e-wl', 'e-dl'].forEach((i, k) => { $id(i).textContent = l[k]; });
+    for (const f of $$('[data-risk]', $id('ef'))) f.hidden = kind !== 'risk';
+    $id('e-t').value = x?.t ?? ''; $id('e-n').value = x?.note ?? ''; $id('e-c').value = x?.chance || 2; $id('e-g').value = x?.harm || 2; $id('e-t').removeAttribute('aria-invalid'); $id('e-te').hidden = true;
+    $id('e-w').innerHTML = Object.keys(TEAM).map((k) => `<option value="${k}" ${(x?.who ?? 'hannah') === k ? 'selected' : ''}>${TEAM[k][0]}</option>`).join(''); $id('e-db').uiSet(x?.on ?? plus(kind === 'decision' ? 0 : 7));
+    $id('e-x').hidden = !x || kind === 'decision'; $id('e-x').textContent = x?.over ? 'Open it again' : kind === 'risk' ? 'It happened' : 'Solved'; $id('e-ok').textContent = x ? 'Save' : `Add ${kind}`; ui.open('ed');
+  }
+  $id('ef').addEventListener('submit', (e) => {
+    e.preventDefault(); if (!$id('e-t').value.trim()) { $id('e-t').setAttribute('aria-invalid', 'true'); $id('e-te').hidden = false; return $id('e-t').focus(); } if ($id('e-d').getAttribute('aria-invalid') === 'true') return $id('e-d').focus();
+    const v = { t: $id('e-t').value.trim(), note: $id('e-n').value.trim(), who: $id('e-w').value, on: $id('e-db').uiValue || plus(7), chance: ek === 'risk' ? +$id('e-c').value : 0, harm: ek === 'risk' ? +$id('e-g').value : 0 };
+    const x = ed ?? item(ek, '', '', 0, ''); Object.assign(x, v); if (!ed) LOG.push(x); ui.close('ed'); changed(x, ed ? 'Saved' : `${KIND[ek]} added`);
+  });
+  $id('e-x').addEventListener('click', () => { const x = ed; ui.close('ed'); x.over ? (x.over = '', changed(x, 'Open again')) : x.kind === 'risk' ? happened(x) : solved(x); });
+  function happened(x) { const was = { ...x }; Object.assign(x, { kind: 'issue', on: plus(2), chance: 0, harm: 0, was: 'risk' }); changed(x, 'Now an issue, due in 2 days', () => { delete x.was; Object.assign(x, was); changed(x); }); }
+  function solved(x) { x.over = NOW; changed(x, 'Solved', () => { x.over = ''; changed(x); }); }
+  document.addEventListener('ui:change', (e) => { const v = e.detail?.value; if (KIND[v] && v !== tab) { tab = v; draw(); } });
+  $id('new').onclick = () => edit(tab);
+  $id('pan').addEventListener('click', (e) => { const a = e.target.closest('[data-ed]'), b = e.target.closest('[data-do]'); if (a) { const x = LOG.find((i) => i.id === a.dataset.ed); edit(x.kind, x); } if (b) { const x = LOG.find((i) => i.id === b.dataset.do); x.kind === 'risk' ? happened(x) : solved(x); } });
+  draw();
+  document.addEventListener('DOMContentLoaded', () => { if (ui.state === 'issues') go('issue'); if (ui.state === 'decisions') go('decision'); });
+}
+</script>
+</body>
+</html>

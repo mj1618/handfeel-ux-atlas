@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student results chart by subject and over time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); box-sizing: border-box; }
+.wrap > * { min-width: 0; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.bad { color: var(--bad); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 72px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 960px; }
+.bar { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; justify-content: space-between; } .bar .ui-row { flex-wrap: nowrap; min-width: 0; }
+.big { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; }
+.sub { display: grid; grid-template-columns: 96px minmax(0, 1fr) 40px 76px 20px; gap: var(--sp-4); align-items: center; width: 100%; min-height: 52px; padding: 0 var(--sp-2); border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .sub:hover { background: var(--wash-1); } .sub .ui-icon { color: var(--text-muted); }
+.lane { position: relative; height: 16px; border-radius: 3px; background: var(--surface-2); } .lane i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--c1); } .lane s { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--text); box-shadow: 0 0 0 1px var(--surface); }
+.sub b { text-align: right; font-size: var(--fs-16); font-variant-numeric: tabular-nums; }
+.key { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); } .key span { display: inline-flex; align-items: center; gap: var(--sp-2); } .key i { width: 16px; height: 10px; border-radius: 3px; background: var(--c1); } .key s { width: 2px; height: 16px; background: var(--text); }
+.cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--sp-10); align-items: start; } .cols > * { display: grid; gap: var(--sp-3); min-width: 0; }
+.topic { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 4px var(--sp-3); padding: 7px 0; } .topic .lane { grid-column: 1 / -1; height: 8px; } .topic span:nth-child(2) { text-align: right; }
+.view { display: grid; gap: var(--sp-6); } .view > * { min-width: 0; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
+@media (max-width: 640px) { .sub { grid-template-columns: minmax(0, 1fr) auto auto 16px; gap: 0 var(--sp-3); padding: 10px 0; } .sub .lane { grid-column: 1 / -1; grid-row: 2; margin: 8px 0 4px; height: 10px; } .bar .ui-row, .bar .ui-select { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="bar"><div><h1 class="h1">Results in 8B</h1><p class="quiet">Tests from September to December</p></div>
+    <div class="ui-row"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Student before"><i data-ui-icon="chevron-left"></i></button><span class="ui-select"><select id="who" aria-label="Student"></select></span><button class="ui-btn ui-btn--icon" id="next" aria-label="Next student"><i data-ui-icon="chevron-right"></i></button></div></header>
+  <section class="view" id="view" tabindex="-1"></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const CLASS = ['Amara Boateng', 'Ben Castellano', 'Chloe Dufresne', 'Daniel Eriksen', 'Elif Aydin', 'Felix Grant', 'Grace Holloway', 'Hugo Ibarra', 'Isla Jankowski', 'Jonah Keller', 'Kiran Lal', 'Lucy Marchetti', 'Mateo Navarro', 'Nina Okafor', 'Noah Lindqvist', 'Olivia Pemberton-Hughes', 'Pavel Quist', 'Rosa Santangelo', 'Samuel Tran', 'Tara Underwood', 'Umar Vahidi', 'Violet Winters', 'Xander Young', 'Zoe Abrahams'];
+const initials = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+const SUBJECTS = ['Maths', 'English', 'Science', 'History', 'French', 'Art', 'Sport'], AVG = [69, 72, 71, 74, 68, 77, 80];
+const TESTS = { Maths: ['Whole numbers', 'Decimals', 'Fractions 1', 'Fractions 2', 'Percent', 'Semester test'], English: ['Reading', 'Short essay', 'Grammar', 'Poem', 'Book report', 'Semester test'], Science: ['Units', 'Lab report', 'Cells', 'Forces', 'Lab report 2', 'Semester test'], History: ['Sources', 'Rome 1', 'Rome 2', 'Talk', 'Middle Ages', 'Semester test'], French: ['Words 1', 'Speaking', 'Past tense', 'Words 2', 'Letter', 'Semester test'], Art: ['Colour', 'Portrait', 'Print', 'Sketchbook', 'Clay', 'Exhibition'], Sport: ['Running', 'Swimming', 'Ball games', 'Gymnastics', 'Team', 'Fitness'] };
+const TOPICS = { Maths: ['Fractions', 'Word problems', 'Percent', 'Decimals', 'Whole numbers'], English: ['Grammar', 'Spelling', 'Structure', 'Reading'], Science: ['Forces', 'Units', 'Lab work', 'Cells'], History: ['Dates', 'Sources', 'Arguments'], French: ['Past tense', 'Listening', 'Words', 'Speaking'], Art: ['Technique', 'Idea', 'Care'], Sport: ['Endurance', 'Skill', 'Teamwork'] };
+const DATES = ['11 Sep', '2 Oct', '23 Oct', '13 Nov', '27 Nov', '9 Dec'];
+const NOAH = [[74, 66, 55, 52, 50, 51], [78, 79, 80, 81, 84, 84], [74, 72, 77, null, 78, 79], [80, 82, 83, 88, 84, 86], [66, 70, 68, 74, 75, 73], [79, 80, 78, 81, 80, 82], [85, 86, 88, 90, 87, 89]];
+const wob = (a, b, c) => Math.round((Math.abs(Math.sin(a * 12.9 + b * 78.2 + c * 37.7) * 43758.5) % 1) * 14 - 7), clamp = (n) => Math.max(20, Math.min(98, n));
+const PEOPLE = CLASS.map((name, i) => ({ name, m: name === 'Noah Lindqvist' ? NOAH : SUBJECTS.map((s, k) => DATES.map((d, t) => clamp(AVG[k] + wob(i, k, 0) * 2 + wob(i, k, t + 1) / 2 + (i % 5 - 2) * t * .8 | 0))) }));
+const classAt = (k, t) => { const v = PEOPLE.map((p) => p.m[k][t]).filter((x) => x !== null); return Math.round(v.reduce((a, b) => a + b, 0) / v.length); };
+const mean = (a) => { const v = a.filter((x) => x !== null); return Math.round(v.reduce((x, y) => x + y, 0) / v.length); };
+let who = CLASS.indexOf('Noah Lindqvist'), subject = null, avg = true;
+const first = () => PEOPLE[who].name.split(' ')[0];
+function overview() {
+  const rows = SUBJECTS.map((s, k) => ({ s, k, m: mean(PEOPLE[who].m[k]), c: mean(DATES.map((d, t) => classAt(k, t))) })).map((r) => ({ ...r, d: r.m - r.c })).sort((a, b) => a.d - b.d);
+  const low = rows.filter((r) => r.d <= -5);
+  const line = low.length ? `${first()} is behind the class in ${low.slice(0, 2).map((r) => r.s).join(' and ')}${low.length > 2 ? ` and ${low.length - 2} more` : ''}` : `${first()} is level with the class or ahead in every subject`;
+  $('view').innerHTML = `<div><h2 class="big">${line}</h2></div><div>${rows.map((r) => `<button class="sub" data-s="${r.k}"><span>${r.s}</span><span class="lane"><i style="width:${r.m}%"></i><s style="left:${r.c}%"></s></span><b class="${r.d <= -5 ? 'bad' : ''}">${r.m}</b><span class="quiet num">${r.d === 0 ? 'Level' : `${Math.abs(r.d)} ${r.d < 0 ? 'below' : 'above'}`}</span>${ui.icon('chevron-right', 'sm')}</button>`).join('')}</div><p class="quiet key"><span><i></i>${first()}, average of 6 tests</span><span><s></s>Class average</span></p>`;
+}
+function detail() {
+  const s = SUBJECTS[subject], m = PEOPLE[who].m[subject], c = DATES.map((d, t) => classAt(subject, t)), got = m.filter((x) => x !== null), a = got[0], z = got.at(-1), d = z - a;
+  const line = Math.abs(d) < 4 ? `${s} is steady at about ${mean(m)}` : `${s} ${d < 0 ? 'fell' : 'rose'} from ${a} to ${z} since September`;
+  const base = mean(m), T = TOPICS[s].map((t, i) => [t, clamp(base - 20 + i * 9 + wob(who, i, 9) / 2 | 0)]).sort((x, y) => x[1] - y[1]);
+  $('view').innerHTML = `<div class="ui-stack ui-stack--sm"><div><button class="ui-btn ui-btn--ghost" id="back" style="margin-left:-12px">${ui.icon('chevron-left', 'sm')}All subjects</button></div><div class="bar"><h2 class="big">${line}</h2><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="avg" ${avg ? 'checked' : ''}><span>Class average</span></label></div></div><div><figure class="ui-chart" id="ch"></figure>${m.includes(null) ? `<p class="quiet">${first()} was ill on ${DATES[m.indexOf(null)]}. The line only joins the tests before and after.</p>` : ''}</div><div class="cols"><div><h3 class="h2">Tests</h3><div class="ui-tablewrap"><table class="ui-table ui-table--compact"><thead><tr><th>Test</th><th>Date</th><th class="is-num">${first()}</th><th class="is-num">Class</th></tr></thead><tbody>${DATES.map((x, t) => `<tr><td>${TESTS[s][t]}</td><td class="num">${x}</td><td class="is-num">${m[t] === null ? 'Ill' : m[t] < 60 ? `<b class="bad">${m[t]}</b>` : m[t]}</td><td class="is-num">${c[t]}</td></tr>`).reverse().join('')}</tbody></table></div></div><div><h3 class="h2">By topic, weakest first</h3><div>${T.map(([t, v]) => `<div class="topic"><span>${t}</span><span class="num">${v}%</span><span class="lane"><i style="width:${v}%"></i></span></div>`).join('')}</div></div></div>`;
+  chart(m, c);
+}
+function chart(m, c) { const f = $('ch').cloneNode(false); $('ch').replaceWith(f); const fill = m.map((x, i) => x === null ? Math.round((m[i - 1] + m[i + 1]) / 2) : x);
+  ui.chart(f, { type: 'line', format: 'number', zero: false, height: 240, labels: DATES, series: [{ name: first(), values: fill, colour: 1 }, ...(avg ? [{ name: 'Class average', values: c, colour: 0 }] : [])] }); }
+function draw() { $('who').value = who; subject === null ? overview() : detail(); }
+$('who').innerHTML = CLASS.map((n, i) => `<option value="${i}">${n}</option>`).join('');
+$('who').addEventListener('change', () => { who = Number($('who').value); draw(); });
+$('prev').addEventListener('click', () => { who = (who + 23) % 24; draw(); ui.say(CLASS[who]); }); $('next').addEventListener('click', () => { who = (who + 1) % 24; draw(); ui.say(CLASS[who]); });
+document.addEventListener('click', (e) => { const s = e.target.closest('[data-s]'); if (s) { subject = Number(s.dataset.s); draw(); $('back').focus(); scrollTo(0, 0); } if (e.target.closest('#back')) { const k = subject; subject = null; draw(); document.querySelector(`[data-s="${k}"]`).focus(); } });
+document.addEventListener('change', (e) => { if (e.target.id === 'avg') { avg = e.target.checked; chart(PEOPLE[who].m[subject], DATES.map((d, t) => classAt(subject, t))); } });
+if (ui.state === 'one-subject') subject = 0; if (ui.state === 'missed-test') subject = 2; if (ui.state === 'doing-well') who = PEOPLE.findIndex((p) => SUBJECTS.every((s, k) => mean(p.m[k]) - mean(DATES.map((d, t) => classAt(k, t))) > -5));
+if (who < 0) who = 0;
+draw();
+</script>
+</body>
+</html>

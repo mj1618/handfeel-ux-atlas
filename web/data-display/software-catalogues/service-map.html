@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service map with health</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } .ui-page { margin-inline: auto; } .ui-page h1 { overflow-wrap: anywhere; }
+  .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--line-field); } .dot.is-warn { background: var(--warn); } .dot.is-bad { background: var(--bad); border-radius: 2px; transform: rotate(45deg); }
+  .note { margin: 0; font-size: var(--fs-13); color: var(--text-muted); } :is(h1, h2)[tabindex="-1"]:focus { outline: none; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 32px; align-items: start; } .map { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(28px, 5vw, 72px); } .map svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .col { display: flex; flex-direction: column; min-width: 0; } .col h2 { margin: 0 0 12px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); color: var(--text-muted); } .col ul { flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: 14px; margin: 0; padding: 0; list-style: none; min-height: 500px; } .col li.via { height: 2px; }
+  .node { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; width: 100%; box-sizing: border-box; min-height: 48px; padding: 6px 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; cursor: pointer; } .node:hover { background: color-mix(in oklab, var(--text) 5%, var(--surface)); } .node > span:last-child { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-width: 0; overflow-wrap: anywhere; }
+  .node { scroll-margin-top: 72px; }
+  .node.is-warn { border-color: var(--warn); } .node.is-bad { border-color: var(--bad); background: color-mix(in oklab, var(--bad) 9%, var(--surface)); font-weight: var(--fw-strong); } .is-picking .node:not(.is-near):not(.is-me) { border-color: var(--line); color: var(--text-muted); background: var(--surface); font-weight: 400; } .node.is-me { box-shadow: 0 0 0 2px var(--accent); border-color: var(--accent); font-weight: var(--fw-strong); } .is-team .node:not(.is-ours) { border-color: var(--line); color: var(--text-muted); } .is-team .node.is-ours { border-color: var(--accent); }
+  .wire { fill: none; stroke: var(--line-press); } .wire.is-warn { stroke: var(--warn); } .wire.is-bad { stroke: var(--bad); } .is-picking .wire:not(.is-near) { stroke: var(--line); } .is-picking .wire.is-near:not(.is-warn):not(.is-bad) { stroke: var(--text-muted); }
+  .side { position: sticky; top: 24px; } .side h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .side p { margin: 0; } .side .ui-list__row { width: 100%; text-align: left; } .side .ui-dl { margin: 0; } .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; } .key { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); color: var(--text-muted); } .key li { display: flex; align-items: center; gap: 10px; } .key svg { flex: none; width: 28px; height: 8px; } .key .dot { margin-inline: 9px; } .tag { display: none; } .state { display: block; font-size: 12px; line-height: 16px; font-weight: var(--fw-regular); color: var(--warn); } .is-bad .state { color: var(--bad); }
+  @media (max-width: 859px) { .split { grid-template-columns: minmax(0, 1fr); gap: 24px; } .map { grid-template-columns: minmax(0, 1fr); row-gap: 20px; } .wires, .via { display: none !important; } .col ul { min-height: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 8px; } .tag { font-size: 12px; line-height: 16px; font-weight: 400; color: var(--text-muted); } .is-picking .is-near .tag { display: block; } .node > span:last-child { display: block; }
+    .key { display: none; } .side { position: static; } html:not(.has-one) .side { order: -1; } .side:empty { display: none; }
+    .has-one .side { position: fixed; z-index: 5; inset: auto 0 0; max-height: 56vh; overflow: auto; box-sizing: border-box; padding: 16px 16px 20px; background: var(--surface-float); border-top: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 16px 16px 0 0; } .has-one .ui-page { padding-bottom: 60vh; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="head" tabindex="-1"></h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="ui-toolbar"><span class="ui-segment" role="group" aria-label="Show" id="show"><button data-value="all">All services</button><button data-value="bad">Only trouble</button></span><span class="ui-select"><select id="team" aria-label="Mark the services of a team"></select></span></div>
+  <div class="split"><div class="map" id="map" role="group" aria-label="Service map"></div><aside class="side ui-stack" id="side" aria-live="polite"></aside></div>
+  <p class="note" id="none" hidden>Nothing is slow or failing.</p>
+</main>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)], esc = ui.escape, plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+/* the software of one online shop, the same in every option: id | name | layer | kind | what it does | team | health | errors % | ms | documents it has */
+const LAYERS = ['What people use', 'Front services', 'Shared services', 'Data and other firms'];
+const TEAMS = { shop: ['Storefront', 'Imogen Kerr'], pay: ['Payments', 'Priya Raghunathan'], ord: ['Orders and delivery', 'Malik Osei'], cus: ['Customer accounts', 'Rosa Lindholm'], plat: ['Platform', 'Tomasz Wieczorek'] };
+const ALL = `web|Online shop|0|Website|The shop customers see|shop|0|0.4|210|runbook design code
+app|Phone app|0|App|Shop and order tracking for phones|shop|0|0.3|180|runbook design code
+admin|Shop admin|0|Website|Where staff handle orders and stock|ord|0|0.1|240|runbook code
+help|Help centre|0|Website|Answers and contact form|cus|0|0.0|160|code
+checkout|Checkout|1|Service|Turns a basket into an order|shop|1|3.1|840|runbook design api code
+search|Product search|1|Service|Finds products while people type|shop|0|0.0|95|runbook api code
+accounts|Accounts|1|Service|Sign-in, addresses and permissions|cus|0|0.1|120|runbook design api code
+orders|Orders|1|Service|Keeps every order and its state|ord|0|0.2|180|runbook design api code
+reviews|Reviews|1|Service|Stars and comments on products||0|0.2|140|code
+payments|Payments|2|Service|Charges cards and pays refunds|pay|2|8.4|2300|runbook design api code
+discounts|Discounts|2|Service|Works out codes and sale prices|shop|0|0.0|40|api code
+stock|Stock|2|Service|Knows what is left in each warehouse|ord|0|0.1|60|runbook api code
+delivery|Delivery|2|Service|Prices, dates and tracking of parcels|ord|0|0.3|310|runbook api code
+messages|Emails and texts|2|Service|Sends order news to customers|cus|0|0.2|150|runbook api code
+invoices|Invoices and credit notes for business customers|2|Service|Makes the PDF and sends it|pay|0|0.0|420|api code
+cards|Card processor|3|Other firm|Takes the money from the card|pay|0|0.1|380|runbook
+orders-db|Orders database|3|Database|Orders, lines and payments|plat|0|0.0|8|runbook design
+products-db|Products database|3|Database|Products, prices and stock|plat|0|0.0|6|runbook design
+accounts-db|Accounts database|3|Database|Customers and staff|plat|0|0.0|5|runbook design
+courier|Courier|3|Other firm|Carries the parcels|ord|0|0.4|510|
+mail|Email provider|3|Other firm|Delivers emails and texts|cus|0|0.1|220|runbook`.split('\n').map((l) => { const [id, name, layer, kind, what, team, bad, err, ms, docs] = l.split('|'); return { id, name, layer: +layer, kind, what, team, bad: +bad, err: +err, ms: +ms, docs: docs.split(' ').filter(Boolean) }; });
+const get = (id) => ALL.find((s) => s.id === id), team = (s) => TEAMS[s.team]?.[0] ?? '', duty = (s) => TEAMS[s.team]?.[1] ?? '';
+/* who calls whom: from, to, requests a minute, errors in %, ms */
+const LINKS = `web checkout 38 2.9 860|web search 410 0 95|web accounts 120 0.1 120|web reviews 260 0.2 140|app checkout 21 3.4 810|app search 190 0 90|app accounts 74 0 110|app orders 66 0.1 170|admin orders 44 0.2 190|admin accounts 9 0 120|help accounts 6 0 130|help orders 5 0 180|checkout payments 31 9.8 2300|checkout discounts 58 0 40|checkout stock 59 0.1 60|checkout delivery 57 0.3 310|search products-db 600 0 6|accounts accounts-db 209 0 5|accounts messages 12 0.2 150|orders payments 3 1.2 1900|orders delivery 29 0.2 300|orders invoices 8 0 420|orders messages 41 0.1 140|orders orders-db 230 0 8|reviews messages 2 0 160|payments cards 34 0.1 380|payments orders-db 68 0 9|discounts products-db 58 0 6|stock products-db 118 0 7|delivery courier 86 0.4 510|messages mail 55 0.1 220|invoices orders-db 16 0 11`.split('|').map((l) => { const [from, to, rate, err, ms] = l.split(' '); return { from, to, rate: +rate, err: +err, ms: +ms }; });
+const needs = (id) => LINKS.filter((l) => l.from === id).map((l) => l.to), neededBy = (id) => LINKS.filter((l) => l.to === id).map((l) => l.from);
+/* everything that is hit when one part fails, nearest first */
+const hitBy = (id) => { const out = []; let ring = neededBy(id); while (ring.length) { ring = [...new Set(ring)].filter((x) => x !== id && !out.flat().includes(x)); if (ring.length) out.push(ring); ring = ring.flatMap(neededBy); } return out; };
+const HEALTH = ['Well', 'Slow', 'Failing'], dot = (s) => `<span class="dot${s.bad ? ` is-${s.bad > 1 ? 'bad' : 'warn'}` : ''}" aria-hidden="true"></span>`, badge = (s) => s.bad ? `<span class="ui-badge ui-badge--${s.bad > 1 ? 'bad' : 'warn'}">${HEALTH[s.bad]}</span>` : '<span class="ui-muted">Well</span>';
+const DOCS = { runbook: 'Runbook', design: 'Design', api: 'API reference', code: 'Code' }, initials = (n) => n.split(' ').map((w) => w[0]).join('').slice(0, 2);
+/* rows were drawn again: put them back into the order the person chose in the heading */
+const resort = (table) => { const th = $$('th', table), i = th.findIndex((h) => ['ascending', 'descending'].includes(h.getAttribute('aria-sort'))); if (i < 0) return; const up = th[i].getAttribute('aria-sort') === 'ascending' ? 1 : -1, v = (r) => { const c = r.cells[i]; return c.dataset.value ?? c.textContent.trim(); }, b = table.tBodies[0]; b.append(...[...b.rows].sort((x, y) => up * v(x).localeCompare(v(y), 'en', { numeric: true }))); };
+/* the order in each column keeps lines from crossing. "from>to" is a line that passes through a column */
+const ORDER = [['web', 'app', 'admin', 'help'], ['reviews', 'search', 'checkout', 'orders', 'accounts'], ['search>products-db', 'discounts', 'stock', 'payments', 'orders>orders-db', 'delivery', 'invoices', 'messages', 'accounts>accounts-db'], ['products-db', 'cards', 'orders-db', 'courier', 'mail', 'accounts-db']];
+let me = '', show = 'all', ours = '', rows = [], links = [], stale = false;
+const of = (id) => rows.find((s) => s.id === id), lvl = (l) => l.err > 5 ? 2 : l.err > 1 ? 1 : 0, cls = (n) => n ? ` is-${n > 1 ? 'bad' : 'warn'}` : '';
+const seen = () => { if (show === 'all') return new Set(rows.map((s) => s.id)); const bad = rows.filter((s) => s.bad).map((s) => s.id); return new Set(bad.flatMap((b) => [b, ...needs(b), ...neededBy(b)])); };
+const draw = () => {
+  const bad = rows.filter((s) => s.bad).sort((a, b) => b.bad - a.bad), v = seen(), near = new Set(me ? [...needs(me), ...neededBy(me)] : []); $('#head').textContent = stale ? 'Service map' : bad.length ? 'Payments is failing and slows Checkout' : 'All services are well'; $('#lead').textContent = stale ? 'No figures since 1:48 pm. The services may be fine. The lines are from before.' : 'On the left, what people use. On the right, what it all rests on.';
+  const M = $('#map'); M.className = `map${me ? ' is-picking' : ''}${ours && !me ? ' is-team' : ''}`; document.documentElement.classList.toggle('has-one', !!me); $('#none').hidden = !!v.size; $('#none').textContent = stale ? 'Without figures nobody can say what is in trouble.' : 'Nothing is slow or failing.'; M.hidden = !v.size;
+  M.innerHTML = '<svg class="wires" id="wires" aria-hidden="true"></svg>' + ORDER.map((col, i) => { const a = col.filter((id) => id.includes('>') ? id.split('>').every((x) => v.has(x)) : v.has(id)); return `<section class="col"><h2>${LAYERS[i]}</h2><ul>${a.map((id) => id.includes('>') ? `<li class="via" data-via="${id}" aria-hidden="true"></li>` : ((s) => `<li><button class="node${cls(s.bad)}${id === me ? ' is-me' : near.has(id) ? ' is-near' : ''}${s.team === ours ? ' is-ours' : ''}" data-id="${id}" aria-pressed="${id === me}" title="${esc(s.name)}">${dot(s)}<span>${esc(s.name)}${s.bad ? `<span class="state">${HEALTH[s.bad]}</span>` : ''}${near.has(id) ? `<span class="tag">${needs(me).includes(id) ? 'Needed' : 'Needs it'}</span>` : ''}</span></button></li>`)(of(id))).join('')}</ul></section>`; }).join('');
+  wires(); side();
+};
+const wires = () => { const M = $('#map'), svg = $('#wires'); if (!svg || !M.offsetWidth) return; const o = M.getBoundingClientRect(), box = (el) => { const b = el.getBoundingClientRect(); return { l: b.left - o.left, r: b.right - o.left, y: b.top - o.top + b.height / 2 }; }, curve = (x1, y1, x2, y2) => `C${x1 + (x2 - x1) / 2} ${y1} ${x1 + (x2 - x1) / 2} ${y2} ${x2} ${y2}`;
+  svg.innerHTML = links.map((l) => ({ l, a: $(`.node[data-id="${l.from}"]`), b: $(`.node[data-id="${l.to}"]`) })).filter((x) => x.a && x.b).sort((x, y) => lvl(x.l) - lvl(y.l)).map(({ l, a, b }) => { const p = box(a), q = box(b), v = $(`[data-via="${l.from}>${l.to}"]`), m = v && box(v), d = `M${p.r} ${p.y}` + (m ? `${curve(p.r, p.y, m.l, m.y)}L${m.r} ${m.y}${curve(m.r, m.y, q.l, q.y)}` : curve(p.r, p.y, q.l, q.y)); return `<path class="wire${stale ? '' : cls(lvl(l))}${l.from === me || l.to === me ? ' is-near' : ''}" d="${d}" stroke-width="${l.rate > 200 ? 3 : l.rate > 50 ? 2 : 1.250}"/>`; }).join(''); };
+const li = (s, right) => `<li><button class="ui-list__row" data-id="${s.id}">${dot(s)}<span class="ui-list__main">${esc(s.name)}</span>${right ?? ''}</button></li>`;
+const side = () => {
+  if (!me) { const bad = rows.filter((s) => s.bad).sort((a, b) => b.bad - a.bad); $('#side').innerHTML = `${bad.length ? `<div><h2>Look here first</h2><ul class="ui-list ui-list--flush">${bad.map((s) => li(s, badge(s))).join('')}</ul></div>` : ''}<ul class="key"><li><span class="dot is-bad"></span>Failing: over 5% errors</li><li><span class="dot is-warn"></span>Slow: over 1% errors, or twice as slow</li><li><svg><path d="M0 4h28" stroke="currentColor" stroke-width="3"/></svg>Many requests</li><li><svg><path d="M0 4h28" stroke="currentColor" stroke-width="1.250"/></svg>Few requests</li></ul>`; return; }
+  const s = of(me), hit = hitBy(me).flat(), top = hit.filter((id) => get(id).layer === 0).map((id) => get(id).name); const say = hit.length ? `If it stops, ${plural(hit.length, 'other service')} ${hit.length === 1 ? 'is' : 'are'} hit${top.length ? `, up to ${top.slice(0, 2).join(' and ')}` : ''}.` : 'Nothing else depends on it.';
+  $('#side').innerHTML = `<div class="head"><div><h2>${esc(s.name)}</h2><p class="ui-small ui-muted">${esc(s.what)}</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Close">${ui.icon('x')}</button></div><p>${say}</p><dl class="ui-dl"><dt>Health</dt><dd>${stale ? 'Not known' : badge(s)}</dd>${stale ? '' : `<dt>Errors</dt><dd class="ui-num">${s.err}%</dd><dt>Answers in</dt><dd class="ui-num">${s.ms.toLocaleString('en-AU')} ms</dd>`}<dt>Owner</dt><dd>${team(s) || 'Nobody yet'}</dd>${s.team ? `<dt>On duty</dt><dd>${duty(s)}</dd>` : ''}</dl><button class="ui-btn" data-soon="The page of ${esc(s.name)}">Open service page</button>`;
+};
+const pick = (id, focus = true) => { me = me === id ? '' : id; draw(); if (focus) ($(`.node[data-id="${id}"]`) ?? $('#head')).focus({ preventScroll: true }); if (innerWidth < 860 && me) $('.is-me')?.scrollIntoView({ block: 'start' }); };
+document.addEventListener('click', (e) => { const n = e.target.closest('[data-id]'), x = e.target.closest('[data-soon]'); if (n) { if (n.matches('.ui-list__row')) me = ''; pick(n.dataset.id); } else if (e.target.closest('#shut')) pick(me); else if (x) ui.toast(`${x.dataset.soon} opens here`); else if (me && e.target.closest('#map')) { me = ''; draw(); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && me) return pick(me); const n = e.target.closest?.('.node'); if (!n || !e.key.startsWith('Arrow')) return; e.preventDefault(); const id = n.dataset.id, col = $$('.node', n.closest('.col')), i = col.indexOf(n); let to; if (e.key === 'ArrowDown') to = col[i + 1]; if (e.key === 'ArrowUp') to = col[i - 1]; const worst = (a, far) => a.filter((x) => $(`.node[data-id="${x}"]`)).sort((x, y) => far(y) - far(x))[0], err = (a, b) => links.find((l) => l.from === a && l.to === b).err; if (e.key === 'ArrowRight') to = $(`.node[data-id="${worst(needs(id), (x) => err(id, x))}"]`); if (e.key === 'ArrowLeft') to = $(`.node[data-id="${worst(neededBy(id), (x) => err(x, id))}"]`); to?.focus(); });
+$('#show').addEventListener('ui:change', (e) => { show = e.detail.value; if (me && !seen().has(me)) me = ''; draw(); });
+$('#team').innerHTML = '<option value="">Mark a team</option>' + Object.entries(TEAMS).map(([k, [n]]) => `<option value="${k}">${n}</option>`).join(''); $('#team').onchange = (e) => { ours = e.target.value; me = ''; draw(); };
+new ResizeObserver(wires).observe($('#map'));
+const start = () => { const k = ui.state, calm = k === 'all-well'; stale = k === 'old-figures'; rows = ALL.map((s) => calm || stale ? { ...s, bad: 0, err: Math.min(s.err, .4), ms: Math.min(s.ms, 420) } : { ...s }); links = LINKS.map((l) => calm ? { ...l, err: 0 } : l); me = k === 'one-chosen' ? 'payments' : ''; show = k === 'only-trouble' ? 'bad' : 'all'; ours = ''; $('#team').value = ''; $$('#show button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === show)); draw(); };
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tender questions with matching past answers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+main { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); box-sizing: border-box; }
+main > *, .two > * { min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; margin-top: var(--sp-6); }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.lead { color: var(--text-muted); margin-top: 4px; max-width: 62ch; text-wrap: pretty; }
+.foot { margin-top: var(--sp-8); }
+.gap { display: grid; gap: var(--sp-4); } .gap > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.done { display: grid; gap: var(--sp-3); justify-items: start; max-width: 560px; } .done > .ui-icon { width: 32px; height: 32px; color: var(--good); }
+.num { font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 760px) { main { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .two { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.when { font-variant-numeric: tabular-nums; } .when small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .when .is-soon { color: var(--warn); }
+.btnrow { border: 0; background: none; padding: 2px 0; margin: -2px 0; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .btnrow:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* ---- this option ---- */
+main { max-width: 1180px; padding-top: var(--sp-6); }
+.pn { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--sp-10); align-items: start; margin-top: var(--sp-5); } .pn > * { min-width: 0; }
+.ql { border-top: 1px solid var(--line); } .ql button { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; width: 100%; padding: 10px 8px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .ql button:hover { background: var(--wash-1); } .ql [aria-current] { background: var(--wash-accent); font-weight: var(--fw-medium); } .ql button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .ql .ui-icon { color: var(--text-muted); } .ql .n { color: var(--text-muted); font-variant-numeric: tabular-nums; text-align: center; font-weight: var(--fw-regular); }
+.q { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .step { display: none; }
+.past { display: grid; gap: var(--sp-3); } .pa { display: grid; gap: var(--sp-2); padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); } .pa > * { min-width: 0; } .pa__h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; } .pa__h .ui-btn { margin-left: auto; } .pa__q { font-weight: var(--fw-medium); }
+.ed { display: grid; gap: var(--sp-2); } .ed textarea { min-height: 96px; field-sizing: content; } .cnt { display: flex; justify-content: space-between; gap: 12px; } .cnt .is-over { color: var(--bad); font-weight: var(--fw-medium); }
+#wn .ui-alert { align-items: center; flex-wrap: wrap; }
+@media (max-width: 860px) { .pn { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-3); } .pn > nav { display: none; } .step { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 -8px; } .next { width: 100%; } .pa__h .ui-btn { margin-left: 0; width: 100%; } }
+</style>
+</head>
+<body>
+<main><div class="ui-spread"><div><h1 class="h1">Answer 8 questions</h1><p class="lead">Merrick City Council, closes Thu 14 Jan, 2:00 pm</p></div><span id="pg" class="num"></span></div>
+  <div class="step"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="pv" aria-label="Question before"><i data-ui-icon="chevron-left"></i></button><span id="sn" class="quiet"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="nx" aria-label="Next question"><i data-ui-icon="chevron-right"></i></button></div>
+  <div class="pn"><nav aria-label="Questions"><ol class="ql" id="ql"></ol></nav><section class="gap" style="gap:20px" id="wk"><h2 class="q" tabindex="-1" id="q"></h2>
+    <div class="ed"><label class="ui-label" for="tx">Your answer</label><textarea class="ui-textarea" id="tx" rows="4" aria-describedby="ct"></textarea><div class="cnt quiet"><span id="ct"></span><span id="fr"></span></div><div id="wn"></div></div>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg next" id="dn"></button></div>
+    <div><h3 class="h2" id="ph" style="margin-bottom:12px"></h3><div class="past" id="pa"></div></div></section></div></main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), D = ui.date, st = ui.state, esc = ui.escape, NOW = D.today();
+const M = (n) => ui.money(n).replace('.00', ''), big = (n) => n >= 1e6 ? `$${(n / 1e6).toFixed(1).replace('.0', '')} million` : M(n);
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const left = (iso) => Math.round((D.fromIso(iso) - NOW) / 864e5), inDays = (iso) => { const n = left(iso); return n < 0 ? 'Closed' : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `In ${n} days`; };
+/* the tender in every option */
+const TENDER = { title: 'Cleaning of libraries, community centres and pools', buyer: 'Merrick City Council', closes: '2027-01-14', at: '2:00 pm' };
+/* the firm's past answers: question, answer, buyer it was written for, result, last checked, owner, times used, topic */
+const LIB = [
+  { id: 'open', q: 'How do you clean buildings that stay open to the public?', a: 'We clean busy areas before 8 am and after closing. During the day one cleaner keeps toilets, entrances and spills under control, with quiet machines and wet floor signs. Every building of Lowan Shire Council has its own hour-by-hour plan, agreed with the site manager and changed for events and school holidays.', buyer: 'Lowan Shire Council', won: true, on: '2026-10-12', who: 'Malik Osei', used: 9, topic: 'How we work' },
+  { id: 'train', q: 'How are new cleaners trained?', a: 'New cleaners spend their first three days beside a trained colleague. In the first month they pass five short tests: products, machines, safety, keys and working around the public. The supervisor signs off each one. Everybody repeats safety and products once a year.', buyer: 'Eastvale Health Service', won: true, on: '2026-11-03', who: 'Imogen Kerr', used: 12, topic: 'People' },
+  { id: 'check', q: 'How do you control quality?', a: 'The supervisor checks every building once a week against a list of 24 points and takes photos of anything below standard. It is put right within one working day. You see the scores and photos online, and we go through them together every month.', buyer: 'Port Merrick Library Trust', won: true, on: '2026-09-21', who: 'Malik Osei', used: 14, topic: 'Quality' },
+  { id: 'audit', q: 'How often are sites inspected, and by whom?', a: 'A supervisor inspects each site weekly and the area manager once a month without notice. Both use the same list, so the scores can be compared.', buyer: 'Department of Schools, Western Region', won: false, on: '2026-06-08', who: 'Malik Osei', used: 4, topic: 'Quality' },
+  { id: 'ill', q: 'What happens when a cleaner is absent?', a: 'We keep six trained people on call. If a cleaner reports ill before 5 am, a replacement who knows the building is there at the usual time. If it is later, the supervisor starts the work and the replacement arrives within two hours. You get a message with the name.', buyer: 'Eastvale Health Service', won: true, on: '2026-11-03', who: 'Imogen Kerr', used: 11, topic: 'People' },
+  { id: 'green', q: 'Which cleaning products do you use, and how do they affect the environment?', a: 'Nine of our eleven products carry an independent environmental label. They come as concentrates, which saves about four in five bottles. We measure with dosing pumps, wash cloths at 60 degrees and use no bleach where people are present.', buyer: 'Lowan Shire Council', won: true, on: '2025-10-20', who: 'Rosa Whitlam', used: 8, topic: 'Environment' },
+  { id: 'same', q: 'Describe two similar contracts from the last three years.', a: 'Since 2024 we clean eleven public buildings for a council, with 14 people and no missed day. The contract was extended early. Since 2025 we clean four libraries with long opening hours for a library trust. There we moved most of the work to the early morning, and complaints fell from nine a month to one. For both we have the same supervisor, weekly checks and a fixed deputy, and both have agreed to speak to you about our work. We can also arrange a visit to one of the buildings while a team is working there, at a time that suits you.', buyer: 'Department of Schools, Western Region', won: false, on: '2026-08-17', who: 'Imogen Kerr', used: 6, topic: 'References' },
+  { id: 'keys', q: 'How are keys and alarm codes protected?', a: 'Keys carry a number, never an address, and stay in a locked cabinet that records who takes them. Alarm codes are given to two people per building and changed when one of them leaves. A lost key is reported to you within one hour.', buyer: 'Port Merrick Library Trust', won: true, on: '2026-09-21', who: 'Rosa Whitlam', used: 10, topic: 'Safety' }];
+const L = (id) => LIB.find((e) => e.id === id), words = (t) => t.trim() ? t.trim().split(/\s+/).length : 0, month = (iso) => { const d = D.fromIso(iso); return `${D.MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`; }, old = (iso) => left(iso) < -365;
+/* the tender's questions, with a limit in words and the past answers that come closest */
+const ASK = [['How will you clean the libraries while they are open to visitors?', 80, [['open', 2], ['check', 0]]], ['How do you train new cleaners in their first month?', 80, [['train', 2]]], ['How do you check the quality of your work?', 80, [['check', 2], ['audit', 1]]], ['What do you do when a cleaner is ill?', 80, [['ill', 2]]], ['Which products do you use, and what do they do to the environment?', 80, [['green', 2]]], ['Describe two similar contracts.', 80, [['same', 2], ['open', 0]]], ['How do you keep keys and alarm codes safe?', 80, [['keys', 2]]], ['How will you take on the staff of the present contractor?', 120, []]];
+const BUYERS = [...new Set(LIB.map((e) => e.buyer))], foreign = (t) => BUYERS.find((b) => t.includes(b));
+/* ---- this option ---- */
+const A = ASK.map(() => ({ t: '', from: null, ok: false })); let at = 0; const NEAR = ['Partly', 'Close', 'Very close'];
+const fill = (i, ok) => { const e = L(ASK[i][2][0][0]); A[i] = { t: e.a.replace(e.buyer, TENDER.buyer), from: e.id, ok }; };
+if (st === 'nothing-similar') { for (let i = 0; i < 7; i++) if (i !== 5) fill(i, true); at = 7; } if (st === 'other-buyer') { A[0] = { t: L('open').a, from: 'open', ok: false }; } if (st === 'too-long') { [0, 1, 2, 3, 4].forEach((i) => fill(i, true)); A[5] = { t: L('same').a, from: 'same', ok: false }; at = 5; } if (st === 'all-answered') { for (let i = 0; i < 7; i++) fill(i, true); A[5].t = A[5].t.split('. ').slice(0, 5).join('. ') + '.'; A[7] = { t: 'We offer every present cleaner a job on the same hours and pay. We meet them in the first week, and nobody has to apply again.', from: null, ok: true }; }
+const count = () => A.filter((a) => a.ok).length;
+function list() { $('ql').innerHTML = ASK.map((q, i) => `<li><button data-i="${i}"${i === at ? ' aria-current="true"' : ''}>${A[i].ok ? ui.icon('check') : `<span class="n">${i + 1}</span>`}<span>${q[0]}${A[i].ok ? '<span class="ui-sr">, answered</span>' : ''}</span></button></li>`).join(''); $('pg').textContent = `${count()} of 8 answered`; $('sn').textContent = `Question ${at + 1} of 8${A[at].ok ? ', answered' : ''}`; $('pv').disabled = !at; $('nx').disabled = at === 7; }
+/* the count, the warnings and the button follow every key; the field itself is never drawn again */
+function look() { const v = $('tx').value, n = words(v), max = ASK[at][1], who = foreign(v); $('ct').textContent = n > max ? `${n} of ${max} words, ${n - max} too many` : `${n} of ${max} words`; $('ct').className = n > max ? 'is-over' : ''; const e = A[at].from && L(A[at].from); $('fr').textContent = e && v ? `From ${e.buyer}` : '';
+  const w = who ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">It still says ${who}</p></div><button class="ui-btn ui-btn--sm" id="sw">Change to ${TENDER.buyer}</button></div>` : ''; if ($('wn').dataset.w !== (who || '')) { $('wn').dataset.w = who || ''; $('wn').innerHTML = w; }
+  const lastOpen = A.every((a, i) => a.ok || i === at); $('dn').textContent = A[at].ok ? 'Save and go on' : lastOpen ? 'Finish the last answer' : 'Done, next question'; $('best')?.classList.toggle('ui-btn--primary', !n); $('dn').classList.toggle('ui-btn--primary', !!n || !$('best')); }
+function show(by) { const q = ASK[at]; $('q').textContent = q[0]; $('tx').value = A[at].t; $('wn').dataset.w = '-'; const P = q[2]; $('ph').textContent = P.length ? (P.length > 1 ? 'Past answers' : 'Past answer') : 'Nobody has asked us this before';
+  $('pa').innerHTML = P.length ? P.map(([id, n], i) => { const e = L(id); return `<article class="pa"><div class="pa__h"><span class="ui-badge${n === 2 ? ' ui-badge--accent' : ''}">${NEAR[n]}</span><span class="quiet">${e.buyer}, ${month(e.on)}${e.won ? ', won' : ''}</span><button class="ui-btn" data-u="${id}"${i ? '' : ' id="best"'}>Use this answer</button></div><p class="pa__q">${e.q}</p><p>${e.a}</p>${old(e.on) ? '<p class="ui-error">Not checked for more than a year. Ask Rosa Whitlam if it is still true.</p>' : ''}</article>`; }).join('') : '<p>Write it here once. It goes into the library when you press Done, for the next tender.</p>'; list(); look(); if (by) { $('q').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle($('wk')); } }
+const go = (i) => { at = i; show(true); };
+$('ql').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) go(Number(b.dataset.i)); }); $('pv').addEventListener('click', () => go(at - 1)); $('nx').addEventListener('click', () => go(at + 1));
+$('tx').addEventListener('input', () => { A[at].t = $('tx').value; look(); });
+$('pa').addEventListener('click', (e) => { const b = e.target.closest('[data-u]'); if (!b) return; const was = { ...A[at] }, i = at; A[at].from = b.dataset.u; A[at].t = L(b.dataset.u).a; ui.write($('tx'), A[at].t); look(); $('tx').focus(); if (was.t) ui.toast('Your text was replaced', { action: 'Undo', onAction: () => { A[i] = was; if (at === i) { ui.write($('tx'), was.t); look(); } } }); });
+$('wn').addEventListener('click', (e) => { if (e.target.closest('#sw')) { const v = $('tx').value.replaceAll(foreign($('tx').value), TENDER.buyer); ui.write($('tx'), v); A[at].t = v; look(); $('tx').focus(); } });
+$('dn').addEventListener('click', () => { const v = $('tx').value, n = words(v); if (!n) { ui.toast('Write an answer, or use one from below', { kind: 'warn' }); return $('tx').focus(); } if (n > ASK[at][1]) { ui.toast(`${n - ASK[at][1]} words too many. The buyer’s form cuts them off.`, { kind: 'warn' }); return $('tx').focus(); } if (foreign(v)) { ui.toast(`Take out ${foreign(v)} first`, { kind: 'warn' }); return $('sw').focus(); }
+  A[at].ok = true; const nx = [...ASK.keys()].map((k) => (at + 1 + k) % 8).find((k) => !A[k].ok); if (nx === undefined) finish(true); else go(nx); });
+function finish(by) { const m = document.querySelector('main'); const keep = [...m.children]; const d = document.createElement('div'); d.className = 'done'; d.innerHTML = `${ui.icon('check-circle')}<h1 class="h1" tabindex="-1" id="ok-t">All 8 questions are answered</h1><p>1 new answer went into the library. Next, have a colleague read them all once.</p><div class="acts"><button class="ui-btn ui-btn--primary" id="ex">Download as Word</button><button class="ui-btn" id="re">Go through them again</button></div>`; keep.forEach((c) => { c.style.display = 'none'; }); m.append(d); $('ex').addEventListener('click', () => ui.toast('Answers, Merrick City Council.docx downloaded')); $('re').addEventListener('click', () => { d.remove(); keep.forEach((c) => { c.style.display = ''; }); go(0); }); if (by) { $('ok-t').focus(); ui.settle(d); } }
+show(); if (st === 'all-answered') finish();
+</script>
+</body>
+</html>

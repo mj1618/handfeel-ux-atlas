@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal template picker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl { margin: 0; } ul.plain, ol.plain { padding: 0; list-style: none; }
+  h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .wrap[hidden] { display: none; }
+  .head { display: grid; gap: 4px; min-width: 0; } .head h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; overflow-wrap: anywhere; } .head p { color: var(--text-muted); }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4); } .top > .head { flex: 1 1 300px; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); min-width: 0; } .part[hidden] { display: none; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); } .r { text-align: right; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+  .foot { position: sticky; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-5); padding: var(--sp-4) 0; border-top: 1px solid var(--line-press); background: var(--surface); } .foot[hidden] { display: none; } .foot > div { min-width: 0; }
+  html:has(.foot) { --bar-bottom: 92px; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .head h1 { font-size: 22px; line-height: 28px; } .foot { padding: var(--sp-3) 0; } }
+  @media (max-width: 640px) { .foot > .ui-btn, .foot > .acts { flex: 1 1 100%; } .foot .acts .ui-btn { flex: 1 1 auto; } html:has(.foot) { --bar-bottom: 132px; } }
+
+  .two { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 48px; align-items: start; }
+  .pick .ui-listbox { padding: 0; margin: 0 -8px; overflow: visible; } .pick .ui-option { padding-block: 9px; } .pick .ui-listbox__none { padding: 12px 8px; } .pick .ui-option[aria-selected=true] { background: var(--wash-accent); }
+  .meta { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px; }
+  .jl { display: grid; } .ln { display: grid; grid-template-columns: minmax(0, 1fr) 140px 140px; gap: 10px; align-items: start; padding: 10px 0; border-top: 1px solid var(--line); }
+  .ln--h { padding: 0 0 6px; border: 0; font-size: var(--fs-13); color: var(--text-muted); } .ln--h span + span { text-align: right; padding-right: 12px; }
+  .ln small { display: block; margin-top: 4px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-align: right; padding-right: 12px; }
+  .sum { border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); } .sum .ui-num { padding-right: 12px; text-align: right; }
+  #eq { font-size: var(--fs-13); font-weight: var(--fw-regular); display: flex; gap: 6px; align-items: center; } .back { display: none; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .two:not(.open) .jr, .two.open .pick { display: none; } .back { display: inline-flex; justify-self: start; margin-left: -8px; } }
+  @media (max-width: 640px) { .meta { grid-template-columns: minmax(0, 1fr); } .ln { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ln > :first-child { grid-column: 1 / 3; } .ln--h > :first-child { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><h1>New journal</h1></header>
+  <div class="two" id="two">
+    <section class="part pick" aria-labelledby="ph">
+      <h2 class="h" id="ph">Start from a template</h2>
+      <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" role="combobox" aria-expanded="true" aria-controls="list" aria-label="Find a template" placeholder="Name or account" autocomplete="off" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+      <div class="ui-listbox" id="list" role="listbox" aria-label="Templates"></div>
+      <div><button class="ui-btn" id="blank" type="button"><i data-ui-icon="plus"></i>Blank journal</button></div>
+    </section>
+    <form class="part jr" id="jr" style="gap:20px" novalidate autocomplete="off">
+      <button class="ui-btn ui-btn--ghost back" id="back" type="button"><i data-ui-icon="arrow-left"></i>Templates</button>
+      <div class="acts" style="justify-content:space-between"><h2 class="ui-title" id="jt" tabindex="-1"></h2><button class="ui-btn ui-btn--sm" type="button" id="same"></button></div>
+      <div class="meta"><div class="ui-field"><label class="ui-label" for="on">Date</label><div class="ui-control" data-ui-date id="on-box"><input class="ui-input" id="on" data-value="2026-12-31"  aria-describedby="on-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="on-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="txt">Text</label><input class="ui-input" id="txt" aria-describedby="txt-e"><p class="ui-error" id="txt-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div>
+      <div class="jl" role="group" aria-label="Journal lines"><div class="ln ln--h" aria-hidden="true"><span>Account</span><span>Debit</span><span>Credit</span></div><div id="lines"></div>
+        <div class="ln sum"><span id="eq" role="status"></span><span class="ui-num" id="sd"></span><span class="ui-num" id="sc"></span></div></div>
+      <div class="acts"><button class="ui-btn ui-btn--ghost" type="button" id="add"><i data-ui-icon="plus"></i>Add line</button><button class="ui-btn ui-btn--ghost" type="button" id="save"><i data-ui-icon="bookmark"></i>Save as template</button></div>
+      <div class="foot"><p class="bad ui-small" id="post-e" role="alert"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="post">Post journal</button></div>
+    </form>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="sv" aria-labelledby="sv-t"><form id="svf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sv-t">Save as template</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="nm">Name</label><input class="ui-input" id="nm" autofocus aria-describedby="nm-e"><p class="ui-error" id="nm-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="keep"><span class="ui-choice__text"><span>Keep the amounts too</span><span class="ui-small ui-muted">For entries that are the same every month</span></span></label></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save template</button></div></form></dialog>
+<script>
+/* Fernhill Homewares, an invented shop, closes December 2026. Every option of this type books entries of the same month and business. */
+  const $ = id => document.getElementById(id), esc = ui.escape, D = ui.date, ic = (n, s) => ui.icon(n, s);
+  const m = n => ui.money(n, ''), M = n => ui.money(n), cents = n => Math.round(n * 100) / 100;
+  const num = v => { const s = String(v).replace(/[$,\s]/g, ''); return /^\d*\.?\d+$|^\d+\.$/.test(s) ? cents(parseFloat(s)) : null; };
+  const bad = (id, text) => { const e = $(id + '-e'), i = $(id); if (e) { e.hidden = !text; e.querySelector('span').textContent = text || ''; } if (i) { text ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); } return !text; };
+
+  const ACC = ['1-1100 Business bank account', '1-1180 Card clearing', '1-1300 Stock on hand', '1-2190 Accumulated depreciation', '2-1200 Wages payable', '2-2100 Van loan', '3-1100 Owner’s drawings', '5-1300 Stock written off', '6-1700 Depreciation', '6-1810 Card fees', '6-1900 Loan interest', '6-2100 Wages', '6-2150 Holiday pay'];
+  /* Line: account, side, how the amount is filled (ask, same, rest), amount last time */
+  let T = [
+    { id: 'wage', name: 'Wages owed at month end', last: '30 Nov', text: 'Wages owed at 31 December', lines: [[11, 'd', 'ask', 3420], [12, 'd', 'ask', 285], [4, 'c', 'rest', 3705]] },
+    { id: 'loan', name: 'Van loan repayment', last: '15 Dec', text: 'Van loan, January payment', lines: [[5, 'd', 'ask', 812.4], [10, 'd', 'ask', 187.6], [0, 'c', 'rest', 1000]] },
+    { id: 'dep', name: 'Depreciation of shop fittings', last: '30 Nov', text: 'Depreciation December', lines: [[8, 'd', 'same', 585], [3, 'c', 'same', 585]] },
+    { id: 'fee', name: 'Card fees', last: '30 Nov', text: 'Card fees December', lines: [[9, 'd', 'ask', 318.65], [1, 'c', 'rest', 318.65]] },
+    { id: 'draw', name: 'Owner’s drawings', last: '4 Dec', text: 'Owner’s drawings', lines: [[6, 'd', 'ask', 2500], [0, 'c', 'rest', 2500]] },
+    { id: 'loss', name: 'Broken and lost stock', last: '30 Nov', text: 'Stock written off December', lines: [[7, 'd', 'ask', 214.6], [2, 'c', 'rest', 214.6]] } ];
+  const drafts = {}; let cur = null, J = null, no = 412, nav;
+  const short = i => ACC[i].slice(7);
+  const fresh = t => ({ text: t.text, on: '2026-12-31', lines: t.lines.map(([a, side, how, last]) => ({ a, side, how, last, d: how === 'same' && side === 'd' ? last : null, c: how === 'same' && side === 'c' ? last : null })) });
+  const BLANK = { id: 'blank', name: 'Blank journal', text: '', lines: [['', 'd', 'ask', 0], ['', 'c', 'ask', 0]] };
+  const wide = matchMedia('(min-width: 861px)');
+  function drawList() {
+    const q = $('find').value, hit = T.filter(t => ui.matches(t.name + ' ' + t.lines.map(l => ACC[l[0]] || '').join(' '), q));
+    $('list').innerHTML = hit.map(t => `<div class="ui-option" role="option" data-value="${t.id}" aria-selected="${cur?.id === t.id}"><span class="ui-two ui-two--wrap"><span>${ui.mark(t.name, q)}</span><small>${t.last ? 'Last used ' + t.last : 'New'}</small></span></div>`).join('') || `<p class="ui-listbox__none">No template called “${esc(q)}”. Start blank, then save it as one.</p>`;
+  }
+  const sum = s => cents(J.lines.reduce((t, l) => t + (l[s] || 0), 0));
+  function totals(from) {
+    const r = J.lines.find(l => l.how === 'rest');
+    if (r) { const o = r.side === 'c' ? 'd' : 'c'; r[r.side] = null; const v = cents(sum(o) - sum(r.side)); r[r.side] = v > 0 ? v : null;
+      const el = document.querySelector(`[data-l="${J.lines.indexOf(r)}"][data-s="${r.side}"]`); if (el && el !== from) el.value = r[r.side] ? m(r[r.side]) : ''; }
+    const d = sum('d'), c = sum('c'), gap = cents(d - c);
+    $('sd').textContent = m(d); $('sc').textContent = m(c);
+    $('eq').innerHTML = !d && !c ? 'Type the amounts' : gap ? `<span class="bad">${gap > 0 ? 'Credit' : 'Debit'} is ${m(Math.abs(gap))} short</span>` : ic('check', 'sm') + 'Equal';
+  }
+  function drawLines() {
+    $('lines').innerHTML = J.lines.map((l, i) => { const box = s => { const on = l.how === 'rest' && l.side === s; return `<div><input class="ui-input ui-input--num" inputmode="decimal" data-l="${i}" data-s="${s}" aria-label="${s === 'd' ? 'Debit' : 'Credit'}, line ${i + 1}" value="${l[s] ? m(l[s]) : ''}">${l.side === s && l.last ? `<small>${on ? 'The rest' : l.how === 'same' ? 'Every month' : 'Last time ' + m(l.last)}</small>` : ''}</div>`; };
+      return `<div class="ln"><span class="ui-select"><select data-a="${i}" aria-label="Account, line ${i + 1}"><option value="">Choose an account</option>${ACC.map((a, k) => `<option value="${k}"${k === l.a ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select></span>${box('d')}${box('c')}</div>`; }).join('');
+    totals();
+  }
+  function open(t, go = true) {
+    cur = t; J = drafts[t.id] ||= fresh(t); $('jt').textContent = t.name; $('txt').value = J.text; $('on-box').uiSet?.(J.on);
+    const lt = t.lines.some(l => l[2] === 'ask' && l[3]); $('same').hidden = !lt; $('same').textContent = 'Use the amounts from last time';
+    $('post-e').textContent = ''; bad('txt', ''); drawLines(); drawList(); $('two').classList.toggle('open', go || wide.matches && false);
+    if (go) { ui.settle($('jr')); (document.querySelector('#lines input') || $('jt')).focus(); }
+  }
+  nav = ui.listbox($('find'), $('list'), { first: false, pick: o => open(T.find(t => t.id === o.dataset.value)) });
+  $('find').addEventListener('input', () => { drawList(); nav.refresh(); });
+  $('blank').onclick = () => { delete drafts.blank; open(BLANK); document.querySelector('#lines select').focus(); };
+  $('back').onclick = () => { $('two').classList.remove('open'); $('find').focus(); };
+  $('lines').addEventListener('input', e => { const i = e.target.dataset; if (!i.l) return; const l = J.lines[i.l]; if (l.how === 'rest') l.how = 'ask'; l[i.s] = num(e.target.value); if (l[i.s]) { const o = i.s === 'd' ? 'c' : 'd', other = document.querySelector(`[data-l="${i.l}"][data-s="${o}"]`); if (l[o]) { l[o] = null; other.value = ''; } } totals(e.target); $('post-e').textContent = ''; });
+  $('lines').addEventListener('change', e => { if (e.target.dataset.a) { J.lines[e.target.dataset.a].a = e.target.value === '' ? '' : +e.target.value; e.target.removeAttribute('aria-invalid'); return; } const v = num(e.target.value); e.target.toggleAttribute('aria-invalid', false); if (v) ui.write(e.target, m(v)); else if (e.target.value.trim()) e.target.setAttribute('aria-invalid', 'true'); });
+  $('lines').addEventListener('keydown', e => { if (e.key !== 'Enter' || !e.target.dataset.l) return; e.preventDefault(); const all = J.lines.map((l, i) => document.querySelector(`[data-l="${i}"][data-s="${l.side}"]`)), at = +e.target.dataset.l; (all[at + 1] || $('post')).focus(); });
+  $('txt').oninput = () => { J.text = $('txt').value; bad('txt', ''); };
+  $('on-box').addEventListener('ui:change', e => { if (e.detail.value) J.on = e.detail.value; bad('on', e.detail.value && e.detail.value <= '2026-11-30' ? 'November is locked. Use 1 December or later' : ''); });
+  $('same').onclick = () => { J.lines.forEach(l => { if (l.how === 'ask' && l.last) l[l.side] = l.last; }); drawLines(); ui.say('Amounts from last time filled in'); };
+  $('add').onclick = () => { J.lines.push({ a: '', side: 'd', how: 'ask', last: 0, d: null, c: null }); drawLines(); document.querySelector('#lines .ln:last-child select').focus(); };
+  $('jr').onsubmit = e => {
+    e.preventDefault(); const on = $('on-box').uiValue; let msg = '';
+    const noAcc = J.lines.findIndex(l => (l.d || l.c) && l.a === '');
+    if (!on || on <= '2026-11-30') { $('on').focus(); return bad('on', on ? 'November is locked. Use 1 December or later' : 'Choose a date'); }
+    if (!J.text.trim()) { $('txt').focus(); return bad('txt', 'Say what this is for'); }
+    if (document.querySelector('#lines input[aria-invalid]')) { document.querySelector('#lines input[aria-invalid]').focus(); msg = 'One amount cannot be read'; }
+    else if (noAcc >= 0) { const s = document.querySelector(`[data-a="${noAcc}"]`); s.setAttribute('aria-invalid', 'true'); s.focus(); msg = 'Choose an account for every amount'; }
+    else if (!sum('d') && !sum('c')) { document.querySelector('#lines input').focus(); msg = 'Type an amount first'; }
+    else if (sum('d') !== sum('c')) msg = 'Debit and credit must be equal';
+    $('post-e').textContent = msg; if (msg) return;
+    const t = cur, was = { last: t.last, lines: t.lines }, old = J, order = [...T];
+    if (t !== BLANK) { t.last = 'today'; t.lines = t.lines.map((l, i) => [l[0], l[1], l[2], old.lines[i][l[1]] || l[3]]); T = [t, ...T.filter(x => x !== t)]; }
+    const id = 'JE-0' + no++, total = sum('d'); delete drafts[t.id];
+    $('two').classList.remove('open'); open(T[0] === t ? T[1] : T[0], false); $('find').focus();
+    ui.toast(`${id} posted, ${M(total)}`, { kind: 'good', action: 'Undo', ms: 10000, onAction() { no--; Object.assign(t, was); T = order; drafts[t.id] = old; open(t); } });
+  };
+  $('save').onclick = () => { $('nm').value = cur === BLANK ? $('txt').value : cur.name + ' 2'; bad('nm', ''); $('keep').checked = false; ui.open('sv', $('save')); $('nm').select(); };
+  $('svf').onsubmit = e => { e.preventDefault(); const n = $('nm').value.trim(); if (!n) return bad('nm', 'Give it a name'); if (T.some(t => t.name.toLowerCase() === n.toLowerCase())) return bad('nm', 'There is already a template with this name');
+    const t = { id: 't' + Date.now(), name: n, text: J.text, lines: J.lines.map(l => { const s = l.c ? 'c' : l.d ? 'd' : l.side; return [l.a, s, $('keep').checked && l[s] ? 'same' : l.how === 'same' ? 'ask' : l.how, l[s] || l.last]; }) };
+    T.unshift(t); drafts[t.id] = J; if (cur === BLANK) delete drafts.blank; ui.close('sv'); open(t, false); if (!wide.matches) $('two').classList.add('open'); ui.toast('Template saved: ' + n, { kind: 'good' }); };
+  const st = ui.state;
+  queueMicrotask(() => {
+    if (st === 'no-match') { $('find').value = 'insurance'; }
+    open(T[0], false);
+    if (st === 'filled') { J.lines[0].d = 3180; J.lines[1].d = 285; drawLines(); $('two').classList.add('open'); }
+    if (st === 'not-equal') { open(T[2], false); J.lines[1].how = 'ask'; J.lines[1].c = 558; drawLines(); $('post-e').textContent = 'Debit and credit must be equal'; $('two').classList.add('open'); }
+    if (st === 'blank') { open(BLANK, false); $('two').classList.add('open'); }
+  });
+  addEventListener('load', () => $('on-box').uiSet(J.on));
+</script>
+</body>
+</html>

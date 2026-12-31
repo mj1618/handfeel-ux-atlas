@@ -92,3 +92,4 @@ No grid. A list of lines with their yearly sum; one opens as a sheet with a fiel
 - [Envelope budgeting](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/envelope-budgeting.md): Share out the money you have into named envelopes; cover one that is over from another.
 - [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md): Record how long work took, correct it easily, and get it approved.
 - Alternative to [Line-by-line estimate](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/line-by-line-estimate.md) in Job costing and estimates: Type item, quantity, unit cost and markup per line, grouped by trade or by room.
+- Alternative to [Media plan table](https://mj1618.github.io/handfeel-ux-atlas/index/types/ad-spending/media-plan-table.md) in Advert plans, approval and spending: A row per channel with dates, reach and cost; the money left is worked out as you type.

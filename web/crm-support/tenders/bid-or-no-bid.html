@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bid or no bid score</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+main { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); box-sizing: border-box; }
+main > *, .two > * { min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; margin-top: var(--sp-6); }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.lead { color: var(--text-muted); margin-top: 4px; max-width: 62ch; text-wrap: pretty; }
+.foot { margin-top: var(--sp-8); }
+.gap { display: grid; gap: var(--sp-4); } .gap > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.done { display: grid; gap: var(--sp-3); justify-items: start; max-width: 560px; } .done > .ui-icon { width: 32px; height: 32px; color: var(--good); }
+.num { font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 760px) { main { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .two { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.when { font-variant-numeric: tabular-nums; } .when small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .when .is-soon { color: var(--warn); }
+.btnrow { border: 0; background: none; padding: 2px 0; margin: -2px 0; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .btnrow:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* ---- this option ---- */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-10); align-items: start; margin-top: var(--sp-6); } .cols > * { min-width: 0; } .sec h2 { margin-bottom: var(--sp-2); } .sec + .sec { margin-top: var(--sp-6); }
+.cr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-4); align-items: center; padding: 12px 0; border-top: 1px solid var(--line); } .cr b { font-weight: var(--fw-medium); } .cr small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.side { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); } .side > * { min-width: 0; } .ver { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; }
+.sc { position: relative; height: 10px; border-radius: 5px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); } .sc i { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: var(--primary); } .sc u { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text); }
+.side .ui-btn { width: 100%; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } main { padding-bottom: 0; } .side { top: auto; bottom: 0; z-index: 2; margin: 0 calc(-1 * var(--sp-4)); padding: 10px var(--sp-4) 12px; border-width: 1px 0 0; border-radius: 0; background: var(--surface); gap: var(--sp-2); } .side__t { display: flex; align-items: baseline; gap: 12px; } .ver { font-size: var(--fs-20); line-height: 28px; } .sc, .side .extra { display: none; } .acts2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } html { scroll-padding-bottom: 130px; } }
+@media (max-width: 560px) { .cr.is-3 { grid-template-columns: minmax(0, 1fr); } .cr.is-3 .ui-segment { width: 100%; } .cr.is-3 .ui-segment button { flex: 1; } }
+@media (min-width: 861px) { .acts2 { display: grid; gap: 8px; } }
+</style>
+</head>
+<body>
+<main id="m"><h1 class="h1">Should we bid?</h1><p class="lead" id="ld"></p><div class="cols"><div><section class="sec"><h2 class="h2">Without these we cannot win</h2><div id="mu"></div></section><section class="sec"><h2 class="h2">What speaks for it, and against?</h2><div id="cr"></div></section></div>
+  <aside class="side" aria-label="Result"><div class="side__t" role="status"><p class="ver" id="vr"></p><p id="pt" class="num"></p></div><div class="sc extra" id="sc" aria-hidden="true"><i></i><u></u></div><p class="extra" id="wy"></p><div class="acts2"><button class="ui-btn ui-btn--lg" id="yes">Bid on it</button><button class="ui-btn ui-btn--lg" id="no">Let it go</button></div></aside></div></main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), D = ui.date, st = ui.state, esc = ui.escape, NOW = D.today();
+const M = (n) => ui.money(n).replace('.00', ''), big = (n) => n >= 1e6 ? `$${(n / 1e6).toFixed(1).replace('.0', '')} million` : M(n);
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const left = (iso) => Math.round((D.fromIso(iso) - NOW) / 864e5), inDays = (iso) => { const n = left(iso); return n < 0 ? 'Closed' : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `In ${n} days`; };
+/* the tender in every option */
+const TENDER = { title: 'Cleaning of libraries, community centres and pools', buyer: 'Merrick City Council', closes: '2027-01-14', at: '2:00 pm' };
+/* ---- this option ---- */
+$('ld').textContent = `${TENDER.title}, ${TENDER.buyer}. Closes ${day(TENDER.closes)}.`;
+const MUST = [['Insurance of $20 million', 'Certificate valid until Dec 2027'], ['Two references from the last three years', 'Eastvale Health, Port Merrick Library'], ['Somebody free to write it by 14 January', 'About four days of work']];
+const CR = [['It is work we do every day', 'Libraries and centres yes, pools no', 'the work suits us'], ['We can staff it by 1 April', 'Needs 14 more people', 'staffing'], ['The price can be good', 'We cleaned similar buildings at 11% profit', 'the price'], ['We know the buyer', 'Two small jobs last year', 'we know the buyer'], ['Few strong rivals', 'The present firm has held it for six years', 'the present firm'], ['Old answers can be reused', '7 of 8 questions answered before', 'answers are nearly written']];
+let must = [true, true, true], v = [3, 2, 3, 2, 1, 3]; if (st === 'do-not-bid') v = [2, 1, 2, 1, 1, 2]; if (st === 'talk-it-over') v = [2, 2, 2, 2, 1, 3]; if (st === 'missing-must') must[0] = false; if (st === 'not-scored') { must = [null, null, null]; v = [0, 0, 0, 0, 0, 0]; }
+const seg = (g, i, L, on) => `<span class="ui-segment" role="group" aria-label="${g === 'm' ? MUST[i][0] : CR[i][0]}" data-g="${g}" data-i="${i}">${L.map(([t, x]) => `<button aria-pressed="${on === x}" data-value="${x}">${t}</button>`).join('')}</span>`;
+$('mu').innerHTML = MUST.map((m, i) => `<div class="cr"><span><b>${m[0]}</b><small>${m[1]}</small></span>${seg('m', i, [['Yes', true], ['No', false]], must[i])}</div>`).join('');
+$('cr').innerHTML = CR.map((c, i) => `<div class="cr is-3"><span><b>${c[0]}</b><small>${c[1]}</small></span>${seg('c', i, [['Against', 1], ['Neutral', 2], ['For', 3]], v[i])}</div>`).join('');
+/* six points, 1 to 3 each: 14 and more is a bid, 11 to 13 a talk, below that a no; one missing must stops it */
+function result() { const miss = must.indexOf(false), open = must.filter((m) => m === null).length + v.filter((x) => !x).length, n = v.reduce((a, b) => a + b, 0); return miss >= 0 ? { t: 'Do not bid', say: `We do not have this: ${MUST[miss][0].toLowerCase()}. The other points cannot make up for it.`, no: true } : open ? { t: 'Not scored yet', say: `${open} of 9 still open.`, n, open } : { t: n >= 14 ? 'Bid' : n >= 11 ? 'Talk it over' : 'Do not bid', n, no: n < 11, yes: n >= 14 }; }
+function draw() { const r = result(); $('vr').textContent = r.t; $('pt').textContent = r.n && !r.open ? `${r.n} of 18 points` : ''; $('sc').hidden = !r.n || r.open; $('sc').children[0].style.width = `${(r.n || 0) / 18 * 100}%`; $('sc').children[1].style.left = `${14 / 18 * 100}%`; const f = CR.filter((c, i) => v[i] === 3).map((c) => c[2]), a = CR.filter((c, i) => v[i] === 1).map((c) => c[2]); $('wy').classList.toggle('extra', !r.say); $('wy').textContent = r.say || `The line is at 14.${a.length ? ` Against it: ${a.join(', ')}.` : ' Nothing speaks against it.'}`;
+  $('yes').classList.toggle('ui-btn--primary', !!r.yes); $('no').classList.toggle('ui-btn--primary', !!r.no); }
+$('m').addEventListener('ui:change', (e) => { const g = e.target.closest('[data-g]'); if (!g) return; const i = Number(g.dataset.i), x = e.detail.value; if (g.dataset.g === 'm') must[i] = String(x) === 'true'; else v[i] = Number(x); draw(); });
+function decided(yes, by) { const r = result(), odd = (yes && r.no) || (!yes && r.yes); document.querySelector('main').style.paddingBottom = '48px'; $('m').innerHTML = `<div class="done" id="ok">${ui.icon(yes ? 'check-circle' : 'archive')}<h1 class="h1" tabindex="-1" id="ok-t">${yes ? 'We bid' : 'We let this one go'}</h1><p>${yes ? 'Malik Osei, Imogen Kerr and Rosa Whitlam are told. The bid is ready to be written.' : 'It leaves the list. The score is kept, for when it comes up again in three years.'}</p>${odd ? '<form class="gap" id="wf" style="width:100%"><div class="ui-field"><label class="ui-label" for="wt">The score said something else. Why did you decide this way?</label><textarea class="ui-textarea" id="wt" rows="3"></textarea></div><div><button class="ui-btn ui-btn--primary">Save the reason</button></div></form>' : ''}<button class="ui-btn" id="re">Change the decision</button></div>`; $('wf')?.addEventListener('submit', (e) => { e.preventDefault(); const t = $('wt').value.trim(); if (!t) return $('wt').focus(); const p = document.createElement('p'); p.textContent = `Your reason: ${t}`; p.tabIndex = -1; $('wf').replaceWith(p); p.focus(); }); if (by) { $('ok-t').focus(); ui.settle($('ok')); scrollTo(0, 0); } $('re').addEventListener('click', () => { location.href = location.pathname; }); }
+$('yes').addEventListener('click', () => decided(true, true)); $('no').addEventListener('click', () => decided(false, true)); draw(); if (st === 'decided') decided(true);
+</script>
+</body>
+</html>

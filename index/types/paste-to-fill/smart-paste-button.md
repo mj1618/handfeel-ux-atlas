@@ -90,3 +90,4 @@ The button is as wide as the screen, above the fields. The browser shows its own
 - [Voice to form](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/speak-then-check.md) in Speaking instead of typing: Tell it once in your own words. The fields fill in, and you check them before saving.
 - [Textarea with templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/filled-from-a-template.md) in Text fields: Pick a ready-made text, then press Tab to jump from blank to blank.
 - Alternative to [Suggested values to accept](https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill/suggestions-to-accept.md): New values appear under each field. Nothing changes until you press Accept.
+- Alternative to [Paste stack (copy many, paste in order)](https://mj1618.github.io/handfeel-ux-atlas/index/types/copy-and-paste/paste-stack.md) in Copy and paste: Copy five things one after another, then every paste gives the next one.

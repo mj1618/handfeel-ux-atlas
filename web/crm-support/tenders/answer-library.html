@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer library with owners and check dates</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+main { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); box-sizing: border-box; }
+main > *, .two > * { min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; margin-top: var(--sp-6); }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.lead { color: var(--text-muted); margin-top: 4px; max-width: 62ch; text-wrap: pretty; }
+.foot { margin-top: var(--sp-8); }
+.gap { display: grid; gap: var(--sp-4); } .gap > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.done { display: grid; gap: var(--sp-3); justify-items: start; max-width: 560px; } .done > .ui-icon { width: 32px; height: 32px; color: var(--good); }
+.num { font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 760px) { main { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .two { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.when { font-variant-numeric: tabular-nums; } .when small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .when .is-soon { color: var(--warn); }
+.btnrow { border: 0; background: none; padding: 2px 0; margin: -2px 0; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .btnrow:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* ---- this option ---- */
+main { max-width: 1180px; padding-top: var(--sp-6); }
+.bar { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); margin: var(--sp-5) 0 var(--sp-4); } .bar .ui-control { flex: 1 1 260px; }
+.pn { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: var(--sp-8); align-items: start; } .pn > * { min-width: 0; }
+.en { display: grid; gap: 2px; width: 100%; padding: 12px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .en:hover { background: var(--wash-1); } .en[aria-current] { background: var(--wash-accent); } .en:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .en b { font-weight: var(--fw-medium); } .en .is-old { color: var(--warn); } #ls { border-top: 1px solid var(--line); }
+.dt { display: grid; gap: var(--sp-5); } .dt > * { min-width: 0; } .dt__q { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .dt__a { font-size: var(--fs-16); line-height: 26px; max-width: 66ch; overflow-wrap: anywhere; } .back { display: none; }
+@media (max-width: 860px) { .pn { grid-template-columns: minmax(0, 1fr); } .pn:not(.is-in) .dt { display: none; } .pn.is-in > div:first-child { display: none; } .back { display: inline-flex; justify-self: start; margin-left: -10px; } main.is-in > :is(.bar, .ui-spread) { display: none; } .bar .ui-control { flex-basis: 100%; } .bar .ui-select, .bar > .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main id="m"><div class="ui-spread"><h1 class="h1">Answer library</h1><button class="ui-btn" id="nw"><i data-ui-icon="plus"></i>New answer</button></div>
+  <div class="bar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find an answer" placeholder="Paste a question, or type a word"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><span class="ui-select"><select id="tp" aria-label="Topic"><option value="">All topics</option></select></span><button class="ui-btn ui-btn--lg ui-btn--toggle" id="ck" data-ui-press aria-pressed="false"></button></div>
+  <div class="pn" id="pn"><div><div id="ls"></div></div><section class="dt" id="dt" aria-label="Answer"></section></div></main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), D = ui.date, st = ui.state, esc = ui.escape, NOW = D.today();
+const M = (n) => ui.money(n).replace('.00', ''), big = (n) => n >= 1e6 ? `$${(n / 1e6).toFixed(1).replace('.0', '')} million` : M(n);
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const left = (iso) => Math.round((D.fromIso(iso) - NOW) / 864e5), inDays = (iso) => { const n = left(iso); return n < 0 ? 'Closed' : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `In ${n} days`; };
+/* the tender in every option */
+const TENDER = { title: 'Cleaning of libraries, community centres and pools', buyer: 'Merrick City Council', closes: '2027-01-14', at: '2:00 pm' };
+/* the firm's past answers: question, answer, buyer it was written for, result, last checked, owner, times used, topic */
+const LIB = [
+  { id: 'open', q: 'How do you clean buildings that stay open to the public?', a: 'We clean busy areas before 8 am and after closing. During the day one cleaner keeps toilets, entrances and spills under control, with quiet machines and wet floor signs. Every building of Lowan Shire Council has its own hour-by-hour plan, agreed with the site manager and changed for events and school holidays.', buyer: 'Lowan Shire Council', won: true, on: '2026-10-12', who: 'Malik Osei', used: 9, topic: 'How we work' },
+  { id: 'train', q: 'How are new cleaners trained?', a: 'New cleaners spend their first three days beside a trained colleague. In the first month they pass five short tests: products, machines, safety, keys and working around the public. The supervisor signs off each one. Everybody repeats safety and products once a year.', buyer: 'Eastvale Health Service', won: true, on: '2026-11-03', who: 'Imogen Kerr', used: 12, topic: 'People' },
+  { id: 'check', q: 'How do you control quality?', a: 'The supervisor checks every building once a week against a list of 24 points and takes photos of anything below standard. It is put right within one working day. You see the scores and photos online, and we go through them together every month.', buyer: 'Port Merrick Library Trust', won: true, on: '2026-09-21', who: 'Malik Osei', used: 14, topic: 'Quality' },
+  { id: 'audit', q: 'How often are sites inspected, and by whom?', a: 'A supervisor inspects each site weekly and the area manager once a month without notice. Both use the same list, so the scores can be compared.', buyer: 'Department of Schools, Western Region', won: false, on: '2026-06-08', who: 'Malik Osei', used: 4, topic: 'Quality' },
+  { id: 'ill', q: 'What happens when a cleaner is absent?', a: 'We keep six trained people on call. If a cleaner reports ill before 5 am, a replacement who knows the building is there at the usual time. If it is later, the supervisor starts the work and the replacement arrives within two hours. You get a message with the name.', buyer: 'Eastvale Health Service', won: true, on: '2026-11-03', who: 'Imogen Kerr', used: 11, topic: 'People' },
+  { id: 'green', q: 'Which cleaning products do you use, and how do they affect the environment?', a: 'Nine of our eleven products carry an independent environmental label. They come as concentrates, which saves about four in five bottles. We measure with dosing pumps, wash cloths at 60 degrees and use no bleach where people are present.', buyer: 'Lowan Shire Council', won: true, on: '2025-10-20', who: 'Rosa Whitlam', used: 8, topic: 'Environment' },
+  { id: 'same', q: 'Describe two similar contracts from the last three years.', a: 'Since 2024 we clean eleven public buildings for a council, with 14 people and no missed day. The contract was extended early. Since 2025 we clean four libraries with long opening hours for a library trust. There we moved most of the work to the early morning, and complaints fell from nine a month to one. For both we have the same supervisor, weekly checks and a fixed deputy, and both have agreed to speak to you about our work. We can also arrange a visit to one of the buildings while a team is working there, at a time that suits you.', buyer: 'Department of Schools, Western Region', won: false, on: '2026-08-17', who: 'Imogen Kerr', used: 6, topic: 'References' },
+  { id: 'keys', q: 'How are keys and alarm codes protected?', a: 'Keys carry a number, never an address, and stay in a locked cabinet that records who takes them. Alarm codes are given to two people per building and changed when one of them leaves. A lost key is reported to you within one hour.', buyer: 'Port Merrick Library Trust', won: true, on: '2026-09-21', who: 'Rosa Whitlam', used: 10, topic: 'Safety' }];
+const L = (id) => LIB.find((e) => e.id === id), words = (t) => t.trim() ? t.trim().split(/\s+/).length : 0, month = (iso) => { const d = D.fromIso(iso); return `${D.MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`; }, old = (iso) => left(iso) < -365;
+/* the tender's questions, with a limit in words and the past answers that come closest */
+const ASK = [['How will you clean the libraries while they are open to visitors?', 80, [['open', 2], ['check', 0]]], ['How do you train new cleaners in their first month?', 80, [['train', 2]]], ['How do you check the quality of your work?', 80, [['check', 2], ['audit', 1]]], ['What do you do when a cleaner is ill?', 80, [['ill', 2]]], ['Which products do you use, and what do they do to the environment?', 80, [['green', 2]]], ['Describe two similar contracts.', 80, [['same', 2], ['open', 0]]], ['How do you keep keys and alarm codes safe?', 80, [['keys', 2]]], ['How will you take on the staff of the present contractor?', 120, []]];
+const BUYERS = [...new Set(LIB.map((e) => e.buyer))], foreign = (t) => BUYERS.find((b) => t.includes(b));
+/* ---- this option ---- */
+/* two more that nobody has looked at for a year */
+LIB.push({ id: 'ins', q: 'Which insurance do you have?', a: 'Public liability of $20 million and cover for keys of $100,000. The certificate is in the folder Certificates and is renewed each December.', buyer: 'Eastvale Water', won: false, on: '2025-12-15', who: 'Imogen Kerr', used: 15, topic: 'Safety' }, { id: 'complain', q: 'How do you deal with complaints?', a: 'Every complaint gets an answer within two hours and a visit the same day. The supervisor writes down the cause, and the monthly report lists all of them.', buyer: 'Lowan Shire Council', won: true, on: '2026-10-12', who: 'Malik Osei', used: 7, topic: 'Quality' });
+let cur = 'check', edit = false; $('tp').insertAdjacentHTML('beforeend', [...new Set(LIB.map((e) => e.topic))].sort().map((t) => `<option>${t}</option>`).join(''));
+/* a pasted question: common words do not count, the entry with the most words in common comes first */
+const STOP = new Set('how do you your the a an of and or to is are in on what which when we our i it be will while they their with for does'.split(' ')), keys = (t) => t.toLowerCase().match(/[a-z]{2,}/g)?.filter((w) => !STOP.has(w)).map((w) => w.replace(/(ing|ers|er|ed|s)$/, '')) || [];
+const found = () => { const K = keys($('q').value); return LIB.map((e) => { const h = keys(`${e.q} ${e.q} ${e.a} ${e.topic} ${e.who}`); return [e, K.filter((k) => h.some((x) => x.startsWith(k) || (x.length > 3 && k.startsWith(x)))).length]; }).filter(([e, n]) => (!K.length || n >= Math.ceil(K.length / 2)) && (!$('tp').value || e.topic === $('tp').value) && ($('ck').getAttribute('aria-pressed') !== 'true' || old(e.on))).sort((a, b) => b[1] - a[1] || b[0].used - a[0].used).map((x) => x[0]); };
+function list() { const X = found(), n = LIB.filter((e) => old(e.on)).length; $('ck').textContent = n ? `${n} to check` : 'None to check'; $('ls').innerHTML = X.length ? X.map((e) => `<button class="en" data-i="${e.id}"${e.id === cur ? ' aria-current="true"' : ''}><b>${esc(e.q)}</b><span class="quiet">${old(e.on) ? `<span class="is-old">Not checked since ${month(e.on)}</span>` : `Used ${e.used} time${e.used === 1 ? '' : 's'}`}</span></button>`).join('') : `<div class="ui-empty"><h3>No answer about this yet</h3><p>Write it once, and the next tender finds it.</p><div class="ui-empty__actions"><button class="ui-btn" id="em">Write this answer</button></div></div>`; $('em')?.addEventListener('click', () => create($('q').value.trim())); return X; }
+function detail(by) { const e = L(cur); $('dt').hidden = !e; if (!e) return; const o = old(e.on);
+  $('dt').innerHTML = `<button class="ui-btn ui-btn--ghost back" id="bk">${ui.icon('arrow-left')}All answers</button>` + (edit ? `<form class="gap" id="f" novalidate><div class="ui-field"><label class="ui-label" for="eq">Question</label><input class="ui-input" id="eq" value="${esc(e.q)}" aria-describedby="eq-e"><p class="ui-error" id="eq-e" hidden>Write the question it answers</p></div><div class="ui-field"><label class="ui-label" for="ea">Answer</label><textarea class="ui-textarea" id="ea" rows="9" aria-describedby="ea-e">${esc(e.a)}</textarea><p class="ui-error" id="ea-e" hidden>Write the answer</p></div><div class="acts"><button class="ui-btn ui-btn--primary">Save answer</button><button class="ui-btn" type="button" id="cn">Cancel</button></div></form>`
+    : `<div><h2 class="dt__q" tabindex="-1" id="dq">${esc(e.q)}</h2></div>${o ? `<div class="ui-alert ui-alert--warn" style="flex-wrap:wrap">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Is this still true?</p><p>Last checked by ${e.who} in ${month(e.on)}.</p></div><button class="ui-btn ui-btn--sm" id="tr">Yes, still true</button></div>` : ''}<p class="dt__a" id="da">${esc(e.a)}</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="cp" data-ui-copy="#da">Copy answer</button><button class="ui-btn ui-btn--lg" id="ed">Edit</button></div>
+      <dl class="ui-dl ui-dl--start"><dt>Looked after by</dt><dd>${e.who}</dd><dt>Checked</dt><dd>${day(e.on)} ${D.fromIso(e.on).getFullYear()}</dd><dt>Used</dt><dd>${e.used} time${e.used === 1 ? '' : 's'}${e.buyer ? `, last for ${e.buyer}${e.won ? ' (won)' : ''}` : ''}</dd><dt>Length</dt><dd>${words(e.a)} words</dd></dl>`);
+  const inn = by || edit; $('pn').classList.toggle('is-in', !!inn); $('m').classList.toggle('is-in', !!inn); if (by) (edit ? $(e.q ? 'ea' : 'eq') : $('dq')).focus();
+  $('bk').addEventListener('click', () => { if (edit && fresh) drop(); edit = false; list(); detail(); document.querySelector(`[data-i="${cur}"]`)?.focus(); });
+  $('ed')?.addEventListener('click', () => { edit = true; detail(true); }); $('cn')?.addEventListener('click', () => { if (fresh) drop(); edit = false; list(); detail(true); });
+  $('tr')?.addEventListener('click', () => { const was = e.on; e.on = D.iso(NOW); list(); detail(true); ui.toast('Checked today. We ask again in a year.', { action: 'Undo', onAction: () => { e.on = was; list(); detail(); } }); });
+  $('f')?.addEventListener('submit', (ev) => { ev.preventDefault(); const q = $('eq').value.trim(), a = $('ea').value.trim(); for (const [id, v] of [['eq', q], ['ea', a]]) { $(`${id}-e`).hidden = !!v; if (v) $(id).removeAttribute('aria-invalid'); else $(id).setAttribute('aria-invalid', 'true'); } if (!q || !a) return $(q ? 'ea' : 'eq').focus(); Object.assign(e, { q, a, on: D.iso(NOW) }); edit = false; fresh = false; list(); detail(true); ui.toast('Saved for everybody'); }); }
+let fresh = false; const drop = () => { LIB.splice(LIB.findIndex((e) => e.id === cur), 1); fresh = false; cur = found()[0]?.id || LIB[0].id; };
+function create(q) { if (fresh) return $('eq').focus(); const id = `n${LIB.length}`; LIB.push({ id, q, a: '', buyer: '', won: false, on: D.iso(NOW), who: 'Imogen Kerr', used: 0, topic: 'How we work' }); cur = id; fresh = true; edit = true; detail(true); }
+const again = () => { if (fresh) drop(); edit = false; const X = list(); if (X.length && !X.some((e) => e.id === cur)) { cur = X[0].id; list(); } if (X.length) detail(); else $('dt').hidden = true; };
+for (const id of ['q', 'tp']) $(id).addEventListener('input', again); $('ck').addEventListener('click', () => queueMicrotask(again)); $('nw').addEventListener('click', () => create(''));
+$('ls').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { if (fresh) drop(); cur = b.dataset.i; edit = false; list(); detail(true); } });
+$('dt').addEventListener('click', (e) => { if (e.target.closest('#cp')) { const x = L(cur); if (x.buyer && x.a.includes(x.buyer)) ui.toast(`Copied. It names ${x.buyer}: change that.`, { kind: 'warn' }); } });
+if (st === 'to-check') { $('ck').setAttribute('aria-pressed', 'true'); cur = 'green'; } if (st === 'pasted-question') { $('q').value = 'What do you do when a member of staff is ill or absent?'; cur = 'ill'; } if (st === 'nothing-found') $('q').value = 'asbestos'; if (st === 'editing') edit = true; again_(); function again_() { const X = list(); if (X.length) detail(); else $('dt').hidden = true; }
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixtures and results of one team</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 800px; margin: 0 auto; padding: 24px 24px 64px; } .crest { flex: none; display: block; }
+  .club { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; } .club h1 { margin: 0; font-size: var(--fs-20); } .club .ui-btn { margin-left: auto; }
+  .next { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px 24px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 24px; align-items: center; } .next h2 { margin: 0; font-size: var(--fs-32); line-height: 1.15; letter-spacing: -.015em; } .next__v { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 16px; font-weight: var(--fw-strong); } .next p { margin: 6px 0 0; } .next .ui-row { flex-wrap: wrap; } .next.is-off h2 { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--text-muted); } .next .ui-alert { grid-column: 1 / -1; }
+  .ui-tabs { margin-top: 32px; } h3.m { margin: 24px 0 4px; font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-strong); }
+  .g { display: grid; grid-template-columns: 84px 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; min-height: 60px; padding: 8px 8px; margin: 0; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .g:hover { background: var(--wash-1); } .g > time { font-size: var(--fs-14); font-variant-numeric: tabular-nums; } .g__e { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .g__e b { font-size: 16px; } .g__r { display: inline-block; width: 52px; margin-right: 12px; text-align: left; } .g .ui-two > span { font-weight: var(--fw-medium); }
+  .r-W { font-weight: var(--fw-strong); } .r-D, .r-L { color: var(--text-muted); }
+  .dl { margin: 0; } .big { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; text-align: center; padding: 4px 0 20px; } .big > div { display: grid; justify-items: center; gap: 8px; font-weight: var(--fw-strong); } .big > b { font-size: var(--fs-32); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 640px) { main { padding: 12px 16px 40px; } .club { margin-bottom: 16px; } .next { grid-template-columns: 1fr; padding: 16px; } .next h2 { font-size: 26px; } .next .ui-row > * { flex: 1; } .g { grid-template-columns: 70px 24px minmax(0, 1fr) auto; gap: 10px; padding: 8px 0; } .g__r { width: auto; margin-right: 8px; } .g__e .ui-badge { display: block; width: fit-content; margin: 0 0 2px auto; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="club" id="club"></header>
+  <section id="next" aria-label="Next game"></section>
+  <div class="ui-tabs" role="tablist" aria-label="Games" id="tabs"><button class="ui-tab" role="tab" data-value="up" aria-controls="list">Fixtures <span class="ui-tab__n" id="n1"></span></button><button class="ui-tab" role="tab" data-value="res" aria-controls="list">Results <span class="ui-tab__n" id="n2"></span></button></div>
+  <div id="list" role="tabpanel"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="game"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="g-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="g-b"></div></dialog>
+<div class="ui-popover ui-popover--sheet" id="cal" popover aria-label="Add to calendar"><p class="ui-strong" style="margin:0 0 4px">All games in your calendar</p><p class="ui-small ui-muted" style="margin:0 0 12px">New times and results change there by themselves.</p><div class="ui-row"><button class="ui-btn ui-btn--primary" id="sub">Add all games</button><button class="ui-btn" data-ui-copy="https://harbourunited.example/games.ics">Copy link</button></div></div>
+<script>
+(() => {
+    /* One league of eight teams, 14 rounds, and the players of our team. */
+  const D = ui.date, today = D.iso(D.today()), $ = (id) => document.getElementById(id), esc = ui.escape;
+  const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const at = (iso) => D.fromIso(iso), short = (iso) => `${DAY[at(iso).getDay()].slice(0, 3)} ${+iso.slice(8)} ${MONTH[iso.slice(5, 7) - 1].slice(0, 3)}`, long = (iso) => `${DAY[at(iso).getDay()]} ${+iso.slice(8)} ${MONTH[iso.slice(5, 7) - 1]}`;
+  const TEAMS = { har: ['Harbour United', 'Harbour Park, field 2', 1, 0], nor: ['Northgate Rovers', 'Northgate Oval', 5, 1], mil: ['Millbrook Athletic', 'Mill Lane Reserve', 3, 2], eas: ['Eastfield Town', 'Eastfield Sports Ground', 2, 0], kin: ['Kingsway Rangers', 'Kingsway Recreation Centre', 4, 1], wes: ['Westbrook City', 'Westbrook Stadium, field 1', 6, 2], par: ['Parkside Albion', 'Parkside, east gate', 1, 1], stm: ['St Mary’s Old Scholars', 'St Mary’s College, back field', 5, 0] };
+  const name = (t) => TEAMS[t][0], US = 'har';
+  /* A small shield in the team's colour: plain, halved or with a band. */
+  const crest = (t, s = 24) => { const [, , c, k] = TEAMS[t], id = 'M12 1.500 21 4.500V12c0 5.500-4 9-9 10.700C7 21 3 17.500 3 12V4.500Z'; return `<svg class="crest" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="${id}" fill="var(--c${c})"/>${k === 1 ? '<path d="M12 1.500 21 4.500V12c0 5.500-4 9-9 10.700Z" fill="var(--surface)" opacity=".55"/>' : k === 2 ? '<path d="M3 8.500h18v5H3Z" fill="var(--surface)" opacity=".7"/>' : ''}<path d="${id}" fill="none" stroke="var(--text)" stroke-opacity=".25"/></svg>`; };
+  const DATES = ['2026-10-31', '2026-11-07', '2026-11-14', '2026-11-21', '2026-11-28', '2026-12-05', '2026-12-12', '2026-12-19', '2027-01-09', '2027-01-16', '2027-01-23', '2027-01-30', '2027-02-06', '2027-02-13'];
+  const TIMES = ['10:00 am', '12:00 pm', '2:00 pm', '4:00 pm'], GOALS = [[2, 1, 0, 0, 1, 3, 2, 2], [1, 1, 3, 1, 0, 2, 1, 0], [2, 0, 1, 1, 2, 3, 0, 1], [0, 1, 2, 2, 4, 1, 1, 0], [3, 1, 0, 2, 1, 1, 2, 0], [1, 2, 1, 0, 2, 2, 0, 3], [2, 2, 0, 1, 3, 0, 1, 1], [1, 0, 2, 1, 0, 0, 5, 2]];
+  const GAMES = (() => { const ids = ['har', 'eas', 'nor', 'mil', 'kin', 'wes', 'par', 'stm'], out = []; for (let r = 0; r < 14; r++) { const rest = ids.slice(1), k = r % 7, rot = [...rest.slice(k), ...rest.slice(0, k)], c = ['har', ...rot]; for (let i = 0; i < 4; i++) { let h = c[i], a = c[7 - i]; if ((r % 2 === 1) === (i === 0 || i === 2)) [h, a] = [a, h]; if (r >= 7) { const f = out.find((g) => g.r === r - 6 && [g.h, g.a].includes(c[i]) && [g.h, g.a].includes(c[7 - i])); [h, a] = [f.a, f.h]; } const G = GOALS[r]; out.push({ r: r + 1, id: `r${r + 1}-${i}`, day: DATES[r], time: TIMES[(i + r) % 4], h, a, comp: 'League', score: G ? [G[i * 2], G[i * 2 + 1]] : null }); } } return out; })();
+  const CUP = { r: 0, id: 'cup', day: today, time: '2:00 pm', h: 'har', a: 'eas', comp: 'Cup, quarter-final', score: null };
+  let games, tab = 'up', added = false; const foe = (g) => (g.h === US ? g.a : g.h), home = (g) => g.h === US, res = (g) => { const [a, b] = home(g) ? g.score : [...g.score].reverse(); return a > b ? 'W' : a < b ? 'L' : 'D'; }, WORD = { W: 'Won', D: 'Drew', L: 'Lost' };
+  const when = (iso) => (iso === today ? 'Today' : iso === D.iso(D.addDays(D.today(), 1)) ? 'Tomorrow' : long(iso)), place = (g) => TEAMS[g.h][1];
+  function draw() {
+    const up = games.filter((g) => !g.score).sort((a, b) => a.day.localeCompare(b.day)), old = games.filter((g) => g.score).sort((a, b) => b.day.localeCompare(a.day)), n = up.find((g) => !g.off) || null, off = up.find((g) => g.off && g.day === today);
+    $('club').innerHTML = `${crest(US, 36)}<h1>${name(US)}</h1>${games.length ? `<button class="ui-btn" data-ui-popover="cal" data-ui-align="end">${ui.icon(added ? 'check' : 'calendar')}${added ? 'In your calendar' : 'Add to calendar'}</button>` : ''}`; $('n1').textContent = up.length; $('n2').textContent = old.length;
+    const g = off || n; $('next').innerHTML = !g ? (games.length ? `<div class="next"><div><h2>Season finished</h2><p class="ui-muted">Last game: ${long(old[0].day)}. New dates come out in September.</p></div></div>` : '') : `<div class="next ${g.off ? 'is-off' : ''}">${g.off ? `<div class="ui-alert ui-alert--bad"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Today’s game is off</p><p>The field is under water. The new date is not set yet.</p></div></div>` : ''}<div><p class="next__v">${crest(foe(g), 28)}${home(g) ? 'Home to' : 'Away at'} ${name(foe(g))}</p><h2>${when(g.day)}, ${g.time}</h2><p class="ui-muted">${place(g)}. ${g.comp}.</p></div><div class="ui-row">${g.off ? '' : `<button class="ui-btn ui-btn--primary" data-way>Directions</button>`}<button class="ui-btn" data-g="${g.id}">Details</button></div></div>`;
+    list(up.filter((x) => x !== g), old);
+  }
+  function list(up, old) { let m = ''; const rows = tab === 'up' ? up : old; $('list').innerHTML = rows.map((g) => { const k = MONTH[g.day.slice(5, 7) - 1] + ' ' + g.day.slice(0, 4), h = k === m ? '' : `<h3 class="m">${m = k}</h3>`, s = g.score;
+      return `${h}<button class="g" data-g="${g.id}"><time datetime="${g.day}">${short(g.day).replace(/ \w+$/, '')}</time>${crest(foe(g))}<span class="ui-two"><span>${name(foe(g))}</span><small>${home(g) ? 'Home' : 'Away'}, ${g.comp.toLowerCase()}</small></span><span class="g__e">${s ? `<span class="g__r r-${res(g)}">${WORD[res(g)]}</span><b>${home(g) ? s[0] : s[1]}–${home(g) ? s[1] : s[0]}</b>` : g.off ? '<span class="ui-badge ui-badge--bad">Off</span>' : `${g.was ? '<span class="ui-badge ui-badge--warn">New time</span> ' : ''}${g.time}`}</span></button>`; }).join('') || `<div class="ui-empty"><h3>${tab === 'up' ? 'No more games' : 'No results yet'}</h3><p>${tab === 'up' ? 'New dates show up here as soon as the league sets them.' : 'The first result shows up here after the game.'}</p></div>`; }
+  function details(id, el) { const g = games.find((x) => x.id === id); $('g-t').textContent = `${long(g.day)}${g.score ? '' : ', ' + g.time}`; const rows = [['Place', place(g)], ['Competition', g.comp + (g.r ? `, round ${g.r}` : '')], ...(g.score ? [] : [['Be there', { '10:00 am': '9:15 am', '12:00 pm': '11:15 am', '2:00 pm': '1:15 pm', '4:00 pm': '3:15 pm' }[g.time] || 'An hour before'], ['Shirts', home(g) ? 'Blue, home' : 'White, away']]), ...(g.was ? [['Changed', `Was ${g.was}`]] : [])];
+    $('g-b').innerHTML = `<div class="big"><div>${crest(g.h, 48)}${name(g.h)}</div><b>${g.score ? `${g.score[0]}–${g.score[1]}` : '<span class="ui-muted" style="font-size:16px">against</span>'}</b><div>${crest(g.a, 48)}${name(g.a)}</div></div><dl class="ui-dl ui-dl--start">${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`; ui.open('game', el); }
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (b) details(b.dataset.g, b); if (e.target.closest('[data-way]')) ui.toast('Opens your maps app with the way there', { kind: 'info' }); });
+  $('sub').onclick = () => { added = true; ui.hide($('cal')); draw(); ui.toast('All games are in your calendar', { action: 'Undo', onAction() { added = false; draw(); } }); };
+  $('tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; draw(); });
+  document.addEventListener('ui:state', () => { const s = ui.state; added = false; tab = 'up'; const mine = GAMES.filter((g) => g.h === US || g.a === US).map((g) => ({ ...g })); games = [...mine, { ...CUP }];
+    if (s === 'called-off') games.find((g) => g.id === 'cup').off = 1; if (s === 'time-changed') { const g = games.find((x) => x.r === 10); g.was = `${short(g.day)}, ${g.time}`; g.day = '2027-01-17'; g.time = '4:00 pm'; } if (s === 'season-over') { games = mine.filter((g) => g.score); tab = 'res'; } if (s === 'not-announced') games = []; if (s === 'results') tab = 'res';
+    queueMicrotask(() => { $('tabs').querySelectorAll('[role=tab]').forEach((t) => { const on = t.dataset.value === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; }); }); draw(); });
+})();
+</script>
+</body>
+</html>

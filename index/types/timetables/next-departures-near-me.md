@@ -78,6 +78,7 @@ Place and location button in one row, then the list, the map after it. The locat
 - watch: The next line you can reach and Leave in 5 min.
 - lock screen or widget: Two lines you use most, with minutes.
 - screen in a lobby: By stop, for one fixed place, without any press.
+- Equivalent to [Bus website with next buses near me](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites/bus-website-next-buses-near-me.md) in Airline, airport, train and bus websites: The nearest stops with minutes to each bus, and whether you still catch it, beside a map.
 
 ## Also consider
 

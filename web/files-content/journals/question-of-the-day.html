@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Question of the day</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 24px 64px; }
+  .kind { display: flex; margin-bottom: 56px; }
+  .q { margin: 0; font-size: var(--fs-32); line-height: 1.25; letter-spacing: -.015em; text-wrap: balance; } .when { margin: 0 0 8px; color: var(--text-muted); }
+  .ask .ui-btn { margin: 8px 0 0 -12px; }
+  textarea.ui-textarea { min-height: 168px; font-size: 16px; line-height: 1.6; padding: 14px 16px; margin-top: 16px; resize: none; }
+  .three { display: grid; gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; counter-reset: n; } .three li { counter-increment: n; display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: center; } .three li::before { content: counter(n); font-size: var(--fs-20); font-weight: var(--fw-strong); color: var(--text-muted); }
+  .foot { display: flex; gap: 8px; margin-top: 16px; }
+  .answer { margin: 24px 0 0; font-size: 18px; line-height: 1.65; white-space: pre-line; } .answer ol { margin: 0; padding-left: 24px; } .answer li { padding-left: 4px; }
+  .done { display: flex; align-items: center; gap: 8px; margin: 24px 0 0; }
+  .before { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line-press); } .before h2 { margin: 0 0 4px; font-size: var(--fs-16); } .before article { padding: 16px 0; } .before article + article { border-top: 1px solid var(--line); } .before p { margin: 4px 0 0; line-height: 1.6; } .before time { color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { main { padding: 16px 16px 40px; } .kind { margin-bottom: 32px; } .kind .ui-segment { width: 100%; } .kind .ui-segment button { flex: 1; } .q { font-size: 26px; } .foot .ui-btn--primary { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="kind"><span class="ui-segment" role="group" aria-label="Kind of entry" id="kind"><button aria-pressed="true" data-value="one">One question</button><button aria-pressed="false" data-value="three">Three good things</button></span></div>
+  <p class="when">Today, 28 December</p>
+  <div class="ask"><h1 class="q" id="q"></h1><button class="ui-btn ui-btn--ghost" id="other"><i data-ui-icon="refresh"></i>Another question</button></div>
+  <form id="f">
+    <div id="one"><textarea class="ui-textarea" id="a" aria-labelledby="q" placeholder="One sentence is enough"></textarea></div>
+    <ol class="three" id="three" hidden><li><input class="ui-input ui-input--xl" aria-label="First good thing" placeholder="Something small counts"></li><li><input class="ui-input ui-input--xl" aria-label="Second good thing"></li><li><input class="ui-input ui-input--xl" aria-label="Third good thing"></li></ol>
+    <p class="ui-error" id="err" role="alert" hidden><i data-ui-icon="alert sm"></i><span>Write a word or two first</span></p>
+    <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg">Save answer</button></div>
+  </form>
+  <section id="saved" hidden><div class="answer" id="said"></div><p class="done"><span class="ui-badge ui-badge--good">Saved</span><button class="ui-btn ui-btn--link" id="edit">Edit</button></p>
+    <div class="before" id="before"></div></section>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const Q = [
+    ['What made you laugh today?', [['28 December 2025', 'Theo rowing in circles and shouting that the lake was broken.'], ['28 December 2023', 'The puppy fell asleep standing up.']]],
+    ['Who did you enjoy talking to, and about what?', [['3 October 2026', 'Jun. Two hours about nothing, then ten minutes about everything.']]],
+    ['What did you do today that you would like to do again?', []],
+    ['What was harder than it should have been?', [['15 August 2026', 'Washing clothes without a washing machine.']]],
+    ['What would you tell yourself this morning, now that it is evening?', []],
+  ];
+  const THREE = [['27 December 2026', ['Theo past the second buoy', 'Chips on the wall', 'No phone until dinner']], ['25 December 2026', ['Everybody came', 'Mum’s pudding', 'Amir did the plates']]];
+  let i = 0, kind = 'one'; const text = {}, three = ['', '', ''], inputs = [...$('three').querySelectorAll('input')];
+  function draw(edit = true) {
+    $('q').textContent = kind === 'one' ? Q[i][0] : 'What were three good things today?'; $('other').hidden = kind !== 'one' || !edit; $('one').hidden = kind !== 'one'; $('three').hidden = kind !== 'three'; $('f').hidden = !edit; $('saved').hidden = edit; $('err').hidden = true;
+    if (edit) { $('a').value = text[i] || ''; inputs.forEach((x, k) => { x.value = three[k]; }); return; }
+    $('said').innerHTML = kind === 'one' ? esc(text[i]) : `<ol>${three.filter(Boolean).map((t) => `<li>${esc(t)}</li>`).join('')}</ol>`;
+    const old = kind === 'one' ? Q[i][1].map(([d, t]) => [d, esc(t)]) : THREE.map(([d, l]) => [d, l.map(esc).join('<br>')]);
+    $('before').innerHTML = old.length ? `<h2>${kind === 'one' ? 'You answered this before' : 'Your last good things'}</h2>` + old.map(([d, t]) => `<article><time>${d}</time><p>${t}</p></article>`).join('') : '<h2>Your first answer to this</h2><p class="ui-muted">We will ask again in a year and show you this one.</p>';
+  }
+  const setKind = (k) => { kind = k; $('kind').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === k)); };
+  $('kind').addEventListener('ui:change', (e) => { kind = e.detail.value; draw(!(kind === 'one' ? text['ok' + i] : three.ok)); });
+  $('a').oninput = () => { text[i] = $('a').value; $('err').hidden = true; };
+  inputs.forEach((x, k) => { x.oninput = () => { three[k] = x.value; $('err').hidden = true; }; x.onkeydown = (e) => { if (e.key === 'Enter' && inputs[k + 1]) { e.preventDefault(); inputs[k + 1].focus(); } }; });
+  $('a').onkeydown = (e) => { if (ui.isKey(e, 'mod+enter')) $('f').requestSubmit(); };
+  $('other').onclick = () => { i = (i + 1) % Q.length; draw(!text['ok' + i]); ui.say(Q[i][0]); };
+  $('f').onsubmit = (e) => { e.preventDefault(); const ok = kind === 'one' ? (text[i] || '').trim() : three.some((t) => t.trim()); if (!ok) { $('err').hidden = false; (kind === 'one' ? $('a') : inputs[0]).focus(); return; } if (kind === 'one') text['ok' + i] = 1; else three.ok = 1; draw(false); ui.say('Saved'); $('edit').focus({ preventScroll: true }); };
+  $('edit').onclick = () => { if (kind === 'one') text['ok' + i] = 0; else three.ok = 0; draw(true); (kind === 'one' ? $('a') : inputs[0]).focus(); };
+  document.addEventListener('ui:state', () => { const s = ui.state; i = 0; setKind('one');
+    if (s === 'three-good-things') { setKind('three'); three[0] = 'Coffee before anybody was up'; }
+    if (s === 'answered') { text[0] = 'Theo counted the lighthouse steps out loud, lost count at 180 and started again from the bottom.'; text.ok0 = 1; }
+    if (s === 'three-saved') { setKind('three'); ['Coffee before anybody was up', 'The view from the lighthouse', 'Jun is moving back'].forEach((t, k) => { three[k] = t; }); three.ok = 1; }
+    if (s === 'first-time') { i = 2; text[2] = 'Walk to the lighthouse before breakfast.'; text.ok2 = 1; }
+    draw(s === 'default' || s === 'three-good-things'); });
+})();
+</script>
+</body>
+</html>

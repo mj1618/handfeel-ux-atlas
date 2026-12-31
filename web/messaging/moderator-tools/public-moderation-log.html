@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public moderation log</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+  h1, h2, h3, p, ul, ol, dl, dd, blockquote, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .muted { color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; }
+  .wrap { width: 100%; max-width: 820px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-16); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); align-content: start; }
+  .top { display: grid; gap: 4px; } .top h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.01em; text-wrap: balance; } .top p { color: var(--text-muted); text-wrap: pretty; }
+  .post { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .post > .ui-avatar { margin-top: 2px; } .post__body { min-width: 0; display: grid; gap: 6px; justify-items: start; }
+  .post__head { width: 100%; display: flex; align-items: center; gap: 2px 8px; min-height: 28px; } .post__who { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 0 8px; align-items: center; } .post__who > span { color: var(--text-muted); font-size: var(--fs-13); }
+  .post__text { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; overflow-wrap: anywhere; max-width: 65ch; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 88px; } .top h1 { font-size: 22px; line-height: 28px; } }
+
+/* This option */
+  .wrap { max-width: 760px; } .top h1 { font-size: 32px; line-height: 40px; letter-spacing: -.02em; } .top p { font-size: var(--fs-16); line-height: 24px; }
+  .days > li { padding: 14px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 2px 12px; } .days .ui-icon { margin-top: 2px; color: var(--text-muted); } .days .t { font-weight: var(--fw-strong); } .days .is-back .ui-icon { color: var(--good); } .days .d { grid-column: 2 / 4; color: var(--text-muted); text-wrap: pretty; } .days time { color: var(--text-muted); font-size: var(--fs-13); } .mine { grid-column: 2 / 4; margin-top: 10px; padding: 14px; border-radius: var(--r-md); background: var(--wash-accent); display: grid; gap: 10px; justify-items: start; } .mine blockquote { overflow-wrap: anywhere; } .foot { padding-top: 16px; border-top: 1px solid var(--line); }
+  @media (max-width: 640px) { .top h1 { font-size: 26px; line-height: 32px; } .days > li { grid-template-columns: 20px minmax(0, 1fr); } .days time { grid-column: 2; grid-row: 2; } .days .d, .mine { grid-column: 2; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="top"><h1 id="h"></h1><p id="lead"></p></header>
+  <div class="ui-figs" role="tablist" aria-label="Show" id="fg"></div><ul class="days" id="ls"></ul><div class="ui-empty" id="none" hidden><i data-ui-art="done"></i><h3>Nothing to report</h3><p>No post was removed and no thread was closed this week.</p></div>
+  <p class="foot ui-small muted">Names are left out, of members and of moderators. The words of a removed post are shown to its writer only.</p></main>
+<script>
+/* ---- Shared by every option of this type ---- */
+/* A community where customers of an accounting app help each other. Monday 28 December, 10:25 am. You are Imogen, one of four moderators. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const PEOPLE = { priya: ['Priya Raghunathan', 'PR', 5], marcus: ['Marcus Whitlam', 'MW', 3], dean: ['Dean Corrigan', 'DC', 2], hyejin: ['Hye-jin Park', 'HP', 4], tomasz: ['Tomasz Wierzbicki', 'TW', 6], nadia: ['Nadia Haddad', 'NH', 1], owen: ['Owen Achterberg-Lindqvist', 'OA', 2], bea: ['Bea Stanhope', 'BS', 6], tess: ['Tess Vandermeer', 'TV', 3], malik: ['Malik Osei', 'MO', 2], imogen: ['Imogen Kearney', 'IK', 1], ruth: ['Ruth Delacroix', 'RD', 4] };
+const face = (id, size = '') => `<span class="ui-avatar ${size && 'ui-avatar--' + size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${PEOPLE[id][1]}</span>`, nameOf = (id) => PEOPLE[id][0], first = (id) => nameOf(id).split(' ')[0];
+const TEAM = ['imogen', 'tess', 'malik', 'ruth'], RULES = { rude: 'Rude or abusive', spam: 'Spam or advertising', priv: 'Private details', off: 'Wrong place', twice: 'Asked before' };
+const post = (who, at, words, { by = '', end = '', under = '' } = {}) => `<article class="post">${face(who)}<div class="post__body"><div class="post__head"><div class="post__who"><b>${nameOf(who)}</b>${by}<span>${at}</span></div>${end}</div><p class="post__text">${esc(words)}</p>${under}</div></article>`;
+
+/* ---- This option ---- */
+const st = ui.state, mineOn = st === 'your-post' || st === 'asked'; let asked = st === 'asked';
+/* kind, title, what happened, when, belongs to the reader */
+const L = [['removed', 'Post removed: spam or advertising', 'In Invoices. The writer was blocked after three adverts in one day.', 'Today, 10:14 am'], ['back', 'Post put back', 'In Invoices. It was removed for private details, but the name in it was invented. Our mistake.', 'Today, 9:31 am'], ['removed', 'Post removed: private details', 'In Bank feeds. It showed an account number. The writer can post it again without the number.', 'Today, 8:32 am'], ['removed', 'Post removed: rude or abusive', 'In Invoices. It insulted the person who asked.', 'Yesterday, 7:02 pm', mineOn], ['closed', 'Thread closed: “When will the app do payroll?”', 'After 48 answers it was about something else. You can still read it.', 'Yesterday, 4:45 pm'], ['removed', '14 posts removed: spam or advertising', 'In four groups. All from one new member within 6 minutes.', 'Yesterday, 2:20 pm'], ['closed', 'Thread closed: “Opening hours at Christmas”', 'Christmas is over.', 'Saturday, 10:40 am'], ['back', 'Post put back', 'In Tax. It was hidden by an automatic rule because of the word “cash”.', 'Friday, 3:15 pm']];
+const V = { all: 'All', removed: 'Removed', closed: 'Closed', back: 'Put back' }, N = { all: 21, removed: 17, closed: 2, back: 2 }, I = { removed: 'x-circle', closed: 'lock', back: 'undo' }; let show = st === 'put-back' ? 'back' : 'all';
+const quiet = st === 'quiet-week'; $('#h').textContent = quiet ? 'Nothing was removed this week' : '17 of 1,208 posts were removed this week'; $('#lead').textContent = quiet ? 'Every step our moderators take stands here, with the reason.' : 'Every step our moderators take stands here, with the reason. 2 were put back.';
+$('#fg').hidden = quiet; $('#none').hidden = !quiet; $('#fg').innerHTML = Object.entries(V).map(([k, v]) => `<button class="ui-fig" role="tab" data-value="${k}" aria-controls="ls" aria-selected="${k === show}"><b>${N[k]}</b><span>${v}</span></button>`).join('');
+function draw() { $('#ls').innerHTML = quiet ? '' : L.filter((x) => show === 'all' || x[0] === show).map(([k, t, d, w, me]) => `<li class="is-${k}">${icon(I[k])}<span class="t">${esc(t)}</span><time>${w}</time><p class="d">${esc(d)}</p>${me ? `<div class="mine"><b>This was your post</b><blockquote>“Are you really this stupid? It is on the first page of the manual.”</blockquote>${asked ? `<span class="ui-row">${icon('check')}<span>You asked for another look. Somebody else in the team answers by Wednesday.</span></span>` : '<button class="ui-btn" id="ask">Ask for another look</button>'}</div>` : ''}</li>`).join(''); }
+$('#fg').addEventListener('ui:change', (e) => { show = e.detail.value; draw(); }); $('#ls').onclick = (e) => { if (!e.target.closest('#ask')) return; asked = true; draw(); ui.toast('Your question is with the moderators', { action: 'Undo', onAction() { asked = false; draw(); $('#ask').focus(); } }); };
+draw(); if (mineOn) setTimeout(() => $('.mine').scrollIntoView({ block: 'center' }), 60);
+</script>
+</body>
+</html>

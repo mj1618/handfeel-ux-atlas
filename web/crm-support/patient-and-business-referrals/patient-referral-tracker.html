@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patient referral tracker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } h1:focus, h2:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; width: 100%; }
+.trk th:not(:first-child), .trk td.s { width: 124px; } .trk .ui-table__group td { padding-top: 24px; background: none; } .trk .ui-table__group b { font-size: var(--fs-16); }
+.trk td.s { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; } .ok { display: inline-flex; align-items: center; gap: 6px; } .ok .ui-icon { color: var(--good); }
+.who { display: grid; gap: 2px; border: 0; padding: 4px 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; min-width: 0; } .who b { font-weight: var(--fw-strong); } .who:hover b { text-decoration: underline; } .who small { font-size: var(--fs-13); color: var(--text-muted); } .who .ui-badge { margin-left: 6px; }
+.dots { display: flex; gap: 4px; margin-bottom: 6px; } .dots i { height: 6px; flex: 1; border-radius: 3px; background: var(--line-press); } .dots i.on { background: var(--good); } .dots i.now { background: var(--warn); } .p { min-width: 0; }
+@container ui-table (min-width: 640px) { .trk .p { display: none; } } @container ui-table (max-width: 639.9px) { .trk td.p { grid-column: 1 / -1; width: 100%; padding-inline: 12px; } .ui-table--reflow.trk tbody tr.ui-table__group { background: none; padding: 20px 12px 4px; } .trk .ui-table__group td { padding: 0; } }
+.ask { display: grid; gap: 16px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .ask h3 { font-size: var(--fs-16); } .body { display: grid; gap: 24px; align-content: start; } .tel { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">Referrals sent</h1></div><div class="ui-pagehead__actions"><a class="ui-btn" href="#new"><i data-ui-icon="plus"></i>New referral</a></div><p class="ui-pagehead__lead" id="lead" role="status"></p></header>
+  <div id="out"></div>
+  <p class="ui-small ui-muted">Example data, not medical advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="one-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body body" id="one-b"></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, T = ui.date, NOW = T.iso(T.today());
+const day = (s, y = false) => T.text(T.fromIso(s), y), gap = (a, b = NOW) => Math.round((T.fromIso(b) - T.fromIso(a)) / 864e5), plus = (s, n) => T.iso(T.addDays(T.fromIso(s), n)), some = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+const STEPS = ['Sent', 'Accepted', 'Booked', 'Seen', 'Report'];
+const P = (id, name, what, to, tel, why, d, x = {}) => ({ id, name, what, to, tel, why, d, log: [], ...x });
+const DATA = () => [
+  P(1, 'Ailsa McKinnon', 'Cardiology', 'Northside Heart Centre', '03 5550 0141', 'Palpitations for six weeks', ['2026-12-17'], { urgent: true }),
+  P(2, 'Tomasz Wieczorek', 'Physiotherapy', 'Quay Street Physio', '03 5550 0162', 'Shoulder pain after a fall', ['2026-12-01', '2026-12-03']),
+  P(3, 'Priya Raghunathan', 'Dermatology', 'Eastgate Skin Clinic', '03 5550 0117', 'Mole that has changed', ['2026-11-09', '2026-11-11', '2026-11-16', '2026-12-07'], { on: '2026-12-07' }),
+  P(4, 'Malik Osei', 'Ear, nose and throat', 'Harbour ENT', '03 5550 0128', 'Hearing worse on the left', ['2026-12-23']),
+  P(5, 'Grace Whitlock', 'Orthopaedics', 'Bayview Joint Clinic', '03 5550 0190', 'Knee gives way', ['2026-12-10', '2026-12-14', '2026-12-18'], { on: '2027-01-05' }),
+  P(6, 'Alexandria Papadopoulos-Whitfield', 'Eye clinic', 'Lakeside Eye Specialists and Day Surgery', '03 5550 0175', 'Blurred vision', ['2026-12-22', '2026-12-24']),
+  P(7, 'Bruno Castellano', 'Cardiology', 'Northside Heart Centre', '03 5550 0141', 'Check before surgery', ['2026-12-11', '2026-12-12', '2026-12-15'], { on: '2026-12-30' }),
+  P(8, 'Helen Marsh', 'Dietitian', 'Quay Street Allied Health', '03 5550 0163', 'Eating plan', ['2026-12-01', '2026-12-02', '2026-12-04', '2026-12-21'], { on: '2026-12-21' }),
+  P(9, 'Ines Duarte', 'Neurology', 'Bayview Neurology', '03 5550 0133', 'Migraines', ['2026-10-26', '2026-10-29', '2026-11-02', '2026-12-03', '2026-12-24'], { on: '2026-12-03' }),
+  P(10, 'Samuel Adeyemi', 'Dermatology', 'Eastgate Skin Clinic', '03 5550 0117', 'Rash on both arms', ['2026-11-20', '2026-11-23', '2026-11-25', '2026-12-14', '2026-12-28'], { on: '2026-12-14' })];
+const LIMIT = [0, 5, 7, 1, 14];
+let rows = [], open = null;
+const step = (r) => r.d.length, ahead = (r) => step(r) === 3 && r.on >= NOW, waited = (r) => gap(step(r) === 3 ? r.on : r.d.at(-1));
+const late = (r) => step(r) < 5 && !ahead(r) && !(r.again > NOW) && (r.no || waited(r) > (r.urgent && step(r) === 1 ? 1 : LIMIT[step(r)]));
+const word = (r) => step(r) === 5 ? 'Report is in' : r.no ? 'They said no' : ahead(r) ? `Appointment ${day(r.on)}` : r.again > NOW ? `Ask again ${day(r.again)}` : [, 'No answer', 'Not booked', 'Seen or not?', 'No report'][step(r)] + (waited(r) ? ` for ${some(waited(r), 'day')}` : ' yet');
+const mark = (r) => late(r) ? `<span class="ui-badge ui-badge--warn">${word(r)}</span>` : `<span class="ui-muted">${word(r)}</span>`;
+const row = (r) => `<tr><td data-m="title"><button class="who" data-id="${r.id}"><span><b>${E(r.name)}</b>${r.urgent ? '<span class="ui-badge ui-badge--bad">Urgent</span>' : ''}</span><small>${E(r.what)}, ${E(r.to)}</small></button></td>
+  ${STEPS.map((s, i) => i < step(r) ? `<td class="s"><span class="ok">${ui.icon('check', 'sm')}${day(r.d[i])}</span></td>` : i === step(r) ? `<td class="s">${short(r)}</td>` : '<td class="s"></td>').join('')}
+  <td class="p" data-m="meta"><span class="dots" aria-hidden="true">${STEPS.map((s, i) => `<i class="${i < step(r) ? 'on' : i === step(r) && late(r) ? 'now' : ''}"></i>`).join('')}</span>${mark(r)}</td></tr>`;
+const short = (r) => { const t = r.no ? 'Said no' : ahead(r) ? `on ${day(r.on)}` : r.again > NOW ? `ask ${day(r.again)}` : waited(r) ? `waits ${some(waited(r), 'day')}` : 'since today'; return late(r) ? `<span class="ui-badge ui-badge--warn">${t}</span>` : t; };
+function draw() {
+  const g = [['Needs a call', rows.filter(late).sort((a, b) => !!b.urgent - !!a.urgent || waited(b) - waited(a))], ['Report is in, to read', rows.filter((r) => step(r) === 5)], ['On the way', rows.filter((r) => step(r) < 5 && !late(r)).sort((a, b) => step(b) - step(a))]];
+  const n = g[0][1].length; $('#lead').textContent = ui.state === 'load-failed' ? '' : !rows.length ? '' : n ? `${n} of ${rows.length} ${n === 1 ? 'is' : 'are'} stuck` : `Nobody is stuck. ${some(rows.length, 'referral')} open.`;
+  $('#out').innerHTML = ui.state === 'load-failed' ? `<div class="ui-alert ui-alert--bad"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The referrals did not load</p><p>Nothing is lost. Try again, or call the clinics from the patient’s record.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>`
+    : !rows.length ? `<div class="ui-empty"><i data-ui-art="done"></i><h3>No open referrals</h3><p>When you send a patient on, the referral stays here until the report is back and read.</p></div>`
+    : `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow trk"><thead><tr><th>Patient</th>${STEPS.map((s) => `<th>${s}</th>`).join('')}<th class="p">Progress</th></tr></thead><tbody>${g.filter((x) => x[1].length).map(([t, l]) => `<tr class="ui-table__group"><td colspan="7"><b>${t}</b> ${l.length}</td></tr>${l.map(row).join('')}`).join('')}</tbody></table></div>`;
+}
+const ASK = {
+  1: (r) => [`Has ${r.to} accepted?`, '<button class="ui-btn ui-btn--primary" data-do="ok">Accepted</button><button class="ui-btn" data-do="no">They said no</button>'],
+  2: () => ['When is the appointment?', '<button class="ui-btn ui-btn--primary" data-do="book">Save appointment</button>'],
+  3: (r) => [r.on > NOW ? `Appointment on ${day(r.on)}` : 'Was the patient seen?', '<button class="ui-btn ui-btn--primary" data-do="ok">Was seen</button><button class="ui-btn" data-do="missed">Did not come</button>'],
+  4: () => ['Is the report here?', '<button class="ui-btn ui-btn--primary" data-do="ok">Report received</button>'],
+  5: () => ['The report is in', '<a class="ui-btn" href="#report"><i data-ui-icon="file"></i>Open report</a><button class="ui-btn ui-btn--primary" data-do="read">Read, close referral</button>'] };
+function card() {
+  const r = open, n = step(r), [q, b] = r.no ? ['They cannot take this patient', '<a class="ui-btn ui-btn--primary" href="#new">Choose another clinic</a><button class="ui-btn" data-do="back">Undo the no</button>'] : ASK[n](r);
+  $('#one-t').textContent = r.name;
+  $('#one-b').innerHTML = `<div><p>${E(r.what)}: ${E(r.why)}</p><p class="ui-muted">Dr Rosa Lindqvist sent it on ${day(r.d[0])}</p></div>
+  <section class="ask"><h3>${E(q)}</h3>${n === 2 && !r.no ? '<div class="ui-field"><label class="ui-label" for="on">Date</label><div class="ui-control" data-ui-date id="onb"><input class="ui-input" id="on" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="on-e" hidden></p></div>' : ''}<div class="ui-row ui-row--wrap">${b}</div></section>
+  ${n < 5 ? `<section class="ui-stack ui-stack--sm"><div class="tel"><span class="ui-two ui-two--wrap"><span>${E(r.to)}</span><small class="ui-num">${r.tel}</small></span><a class="ui-btn" href="#call"><i data-ui-icon="phone"></i>Call</a></div>${r.no ? '' : '<button class="ui-btn" data-do="called" style="justify-self:start">Called, no news yet</button>'}</section>` : ''}
+  <ol class="ui-timeline">${[...r.d.map((d, i) => [d, i, `<li class="is-done"><span>${['Sent', 'Accepted', `Booked for ${r.on ? day(r.on) : ''}`, 'Seen', 'Report received'][i]}</span><time>${day(d, true)}</time></li>`]), ...r.log.map((l, i) => [l.d, 9 + i, `<li class="is-done"><span>${E(l.t)}</span><time>${day(l.d, true)}</time></li>`])].sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1]).map((x) => x[2]).join('')}${n < 5 && !r.no ? `<li class="is-now"><b>${word(r)}</b></li>` : ''}</ol>`;
+}
+document.addEventListener('click', (e) => {
+  const w = e.target.closest('.who'); if (w) { open = rows.find((r) => r.id === +w.dataset.id); card(); ui.open('one', w); return; }
+  if (e.target.closest('#again')) { ui.setState('default'); $('h1').focus(); return; }
+  const b = e.target.closest('[data-do]'); if (!b) return;
+  const r = open, was = structuredClone(rows), a = b.dataset.do; let msg;
+  if (a === 'book') { const v = $('#onb').uiValue, er = $('#on-e'); if (!v) { er.hidden = false; er.textContent = 'Enter the date of the appointment'; $('#on').setAttribute('aria-invalid', 'true'); $('#on').focus(); return; } r.on = v; r.d.push(NOW); msg = `Booked for ${day(v)}`; }
+  if (a === 'ok') { msg = [, 'Accepted', '', 'Seen', 'Report received'][step(r)]; r.d.push(NOW); }
+  if (a === 'no') { r.no = true; r.log.push({ d: NOW, t: 'They said no' }); msg = 'Marked as declined'; } if (a === 'back') { r.no = false; r.log.pop(); msg = 'Waiting for an answer again'; }
+  if (a === 'missed') { r.d.pop(); r.on = null; r.log.push({ d: NOW, t: 'Did not come' }); msg = 'Did not come. A new date is needed'; }
+  if (a === 'called') { r.again = plus(NOW, 3); r.log.push({ d: NOW, t: 'Called, no news yet' }); msg = `Back on the list on ${day(r.again)}`; } else r.again = null;
+  if (a === 'read') { rows = rows.filter((x) => x !== r); msg = 'Referral closed'; }
+  ui.close('one'); draw(); ui.settle($('#out')); ($(`.who[data-id="${r.id}"]`) ?? $('h1')).focus();
+  ui.toast(`${r.name}: ${msg}`, { action: 'Undo', onAction() { rows = was; draw(); } });
+});
+document.addEventListener('ui:state', () => { const s = ui.state; rows = s === 'empty' || s === 'load-failed' ? [] : DATA(); if (s === 'nothing-stuck') rows = rows.filter((r) => !late(r)); draw(); });
+</script>
+</body>
+</html>

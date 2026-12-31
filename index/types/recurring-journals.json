@@ -1,0 +1,892 @@
+{
+ "id": "recurring-journals",
+ "name": "Repeating and spread journal entries",
+ "section": "accounting",
+ "job": "Book the entries that come back every month without typing them again, each in the month it belongs to.",
+ "summary": "Journal templates, repeating journals, bills spread over months, and estimates that reverse themselves.",
+ "usefulness": 26,
+ "aka": [
+  "recurring journal",
+  "repeating journal",
+  "journal entry template",
+  "standard journal",
+  "memorised transaction",
+  "prepayments",
+  "prepaid expenses",
+  "accruals",
+  "accrued expenses",
+  "deferred expense",
+  "amortisation schedule",
+  "reversing journal",
+  "month-end journals",
+  "release schedule"
+ ],
+ "tags": [
+  "journal",
+  "month end",
+  "prepayment",
+  "accrual",
+  "bookkeeping",
+  "ledger",
+  "schedule"
+ ],
+ "decide": [
+  {
+   "if": "The same accounts come back, but somebody decides each time when and how much",
+   "use": "journal-template-picker",
+   "because": "Nothing is booked by itself. The template only saves the typing."
+  },
+  {
+   "if": "Several costs are paid in advance or owed without a bill, and you close every month",
+   "use": "prepayments-and-accruals-schedule",
+   "because": "One table shows what each month carries, and must equal the ledger."
+  },
+  {
+   "if": "One bill covers more than a month",
+   "use": "spread-a-bill",
+   "because": "Two dates on the bill are enough, and the months fill themselves."
+  },
+  {
+   "if": "The month ends before some bills arrive",
+   "use": "auto-reversing-accrual",
+   "because": "It finds who has not billed yet and takes the estimate back on the first."
+  },
+  {
+   "if": "You have five or more monthly journals and some need a new amount",
+   "use": "month-end-journal-run",
+   "because": "What needs you is on top. The rest goes with one press."
+  },
+  {
+   "if": "The amount never changes and nobody needs to look",
+   "use": "recurring-journal-schedule",
+   "because": "You set the rhythm once, and see the real dates before you agree."
+  }
+ ],
+ "compare": {
+  "criteria": [
+   "Who starts it",
+   "Amount",
+   "Effort each month",
+   "Risk if forgotten",
+   "On a phone"
+  ],
+  "rows": {
+   "journal-template-picker": [
+    "You, each time",
+    "Typed, last one shown",
+    "One journal at a time",
+    "Not booked at all",
+    "List first, then lines"
+   ],
+   "prepayments-and-accruals-schedule": [
+    "You, once a month",
+    "Worked out from the total",
+    "One press",
+    "The month waits, visibly",
+    "One month at a time"
+   ],
+   "spread-a-bill": [
+    "You, once per bill",
+    "Bill divided by months",
+    "None",
+    "Nothing, it is set",
+    "Form, then months"
+   ],
+   "auto-reversing-accrual": [
+    "You, once a month",
+    "Average of last bills",
+    "Check the estimates",
+    "Costs land too late",
+    "Good, cards"
+   ],
+   "month-end-journal-run": [
+    "You, once a month",
+    "Fixed, or typed",
+    "Two or three amounts",
+    "The list stays open",
+    "Good, short rows"
+   ],
+   "recurring-journal-schedule": [
+    "The calendar",
+    "Always the same",
+    "None",
+    "Runs on after it should end",
+    "Works, rarely needed"
+   ]
+  }
+ },
+ "smallVariations": [
+  "Cost centre, project or tax rate on each line",
+  "A code for each template besides its name",
+  "Attaching the bill or a calculation",
+  "A second person approves before posting",
+  "Share a template between several companies",
+  "Weekly or four-weekly rhythm",
+  "Start in the month after the bill",
+  "The same schedule for income received in advance"
+ ],
+ "pitfalls": [
+  "Loading a template over lines somebody has already typed. Keep the draft of each one apart.",
+  "Saving last month’s amount in the template and posting it again unnoticed. Show it as a hint, or say “Every month”.",
+  "A repeating journal with no end that runs on after the loan or lease is over.",
+  "Repeating on the 31st: say what happens in February. “The last day” is clearer.",
+  "A bill that arrives late, for months that are locked. Put the missed part in the first open month and say so.",
+  "Rounding: 1,000 over 12 months leaves cents. Put them in the last month so that the sum is exact.",
+  "An estimate nobody takes back, so that the cost counts twice when the bill comes.",
+  "A schedule that is never compared with the ledger. It is wrong within a few months."
+ ],
+ "usedIn": [
+  "accounting-screen"
+ ],
+ "goesWith": [
+  "closing-the-books",
+  "financial-reports",
+  "bills-expenses",
+  "chart-of-accounts",
+  "repeat-rules",
+  "asset-registers"
+ ],
+ "sources": [
+  {
+   "title": "Journal Entry Template",
+   "url": "https://docs.frappe.io/erpnext/journal-entry-template",
+   "publisher": "Frappe (ERPNext)",
+   "howUsed": "What a template holds, that amounts are left out, that picking one clears the lines already typed. Basis for journal-template-picker.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Deferred Expense",
+   "url": "https://docs.frappe.io/erpnext/deferred-expense",
+   "publisher": "Frappe (ERPNext)",
+   "howUsed": "Service start and end date on the bill line, by months or by days, posting by itself or as a draft. Basis for spread-a-bill and the schedule.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Deferred expenses",
+   "url": "https://www.odoo.com/documentation/18.0/applications/finance/accounting/vendor_bills/deferred_expenses.html",
+   "publisher": "Odoo",
+   "howUsed": "Dates on the bill line, entries at validation or grouped once a month from a report, reversal on the next day.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Working with general journals",
+   "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-work-general-journals",
+   "publisher": "Microsoft",
+   "howUsed": "Fixed, variable and reversing lines that stay in the journal, expiry date, last day of the month, reversal on the next day, standard journals saved with or without amounts. Basis for month-end-journal-run and auto-reversing-accrual.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Schedule recurring transactions created with a template",
+   "url": "https://quickbooks.intuit.com/learn-support/en-us/help-article/memorize-transactions/schedule-recurring-transactions-created-template/L13EAlBk8_US_en_US",
+   "publisher": "Intuit",
+   "howUsed": "Scheduled templates that post by themselves and reminders that wait for a person. Basis for recurring-journal-schedule.",
+   "accessed": "2026-12-31",
+   "verified": true
+  }
+ ],
+ "variants": [
+  {
+   "id": "journal-template-picker",
+   "name": "Journal template picker",
+   "usefulness": 31,
+   "idea": "Pick a saved journal from a list. Accounts and text are filled in, you type the amounts.",
+   "bestFor": "Wages owed, loan repayments, card fees, drawings: known accounts, a new amount each time.",
+   "avoidWhen": "The amount never changes, or there are many to post at once. Then let them repeat or run together.",
+   "tradeoffs": {
+    "gains": [
+     "Right accounts every time, also for a beginner",
+     "Last time’s amounts are in view as a check",
+     "The last line fills itself so that both sides are equal"
+    ],
+    "costs": [
+     "Somebody still has to think of it",
+     "One journal at a time"
+    ]
+   },
+   "seenIn": [
+    "ERPNext",
+    "Microsoft Dynamics 365 Business Central"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Left, 300 px: “Start from a template”, a search field, the templates with name and “Last used 30 Nov”, a Blank journal button",
+     "Right: the template’s name, and a small button “Use the amounts from last time”",
+     "Date and text, already filled in",
+     "Lines: account, debit, credit. Under each expected amount a hint: “Last time 3,420.00”, “Every month” or “The rest”",
+     "Sum of both sides, with “Equal” or how much is missing",
+     "Add line and Save as template, both quiet",
+     "Post journal, the only filled button"
+    ],
+    "flow": [
+     "Press a template. The journal opens beside the list and the first amount has the focus",
+     "Type the amount, Enter goes to the next one. The line marked “The rest” fills itself",
+     "Post. A message gives the number and the sum, with Undo",
+     "The next template stands ready on the right"
+    ],
+    "behaviour": [
+     "The list is sorted by last use. The one just used moves to the top",
+     "Search looks in names and in the accounts of the lines",
+     "Each template keeps its own unfinished draft while the page is open. Choosing another one never overwrites what was typed",
+     "A template marks each amount as ask, same every month, or the rest",
+     "Amounts that are the same every month are filled in from the start",
+     "Typing in the line “The rest” turns it into an ordinary amount",
+     "A line has a debit or a credit: filling one empties the other",
+     "The date starts at the last day of the open month. A day in a locked month is refused with the first possible day",
+     "Saving as a template asks for a name and whether to keep the amounts. Names must differ"
+    ],
+    "states": [
+     "Default: the most recent template is open, amounts empty",
+     "Filled: both sides equal",
+     "Not equal: which side is short and by how much, and posting is refused",
+     "Blank journal: two empty lines",
+     "No match: “No template called …”, with Blank journal below"
+    ],
+    "keyboard": [
+     "/: to the search field",
+     "Up and Down: through the templates, Enter: open",
+     "Enter in an amount: the next expected amount, then Post journal"
+    ],
+    "phone": "The list fills the screen. Choosing opens the journal in its place, with Templates to go back. Each account takes the full width, with debit and credit below it. Post stays at the bottom.",
+    "a11y": [
+     "The search field is a combobox that controls the list",
+     "Each amount is named “Debit, line 2”",
+     "Equal or short is announced as it changes"
+    ],
+    "copy": [
+     "“Credit is 27.00 short”, never “Out of balance”",
+     "“Last time 3,420.00”",
+     "“November is locked. Use 1 December or later”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The list of templates first, then one journal with a number pad"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "List and journal side by side, as on a desktop"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Book the van loan as last time” reads the sums back before it posts"
+    }
+   ],
+   "alternatives": [
+    "financial-reports/journal-entry-form",
+    "recurring-journals/month-end-journal-run",
+    "recurring-journals/recurring-journal-schedule"
+   ],
+   "states": [
+    "default",
+    "filled",
+    "not-equal",
+    "blank",
+    "no-match"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "accounting"
+   ],
+   "linkedFrom": [],
+   "path": "web/accounting/recurring-journals/journal-template-picker.html",
+   "preview": "web/accounting/recurring-journals/previews/journal-template-picker.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/accounting/recurring-journals/previews/journal-template-picker-phone.jpg"
+  },
+  {
+   "id": "prepayments-and-accruals-schedule",
+   "name": "Prepayments and accruals schedule",
+   "usefulness": 30,
+   "idea": "Costs down, months across. The next month is marked and posts with one button.",
+   "bestFor": "Any business that closes monthly and pays insurance, rent or software in advance.",
+   "avoidWhen": "There are only one or two such bills a year. Spreading them on the bill itself is enough.",
+   "tradeoffs": {
+    "gains": [
+     "Shows each month’s cost and what is left, in one look",
+     "One press posts the whole month",
+     "The balance is compared with the ledger, so mistakes show"
+    ],
+    "costs": [
+     "A wide table, which a phone cannot show whole",
+     "Needs the words “paid in advance” and “owed” understood"
+    ]
+   },
+   "seenIn": [
+    "ERPNext",
+    "Odoo Accounting"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title, one line that says what is next, and the filled button “Post December, $4,639.00”",
+     "The months shown, with earlier and later",
+     "Table: item, six months, and what is left at the end of the last posted month",
+     "Two groups: “Paid in advance” with what is still to use, “Owed, no bill yet” with what has built up",
+     "Posted months have a tick and are grey. The next month is shaded and bold. Later months are plain",
+     "Last row: cost in the month",
+     "“Does it match the ledger?”: one line for each of the two balance accounts"
+    ],
+    "flow": [
+     "Read the shaded column, press the button. All its entries are booked on the last day",
+     "The column gets its tick and what is left goes down",
+     "Press an item to see its bill, account and every month in a side panel",
+     "There, “End it now” books what is left in this month, for a contract that was cancelled"
+    ],
+    "behaviour": [
+     "Each month is the total divided by the number of months. The last one takes the cents left over",
+     "Only the next month can be posted, and not before it has begun",
+     "Earlier and later move the view by three months",
+     "An amount in the ledger that has no months is shown under the account, with “Spread over 12 months” beside it",
+     "What is built up goes to zero when the real bill is booked against it",
+     "Posting and ending early can be undone from the message for 10 and 6 seconds"
+    ],
+    "states": [
+     "Default: December is next",
+     "Posted: the button turns into “December posted” and says when January can be posted",
+     "Does not match: the difference and the entry behind it, with the way to fix it",
+     "One item: the side panel",
+     "Empty: says that spreading a bill puts it here"
+    ],
+    "keyboard": [
+     "Tab: button, months, items, ledger lines",
+     "Enter on an item: its panel, Escape closes it",
+     "Arrow keys scroll the table sideways when it has the focus"
+    ],
+    "phone": "No table. One month at a time with arrows to the one before and after, the two groups as lists with their sums, and the button at full width on top.",
+    "a11y": [
+     "A real table with a header for each month, and “Posted” read before the month",
+     "The ledger check is said in words, not only by colour"
+    ],
+    "copy": [
+     "“Paid in advance” and “Owed, no bill yet” instead of only prepayments and accruals",
+     "The button names month and sum",
+     "“13,493.00 here, 13,733.00 in the ledger”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "One month at a time, with arrows"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same table with four months"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Nobody posts a month there"
+    }
+   ],
+   "alternatives": [
+    "financial-reports/income-spread-over-months",
+    "recurring-journals/spread-a-bill",
+    "closing-the-books/account-reconciliation-sheet"
+   ],
+   "states": [
+    "default",
+    "posted",
+    "not-matching",
+    "one-item",
+    "empty"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "accounting"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "recurring-journals/auto-reversing-accrual",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/accounting/recurring-journals/prepayments-and-accruals-schedule.html",
+   "preview": "web/accounting/recurring-journals/previews/prepayments-and-accruals-schedule.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/accounting/recurring-journals/previews/prepayments-and-accruals-schedule-phone.jpg"
+  },
+  {
+   "id": "spread-a-bill",
+   "name": "Spread a bill over months",
+   "usefulness": 29,
+   "idea": "Give a bill a first and last day, and see what each month will carry before you save.",
+   "bestFor": "Insurance, licences, memberships, support contracts: at the moment the bill is entered.",
+   "avoidWhen": "The amount is small. Many businesses book anything below a limit in full at once.",
+   "tradeoffs": {
+    "gains": [
+     "Two dates from the bill are all it needs",
+     "The months are in view before anything is booked",
+     "Handles a late bill for locked months"
+    ],
+    "costs": [
+     "One bill at a time",
+     "Easy to forget unless the bill form offers it"
+    ]
+   },
+   "seenIn": [
+    "Odoo Accounting",
+    "ERPNext"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Left: supplier, bill number and amount",
+     "Covers from, Until",
+     "Share it out: Equal months or By days",
+     "Cost account, with a line that says where the money waits until then",
+     "Right, large: “$105.00 a month”, then every month with a bar and its amount",
+     "Bottom: “Book it all in December” quiet at the left, “Spread over 12 months” filled at the right"
+    ],
+    "flow": [
+     "Open it from a bill line. Dates found on the bill are filled in",
+     "Change a date or the way of sharing, and the months follow at once",
+     "Press Spread. The message says what counts this month and what waits"
+    ],
+    "behaviour": [
+     "Equal months: a new month starts on the same day of each month. 15 December to 14 December is 12 months, not 13",
+     "By days: each calendar month gets its share of the days, so the first and last are smaller",
+     "The last month takes the cents left over",
+     "Months that are locked are added to the first open month, and a line under it says how much and for which months",
+     "Entries are booked on the last day of each month",
+     "“Book it all” sets both dates to the current month and can be undone",
+     "After saving, the fields are locked until Change is pressed"
+    ],
+    "states": [
+     "Default: 12 equal months",
+     "By days: the headline changes to an amount per day",
+     "Late bill: the first month is longer and explains why",
+     "Wrong dates: “This is before the first day”, and no months",
+     "Saved: green mark, with Change"
+    ],
+    "keyboard": [
+     "Tab: dates, way of sharing, account, buttons",
+     "Dates can be typed: 14 dec 27, +365",
+     "Enter in a field: spread"
+    ],
+    "phone": "One column: bill, dates, sharing, account, then the headline and the months. Both buttons stay at the bottom.",
+    "a11y": [
+     "The headline is announced when it changes",
+     "The months are an ordered list with amounts as text. The bars are only decoration"
+    ],
+    "copy": [
+     "The button counts: “Spread over 12 months”",
+     "“With 800.00 for Oct 2026 to Nov 2026. Those months are locked.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same form in one column, right after a photo of the bill"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Bill and months side by side"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Spread this over the year from the fifteenth” fills in the dates to check"
+    }
+   ],
+   "alternatives": [
+    "recurring-journals/prepayments-and-accruals-schedule",
+    "bills-expenses/bill-capture-beside-document"
+   ],
+   "states": [
+    "default",
+    "by-days",
+    "late-bill",
+    "wrong-dates",
+    "saved"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "accounting"
+   ],
+   "linkedFrom": [],
+   "path": "web/accounting/recurring-journals/spread-a-bill.html",
+   "preview": "web/accounting/recurring-journals/previews/spread-a-bill.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/accounting/recurring-journals/previews/spread-a-bill-phone.jpg"
+  },
+  {
+   "id": "auto-reversing-accrual",
+   "name": "Auto-reversing accrual",
+   "usefulness": 28,
+   "idea": "See which usual bills are missing, book estimates now, and have them taken back on the first.",
+   "bestFor": "Closing a month before power, freight and cleaning bills have come in.",
+   "avoidWhen": "You can wait a week for the bills, or you report on a cash basis.",
+   "tradeoffs": {
+    "gains": [
+     "Finds what is missing, which people forget",
+     "The estimate is already filled in from past bills",
+     "Nobody has to remember to take it back"
+    ],
+    "costs": [
+     "An estimate is still a guess",
+     "January looks odd until the bills are in"
+    ]
+   },
+   "seenIn": [
+    "Microsoft Dynamics 365 Business Central",
+    "Odoo Accounting"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title “Bills missing for December”",
+     "One row per supplier: tick box, name and account, the last three months, and a field with the estimate",
+     "A line under suppliers who do not bill every month, with the reason",
+     "“What gets booked” in three steps: 31 December plus, 1 January minus, and what is left when the bills come",
+     "Filled button “Accrue 4 costs, $2,620.00”"
+    ],
+    "flow": [
+     "Read down the last column and correct an estimate where you know better",
+     "Take the tick away from what does not apply",
+     "Press the button. Both entries are booked, on the last day and on the first",
+     "Book the bills as usual when they come",
+     "In January the page shows estimate, bill and difference side by side, and who has still not billed"
+    ],
+    "behaviour": [
+     "A supplier is listed when it billed in at least two of the last three months, or its usual interval is due, and there is no bill for this month",
+     "The estimate is the average of the last bills, rounded to ten",
+     "One that billed only once and has no fixed interval is listed last and not ticked",
+     "Taking the tick away keeps the estimate but locks the field",
+     "The sums in the three steps and in the button follow every change",
+     "The entry that takes it back is posted together with the first and cannot be left out",
+     "If a bill is still missing next month, the page offers to accrue it again"
+    ],
+    "states": [
+     "Default: five suppliers, four ticked",
+     "Booked: the three steps, and what waits for a bill",
+     "Bills arrived: the difference for each, with a sign, and the ones still missing",
+     "Nothing missing: every usual bill is in"
+    ],
+    "keyboard": [
+     "Tab: tick box, estimate, next row",
+     "Space: tick",
+     "Enter in an estimate: book, after a check"
+    ],
+    "phone": "Each supplier is a row with its estimate at the right and the past months in one small line under the name. The three steps stack.",
+    "a11y": [
+     "Each field is named “Estimate for Brightwell Energy”",
+     "The three steps are an ordered list"
+    ],
+    "copy": [
+     "“Taken back by itself”",
+     "“Every three months. The last one was September.”",
+     "“Type an estimate, or take the tick away”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Rows with the estimate at the right"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same table"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "A reminder on the last day: 4 usual bills are missing"
+    }
+   ],
+   "alternatives": [
+    "recurring-journals/prepayments-and-accruals-schedule",
+    "recurring-journals/recurring-journal-schedule",
+    "financial-reports/period-close-checklist"
+   ],
+   "states": [
+    "default",
+    "booked",
+    "bills-arrived",
+    "nothing-missing"
+   ],
+   "height": 780,
+   "width": "full",
+   "apps": [
+    "accounting"
+   ],
+   "linkedFrom": [],
+   "path": "web/accounting/recurring-journals/auto-reversing-accrual.html",
+   "preview": "web/accounting/recurring-journals/previews/auto-reversing-accrual.jpg",
+   "previewSize": [
+    1200,
+    780
+   ],
+   "previewPhone": "web/accounting/recurring-journals/previews/auto-reversing-accrual-phone.jpg"
+  },
+  {
+   "id": "month-end-journal-run",
+   "name": "Month-end journal run",
+   "usefulness": 27,
+   "idea": "All journals of the month in one list. Fill in the few that change and post them together.",
+   "bestFor": "Bookkeepers with five to fifty monthly journals, most of them the same every time.",
+   "avoidWhen": "There are one or two. A template is quicker.",
+   "tradeoffs": {
+    "gains": [
+     "What needs you is on top, the rest is done",
+     "Last month’s amount stands beside each one",
+     "The accounts come back for the next month by themselves"
+    ],
+    "costs": [
+     "A fixed amount can go on after it should have ended",
+     "Somebody has to open the page each month"
+    ]
+   },
+   "seenIn": [
+    "Microsoft Dynamics 365 Business Central"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title “December journals”",
+     "Group “Needs an amount”: name, what it books, last month’s amount, an empty field",
+     "Group “Same as set”: the same row with the amount as text",
+     "A menu on each row: skip this month, see the lines",
+     "Bottom: what is still open at the left, “Post 4 journals, $4,368.10” at the right"
+    ],
+    "flow": [
+     "Type the amounts in the first group. Enter goes to the next field",
+     "The mark in front changes to a tick and the button counts up",
+     "Post. What was ready is booked, and what was not stays on the page"
+    ],
+    "behaviour": [
+     "Only ready journals are counted and posted. One that lacks an amount never blocks the others",
+     "The amount of a changing journal is emptied after posting. A fixed one stays",
+     "An amount more than three times or less than a third of last month’s gets a question under it, but can be posted",
+     "Some amounts are worked out, such as interest from the balance, and say so",
+     "Skip leaves one out for this month only",
+     "A problem, such as an archived account, is shown at the row with the fix",
+     "All can be undone together"
+    ],
+    "states": [
+     "Default: 2 need an amount, 4 are ready",
+     "Ready: all six",
+     "Problem: one row in red with a link that fixes it",
+     "Posted: all with their amounts, and Undo all",
+     "Nothing due: how journals get here"
+    ],
+    "keyboard": [
+     "Tab: amounts and row menus",
+     "Enter in an amount: next amount, then the button",
+     "Escape: closes the menu"
+    ],
+    "phone": "Name and last month’s amount at the left, field or amount at the right. The accounts move into “See the lines”. The button stays at the bottom.",
+    "a11y": [
+     "Each field is named “December amount, Wages owed at month end”",
+     "What is still open is announced"
+    ],
+    "copy": [
+     "“Post 4 journals, $4,368.10”",
+     "“Far from November, 3,705.00. Is a digit or the decimal point wrong?”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same list with short rows"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same list"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Nobody posts journals there"
+    }
+   ],
+   "alternatives": [
+    "recurring-journals/journal-template-picker",
+    "asset-registers/depreciation-run",
+    "pay-runs/pay-run-changes-review"
+   ],
+   "states": [
+    "default",
+    "ready",
+    "problem",
+    "posted",
+    "nothing-due"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "accounting"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "recurring-journals/recurring-journal-schedule",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/accounting/recurring-journals/month-end-journal-run.html",
+   "preview": "web/accounting/recurring-journals/previews/month-end-journal-run.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/accounting/recurring-journals/previews/month-end-journal-run-phone.jpg"
+  },
+  {
+   "id": "recurring-journal-schedule",
+   "name": "Recurring journal schedule",
+   "usefulness": 26,
+   "idea": "Set how often a journal repeats, when it ends, and whether it posts by itself. See the dates.",
+   "bestFor": "Depreciation, a fixed share of rent, a management fee: the same amount every time.",
+   "avoidWhen": "The amount changes, or somebody must check it. Use drafts or the monthly run.",
+   "tradeoffs": {
+    "gains": [
+     "Nothing to do after the first time",
+     "Real dates are shown, so “the 30th” holds no surprise in February"
+    ],
+    "costs": [
+     "Mistakes repeat too",
+     "Runs on until somebody ends it"
+    ]
+   },
+   "seenIn": [
+    "QuickBooks Online"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The journal in short: name, amount, both accounts",
+     "Repeats, and on which day",
+     "Starting from",
+     "Ends: never, on a date, after a number of times",
+     "On that day: post it, or make a draft to check",
+     "Switch: reverse it on the next day",
+     "Right: the next six dates, each with what will happen",
+     "Bottom: Cancel and Start repeating. Later: Pause and Save changes"
+    ],
+    "flow": [
+     "Open it from any journal with “Repeat”",
+     "Change the rhythm and read the dates beside it",
+     "Start. The title turns into “Depreciation repeats every month”",
+     "Come back to pause it or change it. What is already posted stays as it is"
+    ],
+    "behaviour": [
+     "The 30th becomes the last day in shorter months",
+     "The first date is the first matching day on or after “Starting from”",
+     "With an end, the number of times, the sum and the last date are written below the list",
+     "Drafts are meant for amounts that change",
+     "With reversing on, each date has a second line with the day it is taken back",
+     "Save changes only appears after a change",
+     "A start in a locked month is refused"
+    ],
+    "states": [
+     "Default: every month on the last day, no end",
+     "Draft and reverse: dates say Draft and Reversed",
+     "Ends: number, sum and last date",
+     "Running: Pause instead of Cancel",
+     "Paused: every date says so",
+     "Wrong date: the error, and no dates"
+    ],
+    "keyboard": [
+     "Tab: through the fields in order",
+     "Arrow keys: between post and draft",
+     "Enter: start"
+    ],
+    "phone": "One column, with the next dates after the fields. The buttons stay at the bottom.",
+    "a11y": [
+     "The dates are an ordered list",
+     "The sum below it is announced when it changes",
+     "The title gets the focus after starting"
+    ],
+    "copy": [
+     "“And so on, until you stop it.”",
+     "“Changed. Journals already posted stay as they are”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same form in one column"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Form and dates side by side"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "A note when a draft waits to be checked"
+    }
+   ],
+   "alternatives": [
+    "invoice-editors/by-itself-every-month",
+    "recurring-journals/month-end-journal-run"
+   ],
+   "states": [
+    "default",
+    "draft-and-reverse",
+    "ends",
+    "running",
+    "paused",
+    "wrong-date"
+   ],
+   "height": 840,
+   "width": "full",
+   "apps": [
+    "accounting"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "recurring-journals/journal-template-picker",
+     "as": "alternative"
+    },
+    {
+     "ref": "recurring-journals/auto-reversing-accrual",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/accounting/recurring-journals/recurring-journal-schedule.html",
+   "preview": "web/accounting/recurring-journals/previews/recurring-journal-schedule.jpg",
+   "previewSize": [
+    1200,
+    840
+   ],
+   "previewPhone": "web/accounting/recurring-journals/previews/recurring-journal-schedule-phone.jpg"
+  }
+ ],
+ "created": "2026-12-31",
+ "linkedFrom": [],
+ "path": "web/accounting/recurring-journals",
+ "doc": "index/types/recurring-journals.md",
+ "devices": [],
+ "review": null
+}

@@ -78,3 +78,4 @@ A list by day with a large day number. Follow calendar takes the full width. Eve
 - [Month view](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/month-at-a-glance.md) in Calendars: Four to six weeks as a grid of days, with the names of events in each day.
 - [Agenda list](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
 - [Publish to the web](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/publish-to-web.md) in Sharing and access: Make a public page from a private document, with a preview of what everybody will see.
+- Alternative to [Fixtures and results list](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/fixture-list.md) in Sports fixtures and who can play: The next game stands on top with time and place; the season follows by month.

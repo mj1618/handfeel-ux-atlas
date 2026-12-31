@@ -84,3 +84,4 @@ Each row becomes a block: person, training, how late, with Remind at the right. 
 - [Course builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.md): Put lessons in order, fill them, and open them to learners when they are ready.
 - [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md): Go through the same checks on the spot, record what is wrong with proof, and get it put right.
 - Alternative to [Skills matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/skills-and-gaps.md) in Performance reviews: People down, skills across, the level in each square, and beside it the gaps that need closing.
+- Alternative to [Training matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-training/training-matrix.md) in Staff courses and mentors: People down, courses across. Missing ones stand out, and one press books them.

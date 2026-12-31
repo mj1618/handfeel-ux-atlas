@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repair or replace</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+main { max-width: 1120px; margin-inline: auto; padding: 32px 32px 72px; } main *, dialog * { min-width: 0; }
+h1 { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.014em; text-wrap: balance; } h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+h2, legend { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 4px; color: var(--text-muted); max-width: 62ch; text-wrap: pretty; } .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: 16px; } .stack > .ui-btn { justify-self: start; } .acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { main { padding: 20px 16px 48px; } }
+.pic { display: block; width: 100%; height: auto; } .two { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 32px 64px; align-items: start; } .price { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: var(--fw-medium); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+/* This option */
+main { max-width: 960px; } .in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 20px; margin: 20px 0 32px; } .ver h1 { font-size: 32px; line-height: 40px; } .ver .lead { font-size: var(--fs-16); line-height: 24px; } .cmp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; } .side { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 14px; align-content: start; } .side.win { border: 2px solid var(--accent); padding: 19px; } .side h2 { display: flex; justify-content: space-between; align-items: center; gap: 8px; } .bar { height: 14px; border-radius: 7px; background: var(--surface-2); overflow: hidden; } .bar span { display: block; height: 100%; border-radius: 7px; background: var(--text-muted); } .win .bar span { background: var(--accent); } .side .ui-btn { justify-self: start; } .foot { margin-top: 20px; max-width: 72ch; } .top { display: grid; gap: 4px; }
+@media (max-width: 640px) { .in { grid-template-columns: repeat(2, minmax(0, 1fr)); } .in > :first-child { grid-column: 1 / -1; } .cmp { grid-template-columns: minmax(0, 1fr); gap: 12px; } .side { padding: 16px; gap: 10px; } .side.win { padding: 15px; } .ver h1 { font-size: 26px; line-height: 34px; } .in { margin-bottom: 24px; } }
+</style>
+</head>
+<body>
+<main>
+  <section data-view="calc"><p class="ui-strong">Your washing machine does not spin</p><div class="in"><div class="ui-field"><label class="ui-label" for="age">Age</label><span class="ui-select"><select id="age"></select></span></div><div class="ui-field"><label class="ui-label" for="rep">Repair costs</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="rep" inputmode="numeric" aria-describedby="err"></div></div><div class="ui-field"><label class="ui-label" for="neu">A new one costs</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="neu" inputmode="numeric" aria-describedby="err"></div></div></div>
+    <p class="ui-error" id="err" role="alert" hidden><i data-ui-icon="alert sm"></i><span>Write both prices as numbers above 0</span></p>
+    <div id="out"><div class="ver"><h1 tabindex="-1" id="h" aria-live="polite"></h1><p class="lead" id="l"></p></div><div class="cmp"><section class="side" id="a"></section><section class="side" id="b"></section></div><p class="q foot">Washing machines often last 7 to 12 years. The years above are an average with example figures, not a promise.</p></div></section>
+  <section data-view="done" hidden style="max-width:620px"><h1 tabindex="-1" id="dh"></h1><p class="lead" id="dl"></p><button class="ui-btn" id="back" style="margin-top:20px">Back to the comparison</button></section>
+</main>
+<script>
+(() => {
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], E = ui.escape, M0 = (n) => ui.money(n).replace('.00', '');
+/** Shows one view and hides its neighbours. With focus, the heading is read out and the new buttons rest for half a second. */
+const view = (name, focus = true) => { $$('[data-view]').forEach((v) => { v.hidden = v.dataset.view !== name; }); if (!focus) return; const v = $(`[data-view="${name}"]`); scrollTo(0, 0); $('h1', v)?.focus({ preventScroll: true }); ui.settle(v); };
+
+  /** Years a repaired machine still runs on average, by its age today. A new one: 10. */
+  const MORE = [9, 8, 7, 6, 5, 5, 4, 3, 3, 2, 2, 1, 1], NEW = 10; const yrs = (n) => `${n} ${n === 1 ? 'year' : 'years'}`;
+  $('#age').innerHTML = MORE.map((_, i) => `<option value="${i}">${i === 0 ? 'Under 1 year' : i === 12 ? '12 years or more' : yrs(i)}</option>`).join('');
+  const num = (id) => { const t = $(`#${id}`).value.replace(/[$,\s]/g, ''), n = +t; return t && n > 0 ? n : null; };
+  function draw() {
+    const age = +$('#age').value, r = num('rep'), n = num('neu'), bad = !r || !n; $('#err').hidden = !bad; ['rep', 'neu'].forEach((id) => $(`#${id}`).setAttribute('aria-invalid', num(id) === null)); $('#out').hidden = bad; if (bad) return;
+    const more = MORE[age], a = r / more, b = n / NEW, free = age < 2, close = !free && Math.abs(a - b) / b < .15, rep = free || a < b, top = Math.max(a, b);
+    $('#h').textContent = free ? 'Repair it. It may cost you nothing.' : close ? 'It is close. Both cost about the same.' : rep ? 'Repair it' : 'Buy a new one'; $('#l').textContent = free ? 'A machine under two years old is still under our guarantee, whatever the fault.' : close ? 'Repair it if you like the machine. Replace it if this is not its first repair.' : rep ? `That saves you about ${M0(Math.round(b - a))} a year.` : `The repair costs ${M0(Math.round(a))} for each year it still runs. A new one costs ${M0(Math.round(b))}.`;
+    const side = (el, win, t, price, per, life, btn, act) => { el.className = `side ${win ? 'win' : ''}`; el.innerHTML = `<h2>${t}${win && !close ? '<span class="ui-badge ui-badge--accent">Better value</span>' : ''}</h2><div class="top"><p><span class="big">${per}</span> a year</p><p class="q">${price}, lasts about ${life}</p></div><div class="bar" aria-hidden="true"><span style="width:${(act === 'rep' ? (free ? 0 : a) : b) / top * 100}%"></span></div><button class="ui-btn ui-btn--lg ${win && !close ? 'ui-btn--primary' : ''}" data-act="${act}">${btn}</button>`; };
+    side($('#a'), rep && !close, 'Repair', free ? 'Free under guarantee' : `${M0(r)} with the visit`, free ? '$0' : M0(Math.round(a)), `${yrs(more)} more`, 'Book the repair', 'rep'); side($('#b'), !rep && !close, 'New machine', `${M0(n)} delivered, old one taken away`, M0(Math.round(b)), yrs(NEW), 'See new machines', 'neu');
+  }
+  $('.in').addEventListener('input', draw); $$('.in input').forEach((x) => x.addEventListener('change', () => { const n = num(x.id); if (n) ui.write(x, ui.money(n, '').replace('.00', '')); }));
+  $('#out').addEventListener('click', (e) => { const a = e.target.closest('[data-act]')?.dataset.act; if (!a) return; if (a === 'neu') return ui.toast('New washing machines open here, with your old one taken away'); done(); view('done'); });
+  const done = () => { $('#dh').textContent = 'We come on Wed 30 Dec, 8 am to 12 pm'; $('#dl').textContent = `${+$('#age').value < 2 ? 'Free under guarantee.' : `${M0(num('rep'))}, paid when it spins again.`} If we find something worse, you hear the new price first and can still say no.`; };
+  $('#back').onclick = () => view('calc');
+  document.addEventListener('ui:state', () => { const s = ui.state, [a, r, n] = { 'buy-new': [10, 380, 949], close: [8, 290, 949], 'under-guarantee': [1, 240, 949] }[s] ?? [6, 240, 949]; $('#age').value = a; $('#rep').value = r; $('#neu').value = n; draw(); done(); view(s === 'booked' ? 'done' : 'calc', false); });
+})();
+</script>
+</body>
+</html>

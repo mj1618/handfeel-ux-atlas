@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice journal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); min-height: 100dvh; display: grid; }
+  main { width: 100%; max-width: 680px; margin: 0 auto; padding: 32px 24px 64px; display: flex; flex-direction: column; }
+  .when { margin: 0; color: var(--text-muted); } h1 { margin: 4px 0 0; font-size: var(--fs-32); line-height: 1.25; letter-spacing: -.01em; }
+  .mid { flex: 1; display: grid; place-content: center; justify-items: center; gap: 16px; text-align: center; padding: 24px 0; }
+  .rec { width: 128px; height: 128px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--primary); color: var(--on-primary); cursor: pointer; transition: transform var(--dur-2) var(--ease-out); } .rec:hover { transform: scale(1.03); } .rec:active { transform: scale(.97); } .rec:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; } .rec .ui-icon { width: 48px; height: 48px; }
+  .mid p { margin: 0; max-width: 40ch; } main:has(#done[hidden]) :is(.when, h1) { text-align: center; }
+  .live { flex: 1; display: flex; flex-direction: column; } .words { flex: 1; font-size: 20px; line-height: 1.6; margin: 24px 0; min-height: 200px; } .words .soft { color: var(--text-muted); }
+  .bars { display: flex; align-items: center; justify-content: center; gap: 3px; height: 56px; } .bars i { width: 4px; border-radius: 2px; background: var(--accent); height: 4px; } .is-off .bars i { background: var(--line-press); }
+  .ctl { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; margin-top: 16px; } .ctl > :last-child { justify-self: start; } .ctl > :first-child { justify-self: end; }
+  .time { text-align: center; font-size: var(--fs-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; margin: 0; }
+  .play { display: flex; align-items: center; gap: 12px; margin: 20px 0; padding: 8px 16px 8px 8px; border-radius: var(--r-lg); background: var(--surface-2); } .play input { flex: 1; min-width: 0; }
+  .text { font-size: 18px; line-height: 1.7; margin: 0; } .text button { font: inherit; border: 0; padding: 0; background: none; color: inherit; cursor: pointer; border-radius: 3px; display: inline; text-align: left; } .text button:hover { background: var(--wash-2); } .text .is-now { background: color-mix(in oklab, var(--accent) 20%, var(--surface)); box-shadow: 0 0 0 2px color-mix(in oklab, var(--accent) 20%, var(--surface)); }
+  textarea.ui-textarea { font-size: 18px; line-height: 1.6; min-height: 220px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  @media (max-width: 640px) { main { padding: 20px 16px 24px; } h1 { font-size: 26px; } .words { font-size: 18px; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="when">Today, 28 December</p><h1 id="h">How was your day?</h1>
+  <section class="mid" id="ready"><button class="rec" id="rec" aria-label="Start talking"><i data-ui-icon="mic"></i></button><p class="ui-strong" aria-hidden="true">Press and talk</p><p class="ui-muted" id="hint">It is written down while you speak.</p></section>
+  <section class="live" id="live" hidden><p class="words" id="words" aria-live="off"></p><div class="bars" id="bars" aria-hidden="true"></div><p class="time" id="time" role="timer" aria-label="Length"></p>
+    <div class="ctl"><button class="ui-btn ui-btn--lg" id="pause"><i data-ui-icon="pause"></i><span>Pause</span></button><button class="ui-btn ui-btn--primary ui-btn--xl" id="stop"><i data-ui-icon="check"></i>Finish</button><button class="ui-btn ui-btn--lg ui-btn--ghost" id="drop">Discard</button></div></section>
+  <section id="done" hidden><div class="play"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" id="pp" aria-label="Play"><i data-ui-icon="play"></i></button><input class="ui-range" type="range" id="seek" min="0" step="0.1" value="0" aria-label="Place in the recording"><span class="ui-num ui-small" id="pt"></span></div>
+    <p class="text" id="text"></p><textarea class="ui-textarea" id="fix" aria-label="Text of the entry" hidden></textarea>
+    <div class="foot"><button class="ui-btn" id="edit"><i data-ui-icon="edit"></i><span>Correct the text</span></button><button class="ui-btn" id="more"><i data-ui-icon="mic"></i>Say more</button><button class="ui-btn ui-btn--ghost" id="noaudio">Keep only the text</button></div></section>
+  <section class="mid" id="off" hidden><i data-ui-icon="mic"></i><h2 class="ui-title">The microphone is blocked</h2><p class="ui-muted">Allow it for this page next to the web address, then try again. Or write instead.</p><div class="ui-row"><button class="ui-btn ui-btn--primary" id="again">Try again</button><button class="ui-btn" id="write">Write instead</button></div></section>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), SAY = 'We walked to the lighthouse this morning before it got hot. Theo counted the steps out loud, lost count at a hundred and eighty, and started again from the bottom. After that lunch with Jun, who has found a flat with a view of the harbour. Or of the car park, and then the harbour. I had forgotten how loudly she laughs. Tomorrow we go home.'.split(' '), PER = .42;
+  const HEAD = 'Lighthouse steps and lunch with Jun'; let t = 0, on = false, playing = false, p = 0, words = 0, last = 0, audio = true, textOnly = '';
+  const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`, screens = ['ready', 'live', 'done', 'off'], show = (id) => screens.forEach((s) => { $(s).hidden = s !== id; });
+  $('bars').innerHTML = '<i></i>'.repeat(36);
+  const said = () => SAY.slice(0, words), len = () => words * PER;
+  function bars(loud) { [...$('bars').children].forEach((b, i) => { const mid = 1 - Math.abs(i - 17.5) / 22; b.style.height = 4 + (loud ? Math.abs(Math.sin(t * 7 + i * .9) * Math.sin(t * 2.3 + i * .37)) * 48 * mid : 0) + 'px'; }); }
+  function live() { const a = said(), k = Math.max(0, a.length - 2); $('words').innerHTML = a.length ? `${ui.escape(a.slice(0, k).join(' '))} <span class="soft">${ui.escape(a.slice(k).join(' '))}</span>` : `<span class="soft">${t > 3 ? 'We cannot hear you. Come closer to the microphone.' : 'Listening'}</span>`; $('time').textContent = mmss(t); $('live').classList.toggle('is-off', !on); bars(on && words > 0 && words < SAY.length); $('pause').innerHTML = on ? `${ui.icon('pause')}<span>Pause</span>` : `${ui.icon('mic')}<span>Go on</span>`; }
+  function start() { on = true; silent = false; $('h').textContent = 'How was your day?'; show('live'); live(); ui.settle($('live')); $('stop').focus({ preventScroll: true }); ui.say('Recording'); }
+  function stop() { on = false; if (!words) { show('ready'); $('hint').textContent = 'Nothing was said, so nothing was kept.'; $('rec').focus(); return; } p = 0; textOnly = ''; show('done'); $('h').textContent = HEAD; done(); ui.settle($('done')); ui.say('Saved'); $('pp').focus({ preventScroll: true }); }
+  function done() { $('fix').hidden = true; $('text').hidden = false; $('edit').lastElementChild.textContent = 'Correct the text'; document.querySelector('.play').hidden = !audio; $('noaudio').hidden = !audio;
+    $('text').innerHTML = textOnly ? ui.escape(textOnly) : audio ? said().map((w, i) => `<button data-i="${i}" tabindex="${i ? -1 : 0}">${ui.escape(w)}</button>`).join(' ') : ui.escape(said().join(' ')); $('seek').max = len(); place(); }
+  function place() { $('seek').value = p; $('seek').setAttribute('aria-valuetext', mmss(p)); $('pt').textContent = `${mmss(p)} / ${mmss(len())}`; $('text').querySelectorAll('.is-now').forEach((b) => b.classList.remove('is-now')); if (p > 0) $('text').querySelector(`[data-i="${Math.floor(p / PER)}"]`)?.classList.add('is-now'); $('pp').innerHTML = ui.icon(playing ? 'pause' : 'play'); $('pp').setAttribute('aria-label', playing ? 'Pause' : 'Play'); }
+  let silent = false;
+  setInterval(() => { const now = performance.now(), dt = Math.min(.2, (now - last) / 1000); last = now; if (window.hf?.paused) return;
+    if (on) { t += dt; if (!silent) words = Math.min(SAY.length, Math.floor(t / PER)); live(); if (words >= SAY.length && t > SAY.length * PER + 60) stop(); }
+    if (playing) { p += dt; if (p >= len()) { p = 0; playing = false; } place(); } }, 90);
+  $('rec').onclick = () => { t = 0; words = 0; audio = true; start(); }; $('pause').onclick = () => { on = !on; live(); ui.say(on ? 'Recording' : 'Paused'); }; $('stop').onclick = stop;
+  $('drop').onclick = () => { const keep = [t, words]; on = false; show('ready'); $('rec').focus(); ui.toast('Recording discarded', { ms: 10000, action: 'Undo', onAction() { [t, words] = keep; show('live'); live(); } }); };
+  $('pp').onclick = () => { playing = !playing; place(); }; $('seek').oninput = () => { p = +$('seek').value; place(); };
+  $('text').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; p = b.dataset.i * PER + .01; playing = true; place(); });
+  $('text').addEventListener('keydown', (e) => { const b = e.target.closest('[data-i]'), d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!b || !d) return; e.preventDefault(); $('text').querySelector(`[data-i="${+b.dataset.i + d}"]`)?.focus(); });
+  $('edit').onclick = () => { if ($('fix').hidden) { playing = false; place(); $('fix').value = textOnly || said().join(' '); $('fix').hidden = false; $('text').hidden = true; $('edit').lastElementChild.textContent = 'Save text'; $('fix').focus(); } else { const v = $('fix').value.trim(); if (v !== said().join(' ')) textOnly = v; done(); $('edit').focus(); ui.say('Text saved'); } };
+  $('more').onclick = () => { playing = false; if (words >= SAY.length) words = SAY.length - 12; t = len(); start(); };
+  $('noaudio').onclick = () => { audio = false; playing = false; done(); $('edit').focus(); ui.toast('Recording deleted, text kept', { ms: 10000, action: 'Undo', onAction() { audio = true; done(); } }); };
+  $('again').onclick = () => { show('ready'); $('rec').focus(); }; $('write').onclick = () => { words = 0; textOnly = ' '; audio = false; show('done'); $('h').textContent = 'How was your day?'; $('more').hidden = true; done(); $('edit').click(); $('fix').value = ''; };
+  document.addEventListener('ui:state', () => { const s = ui.state; on = playing = false; silent = false; t = 0; words = 0; p = 0; textOnly = ''; audio = true; $('more').hidden = false; $('h').textContent = 'How was your day?'; show('ready');
+    if (s === 'recording') { words = 24; t = words * PER; on = true; show('live'); live(); } if (s === 'silent') { t = 4; on = true; silent = true; show('live'); live(); } if (s === 'written-down') { words = SAY.length; $('h').textContent = HEAD; show('done'); done(); } if (s === 'no-microphone') show('off'); });
+})();
+</script>
+</body>
+</html>

@@ -77,6 +77,7 @@ This is the phone. In the demo the list of moments stands below the phone instea
 - car: Arrival time and gate in one line of the dashboard.
 - desktop: A small window or menu bar item with the same two facts.
 - Equivalent to [Transit ticket with time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/mobile-tickets/time-left-ticket.md) in Tickets on the phone: A ring shows the time left on your ticket. The code for the inspector is beside it.
+- Equivalent to [Airport website, step by step to the gate](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites/airport-website-way-to-the-gate.md) in Airline, airport, train and bus websites: Give your flight number: when to be at the airport, then each step to the gate with its time.
 
 ## Also consider
 
