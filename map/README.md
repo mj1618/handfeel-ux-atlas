@@ -141,6 +141,16 @@ From round 3 on, every round uses the same four kinds of source, so that the rou
 - agreements between buyer and seller after the order, and proof in live selling
 - desks of schools, law firms, payroll offices and insurers
 
+**Round 9** (2026-12-31) looked for whole journeys, across several screens or days, in 106 sources: beginning, leaving and coming back, buying and what follows, work shared by several people, and trouble. 1,168 look-ups gave 54 new pieces, 54 of them flows, the most useful rated 35, and 50 new ways. It is not in the table, because it looked for one kind of piece only. The map was thin in:
+
+- getting out, moving and coming back: phone number, country, billing place, old backup, used device, expired address
+- work handed from one person to another: customers, long leave, tasks while away
+- putting right what went wrong: missing parcels, wrong pay, mass mistakes, low scores, downtime
+- long orders and services in the home: installation, car order, energy switch, boxes in storage, rented equipment
+- health care from afar: treatment by questionnaire, test kits, programmes with a coach, first days of a tracker
+- gifts and buying together: gift links, group cards, thank-you lists, buying clubs, crowdfunding after the end
+- private trouble with offices: rent deposit, nuisance, injury at work, court claim, stolen identity, lost passport
+
 ## Add a piece
 
 1. Search by name, by other names and by what it does: `node scripts/map.mjs seat map`. If the piece is there, add your name to `aka`, your address to `refs` or your way to `ways`.
