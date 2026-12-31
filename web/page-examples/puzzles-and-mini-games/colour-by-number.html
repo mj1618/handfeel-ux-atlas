@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colouring page by number</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .gm :is(h1, h2, p, ul) { margin: 0; }
+  .gm { max-width: calc(min(720px, (100dvh - 116px) * 1.15) + 250px + var(--sp-8) * 3); margin: 0 auto; padding: var(--sp-5) var(--sp-8) var(--sp-6); } .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); } .top h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; }
+  .play { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: var(--sp-8); margin-top: var(--sp-4); align-items: start; }
+  .cv { display: block; width: 100%; height: auto; border-radius: var(--r-lg); border: 1px solid var(--line); background: oklch(.99 .002 90); touch-action: none; user-select: none; -webkit-user-select: none; outline: 0; cursor: pointer; }
+  .cv .a { fill: oklch(.99 .002 90); stroke: oklch(.55 .01 250); stroke-width: 1.6; stroke-linejoin: round; } .cv .a.lit { fill: url(#dots); } .cv .a.in { fill: var(--f); stroke: var(--f); } .cv .a.at { stroke: oklch(.35 .13 250); stroke-width: 5; } .cv .a.hint { animation: hint .7s 3; } @keyframes hint { 50% { stroke: oklch(.35 .13 250); stroke-width: 9; } }
+  .cv text { font: 600 19px var(--font-ui); fill: oklch(.36 .01 250); text-anchor: middle; dominant-baseline: central; pointer-events: none; } .cv text.lit { fill: oklch(.2 .01 250); font-weight: 800; } .cv.done .a { stroke: none; }
+  .pad { display: grid; gap: var(--sp-4); } .pots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .pot { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px; align-items: center; min-height: 58px; padding: 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; touch-action: none; } .pot:hover { background: var(--wash-1); } .pot[aria-pressed=true] { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+  .pot i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--f); color: oklch(.2 .01 250); font: 700 17px var(--font-ui); box-shadow: inset 0 0 0 1px oklch(0 0 0 / .18); } .pot i.d { color: oklch(.99 0 0); } .pot span { font-size: var(--fs-13); line-height: 1.3; } .pot.full span { color: var(--text-muted); }
+  .say { min-height: 24px; font-size: var(--fs-16); } .do { display: flex; flex-wrap: wrap; gap: 8px; } .won { display: grid; gap: 12px; justify-items: start; } .won b { font-size: var(--fs-20); font-weight: 600; } .drop { position: fixed; z-index: 9; left: 0; top: 0; width: 44px; height: 44px; margin: -40px 0 0 -22px; border-radius: 50% 50% 50% 50% / 62% 62% 42% 42%; background: var(--f); box-shadow: var(--shadow); pointer-events: none; }
+  @media (max-width: 640px) { .cv text { font-size: 25px; } }
+  @media (max-width: 860px) { .gm { max-width: 640px; padding: var(--sp-3) var(--sp-4) var(--sp-4); } .top h1 { font-size: var(--fs-20); line-height: 28px; } .play { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); margin-top: var(--sp-3); } .cv { width: calc(100% + 16px); margin: 0 -8px; } .pad { gap: var(--sp-3); } .pots { grid-template-columns: repeat(4, minmax(0, 1fr)); } .pot { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 4px; min-height: 72px; padding: 6px 2px; text-align: center; } .pot i { width: 38px; height: 38px; } .do { justify-content: space-between; } }
+  @media (prefers-reduced-motion: reduce) { .cv .a.hint { animation: none; stroke: oklch(.35 .13 250); stroke-width: 9; } }
+</style>
+</head>
+<body>
+<main class="gm">
+  <header class="top"><h1>Colour the harbour</h1><span class="ui-segment" id="mode" role="group" aria-label="How to colour"><button type="button" data-value="number" aria-pressed="true">By number</button><button type="button" data-value="free" aria-pressed="false">Free</button></span></header>
+  <div class="play"><svg class="cv" id="cv" viewBox="0 0 644 560" role="application" tabindex="0" aria-describedby="say"></svg>
+    <div class="pad"><div class="won" id="won" hidden><b>Finished</b><p>All areas have their colour.</p><div class="do"><button class="ui-btn ui-btn--primary" id="save"><i data-ui-icon="download"></i>Save picture</button><button class="ui-btn" id="again">Colour it again</button></div></div>
+      <p class="say" id="say" role="status"></p><div class="pots" id="pots" role="group" aria-label="Colours"></div><div class="do" id="tools"><button class="ui-btn" id="hint"><i data-ui-icon="search"></i>Show me one</button><button class="ui-btn" id="undo"><i data-ui-icon="undo"></i>Undo</button></div></div></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const C = [['pale yellow', 'oklch(.94 .07 95)'], ['peach', 'oklch(.86 .08 60)'], ['yellow', 'oklch(.85 .15 88)'], ['cream', 'oklch(.96 .015 80)'], ['green', 'oklch(.66 .11 145)'], ['blue', 'oklch(.7 .09 230)'], ['dark blue', 'oklch(.5 .1 245)'], ['red', 'oklch(.65 .17 30)']];
+/* number, name, shape, where its number stands. Painted from back to front, so shapes may overlap. */
+const ray = (i) => { const p = (a) => `${230 + 700 * Math.cos(a)} ${330 + 700 * Math.sin(a)}`, s = Math.PI / 7; return `M230 330L${p(Math.PI + i * s)}L${p(Math.PI + (i + 1) * s)}Z`; };
+const A = [[2, 'sky', ray(0), 60, 292], [1, 'sky', ray(1), 34, 196], [2, 'sky', ray(2), 96, 40], [1, 'sky', ray(3), 236, 112], [2, 'sky', ray(4), 372, 40], [1, 'sky', ray(5), 440, 172], [2, 'sky', ray(6), 420, 292],
+  [3, 'sun', 'M146 330a84 84 0 0 1 168 0Z', 180, 304], [4, 'cloud', 'M66 128c-22 0-26-32-2-36 4-28 46-32 54-6 26-4 34 42 4 42Z', 92, 106], [4, 'cloud', 'M286 104c-20 0-24-30-2-34 6-26 44-28 52-4 24-2 30 38 2 38Z', 312, 84],
+  [6, 'sea', 'M0 330H644V414H0Z', 50, 362], [7, 'sea', 'M0 398q27-20 54 0t54 0 54 0 54 0 54 0 54 0 54 0 54 0 54 0 54 0 54 0 54 0V494H0Z', 50, 434], [6, 'sea', 'M0 474q27-20 54 0t54 0 54 0 54 0 54 0 54 0 54 0 54 0 54 0 54 0 54 0 54 0V562H0Z', 60, 522],
+  [1, 'light on the water', 'M330 494h70a15 15 0 0 1 0 32h-70a15 15 0 0 1 0-32Z', 365, 510],
+  [4, 'big sail', 'M232 206V404H112Z', 194, 350], [8, 'small sail', 'M244 236V404H338Z', 270, 372], [8, 'flag', 'M232 144l78 28-78 30Z', 260, 173], [2, 'boat', 'M100 414H350l-34 58H140Z', 226, 442],
+  [5, 'hill', 'M400 562C414 452 452 402 520 396s104 6 124 20V562Z', 446, 496], [7, 'rock', 'M352 562c8-42 34-50 58-34s34 22 38 34Z', 402, 545],
+  [4, 'lighthouse', 'M494 406 502 352H578L586 406Z', 540, 380], [8, 'lighthouse', 'M502 352 509 300H571L578 352Z', 540, 327], [4, 'lighthouse', 'M509 300 516 248H564L571 300Z', 540, 275], [8, 'lighthouse', 'M516 248 522 204H558L564 248Z', 540, 227], [3, 'lamp', 'M518 158H562V204H518Z', 540, 182], [8, 'roof', 'M504 158 540 112 576 158Z', 540, 143],
+  [7, 'door', 'M520 468V424a20 20 0 0 1 40 0V468Z', 540, 444], [1, 'path', 'M518 468H562L598 562H494Z', 545, 520], [3, 'flowers', 'M592 562c-8-50 14-74 52-74V562Z', 622, 534]];
+let fill = [], pick, mode, at, undo = [], down = null, drop = null; const svg = $('cv');
+svg.innerHTML = `<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="oklch(.88 .035 250)"/><circle cx="3" cy="3" r="1.700" fill="oklch(.55 .09 250)"/><circle cx="9" cy="9" r="1.700" fill="oklch(.55 .09 250)"/></pattern></defs>` + A.map((a, i) => `<path class="a" data-i="${i}" d="${a[2]}"/>`).join('') + `<path d="M238 140V414" stroke="oklch(.36 .03 60)" stroke-width="6" pointer-events="none"/>` + A.map((a, i) => `<text data-t="${i}" x="${a[3]}" y="${a[4]}">${a[0]}</text>`).join('');
+const P = [...svg.querySelectorAll('.a')], T = [...svg.querySelectorAll('text')], left = (n) => A.filter((a, i) => a[0] === n && !fill[i]).length, blank = () => A.filter((a, i) => !fill[i]).length;
+$('pots').innerHTML = C.map((c, i) => `<button type="button" class="pot" data-n="${i + 1}" style="--f:${c[1]}"><i class="${i === 6 ? 'd' : ''}">${i + 1}</i><span></span></button>`).join('');
+const say = (t) => { $('say').textContent = t; };
+const rest = () => { const l = left(pick); return mode === 'free' ? `${C[pick - 1][0][0].toUpperCase() + C[pick - 1][0].slice(1)}: press any area` : l ? `Number ${pick}: ${l} ${l === 1 ? 'area' : 'areas'} left` : `Number ${pick} is done`; };
+function draw() { const num = mode === 'number'; P.forEach((p, i) => { p.setAttribute('class', `a${fill[i] ? ' in' : num && A[i][0] === pick ? ' lit' : ''}${i === at ? ' at' : ''}`); p.style.setProperty('--f', fill[i] ? C[fill[i] - 1][1] : ''); T[i].style.display = fill[i] || !num ? 'none' : ''; T[i].setAttribute('class', A[i][0] === pick ? 'lit' : ''); });
+  document.querySelectorAll('.pot').forEach((b) => { const n = +b.dataset.n, l = left(n), f = num && !l; b.setAttribute('aria-pressed', n === pick); b.classList.toggle('full', f); const s = num ? (l ? `${l} left` : 'Done') : C[n - 1][0]; b.lastElementChild.textContent = s; b.firstElementChild.innerHTML = f ? ui.icon('check') : n; b.setAttribute('aria-label', `${n}, ${C[n - 1][0]}${num ? `, ${s}` : ''}`); });
+  const end = !blank(); svg.classList.toggle('done', end); $('won').hidden = !end; $('say').hidden = end; $('pots').hidden = $('tools').hidden = end && num; $('hint').hidden = !num; $('undo').disabled = !undo.length; svg.setAttribute('aria-label', `Picture of a harbour. ${A.length - blank()} of ${A.length} areas are coloured.`); }
+function paint(i, n = pick, swipe) { const num = mode === 'number'; if (num && A[i][0] !== n) { if (!swipe && !fill[i]) { say(`This one is ${A[i][0]}`); } return; } if (fill[i] === n) { if (!num && !swipe) { undo.push([i, fill[i]]); fill[i] = 0; draw(); } return; }
+  undo.push([i, fill[i] || 0]); fill[i] = n; if (num && !left(n) && blank()) { for (let k = 1; k < 9; k++) { const m = (n - 1 + k) % 8 + 1; if (left(m)) { pick = m; break; } } draw(); say(`Number ${n} is done. Next: ${rest()}`); } else { draw(); say(rest()); } if (!blank() && down === null) finish(); }
+function finish() { if (blank()) return; ui.settle($('won')); ui.say('Finished. All areas have their colour.'); if (!$('won').contains(document.activeElement)) $('save').focus({ preventScroll: true }); }
+const hit = (e) => { const p = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.a'); return p ? +p.dataset.i : -1; };
+svg.addEventListener('pointerdown', (e) => { if (e.button) return; const i = hit(e); if (i < 0) return; e.preventDefault(); svg.focus({ preventScroll: true }); svg.setPointerCapture(e.pointerId); down = i; at = -1; paint(i); });
+svg.addEventListener('pointermove', (e) => { if (down === null) return; const i = hit(e); if (i >= 0 && i !== down) { down = i; paint(i, pick, true); } });
+for (const t of ['pointerup', 'pointercancel']) svg.addEventListener(t, () => { if (down === null) return; down = null; finish(); });
+/* a press on a pot chooses it; pulled away from the pot it becomes a drop of paint */
+$('pots').addEventListener('pointerdown', (e) => { const b = e.target.closest('.pot'); if (!b || e.button) return; const n = +b.dataset.n, x = e.clientX, y = e.clientY; let d = null; b.setPointerCapture(e.pointerId);
+  const mv = (m) => { if (!d && Math.hypot(m.clientX - x, m.clientY - y) > 8) { d = document.createElement('div'); d.className = 'drop'; d.style.setProperty('--f', C[n - 1][1]); document.body.append(d); pick = n; draw(); } if (d) d.style.transform = `translate(${m.clientX}px, ${m.clientY}px)`; };
+  const up = (u) => { b.removeEventListener('pointermove', mv); b.removeEventListener('pointerup', up); b.removeEventListener('pointercancel', up); if (!d) return; d.remove(); drop = true; setTimeout(() => { drop = null; }); const i = u.type === 'pointerup' ? hit(u) : -1; if (i >= 0) paint(i); else say(rest()); };
+  b.addEventListener('pointermove', mv); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); });
+const choose = (n) => { pick = n; draw(); say(rest()); };
+$('pots').addEventListener('click', (e) => { const b = e.target.closest('.pot'); if (b && !drop) choose(+b.dataset.n); });
+/* arrow keys go to the nearest area in that direction */
+const go = (dx, dy) => { if (at < 0) { at = A.findIndex((a, i) => a[0] === pick && !fill[i]); if (at < 0) at = 0; } else { let best = -1, bd = 1e9; const [, , , x, y] = A[at]; A.forEach((a, i) => { const u = (a[3] - x) * dx + (a[4] - y) * dy, v = Math.abs((a[3] - x) * dy) + Math.abs((a[4] - y) * dx); if (i !== at && u > 4 && v <= u * 2 && u + v * 2 < bd) { bd = u + v * 2; best = i; } }); if (best >= 0) at = best; } draw(); say(`${A[at][1][0].toUpperCase() + A[at][1].slice(1)}, ${fill[at] ? `coloured ${C[fill[at] - 1][0]}` : mode === 'number' ? `number ${A[at][0]}` : 'empty'}`); };
+svg.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { e.preventDefault(); go(...d); } else if ((e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); if (at < 0) go(0, 0); else paint(at); } });
+svg.addEventListener('focus', () => { if (svg.matches(':focus-visible') && at < 0 && down === null) go(0, 0); }); svg.addEventListener('blur', () => { if (at >= 0) { at = -1; draw(); } });
+const back = () => { const u = undo.pop(); if (!u) return; fill[u[0]] = u[1]; if (mode === 'number') pick = A[u[0]][0]; draw(); say(rest()); };
+addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z')) { e.preventDefault(); return back(); } if (/^[1-8]$/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) choose(+e.key); });
+$('undo').onclick = back; $('hint').onclick = hint;
+function hint() { const i = A.findIndex((a, k) => a[0] === pick && !fill[k]); if (i < 0) return say(`Number ${pick} is done. Choose another one`); P[i].classList.remove('hint'); void P[i].getBoundingClientRect(); P[i].classList.add('hint'); svg.scrollIntoView({ block: 'nearest' }); say(`Here: the ${A[i][1]}`); }
+$('mode').addEventListener('ui:change', (e) => { set(e.detail.value, []); });
+$('again').onclick = () => { set(mode, []); svg.focus({ preventScroll: true }); };
+$('save').onclick = () => { const s = svg.cloneNode(true); s.setAttribute('xmlns', NS); s.querySelectorAll('text').forEach((t) => t.remove()); s.querySelectorAll('.a').forEach((p, i) => { p.setAttribute('fill', fill[i] ? C[fill[i] - 1][1] : 'oklch(.99 0 0)'); }); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([s.outerHTML], { type: 'image/svg+xml' })); a.download = 'harbour.svg'; a.click(); ui.toast('Saved as harbour.svg'); };
+function set(m, f, n = 1) { mode = m; fill = A.map((a, i) => f[i] || 0); pick = n; at = -1; undo = []; down = null; [...$('mode').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === m)); draw(); say(rest()); }
+document.addEventListener('ui:state', () => { const s = ui.state, by = (ns) => A.map((a) => ns.includes(a[0]) ? a[0] : 0); if (s === 'new') set('number', []); else if (s === 'free') { const f = by([1, 6, 7]); f[7] = 8; f[14] = 3; f[15] = 1; f[17] = 5; set('free', f, 8); } else if (s === 'one-left') { const f = by([1, 2, 3, 4, 5, 6, 7, 8]); f[16] = 0; set('number', f, 8); hint(); } else if (s === 'finished') set('number', by([1, 2, 3, 4, 5, 6, 7, 8])); else set('number', by([1, 3, 6]), 8); });
+</script>
+</body>
+</html>

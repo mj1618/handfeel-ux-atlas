@@ -3,7 +3,7 @@
   "name": "Game scores and results",
   "section": "page-examples",
   "job": "See how you are doing in a game and what you have won, then play on or stop.",
-  "summary": "Score display, level complete, match result, game over, instant retry, rewards and achievement toast.",
+  "summary": "Score, level complete, match result, game over, instant retry, respawn, rewards and achievements.",
   "usefulness": 28,
   "aka": [
     "results screen",
@@ -23,7 +23,13 @@
     "high score",
     "trophy pop",
     "achievement unlocked",
-    "loot screen"
+    "loot screen",
+    "respawn screen",
+    "death screen",
+    "kill cam",
+    "spawn point selection",
+    "deploy screen",
+    "back in the match"
   ],
   "tags": [
     "game",
@@ -68,6 +74,11 @@
       "if": "Playing also fills a level bar or opens new things",
       "use": "rewards-in-steps",
       "because": "One reward at a time is noticed; five on one screen are not."
+    },
+    {
+      "if": "You fall, but the match goes on and you come back in a few seconds",
+      "use": "back-in-after-a-fall",
+      "because": "The wait becomes a choice of where to return, and you see what got you."
     }
   ],
   "compare": {
@@ -127,6 +138,13 @@
         "Two to four, or Skip",
         "No",
         "One reward per screen"
+      ],
+      "back-in-after-a-fall": [
+        "Seconds until you return",
+        "No, others play on",
+        "One, also in advance",
+        "One line on what got you",
+        "Two places per row, button fixed"
       ]
     }
   },
@@ -136,7 +154,8 @@
     "A share button that makes a picture of the result",
     "Score in the corner instead of the centre when the middle is needed for play",
     "Lives or coins next to the score",
-    "Toast at the bottom where a console puts it"
+    "Toast at the bottom where a console puts it",
+    "A short replay of the fall (kill cam) in place of the line that describes it"
   ],
   "pitfalls": [
     "An advert or a shop between the end of a level and the next one",
@@ -146,7 +165,8 @@
     "The button to play on appearing under a finger that is still tapping: let it rest for half a second",
     "Red Defeat screens that show nothing but the loss",
     "Toasts over the score, over the enemy, or in the middle of a fight",
-    "Only a sound or only a colour for a new best"
+    "Only a sound or only a colour for a new best",
+    "A respawn that drops you in front of the same foe: give a choice of place and a few seconds in which nobody can hurt you"
   ],
   "usedIn": [
     "game-screens",
@@ -244,6 +264,22 @@
       "url": "https://gameaccessibilityguidelines.com/full-list/",
       "publisher": "Game Accessibility Guidelines",
       "howUsed": "Large plain text, strong contrast, and nothing essential told by sound or colour alone.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Glossary of video game terms",
+      "url": "https://en.wikipedia.org/wiki/Glossary_of_video_game_terms",
+      "publisher": "Wikipedia",
+      "howUsed": "Respawning and spawn camping: why the place of return must be a choice, and why nobody may be hurt in the first seconds. Basis for back-in-after-a-fall.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Using Player Spawn Pad Devices",
+      "url": "https://dev.epicgames.com/documentation/en-us/fortnite/using-player-spawn-pad-devices-in-fortnite-creative",
+      "publisher": "Epic Games",
+      "howUsed": "Places to return belong to a team or class, have an order, and are avoided while foes are within reach.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -854,6 +890,105 @@
         "running",
         "new-best",
         "fell-often"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "back-in-after-a-fall",
+      "name": "Respawn screen with a choice of place",
+      "usefulness": 22,
+      "idea": "Says who got you, counts down, and lets you choose on a map where you come back.",
+      "bestFor": "Team and arena games where the match goes on without you for 3 to 20 seconds, with more than one place to return to.",
+      "avoidWhen": "You play alone and a fall ends the try: start again at once (instant retry) or show the run (game over).",
+      "tradeoffs": {
+        "gains": [
+          "The wait is used for a decision",
+          "You learn what got you while it is fresh",
+          "A place under attack is seen before you stand in it"
+        ],
+        "costs": [
+          "Needs places that change hands to be worth a map",
+          "Covers the match, so others must be able to play on without you"
+        ]
+      },
+      "seenIn": [
+        "Shooters and team games with spawn points; some let you pick the place on a map",
+        "Fortnite Creative: spawn pads for a team or class, avoided while foes are near"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Top left: the figure that got you, “Theo got you”, and one line on how: with what, from where, how close it was.",
+          "Below it the seconds left, the largest thing on the screen.",
+          "Right: a map with 2 to 5 places as cards. Each has a name and one line: who holds it, who is near. The chosen one is filled. Places you cannot use stay on the map, pale, with the reason.",
+          "Bottom bar: score and time left, “Play as Pip” to change figure, and one filled button that names the place."
+        ],
+        "flow": [
+          "You fall. The screen comes at once with the last place, or the nearest one your team holds, already chosen.",
+          "Press another place if you like. The button changes with it: “Return next to Priya”.",
+          "Press the button early: it becomes a wish, “Returning next to Priya in 3”, and goes off by itself at zero. Press again to take the wish back.",
+          "At zero without a wish the number turns into “Ready” and waits for the press.",
+          "Back in the match. Nobody can hurt you for 3 seconds."
+        ],
+        "behaviour": [
+          "The wait is 8 seconds here; 3 to 5 suits small matches. It always runs, also while you choose or change figure.",
+          "The map is live. If the chosen place is lost, camp is chosen, the wish is cancelled, and a line above the map says so.",
+          "One place can never be lost, so there is always a way back.",
+          "No press is needed to see the score: it stays in view.",
+          "When the returns of a match are used up, the map gives way to a view of a team mate, with “Watch Sam” and “Leave the match”.",
+          "Never show the exact place of a foe who still lives, only how many are near."
+        ],
+        "states": [
+          "Default: 5 seconds left, windmill chosen.",
+          "Ready: the wait is over.",
+          "Place taken: the chosen place was lost while you waited.",
+          "Same foe again: third time in a row, with a hint on how to avoid him.",
+          "No returns left: you watch a team mate."
+        ],
+        "keyboard": [
+          "Arrow keys on the map: next place you can use",
+          "Space from anywhere: return, or wish to return",
+          "Tab: map, figure, button. Enter on the button does the same",
+          "Escape: close the choice of figure"
+        ],
+        "phone": "Who and the seconds share the top line, the map stands below with two places per row, and the button is fixed at the thumb.",
+        "a11y": [
+          "The places are a radio group; the note is part of the name.",
+          "The countdown is not read out second by second, only “Ready” and a lost place.",
+          "A place that is held by others keeps its words, not only a paler colour."
+        ],
+        "copy": [
+          "“Theo got you”, not “You died”.",
+          "The button names the place: “Return at the windmill”.",
+          "The hint says what to do next time, never what you did badly."
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Two places per row under the countdown, button at the thumb."
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The stick jumps between places, the lower button returns. No pointer."
+        }
+      ],
+      "alternatives": [
+        "game-results/instant-retry",
+        "game-results/game-over-summary"
+      ],
+      "states": [
+        "default",
+        "ready",
+        "place-taken",
+        "same-foe-again",
+        "no-returns-left"
       ],
       "height": 800,
       "width": "full",

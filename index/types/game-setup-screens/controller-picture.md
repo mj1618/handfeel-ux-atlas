@@ -3,7 +3,7 @@
 
 Lines go from each button of the controller to what it does; press one to change it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Console and PC games played with a controller, and remotes, pedals and pads

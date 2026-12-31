@@ -3,7 +3,7 @@
 
 One colour gives every step for light and dark, with a mark on each pair that is hard to read.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Design systems, white-label products and site builders that need more than one or two colours
@@ -85,3 +85,4 @@ Steps lose their numbers and keep a height of 48 px. Light first, then Dark, eac
 - [Ready-made colour themes](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/ready-made-themes.md): Choose a finished set of four matching colours, then change one if you like.
 - [Tint and shade scale maker](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-tokens-and-styles/tint-and-shade-scale-maker.md) in Design tokens, shared styles and components: Give one colour and get eleven even steps from light to dark, with readable text marked.
 - [Variables table with modes](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-tokens-and-styles/variables-table-with-modes.md) in Design tokens, shared styles and components: A table of named values with one column for each look, such as light and dark.
+- Alternative to [Colour wheel with harmony rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/colours-that-go-together.md): Pick a rule such as opposite. The points on the wheel are linked: drag one and all follow.

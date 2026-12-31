@@ -3,7 +3,7 @@
 
 Hand in the message, link, number or screenshot you got and hear how likely it is a scam, and why.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks, shops, telecoms and public bodies whose name is used in scams, as a page of its own that people find in doubt.

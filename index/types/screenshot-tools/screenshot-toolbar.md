@@ -3,7 +3,7 @@
 
 A bar at the bottom: area, window or full screen, picture or film, then Capture.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A capture tool inside a product, a desktop app or a browser extension, for people who do not know the shortcuts.
@@ -82,3 +82,4 @@ The bar takes two rows across the bottom, with Capture wide. On a real phone the
 - [Screenshot thumbnail](https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools/screenshot-thumbnail.md): After a shot, a small picture waits in the corner: drag it, press an action, or ignore it.
 - [Screen sharing picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up/screen-share-picker.md) in Joining a call: Pictures of your tabs, windows and screens; pick one, or draw an area.
 - [Record the screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/record-the-screen.md) in File uploads: Press Record screen, show what happens, press Stop. The clip is attached, ready to watch and send.
+- Alternative to [Scrolling screenshot (whole page)](https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools/scrolling-screenshot.md): Scroll the page and it is joined into one long picture. Stop when you have enough, then trim the ends.

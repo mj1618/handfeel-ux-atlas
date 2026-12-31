@@ -3,7 +3,7 @@
 
 One line for your terminal with a Copy button, for each system and package tool.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Command line tools, libraries, servers, anything developers install
@@ -72,6 +72,7 @@ The command wraps and Copy fills the width below it. Few install there, so the l
 - terminal: The same line typed or pasted; the answer says what comes next.
 - desktop: An installer with a window. See [Download button for this device](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/this-device-button.md): One big button already names your system; other devices stand below.
 - phone: Send the line to your computer.
+- Equivalent to [Driver finder by model or serial number](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/driver-for-my-model.md): Type the model or serial number of your device and get the one driver that fits it, first in line.
 
 ## Also consider
 

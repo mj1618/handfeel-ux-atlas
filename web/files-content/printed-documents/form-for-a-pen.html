@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form to fill in by hand</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The desk and its sheets. A sheet has the real size of the paper; on screen it is only scaled with zoom, so what you see is what prints. */
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); }
+.pd { display: flex; flex-direction: column; min-height: 100dvh; }
+.pd-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px var(--sp-3); padding: 10px var(--sp-6); background: var(--surface); border-bottom: 1px solid var(--line); }
+.pd-bar h1 { margin: 0; font-size: 16px; line-height: 24px; font-weight: var(--fw-strong); min-width: 0; }
+.pd-bar__end { display: flex; align-items: center; flex-wrap: wrap; gap: 8px var(--sp-3); margin-left: auto; }
+.pd-note { padding: var(--sp-4) var(--sp-6) 0; }
+.pd-note > .ui-alert { max-width: 1160px; margin-inline: auto; }
+.desk { flex: 1; min-width: 0; padding: var(--sp-6); overflow-x: auto; display: flex; flex-wrap: wrap; justify-content: safe center; align-content: flex-start; align-items: flex-start; gap: var(--sp-6); }
+.desk[data-view="real"] { flex-wrap: nowrap; flex-direction: column; align-items: safe center; }
+.ui-paper.sheet { zoom: var(--z, 1); transition: none !important; /* measured right after a change */ flex: none; box-sizing: border-box; max-width: none; margin: 0; padding: 0; width: var(--w); height: var(--h); border-radius: 0; overflow: hidden; position: relative; font-size: 9.5pt; line-height: 1.42; text-align: left; }
+.sheet *, .measure * { box-sizing: border-box; }
+.sheet__in { display: flex; flex-direction: column; height: 100%; padding: 14mm 16mm 10mm 20mm; }
+.ui-paper.measure { zoom: 1; position: absolute; left: 0; top: 0; visibility: hidden; height: auto; pointer-events: none; }
+.measure .sheet__in { height: auto; display: block; }
+.measure-box { position: absolute; width: 0; height: 0; overflow: hidden; left: 0; top: 0; }
+.s-foot { margin-top: auto; padding-top: 3mm; display: flex; justify-content: space-between; gap: 6mm; font-size: 7.5pt; line-height: 1.4; color: var(--text-muted); }
+.s-foot span:last-child { white-space: nowrap; }
+.s-next { display: flex; justify-content: space-between; gap: 6mm; padding-bottom: 4mm; font-size: 8.5pt; }
+@media (max-width: 640px) {
+  .pd-bar { padding: 8px var(--sp-4); } .pd-bar__end { width: 100%; margin: 0; }
+  .pd-note { padding: var(--sp-3) var(--sp-3) 0; }
+  .desk { padding: var(--sp-3); gap: var(--sp-3); padding-bottom: 88px; }
+  .pd-print { position: fixed; z-index: 4; inset: auto 0 0; padding: 10px var(--sp-4) calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+  .pd-print .ui-btn { width: 100%; min-height: 48px; }
+}
+@media print {
+  html, body { height: auto; background: none !important; }
+  .pd, .desk { display: block; min-height: 0; padding: 0; overflow: visible; }
+  .ui-noprint, .measure-box { display: none !important; }
+  .ui-paper.sheet { zoom: 1 !important; box-shadow: none; margin: 0; break-after: page; break-inside: avoid; height: calc(var(--h) - .4mm); }
+  .ui-paper.sheet:last-child { break-after: auto; }
+  .sheet svg, .sheet .ink { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+.work { flex: 1; display: grid; grid-template-columns: 372px minmax(0, 1fr); align-items: stretch; }
+.side { background: var(--surface); border-right: 1px solid var(--line); padding: var(--sp-5) var(--sp-6) var(--sp-8); min-width: 0; }
+.side h2 { margin: 0 0 var(--sp-3); font-size: 16px; line-height: 24px; } .side h2:not(:first-child) { margin-top: var(--sp-6); }
+.work > .right { min-width: 0; display: flex; flex-direction: column; }
+@media (min-width: 901px) { .work { flex: none; height: calc(100dvh - 53px); min-height: 440px; grid-template-rows: minmax(0, 1fr); } .work > * { min-height: 0; overflow-y: auto; } .work > .right { overflow: auto; } .work .desk { overflow: visible; flex: 1 0 auto; } }
+@media (max-width: 900px) { .work { grid-template-columns: minmax(0, 1fr); align-content: start; } .work > .right { display: contents; } .work .pd-note { order: -1; padding-bottom: var(--sp-4); } .side { border-right: 0; border-bottom: 1px solid var(--line); } }
+@media (max-width: 640px) { .side { padding: var(--sp-4) var(--sp-4) var(--sp-6); } }
+@media print { .work { display: block; height: auto; } .work > .right { display: block; overflow: visible; } }
+.side .ui-field { margin-bottom: var(--sp-5); } .side .ui-segment { display: flex; } .side .ui-segment button { flex: 1; } .side .ui-alert { margin-bottom: var(--sp-5); } .cnt { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.f-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8mm; align-items: start; margin-bottom: 3mm; } .f-top h2 { margin: 3mm 0 1.5mm; font-size: 19pt; line-height: 1.15; letter-spacing: -.01em; } .f-top p { margin: 0; font-size: 9.5pt; line-height: 1.4; } .f-us { display: flex; align-items: center; gap: 2.5mm; font-size: 10pt; font-weight: 600; } .f-us svg { width: 7mm; height: 7mm; }
+.f-code { width: 46mm; display: grid; justify-items: center; text-align: center; font-size: 8.5pt; line-height: 1.35; } .f-code svg { width: 27mm; height: 27mm; } .f-code b { overflow-wrap: anywhere; }
+.f-s { padding-bottom: 3.2mm; } .f-s h3 { margin: 0 0 1.8mm; padding-top: 1.6mm; border-top: .4mm solid var(--text); font-size: 10.5pt; line-height: 1.3; }
+.f-r { display: flex; gap: var(--cw); margin-bottom: 2.1mm; } .f-r:last-child { margin-bottom: 0; } .f-f { position: relative; min-width: 0; } .f-f > span:first-child { display: block; font-size: 8.5pt; line-height: 1.3; margin-bottom: .7mm; } .f-f > span small { color: var(--text-muted); font-size: 8pt; }
+.cells { display: flex; flex-wrap: wrap; row-gap: 1.2mm; } .cells i { box-sizing: border-box; width: var(--cw); height: var(--ch); border: .25mm solid var(--line-field); border-right-width: 0; display: grid; place-items: center; font: 500 11pt/1 var(--font-mono); } .cells i.e { border-right-width: .25mm; } .cells i.g { border-right-width: .25mm; margin-right: calc(var(--cw) * .5); }
+.is-big .cells i { font-size: 13pt; } .long { display: block; border: .25mm solid var(--line-field); padding: 1.6mm 2mm; font-size: 10pt; line-height: 1.3; overflow-wrap: anywhere; }
+.cells i.now { background: color-mix(in oklab, oklch(from var(--surface) .6 .14 240) 22%, var(--surface)); }
+.f-f input.over { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: calc(100% - 4.6mm); opacity: 0; border: 0; padding: 0; font-size: 16px; cursor: text; } .f-f:focus-within .cells { outline: .6mm solid oklch(from var(--surface) .5 .14 240); outline-offset: .5mm; }
+.ticks { display: flex; flex-wrap: wrap; gap: 2mm 7mm; font-size: 9.5pt; } .ticks label { display: flex; gap: 2.2mm; align-items: center; min-height: var(--ch); position: relative; } .ticks b { box-sizing: border-box; width: 4.5mm; height: 4.5mm; border: .3mm solid var(--text); display: grid; place-items: center; font: 700 11pt/1 var(--font-ui); flex: none; } .is-big .ticks { font-size: 11pt; } .is-big .ticks b { width: 6mm; height: 6mm; }
+.ticks input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; } .ticks label:has(:focus-visible) { outline: .6mm solid oklch(from var(--surface) .5 .14 240); outline-offset: .6mm; }
+.f-sig { flex: 1; } .f-sig div { height: 19mm; border: .25mm solid var(--line-field); }
+.f-foot { margin-top: auto; padding-top: 2mm; display: grid; grid-template-columns: 1fr auto; gap: 6mm; align-items: end; font-size: 8.5pt; line-height: 1.4; border-top: .4mm solid var(--text); } .f-foot > div:last-child { display: grid; justify-items: end; } .f-foot .bar { width: 34mm; height: 7mm; } .f-foot .n { font-size: 7.5pt; }
+.ui-paper.sheet { --cw: 5.6mm; --ch: 7mm; } .ui-paper.sheet.is-big { --cw: 6.8mm; --ch: 9mm; font-size: 10.5pt; } .sheet__in { padding: 11mm 16mm 8mm 20mm; }
+.phone { width: min(420px, 100%); box-sizing: border-box; background: var(--surface); border: 1px solid var(--line-press); border-radius: 20px; padding: 24px 20px; display: grid; gap: 20px; align-content: start; } .phone h2, .phone p { margin: 0; } .phone .ui-choices { margin: 0; } .desk[data-view="phone"] { justify-content: center; }
+.pd-print[hidden], .ui-segment[hidden] { display: none; } @media (max-width: 640px) { .no-phone { display: none !important; } .phone { border: 0; border-radius: 0; } .desk[data-view="phone"] { padding: 0; } }
+.zoom:has(#mode) { padding: 12px 24px 0; } @media (max-width: 859px) { .zoom:has(#mode) { padding: 12px 16px 0; } }
+</style>
+</head>
+<body>
+<div class="pd">
+  <header class="pd-bar ui-noprint"><h1>Form to fill in by hand</h1>
+    <div class="pd-bar__end">
+      <span class="ui-segment" role="group" aria-label="Paper" id="paper"><button aria-pressed="true" data-value="a4">A4</button><button aria-pressed="false" data-value="letter">Letter</button></span>
+      <div class="pd-print" data-ui-foot><button class="ui-btn ui-btn--primary" id="print"><i data-ui-icon="printer"></i><span id="print-t">Print 10 forms</span></button></div>
+    </div>
+  </header>
+  <div class="work">
+    <section class="side ui-noprint" aria-label="What to print">
+      <div class="ui-field"><label class="ui-label" for="who">For</label><span class="ui-select"><select id="who" aria-describedby="who-h"><option value="">Anybody, empty form</option><option value="harb">Harbour Bakery</option><option value="pell">Pell and Rowe Builders</option><option value="well">Wellington Point Community Aged Care and Rehabilitation Services Incorporated</option></select></span><p class="ui-help" id="who-h">What we already know is printed, so nobody writes it again.</p></div>
+      <div class="ui-alert" id="note" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p id="note-t"></p></div></div>
+      <div class="ui-field"><span class="ui-label" id="room-l">Boxes to write in</span><span class="ui-segment" role="group" aria-labelledby="room-l" id="room"><button aria-pressed="true" data-value="normal">Normal</button><button aria-pressed="false" data-value="big">Large</button></span><p class="ui-help" id="room-h"></p></div>
+      <div class="cnt"><label class="ui-label" for="copies">Copies</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="copies" type="number" min="1" max="200" value="10"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div>
+    </section>
+    <div class="right">
+      <div class="zoom ui-noprint"><span class="ui-segment" role="group" aria-label="What to look at" id="mode"><button aria-pressed="true" data-value="pen">For a pen</button><button class="no-phone" aria-pressed="false" data-value="type">Fill in on screen</button><button aria-pressed="false" data-value="phone">What the code opens</button></span>
+        <span class="ui-segment" role="group" aria-label="Size on screen" id="view"><button aria-pressed="true" data-value="whole">Whole page</button><button aria-pressed="false" data-value="real">Real size</button></span></div>
+      <main class="desk" id="desk" data-view="whole" tabindex="0" aria-label="The form"></main></div>
+  </div>
+</div>
+<script>
+/* ---------- Paper: sizes, measuring, splitting over pages ---------- */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const PAPER = { a4: { w: 210, h: 297, css: 'A4' }, letter: { w: 215.9, h: 279.4, css: 'letter' } };
+const pageRule = document.head.appendChild(document.createElement('style'));
+let paper = 'a4', turned = false;
+function setPaper(name, landscape = false) {
+  paper = name; turned = landscape;
+  const p = PAPER[name], w = landscape ? p.h : p.w, h = landscape ? p.w : p.h;
+  pageRule.textContent = `:root { --w: ${w}mm; --h: ${h}mm; } @page { size: ${p.css} ${landscape ? 'landscape' : 'portrait'}; margin: 0; }`;
+}
+const MM = 96 / 25.4;
+const sheetPx = () => { const p = PAPER[paper]; return { w: (turned ? p.h : p.w) * MM, h: (turned ? p.w : p.h) * MM }; };
+const box = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'measure-box ui-noprint', ariaHidden: 'true' }));
+const sheet = (pg, label) => `<article class="ui-paper sheet ${pg.cls ?? ''}" aria-label="${esc(label ?? `Page ${pg.n} of ${pg.of}`)}"><div class="sheet__in">${pg.html}</div></article>`;
+/** Whole pages side by side, or real size. */
+const desk = $('desk');
+function fit() {
+  if (desk.dataset.view === 'thumbs') return;
+  const n = desk.querySelectorAll('.sheet').length || 1, s = sheetPx(), cs = getComputedStyle(desk);
+  const w = desk.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), gap = parseFloat(cs.columnGap) || 0;
+  const cols = Math.min(n, turned ? 1 : w >= 1500 ? 3 : w >= 900 ? 2 : 1);
+  const port = desk.closest('.right'), high = port ? port.clientHeight - (desk.getBoundingClientRect().top - port.getBoundingClientRect().top + port.scrollTop) : innerHeight - desk.offsetTop;
+  const tall = innerWidth > 900 && desk.dataset.view !== 'width' ? Math.max(.62, (high - parseFloat(cs.paddingTop) * 2) / s.h) : 9; // the whole page, not only its width
+  desk.style.setProperty('--z', desk.dataset.view === 'real' ? 1 : Math.max(.2, Math.floor(Math.min(1, tall, (w - gap * (cols - 1)) / cols / s.w) * 1000 - 1) / 1000));
+}
+{
+  new ResizeObserver(fit).observe(desk); addEventListener('resize', fit);
+  $('view')?.addEventListener('ui:change', (e) => { desk.dataset.view = e.detail.value; fit(); });
+  desk.addEventListener('click', (e) => { // press the page: closer, at the spot that was pressed
+    const s = e.target.closest('.sheet'); if (!s || !$('view')?.offsetParent || e.target.closest('button') || String(getSelection())) return;
+    const r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    const to = desk.dataset.view === 'real' ? 'whole' : 'real';
+    $('view').querySelector(`[data-value="${to}"]`).click();
+    const q = s.getBoundingClientRect();
+    const port = desk.closest('.right'), own = port && port.clientHeight && innerWidth > 900 && getComputedStyle(desk).overflowX === 'visible' ? port : null, v = (own ?? desk).getBoundingClientRect();
+    const right = q.left + x * q.width - v.left - v.width / 2, down = q.top + y * q.height - (own ? v.top + v.height / 2 : innerHeight / 2);
+    if (own) own.scrollBy(right, down); else { desk.scrollLeft += right; scrollBy(0, down); }
+  });
+}
+/* ---------- Codes: a QR code (versions 1 to 4, level M) and Code 128, drawn as SVG so that they print sharp ---------- */
+function qr(text) {
+  const bytes = [...new TextEncoder().encode(text)], V = [[16, 10, 1], [28, 16, 1], [44, 26, 1], [32, 18, 2]];
+  const v = V.findIndex(([d, , b]) => bytes.length <= d * b - 2) + 1, [dl, el, nb] = V[v - 1], total = dl * nb, N = 17 + 4 * v;
+  const bits = []; const put = (x, n) => { for (let i = n - 1; i >= 0; i--) bits.push((x >> i) & 1); };
+  put(4, 4); put(bytes.length, 8); bytes.forEach((b) => put(b, 8)); put(0, Math.min(4, total * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+  const data = []; for (let i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8).join(''), 2)); for (let p = 0; data.length < total; p++) data.push(p % 2 ? 17 : 236);
+  const exp = [], log = []; for (let i = 0, x = 1; i < 255; i++) { exp[i] = x; log[x] = i; x <<= 1; if (x > 255) x ^= 285; }
+  const mul = (a, b) => (a && b ? exp[(log[a] + log[b]) % 255] : 0);
+  let gen = [1]; for (let i = 0; i < el; i++) { const g = [...gen, 0]; gen.forEach((c, k) => { g[k + 1] ^= mul(c, exp[i]); }); gen = g; }
+  const ecc = (d) => { const r = [...d, ...Array(el).fill(0)]; for (let i = 0; i < d.length; i++) { const f = r[i]; if (f) gen.forEach((c, k) => { r[i + k] ^= mul(c, f); }); } return r.slice(d.length); };
+  const blocks = Array.from({ length: nb }, (_, i) => data.slice(i * dl, (i + 1) * dl)), eccs = blocks.map(ecc), out = [];
+  for (let i = 0; i < dl; i++) blocks.forEach((b) => out.push(b[i])); for (let i = 0; i < el; i++) eccs.forEach((b) => out.push(b[i]));
+  const m = Array.from({ length: N }, () => Array(N).fill(null)), set = (r, c, x) => { if (r >= 0 && c >= 0 && r < N && c < N) m[r][c] = x; };
+  [[0, 0], [0, N - 7], [N - 7, 0]].forEach(([r, c]) => { for (let i = -1; i < 8; i++) for (let k = -1; k < 8; k++) set(r + i, c + k, +((i >= 0 && i < 7 && (k === 0 || k === 6)) || (k >= 0 && k < 7 && (i === 0 || i === 6)) || (i > 1 && i < 5 && k > 1 && k < 5))); });
+  for (let i = 8; i < N - 8; i++) { m[6][i] = m[i][6] = +(i % 2 === 0); }
+  if (v > 1) for (let i = -2; i < 3; i++) for (let k = -2; k < 3; k++) set(N - 7 + i, N - 7 + k, +(Math.max(Math.abs(i), Math.abs(k)) !== 1));
+  const bit = (i) => (0x5412 >> i) & 1; // the format bits for level M with mask 0
+  for (let i = 0; i < 15; i++) { const a = i < 6 ? i : i < 8 ? i + 1 : N - 15 + i; set(a, 8, bit(i)); const b = i < 8 ? N - 1 - i : i < 9 ? 7 : 14 - i; set(8, b, bit(i)); }
+  set(N - 8, 8, 1);
+  const stream = out.flatMap((b) => Array.from({ length: 8 }, (_, i) => (b >> (7 - i)) & 1)); let at = 0, up = true;
+  for (let c = N - 1; c > 0; c -= 2) { if (c === 6) c--; for (let i = 0; i < N; i++) { const r = up ? N - 1 - i : i; for (const k of [c, c - 1]) if (m[r][k] === null) m[r][k] = (stream[at++] ?? 0) ^ +((r + k) % 2 === 0); } up = !up; }
+  let d = ''; m.forEach((row, r) => { for (let c = 0; c < N; c++) if (row[c]) { let w = 1; while (row[c + w]) w++; d += `M${c + 4} ${r + 4}h${w}v1h-${w}z`; c += w; } });
+  return `<svg class="qr" viewBox="0 0 ${N + 8} ${N + 8}" role="img" aria-label="QR code: ${esc(text)}" shape-rendering="crispEdges"><path fill="currentColor" d="${d}"/></svg>`;
+}
+/* ---------- One invented business: Brightwell Safety Supply. The same in every option of this type ---------- */
+const US = { name: 'Brightwell Safety Supply', abn: 'ABN 00 123 456 789', street: '48 Tennyson Road', town: 'Yarraville VIC 3013', phone: '(03) 5550 0148', mail: 'accounts@brightwell.example', web: 'brightwell.example' };
+/* ---------- Codes: a QR code (versions 1 to 4, level M) and Code 128, drawn as SVG so that they print sharp ---------- */
+function qr(text) {
+  const bytes = [...new TextEncoder().encode(text)], V = [[16, 10, 1], [28, 16, 1], [44, 26, 1], [32, 18, 2]];
+  const v = V.findIndex(([d, , b]) => bytes.length <= d * b - 2) + 1, [dl, el, nb] = V[v - 1], total = dl * nb, N = 17 + 4 * v;
+  const bits = []; const put = (x, n) => { for (let i = n - 1; i >= 0; i--) bits.push((x >> i) & 1); };
+  put(4, 4); put(bytes.length, 8); bytes.forEach((b) => put(b, 8)); put(0, Math.min(4, total * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+  const data = []; for (let i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8).join(''), 2)); for (let p = 0; data.length < total; p++) data.push(p % 2 ? 17 : 236);
+  const exp = [], log = []; for (let i = 0, x = 1; i < 255; i++) { exp[i] = x; log[x] = i; x <<= 1; if (x > 255) x ^= 285; }
+  const mul = (a, b) => (a && b ? exp[(log[a] + log[b]) % 255] : 0);
+  let gen = [1]; for (let i = 0; i < el; i++) { const g = [...gen, 0]; gen.forEach((c, k) => { g[k + 1] ^= mul(c, exp[i]); }); gen = g; }
+  const ecc = (d) => { const r = [...d, ...Array(el).fill(0)]; for (let i = 0; i < d.length; i++) { const f = r[i]; if (f) gen.forEach((c, k) => { r[i + k] ^= mul(c, f); }); } return r.slice(d.length); };
+  const blocks = Array.from({ length: nb }, (_, i) => data.slice(i * dl, (i + 1) * dl)), eccs = blocks.map(ecc), out = [];
+  for (let i = 0; i < dl; i++) blocks.forEach((b) => out.push(b[i])); for (let i = 0; i < el; i++) eccs.forEach((b) => out.push(b[i]));
+  const m = Array.from({ length: N }, () => Array(N).fill(null)), set = (r, c, x) => { if (r >= 0 && c >= 0 && r < N && c < N) m[r][c] = x; };
+  [[0, 0], [0, N - 7], [N - 7, 0]].forEach(([r, c]) => { for (let i = -1; i < 8; i++) for (let k = -1; k < 8; k++) set(r + i, c + k, +((i >= 0 && i < 7 && (k === 0 || k === 6)) || (k >= 0 && k < 7 && (i === 0 || i === 6)) || (i > 1 && i < 5 && k > 1 && k < 5))); });
+  for (let i = 8; i < N - 8; i++) { m[6][i] = m[i][6] = +(i % 2 === 0); }
+  if (v > 1) for (let i = -2; i < 3; i++) for (let k = -2; k < 3; k++) set(N - 7 + i, N - 7 + k, +(Math.max(Math.abs(i), Math.abs(k)) !== 1));
+  const bit = (i) => (0x5412 >> i) & 1; // the format bits for level M with mask 0
+  for (let i = 0; i < 15; i++) { const a = i < 6 ? i : i < 8 ? i + 1 : N - 15 + i; set(a, 8, bit(i)); const b = i < 8 ? N - 1 - i : i < 9 ? 7 : 14 - i; set(8, b, bit(i)); }
+  set(N - 8, 8, 1);
+  const stream = out.flatMap((b) => Array.from({ length: 8 }, (_, i) => (b >> (7 - i)) & 1)); let at = 0, up = true;
+  for (let c = N - 1; c > 0; c -= 2) { if (c === 6) c--; for (let i = 0; i < N; i++) { const r = up ? N - 1 - i : i; for (const k of [c, c - 1]) if (m[r][k] === null) m[r][k] = (stream[at++] ?? 0) ^ +((r + k) % 2 === 0); } up = !up; }
+  let d = ''; m.forEach((row, r) => { for (let c = 0; c < N; c++) if (row[c]) { let w = 1; while (row[c + w]) w++; d += `M${c + 4} ${r + 4}h${w}v1h-${w}z`; c += w; } });
+  return `<svg class="qr" viewBox="0 0 ${N + 8} ${N + 8}" role="img" aria-label="QR code: ${esc(text)}" shape-rendering="crispEdges"><path fill="currentColor" d="${d}"/></svg>`;
+}
+const C128 = '212222222122222221121223121322131222122213122312132212221213221312231212112232122132122231113222123122123221223211221132221231213212223112312131311222321122321221312212322112322211212123212321232121111323131123131321112313132113132311211313231113231311112133112331132131113123113321133121313121211331231131213113213311213131311123311321331121312113312311332111314111221411431111111224111422121124121421141122141221112214112412122114122411142112142211241211221114413111241112134111111242121142121241114212124112124211411212421112421211212141214121412121111143111341131141114113114311411113411311113141114131311141411131211412211214211232';
+function code128(text) {
+  const v = [104, ...[...text].map((c) => c.charCodeAt(0) - 32)]; v.push(v.reduce((s, x, i) => s + x * (i || 1), 0) % 103);
+  let x = 10, d = ''; for (const w of [...v.map((k) => C128.slice(k * 6, k * 6 + 6)), '2331112']) [...w].forEach((n, i) => { if (i % 2 === 0) d += `M${x} 0h${n}v10h-${n}z`; x += +n; });
+  return `<svg class="bar" viewBox="0 0 ${x + 10} 10" preserveAspectRatio="none" role="img" aria-label="Barcode ${esc(text)}" shape-rendering="crispEdges"><path fill="currentColor" d="${d}"/></svg>`;
+}
+const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="currentColor"/><path d="M20 8v24M8 20h24" stroke="var(--surface)" stroke-width="7"/></svg>';
+/* One list of questions for the paper, the screen and the phone. cells: how many boxes, in groups. */
+const ASK = [
+  ['Your business', [[{ id: 'biz', label: 'Name of the business', cells: [62], big: [50], need: 'Write the name of the business' }], [{ id: 'abn', label: 'ABN', hint: '11 numbers', cells: [2, 3, 3, 3], num: true }], [{ id: 'kind', label: 'What do you do?', ticks: ['Trade', 'School', 'Health care', 'Food', 'Something else'] }]]],
+  ['Who we talk to', [[{ id: 'first', label: 'First name', cells: [15], big: [12], auto: 'given-name' }, { id: 'last', label: 'Last name', cells: [15], big: [12], auto: 'family-name' }], [{ id: 'phone', label: 'Phone', cells: [4, 3, 3], num: true, type: 'tel', need: 'Write a phone number, so that we can ask' }], [{ id: 'mail', label: 'Email', hint: 'Invoices go here', cells: [31], big: [50], type: 'email', small: true }]]],
+  ['Where we deliver', [[{ id: 'street', label: 'Number and street', cells: [31], big: [25], auto: 'street-address' }], [{ id: 'town', label: 'Suburb', cells: [21], big: [15], auto: 'address-level2' }, { id: 'state', label: 'State', cells: [3], auto: 'address-level1' }, { id: 'post', label: 'Postcode', cells: [4], num: true, auto: 'postal-code' }]]],
+  ['How you want to pay', [[{ id: 'pay', label: '', ticks: ['Invoice, due after 30 days', 'Card with each order'] }]]],
+];
+const KNOWN = { harb: { biz: 'Harbour Bakery', kind: 'Food', first: 'Tom', last: 'Achterberg', street: '3 Beach Street', town: 'Port Melbourne', state: 'VIC', post: '3207' }, pell: { biz: 'Pell and Rowe Builders', kind: 'Trade', first: 'Malik', last: 'Osei', phone: '0455501842', street: '9 Foundry Lane', town: 'Brunswick', state: 'VIC', post: '3056' }, well: { biz: 'Wellington Point Community Aged Care and Rehabilitation Services Incorporated', kind: 'Health care', first: 'Maximiliane', last: 'Featherstonehaugh-Oyelaran', street: 'Building C, 1187 Mount Dandenong Tourist Road', town: 'Kalorama', state: 'VIC', post: '3766' } };
+const NO = { harb: 'c1017', pell: 'c1064', well: 'c1103' };
+let V = {}, who = '', big = false, mode = 'pen', sent = false;
+const all = () => ASK.flatMap(([, rows]) => rows.flat()), len = (q) => (big && q.big || q.cells).reduce((a, b) => a + b, 0), up = (q, t) => q.small ? t : t.toUpperCase();
+function field(q) {
+  const v = V[q.id] || '', live = mode === 'type';
+  if (q.ticks) return `<div class="f-f">${q.label ? `<span>${q.label}</span>` : ''}<div class="ticks" ${live ? `role="radiogroup" aria-label="${q.label || 'How you want to pay'}"` : ''}>${q.ticks.map((t) => `<label><b>${v === t ? '×' : ''}</b>${live ? `<input type="radio" name="${q.id}" value="${t}" ${v === t ? 'checked' : ''}>` : ''}${t}</label>`).join('')}</div></div>`;
+  const label = `<span>${q.label}${q.hint ? ` <small>${q.hint}</small>` : ''}</span>`, n = len(q);
+  if (v.length > n) return `<div class="f-f" style="flex:1">${label}<span class="long">${esc(v)}</span></div>`;
+  const per = big ? 25 : 31, ends = []; let at = 0; (big && q.big || q.cells).forEach((c) => ends.push(at += c));
+  const cells = Array.from({ length: n }, (_, i) => `<i class="${i === n - 1 || (i + 1) % per === 0 ? 'e' : ends.includes(i + 1) ? 'g' : ''}">${esc(up(q, v)[i] || '')}</i>`).join('');
+  return `<div class="f-f">${label}<div class="cells" data-c="${q.id}">${cells}</div>${live ? `<input class="over" data-q="${q.id}" maxlength="${n}" value="${esc(v)}" aria-label="${q.label}" ${q.num ? 'inputmode="numeric"' : ''} autocomplete="off" spellcheck="false">` : ''}</div>`;
+}
+const link = () => `${US.web}/f/trade${who ? `-${NO[who]}` : ''}`;
+function draw() {
+  setPaper(paper); const cls = big ? 'is-big' : '';
+  $('view').hidden = mode === 'phone'; $('print').parentElement.hidden = mode === 'phone'; desk.dataset.view = mode === 'phone' ? 'phone' : $('view').querySelector('[aria-pressed="true"]').dataset.value;
+  const long = all().filter((q) => q.cells && (V[q.id] || '').length > len(q)); $('note').hidden = !long.length || mode === 'phone'; if (long.length) $('note-t').textContent = `Too long for the boxes, so we print ${long.length === 1 ? 'it' : 'them'} on a line: ${long.map((q) => q.label.toLowerCase()).join(', ')}.`;
+  $('room-h').textContent = big ? '7 mm wide, for shaky hands, gloves and thick pens.' : 'Each letter gets a box 5.6 mm wide and 7 mm high.';
+  if (mode === 'phone') return phone();
+  const top = `<div class="f-top"><div><div class="f-us">${LOGO}${US.name}</div><h2>Open a trade account</h2><p>Write in CAPITAL LETTERS with a black or blue pen, one letter in each box. A mistake? Cross it out and write above it.</p></div><div class="f-code">${qr(`https://${link()}`)}<span>Rather on your phone?<br><b>${link()}</b></span></div></div>`;
+  const parts = ASK.map(([h, rows], i) => `<section class="f-s"><h3>${i + 1}. ${h}</h3>${rows.map((r) => `<div class="f-r">${r.map(field).join('')}</div>`).join('')}</section>`);
+  parts.push(`<section class="f-s"><h3>5. Sign here</h3><div class="f-r"><div class="f-f f-sig"><span>Signature</span><div></div></div><div class="f-f"><span>Day, month, year</span><div class="cells">${[...'gg'].map(() => '<i></i><i class="g"></i>').join('')}<i></i><i></i><i></i><i class="e"></i></div></div></div></section>`);
+  const foot = (i, n) => `<div class="f-foot"><div><b>Send it back:</b> take a photo and send it to forms@${US.web},<br>or post it to ${US.name}, ${US.street}, ${US.town}.</div><div>${code128(`TRADE-${i}`)}<span class="n">Form TRADE, page ${i} of ${n}</span></div></div>`;
+  /* Sections stay whole. What does not fit goes to the next page, with its own code and number. */
+  box.innerHTML = `<div class="ui-paper sheet measure ${cls}"><div class="sheet__in">${[top, ...parts, foot(1, 1)].map((p) => `<div style="display:flow-root">${p}</div>`).join('')}</div></div>`;
+  const h = [...box.querySelectorAll('.sheet__in > div')].map((d) => d.getBoundingClientRect().height); box.replaceChildren();
+  const room = sheetPx().h - 19 * MM - h.at(-1) - 4, P = [top]; let left = room - h[0]; parts.forEach((p, i) => { if (h[i + 1] > left) { P.push(''); left = room; } P[P.length - 1] += p; left -= h[i + 1]; });
+  desk.innerHTML = P.map((html, i) => sheet({ html: html + foot(i + 1, P.length), n: i + 1, of: P.length, cls })).join('');
+  $('print-t').textContent = `Print ${copies()} ${copies() === 1 ? 'form' : 'forms'}`; fit();
+}
+const copies = () => Math.max(1, Math.min(200, Math.round(+$('copies').value) || 1));
+/* Filling in on screen: a real text field lies over the boxes, the boxes show what it holds and where you are. */
+function boxes(inp) { const q = all().find((x) => x.id === inp.dataset.q), c = [...desk.querySelectorAll(`[data-c="${q.id}"] i`)], on = document.activeElement === inp, a = inp.selectionStart, b = inp.selectionEnd; c.forEach((el, i) => { const t = up(q, inp.value)[i] || ''; if (el.textContent !== t) el.textContent = t; el.classList.toggle('now', on && (a === b ? i === Math.min(a, c.length - 1) : i >= a && i < b)); }); }
+desk.addEventListener('input', (e) => { const i = e.target, q = all().find((x) => x.id === (i.dataset.q || i.name)); if (!q) return; if (q.num && /\D/.test(i.value) && e.inputType !== 'historyUndo') ui.write(i, i.value.replace(/\D/g, '')); V[q.id] = i.value; if (i.dataset.q) boxes(i); if (mode === 'type' && i.type === 'radio') i.closest('.ticks').querySelectorAll('label').forEach((l) => { l.querySelector('b').textContent = l.querySelector('input').checked ? '×' : ''; }); });
+desk.addEventListener('focusout', (e) => { if (e.target.dataset?.q) desk.querySelectorAll('.now').forEach((x) => x.classList.remove('now')); }); desk.addEventListener('focusin', (e) => { if (e.target.dataset?.q) boxes(e.target); });
+document.addEventListener('selectionchange', () => { const i = document.activeElement; if (i?.dataset?.q) boxes(i); });
+desk.addEventListener('click', (e) => { const i = e.target; if (!i.dataset?.q) return; const c = [...desk.querySelectorAll(`[data-c="${i.dataset.q}"] i`)]; let at = c.findIndex((x) => { const r = x.getBoundingClientRect(); return e.clientX <= r.right + 2 && e.clientY <= r.bottom; }); if (at < 0) at = i.value.length; i.setSelectionRange(at, at); boxes(i); });
+/* What the code opens: the same questions as an ordinary form. */
+function phone() {
+  if (sent) { desk.innerHTML = `<div class="phone"><h2 class="ui-title" tabindex="-1" id="done">Thank you, we have your form</h2><p>You get an answer by email within two working days. No paper needed.</p><button class="ui-btn" id="more">Change something</button></div>`; $('done').focus({ preventScroll: true }); $('more').onclick = () => { sent = false; draw(); }; return; }
+  desk.innerHTML = `<form class="phone" novalidate><h2 class="ui-title">Open a trade account</h2>${ASK.map(([h, rows]) => rows.flat().map((q) => q.ticks ? `<fieldset class="ui-choices"><legend>${q.label || h}</legend>${q.ticks.map((t) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${q.id}" value="${t}" ${V[q.id] === t ? 'checked' : ''}><span>${t}</span></label>`).join('')}</fieldset>` : `<div class="ui-field"><label class="ui-label" for="q-${q.id}">${q.label}${q.need ? '' : ' <span class="ui-label__hint">Optional</span>'}</label><input class="ui-input" id="q-${q.id}" name="${q.id}" type="${q.type || 'text'}" ${q.num && !q.type ? 'inputmode="numeric"' : ''} ${q.auto ? `autocomplete="${q.auto}"` : ''} value="${esc(V[q.id] || '')}"><p class="ui-error" id="e-${q.id}" hidden>${ui.icon('alert', 'sm')}<span>${q.need || ''}</span></p></div>`).join('')).join('')}<button class="ui-btn ui-btn--primary ui-btn--lg">Send form</button></form>`;
+  desk.querySelector('form').onsubmit = (e) => { e.preventDefault(); let bad = null; all().filter((q) => q.need).forEach((q) => { const no = !(V[q.id] || '').trim(), i = $(`q-${q.id}`); $(`e-${q.id}`).hidden = !no; i.setAttribute('aria-invalid', no); if (no) { i.setAttribute('aria-describedby', `e-${q.id}`); bad ||= i; } }); if (bad) return bad.focus(); sent = true; draw(); scrollTo(0, 0); };
+}
+const press = (id, v) => $(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v));
+$('who').onchange = () => { who = $('who').value; V = { ...KNOWN[who] }; sent = false; if (who) $('copies').value = 1; draw(); };
+$('room').addEventListener('ui:change', (e) => { big = e.detail.value === 'big'; draw(); }); $('paper').addEventListener('ui:change', (e) => { paper = e.detail.value; draw(); });
+const go = (m) => { mode = m === 'type' && innerWidth <= 640 ? 'phone' : m; press('mode', mode); if (mode === 'type') press('view', 'real'); draw(); };
+$('mode').addEventListener('ui:change', (e) => { go(e.detail.value); if (mode === 'type') desk.querySelector('.over')?.focus({ preventScroll: true }); });
+$('copies').addEventListener('input', () => { $('print-t').textContent = `Print ${copies()} ${copies() === 1 ? 'form' : 'forms'}`; }); $('print').onclick = () => print();
+const s = ui.state;
+if (s === 'large-boxes') { big = true; press('room', 'big'); }
+if (s === 'known-details' || s === 'too-long' || s === 'on-screen') { who = s === 'too-long' ? 'well' : s === 'on-screen' ? 'pell' : 'harb'; $('who').value = who; V = { ...KNOWN[who] }; $('copies').value = 1; }
+go(s === 'on-screen' ? 'type' : s === 'on-the-phone' ? 'phone' : 'pen'); document.fonts?.ready.then(() => { if (mode === 'pen') draw(); });
+</script>
+</body>
+</html>

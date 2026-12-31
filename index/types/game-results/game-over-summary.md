@@ -3,7 +3,7 @@
 
 Says what ended the run, shows how far you came, and offers a new run.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Runs of 5 to 60 minutes with one life, where the next run starts from the beginning
@@ -77,3 +77,4 @@ Buttons right under the sentence, the path in two rows of six, the three figures
 - [Instant retry](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/instant-retry.md): You fail, the score stays for a moment, and the same press starts again at once.
 - [Level map with a path](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/level-map.md) in Game screens: Levels stand along a path and your figure walks to the one you choose.
 - [Technical details of an error](https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages/error-details.md) in Results, celebrations and error details: Plain words first. The code, time and version are folded below, with one button to copy them.
+- Alternative to [Respawn screen with a choice of place](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/back-in-after-a-fall.md): Says who got you, counts down, and lets you choose on a map where you come back.

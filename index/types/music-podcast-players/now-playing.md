@@ -3,7 +3,7 @@
 
 A large cover, the song under it and the controls. The queue opens beside or behind it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Music, where people start something and glance at it now and then

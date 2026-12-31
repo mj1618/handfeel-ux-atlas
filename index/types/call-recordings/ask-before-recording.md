@@ -3,7 +3,7 @@
 
 Everybody gets a question: yes or no. Recording starts only after the last yes.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Places where the law asks for the consent of all, and delicate talks.
@@ -80,3 +80,4 @@ The two buttons share the width. The list of answers covers the pictures.
 
 - [Recording notice with a red mark](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/recording-notice.md): A notice says who records and why. Then a red "Recording" mark stays until it stops.
 - [Recording notice before joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/recording-notice-before-joining.md): A page before the call says that it is recorded. Join, join unrecorded, or object.
+- Alternative to [Call noticed, record it?](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/call-noticed-record-it.md): When a call begins in any app, a card asks once: Record, or Not this time. Leave out the apps you choose.

@@ -3,7 +3,7 @@
 
 Messages from callers as text you can read; press a word to hear it, then call back or tick off.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, practices, trades and support teams whose callers leave messages.
@@ -80,5 +80,5 @@ Faces go. The buttons fill the width, and More opens as a sheet. The call bar st
 
 - [Missed calls to call back](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/missed-calls-to-return.md): Who still waits for a call, the longest first. They leave the list when somebody reached them.
 - [Call history](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/call-history.md): All calls by day, newest first, missed ones in red, with a Call button on each row.
-- [Transcription](https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md): Turn a recording into text with the right words and the right names.
+- [Transcription](https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md): Turn a recording or a picture of a page into text with the right words and names.
 - Alternative to [Calls outside opening hours](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/calls-when-closed.md) in Call centre tools: A week plan shows when calls ring the team and where they go when closed, with a switch for today.

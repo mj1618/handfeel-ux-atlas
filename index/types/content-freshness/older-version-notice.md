@@ -73,5 +73,5 @@ Text and button stack in the bar, about 100 px high.
 - [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
 - [Version history](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/version-history.md) in Versions and suggested changes: Pick an earlier version from a list, see what changed, and restore all or one paragraph.
 - [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
-- [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
+- [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md): Show people which account, company or year they are in, and let them change it safely.
 - Alternative to [Version menu in the docs](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/version-menu.md) in Documentation pages: Choose the version you use. You stay on the same page, and what differs there is marked.

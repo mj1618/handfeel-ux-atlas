@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrolling screenshot</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; overflow: hidden; } [hidden] { display: none !important; }
+.stage { position: relative; height: 100dvh; min-height: 520px; overflow: hidden; background: color-mix(in oklab, var(--accent) 16%, var(--surface-2)); }
+.win { position: absolute; left: 5vw; top: 5vh; width: min(780px, 62vw); height: calc(95vh - 124px); display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; }
+.win__bar { flex: none; display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-size: 12px; color: var(--text-muted); } .win__bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-press); } .win__bar span { margin-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.page { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; } .page:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.long { background: var(--surface); padding: 0 24px 20px; } .head { background: var(--surface); padding-top: 20px; } .page .head { position: sticky; top: 0; z-index: 1; }
+.app__t { margin: 0 0 14px; font-size: 20px; line-height: 28px; font-weight: 600; }
+.app__r { display: grid; grid-template-columns: 52px minmax(0, 1.1fr) minmax(0, 1.5fr) 76px 78px; gap: 12px; align-items: center; min-height: 44px; border-bottom: 1px solid var(--line); font-size: 14px; } .app__r > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .app__r--h { min-height: 32px; font-size: 12px; color: var(--text-muted); } .n { text-align: right; font-variant-numeric: tabular-nums; } .m { color: var(--text-muted); font-size: 13px; } .late { color: var(--bad); font-weight: 500; }
+.nar .long { padding-inline: 14px; } .nar .app__r { grid-template-columns: 40px minmax(0, 1fr) 72px 62px; gap: 8px; font-size: 13px; } .nar .m { display: none; }
+.edge { position: absolute; border: 3px solid var(--accent); border-radius: 13px; pointer-events: none; }
+.grow { position: absolute; right: 5vw; top: 5vh; width: min(260px, 24vw); height: calc(95vh - 124px); display: flex; flex-direction: column; gap: 10px; align-items: center; } .grow b { font-size: 16px; line-height: 24px; font-variant-numeric: tabular-nums; } .grow__in { flex: 1; min-height: 0; width: 100%; display: flex; justify-content: center; align-items: flex-start; }
+.pic { position: relative; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); border: 1px solid var(--line-press); flex: none; } .pic > .long { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.bar { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; width: max-content; max-width: calc(100% - 24px); box-sizing: border-box; padding: 10px 10px 10px 18px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface-float); box-shadow: var(--shadow); } .bar p { margin: 0; font-size: 14px; line-height: 20px; }
+.ed { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--surface); } .ed__top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 20px; border-bottom: 1px solid var(--line); } .ed__top h1 { flex: 1; margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; min-width: 0; } .ed__top h1 span { font-weight: 400; color: var(--text-muted); margin-left: 8px; font-variant-numeric: tabular-nums; }
+.ed__in { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(200px, 340px) minmax(0, 1fr); background: var(--surface-2); } .whole { display: grid; place-items: center; padding: 20px; min-width: 0; min-height: 0; } .cut { position: relative; }
+.off { position: absolute; left: 0; right: 0; background: color-mix(in oklab, var(--surface-2) 82%, transparent); } .off.a { top: 0; } .off.b { bottom: 0; }
+.h { position: absolute; left: -14px; right: -14px; height: 28px; margin-top: -14px; touch-action: none; cursor: ns-resize; outline: 0; } .h::before { content: ""; position: absolute; left: 0; right: 0; top: 12.5px; height: 3px; background: var(--primary); border-radius: 2px; } .h i { position: absolute; left: 50%; top: 5px; margin-left: -20px; width: 40px; height: 18px; border-radius: 9px; background: var(--primary); box-shadow: 0 0 0 2px var(--surface); } .h:focus-visible i { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--accent); } .h i::after { content: ""; position: absolute; left: 13px; right: 13px; top: 7px; height: 4px; border-block: 1px solid var(--on-primary); }
+.ends { min-width: 0; min-height: 0; overflow: auto; padding: 20px 24px 24px 8px; display: grid; grid-template-rows: auto minmax(120px, 1fr) auto minmax(120px, 1fr); gap: 8px; } .ends h2 { margin: 0; font-size: 13px; line-height: 20px; font-weight: 500; } .ends h2 + div { margin-bottom: 8px; }
+.near { position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-md); } .near .long { position: absolute; left: 0; } .near .gone { position: absolute; left: 0; right: 0; background: repeating-linear-gradient(135deg, var(--surface-2) 0 8px, color-mix(in oklab, var(--text) 9%, var(--surface-2)) 8px 10px); } .near .gone.is-b { border-top: 3px solid var(--primary); } .near .gone.is-a { border-bottom: 3px solid var(--primary); }
+.sm { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); width: min(380px, calc(100% - 32px)); box-sizing: border-box; padding: 24px; background: var(--surface-float); border-radius: var(--r-lg); box-shadow: var(--shadow); display: grid; gap: 16px; } .sm h1, .sm p { margin: 0; }
+@media (max-width: 700px) { .win { left: 12px; top: 12px; width: calc(100% - 100px); height: calc(100% - 168px); } .edge { border-radius: 13px; } .grow { right: 10px; top: 12px; width: 66px; height: calc(100% - 168px); gap: 6px; } .grow b { font-size: 12px; line-height: 16px; text-align: center; } .bar { left: 12px; right: 12px; bottom: 12px; transform: none; width: auto; max-width: none; flex-wrap: wrap; justify-content: space-between; padding: 10px 12px; gap: 8px; } .bar p { flex: 1 1 100%; }
+  .ed__top { padding: 8px 12px; } .ed__top h1 { flex: 1 1 100%; } .ed__in { grid-template-columns: 116px minmax(0, 1fr); } .whole { padding: 20px 12px 20px 18px; } .h { left: -8px; right: -8px; height: 44px; margin-top: -22px; } .h::before { top: 20.5px; } .h i { top: 13px; } .ends { padding: 12px 12px 16px 6px; } }
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <h1 class="ui-sr" id="h1">Scrolling screenshot</h1>
+  <div id="live"><div class="win" id="win"><div class="win__bar"><i></i><i></i><i></i><span>Harrow Street, shop admin</span></div><div class="page" id="page" tabindex="0" role="region" aria-label="Orders, scroll to add to the picture"></div></div><div class="edge" id="edge"></div>
+    <div class="grow"><b id="len" role="status"></b><div class="grow__in" id="grow"></div></div>
+    <div class="bar" role="group" aria-label="Scrolling screenshot"><p id="hint"></p><button class="ui-btn ui-btn--lg" id="auto"></button><button class="ui-btn ui-btn--primary ui-btn--lg" id="done">Done</button></div></div>
+  <section class="ed" id="ed" hidden aria-label="Trim the picture"><header class="ed__top"><h1>Long picture<span id="dim"></span></h1><button class="ui-btn ui-btn--ghost" id="again">Take again</button><button class="ui-btn" id="save"><i data-ui-icon="download"></i>Save</button><button class="ui-btn ui-btn--primary" id="copy">Copy</button></header>
+    <div class="ed__in"><div class="whole" id="whole"></div><div class="ends"><h2>Starts here</h2><div class="near" id="na"></div><h2>Ends here</h2><div class="near" id="nb"></div></div></div></section>
+  <div class="sm" id="short" hidden><h1 class="ui-title">This page does not scroll</h1><p>All of it is in sight already, so one ordinary screenshot holds everything.</p><div class="ui-row"><button class="ui-btn ui-btn--primary" id="plain">Take it</button><button class="ui-btn" id="other">Choose another window</button></div></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const ORDERS = [
+  ['4182', 'Margaux Oyelaran', 'margaux.oyelaran@mailbox.example', '412.50', 'To pack'],
+  ['4181', 'Bellbird Primary School', 'office@bellbird.example', '1,290.00', 'To pack'],
+  ['4179', 'Tobias Lindqvist', 'tobias@lindqvist.example', '86.00', 'Late'],
+  ['4178', 'Okafor and Daughters', 'orders@okafor.example', '638.40', 'Sent'],
+  ['4175', 'Ailsa McKinnon', 'ailsa.mck@mailbox.example', '318.40', 'Sent'],
+  ['4174', 'Hana Petrov', 'hana.petrov@mailbox.example', '54.90', 'Sent']];
+const MORE = 'Rosa Marchetti,Dana Whitlock,Harbour Bakery,Pell and Rowe Builders,Chidi Okafor,Northgate Dental,Ines Moreau,Riverside Swim Centre,Laneway Coffee,Imogen Hale,Greenhill Primary School,Malik Osei,Tom Achterberg,Ada Lindgren,Fitzroy Book Room,Yusuf Demir,Clara Novak,Quarry Road Clinic,Ben Tomlin,Asha Pillai,Marlow Hotel,Joan Whitaker,Leaf and Loam,Oscar Brandt,Westgarth Theatre,Mina Sato,Carlton Cycles,Peter Rawson,Nadia Haddad,Elm Street Kitchen'.split(',');
+const ROWS = [...ORDERS, ...MORE.map((n, i) => [String(4173 - i), n, `${n.toLowerCase().split(' ')[0]}@${n.toLowerCase().split(' ').at(-1)}.example`, (38 + (i * 137.35) % 900).toFixed(2), 'Sent'])];
+const HEAD = `<div class="head"><p class="app__t">Orders</p><div class="app__r app__r--h"><span>Order</span><span>Customer</span><span class="m">Email</span><span class="n">Total</span><span>State</span></div></div>`;
+const LONG = `<div class="long">${HEAD}<div class="rows">${ROWS.map((o) => `<div class="app__r"><span>${o[0]}</span><span>${o[1]}</span><span class="m">${o[2]}</span><span class="n">$${o[3]}</span><span class="${o[4] === 'Late' ? 'late' : ''}">${o[4]}</span></div>`).join('')}</div></div>`;
+const page = $('page'); page.innerHTML = LONG;
+/* What has been seen so far, in pixels of the whole page. The fixed head is taken once, not on every screen. */
+let from = 0, to = 0, W = 0, HH = 0, full = 0, a = 0, b = 0, run = 0;
+const size = () => { const small = $('stage').clientWidth <= 700; page.classList.toggle('nar', small); W = page.clientWidth; HH = page.querySelector('.head').offsetHeight; full = page.scrollHeight; };
+/** A piece of the long page, drawn w pixels wide. y: where it starts. Rows above the start are left out, the head stays. */
+function piece(w, h, y, x = 0) { const s = w / W, d = document.createElement('div'); d.className = `pic ${page.classList.contains('nar') ? 'nar' : ''}`; d.style.cssText = `width:${w}px;height:${h}px`; d.innerHTML = LONG; const l = d.firstChild; l.inert = true; l.style.width = `${W}px`; l.style.boxSizing = 'border-box'; l.style.transform = `scale(${s}) translateY(${-y}px)`; return d; }
+let pic = null;
+function grow() {
+  const top = page.scrollTop; from = Math.min(from, top); to = Math.max(to, top + page.clientHeight);
+  const box = $('grow'), long = to - from, s = Math.min(box.clientWidth * .92 / W, box.clientHeight / long); if (!pic) { pic = piece(10, 10, 0); pic.setAttribute('role', 'img'); pic.setAttribute('aria-label', 'The long picture so far'); box.replaceChildren(pic); }
+  pic.style.width = `${W * s}px`; pic.style.height = `${long * s}px`; pic.firstChild.style.transform = `scale(${s}) translateY(${-from}px)`; const t = `${Math.round(long).toLocaleString('en-AU')} px`; if ($('len').textContent !== t) $('len').textContent = t;
+  const end = to >= full - 1 && from < 1; if (end && run) stop(); $('hint').textContent = end ? 'The whole page is in the picture.' : run ? 'Scrolling. Press Stop or Escape when you have enough.' : 'Scroll the page: the picture grows. Or let it scroll by itself.'; const on = run ? 'Stop' : 'Scroll for me'; if ($('auto').textContent !== on) $('auto').textContent = on; $('auto').hidden = end;
+}
+function stop() { cancelAnimationFrame(run); run = 0; }
+function start() { let last = performance.now(); const go = (t) => { if (!run) return; if (!hf.paused) page.scrollTop += Math.max(0, Math.min(40, t - last)) * .55; last = t; run = requestAnimationFrame(go); if (page.scrollTop + page.clientHeight >= full - 1) { stop(); grow(); ui.say('Reached the end of the page'); $('done').focus(); } }; run = requestAnimationFrame(go); grow(); }
+page.addEventListener('scroll', grow); $('auto').onclick = () => { if (run) stop(); else start(); grow(); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && run) { stop(); grow(); } });
+function frame() { const w = $('win'), e = $('edge'); e.style.cssText = `left:${w.offsetLeft - 6}px;top:${w.offsetTop - 6}px;width:${w.offsetWidth + 6}px;height:${w.offsetHeight + 6}px`; }
+/* The editor: the whole picture with two handles, and both ends in real size beside it. */
+const lines = () => [0, ...[...page.querySelectorAll('.rows > *')].map((r) => { const q = r.getBoundingClientRect(), p = page.getBoundingClientRect(); return q.bottom - p.top + page.scrollTop - 1; }), full];
+let snaps = [], z = 1;
+function finish() { stop(); snaps = lines(); a = from; b = to; ['live', 'short'].forEach((i) => { $(i).hidden = true; }); $('ed').hidden = false; $('h1').hidden = true; layout(); ui.settle($('ed')); ui.say(`Long picture, ${Math.round(b - a)} pixels high`); $('copy').focus({ preventScroll: true }); }
+function layout() {
+  const w = $('whole'), cs = getComputedStyle(w), H = w.clientHeight - 40, Wd = w.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 20, long = to - from; z = Math.min(H / long, Wd / W);
+  const cut = document.createElement('div'); cut.className = 'cut'; cut.append(piece(W * z, long * z, from)); cut.insertAdjacentHTML('beforeend', `<div class="off a"></div><div class="off b"></div><div class="h" id="ha" tabindex="0" role="slider" aria-orientation="vertical" aria-label="Where the picture starts"><i></i></div><div class="h" id="hb" tabindex="0" role="slider" aria-orientation="vertical" aria-label="Where the picture ends"><i></i></div>`); w.replaceChildren(cut);
+  for (const n of ['na', 'nb']) { const el = $(n); el.replaceChildren(); el.style.maxWidth = `${W + 2}px`; el.className = `near ${page.classList.contains('nar') ? 'nar' : ''}`; el.innerHTML = `${LONG}<div class="gone ${n === 'na' ? 'is-a' : 'is-b'}"></div>`; el.firstChild.style.cssText = `width:${W}px;box-sizing:border-box`; el.firstChild.inert = true; }
+  bind('ha'); bind('hb'); trim();
+}
+function trim() {
+  const cut = $('whole').firstChild, [pa, pb] = cut.querySelectorAll('.off'), t = (a - from) * z, u = (to - b) * z; pa.style.height = `${t}px`; pb.style.height = `${u}px`; $('ha').style.top = `${t}px`; $('hb').style.top = `${(b - from) * z}px`;
+  $('dim').textContent = `${W} x ${Math.round(b - a).toLocaleString('en-AU')} px`;
+  const na = $('na'), nb = $('nb'), ha = na.clientHeight, hb = nb.clientHeight, ya = Math.min(28, a - from); na.firstChild.style.top = `${ya - a}px`; na.lastChild.style.cssText = `top:0;height:${ya}px`; na.lastChild.hidden = ya < 1;
+  const room = Math.min(28, to - b); nb.firstChild.style.top = `${hb - room - b}px`; nb.lastChild.style.cssText = `bottom:0;height:${room}px`; nb.lastChild.hidden = room < 1;
+  for (const [id, v] of [['ha', a], ['hb', b]]) { const h = $(id); h.setAttribute('aria-valuemin', 0); h.setAttribute('aria-valuemax', Math.round(to - from)); h.setAttribute('aria-valuenow', Math.round(v - from)); h.setAttribute('aria-valuetext', `${Math.round(v - from)} pixels from the top`); }
+}
+const set = (id, v) => { if (id === 'ha') a = clamp(v, from, b - 60); else b = clamp(v, a + 60, to); trim(); };
+/* A handle clings to the gaps between rows, so no line is cut in half. Alt lets it go anywhere. */
+const cling = (v, free) => { if (free) return v; const n = snaps.reduce((m, s) => Math.abs(s - v) < Math.abs(m - v) ? s : m, snaps[0]); return Math.abs(n - v) * z < 10 || Math.abs(n - v) < 23 ? n : v; };
+function bind(id) {
+  const h = $(id); let d = null;
+  h.onpointerdown = (e) => { h.setPointerCapture(e.pointerId); d = e.clientY - (id === 'ha' ? a : b) * z; h.focus({ preventScroll: true }); e.preventDefault(); }; h.onpointermove = (e) => { if (d !== null) set(id, cling((e.clientY - d) / z, e.altKey)); }; h.onpointerup = h.onpointercancel = () => { d = null; };
+  h.onkeydown = (e) => { const v = id === 'ha' ? a : b, k = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (k) { e.preventDefault(); if (e.altKey) return set(id, v + k); const s = snaps.filter((x) => k > 0 ? x > v + 2 : x < v - 2); set(id, k > 0 ? s[0] ?? to : s.at(-1) ?? from); } else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); set(id, id === 'ha' ? from : to); } };
+}
+$('done').onclick = finish; $('copy').onclick = () => ui.toast(`Picture copied, ${W} x ${Math.round(b - a)} px`, { kind: 'good' }); $('save').onclick = () => ui.toast('Saved in Pictures as Orders 28 Dec 2026.png', { kind: 'good' });
+$('again').onclick = () => { $('ed').hidden = true; $('live').hidden = false; $('h1').hidden = false; page.scrollTop = 0; from = to = 0; from = page.scrollTop; to = from + page.clientHeight; grow(); page.focus({ preventScroll: true }); };
+$('plain').onclick = () => { from = 0; to = Math.min(full, page.clientHeight); finish(); }; $('other').onclick = () => { $('short').hidden = true; $('edge').hidden = false; page.innerHTML = LONG; size(); begin(0); };
+function begin(y) { document.querySelector('.grow').hidden = document.querySelector('.bar').hidden = false; from = 0; to = page.clientHeight; page.scrollTop = y; from = 0; pic = null; grow(); }
+new ResizeObserver(() => { if (!$('live').hidden) { const o = full; size(); frame(); if (o && o !== full) { to = Math.min(to, full); } if (!$('short').hidden) return; pic = null; grow(); } else layout(); }).observe($('stage'));
+size(); frame(); const s = ui.state; begin(s === 'just-started' ? 0 : page.clientHeight * 1.1);
+if (s === 'scrolls-by-itself') { page.scrollTop = 0; start(); }
+if (s === 'trim-the-ends') { from = 0; to = full; finish(); a = snaps[3]; b = snaps[snaps.length - 12]; trim(); }
+if (s === 'nothing-to-scroll') { page.querySelectorAll('.rows > :nth-child(n+7)').forEach((r) => r.remove()); size(); $('short').hidden = false; document.querySelector('.grow').hidden = document.querySelector('.bar').hidden = true; }
+</script>
+</body>
+</html>

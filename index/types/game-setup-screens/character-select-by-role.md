@@ -3,7 +3,7 @@
 
 Figures stand under Front, Attack and Support, and the headline says what your team still needs.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Online matches where a team of 3 to 6 needs different roles

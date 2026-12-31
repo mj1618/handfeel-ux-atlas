@@ -4,7 +4,7 @@
 Find a call or a message, hear the part that matters, call people back, and record only with their consent.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: call history, recent calls, call log, missed calls, callback list, call back queue, recordings list, call library, meeting recordings, transcript search, conversation search, recording consent, recording notice, recording disclaimer, this call is being recorded, call recording announcement, explicit consent, note taker bot, AI notetaker notice, voicemail, voicemail inbox, visual voicemail, voicemail transcript, voicemail to text, answering machine, podcast recorder, multitrack recording, remote interview room, separate audio tracks, remote recording studio.
+12 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: call history, recent calls, call log, missed calls, callback list, call back queue, recordings list, call library, meeting recordings, transcript search, conversation search, recording consent, recording notice, recording disclaimer, this call is being recorded, call recording announcement, explicit consent, note taker bot, AI notetaker notice, voicemail, voicemail inbox, visual voicemail, voicemail transcript, voicemail to text, answering machine, podcast recorder, multitrack recording, remote interview room, separate audio tracks, remote recording studio, call detected prompt, meeting detected, meeting detection, auto-record prompt, call detection, start recording reminder.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the other side is on an ordinary phone and sees no screen: **Spoken recording notice** (`spoken-recording-notice`). They hear it, and can say no with one key.
 - If callers leave messages, and people read faster than they listen: **Voicemail as text** (`voicemail-as-text`). The words tell what is wanted before anybody calls back, and a press on a word plays it.
 - If you record an interview or podcast with guests who are far away: **Record each guest on their own track** (`each-guest-on-their-own-track`). Each voice is recorded where it is spoken, so a bad line does no harm and each track can be cut alone.
+- If your product records calls that happen in other apps: **Call noticed, record it?** (`call-noticed-record-it`). It asks at the moment the call begins, so nobody has to think of it.
 
 ## Compare
 
@@ -33,6 +34,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Missed calls to call back | Who still waits for us? | The longest wait | Two: call, then result | Not about consent | Medium |
 | Calls grouped by person | What did we talk about? | People, then their calls | Two: person, then Call | Not about consent | Low |
 | Ask everyone before recording | May we record this? | A question: yes or no | One each | Yes: one no stops it | Medium: collect answers |
+| Call noticed, record it? | Shall I record this one? | “Call noticed”, with two answers | One: Record | No: only you are asked | High: noticing calls |
 | Recording notice before joining | Do I join a recorded call? | "This call will be recorded" | One of three ways | Yes: join unrecorded | Medium: unrecorded way in |
 | Spoken recording notice | How does a caller know? | The words the caller hears | One, then wait 6 seconds | Yes: key 2 or saying so | High: telephone system |
 | Record each guest on their own track | Is every voice recorded well? | A level for each guest | Two: Record, then Stop | They join to be recorded | High: recording on guests’ devices |
@@ -79,17 +81,22 @@ People at the left, all calls with the chosen person at the right. Best for: Wor
 Everybody gets a question: yes or no. Recording starts only after the last yes. Best for: Places where the law asks for the consent of all, and delicate talks. Avoid when: Large meetings: with thirty people somebody is always away from the screen.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/ask-before-recording.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-recordings/previews/ask-before-recording.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-recordings/previews/ask-before-recording-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-recordings/ask-before-recording.html)
 
-### 9. Recording notice before joining (`recording-notice-before-joining`)
+### 9. Call noticed, record it? (`call-noticed-record-it`)
+
+When a call begins in any app, a card asks once: Record, or Not this time. Leave out the apps you choose. Best for: Note takers and recorders on a computer that work beside every call app. Avoid when: Calls happen inside your own product: put Record in the call.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/call-noticed-record-it.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-recordings/previews/call-noticed-record-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-recordings/previews/call-noticed-record-it-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-recordings/call-noticed-record-it.html)
+
+### 10. Recording notice before joining (`recording-notice-before-joining`)
 
 A page before the call says that it is recorded. Join, join unrecorded, or object. Best for: Calls with guests by link: customers, applicants, patients, webinars. Avoid when: Everybody works in the same company and knows the rule.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/recording-notice-before-joining.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-recordings/previews/recording-notice-before-joining.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-recordings/previews/recording-notice-before-joining-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-recordings/recording-notice-before-joining.html)
 
-### 10. Spoken recording notice (`spoken-recording-notice`)
+### 11. Spoken recording notice (`spoken-recording-notice`)
 
 Press Record. The caller first hears that the call is recorded and can say no. Best for: Ordinary phone calls: orders, support, advice, bookings. Avoid when: Everybody has the call on a screen: show it there.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/spoken-recording-notice.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-recordings/previews/spoken-recording-notice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-recordings/previews/spoken-recording-notice-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-recordings/spoken-recording-notice.html)
 
-### 11. Record each guest on their own track (`each-guest-on-their-own-track`)
+### 12. Record each guest on their own track (`each-guest-on-their-own-track`)
 
 A recording room where every guest has a level, a track of their own, and a sign that it arrived. Best for: Podcasts, interviews, customer stories and lessons recorded with people in other places. Avoid when: You only need notes of a meeting. One recording of the call is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/each-guest-on-their-own-track.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-recordings/previews/each-guest-on-their-own-track.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-recordings/previews/each-guest-on-their-own-track-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-recordings/each-guest-on-their-own-track.html)
@@ -107,6 +114,8 @@ A recording room where every guest has a level, a track of their own, and a sign
 - Five missed calls from one person as five rows. Put them together with a number.
 - Titles such as "Recording 2026-12-28 09:12". Use the person or the name of the meeting, and one line of summary.
 - A search hit that opens the recording at the start. Play from the sentence.
+- Recording without asking by default. Start with asking, and let people turn the other on.
+- A prompt for every app that uses the microphone. Let people leave out apps from the prompt itself.
 
 ## Often used with it
 

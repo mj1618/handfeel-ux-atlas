@@ -3,7 +3,7 @@
 
 Each skill in words with one of four levels; open it for the next step and how to help.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Primary school, special needs, music and sports classes
@@ -79,3 +79,4 @@ The level goes under the text and the bar takes the full width. The piece of wor
 - [Report card table](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/report-card-table.md): All subjects in one table with mark, change and effort; press a subject for the comment.
 - [Performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md): Look back on goals and work from both sides and agree what is next.
 - [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md): Show how full, how far or how healthy something is against a limit or a goal.
+- Alternative to [Daily report from the carers](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/daily-report-from-the-carers.md): One small child’s day: ate, slept, nappies, a photo with what was learned, and what to bring.

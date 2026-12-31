@@ -149,7 +149,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Follow-up of a low score `low-score-follow-up` | flow | 27 | built | `feedback-follow-up` | 3 of 3 | A bad rating goes to a person who answers, puts it right and notes the outcome |
 | Give support access `support-access` | component | 27 | built | `support-access` | 4 of 4 | Lets a support person look at your account for a time |
 | Something is blocked in your browser `blocked-by-browser` | component | 26 | built | `blocked-by-the-browser` | 5 of 5 | Pop-up, script or storage is off, and how to allow it |
-| Device idle status `device-idle-status` | element | 26 | mapped |  | 0 of 0 | Shows that someone is away |
+| Device idle status `device-idle-status` | element | 26 | built | `availability-status` | 1 of 1 | Shows that someone is away |
 | Account closing for inactivity notice `inactive-account-warning` | component | 26 | built | `coming-back` | 1 of 2 | Warns that an unused account will be deleted, by when, and what to do to keep it |
 | Page not responding `not-responding` | component | 26 | reviewed | `loading` | 1 of 3 | Wait for or leave something that is stuck |
 | Weather warning list `weather-warning-list` | component | 26 | built | `weather-forecasts` | 1 of 1 | Warnings by area, level and time |

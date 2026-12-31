@@ -3,7 +3,7 @@
 
 Switch a feature on for chosen people with rules in order, and try one person beside them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Software with plans, countries, staff or test customers who should get a feature earlier or not at all.

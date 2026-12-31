@@ -4,7 +4,7 @@
 Tell others whether you can be reached, and see it of them.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: custom status, set status, user status, presence, presence indicator, online status, availability status, availability menu, status picker, status setter, busy or free status, availability badge, do not disturb, away message, quiet hours, profile card, status panel, in out board.
+7 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: custom status, set status, user status, presence, presence indicator, online status, availability status, availability menu, status picker, status setter, busy or free status, availability badge, do not disturb, away message, quiet hours, profile card, status panel, in out board, idle status, auto away, automatic away, idle detection, away after inactivity, device idle status.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If messages arrive in the evening or from other time zones: **Quiet hours, with what the sender sees** (`quiet-hours`). They wait without a sound, and the sender knows until when.
 - If somebody is about to write to one person: **Profile card with state** (`profile-card`). It shows whether an answer will come, and offers what helps now.
 - If people need somebody who can answer now, whoever it is: **Team status board** (`team-status-board`). It sorts the team by when they are free.
+- If people leave their desk without saying so: **Away by itself after some minutes** (`away-by-itself`). It notices by itself, and it is undone by the first move.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Status with a message | Why, and until when | Type or pick each time | At the time chosen | Medium: people forget | Chat, people list |
 | Availability menu | May I disturb? | Two presses | At the time chosen | Medium: people forget | Menu under your picture |
 | Profile card with state | Facts and state of one person | None: only reading | Follows the person | As good as the status | Any name or picture |
+| Away by itself after some minutes | Not at the desk now | None after setting up | At the first move | Medium: reading looks absent | Setting, shown everywhere |
 | Status from the calendar | In a meeting, away, until when | None after setting up | When the event ends | High, if the calendar is right | Setting, shown everywhere |
 | Quiet hours, with what the sender sees | When a message is seen | Set once | Every morning | High | Setting, and above the reply box |
 | Team status board | Who can answer now | One press a day | At the end of the day | Medium: needs calendar or habit | Team page, screen on the wall |
@@ -44,17 +46,22 @@ Press your picture and choose Available, Busy or Do not disturb, and for how lon
 One person’s facts and present state, with the button that makes sense right now. Best for: Wherever a name or picture can be pressed: chat, comments, tasks, directories. Avoid when: The name and a dot already answer the question.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/profile-card.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/availability-status/previews/profile-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/availability-status/previews/profile-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/availability-status/profile-card.html)
 
-### 4. Status from the calendar (`status-from-calendar`)
+### 4. Away by itself after some minutes (`away-by-itself`)
+
+Press nothing for ten minutes and others see Away. Move, and you are Available again. Choose the time or turn it off. Best for: Chat and call tools used at a desk, and help desks that hand work to whoever is there. Avoid when: People read, draw or stand at a machine for long: they are there, and look absent.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/away-by-itself.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/availability-status/previews/away-by-itself.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/availability-status/previews/away-by-itself-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/availability-status/away-by-itself.html)
+
+### 5. Status from the calendar (`status-from-calendar`)
 
 Events of the day set your status, and you decide what others see for each. Best for: Companies where meetings are in a shared calendar. Avoid when: People do not keep a calendar: a wrong status is worse than none.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/status-from-calendar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/availability-status/previews/status-from-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/availability-status/previews/status-from-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/availability-status/status-from-calendar.html)
 
-### 5. Quiet hours, with what the sender sees (`quiet-hours`)
+### 6. Quiet hours, with what the sender sees (`quiet-hours`)
 
 Set when messages may make a sound. Outside it, the sender sees when you will read them. Best for: Teams across time zones, and anybody who gets messages in the evening. Avoid when: People on call who must be reached: give them a duty plan.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/quiet-hours.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/availability-status/previews/quiet-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/availability-status/previews/quiet-hours-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/availability-status/quiet-hours.html)
 
-### 6. Team status board (`team-status-board`)
+### 7. Team status board (`team-status-board`)
 
 The whole team sorted by who can answer now, later today or not today. Best for: Teams of 5 to 50 who share work: reception, support, warehouse, clinics. Avoid when: Large companies: search for a topic instead of a person.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/team-status-board.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/availability-status/previews/team-status-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/availability-status/previews/team-status-board-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/availability-status/team-status-board.html)
@@ -63,7 +70,7 @@ The whole team sorted by who can answer now, later today or not today. Best for:
 
 - A status without an end. People forget it, and after a week nobody believes any of them.
 - Colour alone. Green, red and orange dots look the same to many people: use different shapes and say it in words.
-- Showing Away after a few minutes without a mouse. It reads as absent when somebody is reading. Say Available when a message will be noticed.
+- Showing Away after two or three minutes without a mouse. It reads as absent when somebody is reading. Wait ten, count calls and videos as being there, and let people turn it off.
 - The name of a private event in the status.
 - A status only on the profile. It has to stand where somebody is about to write.
 - Do not disturb without a way through for real emergencies. People then phone.

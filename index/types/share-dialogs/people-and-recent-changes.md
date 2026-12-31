@@ -3,7 +3,7 @@
 
 Press the faces: who is here now, what changed since your last visit, who has access.
 
-One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
+One of 21 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Documents, boards and plans that several people change on the same day

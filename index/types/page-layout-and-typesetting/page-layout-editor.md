@@ -3,7 +3,7 @@
 
 Boxes of text and pictures on two facing pages. Text that does not fit runs on into the next box.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Magazines, brochures, newspapers and leaflets made by somebody who does this often

@@ -3,7 +3,7 @@
 
 A coloured band and edge say you are in test mode or viewing as a customer.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Test data, viewing as a customer, an old version: places where pressing means something else than usual.
@@ -87,7 +87,7 @@ The band is 64 px, in two lines, stays on top while scrolling, and Leave is 44 p
 - [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
 - Alternative to [Switch by kind of visitor (Private / Business)](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/who-are-you-switch.md) in Navbars: Private or Business: one press changes the whole menu, the prices and the pages.
 - Alternative to [Switch to act for someone](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access/switch-to-act-for-someone.md) in Apps and people with access: Choose a person you act for. A bar says so until you switch back, and work is signed for both.
-- Alternative to [Test and live mode switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode/test-live-switch.md) in Sample data and going live: A switch in the top bar shows the same screens with test data or with real data.
+- Alternative to [Working year switcher](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/working-year.md): Pick a year in the top bar and every page shows that year; closed years are locked.
 
 ## Tested by agents, not by people
 

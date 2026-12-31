@@ -3,7 +3,7 @@
 
 Bars, a battery or a shape shows low, medium or high, with a word beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Signal, charge, stock, difficulty, risk, priority, skill
@@ -76,3 +76,4 @@ Same. In a table that becomes cards, the marks go under and beside the name, alw
 - [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md): Show what state something is in, or which tags it has, and whether somebody must act.
 - Alternative to [Grade or score label](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks/grade-label.md) in Marks on text and rows: A letter or a number with its word sums up quality or risk; press it to see why.
 - Alternative to [Connection strength bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-saver/connection-strength-bars.md) in Data saver: Four bars show how good the connection is. Words come only when it is weak or gone.
+- Alternative to [Care symbols with their meaning](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/care-symbols.md): Laundry signs with a short word each. Press one for the whole meaning, or find yours by its outline.

@@ -4,7 +4,7 @@
 Pick out exactly the part of a picture, or the shapes in a drawing, that you want to change.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: selection tools, selection tools for pixels, marquee, lasso, magic wand, magnetic lasso, polygonal lasso, elliptical marquee, fuzzy select, scissors select, intelligent scissors, select similar, select same fill, select everything alike, magic selection by property, select matching, isolation mode, enter group, edit in place, local view, focus on group, marching ants, select by colour.
+8 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: selection tools, selection tools for pixels, marquee, lasso, magic wand, magnetic lasso, polygonal lasso, elliptical marquee, fuzzy select, scissors select, intelligent scissors, select similar, select same fill, select everything alike, magic selection by property, select matching, isolation mode, enter group, edit in place, local view, focus on group, marching ants, select by colour, refine edge, select and mask, edge brush, feather, matting, hair selection, cut out hair, decontaminate colours.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If drawings have groups, and people change one thing in a group: **Isolation mode** (`isolation-mode`). Nothing else can be hit or moved by accident.
 - If many shapes should change together and share an exact colour, line or kind: **Select same** (`select-same`). Two clicks, and the list says how many it will take.
 - If the shapes were coloured by eye, or came from different files: **Select similar with a tolerance** (`select-similar`). It takes near matches too, and shows where the next ones begin.
+- If the selection is right, but its edge is hard, or hair and fur are missing: **Refine the edge of a selection** (`refine-the-edge`). A brush finds the hair, and black, white and mask show what is still wrong.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Lasso | Pixels, also points | A line around it | As steady as the hand | None | Very good | Low |
 | Magic wand | Pixels of one colour | One click | Good on plain colours | Tolerance takes trying | Good, drag for tolerance | Medium |
 | Select same | Shapes | One shape and a property | Exact | None: a list | Good, as a sheet | Low |
+| Refine the edge of a selection | A selection of pixels | A brush along the edge | Highest, down to single hairs | Two or three tries | Good, ring under the finger | High: judging every pixel |
 | Select similar with a tolerance | Shapes | One shape and how close | You set it | Short | Good, panel below | Medium: measuring colours |
 | Magnetic lasso | Pixels with clear edges | A rough line along the edge | High on strong edges | A few tries | Good, lift and go on | High: edge search |
 
@@ -56,12 +58,17 @@ Click a colour. Everything like it is selected, and a slider says how close it m
 Choose one shape, then pick from a list what the others must share with it. Best for: Changing a brand colour, a line width or all symbols of one kind through a whole drawing. Avoid when: Colours differ slightly from shape to shape. Use select similar.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools/select-same.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/selection-tools/previews/select-same.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/selection-tools/previews/select-same-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/selection-tools/select-same.html)
 
-### 6. Select similar with a tolerance (`select-similar`)
+### 6. Refine the edge of a selection (`refine-the-edge`)
+
+Brush over hair and fur to find each strand, soften or move the edge, and check it on black or white. Best for: People, animals, plants and fabric that are cut out and put on another background. Avoid when: The part has a clean, hard edge: the lasso or the wand is enough. Or only a rough area is needed.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools/refine-the-edge.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/selection-tools/previews/refine-the-edge.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/selection-tools/previews/refine-the-edge-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/selection-tools/refine-the-edge.html)
+
+### 7. Select similar with a tolerance (`select-similar`)
 
 Click a shape, tick what counts and slide how different the others may be. Best for: Drawings with colours picked by eye, traced pictures and files from several people. Avoid when: Everything uses fixed colours and styles. The plain list is faster there.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools/select-similar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/selection-tools/previews/select-similar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/selection-tools/previews/select-similar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/selection-tools/select-similar.html)
 
-### 7. Magnetic lasso (`magnetic-lasso`)
+### 8. Magnetic lasso (`magnetic-lasso`)
 
 Move roughly along an edge and the line clings to it. Best for: Things with a clear edge but many colours: products, people against a plain wall. Avoid when: The edge is soft, or hair and leaves run into a busy background.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools/magnetic-lasso.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/selection-tools/previews/magnetic-lasso.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/selection-tools/previews/magnetic-lasso-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/selection-tools/magnetic-lasso.html)
@@ -77,6 +84,7 @@ Move roughly along an edge and the line clings to it. Best for: Things with a cl
 - Isolation without a visible way out. People think the program is broken when nothing else can be clicked.
 - Select same that also takes hidden or locked things without a word. Count only what can be seen, or say so.
 - A moving dashed line that cannot be stopped. Hold it still when the system asks for less motion.
+- Judging a cut-out only on its old background. Look at it on black and on white: a rim shows on one of them.
 
 ## Often used with it
 

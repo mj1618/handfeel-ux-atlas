@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Close the day in a food diary</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, p, ul { margin: 0; } ul { padding: 0; list-style: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  h1 { font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: var(--sp-16); margin-top: var(--sp-5); align-items: start; }
+  .meal { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15px; } .meal:first-child { border-top: 1px solid var(--line-press); } .meal h2 { font-size: 16px; font-weight: 600; } .meal .it { color: var(--text-muted); line-height: 1.45; } .meal b { font-weight: 600; font-variant-numeric: tabular-nums; } .meal .ui-btn { margin: -8px 0; }
+  .ask { grid-column: 1 / -1; display: grid; gap: 10px; padding: 14px 16px; margin-top: 8px; border-radius: var(--r-lg); background: var(--wash-accent); } .ask p { font-weight: 600; font-size: 16px; } .ask div { display: flex; flex-wrap: wrap; gap: 8px; } .ask .ui-btn { margin: 0; }
+  .side { position: sticky; top: 24px; display: grid; gap: var(--sp-8); }
+  .big { font-size: 60px; font-weight: 600; line-height: 1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; display: block; } .lead { font-size: 18px; line-height: 1.4; } .sub { color: var(--text-muted); font-size: 15px; line-height: 1.45; margin-top: 8px; }
+  .end { display: grid; gap: 4px; } .end .ui-btn--primary { margin-top: 18px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; } .shut { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; margin-bottom: 14px; }
+  .wk h2 { font-size: 16px; font-weight: 600; margin-bottom: 10px; } .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .d { display: grid; justify-items: center; gap: 6px; padding: 8px 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-size: 13px; cursor: pointer; } .d:hover { background: var(--wash-1); } .d[aria-current] { background: var(--wash-2); font-weight: 600; }
+  .d i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 2px dashed var(--line-field); } .d.is-shut i { border: 0; background: var(--text); color: var(--surface); } .d.is-part i { border-style: solid; background: linear-gradient(90deg, var(--text) 50%, transparent 50%); border-color: var(--text); }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: 14px; color: var(--text-muted); }
+  .foot { margin-top: var(--sp-10); }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 24px; } .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); margin-top: var(--sp-3); } .side { position: static; } .is-closed .side { order: -1; } .big { font-size: 52px; } .meal { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 0; } .meal .it { grid-column: 1; grid-row: 2; } .meal > :nth-child(3) { grid-row: 1 / span 2; grid-column: 2; align-self: center; margin: 0; } .ask .ui-btn { flex: 1 1 auto; } .foot { margin-top: var(--sp-8); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 id="date" tabindex="-1" style="outline:0"></h1>
+  <div class="cols" id="cols"><section aria-label="Meals"><ul id="meals"></ul></section>
+    <div class="side"><section class="end" id="end" aria-live="polite"></section>
+      <section class="wk"><h2>Last 7 days</h2><div class="days" id="days"></div><p class="key" id="avg"></p></section></div></div>
+  <p class="ui-small ui-muted foot">Example data, not medical advice. The forecast is a simple sum on invented figures.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), D = ui.date, num = (n) => Math.round(n).toLocaleString('en-AU'), MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
+const TARGET = 2050, KG = 72.4, STEADY = 2300, PER_KG = 7700, LEAST = 1200;
+const M = (text, cal) => ({ text, cal });
+const PORR = M('Porridge, banana, flat white', 465), SAL = M('Chicken salad, sourdough, butter', 711), SNK = M('Apple, almonds', 268), SPAG = M('Spaghetti bolognese', 513);
+/* shut: closed and complete. part: closed, but something was eaten and not noted. Neither: still open. */
+const seed = () => [
+  { off: 0, m: [PORR, SAL, null, SNK] }, { off: -1, m: [M('Scrambled eggs, sourdough, flat white', 553), M('Pumpkin soup, bread roll', 327), M('Salmon, brown rice, broccoli', 632), M('Greek yoghurt, dark chocolate', 380)], shut: 1 },
+  { off: -2, m: [M('Muesli, yoghurt, flat white', 571), M('Tuna sandwich', 409), M('Spaghetti bolognese, red wine', 641), M('Banana, muesli bar', 258)], shut: 1 }, { off: -3, m: [PORR, null, null, M('Dark chocolate, wine', 420)], part: 1 },
+  { off: -4, m: [M('Flat white, banana', 227), null, null, null] }, { off: -5, m: [PORR, M('Lentil curry', 358), M('Chicken, brown rice, broccoli', 543), SNK], shut: 1 }, { off: -6, m: [M('Scrambled eggs, toast', 433), SAL, M('Lentil curry, bread', 458), M('Greek yoghurt', 206)], shut: 1 }];
+let W, cur, asking = -1, fore = true;
+const sum = (d) => d.m.reduce((s, m) => s + (m && m.cal || 0), 0), day = () => W[cur], closed = (d) => d.shut || d.part, long = (d) => D.addDays(D.today(), d.off).toLocaleDateString('en-AU', { weekday: 'long' }), nm = (d) => d.off ? long(d) : 'Today', wd = (d) => long(d).slice(0, 2);
+const gap = () => day().m.findIndex((m, i) => i < 3 && !m);
+function draw() {
+  const d = day(), c = closed(d), t = sum(d), y = W[cur + 1]; $('date').textContent = d.off ? `${long(d)}, ${D.addDays(D.today(), d.off).getDate()} December` : 'Today'; $('cols').classList.toggle('is-closed', !!c);
+  $('meals').innerHTML = MEALS.map((n, i) => { const m = d.m[i], none = i === 3 && !m; return `<li class="meal"><h2>${n}</h2><span class="it">${m ? m.text : none && c ? 'None' : 'Nothing noted yet'}</span>${m && m.cal ? `<b>${num(m.cal)}</b>` : m || c ? '<span></span>' : `<button class="ui-btn ui-btn--sm" data-add="${i}" aria-label="Add food to ${n.toLowerCase()}">${ui.icon('plus', 'sm')}Add food</button>`}${asking === i ? `<div class="ask" id="ask" role="group" aria-label="${n}"><p>Did you have ${n.toLowerCase()}?</p><div><button class="ui-btn" data-ans="none">No, nothing</button><button class="ui-btn" data-ans="skip">Yes, but I won’t note it</button><button class="ui-btn" data-add="${i}">Add it now</button></div></div>` : ''}</li>`; }).join('');
+  const by = D.addDays(D.today(), d.off + 35), kg = KG - (STEADY - t) * 35 / PER_KG;
+  $('end').innerHTML = !c ? `<p><b class="big">${num(t)}</b></p><p class="lead">calories noted of ${num(TARGET)}</p><button class="ui-btn ui-btn--primary ui-btn--xl" id="close">Close ${d.off ? long(d) : 'the day'}</button><p class="sub">Press this when nothing more is coming. Only closed days count in your averages.</p>`
+    : `<p class="shut">${ui.icon('check')}${d.part ? `${nm(d)} is closed, partly noted` : `${nm(d)} is closed`}</p>${d.part ? `<p class="lead">You ate something you did not note, so this day stays out of your averages and there is no forecast.</p>`
+      : t < LEAST ? `<p class="lead">Only ${num(t)} calories are noted. That is little for a whole day, so there is no forecast. Did something get left out?</p>`
+      : fore ? `<p class="lead">If every day were like this one, you would weigh about</p><b class="big">${kg.toFixed(0)} kg</b><p class="lead">on ${by.getDate()} ${D.MONTHS[by.getMonth()]}, in 5 weeks.</p><p class="sub">You weigh ${KG} kg now. One day is not every day: see it as a direction.</p>`
+      : `<b class="big">${num(t)}</b><p class="lead">calories, ${num(Math.abs(TARGET - t))} ${t > TARGET ? 'over' : 'under'} your target</p>`}
+      <div class="acts"><button class="ui-btn" id="open">Open again</button>${!d.part && t >= LEAST ? `<button class="ui-btn ui-btn--ghost" id="fore">${fore ? 'Never show a forecast' : 'Show a forecast'}</button>` : ''}</div>`;
+  $('days').innerHTML = [...W].reverse().map((x) => { const i = W.indexOf(x), s = x.shut ? 'closed' : x.part ? 'partly noted' : 'open'; return `<button class="d ${x.shut ? 'is-shut' : x.part ? 'is-part' : ''}" data-i="${i}" ${i === cur ? 'aria-current="date"' : ''} aria-label="${nm(x)}, ${s}"><span>${wd(x)}</span><i>${x.shut ? ui.icon('check', 'sm') : ''}</i></button>`; }).join('');
+  const full = W.filter((x) => x.shut), open = W.filter((x) => x.off && !closed(x)); $('avg').innerHTML = `<span style="flex-basis:100%;color:var(--text);font-size:15px"><b style="font-weight:600">${full.length ? num(full.reduce((s, x) => s + sum(x), 0) / full.length) : 0}</b> a day, from ${full.length} closed days</span>${open.length ? `<span>${open.map(long).join(' and ')} is still open and not counted</span>` : ''}`;
+}
+/* Closing goes through the empty meals one by one; an empty snack is not asked about. */
+function close(from) { const g = gap(); if (g >= 0) { asking = g; draw(); $('ask').scrollIntoView({ block: 'nearest' }); $('ask').querySelector('button').focus(); return; } asking = -1; const d = day(); if (d.m.some((m) => m && m.skip)) d.part = 1; else d.shut = 1; draw(); ui.settle($('end')); $('open').focus({ preventScroll: true }); if (innerWidth < 860) $('date').scrollIntoView(); }
+function reopen() { const d = day(); d.shut = d.part = 0; d.m = d.m.map((m) => m && m.cal ? m : null); draw(); $('close').focus({ preventScroll: true }); }
+function add(i) { const d = day(), was = asking; d.m[i] = [PORR, SAL, SPAG, SNK][i]; ui.toast(`${d.m[i].text} added`, { action: 'Undo', onAction() { d.m[i] = null; d.shut = d.part = 0; asking = -1; draw(); } }); if (was === i) close(); else { draw(); $('close').focus({ preventScroll: true }); } }
+$('cols').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.add) return add(+b.dataset.add); if (b.dataset.ans) { day().m[asking] = b.dataset.ans === 'none' ? { text: 'Nothing eaten' } : { text: 'Eaten, not noted', skip: 1 }; return close(); }
+  if (b.dataset.i) { cur = +b.dataset.i; asking = -1; draw(); $('days').querySelector(`[data-i="${cur}"]`).focus({ preventScroll: true }); if (innerWidth < 860) { $('date').scrollIntoView(); $('date').focus({ preventScroll: true }); } return; }
+  if (b.id === 'close') close(); if (b.id === 'open') reopen(); if (b.id === 'fore') { fore = !fore; draw(); $('fore').focus(); } });
+function start() {
+  const s = ui.state; W = seed(); cur = 0; asking = -1; fore = s !== 'no-forecast'; const d = W[0];
+  if (s === 'dinner-empty') asking = 2; if (s === 'closed' || s === 'no-forecast') { d.m[2] = SPAG; d.shut = 1; } if (s === 'partly-noted') { d.m[2] = { text: 'Eaten, not noted', skip: 1 }; d.part = 1; } if (s === 'very-little') { d.m = [PORR, { text: 'Nothing eaten' }, { text: 'Nothing eaten' }, SNK]; d.shut = 1; } if (s === 'earlier-day-open') cur = 4;
+  draw();
+}
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

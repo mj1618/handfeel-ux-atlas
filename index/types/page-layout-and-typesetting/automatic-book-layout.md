@@ -3,7 +3,7 @@
 
 Choose a book style and page size. The program sets every page, page numbers and contents.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Novels, handbooks, theses and course books: long text with chapters

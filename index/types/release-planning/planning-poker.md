@@ -80,4 +80,4 @@ Places in two rows of three with small cards, your hand in two rows of five at t
 
 - [Async planning poker](https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning/estimate-without-a-meeting.md): Everybody guesses alone by a set hour. Only stories with guesses far apart need a talk.
 - [T-shirt sizing](https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning/t-shirt-sizes.md): One story at a time: is it an XS, S, M, L or XL? Each size shows something you built before.
-- [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md): Ask a group one question, or find a time, and see what most of them want.
+- [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md): Ask a group one question, or find a time, and see what most of them want or think.

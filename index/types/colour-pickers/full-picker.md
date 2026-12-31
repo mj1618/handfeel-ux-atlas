@@ -3,7 +3,7 @@
 
 Type or paste a colour code, or press the square and drag to a colour.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Brand settings, page and email editors, design tools: people who have a code, or want any colour
@@ -90,8 +90,8 @@ The panel is a sheet from the bottom with a higher area (200 px), a thumb of 28 
 - [Colours from your logo](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/from-logo.md): Upload your logo and choose from the colours found in it.
 - [Swatch palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/preset-swatches.md): A small grid of ready colours. Press one and it is chosen.
 - Alternative to [Text colour menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/text-colour-menu.md): A toolbar button puts on the last colour. Its arrow opens brand and standard colours.
+- Alternative to [Colour wheel with harmony rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/colours-that-go-together.md): Pick a rule such as opposite. The points on the wheel are linked: drag one and all follow.
 - Alternative to [Gradient editor with stops on a bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/gradient-stop-bar.md) in Fields for design values: The gradient lies on a bar. Press it to add a colour, drag to move one, pull it off to remove.
-- Alternative to [XY pad](https://mj1618.github.io/handfeel-ux-atlas/index/types/sliders-and-pads/xy-pad.md) in Sliders and pads that show the effect: Drag one point on a square: across sets one value, up and down the other.
 
 ## Tested by agents, not by people
 

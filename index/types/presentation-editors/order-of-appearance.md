@@ -3,7 +3,7 @@
 
 A list of what comes in on this slide: on which press, how and how fast, with Play to see it.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Talks where points should come one after another, and lessons that build up a picture.

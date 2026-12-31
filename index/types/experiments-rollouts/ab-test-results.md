@@ -3,7 +3,7 @@
 
 Opens with the verdict in words, then shows the range the real difference lies in.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Anybody who has to decide after a test and is not a statistician.
@@ -80,3 +80,4 @@ One column with full-width buttons. Each watched measure becomes a small block: 
 - [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
 - [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md): Tell people the few things worth doing or knowing, and let them act right there.
 - [A/B test setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts/ab-test-setup.md): Set two versions, their shares, what decides and how long, with the test in words beside it.
+- Alternative to [App store page test](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts/app-store-page-test.md): Shows people in the store another icon, picture or first words, and counts who installs the app.

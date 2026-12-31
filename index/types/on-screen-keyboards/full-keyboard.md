@@ -3,7 +3,7 @@
 
 Letters, numbers and signs drawn in the page. Touch the keys to fill the field above.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Kiosks, check-in tablets, wall screens and other shared devices without a keyboard
@@ -80,6 +80,7 @@ Full width at the bottom, keys 52 px high, a bubble above the pressed key becaus
 - tv: The gamepad and remote keyboard. See [Gamepad and remote control keyboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards/gamepad-keyboard.md): One key is lit. Move it with the pad or arrow keys, A types, X deletes, Y makes a space.
 - car: Voice first; letters only while parked.
 - Equivalent to [Letters and signs](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/letters-and-signs.md) in Emoji, icon and special character pickers: Hold a letter for its accents, or search signs such as € ° × by name and put them in the text.
+- Equivalent to [Switch the keyboard language](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards/switch-keyboard-language.md): A globe key changes all the letters to the next language, and the space bar says which one is on.
 
 ## Also consider
 
@@ -88,4 +89,3 @@ Full width at the bottom, keys 52 px high, a bubble above the pressed key becaus
 - [PIN keypad](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/pin-keypad.md) in ID, tax, PIN, expiry date and number plate fields: Press four digits on a keypad, or touch the fingerprint sensor.
 - [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md): Let someone type text, with help and clear errors.
 - Alternative to [Previous, next and done bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards/previous-next-done.md): Two arrows and Done on top of the phone keyboard, to go through a form without closing it.
-- Alternative to [Special characters row](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards/special-characters.md): A row with é, ü, ß and ñ above the phone keyboard, or under the field on a computer.

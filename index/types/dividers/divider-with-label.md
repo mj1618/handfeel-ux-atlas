@@ -3,7 +3,7 @@
 
 A line with a word on it, such as "or", or the name of the next group.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two ways to sign in or pay, and lists with two or three named groups

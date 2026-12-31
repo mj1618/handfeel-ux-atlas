@@ -3,7 +3,7 @@
 
 One key is lit. Move it with the pad or arrow keys, A types, X deletes, Y makes a space.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: TV apps, consoles, handhelds and meeting-room screens
@@ -72,6 +72,7 @@ The same grid with a drawn pad and buttons under it, for trying. In a real produ
 - tv: The same with the ring of the remote, and voice on its button.
 - phone: The phone as keyboard for the TV.
 - console: Button hints change with the controller in use.
+- Equivalent to [Switch the keyboard language](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards/switch-keyboard-language.md): A globe key changes all the letters to the next language, and the space bar says which one is on.
 - Equivalent to [Special characters row](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards/special-characters.md): A row with é, ü, ß and ñ above the phone keyboard, or under the field on a computer.
 
 ## Also consider

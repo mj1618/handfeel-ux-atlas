@@ -3,7 +3,7 @@
 
 A row for each year with the same four files; tick several, or search inside all reports.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Listed companies, councils, charities and associations with five or more years of reports.

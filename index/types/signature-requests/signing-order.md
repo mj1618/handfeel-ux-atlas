@@ -3,7 +3,7 @@
 
 List who approves, signs or gets a copy, in steps. Fields come afterwards.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Contracts with several signers, approvals, or a counter-signature
@@ -82,4 +82,4 @@ Name, email and what they do stand below each other in each step. No dragging: E
 - [Drag and drop signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/place-signature-fields.md): Choose a signer, then drag signature, date and text onto the page.
 - [Signature template with roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/signature-template-with-roles.md): Fields belong to roles such as Customer. Each time you only fill in names and amounts.
 - Alternative to [Signature status tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/signature-status-tracker.md): One row per document: a mark for each person, who it waits for, and Remind.
-- Alternative to [Lease builder with live document](https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home/lease-builder.md) in Letting a home: free units, viewings and lease: Fill in the terms on the left and watch the sentences of the lease change on the right.
+- Alternative to [Lease builder with live document](https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home/lease-builder.md) in Letting a home: free units, viewings, lease and deposit: Fill in the terms on the left and watch the sentences of the lease change on the right.

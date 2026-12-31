@@ -83,4 +83,4 @@ The themes fill the screen; pressing one opens it with Themes at the top to go b
 - [Affinity map](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps/affinity-map.md): Loose sticky notes on a surface. Drop one on another and they become a group.
 - [AI clustering](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps/ai-clustering.md): One press sorts all notes into named groups. You check them, then keep or discard.
 - [Form and survey responses](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md): Read what people answered, all together or one by one, see what needs a reply and who is still missing.
-- [Transcription](https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md): Turn a recording into text with the right words and the right names.
+- [Transcription](https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md): Turn a recording or a picture of a page into text with the right words and names.

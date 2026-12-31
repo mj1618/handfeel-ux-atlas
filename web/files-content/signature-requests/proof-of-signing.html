@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signing certificate</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); } [hidden] { display: none !important; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; max-width: 1120px; margin: 0 auto; padding: 32px; align-items: start; }
+  .cert { padding: 40px 48px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); } .cert h1 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: 500; color: var(--text-muted); } .doc { margin: 4px 0 0; font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: -.01em; overflow-wrap: anywhere; }
+  .verdict { display: flex; align-items: center; gap: 10px; margin: 16px 0 0; font-size: var(--fs-16); line-height: 24px; font-weight: 600; color: var(--good); } .verdict .ui-icon { flex: none; width: 24px; height: 24px; } .verdict.is-wait { color: var(--warn); }
+  .who { margin: 28px 0 0; padding: 20px 0 0; border-top: 1px solid var(--line); } .who__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: end; } .who h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: 600; } .who p { margin: 0; color: var(--text-muted); overflow-wrap: anywhere; }
+  .sig { width: 190px; height: 58px; } .sig path { fill: none; stroke: var(--text); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 20px; margin: 16px 0 0; } .facts dt { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .facts dd { margin: 2px 0 0; font-weight: 500; overflow-wrap: anywhere; } .facts small { display: block; font-size: var(--fs-13); font-weight: 400; color: var(--text-muted); }
+  details { margin-top: 28px; border-top: 1px solid var(--line); } summary { padding: 14px 0; font-weight: 600; cursor: pointer; } summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .log { margin: 0; padding: 0; list-style: none; } .log li { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 0 16px; padding: 7px 0; border-top: 1px solid var(--line); } .log time, .log span:last-child { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .id { margin: 20px 0 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .id code { font-family: var(--font-mono); overflow-wrap: anywhere; color: var(--text); }
+  .side { position: sticky; top: 32px; display: grid; gap: 28px; } .side h2 { margin: 0 0 4px; font-size: var(--fs-16); line-height: 24px; font-weight: 600; } .side p { margin: 0 0 12px; color: var(--text-muted); } .tries { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; } .get { display: grid; gap: 8px; } #res { margin-top: 12px; } #res p { color: inherit; margin: 0; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; } .cert { padding: 24px 16px; border: 0; border-radius: 0; } .side { position: static; padding: 24px 16px 32px; border-top: 1px solid var(--line); background: var(--surface); } .doc { font-size: 24px; line-height: 32px; } .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .who__top { grid-template-columns: minmax(0, 1fr); } .log li { grid-template-columns: minmax(0, 1fr); } .side { order: 0; } }
+</style>
+</head>
+<body>
+<div class="wrap"><main class="cert"><h1>Signing certificate</h1><p class="doc">Services agreement 2026</p><p class="verdict" id="verdict"></p><div id="people"></div>
+  <details id="all"><summary>Every step, <span id="n"></span></summary><ol class="log" id="log"></ol></details>
+  <p class="id" id="id"></p></main>
+  <aside class="side"><section class="get" id="get"><button class="ui-btn ui-btn--primary ui-btn--block" type="button" data-t="Services agreement 2026.pdf is in your downloads">Download signed file</button><button class="ui-btn ui-btn--block" type="button" data-t="Signing certificate.pdf is in your downloads">Download certificate</button></section>
+    <section id="check"><h2>Is your copy the real one?</h2><p>Drop the file here. It stays on your computer; only its fingerprint is compared.</p><label class="ui-drop ui-drop--sm" id="drop"><i data-ui-icon="upload"></i><b>Drop a signed file</b><input type="file" id="file" aria-label="Choose a signed file to check"></label><div class="tries"><button class="ui-btn ui-btn--link" type="button" data-try="same">Try the signed file</button><button class="ui-btn ui-btn--link" type="button" data-try="edited">Try an edited copy</button></div><div id="res" role="status"></div></section></aside></div>
+<script>
+const $ = (id) => document.getElementById(id), E = ui.escape;
+const FILE = 'Services agreement 2026. Pellrowe and Quill Stationery. The fee is $1,180.00 a month.', PRINT = '135932f03ad32ae68b0b6a6f20158ef062a91f3ac1497e33d2f6e253dc11cb76';
+const SIG = { rosa: 'M8 44C18 12 30 4 32 14 34 26 14 30 22 32 30 34 34 48 42 46 50 44 48 30 56 32 62 34 54 46 60 46 66 46 68 34 74 32 72 40 78 42 74 46 82 46 88 32 92 34 94 38 86 46 92 46 100 44 104 34 110 10 112 26 104 42 110 46 118 48 126 32 130 34 126 44 134 46 140 40 146 32 150 34 146 46 154 44 164 38 176 36', imogen: 'M14 12C12 26 10 38 6 46M24 44C26 34 30 32 32 34 32 40 30 44 32 44 36 34 40 32 42 34 42 40 40 46 46 44 54 42 52 32 58 32 64 34 58 46 54 42M66 34C60 34 60 44 66 44 72 42 72 32 72 34 70 50 66 56 58 54M80 40C88 38 86 30 82 34 78 42 84 46 92 42M112 8C108 24 106 36 102 48M130 10C120 22 114 26 108 28 118 32 124 44 136 46 146 46 144 34 140 36 138 44 150 46 154 34 156 40 160 34 166 34 172 34 178 32 184 26' };
+const P = [
+  { n: 'Rosa Lindqvist', r: 'Quill Stationery, signs for the customer', e: 'rosa@quill.example', s: 'rosa', t: '18 Dec 2026, 4:12 pm', f: [['Signed', '18 Dec, 4:12 pm'], ['Proved who she is', 'Email and code', 'Sent to mobile ending 318'], ['Agreed to sign online', '18 Dec, 4:07 pm'], ['Signed from', '203.0.113.24', 'Melbourne, phone']] },
+  { n: 'Imogen Kerr', r: 'Pellrowe, signs for us', e: 'imogen@pellrowe.example', s: 'imogen', f: [['Signed', '19 Dec, 9:31 am'], ['Proved who she is', 'Company sign-in', 'With a passkey'], ['Agreed to sign online', '19 Dec, 9:28 am'], ['Signed from', '198.51.100.7', 'Fitzroy, computer']] }];
+const LOG = [['14 Dec, 10:02 am', 'Imogen Kerr sent the document', '198.51.100.7'], ['14 Dec, 10:03 am', 'Email arrived at rosa@quill.example', ''], ['16 Dec, 8:40 am', 'Rosa Lindqvist opened it', '203.0.113.24'], ['18 Dec, 4:06 pm', 'Rosa Lindqvist entered the code from her mobile', '203.0.113.24'], ['18 Dec, 4:07 pm', 'Rosa Lindqvist agreed to sign online', '203.0.113.24'], ['18 Dec, 4:12 pm', 'Rosa Lindqvist signed on pages 3 and 5', '203.0.113.24'], ['19 Dec, 9:28 am', 'Imogen Kerr opened it and agreed to sign online', '198.51.100.7'], ['19 Dec, 9:31 am', 'Imogen Kerr signed on page 5', '198.51.100.7'], ['19 Dec, 9:31 am', 'File locked, copy sent to both', '']];
+const FULL = P.map((p) => p.f);
+function draw(wait) {
+  $('verdict').className = wait ? 'verdict is-wait' : 'verdict'; $('verdict').innerHTML = wait ? `${ui.icon('clock')}<span>Not finished: Imogen Kerr has not signed</span>` : `${ui.icon('check-circle')}<span>Signed by both, finished 19 December 2026</span>`;
+  $('people').innerHTML = P.map((p, i) => { const no = wait && i; return `<section class="who"><div class="who__top"><div><h2>${p.n}</h2><p>${p.r}</p><p>${p.e}</p></div>${no ? '' : `<svg class="sig" viewBox="0 0 190 58" role="img" aria-label="Signature of ${p.n}"><path d="${SIG[p.s]}"/></svg>`}</div>${no ? '<p style="margin-top:12px">Email arrived 18 Dec, 4:13 pm. Not opened yet.</p>' : `<dl class="facts">${p.f.map((f) => `<div><dt>${f[0]}</dt><dd>${f[1]}${f[2] ? `<small>${f[2]}</small>` : ''}</dd></div>`).join('')}</dl>`}</section>`; }).join('');
+  const l = wait ? LOG.slice(0, 6) : LOG; $('n').textContent = l.length; $('log').innerHTML = l.map((r) => `<li><time>${r[0]}</time><span>${r[1]}</span><span>${r[2]}</span></li>`).join('');
+  $('id').innerHTML = wait ? 'Document 7K2M-49QX, 5 pages. Melbourne time.' : `Document 7K2M-49QX, 5 pages. Melbourne time.<br>Fingerprint of the signed file (SHA-256): <code>${PRINT}</code>`;
+  $('check').hidden = wait; $('get').innerHTML = wait ? '<p>You can download the certificate when everybody has signed.</p><button class="ui-btn ui-btn--primary ui-btn--block" type="button" data-t="Opens the document at your signature">Sign now</button>' : keep;
+}
+const keep = $('get').innerHTML, hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+async function check(data, name) { const same = globalThis.crypto?.subtle ? hex(await crypto.subtle.digest('SHA-256', data)) === PRINT : new TextDecoder().decode(data) === FILE; show(same, name); }
+function show(same, name) { $('res').innerHTML = same ? `<div class="ui-alert ui-alert--good">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">This is the signed file</p><p>${E(name)} has not changed since 19 December 2026.</p></div></div>` : `<div class="ui-alert ui-alert--bad">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">This is not the signed file</p><p>${E(name)} was changed after signing, or is another document. Download the signed file and compare.</p></div></div>`; }
+const TRY = { same: [FILE, 'Services agreement 2026.pdf'], edited: [FILE.replace('1,180', '1,080'), 'Services agreement 2026 (1).pdf'] };
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-try]'), t = e.target.closest('[data-t]'); if (b) { const [c, n] = TRY[b.dataset.try]; check(new TextEncoder().encode(c), n); } if (t) ui.toast(t.dataset.t); });
+$('drop').addEventListener('ui:files', async (e) => { const f = e.detail.files[0]; if (f) check(await f.arrayBuffer(), f.name); });
+document.addEventListener('ui:state', () => { const s = ui.state; draw(s === 'not-finished'); $('all').open = s === 'every-step'; $('res').innerHTML = ''; if (s === 'copy-is-real') show(true, TRY.same[1]); if (s === 'copy-was-changed') show(false, TRY.edited[1]); });
+</script>
+</body>
+</html>

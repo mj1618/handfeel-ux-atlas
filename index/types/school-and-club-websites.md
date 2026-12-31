@@ -4,7 +4,7 @@
 See what is on next, do the usual things, and find out how to join or visit.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 34 of 100, which is how likely a normal product needs this. Also called: school website, primary school website, school or college site, education website, kindergarten website, club website, community group website, association website, community website, community association site, sports club website, residents association website, membership website, football club website, team website, fixtures and results page, church website, mosque website, temple website, islamic website, faith community site, parish website, synagogue website.
+10 options, most useful first. Usefulness 34 of 100, which is how likely a normal product needs this. Also called: school website, primary school website, school or college site, education website, kindergarten website, club website, community group website, association website, community website, community association site, sports club website, residents association website, membership website, football club website, team website, fixtures and results page, church website, mosque website, temple website, islamic website, faith community site, parish website, synagogue website, trade union website, union website, professional body website, staff association website, workers union site, organization website.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If members come back to see what is new, and somebody writes every week: **Club news site** (`club-news`). The newest story is on top, and a line shows where you stopped reading.
 - If the club has several teams that play in a league: **Sports club website with next match** (`next-match-and-last-result`). Each team gets its own next match, result, table and squad, in the same order.
 - If a church, mosque or temple wants regulars and guests to find the right hour: **Church, mosque or temple website** (`next-service-and-first-visit`). The next service is the headline, and a first visit is told step by step.
+- If people come to a union or association because something is wrong: **Trade union website: help at work first** (`help-at-work-first`). The problem is the way in. Joining makes sense once they saw what it does for them.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Church, mosque or temple website | Members and first-time guests | Day and time | I am new, meet me | When a holiday comes | Times, one talk |
 | School life stories | Families who compare | A large picture of the day | The next hour | When children have left | A story or two |
 | Club news site | Members | The newest story | Read on | After two quiet weeks | One story |
+| Trade union website: help at work first | People with a problem at work | What is wrong, six answers | My problem | When the law changes | Little: check the advice |
 
 ## Options
 
@@ -80,6 +82,11 @@ Go through one school day by the clock, for Prep, Year 2 or Year 6, in large pic
 The newest story is on top, large. A line shows where you stopped reading last time. Best for: Clubs and residents’ groups with somebody who likes to write. Avoid when: Fewer than two stories a month: an old date on top looks like a club that is gone.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/club-news.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-and-club-websites/previews/club-news.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-and-club-websites/previews/club-news-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-and-club-websites/club-news.html)
 
+### 10. Trade union website: help at work first (`help-at-work-first`)
+
+The page asks what is wrong at work. Pick it, read what to do today, and join for a fee that follows your pay. Best for: Trade unions, staff and professional associations, and tenants’ or patients’ groups that help with problems. Avoid when: People join for the company of others or for events: start with the next meeting or the price.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/help-at-work-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-and-club-websites/previews/help-at-work-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-and-club-websites/previews/help-at-work-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-and-club-websites/help-at-work-first.html)
+
 ## Pitfalls
 
 - The start page greets parents with a welcome from the principal. They came for the term dates.
@@ -93,9 +100,10 @@ The newest story is on top, large. A line shows where you stopped reading last t
 - Full names or faces of children without consent. Use first names and the year.
 - Scores and tables for small children. Leave both out up to about age 10.
 - A first visit page that says “all welcome” and not which door, how long, or what to wear.
+- A union site that opens with campaigns and the names of its board, while somebody has a meeting with the boss at nine.
 
 ## Often used with it
 
-[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [School forms for parents](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Public timetables](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Article cards, lists and related articles](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Donation pages and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md), [Videos inside a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages.md), [Magazine and membership websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/magazine-and-member-websites.md), [Parent portals and school reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.md)
+[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [School forms for parents](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Public timetables](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Article cards, lists and related articles](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Donation pages and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md), [Videos inside a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md), [Magazine and membership websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/magazine-and-member-websites.md), [Parent portals and school reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=school-and-club-websites. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites.json

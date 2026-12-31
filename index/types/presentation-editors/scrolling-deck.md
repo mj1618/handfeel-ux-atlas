@@ -3,7 +3,7 @@
 
 All slides below each other with the speaker’s words; on a phone they turn into text.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Decks sent after a meeting, read alone, searched or printed, and read on phones.

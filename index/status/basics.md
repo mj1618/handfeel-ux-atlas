@@ -304,8 +304,8 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Age rating label `age-rating` | element | 22 | built | `video-pages` | 1 of 3 | Says for what age content is meant |
 | Slider that draws its effect `curve-slider` | component | 22 | built | `sliders-and-pads` | 2 of 2 | The track itself shows what the value does |
 | Candidate list while typing `ime-candidates` | component | 22 | reviewed | `flick-kana-keyboard` | 0 of 2 | Pick the right characters while typing by sound |
-| Keyboard and input language switcher `keyboard-input-source` | component | 22 | mapped |  | 0 of 4 | Shows which language you type in and changes it, with the keyboard drawn |
-| Laundry care symbols `laundry-care-symbols` | component | 22 | mapped |  | 0 of 6 | Wash, bleach, dry, iron and clean signs with plain meaning |
+| Keyboard and input language switcher `keyboard-input-source` | component | 22 | built | `on-screen-keyboards` | 1 of 4 | Shows which language you type in and changes it, with the keyboard drawn |
+| Laundry care symbols `laundry-care-symbols` | component | 22 | built | `small-marks` | 1 of 7 | Wash, bleach, dry, iron and clean signs with plain meaning |
 | Press ripple `press-ripple` (for show) | element | 22 | mapped |  | 0 of 0 | A ring spreads from where you touched |
 | Stamp or seal `stamp` | element | 22 | built | `page-setup` | 1 of 3 | A large mark on a document: paid, void, approved |
 | Text that slides to show the rest `moving-long-text` | element | 20 | mapped |  | 0 of 2 | Text too long for its space moves past, with a pause |

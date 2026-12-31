@@ -3,7 +3,7 @@
 
 Go back, stop and forward with J, K and L, faster each press, or turn a wheel picture by picture.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors, reviewers and people who write captions: everybody who looks for one exact picture again and again.
@@ -88,3 +88,4 @@ No key caps. Buttons in two full rows, the wheel below them where the thumb is.
 - [Timeline with video and caption tracks](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/timeline-with-tracks.md): Clips and captions are blocks on a time line. Drag, split or delete them.
 - [Type the start and end time](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/start-and-end-times.md): Type when the clip starts and ends, or press "Set to here" while you watch.
 - [Video player with one control row](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/video-controls-bar.md) in Audio and video players: One row over the bottom of the video: play, time line, sound, captions, full screen.
+- Alternative to [Draft picture while editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/draft-quality-while-editing.md): The preview is lighter so that it plays smoothly, says so, and still exports in full quality.

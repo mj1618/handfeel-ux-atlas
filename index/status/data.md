@@ -215,7 +215,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Is it safe for me? `safe-or-not-lookup` | component | 22 | built | `checkers-calculators` | 1 of 5 | Look up a food, plant or product and get safe, limited or avoid, with the reason |
 | Show formulas `show-formulas` | element | 22 | mapped |  | 0 of 0 | Switch a sheet from results to the formulas behind them |
 | Spreadsheet add-in `spreadsheet-add-in` | component | 22 | mapped |  | 0 of 3 | Use a product's data and functions as formulas and commands inside a spreadsheet |
-| Bring a copy up to date with its original `sync-copy-with-original` | component | 22 | mapped |  | 0 of 3 | A copy or fork lags behind its source: see what is new there and take it in |
+| Bring a copy up to date with its original `sync-copy-with-original` | component | 22 | built | `versions-suggestions` | 1 of 3 | A copy or fork lags behind its source: see what is new there and take it in |
 | Ask for a record to be handed to you `ask-for-record-handover` | flow | 21 | mapped |  | 0 of 2 | You find a case somebody else owns and ask for it with a note; the owner hands it over or says no |
 | Invert selection `invert-selection` | element | 21 | mapped |  | 0 of 0 | Swap what is chosen and what is not |
 | Line-up on the pitch `line-up` | component | 21 | mapped |  | 0 of 2 | Players in their places, with ratings |

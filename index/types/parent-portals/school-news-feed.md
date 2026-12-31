@@ -3,7 +3,7 @@
 
 Posts from teachers and the office, with a calendar beside them; each date opens there.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Primary schools, nurseries and clubs, where parents want to see what the class did
@@ -80,3 +80,4 @@ A switch at the top changes between News and Calendar. A date in a post jumps to
 - [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md): See what the people, groups and websites I follow have posted, answer, and know when I am up to date.
 - [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md): See what is on which day, find a gap, and move things.
 - [Parent portal by child](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/parent-portal-by-child.md): A tab per child: what needs your answer on top, then dates, marks and news.
+- Alternative to [Daily report from the carers](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/daily-report-from-the-carers.md): One small child’s day: ate, slept, nappies, a photo with what was learned, and what to bring.

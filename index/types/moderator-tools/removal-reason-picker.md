@@ -3,7 +3,7 @@
 
 Pick a saved reason, change its message, and choose who sees it, before the post goes.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every community with written rules
@@ -77,3 +77,5 @@ A sheet from below: reasons, then who sees it, then the message. The buttons sta
 - [Moderation queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/moderation-queue.md) in Reporting and moderating content: A list of reported posts, each with the reason, the writer’s past, Keep and Remove.
 - [Removal notice with appeal](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/removal-notice-and-appeal.md) in Reporting and moderating content: “Your post was removed”: which words, which rule, who decided, fix it or object.
 - [Warn, suspend or ban a user](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/warn-suspend-ban.md) in Reporting and moderating content: Four steps as cards: what each takes away, for how long, and the message sent.
+- Alternative to [Move posts to another topic (split or merge)](https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools/move-posts-to-another-topic.md): Tick the posts that left the subject, send them to a new or existing topic, and leave a line.
+- Alternative to [Official warning that counts (strikes)](https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools/official-warning-that-counts.md): Name the rule and send a private warning. A bar of three shows how many count and until when.

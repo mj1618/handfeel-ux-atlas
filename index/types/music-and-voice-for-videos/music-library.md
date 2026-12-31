@@ -70,4 +70,4 @@ The film is small and stays at the top with Use this tune; filters and list scro
 ## Also consider
 
 - [Swap the music while the film plays](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-voice-for-videos/swap-music-while-it-plays.md): The film goes round and round. Arrows or a swipe change only the tune under it.
-- [Music libraries and playlists](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries.md): Find music by artist or album and put it into lists of your own.
+- [Music libraries and playlists](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries.md): Find music by artist, by album or by ear, and put it into lists of your own.

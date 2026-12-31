@@ -4,7 +4,7 @@
 Let somebody leave with nothing forgotten.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: leaving process, leaver process, resignation, employee exit, exit process, termination, deprovisioning, last day.
+6 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: leaving process, leaver process, resignation, employee exit, exit process, termination, deprovisioning, last day, exit interview, exit survey, leaver survey, reasons for leaving, why people leave.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,12 +14,14 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people use many apps, and some of them own files or customers: **Access removal list** (`access-removal-list`). It asks who takes over before anything is switched off, and lists what must be done by hand.
 - If accounts has to work out the last payment: **Final pay calculation** (`final-pay-calculation`). The total follows from the last day, and each line shows how it was reached.
 - If the leaver keeps asking what to do and what they get: **Exit page for the employee** (`employee-exit-page`). They see their own few tasks, the pay date and what happens after the last day.
+- If you want to know why people leave, and change something: **Exit interview** (`exit-interview`). It says who reads the answers, and shows reasons only when nobody can be picked out.
 
 ## Compare
 
 | Option | Who uses it | Main question | Leavers on screen | How often | On a phone | Work to build |
 |---|---|---|---|---|---|---|
 | Offboarding checklist | HR and every team | What is still to do? | One | A few times per leaver | Good | Low |
+| Exit interview | The leaver, then HR | Why do people leave? | One, then all as totals | Once per leaver | Good | Medium: totals need a limit |
 | Leavers tracker | HR | Who has something late? | All | Every day or week | Good: a card each | Medium |
 | Access removal list | IT | What can they still open? | One | Once per leaver | Good | High: a link to each app |
 | Final pay calculation | Accounts | How much, and why? | One | Once per leaver | Good | High: rules of each country |
@@ -32,22 +34,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 One list for one leaver: handover, return kit, access off and final pay, each with name and day. Best for: Any company from about ten people, where HR, IT, accounts and the manager share the work. Avoid when: Several people leave every week: start from the tracker and open the list from there.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding/offboarding-checklist.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/offboarding/previews/offboarding-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/offboarding/previews/offboarding-checklist-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/offboarding/offboarding-checklist.html)
 
-### 2. Leavers tracker (`leavers-tracker`)
+### 2. Exit interview (`exit-interview`)
+
+The leaver says why, and sees who will read it. Reasons over all leavers show from five answers on. Best for: Companies where several people leave each year and somebody will act on the reasons. Avoid when: Three people in the company: every total would point at somebody. Talk instead.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding/exit-interview.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/offboarding/previews/exit-interview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/offboarding/previews/exit-interview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/offboarding/exit-interview.html)
+
+### 3. Leavers tracker (`leavers-tracker`)
 
 All leavers down, the four areas across, and only the squares with something late in colour. Best for: HR teams with three or more people leaving at the same time. Avoid when: People leave one by one. Then the checklist is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding/leavers-tracker.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/offboarding/previews/leavers-tracker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/offboarding/previews/leavers-tracker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/offboarding/leavers-tracker.html)
 
-### 3. Access removal list (`access-removal-list`)
+### 4. Access removal list (`access-removal-list`)
 
 Every app a leaver can open: who takes over, what ends by itself and what to do by hand. Best for: IT and small offices with ten or more apps, where people own files, customers or meetings. Avoid when: All access hangs on one sign-in and nobody owns anything.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding/access-removal-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/offboarding/previews/access-removal-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/offboarding/previews/access-removal-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/offboarding/access-removal-list.html)
 
-### 4. Final pay calculation (`final-pay-calculation`)
+### 5. Final pay calculation (`final-pay-calculation`)
 
 Set the last day, leave and notice, and see the last payment add up line by line. Best for: Accounts or HR in a company that runs its own pay. Avoid when: A payroll office does it. Then send them the last day and the unused leave.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding/final-pay-calculation.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/offboarding/previews/final-pay-calculation.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/offboarding/previews/final-pay-calculation-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/offboarding/final-pay-calculation.html)
 
-### 5. Exit page for the employee (`employee-exit-page`)
+### 6. Exit page for the employee (`employee-exit-page`)
 
 The leaver sees the last day, four things to do and what they get, on their own page. Best for: Companies where people work from home or in shifts, and HR answers the same questions each time. Avoid when: Somebody is let go at once: talk to them, and send the facts by letter.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding/employee-exit-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/offboarding/previews/employee-exit-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/offboarding/previews/employee-exit-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/offboarding/employee-exit-page.html)
@@ -63,9 +70,10 @@ The leaver sees the last day, four things to do and what they get, on their own 
 - Taking the price of missing kit from the final pay. In many countries that needs a written agreement.
 - Leave that was asked for and never answered, so unused leave is paid out twice.
 - Cold words. The leaver may read the page: "Give back 3 things", not "Asset recovery".
+- A promise of secrecy in the exit interview that a small team breaks. Set a smallest number of answers, and say it.
 
 ## Often used with it
 
-[HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Pay runs and payslips](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md), [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md), [Asset registers](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Password managers and vaults](https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults.md)
+[HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Pay runs and payslips](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md), [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md), [Asset registers](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [Surveys](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Password managers and vaults](https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=offboarding. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding.json

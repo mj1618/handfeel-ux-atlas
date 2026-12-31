@@ -4,7 +4,7 @@
 Show what is a link, say where it leads, and take people there.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 92 of 100, which is how likely a normal product needs this. Also called: link, hyperlink, text link, anchor, inline link, action link, arrow link, learn more link, standalone link, external link, open in new tab, download link, attachment link, file link, tel link, click to call, mailto, address block, contact links, map link, get directions, social links, social media icons, follow us, visited link.
+7 options, most useful first. Usefulness 92 of 100, which is how likely a normal product needs this. Also called: link, hyperlink, text link, anchor, inline link, action link, arrow link, learn more link, standalone link, external link, open in new tab, download link, attachment link, file link, tel link, click to call, mailto, address block, contact links, map link, get directions, social links, social media icons, follow us, visited link, hidden email address, protected email address, email obfuscation, reveal email, click to show email, anti-spam email link, hide email from bots.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the press saves a file: **Download link** (`download-link`). Type and size are known before the press, so nobody loads 18 MB on a train.
 - If you want to show where else the firm can be followed: **Social links** (`social-links`). People look for a row of icons in the footer or on the contact page.
 - If the press changes something: save, delete, send: **Primary, secondary and quiet buttons** (`buttons/ranked-actions`). A link leads somewhere. What changes data is a button.
+- If an address on a public page is flooded with spam, and a form is not wanted: **Email address shown on a press** (`email-address-hidden-from-robots`). Robots do not press buttons. People press once and have a real address.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | External link | Another site, or new tab | Text, lists of sources | You leave, or get a tab | Low | A new tab nobody expected |
 | Download link | File, type and size | File lists, text, records | A file is saved | Medium | Size or type is missing |
 | Social links | Which network | Footer, contact page, profile | A new tab at the network | Low, on purpose | Dead accounts |
+| Email address shown on a press | Whose address it is | Contact blocks, people, text | The address appears in its place | Medium | Needs a script, one more press |
 
 ## Options
 
@@ -60,6 +62,11 @@ Names the file with its type and size, so you know what you get. Best for: Invoi
 A row of network icons, each with a name, that opens your account there. Best for: Footers, contact pages, profiles of people and firms. Avoid when: The account has been silent for months, or you want people to share this page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links/social-links.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-links/previews/social-links.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-links/previews/social-links-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-links/social-links.html)
 
+### 7. Email address shown on a press (`email-address-hidden-from-robots`)
+
+A button stands where the address belongs. Press it, and the address appears to write to or copy. Best for: Public pages with personal addresses: teams, clubs, small firms, authors. Avoid when: Writing to you is the main thing on the page, or the page is only for people who are signed in: show the address.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links/email-address-hidden-from-robots.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-links/previews/email-address-hidden-from-robots.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-links/previews/email-address-hidden-from-robots-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-links/email-address-hidden-from-robots.html)
+
 ## Pitfalls
 
 - "Click here", "read more" and "learn more": read alone in a list of links they say nothing
@@ -72,6 +79,7 @@ A row of network icons, each with a name, that opens your account there. Best fo
 - A phone number as a picture or without a link: nobody can copy or press it
 - A PDF behind an ordinary link, with no warning
 - Links of 14 px close together on a phone
+- An email address protected in the link but written out beside it: robots read the text too
 
 ## Often used with it
 

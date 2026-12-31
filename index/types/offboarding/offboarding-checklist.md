@@ -3,7 +3,7 @@
 
 One list for one leaver: handover, return kit, access off and final pay, each with name and day.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any company from about ten people, where HR, IT, accounts and the manager share the work.

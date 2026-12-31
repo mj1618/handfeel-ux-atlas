@@ -3,7 +3,7 @@
 
 Press the number to call, the email to write, or get directions. Copy is beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Contact pages, footers, customers, suppliers, bookings with a place
@@ -83,3 +83,4 @@ The same block, each link at least 44 px high. If calling is what most people wa
 - [Contact channels grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
 - [Contact and opening hours footer](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers/contact-and-hours.md) in Footers: Open now or closed, a number to call, this week's hours and a map on every page.
 - [Inline text link](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links/link-in-a-sentence.md): Underlined words inside a sentence that say where they lead.
+- Alternative to [Email address shown on a press](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links/email-address-hidden-from-robots.md): A button stands where the address belongs. Press it, and the address appears to write to or copy.

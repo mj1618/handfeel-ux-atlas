@@ -4,7 +4,7 @@
 Record yourself or a talk on camera so that little has to be repaired afterwards.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 32 of 100, which is how likely a normal product needs this. Also called: video recorder, webcam recording, record yourself, teleprompter, autocue, scrolling script, prompter, voice scroll, multicam recording, multi-device recording, phone as extra camera, async video, video message, retakes, record in clips.
+6 options, most useful first. Usefulness 32 of 100, which is how likely a normal product needs this. Also called: video recorder, webcam recording, record yourself, teleprompter, autocue, scrolling script, prompter, voice scroll, multicam recording, multi-device recording, phone as extra camera, async video, video message, retakes, record in clips, duet, duet recording, lip-sync, lip sync video, reaction video, react video, split-screen recording, record along with a video, green screen duet.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the text runs on teleprompter glass, or it is loud: **Teleprompter** (`teleprompter`). A fixed speed needs no microphone, and Mirror flips the letters.
 - If the video is longer than a minute, or will be updated later: **Record scene by scene** (`record-scene-by-scene`). Only the scene that went wrong is recorded again.
 - If viewers must see hands, a product or a second face: **Multi-camera recorder** (`multi-camera-recorder`). Phones become extra cameras and the films arrive lined up.
+- If people answer, practise or act along with a clip that exists already: **Record beside another clip (duet)** (`beside-another-clip`). Both run from the same moment, and each sound can be set by itself afterwards.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Teleprompter that follows your voice | Say it again, it waits | Whole text, follows | You | Script, microphone | Add what was left out |
 | Teleprompter | Pause, one sentence back | Whole text, rolls | The speed you set | Script, speed, size | Cut the slips |
 | Multi-camera recorder | Cut to another camera | None | You | Join each phone | Choose the angles |
+| Record beside another clip (duet) | Start over with the clip | Words of the clip | The other clip | Choose a clip and layout | Set the two sounds |
 
 ## Options
 
@@ -52,6 +54,11 @@ Your script rolls past at a speed you set while the camera records you. Best for
 Phones join by QR code and film together with your screen and webcam, all in step. Best for: Product demos, lessons and interviews that need a second angle, without buying cameras. Avoid when: One face to the camera is enough: more films mean more to upload, store and cut.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording/multi-camera-recorder.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-recording/previews/multi-camera-recorder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-recording/previews/multi-camera-recorder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-recording/multi-camera-recorder.html)
 
+### 6. Record beside another clip (duet) (`beside-another-clip`)
+
+Another clip plays while you record, beside, above or behind you, in step from the first second. Best for: Practising calls and languages with a model, reactions, answers to a question on video, singing or acting along. Avoid when: The other person can be there at the same time: record the call. Or the clip only has to be mentioned: link to it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording/beside-another-clip.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-recording/previews/beside-another-clip.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-recording/previews/beside-another-clip-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-recording/beside-another-clip.html)
+
 ## Pitfalls
 
 - Text far from the lens: viewers see the eyes move. Keep it in a narrow column right under the camera
@@ -60,6 +67,8 @@ Phones join by QR code and film together with your screen and webcam, all in ste
 - A running time that is read out by screen readers each second
 - Uploads that fail because a phone went to sleep. Say which device has to stay open, and keep the film on it until it has arrived
 - Hiding that a voice prompter sends sound to a server
+- Recording beside a clip through loudspeakers: the other voice lands in your microphone. Ask for headphones before the start
+- Using somebody’s clip without asking. Let its owner decide, and keep the name on the result
 
 ## Often used with it
 

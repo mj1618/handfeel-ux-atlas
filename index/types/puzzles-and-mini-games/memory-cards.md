@@ -3,7 +3,7 @@
 
 Cards lie face down. Turn two at a time and find the pairs in as few turns as you can.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Children, campaigns, teaching words or products, a break anybody understands
@@ -72,3 +72,5 @@ Rebuild it with the product's own components. Not tested yet.
 
 - [Block puzzle](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/block-puzzle.md): Drag three pieces onto the board. Full rows and columns vanish. No clock.
 - [Quiz and campaign pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages.md): Take part in something short and leave with a result, a prize or something to pass on.
+- Alternative to [Colouring page by number](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/colour-by-number.md): Choose a number and its areas light up. Press or paint them until the picture is done.
+- Alternative to [Dice roller and coin toss](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/dice-and-coin-toss.md): Pick dice or type 2d6+3 and throw. Each die, the sum and the last throws stay in sight.

@@ -79,6 +79,7 @@ The question starts at the top, answers are full-width rows, Back and Skip stay 
 - kiosk: Large buttons, no text questions, and back to the start after a minute without a press.
 - home: Asked aloud, one by one, with the number of questions said first.
 - Equivalent to [Sensitive personal questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/sensitive-question.md): Gender, background or health, each with its reason, own words and “Prefer not to say”.
+- Equivalent to [Exit interview](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding/exit-interview.md) in Offboarding: The leaver says why, and sees who will read it. Reasons over all leavers show from five answers on.
 
 ## Also consider
 
@@ -86,4 +87,3 @@ The question starts at the top, answers are full-width rows, Back and Skip stay 
 - [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
 - [One page in sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/one-page-in-sections.md): All questions on one page in groups, with the time it takes and how many are left.
 - Alternative to [Questionnaire, one question per screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/questionnaire-one-by-one.md) in Patient records and visit notes: One question, four large answers, then the score and what it means.
-- Alternative to [Answer by video or voice](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/answer-by-video-or-voice.md): Record yourself answering, watch or hear it, then send the clip. Writing is offered as well.

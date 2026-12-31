@@ -3,7 +3,7 @@
 
 Type your own words in one font and see them in every size, every weight and on a page.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Font shops, brand settings and design tools, before a font is bought or set for everything
@@ -83,3 +83,4 @@ Controls in two columns, the line at 44 px and on several lines. Sizes first, th
 - [Font browser with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers/font-browser.md): Your own words in every font. Narrow the list by kind or show only your favourites.
 - [Font dialog with fonts from this computer](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers/font-dialog.md): Family, style and size side by side, with a sample. It can add the fonts of this computer.
 - [Similar fonts and missing font](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers/similar-fonts.md): Start from a font you know or miss. See the closest ones and how much wider the text gets.
+- Alternative to [Variable font sliders](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers/variable-font-sliders.md): One font with a slider each for weight, width and slant. The sample changes while you drag.

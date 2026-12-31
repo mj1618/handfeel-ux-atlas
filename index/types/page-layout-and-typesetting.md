@@ -4,7 +4,7 @@
 Set the text and pictures of a book, magazine or leaflet so that it reads and prints well.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: desktop publishing, DTP, page layout editor, spread view, facing pages, text frames, linked text frames, threaded text, overset text, page templates, book formatting, typesetting, paragraph panel, justification, hyphenation, drop cap, OpenType features, ligatures, stylistic sets, glyph alternates, old-style figures.
+7 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: desktop publishing, DTP, page layout editor, spread view, facing pages, text frames, linked text frames, threaded text, overset text, page templates, book formatting, typesetting, paragraph panel, justification, hyphenation, drop cap, OpenType features, ligatures, stylistic sets, glyph alternates, old-style figures, pages panel, page thumbnails, master pages, master page editor, parent pages, base pages, template page, running header, automatic page numbers.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If justified columns, indents and hyphens have to be exact: **Paragraph panel with hyphenation** (`paragraph-panel`). All values of one paragraph are in one place, and loose lines can be seen.
 - If a price list, a table or a long text needs other figures or joined letters: **OpenType features panel** (`opentype-feature-panel`). One switch changes every place in the text, and shows how many places that is.
 - If a logo, a cover or a headline needs one special letter: **Glyph alternates on a letter** (`letter-alternates-popup`). You press the letter and see its other forms. No feature name has to be known.
+- If a document has many pages that share a page number, a top line or a background: **Pages panel with master pages** (`pages-panel-with-masters`). The shared parts are changed once on a base page, and all pages that use it follow.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Page layout editor with linked text frames | Frames on a spread | Full | Yes, some hours | Red plus, you say where next | One page, small corrections |
 | Page layout templates | One page at a time | Six or more layouts | No | Moves to a new page | Good |
 | Paragraph panel with hyphenation | Chosen paragraphs | Every value | Some terms | Not its job | Works, panel over half the screen |
+| Pages panel with master pages | Many pages and shared parts | Order, base, own changes | Little, one idea to learn | Not its job | Good: panel first, then page |
 | Automatic book layout | The whole book at once | Style, size, text size | No | Never: pages are added | Good for reading and choosing |
 | OpenType features panel | A whole block of text | What the font offers | Little, samples explain | Not its job | Works, panel over half the screen |
 | Glyph alternates on a letter | One letter | What the font offers | No | Not its job | Good, large letters |
@@ -44,17 +46,22 @@ Small pictures of ready pages at the side. Press one, and your words and picture
 One panel for the chosen paragraph: alignment, indents, spacing, drop cap and hyphens. Best for: Layout programs, book tools and design tools where text is set in columns. Avoid when: People write letters and notes. A short spacing menu is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting/paragraph-panel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-layout-and-typesetting/previews/paragraph-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-layout-and-typesetting/previews/paragraph-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-layout-and-typesetting/paragraph-panel.html)
 
-### 4. Automatic book layout (`automatic-book-layout`)
+### 4. Pages panel with master pages (`pages-panel-with-masters`)
+
+All pages as small pictures. Change a base page once, and every page that uses it follows. Best for: Booklets, magazines, reports and manuals from about eight pages, in any layout program. Avoid when: One page or a single spread, or a book that sets itself from start to end.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting/pages-panel-with-masters.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-layout-and-typesetting/previews/pages-panel-with-masters.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-layout-and-typesetting/previews/pages-panel-with-masters-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-layout-and-typesetting/pages-panel-with-masters.html)
+
+### 5. Automatic book layout (`automatic-book-layout`)
 
 Choose a book style and page size. The program sets every page, page numbers and contents. Best for: Novels, handbooks, theses and course books: long text with chapters. Avoid when: Pictures and text have to be placed page by page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting/automatic-book-layout.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-layout-and-typesetting/previews/automatic-book-layout.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-layout-and-typesetting/previews/automatic-book-layout-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-layout-and-typesetting/automatic-book-layout.html)
 
-### 5. OpenType features panel (`opentype-feature-panel`)
+### 6. OpenType features panel (`opentype-feature-panel`)
 
 A list of switches for letter forms and figures. Each shows a word from your own text. Best for: Text and price lists in a font with many features, set by somebody who cares about details. Avoid when: Only one letter of a headline should change.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting/opentype-feature-panel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-layout-and-typesetting/previews/opentype-feature-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-layout-and-typesetting/previews/opentype-feature-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-layout-and-typesetting/opentype-feature-panel.html)
 
-### 6. Glyph alternates on a letter (`letter-alternates-popup`)
+### 7. Glyph alternates on a letter (`letter-alternates-popup`)
 
 Press a letter of the headline and choose another form of it from a small window. Best for: Covers, posters, logos and invitations with a few large words. Avoid when: Long text. Use a switch for the whole text there.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting/letter-alternates-popup.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-layout-and-typesetting/previews/letter-alternates-popup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-layout-and-typesetting/previews/letter-alternates-popup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-layout-and-typesetting/letter-alternates-popup.html)
@@ -70,9 +77,10 @@ Press a letter of the headline and choose another form of it from a small window
 - Features the font does not have are offered and do nothing. Leave them out and say which are missing.
 - A single line of a paragraph alone at the top or bottom of a page.
 - Small handles that grow and shrink with the zoom. Keep them the same size on screen.
+- A page that quietly stops following its base. Mark what was changed on the page, and offer the way back.
 
 ## Often used with it
 
-[Magazine and membership websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/magazine-and-member-websites.md), [Font pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md), [Page setup and print layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.md), [Rulers, guides, snapping and exact sizes](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides.md), [Paragraph and list formatting](https://mj1618.github.io/handfeel-ux-atlas/index/types/paragraph-formatting.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Export in many sizes and formats](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md), [Design tokens, shared styles and components](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-tokens-and-styles.md), [Linked files of a project](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files.md)
+[Magazine and membership websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/magazine-and-member-websites.md), [Font pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md), [Page setup and print layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.md), [Rulers, guides, snapping and exact sizes](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides.md), [Paragraph and list formatting](https://mj1618.github.io/handfeel-ux-atlas/index/types/paragraph-formatting.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Export in many sizes and formats](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md), [Design tokens, shared styles and components](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-tokens-and-styles.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Linked files of a project](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=page-layout-and-typesetting. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting.json

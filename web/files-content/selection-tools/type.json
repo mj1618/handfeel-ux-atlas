@@ -4,7 +4,7 @@
  "section": "files-content",
  "usefulness": 26,
  "job": "Pick out exactly the part of a picture, or the shapes in a drawing, that you want to change.",
- "summary": "Marquee, lasso, magnetic lasso and magic wand for photos; select same and isolation mode for drawings.",
+ "summary": "Marquee, lassos and magic wand for photos, refining the edge; select same and isolation mode for drawings.",
  "aka": [
   "selection tools",
   "selection tools for pixels",
@@ -28,7 +28,15 @@
   "local view",
   "focus on group",
   "marching ants",
-  "select by colour"
+  "select by colour",
+  "refine edge",
+  "select and mask",
+  "edge brush",
+  "feather",
+  "matting",
+  "hair selection",
+  "cut out hair",
+  "decontaminate colours"
  ],
  "tags": [
   "selection",
@@ -36,7 +44,8 @@
   "vector",
   "canvas",
   "colour",
-  "groups"
+  "groups",
+  "cut out"
  ],
  "decide": [
   {
@@ -73,6 +82,11 @@
    "if": "The shapes were coloured by eye, or came from different files",
    "use": "select-similar",
    "because": "It takes near matches too, and shows where the next ones begin."
+  },
+  {
+   "if": "The selection is right, but its edge is hard, or hair and fur are missing",
+   "use": "refine-the-edge",
+   "because": "A brush finds the hair, and black, white and mask show what is still wrong."
   }
  ],
  "compare": {
@@ -140,6 +154,14 @@
     "Short",
     "Good, panel below",
     "Medium: measuring colours"
+   ],
+   "refine-the-edge": [
+    "A selection of pixels",
+    "A brush along the edge",
+    "Highest, down to single hairs",
+    "Two or three tries",
+    "Good, ring under the finger",
+    "High: judging every pixel"
    ]
   }
  },
@@ -161,7 +183,8 @@
   "A lasso that never says how to finish. Mark the first point when the pointer comes near, and close on Enter too.",
   "Isolation without a visible way out. People think the program is broken when nothing else can be clicked.",
   "Select same that also takes hidden or locked things without a word. Count only what can be seen, or say so.",
-  "A moving dashed line that cannot be stopped. Hold it still when the system asks for less motion."
+  "A moving dashed line that cannot be stopped. Hold it still when the system asks for less motion.",
+  "Judging a cut-out only on its old background. Look at it on black and on white: a rim shows on one of them."
  ],
  "usedIn": [
   "image-editors",
@@ -175,7 +198,8 @@
   "shape-editing",
   "toolbars",
   "colour-pickers",
-  "number-fields"
+  "number-fields",
+  "image-editors"
  ],
  "sources": [
   {
@@ -310,6 +334,22 @@
    "product": "Blender",
    "publisher": "Blender Foundation",
    "howUsed": "Showing only the selected objects. The stricter form: the rest is hidden, not faded.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Refining selections with Affinity 2.6",
+   "url": "https://chriswright.photography/refining-selections-with-affinity-2-6/",
+   "publisher": "Chris Wright Photography",
+   "howUsed": "Views on black, on white and as a mask, a brush for hair beside Add and Take away, the sliders for the whole edge, and what the result is kept as.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Feather",
+   "url": "https://docs.gimp.org/3.0/en/gimp-selection-feather.html",
+   "publisher": "GIMP documentation",
+   "howUsed": "What softening the edge of a selection does.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1007,6 +1047,112 @@
     "default",
     "closed",
     "empty"
+   ]
+  },
+  {
+   "id": "refine-the-edge",
+   "name": "Refine the edge of a selection",
+   "usefulness": 24,
+   "idea": "Brush over hair and fur to find each strand, soften or move the edge, and check it on black or white.",
+   "bestFor": "People, animals, plants and fabric that are cut out and put on another background.",
+   "avoidWhen": "The part has a clean, hard edge: the lasso or the wand is enough. Or only a rough area is needed.",
+   "tradeoffs": {
+    "gains": [
+     "Hair stays hair, with nothing of the old background in it",
+     "Mistakes show at once on black, on white or as a mask",
+     "The first selection may be rough"
+    ],
+    "costs": [
+     "Takes a computer that can tell hair from background",
+     "Weak where hair and background have the same colour"
+    ]
+   },
+   "seenIn": [
+    "Photoshop",
+    "Affinity",
+    "GIMP"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Bar on top: name, Undo, Redo and Keep as",
+     "The picture, with the brush as a ring in its true size",
+     "What it is seen on: Photo, Black, White, Mask",
+     "Brush: Hair, Add or Take away, its size, and Find hair all around",
+     "Whole edge: Soften, Move in or out, and Clean the colour of the edge"
+    ],
+    "flow": [
+     "Select roughly with any tool, then open this",
+     "Look at it on black: a pale rim or a hard edge shows at once",
+     "Paint along the hair, or press Find hair all around",
+     "Move the edge in by a pixel or two when a rim is left",
+     "Change to white and to the mask to check",
+     "Keep it as a selection, as a mask or as a new picture"
+    ],
+    "behaviour": [
+     "Hair: inside the brush each pixel is judged anew, from fully in to fully out. Painting twice does no harm",
+     "Add and Take away change the plain selection and forget hair found there",
+     "Soften and Move act on the plain edge only; hair that was found stays as it is",
+     "Soften spreads the edge over some pixels, Move shifts it, both from the first selection, so nothing adds up",
+     "Clean the colour gives half-seen pixels the colour of the hair and not of the wall",
+     "Photo view shades what is not selected",
+     "Every stroke and every slider is one step of undo",
+     "Keep as mask leaves the photo whole, so the edge can be changed later"
+    ],
+    "states": [
+     "Default: on black, hair found on the left half only",
+     "Hair found all around",
+     "On white",
+     "As a mask: white is in, black is out",
+     "On the photo: the rest shaded, edge still plain",
+     "Soft edge: softened and moved in"
+    ],
+    "keyboard": [
+     "Arrow keys: move the brush, with Shift faster",
+     "Space: paint",
+     "[ and ]: smaller or larger brush",
+     "1 to 4: Photo, Black, White, Mask",
+     "Mod+Z and Mod+Shift+Z: undo and redo"
+    ],
+    "phone": "The picture on top, all tools below it in one column. The ring shows while the finger is down.",
+    "a11y": [
+     "The picture takes the focus and has a description of its keys",
+     "What it is seen on and what the brush does are groups of pressed buttons",
+     "Finding hair all around is read out when done"
+    ],
+    "copy": [
+     "“Move 3 px in”, not “Contract”",
+     "“Clean the colour of the edge”, not “Decontaminate”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "One finger paints, two fingers move the picture, tools in a sheet"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "A panel beside the picture, opened from any selection tool"
+    }
+   ],
+   "alternatives": [
+    "selection-tools/magic-wand",
+    "selection-tools/lasso"
+   ],
+   "states": [
+    "default",
+    "hair-found",
+    "on-white",
+    "as-a-mask",
+    "on-the-photo",
+    "soft-edge"
+   ],
+   "height": 720,
+   "width": "container",
+   "apps": [
+    "any"
    ]
   }
  ],

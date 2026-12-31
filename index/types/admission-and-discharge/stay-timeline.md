@@ -3,7 +3,7 @@
 
 The stay as one line: each ward and bed with its time. Move, discharge or correct it there.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Looking into one patient’s stay, late entries and corrections, bills by the day
@@ -78,3 +78,4 @@ The line stands upright: one row for each place with its time at the right. Deta
 
 - [Ward list with admit, transfer, discharge](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/ward-admissions-list.md): Patients coming in on the left, beds on the right. Each has Admit, Transfer or Discharge.
 - [Ward view with a card per bed](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/ward-view.md) in Ward, bed and theatre boards: One card for each bed with the next thing to do. Press Done and the next one appears.
+- Alternative to [Care pathway, day by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/expected-care-by-day.md): What usually happens on each day of this illness. Tick what went as expected, give a reason for what did not.

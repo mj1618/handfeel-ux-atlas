@@ -3,7 +3,7 @@
 
 Design one card and tie its parts to fields. Every product, article or person gets the same card.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lists that come from data: products, articles, team members, courses, rooms. Ten or ten thousand records.
@@ -81,3 +81,4 @@ Two tabs, Cards, and Parts and list. A press on a part of the card opens its set
 - [Section-based page builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/section-builder.md): Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
 - [Shared block](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/shared-block.md): One block stands on many pages. Change it once and it changes everywhere, or detach it on one page.
 - [Print template editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/template-editor.md) in Printed documents and PDFs: Switch, rename and widen the parts of your invoice while it is checked on your longest and emptiest real ones.
+- Alternative to [Front page with places by importance](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/front-page-slots.md): Drag stories into large and small places, pin one until an hour, and let a rule fill the rest.

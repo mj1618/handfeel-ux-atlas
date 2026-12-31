@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deposit and deductions at the end of a lease</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, dl, dd { margin: 0; } ul { padding: 0; list-style: none; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-8); } h1 { font-size: 22px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; } .hdr { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; }
+.sum { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 40px; } .sum div { display: grid; gap: 4px; } .sum dt { font-size: 15px; color: var(--text-muted); order: 2; } .sum dd { font-size: 28px; font-weight: 600; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; } .sum .is-main { margin-right: auto; } .sum .is-main dd { font-size: 64px; letter-spacing: -.045em; } .sum .is-main dt { font-size: 18px; color: var(--text); }
+.hd { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line-press); } .hd h2 { font-size: 16px; font-weight: 600; }
+.x { display: grid; grid-template-columns: 296px minmax(0, 1fr) auto; gap: 8px 24px; padding: 20px 0; border-bottom: 1px solid var(--line); align-items: start; } .x h3 { font-size: 18px; font-weight: 600; } .x .amt { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; } .x p { font-size: 15px; line-height: 1.45; } .x .tx { display: grid; gap: 6px; justify-items: start; } .x .acts { margin-top: 4px; }
+.ph { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; border: 0; background: none; padding: 0; color: inherit; font: inherit; font-size: 13px; text-align: left; cursor: pointer; border-radius: 8px; } .ph { align-items: start; } .ph span { display: grid; gap: 4px; align-content: start; min-width: 0; } .ph svg.pic, .big2 svg.pic { width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; display: block; background: var(--surface-2); } .ph .none { width: 100%; box-sizing: border-box; aspect-ratio: 4 / 3; border: 2px dashed var(--bad); border-radius: 8px; display: grid; align-content: center; justify-items: center; color: var(--bad); font-weight: 600; text-align: center; padding: 4px; }
+.pic .w { fill: color-mix(in oklab, var(--text) 9%, var(--surface)); } .pic .t { fill: oklch(from var(--c4) .8 .05 h); } .pic .t2 { fill: oklch(from var(--c4) .66 .06 h); } .pic .k { fill: color-mix(in oklab, var(--text) 78%, var(--surface)); } .pic .g { fill: color-mix(in oklab, var(--text) 32%, var(--surface)); } .pic .l { fill: none; stroke: color-mix(in oklab, var(--text) 45%, var(--surface)); stroke-width: 3; stroke-linecap: round; } .pic .s { fill: oklch(from var(--c2) .38 .06 h); } .pic .p { fill: var(--surface); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; } .big2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .big2 figure { margin: 0; } .big2 figcaption { margin-top: 6px; font-size: 14px; } .say { padding: 10px 14px; border-radius: var(--r-lg); background: var(--surface-2); max-width: 520px; }
+.pk { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .pk button { display: grid; gap: 4px; padding: 3px; border: 2px solid transparent; border-radius: 11px; background: none; color: inherit; font: inherit; font-size: 13px; line-height: 1.2; cursor: pointer; } .pk svg { width: 100%; aspect-ratio: 4 / 3; border-radius: 7px; display: block; } .pk [aria-pressed=true] { border-color: var(--accent); }
+.bot { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; } .bot p { flex: 1 1 300px; font-size: 15px; line-height: 1.45; } .wear { font-size: 15px; padding-top: 14px; }
+@media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); gap: var(--sp-6); } .sum { gap: 16px 28px; } .sum .is-main { flex-basis: 100%; } .sum .is-main dd { font-size: 54px; } .sum dd { font-size: 22px; } .x { grid-template-columns: minmax(0, 1fr) auto; } .x .ph { grid-column: 1 / -1; } .bot .ui-btn { width: 100%; } }
+@media (max-width: 480px) { .big2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<dialog class="ui-dialog ui-dialog--lg" id="look"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="lt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body big2" id="lb"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="edit" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="et"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="ef" novalidate><div class="ui-dialog__body ui-stack">
+    <div class="ui-field"><label class="ui-label" for="wh">What has to be paid for</label><input class="ui-input" id="wh" autocomplete="off" autofocus placeholder="For example: broken blind in the bedroom"></div>
+    <div class="ui-field" style="max-width:180px"><label class="ui-label" for="co">Cost</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="co" inputmode="decimal"></div></div>
+    <div class="ui-field"><span class="ui-label" id="bl">Photo from the day they moved in</span><div id="before" class="pk" role="group" aria-labelledby="bl"></div></div>
+    <label class="ui-drop ui-drop--sm" id="drop"><i data-ui-icon="upload"></i><b id="dn">Add a photo of today</b><input type="file" accept="image/*" aria-label="Add a photo of today"></label>
+    <p class="ui-error" id="ee" hidden></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" type="button" id="rm">Remove</button><button class="ui-btn ui-btn--primary" id="sv">Save</button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id), E = ui.escape, money = (n) => ui.money(n).replace(/\.00$/, ''), HELD = 2460;
+const svg = (d) => `<svg class="pic" viewBox="0 0 160 120" aria-hidden="true">${d}</svg>`;
+const top0 = '<path class="w" d="M0 0h160v52H0z"/><path class="t" d="M0 52h160v42H0z"/><path class="t2" d="M0 94h160v26H0z"/><path class="l" d="M52 94v26M108 94v26"/><path class="g" d="M116 26h22v28h-22zM122 18h10v8h-10z"/>';
+const oven = '<path class="g" d="M20 8h120v112H20z"/><path class="p" d="M32 36h96v64H32z"/><path class="l" d="M36 58h88M36 78h88M44 22h30"/><circle class="k" cx="100" cy="22" r="5"/><circle class="k" cx="118" cy="22" r="5"/>';
+const hook = '<path class="w" d="M0 0h160v120H0z"/><path class="t2" d="M22 26h116v14H22z"/><path class="l" d="M50 40v10M80 40v10M110 40v10"/>', key = (x) => `<path class="k" d="M${x - 9} 58a9 9 0 1 1 18 0 9 9 0 0 1-6 8.500v32h-6v-32a9 9 0 0 1-6-8.500zM${x + 3} 84h8v5h-8zM${x + 3} 92h6v5h-6z"/>`;
+const PIC = { top: [svg(top0), svg(`${top0}<ellipse class="s" cx="64" cy="70" rx="21" ry="9"/><ellipse class="t2" cx="64" cy="70" rx="9" ry="3.500"/>`)], oven: [svg(oven), svg(`${oven}<path class="s" d="M34 86c12-8 20 4 32-2s14-10 28-4 18-2 32 2v18H34zM52 54h16v6H52zM88 74h22v6H88z"/>`)], key: [svg(hook + key(50) + key(80) + key(110)), svg(hook + key(50) + key(110))], none: [svg(`<path class="w" d="M0 0h160v120H0z"/><path class="g" d="M48 16h64v74H48z"/><path class="l" d="M48 32h64M48 46h64M48 60h64M48 74h64"/>`), svg(`<path class="w" d="M0 0h160v120H0z"/><path class="g" d="M48 16h64v40l-24 12-40-8z"/><path class="l" d="M48 32h64M48 46h64M60 76l40-14"/>`)] };
+const seed = () => [{ id: 1, pic: 'top', name: 'Burn mark on the worktop', note: 'One board replaced, Loomis Joinery', cost: 180, after: 1 }, { id: 2, pic: 'oven', name: 'Oven not cleaned', note: 'Two hours, Brightside', cost: 145, after: 1 }, { id: 3, pic: 'key', name: 'Key to the bike room missing', note: 'One new key', cost: 35, after: 1 }];
+const WORDS = { top: 'worktop', oven: 'oven', key: 'keys', none: 'window' };
+let X, st, cur, nid, photo, pick;
+const off = () => X.reduce((s, x) => s + x.cost, 0), left = () => HELD - off(), miss = () => X.filter((x) => !x.after), open = () => X.filter((x) => x.says && !x.ok);
+function row(x) {
+  const talk = st !== 'draft';
+  return `<li class="x" id="x${x.id}"><button class="ph" data-look="${x.id}" aria-label="${E(x.name)}: compare the photos"><span>${PIC[x.pic][0]}Before, 6 Jan 2025</span><span>${x.after ? `${PIC[x.pic][1]}After, 20 Dec 2026` : `<span class="none">${ui.icon('image')}Photo missing</span>`}</span></button>
+  <div class="tx"><h3>${E(x.name)}</h3>${x.note ? `<p class="ui-muted">${E(x.note)}</p>` : ''}${x.says && !x.ok ? `<p class="say"><b style="font-weight:600">Leah does not agree:</b> ${x.says}</p>` : talk ? `<p class="ui-muted">${x.ok ? 'Settled' : st === 'sent' ? 'Leah and Tom have not answered yet' : 'Leah and Tom agree'}</p>` : ''}
+  <div class="acts">${talk ? x.says && !x.ok ? `<button class="ui-btn ui-btn--sm" data-half="${x.id}">Offer half, ${money(x.cost / 2)}</button><button class="ui-btn ui-btn--sm" data-drop="${x.id}">Drop it</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-keep="${x.id}">Keep it and explain</button>` : '' : `${x.after ? '' : `<button class="ui-btn ui-btn--sm" data-edit="${x.id}">Add the photo</button>`}<button class="ui-btn ui-btn--sm" data-edit="${x.id}" aria-label="Change: ${E(x.name)}">Change</button>`}</div></div><span class="amt">−${money(x.cost)}</span></li>`;
+}
+function draw() {
+  const l = left(), o = open(), m = miss(), paid = st === 'paid';
+  $('app').innerHTML = `<div class="hdr"><h1 tabindex="-1" id="h" style="outline:0">Deposit for 302 Kestrel Court</h1><p class="ui-muted">Leah and Tom Brandt, moved out on 20 December</p></div>
+  <dl class="sum"><div class="is-main"><dd>${money(Math.max(0, l))}</dd><dt>${paid ? 'went back on 28 December' : l < 0 ? 'goes back. The deposit does not cover it all' : 'goes back by 3 January, in 6 days'}</dt></div><div><dd>${money(HELD)}</dd><dt>held since 6 Jan 2025</dt></div><div><dd>${off() ? '−' : ''}${money(off())}</dd><dt>${X.length === 1 ? '1 deduction' : `${X.length} deductions`}</dt></div>${l < 0 ? `<div><dd style="color:var(--bad)">${money(-l)}</dd><dt>still owed to you</dt></div>` : ''}</dl>
+  <section><div class="hd"><h2>What you keep, and why</h2>${st === 'draft' ? '<button class="ui-btn ui-btn--sm" id="add"><i data-ui-icon="plus sm"></i>Add a deduction</button>' : ''}</div>${X.length ? `<ul>${X.map(row).join('')}</ul>` : '<p style="padding:20px 0;font-size:16px;border-bottom:1px solid var(--line)">Nothing. The whole deposit goes back.</p>'}<p class="wear"><b style="font-weight:600">Not taken off:</b> <span class="ui-muted">faded paint in the living room, worn carpet at the door. That is ordinary wear.</span></p></section>
+  <div class="bot">${st === 'draft' ? `<p class="ui-muted">${m.length ? `<b style="color:var(--bad);font-weight:600">${E(m[0].name)} has no photo of today.</b> Without one you cannot show what changed.` : X.length ? 'They see the same photos and sums and can answer each line.' : 'They get a message with the sum and the day.'}</p><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">${X.length ? 'Send to Leah and Tom' : `Pay back ${money(HELD)}`}</button>`
+    : paid ? `<p>Paid to the account ending 4471. Leah and Tom have the list with all photos.</p><button class="ui-btn ui-btn--lg" id="pr">${ui.icon('printer')}Print the statement</button>`
+    : st === 'sent' ? `<p class="ui-muted">Sent today. If they do not answer until 2 January, you pay back ${money(l)}.</p><button class="ui-btn ui-btn--lg" id="tb">Take it back</button>`
+    : `<p class="ui-muted">${o.length ? `Nobody argues about ${money(l)}. Pay it now and settle the ${E(o[0].name.toLowerCase().replace(' not cleaned', ''))} later.` : 'Everything is settled.'}</p><button class="ui-btn ui-btn--primary ui-btn--lg" id="pay">Pay back ${money(l)}</button>`}</div>
+  <p class="ui-small ui-muted">Example data. What you may keep, and how many days you have, is set by the law where the home is.</p>`;
+}
+const at = (id) => X.find((x) => x.id === +id), first = () => $('app').querySelector('.bot .ui-btn') || $('h');
+$('app').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.look) { const x = at(d.look); $('lt').textContent = x.name; $('lb').innerHTML = `<figure>${PIC[x.pic][0]}<figcaption>Moved in, 6 January 2025. In the report both sides signed.</figcaption></figure><figure>${x.after ? PIC[x.pic][1] : '<span class="none ui-muted">No photo of today yet</span>'}<figcaption>${x.after ? 'Moved out, 20 December 2026, 2:15 pm' : 'Moved out'}</figcaption></figure>`; ui.open('look'); }
+  if (d.edit) edit(at(d.edit)); if (b.id === 'add') edit();
+  if (d.half || d.drop || d.keep) { const x = at(d.half || d.drop || d.keep), was = { ...x }, i = X.indexOf(x); if (d.half) { x.cost /= 2; x.ok = 1; } if (d.keep) { x.ok = 1; x.note += '. Photo from 20 December sent again'; } if (d.drop) X.splice(i, 1); draw(); first().focus({ preventScroll: true }); ui.toast(d.drop ? `${x.name} dropped` : d.half ? `Half offered: ${money(x.cost)}` : 'Kept. Leah gets the photo again', { action: 'Undo', onAction() { if (d.drop) X.splice(i, 0, x); else Object.keys(x).forEach((k) => delete x[k]); Object.assign(x, was); draw(); } }); }
+  if (b.id === 'go') { if (miss().length) { const q = $('app').querySelector(`[data-edit="${miss()[0].id}"]`); q.scrollIntoView({ block: 'center' }); q.focus(); ui.toast('One photo is missing', { kind: 'bad' }); return; } st = X.length ? 'sent' : 'paid'; draw(); $('h').focus(); scrollTo(0, 0); ui.toast(X.length ? 'Leah and Tom have the list' : 'Paid back'); }
+  if (b.id === 'tb') { st = 'draft'; draw(); $('go').focus(); } if (b.id === 'pay') { ui.toast.clear(); st = 'paid'; draw(); $('h').focus(); scrollTo(0, 0); } if (b.id === 'pr') print(); });
+function edit(x) { cur = x; photo = x ? x.after : 0; $('et').textContent = x ? 'Change this deduction' : 'Add a deduction'; $('wh').value = x ? x.name : ''; $('co').value = x ? x.cost.toFixed(2) : ''; $('ee').hidden = true; $('rm').hidden = !x; pick = x ? x.pic : ''; $('before').innerHTML = Object.keys(WORDS).map((k) => `<button type="button" data-k="${k}" aria-pressed="${k === pick}">${PIC[k][0]}<span>${WORDS[k].charAt(0).toUpperCase() + WORDS[k].slice(1)}</span></button>`).join(''); drop(); ui.open('edit'); }
+const drop = () => { $('dn').textContent = photo ? 'Photo of today added. Choose another' : 'Add a photo of today'; }, err = (t, el) => { $('ee').hidden = false; $('ee').innerHTML = `${ui.icon('alert', 'sm')}<span>${t}</span>`; el.focus(); };
+$('before').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; pick = b.dataset.k; $('before').querySelectorAll('button').forEach((q) => q.setAttribute('aria-pressed', q === b)); };
+$('drop').addEventListener('ui:files', () => { photo = 1; drop(); });
+$('co').addEventListener('change', () => { const n = +$('co').value.replace(/[^\d.]/g, ''); if (n) ui.write($('co'), n.toFixed(2)); });
+$('ef').onsubmit = (e) => { e.preventDefault(); const n = $('wh').value.trim(), c = +$('co').value.replace(/[^\d.]/g, ''); if (!n) return err('Say what it is for', $('wh')); if (!(c > 0)) return err('Write what it costs', $('co')); if (!pick) return err('Choose the photo that shows it before', $('before').querySelector('button')); const x = cur || { id: nid++, note: '' }; x.pic = pick; Object.assign(x, { name: n, cost: c, after: photo }); if (!cur) X.push(x); ui.close('edit'); draw(); const f = document.querySelector(`#x${x.id} [data-edit]`); f.focus(); f.scrollIntoView({ block: 'nearest' }); };
+$('rm').onclick = () => { const i = X.indexOf(cur), x = cur; X.splice(i, 1); ui.close('edit'); draw(); $('add').focus(); ui.toast(`${x.name} removed`, { action: 'Undo', onAction() { X.splice(i, 0, x); draw(); } }); };
+function start() {
+  const s = ui.state; ['look', 'edit'].forEach((d) => $(d).open && ui.close(d)); X = seed(); nid = 9; st = 'draft';
+  if (s === 'photo-missing') X[1].after = 0; if (s === 'nothing-to-deduct') X = []; if (s === 'more-than-held') X.unshift({ id: 4, pic: 'none', name: 'All blinds broken', note: 'Nine new blinds, Loomis Joinery', cost: 2540, after: 1 }); if (s === 'sent') st = 'sent'; if (s === 'one-disputed') { st = 'answered'; X[1].says = '“We cleaned it on the last day. The photo shows the tray, not the oven.”'; } if (s === 'paid-back') st = 'paid';
+  draw();
+}
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

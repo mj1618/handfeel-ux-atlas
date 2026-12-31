@@ -3,7 +3,7 @@
 
 Hours run down the page: sleep as blocks, feeds and nappies as marks; seven days side by side.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Finding a rhythm, a talk with a doctor or a new carer, and filling in what was forgotten

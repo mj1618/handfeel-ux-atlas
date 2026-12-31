@@ -3,7 +3,7 @@
 
 Press + beside a song and tick the playlists it belongs in, or make a new one there.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every list of songs, videos, products or articles that people collect into lists of their own.
@@ -81,3 +81,4 @@ A sheet from the bottom, at most 80% high, without opening the on-screen keyboar
 - [Playlist editor with suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries/playlist-editor.md): One playlist to drag into order. Below it stand songs that fit, each with an Add button.
 - [Read later and saved things](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading.md): Put something aside and find it again.
 - Alternative to [Song menu (three dots)](https://mj1618.github.io/handfeel-ux-atlas/index/types/play-queue/song-menu.md) in Play queue: what plays next: The three dots on a song open a menu: play next, add to queue, add to playlist, go to artist, share.
+- Alternative to [What song is this? Listen and find out](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries/what-song-is-this.md): Press one big button while music plays. Title and artist appear, and every find is kept.

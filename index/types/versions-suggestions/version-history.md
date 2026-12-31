@@ -3,7 +3,7 @@
 
 Pick an earlier version from a list, see what changed, and restore all or one paragraph.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md
 Rebuild it with the product's own components. 
 
 - Best for: Documents, pages, designs and templates that people edit over days or weeks.

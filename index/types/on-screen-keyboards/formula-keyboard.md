@@ -3,7 +3,7 @@
 
 Field names, digits and signs as keys. The result stands under the formula as you build it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Price rules, calculated columns, estimates on a tablet, and maths exercises

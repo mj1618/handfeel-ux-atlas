@@ -3,7 +3,7 @@
 
 People enter a code on their phone and vote. The bars grow on the big screen.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Talks, lessons, all-hands meetings and webinars: 10 people to several thousand looking at one screen.

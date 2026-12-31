@@ -3,7 +3,7 @@
 
 Set when messages may make a sound. Outside it, the sender sees when you will read them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams across time zones, and anybody who gets messages in the evening.
@@ -81,3 +81,4 @@ Settings first, then what others see. Days fill one row of seven.
 - [Do not disturb schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/quiet-times.md) in Notification preferences: Set the days and hours notifications may arrive; the rest waits.
 - [Availability menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/availability-menu.md): Press your picture and choose Available, Busy or Do not disturb, and for how long.
 - [Weekly hours form](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/rows-per-day.md) in Opening hours and booking rules: Seven rows with opening and closing times, breaks, and copy to other days.
+- Alternative to [Away by itself after some minutes](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/away-by-itself.md): Press nothing for ten minutes and others see Away. Move, and you are Available again. Choose the time or turn it off.

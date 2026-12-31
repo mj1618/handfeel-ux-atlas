@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coordinates or three words</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 940px; margin: 0 auto; padding: 32px 24px 40px; } h1.ui-title { margin: 0 0 20px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; } .left { display: grid; gap: 18px; min-width: 0; }
+  #place { font-family: var(--font-mono); font-size: var(--fs-14); } #msg:empty { display: none; } #msg p { margin: 0; } #msg { display: grid; gap: 8px; margin-top: 6px; } .fix { display: flex; flex-wrap: wrap; gap: 8px; } .fix .ui-btn { height: auto; min-height: 32px; white-space: normal; text-align: left; }
+  .as { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .as .ui-label { margin: 0; font-weight: var(--fw-regular); color: var(--text-muted); } .as .ui-select { flex: 0 1 240px; min-width: 0; }
+  .map { position: relative; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; } .map svg { display: block; width: 100%; height: 320px; background: color-mix(in oklab, var(--good) 9%, var(--surface)); cursor: crosshair; user-select: none; -webkit-user-select: none; } .map svg:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .edge { fill: none; stroke: color-mix(in oklab, var(--text) 24%, var(--surface)); stroke-linecap: round; } .road { fill: none; stroke: var(--surface); stroke-linecap: round; } .track { fill: none; stroke: color-mix(in oklab, var(--text) 40%, var(--surface)); stroke-width: 3; stroke-dasharray: 8 5; }
+  .water { fill: none; stroke: color-mix(in oklab, var(--info) 26%, var(--surface)); stroke-width: 34; } .wood { fill: color-mix(in oklab, var(--good) 26%, var(--surface)); } .shed { fill: color-mix(in oklab, var(--text) 26%, var(--surface)); } .map text { font: 500 9px var(--font-ui); fill: var(--text); text-anchor: middle; }
+  .about { fill: color-mix(in oklab, var(--accent) 16%, transparent); stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 5 4; } .pin { fill: var(--accent); stroke: var(--surface); stroke-width: 1.2; } .eye { fill: var(--surface); }
+  .blank { position: absolute; inset: 0; display: grid; place-content: center; padding: 24px; text-align: center; background: var(--surface-2); color: var(--text-muted); } .blank[hidden] { display: none; } .blank p { margin: 0; max-width: 34ch; }
+  .got { margin: 12px 0 0; min-height: 42px; } .got p { margin: 0; } .got b { font-weight: var(--fw-strong); }
+  .forms h2 { margin: 0 0 4px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .forms ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .forms li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; padding: 5px 0; border-bottom: 1px solid var(--line); } .forms small { display: block; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); } .forms span { display: block; font-family: var(--font-mono); font-size: var(--fs-13); line-height: 20px; overflow-wrap: anywhere; }
+  .done { display: grid; gap: 6px; max-width: 560px; padding: 16px 0; border-block: 1px solid var(--line); } .done p { margin: 0; overflow-wrap: anywhere; } .done .big { font: 600 20px/28px var(--font-mono); } #done:focus { outline: none; } .done .ui-row { margin-top: 8px; }
+  @media (max-width: 760px) { main { padding: 16px 16px 32px; } .two { grid-template-columns: minmax(0, 1fr); gap: 16px; } .left { display: contents; } .left > * { order: 2; min-width: 0; } .left > .top { order: 0; } .where { order: 1; min-width: 0; } .map svg { height: 230px; } .go .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+  <form id="form" novalidate>
+    <h1 class="ui-title">Where should we deliver?</h1>
+    <div class="two">
+      <div class="left">
+        <div class="top ui-field"><label class="ui-label" for="place">Coordinates or three words</label>
+          <div class="ui-control"><i data-ui-icon="map-pin"></i><input class="ui-input" id="place" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="help msg"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+          <div id="msg" aria-live="polite"></div>
+          <p class="ui-help" id="help">For a gate, field or site without an address. Paste it the way you got it.</p>
+          <div class="as" id="as"><label class="ui-label" for="form-as">Written as</label><span class="ui-select ui-select--sm"><select id="form-as"></select></span></div></div>
+        <section class="forms" id="forms" aria-label="The same place in other forms"><h2>The same place in other forms</h2><ul id="list"></ul></section>
+        <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg">Deliver here</button></div>
+      </div>
+      <div class="where"><div class="map"><svg id="map" tabindex="0" role="application" aria-label="Map with the place. Arrow keys move the pin." aria-describedby="got"></svg><div class="blank" id="blank" hidden></div></div><div class="got" id="got" aria-live="polite"></div></div>
+    </div>
+  </form>
+  <section id="done" hidden tabindex="-1"></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, box = $('place'), map = $('map'), RAD = Math.PI / 180;
+  /* Three invented towns, and a drawn map of the land north of the first. One unit is one metre. A real product puts its map service here */
+  const TOWNS = [{ name: 'Ashbridge', lat: 54.3200, lng: -8.9000 }, { name: 'Port Cray', lat: 54.2710, lng: -8.8300 }, { name: 'Lower Orby', lat: 54.3710, lng: -9.0100 }];
+  const ORIGIN = { lat: 54.3460, lng: -8.9050 }, M = 111320, W = M * Math.cos(54.32 * RAD);
+  const xy = (p) => ({ x: (p.lng - ORIGIN.lng) * W, y: (ORIGIN.lat - p.lat) * M }), ll = (x, y) => ({ lat: ORIGIN.lat - y / M, lng: ORIGIN.lng + x / W });
+  const LAND = `<path class="wood" d="M-420 -330C-300 -390 -150 -350 -120 -250S-190 -90 -290 -70-460 -160-420-330Z"/><path class="wood" d="M190 90c70-40 190-30 210 40s-60 140-150 120-130-120-60-160Z"/><path class="water" d="M-700 190C-420 120-260 250-60 170S260 -20 700 -60"/>
+    <path class="edge" d="M-700 60C-380 30-200 60 0 40S420-150 700-190" stroke-width="16"/><path class="road" d="M-700 60C-380 30-200 60 0 40S420-150 700-190" stroke-width="13"/><path class="track" d="M8 38C20 0 40 -20 52 -44S80 -120 40 -190"/>
+    <rect class="shed" x="60" y="-52" width="20" height="12"/><rect class="shed" x="86" y="-34" width="12" height="9"/><rect class="shed" x="24" y="-96" width="14" height="10"/><text x="128" y="38">Orby Road</text><text x="22" y="-120">Quarry Track</text><text x="-118" y="196">River Ash</text><text x="-250" y="-180">Ash Wood</text>`;
+  const dist = (a, b) => { const s = Math.sin((b.lat - a.lat) * RAD / 2) ** 2 + Math.cos(a.lat * RAD) * Math.cos(b.lat * RAD) * Math.sin((b.lng - a.lng) * RAD / 2) ** 2; return 12742 * Math.asin(Math.sqrt(s)); };
+  const way = (t, p) => ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][(Math.round(Math.atan2((p.lng - t.lng) * W, (p.lat - t.lat) * M) / (Math.PI / 4)) + 8) % 8];
+  const near = (p) => [...TOWNS].sort((a, b) => dist(a, p) - dist(b, p))[0], km = (d) => d < 10 ? d.toFixed(1) : Math.round(d).toLocaleString('en-GB'), from = (p) => { const t = near(p), d = dist(t, p); return `${km(d)} km ${d < 200 ? way(t, p) + ' of' : 'from'} ${t.name}`; };
+
+  /* ---- the forms: how each writes a point ---- */
+  const parts = (v, n) => { const k = 60 ** (n - 1), dec = n === 2 ? 1000 : 10; let t = Math.round(Math.abs(v) * k * dec) / dec; const d = Math.floor(t / k); t = t - d * k; return n === 2 ? `${d}° ${t.toFixed(3).padStart(6, '0')}'` : `${d}° ${String(Math.floor(t / 60 + 1e-9)).padStart(2, '0')}' ${(t - Math.floor(t / 60 + 1e-9) * 60).toFixed(1).padStart(4, '0')}"`; };
+  const sides = (p, n) => `${parts(p.lat, n)} ${p.lat < 0 ? 'S' : 'N'}, ${parts(p.lng, n)} ${p.lng < 0 ? 'W' : 'E'}`;
+  /* Grid zones (UTM, on the WGS 84 shape of the earth), good to a metre */
+  const A = 6378137, E2 = .00669438, EP = E2 / (1 - E2), K0 = .9996, BANDS = 'CDEFGHJKLMNPQRSTUVWX';
+  const arc = (f) => A * ((1 - E2 / 4 - 3 * E2 ** 2 / 64 - 5 * E2 ** 3 / 256) * f - (3 * E2 / 8 + 3 * E2 ** 2 / 32 + 45 * E2 ** 3 / 1024) * Math.sin(2 * f) + (15 * E2 ** 2 / 256 + 45 * E2 ** 3 / 1024) * Math.sin(4 * f) - 35 * E2 ** 3 / 3072 * Math.sin(6 * f));
+  function toGrid(p) { if (p.lat > 84 || p.lat < -80) return ''; const z = Math.min(60, Math.floor((p.lng + 180) / 6) + 1), f = p.lat * RAD, n = A / Math.sqrt(1 - E2 * Math.sin(f) ** 2), t = Math.tan(f) ** 2, c = EP * Math.cos(f) ** 2, a = (p.lng - (z * 6 - 183)) * RAD * Math.cos(f);
+    const e = K0 * n * (a + (1 - t + c) * a ** 3 / 6 + (5 - 18 * t + t * t + 72 * c - 58 * EP) * a ** 5 / 120) + 5e5, y = K0 * (arc(f) + n * Math.tan(f) * (a * a / 2 + (5 - t + 9 * c + 4 * c * c) * a ** 4 / 24 + (61 - 58 * t + t * t + 600 * c - 330 * EP) * a ** 6 / 720)) + (p.lat < 0 ? 1e7 : 0);
+    return `${z}${BANDS[Math.min(19, Math.floor((p.lat + 80) / 8))]} ${Math.round(e)} ${Math.round(y)}`; }
+  function fromGrid(z, band, e, y) { let lat = (band >= 'N' ? y : y - 1e7) / K0 / M, lng = z * 6 - 183; /* walk to the point: each step measures what is still missing */
+    for (let i = 0; i < 12; i++) { const f = lat * RAD, n = A / Math.sqrt(1 - E2 * Math.sin(f) ** 2), t = Math.tan(f) ** 2, c = EP * Math.cos(f) ** 2, a = (lng - (z * 6 - 183)) * RAD * Math.cos(f), ee = K0 * n * (a + (1 - t + c) * a ** 3 / 6) + 5e5, yy = K0 * (arc(f) + n * Math.tan(f) * (a * a / 2 + (5 - t + 9 * c) * a ** 4 / 24)) + (band >= 'N' ? 0 : 1e7); lat += (y - yy) / M; lng += (e - ee) / (M * Math.cos(f)); } return { lat, lng }; }
+  /* The open map code, ten characters */
+  const ABC = '23456789CFGHJMPQRVWX';
+  const toCode = (p) => { let a = Math.floor((p.lat + 90) * 8000 + 1e-6), o = Math.floor((p.lng + 180) * 8000 + 1e-6), s = ''; for (let i = 0; i < 5; i++) { s = ABC[a % 20] + ABC[o % 20] + s; a = Math.floor(a / 20); o = Math.floor(o / 20); } return s.slice(0, 8) + '+' + s.slice(8); };
+  const fromCode = (t) => { let a = 0, o = 0; for (let i = 0; i < 10; i += 2) { a = a * 20 + ABC.indexOf(t[i]); o = o * 20 + ABC.indexOf(t[i + 1]); } return { lat: (a + .5) / 8000 - 90, lng: (o + .5) / 8000 - 180 }; };
+  /* Three words for every square of 4 metres. Invented, and only for the land around Ashbridge: a real product asks a word address service.
+     Neighbours get words that are nothing alike, so a slip lands far away and is noticed */
+  const LIST = 'acorn amber anchor apple apron arrow badge baker banjo barrel basket beacon bench berry blanket bottle bramble bridge broom bucket button cabin camel candle canoe carpet carrot castle cedar cellar chalk cherry clover cobalt collar comet copper coral corner cotton cradle cricket curtain daisy denim desert dinner donkey drawer eagle elbow ember engine fabric falcon feather fiddle filter flannel forest fossil garden garlic ginger glider goblet gravel guitar hammer harbour hazel helmet hollow honey island ivory jacket jigsaw jungle kettle kitten ladder lantern lemon lentil lizard magnet maple marble meadow mitten mosaic muffin mustard napkin needle nutmeg oatmeal olive onion orchid otter paddle panda parcel pebble pepper pillow planet pocket pumpkin quilt rabbit radish ribbon river rocket saddle salmon sandal shovel silver sparrow spoon stable sunset tailor teapot thimble tiger tractor tunnel velvet violin walnut whistle window'.split(' ');
+  const K = LIST.length, ALL = K ** 3, SIDE = 1600, MIX = 1103513, base = (i) => LIST[i % K]; let BACK = 1; { let [a, b, u, v] = [MIX % ALL, ALL, 1, 0]; while (b) { const q = Math.floor(a / b); [a, b] = [b, a - q * b]; [u, v] = [v, u - q * v]; } BACK = ((u % ALL) + ALL) % ALL; }
+  const times = (a, b) => Number(BigInt(a) * BigInt(b) % BigInt(ALL));
+  const toWords = (p) => { const { x, y } = xy(p), c = Math.floor(x / 4) + SIDE / 2, r = Math.floor(y / 4) + SIDE / 2; if (c < 0 || r < 0 || c >= SIDE || r >= SIDE) return ''; const n = times(r * SIDE + c, MIX); return [Math.floor(n / K / K), Math.floor(n / K), n].map(base).join('.'); };
+  const fromWords = (w) => { const i = w.map((x) => LIST.indexOf(x)); if (i.includes(-1)) return null; const n = times((i[0] * K + i[1]) * K + i[2], BACK), r = Math.floor(n / SIDE); return r < SIDE ? ll((n % SIDE - SIDE / 2) * 4 + 2, (r - SIDE / 2) * 4 + 2) : null; };
+  const FORMS = { dd: ['Decimal degrees', (p) => `${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}`], dmm: ['Degrees and minutes', (p) => sides(p, 2)], dms: ['Degrees, minutes, seconds', (p) => sides(p, 3)], grid: ['Grid zone (UTM)', toGrid], code: ['Map code', toCode], words: ['Three words', toWords] };
+
+  /* ---- reading what was pasted ---- */
+  const slip = (a, b) => { const d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let k = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, k + (a[i - 1] !== b[j - 1])); k = t; } } return d[b.length]; };
+  function read(text) {
+    let t = text.trim(); if (!t) return { empty: 1, bad: 'Paste the place, or press it on the map.' };
+    const url = /^(https?:|geo:|www\.)/i.test(t) && t.match(/(-?\d{1,2}\.\d+)(?:,|%2C)\s*(-?\d{1,3}\.\d+)/i); if (url) t = `${url[1]}, ${url[2]}`; else if (/^(https?:|www\.)/i.test(t)) return { bad: 'There is no place in this link. Open it, and copy the coordinates or the three words.' };
+    const w = t.toLowerCase().match(/^\W*([a-z]{3,})[.\s,·]+([a-z]{3,})(?:[.\s,·]+([a-z]{3,}))?$/);
+    if (w) { if (!w[3]) return { short: 1, bad: 'A word address has three words. This has two.' }; const three = w.slice(1, 4), p = fromWords(three); if (p) return { p, as: 'words', err: 2 };
+      let c = [[]]; for (const x of three) c = c.flatMap((l) => (LIST.includes(x) ? [x] : LIST.filter((y) => slip(x, y) <= 2)).map((y) => [...l, y]));
+      return { bad: `No place has these three words. ${c.some(fromWords) ? 'Did you mean this?' : 'Look at the spelling.'}`, fix: c.map((l) => ({ l, p: fromWords(l) })).filter((x) => x.p).sort((a, b) => dist(TOWNS[0], a.p) - dist(TOWNS[0], b.p)).slice(0, 3).map((x) => ({ say: `${x.l.join('.')}, ${from(x.p)}`, to: x.l.join('.') })) }; }
+    const code = t.toUpperCase().match(/^([2-9CFGHJMPQRVWX]{8}\+[2-9CFGHJMPQRVWX]{2})$/); if (code) return { p: fromCode(code[1].replace('+', '')), as: 'code', err: 7 };
+    if (/^[2-9CFGHJMPQRVWX]{4}\+[2-9CFGHJMPQRVWX]{2}/i.test(t)) return { bad: 'This is a short map code. It needs its town, so ask for all ten characters.' };
+    const g = t.match(/^(\d{1,2})\s*([C-HJ-NP-X])\s*(\d{6})(?:\.\d+)?\s*m?E?[\s,]+(\d{6,7})(?:\.\d+)?\s*m?N?$/i); if (g && +g[1] >= 1 && +g[1] <= 60) return { p: fromGrid(+g[1], g[2].toUpperCase(), +g[3], +g[4]), as: 'grid', err: 1 };
+    t = t.replace(/[−–]/g, '-').replace(/lat(itude)?|lon(g(itude)?)?|deg(rees)?|[:()]/gi, ' ').trim(); if (/^-?\d{1,3},\d+\s*[;\s]\s*-?\d{1,3},\d+$/.test(t)) t = t.replace(/(\d),(\d)/g, '$1.$2'); // decimal commas
+    const nums = [...t.matchAll(/-?\d+(?:\.\d+)?/g)].map((m) => m[0]), letters = [...t.toUpperCase().matchAll(/[NSEW]/g)].map((m) => m[0]), rest = t.replace(/-?\d+(?:\.\d+)?/g, '').replace(/[NSEWnsew°º'′’"″”,;\s]/g, '');
+    if (rest || !nums.length) return { bad: 'This is not a place we can read. Try 54.34638, -8.90398 or three words.' };
+    if (nums.length === 1) return { short: 1, bad: 'The second number is missing. Coordinates come in pairs.' };
+    if (![2, 4, 6].includes(nums.length)) return { short: nums.length < 6, bad: 'One of the two halves is not complete.' };
+    const n = nums.length / 2, half = [nums.slice(0, n), nums.slice(n)]; if (half.some((h) => h.slice(1).some((x) => +x >= 60))) return { bad: 'Minutes and seconds go up to 59. Look at the numbers again.' };
+    let v = half.map((h) => (h[0].startsWith('-') ? -1 : 1) * h.reduce((s, x, i) => s + Math.abs(x) / 60 ** i, 0)); if (letters.length === 2) { v = v.map((x, i) => /[SW]/.test(letters[i]) ? -Math.abs(x) : x); if (/[EW]/.test(letters[0])) v.reverse(); }
+    const dec = Math.min(...half.map((h) => (h.at(-1).split('.')[1] ?? '').length)), err = M / 60 ** (n - 1) / 10 ** dec / 2, as = ['dd', 'dmm', 'dms'][n - 1], [lat, lng] = v, out = Math.abs(lat) > 90, far = out || dist(near({ lat, lng }), { lat, lng }) > 60;
+    /* Far from everywhere we go: try the usual slips, and offer one that lands near */
+    const tries = [['the two numbers swapped', lng, lat], ['W in place of E', lat, -Math.abs(lng)], ['the numbers swapped, and W', lng, -Math.abs(lat)], ['N in place of S', Math.abs(lat), lng]].map(([why, a, o]) => ({ why, p: { lat: a, lng: o } })).filter((x) => Math.abs(x.p.lat) <= 90 && dist(near(x.p), x.p) < 60);
+    const fix = far && tries[0] ? [{ say: `Use it with ${tries[0].why}: ${from(tries[0].p)}`, to: FORMS.dd[1](tries[0].p) }] : [];
+    if (out) return { bad: `The first number goes from −90 to 90. This is ${lat}.`, fix }; if (Math.abs(lng) > 180) return { bad: 'The second number goes from −180 to 180.' };
+    return { p: { lat, lng }, as, err, dec, fix };
+  }
+
+  /* ---- showing it ---- */
+  let now = null, view = xy({ lat: 54.3463, lng: -8.9041 }), late, said = null, form = 'dd';
+  function draw(r) {
+    const g = r?.p && xy(r.p), wide = map.clientWidth || 420, high = map.clientHeight || 320, ring = r?.err > 25 ? r.err : 0, span = Math.min(900, Math.max(260, ring * 3.2)), z = wide / span, out = g && (Math.abs(g.x) > 560 || Math.abs(g.y) > 330);
+    if (g && !out && (ring || Math.abs(g.x - view.x) > span / 2 - 30 || Math.abs(g.y - view.y) > high / z / 2 - 30)) view = { x: g.x, y: g.y };
+    map.setAttribute('viewBox', `${view.x - wide / z / 2} ${view.y - high / z / 2} ${wide / z} ${high / z}`); const k = span / 260;
+    map.innerHTML = LAND + (g && !out ? (ring ? `<circle class="about" cx="${g.x}" cy="${g.y}" r="${ring}"/>` : '') + `<g transform="translate(${g.x} ${g.y}) scale(${k})"><path class="pin" d="M0 0C-3 -6 -9 -11 -9 -17a9 9 0 0 1 18 0C9 -11 3 -6 0 0Z"/><circle class="eye" cx="0" cy="-17" r="3.4"/></g>` : '');
+    $('blank').hidden = !out; if (out) $('blank').innerHTML = `<p>${from(r.p)}, off this map</p>`;
+  }
+  const metres = (m) => m >= 1000 ? `${(m / 1000).toFixed(1)} km` : `${m < 10 ? Math.ceil(m) : Math.round(m / 10) * 10} m`;
+  function show(hard) {
+    const r = read(box.value), quiet = !hard && (r.empty || r.short), far = r.p && dist(near(r.p), r.p) > 60; now = r.p ? r : null;
+    if (r.bad && !quiet) box.setAttribute('aria-invalid', 'true'); else box.removeAttribute('aria-invalid');
+    const text = r.bad && !quiet ? r.bad : far ? `This is ${from(r.p)}, the nearest town we deliver to.` : '', html = text ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${esc(text)}</span></p>${r.fix?.length ? `<div class="fix">${r.fix.map((f) => `<button class="ui-btn ui-btn--sm" type="button" data-to="${esc(f.to)}">${esc(f.say)}</button>`).join('')}</div>` : ''}` : ''; if (html !== said) $('msg').innerHTML = said = html;
+    $('help').hidden = !!text; draw(r); $('as').hidden = $('forms').hidden = !r.p; if (!r.p) { $('got').innerHTML = '<p class="ui-muted">The place shows here. You can also press it on the map.</p>'; return r; }
+    form = r.as; $('form-as').innerHTML = Object.entries(FORMS).filter(([, f]) => f[1](r.p)).map(([k, f]) => `<option value="${k}"${k === form ? ' selected' : ''}>${f[0]}</option>`).join('');
+    $('list').innerHTML = Object.entries(FORMS).filter(([k, f]) => k !== form && f[1](r.p)).map(([k, f]) => `<li><div><small>${f[0]}</small><span>${esc(f[1](r.p))}</span></div><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-ui-copy="${esc(f[1](r.p))}" aria-label="Copy ${f[0].toLowerCase()}">Copy</button></li>`).join('');
+    $('got').innerHTML = far ? '<p class="ui-muted">Nothing wrong with it? Then you can still choose it.</p>' : `<p><b>${from(r.p)}</b></p><p class="ui-small ui-muted">${r.err > 25 ? `Only ${r.dec} decimals: the place is somewhere in this circle, up to ${metres(r.err)} away. Press the right spot.` : 'Not the right spot? Press the map.'}</p>`;
+    return r;
+  }
+  const put = (p) => { ui.write(box, FORMS[form][1](p) || FORMS.dd[1](p)); show(true); };
+  box.addEventListener('input', () => { clearTimeout(late); late = setTimeout(() => show(), 350); }); box.addEventListener('paste', () => setTimeout(() => { clearTimeout(late); show(true); }));
+  box.addEventListener('change', () => { clearTimeout(late); show(true); });
+  $('msg').addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (!b) return; ui.write(box, b.dataset.to); show(true); box.focus(); });
+  $('form-as').addEventListener('change', (e) => { form = e.target.value; put(now.p); $('form-as').focus(); });
+  map.addEventListener('click', (e) => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(map.getScreenCTM().inverse()); put(ll(p.x, p.y)); });
+  map.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d || e.altKey || e.metaKey || e.ctrlKey) return; e.preventDefault(); const s = xy(now?.p ?? SPOT), k = (e.shiftKey ? 25 : 5) * (form === 'code' ? 3 : 1); put(ll(s.x + d[0] * k, s.y + d[1] * k)); });
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(late); const r = show(true); if (r.p) finish(r); else box.focus(); });
+  function finish(r) {
+    $('form').hidden = true; const d = $('done'); d.hidden = false; const words = FORMS.words[1](r.p);
+    d.innerHTML = `<h1 class="ui-title">Deliver to</h1><div class="done"><p class="big">${esc(FORMS.dd[1](r.p))}</p><p>${from(r.p)}</p>${words ? `<p class="ui-small ui-muted">To say on the phone: ${words.split('.').join(', ')}</p>` : ''}<div class="ui-row"><button class="ui-btn" type="button" id="change">Change</button><button class="ui-btn" type="button" data-ui-copy="${esc(FORMS.dd[1](r.p))}">Copy</button></div></div>`;
+    d.focus({ preventScroll: true }); $('change').onclick = () => { d.hidden = true; $('form').hidden = false; show(true); box.focus(); };
+  }
+  new ResizeObserver(() => draw(now)).observe(map);
+
+  const SPOT = ll(66, -46), words = toWords(SPOT);
+  box.value = { empty: '', words, 'wrong-word': words.replace(/[a-z](?=[a-z]\.)/, 'x'), swapped: '-8.90398, 54.34641', rough: '54.346, -8.904', 'not-readable': 'Behind the quarry, second gate' }[ui.state] ?? FORMS.dms[1](SPOT);
+  const r = show(ui.state !== 'empty'); if (ui.state === 'chosen') finish(r);
+});
+</script>
+</body>
+</html>

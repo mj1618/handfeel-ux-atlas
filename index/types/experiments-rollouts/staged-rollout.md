@@ -3,7 +3,7 @@
 
 Give a change to 5, 20, 50, then 100% of people, and take it back with one button.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Risky changes that are already decided: a new checkout, a new app version, a new price engine.
@@ -86,4 +86,4 @@ The steps become four rows with the percentage at the left. The buttons fill the
 - [Approve and send](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/standby-then-go.md) in Email campaigns and sequences: Approve first, then send in a separate step that starts slowly and can be stopped.
 - Alternative to [Labs and beta features](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers/beta-features.md) in Plugins, modules and beta features: Unfinished functions with a switch, what is still missing, and a button to give feedback.
 - Alternative to [Deployment list with the live version on top](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking/deployment-list.md) in Error pages and deployments: What is live now stands large on top with Roll back; every earlier version is below.
-- Alternative to [Invite testers by email or link](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases/tester-invite.md) in Releases, rollbacks and test versions: Paste addresses or share a link with a limit, then see who really uses the test version.
+- Alternative to [App store page test](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts/app-store-page-test.md): Shows people in the store another icon, picture or first words, and counts who installs the app.

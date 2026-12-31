@@ -3,7 +3,7 @@
 
 The page's headings stay beside the text, and the one you are reading is marked.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md
 Rebuild it with the product's own components. 
 
 - Best for: Handbooks, help articles, policies, contracts and reports with 8 to 30 headings.

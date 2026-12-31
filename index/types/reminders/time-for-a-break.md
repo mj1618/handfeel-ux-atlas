@@ -88,3 +88,4 @@ The same, with the box across the width. The note stands above the bottom edge. 
 - [Reminder with snooze](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders/comes-up-with-snooze.md): When it is due, a card says what it is: open it, mark it done, or get it again in an hour.
 - [Parental controls and child accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md): Decide what a child may do, for how long and with whom, and change it easily.
 - [Feed controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/feed-controls.md): Decide what a feed shows you and whom to trust in it.
+- Alternative to [Daily goal and reminder](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/daily-goal-and-reminder.md) in First-run questions and templates: Pick how many minutes a day, then a time; only then the browser asks to send reminders.

@@ -3,7 +3,7 @@
  "name": "Address and place fields",
  "section": "inputs",
  "job": "Let someone give a correct address with little typing.",
- "summary": "Address form, autocomplete, location, postcode, delivery check, saved, paste, pin, map code, where it happened.",
+ "summary": "Address form, autocomplete, location, postcode, delivery check, saved, paste, pin, codes, coordinates, incident.",
  "usefulness": 80,
  "aka": [
   "address form",
@@ -51,13 +51,28 @@
   "no street address",
   "place without an address",
   "grid reference",
-  "location code"
+  "location code",
+  "coordinates field",
+  "coordinate input",
+  "coordinate readout",
+  "coordinate conversion",
+  "go to XY",
+  "latitude and longitude",
+  "lat long",
+  "GPS coordinates",
+  "degrees minutes seconds",
+  "decimal degrees",
+  "UTM",
+  "three word address",
+  "word address",
+  "convert coordinates"
  ],
  "tags": [
   "address",
   "form",
   "checkout",
-  "delivery"
+  "delivery",
+  "coordinates"
  ],
  "decide": [
   {
@@ -114,6 +129,11 @@
    "if": "Some people have no street and number: farms, building sites, new estates, countries without house numbers",
    "use": "short-map-code",
    "because": "Six characters and a town stand for a spot of 14 metres. They can be written on a gate or read out on the phone. Offer it beside the address form."
+  },
+  {
+   "if": "People send you coordinates or three words from another map or a device",
+   "use": "exact-place-in-numbers-or-words",
+   "because": "One field reads every usual form, shows the place, and gives it back in the form the next program needs."
   }
  ],
  "compare": {
@@ -213,6 +233,14 @@
     "Works for any place",
     "Good: map under the field",
     "Open formula, and a map"
+   ],
+   "exact-place-in-numbers-or-words": [
+    "Paste numbers or words, check the map",
+    "None, if pasted",
+    "Shows distance, offers the likely fix",
+    "Works for any place",
+    "Good: map under the field",
+    "Conversion rules, map, word service"
    ]
   }
  },
@@ -246,7 +274,9 @@
   "Asking for the location when the page opens. People say no, and the browser remembers it.",
   "A location button that does nothing after a no. Say that it is blocked, and put the cursor in the address.",
   "Saving a found address as if it were certain. The next house is often as near as the right one.",
-  "Asking for a full address when something happened on a road, in a park or between two towns."
+  "Asking for a full address when something happened on a road, in a park or between two towns.",
+  "A coordinate field that takes only one form. People have what their phone gave them, with degree signs, commas or a map link.",
+  "Latitude and longitude the wrong way round, taken without a word. Say how far away that is, and offer to swap them."
  ],
  "usedIn": [
   "checkouts",
@@ -493,6 +523,30 @@
    "url": "https://github.com/google/open-location-code/blob/main/Documentation/Specification/specification.md",
    "publisher": "Google",
    "howUsed": "The characters used, the size of a square and how a short code is completed with a town. The demo works by it.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Coordinate Conversion",
+   "url": "https://developers.arcgis.com/javascript/latest/references/map-components/components/arcgis-coordinate-conversion/",
+   "publisher": "Esri",
+   "howUsed": "Shows a place in several notations at once, converts what is typed, and lets people choose the notation.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Search by latitude and longitude in Google Maps",
+   "url": "https://support.google.com/maps/answer/18539?hl=en",
+   "publisher": "Google",
+   "howUsed": "Three forms are accepted in one search box: decimal degrees, degrees with decimal minutes, and degrees, minutes, seconds. Pressing a coordinate copies it.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "About what3words",
+   "url": "https://what3words.com/about",
+   "publisher": "what3words",
+   "howUsed": "Every square of 3 metres has an address of three words, so one square can be told by voice.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1779,6 +1833,10 @@
     {
      "ref": "address-fields/short-map-code",
      "as": "alternative"
+    },
+    {
+     "ref": "address-fields/exact-place-in-numbers-or-words",
+     "as": "alternative"
     }
    ],
    "path": "web/inputs/address-fields/say-where-it-happened.html",
@@ -2063,7 +2121,12 @@
     "health",
     "support"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "address-fields/exact-place-in-numbers-or-words",
+     "as": "alternative"
+    }
+   ],
    "path": "web/inputs/address-fields/short-map-code.html",
    "preview": "web/inputs/address-fields/previews/short-map-code.jpg",
    "previewSize": [
@@ -2071,6 +2134,149 @@
     480
    ],
    "previewPhone": "web/inputs/address-fields/previews/short-map-code-phone.jpg"
+  },
+  {
+   "id": "exact-place-in-numbers-or-words",
+   "name": "Coordinates or three words",
+   "usefulness": 26,
+   "idea": "Paste coordinates in any form, or three words. Check the place on the map, copy it in another form.",
+   "bestFor": "Deliveries, site visits, surveys and field work, where a place arrives as numbers from a phone, a map or a device",
+   "avoidWhen": "People have a street address, or stand at the place themselves: then ask for the address or their location",
+   "tradeoffs": {
+    "gains": [
+     "Takes a place the way it was sent, so nobody converts by hand",
+     "Exact to a metre or so",
+     "Finds the usual slips: swapped numbers, a missing minus, a misspelled word",
+     "Gives the same place back for another program"
+    ],
+    "costs": [
+     "Numbers say nothing to a person without the map",
+     "One wrong digit is a different place",
+     "Three words need the service of the company that made the system",
+     "Somebody has to write and test the reading rules"
+    ]
+   },
+   "seenIn": [
+    "ArcGIS (Coordinate Conversion)",
+    "Google Maps",
+    "what3words"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Field “Coordinates or three words” with a pin icon and a clear button",
+     "Under it a hint, or the problem with buttons that solve it",
+     "“Written as”: a menu that shows which form was recognised",
+     "Map with the pin, and below it distance and direction from the nearest town",
+     "“The same place in other forms”: decimal degrees, degrees and minutes, degrees minutes seconds, grid zone (UTM), map code, three words. Each has Copy. The form in the field is left out",
+     "Deliver here"
+    ],
+    "flow": [
+     "Paste what you were sent: 54.34642, -8.90397, or 54° 20' 47.1\" N, 8° 54' 14.3\" W, or pepper.muffin.orchid, or a map link",
+     "The pin appears, “Written as” names the form, and the line under the map says 2.9 km north of Ashbridge",
+     "Wrong spot: press the map or move the pin. The field follows, in the same form",
+     "Need another form: press Copy in the list, or choose it in “Written as” to rewrite the field",
+     "Deliver here shows the place, the distance, and the words to say on the phone"
+    ],
+    "behaviour": [
+     "Read: minus or N S E W before or after, degree signs of any kind, decimal commas with a semicolon, “Lat:” and “Lon:”, links that hold two numbers, UTM with its zone, the open map code of ten characters, three words with dots or spaces",
+     "Latitude comes first, unless letters say otherwise",
+     "Leave the text as it was pasted. Only the menu, the map and a fix rewrite it, and Ctrl+Z brings the old text back",
+     "More than 60 km from every place you serve: say how far, try swapped numbers and the other sign, and offer the one that lands near. Never change it without a press",
+     "Few decimals: draw the circle the place can lie in, and say how large it is. 3 decimals are about 60 m either way",
+     "Words that are not a place: offer up to three that are one or two letters off, each with its distance, because words that are alike lie far apart",
+     "Minutes and seconds stop at 59, latitude at 90, longitude at 180",
+     "Answer after a third of a second of rest, at once after a paste. Say nothing about half a coordinate until the field is left",
+     "Save the point with 5 decimals (about a metre) and the text that was pasted"
+    ],
+    "states": [
+     "Default: degrees, minutes, seconds, with the pin",
+     "Empty",
+     "Three words",
+     "Word misspelled: likely places as buttons",
+     "Swapped: distance, and a button with the likely fix. The map says the place is off it",
+     "Rough: a circle instead of a sure point",
+     "Not readable: an example of what works",
+     "Chosen"
+    ],
+    "keyboard": [
+     "Enter in the field: Deliver here",
+     "Arrow keys on the map: 5 m, with Shift 25 m",
+     "Tab: field, menu, copy buttons, Deliver here, map"
+    ],
+    "phone": "The map stands right under the field and the menu, then the other forms. Deliver here takes the full width.",
+    "a11y": [
+     "Distance and direction say in words what the map shows",
+     "Problems are read out, and their fixes are real buttons",
+     "Each Copy button names its form",
+     "The map has a name and works with arrow keys"
+    ],
+    "copy": [
+     "“Paste it the way you got it.”",
+     "“This is 9,147 km from Port Cray, the nearest town we deliver to.”",
+     "“Use it with the two numbers swapped: 2.9 km north of Ashbridge”",
+     "Name the forms in plain words: Degrees and minutes, not DDM"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "address-fields/use-my-location",
+     "how": "One press gives the coordinates of where you stand, ready to send"
+    },
+    {
+     "formFactor": "phone call",
+     "ref": "",
+     "how": "The three words are said, or the numbers in groups of two"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Shows the own position in one form, large, to read out"
+    },
+    {
+     "formFactor": "car",
+     "ref": "",
+     "how": "A shared place opens in the navigation; nothing is typed"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A command that takes any form and prints all the others"
+    }
+   ],
+   "alternatives": [
+    "address-fields/short-map-code",
+    "address-fields/point-on-the-map",
+    "address-fields/say-where-it-happened",
+    "address-fields/use-my-location"
+   ],
+   "states": [
+    "default",
+    "empty",
+    "words",
+    "wrong-word",
+    "swapped",
+    "rough",
+    "not-readable",
+    "chosen"
+   ],
+   "height": 600,
+   "width": "container",
+   "apps": [
+    "logistics",
+    "support",
+    "projects",
+    "property"
+   ],
+   "linkedFrom": [],
+   "path": "web/inputs/address-fields/exact-place-in-numbers-or-words.html",
+   "preview": "web/inputs/address-fields/previews/exact-place-in-numbers-or-words.jpg",
+   "previewSize": [
+    940,
+    584
+   ],
+   "previewPhone": "web/inputs/address-fields/previews/exact-place-in-numbers-or-words-phone.jpg"
   }
  ],
  "created": "2026-12-28",

@@ -86,4 +86,4 @@ Film on top, faces as a row of four below it, then chat or vote. The chat field 
 
 - [Live video with chat beside](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-stream-pages/live-video-with-chat.md) in Live stream pages: The video on the left, a chat that everybody can write in on the right.
 - [Player with timed comments](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/player-with-timed-comments.md): Comments hang at their second: faces on the time line, the talk beside the video.
-- [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md): Ask a group one question, or find a time, and see what most of them want.
+- [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md): Ask a group one question, or find a time, and see what most of them want or think.

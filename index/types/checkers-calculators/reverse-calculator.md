@@ -3,7 +3,7 @@
 
 Type the result you can live with and see which inputs would get you there.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
 Rebuild it with the product's own components. 
 
 - Best for: A fixed budget or date: what can I buy for $3,400 a month, how much must I save, when must I start.
@@ -85,6 +85,7 @@ The panel comes first, with the field at full width. Each input is a block: name
 - [Affordability check](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/affordability-check.md) in Budgets and cash forecasts: Type what something costs; it says yes, no, or the first day you can pay for it.
 - [Calculator with live result](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/calculator-with-live-result.md): Fields start with typical values; the answer beside them changes as you type or drag.
 - [Compare two scenarios](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/scenario-comparison.md): Keep one case, change something in the other, and read the difference between them.
+- Alternative to [Rent or buy: the break-even year](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/year-where-it-turns.md): Two costs run over the years. The answer is the year in which their lines cross.
 
 ## Tested by agents, not by people
 

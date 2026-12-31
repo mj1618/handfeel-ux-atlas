@@ -3,8 +3,8 @@
 
 Explain something, show a preview or take a small change, right where the person is.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 84 of 100, which is how likely a normal product needs this. Also called: tooltip, popover, toggletip, info button, help icon, hover card, link preview, preview card, inline dialog, keyboard shortcuts, shortcut cheat sheet, key tips, access keys, hint.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: popovers-tooltips/short-film-of-the-tool.
+7 options, most useful first. Usefulness 84 of 100, which is how likely a normal product needs this. Also called: tooltip, popover, toggletip, info button, help icon, hover card, link preview, preview card, inline dialog, keyboard shortcuts, shortcut cheat sheet, key tips, access keys, hint, rich tooltip, animated tooltip, tool hint card, video tooltip, tooltip with video, tool tip with animation.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a text or table is full of links to records: **Link preview hover card** (`preview-the-link`). People check a figure and read on, without opening the page and coming back.
 - If your product has more than about eight keyboard shortcuts: **Keyboard shortcut list** (`shortcut-sheet`). One key shows all of them. It is little work, and people expect it on the ? key.
 - If people work in one screen all day and avoid the mouse: **Key tips on the controls** (`keys-shown-in-place`). The letters sit on the buttons, so nothing has to be learned from a list first.
+- If tools change what is on the page, and their names alone do not say how: **Tool hint with a short film** (`short-film-of-the-tool`). Four seconds show it better than a sentence. Give films only to tools that need one.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Popover form | A press | One to three fields | Saved, or a press outside | Yes, as a bottom sheet | Medium: drafts, errors, undo |
 | Link preview hover card | Hover or focus, half a second | Four facts about a record | Pointer or focus leaves | Tap, one step more | Medium: timing and loading |
 | Keyboard shortcut list | The ? key or a button | Every shortcut, with search | Escape or ? again | Not needed | Low, from one list |
+| Tool hint with a short film | Resting on it for a second | A short film, name, key, sentence | Pointer or focus leaves | Hold the tool | High: one film per tool |
 | Key tips on the controls | Holding or pressing Alt | One letter per control | Alt released, or key pressed | Not needed | High: unique letters everywhere |
 
 ## Options
@@ -54,7 +56,12 @@ Rest on a link to a record and a small card shows its main facts. Best for: Note
 Press ? and a window lists every keyboard shortcut, with a search field on top. Best for: Tools with more than about eight shortcuts, used daily: help desks, inboxes, accounting, project tools. Avoid when: There are only a few shortcuts. Show them in tooltips and menus. Public sites do not need any. In the test: A good reference. You look the key up, close the list, and then do the thing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/shortcut-sheet.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/popovers-tooltips/previews/shortcut-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/popovers-tooltips/previews/shortcut-sheet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/popovers-tooltips/shortcut-sheet.html)
 
-### 6. Key tips on the controls (`keys-shown-in-place`)
+### 6. Tool hint with a short film (`short-film-of-the-tool`)
+
+Rest on a tool a little longer and a card plays four seconds of what it does. Best for: Editors for pictures, video, tables and drawings, with tools that people have never used before. Avoid when: The name says it all, as with Undo or Print, or people use the same five tools all day.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/short-film-of-the-tool.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/popovers-tooltips/previews/short-film-of-the-tool.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/popovers-tooltips/previews/short-film-of-the-tool-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/popovers-tooltips/short-film-of-the-tool.html)
+
+### 7. Key tips on the controls (`keys-shown-in-place`)
 
 Hold Alt and every button shows its letter. Press the letter to use the button. Best for: Screens where the same people enter data for hours: accounting, dispatch, editors with many tools. Avoid when: The product is used now and then, or runs next to other tools that need the Alt key. In the test: Once you know about Alt, the whole page works without a mouse and without learning anything.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/keys-shown-in-place.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/popovers-tooltips/previews/keys-shown-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/popovers-tooltips/previews/keys-shown-in-place-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/popovers-tooltips/keys-shown-in-place.html)
@@ -72,6 +79,7 @@ Hold Alt and every button shows its letter. Press the letter to use the button. 
 - A popover form with four or more fields. That is a dialog.
 - Single-letter shortcuts that cannot be turned off, or that send something with no way back.
 - Errors shown in a tooltip. Put them under the field.
+- A film that plays in a loop, or starts before the name. Show the name first, play once, and offer a switch.
 
 ## Test results
 

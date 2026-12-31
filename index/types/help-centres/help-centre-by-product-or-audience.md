@@ -84,7 +84,7 @@ Products are lines with a small drawing. The topics of the chosen product fold, 
 
 - [Help topics grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/help-topics-grid.md): Eight topics as cards, each with the three articles people read most.
 - [Search-first help centre](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/ask-first.md): One large search field on top; the best answer appears in full while you type.
-- [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
+- [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md): Show people which account, company or year they are in, and let them change it safely.
 - [Help with an order](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/start-from-your-order.md): Pick the order it is about, then what is wrong. The answer has your dates and amounts.
 - Alternative to [Docs that adapt to the reader](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/pages-that-know-the-reader.md) in Documentation pages: Signed-in readers see only what their plan and version have, with their own key in the examples.
 - Alternative to [Switch by kind of visitor (Private / Business)](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/who-are-you-switch.md) in Navbars: Private or Business: one press changes the whole menu, the prices and the pages.

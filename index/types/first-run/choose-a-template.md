@@ -3,7 +3,7 @@
 
 Pick a ready set-up for your trade, look inside first, or start empty.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
 Rebuild it with the product's own components. 
 
 - Best for: Products where accounts of one kind need the same things: services, stages, checklists, messages

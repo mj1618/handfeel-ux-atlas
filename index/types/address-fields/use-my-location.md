@@ -3,7 +3,7 @@
 
 Press one button and the address where you are is filled in. Or see the nearest stores.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones: food delivery, taxis, service calls, reports from site, and finding the nearest store or branch

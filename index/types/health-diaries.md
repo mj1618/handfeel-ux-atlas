@@ -4,7 +4,7 @@
 Note something about yourself every day, and see what it shows.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: calorie log, food log, calorie counter, mood journal, mood check-in, mental health diary, period tracker, symptom diary, health tracker, smiley scale, self tracking, portion size picker, serving size, portion size pictures, how much did you eat.
+10 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: calorie log, food log, calorie counter, mood journal, mood check-in, mental health diary, period tracker, symptom diary, health tracker, smiley scale, self tracking, portion size picker, serving size, portion size pictures, how much did you eat, close the day button, complete diary, complete entry, finish logging, end of day summary, weight forecast.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If counting would do harm or takes too long: **Photo food diary** (`photo-food-diary`). A photo and a time are enough, and gaps between meals show by themselves.
 - If "Good" and "bad" are too rough, as in therapy or coaching: **Mood meter with feeling words** (`mood-meter`). Pleasant or not, and how much energy, lead to an exact word.
 - If people have to say how much they ate and do not know grams: **Portion size by picture** (`portion-by-picture`). They recognise a plate or half a tin at once. Open it from the amount in the food search.
+- If averages come out wrong because people forget to note a meal: **Close the day (complete diary)** (`close-the-day`). Closing asks about the empty meals, and only closed days count.
 
 ## Compare
 
@@ -31,6 +32,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Portion size by picture | How much of one food | One press | Grams and calories of it | Medium: a good guess | Very good | Medium: pictures per food |
 | Cycle ring | Start of a period | Seconds | Today’s place in the cycle | Medium: an estimate | Very good | Medium |
 | Photo food diary | A photo and a time | Seconds | When and how regularly you eat | Low: no figures | Made for it | Medium |
+| Close the day (complete diary) | That the day is complete | One to three presses | Where days like this lead | Knows which days are complete | Very good, result on top | Low, on top of a diary |
 | Mood meter with feeling words | One word, and why | Half a minute | Where your feelings gather | High for feelings | Good, in two steps | Low |
 
 ## Options
@@ -75,7 +77,12 @@ The cycle is a ring with a mark for today; the middle says how many days to your
 Photos of meals by the hour, no counting; a week view shows when you eat. Best for: Regular meals, eating disorders in treatment, coaching, allergies, people tired of counting. Avoid when: Exact figures are needed, as with insulin or kidney diets.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/photo-food-diary.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/photo-food-diary.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/photo-food-diary-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/photo-food-diary.html)
 
-### 9. Mood meter with feeling words (`mood-meter`)
+### 9. Close the day (complete diary) (`close-the-day`)
+
+Press Close the day; it asks about empty meals and says where days like this lead. Best for: Diaries that work with averages or advice: food, pain, sleep, drinking. Added to a food diary, not used alone. Avoid when: One entry is already the whole day, as with a mood face. Leave out the weight forecast for people with an eating disorder, children, and in pregnancy.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/close-the-day.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/close-the-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/close-the-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/close-the-day.html)
+
+### 10. Mood meter with feeling words (`mood-meter`)
 
 Feelings on a field: right is pleasant, up is high energy; press the word that fits. Best for: Therapy, coaching, schools and teams that learn to name feelings. Avoid when: A quick daily check-in. Thirty-six words are too many for that.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/mood-meter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/mood-meter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/mood-meter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/mood-meter.html)
@@ -93,6 +100,7 @@ Feelings on a field: right is pleasant, up is high energy; press the word that f
 - No way to fill in yesterday.
 - Health data sent to advertisers or synced without asking. Say where it is kept.
 - Portion pictures with plates of different sizes. Same plate, same fork, only the food changes.
+- An empty meal counted as zero. Ask, or leave the day out of the average.
 
 ## Often used with it
 

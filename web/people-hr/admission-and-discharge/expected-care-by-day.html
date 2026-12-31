@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Care pathway: expected care day by day</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } p, h1, h2 { margin: 0; } [hidden] { display: none !important; } h1:focus { outline: 0; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 24px 32px 40px; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); } h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+.hd { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-bottom: 20px; } .hd > div { flex: 1 1 380px; min-width: 0; } .hd p { margin-top: 4px; }
+.days { display: none; } table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; } th, td { padding: 0; text-align: left; vertical-align: top; border-top: 1px solid var(--line); font-weight: var(--fw-regular); }
+thead td { border-top: 0; } thead th { border-top: 0; padding: 8px 10px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } thead b { display: block; color: var(--text); font-size: var(--fs-14); font-weight: var(--fw-strong); } tbody th { padding: 12px 10px 12px 0; font-weight: var(--fw-strong); font-size: var(--fs-13); line-height: 19px; overflow-wrap: anywhere; } col.a { width: 12%; } col.now { width: 23%; } 
+.now { background: var(--wash-accent); } thead .now { border-radius: var(--r-md) var(--r-md) 0 0; } tbody tr:last-child td, tbody tr:last-child th { border-bottom: 1px solid var(--line); }
+.c { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 0 6px; padding: 12px 10px; font-size: var(--fs-13); line-height: 19px; } .c > .ui-icon { margin-top: 1px; color: var(--text-muted); } .is-ok { color: var(--text-muted); } .c em { display: block; margin-top: 4px; font-style: normal; font-weight: var(--fw-medium); color: var(--text); } .is-diff > .ui-icon { color: var(--warn); } .is-diff > span > span { text-decoration: line-through; color: var(--text-muted); } .c small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+.now .c { font-size: var(--fs-14); line-height: 20px; color: var(--text); } .ask { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .ask .ui-btn { background: var(--surface); } .c .ui-btn--link { grid-column: 2; justify-self: start; margin-left: -3px; }
+.dif { margin-top: 32px; } .dif ul { list-style: none; margin: 8px 0 0; padding: 0; border-bottom: 1px solid var(--line); } .dif li { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 2px 16px; padding: 12px 0; border-top: 1px solid var(--line); } .dif li > span { color: var(--text-muted); } .dif small { display: block; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); }
+@media (max-width: 860px) { .days { display: flex; margin-bottom: 8px; } col { display: none; } table, tbody, tr { display: block; } thead { display: none; } tbody tr { border-top: 1px solid var(--line); padding: 12px 0; } tbody tr:last-child { border-bottom: 1px solid var(--line); } tbody th, tbody td, tbody tr:last-child td, tbody tr:last-child th { display: block; border: 0; padding: 0; } tbody td:not(.is-day), tbody tr:last-child td:not(.is-day), tbody tr.nil { display: none; } .now { background: none; } .c, .now .c { padding: 4px 0 0; font-size: var(--fs-14); line-height: 20px; } }
+@media (max-width: 640px) { .wrap { padding: 16px 16px 32px; } h1 { font-size: var(--fs-20); } .hd .ui-btn { flex: 1 1 auto; } .dif li { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="hd"><div><h1 id="h" tabindex="-1" aria-live="polite"></h1><p class="ui-muted" id="s"></p></div><button class="ui-btn" id="off"></button><button class="ui-btn ui-btn--primary" id="all"></button></header>
+<div class="ui-tabs days" role="tablist" aria-label="Days" id="days"></div>
+<table id="t"><caption class="ui-sr">Expected care for pneumonia, day 1 to day 6</caption><colgroup id="cg"></colgroup><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table>
+<section class="dif" aria-labelledby="dh"><h2 id="dh"></h2><ul id="dif"></ul></section></main>
+<footer class="ui-muted" style="padding:0 16px 32px;text-align:center">Example data, not medical advice.</footer>
+<dialog class="ui-dialog" id="dl" aria-labelledby="dlt"><form id="df" novalidate style="display:contents"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dlt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="db"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="dg">Save</button></div></form></dialog>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape, D = ui.date, WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], date = d => { const x = D.addDays(D.fromIso('2026-12-24'), d - 1); return `${WD[x.getDay()]} ${x.getDate()} Dec`; };
+/* what usually happens for this condition, one column a day */
+const CARE = [['Breathing', 'Oxygen by mask', 'Oxygen by nose tube', 'Less oxygen', 'No oxygen at rest', 'No oxygen while walking', 'No oxygen'], ['Antibiotics', 'By drip', 'By drip', 'By drip', 'Tablets', 'Tablets', 'Tablets to take home'], ['Moving', 'Sits up in bed', 'Sits in the chair', 'Walks to the bathroom', 'Walks in the corridor', 'Climbs one flight of stairs', 'Walks as before'], ['Eating, drinking', 'Drip, sips of water', 'Light meals', 'Normal meals', 'Drip comes out', 'Eats most of each meal', 'Normal meals'], ['Tests', 'Chest picture, blood test', 'Blood test', '', 'Blood test', '', ''], ['Going home', 'Ask who is at home', '', 'Set the day', 'Tell the family', 'Order medicines', 'Letter, then home']];
+const WHY = ['Her illness', 'Her wish', 'No staff or bed free', 'A result is missing'], NEXT = { later: 'Try again tomorrow', no: 'Not needed for her' }, key = (r, d) => r + '-' + d;
+let S, NOW, view, cur;
+const DIFF = { '2-3': { w: 'Walked with a frame and one nurse', y: 'Her illness', n: 'later', by: 'Priya Raghunathan' }, '3-4': { w: 'Drip stays one more day, she drinks too little', y: 'Her illness', n: 'later', by: 'Malik Osei' } };
+const cells = d => CARE.map((c, r) => r).filter(r => CARE[r][d]), todo = () => S.off ? [] : cells(NOW).filter(r => !S.ok[key(r, NOW)] && !S.df[key(r, NOW)]);
+/* what was put off yesterday stands beside today’s step */
+const carried = r => { const x = S.df[key(r, NOW - 1)]; return x && x.n === 'later' ? CARE[r][NOW - 1] : ''; };
+function cell(r, d) { const k = key(r, d), t = CARE[r][d], f = S.df[k], ok = S.ok[k]; if (!t) return '<div class="c"><span></span><span class="ui-muted"><span class="ui-sr">Nothing expected</span></span></div>'; const late = d === NOW && carried(r);
+  if (f) return `<div class="c is-diff">${ui.icon('alert', 'sm')}<span><span>${t}</span><em>${esc(f.w)}</em><small>${f.y}</small></span>${d === NOW && !S.off ? `<button class="ui-btn ui-btn--link" data-un="${r}">Change</button>` : ''}</div>`;
+  if (ok) return `<div class="c is-ok">${ui.icon('check', 'sm')}<span>${t}</span>${d === NOW && !S.off ? `<button class="ui-btn ui-btn--link" data-un="${r}">Change</button>` : ''}</div>`;
+  return `<div class="c"><span></span><span>${t}${late ? `<small>From yesterday: ${late.toLowerCase()}</small>` : ''}</span>${d === NOW && !S.off ? `<div class="ask"><button class="ui-btn ui-btn--sm" data-ok="${r}" aria-label="As expected: ${t}">As expected</button><button class="ui-btn ui-btn--sm" data-df="${r}" aria-label="Different: ${t}">Different</button></div>` : ''}</div>`; }
+function draw() { const n = todo().length, dn = Object.keys(S.df).length, days = [1, 2, 3, 4, 5, 6];
+  $('h').textContent = S.off ? 'Margaret is off the pneumonia pathway' : n ? `Pneumonia, day ${NOW} of 6: ${n} to check today` : `Pneumonia, day ${NOW} of 6: today is checked`; $('s').textContent = S.off ? `${S.off}. Her care is planned by hand from today.` : `Margaret Ellison, 78, bed 9. ${NOW === 1 ? 'Came in today.' : Object.keys(S.df).some(k => k.endsWith('-' + NOW)) ? 'Something differs today: ask the doctor whether she can still go home tomorrow.' : 'Goes home tomorrow if today goes as expected.'}`;
+  $('all').hidden = !n; $('all').textContent = n === cells(NOW).length ? 'All as expected' : 'The rest as expected'; $('off').textContent = S.off ? 'Put her back' : 'Take off pathway';
+  $('cg').innerHTML = '<col class="a">' + days.map(d => `<col class="${d === NOW ? 'now' : ''}">`).join(''); $('th').innerHTML = '<td></td>' + days.map(d => `<th scope="col" class="${d === NOW ? 'now' : ''}"><b>Day ${d}${d === NOW ? ', today' : ''}</b>${date(d)}</th>`).join('');
+  $('tb').innerHTML = CARE.map((c, r) => `<tr class="${c[view] ? '' : 'nil'}"><th scope="row">${c[0]}</th>${days.map(d => `<td class="${d === NOW ? 'now' : ''} ${d === view ? 'is-day' : ''}">${cell(r, d)}</td>`).join('')}</tr>`).join('');
+  $('dh').textContent = dn ? `What differs for Margaret (${dn})` : 'Nothing differs for Margaret so far'; $('dif').hidden = !dn; $('dif').innerHTML = Object.entries(S.df).sort((a, b) => b[0].split('-')[1] - a[0].split('-')[1]).map(([k, f]) => { const [r, d] = k.split('-'); return `<li><span>Day ${d}</span><div><b>${esc(f.w)}</b><small>Expected: ${CARE[r][d].toLowerCase()}. ${f.y}. ${NEXT[f.n]}. ${f.by}</small></div></li>`; }).join(''); }
+const tabs = () => { $('days').innerHTML = [1, 2, 3, 4, 5, 6].map(d => `<button class="ui-tab" role="tab" data-value="${d}" aria-selected="${d === view}">${d === NOW ? 'Today' : `Day ${d}`}</button>`).join(''); };
+const go = r => { const b = $('tb').querySelector(`[data-ok="${r}"]`) || $('tb').querySelector('.now [data-ok]'); (b && b.offsetParent ? b : $('h')).focus(); };
+const next = r => { const l = todo(); go(l.find(x => x > r) ?? l[0]); };
+function ask(r) { cur = r; $('dlt').textContent = 'What is different?'; $('db').innerHTML = `<p>Expected on day ${NOW}: <b>${CARE[r][NOW].toLowerCase()}</b></p><div class="ui-field"><label class="ui-label" for="w">What happened</label><input class="ui-input" id="w" autocomplete="off" autofocus><p class="ui-error" id="e" hidden role="alert">${ui.icon('alert', 'sm')}<span>Write a few words, the next shift reads this</span></p></div><fieldset class="ui-choices"><legend>Why</legend>${WHY.map((w, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="y" value="${w}" ${i ? '' : 'checked'}><span>${w}</span></label>`).join('')}</fieldset><fieldset class="ui-choices"><legend>What now</legend>${Object.entries(NEXT).map(([k, w], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="n" value="${k}" ${i ? '' : 'checked'}><span>${w}</span></label>`).join('')}</fieldset>`; ui.open('dl'); }
+function askOff() { cur = 'off'; $('dlt').textContent = 'Take Margaret off the pathway?'; $('db').innerHTML = `<p>What was checked stays. The days ahead are no longer expected of her.</p><div class="ui-field"><label class="ui-label" for="w">Why it no longer fits</label><input class="ui-input" id="w" autocomplete="off" autofocus><p class="ui-error" id="e" hidden role="alert">${ui.icon('alert', 'sm')}<span>Write why, the doctor in charge gets this</span></p></div>`; ui.open('dl'); }
+$('df').addEventListener('input', () => { $('e').hidden = true; });
+$('df').addEventListener('submit', e => { e.preventDefault(); const w = $('w').value.trim(); if (!w) { $('e').hidden = false; return $('w').focus(); } if (cur === 'off') { S.off = w.replace(/\.$/, ''); ui.close('dl'); draw(); return $('h').focus(); } S.df[key(cur, NOW)] = { w, y: $('df').querySelector('[name=y]:checked').value, n: $('df').querySelector('[name=n]:checked').value, by: 'You' }; ui.close('dl'); draw(); next(cur); });
+$('tb').addEventListener('click', e => { const o = e.target.closest('[data-ok]'), f = e.target.closest('[data-df]'), u = e.target.closest('[data-un]'); if (o) { S.ok[key(o.dataset.ok, NOW)] = 1; draw(); next(+o.dataset.ok); } if (f) ask(+f.dataset.df); if (u) { const k = key(u.dataset.un, NOW); delete S.ok[k]; delete S.df[k]; draw(); go(u.dataset.un); } });
+$('all').onclick = () => { const l = todo(); l.forEach(r => { S.ok[key(r, NOW)] = 1; }); draw(); $('h').focus(); ui.toast(`${l.length} checked as expected`, { action: 'Undo', onAction() { l.forEach(r => delete S.ok[key(r, NOW)]); draw(); } }); };
+$('off').onclick = () => { if (S.off) { S.off = ''; draw(); $('h').focus(); } else askOff(); };
+$('days').addEventListener('ui:change', e => { const v = +e.detail.value; if (v && v !== view) { view = v; draw(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; NOW = s === 'first-day' ? 1 : 5; view = NOW; S = { ok: {}, df: {}, off: '' }; for (let d = 1; d < NOW; d++) cells(d).forEach(r => { const k = key(r, d); if (DIFF[k]) S.df[k] = { ...DIFF[k] }; else S.ok[k] = 1; }); if (NOW === 5) { S.ok['0-5'] = 1; S.ok['1-5'] = 1; }
+  if (s === 'today-checked') { S.ok['3-5'] = 1; S.ok['5-5'] = 1; S.df['2-5'] = { w: 'Stopped after six steps, out of breath', y: 'Her illness', n: 'later', by: 'You' }; } if (s === 'off-the-pathway') S.off = 'Fluid around the lung found this morning';
+  tabs(); draw(); if (s === 'different') setTimeout(() => ask(2)); });
+</script>
+</body>
+</html>

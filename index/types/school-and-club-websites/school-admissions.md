@@ -3,7 +3,7 @@
 
 Visit days are on the first screen. A birthday tells you the start year and the last day to apply.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Schools with places to fill, and links from adverts and maps

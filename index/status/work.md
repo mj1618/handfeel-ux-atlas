@@ -296,7 +296,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Shared facility booking `amenity-booking` | screen | 24 | built | `court-and-equipment-booking` | 1 of 2 | Residents reserve the gym, lift or party room |
 | Booking for two or a group `booking-for-two-or-a-group` | flow | 24 | built | `treatment-bookings` | 2 of 2 | Same time for several people |
 | Book an official inspection `building-inspection-booking` | flow | 24 | built | `inspections` | 1 of 3 | Permit, kind of check, day, and the result later |
-| Call noticed, record it? `call-detected-prompt` | component | 24 | mapped |  | 0 of 3 | Asks to start recording or notes when a call app starts, and can ignore some apps |
+| Call noticed, record it? `call-detected-prompt` | component | 24 | built | `call-recordings` | 1 of 3 | Asks to start recording or notes when a call app starts, and can ignore some apps |
 | Cycle time chart `cycle-time-chart` | component | 24 | built | `pattern-charts` | 1 of 4 | How many days items take, and which take too long |
 | Dock and gate schedule `dock-schedule` | screen | 24 | reviewed | `logistics-screen` | 1 of 3 | Trucks by door or gate and hour |
 | Medicine schedule `dose-schedule` | component | 24 | built | `medicines-and-interactions` | 1 of 4 | Set days, times, cycles or as needed for a medicine |
@@ -329,7 +329,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Run of show `run-of-show` | screen | 22 | mapped |  | 0 of 5 | Cues by the minute with who does what and how far over time |
 | Shift the times of many records `shift-record-times` | component | 22 | mapped |  | 0 of 5 | Corrects a wrong clock by moving many records by the same amount |
 | Speaker page `speaker-page` | page | 22 | built | `content-sections` | 1 of 2 | One speaker with their talks and times |
-| Staffing plan by position `staffing-plan-board` | screen | 22 | mapped |  | 0 of 2 | Positions with how many are needed; place applicants and returning staff, and see what is still open |
+| Staffing plan by position `staffing-plan-board` | screen | 22 | built | `hiring` | 1 of 2 | Positions with how many are needed; place applicants and returning staff, and see what is still open |
 | Cleaning between guests `turnover-cleaning` | screen | 22 | built | `holiday-rental-hosting` `inspections` | 2 of 2 | Homes to clean today with times, list and photos |
 | Volunteer opportunity finder `volunteer-finder` | screen | 22 | built | `ways-to-give` | 1 of 3 | Find tasks by cause, place and time |
 | Lone worker check-in `lone-worker-check` | component | 21 | mapped |  | 0 of 4 | Say you are safe, or an alarm goes |

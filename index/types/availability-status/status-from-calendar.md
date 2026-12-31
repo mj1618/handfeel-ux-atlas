@@ -3,7 +3,7 @@
 
 Events of the day set your status, and you decide what others see for each.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies where meetings are in a shared calendar.
@@ -79,3 +79,4 @@ Each event takes three lines: time, name, choice. I am free now fills the width.
 - [Status with a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/custom-status.md): Pick an emoji, write a few words, and choose when they go away by themselves.
 - [Availability menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/availability-menu.md): Press your picture and choose Available, Busy or Do not disturb, and for how long.
 - [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md): See what is on which day, find a gap, and move things.
+- Alternative to [Away by itself after some minutes](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/away-by-itself.md): Press nothing for ten minutes and others see Away. Move, and you are Available again. Choose the time or turn it off.

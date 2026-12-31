@@ -70,4 +70,4 @@ Rebuild it with the product's own components. Not tested yet.
 
 - [Short list of open jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/careers-sections/short-list-of-open-jobs.md): Up to five open jobs with team, place and pay, and a link to all of them.
 - [CTA banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/closing-band.md) in Calls to action, newsletter and contact: A band at the end of the page with one sentence, one line and one button.
-- [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md): At the end of a page, find contact details, main links and the small print.
+- [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md): At the end of a page, find contact details, main links, the small print and who is behind the site.

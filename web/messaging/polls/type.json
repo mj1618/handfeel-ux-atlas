@@ -2,8 +2,8 @@
   "id": "polls",
   "name": "Polls and date polls",
   "section": "messaging",
-  "job": "Ask a group one question, or find a time, and see what most of them want.",
-  "summary": "Result bars, answers added by voters, date poll, open vote with names, availability grid, ranking, live vote, dots.",
+  "job": "Ask a group one question, or find a time, and see what most of them want or think.",
+  "summary": "Result bars, answers added by voters, date poll, open vote, availability, ranking, live vote, dots, word cloud.",
   "usefulness": 57,
   "aka": [
     "poll",
@@ -28,7 +28,12 @@
     "user-added options",
     "write-in answer",
     "poll with suggestions",
-    "crowdsourced poll"
+    "crowdsourced poll",
+    "word cloud",
+    "live word cloud",
+    "one-word answer",
+    "brainstorm wall",
+    "open question for an audience"
   ],
   "tags": [
     "vote",
@@ -79,6 +84,11 @@
       "if": "You cannot know all answers yourself, and names of voters should stay hidden",
       "use": "voters-add-answers",
       "because": "The missing answer comes in while the poll runs. If everybody may see who wants what, names-beside-answers does it too."
+    },
+    {
+      "if": "You want to hear the room’s own words, not press buttons you thought of",
+      "use": "one-word-from-everyone",
+      "because": "Nothing is offered, so answers you did not expect show up, and the common ones grow."
     }
   ],
   "compare": {
@@ -154,6 +164,14 @@
         "2 to 10, voters add",
         "Very good",
         "Medium: doubles, checking"
+      ],
+      "one-word-from-everyone": [
+        "One typed word",
+        "Nobody",
+        "Live, words grow",
+        "No list, people write",
+        "Made for it",
+        "High: live, hiding words"
       ]
     }
   },
@@ -167,7 +185,9 @@
     "Result by email or in the chat when it closes",
     "A QR code beside the code on the big screen",
     "Bars in the order of the question while it runs, sorted when it has closed",
-    "Added answers go on the list at once, or after the asker has looked"
+    "Added answers go on the list at once, or after the asker has looked",
+    "One word each or up to three",
+    "New words wait for the presenter before they show"
   ],
   "pitfalls": [
     "Showing the result before people vote. They follow the crowd. Offer it as a separate press for those who do not want to vote.",
@@ -181,7 +201,8 @@
     "Arrow keys on radio buttons that send a vote with every key. Use buttons, or ask for a last press.",
     "Counting the people who did not answer as a no.",
     "An added answer that is on the list in other words. Show the one that is there while people type, and let the asker put two together.",
-    "Late answers that nobody who voted ever sees. Tell those people, and let them move their vote."
+    "Late answers that nobody who voted ever sees. Tell those people, and let them move their vote.",
+    "A word cloud for a decision. Size is hard to compare, so show the numbers as a list too."
   ],
   "usedIn": [
     "message-threads",
@@ -196,7 +217,8 @@
     "quizzes",
     "comments",
     "slot-pickers",
-    "toasts"
+    "toasts",
+    "pattern-charts"
   ],
   "sources": [
     {
@@ -284,6 +306,22 @@
       "url": "https://telegram.org/blog/ai-editor-mighty-polls-and-more",
       "publisher": "Telegram",
       "howUsed": "Lets users suggest new options in active polls. Basis for voters-add-answers.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How to use the Word Cloud slide",
+      "url": "https://help.mentimeter.com/en/articles/410469-how-to-use-the-word-cloud-slide",
+      "publisher": "Mentimeter",
+      "howUsed": "Common answers grow while they come in, small letters avoid doubles, short answers only, a filter for bad words, and unwanted words can be taken off by hand. Basis for one-word-from-everyone.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Providing textual input",
+      "url": "https://help.mentimeter.com/en/articles/410541-providing-textual-input",
+      "publisher": "Mentimeter",
+      "howUsed": "Several words in one field count as one entry, and typing takes people longer than pressing. Why the field asks which single word says it best.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1148,6 +1186,122 @@
       "apps": [
         "any",
         "projects"
+      ]
+    },
+    {
+      "id": "one-word-from-everyone",
+      "name": "One word from everyone (live word cloud)",
+      "usefulness": 34,
+      "idea": "Everybody types one word on their phone. The same words grow on the big screen.",
+      "bestFor": "Opening a talk, lesson or workshop: moods, expectations, first ideas, from about 10 people up.",
+      "avoidWhen": "You need a decision or exact numbers. Offer answers and show bars.",
+      "tradeoffs": {
+        "gains": [
+          "Shows answers nobody would have offered",
+          "Quick to write and to read",
+          "Quiet people are heard too"
+        ],
+        "costs": [
+          "Somebody must watch for words that do not belong",
+          "Sizes are hard to compare",
+          "Spellings split one word into two"
+        ]
+      },
+      "seenIn": [
+        "Mentimeter",
+        "Kahoot"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Big screen: address and code on top, how many people are here, the question, the cloud",
+          "Below: “31 of 48 have written”, “2 hidden” when there are any, Cloud / List, Stop",
+          "The most written word in the accent colour and largest, the next ones dark, single ones small and grey",
+          "Phone: the question, one field “Your word”, Send, “Your name is not shown.”",
+          "After sending: your word in large letters, “Look at the big screen”, Change it"
+        ],
+        "flow": [
+          "People join with the code, as in the live audience poll",
+          "They write a word and press Send",
+          "The word appears or grows. Their own word is underlined on their view",
+          "The presenter presses a word: how many wrote it, Hide this word, or Count it as a similar one",
+          "List shows the same words with numbers",
+          "Stop ends it and names the word written most"
+        ],
+        "behaviour": [
+          "Same word: capitals, spaces around it and accents do not matter. Shown in small letters",
+          "Similar words, such as “approval” and “approvals”, are not joined by themselves. The presenter gets the offer in the menu",
+          "Size grows with the number, less than in step with it, so one favourite does not push out the rest. The smallest stays readable: 16 to 18 px here, more on a wall",
+          "A new word looks for room close to the middle, a known word near its old place, so the cloud grows and does not shuffle",
+          "The cloud stands still while the pointer is on it or a menu is open",
+          "At most 40 words are shown, the most written first. The list has all of them",
+          "Hidden words stay hidden when somebody writes them again, count as written, and can be shown again. The writers are not told",
+          "A second word replaces the first. Up to 20 letters",
+          "Several words: “One word only. Which one says it best?” with the words as buttons",
+          "Put a filter for insults in front of it, and hide by hand what slips through"
+        ],
+        "states": [
+          "default: words are coming in",
+          "first-word: “Waiting for the first word”",
+          "sent: your word on the phone",
+          "two-words: the question which one to send",
+          "hidden: two words hidden",
+          "list: words with numbers",
+          "closed: “Closed. Most written: approvals, by 11 of 43”"
+        ],
+        "keyboard": [
+          "Enter: send the word",
+          "Tab and Enter: open the menu of a word, most written first",
+          "Escape: close the menu"
+        ],
+        "phone": "The phone page is the voter’s side and fills the screen. The presenter can switch to the big screen, where the cloud becomes tall and narrow.",
+        "a11y": [
+          "The words are a list in order of number, and each button says “waiting, 6 people”",
+          "The list view gives the same without sizes",
+          "Movement stops with reduced motion"
+        ],
+        "copy": [
+          "“Write the first word you think of.”",
+          "“One word only. Which one says it best?”",
+          "“Your name is not shown.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The voter’s page: question, one field, Send"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The big screen with the cloud, run with a remote"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The presenter’s list, to hide words before the room sees them"
+        }
+      ],
+      "alternatives": [
+        "live-on-a-big-screen",
+        "voters-add-answers",
+        "surveys"
+      ],
+      "states": [
+        "default",
+        "first-word",
+        "sent",
+        "two-words",
+        "hidden",
+        "list",
+        "closed"
+      ],
+      "height": 640,
+      "width": "full",
+      "apps": [
+        "any",
+        "education"
       ]
     }
   ],

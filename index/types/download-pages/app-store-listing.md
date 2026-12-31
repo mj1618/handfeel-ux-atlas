@@ -3,7 +3,7 @@
 
 The page in the store: icon, name, rating, and a row of pictures or a film that sells the app.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every phone app: this is where people decide
@@ -83,3 +83,4 @@ Get over the full width, one and a half pictures in view so that people see ther
 - [Gallery with video and 360-degree view](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries/pictures-and-video.md) in Product picture galleries: A short film and a turning view stand among the pictures, each clearly marked.
 - [Install box with pictures (PWA)](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/install-box-with-pictures.md): The browser asks “Install?” with the app’s icon, a line of text and pictures to swipe.
 - Alternative to [App listing page with screenshots](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings/app-listing-page.md) in App pages and install prompts: Icon, name and Install at the top, large pictures of the app under it, then reviews.
+- Alternative to [App store page test](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts/app-store-page-test.md) in A/B tests and feature rollouts: Shows people in the store another icon, picture or first words, and counts who installs the app.

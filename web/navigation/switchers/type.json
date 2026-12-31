@@ -2,8 +2,8 @@
   "id": "switchers",
   "name": "Account and workspace switchers",
   "section": "navigation",
-  "job": "Show people which account or company they are in, and let them change it safely.",
-  "summary": "Your account menu, also with recent records, a list of companies, all together, and marks for test mode.",
+  "job": "Show people which account, company or year they are in, and let them change it safely.",
+  "summary": "Account menu, lists of companies, all together, one year at a time, and marks for test mode.",
   "usefulness": 83,
   "aka": [
     "account menu",
@@ -33,7 +33,14 @@
     "recent items menu",
     "recent records",
     "history in the user menu",
-    "last viewed"
+    "last viewed",
+    "fiscal year switcher",
+    "financial year switcher",
+    "school year switcher",
+    "season switcher",
+    "tax year selector",
+    "academic year selector",
+    "closed year"
   ],
   "tags": [
     "account",
@@ -41,7 +48,8 @@
     "workspaces",
     "sign out",
     "impersonation",
-    "sandbox"
+    "sandbox",
+    "year"
   ],
   "decide": [
     {
@@ -88,6 +96,11 @@
       "if": "People go back and forth between the same few records all day",
       "use": "what-you-looked-at-last",
       "because": "Two presses lead back to any of the last five, from every page. It does not change company either."
+    },
+    {
+      "if": "The company stays the same, but the work belongs to a tax, school or season year",
+      "use": "working-year",
+      "because": "One press turns every page to that year, and closed years are locked. It does not change company."
     }
   ],
   "compare": {
@@ -171,6 +184,14 @@
         "No",
         "Email in the menu, not outside",
         "Sheet from the bottom"
+      ],
+      "working-year": [
+        "The year in the top bar",
+        "About five years",
+        "Two",
+        "No",
+        "Colour, a line on top, closed years locked",
+        "Sheet from the bottom"
       ]
     }
   },
@@ -180,7 +201,8 @@
     "Second line: town, plan, role or number of members, whichever tells them apart",
     "Name in the sidebar or in the top bar",
     "Company and project in one menu, as two columns. As separate steps in the path: see breadcrumbs with dropdowns",
-    "With an All row: groups between All and one company, such as a region or a brand"
+    "With an All row: groups between All and one company, such as a region or a brand",
+    "Name of the year: 2026–27, FY27, Season 26 or Term 1, as your customers say it"
   ],
   "pitfalls": [
     "The current company is only in the menu, not on the page. People then post to the wrong one and have to reverse it.",
@@ -193,7 +215,8 @@
     "Viewing as a customer still sends mails, marks messages as read or counts as their visit.",
     "Sign out next to an often used row, or without asking when typed work would be lost.",
     "Two companies whose pictures show the same initials, in a place where only the picture is visible.",
-    "An All view that quietly picks a company when something is created, or adds up two currencies as one figure."
+    "An All view that quietly picks a company when something is created, or adds up two currencies as one figure.",
+    "A year that is chosen and then forgotten: people type into last year all morning. Mark every year that is not this one."
   ],
   "usedIn": [
     "app-shells",
@@ -211,7 +234,9 @@
     "launchers",
     "team-members",
     "dashboards",
-    "record-pages"
+    "record-pages",
+    "workspace-defaults",
+    "closing-the-books"
   ],
   "sources": [
     {
@@ -379,6 +404,30 @@
       "url": "https://user-docs.zammad.org/en/latest/extras/user-menu-profile-settings.html",
       "publisher": "Zammad",
       "howUsed": "The user menu lists the tickets, users and organisations viewed before; the list is limited and old items disappear.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Prep for roll-over",
+      "url": "https://schoolmint.zendesk.com/hc/en-us/articles/9169054801307-Prep-for-Roll-Over",
+      "publisher": "SchoolMint",
+      "howUsed": "The school year is chosen in a drop-down at the top right, and all earlier years stay open to look at.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Year end close",
+      "url": "https://help.libertyaccounts.com/screen_help/yearendclose.jsp",
+      "publisher": "Liberty Accounts",
+      "howUsed": "A closed year shows a lock, can be viewed and reported on but not edited, and can be opened again.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Tax and superannuation",
+      "url": "https://studyaustralia.gov.au/en/work-in-australia/work-rights-and-responsibilities/tax-and-superannuation",
+      "publisher": "Study Australia, Australian Government",
+      "howUsed": "The Australian financial year starts on 1 July and ends on 30 June.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1467,6 +1516,121 @@
         "projects",
         "crm",
         "any"
+      ]
+    },
+    {
+      "id": "working-year",
+      "name": "Working year switcher",
+      "usefulness": 36,
+      "idea": "Pick a year in the top bar and every page shows that year; closed years are locked.",
+      "bestFor": "Bookkeeping, schools, clubs and bookings, where all work belongs to one tax, school or season year",
+      "avoidWhen": "Records run on over many years, as customers and projects do. Use a date filter on the list.",
+      "tradeoffs": {
+        "gains": [
+          "Lists, totals and reports all speak of the same year",
+          "Closed years can be looked up without any risk",
+          "The page stays the same when the year changes"
+        ],
+        "costs": [
+          "Somebody can work in the wrong year without noticing",
+          "Things that run across two years need a rule",
+          "Comparing two years needs a report of its own"
+        ]
+      },
+      "seenIn": [
+        "SchoolMint",
+        "Liberty Accounts"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Button at the right end of the top bar, on every page: the words Financial year, then 2026–27 and an arrow",
+          "Menu: one row per year, newest first, with its first and last day, and at the end This year, Not closed yet, or a lock and Closed",
+          "Line under the top bar, in every year but this one: what this year is and what is possible, with Back to 2026–27",
+          "The page itself: list, count and total of the chosen year only"
+        ],
+        "flow": [
+          "Press the year, pick another: the same page shows that year",
+          "This year: no line, a plain button",
+          "The year before, still open: the button is tinted, the line says that new invoices are saved there",
+          "A closed year: a lock in the button, New invoice is gone, Download stays",
+          "Back to 2026–27 returns to this year, on the same page",
+          "Reopen asks what has to change, warns about the tax return, and then opens the year"
+        ],
+        "behaviour": [
+          "The year holds for every page until it is changed or the person signs in again: a new day starts in this year",
+          "The year stands in the address, so two tabs can show two years and a link opens the right one",
+          "The date of a new record decides its year. A date in another open year is allowed: a line says so and the button reads Save in 2025–26",
+          "A date in a closed year is refused below the field, with the first day that works",
+          "After saving into another year the message offers Go to 2025–26",
+          "About five years in the menu; older ones behind All years",
+          "Only people with the right to close a year see Reopen. The reason is kept in the history",
+          "The new year appears by itself on its first day, or earlier when somebody starts it to plan"
+        ],
+        "states": [
+          "Default: this year, menu open",
+          "Closed: lock in the button, line with the closing day, nothing to change",
+          "Year before, still open: tinted button and line",
+          "Date in another year: line below the field and the year in the button",
+          "Reopening: warning, a field for the reason, Leave it closed has the focus",
+          "One year only: the name of the year as plain text, no menu"
+        ],
+        "keyboard": [
+          "Enter or Space on the year: opens the menu on the chosen year",
+          "Up, Down, Home, End: move through the years",
+          "Enter: takes the year, the focus goes to the page heading",
+          "Command or Ctrl and a press: that year in a new tab",
+          "Escape: closes, the focus returns to the button"
+        ],
+        "phone": "The year stands in the top bar beside the company, 44 px high. The menu comes up from the bottom. The line for another year takes two rows with its buttons below.",
+        "a11y": [
+          "The button is named Financial year 2024–25, closed. Change year",
+          "Rows are radio items in a menu; the lock always has the word Closed",
+          "A change is read out: Invoices for 2024–25, closed"
+        ],
+        "copy": [
+          "Say the year as people do: 2026–27, with first and last day below",
+          "Closed, not Archived or Frozen",
+          "The line says what is possible: You can look and download, not change"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The year in the top bar opens a sheet from the bottom"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The year stands in the title bar of the window, and each window can hold another one"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Sales in the year before\" names the year in the question and in the answer"
+        }
+      ],
+      "alternatives": [
+        "short-list",
+        "marked-mode",
+        "closing-the-books/lock-date",
+        "workspace-defaults/financial-year-periods",
+        "workspace-defaults/academic-year-terms"
+      ],
+      "states": [
+        "default",
+        "closed",
+        "year-before",
+        "date-in-another-year",
+        "reopening"
+      ],
+      "height": 620,
+      "width": "container",
+      "apps": [
+        "accounting",
+        "education",
+        "booking"
       ]
     }
   ],

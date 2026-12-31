@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge reviewed copies</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- shared by every option: the agreement and the bar above it ---- */
+  body { height: 100dvh; margin: 0; background: var(--bg); }
+  .view { display: flex; flex-direction: column; height: 100dvh; } .view > .stage { flex: 1; min-height: 0; } .stage:focus-visible { outline-offset: -3px; }
+  .top { flex: none; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .top__name { display: grid; min-width: 0; } .top__name b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .top__name small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .top__end { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .bar { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; min-height: 48px; padding: 6px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .work { display: grid; grid-template-columns: minmax(0, 1fr) 352px; flex: 1; min-height: 0; } .work.is-one { grid-template-columns: minmax(0, 1fr); }
+  .stage { position: relative; min-width: 0; overflow-y: auto; padding: 24px 24px 72px; }
+  .side { min-width: 0; overflow-y: auto; background: var(--surface); border-left: 1px solid var(--line); }
+  .sheet { position: relative; max-width: 720px; margin: 0 auto; padding: 48px 64px 72px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
+  .doc { font-size: var(--fs-16); line-height: 26px; } .doc h1 { margin: 0; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .doc .for { margin: 4px 0 0; color: var(--text-muted); }
+  .doc h2 { margin: 28px 0 6px; font-size: 18px; line-height: 26px; font-weight: var(--fw-strong); }
+  .cl { position: relative; margin: 0 -12px 4px; padding: 3px 12px 3px 52px; border-radius: var(--r-md); overflow-wrap: anywhere; } .cl::before { content: attr(data-n); position: absolute; left: 12px; color: var(--text-muted); font-size: var(--fs-14); font-variant-numeric: tabular-nums; }
+  ins, .new { padding: 1px 0; border-radius: 2px; background: var(--wash-accent); color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  del { padding: 1px 0; border-radius: 2px; background: var(--surface-2); color: var(--text-muted); text-decoration: line-through; } del + ins { margin-left: 3px; }
+  .plain { margin: 0; padding: 0; list-style: none; } .grow { flex: 1; min-width: 0; }
+  .only-phone { display: none !important; }
+  @media (max-width: 860px) {
+    .only-phone { display: inline-flex !important; } .not-phone { display: none !important; }
+    .top { gap: 4px; padding: 6px 12px 6px 4px; } .bar { padding-inline: 12px; } .work { grid-template-columns: minmax(0, 1fr); }
+    .stage { padding: 0 0 40px; background: var(--surface); } .sheet { padding: 20px 16px 32px; border: 0; border-radius: 0; } .doc h1 { font-size: 24px; line-height: 32px; } .cl { margin-inline: -8px; padding: 3px 8px 3px 40px; } .cl::before { left: 8px; }
+  }
+/* ---- this option ---- */
+  .side { padding: 20px 16px 24px; } .side h2 { margin: 0 0 8px; font-size: var(--fs-16); line-height: 24px; font-weight: 600; } .copies { margin: 0 0 12px; padding: 0; list-style: none; } .copies li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 0 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); } .copies b, .copies small { display: block; overflow-wrap: anywhere; } .copies b { font-weight: 500; } .copies small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .copies .is-bad small { color: var(--bad); } .side section + section { margin-top: 28px; }
+  .todo { margin: 0; padding: 0; list-style: none; } .todo button { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 8px; width: 100%; padding: 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .todo button:hover { background: var(--wash-1); } .todo button:focus-visible { outline: 2px solid var(--accent); } .todo svg { color: var(--warn); } .todo .is-done svg { color: var(--good); } .todo small { grid-column: 2; color: var(--text-muted); font-size: var(--fs-13); }
+  .hk { padding-block: 3px; border-radius: 3px; cursor: pointer; } .doc .ui-avatar, .copies .ui-avatar { color: var(--text); } .hk:hover, .hk[aria-expanded="true"] { background: var(--wash-3); } .hk:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .hk .ui-avatar { display: inline-grid; width: 20px; height: 20px; margin-left: 3px; font-size: 9px; vertical-align: 2px; } .hk.is-out { text-decoration: none; border-bottom: 2px dotted var(--line-field); }
+  .open { padding: 1px 3px; border-radius: 3px; background: color-mix(in oklab, var(--warn) 22%, var(--surface)); }
+  .pick { margin: 6px -12px 14px 40px; padding: 14px 16px 16px; border: 1px solid var(--warn); border-radius: var(--r-lg); background: var(--surface); font-size: var(--fs-14); line-height: 20px; } .pick p { margin: 0 0 10px; font-weight: 600; } .pick__o { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .pick button { display: grid; gap: 4px; align-content: start; min-width: 0; padding: 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: 400 var(--fs-13)/18px var(--font-ui); text-align: left; cursor: pointer; } .pick button:hover { border-color: var(--text); background: var(--wash-1); } .pick button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .pick button b { font-size: var(--fs-16); line-height: 22px; font-weight: 600; overflow-wrap: anywhere; } .pick button span { display: flex; align-items: center; gap: 6px; color: var(--text-muted); } .pick .ui-avatar { width: 20px; height: 20px; font-size: 9px; }
+  .none { display: grid; place-content: center; height: 100%; padding: 24px; } .none .ui-drop { min-width: min(520px, 80vw); padding-block: 48px; background: var(--surface); } #pop { width: 320px; } #pop p { margin: 0 0 12px; } .gap { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  @media (max-width: 860px) { .view { height: auto; min-height: 100dvh; } body { height: auto; } .work { display: flex; flex-direction: column; } .side { order: -1; overflow: visible; border: 0; border-bottom: 1px solid var(--line); } .side.is-min .todo-box { display: none; } .stage { overflow: visible; } .pick { margin-inline: 0; } .pick__o { grid-template-columns: minmax(0, 1fr); } .top { position: sticky; top: 0; z-index: 2; padding-left: 12px; flex-wrap: wrap; } .top__end { width: 100%; } .top__end .ui-btn { flex: 1; } .top__back { display: none; } .cl, .pick { scroll-margin-top: 130px; } }
+</style>
+</head>
+<body>
+<div class="view"><header class="top"><button class="ui-btn ui-btn--ghost ui-btn--icon top__back" type="button" aria-label="Back to agreements" onclick="ui.toast('Would go back to the list')"><i data-ui-icon="arrow-left"></i></button><div class="top__name"><b id="title">Cleaning agreement</b><small id="left" role="status"></small></div>
+    <div class="top__end"><span class="ui-segment" role="group" aria-label="Show" id="show"><button type="button" data-value="marks" aria-pressed="true">Changes</button><button type="button" data-value="final" aria-pressed="false">Final</button></span><button class="ui-btn ui-btn--primary" type="button" id="main"></button></div></header>
+  <div class="work" id="work"><main class="stage" id="stage" tabindex="0" aria-label="The agreement with all changes"></main><aside class="side" id="side"><section><h2>Copies</h2><ul class="copies" id="copies"></ul><label class="ui-drop ui-drop--sm" id="add"><i data-ui-icon="upload"></i><b>Add a copy</b><input type="file" multiple aria-label="Add copies"></label></section><section class="todo-box"><h2>Two people, same words</h2><ul class="todo" id="todo"></ul></section></aside></div></div>
+<div class="ui-popover ui-popover--sheet" id="pop" popover></div>
+<script>
+/* ---- Cleaning agreement between Harbourline Cleaning and Calder and Finch Accountants. Monday 28 December 2026, 2:45 pm. You are Nadia Rahman at Harbourline. The same agreement and people in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const PEOPLE = { nadia: ['Nadia Rahman', 'Harbourline', 1], grace: ['Grace Abara', 'Harbourline, contracts', 4], priya: ['Priya Menon', 'Calder and Finch', 5], tomas: ['Tomas Lindgren', 'Harbourline, operations', 3] };
+const full = (id) => PEOPLE[id][0], first = (id) => (id === 'nadia' ? 'You' : full(id).split(' ')[0]);
+const face = (id, size = 'ui-avatar--sm') => `<span class="ui-avatar ${size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${full(id).split(' ').map((w) => w[0]).join('')}</span>`;
+const SECTIONS = ['Services', 'Fees and payment', 'Access and security', 'Quality', 'Insurance and damage', 'Length and ending', 'General'];
+const AGREEMENT = [ // [id, section, words], as sent to the customer on Wednesday 23 December
+  ['s1', 0, 'Harbourline cleans the offices at 40 Wharf Street, levels 2 and 3, every weekday after 6 pm.'],
+  ['s2', 0, 'Each visit covers desks, floors, kitchens and bathrooms. Bins are emptied and sorted for recycling.'],
+  ['s3', 0, 'Windows are cleaned inside and outside four times a year.'],
+  ['s4', 0, 'Harbourline brings all equipment and cleaning products.'],
+  ['f1', 1, 'The fee is $2,450 per month plus GST.'],
+  ['f2', 1, 'Invoices are sent on the first working day of the month and are due within 30 days.'],
+  ['f3', 1, 'Extra work costs $48 per hour. It starts only after the Client has agreed in writing.'],
+  ['f4', 1, 'The fee can rise once a year, on 1 July, by no more than 3%.'],
+  ['a1', 2, 'The Client gives Harbourline two access cards and the alarm code.'],
+  ['a2', 2, 'Harbourline reports a lost card on the same day and pays for the new one.'],
+  ['a3', 2, 'Cleaners do not open cupboards, move papers or use computers.'],
+  ['q1', 3, 'The Client reports a problem within 2 working days. Harbourline puts it right within 1 working day at no cost.'],
+  ['q2', 3, 'Both sides walk through the offices together every three months.'],
+  ['q3', 3, 'The same team cleans the offices wherever possible.'],
+  ['i1', 4, 'Harbourline holds public liability insurance of $10 million and workers compensation insurance.'],
+  ['i2', 4, 'Harbourline pays for damage caused by its cleaners. The Client reports damage within 5 working days.'],
+  ['e1', 5, 'This agreement starts on 1 February 2027 and runs for 12 months.'],
+  ['e2', 5, 'After that it continues from month to month until one side ends it.'],
+  ['e3', 5, 'Either side can end this agreement with 30 days of notice in writing.'],
+  ['e4', 5, 'On the last day Harbourline returns all cards and keys.'],
+  ['g1', 6, 'Both sides keep what they learn about each other confidential.'],
+  ['g2', 6, 'Changes to this agreement are valid only in writing.'],
+  ['g3', 6, 'The law of Victoria applies.'],
+].map(([id, sec, t]) => ({ id, sec, t }));
+/* Words that differ, as [{ k: 'same' | 'del' | 'ins', t }]. A change with only a space between two others joins them. */
+function words(a, b) {
+  const cut = (s) => s.match(/\s+|\$?\d+(?:[.,:]\d+)*%?|[\p{L}\p{N}'’-]+|[^\s]/gu) ?? [], A = cut(a), B = cut(b), n = A.length, m = B.length;
+  const L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const raw = []; let i = 0, j = 0, old = '', now = '';
+  const flush = () => { if (old || now) raw.push({ old, now }); old = now = ''; };
+  while (i < n || j < m) {
+    if (i < n && j < m && A[i] === B[j]) { flush(); const last = raw.at(-1); if (last && 'same' in last) last.same += A[i]; else raw.push({ same: A[i] }); i++; j++; }
+    else if (j >= m || (i < n && L[i + 1][j] >= L[i][j + 1])) old += A[i++]; else now += B[j++];
+  }
+  flush();
+  for (let x = 1; x < raw.length - 1; x++) if (/^\s+$/.test(raw[x].same ?? '') && 'old' in raw[x - 1] && 'old' in raw[x + 1]) { raw.splice(x - 1, 3, { old: raw[x - 1].old + raw[x].same + raw[x + 1].old, now: raw[x - 1].now + raw[x].same + raw[x + 1].now }); x--; }
+  raw.forEach((r, x) => { const gap = 'old' in r && r.old && r.now && /\s$/.test(r.old) && /\s$/.test(r.now); if (!gap) return; r.old = r.old.trimEnd(); r.now = r.now.trimEnd(); if (raw[x + 1]) raw[x + 1].same = ` ${raw[x + 1].same}`; }); // the space after both belongs to neither
+  return raw.flatMap((r) => ('same' in r ? [{ k: 'same', t: r.same }] : [r.old && { k: 'del', t: r.old }, r.now && { k: 'ins', t: r.now }].filter(Boolean)));
+}
+const marked = (segs) => segs.map((s) => (s.k === 'same' ? esc(s.t) : `<${s.k}>${esc(s.t)}</${s.k}>`)).join('');
+/* Clause numbers follow the order on the page */
+const numbers = (list) => { const n = {}, out = {}; for (const p of list) out[p.id] = `${p.sec + 1}.${n[p.sec] = (n[p.sec] ?? 0) + 1}`; return out; };
+const HEAD = '<h1>Cleaning agreement</h1><p class="for">Harbourline Cleaning and Calder and Finch Accountants</p>';
+/* ---- this option ---- */
+/* Three copies went out on 23 December. What each person wrote in theirs: [clause, old words, new words]; '' = clause taken out; + = new clause after */
+const COPIES = {
+  priya: { file: 'Cleaning agreement Priya.docx', at: 'today, 9:32 am', e: [['s1', '6 pm', '7 pm'], ['s3', 'four', 'six'], ['f1', '$2,450', '$2,300'], ['f2', '30 days', '45 days'], ['e3', '30 days', '60 days'], ['q2', '']] },
+  grace: { file: 'Cleaning agreement_GA final.docx', at: 'today, 1:15 pm', e: [['f2', '30 days', '35 days'], ['f3', 'in writing', 'by email'], ['f4', '3%', '4%'], ['g1', 'what they learn about each other', 'all information about each other']] },
+  tomas: { file: 'Cleaning agreement (2).docx', at: 'today, 2:20 pm', e: [['s1', 'every weekday', 'Monday to Friday'], ['f3', 'in writing', 'by email'], ['q1', '2 working days', '3 working days'], ['e3', '30 days', '45 days'], ['+a2', 'Cleaners sign in at the front desk before each visit.']] } };
+const base = (id) => AGREEMENT.find((p) => p.id === id), key = (p, h) => `${p}:${h.a}`;
+let inn, set, bad, view, saved;
+/* put the changes of all copies on the original: same words, same change = one change of two people; same words, other change = a person decides */
+function build() {
+  const H = {}, add = (id, by, a, z, now, whole) => { const l = H[id] ??= [], same = l.find((h) => h.a < z && a < h.z); if (!same) { l.push({ a, z, whole, o: [{ now, by: [by] }] }); return; } const t = same.o.find((o) => o.now === now && same.a === a); if (t) t.by.push(by); else { same.o.push({ now, by: [by] }); same.a = Math.min(a, same.a); same.z = Math.max(z, same.z); } };
+  for (const by of inn) for (const [id, old, now] of COPIES[by].e) { if (id[0] === '+') H[id] = [{ a: 0, z: 0, whole: 'ins', o: [{ now: old, by: [by] }] }]; else if (!old) add(id, by, 0, base(id).t.length, '', 'del'); else { const a = base(id).t.indexOf(old); add(id, by, a, a + old.length, now); } }
+  Object.values(H).forEach((l) => l.sort((x, y) => x.a - y.a)); return H;
+}
+let H = {}; const all = () => Object.entries(H).flatMap(([id, l]) => l.map((h) => ({ id, h, k: key(id, h) }))), clashes = () => all().filter((x) => x.h.o.length > 1), open = () => clashes().filter((x) => set[x.k] == null);
+/* set[k]: number of the answer that is used, -1 = as in the original. One answer is used by itself, two wait. */
+const used = (id, h) => { const v = set[key(id, h)]; return v ?? (h.o.length > 1 ? null : 0); };
+const faces = (by) => by.map((b) => face(b)).join('');
+const names = (by) => by.map(full).join(' and ');
+function hunk(id, h) {
+  const old = h.whole === 'ins' ? '' : base(id).t.slice(h.a, h.z), u = used(id, h), k = key(id, h);
+  if (view === 'final' || saved) return esc(u == null || u < 0 ? old : h.o[u].now);
+  if (u == null) return `<span class="open">${esc(old)}</span>`;
+  const o = h.o[Math.max(u, 0)], lab = u < 0 ? `Left as it was: ${old || 'clause not added'}` : `${names(o.by)}: ${old ? `“${old}”` : 'new clause'}${o.now ? ` becomes “${o.now}”` : ' taken out'}`;
+  return `<span class="hk ${u < 0 ? 'is-out' : ''}" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false" data-k="${k}" aria-label="${esc(lab)}">${u < 0 ? esc(old) || '<span class="gap">New clause left out</span>' : `${old ? `<del>${esc(old)}</del>` : ''}${o.now ? `<ins>${esc(o.now)}</ins>` : ''}`}${u < 0 ? '' : faces(o.by)}</span>`;
+}
+function para(id, sec, n) {
+  const l = H[id] || [], ins = id[0] === '+', t = ins ? '' : base(id).t; let at = 0, html = '';
+  for (const h of l) { html += esc(t.slice(at, h.a)) + hunk(id, h); at = h.z; } html += esc(t.slice(at));
+  if (!html.trim()) return ''; const w = l.filter((h) => used(id, h) == null && view !== 'final');
+  return `<p class="cl" data-p="${id}" data-n="${n}">${html}</p>${w.map((h) => `<div class="pick" id="pick-${id}" role="group" aria-label="Decide clause ${n}"><p>${h.o.length === 2 ? 'Two people' : 'Three people'} changed “${esc(t.slice(h.a, h.z))}”. Which one do you use?</p><div class="pick__o">${h.o.map((o, i) => `<button type="button" data-pick="${key(id, h)}" data-v="${i}"><b>${esc(o.now) || 'Taken out'}</b><span>${faces(o.by)}${esc(names(o.by))}</span></button>`).join('')}<button type="button" data-pick="${key(id, h)}" data-v="-1"><b>${esc(t.slice(h.a, h.z))}</b><span>As it was</span></button></div></div>`).join('')}`;
+}
+function draw() {
+  H = build(); const n = {}, final = view === 'final' || saved, num = (s) => `${s + 1}.${n[s] = (n[s] ?? 0) + 1}`; let sec = -1, html = HEAD;
+  const gone = (id) => (H[id] || []).some((h) => h.whole === 'del' && used(id, h) === 0);
+  for (const p of AGREEMENT) { if (p.sec !== sec) { sec = p.sec; html += `<h2>${sec + 1} ${SECTIONS[sec]}</h2>`; } if (!(final && gone(p.id))) html += para(p.id, sec, gone(p.id) ? '' : num(sec)); const x = H[`+${p.id}`]; if (x) { const no = used(`+${p.id}`, x[0]) < 0; if (!(final && no)) html += para(`+${p.id}`, sec, no ? '' : num(sec)); } }
+  const some = inn.length > 0; $('#side').hidden = !some; $('#work').classList.toggle('is-one', !some); $('#show').hidden = !some || saved; $('#main').hidden = !some;
+  $('#stage').innerHTML = some ? `<div class="sheet"><article class="doc">${html}</article></div>` : `<div class="none"><label class="ui-drop" id="big">${icon('upload')}<b>Drop all the copies here</b><span>or choose files. They are compared with what you sent on 23 December.</span><input type="file" multiple aria-label="Choose copies"></label><button class="ui-btn ui-btn--link" type="button" id="example" style="justify-self:center;margin-top:12px">Use three example copies</button></div>`;
+  $('#copies').innerHTML = inn.map((b) => `<li>${face(b)}<span><b>${esc(COPIES[b].file)}</b><small>${full(b)}, ${many(COPIES[b].e.length, 'change')}</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-off="${b}" aria-label="Take out the copy of ${full(b)}">${icon('x', 'sm')}</button></li>`).join('') + bad.map((f, i) => `<li class="is-bad"><span style="color:var(--bad)">${icon('x-circle')}</span><span><b>${esc(f)}</b><small>Not a copy of this agreement. Not used.</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-bad="${i}" aria-label="Remove ${esc(f)}">${icon('x', 'sm')}</button></li>`).join('');
+  const c = clashes(), left = open(); $('.todo-box').hidden = !c.length || saved; $('#add').hidden = saved; $$('#copies button').forEach((b) => { b.hidden = saved; });
+  $('#todo').innerHTML = c.map((x) => { const u = set[x.k], t = $(`[data-p="${x.id}"]`)?.dataset.n || ''; return `<li><button type="button" class="${u == null ? '' : 'is-done'}" data-go="${x.id}">${icon(u == null ? 'help' : 'check-circle')}<span>${t} ${SECTIONS[base(x.id).sec]}</span><small>${u == null ? x.h.o.map((o) => esc(o.now) || 'taken out').join(' or ') : u < 0 ? 'As it was' : `${esc(x.h.o[u].now)}, ${names(x.h.o[u].by)}`}</small></button></li>`; }).join('');
+  $('#left').textContent = saved ? 'Saved today, 2:45 pm. The copies and the original stay as they are.' : !some ? 'Sent to 3 people on 23 December' : `${many(all().length, 'change')} from ${many(inn.length, 'copy', 'copies')}${left.length ? `, ${left.length} to decide` : ', all settled'}`; $('#title').textContent = saved ? 'Cleaning agreement, merged' : 'Cleaning agreement';
+  $('#main').textContent = saved ? 'Send to everybody' : left.length ? `Decide ${left.length} ${left.length > 1 ? 'places' : 'place'}` : 'Save as one document';
+}
+function go(id) { const e = document.getElementById(`pick-${id}`) || $(`[data-p="${id}"]`); if (!e) return; e.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); (e.querySelector('button, [tabindex]') || e).focus({ preventScroll: true }); }
+function decide(k, v, why) { const old = set[k]; set[k] = v; const y = $('#stage').scrollTop; draw(); $('#stage').scrollTop = y; ui.toast(why, { action: 'Undo', onAction() { if (old == null) delete set[k]; else set[k] = old; draw(); go(k.split(':')[0]); } }); $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); ui.settle($('#main')); }
+/* a copy that comes or goes opens again only the places it touches */
+const forget = (c) => { const ids = COPIES[c].e.map((x) => x[0]); for (const k in set) if (ids.includes(k.split(':')[0])) delete set[k]; };
+function take(files) { const f = [...files].map((x) => x.name); for (const x of f) { const b = Object.keys(COPIES).find((c) => COPIES[c].file === x); if (b) { if (!inn.includes(b)) { inn.push(b); forget(b); } } else if (!bad.includes(x)) bad.push(x); } if (!inn.length) { ui.toast('That is not a copy of this agreement', { kind: 'bad' }); bad = []; return; } draw(); }
+document.addEventListener('ui:files', (e) => take(e.detail.files));
+$('#show').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); });
+$('#main').onclick = () => { if (saved) return ui.toast('Would open a message to Priya, Grace and Tomas'); const l = open(); if (l.length) { if (view === 'final') { view = 'marks'; mode(); draw(); } go(l[0].id); return; } saved = true; draw(); $('#stage').scrollTop = 0; ui.settle($('#main')); ui.toast('Saved as one document', { action: 'Undo', onAction() { saved = false; draw(); } }); };
+const mode = () => $$('#show button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === view)));
+let last; function pop(b) { const k = b.dataset.k, x = all().find((y) => y.k === k), u = used(x.id, x.h), two = x.h.o.length > 1, o = x.h.o[Math.max(u, 0)]; last = b; $('#pop').innerHTML = `<p><b>${two ? 'You decided this place' : names(o.by)}</b><br><span class="ui-muted">${two ? x.h.o.map((q) => `${names(q.by)}: ${esc(q.now) || 'taken out'}`).join('<br>') : `In ${o.by.map((c) => esc(COPIES[c].file)).join(' and ')}`}</span></p><button class="ui-btn ui-btn--block" type="button" id="flip">${two ? 'Decide again' : u < 0 ? 'Use this change' : 'Leave this change out'}</button>`; $('#flip').onclick = () => { ui.hide($('#pop')); if (two) { delete set[k]; draw(); go(x.id); } else decide(k, u < 0 ? 0 : -1, u < 0 ? 'Change used again' : 'Change left out'); }; ui.show($('#pop'), b, { align: 'start' }); $('#flip').focus(); }
+document.addEventListener('click', (e) => {
+  const q = (s) => e.target.closest(s); let b;
+  if ((b = q('[data-pick]'))) { const x = all().find((y) => y.k === b.dataset.pick), v = +b.dataset.v; decide(b.dataset.pick, v, v < 0 ? 'Left as it was' : `“${x.h.o[v].now}” is used`); } else if ((b = q('.hk'))) pop(b); else if ((b = q('[data-go]'))) go(b.dataset.go);
+  else if ((b = q('[data-off]'))) { const c = b.dataset.off, i = inn.indexOf(c), s0 = { ...set }; inn.splice(i, 1); forget(c); draw(); ui.toast(`The copy of ${full(c)} is taken out`, { action: 'Undo', onAction() { inn.splice(i, 0, c); set = s0; draw(); } }); } else if ((b = q('[data-bad]'))) { bad.splice(+b.dataset.bad, 1); draw(); } else if (q('#example')) { inn = Object.keys(COPIES); draw(); ui.settle($('#stage')); }
+});
+document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.hk')) { e.preventDefault(); pop(e.target); } });
+document.addEventListener('ui:state', () => { const s = ui.state; inn = s === 'no-copies-yet' ? [] : Object.keys(COPIES); set = {}; bad = s === 'wrong-file' ? ['Invoice 2046.pdf'] : []; view = 'marks'; saved = s === 'saved'; if (['all-settled', 'saved'].includes(s)) { H = build(); clashes().forEach((x, i) => { set[x.k] = i ? 1 : 1; }); } mode(); draw(); });
+</script>
+</body>
+</html>

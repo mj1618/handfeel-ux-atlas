@@ -3,7 +3,7 @@
 
 The speaker sees notes, the next slide and the time. The audience screen shows only the slide.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Talks in a room or a video call, with notes to read and a fixed time.

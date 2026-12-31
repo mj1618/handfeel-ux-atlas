@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphics settings with the effect shown</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture behind every screen of the game. All colours come from the tokens. */
+.gs { --w: var(--c6); --lift: 0px; --v: oklch(from var(--w) .68 .16 h); --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --ground: color-mix(in oklab, var(--v) 88%, var(--text)); position: relative; isolation: isolate; overflow: clip; min-height: 100dvh; background: var(--sky); color: var(--text); }
+.gs-pic { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--lift)); z-index: -1; }
+.gs::before { content: ""; position: absolute; inset: auto 0 0; height: var(--lift); background: var(--ground); z-index: -1; }
+.cloud { fill: color-mix(in oklab, var(--surface) 70%, var(--sky)); } .sun { fill: oklch(from var(--c4) .84 .14 h); }
+.h1 { fill: color-mix(in oklab, var(--v) 34%, var(--sky)); } .h2 { fill: color-mix(in oklab, var(--v) 64%, var(--sky)); } .h3 { fill: var(--ground); }
+.gs h1, .gs h2, .gs h3 { margin: 0; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; }
+.gs h1 { font-size: clamp(30px, 4.4vw, 46px); font-weight: 850; }
+.gs p { margin: 0; }
+/* the figures */
+.hero { --h: var(--c2); overflow: visible; display: block; }
+.hero .b { fill: var(--h); } .hero .d { fill: color-mix(in oklab, var(--h) 68%, var(--text)); } .hero .l { fill: color-mix(in oklab, var(--h) 45%, var(--surface)); }
+.hero .e { fill: var(--on-accent); } .hero .m { fill: none; stroke: var(--on-accent); stroke-width: 3; stroke-linecap: round; } .hero .s { fill: color-mix(in oklab, var(--text) 20%, transparent); }
+[data-theme*="dark"] .hero .e, [data-theme*="dark"] .hero .dot { fill: var(--surface); } [data-theme*="dark"] .hero .m { stroke: var(--surface); }
+.hero.is-shut :is(.b, .d, .l) { fill: color-mix(in oklab, var(--text) 32%, var(--surface)); } .hero.is-shut :is(.e, .m) { opacity: 0; }
+.gs-play { position: fixed; inset: 0; z-index: 20; display: grid; justify-items: center; align-content: start; gap: 16px; padding: max(12vh, 48px) 24px 24px; text-align: center; }
+.gs-play[hidden] { display: none; }
+.gs-play p { font-size: var(--fs-16); } .gs-play h2 { font-size: clamp(30px, 5vw, 52px); font-weight: 800; } .gs-play h2:focus { outline: 0; }
+@keyframes hop { 50% { transform: translateY(-30px); } }
+.hop { animation: hop .7s var(--ease-out) infinite; }
+@media (prefers-reduced-motion: reduce) { .hop { animation: none; } }
+/* This screen */
+.gfx { display: grid; align-content: start; gap: 18px; padding-bottom: 32px; }
+.in { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+.gfx header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: clamp(16px, 4vh, 36px); }
+.two { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 20px; align-items: start; }
+.panel { background: var(--surface); border-radius: 18px; padding: 18px 24px 8px; }
+.lv { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .lv button { display: grid; gap: 2px; padding: 10px 6px; border: 2px solid var(--line-press); border-radius: 12px; background: var(--surface); color: var(--text); font: 600 16px/1.2 var(--font-ui); cursor: pointer; } .lv small { font-weight: 400; font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .lv button:hover { background: var(--wash-1); } .lv button[aria-checked="true"] { border-color: var(--primary); background: var(--primary); color: var(--on-primary); } .lv button[aria-checked="true"] small { color: inherit; }
+.lvn { margin: 10px 0 6px !important; color: var(--text-muted); font-size: 14px; min-height: 20px; }
+.set { display: grid; grid-template-columns: minmax(0, 1fr) 176px; gap: 2px 16px; align-items: center; min-height: 60px; padding: 8px 0; border-top: 1px solid var(--line); } .set label { font-weight: 600; font-size: 16px; } .set small { display: block; font-weight: 400; font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.look { position: sticky; top: 16px; display: grid; gap: 12px; } .pic { position: relative; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 3px var(--surface); background: var(--sky); aspect-ratio: 16 / 10; } .pic canvas { display: block; width: 100%; height: 100%; } .pic canvas.px { image-rendering: pixelated; }
+.hud { position: absolute; inset: var(--e, 4%); border: 0 solid transparent; pointer-events: none; font-weight: 700; font-size: 15px; display: flex; justify-content: space-between; } .hud span { align-self: start; padding: 3px 10px; border-radius: 8px; background: var(--text); color: var(--surface); } .pic.is-edge .hud { outline: 3px dashed var(--text); outline-offset: 4px; }
+.fps { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; background: var(--surface); border-radius: 18px; padding: 14px 20px; } .fps b { font-size: 56px; line-height: 1; font-weight: 850; letter-spacing: -.045em; font-variant-numeric: tabular-nums; } .fps div { flex: 1; min-width: 150px; font-size: 16px; line-height: 1.3; } .fps div small { display: block; font-size: 14px; color: var(--text-muted); } .fps .is-slow { color: var(--bad); }
+.res { flex-basis: 100%; border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 15px; line-height: 1.35; } .res[hidden] { display: none; } .res > span { flex: 1; min-width: 200px; } .res progress { width: 100%; }
+@media (max-width: 860px) { .in { width: calc(100% - 32px); } .two { grid-template-columns: minmax(0, 1fr); gap: 14px; } .look { order: -1; top: 0; z-index: 2; margin: 0 -16px; gap: 0; background: var(--surface); } .pic { border-radius: 0; box-shadow: none; aspect-ratio: auto; height: 180px; } .fps { border-radius: 0; padding: 8px 16px; border-bottom: 1px solid var(--line); gap: 6px 12px; } .fps b { font-size: 38px; } .fps div { min-width: 90px; font-size: 14px; } .fps div small { font-size: 13px; } .panel { padding: 14px 16px 4px; } .set { grid-template-columns: minmax(0, 1fr) 156px; } .lv { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gfx { gap: 12px; } .gs h1 { font-size: 27px; } }
+</style>
+</head>
+<body>
+<main class="gs gfx" id="screen">
+  <header class="in"><h1>Graphics</h1><button class="ui-btn ui-btn--lg" id="done">Back to the game</button></header>
+  <div class="in two">
+    <section class="panel" aria-label="Settings"><div class="lv" id="lv" role="radiogroup" aria-label="Quality"></div><p class="lvn" id="lvn"></p><div id="sets"></div></section>
+    <section class="look" aria-label="What it looks like">
+      <div class="pic" id="pic"><canvas id="cv" role="img" aria-label="The game with these settings"></canvas><div class="hud" aria-hidden="true"><span>1,240</span><span>1:14</span></div></div>
+      <div class="fps"><b id="n"></b><div id="nw"></div><button class="ui-btn ui-btn--lg" id="was" aria-pressed="false" hidden>Show before</button><button class="ui-btn ui-btn--lg" id="test">Test the speed</button><div class="res" id="res" hidden></div></div>
+    </section>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="keep" data-ui-strict><div class="ui-dialog__head"><h2 class="ui-dialog__title">Can you read this?</h2></div><div class="ui-dialog__body"><p id="kt"></p></div><div class="ui-dialog__foot"><button class="ui-btn" id="no" autofocus>Go back</button><button class="ui-btn ui-btn--primary" id="yes">Keep it</button></div></dialog>
+<section class="gs gs-play" id="play" aria-label="The game" hidden></section>
+<script>
+/* ---- the invented game, the same in every option ---- */
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const eyes = (x, y, g = 18, r = 5) => `<circle class="e" cx="${x}" cy="${y}" r="${r}"/><circle class="e" cx="${x + g}" cy="${y}" r="${r}"/>`;
+const smile = (x, y) => `<path class="m" d="M${x} ${y}q6 6 12 0"/>`;
+const HEROES = [
+  { id: 'pip', name: 'Pip', role: 'attack', c: '--c2', does: 'Jumps a second time in the air', stats: [3, 3, 5], art: `<path class="b" d="M-30-8v-34a30 30 0 0 1 60 0v34a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z"/><path class="d" d="M-2-70c0-16 12-24 28-22 0 14-12 24-28 22z"/>${eyes(2, -44)}${smile(5, -29)}` },
+  { id: 'bram', name: 'Bram', role: 'front', c: '--c3', does: 'Breaks walls with his head', stats: [2, 5, 2], art: `<path class="l" d="M-34-66c-18-2-24-16-18-30 6 10 14 14 30 14zM34-66c18-2 24-16 18-30-6 10-14 14-30 14z"/><path class="b" d="M-46-12v-38q0-28 28-28h36q28 0 28 28v38q0 12-12 12h-68q-12 0-12-12z"/><path class="d" d="M-22-56h16v5h-16zM8-56h16v5h-16z"/>${eyes(-13, -42, 28)}<path class="m" d="M-8-22h18"/>` },
+  { id: 'wren', name: 'Wren', role: 'attack', c: '--c1', does: 'Glides over wide gaps', stats: [4, 2, 4], art: `<path class="d" d="M-10-82l-12-20 16 8 4-14 10 26z"/><path class="b" d="M-28-26c0-38 14-60 30-60s28 24 28 60c0 18-10 26-28 26s-30-8-30-26z"/><path class="l" d="M-28-40c-20 0-22 20-14 32 8-2 14-8 16-14z"/><path class="l" d="M24-58l24 9-24 9z"/>${eyes(0, -58, 18)}` },
+  { id: 'moss', name: 'Moss', role: 'support', c: '--c6', does: 'Heals everybody nearby', stats: [2, 1, 3], art: `<path class="l" d="M-24-44h48v34q0 10-10 10h-28q-10 0-10-10z"/><path class="b" d="M-52-46c0-32 24-52 52-52s52 20 52 52q0 6-8 6h-88q-8 0-8-6z"/><circle class="e dot" cx="-24" cy="-66" r="8"/><circle class="e dot" cx="8" cy="-80" r="6"/><circle class="e dot" cx="28" cy="-58" r="7"/><circle class="d" cx="-8" cy="-26" r="4.5"/><circle class="d" cx="10" cy="-26" r="4.5"/>` },
+  { id: 'tilda', name: 'Tilda', role: 'attack', c: '--c4', does: 'Hits targets from far away', stats: [3, 4, 2], art: `<circle class="d" cx="0" cy="-90" r="14"/><path class="b" d="M-34-8v-36a34 34 0 0 1 68 0v36q0 8-8 8h-52q-8 0-8-8z"/><path class="d" d="M-34-54h68v12h-68z"/><circle class="e" cx="-9" cy="-48" r="12"/><circle class="e" cx="17" cy="-48" r="12"/><circle class="d" cx="-6" cy="-48" r="5"/><circle class="d" cx="20" cy="-48" r="5"/>${smile(-2, -24)}` },
+  { id: 'otto', name: 'Otto', role: 'front', c: '--c1', does: 'Holds a shield for the team', stats: [1, 4, 1], art: `<path class="b" d="M-34-8v-40a34 34 0 0 1 68 0v40q0 8-8 8h-52q-8 0-8-8z"/><path class="d" d="M-40-52a40 38 0 0 1 80 0z"/>${eyes(4, -40)}<path class="l" d="M-52-48h40v22q0 18-20 26-20-8-20-26z"/><path class="d" d="M-34-40h4v28h-4z"/>` },
+  { id: 'finn', name: 'Finn', role: 'support', c: '--c3', does: 'Puts friends in a safe bubble', stats: [4, 1, 3], art: `<path class="d" d="M-6-78c0-14 12-24 26-26-2 12 0 20 2 30z"/><path class="b" d="M-34-34c0-28 18-48 38-48s28 20 28 46-10 36-32 36-34-12-34-34z"/><path class="l" d="M-32-36l-22-14v34zM-4-4c0-18 8-26 26-28 6 14-2 28-22 32z"/>${eyes(2, -52)}` },
+  { id: 'juno', name: 'Juno', role: 'attack', c: '--c5', does: 'Dashes past everything', stats: [5, 2, 3], shut: 'Collect 24 stars. You have 17.', art: `<path class="b" d="M-22-60c-10-30-6-54 4-54s14 24 12 50zM8-62c0-28 8-50 18-48s8 28-4 54z"/><path class="b" d="M-28-8v-30a28 32 0 0 1 56 0v30q0 8-8 8h-40q-8 0-8-8z"/>${eyes(0, -42)}${smile(3, -27)}` },
+  { id: 'rook', name: 'Rook', role: 'front', c: '--c6', does: 'Turns into a tower to stand on', stats: [1, 5, 1], shut: 'Finish the Harbour.', art: `<path class="b" d="M-36-92h16v12h12v-12h16v12h12v-12h16v30h-6v54q0 8-8 8h-44q-8 0-8-8v-54h-6z"/>${eyes(-9, -46, 18)}` },
+];
+const heroOf = (id) => HEROES.find((h) => h.id === id);
+const hero = (h, cls = '') => `<svg class="hero ${cls}" style="--h:var(${h.c})" viewBox="-62 -118 124 126" aria-hidden="true"><ellipse class="s" cy="0" rx="40" ry="6"/><g>${h.art}</g></svg>`;
+const wave = (y, a, l, s) => (x) => y + a * Math.sin(x / l + s) + a * .4 * Math.sin(x / l * 2.3 + s * 2);
+const cloud = (x, y, k) => `<path class="cloud" transform="translate(${x} ${y}) scale(${k})" d="M-70 20a24 24 0 0 1 8-46 36 36 0 0 1 66-12 30 30 0 0 1 46 24 18 18 0 0 1 4 34z"/>`;
+function scene({ seed = 1, sun = 1010, extra = '' } = {}) {
+  const hill = (c, f) => { let d = 'M0 700'; for (let i = 0; i <= 1200; i += 20) d += `L${i} ${f(i).toFixed(1)}`; return `<path class="${c}" d="${d}V700z"/>`; };
+  return `<svg class="gs-pic" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle class="sun" cx="${sun}" cy="170" r="54"/>${cloud(sun - 400, 130, 1)}${cloud(sun + 110, 290, .7)}${hill('h1', wave(470, 34, 210, seed))}${hill('h2', wave(545, 26, 170, seed * 1.7))}${hill('h3', wave(628, 5, 240, seed))}${extra}</svg>`;
+}
+/* arrow keys move to the nearest one in that direction */
+function arrows(box, sel) {
+  box.addEventListener('keydown', (e) => {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], from = e.target.closest(sel);
+    if (!d || !from || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    const mid = (el) => { const r = el.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, [x, y] = mid(from);
+    const near = $$(sel, box).filter((el) => el !== from && el.offsetParent).map((el) => { const [a, b] = mid(el), on = (a - x) * d[0] + (b - y) * d[1], off = Math.abs((a - x) * d[1]) + Math.abs((b - y) * d[0]); return { el, on, k: on + off * 3 }; }).filter((n) => n.on > 6).sort((a, b) => a.k - b.k)[0];
+    near?.el.focus();
+  });
+}
+/* starting to play: the same small stand-in everywhere */
+function play(title, line, who = heroOf('pip'), back = 'Leave the game') {
+  const from = document.activeElement, el = $('#play');
+  el.innerHTML = `${scene({ seed: 3 })}<p>${ui.escape(line)}</p><h2 tabindex="-1">${ui.escape(title)}</h2><button class="ui-btn ui-btn--xl" id="leave">${back}</button><div class="hop" style="position:absolute;left:50%;bottom:7vh;width:150px;margin-left:-75px">${hero(who)}</div>`;
+  el.hidden = false; $('main').inert = true; $('h2', el).focus(); ui.settle(el);
+  $('#leave').onclick = () => { el.hidden = true; $('main').inert = false; document.dispatchEvent(new Event('left')); if (from?.isConnected) from.focus(); };
+}
+/* ---- this screen ---- */
+/* each step costs time per frame, in thousandths of a second: invented, but added up as a real game does */
+const SETS = [
+  { id: 'size', name: 'Picture size', words: ['1280 × 720', '1920 × 1080', '2560 × 1440'], ms: [3.2, 5.6, 9.6] },
+  { id: 'shadow', name: 'Shadows', words: ['Off', 'Soft', 'Sharp'], ms: [0, 1.9, 4.2] },
+  { id: 'far', name: 'How far you see', words: ['Near', 'Far', 'To the horizon'], ms: [.6, 1.5, 2.8] },
+  { id: 'grass', name: 'Grass', words: ['None', 'Some', 'Thick'], ms: [0, 1.4, 3.4] },
+  { id: 'edge', name: 'Smooth edges', words: ['Off', 'On'], ms: [0, 1.1] },
+];
+const LEVELS = [['Low', [0, 0, 0, 0, 0]], ['Medium', [1, 1, 1, 1, 1]], ['High', [1, 2, 2, 2, 1]], ['Highest', [2, 2, 2, 2, 1]]];
+const LIMITS = [['No limit', 0], ['60 a second', 60], ['30 a second', 30]], BEST = 1;
+let V, before = null, limit = 0, rim = 4, testing = 0, tested = false, showWas = false, kt;
+const fps = (v) => Math.round(1000 / (4 + SETS.reduce((s, x, i) => s + x.ms[v[i]], 0))), shown = (v) => limit ? Math.min(limit, fps(v)) : fps(v);
+const level = () => LEVELS.findIndex((l) => l[1].every((x, i) => x === V[i]));
+$('#lv').innerHTML = LEVELS.map((l, i) => `<button role="radio" data-i="${i}">${l[0]}<small>${fps(l[1])} a second</small></button>`).join('');
+$('#sets').innerHTML = SETS.map((s, i) => `<div class="set"><label for="s${i}">${s.name}<small id="c${i}"></small></label><span class="ui-select"><select id="s${i}" data-i="${i}" aria-describedby="c${i}">${s.words.map((w, k) => `<option value="${k}">${w}</option>`).join('')}</select></span></div>`).join('')
+  + `<div class="set"><label for="lim">Frame limit<small>Less heat, longer battery</small></label><span class="ui-select"><select id="lim">${LIMITS.map((l) => `<option value="${l[1]}">${l[0]}</option>`).join('')}</select></span></div><div class="set"><label for="rim">Screen edges<small>For a television that cuts off the rim</small></label><input class="ui-range" type="range" id="rim" min="0" max="12" value="4"></div>`;
+function paint() {
+  const l = level(), f = shown(V), slow = f < 50 && limit !== 30;
+  $$('#lv button').forEach((b, i) => { b.setAttribute('aria-checked', i === l); b.tabIndex = i === (l < 0 ? BEST : l) ? 0 : -1; });
+  $('#lvn').textContent = l < 0 ? 'Your own mix. Press a level to go back to it.' : l === BEST ? 'Suits this computer.' : l < BEST ? 'Fastest. For old or hot computers.' : 'Prettier than this computer runs smoothly.';
+  SETS.forEach((s, i) => { $(`#s${i}`).value = V[i]; const lo = [...V]; lo[i] = 0; const d = fps(lo) - fps(V); $(`#c${i}`).textContent = V[i] ? `Costs ${d} frame${d === 1 ? '' : 's'}` : 'Costs nothing'; });
+  $('#n').textContent = f; $('#n').className = slow ? 'is-slow' : ''; $('#nw').innerHTML = `frames a second<small>${slow ? 'Movement will stutter' : limit === 30 ? 'Calm, and saves battery' : 'Smooth on your screen'}</small>`;
+  $('#was').hidden = !before; $('#was').setAttribute('aria-pressed', showWas); $('#was').textContent = showWas ? 'Show new' : 'Show before'; $('#pic').style.setProperty('--e', `${rim}%`);
+  if (still.matches || hf.preview || hf.paused) draw(1.2);
+}
+function change(v, say) { before = V; V = v; showWas = false; tested = false; if (!testing) $('#res').hidden = true; paint(); draw(clock); if (say) ui.say(`${say}. ${shown(V)} frames a second`); }
+$('#lv').onclick = (e) => { const b = e.target.closest('button'); if (b) set(LEVELS[b.dataset.i][1], LEVELS[b.dataset.i][0]); };
+$('#lv').onkeydown = (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const i = (+e.target.dataset.i + d + 4) % 4, b = $$('#lv button')[i]; set(LEVELS[i][1], LEVELS[i][0]); b.focus(); };
+$('#sets').onchange = (e) => { const t = e.target; if (t.dataset.i) { const v = [...V]; v[t.dataset.i] = +t.value; set(v, `${SETS[t.dataset.i].name}: ${SETS[t.dataset.i].words[t.value]}`); } if (t.id === 'lim') { limit = +t.value; paint(); } if (t.id === 'rim') $('#pic').classList.remove('is-edge'); };
+$('#sets').oninput = (e) => { if (e.target.id === 'rim') { rim = +e.target.value; $('#pic').classList.add('is-edge'); $('#pic').style.setProperty('--e', `${rim}%`); } };
+/* Another picture size can leave the screen black, so it has to be confirmed, or it goes back by itself. */
+function set(v, say) { const size = v[0] !== V[0]; if (v.every((x, i) => x === V[i])) return; change([...v], say); if (size && v[0] === 2) ask(); }
+function ask() { let s = 10; const w = () => { $('#kt').textContent = `The picture is now ${SETS[0].words[V[0]]}. It goes back by itself in ${s} second${s === 1 ? '' : 's'}.`; }; w(); ui.open('keep'); clearInterval(kt); if (hf.preview) return; kt = setInterval(() => { if (hf.paused) return; s--; if (s <= 0) return undo(); w(); }, 1000); }
+function undo() { clearInterval(kt); ui.close('keep'); if (before) { V = before; before = null; } paint(); draw(clock); ui.toast('The picture size is as before'); }
+$('#no').onclick = undo; $('#yes').onclick = () => { clearInterval(kt); ui.close('keep'); }; $('#keep').addEventListener('cancel', (e) => { e.preventDefault(); undo(); });
+$('#was').onclick = () => { showWas = !showWas; paint(); draw(clock); };
+/* the speed test: six seconds through the busiest part of the game */
+function result() {
+  const f = shown(V), lo = Math.round(f * .78), hi = Math.round(f * 1.14), gain = SETS.map((s, i) => { if (!V[i] || !i) return null; const v = [...V]; v[i]--; return { i, v, d: fps(v) - fps(V) }; }).filter(Boolean).sort((a, b) => b.d - a.d)[0], slow = lo < 45;
+  tested = true; $('#res').hidden = false; $('#res').innerHTML = `<span><b style="font:inherit;font-weight:600;letter-spacing:0">Between ${lo} and ${limit ? Math.min(limit, hi) : hi}.</b> Slowest at the mill, where most things stand.</span>${slow && gain && !limit ? `<button class="ui-btn ui-btn--sm" id="fix">${SETS[gain.i].name} ${SETS[gain.i].words[gain.v[gain.i]].toLowerCase()}: ${gain.d} more</button>` : ''}`; ui.say($('#res').textContent);
+  if ($('#fix')) $('#fix').onclick = () => { change(gain.v, SETS[gain.i].name); $('#test').focus(); };
+}
+function test() {
+  if (testing) { testing = 0; $('#test').textContent = 'Test the speed'; $('#res').hidden = true; return; }
+  testing = .001; showWas = false; paint(); $('#test').textContent = 'Stop'; $('#res').hidden = false; $('#res').innerHTML = '<span>Running through Windy Ridge. Hands off for 6 seconds.<progress class="ui-progress" max="6" value="0" aria-label="Speed test"></progress></span>';
+  const iv = setInterval(() => { if (!testing) return clearInterval(iv); testing += .1; const p = $('#res progress'); if (p) p.value = testing; if (testing >= 6) { clearInterval(iv); testing = 0; $('#test').textContent = 'Test again'; result(); } }, 100);
+}
+$('#test').onclick = test;
+/* ---- the picture: drawn at the chosen size and at the speed it would really have ---- */
+const cv = $('#cv'), g = cv.getContext('2d'); let clock = 1.2, C, wd = 0;
+const probe = (css) => { const d = document.createElement('i'); d.style.color = css; $('#screen').append(d); const c = getComputedStyle(d).color; d.remove(); return c; };
+function colours() { C = { sky: probe('var(--sky)'), far: probe('color-mix(in oklab, var(--v) 34%, var(--sky))'), mid: probe('color-mix(in oklab, var(--v) 64%, var(--sky))'), ground: probe('var(--ground)'), cloud: probe('color-mix(in oklab, var(--surface) 70%, var(--sky))'), sun: probe('oklch(from var(--c4) .84 .14 h)'), wood: probe('color-mix(in oklab, var(--text) 45%, var(--sky))'), wall: probe('color-mix(in oklab, var(--surface) 80%, var(--sky))'), tree: probe('color-mix(in oklab, var(--v) 72%, var(--text))'), leaf: probe('color-mix(in oklab, var(--v) 60%, var(--text))'), dark: probe('color-mix(in oklab, var(--text) 80%, var(--v))'), pip: probe('var(--c2)'), pipd: probe('color-mix(in oklab, var(--c2) 68%, var(--text))'), eye: probe('var(--surface)') }; }
+function draw(t) {
+  if (!C) colours(); const v = showWas && before ? before : V, r = $('#pic').getBoundingClientRect(); if (!r.width) return;
+  const q = [.3, .62, Math.min(2, devicePixelRatio || 1) * 1][v[0]] , W = Math.round(r.width * q), H = Math.round(r.height * q); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } cv.classList.toggle('px', !v[4]);
+  const k = Math.max(W / 640, H / 400), ox = (W - 640 * k) / 2, oy = H - 400 * k; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = C.sky; g.fillRect(0, 0, W, H); g.setTransform(k, 0, 0, k, ox, oy);
+  const x0 = -60, run = testing ? t * 90 : t * 14, hill = (c, y, a, l, s) => { g.fillStyle = c; g.beginPath(); g.moveTo(x0, 420); for (let x = x0; x <= 720; x += 8) g.lineTo(x, y + a * Math.sin((x + run * s) / l)); g.lineTo(720, 420); g.fill(); };
+  g.fillStyle = C.sun; g.beginPath(); g.arc(520, 90, 32, 0, 7); g.fill();
+  if (v[2] > 0) { g.fillStyle = C.cloud; for (const [x, y, s] of [[150, 80, 1], [390, 60, .7]]) { g.beginPath(); g.ellipse(x, y, 50 * s, 15 * s, 0, 0, 7); g.ellipse(x - 8, y - 14 * s, 24 * s, 19 * s, 0, 0, 7); g.fill(); } }
+  if (v[2] > 1) hill(C.far, 205, 26, 84, .2); if (v[2] > 0) hill(C.mid, 250, 16, 70, .5); hill(C.ground, 312, 3, 90, 1);
+  const shade = (x, y, w, tall) => { if (!v[1]) return; g.save(); g.fillStyle = C.dark; if (v[1] === 1) { g.globalAlpha = .16; g.beginPath(); g.ellipse(x, y, w * .75, 9, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(x, y, w * .5, 6, 0, 0, 7); g.fill(); } else { g.globalAlpha = .5; g.beginPath(); g.moveTo(x - w / 2, y); g.lineTo(x + w / 2, y); g.lineTo(x + w / 2 - tall * .8, y + tall * .3); g.lineTo(x - w / 2 - tall * .8, y + tall * .3); g.fill(); } g.restore(); };
+  const tree = (x, y, s) => { shade(x, y, 40 * s, 90 * s); g.fillStyle = C.wood; g.fillRect(x - 5 * s, y - 50 * s, 10 * s, 50 * s); g.fillStyle = C.tree; g.beginPath(); g.arc(x, y - 72 * s, 32 * s, 0, 7); g.fill(); };
+  const far = [0, 2, 4][v[2]]; for (let i = 0; i < far; i++) { const x = ((70 + i * 190 - run * .5) % 760 + 760) % 760 - 60; g.fillStyle = C.tree; g.beginPath(); g.arc(x, 252, 12, 0, 7); g.fill(); }
+  { const x = 470, y = 330; shade(x, y, 62, 150); g.fillStyle = C.wall; g.beginPath(); g.moveTo(x - 34, y); g.lineTo(x - 20, y - 124); g.lineTo(x + 20, y - 124); g.lineTo(x + 34, y); g.fill(); g.fillStyle = C.wood; g.beginPath(); g.arc(x, y - 124, 24, Math.PI, 0); g.fill(); g.fillRect(x - 8, y - 30, 16, 30); g.save(); g.translate(x, y - 122); g.rotate(t * .9); for (let i = 0; i < 4; i++) { g.rotate(Math.PI / 2); g.fillRect(-4, -92, 22, 72); g.fillRect(-3, -92, 5, 92); } g.restore(); }
+  tree(590, 338, 1.1); tree(70, 334, 1.2);
+  { const x = 250, hop = Math.max(0, Math.sin(t * 3.4)) * (testing ? 26 : 12), y = 352; shade(x, y, 62, 74); g.save(); g.translate(x, y - hop); g.fillStyle = C.pip; g.fill(new Path2D('M-30-8v-34a30 30 0 0 1 60 0v34a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z')); g.fillStyle = C.pipd; g.fill(new Path2D('M-2-70c0-16 12-24 28-22 0 14-12 24-28 22z')); g.fillStyle = C.eye; g.beginPath(); g.arc(2, -44, 5, 0, 7); g.arc(20, -44, 5, 0, 7); g.fill(); g.restore(); }
+  const n = [0, 60, 240][v[3]]; g.strokeStyle = C.leaf; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); for (let i = 0; i < n; i++) { const a = i * 61.8 % 700, x = ((a - run) % 720 + 720) % 720 - 40, y = 322 + (i * 37 % 76), h = 9 + i % 4 * 3 + (y - 322) * .1, w = Math.sin(t * 2 + i) * 2; g.moveTo(x, y); g.lineTo(x + w - 2, y - h); g.moveTo(x + 5, y); g.lineTo(x + 7 + w, y - h * .8); } g.stroke();
+}
+let last = 0; function frame(now) { requestAnimationFrame(frame); if (still.matches || hf.paused || hf.preview || !$('#play').hidden) return; const gap = 1000 / shown(showWas && before ? before : V); if (now - last < gap - 3) return; clock += Math.min(.1, (now - last) / 1000); last = now; draw(clock); }
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+hf.on('theme', () => { C = null; draw(clock); }); addEventListener('resize', () => draw(clock));
+$('#done').onclick = () => play('Meadow 8, Windy Ridge', 'You go on in', heroOf('pip'), 'Back to the settings');
+function start() {
+  const s = ui.state; clearInterval(kt); if ($('#keep').open) ui.close('keep'); testing = 0; before = null; limit = 0; rim = 4; showWas = false; $('#res').hidden = true; $('#test').textContent = 'Test the speed'; $('#lim').value = 0;
+  V = [...LEVELS[s === 'too-slow' ? 3 : 1][1]]; if (s === 'own-mix') { before = [...V]; V = [1, 2, 0, 0, 1]; } if (s === 'keep-this-size') { before = [...V]; V = [...LEVELS[3][1]]; }
+  paint(); if (s === 'too-slow') result(); if (s === 'keep-this-size') queueMicrotask(ask); clock = 1.2; draw(clock);
+}
+$('#screen').insertAdjacentHTML('afterbegin', scene({ seed: 4 }));
+document.addEventListener('ui:state', start); start(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>

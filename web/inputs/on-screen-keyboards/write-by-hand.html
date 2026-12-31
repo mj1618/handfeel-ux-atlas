@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write by hand, get typed text</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .kb { --k: 48px; --gap: 6px; display: grid; gap: var(--gap); padding: 10px 8px; background: var(--surface-2); box-sizing: border-box; min-width: 0; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .kb__row { display: flex; gap: var(--gap); min-width: 0; }
+  .k { flex: 1 1 0; min-width: 0; height: var(--k); margin: 0; padding: 0; display: grid; place-items: center; border: 1px solid var(--line-press); border-radius: 8px; background: var(--surface-raised); color: var(--text); font: inherit; font-size: 20px; line-height: 1; cursor: pointer; touch-action: none; position: relative; }
+  .k:hover { background: var(--wash-1); } .k.is-down { background: var(--wash-3); } .k:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; z-index: 1; }
+  .k--fn { background: var(--wash-2); font-size: var(--fs-14); font-weight: var(--fw-medium); } .k--go { background: var(--primary); border-color: transparent; color: var(--on-primary); } .k--go:hover { background: color-mix(in oklab, var(--primary) 88%, var(--text)); } .k[aria-pressed="true"] { background: var(--text); color: var(--surface); }
+  .k[aria-disabled="true"] { color: var(--text-muted); background: none; border-color: var(--line); cursor: default; }
+  .k[data-k=".com"] { font-size: var(--fs-14); }
+  .kb__pad { flex: .5 1 0; min-width: 0; }
+  .more { position: fixed; z-index: 30; display: flex; gap: 4px; padding: 6px; border-radius: 12px; background: var(--surface-float); box-shadow: var(--shadow); } .more .k { flex: none; width: 44px; height: 48px; }
+  .bub { position: fixed; z-index: 30; display: grid; place-items: center; width: 52px; height: 56px; border-radius: 12px; background: var(--surface-float); box-shadow: var(--shadow); font-size: 28px; pointer-events: none; }
+  @media (max-width: 640px) { .kb { --gap: 5px; padding: 8px 4px; } .k { border-radius: 6px; } }
+  /* ---- this option ---- */
+  body { background: var(--bg); } .stage { display: grid; justify-content: center; padding: 24px; grid-template-columns: minmax(0, 420px); }
+  .phone { position: relative; display: flex; flex-direction: column; height: min(720px, calc(100dvh - 48px)); min-height: 560px; border: 1px solid var(--line-press); border-radius: 28px; overflow: hidden; background: var(--surface); min-width: 0; }
+  .phone__page { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 16px; } .phone__keys { flex: none; } .phone__keys[hidden] { display: none; }
+  .strip { display: flex; align-items: center; gap: 4px; min-height: 52px; padding: 4px 8px; box-sizing: border-box; border-top: 1px solid var(--line-press); background: var(--surface); min-width: 0; }
+  @media (max-width: 640px) { .stage { padding: 0; grid-template-columns: minmax(0, 1fr); } .phone { height: 100dvh; min-height: 0; border: 0; border-radius: 0; } }
+
+  .stage { grid-template-columns: minmax(0, 420px) minmax(0, 520px); gap: 56px; align-items: start; } .phone__page { display: grid; gap: 16px; align-content: start; } .phone__page .ui-input, .desk .ui-input { font-size: 18px; height: 52px; }
+  .strip { gap: 6px; } .strip__say { flex: 1; min-width: 0; margin: 0; padding-inline-start: 8px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .strip .ui-btn { flex: none; min-height: 44px; } .strip .ui-btn--icon { min-width: 44px; }
+  .reads { flex: 1; display: flex; gap: 4px; min-width: 0; } .reads[hidden] { display: none; } .reads button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 6px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; } .reads button:hover { background: var(--wash-1); } .reads button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .reads button[aria-pressed="true"] { background: var(--wash-accent); font-weight: var(--fw-strong); }
+  .pad { position: relative; height: 208px; background: var(--surface); border-top: 1px solid var(--line); overflow: hidden; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; } .pad::before { content: ""; position: absolute; inset: auto 16px 62px; border-top: 1px dashed var(--line-field); }
+  .kb [data-h=" "] { font-size: 16px; }
+  .pad__hint { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding-bottom: 20px; font-size: var(--fs-16); color: var(--text-muted); pointer-events: none; }
+  .ink { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; } .ink path { fill: none; stroke: var(--text); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; } .ink.is-read path { stroke: var(--text-muted); stroke-width: 3; } .desk .ink path { stroke: var(--accent); stroke-width: 3; }
+  .cap { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); } .desk { display: grid; gap: 20px; min-width: 0; padding-top: 4px; }
+  .pen { position: relative; margin: -16px; padding: 16px; } .desk .pen .ui-input { height: 72px; font-size: 24px; padding-inline: 16px; } .pen__top { position: absolute; inset: 0; touch-action: none; cursor: text; }
+  .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 44px; margin-top: 8px; } .chips .ui-btn[aria-pressed="true"] { background: var(--wash-accent); }
+  .how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; } .how li { display: grid; gap: 8px; align-content: start; font-size: var(--fs-14); line-height: 20px; } .how__pic { position: relative; display: grid; place-items: center; height: 76px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); font-size: 18px; } .how__pic svg { width: 120px; height: 60px; overflow: visible; } .how__pic path { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } .how__pic text { font-size: 18px; fill: var(--text); } .how__pic rect { fill: var(--wash-accent); }
+  @media (max-width: 1000px) { .stage { grid-template-columns: minmax(0, 420px); } .desk { display: none; } .stage.is-field .phone { display: none; } .stage.is-field .desk { display: grid; } }
+  @media (max-width: 640px) { .stage { grid-template-columns: minmax(0, 1fr); } .stage.is-field { padding: 24px 16px; } .pad { height: 232px; } .how { gap: 12px; } .how__pic svg { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage" id="stage">
+  <div class="phone">
+    <div class="phone__page"><div class="ui-field"><label class="ui-label" for="a">Contact name</label><input class="ui-input" id="a" autocapitalize="words"></div><div class="ui-field"><label class="ui-label" for="b">Town</label><input class="ui-input" id="b" autocapitalize="words"></div></div>
+    <div class="phone__keys">
+      <div class="strip"><p class="strip__say" id="say">Write a word. It turns into text.</p><div class="reads" id="reads" role="group" aria-label="Other readings" hidden></div><button class="ui-btn ui-btn--ghost" type="button" id="show">Show me</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="swap"></button></div>
+      <div id="hand"><div class="pad" id="pad" role="img" aria-label="Writing area. Use the letter keys instead with the button above."><p class="pad__hint" id="hint">Write here, letter by letter</p><svg class="ink" aria-hidden="true"></svg></div>
+        <div class="kb" style="touch-action:manipulation"><div class="kb__row"><button type="button" class="k" data-h=" " style="flex-grow:3">Space</button><button type="button" class="k k--fn" data-h="back" aria-label="Delete"></button><button type="button" class="k k--fn k--go" data-h="next" style="flex-grow:1.6">Next</button></div></div></div>
+      <div id="kb" hidden></div></div>
+  </div>
+  <section class="desk" aria-labelledby="dt"><div class="ui-spread"><h2 class="cap" id="dt">With a pen: straight in the field</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="show2">Show me</button></div>
+    <div><div class="pen"><div class="ui-field"><label class="ui-label" for="c">Contact name</label><input class="ui-input" id="c" autocomplete="off" spellcheck="false" autocapitalize="words"></div><div class="pen__top" id="top"></div><svg class="ink" aria-hidden="true"></svg></div><div class="chips" id="chips" role="group" aria-label="Other readings"></div></div>
+    <ul class="how" id="how"></ul></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+/* ---- a drawn keyboard, the same in every option of this type ----
+   Names: SHIFT BACK SPACE ENTER, and @name goes to another set of keys. The field keeps the focus and the cursor while keys are pressed, so undo and the computer's own keyboard go on working. */
+const SETS = {
+  letters: ['q w e r t y u i o p', '. a s d f g h j k l .', 'SHIFT z x c v b n m BACK', '@numbers , SPACE . ENTER'],
+  email: ['q w e r t y u i o p', '. a s d f g h j k l .', 'SHIFT z x c v b n m BACK', '@numbers @ SPACE . .com ENTER'],
+  numbers: ['1 2 3 4 5 6 7 8 9 0', '- / : ; ( ) $ & @ "', '@symbols . , ? ! \' BACK', '@letters SPACE ENTER'],
+  symbols: ['[ ] { } # % ^ * + =', '_ \\ | ~ < > € £ ¥ ·', '@numbers . , ? ! \' BACK', '@letters SPACE ENTER'],
+  phone: ['1 2 3', '4 5 6', '7 8 9', '+ 0 BACK'] };
+const GO = { numbers: '123', symbols: '#+=', letters: 'ABC' }, WIDTH = { SHIFT: 1.5, BACK: 1.5, SPACE: 5, ENTER: 2.2, '@': 1.6, '.com': 1.5 };
+const MORE = { a: 'àáâäãå', c: 'ç', e: 'èéêë', i: 'ìíîï', n: 'ñ', o: 'òóôöõø', s: 'ß', u: 'ùúûü', y: 'ýÿ', '.': '…', '-': '–', $: '€£¥', '"': '“”' };
+const UP = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10 3.5 3.5 10.5H7V16h6v-5.5h3.5z"/></svg>', DEL = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5h10v11H7L2.5 10zM10 8l4 4M14 8l-4 4"/></svg>';
+/* Types into a field through the browser, so that undo keeps working. */
+function put(el, text) {
+  const was = document.activeElement; if (was !== el) el.focus({ preventScroll: true });
+  if (!document.execCommand(text === null ? 'delete' : 'insertText', false, text ?? undefined) && text !== null && el.setRangeText) { el.setRangeText(text, el.selectionStart, el.selectionEnd, 'end'); el.dispatchEvent(new Event('input', { bubbles: true })); }
+  if (was !== el && was?.closest?.('.kb')) was.focus({ preventScroll: true });
+}
+/* o: field() → where to type, set, enter: words on the last key, onEnter, split, press(name) → true when it is dealt with */
+function keyboard(host, o) {
+  let set = o.set ?? 'letters', base = set, shift = 0, lastShift = 0, keys = [];
+  host.classList.add('kb'); host.setAttribute('role', 'group'); host.setAttribute('aria-label', 'On-screen keyboard');
+  const face = (k) => k === 'SHIFT' ? [UP, 'Shift'] : k === 'BACK' ? [DEL, 'Delete'] : k === 'SPACE' ? ['', 'Space'] : k === 'ENTER' ? [esc(o.enter ?? 'Return'), o.enter ?? 'Return'] : /^@./.test(k) ? [GO[k.slice(1)], { numbers: 'Numbers', symbols: 'More signs', letters: 'Letters' }[k.slice(1)]] : [esc(shift && k.length === 1 ? k.toUpperCase() : k), ''];
+  const key = (k, w = ((k === '@' && set === 'numbers') || set === 'phone' ? 1 : WIDTH[k]) ?? (/^@./.test(k) ? WIDTH['@'] : 1)) => { const [h, name] = face(k), fn = /^(SHIFT|BACK|ENTER)$|^@./.test(k); return `<button type="button" tabindex="-1" class="k${fn ? ' k--fn' : ''}${k === 'ENTER' && o.enter ? ' k--go' : ''}" data-k="${esc(k)}" style="flex-grow:${w}"${name ? ` aria-label="${esc(name)}"` : ''}${k === 'SHIFT' ? ` aria-pressed="${shift > 0}"` : ''}>${h}</button>`; };
+  function draw() {
+    host.innerHTML = SETS[set].map((row, r) => { let list = row.split(' '); if (r === 1 && list[0] === '.' && set !== 'numbers') list = ['PAD', ...list.slice(1, -1), 'PAD'];
+      if (o.split && list.length > 3) { const at = list.indexOf('SPACE') >= 0 ? list.indexOf('SPACE') : Math.ceil(list.length / 2); list = list[at] === 'SPACE' ? [...list.slice(0, at), 'SP', 'GAP', 'SP', ...list.slice(at + 1)] : [...list.slice(0, at), 'GAP', ...list.slice(at)]; }
+      return `<div class="kb__row">${list.map((k) => k === 'PAD' ? '<span class="kb__pad"></span>' : k === 'GAP' ? '<span class="kb__gap"></span>' : k === 'SP' ? key('SPACE', 2.4) : key(k)).join('')}</div>`; }).join('');
+    keys = $$('.k', host); (keys[0] ?? {}).tabIndex = 0;
+  }
+  const faces = () => keys.forEach((b) => { const k = b.dataset.k; if (/^[a-z]$/.test(k)) b.textContent = shift ? k.toUpperCase() : k; if (k === 'SHIFT') { b.setAttribute('aria-pressed', shift > 0); b.setAttribute('aria-label', shift === 2 ? 'Capitals locked' : 'Shift'); } });
+  const setShift = (n) => { if (n !== shift) { shift = n; faces(); } };
+  /* A capital at the start of a name or a sentence */
+  const auto = () => { const f = o.field?.(), c = f?.getAttribute('autocapitalize'); if (shift === 2 || !f) return; const t = f.value !== undefined ? f.value.slice(0, f.selectionStart ?? undefined) : before(f); setShift(c === 'words' ? +/(^|\s)$/.test(t) : c === 'sentences' ? +/(^|[.?!]\s|\n)$/.test(t) : 0); };
+  const before = (f) => { const s = getSelection(); if (!s.rangeCount || !f.contains(s.anchorNode)) return ''; const n = s.anchorNode.nodeType === 1 ? s.anchorNode : s.anchorNode.parentElement, block = n.closest('li, p, h1, h2, h3, div'), r = document.createRange(); r.selectNodeContents(f.contains(block) ? block : f); r.setEnd(s.anchorNode, s.anchorOffset); return r.toString(); };
+  function press(k) {
+    if (o.press?.(k)) return; const f = o.field?.();
+    if (k === 'SHIFT') { const now = Date.now(); setShift(shift === 2 ? 0 : now - lastShift < 350 ? 2 : shift ? 0 : 1); lastShift = now; return; }
+    if (/^@./.test(k)) { const had = host.contains(document.activeElement); set = k === '@letters' ? base : k.slice(1); draw(); if (had) keys[0].focus(); return; }
+    if (k === 'ENTER') return o.onEnter ? o.onEnter() : f && put(f, '\n'); if (!f) return;
+    put(f, k === 'BACK' ? null : k === 'SPACE' ? ' ' : shift && k.length === 1 ? k.toUpperCase() : k); if (shift === 1) shift = 0, faces(); auto();
+  }
+  /* A key counts when the finger leaves it. A second finger finishes the first key, so quick typing loses nothing. */
+  const down = new Map(); let repeat, long, pop, bub, handled = 0;
+  const gone = () => { bub?.remove(); bub = null; }; const shut = () => { pop?.remove(); pop = null; };
+  const lift = (p, commit = true) => { const d = down.get(p); if (!d) return; down.delete(p); clearTimeout(long); clearInterval(repeat); clearTimeout(repeat); gone(); d.el.classList.remove('is-down'); if (commit && !d.done) press(d.el.dataset.k); };
+  const start = (el, e) => { el.classList.add('is-down'); const k = el.dataset.k, r = el.getBoundingClientRect();
+    if (e.pointerType === 'touch' && k.length === 1) { gone(); bub = document.createElement('div'); bub.className = 'bub'; bub.textContent = el.textContent; bub.style.cssText = `left:${Math.max(4, Math.min(innerWidth - 56, r.left + r.width / 2 - 26))}px;top:${Math.max(4, r.top - 62)}px`; document.body.append(bub); } };
+  host.addEventListener('pointerdown', (e) => { e.preventDefault(); shut(); const el = e.target.closest('.k'); if (!el || e.button) return; for (const p of [...down.keys()]) lift(p); const d = { el }; down.set(e.pointerId, d); start(el, e); const k = el.dataset.k;
+    if (k === 'BACK') repeat = setTimeout(() => { d.done = true; press(k); repeat = setInterval(() => press(k), 70); }, 420);
+    else if (MORE[k]) long = setTimeout(() => { d.done = true; gone(); el.classList.remove('is-down'); choices(el, k); }, 450); });
+  host.addEventListener('pointermove', (e) => { const d = down.get(e.pointerId); if (!d || d.done) return; const el = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.k'); if (el && el !== d.el && host.contains(el)) { clearTimeout(long); clearTimeout(repeat); gone(); d.el.classList.remove('is-down'); d.el = el; start(el, e); } });
+  addEventListener('pointerup', (e) => { if (down.has(e.pointerId)) { handled = Date.now(); lift(e.pointerId); } }); addEventListener('pointercancel', (e) => lift(e.pointerId, false));
+  host.addEventListener('click', (e) => { const el = e.target.closest('.k'); if (el && Date.now() - handled > 60) press(el.dataset.k); });
+  host.addEventListener('contextmenu', (e) => e.preventDefault());
+  /* Held letters offer their accents */
+  function choices(el, k) { const r = el.getBoundingClientRect(), list = [...MORE[k]].map((c) => shift && c !== 'ß' ? c.toUpperCase() : c); pop = document.createElement('div'); pop.className = 'more'; pop.setAttribute('role', 'group'); pop.setAttribute('aria-label', `More of ${k}`); pop.innerHTML = list.map((c) => `<button type="button" class="k" tabindex="-1">${c}</button>`).join(''); document.body.append(pop); const w = pop.offsetWidth; pop.style.left = `${Math.max(4, Math.min(innerWidth - w - 4, r.left + r.width / 2 - 28))}px`; pop.style.top = `${Math.max(4, r.top - 66)}px`;
+    pop.onpointerdown = (e) => e.preventDefault(); pop.onclick = (e) => { const b = e.target.closest('.k'); if (b) { put(o.field(), b.textContent); if (shift === 1) shift = 0, faces(); auto(); shut(); } }; ui.say(`More of ${k}: ${list.join(' ')}`); }
+  addEventListener('pointerdown', (e) => { if (pop && !pop.contains(e.target)) shut(); }, true);
+  /* Arrow keys walk over the drawn keys when one of them has the focus */
+  host.addEventListener('keydown', (e) => { const el = e.target.closest('.k'), d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (e.key === 'Escape' && pop) return shut(); if (!el || !d) return; e.preventDefault(); const to = near(el, d, keys); if (to) { keys.forEach((k) => { k.tabIndex = -1; }); to.tabIndex = 0; to.focus(); } });
+  /* Typing on a real keyboard lights the drawn key */
+  addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; const k = { ' ': 'SPACE', Backspace: 'BACK', Enter: 'ENTER', Shift: 'SHIFT' }[e.key] ?? e.key.toLowerCase(), b = keys.find((x) => x.dataset.k === k); if (b && !host.contains(e.target)) { b.classList.add('is-down'); setTimeout(() => b.classList.remove('is-down'), 120); } });
+  draw(); return { host, draw, auto, press, use(s) { base = s; set = s; shift = 0; draw(); auto(); }, get keys() { return keys; }, set split(v) { o.split = v; draw(); auto(); }, set enter(t) { if (t !== o.enter) { o.enter = t; draw(); auto(); } } };
+}
+/* The nearest key in a direction, by where it stands */
+function near(el, [dx, dy], keys) { const a = el.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2; let best = null, score = Infinity; for (const k of keys) { if (k === el) continue; const b = k.getBoundingClientRect(), x = b.left + b.width / 2 - ax, y = b.top + b.height / 2 - ay, far = dx ? x * dx : y * dy, side = dx ? Math.abs(y) : Math.abs(x); if (far < 4 || (dx && side > a.height / 2)) continue; const s = dx ? far : far * 10 + side; if (s < score) { score = s; best = k; } } return best; }
+/* ---- this option ---- */
+/* ---- Reading: letters as pen strokes, 10 units from the top of a capital to the line. Good enough to try the way of working.
+   In a product the device reads, not the page: it knows joined writing and many languages. ---- */
+const PEN = { a: 'M5 5.4C3 3.8 0 4.6 0 7.4S4 10.6 5 8V4.7V10', b: 'M0 0V10V7C1 4 5 4 5 7.3S1 11 0 8.8', c: 'M5 5.6C3.5 3.9 0 4.3 0 7.3S3.4 10.8 5 9', d: 'M5 6C3.5 4 0 4.3 0 7.4S4 10.7 5 8.3V0V10', e: 'M.2 7.3H5C5 3.6 0 3.6 0 7.3S3.6 10.8 5 9', f: 'M4 1C2-.6 1.5 1 1.5 3V10M0 4.7H3.6', g: 'M5 5.5C3.5 4 0 4.3 0 7.2S4 10 5 8V4.7V12C5 14.8 1 14.6 .4 13', h: 'M0 0V10V7C1 4 4.6 3.8 4.6 6.8V10', i: 'M0 4.6V10M0 2.2L.1 2.6', j: 'M2 4.6V12.2C2 14 .6 14 0 13.3M2 2.2L2.1 2.6', k: 'M0 0V10M4.2 4.6L.2 7.6L4.4 10', l: 'M0 0V10', m: 'M0 4.6V10V6.6C.6 4 3.4 3.8 3.4 6.6V10V6.6C4 4 6.8 3.8 6.8 6.6V10', n: 'M0 4.6V10V6.8C.8 4 4.4 3.8 4.4 6.8V10', o: 'M2.6 4.5C-.8 4.5-.8 10 2.6 10S6 4.5 2.6 4.5', p: 'M0 4.6V14V6.8C1 4 5 4 5 7.2S1 11 0 8.6', q: 'M5 5.5C3.5 4 0 4.3 0 7.3S4 10.4 5 8V4.7V14', r: 'M0 4.6V10V7.2C.5 5 2 4.3 3.4 4.8', s: 'M4.4 5.3C3 3.9 .3 4.4 .5 5.9C.7 7.4 4.3 7 4.4 8.6C4.5 10.4 1.2 10.6 0 9.2', t: 'M1.6 1.6V8.6C1.6 10.2 3 10.2 3.8 9.6M0 4.6H3.6', u: 'M0 4.6V7.6C0 10.8 4 10.6 4.6 7.8V4.6V10', v: 'M0 4.6L2.4 10L4.8 4.6', w: 'M0 4.6L1.8 10L3.6 5.4L5.4 10L7.2 4.6', x: 'M0 4.6L4.6 10M4.6 4.6L0 10', y: 'M0 4.6L2.5 9.6M5 4.6L1.4 14', z: 'M0 4.6H4.4L0 10H4.6',
+  A: 'M0 10L3.6 0L7.2 10M1.4 6.4H5.8', B: 'M0 0V10M0 0C6-.4 6 4.8 0 4.7C7 4.4 7 10.4 0 10', C: 'M6.6 1.6C4-1 0 .8 0 5S4 11 6.8 8.4', D: 'M0 0V10M0 0C8 0 8 10 0 10', E: 'M5 0H0V10H5.2M0 4.8H4.4', F: 'M5 0H0V10M0 4.8H4.2', G: 'M6.6 1.6C4-1 0 .8 0 5S5 11.6 6.6 8V5.6H4', H: 'M0 0V10M6 0V10M0 4.8H6', I: 'M0 0V10', J: 'M4 0V7.4C4 10.8 .6 10.8 0 8.4', K: 'M0 0V10M5.4 0L.2 5.4L5.8 10', L: 'M0 0V10H4.8', M: 'M0 10V0L4 6.6L8 0V10', N: 'M0 10V0L6 10V0', O: 'M4 0C-1.3 0-1.3 10 4 10S9.3 0 4 0', P: 'M0 10V0C6.6-.4 6.6 5.6 0 5.4', Q: 'M4 0C-1.3 0-1.3 10 4 10S9.3 0 4 0M4.6 7L7.8 10.8', R: 'M0 10V0C6.6-.4 6.6 5.2 0 5.2L5.6 10', S: 'M5.6 1.4C4-.8 .4 0 .4 2.6C.4 5.4 5.8 4.4 5.8 7.4C5.8 10.6 1.4 10.8 0 8.4', T: 'M0 0H6.6M3.3 0V10', U: 'M0 0V6.4C0 11.2 6 11.2 6 6.4V0', V: 'M0 0L3.4 10L6.8 0', W: 'M0 0L2.4 10L4.8 2L7.2 10L9.6 0', X: 'M0 0L6 10M6 0L0 10', Y: 'M0 0L3.2 5M6.4 0L3.2 5V10', Z: 'M0 0H5.8L0 10H6' };
+const WORDS = 'Aisha Alan Alex Ali Amelia Amir Anna Anita Ben Bianca Brown Chan Chloe Clara Cooper Dana Daniel David Dora Elena Ella Emil Emma Eva Farah Finch Fiona Frank Grace Hanna Hannah Harris Harrow Helen Henry Hill Hugo Ian Imogen Ines Isla Ivan Jack James Jane Jean John Jones Jonas Julia Kai Karen Kate Khan Kim Lara Laura Lee Lena Leo Liam Lily Lin Lisa Lucas Lucy Luis Malik Maria Marie Mark Marlowe Martin Maya Mia Mina Moore Nadia Nathan Nina Noah Nora Olivia Omar Oscar Osei Owen Paul Peter Priya Quinn Rachel Rosa Ruby Sam Sara Sarah Simon Smith Sofia Tara Taylor Theo Thomas Tom Uma Vera Victor Walker Wen White Whitfield Whitfeld Whitford Will Wilson Yusuf Zara Zoe Ashford Bath Bell Bellbird Bridge Canal Easton Elm Hove Leeds Lyndale Mill Milton Newport Northside Oakley Pell Perth Riverton Stanmore Street Sydney Town Upton Wells West Westbridge York'.split(' ');
+const N = 24, dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]), len = (s) => s.slice(1).reduce((t, p, i) => t + dist(p, s[i]), 0);
+const strokesOf = (d) => d.split('M').slice(1).map((m) => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', `M${m}`); const l = p.getTotalLength(), n = Math.max(2, Math.ceil(l * 1.6)); return Array.from({ length: n + 1 }, (_, i) => { const q = p.getPointAtLength(l * i / n); return [q.x, q.y]; }); });
+const box = (ss) => { const p = ss.flat(), x = p.map((q) => q[0]), y = p.map((q) => q[1]); return { l: Math.min(...x), r: Math.max(...x), t: Math.min(...y), b: Math.max(...y) }; };
+/* N points spread evenly over all strokes, in one size, round one centre */
+function cloud(ss) { const total = ss.reduce((t, s) => t + len(s), 0) || 1, pts = []; ss.forEach((s) => { const n = Math.max(1, Math.round(N * len(s) / total)), l = len(s), step = n > 1 ? l / (n - 1) : 0; let at = 0, k = 0; pts.push(s[0]); for (let i = 1; i < s.length && k < n - 1; i++) { const d = dist(s[i - 1], s[i]); while (d && k < n - 1 && at + d >= step * (k + 1) - 1e-6) { const f = (step * (k + 1) - at) / d; pts.push([s[i - 1][0] + (s[i][0] - s[i - 1][0]) * f, s[i - 1][1] + (s[i][1] - s[i - 1][1]) * f]); k++; } at += d; } });
+  while (pts.length < N) pts.push(pts.at(-1)); pts.length = N; const b = box([pts]), size = Math.max(b.r - b.l, b.b - b.t) || 1, cx = (b.l + b.r) / 2, cy = (b.t + b.b) / 2; return { pts: pts.map(([x, y]) => [(x - cx) / size, (y - cy) / size]), w: (b.r - b.l) / size, h: (b.b - b.t) / size, n: ss.length }; }
+function match(A, B) { let best = Infinity; const go = (P, Q, start) => { const used = new Uint8Array(N); let sum = 0, i = start; do { let m = Infinity, at = 0; for (let j = 0; j < N; j++) if (!used[j]) { const x = P[i][0] - Q[j][0], y = P[i][1] - Q[j][1], d = x * x + y * y; if (d < m) { m = d; at = j; } } used[at] = 1; sum += Math.sqrt(m) * (1 - ((i - start + N) % N) / N); if (sum >= best) return; i = (i + 1) % N; } while (i !== start); best = sum; }; for (let s = 0; s < N; s += 5) { go(A.pts, B.pts, s); go(B.pts, A.pts, s); } return best / (N / 2); }
+const SHAPES = Object.entries(PEN).map(([c, d]) => { const ss = strokesOf(d), b = box(ss); return { c, ...cloud(ss), high: (b.b - b.t) / 10 }; });
+/* What one group of strokes may be, best first. A name has a capital in front and small letters after it, so only those are compared */
+function letters(ss, first, H) { const m = cloud(ss), b = box(ss), high = (b.b - b.t) / H; return SHAPES.filter((s) => /[A-Z]/.test(s.c) === first).map((s) => ({ c: s.c, d: match(m, s) + .22 * Math.abs(s.w - m.w) + .22 * Math.abs(s.h - m.h) + .12 * Math.min(1, Math.abs(high - s.high)) + .075 * Math.abs(s.n - m.n) })).sort((x, y) => x.d - y.d).slice(0, 8); }
+/* Which strokes belong to one letter: the cheapest way to cut the word, up to four strokes a letter */
+function read(ss) {
+  const all = ss.map((s) => ({ s, b: box([s]) })).sort((p, q) => (p.b.l + p.b.r) - (q.b.l + q.b.r)), n = all.length, H = Math.max(...all.map(({ b }) => b.b - b.t), 1), best = [{ cost: 0, list: [] }];
+  for (let i = 1; i <= n; i++) for (let k = 1; k <= Math.min(4, i); k++) { const from = best[i - k]; if (!from) continue; const g = all.slice(i - k, i); let gap = 0, r = g[0].b.r; for (const x of g.slice(1)) { gap += Math.max(0, x.b.l - r); r = Math.max(r, x.b.r); }
+    const left = i - k ? Math.max(...all.slice(0, i - k).map((x) => x.b.r)) : -Infinity, over = Math.max(0, left - Math.min(...g.map((x) => x.b.l))), c = letters(g.map((x) => x.s), !(i - k), H), cost = from.cost + c[0].d + .045 + gap / H * 1.4 + over / H * .8; if (!best[i] || cost < best[i].cost) best[i] = { cost, list: [...from.list, c] }; }
+  const L = best[n].list, raw = L.map((c) => c[0].c).join(''), own = L.reduce((t, c) => t + c[0].d, 0), k = L.length; if (own / k > .3) return null;
+  const known = WORDS.filter((w) => w.length === k).map((w) => ({ w, d: [...w].reduce((t, c, i) => t + (L[i].find((x) => x.c === c)?.d ?? L[i].at(-1).d + .12), 0) })).filter((x) => x.d < own + .1 * k).sort((x, y) => x.d - y.d);
+  const near = L.map((c, i) => ({ d: c[1].d - c[0].d, w: raw.slice(0, i) + c[1].c + raw.slice(i + 1) })).sort((x, y) => x.d - y.d).slice(0, 2).map((x) => x.w);
+  const list = [...known.slice(0, 2).map((x) => x.w), raw]; if (k > 4) list.splice(1, 0, ...WORDS.filter((w) => w !== list[0] && one(list[0], w)).slice(0, 2)); if (known[0] && known[0].d > own + .055 * k) list.unshift(raw); return [...new Set([...list, ...near])].slice(0, 3); }
+/* The same but for one letter more, less or other */
+const one = (p, q) => { let i = 0, j = 0; while (p[i] && p[i] === q[i]) i++; while (j < Math.min(p.length, q.length) - i && p.at(-1 - j) === q.at(-1 - j)) j++; return Math.max(p.length, q.length) - i - j === 1; };
+/* A gap wider than half a capital starts a new word */
+function words(ss) { const H = Math.max(...ss.map((s) => { const b = box([s]); return b.b - b.t; }), 20), sorted = [...ss].sort((p, q) => box([p]).l - box([q]).l), out = []; let r = -Infinity; for (const s of sorted) { const b = box([s]); if (b.l - r > H * .6 || !out.length) out.push([]); out.at(-1).push(s); r = Math.max(r, b.r); } return out; }
+/* Back and forth at least five times: a scribble, which deletes */
+const scribble = (s) => { let turns = 0, dir = 0, from = s[0][0]; for (const [x] of s) { if (Math.abs(x - from) < 7) continue; const d = Math.sign(x - from); if (dir && d !== dir) turns++; dir = d; from = x; } const b = box([s]); return turns >= 5 && len(s) > 3.2 * (b.r - b.l); };
+const path = (s) => `M${s.map((p) => p.map((v) => v.toFixed(1)).join(' ')).join('L')}`;
+/* A word as strokes, for “Show me” and the pictures */
+const ink = (w, x, y, size) => { const out = []; for (const c of w) { const ss = strokesOf(PEN[c] ?? 'M0 0'), b = box(ss); for (const s of ss) out.push(s.map(([px, py]) => [x + (px - b.l + Math.sin(py * 1.1 + x) * .12 - (py - 10) * .08) * size / 10, y + (py - 10 + Math.sin(px + x) * .15) * size / 10])); x += (b.r - b.l + 2.1) * size / 10; } return out; };
+
+const a = $('#a'), b = $('#b'), c = $('#c'), pad = $('#pad'), reads = $('#reads'), chips = $('#chips'); let field = a, kb, last = null, known = new Map();
+/* ---- one writing surface: strokes come in, a pause turns them into text ---- */
+function surface(host, svg, o) {
+  let ss = [], done = false, timer, live = null, run = 0;
+  const draw = () => { svg.innerHTML = ss.map((s) => `<path d="${path(s)}"/>`).join(''); svg.classList.toggle('is-read', done); };
+  const clear = () => { ss = []; done = false; draw(); };
+  const finish = () => { clearTimeout(timer); if (!ss.length || done) return; const got = words(ss).map(read); if (got.some((g) => !g)) { o.lost(); done = true; draw(); return; } o.got(got); done = true; if (o.keep) draw(); else clear(); };
+  const add = (s) => { ss.push(s); draw(); if (scribble(s)) { ss.pop(); const had = ss.length; o.scribble(box([s]), had); clear(); return; } clearTimeout(timer); timer = setTimeout(finish, 750); };
+  const begin = () => { clearTimeout(timer); if (done) clear(); o.start?.(); };
+  const at = (e) => { const r = svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  host.addEventListener('pointerdown', (e) => { if (e.button || live) return; run++; e.preventDefault(); host.setPointerCapture(e.pointerId); live = { id: e.pointerId, s: [at(e)], el: null }; if (!o.tap) start(); });
+  const start = () => { begin(); live.el = document.createElementNS('http://www.w3.org/2000/svg', 'path'); svg.append(live.el); svg.classList.remove('is-read'); };
+  host.addEventListener('pointermove', (e) => { if (live?.id !== e.pointerId) return; for (const x of e.getCoalescedEvents?.() ?? [e]) live.s.push(at(x)); if (!live.s.at(-1)) live.s.pop(); if (!live.el && dist(live.s[0], at(e)) > 5) start(); live.el?.setAttribute('d', path(live.s)); });
+  const up = (e, ok) => { if (live?.id !== e.pointerId) return; const l = live; live = null; if (!l.el) return ok && o.tap(l.s[0], ss.length && !done ? add : null); l.el.remove(); if (!ok) return; if (l.s.length < 2) l.s.push([l.s[0][0] + .5, l.s[0][1] + .5]); add(l.s); };
+  host.addEventListener('pointerup', (e) => up(e, true)); host.addEventListener('pointercancel', (e) => up(e, false));
+  /* Writes a word by itself, with the same reading afterwards */
+  async function play(w, x, y, size) { const me = ++run, still = matchMedia('(prefers-reduced-motion: reduce)').matches; clear(); begin(); clearTimeout(timer); for (const s of ink(w, x, y, size)) { if (!still) for (let i = 2; i < s.length; i += 2) { await new Promise((r) => setTimeout(r, 16)); if (me !== run) return; svg.innerHTML = [...ss, s.slice(0, i)].map((q) => `<path d="${path(q)}"/>`).join(''); } ss.push(s); draw(); } timer = setTimeout(finish, 750); }
+  return { clear, finish, play, set(list) { ss = list; done = false; draw(); }, get waiting() { return ss.length && !done; } };
+}
+/* Puts words at the cursor, with the spaces they need */
+function insert(f, list) { const v = f.value; let s = f.selectionStart ?? v.length; if (s && s === f.selectionEnd && s < v.length && /\S/.test(v[s]) && /\S/.test(v[s - 1])) s = v.length, f.setSelectionRange(s, s); const text = list.map((g) => g[0]).join(' '), pre = s && /\S/.test(v[s - 1]) ? ' ' : '', post = /\S/.test(v[f.selectionEnd] ?? '') ? ' ' : ''; put(f, pre + text + post); list.forEach((g) => known.set(g[0], g)); const end = s + pre.length + text.length, g = list.at(-1); last = { f, from: end - g[0].length, to: end, g, now: g[0] }; ui.say(text); }
+let busy = false;
+function replace(w) { const { f, from, to } = last; busy = true; f.focus({ preventScroll: true }); f.setSelectionRange(from, to); put(f, w); busy = false; known.set(w, last.g); Object.assign(last, { to: from + w.length, now: w }); ui.say(w); }
+const buttons = (cls) => last.g.map((w) => `<button type="button"${cls ? ` class="${cls}"` : ''} aria-pressed="${w === last.now}">${esc(w)}</button>`).join('');
+function bar(text) { const on = last && last.f !== c && !text; reads.hidden = !on; $('#say').hidden = $('#show').hidden = on; if (on) reads.innerHTML = buttons(''); else $('#say').textContent = text || 'Write a word. It turns into text.'; $('#hint').hidden = on || !!text; }
+function under(text = '') { chips.innerHTML = text ? `<p class="ui-help" style="margin:0">${text}</p>` : last?.f === c ? buttons('ui-btn ui-btn--sm') : '<p class="ui-help" style="margin:0">Write with a pen, a finger or the mouse. Typing works as always.</p>'; }
+for (const [host, again] of [[reads, bar], [chips, under]]) { host.addEventListener('mousedown', (e) => e.preventDefault()); host.addEventListener('click', (e) => { const x = e.target.closest('button'); if (!x || x.id === 'undo') return; const i = [...host.children].indexOf(x), key = document.activeElement === x; replace(x.textContent); again(); if (key) host.children[i].focus(); }); }
+const cutWord = (f, from, to) => { f.focus({ preventScroll: true }); if (f.value[to] === ' ') to++; else if (f.value[from - 1] === ' ') from--; f.setSelectionRange(from, to); put(f, null); last = null; };
+
+/* ---- on the panel ---- */
+const panel = surface(pad, $('.ink', pad), { keep: true, start() { $('#hint').hidden = true; },
+  got(list) { insert(field, list); bar(); }, lost() { last = null; bar('Could not read that. Write the letters apart.'); ui.say('Could not read that'); },
+  scribble(_, had) { if (!had) { const v = field.value.trimEnd(), from = v.lastIndexOf(' ') + 1; if (v) cutWord(field, from, v.length); ui.say('Deleted'); } last = null; bar(); } });
+$('#show').onclick = () => { panel.play(field === a ? field.value ? 'Whitfield' : 'Dana' : 'Westbridge', 24, 146, pad.clientWidth / (field === a && !field.value ? 4.6 : 7.4)); };
+$('[data-h="back"]').innerHTML = DEL;
+$$('[data-h]').forEach((k) => { k.addEventListener('mousedown', (e) => e.preventDefault()); k.onclick = () => { panel.finish(); const h = k.dataset.h; if (h === 'next') { go(field === a ? b : a); return; } put(field, h === 'back' ? null : ' '); if (h === 'back') { last = null; panel.clear(); bar(); } }; });
+const KEYS = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="5" width="16" height="10.500" rx="2"/><path d="M5 8.200h.01M8.300 8.200h.01M11.700 8.200h.01M15 8.200h.01M7 12.300h6"/></svg>';
+function mode(hand) { $('#hand').hidden = !hand; $('#kb').hidden = hand; $('#swap').innerHTML = hand ? KEYS : icon('edit'); $('#swap').setAttribute('aria-label', hand ? 'Use letter keys' : 'Write by hand'); if (hand) bar(); else { last = null; reads.hidden = true; $('#show').hidden = true; $('#say').hidden = false; $('#say').textContent = ''; kb.auto(); } }
+$('#swap').onclick = () => { panel.finish(); mode($('#hand').hidden); }; $('#swap').onmousedown = (e) => e.preventDefault();
+function go(f) { last = null; panel.clear(); f.focus({ preventScroll: true }); bar(); }
+for (const f of [a, b]) { f.inputMode = 'none'; f.autocomplete = 'off'; f.spellcheck = false; f.onfocus = () => { if (field !== f) { panel.finish(); field = f; last = null; panel.clear(); if (!$('#hand').hidden) bar(); } kb.auto(); }; f.addEventListener('pointerup', () => kb.auto()); f.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); kb.press('ENTER'); } }; f.oninput = (e) => { if (!busy && last?.f === f && f.value.slice(last.from, last.to) !== last.now) { last = null; if (!$('#hand').hidden) { panel.clear(); bar(); } } }; }
+kb = keyboard($('#kb'), { field: () => field, enter: 'Next', onEnter: () => (field === a ? b : a).focus({ preventScroll: true }) });
+
+/* ---- straight in the field ---- */
+const pen = document.createElement('canvas').getContext('2d');
+function ranges() { const s = getComputedStyle(c), r = c.getBoundingClientRect(), o = $('.pen .ink').getBoundingClientRect(); pen.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; const x0 = r.left - o.left + parseFloat(s.paddingLeft) + 1 - c.scrollLeft, w = (n) => x0 + pen.measureText(c.value.slice(0, n)).width; return { w, all: [...c.value.matchAll(/\S+/g)].map((m) => ({ t: m[0], from: m.index, to: m.index + m[0].length, l: w(m.index), r: w(m.index + m[0].length) })) }; }
+const inField = surface($('#top'), $('.pen .ink'), {
+  start() { if (document.activeElement !== c) { const n = c.value.length; c.focus({ preventScroll: true }); c.setSelectionRange(n, n); } },
+  got(list) { insert(c, list); under(); }, lost() { last = null; under('Could not read that. Write the letters apart.'); setTimeout(() => inField.clear(), 900); },
+  scribble(q, had) { if (had) return; const hit = ranges().all.filter((x) => Math.min(x.r, q.r) - Math.max(x.l, q.l) > .5 * (x.r - x.l)); if (hit.length) { cutWord(c, hit[0].from, hit.at(-1).to); under(`${hit.map((x) => esc(x.t)).join(' ')} is deleted. <button class="ui-link" type="button" id="undo">Undo</button>`); ui.say('Deleted'); } else under(); },
+  /* a short press: the cursor, or the other readings of a word */
+  tap([x, y], add) { if (add) return add([[x, y], [x + .5, y + .5]]); const { w, all } = ranges(); let n = 0; while (n < c.value.length && (w(n) + w(n + 1)) / 2 < x) n++; c.focus({ preventScroll: true }); c.setSelectionRange(n, n); const hit = all.find((q) => x >= q.l - 4 && x <= q.r + 4); last = hit && known.has(hit.t) ? { f: c, from: hit.from, to: hit.to, g: known.get(hit.t), now: hit.t } : null; under(); } });
+chips.addEventListener('click', (e) => { if (e.target.id === 'undo') { c.focus(); document.execCommand('undo'); under(); } });
+c.oninput = () => { if (!busy && last?.f === c && c.value.slice(last.from, last.to) !== last.now) { last = null; under(); } };
+$('#show2').onclick = () => { const f = ranges(), x = f.w(c.value.length) + (c.value ? 14 : 0), w = /\S/.test(c.value) ? 'Finch' : 'Dana', r = c.getBoundingClientRect(), o = $('.pen .ink').getBoundingClientRect(); c.focus(); c.setSelectionRange(c.value.length, c.value.length); inField.play(w, Math.min(x, r.width - 120), r.bottom - o.top - 20, 40); };
+const pic = (w, x, y, s) => ink(w, x, y, s).map((q) => `<path d="${path(q)}"/>`).join('');
+const zig = Array.from({ length: 11 }, (_, i) => [14 + i * 8 + (i % 2 ? 14 : 0), i % 2 ? 19 : 41]);
+$('#how').innerHTML = `<li><span class="how__pic"><svg viewBox="0 0 120 60" aria-hidden="true">${pic('Dana', 20, 43, 30)}</svg></span>Write anywhere on the field</li><li><span class="how__pic"><svg viewBox="0 0 120 60" aria-hidden="true"><text x="60" y="37" text-anchor="middle">Whitfeld</text><path d="${path(zig)}"/></svg></span>Scribble over a word to delete it</li><li><span class="how__pic"><svg viewBox="0 0 120 60" aria-hidden="true"><rect x="22" y="17" width="76" height="28" rx="6"/><text x="60" y="37" text-anchor="middle">Whitford</text></svg></span>Press a word for other readings</li>`;
+
+document.addEventListener('ui:state', () => { const s = ui.state; last = null; panel.clear(); a.value = { empty: '', 'letter-keys': 'Dana ' }[s] ?? 'Dana '; b.value = ''; c.value = s === 'empty' ? '' : 'Dana '; $('#stage').classList.toggle('is-field', s === 'in-the-field'); mode(s !== 'letter-keys');
+  const f = s === 'in-the-field' ? c : a; f.focus({ preventScroll: true }); for (const x of [c, a]) x.setSelectionRange(x.value.length, x.value.length);
+  if (s === 'default' || s === 'not-read') { const w = pad.clientWidth, h = pad.clientHeight - 62; panel.set(s === 'default' ? ink('Whitfield', 24, h, (w - 48) / 4.95) : [Array.from({ length: 60 }, (_, i) => [30 + i * w / 75, h - 40 + Math.sin(i / 1.7) * 34 * (1 - i / 80)])]); $('#hint').hidden = true; panel.finish(); }
+  if (s === 'default' || s === 'in-the-field') { c.value = 'Dana Whitfield'; c.setSelectionRange(14, 14); last = { f: c, from: 5, to: 14, g: ['Whitfield', 'Whitfeld', 'Whitford'], now: 'Whitfield' }; known.set('Whitfield', last.g); if (s === 'in-the-field') bar(); under(); } else under();
+  f.focus({ preventScroll: true }); kb.auto(); if (s === 'default') { const g = read(ink('Whitfield', 24, 100, 60)); last = { f: a, from: 5, to: a.value.length, g, now: g[0] }; bar(); } });
+</script>
+</body>
+</html>

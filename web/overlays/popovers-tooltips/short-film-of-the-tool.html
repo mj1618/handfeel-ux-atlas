@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool hint with a short film</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 24px 48px; min-height: 500px; }
+  .tools { display: flex; align-items: center; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--line); } .tools > [role="toolbar"] { display: flex; align-items: center; gap: 4px; } .tools .gap { width: 1px; height: 20px; margin: 0 8px; background: var(--line); } .tools label { margin-left: auto; }
+  /* The hint lives next to its control, so the pointer can move from one to the other */
+  .has-tip { position: relative; display: inline-flex; }
+  .tip { position: absolute; z-index: 5; left: 50%; top: calc(100% + 6px); translate: calc(-50% + var(--shift, 0px)) 0; width: max-content; cursor: default; text-align: left; }
+  .tip::before { content: ""; position: absolute; inset: -7px 0 auto; height: 7px; } .tip[hidden] { display: none; }
+  .tip.is-film { width: 304px; max-width: calc(100vw - 24px); padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-float); color: var(--text); box-shadow: var(--shadow); font-size: var(--fs-14); line-height: 20px; }
+  .tip.is-film::before { top: -8px; height: 8px; } .has-tip:has(.tip.is-film:not([hidden]))::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 8px; }
+  .film { display: block; width: 100%; height: auto; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+  .say { display: grid; gap: 2px; padding: 12px 14px 14px; } .say b { display: flex; justify-content: space-between; align-items: center; gap: 8px; } .say span { color: var(--text-muted); text-wrap: pretty; }
+  @media (hover: none) and (pointer: coarse) { .tip kbd { display: none; } .has-tip > button { touch-action: manipulation; user-select: none; -webkit-touch-callout: none; } }
+  /* the films: small tables drawn once, each about four seconds, once through */
+  .sheet { fill: var(--surface); stroke: var(--line-press); } .ln { stroke: var(--line); } .w { fill: color-mix(in oklab, var(--text) 26%, var(--surface)); } .a { fill: var(--accent); } .b { fill: var(--c2); } .pick { fill: color-mix(in oklab, var(--accent) 14%, transparent); stroke: var(--accent); stroke-width: 2; } .cur { fill: var(--text); stroke: var(--surface); stroke-width: 1.5; }
+  .film * { animation-duration: 3.6s; animation-timing-function: cubic-bezier(.4, 0, .2, 1); animation-fill-mode: both; animation-iteration-count: 1; }
+  .f-grow { animation-name: grow; transform-box: fill-box; transform-origin: top; } @keyframes grow { 0%, 18% { transform: scaleY(.25); } 58%, 100% { transform: scaleY(1); } }
+  .f-drag { animation-name: drag; } @keyframes drag { 0% { transform: translate(40px, 34px); } 14%, 18% { transform: translate(0, 0); } 58%, 100% { transform: translate(0, 72px); } }
+  .f-in { animation-name: in; } @keyframes in { 0%, 62% { opacity: 0; } 72%, 100% { opacity: 1; } }
+  .f-move { animation-name: move; } @keyframes move { 0%, 26% { transform: translateY(var(--y)); } 64%, 100% { transform: none; } }
+  .f-line { animation-name: line; stroke-dasharray: 90; } @keyframes line { 0%, 30% { stroke-dashoffset: 90; } 52%, 100% { stroke-dashoffset: 0; } }
+  /* the table the tools work on */
+  .list { margin-top: 8px; } .list td, .list th { height: 48px; } .list .ui-table__group td { height: 40px; } .list .is-new { background: var(--wash-accent); } .list tfoot td { border-top: 2px solid var(--line-press); font-weight: var(--fw-strong); }
+  .hold { display: none; margin: 12px 0 0; }
+  @media (max-width: 640px) { main { padding: 16px 16px 40px; } .tools { flex-wrap: wrap; } .tools > [role="toolbar"] { gap: 0; } .tools .ui-btn { width: 44px; height: 44px; } .tools .gap { margin: 0 4px; } .list .no { display: none; } .list :is(td, th) { padding-inline: 6px; } .hold { display: block; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="tools"><div role="toolbar" aria-label="Invoices" id="bar"></div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="films" checked><span>Show films</span></label></div>
+  <p class="hold ui-small ui-muted">Hold a tool to see what it does.</p>
+  <table class="ui-table list"><thead><tr><th>Customer</th><th class="no">Invoice</th><th>Terms</th><th class="is-num">Amount</th></tr></thead><tbody id="rows"></tbody><tfoot id="foot"></tfoot></table>
+</main>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const NAME = 400, FILM = 1000, WARM = 300, LEAVE = 140, HOLD = 500, still = matchMedia('(prefers-reduced-motion: reduce)');
+  /* A film is a drawing of 304 by 150: five lines of a table and what the tool does to them */
+  const Y = [27, 51, 75, 99, 123], cell = (x, y, w, c = 'w', more = '') => `<rect class="${c}" x="${x}" y="${y - 4}" width="${w}" height="8" rx="4" ${more}/>`;
+  const sheet = `<rect class="sheet" x="24" y="15" width="256" height="120" rx="6"/>${[39, 63, 87, 111].map((y) => `<path class="ln" d="M24 ${y}h256"/>`).join('')}`;
+  const NAMES = [70, 92, 58, 84, 66];
+  const FILMS = {
+    fill: () => sheet + NAMES.map((w, i) => cell(38, Y[i], w)).join('') + cell(176, Y[0], 44, 'a') + Y.slice(1).map((y) => cell(176, y, 44, 'a f-in')).join('') + '<rect class="pick f-grow" x="166" y="16" width="74" height="118" rx="3"/><path class="cur f-drag" d="M234 34l0 17 4.500-4 3 7 3-1.500-3-6.500h6z"/>',
+    group: () => sheet + [[70, 'a', 0], [92, 'b', 2], [58, 'a', 1], [84, 'b', 4], [66, 'a', 3]].sort((p, q) => p[1].localeCompare(q[1])).map(([w, c, was], i) => `<g class="f-move" style="--y:${(was - i) * 24}px">${cell(38, Y[i], 10, c)}${cell(56, Y[i], w)}${cell(222, Y[i], 40)}</g>`).join(''),
+    total: () => sheet + NAMES.slice(0, 4).map((w, i) => cell(38, Y[i], w)).join('') + [40, 52, 34, 46].map((w, i) => cell(264 - w, Y[i], w)).join('') + `<path class="f-line" d="M190 111h90" stroke="var(--accent)" stroke-width="2.500"/>` + cell(38, Y[4], 34, 'a f-in') + cell(200, Y[4], 64, 'a f-in'),
+    sort: () => sheet + [[92, 0, 104], [58, 3, 86], [84, 1, 66], [70, 4, 46], [66, 2, 28]].map(([w, was, n], i) => `<g class="f-move" style="--y:${(was - i) * 24}px">${cell(38, Y[i], w)}${cell(264 - n, Y[i], n, 'a')}</g>`).join('') };
+  const sigma = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M14.500 6V4h-9l5 6-5 6h9v-2" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const TOOLS = [['undo', ui.icon('undo'), 'Undo'], ['print', ui.icon('printer'), 'Print'], 0, ['fill', ui.icon('arrow-down'), 'Fill down', 'd', 'Copies the first cell into every empty cell below it.'], ['group', ui.icon('layers'), 'Group by customer', 'g', 'Puts all lines of one customer together.'], ['total', sigma, 'Add a total', 't', 'Adds a last line that sums up the amounts.'], ['sort', ui.icon('sort'), 'Sort by amount', 's', 'Puts the largest amount first.']];
+  $('#bar').innerHTML = TOOLS.map((t, i) => t ? `<span class="has-tip" data-tool="${t[0]}"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="${t[2]}"${t[4] ? ` aria-describedby="say-${t[0]}"` : ''} tabindex="${i ? -1 : 0}">${t[1]}</button><span class="tip" role="tooltip" hidden></span>${t[4] ? `<span hidden id="say-${t[0]}">${t[4]}</span>` : ''}</span>` : '<span class="gap"></span>').join('');
+  const wraps = $$('.has-tip'), tip = (w) => $('.tip', w), of = (w) => TOOLS.find((t) => t && t[0] === w.dataset.tool);
+  let now = null, film = false, timers = [], bye = 0, gone = -1e9, held = false, start = null;
+  const later = (f, ms) => timers.push(setTimeout(f, ms)), stop = () => { timers.forEach(clearTimeout); timers = []; clearTimeout(bye); };
+  function place(w) { const t = tip(w); t.style.setProperty('--shift', '0px'); const r = t.getBoundingClientRect(), W = document.documentElement.clientWidth, g = 12; t.style.setProperty('--shift', `${r.left < g ? g - r.left : r.right > W - g ? W - g - r.right : 0}px`); }
+  function show(w, full) {
+    const [id, , name, key, say] = of(w), t = tip(w); if (now && now !== w) tip(now).hidden = true; now = w; film = full && !!say && $('#films').checked;
+    const k = key ? `<kbd class="ui-kbd">${ui.keyText(key)}</kbd>` : '';
+    t.className = `tip ${film ? 'is-film' : 'ui-tooltip'}`; t.innerHTML = film ? `<svg class="film" viewBox="0 0 304 150" aria-hidden="true">${FILMS[id]()}</svg><span class="say"><b>${name}${k}</b><span>${say}</span></span>` : `${name}${key ? `<kbd>${ui.keyText(key)}</kbd>` : ''}`;
+    t.hidden = false; place(w);
+  }
+  function hide() { stop(); if (!now) return; tip(now).hidden = true; now = null; film = false; gone = performance.now(); }
+  function rest(w) { stop(); if (w === now) return; const warm = now || performance.now() - gone < 600, wasFilm = film; if (warm) { show(w); later(() => show(w, true), wasFilm ? WARM : FILM - NAME); } else { later(() => show(w), NAME); later(() => show(w, true), FILM); } }
+  document.addEventListener('pointerover', (e) => { if (e.pointerType === 'touch') return; const w = e.target.closest('.has-tip'); if (w && w.contains(e.relatedTarget)) return; if (w) rest(w); else { stop(); if (now) bye = setTimeout(hide, LEAVE); } });
+  document.addEventListener('focusin', (e) => { const w = e.target.closest('.has-tip'); if (w && e.target.matches(':focus-visible')) { stop(); show(w); later(() => show(w, true), FILM - NAME); } });
+  document.addEventListener('focusout', (e) => { if (now?.contains(e.target)) hide(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && now) { e.preventDefault(); hide(); gone = -1e9; return; }
+    const all = $$('#bar button'), i = all.indexOf(e.target), to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: all.length - 1 }[e.key]; if (i >= 0 && to !== undefined) { e.preventDefault(); const b = all[(to + all.length) % all.length]; all.forEach((x) => { x.tabIndex = x === b ? 0 : -1; }); b.focus({ focusVisible: true }); return; }
+    if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || e.target.matches('input:not([type="checkbox"])')) return; const t = TOOLS.find((x) => x && x[3] === e.key.toLowerCase()); if (t) use(t[0]); });
+  /* A finger: a tap uses the tool, holding shows the film and does nothing */
+  document.addEventListener('pointerdown', (e) => { const w = e.target.closest('.has-tip'); held = false; if (!w) return hide(); if (e.target.closest('.tip')) return; stop(); if (e.pointerType !== 'touch') return; hide(); start = [e.clientX, e.clientY]; later(() => { held = true; show(w, true); }, HOLD); });
+  document.addEventListener('pointermove', (e) => { if (start && Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 10) { stop(); start = null; } });
+  for (const t of ['pointerup', 'pointercancel']) document.addEventListener(t, () => { if (start && !held) stop(); start = null; });
+  document.addEventListener('contextmenu', (e) => { if (e.target.closest('.has-tip') && (held || start)) e.preventDefault(); });
+  document.addEventListener('click', (e) => { const w = e.target.closest('.has-tip'); if (!w || !e.target.closest('button')) return; if (held) { held = false; return; } hide(); gone = -1e9; use(w.dataset.tool); });
+  $('#films').onchange = (e) => { hide(); ui.say(e.target.checked ? 'Films are on' : 'Films are off. Names still show.'); };
+
+  /* What the tools do */
+  const FIRST = [['Harbour Bakery', 'INV-2046', '30 days', 1240], ['Lowe Street Gym', 'INV-2053', '', 385], ['Harbour Bakery', 'INV-2041', '', 960], ['Northside Dental Group', 'INV-2051', '', 2180], ['Lowe Street Gym', 'INV-2044', '', 410]];
+  let v = { rows: FIRST, group: false, total: false }, past = [], fresh = '';
+  function draw() { const rows = v.group ? [...new Set(v.rows.map((r) => r[0]))].flatMap((n) => [[n], ...v.rows.filter((r) => r[0] === n)]) : v.rows;
+    $('#rows').innerHTML = rows.map((r) => r.length === 1 ? `<tr class="ui-table__group"><td colspan="4"><b>${r[0]}</b></td></tr>` : `<tr><td>${v.group ? '' : r[0]}<span class="ui-sr">${v.group ? r[0] : ''}</span></td><td class="no">${r[1]}</td><td${fresh === 'fill' && r !== v.rows[0] ? ' class="is-new"' : ''}>${r[2]}</td><td class="is-num">${ui.money(r[3])}</td></tr>`).join('');
+    $('#foot').innerHTML = v.total ? `<tr${fresh === 'total' ? ' class="is-new"' : ''}><td colspan="${matchMedia('(max-width: 640px)').matches ? 2 : 3}">Total</td><td class="is-num">${ui.money(v.rows.reduce((n, r) => n + r[3], 0))}</td></tr>` : ''; }
+  function use(id) { if (id === 'print') return ui.toast('5 invoices sent to the printer'); if (id === 'undo') { if (past.length) { v = past.pop(); fresh = ''; draw(); ui.say('Undone'); } else ui.toast('Nothing to undo'); return; }
+    past.push(v); fresh = id; v = { ...v }; if (id === 'fill') v.rows = v.rows.map((r) => [r[0], r[1], r[2] || v.rows[0][2] || '30 days', r[3]]); if (id === 'group') v.group = !v.group; if (id === 'total') v.total = !v.total; if (id === 'sort') v.rows = [...v.rows].sort((a, b) => b[3] - a[3]); draw(); ui.say(`${of($(`[data-tool="${id}"]`))[2]}: done`); }
+  draw(); addEventListener('resize', () => now && place(now));
+  document.addEventListener('ui:state', () => { hide(); $('#films').checked = ui.state !== 'films-off'; const w = $('[data-tool="fill"]'); if (ui.state === 'default') show(w, true); if (ui.state === 'name-first') show(w); if (ui.state === 'films-off') show($('[data-tool="group"]'), true); if (ui.state === 'keyboard') { const b = $('[data-tool="total"] button'); $$('#bar button').forEach((x) => { x.tabIndex = x === b ? 0 : -1; }); b.focus({ focusVisible: true }); show(w.parentNode.querySelector('[data-tool="total"]'), true); } });
+})();
+</script>
+</body>
+</html>

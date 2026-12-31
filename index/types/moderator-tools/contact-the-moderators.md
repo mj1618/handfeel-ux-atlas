@@ -3,7 +3,7 @@
 
 A member says what it is about, sends it to the whole team, and reads the answer there.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every community with more than one moderator

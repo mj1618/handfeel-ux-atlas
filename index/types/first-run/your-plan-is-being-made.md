@@ -3,7 +3,7 @@
 
 Steps tick off with your own answers in them, then your plan opens, with what to expect by when.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that promise a result over weeks: getting paid sooner, learning, saving, training
@@ -82,3 +82,4 @@ One column: steps on top, the plan growing below. In the finished plan the dates
 - [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/questions-that-change-it.md): Answer three short questions; a preview of your workspace changes with every answer.
 - [Plan offer after set-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/plan-at-the-end.md): When set-up is done, see which plan has what you asked for: try it free, or go on with Free.
 - [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- Alternative to [Daily goal and reminder](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/daily-goal-and-reminder.md): Pick how many minutes a day, then a time; only then the browser asks to send reminders.

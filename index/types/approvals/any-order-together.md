@@ -87,7 +87,7 @@ The columns become rows under each other. Yours is the first, with large buttons
 
 - [Approvals one after another](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/in-a-set-order.md): Numbered steps, one person each. The next one can answer only when the one before has said yes.
 - [Review with pinned comments](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/review-with-pinned-comments.md): Press a place on the drawing to comment there, then approve that version or request changes.
-- [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md): Ask a group one question, or find a time, and see what most of them want.
+- [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md): Ask a group one question, or find a time, and see what most of them want or think.
 - [Approval chain tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md): One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 - Alternative to [Set up the rounds of review](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/set-up-the-rounds.md): Build the rounds yourself: each has its own people, and a yes or no, a score form, or no review at all.

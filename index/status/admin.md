@@ -311,10 +311,10 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Sound settings `sound-settings` | page | 24 | built | `sound-and-voice-settings` | 1 of 3 | Volume, input and output, per app or device |
 | File storage settings `storage-location` | component | 24 | built | `storage-and-backups` | 1 of 1 | Where files are kept: ours, theirs or a bucket |
 | Virus and safety scan `virus-scan` | screen | 24 | built | `data-leak-alerts` | 1 of 3 | Check a device, list what was found and mend it |
-| Default app settings `default-apps` | page | 23 | mapped |  | 0 of 3 | Which app opens which kind of file or link |
+| Default app settings `default-apps` | page | 23 | built | `in-between-pages` | 1 of 3 | Which app opens which kind of file or link |
 | Third-party dependency state `external-services-status` | component | 23 | reviewed | `status-pages` `integrations` | 2 of 5 | Is the trouble here or at a connected service |
-| Font manager `font-manager` | component | 23 | mapped |  | 0 of 0 | Folders of fonts to switch on and off |
-| Barcode settings `barcode-settings` | component | 22 | mapped |  | 0 of 2 | Form, size and contents of printed codes |
+| Font manager `font-manager` | component | 23 | built | `font-pickers` | 1 of 1 | Folders of fonts to switch on and off |
+| Barcode settings `barcode-settings` | component | 22 | built | `printed-documents` | 1 of 2 | Form, size and contents of printed codes |
 | Committed spend tracker `commitment-tracker` | component | 22 | built | `usage-cost-reports` | 1 of 2 | How much of a yearly contract is used |
 | Turn an account into another kind `convert-account-kind` | flow | 22 | mapped |  | 0 of 3 | Personal to business, user to shared, child to adult: what changes and what is asked |
 | Give the same access as a colleague `copy-access-from-person` | component | 22 | mapped |  | 0 of 3 | Set up a person by copying somebody's rights, after seeing the difference |

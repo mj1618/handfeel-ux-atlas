@@ -4,7 +4,7 @@
 Get the right file for this device and know how to start.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: download page, get the app, installers, download button, file download page, secure download, app store page, store listing, store page screenshots, app preview, install command, PWA install prompt, rich install dialog.
+8 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: download page, get the app, installers, download button, file download page, secure download, app store page, store listing, store page screenshots, app preview, install command, PWA install prompt, rich install dialog, driver download finder, drivers and downloads page, support downloads by model, firmware downloads, find my driver, serial number lookup.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the app lives in a phone store: **App store listing** (`app-store-listing`). The store’s page is where people decide, and your pictures are most of it.
 - If your users have a terminal open: a command line tool, a library, a server: **Install command to copy** (`install-command`). One line to copy, and it can be put into scripts and notes.
 - If your app runs in the browser and people use it often: **Install box with pictures (PWA)** (`install-box-with-pictures`). No store and no file. The browser asks, with your pictures in the box.
+- If the file has to fit a printer, scanner or other thing the visitor owns: **Driver finder by model or serial number** (`driver-for-my-model`). The number on the label decides, so nobody picks from 40 files.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Download button for this device | Installer for this computer | One | The page | Steps with pictures | Detection and steps per system | Everybody |
 | File details, then the button | A document | One | Nobody, one file | Look inside, date, size | New edition each year | Readers |
+| Driver finder by model or serial number | Driver for a device they own | One, after the number | The model and the system | Picture and name of the device | Files per model and system | Owners of a device |
 | Password-protected download | Private files | Password, then one | The sender | Sender’s name, end date | Links that expire | Clients, patients, staff |
 | Table of all files | Any file, any version | One, after looking | The visitor | Checksums, version dates | Generated at each release | IT and experts |
 | App store listing | Phone app | One or two | The store | Ratings, pictures | New pictures with each redesign | Phone users |
@@ -41,27 +43,32 @@ One big button already names your system; other devices stand below. Best for: D
 A page for one document: cover, kind, size, pages and date, with a look inside before you take it. Best for: Guides, forms, reports, price lists, manuals, templates. Avoid when: An app, or a dozen files of equal weight.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/file-details.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/file-details.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/file-details-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/file-details.html)
 
-### 3. Password-protected download (`password-download`)
+### 3. Driver finder by model or serial number (`driver-for-my-model`)
+
+Type the model or serial number of your device and get the one driver that fits it, first in line. Best for: Makers of printers, scanners, tills, cameras, sound cards and network devices. Avoid when: The device finds its own updates, or you make only one model.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/driver-for-my-model.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/driver-for-my-model.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/driver-for-my-model-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/driver-for-my-model.html)
+
+### 4. Password-protected download (`password-download`)
 
 The link shows who sent the files; a password opens the list and the Download buttons. Best for: Accounts, contracts, health letters, payslips: private files for people without an account. Avoid when: People come back every month: give them a portal with sign-in.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/password-download.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/password-download.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/password-download-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/password-download.html)
 
-### 4. Table of all files (`all-files-table`)
+### 5. Table of all files (`all-files-table`)
 
 Every installer in one table with system, kind, size and checksum; pick a version above it. Best for: IT staff, developers, open source, old computers. Avoid when: Most visitors do not know what .deb or ARM means.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/all-files-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/all-files-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/all-files-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/all-files-table.html)
 
-### 5. App store listing (`app-store-listing`)
+### 6. App store listing (`app-store-listing`)
 
 The page in the store: icon, name, rating, and a row of pictures or a film that sells the app. Best for: Every phone app: this is where people decide. Avoid when: People come from your own website, which can say more.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/app-store-listing.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/app-store-listing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/app-store-listing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/app-store-listing.html)
 
-### 6. Install command to copy (`install-command`)
+### 7. Install command to copy (`install-command`)
 
 One line for your terminal with a Copy button, for each system and package tool. Best for: Command line tools, libraries, servers, anything developers install. Avoid when: People who have never opened a terminal.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/install-command.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/install-command.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/install-command-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/install-command.html)
 
-### 7. Install box with pictures (PWA) (`install-box-with-pictures`)
+### 8. Install box with pictures (PWA) (`install-box-with-pictures`)
 
 The browser asks “Install?” with the app’s icon, a line of text and pictures to swipe. Best for: Web apps people use every week: accounting, booking, chat, dashboards. Avoid when: First-time visitors, or features that need a real phone app.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/install-box-with-pictures.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/install-box-with-pictures.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/install-box-with-pictures-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/install-box-with-pictures.html)
@@ -79,9 +86,12 @@ The browser asks “Install?” with the app’s icon, a line of text and pictur
 - Copying a command takes the $ along, and it fails.
 - Store pictures that are all mood and no screen, or a text cut in two by the gap between two pictures.
 - An install box on the first visit. Wait until somebody has come back.
+- A long list of drivers with the needed one in the middle. Put it first, and say which printer it is for.
+- A long list of drivers with the needed one in the middle. Put it first, and say which printer it is for.
+- A long list of drivers with the needed one in the middle. Put it first, and say which printer it is for.
 
 ## Often used with it
 
-[App download page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-download-designs.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Shared link and password pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md), [Call bars, app badges and open-now marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks.md), [Code blocks and snippets](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md), [Hero designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/hero-designs.md), [Allow an app to use your account (OAuth consent)](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md), [Open in app and leaving pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages.md), [App pages and install prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md), [Code package and project pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages.md)
+[App download page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-download-designs.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Shared link and password pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md), [Call bars, app badges and open-now marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks.md), [Code blocks and snippets](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md), [Hero designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/hero-designs.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Allow an app to use your account (OAuth consent)](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md), [A/B tests and feature rollouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md), [Open in app and leaving pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages.md), [App pages and install prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md), [Code package and project pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=download-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.json

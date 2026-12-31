@@ -3,7 +3,7 @@
 
 Set the last day, leave and notice, and see the last payment add up line by line.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accounts or HR in a company that runs its own pay.

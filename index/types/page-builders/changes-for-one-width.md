@@ -3,7 +3,7 @@
 
 Desktop, tablet or phone is chosen at the top. What you change then counts for that width only, with a mark.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors where people set sizes, columns and spaces themselves, and the phone page needs its own values.

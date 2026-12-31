@@ -4,7 +4,7 @@
 Set up a game before you play: who you are, how hard it is, and how you see and control it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: character select, hero pick, fighter select, roster, class or race selection, difficulty select, challenge level, first launch, assist mode, colour blind mode setup, hold or toggle setting, aim assist settings, key bindings, rebinding, button remapping, gamepad mapping, controls layout, input action map, keyboard manager.
+9 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: character select, hero pick, fighter select, roster, class or race selection, difficulty select, challenge level, first launch, assist mode, colour blind mode setup, hold or toggle setting, aim assist settings, key bindings, rebinding, button remapping, gamepad mapping, controls layout, input action map, keyboard manager, graphics settings, video options, video settings, quality presets, frame rate, fps, benchmark, safe area adjuster, screen bounds, overscan.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody cannot see, hear, press or react as the game expects: **Accessibility settings by need** (`accessibility-settings`). Five words lead to the setting, and a picture of the game shows what it changes.
 - If the game or tool is played with a keyboard and mouse: **Key bindings list** (`key-bindings-list`). A list is searched and read, and pressing the key you mean is faster than finding it.
 - If the game is played with a controller: **Controller picture with labels** (`controller-picture`). People think of the button under their thumb, not of its name.
+- If the game runs on fast and slow devices, and looks compete with speed: **Graphics settings with the effect shown** (`graphics-settings`). A level is one press, and whoever wants more sees what each part costs.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|
 | Character select grid | One figure of many | The large figure | One | Locked ones say why | Figure above, five per row |
 | Key bindings list | A key per action | Actions and keys | Two | Clash: swap or take | List of keys to choose |
+| Graphics settings with the effect shown | Looks against speed | Moving picture, frames a second | One | Size goes back by itself | Picture stays on top |
 | Difficulty cards | One of four levels | The chosen card | One | No, change it any time | Cards under each other |
 | Accessibility settings by need | Help by need | Five needs | Two | No, works at once | Picture stays in view |
 | First run setup for games | Five small questions | One question | Five, or skip | No, all has a default | Full screen, buttons at thumb |
@@ -43,32 +45,37 @@ Small pictures of everybody, one large figure of the chosen one, and a button wi
 A list of actions with their keys; press one, then press the key you want instead. Best for: PC and web games, and any tool with shortcuts people want to change. Avoid when: It is played with a controller: show the controller.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/key-bindings-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-setup-screens/previews/key-bindings-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-setup-screens/previews/key-bindings-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-setup-screens/key-bindings-list.html)
 
-### 3. Difficulty cards (`difficulty-cards`)
+### 3. Graphics settings with the effect shown (`graphics-settings`)
+
+Choose Low to Highest or set each part; a live picture and the frame rate change with it. Best for: Games and 3D tools that run on many computers and phones: how it looks against how smooth it moves. Avoid when: One fixed device, such as a console: offer two choices, “Sharper” and “Smoother”, and nothing else.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/graphics-settings.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-setup-screens/previews/graphics-settings.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-setup-screens/previews/graphics-settings-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-setup-screens/graphics-settings.html)
+
+### 4. Difficulty cards (`difficulty-cards`)
 
 Three to five cards with a name, a picture and one sentence; the usual one is chosen. Best for: Games with fixed levels of difficulty, and levels in courses and quizzes. Avoid when: People find very different things hard: offer single parts.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/difficulty-cards.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-setup-screens/previews/difficulty-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-setup-screens/previews/difficulty-cards-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-setup-screens/difficulty-cards.html)
 
-### 4. Accessibility settings by need (`accessibility-settings`)
+### 5. Accessibility settings by need (`accessibility-settings`)
 
 Seeing, Hearing, Moving, Reacting, Comfort: choose one and watch the game change beside it. Best for: Every game with more than about six such settings. Avoid when: There are only two or three: put them on the normal settings page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/accessibility-settings.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-setup-screens/previews/accessibility-settings.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-setup-screens/previews/accessibility-settings-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-setup-screens/accessibility-settings.html)
 
-### 5. First run setup for games (`first-run-setup`)
+### 6. First run setup for games (`first-run-setup`)
 
 One question per screen before the first scene: language, text, brightness, sound, controls. Best for: The first start of a game with speech, text or more than one input device. Avoid when: A small web game: use the device's settings and start at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/first-run-setup.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-setup-screens/previews/first-run-setup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-setup-screens/previews/first-run-setup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-setup-screens/first-run-setup.html)
 
-### 6. Controller picture with labels (`controller-picture`)
+### 7. Controller picture with labels (`controller-picture`)
 
 Lines go from each button of the controller to what it does; press one to change it. Best for: Console and PC games played with a controller, and remotes, pedals and pads. Avoid when: Over about 16 inputs, or several actions per button.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/controller-picture.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-setup-screens/previews/controller-picture.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-setup-screens/previews/controller-picture-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-setup-screens/controller-picture.html)
 
-### 7. Hero select by role (`character-select-by-role`)
+### 8. Hero select by role (`character-select-by-role`)
 
 Figures stand under Front, Attack and Support, and the headline says what your team still needs. Best for: Online matches where a team of 3 to 6 needs different roles. Avoid when: People play alone, or roles make no difference.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/character-select-by-role.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-setup-screens/previews/character-select-by-role.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-setup-screens/previews/character-select-by-role-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-setup-screens/character-select-by-role.html)
 
-### 8. Difficulty sliders per part (`difficulty-sliders`)
+### 9. Difficulty sliders per part (`difficulty-sliders`)
 
 One slider each for speed, hearts, late jumps, restarts and hints, with a stone to try it on. Best for: Action and puzzle games with players of all ages and abilities. Avoid when: A short game, or one where everybody is compared in one ranking.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/difficulty-sliders.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-setup-screens/previews/difficulty-sliders.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-setup-screens/previews/difficulty-sliders-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-setup-screens/difficulty-sliders.html)
@@ -82,6 +89,8 @@ One slider each for speed, hearts, late jumps, restarts and hints, with a stone 
 - Accessibility settings three menus deep, where the person who needs them cannot read the way
 - A key for the settings themselves that can be lost: Esc always has to work
 - Locked characters without a word on how to open them
+- A list of thirty graphics terms without a picture and without saying what each costs
+- A new screen size that leaves the picture black with no way back
 
 ## Often used with it
 

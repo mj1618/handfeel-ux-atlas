@@ -3,7 +3,7 @@
 
 Type your next few jobs, one per line; clients, services and team come from them.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Other ways ask for lists and settings before the first real work, or guess them. Here people type work they already have, and the lists build beside it; the second line for a service already knows its price and length. Closest: importing appointments, which needs a file with matching columns, and quick-add fields, which fill one task, not the account. It could fail for people with no work yet, for work that does not fit in a line, and when a line is read wrongly and nobody looks.

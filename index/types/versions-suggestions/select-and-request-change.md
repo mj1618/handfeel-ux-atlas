@@ -3,7 +3,7 @@
 
 Select words, say what should change, and see old and new right there before you use it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md
 Rebuild it with the product's own components. 
 
 - Best for: Improving one sentence or amount in a text that is otherwise finished.

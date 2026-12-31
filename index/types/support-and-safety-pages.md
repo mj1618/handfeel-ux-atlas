@@ -4,7 +4,7 @@
 Get help with the thing you own, spot a scam, and know the rules of a community.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: manuals and downloads, product support page, serial number lookup, security hub, scam alerts page, fraud awareness page, scam checker, phishing quiz, community guidelines, group rules, membership questions, posting guidelines, register product, product registration, warranty registration, warranty check, warranty information, check coverage, warranty sign-up, warranty status, is this a scam, link checker, suspicious message check, who called me, phone number lookup, screenshot scam check, scam verdict.
+12 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: manuals and downloads, product support page, serial number lookup, security hub, scam alerts page, fraud awareness page, scam checker, phishing quiz, community guidelines, group rules, membership questions, posting guidelines, register product, product registration, warranty registration, warranty check, warranty information, check coverage, warranty sign-up, warranty status, is this a scam, link checker, suspicious message check, who called me, phone number lookup, screenshot scam check, scam verdict, report a vulnerability, vulnerability disclosure, responsible disclosure, bug bounty, security.txt, safe harbour, report a security problem, product recall, recall notice, safety recall, safety notice, safety alert, product warning, recall check, check by serial.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,11 +19,14 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If most trouble comes from first posts, not from bad intent: **Rules at the first post** (`first-post-reminder`). The rule shows up while it can still be followed.
 - If you sell through shops, and owners ask if theirs is still covered: **Register a product and see its warranty** (`register-and-see-cover`). One number gives the end date, keeps the receipt, and leads to the claim.
 - If people hold a strange message, link or call and ask “Is this real?”: **Is this a scam? Check it** (`is-this-a-scam`). They hear about their own message, with the reason at each word and the next step.
+- If somebody finds a hole in your product and wants to tell you: **Report a security problem** (`report-a-weakness`). It says what is allowed and promises no court, so they come to you first.
+- If something you sold can hurt people: **Product recall: is mine affected?** (`is-mine-recalled`). The danger, yes or no, and money back stand on one page, in that order.
 
 ## Compare
 
 | Option | First thing people see | Needs from the person | When it helps | Work to keep it right | On a phone |
 |---|---|---|---|---|---|
+| Report a security problem | A promise and a form | Steps to see the problem | When a stranger finds a hole | Low, but somebody must answer | Good, form after the rules |
 | Product support page | Their product and four tasks | Nothing | When something is broken | A page per product | Good |
 | Find by model or serial number | One field | A number from the label | Before ordering or downloading | A record of every unit | Best: scan the label |
 | Security hub: report, check, learn | Paid already? Call | A press, or a pasted message | In doubt or in panic | Low: signs rarely change | Good |
@@ -34,58 +37,69 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Rules at the first post | The empty post | Nothing extra | While writing | Medium: tune what is noticed | Good, tips above the field |
 | Register a product and see its warranty | One field and their orders | Serial number and a date | After buying, and when it breaks | A record of every unit | Best: scan the label |
 | Is this a scam? Check it | Four things to hand in | The message, link or number | Right after a strange message | High: reports and new signs | Best: share the screenshot |
+| Product recall: is mine affected? | The danger in red | A number from the label | When a product is dangerous | One page per recall | Best: picture of the label |
 
 ## Options
 
-### 1. Product support page (`product-support-page`)
+### 1. Report a security problem (`report-a-weakness`)
+
+For people who found a hole: what they may test, a promise, a form, answer times and rewards. Best for: Any company with a website, an app or connected devices. Avoid when: Customers met a scam or lost their password. Send them to security-hub or to customer help.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/report-a-weakness.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/report-a-weakness.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/report-a-weakness-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/report-a-weakness.html)
+
+### 2. Product support page (`product-support-page`)
 
 One page per product: fixes, manual, parts and a person to ask. Best for: Makers of machines, devices and furniture with up to a few hundred products. Avoid when: People do not know the name of what they own: start with the number.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/product-support-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/product-support-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/product-support-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/product-support-page.html)
 
-### 2. Find by model or serial number (`find-by-serial-number`)
+### 3. Find by model or serial number (`find-by-serial-number`)
 
 Type or scan the number on the label and get the page for exactly your unit. Best for: Products with several versions, long lives, warranties and parts that must fit. Avoid when: There are fewer than ten products that nobody confuses.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/find-by-serial-number.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/find-by-serial-number.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/find-by-serial-number-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/find-by-serial-number.html)
 
-### 3. Security hub: report, check, learn (`security-hub`)
+### 4. Security hub: report, check, learn (`security-hub`)
 
 A number to call if you have paid, then report it, check a message, or learn the signs. Best for: Banks, shops, couriers and any company whose name is used by scammers. Avoid when: You cannot answer the phone or the reports: a page that leads nowhere is worse than none.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/security-hub.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/security-hub.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/security-hub-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/security-hub.html)
 
-### 4. Latest scam alerts by date (`scam-alerts`)
+### 5. Latest scam alerts by date (`scam-alerts`)
 
 A dated list of current scams, each shown as the real message with its signs marked. Best for: Companies whose name is used in new scams every few weeks. Avoid when: There are two alerts a year: put them into the news.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/scam-alerts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/scam-alerts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/scam-alerts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/scam-alerts.html)
 
-### 5. Scam practice run (`scam-practice`)
+### 6. Scam practice run (`scam-practice`)
 
 Fill in what strangers can find about you, and get the scam they could send. Best for: Staff training, schools, banks, and people who were caught before. Avoid when: Somebody is in the middle of a scam now: they need the number to call.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/scam-practice.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/scam-practice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/scam-practice-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/scam-practice.html)
 
-### 6. Community rules with a tick (`rules-before-joining`)
+### 7. Community rules with a tick (`rules-before-joining`)
 
 Read five short rules, tick once and you are in. Best for: Forums, groups and chats that anybody may join. Avoid when: Every member has to be checked: ask questions instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/rules-before-joining.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/rules-before-joining.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/rules-before-joining-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/rules-before-joining.html)
 
-### 7. Membership questions (`join-questions`)
+### 8. Membership questions (`join-questions`)
 
 Answer three questions, and an admin reads them before letting you in. Best for: Private groups, owner and neighbour groups, trade communities. Avoid when: No admin looks in every day: people wait and forget.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/join-questions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/join-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/join-questions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/join-questions.html)
 
-### 8. Rules at the first post (`first-post-reminder`)
+### 9. Rules at the first post (`first-post-reminder`)
 
 Three rules stand beside your first post and tick themselves off as you write. Best for: Forums, comment sections and marketplaces with many newcomers who mean well. Avoid when: The rules cannot be seen in the text, such as whether a photo is your own.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/first-post-reminder.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/first-post-reminder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/first-post-reminder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/first-post-reminder.html)
 
-### 9. Register a product and see its warranty (`register-and-see-cover`)
+### 10. Register a product and see its warranty (`register-and-see-cover`)
 
 Scan or type the serial number, or pick an order. Then see how long it is covered, and start a claim. Best for: Makers of machines, tools and devices that sell through shops and do not know who owns them. Avoid when: Everything is bought in your own shop. Then register it by yourself and show the cover in the order.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/register-and-see-cover.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/register-and-see-cover.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/register-and-see-cover-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/register-and-see-cover.html)
 
-### 10. Is this a scam? Check it (`is-this-a-scam`)
+### 11. Is this a scam? Check it (`is-this-a-scam`)
 
 Hand in the message, link, number or screenshot you got and hear how likely it is a scam, and why. Best for: Banks, shops, telecoms and public bodies whose name is used in scams, as a page of its own that people find in doubt. Avoid when: You can only look at words. Then a field in the security hub is enough and promises less.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/is-this-a-scam.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/is-this-a-scam.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/is-this-a-scam-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/is-this-a-scam.html)
+
+### 12. Product recall: is mine affected? (`is-mine-recalled`)
+
+The danger on top, a number from the label says yes or no, and yes leads to money back or repair. Best for: Makers and shops that have to take something back: devices, toys, food, cars, furniture. Avoid when: Nothing is dangerous and people only want the manual or parts. That is find-by-serial-number.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/is-mine-recalled.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/is-mine-recalled.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/is-mine-recalled-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/is-mine-recalled.html)
 
 ## Pitfalls
 
@@ -102,6 +116,10 @@ Hand in the message, link, number or screenshot you got and hear how likely it i
 - Leaving people waiting for an admin without a word on how long.
 - Blocking a first post because of a guess. Offer the fix, and let them say no.
 - Writing that people lose their rights if they do not register. In many places that is wrong.
+- A recall page that starts with the history of the company. Start with what to stop doing.
+- "Not affected" without the number it was about. One wrong digit gives the wrong answer.
+- Asking for a receipt before a dangerous product is taken back.
+- A security page that asks finders to be silent but does not say when they get an answer.
 
 ## Often used with it
 

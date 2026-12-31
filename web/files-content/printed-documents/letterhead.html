@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letterhead</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The desk and its sheets. A sheet has the real size of the paper; on screen it is only scaled with zoom, so what you see is what prints. */
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); }
+.pd { display: flex; flex-direction: column; min-height: 100dvh; }
+.pd-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px var(--sp-3); padding: 10px var(--sp-6); background: var(--surface); border-bottom: 1px solid var(--line); }
+.pd-bar h1 { margin: 0; font-size: 16px; line-height: 24px; font-weight: var(--fw-strong); min-width: 0; }
+.pd-bar__end { display: flex; align-items: center; flex-wrap: wrap; gap: 8px var(--sp-3); margin-left: auto; }
+.pd-note { padding: var(--sp-4) var(--sp-6) 0; }
+.pd-note > .ui-alert { max-width: 1160px; margin-inline: auto; }
+.desk { flex: 1; min-width: 0; padding: var(--sp-6); overflow-x: auto; display: flex; flex-wrap: wrap; justify-content: safe center; align-content: flex-start; align-items: flex-start; gap: var(--sp-6); }
+.desk[data-view="real"] { flex-wrap: nowrap; flex-direction: column; align-items: safe center; }
+.ui-paper.sheet { zoom: var(--z, 1); transition: none !important; /* measured right after a change */ flex: none; box-sizing: border-box; max-width: none; margin: 0; padding: 0; width: var(--w); height: var(--h); border-radius: 0; overflow: hidden; position: relative; font-size: 9.5pt; line-height: 1.42; text-align: left; }
+.sheet *, .measure * { box-sizing: border-box; }
+.sheet__in { display: flex; flex-direction: column; height: 100%; padding: 14mm 16mm 10mm 20mm; }
+.ui-paper.measure { zoom: 1; position: absolute; left: 0; top: 0; visibility: hidden; height: auto; pointer-events: none; }
+.measure .sheet__in { height: auto; display: block; }
+.measure-box { position: absolute; width: 0; height: 0; overflow: hidden; left: 0; top: 0; }
+.s-foot { margin-top: auto; padding-top: 3mm; display: flex; justify-content: space-between; gap: 6mm; font-size: 7.5pt; line-height: 1.4; color: var(--text-muted); }
+.s-foot span:last-child { white-space: nowrap; }
+.s-next { display: flex; justify-content: space-between; gap: 6mm; padding-bottom: 4mm; font-size: 8.5pt; }
+@media (max-width: 640px) {
+  .pd-bar { padding: 8px var(--sp-4); } .pd-bar__end { width: 100%; margin: 0; }
+  .pd-note { padding: var(--sp-3) var(--sp-3) 0; }
+  .desk { padding: var(--sp-3); gap: var(--sp-3); padding-bottom: 88px; }
+  .pd-print { position: fixed; z-index: 4; inset: auto 0 0; padding: 10px var(--sp-4) calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+  .pd-print .ui-btn { width: 100%; min-height: 48px; }
+}
+@media print {
+  html, body { height: auto; background: none !important; }
+  .pd, .desk { display: block; min-height: 0; padding: 0; overflow: visible; }
+  .ui-noprint, .measure-box { display: none !important; }
+  .ui-paper.sheet { zoom: 1 !important; box-shadow: none; margin: 0; break-after: page; break-inside: avoid; height: calc(var(--h) - .4mm); }
+  .ui-paper.sheet:last-child { break-after: auto; }
+  .sheet svg, .sheet .ink { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+.work { flex: 1; display: grid; grid-template-columns: 372px minmax(0, 1fr); align-items: stretch; }
+.side { background: var(--surface); border-right: 1px solid var(--line); padding: var(--sp-5) var(--sp-6) var(--sp-8); min-width: 0; }
+.side h2 { margin: 0 0 var(--sp-3); font-size: 16px; line-height: 24px; } .side h2:not(:first-child) { margin-top: var(--sp-6); }
+.work > .right { min-width: 0; display: flex; flex-direction: column; }
+@media (min-width: 901px) { .work { flex: none; height: calc(100dvh - 53px); min-height: 440px; grid-template-rows: minmax(0, 1fr); } .work > * { min-height: 0; overflow-y: auto; } .work > .right { overflow: auto; } .work .desk { overflow: visible; flex: 1 0 auto; } }
+@media (max-width: 900px) { .work { grid-template-columns: minmax(0, 1fr); align-content: start; } .work > .right { display: contents; } .work .pd-note { order: -1; padding-bottom: var(--sp-4); } .side { border-right: 0; border-bottom: 1px solid var(--line); } }
+@media (max-width: 640px) { .side { padding: var(--sp-4) var(--sp-4) var(--sp-6); } }
+@media print { .work { display: block; height: auto; } .work > .right { display: block; overflow: visible; } }
+.side .ui-field { margin-bottom: var(--sp-5); } .side textarea { resize: vertical; } .side .ui-segment { display: flex; } .side .ui-segment button { flex: 1; } .side .ui-choice { margin-top: var(--sp-4); }
+.ours { display: grid; gap: var(--sp-4); padding-top: var(--sp-3); } .ours .ui-field { margin: 0; }
+/* The frame. Everything has a fixed place in millimetres, so that the address lands in the window of the envelope. */
+.sheet > * { position: absolute; } .ui-paper.sheet { font-size: 11pt; line-height: 1.5; }
+.us { left: 24.6mm; top: 14mm; max-width: 95mm; display: flex; gap: 3.5mm; align-items: center; font-size: 13pt; line-height: 1.25; font-weight: 600; } .us svg { width: 11mm; height: 11mm; flex: none; }
+.from { right: 20mm; top: 14mm; text-align: right; font-size: 8.5pt; line-height: 1.5; white-space: pre-line; }
+.win { left: 24.6mm; top: 39.5mm; width: 95.4mm; height: 26.8mm; } .is-right .win { left: auto; right: 20mm; }
+.ret { font-size: 7pt; line-height: 1.3; height: 4mm; white-space: nowrap; overflow: hidden; color: var(--text-muted); } .to { white-space: pre-line; line-height: 1.3; font-size: 10.5pt; overflow-wrap: anywhere; }
+@media screen { .win { outline: .35mm dashed var(--line-field); outline-offset: 0; } .win.is-bad { outline: .7mm solid oklch(from var(--surface) .48 .19 25); } .is-none .win { outline: 0; } }
+.win > em { position: absolute; left: 0; top: 100%; padding-top: .8mm; font-style: normal; font-size: 8pt; line-height: 1.2; white-space: nowrap; color: var(--text-muted); } .is-none .win > em { display: none; }
+.meta { left: 24.6mm; right: 20mm; top: 78mm; display: flex; justify-content: space-between; gap: 8mm; } .body { left: 24.6mm; right: 20mm; top: 92mm; } .p-next .body { top: 38mm; }
+.lt { overflow-wrap: anywhere; } .lt p { margin: 0; padding-bottom: 4mm; } .lt h2 { font-size: 12.5pt; line-height: 1.3; margin: 0; padding-bottom: 5mm; } .sign { padding-top: 2mm; } .sign svg { display: block; width: 40mm; height: 13mm; margin: 1mm 0; } .sign small { font-size: 9pt; color: var(--text-muted); }
+.next { left: 24.6mm; right: 20mm; top: 14mm; display: flex; justify-content: space-between; gap: 6mm; padding-bottom: 3mm; border-bottom: .2mm solid var(--line-field); font-size: 9pt; line-height: 1.4; } .next b { font-weight: 600; } .next span:last-child { white-space: nowrap; }
+.foot { left: 24.6mm; right: 20mm; bottom: 9mm; display: flex; justify-content: space-between; gap: 6mm; padding-top: 2.5mm; border-top: .2mm solid var(--line-field); font-size: 8pt; line-height: 1.4; color: var(--text-muted); } .foot span:last-child { white-space: nowrap; }
+.fold { left: 5mm; width: 4mm; border-top: .2mm solid var(--line-field); } .fold.a { top: calc(var(--h) / 3); } .fold.b { top: calc(var(--h) * 2 / 3); }
+.there { color: var(--text-muted); } .there svg { opacity: .55; } @media screen { .there::after { content: ""; position: absolute; inset: -1.5mm; background: repeating-linear-gradient(135deg, transparent 0 1.6mm, color-mix(in oklab, var(--text) 12%, transparent) 1.6mm 1.9mm); pointer-events: none; } }
+.ph { color: var(--text-muted); } .measure .lt { position: static; }
+@media print { .there, .win > em, .ph { visibility: hidden; } }
+</style>
+</head>
+<body>
+<div class="pd">
+  <header class="pd-bar ui-noprint"><h1>Letterhead</h1>
+    <div class="pd-bar__end">
+      <span class="ui-segment" role="group" aria-label="Paper" id="paper"><button aria-pressed="true" data-value="a4">A4</button><button aria-pressed="false" data-value="letter">Letter</button></span>
+      <span class="ui-segment" role="group" aria-label="Size on screen" id="view"><button aria-pressed="true" data-value="whole">Whole page</button><button aria-pressed="false" data-value="real">Real size</button></span>
+      <div class="pd-print" data-ui-foot><button class="ui-btn ui-btn--primary" id="print"><i data-ui-icon="printer"></i><span>Print or save PDF</span></button></div>
+    </div>
+  </header>
+  <div class="work">
+    <section class="side ui-noprint" aria-label="Your letter">
+      <div class="ui-field"><label class="ui-label" for="to">To</label><textarea class="ui-textarea" id="to" rows="4" aria-describedby="to-e"></textarea><p class="ui-error" id="to-e" hidden><i data-ui-icon="alert sm"></i><span id="to-t"></span></p></div>
+      <div class="ui-field"><label class="ui-label" for="subject">Subject</label><input class="ui-input" id="subject"></div>
+      <div class="ui-field"><label class="ui-label" for="text">Text <span class="ui-label__hint">Empty line = new paragraph</span></label><textarea class="ui-textarea" id="text" rows="11"></textarea></div>
+      <div class="ui-field"><label class="ui-label" for="by">Signed by</label><span class="ui-select"><select id="by"><option value="imogen">Imogen Hale, Accounts</option><option value="malik">Malik Osei, Managing director</option><option value="">Leave room for a pen</option></select></span></div>
+      <h2>Envelope</h2>
+      <span class="ui-segment" role="group" aria-label="Window of the envelope" id="win"><button aria-pressed="true" data-value="left">Window left</button><button aria-pressed="false" data-value="right">Right</button><button aria-pressed="false" data-value="none">None</button></span>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" id="pre"><span class="ui-choice__text"><span>Our paper already has the letterhead</span><span class="ui-small ui-muted">Then we leave it out when printing</span></span></label>
+      <details class="ui-accordion" style="margin-top:var(--sp-5)"><summary>Our details</summary><div class="ours"><div class="ui-field"><label class="ui-label" for="o-name">Name</label><input class="ui-input" id="o-name"></div><div class="ui-field"><label class="ui-label" for="o-from">Address and contact</label><textarea class="ui-textarea" id="o-from" rows="4"></textarea></div><div class="ui-field"><label class="ui-label" for="o-foot">At the foot of each page</label><input class="ui-input" id="o-foot"></div></div></details>
+    </section>
+    <div class="right"><main class="desk" id="desk" data-view="whole" tabindex="0" aria-label="The letter"></main></div>
+  </div>
+</div>
+<script>
+/* ---------- Paper: sizes, measuring, splitting over pages ---------- */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const PAPER = { a4: { w: 210, h: 297, css: 'A4' }, letter: { w: 215.9, h: 279.4, css: 'letter' } };
+const pageRule = document.head.appendChild(document.createElement('style'));
+let paper = 'a4', turned = false;
+function setPaper(name, landscape = false) {
+  paper = name; turned = landscape;
+  const p = PAPER[name], w = landscape ? p.h : p.w, h = landscape ? p.w : p.h;
+  pageRule.textContent = `:root { --w: ${w}mm; --h: ${h}mm; } @page { size: ${p.css} ${landscape ? 'landscape' : 'portrait'}; margin: 0; }`;
+}
+const MM = 96 / 25.4;
+const sheetPx = () => { const p = PAPER[paper]; return { w: (turned ? p.h : p.w) * MM, h: (turned ? p.w : p.h) * MM }; };
+const box = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'measure-box ui-noprint', ariaHidden: 'true' }));
+const sheet = (pg, label) => `<article class="ui-paper sheet ${pg.cls ?? ''}" aria-label="${esc(label ?? `Page ${pg.n} of ${pg.of}`)}"><div class="sheet__in">${pg.html}</div></article>`;
+/** Whole pages side by side, or real size. */
+const desk = $('desk');
+function fit() {
+  if (desk.dataset.view === 'thumbs') return;
+  const n = desk.querySelectorAll('.sheet').length || 1, s = sheetPx(), cs = getComputedStyle(desk);
+  const w = desk.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), gap = parseFloat(cs.columnGap) || 0;
+  const cols = Math.min(n, turned ? 1 : w >= 1500 ? 3 : w >= 760 ? 2 : 1);
+  const port = desk.closest('.right'), high = port ? port.clientHeight - (desk.getBoundingClientRect().top - port.getBoundingClientRect().top + port.scrollTop) : innerHeight - desk.offsetTop;
+  const tall = innerWidth > 900 && desk.dataset.view !== 'width' ? Math.max(.62, (high - parseFloat(cs.paddingTop) * 2) / s.h) : 9; // the whole page, not only its width
+  desk.style.setProperty('--z', desk.dataset.view === 'real' ? 1 : Math.max(.2, Math.floor(Math.min(1, tall, (w - gap * (cols - 1)) / cols / s.w) * 1000 - 1) / 1000));
+}
+{
+  new ResizeObserver(fit).observe(desk); addEventListener('resize', fit);
+  $('view')?.addEventListener('ui:change', (e) => { desk.dataset.view = e.detail.value; fit(); });
+  desk.addEventListener('click', (e) => { // press the page: closer, at the spot that was pressed
+    const s = e.target.closest('.sheet'); if (!s || !$('view')?.offsetParent || e.target.closest('button') || String(getSelection())) return;
+    const r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    const to = desk.dataset.view === 'real' ? 'whole' : 'real';
+    $('view').querySelector(`[data-value="${to}"]`).click();
+    const q = s.getBoundingClientRect();
+    const port = desk.closest('.right'), own = port && port.clientHeight && innerWidth > 900 && getComputedStyle(desk).overflowX === 'visible' ? port : null, v = (own ?? desk).getBoundingClientRect();
+    const right = q.left + x * q.width - v.left - v.width / 2, down = q.top + y * q.height - (own ? v.top + v.height / 2 : innerHeight / 2);
+    if (own) own.scrollBy(right, down); else { desk.scrollLeft += right; scrollBy(0, down); }
+  });
+}
+/* ---------- One invented business: Brightwell Safety Supply. The same in every option of this type ---------- */
+const US = { name: 'Brightwell Safety Supply', abn: 'ABN 00 123 456 789', street: '48 Tennyson Road', town: 'Yarraville VIC 3013', phone: '(03) 5550 0148', mail: 'accounts@brightwell.example', web: 'brightwell.example' };
+const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="currentColor"/><path d="M20 8v24M8 20h24" stroke="var(--surface)" stroke-width="7"/></svg>';
+const TEXT = `Dear Ms Whitlock,
+
+Thank you for eight years as our customer. From 1 February 2027 our prices change for the first time since 2024. On average they go up by 3.5 percent. We want you to hear it from us, and early enough to plan.
+
+What stays as it is: delivery is free for schools, invoices are due after 30 days, and we collect used first aid kits and refill them at cost.
+
+What is new: every order placed before 2:00 pm leaves the same day, and you can now order from last year's list with one press. Your list has 30 products. We have checked it for you, and four of them have a cheaper one that does the same job. They are marked in your account, and nothing is swapped without your word.
+
+Orders that reach us before 31 January 2027 are still charged at today's prices, even when they are delivered later. If you would like to stock up for the first term, tell us how much room you have. We can deliver in two or three parts at no extra cost.
+
+The first aid training for your staff on 14 January goes ahead as planned. It starts at 9:00 am in our training room, and the price you were given does not change.
+
+Next to your price list you will find the new catalogue from 11 January. It has fewer pages than last year, because everything about sizes, standards and use-by dates now stands online, one page for each product. A code beside each product opens it. If you prefer it all on paper, we print it for you and send it with your next order.
+
+If anything in this letter does not suit you, please call me. My direct number is (03) 5550 0151.`;
+const BY = { imogen: ['Imogen Hale', 'Accounts', 'M6 28c8-20 16-24 15-14S12 32 22 24s12-14 14-9-6 12 2 7 8-9 10-4 0 6 6 2 10-6 24-8'], malik: ['Malik Osei', 'Managing director', 'M5 30C12 6 18 6 18 18c0 8 8-10 13-10s-2 16 4 15 8-12 13-12-3 12 5 9 14-8 34-10'] };
+const L = { to: 'Greenhill Primary School\nMs Dana Whitlock\n14 Wingrove Street\nFairfield VIC 3078', subject: 'New prices from 1 February 2027', text: TEXT, by: 'imogen', win: 'left', pre: false, name: US.name, from: `${US.street}\n${US.town}\n${US.phone}\n${US.mail}`, foot: `${US.abn}   ${US.web}` };
+const now = ui.date.today(), DATE = `${now.getDate()} ${ui.date.MONTHS[now.getMonth()]} ${now.getFullYear()}`;
+const para = (t) => `<p>${esc(t).replace(/\n/g, '<br>')}</p>`;
+/** The height of a piece of the letter at its real width. */
+function tall(html) { box.innerHTML = `<div class="ui-paper sheet measure" style="width:${sheetPx().w - 44.6 * MM}px;font-size:11pt;line-height:1.5"><div class="lt" style="display:flow-root">${html}</div></div>`; const h = box.querySelector('.lt').getBoundingClientRect().height; return h; }
+/** Text runs on to as many pages as it needs. A paragraph breaks with two lines on each side; the signature never stands alone. */
+function pages() {
+  const H = sheetPx().h, first = H - (92 + 24) * MM, later = H - (38 + 24) * MM, line = 11 / 72 * 96 * 1.5, two = 2 * line + 4 * MM - 1, out = [[]]; let left = first;
+  const next = () => { out.push([]); left = later; }, put = (h, html, t) => { out.at(-1).push({ html, h, t }); left -= h; };
+  if (L.subject.trim()) { const h = `<h2>${esc(L.subject)}</h2>`; put(tall(h), h); }
+  for (let t of L.text.trim().split(/\n\s*\n/).filter(Boolean)) for (;;) {
+    const h = tall(para(t)); if (h <= left) { put(h, para(t), t); break; }
+    const w = t.split(/(\s+)/); let a = 0, b = w.length; while (b - a > 1) { const m = (a + b) >> 1; if (tall(para(w.slice(0, m).join(''))) - 4 * MM <= left) a = m; else b = m; }
+    while (a > 0 && tall(para(w.slice(a).join('').trim())) < two) a--;
+    const one = w.slice(0, a).join('').trimEnd(); if (one && tall(para(one)) >= two) { put(left, para(one)); t = w.slice(a).join('').trim(); } next();
+  }
+  const s = BY[L.by], sign = `<div class="sign">Kind regards,${s ? `<svg viewBox="0 0 96 34" aria-hidden="true"><path d="${s[2]}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>${s[0]}<br><small>${s[1]}</small>` : '<br><br><br><br>'}</div>`, h = tall(sign);
+  if (h > left) { const p = out.at(-1), last = p.length > 1 && p.at(-1).t && p.at(-1).h + h < later ? p.pop() : null; next(); if (last) put(last.h, last.html); } put(h, sign);
+  box.replaceChildren(); return out.map((p) => p.map((x) => x.html).join(''));
+}
+function draw() {
+  setPaper(paper); const P = pages(), n = P.length, there = L.pre ? 'there' : '', who = L.to.trim().split('\n')[0] || '';
+  desk.innerHTML = P.map((html, i) => i ? `<article class="ui-paper sheet p-next" aria-label="Page ${i + 1} of ${n}"><div class="next"><span><b>${esc(L.name)}</b><br>${esc(who)}, ${DATE}</span><span>Page ${i + 1} of ${n}</span></div><div class="body lt">${html}</div><div class="foot"><span>${esc(L.foot)}</span></div></article>`
+    : `<article class="ui-paper sheet ${L.win === 'left' ? '' : `is-${L.win}`}" aria-label="Page 1 of ${n}"><div class="us ${there}">${LOGO}<span>${esc(L.name)}</span></div>${L.win === 'right' ? '' : `<div class="from ${there}">${esc(L.from)}</div>`}
+    <div class="win">${L.win === 'none' ? '' : `<div class="ret">${esc([L.name, ...L.from.split('\n').slice(0, 2)].join(', '))}</div>`}<div class="to">${L.to.trim() ? esc(L.to.trim()) : '<span class="ph">Who it goes to</span>'}</div><em>Envelope window</em></div>
+    ${L.win === 'right' ? `<div class="from ${there}" style="right:auto;left:24.6mm;top:39.5mm;text-align:left">${esc(L.from)}</div>` : ''}<div class="meta"><span>${DATE}</span></div><div class="body lt">${L.text.trim() ? '' : '<p class="ph">Your text goes here</p>'}${html}</div>
+    <i class="fold a"></i><i class="fold b"></i><div class="foot ${there}"><span>${esc(L.foot)}</span>${n > 1 ? `<span style="color:var(--text)">Page 1 of ${n}</span>` : ''}</div></article>`).join('');
+  const w = desk.querySelector('.win'), to = w.querySelector('.to'), z = w.getBoundingClientRect().height / (26.8 * MM), bad = L.win !== 'none' && to.getBoundingClientRect().bottom > w.getBoundingClientRect().bottom + 1;
+  w.classList.toggle('is-bad', bad); $('to-e').hidden = !bad; $('to').setAttribute('aria-invalid', bad); if (bad) { const fit4 = Math.floor((26.8 - 4) * MM / (14 * 1.3)); $('to-t').textContent = `The window shows ${fit4} lines. Shorten the address, or it is cut off.`; }
+  fit();
+}
+for (const [id, key] of [['to', 'to'], ['subject', 'subject'], ['text', 'text'], ['o-name', 'name'], ['o-from', 'from'], ['o-foot', 'foot'], ['by', 'by']]) $(id).addEventListener('input', () => { L[key] = $(id).value; draw(); });
+$('pre').onchange = () => { L.pre = $('pre').checked; draw(); };
+$('win').addEventListener('ui:change', (e) => { L.win = e.detail.value; draw(); }); $('paper').addEventListener('ui:change', (e) => { paper = e.detail.value; draw(); });
+$('print').onclick = () => { if (!$('to-e').hidden) { $('to').focus(); return; } print(); };
+const s = ui.state;
+if (s === 'one-page') L.text = TEXT.split('\n\n').slice(0, 3).join('\n\n');
+if (s === 'printed-paper') L.pre = true; if (s === 'window-right') L.win = 'right';
+if (s === 'address-too-long') L.to = 'Wellington Point Community Aged Care and Rehabilitation Services Incorporated\nMs Maximiliane Featherstonehaugh-Oyelaran\nBuilding C, Loading Dock 4\n1187 Mount Dandenong Tourist Road\nKalorama VIC 3766';
+if (s === 'empty') { L.to = L.subject = L.text = ''; }
+$('to').value = L.to; $('subject').value = L.subject; $('text').value = L.text; $('o-name').value = L.name; $('o-from').value = L.from; $('o-foot').value = L.foot; $('pre').checked = L.pre;
+$('win').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === L.win));
+draw(); document.fonts?.ready.then(draw);
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Press an answer, then see the bars. Press another answer to change your vote.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A quick question in a chat, post, page or meeting invitation, with two to eight answers.

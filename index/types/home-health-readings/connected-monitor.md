@@ -3,7 +3,7 @@
 
 Press Start on the monitor; the reading appears by itself and you only say if it is not yours.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Monitors, scales and meters with Bluetooth, and devices a clinic hands out.

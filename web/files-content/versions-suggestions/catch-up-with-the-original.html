@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catch up with the original</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } h1, h2, p { margin: 0; text-wrap: pretty; }
+  main { max-width: 920px; margin: 0 auto; padding: 24px 32px 120px; } .name { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; color: var(--text-muted); } .name b { color: var(--text); font-weight: 600; }
+  h1 { margin-top: 20px; font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: -.01em; } .lead { margin-top: 4px; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; }
+  .way { margin-top: 20px; } .way svg { display: block; width: 100%; height: auto; } .way path { fill: none; stroke: var(--line-field); stroke-width: 3; } .way .mine { stroke: var(--text); } .way circle { fill: var(--accent); } .way .m { fill: var(--text); } .way .c { fill: var(--warn); } .way text { font: 500 15px var(--font-ui); fill: var(--text); }
+  .part { margin-top: 32px; } .part__h { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line-press); } .part__h h2 { font-size: var(--fs-16); line-height: 24px; font-weight: 600; } .part__h p { color: var(--text-muted); font-size: var(--fs-13); } .part__h .ui-choice { min-height: 32px; align-items: center; }
+  .rows { margin: 0; padding: 0; list-style: none; } .rows li { border-bottom: 1px solid var(--line); } .rows label { display: grid; grid-template-columns: 20px 150px minmax(0, 1fr); gap: 4px 12px; padding: 12px 0; cursor: pointer; } .rows label:hover { background: var(--wash-1); } .rows .ui-check { margin-top: 1px; } .rows b { font-weight: 600; } .t { overflow-wrap: anywhere; } .rows small { display: block; margin-top: 2px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  ins { background: var(--wash-accent); color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; } del { color: var(--text-muted); }
+  .clash { padding: 16px 0 20px; border-bottom: 1px solid var(--line); } .clash > p { margin-bottom: 10px; } .clash > p span { color: var(--text-muted); } .clash .ui-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } .clash .ui-choice__text b { font-weight: 600; } .clash .ui-choice--card { align-items: start; } .clash textarea { margin-top: 10px; min-height: 64px; }
+  .bar { position: fixed; inset: auto 0 0; z-index: 2; border-top: 1px solid var(--line); background: var(--surface); } .bar > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; max-width: 920px; margin: 0 auto; padding: 12px 32px; } .bar p { min-width: 0; } .ok { display: flex; align-items: center; gap: 12px; } .ok svg { flex: none; width: 28px; height: 28px; color: var(--good); } .tell { margin-top: 28px; }
+  @media (max-width: 760px) { main { padding: 16px 16px 150px; } h1 { font-size: 24px; line-height: 32px; } .way text { font-size: 24px; } .rows label { grid-template-columns: 24px minmax(0, 1fr); } .rows .t { grid-column: 2; } .clash .ui-cards { grid-template-columns: minmax(0, 1fr); } .bar > div { padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); } .bar .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main><p class="name"><b>Agreement for Calder and Finch</b><span>Your copy of “Cleaning agreement, standard”</span></p><div id="page"></div></main>
+<div class="bar" id="bar" data-ui-foot><div><p id="sum" role="status"></p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="take"></button></div></div>
+<script>
+const $ = (id) => document.getElementById(id), E = ui.escape, I = ui.icon, many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+/* [id, clause, words with {old|new}, who and when, why] */
+const NEW = [
+  ['i1', '5.1 Insurance', 'Harbourline holds public liability insurance of {$10 million|$20 million} and workers compensation insurance.', 'Grace Abara, 14 Dec', 'New policy from January'],
+  ['a2', '3.2 Lost cards', 'Harbourline reports a lost card {on the same day|within 2 hours} and pays for the new one.', 'Grace Abara, 3 Dec', 'Our insurer asks for it'],
+  ['a4', '3.4 Name badges', '{|Cleaners wear a name badge at all times.}', 'Tomas Lindgren, 3 Dec', 'New clause'],
+  ['q1', '4.1 Problems', 'The Client reports a problem within {2|5} working days. Harbourline puts it right within 1 working day at no cost.', 'Tomas Lindgren, 25 Nov', 'Two days were too short for most'],
+  ['g2', '7.2 Changes', 'Changes to this agreement are valid only in writing{|, email included}.', 'Grace Abara, 18 Nov', '']];
+const TWO = [
+  ['f2', '2.2 Invoices', 'due within 30 days', 'due within 14 days', 'due within 45 days', 'Grace Abara, 14 Dec', 'you, 9 Nov'],
+  ['f4', '2.4 Yearly rise', 'by no more than 3%', 'by no more than 5%', 'by no more than 2%', 'Grace Abara, 25 Nov', 'you, 9 Nov']];
+let fit, two, off, pick, own, tell = true, fresh, gone;
+const diff = (t) => E(t).replace(/\{(.*?)\|(.*?)\}/g, (_, a, b) => `${a ? `<del>${a}</del> ` : ''}<ins>${b}</ins>`);
+function way(n, c) { const x = (i, k) => 250 + i * (640 / k), dots = Array.from({ length: n + c }, (_, i) => `<circle class="${i >= n ? 'c' : ''}" cx="${x(i, 7)}" cy="26" r="8"/>`).join(''); return `<svg viewBox="0 0 880 104" role="img" aria-label="Since you made your copy the original has ${n + c} new changes, and you made 5 of your own"><path d="M10 26H870"/><path class="mine" d="M130 26C170 26 170 78 210 78H870"/><circle class="m" cx="130" cy="26" r="6"/>${dots}${Array.from({ length: 5 }, (_, i) => `<circle class="m" cx="${x(i, 5)}" cy="78" r="8"/>`).join('')}<text x="10" y="56">2 Nov</text></svg>`; }
+function draw() {
+  const n = fit.length + two.length;
+  if (gone) { $('bar').hidden = true; $('page').innerHTML = `<h1>The original is gone</h1><p class="lead">Grace Abara deleted “Cleaning agreement, standard” on 21 December. Your copy is complete and stays as it is.</p><p style="margin-top:20px"><button class="ui-btn" type="button" id="link">Follow another original</button></p>`; return; }
+  $('bar').hidden = !n;
+  $('page').innerHTML = n ? `<h1>The original has ${many(n, 'new change')}</h1><p class="lead">${fresh ? 'The rest waits here until you decide.' : 'You made your copy on 2 November. Your own 5 changes stay.'}</p>${fresh ? '' : `<div class="way">${way(fit.length, two.length)}<div class="ui-row ui-row--wrap" style="gap:4px 20px"><span><b>Grey line</b> the original</span><span><b>Black line</b> your copy</span></div></div>`}
+    ${fit.length ? `<section class="part"><div class="part__h"><label class="ui-choice"><input class="ui-check" type="checkbox" id="all"><h2>Fit into your copy, ${fit.length}</h2></label></div><ul class="rows">${fit.map((c) => `<li><label><input class="ui-check" type="checkbox" data-c="${c[0]}" ${off.has(c[0]) ? '' : 'checked'}><b>${c[1]}</b><span class="t">${diff(c[2])}<small>${c[3]}${c[4] ? `. ${c[4]}` : ''}</small></span></label></li>`).join('')}</ul></section>` : ''}
+    ${two.length ? `<section class="part"><div class="part__h"><h2>You changed these too, ${two.length}</h2><p>Choose one. Yours stays until you do.</p></div>${two.map((c) => `<div class="clash" data-t="${c[0]}"><p id="h-${c[0]}"><b>${c[1]}</b> <span>was “${c[2]}”</span></p><div class="ui-cards" role="radiogroup" aria-labelledby="h-${c[0]}">${[['mine', 'Yours', c[4], c[6]], ['theirs', 'The original', c[3], c[5]], ['own', 'Something else', 'Write it yourself', '']].map((o) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="${c[0]}" value="${o[0]}" ${pick[c[0]] === o[0] ? 'checked' : ''}><span class="ui-choice__text"><span class="ui-small ui-muted">${o[1]}${o[3] ? `, ${o[3]}` : ''}</span><b>${o[2]}</b></span></label>`).join('')}</div><textarea class="ui-textarea" aria-label="Your words for ${c[1]}" ${pick[c[0]] === 'own' ? '' : 'hidden'}>${E(own[c[0]] ?? c[4])}</textarea></div>`).join('')}</section>` : ''}`
+    : `<h1 class="ok" tabindex="-1" id="ok">${I('check-circle')}<span>Up to date with the original</span></h1><p class="lead">Last looked today, 2:45 pm. The newest change there is from 14 December. Your own changes are all still in your copy.</p>`;
+  $('page').insertAdjacentHTML('beforeend', `<label class="ui-choice tell"><input class="ui-switch" type="checkbox" role="switch" id="tell" ${tell ? 'checked' : ''}><span>Tell me when the original changes</span></label>`); sum();
+}
+function sum() { const f = fit.filter((c) => !off.has(c[0])).length, d = two.filter((c) => pick[c[0]]).length, l = two.length - d, k = f + d, a = $('all'); if (a) { a.checked = f === fit.length; a.indeterminate = f > 0 && f < fit.length; } $('sum').textContent = k ? [f ? `${f} to take in` : '', d ? `${d} decided` : '', l ? `${l} still to decide` : ''].filter(Boolean).join(', ') : 'Nothing chosen'; const w = k ? (f ? `Take in ${many(f, 'change')}` : `Save ${many(d, 'decision')}`) : 'Take in changes'; if ($('take').textContent !== w) $('take').textContent = w; /* a new text while it is pressed loses the press */ $('take').setAttribute('aria-disabled', String(!k)); }
+$('page').addEventListener('change', (e) => { const t = e.target; if (t.id === 'all') { off = new Set(t.checked ? [] : fit.map((c) => c[0])); $('page').querySelectorAll('[data-c]').forEach((c) => { c.checked = t.checked; }); } else if (t.dataset.c) t.checked ? off.delete(t.dataset.c) : off.add(t.dataset.c); else if (t.type === 'radio') { pick[t.name] = t.value; const a = t.closest('.clash').querySelector('textarea'); a.hidden = t.value !== 'own'; if (t.value === 'own' && e.isTrusted) a.focus(); } else if (t.id === 'tell') tell = t.checked; sum(); });
+$('page').addEventListener('input', (e) => { const c = e.target.closest('.clash'); if (c && e.target.matches('textarea')) own[c.dataset.t] = e.target.value; });
+$('page').addEventListener('click', (e) => { if (e.target.closest('#link')) ui.toast('Would open a list of documents'); });
+$('take').onclick = () => { if ($('take').getAttribute('aria-disabled') === 'true') { ui.toast('Tick a change first'); return; } const empty = two.find((c) => pick[c[0]] === 'own' && !(own[c[0]] ?? c[4]).trim()); if (empty) { const a = document.querySelector(`[data-t="${empty[0]}"] textarea`); a.setAttribute('aria-invalid', 'true'); a.focus(); ui.toast(`Write something for ${empty[1]}`, { kind: 'bad' }); return; }
+  const s = [fit, two, { ...pick }, fresh, off], f = fit.filter((c) => !off.has(c[0])).length, d = two.filter((c) => pick[c[0]]).length; fit = fit.filter((c) => off.has(c[0])); two = two.filter((c) => !pick[c[0]]); off = new Set(fit.map((c) => c[0])); fresh = true; draw(); scrollTo(0, 0); ui.settle($('bar')); $('ok')?.focus();
+  ui.toast([f ? `${many(f, 'change')} taken in` : '', d ? `${many(d, 'place')} decided` : ''].filter(Boolean).join(', '), { ms: 10000, action: 'Undo', onAction() { [fit, two, pick, fresh, off] = s; draw(); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state; fit = NEW; two = TWO; off = new Set(); pick = {}; own = {}; fresh = false; gone = s === 'original-gone'; if (s === 'some-chosen') { off = new Set(['a4', 'g2']); pick = { f2: 'mine', f4: 'own' }; own = { f4: 'by no more than 3%, and only after a talk' }; } if (s === 'clashes-left') { fit = []; fresh = true; } if (s === 'up-to-date') { fit = []; two = []; } draw(); });
+</script>
+</body>
+</html>

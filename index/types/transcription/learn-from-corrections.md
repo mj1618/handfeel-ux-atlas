@@ -3,7 +3,7 @@
 
 Correct a word in the text; it offers to change the others and to remember the spelling.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products where people correct transcripts anyway and nobody looks after a word list.
@@ -80,3 +80,4 @@ The box is a bar at the bottom edge with both spellings and the two buttons, wit
 - [Custom vocabulary list](https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription/custom-vocabulary.md): A list of names and trade words to spell right, each with what the machine writes instead.
 - [Live dictation](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/live-dictation.md) in Speaking instead of typing: Talk and watch the text appear. Grey words are still a guess, black ones have settled.
 - [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md): Let someone get help with words or form fields right where they type, and stay in charge of the result.
+- Alternative to [Transcribe a page picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription/page-beside-the-lines.md): The page on the left, a line to type on the right. The line you are on lights up in the picture.

@@ -3,7 +3,7 @@
 
 Everything about one member: a sentence, the months, every step with its words, the notes.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Deciding on a warning or a ban
@@ -74,3 +74,4 @@ One column: sentence, months, steps, notes at the end.
 - [Moderation case page](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/moderation-case-page.md) in Reporting and moderating content: One reported post with its thread, all reports, the person’s past and the rule beside it.
 - [Warn, suspend or ban a user](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/warn-suspend-ban.md) in Reporting and moderating content: Four steps as cards: what each takes away, for how long, and the message sent.
 - Alternative to [Moderator action log](https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools/moderator-action-log.md): Who of the team did what, by day. Search by member, narrow by moderator or action.
+- Alternative to [Official warning that counts (strikes)](https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools/official-warning-that-counts.md): Name the rule and send a private warning. A bar of three shows how many count and until when.

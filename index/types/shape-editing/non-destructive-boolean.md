@@ -3,7 +3,7 @@
 
 The parts stay in a list. Move, size or switch any of them and the shape follows.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Logos, icon sets and templates that are changed for months.

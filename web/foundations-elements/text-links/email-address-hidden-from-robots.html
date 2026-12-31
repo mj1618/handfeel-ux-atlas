@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email address shown on a press</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { max-width: 1000px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; } .forms > section { min-width: 0; } .forms > .wide { grid-column: 1 / -1; }
+  .ui-card { padding: var(--sp-5); overflow-wrap: anywhere; } .ui-card p { margin: 0; }
+  .way { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--sp-4); align-items: start; } .way > .ui-icon { margin-top: 8px; color: var(--text-muted); } .way small { display: block; margin-top: 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .slot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); min-height: 36px; } .slot .ui-link { font-size: var(--fs-20); line-height: 28px; }
+  .sent { font-size: var(--fs-16); line-height: 28px; } .sent button.ui-link { font: inherit; }
+  .row { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; } .row + .row { margin-top: var(--sp-2); padding-top: var(--sp-2); border-top: 1px solid var(--line); } .row .ui-two { flex: 1; min-width: 0; } .row .ui-two small, .row .ui-two > span { white-space: normal; overflow-wrap: anywhere; } .row .ui-link { font-size: var(--fs-13); } .row button.ui-link { min-width: 40px; min-height: 28px; }
+  .bot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); } .bot h3 { margin: 0 0 6px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .bot code { display: block; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); font-family: var(--font-mono); font-size: 12px; line-height: 18px; overflow-wrap: anywhere; } .bot p { margin-top: 8px; font-size: var(--fs-13); line-height: 20px; }
+  .bad { color: var(--bad); }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .forms, .bot { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .ui-card { padding: var(--sp-4); } .way { gap: var(--sp-3); } .way > .ui-icon { margin-top: 12px; } .slot { min-height: 44px; } .slot .ui-link { font-size: 18px; padding: 8px 0; } .sent .ui-link { padding: 8px 0; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Email address shown on a press</h1>
+  <div class="forms">
+    <section class="wide"><h2 class="cap">Press the button: the address takes its place, to write to or to copy</h2><div class="ui-card"><div class="way"><i data-ui-icon="mail"></i><div><div class="slot" data-mail="0" data-form="block"></div><small><span id="hint"></span>We answer within one working day.</small></div></div></div></section>
+    <section><h2 class="cap">In a sentence</h2><div class="ui-card"><p class="sent">Wrong item in the box? Have your order number ready and write to our returns desk: <span data-mail="1" data-form="line"></span></p></div></section>
+    <section><h2 class="cap">On people in a list: the end of the address is shown</h2><div class="ui-card"><div class="row"><span class="ui-two"><span>Priya Raghunathan</span><small>Accounts</small><span data-mail="2" data-form="part"></span></span></div><div class="row"><span class="ui-two"><span>Bartholomew Fitzgerald-Nakamura</span><small>Warehouse</small><span data-mail="3" data-form="part"></span></span></div></div></section>
+    <section class="wide"><h2 class="cap">What a robot finds when it reads the page</h2><div class="ui-card bot"><div><h3>Ordinary email link</h3><code>&lt;a href="mailto:orders<wbr>@harbour.example"&gt;</code><p>The whole address, ready to collect.</p></div><div><h3>Shown on a press</h3><code id="src"></code><p>A button and scrambled letters. The script puts them in order only after a press.</p></div></div></section>
+  </div>
+  <noscript><p class="ui-small">Without JavaScript the address cannot be shown. Call 02 5550 0142 or use our <a class="ui-link" href="#form">contact form</a>.</p></noscript>
+</main>
+<script>
+/* No address stands in this file. Each is kept backwards, with every letter moved on by three, and put right only after a press. */
+const KEPT = ['hospd{h1uxreudkCvuhgur', 'hospd{h1uxreudkCvquxwhu', 'hospd{h1uxreudkCd|lus', 'hospd{h1uxreudkCwude'];
+const read = (i) => [...KEPT[i]].reverse().map((c) => String.fromCharCode(c.charCodeAt(0) - 3)).join('');
+const WHOSE = ['orders', 'returns', 'Priya', 'Bartholomew'], shown = new Set(); let broken = ui.state === 'failed';
+const nice = (a) => ui.escape(a).replace('@', '@<wbr>');
+function draw(el, focus) {
+  const i = +el.dataset.mail, form = el.dataset.form;
+  if (shown.has(i)) { const a = read(i), copy = `<button class="ui-btn ui-btn--ghost ui-btn--icon${form === 'block' ? '' : ' ui-btn--sm'}" type="button" data-ui-copy="${ui.escape(a)}" data-ui-tip="Copy email address">${ui.icon('copy', form === 'block' ? undefined : 'sm')}</button>`;
+    el.innerHTML = `<a class="ui-link" href="mailto:${ui.escape(a)}">${nice(a)}</a>${copy}`; }
+  else el.innerHTML = form === 'block' ? `<button class="ui-btn ui-btn--lg" type="button" data-show>Show email address</button>${broken ? '<span class="ui-small bad" role="alert">The address did not load. Try again, or call 02 5550 0142.</span>' : ''}` : form === 'line' ? '<button class="ui-link" type="button" data-show aria-label="Show the email address of the returns desk">show address</button>' : `<span class="ui-small ui-muted">…${read(i).slice(read(i).indexOf('@'))}</span> <button class="ui-link" type="button" data-show aria-label="Show the email address of ${WHOSE[i]}">Show</button>`;
+  if (i === 0) document.getElementById('hint').textContent = shown.has(0) ? '' : 'Hidden until you press, so that spam robots do not collect it. ';
+  if (focus) el.querySelector('a').focus({ preventScroll: true });
+}
+const slots = [...document.querySelectorAll('[data-mail]')];
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-show]');
+  if (b) { const el = b.closest('[data-mail]'), i = +el.dataset.mail; if (i === 0) broken = false; shown.add(i); draw(el, true); ui.settle(el); ui.say(`Email address: ${read(i)}`); return; }
+  const a = e.target.closest('a[href^="mailto:"]'); if (a) { e.preventDefault(); ui.toast(`Your mail app opens with a new message to ${a.getAttribute('href').slice(7)}`, { replace: true }); }
+});
+document.getElementById('src').textContent = `<button data-mail="${KEPT[0]}">Show email address</button>`;
+document.addEventListener('ui:state', () => { shown.clear(); broken = ui.state === 'failed'; if (ui.state === 'shown') [0, 1, 2, 3].forEach((i) => shown.add(i)); slots.forEach((s) => draw(s)); });
+</script>
+</body>
+</html>

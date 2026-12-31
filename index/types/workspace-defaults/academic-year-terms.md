@@ -77,4 +77,5 @@ The line is only a picture. Dates are set in the rows below, each with its name 
 ## Also consider
 
 - [Financial year and period locks](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults/financial-year-periods.md): Say when the year starts, then lock the months that are finished, one by one.
+- Alternative to [Working year switcher](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/working-year.md) in Account and workspace switchers: Pick a year in the top bar and every page shows that year; closed years are locked.
 - Alternative to [Public holidays per office](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults/public-holidays.md): Choose a region and its days off are filled in. Untick those you work, add your own.

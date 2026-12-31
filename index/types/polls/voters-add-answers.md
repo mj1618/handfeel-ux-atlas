@@ -3,7 +3,7 @@
 
 Bars as usual, and a voter can add the answer that is missing while the poll runs.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Open questions where the asker cannot know all answers: ideas, topics, names, places.
@@ -82,4 +82,5 @@ Unchanged. The field and its button stay side by side, and long answers wrap.
 - [Poll with result bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/vote-then-bars.md): Press an answer, then see the bars. Press another answer to change your vote.
 - [Open poll with names](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/names-beside-answers.md): Tick your answers and see everybody’s names beside theirs. Anyone can add an answer.
 - [Dot voting](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/dot-voting.md): You get five votes to spread. Put more than one on what you want most.
+- Alternative to [One word from everyone (live word cloud)](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/one-word-from-everyone.md): Everybody types one word on their phone. The same words grow on the big screen.
 - Alternative to [Shared playlist](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries/shared-playlist.md) in Music libraries and playlists: Several people add to one list. Each song shows who added it, and they can take turns.

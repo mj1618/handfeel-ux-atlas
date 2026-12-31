@@ -79,4 +79,4 @@ Three marks in a row, in two rows, each target 44 px or higher. The dialog comes
 - [Trust badge strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises/promise-strip.md): A row of icons with short promises: free delivery, returns, warranty, payment.
 - [Reassurance beside checkout fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises/reassurance-at-checkout-fields.md): One short reason under each field: why the phone, who sees the card, what you can undo.
 - [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md): Let someone pay by card or another way, without typing errors or doubt.
-- [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md): At the end of a page, find contact details, main links and the small print.
+- [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md): At the end of a page, find contact details, main links, the small print and who is behind the site.

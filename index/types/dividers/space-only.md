@@ -3,7 +3,7 @@
 
 Groups are far apart, things in a group are close. No line at all.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Forms, settings and pages with a heading for each group
@@ -73,3 +73,4 @@ Rebuild it with the product's own components. Not tested yet.
 - [Heading and space, no card](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/no-card.md) in Cards and containers: No box at all: a heading, and more space above it than below it.
 - [Form with section descriptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/explained-sections.md) in Form layouts: Each group has a short explanation on the left and its fields on the right.
 - Alternative to [Stack and row (spacing)](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/stack-and-row.md) in Page layouts, grids and sections: Parts go down or across with one even gap that the parent sets.
+- Alternative to [Shaped section divider (wave, slant, torn paper)](https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers/shaped-edge.md): Two bands of a website meet in a wave, a slant or a torn edge, not in a straight line.

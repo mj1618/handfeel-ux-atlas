@@ -3,7 +3,7 @@
 
 Each level has a menu, so you can switch customer and stay on the same page.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md
 Rebuild it with the product's own components. 
 
 - Best for: Many records with the same pages: customers, projects, companies, shops, sites.
@@ -83,10 +83,11 @@ Above the title stands one button, 44 px high: "Customers / Bellbird Foods" and 
 ## Also consider
 
 - [Breadcrumbs](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/breadcrumbs.md): One line of links from the top level down to this page.
-- [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
+- [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md): Show people which account, company or year they are in, and let them change it safely.
 - [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
 - [Page headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md): Show which page this is, what matters on it, and what you can do here.
 - Alternative to [Workspace dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/short-list.md) in Account and workspace switchers: Press the company name, pick another, and stay on the same page.
+- Alternative to [Jump menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/jump-menu.md): One closed list of pages takes you there: at once, or when you press Go.
 
 ## Tested by agents, not by people
 

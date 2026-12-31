@@ -3,7 +3,7 @@
 
 Mark one episode, a season or a whole show as watched, with the next episode always on top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Series trackers, streaming apps, podcasts and courses with many parts

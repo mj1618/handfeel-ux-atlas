@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instrument tuner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 32px 32px; }
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
+  .dial { position: relative; max-width: 560px; margin: 8px auto 0; } .dial svg { display: block; width: 100%; overflow: visible; }
+  .tick { stroke: var(--line-field); stroke-width: 2; } .tick--ten { stroke: var(--text); } .zone { fill: none; stroke: var(--line); stroke-width: 14; } .zone.is-good { stroke: var(--good); }
+  .needle { stroke: var(--text); stroke-width: 5; stroke-linecap: round; } .hub { fill: var(--text); } .side { fill: var(--text-muted); font: 500 15px var(--font-ui); }
+  .is-tuned .needle { stroke: var(--good); } .is-tuned .hub { fill: var(--good); } .is-quiet .needle { stroke: var(--line-field); } .is-quiet .hub { fill: var(--line-field); }
+  .lights { display: flex; align-items: center; justify-content: center; gap: clamp(4px, 1.6vw, 12px); height: 150px; } .lights i { flex: 0 1 28px; aspect-ratio: 1; border: 2px solid var(--line-field); border-radius: 50%; } .lights i:nth-child(6) { flex-basis: 48px; border-width: 3px; } .lights i.is-on { background: var(--text); border-color: var(--text); } .is-tuned .lights i.is-on { background: var(--good); border-color: var(--good); }
+  .read { display: grid; justify-items: center; text-align: center; min-height: 148px; } .note { font-size: 72px; line-height: 80px; font-weight: 600; letter-spacing: -.02em; } .note sub { font-size: 24px; font-weight: 500; vertical-align: baseline; color: var(--text-muted); letter-spacing: 0; }
+  .say { display: flex; align-items: center; gap: 8px; margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: 600; } .is-tuned .say { color: var(--good); } .how { margin: 2px 0 0; color: var(--text-muted); min-height: 20px; }
+  .strings { display: flex; justify-content: center; gap: 12px; margin-top: 16px; } .strings button { position: relative; flex: 0 1 64px; min-width: 0; height: 64px; border: 1px solid var(--line-press); border-radius: 50%; background: var(--surface); color: var(--text); font: 600 var(--fs-20)/1 var(--font-ui); cursor: pointer; } .strings button:hover { background: var(--wash-1); } .strings button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .strings button[aria-pressed="true"] { border: 3px solid var(--accent); } .strings button .ui-icon { position: absolute; right: -4px; top: -2px; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); color: var(--good); }
+  .opts { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 24px; margin-top: 20px; }
+  .try { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px 24px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); } .try .ui-btn { min-width: 0; } .try__b { display: flex; gap: 8px; } .try p { grid-column: 1 / -1; margin: 0; } .ends { display: flex; justify-content: space-between; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { main { padding: 12px 16px 24px; } .strings { gap: 8px; } .strings button { flex: 1 1 0; height: auto; aspect-ratio: 1; min-height: 44px; } .lights { height: 120px; } .try { grid-template-columns: minmax(0, 1fr); } .try__b .ui-btn { flex: 1; white-space: normal; } .note { font-size: 64px; line-height: 72px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="bar"><span class="ui-select"><select id="inst" aria-label="Instrument and tuning"></select></span>
+    <span class="ui-segment" role="group" aria-label="Show as" id="view"><button type="button" data-value="needle" aria-pressed="true">Needle</button><button type="button" data-value="lights" aria-pressed="false">Lights</button></span></div>
+  <div id="meter"><div class="dial" id="dial" aria-hidden="true"></div><div class="lights" id="lights" aria-hidden="true" hidden></div>
+    <div class="read"><div class="note" id="note"></div><p class="say" id="say"></p><p class="how" id="how"></p></div></div>
+  <div class="strings" id="strings" role="group" aria-label="Strings, lowest first"></div>
+  <div class="opts"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="auto" checked><span>Go to the next string by itself</span></label><button class="ui-btn" type="button" id="hear"></button></div>
+  <div id="nomic" class="ui-alert ui-alert--warn" style="margin-top:20px" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The microphone is off for this page</p><p>Allow it in the address bar, then press again. Or tune by ear: press “Hear” and match the note.</p></div></div>
+  <section class="try" aria-label="Sound"><div><label class="ui-label" for="peg">No instrument here? Turn this peg</label><input class="ui-range" type="range" id="peg" min="-50" max="50" step="1"><div class="ends"><span>Looser</span><span>Tighter</span></div></div>
+    <div class="try__b"><button class="ui-btn" type="button" id="pluck">Pluck</button><button class="ui-btn ui-btn--primary" type="button" id="mic"><i data-ui-icon="mic"></i><span>Use microphone</span></button></div></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), NAMES = 'C C♯ D D♯ E F F♯ G G♯ A A♯ B'.split(' ');
+const SETS = { 'Guitar, standard': [40, 45, 50, 55, 59, 64], 'Guitar, drop D': [38, 45, 50, 55, 59, 64], Bass: [28, 33, 38, 43], Ukulele: [67, 60, 64, 69], Violin: [55, 62, 69, 76] };
+const hz = (m) => 440 * 2 ** ((m - 69) / 12), OFF = [3, -14, 22, -31, 9, -18];
+let set, off, ok, cur, heard = false, hold = false, live = false, shown = 0, goodAt = 0, until = 0, next = 0, ac, voice, mic, last = '';
+$('inst').innerHTML = Object.keys(SETS).map((k) => `<option>${k}</option>`).join('');
+/* the dial: 50 cents to each side, 60 degrees */
+const P = (c, r) => { const a = c * 1.2 * Math.PI / 180; return [280 + r * Math.sin(a), 268 - r * Math.cos(a)].map((v) => v.toFixed(1)).join(' '); };
+$('dial').innerHTML = `<svg viewBox="0 0 560 280"><path class="zone" id="zone" d="M${P(-5, 236)}A236 236 0 0 1 ${P(5, 236)}"/>${Array.from({ length: 21 }, (_, i) => (i - 10) * 5).map((c) => `<path class="tick ${c % 10 ? '' : 'tick--ten'}" d="M${P(c, c % 10 ? 218 : 210)}L${P(c, 228)}"/>`).join('')}<text class="side" x="24" y="196">Too low</text><text class="side" x="536" y="196" text-anchor="end">Too high</text><g id="needle"><path class="needle" d="M280 262V72"/></g><circle class="hub" cx="280" cy="268" r="10"/></svg>`;
+$('lights').innerHTML = '<i></i>'.repeat(11);
+const name = (m) => NAMES[m % 12];
+function strings() { $('strings').innerHTML = set.map((m, i) => `<button type="button" data-i="${i}" aria-pressed="${i === cur}" aria-label="${name(m)}, string ${set.length - i}${ok[i] ? ', in tune' : ''}">${name(m)}${ok[i] ? ui.icon('check-circle') : ''}</button>`).join(''); $('hear').innerHTML = `${ui.icon('play')}<span>Hear ${name(set[cur])}</span>`; }
+function mark() { [...$('strings').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === cur))); $('hear').lastElementChild.textContent = `Hear ${name(set[cur])}`; }
+/* the words change only when their meaning changes, so a screen reader is not flooded */
+function words(c) {
+  const all = ok.every(Boolean), n = name(set[cur]), a = Math.abs(c), good = heard && a <= 5;
+  $('meter').className = good || (all && !heard) ? 'is-tuned' : heard ? '' : 'is-quiet'; $('zone').classList.toggle('is-good', good);
+  const t = all && !heard ? ['All in tune', `${set.length} strings checked`] : !heard ? [`Pluck the ${n} string`, live ? 'Listening' : ' '] : good ? ['In tune', ' '] : [`${a > 40 ? 'Much too' : a > 15 ? 'Too' : 'A little too'} ${c < 0 ? 'low' : 'high'}`, `${c < 0 ? 'Tighten' : 'Loosen'} the string${a > 15 ? '' : ' a touch'}`];
+  $('note').innerHTML = `${n}<sub>${Math.floor(set[cur] / 12) - 1}</sub>`; const icon = $('meter').className === 'is-tuned' ? ui.icon('check-circle') : heard ? ui.icon(c < 0 ? 'arrow-up' : 'arrow-down') : '';
+  const key = t.join() + n; if (key !== last) { last = key; $('say').innerHTML = `${icon}<span>${t[0]}</span>`; $('how').textContent = t[1]; ui.say(`${n}: ${t[0]}. ${t[1]}`); }
+}
+function paint() { $('needle').setAttribute('transform', `rotate(${(shown * 1.2).toFixed(2)} 280 268)`); const on = heard ? Math.max(0, Math.min(10, Math.abs(shown) <= 5 ? 5 : shown < 0 ? Math.round(4 + (shown + 5) / 11) : Math.round(6 + (shown - 5) / 11))) : -1; [...$('lights').children].forEach((d, i) => d.classList.toggle('is-on', i === on)); }
+/* sound */
+const wake = () => { try { ac ||= new AudioContext(); ac.resume(); } catch { ac = null; } return ac; };
+function tone(f, sec = 4) { if (!wake()) return; stopTone(); const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.35, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + sec); o.connect(g).connect(ac.destination); o.start(); o.stop(t + sec); voice = o; }
+function stopTone() { try { voice?.stop(); } catch {} voice = null; }
+const real = () => hz(set[cur]) * 2 ** (off[cur] / 1200);
+function pluck(quiet) { hold = false; heard = true; until = performance.now() + 4000; goodAt = 0; next = 0; if (!quiet) tone(real()); }
+function choose(i, play) { cur = i; heard = false; hold = false; goodAt = next = 0; stopTone(); if (!live) $('peg').value = off[i]; mark(); if (play) tone(hz(set[i]), 2.5); words(0); }
+function tuned() { if (ok[cur]) { if ($('auto').checked) step(); return; } ok[cur] = true; const f = document.activeElement?.dataset?.i; strings(); if (f != null) $('strings').children[f]?.focus(); if ($('auto').checked) step(); }
+function step() { const n = ok.findIndex((v) => !v); if (n >= 0) next = performance.now() + 1000; }
+/* pitch from the microphone: the shortest repeat of the wave */
+let an, buf; function hear() { an.getFloatTimeDomainData(buf); let e = 0; for (const v of buf) e += v * v; if (Math.sqrt(e / buf.length) < .008) return 0; const N = buf.length >> 1, lo = Math.floor(ac.sampleRate / 900), hi = Math.min(N, Math.floor(ac.sampleRate / 35)), r = new Float32Array(hi + 2); let top = 0; for (let l = lo; l <= hi + 1; l++) { let s = 0, q = 0; for (let i = 0; i < N; i++) { s += buf[i] * buf[i + l]; q += buf[i] ** 2 + buf[i + l] ** 2; } r[l] = 2 * s / q; if (r[l] > top) top = r[l]; } if (top < .8) return 0; for (let l = lo + 1; l <= hi; l++) if (r[l] > top * .93 && r[l] >= r[l - 1] && r[l] >= r[l + 1]) { const d = (r[l - 1] - r[l + 1]) / (2 * (r[l - 1] - 2 * r[l] + r[l + 1]) || 1); return ac.sampleRate / (l + d); } return 0; }
+let tick = 0, micC = 0, quiet = 0;
+function frame(t) {
+  if (live && ++tick % 4 === 0) { const f = hear(); if (f) { let best = cur; if ($('auto').checked) set.forEach((m, i) => { if (Math.abs(Math.log2(f / hz(m))) < Math.abs(Math.log2(f / hz(set[best])))) best = i; }); if (best !== cur) { cur = best; goodAt = 0; mark(); } micC = Math.max(-50, Math.min(50, 1200 * Math.log2(f / hz(set[cur])))); heard = true; quiet = t + 900; } else if (t > quiet) heard = false; }
+  const c = live ? micC : off[cur]; if (!live && heard && !hold && t > until) heard = false;
+  const to = heard ? c : 0; shown += (to - shown) * (matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : .18); paint(); words(c);
+  if (heard && !hold && Math.abs(c) <= 5) { goodAt ||= t; if (t - goodAt > 700 && !next) tuned(); } else goodAt = 0;
+  if (next && t > next && !live) { next = 0; choose(ok.findIndex((v) => !v)); } else if (next && live) next = 0;
+  requestAnimationFrame(frame);
+}
+$('strings').onclick = (e) => { const b = e.target.closest('button'); if (b) choose(+b.dataset.i, true); };
+$('strings').onkeydown = (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d) return; e.preventDefault(); const n = Math.max(0, Math.min(set.length - 1, cur + d)); choose(n, true); $('strings').children[n].focus(); };
+$('hear').onclick = () => { heard = false; hold = false; tone(hz(set[cur]), 2.5); };
+$('pluck').onclick = () => pluck();
+$('peg').oninput = (e) => { off[cur] = +e.target.value; if (Math.abs(off[cur]) > 5 && ok[cur]) { ok[cur] = false; strings(); } const again = !heard || hold || performance.now() > until - 2500; next = 0; if (again || !voice) pluck(); else { voice.frequency.value = real(); until = performance.now() + 2500; } };
+$('mic').onclick = async () => { if (live) { mic.getTracks().forEach((t) => t.stop()); live = heard = false; $('mic').lastElementChild.textContent = 'Use microphone'; return; } try { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); wake(); an = ac.createAnalyser(); an.fftSize = 4096; buf = new Float32Array(4096); ac.createMediaStreamSource(mic).connect(an); live = true; hold = heard = false; $('nomic').hidden = true; $('mic').lastElementChild.textContent = 'Stop listening'; } catch { $('nomic').hidden = false; } };
+$('view').addEventListener('ui:change', (e) => look(e.detail.value)); function look(v) { $('dial').hidden = v !== 'needle'; $('lights').hidden = v !== 'lights'; [...$('view').children].forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === v))); }
+function load(k) { set = SETS[k]; off = set.map((_, i) => OFF[i]); ok = set.map(() => false); cur = 0; strings(); choose(0); }
+$('inst').onchange = (e) => load(e.target.value); hf.on('pause', stopTone);
+document.addEventListener('ui:state', () => { const s = ui.state; $('inst').selectedIndex = 0; load('Guitar, standard'); $('nomic').hidden = s !== 'no-microphone'; look(s === 'lights' ? 'lights' : 'needle'); ok[0] = true; cur = 1; if (s === 'too-high' || s === 'lights') { ok[1] = true; cur = 2; } if (s === 'in-tune') { ok[1] = true; off[1] = 1; } if (s === 'all-in-tune') { ok.fill(true); cur = 5; off.fill(0); } heard = !['no-microphone', 'all-in-tune'].includes(s); hold = true; strings(); $('peg').value = off[cur]; shown = heard ? off[cur] : 0; last = ''; paint(); words(off[cur]); });
+load('Guitar, standard'); requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -76,4 +76,4 @@ The same text, full width. The number is a link of at least 24px in height with 
 - [Help card at the side](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks/help-card-at-the-side.md): A card beside the form with the ways to ask and how long each takes.
 - [Book a call](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/talk-to-someone.md) in Calls to action, newsletter and contact: The next free times with a named person as buttons: press one, leave a number, done.
 - [Contact form with details beside](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/contact-form-with-details-beside.md) in Contact pages: A short form on one side, with phone, email, hours and addresses beside it.
-- [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md): At the end of a page, find contact details, main links and the small print.
+- [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md): At the end of a page, find contact details, main links, the small print and who is behind the site.

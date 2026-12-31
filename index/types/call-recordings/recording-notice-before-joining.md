@@ -3,7 +3,7 @@
 
 A page before the call says that it is recorded. Join, join unrecorded, or object.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Calls with guests by link: customers, applicants, patients, webinars.

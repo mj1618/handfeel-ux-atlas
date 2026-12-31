@@ -3,7 +3,7 @@
 
 One block stands on many pages. Change it once and it changes everywhere, or detach it on one page.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Texts that must be the same everywhere: delivery terms, opening hours, a newsletter sign-up, a notice.
@@ -87,3 +87,4 @@ Two tabs, Page and Sections. The panel stands under the list of sections. The da
 - [One design for every record](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/one-design-for-every-record.md): Design one card and tie its parts to fields. Every product, article or person gets the same card.
 - [Print template editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/template-editor.md) in Printed documents and PDFs: Switch, rename and widen the parts of your invoice while it is checked on your longest and emptiest real ones.
 - Alternative to [Main component and instances](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-tokens-and-styles/main-component-and-instances.md) in Design tokens, shared styles and components: Change the main component and every instance follows, except what was changed on it.
+- Alternative to [Pages panel with master pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting/pages-panel-with-masters.md) in Page layout and typesetting: All pages as small pictures. Change a base page once, and every page that uses it follows.

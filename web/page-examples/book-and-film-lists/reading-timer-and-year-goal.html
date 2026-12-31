@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading timer and goal for the year</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.cover { --k: var(--c1); position: relative; display: block; flex: none; width: var(--w, 56px); aspect-ratio: 2 / 3; overflow: hidden; container-type: inline-size; border-radius: 2px var(--r-sm) var(--r-sm) 2px; text-align: left; }
+.cover.tint { background: color-mix(in oklab, var(--k) 22%, var(--surface)); color: var(--text); --ink: var(--k); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--k) 35%, var(--surface)); }
+.cover.deep { background: color-mix(in oklab, var(--k) 55%, var(--strong)); color: var(--on-strong); --ink: color-mix(in oklab, var(--k) 55%, var(--on-strong)); }
+.cover svg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--ink); }
+.cover b { position: relative; display: block; padding: 11cqw 9cqw 0; font-size: max(11px, 11.5cqw); line-height: 1.18; font-weight: 600; overflow-wrap: break-word; }
+[hidden] { display: none !important; } .ui-page { max-width: 1080px; margin-inline: auto; padding-bottom: 64px; } h2, p { margin: 0; }
+.duo { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
+.box { min-width: 0; border: 1px solid var(--line); border-radius: calc(var(--r-lg) + 6px); background: var(--surface); padding: 24px; display: grid; gap: 20px; align-content: start; } .box > h2 { font-size: var(--fs-16); }
+.bk { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; align-items: center; } .bk h2 { font-size: var(--fs-20); line-height: 26px; } .bk .ui-progress { width: 100%; margin: 10px 0 6px; }
+.clock { display: grid; justify-items: center; gap: 14px; padding: 20px 0 4px; border-top: 1px solid var(--line); } .clock output { font-size: 64px; line-height: 1; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; } .clock .ui-row { gap: 8px; } .clock .ui-btn { min-width: 128px; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--line); padding-top: 16px; } .facts > div + div { border-left: 1px solid var(--line); padding-left: 14px; } .facts dt { color: var(--text-muted); font-size: var(--fs-13); } .facts dd { margin: 2px 0 0; font-weight: var(--fw-strong); font-size: var(--fs-16); font-variant-numeric: tabular-nums; }
+.end { display: grid; gap: 16px; padding-top: 20px; border-top: 1px solid var(--line); } .end__two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .end .ui-spread { gap: 8px; }
+.goal .n { font-size: 40px; line-height: 44px; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .goal .n small { font-size: var(--fs-16); font-weight: 400; letter-spacing: 0; color: var(--text-muted); }
+.row12 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; } .row12 .cover { width: 100%; } .row12 .gap { display: grid; place-items: center; width: 100%; aspect-ratio: 2 / 3; border: 1.5px dashed var(--line-field); border-radius: 2px 4px 4px 2px; color: var(--text-muted); font-size: var(--fs-13); }
+.say { padding: 14px; border-radius: 12px; background: var(--surface-2); text-wrap: pretty; } .say.is-tight { background: color-mix(in oklab, var(--warn) 12%, var(--surface)); } .say.is-good { background: color-mix(in oklab, var(--good) 12%, var(--surface)); } .say b { display: block; }
+.log .ui-list__row { min-height: 52px; } .log .bar { flex: 1; height: 8px; min-width: 40px; max-width: 280px; margin-left: auto; } .log .bar i { display: block; height: 100%; border-radius: 4px; background: var(--c1); } .log .when { width: 128px; flex: none; } .log .pp { width: 84px; text-align: right; flex: none; } .log .mm { width: 60px; text-align: right; flex: none; color: var(--text-muted); }
+#goalpop { width: 260px; }
+@media (max-width: 860px) { .duo { grid-template-columns: minmax(0, 1fr); gap: 16px; } .box { padding: 16px; } }
+@media (max-width: 640px) { .clock output { font-size: 56px; } .clock .ui-btn { min-height: 52px; } .log .bar { display: none; } .log .when { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Reading</h1></div></header>
+  <div class="duo">
+    <section class="box" aria-label="Reading now"><div class="bk" id="bk"></div>
+      <div class="clock" id="clock"><output id="time" aria-label="Time read" aria-live="off">0:00</output><div class="ui-row" id="keys"></div></div>
+      <form class="end" id="end" novalidate hidden><h2 id="end-h" tabindex="-1" style="outline:0;font-size:var(--fs-20)">Which page are you on?</h2><p class="ui-muted" id="end-p" hidden></p>
+        <div class="end__two"><div class="ui-field"><label class="ui-label" for="pg">Page</label><input class="ui-input ui-input--num" id="pg" inputmode="numeric" autocomplete="off" aria-describedby="pg-h"></div><div class="ui-field"><label class="ui-label" for="mn">Minutes read</label><input class="ui-input ui-input--num" id="mn" inputmode="numeric" autocomplete="off" aria-describedby="pg-h"></div></div>
+        <p class="ui-help" id="pg-h" style="margin:0"></p><div class="ui-spread"><button class="ui-btn ui-btn--ghost" type="button" id="drop">Do not save</button><span class="ui-row"><button class="ui-btn" type="button" id="more">Read on</button><button class="ui-btn ui-btn--primary" id="save">Save</button></span></div></form>
+      <dl class="facts" id="facts"></dl><div class="end" id="next" hidden></div></section>
+    <section class="box goal" aria-label="Goal for 2026"><div class="ui-spread"><p class="n" id="n"></p><button class="ui-btn ui-btn--sm" type="button" id="chg" data-ui-popover="goalpop" data-ui-align="end">Change goal</button></div><ul class="row12" id="row"></ul><p class="say" id="say" role="status"></p></section>
+  </div>
+  <section class="log"><div class="ui-heading"><h2>Last days</h2></div><ul class="ui-list ui-list--flush" id="log"></ul></section>
+</main>
+<div class="ui-popover" id="goalpop" popover><form class="ui-stack" id="gform" novalidate><div class="ui-field"><label class="ui-label" for="g">Books in 2026</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="g" type="number" min="1" max="366" value="12"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div><button class="ui-btn ui-btn--primary">Save goal</button></form></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), esc = (t) => ui.escape(String(t)), D = ui.date, T = D.today();
+/* Covers are drawn: a colour, a light or deep ground, and one of ten motifs. */
+const MOTIF = [
+  '<circle cx="68" cy="84" r="13"/><path d="M0 122c20-14 34 2 52-8s34-14 48-2v38H0Z" opacity=".75"/><path d="M0 136c26-10 44 6 100-6v20H0Z"/>',
+  '<path d="M50 150a44 44 0 0 1 0-88 44 44 0 0 1 0 88Zm0-12a32 32 0 1 0 0-64 32 32 0 0 0 0 64Zm0-14a18 18 0 1 1 0-36 18 18 0 0 1 0 36Z" fill-rule="evenodd"/>',
+  '<path d="M8 150V96h22v54Zm26 0V78h26v72Zm30 0v-42h28v42Z"/><path d="M41 88h5v8h-5Zm9 0h5v8h-5Zm-9 16h5v8h-5Zm9 0h5v8h-5Z" fill="var(--g)"/>',
+  '<path d="M0 88q12-10 25 0t25 0 25 0 25 0v8q-12 10-25 0t-25 0-25 0-25 0Zm0 22q12-10 25 0t25 0 25 0 25 0v8q-12 10-25 0t-25 0-25 0-25 0Zm0 22q12-10 25 0t25 0 25 0 25 0v18H0Z"/>',
+  '<path d="M50 144C14 130 16 88 50 66c34 22 36 64 0 78Z"/><path d="M50 80v64M50 104l14-10M50 104l-14-10M50 122l16-11M50 122l-16-11" stroke="var(--g)" stroke-width="2.5" fill="none"/>',
+  '<path d="M46 74h8l34 76H66L50 96 34 150H12Z"/><path d="M36 112h28v4H36Zm-6 16h40v5H30Z" fill="var(--g)"/>',
+  '<path d="M22 72h56v64H22Z"/><path d="M27 77h21v25H27Zm25 0h21v25H52Zm-25 29h21v25H27Zm25 0h21v25H52Z" fill="var(--g)"/><path d="M16 136h68v6H16Z"/>',
+  '<circle cx="24" cy="82" r="3"/><circle cx="60" cy="74" r="4"/><circle cx="82" cy="96" r="3"/><circle cx="38" cy="106" r="5"/><circle cx="66" cy="118" r="3"/><circle cx="20" cy="130" r="3"/><circle cx="84" cy="134" r="5"/><path d="m24 82 36-8 22 22-16 22-28-12Z" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+  '<path d="M50 68v50L24 118ZM54 78l22 40H54Z"/><path d="M14 124h72l-12 16H26Z"/>',
+  '<path d="M0 72 100 104v16L0 88Zm0 28 100 32v16L0 116Z"/><circle cx="76" cy="78" r="9"/>'];
+const cover = (b, w = '56px', title = false) => `<span class="cover ${b.d ? 'deep' : 'tint'}" style="--w:${w};--k:var(--c${b.k})" aria-hidden="true"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMax slice" fill="currentColor" style="--g:${b.d ? 'color-mix(in oklab, var(--k) 55%, var(--strong))' : 'color-mix(in oklab, var(--k) 22%, var(--surface))'}">${MOTIF[b.m]}</svg>${title ? `<b>${esc(b.t)}</b>` : ''}</span>`;
+
+const NEXT = { t: 'Cold Relay', a: 'Tomas Lindqvist', k: 3, d: 1, m: 7, p: 512 };
+let BOOK; const ORCHARD = { t: 'The Drowned Orchard', a: 'Nora Haddow', k: 1, d: 1, m: 4, p: 368 }, READ = [['A Quiet Street', 2, 1, 2], ['The Second Key', 2, 0, 9], ['No Reply', 2, 1, 5], ['Bread, Slowly', 4, 1, 1], ['Kestrel Station', 3, 0, 1], ['The Long Orbit', 3, 1, 0], ['The Ferry Keeper', 1, 0, 8], ['Small Decisions', 6, 0, 1], ['The Weight of Rain', 1, 1, 9], ['Low Water', 1, 1, 3], ['The House on Linden Row', 5, 0, 6]].map(([t, k, d, m]) => ({ t, k, d, m }));
+const OLD = [[-1, 40, 26], [-2, 55, 38], [-4, 30, 19], [-5, 45, 30], [-7, 50, 33]], LAST = new Date(2026, 11, 31);
+let me; const day = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()]}`, span = (m) => m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`;
+/* Speed counts sessions of two minutes and more. The pace is what was read in the last seven days, days without reading included. */
+function maths() { const l = me.log.filter((x) => x[1] >= 2), min = l.reduce((n, x) => n + x[1], 0), pg = l.reduce((n, x) => n + x[2], 0), left = BOOK.p - me.at, speed = min && pg ? pg / min * 60 : 0, first = Math.min(7, 1 - Math.min(0, ...me.log.map((x) => x[0]))), pace = me.log.filter((x) => x[0] >= (me.log[0]?.[0] === 0 ? -6 : -7)).reduce((n, x) => n + x[2], 0) / Math.max(first, 1); return { left, speed, pace, end: pace > 0 ? D.addDays(T, Math.ceil(left / pace)) : null, days: Math.round((LAST - T) / 864e5) + 1 }; }
+const secs = () => me.sec + (me.from ? Math.floor((Date.now() - me.from) / 1000) : 0), clock = (s) => `${s >= 3600 ? `${Math.floor(s / 3600)}:` : ''}${String(Math.floor(s / 60) % 60).padStart(s >= 3600 ? 2 : 1, '0')}:${String(s % 60).padStart(2, '0')}`;
+function draw() {
+  const m = maths(), done = me.read.length, over = me.at >= BOOK.p, ask = me.view === 'ask';
+  $('#bk').innerHTML = `${cover(BOOK, '88px', true)}<div><h2>${BOOK.t}</h2><p class="ui-muted">${BOOK.a}</p><progress class="ui-progress" max="${BOOK.p}" value="${me.at}" aria-label="Page ${me.at} of ${BOOK.p}"></progress><p class="ui-num">${over ? `Finished on ${day(T)}` : `Page ${me.at} of ${BOOK.p}`}</p></div>`;
+  $('#clock').hidden = ask || over; $('#end').hidden = !ask; $('#facts').hidden = ask || over; $('#time').textContent = clock(secs());
+  $('#next').hidden = !over || BOOK === NEXT; $('#next').innerHTML = `<h2 style="font-size:var(--fs-16)">Next on your list</h2><div class="bk">${cover(NEXT, '88px', true)}<div><h2>${NEXT.t}</h2><p class="ui-muted">${NEXT.a}, ${NEXT.p} pages</p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="begin" style="margin-top:12px">Start this book</button></div></div>`;
+  $('#keys').innerHTML = me.from ? `<button class="ui-btn ui-btn--xl" type="button" id="pause">${ui.icon('pause')}Pause</button><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="stop">${ui.icon('stop')}Stop</button>` : me.sec ? `<button class="ui-btn ui-btn--xl" type="button" id="start">${ui.icon('play')}Read on</button><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="stop">${ui.icon('stop')}Stop</button>` : `<button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="start">${ui.icon('play')}Start reading</button>`;
+  $('#facts').innerHTML = `<div><dt>To go</dt><dd>${m.left} pages</dd></div><div><dt>Your speed</dt><dd>${m.speed ? `${Math.round(m.speed)} pages an hour` : 'Read once first'}</dd></div><div><dt>Finished about</dt><dd>${m.end ? day(m.end) : 'Read once first'}</dd></div>`;
+  $('#n').innerHTML = `${done} <small>of ${me.goal} books in 2026</small>`;
+  const cells = Math.min(18, Math.max(me.goal, done)); $('#row').innerHTML = Array.from({ length: cells }, (_, i) => me.read[i] ? `<li title="${esc(me.read[i].t)}">${cover(me.read[i], '100%')}<span class="ui-sr">${esc(me.read[i].t)}</span></li>` : `<li><span class="gap">${i + 1}</span></li>`).join('');
+  const short = me.goal - done, need = Math.ceil(m.left / m.days), s = $('#say'); let k = '', t;
+  if (short <= 0) { k = 'is-good'; t = `<b>Goal reached${short < 0 ? `, and ${-short} more` : ''}</b>${m.days - 1} days before the end of the year.`; }
+  else if (short > 1) t = `<b>${short} books to go, ${m.days} days left</b>That is a lot of pages. A smaller goal still counts.`;
+  else if (!m.end) t = '<b>One book to go</b>After your first session you see if you make it this year.';
+  else if (m.end <= LAST) { k = 'is-good'; t = `<b>You will make it</b>At your pace this book is finished on ${day(m.end)}.`; }
+  else { k = 'is-tight'; t = `<b>Read ${need} pages a day to make it</b>${m.speed ? `That is about ${span(Math.round(need / m.speed * 12) * 5)} a day until 31 December. ` : ''}At your pace of ${Math.round(m.pace)} pages you finish on ${day(m.end)}.`; }
+  s.className = `say ${k}`; if (s.innerHTML !== t) s.innerHTML = t;
+  const top = Math.max(1, ...me.log.map((x) => x[1])); $('#log').innerHTML = me.log.length ? me.log.map(([d, mi, p]) => `<li class="ui-list__row"><span class="when">${d === 0 ? 'Today' : d === -1 ? 'Yesterday' : `${D.DAYS[D.addDays(T, d).getDay()].slice(0, 3)} ${D.addDays(T, d).getDate()} ${D.MONTHS[D.addDays(T, d).getMonth()].slice(0, 3)}`}</span><span class="bar" aria-hidden="true"><i style="width:${mi / top * 100}%"></i></span><span class="mm ui-num">${span(mi)}</span><span class="pp ui-num">${p} pages</span></li>`).join('') : '<li class="ui-list__row ui-muted">Your sessions stand here.</li>';
+}
+function ask() { me.sec = secs(); me.from = 0; me.view = 'ask'; draw(); const long = me.sec > 4 * 3600, mi = Math.round(me.sec / 60);
+  $('#end-h').textContent = long ? `The clock ran for ${Math.floor(me.sec / 3600)} hours` : 'Which page are you on?'; $('#end-p').hidden = !long; $('#end-p').textContent = 'You may have forgotten to stop it. How long did you really read?'; $('#pg').value = ''; $('#mn').value = long ? '' : mi; $('#more').hidden = long; help(); for (const i of ['#pg', '#mn']) $(i).removeAttribute('aria-invalid'); ui.settle($('#end')); $('#pg').focus(); }
+function help(bad) { const v = +$('#pg').value, n = v - me.at, h = $('#pg-h'); h.className = bad ? 'ui-error' : 'ui-help'; h.textContent = bad || (n > 0 && v <= BOOK.p ? `${n} pages since page ${me.at}.` : `You started on page ${me.at}. The book has ${BOOK.p}.`); const w = v === BOOK.p ? 'Save, book finished' : 'Save'; if ($('#save').textContent !== w) $('#save').textContent = w; }
+$('#end').addEventListener('input', (e) => { e.target.removeAttribute('aria-invalid'); help(); });
+$('#end').onsubmit = (e) => { e.preventDefault(); const a = $('#pg').value.trim(), b = $('#mn').value.trim(), v = +a, mi = +b, bad = !/^\d+$/.test(a) || v < me.at || v > BOOK.p ? '#pg' : !/^\d+$/.test(b) || mi > 1440 ? '#mn' : '';
+  if (bad) { $(bad).setAttribute('aria-invalid', 'true'); help(bad === '#pg' ? `Write a page from ${me.at} to ${BOOK.p}.` : 'Write the minutes, such as 45.'); return $(bad).focus(); }
+  const was = structuredClone(me), book = BOOK; me.log = [[0, mi, v - me.at], ...me.log]; me.at = v; me.sec = 0; me.view = ''; if (v === BOOK.p) me.read = [...me.read, BOOK]; draw(); ui.settle($('#clock')); ($('#start') && v < BOOK.p ? $('#start') : $('#begin') ?? $('#chg')).focus();
+  ui.toast(v === BOOK.p ? `Finished. That is book ${me.read.length} this year` : `${v - was.at} pages in ${span(mi)} saved`, { action: 'Undo', ms: 10000, onAction() { me = was; BOOK = book; me.view = 'ask'; draw(); } }); };
+$('#drop').onclick = () => { const was = { ...me }; me.sec = 0; me.view = ''; draw(); $('#start').focus(); ui.toast('Session not saved', { action: 'Undo', onAction() { me = was; draw(); } }); };
+$('#next').onclick = (e) => { if (!e.target.closest('#begin')) return; BOOK = NEXT; me.at = 0; draw(); $('#start').focus(); ui.say('Cold Relay is your book now'); };
+$('#more').onclick = () => { me.view = ''; me.from = Date.now(); draw(); $('#stop').focus(); };
+$('#keys').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'start') { me.from = Date.now(); draw(); $('#stop').focus(); ui.settle($('#keys')); ui.say('Timer started'); } else if (b.id === 'pause') { me.sec = secs(); me.from = 0; draw(); $('#start').focus(); ui.say('Paused'); } else ask(); };
+$('#goalpop').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') $('#g').value = me.goal; });
+$('#gform').onsubmit = (e) => { e.preventDefault(); const n = Math.round(+$('#g').value); if (!(n >= 1 && n <= 366)) { $('#g').setAttribute('aria-invalid', 'true'); return $('#g').focus(); } me.goal = n; ui.hide($('#goalpop')); draw(); };
+setInterval(() => { if (me?.from) $('#time').textContent = clock(secs()); }, 500);
+document.addEventListener('ui:state', () => { const s = ui.state; BOOK = ORCHARD; me = { at: 212, sec: 0, from: 0, view: '', goal: 12, read: [...READ], log: OLD.map((x) => [...x]) };
+  if (s === 'running') { me.sec = 1450; me.from = Date.now(); } if (s === 'first-session') Object.assign(me, { at: 0, log: [] }); if (s === 'finished') Object.assign(me, { at: 368, read: [...READ, BOOK], log: [[0, 230, 156], ...me.log] }); if (s === 'on-track') Object.assign(me, { at: 320, log: [[0, 160, 108], ...me.log] });
+  if (s === 'which-page') me.sec = 1450; if (s === 'clock-left-on') me.sec = 9 * 3600 + 720; draw(); if (s === 'which-page' || s === 'clock-left-on') setTimeout(ask); });
+</script>
+</body>
+</html>

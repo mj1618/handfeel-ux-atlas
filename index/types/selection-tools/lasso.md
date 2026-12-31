@@ -3,7 +3,7 @@
 
 Draw a line around it by hand, or click from corner to corner. The line closes by itself.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Uneven shapes where a little background is fine, and any product used with a pen or a finger.
@@ -82,3 +82,4 @@ One movement with a finger. Close outline stands as a button under the picture, 
 - [Freehand pencil](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/freehand-pencil.md) in Pen and brush tools: Draw the outline in one movement, smooth it afterwards, and draw over any part again.
 - [Select one thing in a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/select-one-thing-in-a-photo.md) in Image editors: Click a thing, scribble over it or name it. Its outline is found and only that part changes.
 - Alternative to [Marquee selection](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools/marquee-selection.md): Drag a rectangle or an ellipse over the picture. Everything inside is selected.
+- Alternative to [Refine the edge of a selection](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools/refine-the-edge.md): Brush over hair and fur to find each strand, soften or move the edge, and check it on black or white.

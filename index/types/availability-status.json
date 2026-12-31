@@ -3,7 +3,7 @@
  "name": "Status and availability",
  "section": "messaging",
  "job": "Tell others whether you can be reached, and see it of them.",
- "summary": "Custom status, availability menu, status from the calendar, quiet hours, profile card and team board.",
+ "summary": "Custom status, menu, calendar, away by itself, quiet hours, profile card and team board.",
  "usefulness": 46,
  "aka": [
   "custom status",
@@ -23,7 +23,13 @@
   "quiet hours",
   "profile card",
   "status panel",
-  "in out board"
+  "in out board",
+  "idle status",
+  "auto away",
+  "automatic away",
+  "idle detection",
+  "away after inactivity",
+  "device idle status"
  ],
  "tags": [
   "presence",
@@ -31,7 +37,9 @@
   "team",
   "notifications",
   "calendar",
-  "profile"
+  "profile",
+  "idle",
+  "away"
  ],
  "decide": [
   {
@@ -63,6 +71,11 @@
    "if": "People need somebody who can answer now, whoever it is",
    "use": "team-status-board",
    "because": "It sorts the team by when they are free."
+  },
+  {
+   "if": "People leave their desk without saying so",
+   "use": "away-by-itself",
+   "because": "It notices by itself, and it is undone by the first move."
   }
  ],
  "compare": {
@@ -115,6 +128,13 @@
     "At the end of the day",
     "Medium: needs calendar or habit",
     "Team page, screen on the wall"
+   ],
+   "away-by-itself": [
+    "Not at the desk now",
+    "None after setting up",
+    "At the first move",
+    "Medium: reading looks absent",
+    "Setting, shown everywhere"
    ]
   }
  },
@@ -130,7 +150,7 @@
  "pitfalls": [
   "A status without an end. People forget it, and after a week nobody believes any of them.",
   "Colour alone. Green, red and orange dots look the same to many people: use different shapes and say it in words.",
-  "Showing Away after a few minutes without a mouse. It reads as absent when somebody is reading. Say Available when a message will be noticed.",
+  "Showing Away after two or three minutes without a mouse. It reads as absent when somebody is reading. Wait ten, count calls and videos as being there, and let people turn it off.",
   "The name of a private event in the status.",
   "A status only on the profile. It has to stand where somebody is about to write.",
   "Do not disturb without a way through for real emergencies. People then phone.",
@@ -195,6 +215,22 @@
    "url": "https://preline.co/blocks/application-pages/profile-cards-and-status-panels/",
    "publisher": "Preline",
    "howUsed": "Card with state, choice of status and contact actions. Basis for the profile card.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "User presence in Teams",
+   "url": "https://learn.microsoft.com/en-us/microsoftteams/presence-admins",
+   "publisher": "Microsoft",
+   "howUsed": "Away by itself when nothing happens for a few minutes or the computer is locked, on a phone when the app is in the background; the latest device decides.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Idle Detection API",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Idle_Detection_API",
+   "publisher": "MDN",
+   "howUsed": "What a web page can know: active, idle and locked, after permission, in few browsers.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -447,15 +483,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "availability-status/away-by-itself",
+     "as": "alternative"
+    },
+    {
      "ref": "availability-status/status-from-calendar",
      "as": "alternative"
     },
     {
      "ref": "call-centre/agent-status-menu",
-     "as": "alternative"
-    },
-    {
-     "ref": "visibility-settings/hide-me-for-a-while",
      "as": "alternative"
     }
    ],
@@ -596,6 +632,122 @@
    "previewPhone": "web/messaging/availability-status/previews/profile-card-phone.jpg"
   },
   {
+   "id": "away-by-itself",
+   "name": "Away by itself after some minutes",
+   "usefulness": 43,
+   "idea": "Press nothing for ten minutes and others see Away. Move, and you are Available again. Choose the time or turn it off.",
+   "bestFor": "Chat and call tools used at a desk, and help desks that hand work to whoever is there.",
+   "avoidWhen": "People read, draw or stand at a machine for long: they are there, and look absent.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody has to remember anything",
+     "Right within minutes when somebody leaves the desk",
+     "Back at the first move"
+    ],
+    "costs": [
+     "Says that you are away, not why or until when",
+     "Can feel like being watched, so it needs an off switch"
+    ]
+   },
+   "seenIn": [
+    "Slack (after 30 minutes at a desk)",
+    "Microsoft Teams (after a few minutes, or when the computer is locked)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Switch: Show me as away when I am not here, with what off means",
+     "After nothing was pressed for: 5, 10, 15 or 30 minutes, 1 hour",
+     "Switch: at once when I lock the screen",
+     "Switch: not while I am in a call, or a video plays",
+     "What others see: the picture with its mark, and the word",
+     "For the person only: how long nothing was pressed, and when Away begins"
+    ],
+    "flow": [
+     "Stop pressing. Nothing changes at first",
+     "After the chosen time the mark turns into a clock and the word into Away",
+     "Come back and press or move anything: Available at once",
+     "The person reads once for how long they were shown as away",
+     "Turn the switch off: others see Available, and the other settings go"
+    ],
+    "behaviour": [
+     "Counts keys, pointer, touch and scrolling, on every device. The most recent device decides",
+     "A small jolt of the mouse, under 6 px, does not count",
+     "Only Available turns into Away. Busy, Do not disturb and a status set by hand stay",
+     "A call, a meeting or a playing video counts as being there",
+     "Messages and sounds are not held back by Away. Pick quiet hours for that",
+     "Others see Away, never since when",
+     "What was pressed is not looked at or kept, only that something was",
+     "In a browser: the Idle Detection API sees the whole computer, but asks for permission and works in few browsers. Without it, count in your own page and say Away only when every tab is still",
+     "On a phone, away is when the app is left"
+    ],
+    "states": [
+     "Available, with the count running",
+     "Away",
+     "Busy stays Busy",
+     "In a call: nothing is counted",
+     "Never shown: switched off"
+    ],
+    "keyboard": [
+     "Any key counts as being there",
+     "The settings are ordinary switches and one select"
+    ],
+    "phone": "What others see comes first, the settings under it. No minutes to choose for the phone itself: leaving the app is enough.",
+    "a11y": [
+     "The mark has a shape as well as a colour, and the word stands beside it",
+     "The change of the word is read out, the count is not",
+     "Somebody who works with speech or a switch must count as there: listen for focus and input too"
+    ],
+    "copy": [
+     "“After nothing was pressed for 10 minutes”, not “Idle timeout”",
+     "“Others never see that you left”",
+     "“Away”, never “Inactive” or “Last seen 10:42”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Away when the app is in the background for a while"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "A setting of the app, which also knows about the locked screen"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Off the wrist counts as away, if the person allows it"
+    }
+   ],
+   "alternatives": [
+    "status-from-calendar",
+    "availability-menu",
+    "quiet-hours"
+   ],
+   "states": [
+    "default",
+    "away",
+    "busy-stays",
+    "in-a-call",
+    "never-shown"
+   ],
+   "height": 640,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/messaging/availability-status/away-by-itself.html",
+   "preview": "web/messaging/availability-status/previews/away-by-itself.jpg",
+   "previewSize": [
+    980,
+    454
+   ],
+   "previewPhone": "web/messaging/availability-status/previews/away-by-itself-phone.jpg"
+  },
+  {
    "id": "status-from-calendar",
    "name": "Status from the calendar",
    "usefulness": 41,
@@ -700,7 +852,12 @@
     "projects",
     "hr"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "availability-status/away-by-itself",
+     "as": "alternative"
+    }
+   ],
    "path": "web/messaging/availability-status/status-from-calendar.html",
    "preview": "web/messaging/availability-status/previews/status-from-calendar.jpg",
    "previewSize": [
@@ -819,7 +976,12 @@
     "projects",
     "support"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "availability-status/away-by-itself",
+     "as": "alternative"
+    }
+   ],
    "path": "web/messaging/availability-status/quiet-hours.html",
    "preview": "web/messaging/availability-status/previews/quiet-hours.jpg",
    "previewSize": [

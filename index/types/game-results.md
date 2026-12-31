@@ -4,7 +4,7 @@
 See how you are doing in a game and what you have won, then play on or stop.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 28 of 100, which is how likely a normal product needs this. Also called: results screen, level complete, victory screen, you win, you lose, match summary, round result, post-match report, after action report, game over, you died, run summary, death recap, points counter, high score, trophy pop, achievement unlocked, loot screen.
+8 options, most useful first. Usefulness 28 of 100, which is how likely a normal product needs this. Also called: results screen, level complete, victory screen, you win, you lose, match summary, round result, post-match report, after action report, game over, you died, run summary, death recap, points counter, high score, trophy pop, achievement unlocked, loot screen, respawn screen, death screen, kill cam, spawn point selection, deploy screen, back in the match.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people or teams played against each other: **Match result with scoreboard** (`match-result`). Your place comes first, then everybody else, then the next match.
 - If a try lasts under a minute and fails often: **Instant retry** (`instant-retry`). The same press that failed starts again, so the anger has no time to grow.
 - If playing also fills a level bar or opens new things: **Rewards in steps** (`rewards-in-steps`). One reward at a time is noticed; five on one screen are not.
+- If you fall, but the match goes on and you come back in a few seconds: **Respawn screen with a choice of place** (`back-in-after-a-fall`). The wait becomes a choice of where to return, and you see what got you.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Game over with run summary | Game over and why | Yes | One | Yes, one tip | Path in two rows |
 | Match result with scoreboard | Your place | Yes | One, others must agree | Seconds behind the next | Table below, buttons fixed |
 | Instant retry | The score | For a third of a second | The same press | Only the best | Tap anywhere |
+| Respawn screen with a choice of place | Seconds until you return | No, others play on | One, also in advance | One line on what got you | Two places per row, button fixed |
 | Rewards in steps | One reward | Yes | Two to four, or Skip | No | One reward per screen |
 
 ## Options
@@ -61,7 +63,12 @@ Your place or Victory in huge letters, everybody else in a table, and Play again
 You fail, the score stays for a moment, and the same press starts again at once. Best for: Tries of a few seconds to a minute that fail often: runners, jumpers, reaction games. Avoid when: The run was long or something was lost for good.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/instant-retry.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/instant-retry.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/instant-retry-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/instant-retry.html)
 
-### 7. Rewards in steps (`rewards-in-steps`)
+### 7. Respawn screen with a choice of place (`back-in-after-a-fall`)
+
+Says who got you, counts down, and lets you choose on a map where you come back. Best for: Team and arena games where the match goes on without you for 3 to 20 seconds, with more than one place to return to. Avoid when: You play alone and a fall ends the try: start again at once (instant retry) or show the run (game over).
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/back-in-after-a-fall.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/back-in-after-a-fall.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/back-in-after-a-fall-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/back-in-after-a-fall.html)
+
+### 8. Rewards in steps (`rewards-in-steps`)
 
 One reward per screen: stars, then the level bar, then the new thing, then all of it. Best for: Games and learning apps where every round also fills a bar or opens something. Avoid when: Rounds are short, or there is usually just one reward.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/rewards-in-steps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/rewards-in-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/rewards-in-steps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/rewards-in-steps.html)
@@ -76,6 +83,7 @@ One reward per screen: stars, then the level bar, then the new thing, then all o
 - Red Defeat screens that show nothing but the loss
 - Toasts over the score, over the enemy, or in the middle of a fight
 - Only a sound or only a colour for a new best
+- A respawn that drops you in front of the same foe: give a choice of place and a few seconds in which nobody can hurt you
 
 ## Often used with it
 

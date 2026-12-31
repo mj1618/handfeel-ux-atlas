@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rent or buy: the year where it turns</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .wrap { max-width: 1040px; margin-inline: auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); }
+  .in { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-5); margin-top: var(--sp-5); align-items: start; }
+  .more { margin-top: var(--sp-3); } .more .in { margin-top: var(--sp-3); padding-top: var(--sp-4); border-top: 1px solid var(--line); } .more > .ui-btn { margin-left: -10px; }
+  .say { margin-top: var(--sp-6); } .say b { display: block; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; font-weight: var(--fw-strong); text-wrap: balance; } .say span { display: block; margin-top: 4px; color: var(--text-muted); text-wrap: pretty; } .is-old .say b, .is-old .at dd { color: var(--text-muted); }
+  .see { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-5) var(--sp-8); margin-top: var(--sp-5); align-items: start; }
+  .plot { min-width: 0; } .plot svg { display: block; width: 100%; height: 320px; touch-action: pan-y; cursor: crosshair; } .plot text.nm { font: 600 13px var(--font-ui); } .plot .rent { stroke-dasharray: 7 4; } .plot .turn { stroke: var(--text); stroke-width: 1; stroke-dasharray: 3 3; } .plot .pick { stroke: var(--text-muted); stroke-width: 1; } .plot .flag { fill: var(--text); } .plot .flagt { fill: var(--surface); font: 600 13px var(--font-ui); text-anchor: middle; } .plot .ring { fill: var(--surface); stroke: var(--text); stroke-width: 2.5; }
+  .stay { margin: var(--sp-2) 6px 0 52px; } .stay .ui-label { margin-bottom: 2px; } .stay .ui-range { width: 100%; }
+  .at { padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); font-variant-numeric: tabular-nums; } .at h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .at dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px var(--sp-3); margin-top: var(--sp-3); } .at dd { text-align: right; } .at .win { font-weight: var(--fw-strong); } .at .dif { grid-column: 1 / -1; text-align: left; padding-top: var(--sp-3); border-top: 1px solid var(--line); } .at p { margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .at p b { color: var(--text); }
+  .old { margin-top: var(--sp-4); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .note { margin-top: var(--sp-6); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); max-width: 90ch; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .in { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-3); } .see { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .plot svg { height: 240px; } .say b { font-size: var(--fs-20); line-height: 28px; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="wrap">
+  <h1>Rent or buy?</h1>
+  <form class="in" id="in" novalidate></form>
+  <div class="more"><button class="ui-btn ui-btn--ghost ui-btn--fold" type="button" aria-expanded="false" aria-controls="moreb" id="moret"><i data-ui-icon="chevron-down sm"></i><span>What we assume</span></button><div class="in" id="moreb" hidden></div></div>
+  <p class="old" id="old" hidden>Still for your earlier figures</p>
+  <p class="say" id="say"></p>
+  <section class="see"><div class="plot"><svg id="svg" role="img"></svg><div class="stay"><label class="ui-label" for="pick">How long will you stay? <span class="ui-label__hint" id="yrs"></span></label><input class="ui-range" type="range" id="pick" min="1" max="20" step="1"></div></div>
+    <aside class="at" id="at"></aside></section>
+  <p class="note">Cost so far means everything paid until then, less what you would have left: after a sale and paying back the loan if you buy, or the interest on your savings if you rent. All fees and rates here are invented. Example data, not financial advice.</p>
+</main>
+<script>
+/* The same home, loan and rules in every option of this type. An invented lender. */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], by = (id) => document.getElementById(id);
+const US = { price: 680000, deposit: 120000, rate: 6.1, years: 30, council: 2100, cover: 1680 };
+const LEAST = 0.05, FREE = 0.2; // the smallest deposit we lend on, and the deposit from which there is no loan insurance
+const dollars = (n) => (Math.round(n) < 0 ? '\u2212' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-AU');
+const plain = (n) => Math.round(n).toLocaleString('en-AU');
+const part = (n) => `${+(n * 100).toFixed(1)}%`;
+const rateText = (n) => `${n.toFixed(2)}%`;
+const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+/* 680000, $680,000, 680k and 1.2m are all read. Anything else is no number. */
+const readMoney = (t) => { const m = /^(\d*\.?\d+)(k|m)?$/.exec(String(t).toLowerCase().replace(/[$,\s]/g, '')); return m ? m[1] * ({ k: 1e3, m: 1e6 }[m[2]] || 1) : NaN; };
+const readRate = (t) => { const s = String(t).replace(/[%\s]/g, '').replace(',', '.'); return /^\d*\.?\d+$/.test(s) ? +s : NaN; };
+const insuranceShare = (d) => (d >= FREE ? 0 : d >= 0.15 ? 0.01 : d >= 0.1 ? 0.018 : 0.03);
+const repayment = (loan, rate, years) => { const n = years * 12, r = rate / 1200; return r ? (loan * r) / (1 - (1 + r) ** -n) : loan / n; };
+function work(f) {
+  const base = Math.max(0, f.price - f.deposit), share = f.deposit / f.price, fee = Math.round(base * insuranceShare(share)), loan = base + fee;
+  const pay = repayment(loan, f.rate, f.years), council = (f.council || 0) / 12, cover = (f.cover || 0) / 12;
+  return { base, share, fee, loan, pay, council, cover, total: pay + council + cover, interest: pay * f.years * 12 - loan };
+}
+/* The first payment is in January 2027. */
+const monthAt = (n, short) => { const m = ui.date.MONTHS[(n - 1) % 12]; return `${short ? m.slice(0, 3) : m} ${2027 + Math.floor((n - 1) / 12)}`; };
+function faults(f) {
+  const e = {};
+  if (!(f.price >= 50000)) e.price = Number.isNaN(f.price) ? 'Enter the price of the home, such as 680,000' : 'Enter the whole price, such as 680,000';
+  else if (f.price > 10e6) e.price = 'We lend on homes up to $10,000,000';
+  if (Number.isNaN(f.deposit)) e.deposit = 'Enter your deposit, such as 120,000';
+  else if (!e.price && f.deposit >= f.price) e.deposit = 'This pays for the whole home, so you need no loan';
+  else if (!e.price && f.deposit < f.price * LEAST) e.deposit = `We lend from a deposit of 5%, which is ${dollars(f.price * LEAST)} here`;
+  if (!(f.rate > 0 && f.rate <= 20)) e.rate = 'Enter a rate between 0.1 and 20, such as 6.10';
+  for (const k of ['council', 'cover']) if (k in f && Number.isNaN(f[k])) e[k] = 'Enter an amount, or 0';
+  return e;
+}
+/* Shows or clears the message under a field without drawing the field again. */
+function mark(input, msg) {
+  const box = input.closest('.ui-field'), p = $('.ui-error', box);
+  p.hidden = !msg; if (msg) $('span', p).textContent = msg;
+  msg ? input.setAttribute('aria-invalid', 'true') : input.removeAttribute('aria-invalid');
+}
+let sayAt; const sayLater = (t) => { clearTimeout(sayAt); sayAt = setTimeout(() => ui.say(t), 900); };
+document.addEventListener('click', (e) => { const i = e.target; if (i.matches?.('.ui-input--num')) setTimeout(() => { if (i === document.activeElement && i.value && i.selectionStart === 0 && i.selectionEnd === 0) i.select(); }); });
+
+/* ---------- This option ---------- */
+const TOP = [['rent', 'Rent a month', '$'], ['price', 'Home price', '$'], ['deposit', 'Deposit', '$'], ['rate', 'Interest rate', '%']];
+const MORE = [['up', 'Rent goes up a year', '%'], ['grow', 'Home value goes up a year', '%'], ['save', 'Interest on savings', '%'], ['buyCost', 'Cost of buying', '$'], ['keep', 'Repairs a year', '$'], ['sellCost', 'Cost of selling', '%']];
+const start = () => ({ rent: 2900, price: US.price, deposit: US.deposit, rate: US.rate, up: 3.5, grow: 3, save: 4, buyCost: 28000, keep: 5400, sellCost: 2.5 });
+const YEARS = 20; let f = start(), good = start(), settled = start(), stay = 5, R;
+/* Both people put the same money aside each month. What the renter does not spend on a home stays in savings and earns interest. */
+function run(o) {
+  const w = work({ price: o.price, deposit: o.deposit, rate: o.rate, years: 30 }), r = o.rate / 1200, s = o.save / 1200, own = w.pay + (US.council + US.cover + o.keep) / 12;
+  let owed = w.loan, pot = o.deposit + o.buyCost, put = pot, rented = 0, out = pot, value = o.price; const ys = [{ rent: 0, buy: o.buyCost + w.fee + o.price * o.sellCost / 100 }];
+  for (let m = 1; m <= YEARS * 12; m++) {
+    const rent = o.rent * (1 + o.up / 100) ** Math.floor((m - 1) / 12); owed = Math.max(0, owed * (1 + r) - w.pay); value *= (1 + o.grow / 100) ** (1 / 12); pot = pot * (1 + s) + own - rent; put += own - rent; rented += rent; out += own;
+    if (m % 12 === 0) ys.push({ rent: rented - (pot - put), buy: out - (value * (1 - o.sellCost / 100) - owed) });
+  }
+  let turn = null; for (let y = 1; y <= YEARS; y++) if (ys[y].buy < ys[y].rent) { if (turn === null) turn = y; } else turn = null; // the year from which buying stays cheaper
+  let x = null; if (turn) { const a = ys[turn - 1], b = ys[turn], da = a.buy - a.rent, db = b.buy - b.rent; x = turn - 1 + (da > 0 ? da / (da - db) : 0); }
+  return { ys, turn, x, own };
+}
+/* The rent at which both cost the same after so many years */
+function even(o, y) { let lo = 0, hi = 60000; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2, p = run({ ...o, rent: m }).ys[y]; p.rent < p.buy ? lo = m : hi = m; } return Math.round(lo / 10) * 10; }
+const EX = { rent: '2,900', price: '680,000', deposit: '120,000', buyCost: '28,000', keep: '5,400' };
+function problems() {
+  const e = {}, b = faults({ price: f.price, deposit: f.deposit, rate: f.rate }); Object.assign(e, b);
+  if (!(f.rent >= 100)) e.rent = `Enter the rent, such as ${EX.rent}`; else if (f.rent > 50000) e.rent = 'Enter the rent for one month';
+  for (const k of ['up', 'grow', 'save', 'sellCost']) if (!(f[k] >= 0 && f[k] <= 15)) e[k] = 'Enter a figure from 0 to 15'; for (const k of ['buyCost', 'keep']) if (!(f[k] >= 0)) e[k] = 'Enter an amount, or 0'; return e;
+}
+const field = ([k, t, u]) => `<div class="ui-field"><label class="ui-label" for="${k}">${t}</label><div class="ui-control">${u === '$' ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input ui-input--num" id="${k}" inputmode="decimal" autocomplete="off" aria-describedby="e-${k}">${u === '%' ? '<span class="ui-control__affix">%</span>' : ''}</div><p class="ui-error" id="e-${k}" hidden>${ui.icon('alert', 'sm')}<span></span></p></div>`;
+by('in').innerHTML = TOP.map(field).join(''); by('moreb').innerHTML = MORE.map(field).join('');
+const ALL = [...TOP, ...MORE], text = (k, u, v) => (Number.isNaN(v) ? '' : u === '$' ? plain(v) : k === 'rate' ? v.toFixed(2) : String(v));
+const kilo = (v) => (Math.abs(v) >= 1e6 ? `$${+(v / 1e6).toFixed(2)}m` : v ? `${v < 0 ? '\u2212' : ''}$${Math.abs(v) / 1000}k` : '0');
+function draw(typed) {
+  const bad = problems(), old = Object.keys(bad).length > 0; for (const [k] of ALL) if (typed !== k || !bad[k]) mark(by(k), bad[k] || '');
+  good = old ? { ...settled } : { ...f }; if (!old && !typed) settled = { ...f }; by('old').hidden = !old; by('wrap').classList.toggle('is-old', old);
+  R = run(good); answer(); chart(); point();
+}
+function answer() {
+  const last = R.ys[YEARS], t = R.turn; let a, b;
+  if (!t) { a = `Renting costs less for all ${YEARS} years`; b = `Even after ${YEARS} years buying costs ${dollars(last.buy - last.rent)} more, with these figures.`; }
+  else if (t === 1) { a = 'Buying costs less from the first year'; b = 'The rent is so high that it makes up for the cost of buying within a year.'; }
+  else { a = `Buying costs less if you stay ${t} years or longer`; b = `Move out before that, and renting is cheaper: the ${dollars(good.buyCost)} it costs to buy, and the sale, have not paid off yet.`; }
+  const h = `<b>${a}</b><span>${b}</span>`; if (by('say').innerHTML !== h) by('say').innerHTML = h; return a;
+}
+const X0 = 52, T = 34; let W, H, xOf, yOf, yBottom;
+function chart() {
+  const svg = by('svg'); W = svg.clientWidth || 680; H = svg.clientHeight || 320; yBottom = H - 24; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const v = R.ys.flatMap((y) => [y.rent, y.buy]), hiV = Math.max(...v), loV = Math.min(0, ...v), raw = (hiV - loV) / 5, p = 10 ** Math.floor(Math.log10(raw)), st = [1, 2, 2.5, 5, 10].map((k) => k * p).find((k) => k >= raw), lo = Math.floor(loV / st) * st, hi = Math.ceil(hiV / st) * st;
+  xOf = (y) => X0 + (W - X0 - 14) * y / YEARS; yOf = (n) => yBottom - (yBottom - T) * (n - lo) / (hi - lo); const g = [];
+  for (let n = lo; n <= hi + 1; n += st) g.push(`<line class="${Math.abs(n) < 1 ? 'ui-chart__base' : 'ui-chart__grid'}" x1="${X0}" x2="${W - 14}" y1="${yOf(n)}" y2="${yOf(n)}"/><text class="ui-chart__tick" x="${X0 - 8}" y="${yOf(n) + 4}" text-anchor="end">${kilo(Math.round(n))}</text>`);
+  for (let y = 0; y <= YEARS; y += 5) g.push(`<text class="ui-chart__tick" x="${xOf(y)}" y="${H - 6}" text-anchor="${y === YEARS ? 'end' : 'middle'}">${y ? (y === YEARS && W > 500 ? `${y} years` : y) : 'Now'}</text>`);
+  const line = (k) => R.ys.map((y, i) => `${i ? 'L' : 'M'}${xOf(i).toFixed(1)} ${yOf(y[k]).toFixed(1)}`).join('');
+  g.push(`<path class="ui-chart__line ui-s1" style="stroke-width:3" d="${line('buy')}"/><path class="ui-chart__line ui-s2 rent" style="stroke-width:3" d="${line('rent')}"/>`);
+  /* The names stand where the lines are furthest apart: one above the upper line, one below the lower, or above it when the axis is close. */
+  let at = 3; for (let y = 3; y <= YEARS - 2; y++) if (Math.abs(R.ys[y].rent - R.ys[y].buy) > Math.abs(R.ys[at].rent - R.ys[at].buy)) at = y;
+  const hi2 = R.ys[at].rent > R.ys[at].buy ? 'rent' : 'buy', lo2 = hi2 === 'rent' ? 'buy' : 'rent', nm = { rent: 'Rent', buy: 'Buy' }, yl = yOf(R.ys[at][lo2]);
+  g.push(`<text class="nm ui-chart__label" x="${xOf(at) - 10}" y="${yOf(R.ys[at][hi2]) - 10}" text-anchor="end">${nm[hi2]}</text><text class="nm ui-chart__label" x="${xOf(at)}" y="${yl + 26 < yBottom ? yl + 22 : yl - 10}" text-anchor="middle">${nm[lo2]}</text>`);
+  g.push('<g id="now"></g>');
+  if (R.turn > 1) { const x = xOf(R.x), i = Math.floor(R.x), k = R.x - i, y = yOf(R.ys[i].buy + (R.ys[Math.min(YEARS, i + 1)].buy - R.ys[i].buy) * k), w = 76, fx = Math.min(W - 14 - w / 2, Math.max(X0 + w / 2, x)); g.push(`<line class="turn" x1="${x}" x2="${x}" y1="26" y2="${yBottom}"/><circle class="ring" cx="${x}" cy="${y}" r="6"/><rect class="flag" x="${fx - w / 2}" y="2" width="${w}" height="24" rx="6"/><text class="flagt" x="${fx}" y="19">Year ${R.turn}</text>`); }
+  svg.innerHTML = g.join(''); svg.setAttribute('aria-label', `Cost of renting and buying over ${YEARS} years. ${answer()}`);
+}
+function point() {
+  const y = R.ys[stay], d = y.buy - y.rent, n = by('now'); n.innerHTML = `<line class="pick" x1="${xOf(stay)}" x2="${xOf(stay)}" y1="${T}" y2="${yBottom}"/><circle class="ui-chart__dot ui-s1" cx="${xOf(stay)}" cy="${yOf(y.buy)}" r="5"/><circle class="ui-chart__dot ui-s2" cx="${xOf(stay)}" cy="${yOf(y.rent)}" r="5"/>`;
+  const p = by('pick'); if (+p.value !== stay) p.value = stay; p.setAttribute('aria-valuetext', `${count(stay, 'year')}: ${d > 0 ? 'renting' : 'buying'} is ${dollars(Math.abs(d))} cheaper`); by('yrs').textContent = count(stay, 'year');
+  const e = even(good, stay);
+  by('at').innerHTML = `<h2>If you stay ${count(stay, 'year')}</h2><dl><dt${d > 0 ? ' class="win"' : ''}>Renting costs</dt><dd${d > 0 ? ' class="win"' : ''}>${dollars(y.rent)}</dd><dt${d <= 0 ? ' class="win"' : ''}>Buying costs</dt><dd${d <= 0 ? ' class="win"' : ''}>${dollars(y.buy)}</dd><dd class="dif">${d > 0 ? 'Renting' : 'Buying'} is <b>${dollars(Math.abs(d))}</b> cheaper</dd></dl><p>Both cost the same at a rent of <b>${dollars(e)}</b> a month. ${e > good.rent ? 'Yours is below that.' : 'Yours is above that.'}</p>`;
+}
+const tell = () => { if (!Object.keys(problems()).length) sayLater(answer()); };
+for (const [k, , u] of ALL) {
+  by(k).addEventListener('input', () => { f[k] = (u === '$' ? readMoney : readRate)(by(k).value); draw(k); tell(); });
+  by(k).addEventListener('change', () => { if (!Number.isNaN(f[k])) { const t = text(k, u, f[k]); if (t !== by(k).value) ui.write(by(k), t); } draw(); });
+}
+by('in').addEventListener('submit', (e) => e.preventDefault());
+const fold = (open) => { by('moreb').hidden = !open; by('moret').setAttribute('aria-expanded', open); }; by('moret').onclick = () => fold(by('moreb').hidden);
+by('pick').addEventListener('input', (e) => { stay = +e.target.value; point(); });
+const near = (e) => { const b = by('svg').getBoundingClientRect(); stay = Math.min(YEARS, Math.max(1, Math.round((e.clientX - b.left - X0) / (W - X0 - 14) * YEARS))); by('pick').value = stay; by('pick').dispatchEvent(new Event('input', { bubbles: true })); };
+by('svg').addEventListener('pointerdown', near); by('svg').addEventListener('pointermove', (e) => { if (e.buttons) near(e); });
+let wide = innerWidth; addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; chart(); point(); } });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; f = start(); stay = 5; if (s === 'long-stay') stay = 15; if (s === 'never') f.rent = 1500; if (s === 'at-once') f.rent = 7600; if (s === 'wrong-figure') f.price = NaN; good = settled = s === 'wrong-figure' ? start() : { ...f };
+  for (const [k, , u] of ALL) by(k).value = text(k, u, f[k]); by('pick').value = stay; fold(s === 'assumptions'); draw();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily goal and reminder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; } [hidden] { display: none !important; }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); } .top b { flex: 1; min-width: 0; }
+  .duo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); min-height: calc(100dvh - 57px); }
+  .you { justify-self: end; width: 100%; max-width: 560px; padding: var(--sp-8); display: grid; align-content: start; gap: var(--sp-6); }
+  h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; text-wrap: balance; } h1:focus { outline: 0; } .lead { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; } .step { color: var(--text-muted); font-size: var(--fs-13); margin-bottom: 4px; } .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .opts { display: grid; gap: 8px; } .opts .ui-choice--card { align-items: center; gap: 12px; padding: 12px 14px; } .opts .ui-choice--card .ui-choice__text { flex: 1; } .opts b { font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .opts .end { margin-left: auto; color: var(--text-muted); white-space: nowrap; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  #days { display: grid; grid-template-columns: repeat(7, minmax(0, 44px)); gap: 6px; } .days { border: 0; min-width: 0; margin: 0; padding: 0; } .days legend { padding: 0; margin-bottom: 8px; font-weight: var(--fw-medium); } .days button { width: 100%; height: auto; min-height: 0; aspect-ratio: 1; padding: 0; border-radius: 50%; } 
+  .see { background: var(--bg); border-left: 1px solid var(--line); padding: var(--sp-8); min-width: 0; } .see > div { max-width: 400px; display: grid; gap: 16px; }
+  .cap { color: var(--text-muted); font-size: var(--fs-13); }
+  .card { border: 1px solid var(--line); border-radius: calc(var(--r-lg) + 4px); background: var(--surface); padding: 20px; } .card h2 { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; }
+  .does { list-style: none; margin: 14px 0 0; padding: 0; } .does li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--line); } .does .ui-icon { flex: none; margin-top: 2px; color: var(--accent); } .does .not { color: var(--text-muted); } .does .not .ui-icon { color: var(--text-muted); } .does span { flex: 1; } .does .ui-num { flex: none; color: var(--text-muted); }
+  .ping { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 14px; border-radius: 16px; background: var(--surface-float); box-shadow: var(--shadow); } .ping .ui-avatar { width: 40px; height: 40px; } .ping header { display: flex; justify-content: space-between; gap: 8px; font-size: var(--fs-13); color: var(--text-muted); } .ping b { display: block; }
+  /* Stands in for the browser's own question, which no page can draw or change */
+  .ask { position: fixed; left: max(16px, calc(50vw - 540px)); top: 12px; z-index: 20; width: min(340px, calc(100vw - 32px)); padding: 16px; border: 1px solid var(--line-press); border-radius: 12px; background: var(--surface-float); box-shadow: var(--shadow); display: grid; gap: 12px; } .ask .ui-row { justify-content: flex-end; } .ask p { display: flex; gap: 10px; align-items: center; } .ask .ui-btn { border-radius: 99px; padding-inline: 18px; }
+  .shade { position: fixed; inset: 0; background: var(--scrim); z-index: 19; }
+  .sum { margin: 0; } .in .ui-row { gap: 8px; }
+  @media (max-width: 860px) { .top { padding: 8px 16px; } .duo { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; } .you { justify-self: stretch; max-width: none; padding: 20px 16px; gap: 18px; } .see { border-left: 0; border-top: 1px solid var(--line); padding: 20px 16px 32px; } .see > div { max-width: none; } .acts .ui-btn--primary { flex: 1 1 100%; } .acts .ui-btn { min-height: 48px; } }
+  @media (max-width: 640px) { .opts .ui-choice--card { padding: 10px 12px; } #days { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; max-width: 360px; } }
+</style>
+</head>
+<body>
+<header class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">O</span><b class="ui-truncate">Oakline Cleaning</b></header>
+<main class="duo">
+  <section class="you" id="v-goal"><div><p class="step">1 of 2</p><h1 tabindex="-1">How much office work a day?</h1><p class="lead">A little every day keeps invoices and replies from piling up. You can change it at any time.</p></div>
+    <div class="opts" role="radiogroup" aria-label="Minutes a day" id="goals"></div>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="next">Continue</button><button class="ui-btn ui-btn--ghost ui-btn--xl" type="button" id="skip">Not now</button></div></section>
+  <section class="you" id="v-time" hidden><div><p class="step">2 of 2</p><h1 tabindex="-1" id="t-h"></h1><p class="lead">We remind you once, at this time, and only on these days.</p></div>
+    <div class="opts" role="radiogroup" aria-label="Time of day" id="times"></div>
+    <div class="ui-field" id="own" hidden><label class="ui-label" for="at">Your time</label><div class="ui-combo" data-ui-time="15" id="atbox" style="max-width:200px"><div class="ui-control"><i data-ui-icon="clock"></i><input class="ui-input" id="at" data-value="8:00 pm"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div>
+    <fieldset class="days"><legend>On these days</legend><span id="days"></span></fieldset>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="remind"></button><button class="ui-btn ui-btn--ghost ui-btn--xl" type="button" id="none">No reminder</button><button class="ui-btn ui-btn--link" type="button" id="back">Back</button></div></section>
+  <section class="you in" id="v-in" hidden><div><h1 tabindex="-1" id="in-h"></h1><p class="lead" id="in-p"></p></div><div id="in-more"></div>
+    <dl class="ui-dl ui-dl--rows sum" id="sum"></dl><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="go"></button></div><p class="fine">Later you find this in Settings, under Daily goal.</p></section>
+  <aside class="see" aria-live="off"><div id="see"></div></aside>
+</main>
+<div class="shade" id="shade" hidden></div>
+<div class="ask" id="ask" role="alertdialog" aria-labelledby="ask-t" hidden><b id="ask-t">oakline.example wants to</b><p><i data-ui-icon="bell"></i>Show notifications</p><div class="ui-row"><button class="ui-btn" type="button" id="block">Block</button><button class="ui-btn" type="button" id="allow">Allow</button></div></div>
+<script>
+  const $ = (i) => document.getElementById(i), I = ui.icon, esc = ui.escape;
+  const GOALS = [[5, 'Light', 'Answer new messages'], [10, 'Regular', 'and send the day’s invoices'], [15, 'Steady', 'and remind late payers'], [30, 'Thorough', 'and plan next week']];
+  const TASKS = [['Answer 2 new messages', 5], ['Send 3 invoices from today', 5], ['Remind Hugh Pemberton, 6 days late', 5], ['Give next week’s jobs to the team', 15]];
+  const TIMES = [['7:30 am', 'Before the first job'], ['12:30 pm', 'At lunch'], ['5:00 pm', 'After the last job'], ['own', 'Another time']];
+  const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const me = { min: 10, time: '5:00 pm', own: '8:00 pm', days: [0, 1, 2, 3, 4], by: '' }; let view = 'goal';
+  const at = () => me.time === 'own' ? me.own : me.time;
+  const span = () => { const d = me.days, s = d.join(); if (d.length === 7) return 'Every day'; if (s === '0,1,2,3,4') return 'Monday to Friday'; const n = d.map((i) => DAYS[i]); return n.length < 2 ? n.join() : `${n.slice(0, -1).join(', ')} and ${n.at(-1)}`; };
+  const card = (name, v, on, b, s, end) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="${name}" value="${v}"${on ? ' checked' : ''}><span class="ui-choice__text"><b>${b}</b><span class="ui-small ui-muted">${s}</span></span>${end ? `<span class="end">${end}</span>` : ''}</label>`;
+  $('goals').innerHTML = GOALS.map(([m, n, s]) => card('g', m, m === me.min, `${m} minutes`, s[0].toUpperCase() + s.slice(1), n)).join('');
+  $('times').innerHTML = TIMES.map(([t, s]) => card('t', t, t === me.time, t === 'own' ? s : t, t === 'own' ? 'You choose it' : s)).join('');
+  $('days').innerHTML = DAYS.map((d, i) => `<button class="ui-btn ui-btn--toggle" type="button" data-d="${i}" aria-pressed="${me.days.includes(i)}" aria-label="${d}">${d.slice(0, 2)}</button>`).join('');
+  const next = () => { for (let i = 1; i < 9; i++) { const d = ui.date.addDays(ui.date.today(), i), k = (d.getDay() + 6) % 7; if (me.days.includes(k)) return `${i === 1 ? 'tomorrow, ' : ''}${DAYS[k]} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`; } };
+  function see() {
+    let left = me.min; const list = TASKS.map(([t, m]) => { const fits = left >= m; left -= m; return `<li class="${fits ? '' : 'not'}">${I(fits ? 'check' : 'minus', 'sm')}<span>${t}${fits ? '' : ', another day'}</span><span class="ui-num">${m} min</span></li>`; }).join('');
+    const ping = `<div class="ping"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">O</span><div><header><span>Oakline Cleaning</span><span class="ui-num">${esc(at())}</span></header><b>${me.min} minutes for the office</b><span>${me.min > 5 ? '2 messages and 3 invoices are waiting.' : '2 messages are waiting.'}</span></div></div>`;
+    $('see').innerHTML = view === 'goal' ? `<p class="cap">What fits into your day</p><div class="card"><h2>${me.min} minutes a day</h2><p class="ui-muted">${me.min * 5 < 60 ? `${me.min * 5} minutes` : `${String(me.min * 5 / 60).replace('.25', ' ¼').replace('.5', ' ½')} hours`} in a working week</p><ul class="does">${list}</ul></div><p class="cap" style="margin-top:8px">And one reminder, at a time you choose next</p>${ping}`
+      : me.by === 'none' || me.by === 'blocked' ? `<p class="cap">On your home page</p><div class="card"><h2>${me.min} minutes a day</h2><ul class="does">${list}</ul></div>` : `<p class="cap">${me.by === 'mail' ? 'The email you get' : 'The reminder you get'}</p>${ping}<p class="fine">It says what is waiting. Nothing waiting, no reminder.</p>`;
+  }
+  function show(v, focus) { view = v; for (const k of ['goal', 'time', 'in']) $(`v-${k}`).hidden = k !== v; if (v === 'time') { $('t-h').textContent = `When suits you for ${me.min} minutes?`; button(); } see(); if (focus) { const s = $(`v-${v}`); s.querySelector('h1').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle(s); } }
+  const button = () => { const no = !me.days.length; $('remind').textContent = no ? 'Choose a day' : `Remind me at ${at()}`; $('remind').disabled = no; };
+  function ask(on) { $('ask').hidden = $('shade').hidden = !on; if (on) { $('allow').focus(); ui.settle($('ask')); } }
+  function done(by, focus) { me.by = by; ask(false); const b = by === 'blocked', n = by === 'none';
+    $('in-h').textContent = b ? 'Your goal is saved, without a reminder' : `${me.min} minutes a day${n ? '' : `, at ${at()}`}`;
+    $('in-p').textContent = b ? 'Your browser does not let us send notifications.' : n ? 'Your goal is on the home page. Nothing is sent.' : `First ${by === 'mail' ? 'email' : 'reminder'} ${next()}.`;
+    $('in-more').innerHTML = b ? `<div class="ui-alert"><i data-ui-icon="bell-off"></i><div class="ui-alert__body"><p>To allow it later, press the sign beside the web address and switch on Notifications.</p></div></div><p style="margin-top:12px"><button class="ui-btn ui-btn--lg ui-btn--wrap" type="button" id="mail"><i data-ui-icon="mail"></i>Email me at ${esc(at())} instead</button></p>` : ''; $('in-more').hidden = !b;
+    const row = (k, v, to) => `<div><dt>${k}</dt><dd>${esc(v)}</dd><button class="ui-btn ui-btn--sm" type="button" data-to="${to}" aria-label="Change ${k.toLowerCase()}">Change</button></div>`;
+    $('sum').innerHTML = row('Goal', `${me.min} minutes a day`, 'goal') + row('Reminder', b || n ? 'Off' : `${at()}, ${span()}${by === 'mail' ? ', to karen@oakline.example' : ''}`, 'time'); $('go').textContent = `Start today’s ${me.min} minutes`; show('in', focus); }
+  $('goals').onchange = (e) => { me.min = +e.target.value; see(); };
+  $('times').onchange = (e) => { me.time = e.target.value; $('own').hidden = me.time !== 'own'; button(); see(); };
+  $('atbox').addEventListener('ui:change', (e) => { if (e.detail.bad || !$('at').value) return; me.own = $('at').value; button(); see(); });
+  $('days').onclick = (e) => { const b = e.target.closest('[data-d]'); if (!b) return; const d = +b.dataset.d, on = !me.days.includes(d); me.days = on ? [...me.days, d].sort() : me.days.filter((x) => x !== d); b.setAttribute('aria-pressed', on); button(); };
+  let seen = ''; // what the browser was told before: it asks only once
+  $('next').onclick = () => show('time', true); $('back').onclick = () => show('goal', true); $('skip').onclick = () => ui.toast('No goal set. You find it in Settings.');
+  $('remind').onclick = () => seen ? done(seen, true) : ask(true); $('none').onclick = () => done('none', true);
+  $('allow').onclick = () => { seen = 'push'; done('push', true); }; $('block').onclick = () => { seen = 'blocked'; done('blocked', true); };
+  $('ask').onkeydown = (e) => { if (e.key === 'Escape') { ask(false); $('remind').focus(); } if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === $('allow') ? $('block') : $('allow')).focus(); } };
+  $('v-in').onclick = (e) => { const t = e.target.closest('button'); if (!t) return; if (t.dataset.to) { me.by = ''; show(t.dataset.to, true); } if (t.id === 'mail') done('mail', true); if (t.id === 'go') ui.toast('The first message opens here.'); };
+  document.addEventListener('ui:state', () => { const s = ui.state; ask(false); me.by = ''; if (s === 'time' || s === 'browser-asks') show('time'); else if (s === 'reminder-on') done('push'); else if (s === 'blocked') { seen = 'blocked'; done('blocked'); } else if (s === 'no-reminder') done('none'); else show('goal'); if (s === 'browser-asks') setTimeout(() => ask(true)); });
+</script>
+</body>
+</html>

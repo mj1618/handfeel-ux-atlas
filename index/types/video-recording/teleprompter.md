@@ -3,7 +3,7 @@
 
 Your script rolls past at a speed you set while the camera records you.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Speakers who practised, a second person at the controls, and a glass teleprompter in front of a real camera.
@@ -82,3 +82,4 @@ Text 32 px to begin with, the full width. Record and roll fills the first row of
 - [Teleprompter that follows your voice](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording/teleprompter-that-follows-your-voice.md): The text moves when you speak and waits when you stop.
 - [Record scene by scene](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording/record-scene-by-scene.md): The script is cut into scenes; record each one, and repeat only the one that went wrong.
 - Alternative to [Webcam recorder](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording/webcam-recorder.md): Press Record, talk, and step back a few seconds when you slip.
+- Alternative to [Record beside another clip (duet)](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording/beside-another-clip.md): Another clip plays while you record, beside, above or behind you, in step from the first second.

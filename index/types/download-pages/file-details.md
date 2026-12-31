@@ -3,7 +3,7 @@
 
 A page for one document: cover, kind, size, pages and date, with a look inside before you take it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Guides, forms, reports, price lists, manuals, templates

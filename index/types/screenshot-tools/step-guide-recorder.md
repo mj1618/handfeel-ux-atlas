@@ -3,7 +3,7 @@
 
 Do the task once. Each press becomes a numbered step with a picture and a sentence.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Handing over a routine, training new people, answering the same question again.

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ready for surgery: what still holds the date</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } p, h1, h2, h3 { margin: 0; } [hidden] { display: none !important; } h1:focus { outline: 0; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 24px 32px 40px; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); } h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+.hd { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-bottom: 28px; } .hd > div:first-child { flex: 1 1 380px; min-width: 0; } .hd p { margin-top: 4px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px 48px; align-items: start; }
+.pts { list-style: none; margin: 8px 0 0; padding: 0; border-bottom: 1px solid var(--line); } .pts li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 12px; align-items: start; padding: 14px 0; border-top: 1px solid var(--line); }
+.pts .mk { display: grid; place-items: center; height: 22px; color: var(--good); } .pts .mk i { width: 16px; height: 16px; border: 2px solid var(--line-field); border-radius: 50%; } .is-stop .mk { color: var(--bad); }
+.pts b { display: block; font-weight: var(--fw-strong); line-height: 22px; } .pts p { line-height: 21px; overflow-wrap: anywhere; } .pts small { display: block; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .is-stop .st { color: var(--bad); font-weight: var(--fw-medium); }
+.pts h2 { margin: 0; } .grp { margin-top: 28px; } .grp:first-child { margin-top: 0; } .grp h2 span { font-weight: var(--fw-regular); color: var(--text-muted); }
+.plan { padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .plan ol { list-style: none; margin: 12px 0 0; padding: 0; } .plan li { position: relative; padding: 0 0 16px 22px; } .plan li::before { content: ""; position: absolute; left: 0; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); box-sizing: border-box; } .plan li::after { content: ""; position: absolute; left: 4px; top: 15px; bottom: -6px; width: 1px; background: var(--line-press); } .plan li:last-child::after { display: none; } .plan li:last-child::before { background: var(--accent); } .plan time { display: block; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .plan li b { font-weight: var(--fw-medium); }
+.plan .say { padding-top: 14px; border-top: 1px solid var(--line); display: grid; gap: 10px; } .meds { display: grid; gap: 16px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .wrap { padding: 16px 16px 32px; } h1 { font-size: var(--fs-20); } .hd .ui-btn { flex: 1 1 100%; } .pts li > .ui-btn { grid-column: 2; justify-self: start; margin-top: 10px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="hd"><div><h1 id="h" tabindex="-1" aria-live="polite"></h1><p class="ui-muted" id="s"></p></div><button class="ui-btn ui-btn--lg" id="mv">Move the date</button><button class="ui-btn ui-btn--lg ui-btn--primary" id="ok"></button></header>
+<div class="cols"><div id="pts"></div><aside class="plan" aria-labelledby="ph"><h2 id="ph">What Eleanor does</h2><ol id="plan"></ol><div class="say" id="say"></div></aside></div></main>
+<footer class="ui-muted" style="padding:0 16px 32px;text-align:center">Example data, not medical advice.</footer>
+<dialog class="ui-dialog" id="dl" aria-labelledby="dlt"><form id="df" novalidate style="display:contents"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dlt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="db"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="dg"></button></div></form></dialog>
+<script>
+const $ = id => document.getElementById(id), D = ui.date, esc = ui.escape, DN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const d0 = s => D.fromIso(s), back = (s, n) => D.addDays(d0(s), -n), day = d => `${DN[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`, short = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]}`;
+/* hours before coming in: 6 for food, 2 for water */
+const COME = 7, clock = h => `${h % 12 || 12}:00 ${h < 12 ? 'am' : 'pm'}`, DATES = ['2027-01-05', '2027-01-12', '2027-01-19'];
+const START = () => ({ date: DATES[0], told: true, sent: '22 December', conf: false, meds: [['Arthritis tablet', 7], ['Blood thinner', 3], ['Blood pressure tablet', 0]],
+  p: { fit: { ok: 1, t: 'Fit, with a plan', n: 'Sleep apnoea: she brings her own breathing mask', w: 'Dr Samir Haddad, anaesthetist, 22 December' }, test: { ok: 0, t: 'Second blood test is not back', n: 'The first one showed too little iron. Taken again this morning.', w: 'Priya Raghunathan, nurse' }, cons: { ok: 0, t: 'Not signed', n: 'Talked about on 22 December, she wanted time to think', w: 'Dr Lena Vogt, surgeon' }, home: { ok: 1, t: 'Her daughter Fiona drives her and stays the first night', n: '', w: 'Told on the phone, 22 December' } } });
+let S, dlg;
+const last = n => day(back(S.date, n)), told = () => S.told ? `She has this in writing, sent ${S.sent}` : 'The dates are new. Send her the plan again.';
+const pts = () => { const stop = S.meds.filter(m => m[1]); return [['fit', 'Fit for surgery', S.p.fit, 'Change'], ['test', 'Test results', S.p.test, S.p.test.ok ? 'Change' : 'Enter result'], ['cons', 'Consent', S.p.cons, S.p.cons.ok ? 'See form' : 'Open form'],
+  ['med', 'Medicines to stop', { ok: S.told ? 1 : 0, t: stop.length ? stop.map(m => `${m[0]}: last one ${last(m[1])}`).join('. ') : 'None', n: '', w: told() }, 'Change'],
+  ['fast', 'Eating and drinking', { ok: S.told ? 1 : 0, t: `Nothing to eat from ${clock(COME - 6)}, water until ${clock(COME - 2)}`, n: '', w: S.told ? 'Counted back from 7:00 am, when she comes in' : told() }, ''],
+  ['home', 'Going home', S.p.home, '']]; };
+const row = ([k, t, x, b]) => `<li data-k="${k}" class="${x.ok < 0 ? 'is-stop' : ''}"><span class="mk">${x.ok > 0 ? ui.icon('check') : x.ok < 0 ? ui.icon('x') : '<i></i>'}</span><div><b>${t}<span class="ui-sr">: ${x.ok > 0 ? 'ready' : x.ok < 0 ? 'not ready' : 'open'}</span></b><p class="st">${esc(x.t)}</p>${x.n ? `<p>${esc(x.n)}</p>` : ''}<small>${esc(x.w)}</small></div>${b && !S.conf ? `<button class="ui-btn ui-btn--sm" data-do="${k}" aria-label="${b}: ${t}">${b}</button>` : ''}</li>`;
+function draw() { const l = pts(), o = l.filter(p => p[2].ok <= 0), n = o.length, sd = short(d0(S.date));
+  $('h').textContent = S.conf ? `Eleanor’s surgery is confirmed for ${sd}` : n ? `${n} ${n === 1 ? 'thing holds' : 'things hold'} Eleanor’s surgery on ${sd}` : `Eleanor is ready for ${sd}`;
+  $('s').textContent = `Eleanor Fairbairn, 67. New right hip, ${day(d0(S.date))}, 8:30 am, Dr Lena Vogt.${n ? ` The place is kept until ${last(5)}.` : ''}`;
+  $('ok').hidden = !!n || S.conf; $('ok').textContent = `Confirm ${sd}`; $('mv').textContent = S.conf ? 'Reopen' : 'Move the date';
+  $('pts').innerHTML = (n ? `<section class="grp"><h2>Still open <span>${n}</span></h2><ul class="pts">${o.map(row).join('')}</ul></section>` : '') + `<section class="grp"><h2>Ready <span>${l.length - n}</span></h2><ul class="pts">${l.filter(p => p[2].ok > 0).map(row).join('')}</ul></section>`;
+  const day0 = day(d0(S.date)), items = S.meds.filter(m => m[1]).sort((a, b) => b[1] - a[1]).map(m => [last(m[1]), `Take the last ${m[0].toLowerCase()}`]).concat([[`${day0}, ${clock(COME - 6)}`, 'From now on eat nothing'], [`${day0}, ${clock(COME - 2)}`, 'Drink the last water'], [`${day0}, 7:00 am`, S.p.fit.n ? 'Come to Ward 6 with the breathing mask' : 'Come to Ward 6'], [`${day0}, 8:30 am`, 'Surgery']]);
+  $('plan').innerHTML = items.map(([a, b]) => `<li><time>${a}</time><b>${b}</b></li>`).join('');
+  $('say').innerHTML = S.told ? `<p class="ui-small ui-muted">Sent to her phone, and on paper</p>` : `<p class="ui-small">Not sent yet with these dates</p><button class="ui-btn" id="send">Send to Eleanor</button>`; }
+const open = (k, t, b, html) => { dlg = k; $('dlt').textContent = t; $('dg').textContent = b; $('db').innerHTML = html; ui.open('dl'); };
+const rad = (n, v, t, s, on) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${n}" value="${v}" ${on ? 'checked' : ''}><span class="ui-choice__text"><span>${t}</span>${s ? `<span class="ui-small ui-muted">${s}</span>` : ''}</span></label>`;
+const err = t => `<p class="ui-error" id="e" role="alert" hidden>${ui.icon('alert', 'sm')}<span>${t}</span></p>`;
+const F = {
+  fit: () => open('fit', 'Fit for surgery?', 'Save', `<div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Fit for surgery">${rad('a', 'yes', 'Fit', '', S.p.fit.ok > 0 && !S.p.fit.n)}${rad('a', 'plan', 'Fit, with a plan', 'Something must be done differently on the day', S.p.fit.ok > 0 && S.p.fit.n)}${rad('a', 'no', 'Not yet', 'This holds the date', S.p.fit.ok < 0)}</div><div class="ui-field"><label class="ui-label" for="why">What the team must know</label><textarea class="ui-textarea" id="why" rows="2">${esc(S.p.fit.n)}</textarea>${err('Write what must be done, or why not yet')}</div>`),
+  test: () => open('test', 'Second blood test', 'Save', `<div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Result">${rad('a', 'yes', 'Good enough for surgery', '', S.p.test.ok > 0)}${rad('a', 'no', 'Not good enough yet', 'This holds the date', S.p.test.ok < 0)}</div><div class="ui-field"><label class="ui-label" for="why">What happens now <span class="ui-label__hint">If not good enough</span></label><textarea class="ui-textarea" id="why" rows="2"></textarea>${err('Choose a result. If it is not good enough, write what happens now.')}</div>`),
+  cons: () => open('cons', 'Consent to surgery', S.p.cons.ok ? 'Close' : 'Eleanor has signed', `<p><b>New right hip</b>, Dr Lena Vogt. She has had the leaflet since 22 December.</p><fieldset class="ui-choices"><legend>Talked about with her</legend>${['Infection and blood clots', 'One leg may be longer afterwards', 'What happens without surgery', 'She can change her mind until the last moment'].map(t => `<label class="ui-choice"><input class="ui-check" type="checkbox" ${S.p.cons.ok ? 'checked disabled' : ''}><span>${t}</span></label>`).join('')}</fieldset>${err('Talk about each point before she signs')}`),
+  med: () => open('med', 'Medicines before surgery', 'Save', `<div class="meds">${S.meds.map((m, i) => `<div class="ui-field"><label class="ui-label" for="m${i}">${m[0]}</label><span class="ui-select"><select id="m${i}">${[0, 1, 3, 7].map(n => `<option value="${n}" ${n === m[1] ? 'selected' : ''}>${n ? `Last one ${n} ${n === 1 ? 'day' : 'days'} before, ${last(n)}` : 'Go on as usual, also on the day'}</option>`).join('')}</select></span></div>`).join('')}</div>`),
+  mv: () => open('mv', 'Move the date', 'Move', `<div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Free places">${DATES.map(x => rad('a', x, day(d0(x)), x === S.date ? 'Now' : 'Free, 8:30 am', x === S.date)).join('')}</div><p class="ui-small ui-muted">Medicines and eating are counted again from the new date, and Eleanor needs a new plan.</p>`) };
+$('pts').addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (b) F[b.dataset.do](); });
+$('mv').onclick = () => { if (S.conf) { S.conf = false; draw(); $('h').focus(); } else F.mv(); };
+$('ok').onclick = () => { S.conf = true; draw(); $('h').focus(); ui.toast('The operating theatre and Eleanor have been told', { kind: 'good', action: 'Undo', onAction() { S.conf = false; draw(); } }); };
+$('say').addEventListener('click', e => { if (e.target.closest('#send')) { S.told = true; S.sent = 'today'; draw(); $('h').focus(); ui.toast('Sent to Eleanor'); } });
+$('df').addEventListener('input', () => { if ($('e')) $('e').hidden = true; });
+$('df').addEventListener('submit', e => { e.preventDefault(); const a = $('df').querySelector('[name=a]:checked')?.value, why = $('why')?.value.trim(), bad = () => { $('e').hidden = false; ($('why') || $('db').querySelector('input:not(:checked)')).focus(); };
+  if (dlg === 'fit') { if (a !== 'yes' && !why) return bad(); S.p.fit = { ok: a === 'no' ? -1 : 1, t: { yes: 'Fit', plan: 'Fit, with a plan', no: 'Not yet' }[a], n: a === 'yes' ? '' : why, w: 'You, today' }; }
+  if (dlg === 'test') { if (!a || (a === 'no' && !why)) return bad(); S.p.test = a === 'yes' ? { ok: 1, t: 'Good enough for surgery', n: '', w: 'You, today' } : { ok: -1, t: 'Not good enough yet', n: why, w: 'You, today' }; }
+  if (dlg === 'cons' && !S.p.cons.ok) { if ($('db').querySelector('input:not(:checked)')) return bad(); S.p.cons = { ok: 1, t: 'Signed by Eleanor', n: '', w: 'With Dr Lena Vogt, today' }; }
+  if (dlg === 'med') S.meds.forEach((m, i) => { const n = +$('m' + i).value; if (n !== m[1]) { m[1] = n; S.told = false; } });
+  if (dlg === 'mv' && a !== S.date) { S.date = a; S.told = false; }
+  ui.close('dl'); draw(); $('h').focus(); });
+document.addEventListener('ui:state', () => { const s = ui.state; S = START(); const good = () => { S.p.test = { ok: 1, t: 'Good enough for surgery', n: '', w: 'Priya Raghunathan, nurse, today' }; S.p.cons = { ok: 1, t: 'Signed by Eleanor', n: '', w: 'With Dr Lena Vogt, today' }; };
+  if (s === 'all-ready' || s === 'confirmed') good(); if (s === 'confirmed') S.conf = true; if (s === 'not-fit') { good(); S.p.test = { ok: -1, t: 'Not good enough yet', n: 'Iron by drip on Wednesday, next test on 8 January', w: 'Priya Raghunathan, nurse, today' }; } if (s === 'date-moved') { good(); S.date = DATES[1]; S.told = false; }
+  draw(); if (s === 'consent') setTimeout(F.cons); });
+</script>
+</body>
+</html>

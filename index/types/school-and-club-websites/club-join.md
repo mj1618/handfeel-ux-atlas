@@ -3,7 +3,7 @@
 
 Three prices and two fields stand beside the picture. Or walk three times for free first.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clubs that need members, and links from posters and flyers
@@ -77,3 +77,4 @@ Heading and picture, then the card, then what you get. The button is as wide as 
 - [Donation form with amounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/donation-form.md) in Donation pages and forms: Pick an amount and see what it does, then your details and card, all on one page.
 - [Club and community group website](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/club-website.md): The next meeting fills the first screen: day, time, place and one button, “I am coming”.
 - Alternative to [Sports club website with next match](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/next-match-and-last-result.md): Pick a team and see its next match, last result, table and squad on one page.
+- Alternative to [Trade union website: help at work first](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/help-at-work-first.md): The page asks what is wrong at work. Pick it, read what to do today, and join for a fee that follows your pay.

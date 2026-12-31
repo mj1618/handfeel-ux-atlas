@@ -4,7 +4,7 @@
 See how your child is doing at school, what is coming up and what you still have to sign.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: parent portal, school app for parents, family portal, school report, report card, school report card, transcript, transcript of records, permission slip, absence report by parent, parent and teacher messaging, school messages and calendar, hall pass.
+8 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: parent portal, school app for parents, family portal, school report, report card, school report card, transcript, transcript of records, permission slip, absence report by parent, parent and teacher messaging, school messages and calendar, hall pass, daily report, child care daily sheet, nursery report, day care report for parents, child activity report for parents, kindergarten diary.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,12 +16,14 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the school gives marks per subject: **Report card table** (`report-card-table`). All subjects are compared in one look, and the weak one is open with what to do next.
 - If younger children, or a school that describes skills instead of giving marks: **Skills report with comments** (`skills-report-with-comments`). Each skill says in words what the child can do, what comes next and how to help.
 - If a university or employer has to believe the results: **Academic transcript** (`academic-transcript`). All years stand on one sealed sheet, shared by a link that shows it is genuine.
+- If a small child cannot tell you about the day: **Daily report from the carers** (`daily-report-from-the-carers`). Food, sleep, what was learned and what to bring stand on one page, with a place to answer.
 
 ## Compare
 
 | Option | Shows first | Covers | What parents do | Several children | Work for the school | On a phone |
 |---|---|---|---|---|---|---|
 | Parent portal by child | What this child needs | Everything, a little of each | Answer, look, message | A tab each | High: all data joined | Good, long page |
+| Daily report from the carers | How today went | One child, one day | Read, tick, answer | One report each | High: notes all day | Very good: made for it |
 | Report card table | Verdict in one sentence | Marks of one half-year | Read, open a comment | One report each | Medium | Good: effort moves inside |
 | Things to sign first | Next thing to sign | Only answers and consent | Choose, sign, next one | One list for all | Medium | Very good: list, then page |
 | Report an absence | Who is away | Absence only | Two presses, send | Tick both at once | Low | Very good |
@@ -36,32 +38,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 A tab per child: what needs your answer on top, then dates, marks and news. Best for: Schools with families of several children, and parents who come for a bit of everything. Avoid when: The school only wants signatures or only sends news. Then one of the narrower pages is faster.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/parent-portal-by-child.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/previews/parent-portal-by-child.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/previews/parent-portal-by-child-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/parent-portal-by-child.html)
 
-### 2. Report card table (`report-card-table`)
+### 2. Daily report from the carers (`daily-report-from-the-carers`)
+
+One small child’s day: ate, slept, nappies, a photo with what was learned, and what to bring. Best for: Nurseries, childminders and after-school care, where the child cannot tell the day itself. Avoid when: Older pupils who are judged by term and subject. They need a report card.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/daily-report-from-the-carers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/previews/daily-report-from-the-carers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/previews/daily-report-from-the-carers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/daily-report-from-the-carers.html)
+
+### 3. Report card table (`report-card-table`)
 
 All subjects in one table with mark, change and effort; press a subject for the comment. Best for: Schools with marks per subject, from about Year 7. Avoid when: Young children, or schools that do not give marks.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/report-card-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/previews/report-card-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/previews/report-card-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/report-card-table.html)
 
-### 3. Things to sign first (`things-to-sign-first`)
+### 4. Things to sign first (`things-to-sign-first`)
 
 One list of everything that waits for your answer, by deadline, with the slip beside it. Best for: Trips, consent, swimming and photo rights, in schools that chase answers. Avoid when: There is rarely more than one thing to sign. Then a box on top of the portal is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/things-to-sign-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/previews/things-to-sign-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/previews/things-to-sign-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/things-to-sign-first.html)
 
-### 4. Report an absence (`report-an-absence`)
+### 5. Report an absence (`report-an-absence`)
 
 Who, when, how long and why as big buttons; the send button says it all in one sentence. Best for: Mornings, when a child is sick and the parent has one hand free. Avoid when: Long leave that needs a letter or a decision by the head. That is a request, not a note.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/report-an-absence.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/previews/report-an-absence.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/previews/report-an-absence-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/report-an-absence.html)
 
-### 5. School news feed with calendar (`school-news-feed`)
+### 6. School news feed with calendar (`school-news-feed`)
 
 Posts from teachers and the office, with a calendar beside them; each date opens there. Best for: Primary schools, nurseries and clubs, where parents want to see what the class did. Avoid when: Urgent things and signatures depend on it. They sink under newer posts.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/school-news-feed.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/previews/school-news-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/previews/school-news-feed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/school-news-feed.html)
 
-### 6. Skills report with comments (`skills-report-with-comments`)
+### 7. Skills report with comments (`skills-report-with-comments`)
 
 Each skill in words with one of four levels; open it for the next step and how to help. Best for: Primary school, special needs, music and sports classes. Avoid when: Results that others compare or add up, such as for a university.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/skills-report-with-comments.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/previews/skills-report-with-comments.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/previews/skills-report-with-comments-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/skills-report-with-comments.html)
 
-### 7. Academic transcript (`academic-transcript`)
+### 8. Academic transcript (`academic-transcript`)
 
 Final results of all years on one sealed sheet, shared by a link you can stop. Best for: The last school years, universities and training, where others have to trust the results. Avoid when: Parents want to know how the child is doing now. It has no comments.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/academic-transcript.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/previews/academic-transcript.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/previews/academic-transcript-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/academic-transcript.html)
@@ -77,6 +84,7 @@ Final results of all years on one sealed sheet, shared by a link you can stop. B
 - A child is missing in class and the parent finds out from a digest in the evening. Send that one at once.
 - Reports as a PDF only: unreadable on the phone, where most parents open them.
 - Teachers get messages at 11 at night. Say when they read them.
+- A nursery report that hides an accident between lunch and nap. Put it on top and ask for “I have read this”.
 
 ## Often used with it
 

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variable font sliders</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; }
+  .stage { max-width: 1000px; margin: 0 auto; padding: 28px 24px 36px; display: grid; gap: 24px; } .stage > * { min-width: 0; }
+  .show { display: grid; align-content: center; height: 210px; padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .show svg { display: block; width: 100%; max-height: 166px; } .face { fill: none; stroke: var(--text); stroke-linejoin: bevel; } .face + .dots, .dots { fill: var(--text); }
+  .is { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; margin: 8px 0 0; min-height: 22px; } .is b { font-weight: var(--fw-strong); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 40px; align-items: start; } .two > * { min-width: 0; } .form { display: grid; gap: 18px; } .names { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 16px; }
+  .ax { display: grid; grid-template-columns: minmax(0, 1fr) 76px; align-items: center; gap: 2px 12px; } .ax .ui-label { margin: 0; } .ax .ui-input { text-align: right; } .ax > .run { grid-column: 1 / -1; --half: 9px; position: relative; } .run .ui-range { touch-action: pan-y; position: relative; z-index: 1; }
+  .stops { position: relative; height: 28px; margin: 0 var(--half); } .stops button { position: absolute; left: var(--at); top: 0; transform: translateX(-50%); min-width: 24px; height: 28px; padding: 6px 4px 0; border: 0; background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-12); line-height: 16px; white-space: nowrap; cursor: pointer; border-radius: 4px; } .stops button::before { content: ""; position: absolute; left: 50%; top: 0; width: 1px; height: 5px; background: var(--line-field); } .stops button:first-child { transform: none; margin-left: calc(var(--half) * -1); padding-left: 0; } .stops button:first-child::before { left: var(--half); } .stops button:last-child { transform: translateX(-100%); margin-left: var(--half); padding-right: 0; } .stops button:last-child::before { left: auto; right: var(--half); } .stops button:hover { color: var(--text); } .stops button[aria-pressed="true"] { color: var(--text); font-weight: var(--fw-strong); }
+  .h { margin: 0 0 8px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .card { display: grid; justify-items: center; gap: 4px; min-width: 0; padding: 10px 4px 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-12); line-height: 16px; cursor: pointer; } .card:hover { background: var(--wash-1); } .card[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .card svg { height: 30px; width: 70px; }
+  .doc { margin-top: 20px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .doc svg { display: block; width: 100%; } .doc p { margin: 8px 0 0; font-size: var(--fs-13); line-height: 19px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; } .miss { color: var(--warn); font-weight: var(--fw-medium); }
+  @media (pointer: coarse), (max-width: 640px) { .ax > .run { --half: 12px; } }
+  @media (max-width: 760px) { .is { min-height: 62px; align-content: start; } .stage { padding: 0 16px 24px; gap: 18px; } .show { position: sticky; top: 0; z-index: 5; height: 140px; margin: 0 -16px; padding: 14px 16px; border-width: 0 0 1px; border-radius: 0; background: var(--surface); } .show svg { max-height: 112px; } .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } .names { grid-template-columns: minmax(0, 1fr); gap: 12px; } .stops, .stops button { height: 44px; } .stops .is-less { font-size: 0; min-width: 0; padding-inline: 0; width: 12px; } .acts .ui-btn { flex: 1 1 auto; } .ax { grid-template-columns: minmax(0, 1fr) 84px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage">
+  <div><div class="show" id="show" role="img"></div><p class="is"><b id="called"></b><span class="ui-small ui-muted" id="note" role="status"></span></p></div>
+  <div class="two">
+    <div class="form"><div class="names"><div class="ui-field"><label class="ui-label" for="font">Font</label><span class="ui-select"><select id="font"><option value="sans">Bellbird Sans</option><option value="text">Bellbird Text</option><option value="fixed">Bellbird Fixed</option></select></span></div><div class="ui-field"><label class="ui-label" for="words">Your words</label><input class="ui-input" id="words" maxlength="60" autocomplete="off" spellcheck="false"></div></div>
+      <div id="axes" class="form"></div>
+      <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="use">Use for headings</button><button class="ui-btn ui-btn--lg" type="button" id="css">Copy CSS</button></div></div>
+    <div><h2 class="h">Named styles</h2><div class="cards" id="cards"></div><div class="doc"><div id="head"></div><p>Prices are valid from 2 March to 31 May 2027. Orders over $500 are delivered free.</p></div></div>
+  </div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), clamp = (x, a, b) => Math.min(b, Math.max(a, x)), START = 'Spring price list 2027';
+  /* A demo may not load a font file, so this font is drawn here, stroke by stroke, and works the same on every computer. A real product sets
+     font-weight, font-stretch and font-style on ordinary text. Each letter: width, room at its sides (s straight, r round, d slanted), path of the pen.
+     V and H are quarter rounds that start upright or level, O is a ring, D a dot */
+  const G = {}, LOW = {}, def = (t, to) => t.trim().split('\n').forEach((l) => { const [c, n, side, d] = l.trim().split(' ~ '); to[c] = 1; G[c] = { n: +n, side, d, low: to === LOW }; });
+  def(`a ~ 350 ~ rs ~ O175 250 175 250M350 500L350 0
+    b ~ 350 ~ sr ~ M0 0L0 700O175 250 175 250
+    c ~ 330 ~ rd ~ M330 385V180 500H0 250V180 0H330 115
+    d ~ 350 ~ rs ~ O175 250 175 250M350 700L350 0
+    e ~ 355 ~ rr ~ M0 262L355 262V178 500H0 250V185 0H338 105
+    f ~ 210 ~ dd ~ M75 0L75 545V215 700L245 700M0 490L225 490
+    g ~ 350 ~ rs ~ O175 250 175 250M350 500L350 -40V175 -200H15 -115
+    h ~ 325 ~ ss ~ M0 0L0 700M0 295V170 500H325 325L325 0
+    i ~ 0 ~ ss ~ M0 0L0 500D0 665
+    j ~ 70 ~ ds ~ M70 500L70 -65V-45 -200D70 665
+    k ~ 310 ~ sd ~ M0 0L0 700M290 500L0 185M105 300L310 0
+    l ~ 0 ~ ss ~ M0 0L0 700
+    m ~ 560 ~ ss ~ M0 0L0 500M0 310V145 500H280 335L280 0M280 310V425 500H560 335L560 0
+    n ~ 325 ~ ss ~ M0 0L0 500M0 295V170 500H325 325L325 0
+    o ~ 370 ~ rr ~ O185 250 185 250
+    p ~ 350 ~ sr ~ M0 500L0 -200O175 250 175 250
+    q ~ 350 ~ rs ~ O175 250 175 250M350 500L350 -200
+    r ~ 190 ~ sd ~ M0 0L0 500M0 285V165 500L205 500
+    s ~ 300 ~ rr ~ M285 392V152 500H14 380V152 256H300 128V150 0H0 108
+    t ~ 200 ~ dd ~ M75 655L75 145V205 0L230 0M0 490L225 490
+    u ~ 325 ~ ss ~ M0 500L0 178V155 0H325 205M325 500L325 0
+    v ~ 350 ~ dd ~ M0 500L175 0L350 500
+    w ~ 540 ~ dd ~ M0 500L135 0L270 500L405 0L540 500
+    x ~ 320 ~ dd ~ M0 0L320 500M0 500L320 0
+    y ~ 350 ~ dd ~ M0 500L178 0M350 500L104 -200
+    z ~ 305 ~ dd ~ M0 500L300 500L0 0L310 0`, LOW);
+  def(`A ~ 500 ~ dd ~ M0 0L250 700L500 0M92 225L408 225
+    B ~ 390 ~ sr ~ M0 0L0 700L205 700H362 532V205 365L0 365M205 365H390 182V205 0L0 0
+    C ~ 470 ~ rd ~ M465 535V260 700H0 350V260 0H470 165
+    D ~ 445 ~ sr ~ M0 0L0 700L180 700H445 350V180 0L0 0
+    E ~ 335 ~ sd ~ M335 700L0 700L0 0L335 0M0 360L305 360
+    F ~ 320 ~ sd ~ M330 700L0 700L0 0M0 345L300 345
+    G ~ 470 ~ rs ~ M460 550V260 700H0 350V260 0H470 185L470 325L275 325
+    H ~ 430 ~ ss ~ M0 0L0 700M430 0L430 700M0 360L430 360
+    I ~ 0 ~ ss ~ M0 0L0 700
+    J ~ 255 ~ ds ~ M255 700L255 185V120 0H0 125
+    K ~ 405 ~ sd ~ M0 0L0 700M390 700L0 255M140 412L410 0
+    L ~ 320 ~ sd ~ M0 700L0 0L320 0
+    M ~ 560 ~ ss ~ M0 0L0 700L280 170L560 700L560 0
+    N ~ 430 ~ ss ~ M0 0L0 700L430 0L430 700
+    O ~ 530 ~ rr ~ O265 350 265 350
+    P ~ 390 ~ sr ~ M0 0L0 700L205 700H390 512V205 325L0 325
+    Q ~ 530 ~ rr ~ O265 350 265 350M320 165L520 -30
+    R ~ 395 ~ sd ~ M0 0L0 700L205 700H385 515V205 330L0 330M215 330L405 0
+    S ~ 380 ~ rr ~ M362 555V190 700H15 530V190 362H380 180V190 0H0 150
+    T ~ 420 ~ dd ~ M0 700L420 700M210 700L210 0
+    U ~ 430 ~ ss ~ M0 700L0 225V215 0H430 225L430 700
+    V ~ 480 ~ dd ~ M0 700L240 0L480 700
+    W ~ 700 ~ dd ~ M0 700L175 0L350 700L525 0L700 700
+    X ~ 430 ~ dd ~ M0 0L430 700M0 700L430 0
+    Y ~ 440 ~ dd ~ M0 700L220 320L440 700M220 330L220 0
+    Z ~ 410 ~ dd ~ M0 700L405 700L0 0L415 0
+    0 ~ 370 ~ rr ~ O185 350 185 350
+    1 ~ 370 ~ rr ~ M45 560L205 700L205 0
+    2 ~ 370 ~ rr ~ M8 525V185 700H352 520C352 330 90 200 5 0L375 0
+    3 ~ 370 ~ rr ~ M12 580V180 700H342 535V165 370H370 185V180 0H0 130
+    4 ~ 380 ~ rr ~ M285 0L285 700L0 195L385 195
+    5 ~ 370 ~ rr ~ M340 700L60 700L38 385C80 425 130 442 190 442H370 225V180 0H0 110
+    6 ~ 370 ~ rr ~ O185 218 185 218M330 635C300 678 250 700 205 700H0 335L0 215
+    7 ~ 370 ~ dd ~ M0 700L370 700L125 0
+    8 ~ 370 ~ rr ~ O185 532 158 168O185 182 185 182
+    9 ~ 370 ~ rr ~ O185 482 185 218M370 485L370 365V165 0C120 0 70 22 40 65
+    & ~ 430 ~ rd ~ M440 0L98 470C48 548 85 700 200 700C312 700 330 565 245 500L85 375C-45 270 5 0 185 0C330 0 405 110 425 270
+    $ ~ 380 ~ rr ~ M362 555V190 700H15 530V190 362H380 180V190 0H0 150M190 790L190 -90
+    . ~ 0 ~ ss ~ D0 0
+    , ~ 0 ~ ss ~ M10 60L-22 -110
+    : ~ 0 ~ ss ~ D0 0D0 380
+    ! ~ 0 ~ ss ~ M0 700L0 220D0 0
+    ? ~ 320 ~ rr ~ M0 550V160 700H320 530C320 390 160 390 160 215D160 0
+    - ~ 190 ~ ss ~ M0 270L190 270
+    + ~ 340 ~ ss ~ M0 320L340 320M170 150L170 490
+    / ~ 250 ~ dd ~ M0 -60L250 760
+    ' ~ 0 ~ ss ~ M0 700L0 520
+    ( ~ 110 ~ rd ~ M115 760C-35 560 -35 130 115 -80
+    ) ~ 110 ~ dr ~ M-5 760C145 560 145 130 -5 -80`, {});
+  const KNOW = [[100, 24, 22], [400, 86, 72], [700, 142, 100], [900, 184, 116]], thick = (w) => { const i = clamp(KNOW.findIndex((k) => k[0] >= w), 1, 3), a = KNOW[i - 1], b = KNOW[i], t = (w - a[0]) / (b[0] - a[0]); return [a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; };
+  /** One line of text: the pen path, the dots, and how long it is, in thousandths of the size */
+  function line(text, { w, wd, sl }) {
+    const [S, H] = thick(w), c = S / H, wide = wd / 100, h = H / 2, K = .56, tight = 1 - .3 * (w - 400) / 500 * (w > 400 ? 1 : 0); let x = 0, d = '', dots = ''; const f = (n) => n.toFixed(1), room = { s: 62, r: 42, d: 14 };
+    for (const ch of text) {
+      if (ch === ' ') { x += 210 * wide; continue; } const g = G[ch] ?? { n: 300, side: 'ss', d: 'M0 0L0 700L300 700L300 0L0 0' }, L = x + room[g.side[0]] * wide * tight + S / 2;
+      const X = (v) => (L + v * wide) / c, Y = (y) => { const p = g.low ? [[-200, h], [0, h], [500, -h], [700, -h]] : [[0, h], [700, -h]]; if (y <= p[0][0]) return y + p[0][1]; for (let i = 1; i < p.length; i++) if (y <= p[i][0]) { const t = (y - p[i - 1][0]) / (p[i][0] - p[i - 1][0]); return y + p[i - 1][1] + (p[i][1] - p[i - 1][1]) * t; } return y - h; };
+      let px = 0, py = 0; const to = (a, b, e) => { d += `${e}${f(a)} ${f(b)}`; }, quarter = (k, ax, ay, bx, by) => { d += k === 'V' ? `C${f(ax)} ${f(ay + K * (by - ay))} ${f(bx + K * (ax - bx) * .78)} ${f(by)} ${f(bx)} ${f(by)}` : `C${f(ax + K * (bx - ax))} ${f(ay)} ${f(bx)} ${f(by + K * (ay - by))} ${f(bx)} ${f(by)}`; };
+      for (const m of g.d.matchAll(/([MLCVHOD])([-\d. ]+)/g)) { const n = m[2].trim().split(' ').map(Number);
+        if (m[1] === 'O') { const [cx, cy, rx, ry] = n, q = [[X(cx + rx), Y(cy)], [X(cx), Y(cy + ry)], [X(cx - rx), Y(cy)], [X(cx), Y(cy - ry)]]; to(...q[0], 'M'); q.forEach((a, i) => quarter(i % 2 ? 'H' : 'V', ...a, ...q[(i + 1) % 4])); d += 'Z'; continue; }
+        if (m[1] === 'D') { const a = Math.max(S, 40) * 1.08, b = Math.max(S, 40) * 1.02, cx = L + n[0] * wide; dots += `M${f(cx - a / 2)} ${f(n[1])}h${f(a)}v${f(b)}h${f(-a)}Z`; continue; }
+        if (m[1] === 'C') { d += `C${[0, 2, 4].map((i) => `${f(X(n[i]))} ${f(Y(n[i + 1]))}`).join(' ')}`; [px, py] = [X(n[4]), Y(n[5])]; continue; }
+        const a = X(n[0]), b = Y(n[1]); if (m[1] === 'V' || m[1] === 'H') quarter(m[1], px, py, a, b); else to(a, b, m[1]); [px, py] = [a, b]; }
+      x = L + g.n * wide + S / 2 + room[g.side[1]] * wide * tight;
+    }
+    return { d, dots, x, c, H, sl };
+  }
+  const put = (l, size, x, y) => { const k = size / 1000; return `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) skewX(${-l.sl}) scale(${k} ${-k})"><path class="face" d="${l.d}" stroke-width="${l.H.toFixed(1)}" transform="scale(${l.c.toFixed(4)} 1)"/><path class="dots" d="${l.dots}"/></g>`; };
+  /** Text in a box: as large as fits on one line, between the two sizes, else wrapped */
+  function set(el, text, s, big, small, lines = 3) {
+    const W = Math.max(120, el.clientWidth - parseFloat(getComputedStyle(el).paddingLeft) * 2), slope = Math.tan(s.sl * Math.PI / 180) * .7; let size = big, rows = [text]; const len = (t, z) => (line(t, s).x / 1000 + slope) * z, one = len(text, 1);
+    if (one * small <= W) size = Math.min(big, W / one); else { size = small; for (; ; size -= 2) { rows = []; for (const word of text.split(' ')) { const t = rows.length ? rows.at(-1) + ' ' + word : word; if (rows.length && len(t, size) <= W) rows[rows.length - 1] = t; else rows.push(word); } if (size < 16 || rows.length <= lines && rows.every((r) => len(r, size) <= W)) break; } }
+    const lead = size * 1.12, high = lead * (rows.length - 1) + size * 1.12; return `<svg viewBox="0 0 ${W} ${high.toFixed(1)}" height="${high.toFixed(1)}" preserveAspectRatio="xMinYMid meet" aria-hidden="true">${rows.map((r, i) => put(line(r, s), size, 0, size * .84 + i * lead)).join('')}</svg>`;
+  }
+
+  /* ---- the axes ---- */
+  const AXES = { w: { name: 'Weight', lo: 100, hi: 900, home: 400, stops: [[100, 'Thin'], [300, 'Light', 1], [400, 'Regular'], [600, 'Semibold', 1], [700, 'Bold'], [900, 'Black']] }, wd: { name: 'Width', lo: 75, hi: 125, home: 100, unit: '%', stops: [[75, 'Narrow'], [100, 'Normal'], [125, 'Wide']] }, sl: { name: 'Slant', lo: 0, hi: 14, home: 0, unit: '°', stops: [[0, 'Upright'], [10, 'Slanted'], [14, 'Steep']] } };
+  const FONTS = { sans: ['w', 'wd', 'sl'], text: ['w'], fixed: [] }; let v = { w: 400, wd: 100, sl: 0 }, STYLES = [['Regular', 400, 100, 0], ['Bold', 700, 100, 0], ['Black wide', 900, 125, 0], ['Bold narrow', 700, 75, 0], ['Slanted', 400, 100, 10]], anim;
+  const has = (k) => FONTS[$('font').value].includes(k), same = (s) => s[1] === v.w && s[2] === v.wd && s[3] === v.sl;
+  function called() { const on = AXES.w.stops.find((s) => s[0] === v.w), i = AXES.w.stops.findIndex((s) => s[0] > v.w), W = on ? on[1] : `${v.w}, between ${AXES.w.stops[i - 1][1]} and ${AXES.w.stops[i][1]}`; return W + (v.wd < 97 ? ', narrow' : v.wd > 103 ? ', wide' : '') + (v.sl >= 1 ? ', slanted' : ''); }
+  function draw(s = v) {
+    const text = $('words').value.trim() || START, odd = [...new Set(text.replace(/\s/g, ''))].filter((c) => !G[c]); $('show').innerHTML = set($('show'), text, s, 128, 40); $('show').setAttribute('aria-label', `${text}, in ${$('font').selectedOptions[0].text} ${called()}`); $('head').innerHTML = set($('head'), text, s, 30, 20, 2);
+    $('called').textContent = `${$('font').selectedOptions[0].text}, ${called().replace(/^\w/, (c) => c.toLowerCase())}`; const note = odd.length ? `Not in this font: ${odd.slice(0, 6).join(' ')}` : v.w < 250 ? 'So thin that it only works in large sizes' : ''; $('note').textContent = note; $('note').className = 'ui-small ' + (odd.length ? 'miss' : 'ui-muted');
+  }
+  function sync() {
+    for (const k of Object.keys(AXES)) { const a = AXES[k], b = $('axes').querySelector(`[data-k="${k}"]`); if (!b) continue; const r = b.querySelector('.ui-range'), n = b.querySelector('.ui-input'); r.value = v[k]; r.style.setProperty('--v', (v[k] - a.lo) / (a.hi - a.lo) * 100 + '%'); r.setAttribute('aria-valuetext', `${v[k]}${a.unit ?? ''}${a.stops.find((s) => s[0] === v[k]) ? ', ' + a.stops.find((s) => s[0] === v[k])[1] : ''}`); if (document.activeElement !== n) n.value = v[k]; for (const s of b.querySelectorAll('.stops button')) s.setAttribute('aria-pressed', +s.dataset.v === v[k]); }
+    for (const c of $('cards').children) c.setAttribute('aria-pressed', same(STYLES[+c.dataset.i] ?? []));
+  }
+  /** To a named style in a short glide: that is what one file with every step in between can do */
+  function glide(to) { const from = { ...v }, t0 = performance.now(); v = { ...v, ...to }; sync(); cancelAnimationFrame(anim); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return draw(); const step = (t) => { const p = clamp((t - t0) / 220, 0, 1), e = 1 - (1 - p) ** 3, m = {}; for (const k in v) m[k] = from[k] + (v[k] - from[k]) * e; draw(p < 1 ? m : v); if (p < 1) anim = requestAnimationFrame(step); }; anim = requestAnimationFrame(step); }
+  const go = (k, n, near) => { const a = AXES[k]; n = Math.round(clamp(n, a.lo, a.hi)); const catchAt = near && a.stops.find((s) => Math.abs(s[0] - n) <= (a.hi - a.lo) * .015); v[k] = catchAt ? catchAt[0] : n; cancelAnimationFrame(anim); sync(); draw(); };
+  function build() {
+    const kinds = FONTS[$('font').value], gone = Object.keys(AXES).filter((k) => !kinds.includes(k)); if (!has('wd')) v.wd = 100; if (!has('sl')) v.sl = 0; if (!has('w')) v.w = v.w >= 550 ? 700 : 400;
+    $('axes').innerHTML = kinds.map((k) => { const a = AXES[k]; return `<div class="ax" data-k="${k}"><label class="ui-label" for="n-${k}">${a.name}</label><div class="ui-control ui-control--sm"><input class="ui-input ui-num" id="n-${k}" inputmode="numeric" autocomplete="off">${a.unit ? `<span class="ui-control__affix">${a.unit}</span>` : ''}</div><div class="run"><input class="ui-range" type="range" min="${a.lo}" max="${a.hi}" step="1" aria-label="${a.name}, slider"><div class="stops">${a.stops.map((s) => `<button type="button" data-v="${s[0]}" class="${s[2] ? 'is-less' : ''}" style="--at:${(s[0] - a.lo) / (a.hi - a.lo) * 100}%" aria-label="${a.name} ${s[1]}">${s[1]}</button>`).join('')}</div></div></div>`; }).join('')
+      + (!kinds.length ? `<div><p class="h">Weight</p><span class="ui-segment" role="group" aria-label="Weight" id="fixed"><button type="button" aria-pressed="${v.w === 400}" data-value="400">Regular</button><button type="button" aria-pressed="${v.w === 700}" data-value="700">Bold</button></span><p class="ui-help">This font is not variable. It comes in these two weights only.</p></div>` : gone.length ? '<p class="ui-help">This font has no width or slant to set.</p>' : '');
+    const small = (s) => { const l = line('Aa', { w: s[1], wd: s[2], sl: s[3] }), z = 30; return `<svg viewBox="0 0 70 30" aria-hidden="true">${put(l, z, (70 - l.x * z / 1000) / 2, 25)}</svg>`; };
+    $('cards').innerHTML = STYLES.map((s, i) => [s, i]).filter(([s]) => (has('wd') || s[2] === 100) && (has('sl') || !s[3]) && (has('w') || [400, 700].includes(s[1]))).map(([s, i]) => `<button class="card" type="button" data-i="${i}">${small(s)}<span>${s[0]}</span></button>`).join('') + (kinds.length ? `<button class="card" type="button" id="keep"><svg viewBox="0 0 70 30" aria-hidden="true"><path class="face" stroke-width="1.5" d="M35 7v16M27 15h16"/></svg><span>Save this</span></button>` : ''); sync(); draw();
+  }
+  const ax = $('axes'), key = (e) => e.target.closest('[data-k]')?.dataset.k; ax.addEventListener('input', (e) => { const k = key(e); if (!k) return; if (e.target.type === 'range') go(k, +e.target.value, true); else { const n = Number(e.target.value.replace(/[^\d.]/g, '') || NaN), a = AXES[k]; if (n >= a.lo && n <= a.hi) go(k, n); } });
+  ax.addEventListener('change', (e) => { const k = key(e); if (!k || e.target.type === 'range') return; const n = Number(e.target.value.replace(/[^\d.]/g, '') || NaN); if (!Number.isNaN(n)) go(k, n); e.target.value = v[k]; }); ax.addEventListener('focusin', (e) => { if (e.target.matches('.ui-input')) setTimeout(() => e.target.select()); });
+  ax.addEventListener('click', (e) => { const b = e.target.closest('.stops button'), k = key(e); if (b) glide({ [k]: +b.dataset.v }); }); let tap = null; ax.addEventListener('pointerup', (e) => { const k = key(e); if (!k || e.target.type !== 'range') return; const t = { k, x: e.clientX, at: e.timeStamp }; if (tap?.k === k && t.at - tap.at < 400 && Math.abs(t.x - tap.x) < 12) { tap = null; setTimeout(() => glide({ [k]: AXES[k].home })); } else tap = t; }); // two presses: back to normal
+  ax.addEventListener('keydown', (e) => { const k = key(e); if (!k || e.altKey || e.metaKey || e.ctrlKey) return; const a = AXES[k], range = e.target.type === 'range'; if (!range && !e.target.matches('.ui-input')) return; const s = e.shiftKey ? 10 : 1, up = a.stops.find((x) => x[0] > v[k])?.[0] ?? a.hi, down = a.stops.findLast((x) => x[0] < v[k])?.[0] ?? a.lo; const to = { ArrowUp: v[k] + s, ArrowDown: v[k] - s, PageUp: up, PageDown: down, ...(range ? { ArrowRight: v[k] + s, ArrowLeft: v[k] - s, Home: a.lo, End: a.hi } : {}) }[e.key]; if (to === undefined) return; e.preventDefault(); go(k, to); if (!range) { e.target.value = v[k]; e.target.select(); } });
+  ax.addEventListener('ui:change', (e) => { if (e.target.closest('#fixed')) glide({ w: +e.detail.value }); });
+  $('cards').addEventListener('click', (e) => { const b = e.target.closest('.card'); if (!b) return; if (b.id === 'keep') { const had = STYLES.findIndex(same); if (had >= 0) { ui.toast(`This is already saved as ${STYLES[had][0]}`); return; } const n = `Own ${STYLES.filter((s) => s[4]).length + 1}`; STYLES.push([n, v.w, v.wd, v.sl, 1]); build(); $('keep').focus(); ui.toast(`Saved as ${n}`, { action: 'Undo', onAction() { STYLES.pop(); build(); } }); return; } const s = STYLES[+b.dataset.i]; glide({ w: s[1], wd: s[2], sl: s[3] }); });
+  $('font').onchange = build; $('words').addEventListener('input', () => draw()); $('use').onclick = () => ui.toast(`Headings now use ${$('called').textContent}`); $('css').onclick = () => { const t = `font-weight: ${v.w}; font-stretch: ${v.wd}%; font-style: ${v.sl ? `oblique ${v.sl}deg` : 'normal'};`; navigator.clipboard?.writeText(t).catch(() => {}); ui.toast(`Copied: ${t}`); };
+  $('words').value = START; const S = ui.state; v = { 'thin-wide': { w: 100, wd: 125, sl: 0 }, 'black-slanted': { w: 900, wd: 88, sl: 10 }, 'not-variable': { w: 700, wd: 100, sl: 0 }, 'weight-only': { w: 520, wd: 100, sl: 0 } }[S] ?? { w: 640, wd: 108, sl: 0 }; if (S === 'weight-only') $('font').value = 'text'; if (S === 'not-variable') $('font').value = 'fixed'; if (S === 'letter-missing') $('words').value = 'Café Zoë 2027';
+  build(); let seen = 0; new ResizeObserver(() => { const w = $('show').clientWidth; if (w !== seen) { seen = w; draw(); } }).observe($('show'));
+});
+</script>
+</body>
+</html>

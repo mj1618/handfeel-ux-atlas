@@ -3,7 +3,7 @@
 
 One big story with a large picture opens the site; the others follow, then the sections.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/magazine-and-member-websites.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/magazine-and-member-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Magazines, journals and culture sites with a few strong stories a week.

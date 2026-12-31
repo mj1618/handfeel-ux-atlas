@@ -3,7 +3,7 @@
 
 Copy three short steps with your key filled in; the page shows when your first request arrives.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: APIs, SDKs, tracking, payments, email and anything that begins in the customer’s own code

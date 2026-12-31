@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIF maker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .film { --night: oklch(0.19 0.012 265); --day: oklch(0.98 0.003 265); position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-lg); background: var(--night); color: var(--day); container: film / inline-size; }
+  .film__pic { display: block; width: 100%; height: 100%; }
+  .film__pic text { font-family: var(--font-ui); }
+  .film__play { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: 64px; height: 64px; padding: 0; border: 0; border-radius: 50%; background: var(--night); color: var(--day); cursor: pointer; }
+  .film__play svg { fill: currentColor; }
+  .film__play:focus-visible { outline: 3px solid var(--day); outline-offset: 3px; }
+  .film.is-on .film__play { opacity: 0; }
+  .film.is-on:hover .film__play, .film.is-on .film__play:focus-visible { opacity: 1; }
+  .film__cap { position: absolute; left: 0; right: 0; bottom: 5%; margin: 0; padding: 0 6%; text-align: center; font-weight: 600; font-size: clamp(13px, 3.1cqi, 24px); line-height: 1.4; pointer-events: none; }
+  .film__cap span { padding: 2px 8px; background: oklch(0.12 0 0 / .85); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  body { padding: 24px; } main { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 16px 32px; align-items: start; } main > * { min-width: 0; } .left { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  h2, p { margin: 0; } .film__play { background: color-mix(in oklab, var(--night) 88%, transparent); } .film .tagn { position: absolute; left: 12px; top: 12px; padding: 3px 10px; border-radius: var(--r-sm); background: oklch(0.12 0 0 / .85); font-size: var(--fs-13); font-weight: 600; }
+  .strip { position: relative; height: 64px; margin: 4px 16px 0; touch-action: pan-y; } .strip__pics { position: absolute; inset: 0; display: flex; overflow: hidden; background: var(--surface-2); } .strip__pics svg { flex: 1 1 0; min-width: 0; height: 100%; }
+  .strip__off { position: absolute; top: 0; bottom: 0; background: color-mix(in oklab, var(--surface) 76%, transparent); pointer-events: none; }
+  .strip__keep { position: absolute; top: -4px; bottom: -4px; border: solid var(--primary); border-width: 4px 0; cursor: grab; touch-action: none; } .strip__keep:active { cursor: grabbing; }
+  .hand { position: absolute; top: -4px; bottom: -4px; width: 16px; display: grid; place-items: center; background: var(--primary); color: var(--on-primary); cursor: ew-resize; touch-action: none; } .hand::before { content: ""; width: 2px; height: 24px; border-radius: 1px; background: currentColor; } .hand::after { content: ""; position: absolute; inset: 0 -10px; } .hand--a { translate: -100% 0; border-radius: var(--r-md) 0 0 var(--r-md); } .hand--a::after { right: 0; } .hand--b { border-radius: 0 var(--r-md) var(--r-md) 0; } .hand--b::after { left: 0; }
+  .hand:focus-visible, .strip__keep:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; z-index: 3; } .strip__now { position: absolute; top: -8px; bottom: -8px; width: 2px; translate: -1px 0; background: var(--text); box-shadow: 0 0 0 1px var(--surface); pointer-events: none; }
+  .where { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; font-size: var(--fs-13); color: var(--text-muted); } .where .ui-range { width: 100%; }
+  .joinbox { padding: 14px; border: 1px solid var(--line); border-radius: var(--r-lg); } .join { display: grid; grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr); gap: 8px; align-items: center; } .join figure { margin: 0; } .join svg:not(.ui-icon) { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 4px; border: 1px solid var(--line); } .join figcaption { margin-top: 4px; font-size: 12px; line-height: 16px; color: var(--text-muted); } .join > #arr { margin-bottom: 20px; color: var(--text-muted); }
+  .verdict { display: flex; gap: 8px; margin-top: 10px; font-weight: 500; line-height: 20px; } .verdict svg { flex: none; } .verdict.is-warn svg { color: var(--warn); } .verdict.is-good svg { color: var(--good); } .joinbox .ui-btn { margin-top: 10px; }
+  .side { display: grid; gap: 18px; } .side .ui-segment { display: flex; width: 100%; } .side .ui-segment > button { flex: 1 1 auto; padding-inline: 8px; white-space: nowrap; } .lab { display: flex; justify-content: space-between; margin-bottom: 6px; font-weight: 500; } .lab span { color: var(--text-muted); font-weight: 400; font-size: var(--fs-13); }
+  .size { display: flex; align-items: baseline; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); } .size b { font-size: var(--fs-24); line-height: 32px; font-variant-numeric: tabular-nums; } .sizew { font-size: var(--fs-13); line-height: 20px; margin-top: 2px; color: var(--text-muted); } .sizew.is-warn { color: var(--warn); font-weight: 500; }
+  .out { margin-top: 12px; display: grid; gap: 8px; } .out .ui-row { flex-wrap: wrap; }
+  @media (max-width: 860px) { body { padding: 16px; } main { grid-template-columns: minmax(0, 1fr); gap: 18px; } .strip { height: 56px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Make a GIF from a video</h1>
+  <div class="left">
+<div class="film" id="film"><svg class="film__pic" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Priya explains how to send an invoice"></svg><p class="film__cap" hidden></p><button class="film__play" type="button" aria-label="Play"><i data-ui-icon="play"></i></button></div>
+  <div class="strip" id="strip"><div class="strip__pics" id="pics"></div><div class="strip__off" id="offa"></div><div class="strip__off" id="offb"></div><div class="strip__keep" id="keep" role="slider" tabindex="0" aria-label="Move the whole piece"></div><div class="strip__now" id="now"></div>
+    <div class="hand hand--a" id="ha" role="slider" tabindex="0" aria-label="Start"></div><div class="hand hand--b" id="hb" role="slider" tabindex="0" aria-label="End"></div></div>
+  <label class="where"><span>Place in the video</span><input class="ui-range" type="range" id="win" min="0" max="60" step="0.5"><span class="ui-num" id="wint"></span></label>
+  </div>
+  <div class="side">
+    <div class="joinbox"><div class="join"><figure><div id="last"></div><figcaption>Last picture</figcaption></figure><span id="arr"><i data-ui-icon="arrow-right sm"></i></span><figure><div id="first"></div><figcaption>First picture</figcaption></figure></div><p class="verdict" id="verdict"></p><button class="ui-btn ui-btn--sm" id="better">Find an end that meets the start</button></div>
+    <div><div class="lab">How it runs</div><span class="ui-segment" role="group" aria-label="How it runs" id="way"><button type="button" data-value="loop" aria-pressed="true">Loop</button><button type="button" data-value="back" aria-pressed="false">There and back</button><button type="button" data-value="once" aria-pressed="false">Once</button></span></div>
+    <div><div class="lab">Size <span id="wide"></span></div><span class="ui-segment" role="group" aria-label="Size" id="size"><button type="button" data-value="320" aria-pressed="false">Small</button><button type="button" data-value="480" aria-pressed="true">Medium</button><button type="button" data-value="640" aria-pressed="false">Large</button></span></div>
+    <div><div class="lab">Pictures a second</div><span class="ui-segment" role="group" aria-label="Pictures a second" id="fps"><button type="button" data-value="8" aria-pressed="false">8</button><button type="button" data-value="12" aria-pressed="true">12</button><button type="button" data-value="20" aria-pressed="false">20</button></span></div>
+    <div><div class="size"><b id="mb"></b><span class="ui-muted">about, as a GIF</span></div><p class="sizew" id="mbw"></p>
+      <div class="out" id="out"></div></div>
+  </div>
+</main>
+<script>
+/* ---- the recording: what is said when, and a drawn picture for every moment ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const LEN = 84;
+const SAID = [[1.2, 3.4, 'Is it recording? Okay, yes.'], [6, 9.2, 'Hi everyone, this is how to send an invoice.'], [9.8, 13.4, 'It takes about a minute, and you can do it on your phone.'],
+  [14.2, 18.6, 'First, open Invoices and press New invoice at the top.'], [19.4, 23, 'Um, sorry, that is the wrong button.'], [27.2, 31.6, 'So, press New invoice, and pick the customer.'],
+  [32.2, 36.8, 'The address and the payment terms fill in by themselves.'], [37.6, 42, 'Then add what you sold, one line for each thing.'], [42.8, 46.4, 'Tax is added for you, so type the price without it.'],
+  [47.2, 51, 'Check the total at the bottom before you go on.'], [55.4, 58, 'If it looks right, press Review.'], [58.8, 63.2, 'You see the invoice exactly as the customer will see it.'],
+  [64, 67.6, 'Press Send, and it goes out by email.'], [68.4, 72.4, 'You get a note here when the customer opens it.'], [73.2, 76, 'That is all. Thank you for watching.'], [78, 81.6, 'Right, how do I stop this thing?']];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), r1 = v => Math.round(v * 10) / 10;
+const clock = (s, d = 1) => { s = d ? r1(s) : Math.floor(s + .001); const m = Math.floor(s / 60), r = s - m * 60; return m + ':' + (d ? r.toFixed(1).padStart(4, '0') : String(Math.floor(r)).padStart(2, '0')); };
+const talking = t => SAID.find(s => t >= s[0] && t < s[1]);
+let clipNo = 0;
+function person(t, x, y, k) {
+  const open = talking(t) ? 5 + 9 * Math.abs(Math.sin(t * 9)) : 2, nod = Math.sin(t * 1.7) * 4;
+  return `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-170 300c0-120 60-170 170-170s170 50 170 170z" fill="oklch(0.45 0.09 255)"/><path d="M-34 90h68v62q-34 32-68 0z" fill="oklch(0.62 0.07 50)"/><g transform="translate(0 ${nod})"><path d="M-92-6c-6-90 30-128 92-128s98 38 92 128c0 60 6 96 14 120H-106c8-24 14-60 14-120z" fill="oklch(0.27 0.03 40)"/><ellipse cy="10" rx="70" ry="88" fill="oklch(0.69 0.075 55)"/><path d="M-72 0c4-56 30-78 72-78s68 22 72 78c-20-34-50-46-84-46-26 0-48 16-60 46z" fill="oklch(0.27 0.03 40)"/><circle cx="-26" cy="8" r="6" fill="oklch(0.22 0.02 40)"/><circle cx="26" cy="8" r="6" fill="oklch(0.22 0.02 40)"/><ellipse cy="54" rx="19" ry="${open}" fill="oklch(0.42 0.1 25)"/></g></g>`;
+}
+function frame(t, big) {
+  const ink = 'oklch(0.3 0.02 265)', soft = 'oklch(0.86 0.008 265)', pale = 'oklch(0.94 0.005 265)', sheet = 'oklch(0.995 0 0)', lit = 'oklch(0.52 0.15 258)', fine = 'oklch(0.55 0.13 150)';
+  const bar = (x, y, w, h = 14, f = soft) => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${h}" rx="${Math.min(7, h / 2)}" fill="${f}"/>`;
+  const say = (x, y, s, w, f = ink) => big ? `<text x="${x}" y="${y}" font-size="${s}" font-weight="700" fill="${f}">${w}</text>` : bar(x, y - s * .7, w.length * s * .5, s * .7, f);
+  if (t < 14 || t >= 72.8) {
+    const title = t >= 6 && t < 14 ? say(110, 330, 62, 'How to send') + say(110, 408, 62, 'an invoice') : '';
+    return `<rect width="1280" height="720" fill="oklch(0.9 0.025 85)"/><rect y="560" width="1280" height="160" fill="oklch(0.82 0.035 75)"/><rect x="90" y="120" width="340" height="12" fill="oklch(0.6 0.05 60)"/>${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${110 + i * 40}" y="${46 + i % 3 * 10}" width="30" height="${74 - i % 3 * 10}" fill="oklch(${.5 + i * .05} .07 ${40 + i * 60})"/>`).join('')}${title}${person(t, title ? 890 : 640, 330, 1.45)}`;
+  }
+  let main;
+  const win = `<rect width="1280" height="720" fill="oklch(0.8 0.035 250)"/><rect x="70" y="50" width="1140" height="620" rx="16" fill="${sheet}"/><rect x="70" y="50" width="200" height="620" rx="16" fill="${pale}"/>${[0, 1, 2, 3, 4].map(i => bar(100, 120 + i * 44, 110 - i % 2 * 24, 14, i === 1 ? lit : soft)).join('')}`;
+  if (t < 27.2) main = say(310, 128, 38, 'Invoices') + `<rect x="960" y="92" width="210" height="50" rx="10" fill="${lit}"/>` + say(988, 125, 24, 'New invoice', sheet) + [0, 1, 2, 3, 4, 5].map(i => bar(310, 200 + i * 66, 240 - i % 3 * 40) + bar(640, 200 + i * 66, 120) + bar(1060 + i % 2 * 24, 200 + i * 66, 110 - i % 2 * 24, 14, ink)).join('');
+  else if (t < 55.4) { const n = clamp(Math.floor((t - 36) / 3), 0, 4), p = clamp((t - 29) / 2, 0, 1); main = say(310, 128, 38, 'New invoice') + `<rect x="310" y="160" width="400" height="54" rx="8" fill="${sheet}" stroke="${ink}" stroke-width="2"/>` + bar(330, 180, 220 * p, 14, ink) + (t > 32 ? bar(310, 236, 200) + bar(310, 260, 150) : '') + [...Array(n)].map((_, i) => bar(310, 330 + i * 52, 340 - i * 40) + bar(960, 330 + i * 52, 90, 14, ink)).join('') + (n ? say(700, 610, 34, 'Total $1,254.00') : ''); }
+  else main = `<rect x="430" y="80" width="520" height="560" fill="${sheet}" stroke="${soft}" stroke-width="3"/>` + say(470, 150, 34, 'Tax invoice') + bar(470, 180, 180) + bar(470, 204, 140) + [0, 1, 2, 3].map(i => bar(470, 290 + i * 50, 250 - i * 30) + bar(830, 290 + i * 50, 80, 14, ink)).join('') + say(700, 560, 30, '$1,254.00') + (t >= 65 ? `<circle cx="690" cy="360" r="86" fill="${fine}"/><path d="M652 362l28 28 50-56" fill="none" stroke="${sheet}" stroke-width="14"/>` : '');
+  const id = 'fc' + (++clipNo);
+  return win + main + `<clipPath id="${id}"><circle cx="1110" cy="570" r="96"/></clipPath><circle cx="1110" cy="570" r="102" fill="${sheet}"/><g clip-path="url(#${id})"><rect x="1010" y="470" width="200" height="200" fill="oklch(0.88 0.03 85)"/>${person(t, 1110, 570, .62)}</g>`;
+}
+const still = t => `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${frame(t)}</svg>`;
+/* a small player: film.to(time), film.toggle(). next(t) may jump over what is cut, or return null at the end */
+function player(root, o = {}) {
+  const pic = $('.film__pic', root), btn = $('.film__play', root), cap = $('.film__cap', root); let last = 0, drawn = 0;
+  const f = { t: 0, on: false,
+    draw() { pic.innerHTML = frame(f.t, true); const w = o.words && o.words(f.t); cap.hidden = !w; if (w) cap.innerHTML = `<span>${ui.escape(w)}</span>`; },
+    to(t, quiet) { f.t = clamp(t, 0, LEN); f.draw(); if (!quiet && o.time) o.time(f.t); },
+    face() { root.classList.toggle('is-on', f.on); btn.innerHTML = ui.icon(f.on ? 'pause' : 'play'); btn.setAttribute('aria-label', f.on ? 'Pause' : 'Play'); $$('[data-play]').forEach(b => { b.innerHTML = ui.icon(f.on ? 'pause' : 'play') + (b.dataset.play || ''); b.setAttribute('aria-label', f.on ? 'Pause' : 'Play'); }); },
+    stop() { f.on = false; f.face(); },
+    play() { if (o.start) f.t = o.start(f.t); else if (f.t >= LEN - .1) f.t = 0; f.on = true; last = performance.now(); f.face(); requestAnimationFrame(run); },
+    toggle() { f.on ? f.stop() : f.play(); } };
+  function run(now) { if (!f.on) return; let t = f.t + (now - last) / 1000; last = now; t = o.next ? o.next(t) : t >= LEN ? null : t; if (t === null) { f.stop(); return; } f.t = t; if (now - drawn > 45) { drawn = now; f.to(t); } requestAnimationFrame(run); }
+  btn.onclick = () => f.toggle();
+  root.addEventListener('click', e => { if (!e.target.closest('button')) f.toggle(); });
+  $$('[data-play]').forEach(b => b.onclick = () => f.toggle());
+  document.addEventListener('keydown', e => { if (e.key === ' ' && !e.target.closest('input, textarea, button, select, dialog, [contenteditable]')) { e.preventDefault(); f.toggle(); } });
+  f.face(); return f;
+}
+
+/* In this piece of the recording a pointer goes to New invoice and back, every 4.4 seconds. */
+const ROUND = 4.4, plainFrame = frame;
+frame = (t, big) => { let s = plainFrame(t, big); if (t >= 14 && t < 27.2) { const p = ((t - 14) % ROUND) / ROUND, k = p < .35 ? p / .35 : p < .6 ? 1 : 1 - (p - .6) / .4, e = k * k * (3 - 2 * k), x = 520 + e * 560, y = 470 - e * 340, hit = p > .4 && p < .52; s += (hit ? '<rect x="952" y="84" width="226" height="66" rx="14" fill="none" stroke="oklch(0.52 0.15 258)" stroke-width="6"/>' : '') + `<path d="M${x} ${y}l0 62 16-14 12 26 14-6-12-26 22 0z" fill="oklch(0.2 0.02 265)" stroke="oklch(0.99 0 0)" stroke-width="5" stroke-linejoin="round"/>`; } return s; };
+/* How far apart two pictures are, 0 to 1. A real one compares the pixels of both, made very small. */
+function apart(x, y) {
+  const sc = (t) => (t < 14 || t >= 72.8 ? 0 : t < 27.2 ? 1 : t < 55.4 ? 2 : 3), s = sc(x); if (s !== sc(y)) return 1;
+  if (s === 1) { const d = Math.abs(((x - 14) % ROUND) - ((y - 14) % ROUND)); return Math.min(d, ROUND - d) / ROUND * 1.6; }
+  if (s === 2) { const n = (t) => clamp(Math.floor((t - 36) / 3), 0, 4), p = (t) => clamp((t - 29) / 2, 0, 1); return Math.min(1, Math.abs(n(x) - n(y)) * .25 + Math.abs(p(x) - p(y)) * .5 + ((x > 32) !== (y > 32) ? .2 : 0)); }
+  if (s === 3) return (x >= 65) !== (y >= 65) ? .6 : 0; return ((x >= 6 && x < 14) !== (y >= 6 && y < 14) ? .6 : .05);
+}
+const MIN = .5, MAX = 10, VIEW = 24, MEETS = .07;
+let a = 15, b = 18, v0 = 9, way = 'loop', wide = 480, fps = 12, dir = 1, past = null, made = '';
+/* the loop: forward and again, forward and back, or once */
+let turnT = 0;
+const film = player($('#film'), { time: now, start: (t) => { dir = 1; return t < a || t >= b - .05 ? a : t; }, next: (t) => {
+  if (dir < 0) { t = film.t - (t - film.t); if (t <= a) { dir = 1; t = a; } return t; }
+  if (t < b) return t; if (way === 'loop') return a; if (way === 'back') { dir = -1; return b; } film.to(b - .02); return null; } });
+const step = film.draw; film.draw = () => { const keep = film.t; film.t = Math.floor(keep * fps + .001) / fps; step(); film.t = keep; }; // shown with as many pictures a second as the GIF will have
+const p = (t) => (t - v0) / VIEW * 100 + '%';
+function now() { const n = $('#now'); n.style.left = p(clamp(film ? film.t : a, a, b)); }
+function pics() { $('#pics').innerHTML = [...Array(8)].map((_, i) => still(v0 + VIEW * (i + .5) / 8)).join(''); $('#win').value = v0; $('#win').style.setProperty('--v', v0 / 60 * 100 + '%'); $('#wint').textContent = `${clock(v0, 0)} to ${clock(v0 + VIEW, 0)}`; }
+function bytes() { return wide * wide * 9 / 16 * .11 * (b - a) * fps * (way === 'back' ? 2 : 1); }
+function paint() {
+  $('#offa').style.cssText = `left:0;width:${p(a)}`; $('#offb').style.cssText = `right:0;left:${p(b)}`; $('#keep').style.cssText = `left:${p(a)};width:calc(${p(b)} - ${p(a)})`; $('#ha').style.left = p(a); $('#hb').style.left = p(b);
+  [['#ha', a, Math.max(v0, b - MAX), b - MIN], ['#hb', b, a + MIN, Math.min(v0 + VIEW, a + MAX)], ['#keep', a, v0, v0 + VIEW - (b - a)]].forEach(([s, v, lo, hi]) => { const h = $(s); h.setAttribute('aria-valuemin', r1(lo)); h.setAttribute('aria-valuemax', r1(hi)); h.setAttribute('aria-valuenow', r1(v)); h.setAttribute('aria-valuetext', s === '#keep' ? `${clock(a)} to ${clock(b)}` : clock(v)); });
+  $('#last').innerHTML = still(b - .02); $('#first').innerHTML = still(way === 'back' ? b - .02 : a);
+  const d = apart(b - .02, a), v = $('#verdict'), [k, w] = way === 'once' ? ['', 'It stops on the last picture.'] : way === 'back' ? ['is-good', 'No jump: it runs back the way it came.'] : d < MEETS ? ['is-good', 'The end meets the start.'] : d > .3 ? ['is-warn', 'It jumps each time it starts again.'] : ['is-warn', 'A small jump each time it starts again.'];
+  v.className = `verdict ${k}`; v.innerHTML = (k ? ui.icon(k === 'is-good' ? 'check-circle' : 'alert') : '') + `<span>${w}</span>`; $('#better').hidden = way !== 'loop' || d < MEETS;
+  $$('.join figcaption')[1].textContent = way === 'back' ? 'Then it turns round' : 'First picture'; $('#arr').style.visibility = way === 'once' ? 'hidden' : '';
+  const n = bytes() / 1e6; $('#mb').textContent = n < 1 ? `${Math.round(n * 100) * 10} KB` : `${n.toFixed(1)} MB`; $('#wide').textContent = `${wide} × ${wide * 9 / 16} px`;
+  const big = n > 8, m = $('#mbw'); m.className = `sizew${big ? ' is-warn' : ''}`; m.textContent = big ? 'Some sites refuse a GIF above 8 MB. Make it smaller, shorter, or use fewer pictures.' : `${(b - a).toFixed(1)} s, ${Math.round((b - a) * fps * (way === 'back' ? 2 : 1))} pictures`;
+  let t = $('.film .tagn'); if (!t) { t = document.createElement('span'); t.className = 'tagn ui-num'; $('#film').append(t); } t.textContent = `${(b - a).toFixed(1)} s${b - a >= MAX - .01 ? ', the longest' : ''}`; now();
+}
+function outs() { $('#out').innerHTML = made === 'busy' ? '<button class="ui-btn ui-btn--primary ui-btn--block" aria-busy="true">Make GIF</button>' : made ? `<p class="verdict is-good">${ui.icon('check-circle')}<span>send-an-invoice.gif is ready, ${$('#mb').textContent}</span></p><div class="ui-row"><button class="ui-btn ui-btn--primary" id="dl">${ui.icon('download')}Download</button><button class="ui-btn" data-ui-copy="https://harbour.example/g/send-an-invoice.gif">Copy link</button></div>` : '<button class="ui-btn ui-btn--primary ui-btn--block" id="make">Make GIF</button>';
+  const m = $('#make'), d = $('#dl'); if (m) m.onclick = () => { film.stop(); made = 'busy'; outs(); setTimeout(() => { made = 'yes'; outs(); $('#dl').focus({ preventScroll: true }); ui.settle($('#out')); ui.say('The GIF is ready'); }, 1100); }; if (d) d.onclick = () => ui.toast('send-an-invoice.gif is in your downloads', { kind: 'good' }); }
+const changed = () => { if (made) { made = ''; outs(); } paint(); };
+function look(t) { film.t = t; film.draw(); now(); }
+function set(w, t) { if (w === 'a') { a = r1(clamp(t, Math.max(v0, b - MAX), b - MIN)); look(a); } else if (w === 'b') { b = r1(clamp(t, a + MIN, Math.min(v0 + VIEW, a + MAX))); look(b - .05); } else { const l = b - a; a = r1(clamp(t, v0, v0 + VIEW - l)); b = r1(a + l); look(a); } changed(); }
+const strip = $('#strip'), at = (e) => { const r = strip.getBoundingClientRect(); return v0 + (e.clientX - r.left) / r.width * VIEW; };
+[['a', $('#ha')], ['b', $('#hb')], ['m', $('#keep')]].forEach(([w, h]) => { let off = null; const val = () => (w === 'b' ? b : a);
+  h.onpointerdown = (e) => { e.preventDefault(); h.focus({ preventScroll: true }); h.setPointerCapture(e.pointerId); film.stop(); off = at(e) - val(); }; h.onpointermove = (e) => { if (off !== null) set(w, at(e) - off); }; h.onpointerup = h.onpointercancel = () => { off = null; };
+  h.onkeydown = (e) => { const d = { ArrowLeft: -.1, ArrowDown: -.1, ArrowRight: .1, ArrowUp: .1, PageUp: 1, PageDown: -1 }[e.key]; if (!d) return; e.preventDefault(); film.stop(); set(w, val() + d * (e.shiftKey ? 10 : 1)); }; });
+$('#win').oninput = (e) => { film.stop(); const l = b - a, rel = a - v0; v0 = +e.target.value; a = r1(clamp(v0 + rel, v0, v0 + VIEW - l)); b = r1(a + l); pics(); look(a); changed(); };
+/* The nearest end, up to ten seconds from the start, whose picture looks like the first one */
+$('#better').onclick = () => { film.stop(); let best = null; for (let t = r1(a + 1); t <= Math.min(a + MAX, v0 + VIEW); t = r1(t + .1)) if (apart(t - .02, a) < MEETS && (best === null || Math.abs(t - b) < Math.abs(best - b))) best = t;
+  if (best === null) { ui.toast('No picture nearby looks like the first one. There and back has no jump.', { action: 'Use it', onAction() { choose('way', 'back'); } }); return; }
+  past = b; const was = b; b = best; changed(); look(a); $('#hb').focus({ preventScroll: true }); ui.toast(`The end moved to ${clock(b)}`, { action: 'Undo', onAction() { b = was; changed(); } }); };
+function choose(id, v) { $$(`#${id} button`).forEach((x) => x.setAttribute('aria-pressed', x.dataset.value === v)); if (id === 'way') { way = v; dir = 1; } if (id === 'size') wide = +v; if (id === 'fps') fps = +v; changed(); film.draw(); }
+['way', 'size', 'fps'].forEach((id) => $(`#${id}`).addEventListener('ui:change', (e) => choose(id, e.detail.value)));
+document.addEventListener('ui:state', () => { const s = ui.state; film.stop(); a = 15; b = 18; v0 = 9; made = s === 'ready' ? 'yes' : ''; if (s === 'meets' || s === 'ready') b = 19.4; const big = s === 'too-big'; if (big) { a = 14.4; b = 24.4; }
+  choose('way', s === 'there-and-back' || big ? 'back' : 'loop'); choose('size', big ? '640' : '480'); choose('fps', big ? '20' : '12'); if (s === 'ready') made = 'yes'; pics(); look(a + .9); paint(); outs(); });
+</script>
+</body>
+</html>

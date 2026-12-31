@@ -4,7 +4,7 @@
 Let someone find a font by its name, its look or its use.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: font picker, font menu, font selector, font chooser, typeface picker, type chooser, font dialog, font dropdown, font family picker, font pairing picker, panel font picker, font chooser with local fonts, local fonts, font browser, similar fonts, missing font, replace font, type tester, font tester, font preview, font specimen, waterfall, test drive a font, try a font.
+9 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: font picker, font menu, font selector, font chooser, typeface picker, type chooser, font dialog, font dropdown, font family picker, font pairing picker, panel font picker, font chooser with local fonts, local fonts, font browser, similar fonts, missing font, replace font, type tester, font tester, font preview, font specimen, waterfall, test drive a font, try a font, variable font, variable font axis sliders, weight width slant sliders, font axes, wght wdth slnt, font manager, font management, font library, activate fonts, font sets, font collections, duplicate fonts, install fonts.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people need a font that is installed on their own computer, or family, style and size at once: **Font dialog with fonts from this computer** (`font-dialog`). It has room for the permission, the styles and the warning that others may not have the font.
 - If a font is missing, too expensive or nearly right: **Similar fonts and missing font** (`similar-fonts`). It starts from the font they know and says how much the text will grow or shrink.
 - If one font is on the shortlist, and you must be sure before you buy or use it: **Type tester for one font** (`test-one-font`). Your own words in all sizes and weights and on a page show what a name in a list cannot.
+- If your font is variable, and a weight or width between the usual ones is wanted: **Variable font sliders** (`variable-font-sliders`). Every step in between is there, and the sample changes while you drag. The named stops keep it simple.
+- If hundreds of fonts belong to different clients or projects, and most are not needed today: **Font library with sets to switch on and off** (`font-library-with-sets`). One switch turns a whole set on, and nothing goes that an open document still needs.
 
 ## Compare
 
@@ -28,6 +30,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Type tester for one font | One font, your words | 1 at a time | None | Type, then 1 | Medium: missing letters |
 | Font dialog with fonts from this computer | Family, style, size | All installed ones | Font names and styles | 3 to 4 | High: permission, missing fonts |
 | Similar fonts and missing font | A font you know | 5 nearest of any number | One font name | 2 | High: measuring every font |
+| Variable font sliders | One font and its axes | 1 with every step | None, stops have names | 1 for a stop, or drag | Medium, if the font is variable |
+| Font library with sets to switch on and off | Sets by client or project | Thousands | None for sets | 1 turns on a set | High: installing, files, documents |
 
 ## Options
 
@@ -66,6 +70,16 @@ Family, style and size side by side, with a sample. It can add the fonts of this
 Start from a font you know or miss. See the closest ones and how much wider the text gets. Best for: Opening files from others, replacing a paid font, finding something nearly the same. Avoid when: People have no font in mind yet.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers/similar-fonts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/previews/similar-fonts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/previews/similar-fonts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/similar-fonts.html)
 
+### 8. Variable font sliders (`variable-font-sliders`)
+
+One font with a slider each for weight, width and slant. The sample changes while you drag. Best for: Design tools, page builders and brand settings with a variable font, for headings above all. Avoid when: The font has fixed styles, or people write documents and only need Regular and Bold.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers/variable-font-sliders.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/previews/variable-font-sliders.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/previews/variable-font-sliders-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/variable-font-sliders.html)
+
+### 9. Font library with sets to switch on and off (`font-library-with-sets`)
+
+Fonts are kept in sets by client or project. One switch turns a whole set on or off. Best for: Agencies, printers, publishers and brand teams with hundreds of fonts. Avoid when: People only choose a font for a text: give them a menu. A handful of fonts needs no sets.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers/font-library-with-sets.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/previews/font-library-with-sets.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/previews/font-library-with-sets-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/font-library-with-sets.html)
+
 ## Pitfalls
 
 - Two hundred names in plain letters: people try them one after the other
@@ -80,6 +94,10 @@ Start from a font you know or miss. See the closest ones and how much wider the 
 - Rows that jump in height because every font has other measures. Fix the row height
 - A sample such as The quick brown fox, when the own words could stand there
 - A tester that hides that a letter is missing: another font steps in, and nobody notices until it is printed
+- Sliders for a font that has only two weights: the browser invents the rest, and the letters look smeared. Show only the axes the file has
+- A sample that grows and pushes the sliders away while somebody drags them
+- Turning off a set, and with it a font that another set or an open document needs
+- Removing a font without saying which documents use it
 
 ## Often used with it
 

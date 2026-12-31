@@ -3,7 +3,7 @@
 
 Start with all companies in one list, or pick one to narrow the same page.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md
 Rebuild it with the product's own components. 
 
 - Best for: One owner or team with several shops, sites or brands, who asks every morning what waits in any of them.

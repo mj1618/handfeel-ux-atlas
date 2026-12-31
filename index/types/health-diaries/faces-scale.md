@@ -3,7 +3,7 @@
 
 Five faces from awful to great with a word below each; press the one that fits.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One question in a check-in, a form or after a visit, also for children and people who read little.

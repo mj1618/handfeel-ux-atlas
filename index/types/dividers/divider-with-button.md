@@ -3,7 +3,7 @@
 
 A line with a button on it: show the rows left out here, or add one here.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long histories with a quiet middle, and lists where the order matters

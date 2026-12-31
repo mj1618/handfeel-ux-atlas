@@ -3,7 +3,7 @@
 
 Signed-in people see a thin bar on their own website: Edit this page, New, and visits today.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sites with an editor of their own, where the team looks at the live pages every day and spots things to fix.

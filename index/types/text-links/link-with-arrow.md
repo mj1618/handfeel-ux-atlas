@@ -3,7 +3,7 @@
 
 A short link on its own line, with an arrow after the last word.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The next page after a text or a card, or the second choice beside a button

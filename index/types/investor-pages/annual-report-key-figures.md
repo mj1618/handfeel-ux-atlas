@@ -3,7 +3,7 @@
 
 One long page: each figure is huge, says what it means in one line, and has five years beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Yearly and impact reports of companies, charities, councils and schools, for readers who scroll.

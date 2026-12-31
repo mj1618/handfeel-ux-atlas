@@ -3,7 +3,7 @@
 
 Sugar, meals and pills stand in one day by time, with the readings drawn above them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Diabetes, and any condition where food, medicine or activity explains the values.
@@ -86,3 +86,4 @@ One column. Add buttons share a row, dialogs come up as sheets. The 14 day table
 - [One measurement over time](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/single-value-over-time.md) in Health record and test result pages: A sentence and a line show where one value is heading, with what was done marked on it.
 - Alternative to [Home monitoring dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings/monitoring-dashboard.md): Patients sorted by risk: who needs you today, who stopped sending, who is within limits.
 - Alternative to [Glucose reading with trend arrow](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-health-monitors/glucose-number-with-arrow.md) in Live health monitors: The number stands in a ring, an arrow on the ring shows where it is heading, the graph is beside it.
+- Alternative to [Report for the doctor (print or PDF)](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings/report-for-the-doctor.md): Choose dates and parts; average, highest values and your questions stand on one or two sheets.

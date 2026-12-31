@@ -3,7 +3,7 @@
 
 Each interviewer scores alone; the others’ scores show only after yours is in.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two to six people who interviewed the same candidate and have to decide together.

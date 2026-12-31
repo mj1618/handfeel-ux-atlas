@@ -3,7 +3,7 @@
 
 Tasks before a patient can leave, open ones first, each with its owner. The heading counts them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every ward: one patient and several people who each do a part
@@ -78,3 +78,5 @@ Discharge is a bar at the foot. The button of a task stands under its words.
 - [Discharge countdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/discharge-countdown.md): Set when the patient leaves. Every task gets a latest time, and the next one stands on top.
 - [Beds by discharge](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/beds-by-discharge.md) in Ward, bed and theatre boards: Who leaves when, and what they still wait for. The heading says when there are enough beds.
 - [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- Alternative to [Pre-op assessment checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/ready-for-surgery.md): Six points days before surgery: fit, tests, medicines, fasting, consent, going home. An open one holds the date.
+- Alternative to [Care pathway, day by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/expected-care-by-day.md): What usually happens on each day of this illness. Tick what went as expected, give a reason for what did not.

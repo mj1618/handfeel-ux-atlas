@@ -3,7 +3,7 @@
 
 A small grid of ready colours. Press one and it is chosen.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Labels, tags, calendars, folders, table rows: anything where the colour only tells things apart
@@ -86,7 +86,7 @@ Swatches 36 px in targets of at least 44 by 52, still five in a row. A palette o
 - [Colour field with hex input and picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/full-picker.md): Type or paste a colour code, or press the square and drag to a colour.
 - Alternative to [Icon picker with colour](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/icon-and-colour-picker.md) in Emoji, icon and special character pickers: A small set of matching icons with a colour, shown at once in the real list.
 - Alternative to [Gradient editor with stops on a bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/gradient-stop-bar.md) in Fields for design values: The gradient lies on a bar. Press it to add a colour, drag to move one, pull it off to remove.
-- Alternative to [Shared colour styles list](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-tokens-and-styles/shared-colour-styles.md) in Design tokens, shared styles and components: Named swatches in groups beside the design. Press one to use it, edit it to change every use.
+- Alternative to [Colour scale for low to high values](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/colours-for-low-to-high.md): Choose a named range of colours, drag its ends over your values, and see if everyone can read it.
 
 ## Tested by agents, not by people
 

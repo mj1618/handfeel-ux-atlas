@@ -4,7 +4,7 @@
 Take a patient in, move them between wards and send them home with nothing forgotten.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: ADT, admit discharge transfer, patient admission, ward transfer, bed transfer, patient discharge, discharge planning, discharge readiness, discharge milestones, medication reconciliation, medicines reconciliation, med rec, medicines comparison, medicine check, inpatient record.
+8 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: ADT, admit discharge transfer, patient admission, ward transfer, bed transfer, patient discharge, discharge planning, discharge readiness, discharge milestones, medication reconciliation, medicines reconciliation, med rec, medicines comparison, medicine check, inpatient record, preoperative assessment, pre-op checklist, ready for surgery check, fit for surgery, pre-admission clinic, surgical consent, fasting before surgery, clinical pathway, care pathway, expected care day by day, protocol checklist, variance tracking.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the medicines are checked at the bedside or on a phone, or by somebody less used to it: **Medication reconciliation, one by one** (`medicines-one-by-one`). One medicine and one question at a time. None can be skipped by accident.
 - If patients leave late because something was started too late: **Discharge countdown** (`discharge-countdown`). The leaving time gives every step a latest time, and the next one stands on top.
 - If the question is where a patient was and when, or a move was entered wrongly: **Stay timeline** (`stay-timeline`). The whole stay is one line, and each time can be corrected in its place.
+- If somebody comes in for planned surgery and the date must be safe: **Pre-op assessment checklist** (`ready-for-surgery`). One open point holds the date, and the patient gets a plan with days and hours.
+- If most patients with this illness take the same course: **Care pathway, day by day** (`expected-care-by-day`). Each day has its expected steps, and only what differs needs a reason.
 
 ## Compare
 
@@ -23,9 +25,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Ward list with admit, transfer, discharge | Who comes, who goes? | How many come, beds free | Ward nurse, ward clerk | A patient or a bed | A bed that does not fit | Long, two parts |
 | Discharge planning checklist | What is left to do? | Number of things left | Nurse in charge | A task with its owner | A forgotten step | Very good |
 | Medication reconciliation, side by side | What differs, what goes home? | Medicines that differ | Doctor, pharmacist | A medicine in both lists | Doubles and lost medicines | Two columns, answer below |
+| Pre-op assessment checklist | Can the surgery go ahead? | What holds the date | Pre-op nurse, anaesthetist, surgeon | A point with its answer | A missing result, signature, plan | Good |
 | Medication reconciliation, one by one | Does she go on with this? | One medicine, large | Doctor at the bedside | One medicine | A line passed over | Best of all |
 | Discharge countdown | What must happen by when? | Next step and its time | Discharge nurse | A task with latest time | A late start | Good |
 | Stay timeline | Where was she, and when? | The place she is now | Ward clerk, records, billing | A stretch in one place | Wrong times and beds | Line turns upright |
+| Care pathway, day by day | Is she where she should be? | Today’s column | Ward nurse, each shift | A kind of care | A day falling behind | One day at a time |
 
 ## Options
 
@@ -44,20 +48,30 @@ Tasks before a patient can leave, open ones first, each with its owner. The head
 Home list, hospital list and going-home list in three columns. Press the one that goes home. Best for: Doctors and pharmacists with 5 to 20 medicines for each patient. Avoid when: On a small phone, or for people who do it rarely.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/medicines-side-by-side.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/admission-and-discharge/previews/medicines-side-by-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/admission-and-discharge/previews/medicines-side-by-side-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/admission-and-discharge/medicines-side-by-side.html)
 
-### 4. Medication reconciliation, one by one (`medicines-one-by-one`)
+### 4. Pre-op assessment checklist (`ready-for-surgery`)
+
+Six points days before surgery: fit, tests, medicines, fasting, consent, going home. An open one holds the date. Best for: Planned surgery, days or weeks ahead, with a nurse, an anaesthetist and a surgeon who each answer for a part. Avoid when: Emergency surgery, and the last check in the operating theatre: both need their own short list.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/ready-for-surgery.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/admission-and-discharge/previews/ready-for-surgery.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/admission-and-discharge/previews/ready-for-surgery-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/admission-and-discharge/ready-for-surgery.html)
+
+### 5. Medication reconciliation, one by one (`medicines-one-by-one`)
 
 One medicine at a time with one question. Choose, and the next one comes. Best for: At the bedside, on a phone, and for people who do it now and then. Avoid when: More than about 15 medicines, or when two medicines must be weighed against each other.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/medicines-one-by-one.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/admission-and-discharge/previews/medicines-one-by-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/admission-and-discharge/previews/medicines-one-by-one-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/admission-and-discharge/medicines-one-by-one.html)
 
-### 5. Discharge countdown (`discharge-countdown`)
+### 6. Discharge countdown (`discharge-countdown`)
 
 New idea, not seen in a product yet. Set when the patient leaves. Every task gets a latest time, and the next one stands on top. Best for: Wards where patients are ready in the morning and leave in the evening. Avoid when: Nobody knows the day yet: use the checklist.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/discharge-countdown.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/admission-and-discharge/previews/discharge-countdown.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/admission-and-discharge/previews/discharge-countdown-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/admission-and-discharge/discharge-countdown.html)
 
-### 6. Stay timeline (`stay-timeline`)
+### 7. Stay timeline (`stay-timeline`)
 
 The stay as one line: each ward and bed with its time. Move, discharge or correct it there. Best for: Looking into one patient’s stay, late entries and corrections, bills by the day. Avoid when: You work through many patients at once: use the ward list.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/stay-timeline.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/admission-and-discharge/previews/stay-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/admission-and-discharge/previews/stay-timeline-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/admission-and-discharge/stay-timeline.html)
+
+### 8. Care pathway, day by day (`expected-care-by-day`)
+
+What usually happens on each day of this illness. Tick what went as expected, give a reason for what did not. Best for: Common illnesses and operations with a course everybody knows: pneumonia, new hip, birth. Avoid when: Patients with several serious illnesses at once: nearly every square would differ.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/expected-care-by-day.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/admission-and-discharge/previews/expected-care-by-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/admission-and-discharge/previews/expected-care-by-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/admission-and-discharge/expected-care-by-day.html)
 
 ## Pitfalls
 
@@ -71,9 +85,11 @@ The stay as one line: each ward and bed with its time. Move, discharge or correc
 - A stopped medicine that simply is not there. The patient goes on taking it. Say "Do not take any more" and why.
 - A wrong move that can only be put right with a second wrong move
 - A bed that shows as free before it is clean
+- A new surgery date while the patient still holds the old days for her medicines
+- A pathway that wants a reason for every tick. Ask only where something differs.
 
 ## Often used with it
 
-[Ward, bed and theatre boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards.md), [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Patient lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md), [Prescriptions and treatment](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md), [Medical notes and discharge letters](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes.md), [Vaccinations and allergies](https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies.md), [Vital signs and shift handover](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md)
+[Ward, bed and theatre boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards.md), [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Patient lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md), [Prescriptions and treatment](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md), [Medical notes and discharge letters](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes.md), [Vaccinations and allergies](https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies.md), [Vital signs and shift handover](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md), [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=admission-and-discharge. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge.json

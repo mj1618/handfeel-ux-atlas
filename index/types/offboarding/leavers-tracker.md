@@ -3,7 +3,7 @@
 
 All leavers down, the four areas across, and only the squares with something late in colour.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: HR teams with three or more people leaving at the same time.

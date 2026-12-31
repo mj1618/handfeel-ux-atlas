@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guitar chord diagrams</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } main { max-width: 1040px; margin: 0 auto; padding: 24px 32px 32px; }
+  .song { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .song span { color: var(--text-muted); margin-right: 4px; } .song .ui-btn { min-width: 44px; } .song .ui-btn[aria-pressed="true"] { background: var(--wash-2); border-color: var(--text); font-weight: 600; }
+  .roots { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; margin-top: 20px; } .roots button, .types button { min-height: 40px; padding: 0 4px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: 500 var(--fs-14)/20px var(--font-ui); cursor: pointer; } .types { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; } .types button { padding: 0 14px; }
+  :is(.roots, .types) button:hover { background: var(--wash-1); } :is(.roots, .types) button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } :is(.roots, .types, .shapes) button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .work { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; margin-top: 28px; align-items: start; } .big { display: grid; justify-items: center; } .big h1 { margin: 0; font-size: 40px; line-height: 48px; font-weight: 600; } .big p { margin: 0; color: var(--text-muted); } .big svg { width: min(100%, 340px); height: auto; }
+  .fret { stroke: var(--line-field); stroke-width: 1.5; } .nut { stroke: var(--text); stroke-width: 7; } .str { stroke: var(--text); } .dot { fill: var(--text); } .dt { fill: var(--surface); font: 600 15px var(--font-ui); text-anchor: middle; } .lb { fill: var(--text); font: 500 15px var(--font-ui); text-anchor: middle; } .lb--soft { fill: var(--text-muted); } .open { fill: none; stroke: var(--text); stroke-width: 2; } .root .dot { fill: var(--accent); } .root .open { stroke: var(--accent); stroke-width: 3; } .root .dt { fill: var(--on-accent); }
+  .play { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; } .opts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; }
+  .shapes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; } .shapes button { display: grid; justify-items: center; gap: 4px; min-width: 0; padding: 12px 8px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: 500 var(--fs-14)/20px var(--font-ui); cursor: pointer; } .shapes button:hover { background: var(--wash-1); } .shapes button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .shapes svg { width: 104px; height: auto; }
+  @media (max-width: 860px) { main { padding: 16px 16px 28px; } .roots { grid-template-columns: repeat(6, minmax(0, 1fr)); } .roots button, .types button { min-height: 44px; } .types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .work { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 20px; } .big svg { width: min(100%, 280px); } }
+</style>
+</head>
+<body>
+<main>
+  <div class="song" id="song" role="group" aria-label="Chords in Silver morning"><span>Silver morning</span></div>
+  <div class="roots" id="roots" role="group" aria-label="Root note"></div><div class="types" id="types" role="group" aria-label="Kind of chord"></div>
+  <div class="work"><section class="big" aria-live="polite"><h1 id="name"></h1><p id="where"></p><div id="pic" style="display:contents"></div>
+    <div class="play"><button class="ui-btn" type="button" id="strum"><i data-ui-icon="play"></i>Strum</button><button class="ui-btn" type="button" id="each">String by string</button></div></section>
+    <section><div class="ui-heading"><h2>Ways to hold it</h2></div><div class="shapes" id="shapes" role="group" aria-label="Ways to hold it"></div>
+      <div class="opts"><span class="ui-segment" role="group" aria-label="In the dots" id="dots"><button type="button" data-value="f" aria-pressed="true">Fingers</button><button type="button" data-value="n" aria-pressed="false">Notes</button></span><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="left"><span>Left-handed</span></label></div></section></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), N = 'C C♯ D E♭ E F F♯ G A♭ A B♭ B'.split(' '), OPEN = [40, 45, 50, 55, 59, 64];
+const T = { '': ['Major', 'major', [0, 4, 7]], m: ['Minor', 'minor', [0, 3, 7]], 7: ['7', 'seventh', [0, 4, 7, 10]], maj7: ['maj7', 'major seventh', [0, 4, 7, 11]], m7: ['m7', 'minor seventh', [0, 3, 7, 10]], sus4: ['sus4', 'suspended fourth', [0, 5, 7]] };
+/* shapes as "frets fingers", low E first; the movable ones slide up the neck behind the first finger */
+const FIX = { C: ['x32010 x32010', 'x32013 x32014'], G: ['320003 210003', '320033 210034'], A: ['x02220 x01230'], E: ['022100 023100'], D: ['xx0232 xx0132'], Am: ['x02210 x02310'], Em: ['022000 023000'], Dm: ['xx0231 xx0231'], A7: ['x02020 x02030'], C7: ['x32310 x32410'], D7: ['xx0212 xx0213'], E7: ['020100 020100'], G7: ['320001 320001'], B7: ['x21202 x21304'], Cmaj7: ['x32000 x32000'], Amaj7: ['x02120 x02130'], Dmaj7: ['xx0222 xx0123'], Emaj7: ['021100 031200'], Gmaj7: ['320002 320001'], Fmaj7: ['xx3210 xx3210'], Am7: ['x02010 x02010'], Dm7: ['xx0211 xx0211'], Em7: ['020000 020000'], Asus4: ['x02230 x01230'], Dsus4: ['xx0233 xx0134'], Esus4: ['022200 023400'], Csus4: ['x33011 x34011'], Gsus4: ['330013 230014'] };
+const MOVE = [[4, { '': '022100 134211', m: '022000 134111', 7: '020100 131211', maj7: '021100 142311', m7: '020000 131111', sus4: '022200 123411' }], [9, { '': 'x02220 x12341', m: 'x02210 x13421', 7: 'x02020 x13141', maj7: 'x02120 x13241', m7: 'x02010 x13121', sus4: 'x02230 x12341' }], [2, { '': 'xx0232 xx1243', m: 'xx0231 xx1342', 7: 'xx0212 xx1324', maj7: 'xx0222 xx1234', m7: 'xx0211 xx1423', sus4: 'xx0233 xx1234' }]];
+const cut = (s) => { const [f, g] = s.split(' '); return { f: [...f].map((c) => (c === 'x' ? -1 : +c)), g: [...g].map((c) => (c === 'x' ? 0 : +c)) }; };
+function ways(r, t) {
+  const out = (FIX[N[r] + t] || []).map(cut);
+  for (const [base, sh] of MOVE) { const n = (r - base + 12) % 12; if (n < 1 || n > 10) continue; const s = cut(sh[t]); out.push({ f: s.f.map((v) => (v < 0 ? v : v + n)), g: s.g, bar: base === 2 ? 0 : n }); }
+  return out.map((s) => ({ ...s, lo: Math.min(...s.f.filter((v) => v > 0)), top: Math.max(...s.f) })).sort((a, b) => (a.top <= 4 ? 0 : a.lo) - (b.top <= 4 ? 0 : b.lo)).slice(0, 4);
+}
+let root = 7, type = '', at = 0, dots = 'f', list = [], ac, timers = [];
+const title = () => N[root] + type, spoken = () => `${N[root]} ${T[type][1]}`, place = (s) => (s.f.includes(0) ? 'Open strings' : `From fret ${s.lo}`) + (s.bar ? ', one finger across' : '');
+const tell = (s) => s.f.map((f, i) => `${N[OPEN[i] % 12]} string ${f < 0 ? 'not played' : f ? `fret ${f}, finger ${s.g[i]}` : 'open'}`).join('; ');
+function pic(s, big) {
+  const from = s.top <= 4 ? 1 : s.lo, left = $('left').checked, X = (i) => 40 + (left ? 5 - i : i) * 44, Y = (f) => 44 + (f - from) * 48 + 24, H = big ? 284 : 246; let o = '';
+  for (let k = 0; k <= 4; k++) o += `<path class="${k || from > 1 ? 'fret' : 'nut'}" d="M${k || from > 1 ? 40 : 37} ${44 + k * 48}H${k || from > 1 ? 260 : 263}"/>`;
+  for (let i = 0; i < 6; i++) o += `<path class="str" stroke-width="${3 - i * .35}" d="M${X(i)} 44V${44 + 4 * 48}"/>`;
+  if (from > 1) o += `<text class="lb" x="${left ? 288 : 14}" y="${Y(from) + 5}" ${big ? '' : 'style="font-size:26px"'}>${from}</text>`;
+  if (s.bar) { const a = s.f.findIndex((v) => v === s.bar), b = s.f.lastIndexOf(s.bar), x = Math.min(X(a), X(b)); o += `<rect class="dot" x="${x - 15}" y="${Y(s.bar) - 15}" width="${Math.abs(X(a) - X(b)) + 30}" height="30" rx="15"/>`; }
+  s.f.forEach((f, i) => { const pc = f < 0 ? -1 : (OPEN[i] + f) % 12, r = big && pc === root ? ' class="root"' : '', x = X(i); if (f < 0) o += `<path class="open" d="M${x - 7} 17l14 14m0-14l-14 14"/>`; else if (!f) o += `<g${r}><circle class="open" cx="${x}" cy="24" r="8"/></g>`; else { const y = Y(f), lab = dots === 'n' ? N[pc] : s.bar && f === s.bar && i !== s.f.indexOf(s.bar) ? '' : s.g[i]; o += `<g${r}><circle class="dot" cx="${x}" cy="${y}" r="17"/>${big ? `<text class="dt" x="${x}" y="${y + 5.5}">${lab}</text>` : ''}</g>`; } if (big) o += `<text class="lb ${f < 0 ? 'lb--soft' : ''}" x="${x}" y="266">${f < 0 ? '' : N[pc]}</text>`; });
+  return `<svg viewBox="0 0 300 ${H}" ${big ? `role="img" aria-label="${spoken()}. ${tell(s)}"` : 'aria-hidden="true"'}>${o}</svg>`;
+}
+const press = (box, fn) => [...box.querySelectorAll('button')].forEach((b) => b.setAttribute('aria-pressed', String(fn(b))));
+function draw() { const s = list[at]; $('name').textContent = title(); $('name').setAttribute('aria-label', spoken()); $('where').textContent = place(s); $('pic').innerHTML = pic(s, true); press($('roots'), (b) => +b.dataset.r === root); press($('types'), (b) => b.dataset.t === type); press($('song'), (b) => b.dataset.c === title()); press($('shapes'), (b) => +b.dataset.w === at); }
+function small() { $('shapes').innerHTML = list.map((s, i) => `<button type="button" data-w="${i}" aria-pressed="${i === at}" aria-label="${place(s)}">${pic(s)}<span>${place(s).split(',')[0]}</span></button>`).join(''); }
+function set(r, t) { if (r === root && t === type && list.length) return; root = r; type = t; at = 0; list = ways(r, t); small(); draw(); }
+/* sound: a plucked string is a short burst of noise that goes round and gets softer */
+function note(m, when) { const n = Math.round(ac.sampleRate / (440 * 2 ** ((m - 69) / 12))), b = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = i < n ? Math.random() * 2 - 1 : (d[i - n] + d[i - n + 1]) * .498; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; g.gain.value = .22; s.connect(g).connect(ac.destination); s.start(when); }
+function play(gap) { try { ac ||= new AudioContext(); ac.resume(); } catch { return; } let k = 0; list[at].f.forEach((f, i) => { if (f >= 0) note(OPEN[i] + f, ac.currentTime + .03 + gap * k++); }); }
+$('song').insertAdjacentHTML('beforeend', ['G', 'C', 'Am', 'D', 'Em'].map((c) => `<button class="ui-btn ui-btn--sm" type="button" data-c="${c}">${c}</button>`).join(''));
+$('roots').innerHTML = N.map((n, i) => `<button type="button" data-r="${i}">${n}</button>`).join(''); $('types').innerHTML = ['', 'm', '7', 'm7', 'maj7', 'sus4'].map((k) => [k, T[k]]).map(([k, v]) => `<button type="button" data-t="${k}" aria-label="${v[1]}">${v[0]}</button>`).join('');
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.c) set(N.indexOf(d.c.replace('m', '')), d.c.endsWith('m') ? 'm' : ''); else if (d.r) set(+d.r, type); else if ('t' in d) set(root, d.t); else if (d.w) { at = +d.w; draw(); play(.035); } });
+$('strum').onclick = () => play(.035); $('each').onclick = () => play(.45); $('dots').addEventListener('ui:change', (e) => { dots = e.detail.value; draw(); }); $('left').onchange = () => { small(); draw(); };
+document.addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches('input')) return; const r = 'cdefgab'.indexOf(e.key.toLowerCase()); if (r >= 0 && e.key.length === 1) set([0, 2, 4, 5, 7, 9, 11][r], type); else if (/^[1-4]$/.test(e.key) && list[+e.key - 1]) { at = +e.key - 1; draw(); play(.035); } });
+document.addEventListener('ui:state', () => { const s = ui.state; list = []; dots = s === 'note-names' ? 'n' : 'f'; press($('dots'), (b) => b.dataset.value === dots); $('left').checked = s === 'left-handed'; if (s === 'one-finger-across') set(5, ''); else if (s === 'higher-up') { set(9, 'm7'); at = list.length - 1; draw(); } else set(7, ''); });
+</script>
+</body>
+</html>

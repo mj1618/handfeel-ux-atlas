@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slider that starts in the middle</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 520px; margin: 0 auto; padding: 40px 24px; display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); }
+  .cap { display: block; margin: 0 0 18px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .q { display: grid; grid-template-columns: minmax(0, 1fr) 124px; gap: 8px 16px; align-items: center; } .q > .ui-label { font-size: var(--fs-16); } .q .ui-input { text-align: right; } .q > .mid, .q > .msg { grid-column: 1 / -1; }
+  /* The thumb hangs half over each end, so the fill and the marks are inset by the same half */
+  .mid { --half: 9px; position: relative; }
+  .mid .ui-range { position: relative; z-index: 1; touch-action: pan-y; }
+  .mid .ui-range::-webkit-slider-runnable-track { background: none; } .mid .ui-range::-moz-range-track { background: none; }
+  .mid::before { content: ""; position: absolute; inset: 10px 0 auto; height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--wash-3) calc(var(--half) + (100% - 2 * var(--half)) * var(--a)), var(--primary) 0 calc(var(--half) + (100% - 2 * var(--half)) * var(--b)), var(--wash-3) 0); }
+  .mid::after { content: ""; position: absolute; left: calc(50% - 1px); top: 4px; width: 2px; height: 16px; border-radius: 1px; background: var(--line-field); }
+  .mid.at-zero .ui-range::-webkit-slider-thumb { border: 2px solid var(--text); } .mid.at-zero .ui-range::-moz-range-thumb { border: 2px solid var(--text); }
+  .marks { display: grid; grid-template-columns: 1fr auto 1fr; margin-top: 2px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .marks > :last-child { text-align: right; }
+  .msg { min-height: 18px; } .msg p { margin: 0; }
+  .out { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); } .out b { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .out s { margin-right: 10px; color: var(--text-muted); }
+  .photo { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 28px; align-items: center; }
+  .pic { position: relative; overflow: hidden; border-radius: var(--r-lg); border: 1px solid var(--line); isolation: isolate; } .pic svg { display: block; width: 100%; height: auto; filter: brightness(var(--light, 1)) contrast(var(--hard, 1)); } .pic i { position: absolute; inset: 0; mix-blend-mode: soft-light; background: var(--tone, none); }
+  .set { display: grid; gap: 10px; min-width: 0; } .one { display: grid; grid-template-columns: minmax(0, 1fr) auto 28px; align-items: center; gap: 0 8px; min-height: 28px; } .one > .mid { grid-column: 1 / -1; } .one output { font-variant-numeric: tabular-nums; }
+  @media (pointer: coarse), (max-width: 640px) { .mid { --half: 12px; } .mid::before { top: 20px; } .mid::after { top: 13px; height: 18px; } .one { grid-template-columns: minmax(0, 1fr) auto 44px; } }
+  @media (max-width: 480px) { .stage { padding: 24px 16px; gap: 32px; } .photo { grid-template-columns: minmax(0, 1fr); gap: 16px; } .pic { width: 168px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage">
+  <section aria-label="One value"><h2 class="cap" id="cap1">One value, with a box for the exact number</h2>
+    <div class="q">
+      <label class="ui-label" for="price">Change all prices</label>
+      <div class="ui-control ui-control--xl"><input class="ui-input ui-num" id="price" autocomplete="off" inputmode="text" aria-describedby="price-m"><span class="ui-control__affix">%</span></div>
+      <div class="mid" id="s-price"></div>
+      <div class="msg" id="price-m"></div>
+    </div>
+    <div class="out"><span class="ui-muted">Office chair</span><span><s class="ui-num" id="was">$249.00</s><b class="ui-num" id="now"></b></span></div>
+  </section>
+  <section aria-label="Several values"><h2 class="cap">Several, each back to zero on its own</h2>
+    <div class="photo">
+      <div class="pic" id="pic" role="img" aria-label="Product photo of an office chair, with your settings">
+        <svg viewBox="0 0 168 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="var(--room)" d="M0 0h168v168H0z"/><path fill="var(--floor)" d="M0 122h168v46H0z"/><path fill="var(--glass)" d="M14 14h40v52H14z"/><path stroke="var(--floor)" stroke-width="3" fill="none" d="M14 14h40v52H14zM34 14v52"/><ellipse cx="88" cy="148" rx="42" ry="6" fill="var(--shade)"/>
+          <g fill="none" stroke="var(--steel)" stroke-width="5" stroke-linecap="round"><path d="M88 104v28M88 132l-30 12M88 132l30 12M88 132v14M62 92V78h-6M114 92V78h6"/></g><rect x="62" y="30" width="52" height="56" rx="12" fill="var(--seat)"/><rect x="68" y="36" width="40" height="44" rx="8" fill="var(--seat2)"/><rect x="56" y="90" width="64" height="15" rx="7.5" fill="var(--seat)"/></svg><i></i></div>
+      <div class="set" id="set"></div>
+    </div>
+  </section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), root = document.documentElement.style;
+  /* the photo: paint of its own, the same in every theme */
+  for (const [k, v] of Object.entries({ room: 'DDD6CA', floor: 'B59A7A', glass: 'BFD6DF', shade: '96805F', steel: '55595E', seat: '2F6470', seat2: '3F7C89' })) $('pic').style.setProperty('--' + k, '#' + v);
+  const sign = (v, unit = '') => (v ? (v > 0 ? '+' : '−') + String(Math.abs(v)) : '0') + unit;
+  const UNEVEN = ui.state === 'uneven';
+
+  /** One slider. The line runs from -1000 to 1000 and zero is always its middle; each side has its own scale. */
+  function middle(box, { name, lo, hi, step = 1, unit = '', change }) {
+    box.innerHTML = `<input class="ui-range" type="range" min="-1000" max="1000" step="1" aria-label="${name}"><div class="marks" aria-hidden="true"><span>${sign(lo, unit)}</span><span>0</span><span>${sign(hi, unit)}</span></div>`;
+    const r = box.firstElementChild; let v = 0, held = false, before = 0, last = null, start = null;
+    const side = (n) => (n < 0 ? -lo : hi), tidy = (n) => Number((Math.round(Math.min(hi, Math.max(lo, n)) / step) * step).toFixed(4)) || 0;
+    function paint() { const t = v / side(v), at = .5 + t / 2; r.value = t * 1000; box.style.setProperty('--a', Math.min(.5, at)); box.style.setProperty('--b', Math.max(.5, at)); box.classList.toggle('at-zero', v === 0); r.setAttribute('aria-valuetext', sign(v, unit)); }
+    function set(n, from) { const was = v; v = tidy(n); paint(); if (from === 'drag' && v === 0 && was !== 0) navigator.vibrate?.(8); change?.(v, from); }
+    r.addEventListener('pointerdown', (e) => { held = true; before = v; start = { x: e.clientX, y: e.clientY }; });
+    addEventListener('pointercancel', () => { held = false; });
+    r.addEventListener('pointerup', (e) => {
+      held = false; if (!start || Math.hypot(e.clientX - start.x, e.clientY - start.y) > 6) { last = null; return; }
+      const t = e.timeStamp; if (last && t - last.t < 400 && Math.abs(e.clientX - last.x) < 12) { last = null; const undo = before; setTimeout(() => { set(0, 'reset'); hf.announce(`${name} back to 0`); }); return undo; } last = { t, x: e.clientX };
+    });
+    /* It holds at zero: within 4% of the line the handle stays in the middle. Keys and typing still reach the values beside it */
+    r.addEventListener('input', () => { const t = r.value / 1000; set(Math.abs(t) < .045 ? 0 : t * side(t), 'drag'); });
+    r.addEventListener('keydown', (e) => {
+      if (e.altKey || e.metaKey || e.ctrlKey) return; if (e.key === 'Escape' && held) { set(before, 'key'); return; }
+      const big = step * 10, to = { ArrowRight: v + (e.shiftKey ? big : step), ArrowUp: v + (e.shiftKey ? big : step), ArrowLeft: v - (e.shiftKey ? big : step), ArrowDown: v - (e.shiftKey ? big : step), PageUp: v + big, PageDown: v - big, Home: lo, End: hi, 0: 0, Delete: 0, Backspace: 0 }[e.key];
+      if (to === undefined) return; e.preventDefault(); set(v < 0 && to > 0 || v > 0 && to < 0 ? 0 : to, 'key'); // a big step stops at zero on its way across
+    });
+    return { set, get v() { return v; }, r };
+  }
+
+  /* ---- one value, with a box ---- */
+  const LO = UNEVEN ? -50 : -20, HI = 20, el = $('price'), help = 'Drag to either side. Press the handle twice for 0.'; let kept = 0;
+  if (UNEVEN) $('cap1').textContent = 'Zero stays in the middle when the ends differ';
+  const say = (bad) => { const m = $('price-m'); m.innerHTML = bad ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${bad}</span></p>` : `<p class="ui-help">${UNEVEN ? 'Down to half price, up by a fifth. ' : ''}${help}</p>`; bad ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid'); };
+  const result = (v) => { $('now').textContent = ui.money(Math.round(24900 * (1 + v / 100)) / 100); $('was').hidden = !v; };
+  const price = middle($('s-price'), { name: 'Change all prices', lo: LO, hi: HI, step: .5, unit: '%', change(v, from) { kept = v; result(v); if (from !== 'typing') { el.value = sign(v); say(); } } });
+  function typed(done) {
+    const t = el.value.replace(/[\s%]/g, '').replace(/[−–]/g, '-').replace(',', '.'), n = Number(t), ok = /^[+-]?(\d+\.?\d*|\.\d+)$/.test(t);
+    const bad = t === '' ? 'Enter a number, or 0 for no change.' : !ok ? 'Enter a number, such as 5 or −5.' : n < LO || n > HI ? `Between ${sign(LO)} and ${sign(HI)}.` : '';
+    if (!bad) { price.set(n, done ? 'done' : 'typing'); if (!done) el.removeAttribute('aria-invalid'); } else if (done) { say(bad); }
+  }
+  el.addEventListener('input', () => typed(false)); el.addEventListener('blur', () => typed(true)); let fresh = true;
+  el.addEventListener('click', () => { if (fresh && el.selectionStart === el.selectionEnd) el.select(); fresh = false; }); el.addEventListener('blur', () => { fresh = true; });
+  el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { typed(true); el.select(); } if (e.key === 'Escape') { price.set(kept, 'key'); el.select(); } if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); price.set(price.v + (e.key === 'ArrowUp' ? 1 : -1) * (e.shiftKey ? 5 : .5), 'key'); el.select(); } });
+
+  /* ---- several, on a photo ---- */
+  const S = {}, look = () => { const p = $('pic').style; p.setProperty('--light', 1 + S.light.v / 200); p.setProperty('--hard', 1 + S.hard.v / 160); const w = S.warm.v; p.setProperty('--tone', w ? `color-mix(in srgb, ${'#' + (w > 0 ? 'FF8A00' : '0078FF')} ${Math.abs(w)}%, transparent)` : 'none'); };
+  for (const [k, name] of [['light', 'Brightness'], ['hard', 'Contrast'], ['warm', 'Warmth']]) {
+    const d = document.createElement('div'); d.className = 'one'; d.innerHTML = `<span class="ui-label" aria-hidden="true">${name}</span><output class="ui-small"></output><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" aria-label="${name} back to 0"><i data-ui-icon="undo sm"></i></button><div class="mid"></div>`; $('set').append(d);
+    const [, out, back, box] = d.children; S[k] = middle(box, { name, lo: -100, hi: 100, change(v) { out.textContent = sign(v); back.style.visibility = v ? '' : 'hidden'; if (S.warm) look(); } });
+    back.onclick = () => { S[k].set(0, 'reset'); S[k].r.focus(); };
+  }
+  const put = (p, a, b, c) => { price.set(p); S.light.set(a); S.hard.set(b); S.warm.set(c); look(); };
+  put(...({ 'at-zero': [0, 0, 0, 0], ends: [-20, 100, -100, 100], uneven: [-35, 25, 0, -40] }[ui.state] ?? [5, 25, 0, -40]));
+  if (ui.state === 'out-of-range') { el.value = '45'; typed(true); }
+});
+</script>
+</body>
+</html>

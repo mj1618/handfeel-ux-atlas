@@ -3,7 +3,7 @@
 
 Press ? and a window lists every keyboard shortcut, with a search field on top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md
 Rebuild it with the product's own components. 
 
 - Best for: Tools with more than about eight shortcuts, used daily: help desks, inboxes, accounting, project tools.
@@ -84,7 +84,6 @@ Leave the button out when there is no keyboard. With a keyboard attached the lis
 - tablet: Holding the Command key on an attached keyboard shows the list for the open app.
 - console: A row at the bottom of the screen shows what each button does here.
 - phone: Nothing. There are no shortcuts without a keyboard.
-- Equivalent to [List of finger shortcuts](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures/gesture-list-for-editors.md) in Touch gestures: All finger shortcuts on one sheet: press one to see it, then try it on the page.
 
 ## Also consider
 
@@ -93,6 +92,7 @@ Leave the button out when there is no keyboard. With a keyboard attached the lis
 - [Tooltip](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/name-of-the-icon.md): Point at an icon or focus it, and a small label says its name and shortcut.
 - Alternative to [Key bindings list](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/key-bindings-list.md) in Game setup and controls: A list of actions with their keys; press one, then press the key you want instead.
 - Alternative to [Tip of the day](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/tip-now-and-then.md) in Product tours, hints and what’s new: A small card teaches one trick at the start of the day, while loading, or in an empty corner.
+- Alternative to [Tool hint with a short film](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/short-film-of-the-tool.md): Rest on a tool a little longer and a card plays four seconds of what it does.
 
 ## Tested by agents, not by people
 

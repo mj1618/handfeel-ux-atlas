@@ -3,7 +3,7 @@
 
 Everybody who asked to connect, in a list. Confirm or delete each one; yours are under Sent.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/add-friends.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/add-friends.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who get requests now and then and want to decide each one
@@ -80,3 +80,4 @@ Confirm and Delete stand under the text and share the width, 40 px high.
 - [People you may know](https://mj1618.github.io/handfeel-ux-atlas/index/types/add-friends/people-you-may-know.md): Cards with large faces and a reason: requests on top, suggestions below. Add or remove each.
 - [Add friend button](https://mj1618.github.io/handfeel-ux-atlas/index/types/add-friends/add-friend-button.md): One button on a profile that shows where you stand: add, requested, confirm or friends.
 - [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- Alternative to [One profile at a time: yes or no (swipe)](https://mj1618.github.io/handfeel-ux-atlas/index/types/add-friends/one-profile-at-a-time.md): Meet strangers one card at a time. Drag it or press No or Yes; a chat opens only when both said yes.

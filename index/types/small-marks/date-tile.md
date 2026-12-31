@@ -3,7 +3,7 @@
 
 The day large, the month small, in a box like a calendar leaf.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Events, bookings, posts and deadlines in a list

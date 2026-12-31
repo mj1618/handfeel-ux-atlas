@@ -3,7 +3,7 @@
 
 Your albums as large covers. Press one to open it, or its round button to play it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Libraries of 10 to about 500 albums, shops for records, and any start page of a music product.

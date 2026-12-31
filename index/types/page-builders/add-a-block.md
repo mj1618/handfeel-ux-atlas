@@ -3,7 +3,7 @@
 
 Press the plus between two parts and pick a block by its picture. It lands right there.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors with ten or more small parts: text, picture, button, columns, product. It goes into any page or article editor.

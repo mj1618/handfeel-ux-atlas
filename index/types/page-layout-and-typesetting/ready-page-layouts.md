@@ -3,7 +3,7 @@
 
 Small pictures of ready pages at the side. Press one, and your words and picture move into it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Booklets, newsletters, yearbooks, photo books and reports made by people who are not designers
@@ -80,4 +80,5 @@ Pages are a strip at the top, the layouts a strip at the bottom that stays in vi
 - [Page layout editor with linked text frames](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting/page-layout-editor.md): Boxes of text and pictures on two facing pages. Text that does not fit runs on into the next box.
 - [Presentation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md): Make slides, put them in order, and let others go through them.
 - [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md): Make a web page without code, and put it online.
+- Alternative to [Pages panel with master pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting/pages-panel-with-masters.md): All pages as small pictures. Change a base page once, and every page that uses it follows.
 - Alternative to [Automatic book layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting/automatic-book-layout.md): Choose a book style and page size. The program sets every page, page numbers and contents.

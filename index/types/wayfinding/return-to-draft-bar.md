@@ -3,7 +3,7 @@
 
 Leave a half-filled form to fix something, and a bar takes you back to it.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Halfway through an invoice the tax rate is missing. Existing ways: a dialog for small things, a new browser tab for big ones, or a draft you have to find again in a list. The closest things found are a bar that leads back to a running call, and a "restore draft" link on the form's own page. This bar follows the person to every page and also carries back what was made. It fails if it shows up after every half-typed box, or stays when the work is done.

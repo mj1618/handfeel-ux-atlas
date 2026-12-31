@@ -3,7 +3,7 @@
 
 The day stands once on a line between the rows, and stays in view as you scroll.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Messages, payments, activity and visits in time order

@@ -444,7 +444,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Swimming pool and leisure centre website `swimming-pool-website` | page | 25 | built | `leisure-and-attraction-websites` | 2 of 2 | Opening times per pool, lessons, prices, how busy |
 | Travel blog `travel-blog` | page | 25 | built | `blog-index-pages` | 1 of 4 | Whole site: places on a map, stories, tips |
 | Auction house website `auction-website` | page | 24 | built | `auction-houses` | 2 of 3 | Whole site: sales, lots, bids, results |
-| Shaped section divider `brand-divider-shape` | element | 24 | mapped |  | 0 of 10 | An edge that is not straight between two bands |
+| Shaped section divider `brand-divider-shape` | element | 24 | built | `dividers` | 1 of 10 | An edge that is not straight between two bands |
 | Car brand website `car-brand-website` | page | 24 | built | `garage-and-car-dealer-websites` | 1 of 2 | Models, build your own, test drive |
 | Vehicle tile `car-model-card` | section | 24 | built | `garage-and-car-dealer-websites` | 1 of 3 | One car model with badge, main facts and a way to build it |
 | Chat with somebody like you `chat-with-somebody-like-you` | section | 24 | built | `school-pages` | 1 of 4 | Faces of current students, members or customers; choose one and ask them your question |
@@ -467,15 +467,15 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Student housing website `student-housing-website` | page | 23 | built | `hostel-and-student-housing-websites` | 3 of 3 | Rooms, prices, place, applying |
 | Full-screen slideshow with titles `titles-slideshow` (for show) | section | 23 | mapped |  | 0 of 3 | Large pictures and titles that change together |
 | Tyre shop website `tyre-shop-website` | page | 23 | mapped |  | 0 of 1 | Find tyres by car, then a fitting time |
-| Trade union and professional body website `union-website` | page | 23 | mapped |  | 0 of 2 | Whole site: joining, benefits, member area |
+| Trade union and professional body website `union-website` | page | 23 | built | `school-and-club-websites` | 1 of 2 | Whole site: joining, benefits, member area |
 | Whitepaper section `whitepaper-section` | section | 23 | built | `download-pages` | 1 of 2 | A paper behind a product or coin, with download and contents |
-| Agency identifier `agency-identifier` | component | 22 | mapped |  | 0 of 2 | Names the parent body and required links of a public site |
+| Agency identifier `agency-identifier` | component | 22 | built | `footers` | 1 of 3 | Names the parent body and required links of a public site |
 | Branch closing page `branch-closure-notice` | page | 22 | built | `closed-or-not-eligible-pages` | 1 of 3 | Says a branch is closing, when and why, and where to go instead |
-| Commission page `commission-page` | page | 22 | mapped |  | 0 of 2 | What an artist makes to order, prices, free places, rules |
+| Commission page `commission-page` | page | 22 | built | `services-pages` | 1 of 2 | What an artist makes to order, prices, free places, rules |
 | Request removal page `content-removal-page` | page | 22 | mapped |  | 0 of 1 | Ask to take down content or personal data |
-| Driver download finder `driver-download-finder` | page | 22 | mapped |  | 0 of 4 | Find the right driver or firmware for a product by model, serial number and system |
+| Driver download finder `driver-download-finder` | page | 22 | built | `download-pages` | 1 of 4 | Find the right driver or firmware for a product by model, serial number and system |
 | Fashion and lifestyle blog `fashion-blog` | page | 22 | reviewed | `product-listings` | 1 of 2 | Whole site: looks, shop links, posts |
-| Fund fact sheet `fund-fact-sheet` | page | 22 | mapped |  | 0 of 2 | Holdings, cost, risk and results of one fund |
+| Fund fact sheet `fund-fact-sheet` | page | 22 | built | `investor-pages` | 1 of 2 | Holdings, cost, risk and results of one fund |
 | Hero picture that grows on scroll `hero-zoom-on-scroll` (for show) | section | 22 | mapped |  | 0 of 3 | The product view tilts flat or fills the screen as you scroll |
 | Investment firm website `investor-firm-website` | page | 22 | reviewed | `portfolio-pages` | 1 of 2 | Team, view and companies held |
 | Local time and place line `local-time-line` | element | 22 | built | `date-time-text` | 1 of 2 | Where the people are and what time it is there |
@@ -484,10 +484,10 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Prize table `prize-table` | section | 22 | mapped |  | 0 of 2 | What each place wins in a contest or tournament |
 | Pick a home on the building `property-floor-plan-picker` | component | 22 | mapped |  | 0 of 2 | Free and sold homes shown on a picture of the building |
 | QR code that opens `qr-code-that-opens` | component | 22 | built | `small-marks` | 1 of 1 | Shows a code to continue on the phone |
-| Product recall page `recall-page` | page | 22 | mapped |  | 0 of 7 | Is mine affected, what to do now, money back |
+| Product recall page `recall-page` | page | 22 | built | `support-and-safety-pages` | 1 of 7 | Is mine affected, what to do now, money back |
 | Tailor and clothing repair website `tailor-website` | page | 22 | reviewed | `local-business-pages` | 2 of 2 | Changes, prices, made to measure, fitting |
-| Report a security problem page `vulnerability-report-page` | page | 22 | mapped |  | 0 of 2 | How to report a weakness, and what the finder can expect |
-| Why this ad `why-this-ad` | component | 22 | mapped |  | 0 of 2 | Explains an ad, and lets people hide or report it |
+| Report a security problem page `vulnerability-report-page` | page | 22 | built | `support-and-safety-pages` | 1 of 2 | How to report a weakness, and what the finder can expect |
+| Why this ad `why-this-ad` | component | 22 | built | `advert-slots` | 2 of 2 | Explains an ad, and lets people hide or report it |
 | Boat hire and marina website `boat-hire-website` | page | 21 | mapped |  | 0 of 2 | Whole site: boats, dates, berths |
 | Golf club website `golf-club-website` | page | 21 | mapped |  | 0 of 2 | Whole site: course, tee times, rates, events |
 | Hand-drawn arrow note `hand-drawn-note` | element | 21 | mapped |  | 0 of 2 | A drawn arrow with a few words points at a thing |

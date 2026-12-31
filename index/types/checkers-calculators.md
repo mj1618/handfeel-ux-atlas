@@ -3,8 +3,8 @@
 
 Let someone put in their own facts and get an answer: may I, does it fit, how much, what if.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: checkers-calculators/works-with-mine, checkers-calculators/look-up-an-item, checkers-calculators/drawn-decision-tree, checkers-calculators/what-i-need-to-enter, checkers-calculators/graphing-calculator.
-12 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: calculator page, online calculator, calculator widget, eligibility checker, eligibility tool, am I eligible, mortgage calculator, loan calculator, repayment calculator, savings calculator, ROI calculator, cost calculator, tax calculator, affordability calculator, self-assessment tool, symptom checker, screener, estimator, what-if analysis, smart answers, pre-qualification, can I bring this, can I pack this, what can I bring, prohibited items search, restricted items list, is this allowed, what goes in which bin, item look-up, works with your device, compatibility checker, compatibility table, supported devices, system requirements, does it work with my phone, will it fit, decision tree, decision tree view, choice tree, flowchart, yes no tree, which one do I need, visa checker, visa requirements, entry requirements, travel entry rules, travel documents checklist, passport validity check, vaccine requirements, graphing calculator, function plotter, plot functions, function graph, equation grapher, table of values.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: checkers-calculators/works-with-mine, checkers-calculators/look-up-an-item, checkers-calculators/drawn-decision-tree, checkers-calculators/what-i-need-to-enter, checkers-calculators/graphing-calculator, checkers-calculators/year-where-it-turns.
+13 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: calculator page, online calculator, calculator widget, eligibility checker, eligibility tool, am I eligible, mortgage calculator, loan calculator, repayment calculator, savings calculator, ROI calculator, cost calculator, tax calculator, affordability calculator, self-assessment tool, symptom checker, screener, estimator, what-if analysis, smart answers, pre-qualification, can I bring this, can I pack this, what can I bring, prohibited items search, restricted items list, is this allowed, what goes in which bin, item look-up, works with your device, compatibility checker, compatibility table, supported devices, system requirements, does it work with my phone, will it fit, decision tree, decision tree view, choice tree, flowchart, yes no tree, which one do I need, visa checker, visa requirements, entry requirements, travel entry rules, travel documents checklist, passport validity check, vaccine requirements, graphing calculator, function plotter, plot functions, function graph, equation grapher, table of values, rent or buy, rent vs buy calculator, buy or lease, lease or buy, break-even calculator, break-even point, payback time, when does it pay off.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people want to see all ways and results at once, or advise somebody else: **Decision tree you can see whole** (`drawn-decision-tree`). Three to six short questions fit in one picture, and another answer is one press away.
 - If the answer is a list of things to get, each with a last day, and differs by person: **What you need to enter a country** (`what-i-need-to-enter`). Yes or no does not help a family that travels in six weeks. Dates do.
 - If people bring their own formula, or have to see how it behaves: **Graphing calculator** (`graphing-calculator`). They type any equation, and the curve and its letters move at once.
+- If two ways cost differently at the start and later, such as rent or buy, lease or buy: **Rent or buy: the break-even year** (`year-where-it-turns`). The answer is a year, and people know better than anybody how long they will stay.
 
 ## Compare
 
@@ -38,6 +39,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Decision tree you can see whole | The whole tree | One of several named results | One press per question | Best for other answers | The way itself is the reason | Upright tree, result below |
 | What you need to enter a country | Passport, route and dates | A dated list for each person | Three fields | Good: other route, other list | Each row says why | One list per person, tabs |
 | Graphing calculator | An empty line, or an example | A curve and a table | One line typed | Best: sliders for every letter | No, it only draws | Graph on top, signs below |
+| Rent or buy: the break-even year | Rent, price, deposit and rate | The year from which buying pays | None: it is there at once | Best: the crossing moves along | The words name what tips it | Chart, slider, then the figures |
 
 ## Options
 
@@ -101,6 +103,11 @@ Give passport, route and dates. Each traveller gets a list of visa, papers and v
 Type an equation and see its curve at once. Every letter in it gets a slider. Best for: Teaching, engineering and planning, where the formula itself is the question. Avoid when: People want one figure from a known formula. Use calculator-with-live-result.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/graphing-calculator.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/graphing-calculator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/graphing-calculator-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/graphing-calculator.html)
 
+### 13. Rent or buy: the break-even year (`year-where-it-turns`)
+
+Two costs run over the years. The answer is the year in which their lines cross. Best for: Rent or buy a home, lease or buy a car or machine, monthly or yearly plans, solar panels, own staff or an agency. Avoid when: Both ways cost the same from start to end, or there are more than two: compare totals in a table.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/year-where-it-turns.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/year-where-it-turns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/year-where-it-turns-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/year-where-it-turns.html)
+
 ## Pitfalls
 
 - Asking for an email address before showing the answer. People leave, or type a false one.
@@ -120,6 +127,7 @@ Type an equation and see its curve at once. Every letter in it gets a slider. Be
 - Only Not allowed. Say where it is allowed, or under which condition.
 - Compatible, when half of the features do not work. Name the ones that do not.
 - Entry rules worked out for one passport and shown for another. Without rules for it, say so and send people to the embassy.
+- Comparing rent with the repayment only. Count what comes back at a sale, and what the deposit would have earned.
 
 ## Test results
 

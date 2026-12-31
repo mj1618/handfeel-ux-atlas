@@ -3,7 +3,7 @@
 
 For talk: chapters to jump to, 15 seconds back, 30 on, speed, a sleep timer and what comes next.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Podcasts, lessons, audiobooks and talks from about ten minutes on
@@ -87,3 +87,4 @@ One column: cover, name, buttons, then the tabs. The list goes on down the page.
 - [Two-row video controls with chapters](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/two-row-controls.md) in Audio and video players: The time line has its own full-width row, cut into chapters, with the buttons below it.
 - Alternative to [Now playing screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players/now-playing.md): A large cover, the song under it and the controls. The queue opens beside or behind it.
 - Alternative to [Live radio with saved stations](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players/live-radio-stations.md): Press a saved station and it plays at once, live. Go back up to 30 minutes, then return to live.
+- Alternative to [Audio tour by stop number or place](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players/audio-tour-by-stop.md): Type the number on the sign, or walk near a stop on the map, and its story plays.

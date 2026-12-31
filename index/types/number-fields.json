@@ -3,7 +3,7 @@
  "name": "Number, money and slider fields",
  "section": "inputs",
  "job": "Let someone enter a number, an amount of money or a range.",
- "summary": "Number and money inputs, steppers, two-part readings, cases, tally, sliders, preset amounts, splits, measures, pay.",
+ "summary": "Number and money inputs, steppers, readings, cases, tally, sliders from an end or the middle, splits, measures, pay.",
  "usefulness": 88,
  "aka": [
   "stepper",
@@ -86,7 +86,16 @@
   "two-part number",
   "paired number input",
   "systolic and diastolic",
-  "reading field"
+  "reading field",
+  "two-way slider",
+  "centre-zero slider",
+  "center zero slider",
+  "centered slider",
+  "bipolar slider",
+  "slider from the middle",
+  "plus and minus slider",
+  "balance slider",
+  "adjustment slider"
  ],
  "tags": [
   "number",
@@ -103,7 +112,8 @@
   "case pack",
   "precision",
   "reading",
-  "blood pressure"
+  "blood pressure",
+  "adjust"
  ],
  "decide": [
   {
@@ -195,6 +205,11 @@
    "if": "Two numbers are one reading, such as 120 over 80",
    "use": "two-part-reading",
    "because": "They are typed in one go, checked against each other and saved together."
+  },
+  {
+   "if": "A value goes up or down from where it is now, and no change is a real answer",
+   "use": "slider-from-the-middle",
+   "because": "Zero has its own place in the middle, holds the handle, and is two presses away."
   }
  ],
  "compare": {
@@ -350,6 +365,14 @@
     "Yes, against normal ranges",
     "Number keypad, moves on itself",
     "Medium: jumping, paste, limits"
+   ],
+   "slider-from-the-middle": [
+    "In the box, or by keys",
+    "No, it starts at zero",
+    "Yes, all of it",
+    "Yes, while dragging",
+    "Good: holds at zero",
+    "Low to medium"
    ]
   }
  },
@@ -395,7 +418,9 @@
   "A range that gets shorter when it is pushed against the end of the scale. It has to stop there and keep its length",
   "A stepper for cases that shows only \"3\". Say 3 cases, 36 pieces",
   "A slow handle that jumps to the finger when the drag ends, so the exact place is lost",
-  "Two loose boxes for one reading. People save half of it, and nobody notices that the numbers are the wrong way round."
+  "Two loose boxes for one reading. People save half of it, and nobody notices that the numbers are the wrong way round.",
+  "A slider from minus to plus that fills from the left end: at zero it looks half full",
+  "A middle that cannot be hit again. Let the handle hold at zero, and give a way back"
  ],
  "usedIn": [
   "product-editors",
@@ -408,7 +433,8 @@
   "bills-expenses",
   "booking-screen",
   "event-pages",
-  "job-posting"
+  "job-posting",
+  "image-editors"
  ],
  "goesWith": [
   "text-fields",
@@ -419,7 +445,8 @@
   "choice-lists",
   "segmented-controls",
   "home-health-readings",
-  "vital-signs"
+  "vital-signs",
+  "image-editors"
  ],
  "sources": [
   {
@@ -750,6 +777,22 @@
    "url": "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings",
    "publisher": "American Heart Association",
    "howUsed": "The five ranges for the upper and the lower number, and what to do when a reading is severe; a checker that takes both numbers",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Slider: standard, centered and range",
+   "url": "https://github.com/material-components/material-components-android/blob/master/docs/components/Slider.md",
+   "publisher": "Material Components",
+   "howUsed": "The centered slider is one of three kinds: the filled part starts in the middle.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Module controls: sliders",
+   "url": "https://docs.darktable.org/usermanual/development/en/darkroom/processing-modules/module-controls/",
+   "publisher": "darktable",
+   "howUsed": "Two presses on a slider or its label set it back to its start value.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -2238,11 +2281,11 @@
      "as": "alternative"
     },
     {
-     "ref": "number-fields/slider-that-slows-down",
+     "ref": "number-fields/slider-from-the-middle",
      "as": "alternative"
     },
     {
-     "ref": "price-setup/draggable-tiers",
+     "ref": "number-fields/slider-that-slows-down",
      "as": "alternative"
     }
    ],
@@ -2869,6 +2912,130 @@
     381
    ],
    "previewPhone": "web/inputs/number-fields/previews/tally-counter-phone.jpg"
+  },
+  {
+   "id": "slider-from-the-middle",
+   "name": "Slider that starts in the middle",
+   "usefulness": 38,
+   "idea": "Zero is in the middle. Drag left for less, right for more, and it holds at zero.",
+   "bestFor": "Changes from what is there now: brightness, warmth, balance left and right, prices up or down",
+   "avoidWhen": "The value cannot be negative, or people know the exact number: use a plain slider or a number box",
+   "tradeoffs": {
+    "gains": [
+     "More, less and no change are seen at once",
+     "Zero is easy to hit and easy to come back to",
+     "Works by eye and ear, without reading the number"
+    ],
+    "costs": [
+     "Each side gets only half the length, so it is half as fine",
+     "Very small changes beside zero need keys or a box"
+    ]
+   },
+   "seenIn": [
+    "Material Design (centered slider)",
+    "darktable"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Label, and the value with its sign: +5, −40, 0",
+     "A line with a mark in the middle; the filled part runs from that mark to the handle",
+     "Lowest, 0 and highest under the line",
+     "For one important value: a box for the exact number",
+     "In a group: a small Back to 0 button at every value that is not 0",
+     "What changes, close by: the new price, the photo"
+    ],
+    "flow": [
+     "Drag to the right: the line fills to the right of the middle, the result follows",
+     "Drag back: near the middle the handle holds at 0",
+     "Two presses on the handle: back to 0",
+     "Or type −7.5 into the box"
+    ],
+    "behaviour": [
+     "Holds at 0 while dragging within 4.5% of the way to either end. The phone gives a short tick",
+     "Keys and the box reach the values that the hold skips",
+     "A big step with the keys stops at 0 on its way to the other side",
+     "Two presses: within 0.4 seconds, on the same spot",
+     "Sides of different length, such as −50% to +20%: 0 stays in the middle and each side has its own scale. Label both ends",
+     "Always show the sign, with a real minus. 0 has none",
+     "The box takes 5, +5, −5, -5 and 7,5. Outside the limits it says between which numbers, and the slider stays where it was",
+     "At 0 the handle has a dark ring and nothing is filled"
+    ],
+    "states": [
+     "One up, one down, one at 0 (default)",
+     "All at zero: no buttons to go back",
+     "At the ends",
+     "Uneven: −50% to +20%",
+     "Out of range: the message under the box"
+    ],
+    "keyboard": [
+     "Left and Right: one step, with Shift ten",
+     "Page Up and Page Down: ten steps",
+     "0, Delete or Backspace: back to 0",
+     "Home and End: the ends",
+     "Escape while dragging: back to where it was"
+    ],
+    "phone": "The handle is 24 px with a target of 44 px. The page still scrolls when a finger starts on the line and moves up or down. The photo stands above its sliders.",
+    "a11y": [
+     "A real range input that says its value with the sign: +5%",
+     "Back to 0 is a button of its own, because two quick presses are not possible for everybody",
+     "The filled side is never the only sign: the number stands beside it"
+    ],
+    "copy": [
+     "+5% and −5%, never 5% with a colour",
+     "Name what it changes: Brightness, Change all prices",
+     "“Between −20 and +20.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same, or a ruler that slides under a fixed mark, with a tick at zero"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "The crown turns either way from zero and holds there"
+    },
+    {
+     "formFactor": "car",
+     "ref": "",
+     "how": "Balance and fader as a point in a drawing of the seats"
+    },
+    {
+     "formFactor": "hardware",
+     "ref": "",
+     "how": "A knob with a notch in the middle"
+    }
+   ],
+   "alternatives": [
+    "number-fields/slider-with-number",
+    "number-fields/slider-with-marked-steps",
+    "image-editors/filters-adjustments"
+   ],
+   "states": [
+    "default",
+    "at-zero",
+    "ends",
+    "uneven",
+    "out-of-range"
+   ],
+   "height": 660,
+   "width": "small",
+   "apps": [
+    "any",
+    "content",
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/inputs/number-fields/slider-from-the-middle.html",
+   "preview": "web/inputs/number-fields/previews/slider-from-the-middle.jpg",
+   "previewSize": [
+    520,
+    584
+   ],
+   "previewPhone": "web/inputs/number-fields/previews/slider-from-the-middle-phone.jpg"
   },
   {
    "id": "slider-that-slows-down",

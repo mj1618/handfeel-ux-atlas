@@ -3,7 +3,7 @@
 
 Numbers on six lines show the frets. Press bar numbers to repeat them, slower.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Guitar, bass and ukulele players learning or writing a piece
@@ -73,3 +73,4 @@ Two bars in a line, Play beside the title. Bar numbers are 40 px high. Minus and
 
 - [Score editor with note palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/click-on-the-staff.md): Choose a note length above, then press the line or space where the note goes.
 - [Metronome with tap tempo and accents](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/metronome.md): A swinging arm and a click. Set the speed by number, by weight or by tapping.
+- Alternative to [Guitar chord diagrams](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/chord-diagrams.md): Choose a chord by name and see where the fingers go, with other ways to hold it and its sound.

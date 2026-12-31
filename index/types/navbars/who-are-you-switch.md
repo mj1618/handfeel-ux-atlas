@@ -68,7 +68,7 @@ The switch stays in view above the bar, each side half the width. The menu holds
 ## The same job elsewhere
 
 - phone: The switch stays above the bar, or stands first in the menu.
-- app: Asked once at the start, changed later in the account menu. See [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
+- app: Asked once at the start, changed later in the account menu. See [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md): Show people which account, company or year they are in, and let them change it safely.
 - kiosk: The first screen asks, with one large button for each group.
 
 ## Also consider

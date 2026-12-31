@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report for the doctor from home readings</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, dl, dd { margin: 0; }
+.b { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); min-height: 100dvh; }
+.l { padding: var(--sp-8) var(--sp-6) 0 var(--sp-8); display: flex; flex-direction: column; gap: var(--sp-6); } .l h1 { font-size: 24px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; }
+.l .ui-segment { display: flex; } .l .ui-segment button { flex: 1; padding-inline: 4px; } .l .ui-choices { gap: 0; } .l .ui-choice { min-height: 40px; } .qs { display: grid; gap: 8px; } .qs textarea { min-height: 40px; field-sizing: content; resize: none; }
+.go { position: sticky; bottom: 0; background: var(--surface); padding: 14px 0 20px; display: grid; gap: 8px; margin-top: auto; }
+.r { background: var(--surface-2); padding: var(--sp-8); display: grid; gap: var(--sp-6); align-content: start; }
+.r .ui-paper { width: 100%; max-width: 700px; margin: 0 auto; padding: 44px 48px; font-size: 15px; line-height: 1.5; display: grid; gap: 26px; align-content: start; min-height: 880px; }
+.ui-paper header { display: flex; justify-content: space-between; gap: 6px 24px; flex-wrap: wrap; border-bottom: 2px solid var(--text); padding-bottom: 14px; } .ui-paper h2 { font-size: 24px; line-height: 1.2; letter-spacing: -.015em; } .ui-paper h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; } .ui-paper .m { color: var(--text-muted); }
+.av { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 16px; align-items: end; } .av dt { color: var(--text-muted); font-size: 14px; } .av dd { font-size: 24px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.15; } .av div:first-child dd { font-size: 52px; letter-spacing: -.04em; line-height: 1; }
+.plot { display: block; width: 100%; height: auto; overflow: visible; } .plot text { font: 12px var(--font-ui); fill: var(--text-muted); } .plot .lim { stroke: var(--text-muted); stroke-dasharray: 3 4; } .plot .bar { stroke: color-mix(in oklab, var(--text) 38%, var(--surface)); } .plot .bar.hi { stroke: var(--text); }
+.ask { padding-left: 22px; font-size: 16px; } .ask li + li { margin-top: 4px; }
+.rows { columns: 2; column-gap: 36px; font-variant-numeric: tabular-nums; } .rows table { width: 100%; border-collapse: collapse; } .rows td, .rows th { padding: 4px 0; border-bottom: 1px solid var(--line); text-align: right; font-weight: 400; break-inside: avoid; } .rows th:first-child, .rows td:first-child { text-align: left; } .rows th { color: var(--text-muted); font-size: 13px; } .rows b, .out b { font-weight: 700; }
+.out { list-style: none; padding: 0; } .out li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.pf { margin-top: auto; align-self: end; color: var(--text-muted); font-size: 13px; display: flex; justify-content: space-between; gap: 16px; }
+@media (max-width: 1040px) { .b { grid-template-columns: minmax(0, 1fr); } .l { display: contents; } .l > * { margin: 0 var(--sp-4); } .l h1 { margin-top: var(--sp-5); font-size: 22px; } .b { gap: var(--sp-5); align-content: start; } .r { padding: var(--sp-4); order: 1; gap: var(--sp-4); } .go { order: 2; margin: 0; grid-template-columns: 1fr 1fr;  padding: 10px var(--sp-4) 14px; border-top: 1px solid var(--line); } .go .ui-btn { white-space: normal; line-height: 1.2; } .r .ui-paper { padding: 24px 20px; min-height: 0; } .av { grid-template-columns: 1fr 1fr; } .av div:first-child { grid-column: 1 / -1; } .ui-paper h2 { font-size: 21px; } }
+@media (max-width: 480px) { .rows { columns: 1; } .rows table + table thead { display: none; } }
+@media print { .b { display: block; } .l { display: none; } .r { background: none; padding: 0; display: block; } .r .ui-paper { min-height: 0; padding: 0; } .ui-paper + .ui-paper { break-before: page; } }
+</style>
+</head>
+<body>
+<main class="b">
+  <form class="l" id="f" novalidate>
+    <h1>Report for your doctor</h1>
+    <div class="ui-field"><span class="ui-label" id="dl">Readings from</span><div class="ui-segment" role="group" aria-labelledby="dl" id="span"><button type="button" data-value="14" aria-pressed="false">2 weeks</button><button type="button" data-value="30" aria-pressed="true">30 days</button><button type="button" data-value="90" aria-pressed="false">3 months</button><button type="button" data-value="own" aria-pressed="false">Other</button></div>
+      <div class="ui-control" data-ui-date="range" id="ownb" hidden><input class="ui-input" id="own" aria-label="From and to" data-value="2026-12-07/2026-12-20" data-max="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <div id="few" hidden></div>
+    <fieldset class="ui-choices" id="parts"><legend>Put in</legend></fieldset>
+    <div class="ui-field"><label class="ui-label" for="q0">What do you want to ask?</label><div class="qs" id="qs"></div></div>
+    <div class="go" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg" type="submit" id="print"><i data-ui-icon="printer"></i>Print or save as PDF</button><button class="ui-btn ui-btn--lg" type="button" id="send">Send to Harbour Clinic</button></div>
+  </form>
+  <section class="r" id="r" aria-label="The report"></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), D = ui.date, E = ui.escape, T = D.today();
+/* the last week is the one in the other options; before that the readings were a little higher */
+const LAST = [[null, null], [[136, 86], [131, 83]], [[138, 87], [132, 84]], [[134, 83], [134, 84]], [[139, 88], [130, 81]], [[137, 86], [133, 84]], [[134, 84], [129, 80]]];
+const NOTE = { 11: 'After an argument', 19: 'Slept badly', 47: 'Forgot the pill' }, TOP = { 11: [158, 97], 19: [151, 94], 47: [156, 96] };
+const DAYS = Array.from({ length: 90 }, (_, i) => { if (i < 7) return LAST[i]; const n = (k) => (i * 37 + k * 53) % 11 - 5, up = 133 + i / 16; return [i % 9 === 4 ? null : TOP[i] || [Math.round(up + 3 + n(1)), Math.round(84 + i / 30 + n(2) / 2)], i % 13 === 6 ? null : [Math.round(up - 2 + n(3)), Math.round(82 + i / 30 + n(4) / 2)]]; });
+const PARTS = [['avg', 'Average', 1], ['chart', 'Chart', 1], ['out', 'Highest readings, with your notes', 1], ['ask', 'Your questions', 1], ['pills', 'Pills taken and missed', 1], ['all', 'Every reading', 1]];
+$('parts').insertAdjacentHTML('beforeend', PARTS.map((p) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-p="${p[0]}" checked><span>${p[1]}</span></label>`).join(''));
+let on, qs, span, sent;
+const high = (r) => r[0] >= 135 || r[1] >= 85, mean = (l) => [0, 1].map((k) => Math.round(l.reduce((s, r) => s + r[k], 0) / l.length)).join('/'), d = (i, o = { day: 'numeric', month: 'short' }) => D.addDays(T, -i).toLocaleDateString('en-AU', o).replace(',', ''), cell = (r) => r ? high(r) ? `<b>${r.join('/')}</b>` : r.join('/') : '–';
+const range = () => { if (span !== 'own') return [+span - 1, 0]; const v = $('ownb').uiValue || '2026-12-07/2026-12-20', [a, b] = v.split('/').map((s) => Math.round((T - D.fromIso(s)) / 864e5)); return [Math.min(89, Math.max(a, b)), Math.max(0, Math.min(a, b))]; };
+function plot(list, from, to) {
+  const w = innerWidth < 640 ? 300 : 600, h = 190, n = from - to + 1, x = (i, k) => 34 + ((from - i) + (k ? .6 : .2)) / n * (w - 40), y = (v) => h - 24 - (v - 70) / 95 * (h - 34);
+  return `<svg class="plot" viewBox="0 0 ${w} ${h}" role="img" aria-label="Each reading as a line from the lower to the upper number. Dotted lines at 135 and 85."><line class="lim" x1="30" x2="${w}" y1="${y(135)}" y2="${y(135)}"/><line class="lim" x1="30" x2="${w}" y1="${y(85)}" y2="${y(85)}"/><text x="0" y="${y(135) + 4}">135</text><text x="0" y="${y(85) + 4}">85</text>${list.map((r) => `<line class="bar ${high(r.r) ? 'hi' : ''}" stroke-width="${Math.max(w / 375, Math.min(5, w * .28 / n))}" x1="${x(r.i, r.k)}" x2="${x(r.i, r.k)}" y1="${y(r.r[1])}" y2="${y(r.r[0])}"/>`).join('')}<text x="34" y="${h - 2}">${d(from)}</text><text x="${w}" y="${h - 2}" text-anchor="end">${d(to)}</text></svg>`;
+}
+function draw() {
+  const [from, to] = range(), list = []; for (let i = from; i >= to; i--) (DAYS[i] || []).forEach((r, k) => r && list.push({ i, k, r }));
+  const days = new Set(list.map((r) => r.i)).size, few = days < 4, asks = qs.map((q) => q.trim()).filter(Boolean), H = list.filter((r) => high(r.r)), mor = list.filter((r) => !r.k).map((r) => r.r), eve = list.filter((r) => r.k).map((r) => r.r), long = from - to > 31, year = `${d(from, { day: 'numeric', month: 'long' })} to ${d(to, { day: 'numeric', month: 'long', year: 'numeric' })}`;
+  $('few').hidden = !few; if (few) { $('few').innerHTML = `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${list.length ? `Readings on ${days} day${days > 1 ? 's' : ''} only` : 'No readings in these dates'}</p><p>An average needs at least 4 days.</p></div><button class="ui-btn ui-btn--sm" type="button" id="wide">Use 30 days</button></div>`; $('wide').onclick = () => { setSpan('30'); draw(); $('span').querySelector('[aria-pressed=true]').focus(); }; }
+  const foot = (n, of) => `<p class="pf"><span>Measured at home by Helen Marsh</span><span>Sheet ${n} of ${of}</span></p>`, two = on.all && list.length, of = two ? 2 : 1;
+  const top = [...list].sort((a, b) => b.r[0] - a.r[0]).slice(0, 3), pd = from - to + 1, miss = [...Array(pd)].filter((_, i) => (i + to) % 23 === 1).length, L = [];
+  L.push(`<header><div><h2>Blood pressure at home</h2><p>Helen Marsh, born 14 March 1960</p></div><p class="m">${year}<br>For Harbour Clinic, visit on 5 January</p></header>`);
+  if (on.avg) L.push(few ? `<p><b>Too few readings for an average.</b> ${list.length} in these dates.</p>` : `<dl class="av"><div><dt>Average of ${list.length} readings</dt><dd>${mean(list.map((r) => r.r))}</dd></div><div><dt>Mornings</dt><dd>${mean(mor)}</dd></div><div><dt>Evenings</dt><dd>${mean(eve)}</dd></div><div><dt>135/85 or more</dt><dd>${H.length} of ${list.length}</dd></div></dl>`);
+  if (on.ask && asks.length) L.push(`<section><h3>Questions for this visit</h3><ol class="ask">${asks.map((q) => `<li>${E(q)}</li>`).join('')}</ol></section>`);
+  if (on.chart && list.length) L.push(`<section><h3>All readings, morning and evening</h3>${plot(list, from, to)}</section>`);
+  if (on.out && list.length) L.push(`<section><h3>Highest readings</h3><ul class="out">${top.map((r) => `<li><b>${r.r.join('/')}</b><span>${d(r.i, { weekday: 'short', day: 'numeric', month: 'short' })}, ${r.k ? 'evening' : 'morning'}${NOTE[r.i] && !r.k ? `. ${NOTE[r.i]}` : ''}</span></li>`).join('')}</ul></section>`);
+  if (on.pills) L.push(`<section><h3>Pills</h3><p>Morning pill taken on ${pd - miss} of ${pd} days${miss ? `, missed on ${miss}` : ''}.</p></section>`);
+  if (L.length === 1) L.push('<p class="m">Nothing chosen. Tick at least one part.</p>');
+  let s = `<article class="ui-paper">${L.join('')}${foot(1, of)}</article>`;
+  if (two) { const rows = long ? [...Array(Math.ceil(pd / 7))].map((_, w) => { const a = to + w * 7, b = Math.min(from, a + 6), ds = DAYS.slice(a, b + 1), m = ds.map((x) => x[0]).filter(Boolean), e = ds.map((x) => x[1]).filter(Boolean); return `<tr><td>${d(b)} to ${d(a)}</td><td>${m.length ? mean(m) : '–'}</td><td>${e.length ? mean(e) : '–'}</td></tr>`; }) : [...Array(pd)].map((_, k) => `<tr><td>${d(k + to, { weekday: 'short', day: 'numeric', month: 'short' })}</td><td>${cell(DAYS[k + to][0])}</td><td>${cell(DAYS[k + to][1])}</td></tr>`), half = Math.ceil(rows.length / 2), t = (x) => `<table><thead><tr><th scope="col">${long ? 'Week' : 'Day'}</th><th scope="col">Morning</th><th scope="col">Evening</th></tr></thead><tbody>${x.join('')}</tbody></table>`;
+    s += `<article class="ui-paper"><header><h2>${long ? 'Averages by week' : 'Every reading'}</h2><p class="m">Helen Marsh, ${year}</p></header><div class="rows">${long ? t(rows) : t(rows.slice(0, half)) + (rows.length > 1 ? t(rows.slice(half)) : '')}</div><p class="m">${long ? `${list.length} readings do not fit on one sheet, so this one shows weeks.` : 'Bold: 135/85 or more. A dash: not measured.'}</p>${foot(2, 2)}</article>`; }
+  $('r').innerHTML = s + '<p class="ui-small ui-muted ui-noprint" style="max-width:700px;margin:0 auto;width:100%">Invented readings, not medical advice. 135/85 for an average at home, and 4 days as the least, come from NICE guideline NG136.</p>';
+  $('print').disabled = $('send').disabled = !list.length;
+  if (sent) { sent = false; btn(); }
+}
+function btn() { $('send').className = `ui-btn ui-btn--lg${sent ? ' ui-btn--done' : ''}`; $('send').setAttribute('aria-disabled', !!sent); $('send').innerHTML = sent ? `${ui.icon('check')}Sent to Harbour Clinic` : 'Send to Harbour Clinic'; }
+function setSpan(v) { span = v; $('span').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); $('ownb').hidden = v !== 'own'; }
+const drawQs = () => { $('qs').innerHTML = [0, 1, 2].map((i) => `<textarea class="ui-textarea" rows="1" id="q${i}" data-q="${i}" maxlength="120" ${i ? `aria-label="Question ${i + 1}"` : ''} placeholder="${i ? 'Another question' : 'For example: can I take less?'}">${E(qs[i])}</textarea>`).join(''); };
+$('span').addEventListener('ui:change', (e) => { setSpan(e.detail.value); draw(); }); $('ownb').addEventListener('ui:change', (e) => { if (!e.detail.bad && String(e.detail.value).includes('/')) draw(); });
+$('parts').onchange = (e) => { on[e.target.dataset.p] = e.target.checked; draw(); }; $('qs').addEventListener('input', (e) => { qs[e.target.dataset.q] = e.target.value; if (e.target.value && !on.ask) { on.ask = true; $('parts').querySelector('[data-p=ask]').checked = true; } draw(); });
+$('f').onsubmit = (e) => { e.preventDefault(); if (e.submitter === $('print')) window.print(); };
+$('send').onclick = () => { if (sent) return; sent = true; btn(); ui.toast(`The clinic has the report. Keep a copy for the visit.`, { action: 'Take back', ms: 10000, onAction() { sent = false; btn(); $('send').focus(); } }); };
+function start() {
+  const s = ui.state; on = Object.fromEntries(PARTS.map((p) => [p[0], true])); qs = ['Mornings are higher than evenings. Should I take the pill later?', 'Can I stop measuring twice a day?', '']; sent = false;
+  setSpan(s === 'three-months' ? '90' : s === 'few-readings' ? 'own' : '30'); if (s === 'one-sheet') { on.all = false; on.pills = false; } $('parts').querySelectorAll('input').forEach((i) => { i.checked = on[i.dataset.p]; }); drawQs();
+  const go = () => { if (s === 'few-readings') { $('ownb').uiSet('2026-12-26/2026-12-28'); } draw(); if (s === 'sent') { sent = true; btn(); } }; if (document.readyState === 'complete') go(); else { draw(); addEventListener('load', () => queueMicrotask(go), { once: true }); }
+}
+document.addEventListener('ui:state', start); if (!on) start();
+</script>
+</body>
+</html>

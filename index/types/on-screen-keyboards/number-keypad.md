@@ -3,7 +3,7 @@
 
 Ten big digits and only the extra keys this number needs: 00, −1 or +.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tills, stock counts, tips, weights and phone numbers on a touch screen

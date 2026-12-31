@@ -3,7 +3,7 @@
 
 One banner has several versions with a rule each. The first version that fits is the one a visitor sees.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One or two important places on a page, where new visitors, customers or people in one city need different words.

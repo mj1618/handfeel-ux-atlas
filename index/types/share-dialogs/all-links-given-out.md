@@ -3,7 +3,7 @@
 
 Every open link of the team in one table. Tick the old ones and switch them off together.
 
-One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
+One of 21 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that send files by link every week: agencies, sales, accountants, property managers.

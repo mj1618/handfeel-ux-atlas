@@ -91,7 +91,7 @@ Two faces in a row. The PIN field brings up the number keyboard.
 ## Also consider
 
 - [Account chooser](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/pick-your-account.md) in Sign-in: Pick your name from the accounts on this device, then enter your password or PIN.
-- [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
+- [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md): Show people which account, company or year they are in, and let them change it safely.
 - [PIN keypad](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/pin-keypad.md) in ID, tax, PIN, expiry date and number plate fields: Press four digits on a keypad, or touch the fingerprint sensor.
 - [Workspace picker page](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/picker-page.md) in Account and workspace switchers: After sign-in, a full page asks which company to open.
 - Alternative to [Parental gate: a small task for adults](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/task-only-adults-can-do.md): Before a shop or a link in a children’s app: a sum in words, or two buttons held at once.

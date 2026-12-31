@@ -3,7 +3,7 @@
 
 Three to five cards with a name, a picture and one sentence; the usual one is chosen.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Games with fixed levels of difficulty, and levels in courses and quizzes

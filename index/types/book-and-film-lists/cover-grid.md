@@ -3,7 +3,7 @@
 
 Your books as covers or as a list, with the one you are reading and its page on top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reading apps, e-reader libraries and personal book collections
@@ -83,3 +83,4 @@ Three covers in a row. Reading now stacks. Search takes its own line, with colle
 - [Bookshelf with spines](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists/spine-shelf.md): Books stand on shelves with their spines out; pull one out, or drag it to another place.
 - [Books grouped by series](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists/series-order.md): Each series stands in reading order; the next book is larger, missing ones are outlines.
 - [Virtual shelf browse](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues/virtual-shelf-browse.md) in Library catalogue, card and wishes: Covers stand in shelf order; go left or right to see what is next to a book.
+- Alternative to [Reading timer and goal for the year](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists/reading-timer-and-year-goal.md): Time your reading, type the page you reached, and see if your goal for the year holds.

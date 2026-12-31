@@ -4,7 +4,7 @@
 Separate groups in a list, form or page without adding noise.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: divider, separator, horizontal rule, hr, line, section break, rule, spacer, whitespace, or divider, date separator, day divider, unread marker, new messages line, show more divider, insert row line.
+7 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: divider, separator, horizontal rule, hr, line, section break, rule, spacer, whitespace, or divider, date separator, day divider, unread marker, new messages line, show more divider, insert row line, shape divider, section divider, wave divider, wavy divider, wave edge, torn edge, torn paper edge, slanted edge, diagonal section, curved edge, svg bands, section separator, animated section divider.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If two ways to do one thing, or a line needs a name: **Divider with label** (`divider-with-label`). The word or tells people that one of the two is enough.
 - If rows are left out between two others, or somebody adds a row in the middle: **Divider with a button** (`divider-with-button`). The button is exactly where the rows will appear.
 - If people come back to a list that has grown while they were away: **Unread divider** (`unread-line`). It shows where to go on reading, and how much there is.
+- If one band of a marketing page should stand out from the rest: **Shaped section divider (wave, slant, torn paper)** (`shaped-edge`). The shape says soft, brisk or handmade before a word is read. Once on a page is enough.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Divider with label | What starts, or a choice | About 20 px | No | Good with few groups | Labels that repeat the obvious |
 | Divider with a button | Something is hidden here | About 44 px | Yes | Good, it folds them | Mistaken for the end |
 | Unread divider | You read up to here | About 44 px | Jump button above | Best | Vanishes too early |
+| Shaped section divider (wave, slant, torn paper) | A new part, and a mood | 40 to 100 px | No | Not for lists | One under every band |
 
 ## Options
 
@@ -59,6 +61,11 @@ A line with a button on it: show the rows left out here, or add one here. Best f
 A coloured line above the first new message, and a button that takes you to it. Best for: Conversations, comments and activity that people leave and come back to. Avoid when: The list is a to-do list: mark each row as unread instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers/unread-line.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/dividers/previews/unread-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/dividers/previews/unread-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/dividers/unread-line.html)
 
+### 7. Shaped section divider (wave, slant, torn paper) (`shaped-edge`)
+
+Two bands of a website meet in a wave, a slant or a torn edge, not in a straight line. Best for: The foot of the first band on a landing page, and the top of the footer. Avoid when: In an app, between rows, or more than twice on a page: a plain change of colour is quicker to scan.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers/shaped-edge.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/dividers/previews/shaped-edge.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/dividers/previews/shaped-edge-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/dividers/shaped-edge.html)
+
 ## Pitfalls
 
 - A line and a box and a big space, all three at once
@@ -69,9 +76,11 @@ A coloured line above the first new message, and a button that takes you to it. 
 - Lines so dark that they are seen before the text
 - An unread line that is gone before it was seen
 - Yesterday and Today that are wrong because the server is in another time zone
+- A shaped edge stretched to the width of the window: a flat wave on a desktop, a steep one on a phone
+- A hairline between shape and band. Let them overlap by a pixel
 
 ## Often used with it
 
-[Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Cards and containers](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Page layouts, grids and sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts.md)
+[Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Cards and containers](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Hero sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes.md), [Page layouts, grids and sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=dividers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers.json

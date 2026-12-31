@@ -75,4 +75,4 @@ The same list. Licence buttons wrap on to two lines, rows are 48 px high.
 
 - [About dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version/about-dialog.md): A small window with name, version, one copy button and three links.
 - [Policy hub](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/policy-hub.md) in Legal and policy pages: One page lists every policy with its purpose, its readers and its date.
-- [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md): At the end of a page, find contact details, main links and the small print.
+- [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md): At the end of a page, find contact details, main links, the small print and who is behind the site.

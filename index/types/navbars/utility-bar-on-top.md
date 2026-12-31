@@ -84,5 +84,5 @@ One bar with logo, the most used link and Menu. The menu shows the main pages in
 - [Two-row navbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/two-rows.md): Areas of the product in the top row, pages of the chosen area below it.
 - [Mega menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/wide-panel.md): Click Products and a wide panel shows every product group in columns.
 - [Language and region pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md): Let someone read in their language, with the right country, currency and time zone.
-- [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md): At the end of a page, find contact details, main links and the small print.
+- [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md): At the end of a page, find contact details, main links, the small print and who is behind the site.
 - Alternative to [Bar shared by sister sites (network bar)](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/bar-shared-by-sister-sites.md): The same thin dark bar on every site of a company: go across, and stay signed in.

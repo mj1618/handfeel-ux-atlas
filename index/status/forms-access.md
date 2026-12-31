@@ -222,8 +222,8 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Authenticator code list `authenticator-codes` | screen | 22 | mapped |  | 0 of 3 | Read the changing codes for many accounts |
 | Claim the account of someone who died `claim-account-after-death` | flow | 22 | mapped |  | 0 of 2 | A relative reports a death, proves the tie, and asks for the money or data in the account |
 | Digital identity wallet `digital-identity-wallet` | screen | 22 | built | `identity-checks` | 1 of 3 | Show only what is asked, by code |
-| Set a goal and reminder `goal-reminder-step` | flow | 22 | mapped |  | 0 of 3 | Choose how much and when, and be reminded |
-| Handwriting input `handwriting-input` | component | 22 | mapped |  | 0 of 2 | Write by hand and get typed text |
+| Set a goal and reminder `goal-reminder-step` | flow | 22 | built | `first-run` | 1 of 3 | Choose how much and when, and be reminded |
+| Handwriting input `handwriting-input` | component | 22 | built | `on-screen-keyboards` | 1 of 2 | Write by hand and get typed text |
 | Extra check away from known places `known-places-check` | flow | 22 | built | `extra-checks` | 1 of 4 | Large payments need more proof unless you are at home or another saved place |
 | Best and worst question `best-worst-question` | component | 20 | mapped |  | 0 of 1 | Choose the most and least liked of a few |
 | Braille or screen reader route `braille-or-screen-reader-route` | layout | 20 | mapped |  | 0 of 0 | Page heard or felt in order |

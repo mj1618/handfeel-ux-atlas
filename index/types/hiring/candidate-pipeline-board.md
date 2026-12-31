@@ -3,7 +3,7 @@
 
 A column for each stage; moving a card also decides what the candidate is told.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The main screen of any hiring product: one job, 5 to 60 people in it, several of the team looking.
@@ -97,3 +97,5 @@ Stages become tabs with numbers, one list at a time. The card menu opens as a sh
 - [Kanban board](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
 - [Application review queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/application-review-queue.md): One application at a time beside the same few points. Decide, and the next one opens.
 - Alternative to [Recruitment dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/openings-and-time-to-hire.md): All open jobs in one table: how many people at each step, how long it takes, and which are stuck.
+- Alternative to [Staffing plan by position](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/places-to-fill-by-position.md): Each position with the places it needs. Put applicants and returning staff in, and see what is still open.
+- Alternative to [Employee referrals](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting/staff-suggest-somebody.md) in Posting a job: A colleague shares an open job or names a friend, then sees how far they got and when the reward is paid.

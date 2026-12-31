@@ -3,7 +3,7 @@
   "name": "A/B tests and feature rollouts",
   "section": "marketing",
   "job": "Show a change to some people first, compare, then give it to everybody or take it back.",
-  "summary": "A/B test setup and results, staged rollout, feature flags with rules, email test, flag list.",
+  "summary": "A/B test setup and results, app store test, staged rollout, flags with rules, email test, flag list.",
   "usefulness": 42,
   "aka": [
     "ab testing",
@@ -20,14 +20,22 @@
     "targeting rules",
     "multivariate test",
     "email split test",
-    "holdout"
+    "holdout",
+    "app store page test",
+    "app store page tester",
+    "store listing experiment",
+    "product page optimization",
+    "app icon test",
+    "screenshot test",
+    "ASO test"
   ],
   "tags": [
     "testing",
     "release",
     "flags",
     "statistics",
-    "audience"
+    "audience",
+    "app store"
   ],
   "decide": [
     {
@@ -59,6 +67,11 @@
       "if": "There are more than about ten flags or tests",
       "use": "feature-flag-list",
       "because": "It shows what is on for whom, and brings up the ones that can go."
+    },
+    {
+      "if": "You want more installs of a phone app, and people decide in the store",
+      "use": "app-store-page-test",
+      "because": "Icon, pictures and first words are tried where people see them, beside other apps."
     }
   ],
   "compare": {
@@ -111,6 +124,13 @@
         "Old flags removed",
         "Low",
         "Low"
+      ],
+      "app-store-page-test": [
+        "Which store page brings installs?",
+        "Random people in the store",
+        "Winner for the whole store",
+        "Low: compare three pictures",
+        "High: runs through the store"
       ]
     }
   },
@@ -151,7 +171,9 @@
     "approvals",
     "change-history",
     "confirmations",
-    "alert-watch"
+    "alert-watch",
+    "app-download-designs",
+    "download-pages"
   ],
   "sources": [
     {
@@ -233,6 +255,22 @@
       "publisher": "Unleash",
       "howUsed": "Flags become potentially stale after their expected lifetime and can be marked stale one by one or together. Basis for the clean-up part of feature-flag-list.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Product page optimization",
+      "url": "https://developer.apple.com/app-store/product-page-optimization/",
+      "publisher": "Apple",
+      "howUsed": "Up to three other versions with icons, screenshots and previews. People keep the version they saw, also in search.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Store listing experiments",
+      "url": "https://support.google.com/googleplay/android-developer/answer/12053285?hl=en",
+      "publisher": "Google",
+      "howUsed": "Icon, graphics and text against the current page, by installs, with a calculator for the time needed.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -886,6 +924,124 @@
         "empty"
       ],
       "height": 900,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "app-store-page-test",
+      "name": "App store page test",
+      "usefulness": 35,
+      "idea": "Shows people in the store another icon, picture or first words, and counts who installs the app.",
+      "bestFor": "Phone apps with at least a few hundred store visitors a day",
+      "avoidWhen": "Fewer than about 100 people a day find the app: the test would run for months",
+      "tradeoffs": {
+        "gains": [
+          "Measures what people do in the store, not what a team likes",
+          "Seen as it appears, small and beside other apps",
+          "No new version of the app is needed for pictures and words"
+        ],
+        "costs": [
+          "The store checks new pictures first",
+          "You only learn about installs, not about sales",
+          "A few versions at a time, and one test at a time"
+        ]
+      },
+      "seenIn": [
+        "App Store Connect (product page optimization)",
+        "Google Play Console (store listing experiments)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Name of the app, state of the test, dates, number of people, language",
+          "The verdict in one line, what it means in installs a week, and one filled button",
+          "“What people see” with a switch: In search, or On the page",
+          "Two or three versions side by side: letter, name, what is different, the store drawn as people see it",
+          "Under each: installs per 100 people in large figures, a bar for the likely difference from now, and how many kept the app for a week",
+          "While setting up: icon, first picture and first words under each version, then how long it takes"
+        ],
+        "flow": [
+          "Take the page as it is now for A. Change the icon for B, the first picture for C. The drawing follows at once",
+          "Move the slider to the smallest difference worth knowing: the days are worked out",
+          "Start test. The store checks the pictures, then it starts by itself",
+          "Too early: the numbers are behind a press",
+          "It ends: read the verdict, switch to On the page to see the rest",
+          "Give everybody the new icon, with Undo"
+        ],
+        "behaviour": [
+          "A is always the page of today and cannot be changed",
+          "A person sees the same version each time, until the test ends",
+          "Start is refused when a version is the same as A. More than one change is allowed, with a line that says what you cannot learn then",
+          "A version wins only when its whole bar lies on one side of now. Otherwise the title says “No clear difference”",
+          "Never shorter than seven days, because weekends differ",
+          "One language at a time: other pictures work in other countries",
+          "Next to installs stands who still has the app after a week, so that a loud icon does not win with the wrong people",
+          "A new icon has to be inside the app as well. People who have the app get it with the next version",
+          "The other app in the search is drawn in grey, never a real one"
+        ],
+        "states": [
+          "Ended with a winner (first view)",
+          "Set-up",
+          "Too early: day 4 of 14, numbers hidden",
+          "No clear difference",
+          "Everybody gets it, with Undo",
+          "Waiting for the store, after Start test"
+        ],
+        "keyboard": [
+          "Tab: the switch, then each version in order",
+          "Left and Right: through the icons",
+          "After a decision the focus is on the verdict"
+        ],
+        "phone": "The versions stand below each other, the number above the drawing. The switch for search and page takes the full width.",
+        "a11y": [
+          "Each drawing is a group named “In search” or “On the page”",
+          "The bar is also a sentence: “2.0 to 4.8 more than now”",
+          "Icons are radio buttons with names"
+        ],
+        "copy": [
+          "“The new icon brings more installs”, not “Variant B wins”",
+          "“installs per 100 people”, not “conversion rate”",
+          "Name a version by its idea: “Free delivery first”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The verdict as a message, with the winning icon and one button"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Versions side by side, swipe between search and page"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The console of the store itself. This page saves the detour"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“How is the icon test going?” “Four of fourteen days. Too early to say.”"
+        }
+      ],
+      "alternatives": [
+        "ab-test-results",
+        "ab-test-setup",
+        "download-pages/app-store-listing",
+        "staged-rollout"
+      ],
+      "states": [
+        "default",
+        "set-up",
+        "too-early",
+        "no-difference",
+        "everybody"
+      ],
+      "height": 1000,
       "width": "full",
       "apps": [
         "any"

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laser pointer with a fading trail</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; } body { margin: 0; background: var(--bg); }
+  .slide { position: relative; display: block; width: 100%; max-width: none; margin: 0; padding: 0; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--line); text-align: left; }
+  .slide.is-dark { background: #17332c; color: #f4f7f5; --text-muted: #c3d3cc; --mark: #f4b860; }
+  .slide { --mark: #1f6b57; }
+  .bx { position: absolute; font-size: calc(var(--s) * 1cqw); line-height: 1.2; overflow-wrap: anywhere; }
+  .bx-title { font-weight: 650; letter-spacing: -.015em; text-wrap: balance; }
+  .bx-sub { color: var(--text-muted); } .bx-text { line-height: 1.35; }
+  .bx-text ul { margin: 0; padding: 0; list-style: none; } .bx-text li { position: relative; padding-left: 1.1em; margin-bottom: .55em; } .bx-text li::before { content: ""; position: absolute; left: 0; top: .52em; width: .4em; height: .4em; border-radius: 50%; background: var(--mark); }
+  .bx-figure { font-weight: 650; letter-spacing: -.03em; line-height: 1; color: var(--mark); white-space: nowrap; }
+  .bars { display: flex; align-items: stretch; gap: 3cqw; height: 100%; } .bars > div { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; font-size: 1.9cqw; gap: .8cqw; }
+  .bars i { display: block; border-radius: .4cqw .4cqw 0 0; background: #b9cbc3; } .bars .is-top i { background: var(--mark); } .bars .is-top b { color: var(--mark); } .bars b { font-weight: 600; font-variant-numeric: tabular-nums; } .bars span { color: var(--text-muted); }
+  .bars span { color: var(--text-muted); } .bars .is-top i { background: var(--mark); } .bars .is-top b { color: var(--mark); } .bars b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .room { box-sizing: border-box; min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) 264px; gap: 16px 28px; align-content: center; max-width: 1360px; margin: 0 auto; padding: 24px 32px; }
+  .stage { position: relative; } .stage .slide { border-radius: var(--r-md); } .stage canvas, .mini canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .stage { outline: 0; user-select: none; -webkit-user-select: none; border-radius: var(--r-md); } .stage:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; } .stage.is-on { cursor: none; touch-action: none; }
+  .bar { grid-column: 1; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; } .bar .count { min-width: 56px; text-align: center; } .bar .gap { flex: 1; }
+  .dots { display: flex; gap: 2px; } .dots label { position: relative; display: grid; place-items: center; width: 36px; height: 36px; cursor: pointer; } .dots input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .dots i { width: 18px; height: 18px; border-radius: 50%; background: var(--k); box-shadow: 0 0 0 1px var(--line); } .dots :checked + i { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); } .dots :focus-visible + i { outline: 2px solid var(--accent); outline-offset: 6px; }
+  .side { align-self: center; display: grid; gap: 10px; } .side h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; } .mini { position: relative; } .side p { margin: 0; }
+  .how { margin: 0; padding: 14px 0 0; list-style: none; display: grid; gap: 10px; border-top: 1px solid var(--line); margin-top: 6px; } .how b { display: block; font-weight: 600; }
+  .touch { display: none; }
+  @media (max-width: 859px) { .room { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 14px; align-content: start; } .stage { margin-inline: -16px; } .stage, .stage .slide { border-radius: 0; } .dots label { width: 44px; height: 44px; } .side { order: 3; align-self: start; margin-top: 8px; } #keep { flex: 1 1 100%; min-height: 48px; } .mini { max-width: 240px; } .bar .gap { flex-basis: 0; } }
+  @media (hover: none) { .mouse { display: none; } .touch { display: grid; } }
+</style>
+</head>
+<body>
+<main class="room">
+  <div class="stage" id="stage" tabindex="0" role="group" aria-roledescription="slide"></div>
+  <aside class="side" aria-label="What the others see"><h2>What everybody else sees</h2><div class="mini" id="mini" aria-hidden="true"></div><p class="ui-small ui-muted">24 people on the call</p>
+    <ul class="how mouse"><li><b>Point</b><span class="ui-muted">Hold <kbd class="ui-kbd">L</kbd> and move the mouse</span></li><li><b>Circle or underline</b><span class="ui-muted">Also hold the mouse button. The line stays until you let go, then fades</span></li></ul>
+    <ul class="how touch"><li><b>Point</b><span class="ui-muted">Turn on Pointer and move a finger over the slide. The line fades when you lift it</span></li></ul></aside>
+  <div class="bar"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Slide before"><i data-ui-icon="chevron-left"></i></button><span class="ui-num count" id="count"></span><button class="ui-btn ui-btn--icon" id="next" aria-label="Next slide"><i data-ui-icon="chevron-right"></i></button><span class="gap"></span>
+    <div class="dots" role="radiogroup" aria-label="Colour of the pointer" id="dots"></div><button class="ui-btn ui-btn--toggle" id="keep" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"><path d="M3 17Q8 15 11.500 10.500"/><circle cx="13.500" cy="7" r="2.500" fill="currentColor"/><path d="M13.500 1.500v1M19 7h-1M17.400 3.100l-.7.7"/></svg>Pointer</button></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), { escape: esc } = ui, calm = matchMedia('(prefers-reduced-motion: reduce)');
+const DECK = () => [
+  { id: 's1', kind: 'cover', title: 'Q4 sales review', body: ['Harrow Homewares, 28 December 2026'], notes: 'Welcome everyone. Fifteen minutes, then two decisions.' },
+  { id: 's2', kind: 'figure', title: 'Sales grew 16% to $824,000', figure: '$824,000', body: ['Up from $710,000 in the third quarter', '9,240 orders, $89 on average', 'Online shop 71%, stores 29%'], notes: 'The growth is all online. Stores stayed level.' },
+  { id: 's3', kind: 'chart', title: 'November was our best month yet', data: [['Jul', 228], ['Aug', 236], ['Sep', 246], ['Oct', 241], ['Nov', 302], ['Dec', 281]], body: ['Sales by month, in thousands of dollars'], notes: 'The sale week brought in $96,000 of the $302,000.' },
+  { id: 's4', kind: 'text', title: 'Three products made half the sales', body: ['Table lamps, $168,000', 'Linen sets, $141,000', 'Stoneware, $104,000'], notes: 'We ran out of lamps for six days in December.' },
+  { id: 's5', kind: 'figure', title: 'One order in nine arrived late', figure: '1 in 9', body: ['1,027 late orders, most of them in December', 'Packing took two days longer than usual', 'Late orders caused 4 of 10 refunds'], notes: 'This is the slide to talk about.' },
+  { id: 's6', kind: 'text', title: 'What we change in January', body: ['A second packing shift, Monday to Thursday', 'A second courier for Queensland and WA', 'Lamps ordered eight weeks ahead'], notes: 'The packing shift costs $6,200 a month.' },
+  { id: 's7', kind: 'figure', title: 'The goal for Q1 is $760,000', figure: '$760,000', body: ['Fewer than 1 late order in 30', 'Refunds below 2% of sales'], notes: 'Q1 is always quieter. Last year it was $655,000.' },
+  { id: 's8', kind: 'cover', title: 'Two decisions for today', body: ['1. Start the packing shift on 4 January', '2. Sign with the second courier'], notes: 'Ask for a yes or no on each.' },
+];
+/* A slide's content becomes boxes: x, y, w, h in % of the slide, s = letter size in % of its width */
+const fit = (text, size) => text.length > 110 ? size * .55 : text.length > 64 ? size * .7 : text.length > 40 ? size * .86 : size;
+function layout(s) {
+  const T = (y, size, h = 22) => ({ t: 'title', x: 7, y, w: 86, h, s: fit(s.title, size), text: s.title });
+  if (s.kind === 'cover') return [T(33, 7.2, 26), { t: 'sub', x: 7, y: 62, w: 80, h: 22, s: 2.9, text: s.body.join('\n') }];
+  if (s.kind === 'chart') return [T(9, 4.6, 14), { t: 'sub', x: 7, y: 23, w: 80, h: 7, s: 2.1, text: s.body[0] || '' }, { t: 'chart', x: 7, y: 35, w: 86, h: 56, s: 2, data: s.data }];
+  if (s.kind === 'figure') return [T(9, 4.6, 14), { t: 'figure', x: 7, y: 36, w: 40, h: 22, s: (s.figure || '').length > 9 ? 6 : 8.4, text: s.figure || '' }, { t: 'text', x: 52, y: 35, w: 41, h: 54, s: 2.7, text: s.body.join('\n') }];
+  const many = s.body.length > 5; return [T(9, 4.6, 14), { t: 'text', x: 7, y: 32, w: 82, h: 58, s: many ? 2.3 : 3.3, text: s.body.join('\n') }];
+}
+const inBox = (b) => b.t === 'chart' ? bars(b.data) : b.t === 'text' ? `<ul>${b.text.split('\n').map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : esc(b.text).replace(/\n/g, '<br>');
+const bars = (data) => { const top = Math.max(...data.map((d) => d[1]), 1); return `<div class="bars">${data.map(([n, v]) => `<div class="${v === top ? 'is-top' : ''}"><b>${v.toLocaleString('en-AU')}</b><i style="height:${v / top * 78}%"></i><span>${esc(n)}</span></div>`).join('')}</div>`; };
+const boxHtml = (b, i, extra = '') => `<div class="bx bx-${b.t}" data-b="${i}" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%;--s:${b.s}" ${extra}>${inBox(b)}</div>`;
+const slideHtml = (s, o = {}) => `<div class="slide ui-paper${s.kind === 'cover' ? ' is-dark' : ''}" ${o.hidden === false ? '' : 'aria-hidden="true"'}>${(s.boxes || layout(s)).map((b, i) => boxHtml(b, i)).join('')}</div>`;
+const words = (s) => [s.title, s.figure, ...s.body, ...(s.data || []).map((d) => d.join(' '))].filter(Boolean).join('. ');
+const COL = { red: ['Red', 'oklch(.6 .24 27)'], green: ['Green', 'oklch(.68 .2 145)'], yellow: ['Yellow', 'oklch(.86 .18 95)'] };
+/* TAIL: how long the tail follows a moving dot. FADE: how long a drawn line takes to go after it is let go */
+const TAIL = 380, FADE = 1400, slides = DECK();
+let at = 2, held = false, kept = false, col = 'red', pos = null, tail = [], lines = [], pen = null, frame = 0, still = false, mouse = null;
+const on = () => held || kept;
+$('dots').innerHTML = Object.entries(COL).map(([k, [n, c]]) => `<label style="--k:${c}" title="${n}"><input type="radio" name="col" value="${k}" aria-label="${n}"${k === col ? ' checked' : ''}><i></i></label>`).join('');
+function draw(speak) { const s = slides[at]; $('stage').innerHTML = `${slideHtml(s)}<p class="ui-sr">${esc(words(s))}</p><canvas></canvas>`; $('mini').innerHTML = `${slideHtml(s)}<canvas></canvas>`; $('stage').setAttribute('aria-label', `Slide ${at + 1} of ${slides.length}`); $('count').textContent = `${at + 1} / ${slides.length}`; $('prev').disabled = !at; $('next').disabled = at === slides.length - 1; size(); if (speak) ui.say(`Slide ${at + 1} of ${slides.length}. ${words(s)}`); }
+const boards = () => [$('stage'), $('mini')].map((b) => b.querySelector('canvas')).filter(Boolean);
+function size() { for (const c of boards()) { const r = c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); c.width = Math.round(r.width * d); c.height = Math.round(r.height * d); } paint(performance.now()); }
+/* points are kept in parts of the slide (0 to 1), so every screen draws the same line at its own size */
+function paint(t) { for (const c of boards()) { const g = c.getContext('2d'), W = c.width, H = c.height, k = W / 1000; g.clearRect(0, 0, W, H); g.lineCap = g.lineJoin = 'round'; g.strokeStyle = g.fillStyle = COL[col][1];
+    for (const l of [...lines, pen].filter(Boolean)) { const age = l.end ? (t - l.end) / FADE : 0; if (age >= 1) continue; g.globalAlpha = l.end && !calm.matches ? 1 - age * age : 1; g.lineWidth = 7 * k; g.strokeStyle = COL[l.col][1]; g.beginPath(); l.p.forEach((p, i) => { const q = l.p[i + 1]; if (!i) g.moveTo(p[0] * W, p[1] * H); else if (q) g.quadraticCurveTo(p[0] * W, p[1] * H, (p[0] + q[0]) / 2 * W, (p[1] + q[1]) / 2 * H); else g.lineTo(p[0] * W, p[1] * H); }); g.stroke(); }
+    g.strokeStyle = COL[col][1]; if (!calm.matches) for (let i = 1; i < tail.length; i++) { const a = 1 - (t - tail[i][2]) / TAIL; if (a <= 0) continue; g.globalAlpha = a * .7; g.lineWidth = 11 * k * a; g.beginPath(); g.moveTo(tail[i - 1][0] * W, tail[i - 1][1] * H); g.lineTo(tail[i][0] * W, tail[i][1] * H); g.stroke(); }
+    if (pos && (on() || still)) { g.globalAlpha = .28; g.beginPath(); g.arc(pos[0] * W, pos[1] * H, 15 * k, 0, 7); g.fill(); g.globalAlpha = 1; g.beginPath(); g.arc(pos[0] * W, pos[1] * H, 7 * k, 0, 7); g.fill(); } g.globalAlpha = 1; } }
+function run() { if (frame) return; const step = (t) => { tail = tail.filter((p) => t - p[2] < TAIL); lines = lines.filter((l) => t - l.end < FADE); paint(t); frame = tail.length || lines.length || pen ? requestAnimationFrame(step) : 0; }; frame = requestAnimationFrame(step); }
+const thaw = () => { if (!still) return; still = false; const t = performance.now(); lines.forEach((l) => { l.end = t; }); if (!on()) pos = null; run(); };
+function show() { $('stage').classList.toggle('is-on', on()); $('keep').setAttribute('aria-pressed', kept); if (on()) { thaw(); if (!pos) pos = mouse || [.5, .5]; } else { lift(); pos = null; tail = []; } run(); }
+const spot = (e) => { const r = $('stage').getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }, inside = (p) => p[0] >= 0 && p[0] <= 1 && p[1] >= 0 && p[1] <= 1;
+function move(p) { const t = performance.now(); pos = p; if (pen) pen.p.push(p); else tail.push([...p, t]); run(); }
+const lift = () => { if (!pen) return; if (pen.p.length > 1) lines.push({ ...pen, end: performance.now() }); pen = null; run(); };
+$('stage').addEventListener('pointermove', (e) => { const p = spot(e); mouse = inside(p) ? p : null; if (on() && (e.pointerType === 'mouse' || pen)) inside(p) ? move(p) : lift(); });
+$('stage').addEventListener('pointerleave', () => { mouse = null; if (on() && !pen) { pos = null; run(); } });
+let down = null; $('stage').addEventListener('pointerdown', (e) => { if (e.button) return; if (!on()) { down = e.clientX; return; } e.preventDefault(); $('stage').focus({ preventScroll: true }); $('stage').setPointerCapture(e.pointerId); const p = spot(e); pos = p; pen = { p: [p], col }; run(); });
+$('stage').addEventListener('pointerup', (e) => { if (pen) { lift(); if (e.pointerType !== 'mouse') { pos = null; run(); } } else if (down !== null) { const d = e.clientX - down; if (Math.abs(d) > 40) go(d < 0 ? 1 : -1); } down = null; }); $('stage').addEventListener('pointercancel', () => { lift(); down = null; });
+/* turning the slide takes every line away: it belonged to the slide before */
+function go(n) { const to = Math.max(0, Math.min(slides.length - 1, at + n)); if (to === at) return; at = to; tail = []; lines = []; pen = null; still = false; if (!on()) pos = null; const f = document.activeElement; draw(true); if (f?.disabled) (at ? $('prev') : $('next')).focus(); }
+$('prev').onclick = () => go(-1); $('next').onclick = () => go(1); $('keep').onclick = () => { kept = !kept; if (kept) mouse = null; show(); ui.say(kept ? 'Pointer on. Arrow keys move it' : 'Pointer off'); if (kept) $('stage').focus({ preventScroll: true }); };
+$('dots').addEventListener('change', (e) => { col = e.target.value; if (still) lines.forEach((l) => { l.col = col; }); paint(performance.now()); });
+addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; const typing = e.target.closest?.('input'); if (e.key.toLowerCase() === 'l' && !e.repeat) { held = true; return show(); }
+  if (e.key === 'Escape' && kept) { kept = false; show(); return ui.say('Pointer off'); } if (typing) return; const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (d && on()) { e.preventDefault(); const k = e.shiftKey ? .06 : .015, p = pos || [.5, .5]; return move([Math.max(0, Math.min(1, p[0] + d[0] * k)), Math.max(0, Math.min(1, p[1] + d[1] * k * 16 / 9))]); }
+  const n = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key]; if (n) { e.preventDefault(); go(n); } });
+addEventListener('keyup', (e) => { if (e.key.toLowerCase() === 'l') { held = false; show(); } }); addEventListener('blur', () => { held = false; show(); }); new ResizeObserver(size).observe($('stage'));
+/* a loop as a hand would draw it, so the page shows what the pointer does before anybody moves */
+const loop = (cx, cy, rx, ry) => Array.from({ length: 46 }, (_, i) => { const a = -2.2 + i / 45 * 6.9, w = 1 + i * .0016; return [cx + Math.cos(a) * rx * w, cy + Math.sin(a) * ry * w]; });
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'on-a-dark-slide') { at = 0; col = 'yellow'; document.querySelector('[value=yellow]').checked = true; } if (s === 'one-more-slide') at = 4; draw(); if (s !== 'off' && s !== 'kept-on') { const p = s === 'on-a-dark-slide' ? [[.07, .575], [.2, .583], [.38, .572], [.5, .578]] : s === 'one-more-slide' ? loop(.17, .46, .13, .15) : loop(.715, .6, .075, .33); lines = [{ p, col, end: Infinity }]; pos = p.at(-1); still = true; } if (s === 'kept-on') { kept = true; pos = [.63, .3]; show(); } paint(performance.now()); });
+</script>
+</body>
+</html>

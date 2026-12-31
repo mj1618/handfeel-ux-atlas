@@ -251,11 +251,11 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Control chart `control-chart` | component | 23 | built | `production-dashboards` | 3 of 4 | Is a process steady? Values against limits, breaks marked |
 | Energy use chart `energy-use-chart` | component | 23 | built | `usage-cost-reports` | 1 of 3 | Use and price by hour, day and month |
 | Correlation matrix `correlation-matrix` | component | 22 | built | `pattern-charts` | 0 of 3 | How strongly each pair of measures goes together |
-| Colour map picker `data-colour-map-picker` | component | 22 | mapped |  | 0 of 5 | Choose and adjust the range of colours that stands for low to high values |
+| Colour map picker `data-colour-map-picker` | component | 22 | built | `colour-pickers` | 1 of 5 | Choose and adjust the range of colours that stands for low to high values |
 | Data spotlight `data-spotlight` | component | 22 | built | `trend-charts` | 1 of 3 | Dims all but one part to make a point |
 | From-to table `from-to-table` | component | 22 | built | `relationship-charts` | 1 of 2 | How much goes from each row to each column |
 | OEE dashboard `oee-dashboard` | screen | 22 | built | `production-dashboards` | 4 of 5 | Ready time, speed and quality, multiplied into one figure |
-| Report for parents `report-for-parents` | page | 22 | mapped |  | 0 of 2 | What a child did and learned |
+| Report for parents `report-for-parents` | page | 22 | built | `parent-portals` | 1 of 2 | What a child did and learned |
 | Site search terms report `site-search-terms-report` | page | 22 | built | `collection-editors` | 1 of 3 | What people looked for, and what gave nothing |
 | SWOT grid `swot-grid` | component | 22 | built | `affinity-maps` | 1 of 2 | Strengths, weaknesses, chances and threats in four boxes |
 | Tornado chart `tornado-chart` | component | 22 | built | `budgets-forecasts` | 1 of 1 | Which assumption moves the result most, largest on top |

@@ -3,7 +3,7 @@
 
 Press your picture and choose Available, Busy or Do not disturb, and for how long.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tools where people call or message each other all day.
@@ -80,6 +80,6 @@ The menu is a sheet over the lower half. Lengths are 40 px high.
 
 - [Status with a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/custom-status.md): Pick an emoji, write a few words, and choose when they go away by themselves.
 - [Quiet hours, with what the sender sees](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/quiet-hours.md): Set when messages may make a sound. Outside it, the sender sees when you will read them.
+- Alternative to [Away by itself after some minutes](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/away-by-itself.md): Press nothing for ten minutes and others see Away. Move, and you are Available again. Choose the time or turn it off.
 - Alternative to [Status from the calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/status-from-calendar.md): Events of the day set your status, and you decide what others see for each.
 - Alternative to [Agent status menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/agent-status-menu.md) in Call centre tools: A button shows your status and how long; press it for break, lunch or training.
-- Alternative to [Incognito profile for a set time](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/hide-me-for-a-while.md) in Who can see and reach you: Take your profile out of sight for an hour, a day or a week; it comes back by itself.

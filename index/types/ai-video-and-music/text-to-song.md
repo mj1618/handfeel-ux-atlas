@@ -83,4 +83,4 @@ Field and button under each other, full width. The wave goes over the whole widt
 - [Custom lyrics and style](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music/song-from-lyrics.md): Write the words in verses and choruses, pick a style and a voice, and hear two takes.
 - [Replace a section of a song](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music/replace-song-section.md): Press the part that is wrong, change its words or sound, and choose between old and new.
 - [Press the waveform](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/press-the-waveform.md) in Audio and video players: The sound is drawn as a wave. Press anywhere to play from there, and pin notes to a moment.
-- [Music libraries and playlists](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries.md): Find music by artist or album and put it into lists of your own.
+- [Music libraries and playlists](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries.md): Find music by artist, by album or by ear, and put it into lists of your own.

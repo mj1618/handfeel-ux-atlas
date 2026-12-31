@@ -3,7 +3,7 @@
 
 After Continue, the corrected address stands beside yours, with the changes marked.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Parcels, invoices and official letters, where a wrong address costs money

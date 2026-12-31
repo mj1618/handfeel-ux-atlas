@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record beside another clip</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:is(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.sc { display: block; width: 100%; height: 100%; --ink: oklch(from var(--c1) .3 .03 260); }
+.is-mirror > .sc { transform: scaleX(-1); }
+.vid { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-lg); background: var(--dark); color: var(--lite); }
+:root { --dark: oklch(from var(--c1) .2 .01 260); --lite: oklch(from var(--c1) .99 0 0); --dim: oklch(from var(--c1) .74 .01 260); --shade: oklch(from var(--c1) .15 .01 260 / .82); --rec: oklch(from var(--c1) .55 .21 27); }
+.rec { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: var(--r-sm); background: var(--shade); color: var(--lite); font-weight: 600; font-variant-numeric: tabular-nums; } .rec::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: oklch(from var(--c1) .66 .22 27); } .rec.is-still::before { border-radius: 1px; background: var(--lite); }
+.count { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: var(--sp-3); background: oklch(from var(--c1) .15 .01 260 / .66); color: var(--lite); } .count b { font-size: 96px; line-height: 100px; font-weight: 600; font-variant-numeric: tabular-nums; }
+body { background: var(--surface); }
+.pg { max-width: 976px; margin: 0 auto; padding: var(--sp-5) var(--sp-4); display: grid; gap: var(--sp-3); } .pg > * { min-width: 0; }
+.vid { width: 100%; max-height: calc(100vh - 300px); min-height: 220px; display: grid; gap: 3px; }
+.vid.beside { grid-template-columns: 1fr 1fr; } .vid.above { grid-template-rows: 1fr 1fr; aspect-ratio: 4 / 3; } .pane { position: relative; overflow: hidden; min-width: 0; min-height: 0; } .pane .sc { position: absolute; inset: 0; } .pane.me > .sc { transform: scaleX(-1); }
+.vid.corner .pane:first-child, .vid.behind .pane:first-child { position: absolute; inset: 0; } .vid.corner .me { position: absolute; right: 16px; bottom: 60px; width: 30%; aspect-ratio: 4 / 3; border-radius: var(--r-md); box-shadow: 0 0 0 3px var(--lite); } .vid.behind .me { position: absolute; right: 0; bottom: 0; width: 56%; height: 82%; }
+.who { position: absolute; left: 10px; top: 10px; z-index: 2; padding: 3px 9px; border-radius: var(--r-sm); background: var(--shade); color: var(--lite); font-size: var(--fs-13); font-weight: 500; } .vid.corner .me .who { left: 6px; top: 6px; } .vid.behind .me .who { left: auto; right: 10px; top: auto; bottom: 62px; }
+.vid > .rec { position: absolute; right: 10px; top: 10px; z-index: 2; }
+.words { position: absolute; z-index: 2; left: 0; right: 0; bottom: 14px; margin: 0; padding: 0 12px; text-align: center; font-size: 18px; line-height: 28px; font-weight: 600; pointer-events: none; } .words span { padding: 4px 10px; border-radius: var(--r-sm); background: var(--shade); -webkit-box-decoration-break: clone; box-decoration-break: clone; } .words .you { background: var(--lite); color: var(--dark); }
+.off { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: var(--sp-3); padding: var(--sp-4); text-align: center; background: var(--dark); }
+.time { display: flex; align-items: center; gap: var(--sp-3); } .time .ui-btn { flex: none; } .line { position: relative; flex: 1; min-width: 0; height: 24px; } .line input { position: absolute; inset: 0; width: 100%; margin: 0; } .turns { position: absolute; left: 0; right: 0; bottom: -6px; height: 4px; } .turns i { position: absolute; height: 4px; border-radius: 2px; background: var(--text-muted); }
+.msg { min-height: 20px; text-align: center; }
+.bar { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--sp-4); align-items: center; min-height: 104px; } .bar > :last-child { justify-self: end; }
+.mix { display: grid; gap: 4px; width: min(280px, 100%); } .mix label { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px; align-items: center; font-size: var(--fs-13); } .mix .ui-choice { display: flex; margin-top: 4px; }
+.go { display: grid; justify-items: center; gap: 6px; border: 0; background: none; color: var(--text); font-weight: 500; cursor: pointer; padding: 0 var(--sp-2); border-radius: var(--r-md); }
+.go i { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--line-field); } .go i::before { content: ""; width: 48px; height: 48px; border-radius: 50%; background: var(--rec); } .go.is-on i::before { width: 24px; height: 24px; border-radius: 4px; }
+.lay b { display: block; margin-bottom: 6px; font-size: var(--fs-13); font-weight: 500; } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); justify-content: center; } .step { display: flex; align-items: center; gap: 6px; font-size: var(--fs-13); } .step .ui-num { min-width: 92px; text-align: center; }
+@media (max-width: 760px) { .pg { padding: 0 0 var(--sp-4); } .vid { border-radius: 0; aspect-ratio: 4 / 5 !important; max-height: 56vh; } .vid.corner .me { width: 40%; } .vid.behind .me { width: 76%; height: 66%; } .words { font-size: 16px; line-height: 26px; } .time, .bar { margin-inline: var(--sp-4); } .msg { padding-inline: var(--sp-4); } .bar { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--sp-4); } .bar > :last-child { justify-self: center; } .bar .go { grid-row: 1; } .bar .lay { grid-row: 2; } .lay b { text-align: center; } .mix { width: 100%; } .bar.is-rec { grid-template-columns: 1fr auto 1fr; } .bar.is-rec .go { grid-row: auto; } }
+</style>
+</head>
+<body>
+<main class="pg"><h1 class="ui-sr">Record beside Malik’s clip</h1><div class="vid beside" id="vid"></div>
+  <div class="time"><button class="ui-btn ui-btn--icon" id="pp"></button><div class="line"><input class="ui-range" type="range" id="pos" min="0" max="24" step="0.1" value="0" aria-label="Place in the clip"><div class="turns" id="turns" aria-hidden="true"></div></div><span class="ui-num ui-small" id="tm"></span></div>
+  <p class="msg ui-small ui-muted" id="msg"></p><div id="ctl"></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], ic = (n) => ui.icon(n, 'sm');
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s) % 60).padStart(2, '0')}`;
+/* One clock for the page. It stops when the page around it asks for quiet. */
+const clock = (fn) => { let last = performance.now(); const f = (n) => { const d = Math.min(.1, (n - last) / 1000); last = n; if (!window.hf?.paused) fn(d); requestAnimationFrame(f); }; requestAnimationFrame(f); };
+/* A drawn person in place of the real camera picture. The mouth moves while .is-talking is set on a parent. */
+const c = (v) => `oklch(from var(--c1) ${v})`;
+const ROOM = {
+  front: `<rect width="320" height="180" fill="${c('.86 .03 80')}"/><rect x="24" y="22" width="74" height="70" rx="2" fill="${c('.95 .015 230')}"/><path d="M61 22v70M24 57h74" stroke="${c('.75 .02 230')}" stroke-width="3"/><rect x="222" y="66" width="82" height="6" fill="${c('.6 .08 60')}"/><path d="M232 66V40h8v26zM242 66V36h9v30zM253 66V44h7v22z" fill="${c('.5 .09 240')}"/><path d="M276 66l3-14h14l3 14z" fill="${c('.62 .13 38')}"/><path d="M286 52c-2-10-12-10-14-20 10 2 12 8 13 14 0-12 6-18 14-20 0 12-8 18-13 26z" fill="${c('.52 .1 150')}"/>`,
+  side: `<rect width="320" height="180" fill="${c('.8 .035 90')}"/><path d="M0 0h110v180H0z" fill="${c('.88 .02 230')}"/><path d="M110 0v180" stroke="${c('.7 .03 80')}" stroke-width="4"/><rect x="210" y="24" width="70" height="52" rx="2" fill="${c('.95 .02 85')}"/><path d="M218 66l16-22 12 14 8-8 18 16z" fill="${c('.6 .07 200')}"/>`,
+};
+const SKIN = c('.78 .06 55'), HAIR = c('.36 .06 40'), TOP = c('.5 .09 240');
+const person = (x, s, turn = 0) => `<g transform="translate(${x} 180) scale(${s})"><path d="M-27-98c-2-32 56-32 54 0 0 20 6 34 2 46h-58c-4-12 2-26 2-46Z" fill="${HAIR}"/><path d="M-66 4c0-38 24-48 50-54h32c26 6 50 16 50 54Z" fill="${TOP}"/><path d="M-12-66h24v18c0 14-24 14-24 0Z" fill="${SKIN}"/><path d="M-21-92c0-34 42-34 42 0 0 20-10 33-21 33s-21-13-21-33Z" fill="${SKIN}"/><path d="M-22-90c-3-38 47-38 44 0-2-10-6-17-12-20-10 6-22 6-28 8-2 3-3 7-4 12Z" fill="${HAIR}"/><circle cx="${-8 + turn}" cy="-88" r="2" fill="var(--ink)"/><circle cx="${8 + turn}" cy="-88" r="2" fill="var(--ink)"/><ellipse class="mouth" cx="${turn}" cy="-73" rx="5" ry="1.4" fill="${c('.45 .1 20')}"/></g>`;
+const cam = (room = 'front', x = 160, s = 1, turn = 0) => `<svg class="sc" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ROOM[room]}${person(x, s, turn)}</svg>`;
+/* 3, 2, 1 over a picture. Escape or Stop ends it. */
+let stopCount = null;
+function countIn(box, done, off, from = 3) { stopCount?.(); let left = from; const e = document.createElement('div'); e.className = 'count'; e.innerHTML = `<b aria-hidden="true">${from}</b><button class="ui-btn" type="button">Cancel</button>`; box.append(e); $('button', e).focus({ preventScroll: true }); ui.say(`Recording starts in ${from}`);
+  const t = setInterval(() => { if (window.hf?.paused) return; left--; if (left > 0) $('b', e).textContent = left; else { end(); done(); } }, 1000), end = () => { clearInterval(t); e.remove(); stopCount = null; }; stopCount = end; $('button', e).onclick = () => { end(); off?.(); }; e.onkeydown = (v) => { if (v.key === 'Escape') { v.stopPropagation(); end(); off?.(); } }; }
+const typing = (e) => e.target.closest?.('input, textarea, select, dialog[open]') || e.metaKey || e.ctrlKey || e.altKey;
+/* The other clip: what is said when, and the gaps that are yours. */
+const LEN = 24, NAME = 'Malik', SAID = [[.6, 3.8, 'Good morning, Harbour Supplies, Malik speaking.'], [8, 10.4, 'How can I help you today?'], [14, 16.4, 'Let me check that for you.'], [20, 22.4, 'Thank you for calling. Goodbye.']], YOURS = [[4.2, 7.8], [10.8, 13.8], [16.8, 19.8]];
+const inside = (l, x) => l.find((p) => x >= p[0] && x < p[1]);
+const malik = `<svg class="sc" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="${c('.82 .03 190')}"/><path d="M0 60h320M0 118h320" stroke="${c('.66 .05 60')}" stroke-width="5"/>${[18, 52, 88, 214, 250, 286].map((x, i) => `<rect x="${x}" y="${28 + i % 2 * 6}" width="26" height="${30 - i % 2 * 6}" fill="${c(`.${58 + i * 4} .07 ${60 + i * 34}`)}"/><rect x="${x + 3}" y="${88 + i % 3 * 5}" width="22" height="${28 - i % 3 * 5}" fill="${c(`.${74 - i * 3} .06 ${230 - i * 22}`)}"/>`).join('')}<g transform="translate(160 180) scale(1.02)"><path d="M-68 4c0-38 24-48 52-54h32c28 6 52 16 52 54Z" fill="${c('.42 .07 150')}"/><path d="M-13-68h26v20c0 14-26 14-26 0Z" fill="${c('.5 .06 50')}"/><path d="M-23-94c0-36 46-36 46 0 0 22-11 36-23 36s-23-14-23-36Z" fill="${c('.55 .065 50')}"/><path d="M-24-96c-4-36 52-36 48 0-4-14-8-17-24-17s-20 3-24 17Z" fill="${c('.24 .02 40')}"/><path d="M-20-78c4 24 36 24 40 0 2 26-12 32-20 32s-22-6-20-32Z" fill="${c('.24 .02 40')}"/><circle cx="-9" cy="-90" r="2.200" fill="var(--ink)"/><circle cx="9" cy="-90" r="2.200" fill="var(--ink)"/><path d="M-28-92c-2-34 58-34 56 0" fill="none" stroke="${c('.3 .02 260')}" stroke-width="4"/><path d="M-28-90c0 12 6 18 16 20" fill="none" stroke="${c('.3 .02 260')}" stroke-width="2.500"/><ellipse class="mouth" cy="-70" rx="6" ry="1.4" fill="${c('.4 .1 20')}"/></g></svg>`;
+const cut = `<svg class="sc" viewBox="60 40 200 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${person(160, 1.02)}</svg>`;
+const LAYS = [['beside', 'Beside'], ['above', 'Above'], ['corner', 'Corner'], ['behind', 'Behind you']];
+let mode = 'ready', lay = 'beside', t = 0, len = 0, playing = false, theirs = 60, mine = 100, lips = false, step = 0, allowed = true, taken = null, alone = false;
+function stage() {
+  const v = $('#vid'); v.className = `vid ${alone ? 'solo' : lay}`;
+  v.innerHTML = (alone ? '' : `<div class="pane" id="p1">${malik}<span class="who">${NAME} Osei</span></div>`) + `<div class="pane me" id="p2">${lay === 'behind' && !alone ? cut : cam('front', 160, 1.02)}<span class="who">You</span></div><span class="rec" id="rec" hidden></span><p class="words" id="words" hidden></p>` + (allowed ? '' : `<div class="off">${ui.icon('lock')}<b>${NAME} does not allow recording beside this clip</b><span>You can ask, or record a video of your own.</span><span class="acts"><button class="ui-btn" id="ask">Ask ${NAME}</button><button class="ui-btn" id="alone">Record alone</button></span></div>`);
+  if (!allowed) { $('#ask').onclick = (e) => { e.currentTarget.textContent = 'Asked'; e.currentTarget.disabled = true; ui.toast(`${NAME} gets your question. We tell you when there is an answer.`); }; $('#alone').onclick = () => { allowed = true; alone = true; stage(); draw('#go'); }; }
+  tick();
+}
+const mix = (w) => alone ? '<div class="mix"></div>' : `<div class="mix"><label><span>${NAME}’s clip</span><input class="ui-range" type="range" id="v1" value="${theirs}" aria-label="Loudness of ${NAME}’s clip"></label><label><span>Your voice</span><input class="ui-range" type="range" id="v2" value="${lips ? 0 : mine}" ${lips ? 'disabled' : ''} aria-label="Loudness of your voice"></label>${w ? `<label class="ui-choice"><input class="ui-check" type="checkbox" id="lips" ${lips ? 'checked' : ''}><span>Only ${NAME}’s sound, I move my lips</span></label>` : ''}</div>`;
+function draw(focus) {
+  const m = $('#ctl'), rec = mode === 'rec' || mode === 'paused';
+  if (mode === 'ready') m.innerHTML = `<div class="bar"><div class="lay">${alone ? '' : `<b>${NAME}’s clip stands</b><span class="ui-segment" role="group" aria-label="Where ${NAME}’s clip stands" id="lay">${LAYS.map(([k, w]) => `<button type="button" data-value="${k}" aria-pressed="${k === lay}">${w}</button>`).join('')}</span>`}</div><button class="go" id="go" ${allowed ? '' : 'disabled'}><i></i>Record</button>${mix(true)}</div>`;
+  if (rec) m.innerHTML = `<div class="bar is-rec"><div><button class="ui-btn ui-btn--lg" id="pause">${ic(mode === 'rec' ? 'pause' : 'video')}${mode === 'rec' ? 'Pause' : 'Go on'}</button></div><button class="go is-on" id="stop"><i></i>Finish</button><button class="ui-btn ui-btn--lg" id="over">${ic('undo')}Start over</button></div>`;
+  if (mode === 'review') m.innerHTML = `<div class="bar"><div class="step">${alone || lips ? '' : `<button class="ui-btn ui-btn--icon" id="s1" aria-label="Move your part 0.1 seconds earlier">${ic('chevron-left')}</button><span class="ui-num" id="stept"></span><button class="ui-btn ui-btn--icon" id="s2" aria-label="Move your part 0.1 seconds later">${ic('chevron-right')}</button>`}</div><div class="acts"><button class="ui-btn ui-btn--lg" id="redo">Record again</button><button class="ui-btn ui-btn--primary ui-btn--lg" id="use">Use this video</button></div>${mix()}</div>`;
+  if (mode === 'done') m.innerHTML = '<div class="acts"><button class="ui-btn ui-btn--lg" id="new">Record another</button></div>';
+  $('#pos').max = mode === 'review' ? len : LEN; $('#pos').disabled = rec || !allowed; $('#pp').hidden = rec; $('#pp').disabled = !allowed; face(); stept(); say(); tick(); wire(); if (focus) $(focus)?.focus({ preventScroll: true });
+}
+const stept = () => { if ($('#stept')) $('#stept').textContent = step ? `You ${Math.abs(step).toFixed(1)} s ${step < 0 ? 'earlier' : 'later'}` : 'In step'; };
+function face() { const b = $('#pp'), w = playing ? 'Pause' : mode === 'ready' ? 'Watch the clip first' : 'Play'; b.innerHTML = ui.icon(playing ? 'pause' : 'play'); b.setAttribute('aria-label', w); }
+function say() { const m = $('#msg'), x = !allowed ? '' : mode === 'ready' ? (alone ? 'Up to 24 seconds.' : lips ? `No microphone is used. ${NAME}’s words stay on the screen to follow.` : `Wear headphones, or your microphone records ${NAME}’s voice too. The marks under the line are your turns to speak.`) : mode === 'rec' ? 'The clip and your camera run together. It stops when the clip ends.' : mode === 'paused' ? 'Both stand still. Go on carries on from the same moment.' : mode === 'review' ? (alone ? 'Your video, as others will see it.' : `Set how loud each of you is. ${NAME}’s name goes with the video.`) : 'Saved. It is ready to share.'; if (m.textContent !== x) m.textContent = x; }
+/* everything that follows the time */
+function tick() {
+  const on = playing || mode === 'rec', a = !alone && on && inside(SAID, t), mineNow = on && mode !== 'ready' && (lips || alone ? inside(SAID, t - step) || alone : inside(YOURS, t - step)), line = !alone && inside(SAID, t), turn = !alone && !lips && inside(YOURS, t);
+  $('#p1')?.classList.toggle('is-talking', !!a); $('#p2').classList.toggle('is-talking', !!mineNow);
+  const w = $('#words'), x = mode === 'done' || (t === 0 && !on) ? '' : line ? line[2] : turn && mode !== 'review' ? 'Your turn' : ''; w.hidden = !x || !allowed; if (w.dataset.x !== x) { w.dataset.x = x; w.innerHTML = `<span${x === 'Your turn' ? ' class="you"' : ''}>${ui.escape(x)}</span>`; }
+  const r = $('#rec'), rec = mode === 'rec' || mode === 'paused'; r.hidden = !rec; if (rec) { r.className = `rec${mode === 'paused' ? ' is-still' : ''}`; r.textContent = mmss(t) + (mode === 'paused' ? ' Paused' : ''); }
+  const p = $('#pos'); p.value = t; p.style.setProperty('--v', `${t / p.max * 100}%`); $('#tm').textContent = `${mmss(t)} / ${mmss(mode === 'review' ? len : LEN)}`; p.setAttribute('aria-valuetext', mmss(t));
+}
+let mouthT = 0; clock((d) => {
+  mouthT += d; $$('.mouth').forEach((m) => m.setAttribute('ry', m.closest('.is-talking') ? (1.4 + 2.6 * Math.abs(Math.sin(mouthT * 9) * Math.sin(mouthT * 3.1))).toFixed(1) : 1.4));
+  if (mode === 'rec' && !stopCount) { t = Math.min(LEN, t + d); if (t >= LEN) finish(); else tick(); }
+  else if (playing) { const end = mode === 'review' ? len : LEN; t = Math.min(end, t + d); if (t >= end) { playing = false; face(); if (mode === 'ready') t = 0; } tick(); }
+});
+const record = (from) => { playing = false; t = from; mode = 'ready'; draw(); $$('#ctl button, #ctl input, #pp').forEach((b) => { b.disabled = true; }); countIn($('#vid'), () => { mode = 'rec'; draw('#stop'); ui.say(`Recording. ${alone ? '' : `${NAME}’s clip plays`}`); }, () => { mode = 'ready'; t = 0; draw('#go'); }); };
+function finish() { if (t < 1) return; mode = 'review'; len = t; t = 0; playing = false; draw('#pp'); ui.say(`Finished, ${mmss(len)}`); }
+function wire() { const on = (id, f, ev = 'onclick') => { const e = document.getElementById(id); if (e) e[ev] = f; };
+  on('go', () => record(0)); on('stop', finish); on('over', () => record(0)); on('pause', () => { mode = mode === 'rec' ? 'paused' : 'rec'; draw('#pause'); });
+  on('lay', null); $('#lay')?.addEventListener('ui:change', (e) => { lay = e.detail.value; stage(); });
+  on('v1', (e) => { theirs = +e.target.value; }, 'oninput'); on('v2', (e) => { mine = +e.target.value; }, 'oninput'); on('lips', (e) => { lips = e.target.checked; draw('#lips'); }, 'onchange');
+  const mv = (d) => { step = Math.round(Math.max(-1, Math.min(1, step + d)) * 10) / 10; stept(); ui.say($('#stept').textContent); }; on('s1', () => mv(-.1)); on('s2', () => mv(.1));
+  on('redo', () => { taken = len; mode = 'ready'; t = 0; playing = false; draw('#go'); ui.toast('The last take is put aside', { action: 'Bring it back', onAction() { mode = 'review'; len = taken; t = 0; draw('#pp'); } }); }); on('use', () => { mode = 'done'; playing = false; t = 0; draw('#new'); }); on('new', () => { mode = 'ready'; t = 0; step = 0; draw('#go'); });
+}
+$('#pp').onclick = () => { if (!playing && t >= $('#pos').max) t = 0; playing = !playing; face(); tick(); };
+$('#pos').oninput = (e) => { t = +e.target.value; tick(); };
+$('#turns').innerHTML = YOURS.map((y) => `<i style="left:${y[0] / LEN * 100}%;width:${(y[1] - y[0]) / LEN * 100}%"></i>`).join('');
+addEventListener('keydown', (e) => { if (e.target.closest?.('input[type="text"], select, dialog[open]') || e.metaKey || e.ctrlKey || e.altKey || stopCount || !allowed) return; const k = e.key.toLowerCase(); if (k === 'r') { e.preventDefault(); if (mode === 'ready') record(0); else if (mode === 'rec' || mode === 'paused') finish(); } if (k === ' ' && !e.target.closest('button, input')) { e.preventDefault(); (mode === 'rec' || mode === 'paused' ? $('#pause') : $('#pp')).click(); } });
+document.addEventListener('ui:state', () => {
+  stopCount?.(); const s = ui.state; allowed = s !== 'not-allowed'; alone = false; lips = s === 'their-sound-only'; lay = s === 'behind-you' ? 'behind' : innerWidth < 640 ? 'above' : 'beside'; step = 0; playing = false;
+  mode = s === 'recording' ? 'rec' : s === 'review' ? 'review' : 'ready'; t = { recording: 4.4, review: 9, 'their-sound-only': 1.4, 'behind-you': 1.4 }[s] || 0; len = LEN; stage(); draw();
+});
+</script>
+</body>
+</html>

@@ -81,6 +81,6 @@ You stand still on the profile, and the next 2.5 km slide towards you as you wal
 
 ## Often used with it
 
-[Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Markers, pop-ups and map controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts.md), [Map layers and map styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers.md), [Measure on maps and plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/measure-on-maps-and-plans.md), [Weather forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md)
+[Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Markers, pop-ups and map controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts.md), [Map layers and map styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers.md), [Measure on maps and plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/measure-on-maps-and-plans.md), [Weather forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/weather-forecasts.md), [Music and podcast players](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=trail-maps. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps.json

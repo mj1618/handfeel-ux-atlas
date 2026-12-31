@@ -3,7 +3,7 @@
 
 Press the plate that looks like yours, a part of the pack, or type grams; the calories follow.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Food diaries, diabetes and diet apps where people eat home-made or served food.

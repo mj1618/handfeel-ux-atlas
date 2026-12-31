@@ -3,7 +3,7 @@
 
 Bold, italic and lists stand on top of the phone keyboard. Aa opens more styles in its place.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Notes, posts, documents and long messages written on a phone

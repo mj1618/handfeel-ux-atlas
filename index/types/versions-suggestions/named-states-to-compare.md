@@ -3,7 +3,7 @@
 
 Keep two or three ways of doing it under a name, see them side by side, and go on from one.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Offers, posters, pages, pictures and layouts, where you try several ways before you choose.

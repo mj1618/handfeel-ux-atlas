@@ -78,4 +78,4 @@ Suggestions scroll sideways, the next one peeks in. Rows show the button and the
 ## Also consider
 
 - [Message search with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools/message-search-with-filters.md): Search all conversations; from:, in: and after: narrow it, results show who said it where.
-- [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
+- [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md): Show people which account, company or year they are in, and let them change it safely.

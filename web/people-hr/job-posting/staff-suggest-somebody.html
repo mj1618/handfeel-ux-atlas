@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employee referrals: suggest somebody for an open job</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } p, h1, h2, h3 { margin: 0; } h1:focus, h2:focus { outline: 0; } [hidden] { display: none !important; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 56px; } h1 { font-size: var(--fs-24); line-height: 32px; } .h2 { font-size: var(--fs-16); line-height: 24px; } .lead { margin: 4px 0 var(--sp-6); color: var(--text-muted); }
+.cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--sp-8) 56px; align-items: start; }
+.jobs, .ppl { list-style: none; margin: var(--sp-2) 0 0; padding: 0; border-bottom: 1px solid var(--line); } .jobs li, .ppl li { padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .jobs li { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); align-items: center; } .jobs li > div:first-child { flex: 1 1 230px; min-width: 0; } h3 { font-size: var(--fs-14); line-height: 21px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .jobs p, .ppl p { font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .jobs .rw { color: var(--text); } .btns { display: flex; gap: var(--sp-2); }
+.ppl .top { display: flex; gap: var(--sp-3); justify-content: space-between; } .ppl .top b { white-space: nowrap; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 10px 0 6px; } .steps i { height: 4px; border-radius: 2px; background: var(--line-press); } .steps i.on { background: var(--accent); } .ppl .now { color: var(--text); }
+.sum { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: var(--sp-1); font-size: var(--fs-13); color: var(--text-muted); } .sum b { color: var(--text); font-variant-numeric: tabular-nums; } .lnk { width: 340px; max-width: 100%; display: grid; gap: var(--sp-3); } .lnk .ui-control { min-width: 0; } .rules { margin-top: var(--sp-4); }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 48px; } h1 { font-size: 22px; line-height: 29px; } .btns { flex: 1 1 100%; } .btns .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap"><h1>Know somebody for one of our jobs?</h1><p class="lead">Suggest a friend or share a link. You get the reward once they have been here for 3 months.</p>
+<div class="cols"><section aria-labelledby="jh"><h2 class="h2" id="jh"></h2><ul class="jobs" id="jobs"></ul><p class="ui-muted" id="nojobs" hidden>Nothing is open right now. We tell you when that changes.</p></section>
+<section aria-labelledby="ph"><h2 class="h2" id="ph" tabindex="-1">People you suggested</h2><p class="sum" id="sum"></p><ul class="ppl" id="ppl"></ul><p class="ui-small ui-muted rules" id="rules">You see how far they are, never why somebody was turned down.</p></section></div></main>
+<div class="ui-popover ui-popover--sheet" id="share" popover aria-label="Share your link"><div class="lnk"><p><b id="sj"></b><br><span class="ui-small ui-muted">Whoever applies with this link counts as suggested by you, for 6 months.</span></p><div class="ui-control"><input class="ui-input" id="url" readonly aria-label="Your link"></div><button class="ui-btn ui-btn--primary" data-ui-copy="#url">Copy link</button><p class="ui-small ui-muted" id="seen"></p></div></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="dl" data-ui-strict aria-labelledby="dlt"><form id="f" novalidate style="display:contents"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dlt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+<div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="nm">Their name</label><input class="ui-input" id="nm" autocomplete="off" autofocus aria-describedby="nm-e"><p class="ui-error" id="nm-e" hidden><i data-ui-icon="alert sm"></i><span>Write their first and last name</span></p></div>
+<div class="ui-field"><label class="ui-label" for="em">Their email</label><input class="ui-input" id="em" type="email" autocomplete="off" aria-describedby="em-e"><p class="ui-error" id="em-e" hidden><i data-ui-icon="alert sm"></i><span>Write an address such as mia@post.example</span></p></div>
+<div class="ui-alert ui-alert--info" id="dup" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">Connor Blake applied himself on 12 December</p><p>There is no reward for him, but your words still help. Send them anyway?</p></div></div>
+<div class="ui-field"><label class="ui-label" for="why">Why would they be good here? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="why" rows="3" placeholder="How you know them, what they do well"></textarea></div>
+<label class="ui-choice"><input class="ui-check" type="checkbox" id="ok"><span>They know that I give you their name</span></label><p class="ui-error" id="ok-e" hidden role="alert"><i data-ui-icon="alert sm"></i><span>Ask them first, then tick this</span></p></div>
+<div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="go"></button></div></form></dialog>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape, cash = n => `$${n.toLocaleString('en-AU')}`;
+/* you are Marisol, front desk. The clinics are those of the other options here. */
+const JOBS = [['nurse', 'Practice nurse', 'Fairlea clinic, 24 hours a week, $44.00 to $49.50 an hour', 1200, 6], ['desk', 'Receptionist', 'Harbour Road clinic, 30 hours a week, $31.00 an hour', 600, 0], ['phys', 'Physiotherapist', 'Redcliff clinic, 38 hours a week, $46.00 to $54.00 an hour', 1200, 0], ['kids', 'Dental assistant for the children’s clinic, Saturdays', 'Harbour Road clinic, 8 hours a week, $34.00 an hour', 600, 0]];
+const STEP = ['Suggested', 'Talking to us', 'Hired', 'Reward paid'];
+const SEED = [{ n: 'Mia Castellano', j: 'Practice nurse', s: 1, t: 'Interview on Wednesday 6 January', r: 1200 }, { n: 'Theo Lindqvist', j: 'Receptionist', s: 2, t: 'Started 2 November. Paid with your February pay if he stays', r: 600 }, { n: 'Aisha Rahman', j: 'Practice nurse', s: 3, t: 'Reward paid on 15 October', r: 1200 }, { n: 'Jonas Whitcombe', j: 'Cleaner', s: -1, t: 'Not this time. We told him on 4 December', r: 0 }];
+let S, job, dup = false, since = 0;
+function draw(fresh) { $('jh').textContent = S.jobs.length ? `${S.jobs.length} open jobs` : 'No open jobs'; $('nojobs').hidden = !!S.jobs.length; $('jobs').hidden = !S.jobs.length;
+  $('jobs').innerHTML = S.jobs.map(j => `<li><div><h3>${j[1]}</h3><p>${j[2]}</p><p class="rw">${cash(j[3])} for you</p></div><div class="btns"><button class="ui-btn" data-share="${j[0]}" data-ui-popover="share" data-ui-align="end" aria-label="Share link: ${j[1]}">Share link</button><button class="ui-btn" data-sug="${j[0]}" aria-label="Suggest somebody: ${j[1]}">Suggest somebody</button></div></li>`).join('');
+  const got = S.p.filter(x => x.s === 3).reduce((a, x) => a + x.r, 0), due = S.p.filter(x => x.s === 2).reduce((a, x) => a + x.r, 0); $('sum').hidden = !S.p.length; $('sum').innerHTML = `<span><b>${cash(got)}</b> paid</span><span><b>${cash(due)}</b> on its way</span>`;
+  $('rules').hidden = !S.p.length; $('ppl').innerHTML = S.p.length ? S.p.map((x, i) => `<li ${fresh && !i ? 'tabindex="-1" id="new"' : ''}><div class="top"><div><h3>${esc(x.n)}</h3><p>${x.j}</p></div>${x.r && x.s > 0 ? `<b>${cash(x.r)}</b>` : ''}</div>${x.s >= 0 ? `<div class="steps" role="img" aria-label="Step ${x.s + 1} of 4: ${STEP[x.s]}">${STEP.map((_, k) => `<i class="${k <= x.s ? 'on' : ''}"></i>`).join('')}</div>` : ''}<p class="now">${x.s >= 0 && x.s < 3 ? `${STEP[x.s]}. ` : ''}${x.t}</p></li>`).join('') : '<li><p>Nobody yet. Whoever you suggest shows here, with how far they got.</p></li>'; }
+function sug(id) { job = JOBS.find(j => j[0] === id); $('f').reset(); ['nm-e', 'em-e', 'ok-e', 'dup'].forEach(k => { $(k).hidden = true; }); ['nm', 'em'].forEach(k => $(k).removeAttribute('aria-invalid')); dup = false; $('dlt').textContent = `Suggest somebody: ${job[1]}`; $('go').textContent = 'Send suggestion'; ui.open('dl'); }
+const mailOk = () => /^\S+@\S+\.\S+$/.test($('em').value.trim()), show = (k, bad) => { $(k + '-e').hidden = !bad; if (k !== 'ok') { if (bad) $(k).setAttribute('aria-invalid', 'true'); else $(k).removeAttribute('aria-invalid'); } return bad; };
+const check = () => { const was = dup; dup = $('em').value.trim().toLowerCase() === 'connor@post.example'; $('dup').hidden = !dup; if (dup && !was) since = Date.now(); $('go').textContent = dup ? 'Send my words' : 'Send suggestion'; };
+$('em').addEventListener('change', check); $('nm').addEventListener('input', () => show('nm', false)); $('em').addEventListener('input', () => show('em', false)); $('ok').addEventListener('change', () => show('ok', false));
+document.addEventListener('click', e => { const s = e.target.closest('[data-sug]'), l = e.target.closest('[data-share]'); if (s) sug(s.dataset.sug); if (l) { const j = JOBS.find(x => x[0] === l.dataset.share); $('sj').textContent = j[1]; $('url').value = `https://jobs.fairlea.example/${j[0]}?from=marisol`; $('seen').textContent = j[4] ? `Opened ${j[4]} times so far, nobody has applied with it yet` : 'Not opened by anybody yet'; } });
+$('f').addEventListener('submit', e => { e.preventDefault(); check(); /* the notice came up with this very press: let it be read first */ if (dup && Date.now() - since < 600) return $('go').focus(); const a = show('nm', !/\S\s+\S/.test($('nm').value.trim())), b = show('em', !mailOk()), c = show('ok', !$('ok').checked); if (a || b || c) return $(a ? 'nm' : b ? 'em' : 'ok').focus();
+  const n = $('nm').value.trim(), x = { n, j: job[1], s: 0, t: dup ? 'Applied himself on 12 December, so no reward' : `We write to ${n.split(' ')[0]} by Thursday`, r: dup ? 0 : job[3] }; S.p.unshift(x); ui.close('dl'); draw(true); $('new').focus(); ui.toast(dup ? 'Your words are with the application' : `${n} is suggested`, { action: 'Undo', onAction() { S.p = S.p.filter(y => y !== x); draw(); } }); });
+document.addEventListener('ui:state', () => { const s = ui.state; S = { jobs: s === 'no-open-jobs' ? [] : JOBS, p: s === 'nobody-yet' ? [] : SEED.map(x => ({ ...x })) }; if (s === 'just-sent') S.p.unshift({ n: 'Noor van Dijk', j: 'Physiotherapist', s: 0, t: 'We write to Noor by Thursday', r: 1200 }); draw();
+  if (s === 'suggest' || s === 'applied-already') setTimeout(() => { sug('nurse'); if (s === 'applied-already') { $('nm').value = 'Connor Blake'; $('em').value = 'connor@post.example'; check(); } }); });
+</script>
+</body>
+</html>

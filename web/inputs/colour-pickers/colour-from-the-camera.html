@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match a paint with the camera</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 980px; margin: 0 auto; padding: 28px 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 36px; align-items: start; } .stage > * { min-width: 0; }
+  .cam { position: relative; overflow: hidden; border-radius: var(--r-lg); background: rgb(0 0 0); color: rgb(255 255 255); } .cam canvas { display: block; width: 100%; height: 440px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; } .cam canvas:active { cursor: grabbing; } .cam canvas:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; } .cam.is-held canvas { cursor: default; }
+  .ring { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border: 3px solid rgb(255 255 255); border-radius: 50%; box-shadow: 0 0 0 1.5px rgb(0 0 0 / .6), inset 0 0 0 1.5px rgb(0 0 0 / .6); pointer-events: none; }
+  .note { position: absolute; left: 12px; right: 12px; top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 8px 12px; border-radius: var(--r-md); background: rgb(0 0 0 / .78); font-size: var(--fs-13); line-height: 18px; } .note[hidden] { display: none; } .note span { flex: 1 1 180px; } .note .ui-btn { flex: none; }
+  .shut { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; } .shut .ui-btn { min-width: 190px; }
+  .under { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; } .under p { flex: 1 1 200px; margin: 0; } .file { position: relative; overflow: hidden; } .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; } .file:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .both { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border-radius: var(--r-lg); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 18%, transparent); } .both > div { min-height: 124px; padding: 10px 12px; background: var(--c); color: var(--ink); font-size: var(--fs-13); line-height: 18px; }
+  .best { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin: 14px 0 16px; } .best h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .best p { margin: 0; width: 100%; } .is-off { color: var(--warn); font-weight: var(--fw-medium); }
+  .near { margin: 0 0 18px; padding: 0; border: 0; min-width: 0; } .near legend { padding: 0 0 6px; font-size: var(--fs-13); color: var(--text-muted); } .near label { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 48px; padding: 5px 8px 5px 0; border-top: 1px solid var(--line); cursor: pointer; } .near label:last-child { border-bottom: 1px solid var(--line); } .near label:hover { background: var(--wash-1); } .near label:has(:checked) { background: var(--wash-accent); } .near label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; } .near input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; } .near .sw { height: 38px; background: linear-gradient(to right, var(--m) 50%, var(--c) 0); border-radius: 4px; } .near .d { font-size: var(--fs-13); color: var(--text-muted); text-align: right; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; } .fine { margin: 14px 0 0; }
+  @media (max-width: 860px) { .stage { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 0 16px 24px; } .cam { margin: 0 -16px; border-radius: 0; } .cam canvas { height: 300px; } .both > div { min-height: 84px; } .best { margin: 10px 0 12px; } .acts .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage" id="all">
+  <section aria-label="Camera"><div class="cam" id="cam"><canvas id="view" tabindex="0" role="application" aria-label="Camera picture. Arrow keys point the camera."></canvas><div class="ring" aria-hidden="true"></div><div class="note" id="note" role="status"><span></span><button class="ui-btn ui-btn--sm" type="button"></button></div><div class="shut"><button class="ui-btn ui-btn--lg" type="button" id="hold"></button></div></div>
+    <div class="under"><p class="ui-small ui-muted" id="hint"></p><label class="ui-btn ui-btn--sm file">Use a photo<input type="file" id="file" accept="image/*" aria-label="Use a photo"></label></div>
+    <div class="under"><span class="ui-small ui-muted">Sample room</span><span class="ui-segment" role="group" aria-label="Light in the sample room" id="light"><button type="button" aria-pressed="true" data-value="day">By day</button><button type="button" aria-pressed="false" data-value="lamp">By lamplight</button></span></div></section>
+  <section aria-label="Nearest paints"><div class="both"><div id="mine">What you point at</div><div id="paint">Paint</div></div>
+    <div class="best"><h2 id="name"></h2><span class="ui-muted ui-num" id="num"></span><p id="how"></p></div>
+    <fieldset class="near"><legend>The five nearest paints</legend><div id="list"></div></fieldset>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="buy">Order a sample pot, $6.90</button><button class="ui-btn ui-btn--lg" type="button" id="save">Save</button></div>
+    <p class="ui-small ui-muted fine">A camera is close, not exact. Try a sample pot on the wall before you buy.</p></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), clamp = (x, a, b) => Math.min(b, Math.max(a, x)), css = (c) => `rgb(${c.map((x) => Math.round(clamp(x, 0, 255))).join(' ')})`, rgb = (h) => [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const lin = (x) => { x = clamp(x, 0, 255) / 255; return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }, lum = (c) => .2126 * lin(c[0]) + .7152 * lin(c[1]) + .0722 * lin(c[2]), ink = (c) => 1.05 / (lum(c) + .05) > (lum(c) + .05) / .05 ? 'rgb(255 255 255)' : 'rgb(0 0 0)';
+  const lab = (c) => { const [r, g, b] = c.map(lin), f = (t) => t > 216 / 24389 ? Math.cbrt(t) : (24389 / 27 * t + 16) / 116, x = f((.4124 * r + .3576 * g + .1805 * b) / .95047), y = f(.2126 * r + .7152 * g + .0722 * b), z = f((.0193 * r + .1192 * g + .9505 * b) / 1.08883); return [116 * y - 16, 500 * (x - y), 200 * (y - z)]; };
+  /* How different two colours look, by the CIEDE2000 formula. About 1 is the least that people notice side by side */
+  function delta(p, q) {
+    const R = Math.PI / 180, [L1, a1, b1] = p, [L2, a2, b2] = q, cm = (Math.hypot(a1, b1) + Math.hypot(a2, b2)) / 2, G = .5 * (1 - Math.sqrt(cm ** 7 / (cm ** 7 + 25 ** 7))), A1 = a1 * (1 + G), A2 = a2 * (1 + G), C1 = Math.hypot(A1, b1), C2 = Math.hypot(A2, b2), h = (a, b) => (a || b) ? (Math.atan2(b, a) / R + 360) % 360 : 0, h1 = h(A1, b1), h2 = h(A2, b2);
+    let dh = h2 - h1; if (C1 * C2 === 0) dh = 0; else if (dh > 180) dh -= 360; else if (dh < -180) dh += 360; const dL = L2 - L1, dC = C2 - C1, dH = 2 * Math.sqrt(C1 * C2) * Math.sin(dh / 2 * R), L = (L1 + L2) / 2, C = (C1 + C2) / 2; let H = h1 + h2; if (C1 * C2) H = Math.abs(h1 - h2) <= 180 ? H / 2 : H < 360 ? (H + 360) / 2 : (H - 360) / 2;
+    const T = 1 - .17 * Math.cos((H - 30) * R) + .24 * Math.cos(2 * H * R) + .32 * Math.cos((3 * H + 6) * R) - .2 * Math.cos((4 * H - 63) * R), SL = 1 + .015 * (L - 50) ** 2 / Math.sqrt(20 + (L - 50) ** 2), SC = 1 + .045 * C, SH = 1 + .015 * C * T, RT = -2 * Math.sqrt(C ** 7 / (C ** 7 + 25 ** 7)) * Math.sin(60 * Math.exp(-(((H - 275) / 25) ** 2)) * R);
+    return Math.sqrt((dL / SL) ** 2 + (dC / SC) ** 2 + (dH / SH) ** 2 + RT * dC / SC * dH / SH);
+  }
+  /* invented paints of an invented shop */
+  const PAINTS = 'Cotton White F4F1E8|Oat Milk EAE0CC|Linen Fold DCCFB6|Dry Sand CDB894|Biscuit C2A276|Pale Fog E3E6E4|Harbour Mist C9D1D1|Wet Slate 7F8B8E|Pebble A8A79F|Charcoal Mat 45494B|Garden Sage A9B79A|New Sage B6C2A8|Quiet Olive 8C9674|Bay Leaf 6F8265|Pine Door 3E5B49|Mint Tin C3DCCB|Sea Glass A5CBBF|Deep Lagoon 1F6B70|Teal Shutter 2F7F83|Pale Sky C6DCE8|Washed Denim 86A5BD|Blue Apron 4F759B|Night Ferry 26425F|Ink Well 1E2C44|Lavender Row B7AFCB|Plum Jam 6B3F5E|Rose Clay D5A79B|Terracotta Pot B9694A|Brick Lane 96452F|Red Barn 8E2F2B|Peach Skin F0C9AE|Apricot E9A871|Mustard Seed CF9B34|Lemon Curd EBCB5E|Straw Hat E3CF95|Toffee 9C6B3F|Oak Bark 7A5636|Cocoa 553B2C|Mushroom B9A999|Black Kettle 27282A'.split('|').map((s, i) => ({ name: s.slice(0, -7), rgb: rgb(s.slice(-6)), no: 'BT ' + (110 + i * 7) })).map((p) => ({ ...p, lab: lab(p.rgb) }));
+
+  /* ---- a drawn room in place of a camera. A real product takes frames from the camera of the phone ---- */
+  const WW = 1200, WH = 760, world = Object.assign(document.createElement('canvas'), { width: WW, height: WH }), w = world.getContext('2d', { willReadFrequently: true }), fill = (c, ...r) => { w.fillStyle = css(rgb(c)); w.fillRect(...r); };
+  let light = 'day', pic = null, gains = [1, 1, 1], pos, held = false, got = null, list = [], pick = null, whiteSet = false, seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  function room() {
+    seed = 7; fill('AAB69C', 0, 0, WW, WH); fill('8B6A48', 0, 640, WW, 120); for (let i = 0; i < 9; i++) { w.fillStyle = `rgb(0 0 0 / ${.04 + rnd() * .08})`; w.fillRect(i * 140, 640, 134, 120); } fill('F1EEE6', 0, 618, WW, 24);
+    fill('F6F5F1', 70, 60, 210, 330); fill('CFE3EE', 86, 76, 82, 298); fill('CFE3EE', 182, 76, 82, 298); // window
+    for (let x = 290; x < 420; x += 2) { const k = Math.sin(x / 9) * .16; w.fillStyle = css(rgb('4F759B').map((v) => v * (1 + k))); w.fillRect(x, 40, 2, 578); } // curtain in folds
+    fill('5B432F', 760, 90, 190, 150); fill('EDE7DA', 772, 102, 166, 126); fill('B9694A', 800, 150, 60, 78); fill('C64FA6', 846, 124, 86, 104); // picture
+    w.fillStyle = css(rgb('FAFAF8')); w.beginPath(); w.roundRect(600, 330, 54, 78, 6); w.fill(); w.strokeStyle = 'rgb(0 0 0 / .16)'; w.strokeRect(614, 350, 26, 38); // light switch, the white thing to point at
+    w.fillStyle = css(rgb('B5674A')); w.beginPath(); w.roundRect(700, 420, 430, 130, 24); w.fill(); w.fillStyle = css(rgb('A95E43')); w.beginPath(); w.roundRect(680, 510, 470, 90, 20); w.fill(); fill('4A3324', 720, 598, 14, 30); fill('4A3324', 1096, 598, 14, 30); w.fillStyle = css(rgb('E5CC7E')); w.beginPath(); w.roundRect(760, 440, 110, 96, 16); w.fill(); // sofa with a cushion
+    for (let i = 0; i < 14; i++) { w.fillStyle = css(rgb('26425F')); w.fillRect(985 + (i % 7) * 16, 446 + Math.floor(i / 7) * 44 + (i % 2) * 16, 8, 22); }
+    const g = w.createLinearGradient(0, 0, WW, 0); g.addColorStop(0, 'rgb(255 255 255 / .10)'); g.addColorStop(.35, 'rgb(255 255 255 / 0)'); g.addColorStop(1, 'rgb(0 0 0 / .20)'); w.fillStyle = g; w.fillRect(0, 0, WW, WH); w.fillStyle = 'rgb(0 0 0 / .13)'; w.beginPath(); w.moveTo(420, 618); w.lineTo(500, 40); w.lineTo(420, 40); w.fill(); // shadow beside the curtain
+  }
+  const cast = () => light === 'lamp' && !pic ? [1, .86, .58] : [1, 1, 1];
+  function start() { gains = [1, 1, 1]; whiteSet = false; held = false; if (pic) { w.fillStyle = 'rgb(0 0 0)'; w.fillRect(0, 0, WW, WH); const k = Math.max(WW / pic.width, WH / pic.height); w.drawImage(pic, (WW - pic.width * k) / 2, (WH - pic.height * k) / 2, pic.width * k, pic.height * k); pos = { x: WW / 2, y: WH / 2 }; } else room(); }
+  const lens = () => { const c = $('view'); return { sx: c.clientWidth * 1.15, sy: c.clientHeight * 1.15 }; };
+  function show() {
+    const c = $('view'), { sx, sy } = lens(), d = Math.min(2, devicePixelRatio || 1), x = c.getContext('2d'); c.width = c.clientWidth * d; c.height = c.clientHeight * d; x.imageSmoothingQuality = 'high'; x.fillStyle = 'rgb(20 20 20)'; x.fillRect(0, 0, c.width, c.height); const k = c.width / sx; x.drawImage(world, (sx / 2 - pos.x) * k, (sy / 2 - pos.y) * k, WW * k, WH * k);
+    const t = cast().map((v, i) => clamp(v * gains[i], 0, 1.8)), top = Math.max(...t); if (t.some((v) => Math.abs(v - 1) > .02)) { x.globalCompositeOperation = 'multiply'; x.fillStyle = css(t.map((v) => v / top * 255)); x.fillRect(0, 0, c.width, c.height); x.globalCompositeOperation = 'source-over'; } $('cam').classList.toggle('is-held', held);
+  }
+  /* the average inside the ring, without the lightest and darkest tenth */
+  function measure(raw) { const r = 34, d = w.getImageData(Math.round(pos.x) - r, Math.round(pos.y) - r, r * 2, r * 2).data, l = []; for (let j = 0; j < r * 2; j += 2) for (let i = 0; i < r * 2; i += 2) if (Math.hypot(i - r, j - r) < r) { const k = (j * r * 2 + i) * 4; l.push([d[k], d[k + 1], d[k + 2]].map((v, n) => v * cast()[n] * (raw ? 1 : gains[n]))); }
+    l.sort((a, b) => lum(a) - lum(b)); const cut = Math.floor(l.length / 10), m = l.slice(cut, -cut), avg = [0, 1, 2].map((n) => m.reduce((s, p) => s + p[n], 0) / m.length), L = lab(avg), far = m.reduce((s, p) => s + Math.hypot(...lab(p).map((v, n) => v - L[n])), 0) / m.length; return { rgb: avg, lab: L, mixed: far > 9 }; }
+  /* is the light yellow? The lightest things in the picture are taken for white */
+  function tint() { const d = w.getImageData(0, 0, WW, WH).data, l = []; for (let i = 0; i < d.length; i += 4 * 97) l.push([d[i], d[i + 1], d[i + 2]].map((v, n) => v * cast()[n] * gains[n])); l.sort((a, b) => lum(b) - lum(a)); const m = l.slice(0, Math.max(8, l.length * .02 | 0)), a = [0, 1, 2].map((n) => m.reduce((s, p) => s + p[n], 0) / m.length); return { yellow: a[0] / a[2] > 1.25, blue: a[2] / a[0] > 1.2, dark: lum(a) < .16, top: lum(a) }; }
+  let T = {};
+  const words = (d) => d < 1.5 ? 'You will not see a difference' : d < 3.5 ? 'Very close, a small difference side by side' : d < 7 ? 'Close, but you can see the difference' : 'No paint here is close. This is the nearest';
+  function note() {
+    const n = $('note'), t = n.firstElementChild, b = n.lastElementChild, white = got.lab[0] > 74 && Math.max(...measure(true).rgb) > 225; let s = '', act = '', fn;
+    if (got.mixed) s = 'Two colours in the circle. Point at a plain patch.'; else if (T.dark) s = 'Too dark for a good match. Open the curtains, or turn on more light.';
+    else if (T.yellow || T.blue) { s = white ? 'Is this white in daylight?' : `The light is ${T.yellow ? 'yellow' : 'blue'}, so the match will be wrong. Point at something white, then press Set white.`; act = 'Set white'; fn = () => { const m = measure(true).rgb, k = Math.max(...m); if (lum(m) < T.top * .7) { ui.toast('That is not white: other things here are lighter. Try a sheet of paper or a light switch.', { kind: 'warn' }); return; } gains = m.map((v) => k / v); whiteSet = true; T = tint(); refresh(); $('view').focus({ preventScroll: true }); hf.announce('White is set. Colours are corrected.'); }; }
+    else if (whiteSet) { s = 'White is set for this light.'; act = 'Undo'; fn = () => { gains = [1, 1, 1]; whiteSet = false; T = tint(); refresh(); }; }
+    n.hidden = !s; if (t.textContent !== s) t.textContent = s; b.hidden = !act; if (b.textContent !== act) b.textContent = act; b.onclick = fn ?? null;
+  }
+  function result(p) { pick = p; const d = p.d; $('paint').style.setProperty('--c', css(p.rgb)); $('paint').style.setProperty('--ink', ink(p.rgb)); $('name').textContent = p.name; $('num').textContent = p.no; $('how').textContent = `${words(d)} (${d.toFixed(1)})`; $('how').className = 'ui-small ' + (d >= 7 ? 'is-off' : 'ui-muted'); }
+  function refresh() {
+    if (!held) { got = measure(); list = PAINTS.map((p) => ({ ...p, d: delta(got.lab, p.lab) })).sort((a, b) => a.d - b.d).slice(0, 5); }
+    show(); note(); const m = css(got.rgb), had = document.activeElement?.closest?.('#list'); $('mine').style.setProperty('--c', m); $('mine').style.setProperty('--ink', ink(got.rgb));
+    if (!had) { $('list').innerHTML = list.map((p, i) => `<label style="--m:${m};--c:${css(p.rgb)}"><input type="radio" name="paint" value="${i}"${i ? '' : ' checked'}><span class="sw"></span><span class="ui-two"><span>${p.name}</span><small>${p.no}</small></span><span class="d ui-num">${p.d.toFixed(1)}</span></label>`).join(''); result(list[0]); }
+    $('hold').innerHTML = held ? `${ui.icon('undo')}Point again` : `${ui.icon('check')}Hold this colour`; $('hint').textContent = held ? 'Held. Compare the paints in peace.' : pic ? 'Drag the photo until the colour is in the circle.' : 'Drag the picture to point the camera.';
+  }
+  const aim = (x, y) => { pos = { x: clamp(x, 36, WW - 36), y: clamp(y, 36, WH - 36) }; document.activeElement?.closest?.('#list') && document.activeElement.blur(); refresh(); };
+  const v = $('view'); let drag = null; v.addEventListener('pointerdown', (e) => { if (held) return; drag = { x: e.clientX, y: e.clientY, p: { ...pos } }; v.setPointerCapture(e.pointerId); }); v.addEventListener('pointermove', (e) => { if (drag) aim(drag.p.x - (e.clientX - drag.x) * 1.15, drag.p.y - (e.clientY - drag.y) * 1.15); }); for (const n of ['pointerup', 'pointercancel']) v.addEventListener(n, () => { drag = null; });
+  let quiet; v.addEventListener('keydown', (e) => { const k = e.shiftKey ? 60 : 12, d = { ArrowLeft: [-k, 0], ArrowRight: [k, 0], ArrowUp: [0, -k], ArrowDown: [0, k] }[e.key]; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('hold').click(); return; } if (!d || held || e.altKey || e.metaKey || e.ctrlKey) return; e.preventDefault(); aim(pos.x + d[0], pos.y + d[1]); clearTimeout(quiet); quiet = setTimeout(() => hf.announce(`${pick.name}. ${words(pick.d)}`), 700); });
+  $('hold').onclick = () => { held = !held; navigator.vibrate?.(10); refresh(); hf.announce(held ? `Held. Nearest paint ${pick.name}` : 'Camera on'); };
+  $('list').addEventListener('change', (e) => { if (!held) { held = true; show(); note(); $('hold').innerHTML = `${ui.icon('undo')}Point again`; $('hint').textContent = 'Held. Compare the paints in peace.'; } result(list[+e.target.value]); });
+  $('light').addEventListener('ui:change', (e) => { pic = null; light = e.detail.value; if (pos.x === WW / 2) pos = { x: 520, y: 250 }; start(); T = tint(); refresh(); });
+  $('file').addEventListener('change', async (e) => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { pic = await createImageBitmap(f); start(); T = tint(); refresh(); } catch { ui.toast('This file is not a picture we can read. Try a JPG or PNG.', { kind: 'bad' }); } });
+  $('buy').onclick = () => ui.toast(`Sample pot of ${pick.name} added to the basket`); $('save').onclick = () => ui.toast(`${pick.name} saved with your colours`);
+  const S = ui.state; pos = { x: 585, y: 262 }; if (S === 'yellow-light' || S === 'white-set') { light = 'lamp'; for (const b of $('light').children) b.setAttribute('aria-pressed', b.dataset.value === 'lamp'); } if (S === 'two-colours') pos = { x: 1030, y: 476 }; if (S === 'nothing-close') pos = { x: 889, y: 176 }; start(); if (S === 'white-set') { pos = { x: 627, y: 369 }; const m = measure(true).rgb, k = Math.max(...m); gains = m.map((q) => k / q); whiteSet = true; pos = { x: 585, y: 262 }; }
+  T = tint(); if (S === 'held') { got = measure(); refresh(); held = true; } refresh(); new ResizeObserver(() => show()).observe(v);
+});
+</script>
+</body>
+</html>

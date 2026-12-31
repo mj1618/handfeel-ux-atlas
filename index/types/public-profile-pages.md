@@ -3,8 +3,8 @@
 
 See who somebody is, decide whether to trust them, and follow or contact them.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: public-profile-pages/skills-with-proof.
-7 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: user profile, member page, social profile, creator page, profile page layout, bio page, member profile, public profile, freelancer profile, seller profile, resume page, link tree, skills section, skill list, skill bars, tech stack, endorsements, skills and experience.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: public-profile-pages/skills-with-proof, public-profile-pages/player-by-season, public-profile-pages/in-memory-of.
+9 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: user profile, member page, social profile, creator page, profile page layout, bio page, member profile, public profile, freelancer profile, seller profile, resume page, link tree, skills section, skill list, skill bars, tech stack, endorsements, skills and experience, player profile, player statistics, athlete profile, player card, athlete card, career stats, player comparison, obituary, memorial page, tribute page, online memorial, funeral page, condolences, guest book, in memory of.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody is about to lend, rent, hire or hand over money or keys to a stranger: **Trust profile** (`trust-profile`). What was checked needs no press, the worst review takes one, and the price stands beside the request. The other layouts take two or three presses to the worst review.
 - If the visitor comes from a social app on a phone, and there is one address for everything: **Link in bio page** (`link-in-bio-page`). Five to ten large links, the most important with a picture. Nothing to learn, and people follow and write with an email address, without an account.
 - If visitors look for one skill and want to know whether it is real: hiring, staffing, consultants: **Skills with proof** (`skills-with-proof`). One press shows the projects, years and clients behind a skill, and what has nothing behind it. Not tested yet.
+- If the person is known for results that are counted: sport, chess, e-sport: **Sports player page** (`player-by-season`). Form, seasons and career stand in one table, and any other player can be put beside it. Not tested yet.
+- If the person has died, and people look for the service or want to remember: **Obituary and memorial page** (`in-memory-of`). Day and place come first, later the memories do. The family reads each one before it shows. Not tested yet.
 
 ## Compare
 
@@ -28,6 +30,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Trust profile | Rating, jobs, answer time | Weak: reviews and services only | Best: figures, checks, reviews | Quiet; booking stays in reach | Fair: says "None yet" | Good: figures, then fixed button | Medium: checks need renewing |
 | Skills with proof | What they can do, counted | Best by skill | Good: work and reviews together | On top, scroll away | Weak: no skills to show | Good: skills as buttons | Medium: tie work to skills |
 | Link in bio page | Where to go next | Good for a few links | Weak: a press for each proof | Follow on top, message last | Good: one link is enough | Best: made for it | Medium: links go stale |
+| Sports player page | Three figures, last five games | Good: one table for all | Best for results, silent on character | On top, scroll away | Fair: one row, few games | Good: games become rows | Low: fills from game reports |
+| Obituary and memorial page | Name, dates, the service | Good: service on top | Not the question here | None: candle and memory instead | Fair: asks for the first memory | Good: one column | Medium: family reads memories |
 
 ## Options
 
@@ -66,6 +70,16 @@ Press a skill to see the projects, years, reviews and people that back it up. Be
 One narrow column: picture, one line and a short list of large links. Best for: One address to give to a phone audience: in a social profile, on a poster or behind a code to scan. Avoid when: People should stay and look around, or have to judge the person before they press. In the test: Nothing to learn: read, press, done. It sends people on and tells little itself.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/link-in-bio-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/public-profile-pages/previews/link-in-bio-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/public-profile-pages/previews/link-in-bio-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/public-profile-pages/link-in-bio-page.html)
 
+### 8. Sports player page (`player-by-season`)
+
+A player in numbers: last five games, a row per season with the career below, and another player beside. Best for: Leagues, clubs, sports news and fantasy games. Avoid when: Children’s teams, or sports where nothing is counted.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/player-by-season.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/public-profile-pages/previews/player-by-season.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/public-profile-pages/previews/player-by-season-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/public-profile-pages/player-by-season.html)
+
+### 9. Obituary and memorial page (`in-memory-of`)
+
+A life in words and a picture, the service with day and place, then memories, candles and a gift. Best for: Funeral homes, newspapers, clubs and firms that lose somebody. Avoid when: The family wants no public page. Then a private message to the guests is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/in-memory-of.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/public-profile-pages/previews/in-memory-of.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/public-profile-pages/previews/in-memory-of-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/public-profile-pages/in-memory-of.html)
+
 ## Pitfalls
 
 - The owner cannot see what others see. Give them the same page and a switch, not a preview somewhere in the settings.
@@ -84,6 +98,8 @@ One narrow column: picture, one line and a short list of large links. Best for: 
 - People open a picture on a phone, press Back to close it and land on the page before. Let Back close it first.
 - A box asks people to book without saying what it costs. Put the price and the time under the chosen service.
 - Skill bars from 1 to 5 that people set themselves. Nobody knows what 4 means. Count projects and years instead.
+- A substitute looks weak next to a regular because only totals are shown. Offer the average per 90 minutes or per game.
+- A memorial page shows a new memory to all before the family has read it.
 
 ## Test results
 
@@ -114,6 +130,6 @@ Goals:
 
 ## Often used with it
 
-[Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md), [Discussion and question pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md), [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Social posts and likes](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts.md), [Reporting and moderating content](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md), [Portfolio designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-designs.md), [Post and broadcast composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md)
+[Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md), [Discussion and question pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md), [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Social posts and likes](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts.md), [Reporting and moderating content](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md), [Portfolio designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-designs.md), [Post and broadcast composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=public-profile-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.json

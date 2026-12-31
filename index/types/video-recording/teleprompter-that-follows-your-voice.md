@@ -3,7 +3,7 @@
 
 The text moves when you speak and waits when you stop.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One person alone in front of the camera, who pauses, repeats and adds things. The best first choice for a script.

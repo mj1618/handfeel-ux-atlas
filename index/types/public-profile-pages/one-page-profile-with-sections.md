@@ -3,7 +3,7 @@
 
 Everything on one long page: about, work, services and reviews under each other.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: People who are read before a decision: mentors, candidates, consultants, speakers, teachers.
@@ -91,6 +91,7 @@ One column without the list of parts. Pictures go two by two. When the header ha
 - [Single-page record with section navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/sections-on-one-page.md) in Record pages and their headers: Everything on one long page, with a list of sections beside it.
 - [Sticky table of contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
 - [Company summary with sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages/company-summary-with-sections.md) in About pages: Two sentences say what you do; short blocks cover team, history, figures and jobs.
+- Alternative to [Obituary and memorial page](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/in-memory-of.md): A life in words and a picture, the service with day and place, then memories, candles and a gift.
 - Alternative to [Author background page](https://mj1618.github.io/handfeel-ux-atlas/index/types/author-pages/author-background-page.md) in Author pages: What they write about, how they know it, who pays them and how to reach them, before the articles.
 
 ## Tested by agents, not by people

@@ -3,7 +3,7 @@
 
 Type or scan the number on the label and get the page for exactly your unit.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with several versions, long lives, warranties and parts that must fit.
@@ -79,3 +79,4 @@ The button goes under the field. Scan the label is the quickest way and works wi
 - [Product support page](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/product-support-page.md): One page per product: fixes, manual, parts and a person to ask.
 - [Help with an order](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/start-from-your-order.md) in Help centres, articles and portals: Pick the order it is about, then what is wrong. The answer has your dates and amounts.
 - Alternative to [Register a product and see its warranty](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/register-and-see-cover.md): Scan or type the serial number, or pick an order. Then see how long it is covered, and start a claim.
+- Alternative to [Product recall: is mine affected?](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/is-mine-recalled.md): The danger on top, a number from the label says yes or no, and yes leads to money back or repair.

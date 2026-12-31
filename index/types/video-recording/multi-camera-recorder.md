@@ -3,7 +3,7 @@
 
 Phones join by QR code and film together with your screen and webcam, all in step.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Product demos, lessons and interviews that need a second angle, without buying cameras.
@@ -82,3 +82,4 @@ The large picture is on top, then the Record button over the full width, then th
 - [Webcam recorder](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording/webcam-recorder.md): Press Record, talk, and step back a few seconds when you slip.
 - [Broadcast studio with scenes and guests](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/broadcast-studio.md) in Publishing a video or live stream: Guests wait off stage; press a scene or a person to change what viewers see.
 - [Upload from phone by QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/upload-from-phone-by-qr-code.md) in File uploads: Scan a code with your phone, take a photo there, and it appears in the form on your computer.
+- Alternative to [Record beside another clip (duet)](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording/beside-another-clip.md): Another clip plays while you record, beside, above or behind you, in step from the first second.

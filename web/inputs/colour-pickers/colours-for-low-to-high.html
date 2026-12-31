@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour scale for low to high values</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1040px; margin: 0 auto; padding: 36px 24px; display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 44px; align-items: start; }
+  .left { display: grid; gap: 22px; min-width: 0; } .left > * { min-width: 0; } .strip { display: block; border-radius: 4px; background: var(--g); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 16%, transparent); }
+  .pick { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; } .pick > .ui-btn:first-child { justify-content: flex-start; gap: 12px; min-width: 0; padding-inline: 10px; } .pick .strip { flex: 1; min-width: 40px; height: 18px; } .pick .ui-btn > span:not(.strip) { flex: none; }
+  .ui-menu .strip { flex: none; width: 128px; height: 18px; } .ui-menu__item small { display: block; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+  .spread { position: relative; padding-bottom: 28px; margin: 0 10px; touch-action: none; } .bars { display: flex; align-items: flex-end; gap: 1px; height: 84px; } .bars i { flex: 1; min-width: 0; height: var(--h); background: var(--c); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 22%, transparent); }
+  .band { height: 14px; background: var(--g); border: 1px solid color-mix(in oklab, var(--text) 25%, transparent); border-top: 0; }
+  .grip { position: absolute; bottom: 0; left: var(--at); width: 28px; height: 44px; margin-left: -14px; padding: 0; border: 0; background: none; color: var(--text); cursor: ew-resize; touch-action: none; } .grip::before { content: ""; position: absolute; left: 13px; bottom: 20px; width: 2px; height: 26px; background: var(--text); } .grip::after { content: ""; position: absolute; left: 6px; bottom: 6px; width: 14px; height: 14px; border: 2px solid var(--text); border-radius: 50%; background: var(--surface); } .grip.is-mid::after { border-radius: 2px; transform: rotate(45deg) scale(.86); } .grip:focus-visible { outline: 0; } .grip:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 10px; } .three .ui-input { text-align: center; } .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  #odd { margin: 10px 0 0; } .verdict { display: flex; gap: 8px; margin: 0; } .verdict .ui-icon { flex: none; margin-top: 1px; } .verdict.is-bad { color: var(--warn); font-weight: var(--fw-medium); }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 20px; margin-bottom: 18px; } .see { display: flex; align-items: center; gap: 8px; min-width: 0; } .see .ui-label { margin: 0; font-weight: var(--fw-regular); color: var(--text-muted); white-space: nowrap; }
+  .heat { width: 100%; border-collapse: separate; border-spacing: 2px; table-layout: fixed; font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .heat th { padding: 4px 0; font-size: var(--fs-12); font-weight: var(--fw-regular); color: var(--text-muted); text-align: center; white-space: nowrap; } .heat tbody th { text-align: left; } .heat thead th:first-child { width: 38px; } .heat td { height: 44px; padding: 0; text-align: center; background: var(--c); color: var(--ink); border-radius: 3px; }
+  .key { display: grid; grid-template-columns: auto minmax(0, 240px) auto; justify-content: start; align-items: center; gap: 10px; margin-top: 14px; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .key .strip { height: 12px; }
+  @media (max-width: 860px) { .stage { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 16px 16px 28px; } .show { order: -1; min-width: 0; } .heat td { height: 24px; } .heat thead th:first-child { width: 50px; } .left > .ui-btn { width: 100%; } .grip { width: 44px; margin-left: -22px; } .grip::before { left: 21px; } .grip::after { left: 14px; } }
+  @media (min-width: 861px) { .left > .ui-btn { justify-self: start; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage">
+  <section class="left" aria-label="Colour scale">
+    <div class="ui-field"><span class="ui-label" id="lab">Colour scale</span>
+      <div class="pick"><button class="ui-btn ui-btn--lg" type="button" id="open" data-ui-menu="scales" aria-describedby="lab"><span class="strip" id="now"></span><span id="name"></span><i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn ui-btn--lg" type="button" id="flip" data-ui-press aria-pressed="false">Turn round</button></div>
+      <div class="ui-menu" id="scales" popover></div></div>
+    <div><span class="ui-label" id="range">Your values, and where the colours start and end</span>
+      <div class="spread" id="spread" role="group" aria-labelledby="range"><div class="bars" id="bars" aria-hidden="true"></div><div class="band" id="band"></div>
+        <button class="grip" type="button" role="slider" data-k="lo" aria-label="Lowest colour at"></button><button class="grip" type="button" role="slider" data-k="hi" aria-label="Highest colour at"></button><button class="grip is-mid" type="button" role="slider" data-k="mid" aria-label="Middle colour at"></button></div>
+      <div class="three"><div class="ui-field"><label class="ui-label" for="lo">Lowest</label><input class="ui-input ui-input--num" id="lo" inputmode="text" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="mid">Middle</label><input class="ui-input ui-input--num" id="mid" inputmode="text" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="hi">Highest</label><input class="ui-input ui-input--num" id="hi" inputmode="text" autocomplete="off"></div></div>
+      <p class="ui-small ui-muted" id="odd" role="status"></p>
+      <div class="acts"><button class="ui-btn ui-btn--sm" type="button" id="all">Fit all values</button><button class="ui-btn ui-btn--sm" type="button" id="most">Leave out extremes</button></div></div>
+    <p class="verdict ui-small" id="verdict" role="status"></p>
+    <button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="use">Use this scale</button>
+  </section>
+  <section class="show" aria-label="Your heat map">
+    <div class="top"><span class="ui-segment" role="group" aria-label="Values" id="data"><button type="button" aria-pressed="true" data-value="orders">Orders</button><button type="button" aria-pressed="false" data-value="change">Change on last year</button></span>
+      <div class="see"><label class="ui-label" for="eye">See it with</label><span class="ui-select ui-select--sm"><select id="eye"><option value="">Full colour sight</option><option value="deut">Red-green blindness</option><option value="trit">Blue-yellow blindness</option><option value="grey">A black and white print</option></select></span></div></div>
+    <table class="heat" id="heat"></table>
+    <div class="key" aria-hidden="true"><span id="k0"></span><span class="strip" id="kg"></span><span id="k1"></span></div>
+  </section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), clamp = (x, a, b) => Math.min(b, Math.max(a, x)), css = (c) => `rgb(${c.map((x) => Math.round(clamp(x, 0, 1) * 255)).join(' ')})`;
+  /* colour sums, mixed in OKLab so that the steps look even */
+  const lin = (x) => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4, gam = (x) => { x = clamp(x, 0, 1); return x <= .0031308 ? x * 12.92 : 1.055 * x ** (1 / 2.4) - .055; }, rgb = (h) => [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+  const mul = (m, v) => m.map((r) => r[0] * v[0] + r[1] * v[1] + r[2] * v[2]);
+  const lab = (c) => { const [l, m, s] = mul([[.4122214708, .5363325363, .0514459929], [.2119034982, .6806995451, .1073969566], [.0883024619, .2817188376, .6299787005]], c.map(lin)).map(Math.cbrt); return mul([[.2104542553, .793617785, -.0040720468], [1.9779984951, -2.428592205, .4505937099], [.0259040371, .7827717662, -.808675766]], [l, m, s]); };
+  const unlab = (o) => mul([[4.0767416621, -3.3077115913, .2309699292], [-1.2684380046, 2.6097574011, -.3413193965], [-.0041960863, -.7034186147, 1.707614701]], mul([[1, .3963377774, .2158037573], [1, -.1055613458, -.0638541728], [1, -.0894841775, -1.291485548]], o).map((x) => x ** 3)).map(gam);
+  const lum = (c) => { const [r, g, b] = c.map(lin); return .2126 * r + .7152 * g + .0722 * b; }, ink = (c) => 1.05 / (lum(c) + .05) > (lum(c) + .05) / .05 ? 'rgb(255 255 255)' : 'rgb(0 0 0)';
+  /* how a colour looks to somebody who does not tell some of them apart */
+  const EYES = { deut: [[.367322, .860646, -.227968], [.280085, .672501, .047413], [-.01182, .04294, .968881]], trit: [[1.255528, -.076749, -.178779], [-.078411, .930809, .147602], [.004733, .691367, .3039]] };
+  const seen = (c, eye) => !eye ? c : eye === 'grey' ? Array(3).fill(gam(lum(c))) : mul(EYES[eye], c.map(lin)).map(gam), gap = (a, b) => Math.hypot(...lab(a).map((x, i) => x - lab(b)[i]));
+
+  const SCALES = [['Light to dark, for most values', [['Yellow to blue', 'FFF2B8 8FD0A8 3A8FB0 233A78'], ['Pale to orange', 'FFF1DC FDBE7E E06A1C 6E2608'], ['Blue', 'EDF4FC 9CC3E6 3F7FBF 123A6B'], ['Grey', 'F4F4F4 AAAAAA 666666 1C1C1C']]], ['Two ends, for values above and below a middle', [['Blue to red', '1F4F96 8FB8DE F5F3EE F0A58A A32A22'], ['Purple to orange', '4A2C85 B3A5D3 F5F3F1 F3B26C A65308']]], ['Hard to read', [['Rainbow', '4527B0 1C93DF 2FB457 F5DD33 E0332A'], ['Green to red', '3FA35A A9C46B F0E08A E0986B D1483D']]]];
+  const all = SCALES.flatMap(([kind, l]) => l.map(([name, s]) => ({ name, two: kind.startsWith('Two'), hard: kind.startsWith('Hard'), stops: s.split(' ').map((h) => lab(rgb(h))) })));
+  const at = (s, t) => { const p = clamp(t, 0, 1) * (s.stops.length - 1), i = Math.min(s.stops.length - 2, Math.floor(p)), k = p - i; return unlab(s.stops[i].map((x, j) => x + (s.stops[i + 1][j] - x) * k)); };
+
+  /* the values: orders by day and hour. One Friday stands out, because of a sale */
+  const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], HOURS = ['8 am', '9', '10', '11', '12 pm', '1', '2', '3', '4', '5', '6', '7'];
+  const DATA = { orders: [[8, 19, 31, 38, 52, 47, 35, 33, 41, 58, 49, 27], [7, 17, 29, 36, 55, 49, 32, 30, 39, 55, 46, 25], [9, 21, 33, 41, 57, 51, 38, 35, 44, 61, 52, 29], [8, 18, 34, 43, 60, 54, 39, 37, 47, 66, 58, 34], [11, 24, 38, 48, 68, 63, 47, 52, 212, 84, 71, 42], [14, 33, 56, 72, 88, 91, 79, 68, 55, 43, 31, 18], [6, 14, 27, 39, 48, 53, 46, 38, 29, 22, 15, 9]],
+    change: [[-12, -8, -3, 2, 6, 4, -1, -5, 3, 9, 7, -2], [-18, -14, -9, -4, 1, 3, -6, -8, -2, 5, 2, -7], [-6, -2, 4, 8, 12, 10, 5, 3, 9, 15, 13, 4], [-9, -5, 3, 7, 14, 11, 6, 4, 12, 19, 17, 8], [-3, 4, 9, 13, 21, 18, 12, 16, 46, 28, 22, 11], [5, 11, 18, 24, 31, 33, 27, 20, 14, 6, 1, -4], [-22, -19, -15, -10, -7, -5, -8, -12, -16, -20, -24, -27]] };
+  const pct = () => kind === 'change', say = (v) => (pct() ? (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '%' : String(v)), flat = () => DATA[kind].flat(), wide = () => { const l = flat(), a = Math.min(...l), b = Math.max(...l); return [a, b]; };
+  let kind = 'orders', scale = all[0], turned = false, lim = {}, axis = [0, 1], own = false;
+  const share = (v) => { const t = v <= lim.mid ? .5 * (v - lim.lo) / (lim.mid - lim.lo) : .5 + .5 * (v - lim.mid) / (lim.hi - lim.mid), k = clamp(t, 0, 1); return turned ? 1 - k : k; };
+  const colour = (v) => at(scale, share(v)), grad = (s, back, eye = '') => `linear-gradient(to right, ${Array.from({ length: 17 }, (_, i) => css(seen(at(s, back ? 1 - i / 16 : i / 16), eye))).join(', ')})`, x = (v) => (v - axis[0]) / (axis[1] - axis[0]) * 100;
+
+  /** Looks at the scale, not at its name: does it get steadily darker, and do its two ends differ for everybody? */
+  function judge(s) {
+    const n = 13, L = Array.from({ length: n }, (_, i) => lab(at(s, i / (n - 1)))[0]), d = L.slice(1).map((l, i) => l - L[i]), one = d.every((y) => y < -.004) || d.every((y) => y > .004), turnAt = d.findIndex((y) => y < 0), hill = turnAt > 2 && turnAt < n - 3 && d.slice(0, turnAt).every((y) => y > 0) && d.slice(turnAt).every((y) => y < 0), ends = Math.min(...['deut', 'trit'].map((e) => gap(seen(at(s, 0), e), seen(at(s, 1), e))));
+    if (one) return { ok: 1, text: 'Readable for everybody: it gets darker all the way, in a black and white print too.' };
+    if (hill && ends > .16 && Math.abs(turnAt - 6) < 2 && Math.hypot(...lab(at(s, .5)).slice(1)) < .07) return { ok: 1, text: 'Readable with colour blindness. In a black and white print both ends look alike.' };
+    if (hill && ends <= .16) return { text: 'Low and high look alike to people with red-green blindness. Take Blue to red instead.', to: 'Blue to red' }; return { text: 'Light and dark jump about, so nobody can see which value is higher. Take Yellow to blue instead.', to: 'Yellow to blue' };
+  }
+  function draw() {
+    const eye = $('eye').value, d = DATA[kind], tall = matchMedia('(max-width: 640px)').matches; $('name').textContent = scale.name; $('now').style.setProperty('--g', grad(scale, turned));
+    const cell = (v) => { const c = seen(colour(v), eye); return `<td style="--c:${css(c)};--ink:${ink(c)}">${pct() ? say(v).replace('%', '') : v}</td>`; };
+    $('heat').innerHTML = `<caption class="ui-sr">${pct() ? 'Change on last year in percent' : 'Orders'} by day and hour</caption>` + (tall ? `<thead><tr><th></th>${DAYS.map((n) => `<th scope="col">${n}</th>`).join('')}</tr></thead><tbody>${HOURS.map((h, i) => `<tr><th scope="row">${h}</th>${d.map((r) => cell(r[i])).join('')}</tr>`).join('')}</tbody>` : `<thead><tr><th></th>${HOURS.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${d.map((r, i) => `<tr><th scope="row">${DAYS[i]}</th>${r.map(cell).join('')}</tr>`).join('')}</tbody>`);
+    const N = 26, bins = Array(N).fill(0), mid = (i) => axis[0] + (i + .5) / N * (axis[1] - axis[0]); for (const v of flat()) bins[clamp(Math.floor((v - axis[0]) / (axis[1] - axis[0]) * N), 0, N - 1)]++; const top = Math.max(...bins);
+    $('bars').innerHTML = bins.map((b, i) => `<i style="--h:${b ? Math.max(5, b / top * 100) : 0}%;--c:${css(colour(mid(i)))}"></i>`).join('');
+    $('band').style.setProperty('--g', `linear-gradient(to right, ${Array.from({ length: 33 }, (_, i) => css(colour(axis[0] + i / 32 * (axis[1] - axis[0])))).join(', ')})`);
+    for (const g of document.querySelectorAll('.grip')) { const k = g.dataset.k; g.style.setProperty('--at', x(lim[k]) + '%'); g.setAttribute('aria-valuemin', axis[0]); g.setAttribute('aria-valuemax', axis[1]); g.setAttribute('aria-valuenow', lim[k]); g.setAttribute('aria-valuetext', say(lim[k])); if (document.activeElement !== $(k)) { $(k).value = say(lim[k]); $(k).removeAttribute('aria-invalid'); } }
+    const under = flat().filter((v) => v < lim.lo).length, over = flat().filter((v) => v > lim.hi).length, t = (n, w) => `${n} ${n === 1 ? 'value lies' : 'values lie'} ${w}`; const msg = [under && t(under, 'below'), over && t(over, 'above')].filter(Boolean).join(', '); $('odd').textContent = msg ? `${msg}, and ${under + over === 1 ? 'gets' : 'get'} the colour at that end.` : 'Every value has its own place on the scale.';
+    const j = pct() && !scale.two && !scale.hard ? { text: 'These values go above and below zero. Blue to red shows at once on which side each one is.', to: 'Blue to red' } : judge(scale); const h = `${ui.icon(j.ok ? 'check' : 'alert', 'sm')}<span>${j.text}${j.to ? ` <button class="ui-link" type="button" data-to="${j.to}">Change it</button>` : ''}</span>`; if ($('verdict').dataset.t !== j.text) { $('verdict').innerHTML = h; $('verdict').dataset.t = j.text; } $('verdict').classList.toggle('is-bad', !j.ok);
+    $('k0').textContent = say(lim.lo); $('k1').textContent = say(lim.hi); $('kg').style.setProperty('--g', grad(scale, turned, eye));
+  }
+  function fit(most) { const [a, b] = wide(), l = flat().sort((p, q) => p - q), lo = most ? l[Math.floor(l.length * .02)] : a, hi = most ? l[Math.ceil(l.length * .98) - 2] : b; own = false; if (pct()) { const m = Math.max(-lo, hi); lim = { lo: -m, mid: 0, hi: m }; } else lim = { lo, mid: Math.round((lo + hi) / 2), hi }; const pad = (b - a) * .02; axis = pct() ? [-50, 50] : [0, Math.ceil((b + pad) / 10) * 10]; draw(); }
+  function move(k, v) {
+    v = Math.round(clamp(v, axis[0], axis[1])); if (k === 'lo') v = Math.min(v, lim.hi - 2); if (k === 'hi') v = Math.max(v, lim.lo + 2); if (k === 'mid') { v = clamp(v, lim.lo + 1, lim.hi - 1); own = true; }
+    const r = (lim.mid - lim.lo) / (lim.hi - lim.lo); lim[k] = v; if (k !== 'mid') { if (!own && !pct()) lim.mid = Math.round(lim.lo + r * (lim.hi - lim.lo)); lim.mid = clamp(lim.mid, lim.lo + 1, lim.hi - 1); } draw(); return v;
+  }
+  const menu = $('scales'); menu.innerHTML = SCALES.map(([t, l], i) => `${i ? '<div class="ui-menu__sep"></div>' : ''}<div class="ui-menu__label">${t}</div>${l.map(([n]) => `<button class="ui-menu__item" role="menuitemradio" data-n="${n}"><i data-ui-icon="check"></i><span>${n}</span><span class="strip" style="--g:${grad(all.find((s) => s.name === n))}"></span></button>`).join('')}`).join('');
+  const choose = (n) => { scale = all.find((s) => s.name === n); for (const b of menu.querySelectorAll('[data-n]')) b.setAttribute('aria-checked', b.dataset.n === n); draw(); };
+  menu.addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (b) choose(b.dataset.n); }); $('verdict').addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (b) { choose(b.dataset.to); $('open').focus(); } });
+  $('flip').addEventListener('click', () => { turned = !turned; $('flip').setAttribute('aria-pressed', turned); draw(); }); $('flip').removeAttribute('data-ui-press'); $('all').onclick = () => fit(); $('most').onclick = () => fit(true); $('eye').onchange = draw;
+  $('data').addEventListener('ui:change', (e) => { kind = e.detail.value; fit(true); choose(pct() ? 'Blue to red' : 'Yellow to blue'); });
+  for (const g of document.querySelectorAll('.grip')) {
+    const k = g.dataset.k; let off = 0; g.addEventListener('pointerdown', (e) => { g.setPointerCapture(e.pointerId); const b = $('band').getBoundingClientRect(); off = e.clientX - (b.left + x(lim[k]) / 100 * b.width); g.focus({ preventScroll: true }); e.preventDefault(); });
+    g.addEventListener('pointermove', (e) => { if (!g.hasPointerCapture(e.pointerId)) return; const b = $('band').getBoundingClientRect(); move(k, axis[0] + (e.clientX - off - b.left) / b.width * (axis[1] - axis[0])); });
+    g.addEventListener('keydown', (e) => { const s = e.shiftKey ? 10 : 1, to = { ArrowRight: lim[k] + s, ArrowUp: lim[k] + s, ArrowLeft: lim[k] - s, ArrowDown: lim[k] - s, PageUp: lim[k] + 10, PageDown: lim[k] - 10, Home: axis[0], End: axis[1] }[e.key]; if (to === undefined || e.altKey || e.metaKey || e.ctrlKey) return; e.preventDefault(); move(k, to); });
+  }
+  for (const k of ['lo', 'mid', 'hi']) { const i = $(k), num = () => Number(i.value.replace(/[−–]/g, '-').replace(/[%+\s,]/g, '') || NaN); i.addEventListener('change', () => { const n = num(); if (Number.isNaN(n)) i.value = say(lim[k]); else i.value = say(move(k, n)); }); i.addEventListener('keydown', (e) => { if (e.key === 'Enter') { i.dispatchEvent(new Event('change')); i.select(); } }); }
+  $('use').onclick = () => ui.toast(`${scale.name}${turned ? ', turned round,' : ''} from ${say(lim.lo)} to ${say(lim.hi)} is now used in this report`); matchMedia('(max-width: 640px)').addEventListener('change', draw);
+  fit(true); choose('Yellow to blue'); const S = ui.state;
+  if (S === 'above-and-below') queueMicrotask(() => $('data').querySelector('[data-value="change"]').click()); if (S === 'extremes') fit(); if (S === 'rainbow') choose('Rainbow'); if (S === 'red-green') { choose('Green to red'); $('eye').value = 'deut'; draw(); } if (S === 'turned') $('flip').click();
+});
+</script>
+</body>
+</html>

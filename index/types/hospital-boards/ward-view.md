@@ -70,6 +70,7 @@ One card under the other, Done at the thumb side. The round is a sheet with Next
 - tablet: On the medicine trolley, two cards beside each other.
 - watch: The next task with bed number, and Done.
 - voice: "Bed 5 turned" marks the task as done.
+- Equivalent to [Care pathway, day by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/expected-care-by-day.md) in Admission, transfer and discharge: What usually happens on each day of this illness. Tick what went as expected, give a reason for what did not.
 
 ## Also consider
 

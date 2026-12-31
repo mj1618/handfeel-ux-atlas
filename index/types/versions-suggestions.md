@@ -3,8 +3,8 @@
 
 See what changed or which way is better, say yes or no, and go back if needed.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: versions-suggestions/named-states-to-compare.
-7 options, most useful first. Usefulness 55 of 100, which is how likely a normal product needs this. Also called: version history, revision history, track changes, redline, suggesting mode, suggested edits, diff viewer, compare versions, compare documents, split diff, unified diff, code review, AI rewrite, inline AI edit, edit selection, grammar check, spell check panel, proofreading, contract comparison, restore version, snapshots, comparison snapshots, saved states, design alternatives, project alternatives, variants to compare, before and after slider, split view, compare side by side, version slots.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: versions-suggestions/catch-up-with-the-original, versions-suggestions/named-states-to-compare, versions-suggestions/merge-reviewed-copies.
+9 options, most useful first. Usefulness 55 of 100, which is how likely a normal product needs this. Also called: version history, revision history, track changes, redline, suggesting mode, suggested edits, diff viewer, compare versions, compare documents, split diff, unified diff, code review, AI rewrite, inline AI edit, edit selection, grammar check, spell check panel, proofreading, contract comparison, restore version, snapshots, comparison snapshots, saved states, design alternatives, project alternatives, variants to compare, before and after slider, split view, compare side by side, version slots, merge documents, combine documents, combine revisions, merge reviewed copies, merge copies, sync fork, sync with original, pull changes from the original, upstream changes, update from template, update available, resolve conflicts, merge conflicts.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If software checks spelling, style or house rules: **Suggested corrections list** (`suggested-corrections-list`). Clear mistakes go in one press. Each doubtful case shows its reason and other choices.
 - If a busy person must answer a long document that came back changed: **Summary of changes** (`summary-of-changes`). Amounts and duties come first, and moved commas last.
 - If the content is code, a price list, settings or any other list of lines: **Side-by-side diff** (`side-by-side-diff`). Lines match up left and right, and what is the same is folded away. It takes comments, not a yes or no.
+- If several people sent back their own copies of one file: **Merge reviewed copies** (`merge-reviewed-copies`). All changes go into one text by themselves, and you decide only where two people changed the same words.
+- If your copy of a template has fallen behind it: **Catch up with the original** (`catch-up-with-the-original`). What is new there comes in without touching what you changed yourself.
 
 ## Compare
 
@@ -27,7 +29,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Suggested corrections list | What is wrong here? | A checker, by itself | As in the text | Pick a wording, or leave | Good, fixes clear ones together | Good, one card at a time |
 | Summary of changes | What do I agree to now? | The other side | By what matters most | Yes or no per topic | Very good | Good, but a long scroll |
 | Side-by-side diff | Which lines are different? | Does not matter | By line number | Comment only, tick off files | Very good, same lines folded | One column only |
+| Catch up with the original | What is new in the original? | Whoever keeps the original | What fits, then what clashes | Take all, some, or none | Good, only changes are listed | Very good, a list |
 | Named states to compare | Which way is the better one? | You, on purpose | By name, as you kept them | Go on from one, keep all | Better for one page or picture | Good, swipe or split line |
+| Merge reviewed copies | What did everybody change? | Several people, in copies | As in the text | Only where two clash | Good, jumps to each clash | Good, copies above the text |
 
 ## Options
 
@@ -61,10 +65,20 @@ Changes as a short list by topic, old and new value side by side, money first. B
 Old version left, new version right, line by line, with unchanged lines folded away. Best for: Code, price lists, settings, translations and other text made of lines. Avoid when: Long flowing paragraphs, or readers who have never seen a diff. Same UX as code-blocks/code-diff. Open that one, unless you want to choose any two versions, comment on a line or see where lines moved. In the test: Exact but passive. Every difference is there, level with the old line, and then it is up to you.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/side-by-side-diff.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/versions-suggestions/previews/side-by-side-diff.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/versions-suggestions/previews/side-by-side-diff-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/versions-suggestions/side-by-side-diff.html)
 
-### 7. Named states to compare (`named-states-to-compare`)
+### 7. Catch up with the original (`catch-up-with-the-original`)
+
+See what the original has changed since you copied it, take all or some, and settle what clashes. Best for: Copies of templates, contracts, price lists, set-ups, design parts and code that go their own way. Avoid when: It is one document with one history. Then version-history or track-changes is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/catch-up-with-the-original.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/versions-suggestions/previews/catch-up-with-the-original.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/versions-suggestions/previews/catch-up-with-the-original-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/versions-suggestions/catch-up-with-the-original.html)
+
+### 8. Named states to compare (`named-states-to-compare`)
 
 Keep two or three ways of doing it under a name, see them side by side, and go on from one. Best for: Offers, posters, pages, pictures and layouts, where you try several ways before you choose. Avoid when: The question is what changed in a long text. Take version history or the side-by-side diff.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/named-states-to-compare.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/versions-suggestions/previews/named-states-to-compare.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/versions-suggestions/previews/named-states-to-compare-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/versions-suggestions/named-states-to-compare.html)
+
+### 9. Merge reviewed copies (`merge-reviewed-copies`)
+
+Drop in the copies people sent back. All changes land in one text; decide only where two clash. Best for: Files that went out by email to customers, lawyers or a board and came back changed. Avoid when: Everybody can work in one shared file. Then track-changes saves the whole step.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/merge-reviewed-copies.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/versions-suggestions/previews/merge-reviewed-copies.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/versions-suggestions/previews/merge-reviewed-copies-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/versions-suggestions/merge-reviewed-copies.html)
 
 ## Pitfalls
 
@@ -81,6 +95,8 @@ Keep two or three ways of doing it under a name, see them side by side, and go o
 - The history ends without a word because of the plan. Say how much is kept, and what brings it back.
 - Undo in an old message still works after other steps and mixes up the text. Take the message away as soon as it no longer fits.
 - Going on from an older state throws away what is on the page. Keep that first, by itself, and say so.
+- The last copy wins when several come back. Nobody notices what was lost: show each place where two people changed the same words.
+- Taking in the original overwrites your own changes. Yours stay until you say otherwise.
 
 ## Test results
 

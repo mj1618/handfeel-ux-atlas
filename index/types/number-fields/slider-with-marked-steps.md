@@ -3,7 +3,7 @@
 
 Drag along a line with marked values; the handle settles on a mark.
 
-One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A few steps in a clear order, with a result to compare: plan sizes, storage, priority, zoom, text size.
@@ -81,5 +81,5 @@ The same, with a handle of 24 px in a row of 44 px, and labels in a 44 px row th
 - [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
 - [Radio button list](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
 - Alternative to [Range slider you can drag whole](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/drag-the-whole-span.md): Drag the block and both ends move together; the length stays the same.
+- Alternative to [Slider that starts in the middle](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/slider-from-the-middle.md): Zero is in the middle. Drag left for less, right for more, and it holds at zero.
 - Alternative to [Slider that slows down](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/slider-that-slows-down.md): Drag as usual, then pull away from the line: the handle creeps, second by second.
-- Alternative to [Draggable price tiers](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup/draggable-tiers.md) in Plans and prices setup: Drag the lines between blocks to move where each price starts.

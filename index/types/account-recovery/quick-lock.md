@@ -88,7 +88,7 @@ The clock shrinks to a bar on top, and the pad gets the space, with keys 76 by 5
 
 - [Session timeout warning](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/about-to-sign-out.md): A countdown asks if you are still there before it signs you out.
 - [Account chooser](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/pick-your-account.md) in Sign-in: Pick your name from the accounts on this device, then enter your password or PIN.
-- [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
+- [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md): Show people which account, company or year they are in, and let them change it safely.
 - Alternative to [Active sessions list](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
 - Alternative to [Step-up authentication](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
 - Alternative to [Signed out](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/signed-out.md) in Sign-in messages: link sent, expired, locked, failed: Confirms that you are out, says why, and offers Sign in again.

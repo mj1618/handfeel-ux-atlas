@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jump menu</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.skip { position: absolute; left: 8px; top: 8px; z-index: 30; padding: 8px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); transform: translateY(-80px); } .skip:focus { transform: none; }
+.site { max-width: 860px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } :is(h1, h2)[tabindex="-1"]:focus { outline: 0; }
+.jumps { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-8); padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line); }
+.cap { margin: 0 0 var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+.go { display: grid; gap: 6px; } .go__row { display: flex; gap: var(--sp-2); } .go .ui-select { flex: 1; min-width: 0; } .go .ui-error { margin: 0; }
+.once > .ui-btn { width: 100%; justify-content: space-between; } .once .ui-label { display: block; margin-bottom: 6px; }
+#places { width: 280px; max-width: calc(100vw - 16px); max-height: min(640px, calc(100dvh - 130px)); overflow: auto; } #places [aria-current] { font-weight: var(--fw-strong); } #places .ui-menu__item > .ui-icon { margin-left: auto; color: var(--accent); }
+.where { margin: var(--sp-8) 0 4px; color: var(--text-muted); }
+.prose { font-size: var(--fs-16); line-height: 26px; max-width: 62ch; margin-top: var(--sp-4); } .prose h3 { margin: var(--sp-6) 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .prose p { margin: 0 0 var(--sp-3); } .prose :is(ul, ol) { margin: 0 0 var(--sp-3); padding-left: 22px; }
+@media (max-width: 760px) { .site { padding: var(--sp-4) var(--sp-4) var(--sp-10); } .jumps { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } #places { width: auto; } .where { margin-top: var(--sp-5); } #places .ui-menu__item { min-height: 44px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-skip>Skip to the page</a>
+<div class="site">
+  <nav class="jumps" aria-label="Pages of the handbook">
+    <div><p class="cap">With a Go button</p>
+      <form class="go" id="form" novalidate><label class="ui-label" for="page">Go to a page</label><div class="go__row"><span class="ui-select"><select id="page" aria-describedby="oops"></select></span><button class="ui-btn ui-btn--lg">Go</button></div><p class="ui-error" id="oops" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p></form></div>
+    <div class="once"><p class="cap">Goes at once</p>
+      <span class="ui-label" id="jl">Jump to</span><button class="ui-btn ui-btn--lg" type="button" id="jump" data-ui-menu="places" data-ui-align="end" aria-labelledby="jl jump"><span class="ui-truncate" id="now"></span><i data-ui-icon="chevron-down sm"></i></button></div>
+  </nav>
+  <main id="main" tabindex="-1" style="outline:0"></main>
+</div>
+<div class="ui-menu ui-menu--sheet" id="places" popover aria-label="Pages of the handbook"></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+history.scrollRestoration = 'manual';
+const here = () => decodeURIComponent(location.hash.slice(1));
+document.addEventListener('click', (e) => { if (e.target.closest('[data-skip]')) { e.preventDefault(); $('#main').focus(); } });
+/* ---- the document: an employee handbook, here with one page for each of its 14 parts ---- */
+const BOOK = `# Welcome
+This handbook says how we work, what you can expect from us and what we expect from you. Read the first three parts in your first week, and look up the rest when you need it.
+If something here is unclear or out of date, tell the people team. We go through it every December.
+# Your first week
+You get your laptop, your accounts and a buddy on the first morning. Your buddy answers the small questions, so ask them.
+- Day 1: accounts, payroll details and a tour.
+- Day 2 and 3: sit in with each team for an hour.
+- By Friday: agree your first month's goals with your manager.
+# Working hours
+A full week is 37.5 hours, Monday to Friday. You choose when to start, as long as you are there for core hours.
+## Core hours
+Everybody is available from 10 am to 3 pm. Put anything that blocks this, such as a school run, in your calendar.
+## Overtime
+Overtime is agreed with your manager before you do it. You take it back as time off within three months, hour for hour.
+# Working from home
+You can work from home up to three days a week. Agree the days with your team, and keep them the same each week so people can plan.
+We pay for a chair, a screen and a desk lamp, up to $600 in your first year. Order them from the Equipment page.
+You need a door you can close for calls about customers or staff.
+# Pay
+We pay on the 25th of each month, or on the working day before it. Your payslip is in the payroll app two days earlier.
+Changed your bank account? Enter it by the 15th, or it counts from the month after.
+# Time off
+You have 25 days a year, plus public holidays. The year runs from January to December.
+## Annual leave
+Ask in the leave app at least two weeks ahead, or four weeks for more than five days in a row. Your manager answers within three working days.
+You can take up to five unused days into the next year. Use them by the end of March.
+## Sick leave
+Tell your manager before 9.30 am on the first day. For up to seven days a message is enough. After that, send us a doctor's note.
+Sick pay is your full pay for the first four weeks in any 12 months.
+## Parental leave
+Every parent gets 16 weeks at full pay. Tell us at least 12 weeks before you want to start. You can take it in two parts.
+## Public holidays
+If you work on a public holiday, choose another day within the same quarter.
+# Expenses
+We pay back what you spend for work, if you claim it within 60 days.
+## What we cover
+- Trains and flights in standard class.
+- Hotels up to $180 a night.
+- Meals while you travel, up to $45 a day.
+## How to claim
+1. Take a photo of the receipt in the expenses app.
+2. Choose the project it belongs to.
+3. Send it to your manager. Approved claims are paid with your next salary.
+# Equipment
+Your laptop is replaced every four years. Tell IT if it is slow or damaged before then. Small things such as cables and mice are in the cupboard by the kitchen.
+Bring everything back when you leave.
+# Security
+## Passwords
+Use the password manager for every work account, and turn on two-step sign-in. Never send a password by chat or email.
+## Lost or stolen devices
+Call IT straight away, also at night. They can lock and wipe the device from a distance. You will not be in trouble for reporting it.
+# Behaviour at work
+Be kind, be on time and say what you mean. We do not accept bullying or harassment from anybody, customers included.
+If you see or experience it, talk to your manager, the people team, or the outside helpline. What you say stays private.
+# Health and safety
+First aid kits are in the kitchen and at reception. Fire drills are in March and September. The meeting point is the car park behind the building.
+Report every accident, even a small one, on the same day.
+# Learning
+Everybody has $900 and five days a year for courses, books and events. Tell your manager what you would like to learn. You do not need to prove that it pays off.
+# Reviews and raises
+You talk about your work with your manager every quarter. In November you also talk about pay. Raises count from January.
+Ask for feedback at any time. You do not have to wait for the review.
+# Leaving
+Tell your manager in writing. The notice period is one month in your first two years, and two months after that.
+We pay unused leave with your last salary, and you can ask for a reference at any time.`.split(/^# /m).slice(1).map((part) => {
+  const cut = part.indexOf('\n'), title = part.slice(0, cut), id = slug(title);
+  return { id, title, text: part.slice(cut + 1).trim(), subs: [...part.matchAll(/^## (.+)$/gm)].map((m) => ({ id: `${id}.${slug(m[1])}`, title: m[1] })) };
+});
+function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
+/** One part as HTML, with its subheadings as h3. */
+function partHtml(p) {
+  let list = '', out = '';
+  const end = () => { if (list) out += `</${list}>`; list = ''; };
+  for (const line of p.text.split('\n')) {
+    const li = line.match(/^(- |\d\. )(.*)/), tag = li && (li[1] === '- ' ? 'ul' : 'ol');
+    if (list !== (tag || '')) { end(); if (tag) { out += `<${tag}>`; list = tag; } }
+    if (li) out += `<li>${esc(li[2])}</li>`;
+    else if (line.startsWith('## ')) out += `<h3 id="${p.id}.${slug(line.slice(3))}" tabindex="-1">${esc(line.slice(3))}</h3>`;
+    else out += `<p>${esc(line)}</p>`;
+  }
+  end(); return out;
+}
+
+
+/* ---- this option ---- */
+const GROUPS = [['Starting', ['Welcome', 'Your first week', 'Equipment', 'Security']], ['Time and money', ['Working hours', 'Working from home', 'Time off', 'Pay', 'Expenses']], ['Working together', ['Behaviour at work', 'Health and safety', 'Learning', 'Reviews and raises', 'Leaving']]].map(([g, l]) => [g, l.map((t) => BOOK.find((b) => b.title === t))]);
+$('#page').innerHTML = `<option value="">Choose a page</option>${GROUPS.map(([g, l]) => `<optgroup label="${g}">${l.map((b) => `<option value="${b.id}">${b.title}</option>`).join('')}</optgroup>`).join('')}`;
+function say(t = '') { $('#oops').hidden = !t; $('#oops span').textContent = t; $('#page').toggleAttribute('aria-invalid', !!t); if (t) $('#page').setAttribute('aria-invalid', 'true'); }
+function draw(moved) {
+  const part = BOOK.find((b) => b.id === here()) ?? BOOK.find((b) => b.id === 'working-from-home'), g = GROUPS.find(([, l]) => l.includes(part))[0];
+  document.title = `${part.title}, Employee handbook`; $('#now').textContent = part.title; $('#page').value = ''; say();
+  $('#places').innerHTML = GROUPS.map(([n, l]) => `<div class="ui-menu__label">${n}</div>${l.map((b) => `<a class="ui-menu__item" role="menuitemradio" aria-checked="${b === part}" href="#${b.id}"${b === part ? ' aria-current="page"' : ''}><span>${b.title}</span>${b === part ? ui.icon('check', 'sm') : ''}</a>`).join('')}`).join('');
+  $('#main').innerHTML = `<p class="where">Employee handbook, ${g}</p><h1 tabindex="-1">${part.title}</h1><div class="prose">${partHtml(part)}</div>`;
+  if (moved) { scrollTo(0, 0); $('h1').focus({ preventScroll: true }); }
+}
+/* The arrow keys only change the choice. Nothing moves before Go or Enter. */
+$('#page').addEventListener('change', () => say());
+$('#page').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#form').requestSubmit(); } });
+$('#form').onsubmit = (e) => { e.preventDefault(); const to = $('#page').value; if (!to) { say('Choose a page first'); return $('#page').focus(); }
+  const now = here() || 'working-from-home'; if (to === now) { say('You are on this page already'); return $('#page').focus(); } location.hash = to; };
+addEventListener('hashchange', () => draw(true));
+draw();
+document.addEventListener('ui:state', () => setTimeout(() => {
+  const s = ui.state;
+  if (s === 'default' && !here()) { if (matchMedia('(min-width: 641px)').matches) $('#jump').click(); }
+  if (s === 'chosen') { $('#page').value = 'expenses'; $('#page').focus(); }
+  if (s === 'nothing-chosen') $('#form').requestSubmit();
+  if (s === 'arrived') { history.replaceState(null, '', '#time-off'); draw(); }
+}));
+</script>
+</body>
+</html>

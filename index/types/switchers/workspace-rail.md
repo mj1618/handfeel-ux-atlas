@@ -3,7 +3,7 @@
 
 All your companies stay in a strip at the left, with a count of what is new in each.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Three to about ten workspaces that are all live at the same time, such as chat, support and inboxes.

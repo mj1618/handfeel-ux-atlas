@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move posts to another topic</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+  h1, h2, h3, p, ul, ol, dl, dd, blockquote, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .muted { color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; }
+  .wrap { width: 100%; max-width: 820px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-16); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); align-content: start; }
+  .top { display: grid; gap: 4px; } .top h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.01em; text-wrap: balance; } .top p { color: var(--text-muted); text-wrap: pretty; }
+  .post { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .post > .ui-avatar { margin-top: 2px; } .post__body { min-width: 0; display: grid; gap: 6px; justify-items: start; }
+  .post__head { width: 100%; display: flex; align-items: center; gap: 2px 8px; min-height: 28px; } .post__who { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 0 8px; align-items: center; } .post__who > span { color: var(--text-muted); font-size: var(--fs-13); }
+  .post__text { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; overflow-wrap: anywhere; max-width: 65ch; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 88px; } .top h1 { font-size: 22px; line-height: 28px; } }
+/* This option */
+  .wrap.is-pick { max-width: 1180px; } .wrap.is-pick .cols { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-10); align-items: start; }
+  .headrow { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: start; } .headrow .top { flex: 1 1 280px; min-width: 0; }
+  .post { grid-template-columns: 32px minmax(0, 1fr); } .is-pick .post.can { grid-template-columns: 20px 32px minmax(0, 1fr); cursor: pointer; padding-inline: 12px; margin-inline: -12px; } .is-pick .post.can > .ui-check { margin-top: 8px; } .post.is-on { background: var(--wash-accent); } .post .tip { color: var(--text-muted); font-size: var(--fs-13); }
+  .post__who .re { flex-basis: 100%; }
+  #form { display: grid; gap: var(--sp-4); } #form h2 { font-size: var(--fs-20); line-height: 28px; } aside { position: sticky; top: var(--sp-6); padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .where { display: flex; } .where button { flex: 1; } .stack { display: grid; gap: var(--sp-4); } .foot { display: flex; gap: 8px; justify-content: flex-end; }
+  .stay { display: grid; gap: 8px; justify-items: start; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); line-height: 18px; } .stay p { text-wrap: pretty; }
+  .topics { display: grid; gap: 0; max-height: 268px; overflow: auto; margin-inline: -8px; } .topics label { display: flex; gap: 10px; padding: 8px; border-radius: var(--r-md); cursor: pointer; } .topics label > .ui-radio { margin-top: 2px; flex: none; } .topics label:hover { background: var(--wash-1); } .topics label:has(:checked) { background: var(--wash-accent); } .topics small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .topics label.is-shut { cursor: default; background: none; color: var(--text-muted); } .topics span { min-width: 0; overflow-wrap: anywhere; }
+  .went { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; align-items: start; padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .went p { text-wrap: pretty; } .went a { font-weight: var(--fw-medium); } .mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--strong); color: var(--on-strong); }
+  .bar { display: none; }
+  @media (max-width: 900px) { .wrap.is-pick .cols { grid-template-columns: minmax(0, 1fr); } aside { display: none; } .bar:not([hidden]) { display: flex; gap: 8px; align-items: center; position: fixed; inset: auto 0 0; padding: 10px 16px; background: var(--surface); border-top: 1px solid var(--line-press); z-index: 5; } .bar p { flex: 1; min-width: 0; font-weight: var(--fw-medium); } .wrap.is-pick { max-width: 820px; } .topics { max-height: none; } .topics label { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="wrap"><div class="headrow"><header class="top"><h1 id="h" tabindex="-1"></h1><p id="sub"></p></header><button class="ui-btn" type="button" id="pick">Select posts</button></div><div class="cols"><div id="thread"></div><aside aria-label="Move the chosen posts" id="side" hidden></aside></div></main>
+<div class="bar" id="bar" data-ui-foot hidden><p id="bn" role="status"></p><button class="ui-btn" type="button" data-stop>Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="bm">Move</button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" aria-label="Move the chosen posts"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__body" id="dbody"></div></dialog>
+<form id="form" novalidate hidden><h2 id="fh"></h2><div class="stay" id="stay" hidden><p></p><button class="ui-btn ui-btn--sm" type="button" id="take">Tick them too</button></div>
+  <span class="ui-segment where" role="group" aria-label="Move to" id="where"><button type="button" aria-pressed="true" data-value="new">New topic</button><button type="button" aria-pressed="false" data-value="old">Existing topic</button></span>
+  <div class="stack" id="fnew"><div class="ui-field"><label class="ui-label" for="nm">Name of the new topic</label><input class="ui-input" id="nm" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="gr">Group</label><span class="ui-select"><select id="gr"><option>Invoices</option><option>Bank feeds</option><option>Tax</option><option selected>Everything else</option></select></span></div></div>
+  <div class="stack" id="fold" hidden><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" placeholder="Find a topic" aria-label="Find a topic" autocomplete="off"></div><div class="topics" id="topics" role="radiogroup" aria-label="Topics"></div></div>
+  <div class="stack" style="gap:12px"><label class="ui-choice"><input class="ui-check" type="checkbox" id="line" checked><span>Leave a line here that says where they went</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="tell" checked><span id="tellt"></span></label></div>
+  <div class="foot"><button class="ui-btn" type="button" data-stop>Cancel</button><button class="ui-btn ui-btn--primary" id="go"></button></div></form>
+<script>
+/* ---- Shared by every option of this type ---- */
+/* A community where customers of an accounting app help each other. Monday 28 December, 10:25 am. You are Imogen, one of four moderators. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const PEOPLE = { priya: ['Priya Raghunathan', 'PR', 5], marcus: ['Marcus Whitlam', 'MW', 3], dean: ['Dean Corrigan', 'DC', 2], hyejin: ['Hye-jin Park', 'HP', 4], tomasz: ['Tomasz Wierzbicki', 'TW', 6], nadia: ['Nadia Haddad', 'NH', 1], owen: ['Owen Achterberg-Lindqvist', 'OA', 2], bea: ['Bea Stanhope', 'BS', 6], tess: ['Tess Vandermeer', 'TV', 3], malik: ['Malik Osei', 'MO', 2], imogen: ['Imogen Kearney', 'IK', 1], ruth: ['Ruth Delacroix', 'RD', 4] };
+const face = (id, size = '') => `<span class="ui-avatar ${size && 'ui-avatar--' + size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${PEOPLE[id][1]}</span>`, nameOf = (id) => PEOPLE[id][0], first = (id) => nameOf(id).split(' ')[0];
+const TEAM = ['imogen', 'tess', 'malik', 'ruth'], RULES = { rude: 'Rude or abusive', spam: 'Spam or advertising', priv: 'Private details', off: 'Wrong place', twice: 'Asked before' };
+const post = (who, at, words, { by = '', end = '', under = '' } = {}) => `<article class="post">${face(who)}<div class="post__body"><div class="post__head"><div class="post__who"><b>${nameOf(who)}</b>${by}<span>${at}</span></div>${end}</div><p class="post__text">${esc(words)}</p>${under}</div></article>`;
+/* ---- This option ---- */
+const HERE = 'How do I record a deposit before the job is done?', st = ui.state;
+const P = [
+  { id: 'q', who: 'priya', at: 'Yesterday, 4:12 pm', t: 'A customer paid 30% up front for work in February. Do I put it on the final invoice, or does it need an invoice of its own?' },
+  { id: 't', who: 'tomasz', at: 'Yesterday, 7:15 pm', t: 'Make a deposit invoice for the 30%. When the job is done, the final invoice takes it off by itself.' },
+  { id: 'd', who: 'dean', at: 'Yesterday, 7:40 pm', t: 'While we are here: does the app do payroll? I have two people starting in January.', name: 'Does the app do payroll?' },
+  { id: 'h', who: 'hyejin', re: 'd', at: 'Yesterday, 8:05 pm', t: 'It does not. I export the hours and send them to my accountant.', name: 'Sending hours to an accountant' },
+  { id: 'p', who: 'priya', re: 't', at: 'Today, 8:20 am', t: 'Thank you, the deposit invoice worked.', name: '' },
+  { id: 'n', who: 'nadia', re: 'd', at: 'Today, 8:52 am', t: 'We use a separate payroll service and enter the total once a month as an expense.', name: 'Entering payroll as one expense' },
+  { id: 'b', who: 'bea', re: 't', at: 'Today, 9:30 am', t: 'One more thing on deposits: put the date of the job on it, or the customer asks.', name: '' }];
+const T = [['pay', 'Payroll with one or two employees: what do you use?', 'Everything else', 14, 'Friday'], ['wage', 'Enter wages as one monthly expense', 'Tax', 6, '12 December'], ['start', 'New employee: what do I set up first?', 'Everything else', 9, '3 December'], ['part', 'Deposit invoice or part payment?', 'Invoices', 11, '28 November'], ['xmas', 'Opening hours at Christmas', 'Everything else', 48, '', true]];
+let on = new Set(['d', 'h', 'n']), picking = st === 'default' || st === 'existing-topic', to = st === 'existing-topic' ? 'old' : 'new', topic = st === 'existing-topic' ? 'pay' : '', typed = false, moved = null, view = 'here', last = null;
+const chosen = () => P.filter((p) => on.has(p.id)), many = (n, w = 'post') => `${n} ${w}${n === 1 ? '' : 's'}`, by = (id) => P.find((p) => p.id === id);
+const list = (names) => names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+const small = matchMedia('(max-width: 900px)');
+const one = (p, tick) => { const re = p.re ? `<span class="re">answers ${first(by(p.re).who)}</span>` : '', inner = `${tick ? `<input class="ui-check" type="checkbox" data-p="${p.id}" ${on.has(p.id) ? 'checked' : ''} ${p.id === 'q' ? 'disabled' : ''} aria-label="Post by ${nameOf(p.who)}, ${p.at}">` : ''}${face(p.who)}<div class="post__body"><div class="post__head"><div class="post__who"><b>${nameOf(p.who)}</b><span>${p.at}</span>${re}</div></div><p class="post__text">${esc(p.t)}</p>${tick && p.id === 'q' ? '<p class="tip">The question stays. Without it there is no topic.</p>' : ''}</div>`;
+  return tick ? `<label class="post can ${on.has(p.id) ? 'is-on' : ''}">${inner}</label>` : `<article class="post">${inner}</article>`; };
+const MARK = `<span class="mark">${icon('shield', 'sm')}</span>`;
+function draw() {
+  const there = view === 'there', t = moved && T.find((x) => x[0] === moved.topic); $('#wrap').classList.toggle('is-pick', picking); $('#pick').hidden = picking || !!moved; $('#side').hidden = !picking; $('#bar').hidden = !picking;
+  document.documentElement.style.setProperty('--bar-bottom', picking && small.matches ? '64px' : '0px');
+  $('#h').textContent = there ? moved.name : HERE; $('#sub').textContent = there ? `${moved.group}. ${many((t ? t[3] : 0) + moved.ids.length)}` : `Invoices. ${many(P.length - (moved ? moved.ids.length : 0))}`;
+  const from = `<a class="ui-link" href="#here" data-go="here">${HERE}</a>`;
+  if (there) $('#thread').innerHTML = `${t ? post('malik', '4 December', 'There are three of us now and I still do it by hand. What do you use?') + post('owen', 'Friday, 11:20 am', 'A payroll service, and one expense a month in here. Ten minutes.') : ''}<div class="went">${MARK}<p>${many(moved.ids.length)} ${moved.ids.length === 1 ? 'was' : 'were'} moved here from ${from}<br><span class="ui-small muted">By the moderators, just now. Names and times are the old ones.</span></p></div>${P.filter((p) => moved.ids.includes(p.id)).map((p) => one(p)).join('')}`;
+  else { let said = false; $('#thread').innerHTML = P.map((p) => { if (!moved?.ids.includes(p.id)) return one(p, picking); if (said || !moved.line) return ''; said = true; return `<div class="went">${MARK}<p>${many(moved.ids.length)} moved to <a class="ui-link" href="#there" data-go="there">${esc(moved.name)}</a><br><span class="ui-small muted">By the moderators, just now. ${moved.ids.length === 1 ? 'It was' : 'They were'} about something else.</span></p></div>`; }).join(''); }
+  if (picking) panel();
+}
+/* Only what changes is written, so the focus and what was typed stay where they are. */
+function panel() {
+  const c = chosen(), n = c.length, left = P.filter((p) => p.re && on.has(p.re) && !on.has(p.id)); $('#fh').textContent = n ? `Move ${many(n)}` : 'Tick the posts that move'; $('#bn').textContent = n ? `${many(n)} chosen` : 'Tick the posts that move'; $('#bm').disabled = !n; $('#go').disabled = !n; $('#go').textContent = n ? `Move ${many(n)}` : 'Move posts';
+  $('#stay').hidden = !left.length; if (left.length) { $('#stay p').textContent = `${list([...new Set(left.map((p) => first(p.who)))])} ${left.length === 1 ? 'answers a post that moves, and stays here.' : 'answer a post that moves, and stay here.'}`; $('#take').textContent = left.length === 1 ? 'Tick this one too' : 'Tick them too'; }
+  const w = [...new Set(c.map((p) => first(p.who)))]; $('#tellt').textContent = n ? `Tell ${list(w)}` : 'Tell the writers'; if (!typed) $('#nm').value = c[0]?.name ?? '';
+  $$('#where button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === to)); $('#fnew').hidden = to !== 'new'; $('#fold').hidden = to !== 'old'; }
+function topics() { const q = $('#q').value.trim(), hit = T.filter((t) => ui.matches(`${t[1]} ${t[2]}`, q)); $('#topics').innerHTML = hit.map(([k, n, g, c, d, shut]) => `<label class="${shut ? 'is-shut' : ''}"><input class="ui-radio" type="radio" name="tp" value="${k}" ${k === topic ? 'checked' : ''} ${shut ? 'disabled' : ''}><span>${ui.mark(n, q)}<small>${g}, ${c} posts. ${shut ? 'Closed, takes no posts' : `Last one ${d}`}</small></span></label>`).join('') || `<p class="muted" style="padding:8px">No topic with these words. <button class="ui-btn ui-btn--sm" type="button" id="mk">Make a new one</button></p>`; }
+const err = (el, t) => { $('#er')?.remove(); $$('[aria-invalid]', $('#form')).forEach((x) => x.removeAttribute('aria-invalid')); if (!t) return; el.closest('.ui-field, .ui-control').insertAdjacentHTML(el.id === 'q' ? 'afterend' : 'beforeend', `<p class="ui-error" id="er" role="alert">${icon('alert', 'sm')}<span>${t}</span></p>`); el.setAttribute('aria-invalid', 'true'); el.focus(); };
+const home = () => { $('#form').hidden = false; (small.matches ? $('#dbody') : $('#side')).append($('#form')); if (!small.matches && $('#dlg').open) ui.close('dlg'); };
+const stop = () => { picking = false; if ($('#dlg').open) ui.close('dlg'); draw(); $('#pick').focus(); };
+$('#pick').onclick = () => { picking = true; typed = false; err(); draw(); $('#thread input:not(:disabled)').focus(); };
+$$('[data-stop]').forEach((b) => (b.onclick = stop)); $('#bm').onclick = () => ui.open('dlg', $('#bm'));
+$('#thread').addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); view = g.dataset.go; draw(); $('#h').focus(); scrollTo(0, 0); return; }
+  const b = e.target.closest('[data-p]'); if (!b) return; const all = $$('#thread [data-p]:not(:disabled)'), i = all.indexOf(b); const set = (x, v) => { x.checked = v; on[v ? 'add' : 'delete'](x.dataset.p); x.closest('.post').classList.toggle('is-on', v); };
+  if (e.shiftKey && last !== null) all.slice(Math.min(last, i), Math.max(last, i) + 1).forEach((x) => set(x, b.checked)); else set(b, b.checked); last = i; panel(); });
+$('#thread').addEventListener('mousedown', (e) => { if (e.shiftKey && picking) e.preventDefault(); });
+$('#take').onclick = () => { P.filter((p) => p.re && on.has(p.re)).forEach((p) => on.add(p.id)); draw(); $('#fh').tabIndex = -1; $('#fh').focus(); };
+$('#where').addEventListener('ui:change', (e) => { to = e.detail.value; err(); panel(); }); $('#nm').oninput = () => { typed = true; if ($('#er')) err(); }; $('#q').oninput = () => { topics(); if ($('#er')) err(); };
+$('#topics').addEventListener('change', (e) => { topic = e.target.value; err(); }); $('#topics').addEventListener('click', (e) => { if (e.target.id !== 'mk') return; to = 'new'; $('#nm').value = $('#q').value.trim(); typed = true; panel(); $('#nm').focus(); });
+const move = () => { const t = T.find((x) => x[0] === topic); moved = { ids: chosen().map((p) => p.id), name: to === 'new' ? $('#nm').value.trim() : t[1], group: to === 'new' ? $('#gr').value : t[2], topic: to === 'new' ? '' : topic, line: $('#line').checked }; picking = false; };
+$('#form').onsubmit = (e) => { e.preventDefault(); if (to === 'new' && !$('#nm').value.trim()) return err($('#nm'), 'Give the new topic a name'); if (to === 'old' && !topic) return err($('#q'), 'Choose a topic'); 
+  move(); if ($('#dlg').open) ui.close('dlg'); draw(); const n = moved.ids.length; setTimeout(() => { ($('#thread [data-go]') || $('#h')).focus(); ui.settle($('#thread')); }, 40);
+  ui.toast(`${many(n)} moved${$('#tell').checked ? `. ${n === 1 ? 'The writer is' : 'The writers are'} told in 5 minutes` : ''}`, { action: 'Undo', ms: 10000, onAction() { moved = null; view = 'here'; picking = true; draw(); } }); };
+small.addEventListener('change', () => { home(); draw(); });
+topics(); home(); if (st === 'moved' || st === 'other-topic') { panel(); move(); view = st === 'moved' ? 'here' : 'there'; } draw(); if (st === 'existing-topic' && small.matches) queueMicrotask(() => ui.open('dlg', $('#bm')));
+</script>
+</body>
+</html>

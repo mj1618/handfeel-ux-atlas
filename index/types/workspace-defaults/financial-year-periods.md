@@ -79,4 +79,5 @@ Months become rows, name and state left, button right. Quarters stay as headings
 
 - [School terms and holidays](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults/academic-year-terms.md): Terms stand on one line of the year. Drag an end or type the dates.
 - [Document numbering table](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults/numbering-table.md) in Numbering, currency and unit settings: One row per kind of document: prefix, next number, yearly restart, and the result.
+- Alternative to [Working year switcher](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/working-year.md) in Account and workspace switchers: Pick a year in the top bar and every page shows that year; closed years are locked.
 - Alternative to [Public holidays per office](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults/public-holidays.md): Choose a region and its days off are filled in. Untick those you work, add your own.

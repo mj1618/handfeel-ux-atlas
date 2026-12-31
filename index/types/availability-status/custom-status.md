@@ -3,7 +3,7 @@
 
 Pick an emoji, write a few words, and choose when they go away by themselves.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Chat and team tools where people know each other and work in different places.

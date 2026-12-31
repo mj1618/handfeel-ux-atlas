@@ -3,7 +3,7 @@
 
 Drag the points and handles of an outline. Each point is a corner, smooth or even.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The last ten percent of a logo, letter, icon or map area.
@@ -82,3 +82,4 @@ Same with a finger, with 44 px around each point. The kinds and the buttons stan
 - [Pen tool](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/pen-tool.md) in Pen and brush tools: Click for a corner, drag for a curve, and press the first point to close the outline.
 - [Curvature pen](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/curvature-pen.md) in Pen and brush tools: Click along the edge and the line bends by itself. There are no handles.
 - [Boolean operations](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing/boolean-operations.md): Select two shapes and press Unite, Subtract, Intersect, Exclude or Divide.
+- Alternative to [Picture to shapes (image trace)](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing/picture-to-shapes.md): Turn a photo or scan into shapes: set colours and detail, and compare it with the picture.

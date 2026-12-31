@@ -3,7 +3,7 @@
 
 It leads you through rest, two measurements a minute apart, for a week, and gives one average.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Confirming high blood pressure, checking a new medicine, and studies.
@@ -83,3 +83,4 @@ The step fills the first screen, the week stands below. Buttons run the full wid
 - [Blood pressure log with a keypad](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings/keypad-log.md): Tap upper, lower and pulse on large keys; the box jumps on, then your average updates.
 - [Reading from a connected monitor](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings/connected-monitor.md): Press Start on the monitor; the reading appears by itself and you only say if it is not yours.
 - [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md): Tell someone about a thing again when they can act on it.
+- Alternative to [Report for the doctor (print or PDF)](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings/report-for-the-doctor.md): Choose dates and parts; average, highest values and your questions stand on one or two sheets.

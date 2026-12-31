@@ -3,7 +3,7 @@
 
 Click a colour. Everything like it is selected, and a slider says how close it must be.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plain backgrounds, logos, flat drawings, scans and skies.
@@ -82,3 +82,5 @@ Tap, then drag left or right on the picture for the tolerance. The slider fills 
 - [Background remover](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/background-remover.md) in Image editors: One press cuts the product out. Brush what went wrong, then choose a new background.
 - [Select one thing in a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/select-one-thing-in-a-photo.md) in Image editors: Click a thing, scribble over it or name it. Its outline is found and only that part changes.
 - [Select similar with a tolerance](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools/select-similar.md): Click a shape, tick what counts and slide how different the others may be.
+- Alternative to [Picture to shapes (image trace)](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing/picture-to-shapes.md) in Shape editing: Turn a photo or scan into shapes: set colours and detail, and compare it with the picture.
+- Alternative to [Refine the edge of a selection](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools/refine-the-edge.md): Brush over hair and fur to find each strand, soften or move the edge, and check it on black or white.

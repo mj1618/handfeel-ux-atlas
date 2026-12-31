@@ -3,7 +3,7 @@
 
 Two to four fixed bundles side by side, each with its price and all that is in it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accountants, agencies, photographers, cleaners and gyms whose clients buy the same few things together
@@ -82,3 +82,4 @@ One package below the other, smallest first, with the whole list in each. The ta
 - [Services with prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages/services-with-prices.md): Each service with what is in it, what is not and its price; add some and see the total.
 - [Good, better, best packages](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/good-better-best.md) in Quotes and approvals by customers: Three versions side by side, extras to tick, and a total that follows.
 - Alternative to [Accountant website with prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites/accountant-website-with-prices.md) in Websites for lawyers, accountants and advisers: Say what you run, your sales and your staff; three monthly prices change at once and one fits.
+- Alternative to [Commission page with the queue in view](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages/commissions-with-a-queue.md): Four kinds of work with an example and a price, how many places are open, and the queue with each order in it.

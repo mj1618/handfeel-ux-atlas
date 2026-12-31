@@ -3,7 +3,7 @@
 
 A thin line between two groups, across or upright.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Rows in a list, two groups in a card, groups of buttons in a toolbar
@@ -76,3 +76,4 @@ Rows keep their inset line. Between large parts use the 8 px band. Upright lines
 - [One card with rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/list-in-one-card.md) in Cards and containers: Many items share one card, with a thin line between the rows.
 - [Card](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/card.md) in Cards and containers: A box with a border and padding around a few facts that belong together.
 - Alternative to [Divider with label](https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers/divider-with-label.md): A line with a word on it, such as "or", or the name of the next group.
+- Alternative to [Shaped section divider (wave, slant, torn paper)](https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers/shaped-edge.md): Two bands of a website meet in a wave, a slant or a torn edge, not in a straight line.

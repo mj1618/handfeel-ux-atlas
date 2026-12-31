@@ -3,7 +3,7 @@
 
 All slides in one grid with sections; choose several and move them together.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Decks of 15 slides or more, putting a talk together from older ones, and the last check of the order.
@@ -81,3 +81,4 @@ Two columns. Select turns on choosing several by tapping. The bar at the bottom 
 - [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md): Let people find, look at, sort out and get back the files of a team.
 - Alternative to [Slides with an owner and a status](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/slides-with-an-owner.md): Beside each slide stands who does it and whether it is to do, in progress or done.
 - Alternative to [Custom slide show (slides for one audience)](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/some-slides-for-one-audience.md): One deck, several named versions: each has its own choice of slides in its own order.
+- Alternative to [Pages panel with master pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting/pages-panel-with-masters.md) in Page layout and typesetting: All pages as small pictures. Change a base page once, and every page that uses it follows.

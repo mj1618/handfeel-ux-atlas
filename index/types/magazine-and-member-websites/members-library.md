@@ -3,7 +3,7 @@
 
 Everything members get is on show; some of it is free, the rest shows a first page and a lock.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/magazine-and-member-websites.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/magazine-and-member-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clubs, teachers and trade bodies that offer templates, guides, courses or recordings.

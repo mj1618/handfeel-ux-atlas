@@ -4,7 +4,7 @@
 Write a thought down fast and find it again.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: notes app, note taking, notebook, notes list, notes list and folders, sticky notes, note editor, note cards, tags sidebar, tag browser, checklist in a note, daily notes, journal, backlinks, quick note, scratchpad, memo, outliner, outline editor, nested notes, bullet notes, outline list, indented list editor, graph view, knowledge graph, linked notes, digital garden, notes side by side, handwritten notes, notebook paper, paper templates, page background.
+11 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: notes app, note taking, notebook, notes list, notes list and folders, sticky notes, note editor, note cards, tags sidebar, tag browser, checklist in a note, daily notes, journal, backlinks, quick note, scratchpad, memo, outliner, outline editor, nested notes, bullet notes, outline list, indented list editor, graph view, knowledge graph, linked notes, digital garden, notes side by side, handwritten notes, notebook paper, paper templates, page background, handwriting to text, handwriting recognition, convert handwriting, ink to text.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people think in points under points and move them around a lot: **Lines under lines** (`outliner`). A line moves with everything under it, and folds away when it is not needed.
 - If notes link to each other, and people want to see what belongs together: **Map of linked notes** (`map-of-linked-notes`). Lines show neighbours nobody would search for, and the notes that nothing leads to.
 - If people write by hand with a pen or a finger: **Paper for a handwritten page** (`choose-the-paper`). Lines, squares and staves guide the hand, and can be changed later under the writing.
+- If people write by hand and later need the words typed, to send or to search: **Handwriting to text** (`handwriting-to-text`). The page becomes text, the doubtful words are marked, and the original stays.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Daily notes with linked pages | Under today | None: today is open | By day, or a linked page | Medium: links are typed | Years of days | Good, pages in a drawer |
 | Lines under lines | Under the line you choose | One: Enter | Open a branch, or search | Medium: branches grow | Hundreds of lines in one tree | Bar for level and order |
 | One field to search and create | One flat list | Type the title, Enter | Type any word in it | None | Thousands of short ones | Works, needs typing |
+| Handwriting to text | It turns a written page | None: write, then convert | The typed words are searchable | Medium: doubtful words to check | One page at a time | Page on top, text below |
 | Map of linked notes | Beside the notes it links | Not its job: for reading | From neighbour to neighbour | High: only links make it | 20 to a few hundred | One note over the map |
 | Paper for a handwritten page | On the next page | None: write on the page | Page by page | Low: choose once | A notebook of pages | Papers in a sheet |
 
@@ -77,12 +79,17 @@ Every thought is a line, and any line can hold more lines. Fold them, or open on
 Type: notes with those words show up. If yours is not there, Enter makes it. Best for: Many small facts, kept by people who work from the keyboard: support, administration, development. Avoid when: People browse, or mostly use a phone. Nothing here can be found without typing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/search-or-create.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/search-or-create.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/search-or-create-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/search-or-create.html)
 
-### 9. Map of linked notes (`map-of-linked-notes`)
+### 9. Handwriting to text (`handwriting-to-text`)
+
+A handwritten page becomes typed text, beside it or in its place, with unsure words marked. Best for: Meeting notes, forms and lists written with a pen that have to be sent, searched or edited. Avoid when: The page is mostly drawings, or nobody will need the words again.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/handwriting-to-text.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/handwriting-to-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/handwriting-to-text-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/handwriting-to-text.html)
+
+### 10. Map of linked notes (`map-of-linked-notes`)
 
 Notes are points, links are lines. Press a point to read it, and open its neighbours beside it. Best for: Research, projects and a team’s knowledge, where notes mention each other all the time. Avoid when: Few notes have links. Then it is a cloud of loose points, and a list is better.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/map-of-linked-notes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/map-of-linked-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/map-of-linked-notes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/map-of-linked-notes.html)
 
-### 10. Paper for a handwritten page (`choose-the-paper`)
+### 11. Paper for a handwritten page (`choose-the-paper`)
 
 Press lined, squared, planner or music paper and it changes under your writing at once. Best for: Notes with a pen on a tablet: lessons, sketches, plans, music. Avoid when: Notes are typed. Text needs no lines.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/choose-the-paper.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/choose-the-paper.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/choose-the-paper-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/choose-the-paper.html)
@@ -102,9 +109,10 @@ Press lined, squared, planner or music paper and it changes under your writing a
 - A small editor with its own undo that goes back further than the note on the screen.
 - A map that shows every name at once, or none. Name the notes with most links first, the rest when people go closer
 - Moving or resizing handwriting when the paper changes. Only the paper changes
+- Replacing handwriting with typed text for good. Reading it is never perfect: keep the original and mark the words that are unsure
 
 ## Often used with it
 
-[Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Parts of an article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md), [Read later and saved things](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading.md), [Text snippets and quick notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.md), [Sorting notes into groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps.md), [Save from the web and other apps](https://mj1618.github.io/handfeel-ux-atlas/index/types/save-from-the-web.md), [Lesson notes and questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-notes-and-questions.md)
+[Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Scan clean-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/scan-clean-up.md), [Pen and brush tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md), [Parts of an article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md), [Read later and saved things](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading.md), [Text snippets and quick notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.md), [Sorting notes into groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps.md), [Save from the web and other apps](https://mj1618.github.io/handfeel-ux-atlas/index/types/save-from-the-web.md), [Lesson notes and questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-notes-and-questions.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=notes-apps. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.json

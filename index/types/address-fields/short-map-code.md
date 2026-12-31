@@ -3,7 +3,7 @@
 
 No street address? Type a short code and a town, and the map shows the exact square.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Deliveries, visits and emergencies in places without street names or house numbers
@@ -87,3 +87,4 @@ The map stands right under the field, then the steps, the button and the driverâ
 - [Use my location](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/use-my-location.md): Press one button and the address where you are is filled in. Or see the nearest stores.
 - [Location question](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/say-where-it-happened.md): Where did it happen? Answer with an address or postcode, a point on a map, or your own words.
 - [Address form](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/address-form.md): One field per part. The country decides which fields there are and what they are called.
+- Alternative to [Coordinates or three words](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/exact-place-in-numbers-or-words.md): Paste coordinates in any form, or three words. Check the place on the map, copy it in another form.

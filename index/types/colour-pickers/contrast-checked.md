@@ -3,7 +3,7 @@
 
 Says where text in or on your colour is hard to read, and fixes it in one press.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: One brand colour that the app then uses on invoices, emails, a shop or a booking page

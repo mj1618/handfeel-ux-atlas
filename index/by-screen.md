@@ -11,7 +11,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - sign-up (registration; register): extra-checks, first-run, team-members, multi-step-forms, form-validation, cards, switchers, identity-checks
 - account-recovery (Password reset and session timeout; auto sign-out): extra-checks, saving-changes, dialogs
 - sign-in-page-designs (login page design; centered login form): extra-checks, landing-page-designs
-- sign-in-walls (Sign in to continue and guest access; login wall): permissions, magazine-and-member-websites, dialogs
+- sign-in-walls (Sign in to continue and guest access; login wall): permissions, dialogs
 - bot-checks (CAPTCHA; reCAPTCHA): extra-checks, calls-to-action
 - sign-in-messages (Sign-in messages: link sent, expired, locked, failed; check your email): extra-checks, transactional-emails, seats-licences
 - app-authorisation (Allow an app to use your account (OAuth consent); authorise application): integrations, connect-and-verify, permissions, ai-permissions, extra-checks, connected-app-access, send-money
@@ -26,7 +26,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - error-pages (404 page; page not found): search-boxes, saving-changes, inline-messages, share-dialogs
 - search-results-pages (SERP; AI overview): launchers, search-boxes, table-filters, pagination, id-number-fields
 - policy-pages (terms and conditions; legal page): wayfinding, accordions, change-history, terms-consent, ai-settings, data-tables, footers
-- public-profile-pages (member page; creator page): navbars, tabs, avatars, card-grids, timelines, ratings, menus
+- public-profile-pages (member page; creator page): navbars, tabs, avatars, card-grids, timelines, ratings, stat-tiles, menus
 - shared-item-pages (Shared link and password; public share): extra-checks, share-dialogs
 - side-panels (inspector; property panel): toolbars, accordions, tabs, colour-pickers, number-fields, segmented-controls, trees-reordering, design-editors
 - map-search-pages (split view search; store locator): maps, table-filters, search-boxes, card-grids, comboboxes, drawers
@@ -112,7 +112,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - education-screen (LMS page; learning management system): course-home-pages, lesson-pages, quizzes, editable-grids, triage-queues, comments, file-viewers, status-trackers
 - forum-home-pages (discussion board; community page): message-threads, search-boxes
 - community-groups (group page; connections list): post-composers, avatars, first-run
-- call-recordings (recent calls; callback list): meeting-notes, media-players, search-boxes, transcription
+- call-recordings (recent calls; callback list): meeting-notes, media-players, search-boxes
 - meeting-controls (Waiting room, people, screen sharing and webinar controls; lobby): polls, meeting-notes, emoji-icon-pickers
 - add-friends (Finding and adding friends; friend requests): device-permission-prompts, message-threads
 - moderator-tools (Tools for a team of moderators; removal reasons): change-history, message-threads, triage-queues
@@ -144,14 +144,14 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - changelog-pages (what's new; release notes): product-tours, status-labels, tabs
 - media-library-pages (digital asset management; DAM): card-grids, table-filters, search-boxes, bulk-actions, saved-views, text-editors, share-dialogs, confirmations
 - content-screen (CMS page; content management system): text-editors, comments, versions-suggestions, page-builders, calendars, kanban, index-pages, media-library-pages
-- page-builders (website builder; page editor): saving-changes, text-editors, versions-suggestions, language-region-pickers, trees-reordering, data-tables, rule-builders
+- page-builders (website builder; page editor): saving-changes, text-editors, versions-suggestions, language-region-pickers, trees-reordering, data-tables, rule-builders, article-cards
 - article-parts (post header; featured image): text-styles, names-ids-in-text, images, comments, scroll-areas, notes-apps, share-dialogs
 - video-pages (watch page; player page): comments, search-boxes, polls
 - site-settings (Website settings and menus; menu management): trees-reordering, connect-and-verify, editable-grids
 - draft-previews (preview page; secret link): text-editors, versions-suggestions, segmented-controls, design-editors, colour-pickers, share-dialogs
 - course-home-pages (syllabus page; class page): quizzes, accordions, setup-checklists, calendars, stat-tiles, printed-documents, share-dialogs
 - live-stream-pages (livestream; webinar page): media-players, message-threads, polls
-- presentation-editors (slide editor; slides viewer): versions-suggestions, text-editors, share-dialogs
+- presentation-editors (slide editor; slides viewer): versions-suggestions, text-editors, drawing-tools, share-dialogs
 - code-reviews (pull request; change review): versions-suggestions, code-editors, comments, change-history
 - lesson-pages (course player; learning page): quizzes, tabs, comments, status-trackers, drawers
 - author-pages (writer page; contributor page): avatars, social-posts
@@ -160,15 +160,17 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - embeds (Embedded content and consent; two-click embed): social-posts, proof-sections, integrations
 - support-and-safety-pages (manuals and downloads; serial number lookup): help-blocks, post-composers, complaints-and-warranty
 - translations (Translated pages and texts; translate this): language-region-pickers, message-kinds
+- magazine-and-member-websites (online magazine site; membership website): article-cards, plan-pickers, locked-features, enquiry-forms
 - pull-requests (pull request list; merge box): table-filters, comments, status-trackers
-- music-libraries (album grid; song library): music-podcast-players, trees-reordering, bulk-actions, menus
+- music-libraries (album grid; song library): music-podcast-players, trees-reordering, bulk-actions, voice-input-fields, menus
 - save-from-the-web (bookmarklet; browser extension): saved-reading, comboboxes, share-dialogs
 - screenshot-tools (Screenshots and drawing on the; snipping tool): toolbars, image-editors
+- transcription (speech to text; transcript editor): media-players, voice-input-fields
 - code-package-pages (npm page; library page): code-blocks, security-vulnerabilities, tabs
 - journals (diary; journal): photo-libraries, text-editors, calendars
 - code-navigation (Find your way in code; source browser): code-history-and-branches, code-hints-and-errors, search-boxes, trees-reordering
 - design-system-sites (component docs; component library site): component-previews, design-tokens-and-styles, colour-pickers
-- page-layout-and-typesetting (desktop publishing; DTP): font-pickers, page-setup, rulers-and-guides, paragraph-formatting, printed-documents, export-presets, design-tokens-and-styles
+- page-layout-and-typesetting (desktop publishing; DTP): font-pickers, page-setup, rulers-and-guides, paragraph-formatting, printed-documents, export-presets, design-tokens-and-styles, trees-reordering
 - encyclopedia-pages (reference entry; species page): pan-and-zoom, library-catalogues, sync-presence
 - licence-and-certificate-checks (verify a document; license lookup): search-boxes, identity-checks, connect-and-verify, signature-requests, status-labels, imports-exports
 
@@ -270,7 +272,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 
 - people-directories (Staff directories and org charts; employee directory): list-and-detail, avatars, search-boxes, table-filters, stacked-lists, description-lists, trees-reordering, leave
 - pay-runs (payroll; payslip): time-tracking, leave, editable-grids, rosters, status-trackers, stat-tiles, tax-returns, confirmations
-- hiring (Hiring and performance reviews; applicant tracking): triage-queues, kanban, comments, multi-step-forms, stat-tiles, job-posting
+- hiring (Hiring and performance reviews; applicant tracking): triage-queues, kanban, comments, multi-step-forms, stat-tiles, job-posting, rosters
 - job-board-pages (careers page; open positions): list-and-detail, table-filters, stacked-lists, multi-step-forms, form-validation, ratings
 - hr-screen (HR dashboard; HR portal): leave, rosters, people-directories, approvals, time-tracking, attention-insights, setup-checklists, permissions
 - candidate-pages (Candidates and job offers; applicant profile): signature-requests, signature-fields, event-editors, comments

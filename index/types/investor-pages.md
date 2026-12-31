@@ -4,7 +4,7 @@
 See how a company is doing, from its share price and results to the full yearly report.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: investor relations page, IR page, investor page, annual report site, public annual report, year report, impact report, stock page, quote page, ticker page, share price page, stock detail page, instrument detail, financial calendar, results centre.
+8 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: investor relations page, IR page, investor page, annual report site, public annual report, year report, impact report, stock page, quote page, ticker page, share price page, stock detail page, instrument detail, financial calendar, results centre, fund page, ETF page, ETF fact sheet, fund factsheet, index fund page, KID.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the year needs explaining, or people read the letter and the risks: **Annual report in chapters** (`annual-report-chapters`). One chapter at a time is a length people finish.
 - If people follow a share and ask what the price did: **Stock page with chart first** (`stock-page-chart-first`). The chart answers first, and results are marked on it.
 - If people ask whether a share is expensive or healthy: **Stock page with key numbers first** (`stock-page-key-numbers`). Each number answers a question and is set beside similar companies.
+- If people choose a fund: a basket of many shares or bonds: **Fund fact sheet** (`fund-fact-sheet`). Cost, risk and what is in it decide here, not the profit of one company.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Financial calendar | The next date | Shareholders planning ahead | Seconds | Low: a list of dates | Low | Very good |
 | Stock page with key numbers first | Six questions with answers | People choosing a share | Two minutes | Needs data on peers | Simple or very high | Good, tables scroll |
 | Report archive by year | Years and their files | Analysts, journalists, students | A minute | Low: add files | High, in the files | Good, long list |
+| Fund fact sheet | Cost, risk and result | People choosing a fund | Two minutes | Monthly: holdings and results | High, on one page | Good, one column |
 
 ## Options
 
@@ -66,6 +68,11 @@ Six questions, such as “Is it expensive?”, each with a number and a scale; a
 A row for each year with the same four files; tick several, or search inside all reports. Best for: Listed companies, councils, charities and associations with five or more years of reports. Avoid when: There are fewer than three years: a short list on the investor page is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages/report-archive-by-year.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/investor-pages/previews/report-archive-by-year.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/investor-pages/previews/report-archive-by-year-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/investor-pages/report-archive-by-year.html)
 
+### 8. Fund fact sheet (`fund-fact-sheet`)
+
+One page on one fund: yearly cost, risk from 1 to 7, results against its index, holdings and countries. Best for: Fund companies, banks and brokers that show an index fund, a managed fund or a pension fund. Avoid when: It is one company: a fund has no profit or boss to judge, and a share has no holdings.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages/fund-fact-sheet.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/investor-pages/previews/fund-fact-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/investor-pages/previews/fund-fact-sheet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/investor-pages/fund-fact-sheet.html)
+
 ## Pitfalls
 
 - Only a list of PDF files. Most private investors never open one, so say the result in words and figures on the page.
@@ -78,6 +85,8 @@ A row for each year with the same four files; tick several, or search inside all
 - A chart that needs a mouse. Drag, tap and arrow keys must all read a value.
 - Saying whether to buy. Show how the share compares and leave the choice to the reader.
 - Leaving empty years blank. Write that something was not measured.
+- A fund’s result without what it follows. Plus 13% says nothing when the index made 15%.
+- Yearly cost only as a percentage. Say what it takes from $10,000.
 
 ## Often used with it
 

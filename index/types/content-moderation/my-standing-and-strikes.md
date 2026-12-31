@@ -80,6 +80,7 @@ One column: heading, scale with names only, what you can do now, the strikes, th
 - email: One mail for each new strike, with the link to this page. See [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md): Tell one person by email what happened to their thing, and let them act or stop worrying.
 - voice: “When can I post again?” gives the day.
 - watch: Only the day on which a limit ends.
+- Equivalent to [Official warning that counts (strikes)](https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools/official-warning-that-counts.md) in Tools for a team of moderators: Name the rule and send a private warning. A bar of three shows how many count and until when.
 
 ## Also consider
 

@@ -3,7 +3,7 @@
 
 A button opens the app used last. Its arrow lists the other apps.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Files that several apps can edit, such as spreadsheets, documents, pictures and code
@@ -74,3 +74,4 @@ Button as wide as the file’s card. The menu comes up from below.
 - [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md): Let people see what they can do with something, and do it.
 - [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md): Let someone look closely at a picture, document or recording without downloading it.
 - Alternative to [App or browser choice](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages/app-or-browser-choice.md): Two large cards ask where to open it. A tick remembers the answer.
+- Alternative to [Default app for each kind of link or file](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages/default-app-by-kind.md): A list of kinds, such as email address, map and PDF, each with the app that opens it.

@@ -3,7 +3,7 @@
 
 Turn the printed pages, jump with the strip of all pages, and press a story to read it as text.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/magazine-and-member-websites.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/magazine-and-member-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Newspapers, magazines, catalogues and club papers that are printed anyway and laid out with care

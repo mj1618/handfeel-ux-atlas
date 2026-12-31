@@ -3,7 +3,7 @@
 
 The film with its music and cuts is finished. Fill the numbered places with your photos.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, clubs and families who have photos and want a short film without editing.

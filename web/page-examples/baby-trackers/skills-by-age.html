@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milestones by age</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option */
+.bb { --feed: var(--c2); --sleep: var(--c3); --nappy: var(--c6); width: min(var(--w, 1040px), calc(100% - 64px)); margin: 0 auto; padding: 32px 0 48px; display: grid; gap: 24px; align-content: start; }
+.bb h1, .bb h2, .bb p { margin: 0; } .bb h1 { font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+.bb .top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .bb .top > div { flex: 1; min-width: 0; }
+.kind { display: inline-grid; place-content: center; width: 40px; height: 40px; border-radius: 50%; flex: none; color: var(--k); background: color-mix(in oklab, var(--k) 16%, var(--surface)); } .kind svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.k-feed { --k: var(--feed); } .k-sleep { --k: var(--sleep); } .k-nappy { --k: var(--nappy); }
+.note { font-size: 13px; color: var(--text-muted); }
+@media (max-width: 640px) { .bb { width: calc(100% - 32px); padding: 16px 0 32px; gap: 16px; } .bb h1 { font-size: 24px; } }
+/* this screen */
+.bb { --w: 1120px; gap: 20px; }
+.bb .top > .ui-segment { flex: none; } .ages > button { height: 44px; padding: 0 16px; font-size: 15px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
+.grp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; } .grp + .grp { margin-top: 24px; } .grp h2 { grid-column: 1 / -1; font-size: 16px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.sk { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 8px 14px; padding: 14px 0; border-bottom: 1px solid var(--line); align-content: start; }
+.sk > button { grid-row: span 2; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: none; cursor: zoom-in; align-self: start; } .pic { display: block; width: 100%; height: auto; border-radius: 12px; background: color-mix(in oklab, var(--c4) 12%, var(--surface)); }
+.sk p { font-size: 15px; line-height: 20px; text-wrap: pretty; } .sk .ui-segment { justify-self: start; align-self: end; } .sk .ui-segment > button { height: 36px; padding: 0 11px; white-space: nowrap; }
+:is(.sk, #big) .ui-segment > [data-value="not"][aria-pressed="true"] { color: var(--text); background: color-mix(in oklab, var(--warn) 26%, var(--surface)); }
+.side { position: sticky; top: 24px; display: grid; gap: 16px; } .side .n { font-size: 24px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .side .ui-progress { width: 100%; }
+.doc { display: grid; gap: 10px; padding: 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); } .doc.is-now { background: color-mix(in oklab, var(--warn) 10%, var(--surface)); border-color: color-mix(in oklab, var(--warn) 45%, var(--surface)); } .doc h2 { font-size: 16px; } .doc p { text-wrap: pretty; } .doc .ui-btn { justify-self: start; }
+.early { display: flex; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); } .early .ui-icon { flex: none; }
+/* drawings */
+.pic { --skin: color-mix(in oklab, var(--c2) 24%, var(--surface)); --suit: color-mix(in oklab, var(--c3) 30%, var(--surface)); --toy: var(--c1); --adult: color-mix(in oklab, var(--c2) 42%, var(--surface)); }
+.pic :is(.s, .k, .o, .t) { stroke: var(--text); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .pic .s { fill: var(--skin); } .pic .k { fill: var(--suit); } .pic .o { fill: none; } .pic .t { fill: var(--toy); } .pic .g { fill: var(--adult); stroke: var(--text); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .pic .e { fill: var(--text); } .pic .c { fill: var(--c2); opacity: .45; } .pic .w { fill: none; stroke: var(--toy); stroke-width: 2.200; stroke-linecap: round; } .pic .l { stroke: var(--line-field); stroke-width: 1.500; stroke-linecap: round; fill: none; }
+#big .pic { max-width: 420px; margin: 0 auto; } #big p { font-size: 18px; line-height: 26px; } #big .ui-segment { display: flex; } #big .ui-segment > button { flex: 1; height: 48px; font-size: 16px; }
+.rows { margin: 0; padding: 0; list-style: none; } .rows li { padding: 8px 0; border-top: 1px solid var(--line); } #sumb h3 { margin: 0 0 4px; font-size: 15px; }
+@media (max-width: 1020px) { .grp { grid-template-columns: minmax(0, 1fr); } .two { gap: 28px; grid-template-columns: minmax(0, 1fr) 260px; } }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } .side { position: static; } .bb .top > div:first-child { flex: 1 1 100%; } .bb .top > .ages { display: flex; flex: 1 1 100%; } .ages > button { flex: 1; padding: 0 4px; } .sk .ui-segment > button { height: 44px; padding: 0 clamp(6px, 2.4vw, 12px); } .sk { grid-template-columns: 92px minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="bb">
+  <div class="top"><div><h1>What Theo can do</h1><p class="ui-muted">5 months old. Most children can do these things by the age on the list.</p></div><div class="ui-segment ages" id="ages" role="group" aria-label="List for"></div></div>
+  <div class="early" id="early" hidden><i data-ui-icon="calendar"></i><p>This list is for 20 January, when Theo is 6 months. “Not yet” is fine today.</p></div>
+  <div class="two"><div id="list"></div><aside class="side" id="side" aria-label="Where you are"></aside></div>
+  <p class="note">Skills shortened from the milestone lists of the CDC for 2, 4 and 6 months. They do not replace a check by a doctor. Example data, not medical advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="big" aria-labelledby="big-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="big-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="bigb"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="sum" aria-labelledby="sum-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sum-t">For Theo’s doctor</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack ui-stack--lg" id="sumb"></div><div class="ui-dialog__foot"><button class="ui-btn" id="copy">Copy text</button><button class="ui-btn ui-btn--primary" id="print">Print</button></div></dialog>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+/* ---- drawings, 104 by 78: a head, a hand, a body on the floor, put together for each skill ---- */
+const mouths = { smile: '<path class="o" d="M-6 6q6 6 12 0"/>', laugh: '<path class="e" d="M-7 5h14q-1 9-7 9t-7-9z"/>', o: '<circle class="e" cy="8" r="2.800"/>', open: '<ellipse class="e" cy="8" rx="4.500" ry="5"/>', shut: '<path class="o" d="M-5 8h10"/>', tongue: '<path class="o" d="M-6 6h12"/><path class="t" style="fill:var(--c5)" d="M-3.500 6.500h7v4a3.500 3.500 0 0 1-7 0z"/>', none: '' };
+const head = (x, y, { r = 20, m = 'smile', dx = 0, dy = 0, shut = 0, c = 's' } = {}) => { const k = r / 20; return `<g transform="translate(${x} ${y}) scale(${k})"><circle class="${c}" cx="-20" cy="2" r="4"/><circle class="${c}" cx="20" cy="2" r="4"/><circle class="${c}" r="20"/><path class="o" d="M-3-20q1-6 7-5M1-20q-3-4-7-3"/><g transform="translate(${dx} ${dy})">${shut ? '<path class="o" d="M-10-2q3 3 6 0M4-2q3 3 6 0"/>' : '<circle class="e" cx="-7" cy="-2" r="2.200"/><circle class="e" cx="7" cy="-2" r="2.200"/>'}<circle class="c" cx="-12" cy="6" r="3"/><circle class="c" cx="12" cy="6" r="3"/>${mouths[m]}</g></g>`; };
+const hand = (x, y, a = 0, open = 0, c = 's') => `<g transform="translate(${x} ${y}) rotate(${a})"><path class="${c}" d="${open ? 'M-5 14V2l-5-6a2.200 2.200 0 0 1 3.500-2.500L-3-3v-9a2 2 0 0 1 4 0v-1a2 2 0 0 1 4 0v3a2 2 0 0 1 4 0V6q0 5-4 8z' : 'M-6 15V5q-3-3-2-7 2-7 9-7t8 7q0 5-3 8v9z'}"/>${open ? '' : '<path class="o" d="M-4-1q4 3 7 0"/>'}</g>`;
+const waves = (x, y, f = 1) => [6, 11, 16].map((r) => `<path class="w" d="M${x + f * r} ${y - r * .7}q${f * r * .5} ${r * .7} 0 ${r * 1.4}"/>`).join('');
+const rattle = (x, y, a = 0) => `<g transform="translate(${x} ${y}) rotate(${a})"><path class="o" d="M0 0v18" style="stroke-width:3.500"/><circle class="t" cy="-7" r="8"/><circle cx="-2.500" cy="-9" r="2" fill="var(--surface)"/></g>`;
+const floor = '<path class="l" d="M8 66h88"/>', body = (x, y) => `<path class="k" d="M${x - 15} ${y + 34}q-2-26 15-26t15 26z"/>`;
+const lying = (arm, hy) => `${floor}<path class="k" d="M44 65q-2-17 16-19 26-2 32 12 1 7-6 7z"/><path class="s" d="M82 58q12-3 12 4t-12 3z"/><path class="s" d="${arm}"/>${head(34, hy, { r: 15 })}`;
+const P = {
+  smile: () => head(52, 42, { r: 26 }), laugh: () => head(52, 42, { r: 26, m: 'laugh' }) + '<path class="w" d="M14 24l5 4M12 40h6M90 24l-5 4M92 40h-6"/>', calm: () => head(52, 44, { r: 24, m: 'smile', shut: 1 }) + hand(82, 52, -60, 0, 'g'),
+  attention: () => head(36, 44, { r: 22, dx: 5, m: 'open' }) + waves(62, 46) + '<path class="g" d="M104 12q-14 6-14 28t14 30z"/>', faces: () => head(32, 46, { r: 18, dx: 5 }) + head(76, 38, { r: 24, dx: -5, c: 'g' }),
+  coo: () => head(42, 42, { r: 25, m: 'o' }) + waves(68, 48), noisy: () => head(42, 42, { r: 25, m: 'open' }) + waves(68, 48), reply: () => head(28, 48, { r: 18, m: 'open', dx: 4 }) + head(78, 42, { r: 22, m: 'laugh', dx: -4, c: 'g' }) + '<path class="w" d="M44 22q8-8 16 0M50 30q4-3 7 0"/>',
+  turn: () => head(38, 42, { r: 25, dx: 9 }) + `<g transform="translate(82 40) scale(-1 1)">${waves(0, 0)}</g>` + '<path class="t" d="M86 34h6v12h-6zM92 34l8-7v26l-8-7z"/>',
+  bottle: () => head(36, 42, { r: 25, m: 'open', dx: 4 }) + '<g transform="translate(70 50) rotate(-80)"><path class="t" style="fill:var(--surface)" d="M-7-2h14v26h-14z"/><path class="t" d="M-7 8h14v16h-14z"/><path class="g" d="M-4-2q0-9 4-10 4 1 4 10z"/></g>',
+  hands: () => head(52, 30, { r: 20, dy: 5, m: 'none' }) + hand(38, 60, -8, 1) + hand(68, 60, 8, 1), steady: () => body(52, 38) + head(52, 30, { r: 19 }) + '<path class="g" d="M0 58q22-8 38 0l-2 9q-16-4-36 6zM104 58q-22-8-38 0l2 9q16-4 36 6z"/>',
+  hold: () => rattle(54, 26, 16) + '<path class="k" d="M18 78l22-26 14 10-18 20z"/>' + hand(50, 46, 38), swing: () => `<path class="o" d="M70 0v18"/>${`<path class="t" d="M70 18l4 7 8 1-6 5 2 8-8-4-8 4 2-8-6-5 8-1z"/>`}<path class="s" d="M42 62L58 44l6 5-14 18z"/>${head(30, 52, { r: 18, dx: 5, dy: -4 })}<path class="w" d="M84 42q-4 8-12 11"/>`,
+  tomouth: () => head(52, 38, { r: 25, m: 'none' }) + hand(54, 60, -4), elbows: () => lying('M42 52q-6 4-6 10h16q3-8-4-12z', 34), headup: () => lying('M46 56q-10 0-14 6l4 4h14z', 42), straight: () => lying('M46 44l-8 21h9l9-17z', 26),
+  mirror: () => '<ellipse class="t" style="fill:var(--surface);stroke-width:4;stroke:var(--toy)" cx="74" cy="38" rx="22" ry="30"/>' + head(74, 40, { r: 14, dx: -3 }) + head(24, 44, { r: 18, dx: 5 }), known: () => head(26, 34, { r: 17, c: 'g' }) + head(78, 34, { r: 17, c: 'g' }) + head(52, 54, { r: 15 }), raspberry: () => head(46, 40, { r: 26, m: 'tongue' }) + '<path class="w" d="M66 62l6 3M72 54l7 1M58 68l3 5"/>', squeal: () => head(52, 42, { r: 24, m: 'laugh' }) + waves(76, 42) + waves(28, 42, -1),
+  toymouth: () => head(50, 36, { r: 25, m: 'none' }) + rattle(54, 56, -6) + hand(56, 72, 0), reach: () => '<path class="k" d="M0 66q16-24 34-20l6 10q-14 4-20 22z"/>' + hand(44, 44, 72, 1) + rattle(82, 40, 10), nofood: () => head(36, 40, { r: 25, m: 'shut', dx: -4 }) + '<path class="t" style="fill:var(--surface)" d="M66 44q10-8 16 0l20-8 2 4-20 9q-10 6-18-5z"/>',
+  roll: () => `${floor}<path class="k" d="M44 64q-2-18 18-18 24 0 28 18z"/>${head(32, 50, { r: 15, dy: -4 })}<path class="w" d="M34 24q22-18 42 2M78 14l-1 13-12-3"/>`, sit: () => `${floor}<path class="k" d="M40 64q0-28 14-30 16 2 18 24 16-4 20 4l-2 4H42z"/><path class="s" d="M46 42q-12 8-14 23h9q2-12 11-15z"/>${head(54, 24, { r: 16 })}`,
+  loud: () => head(38, 42, { r: 24, m: 'o' }) + '<path class="t" d="M80 26l5 9 10-3-4 10 8 7-11 2-1 10-8-7-9 5 2-10-8-6 10-3z"/>', watch: () => head(36, 44, { r: 22, dx: 8, dy: -3 }) + '<path class="g" d="M84 78V46q-8-4-8-14a11 11 0 0 1 22 0q0 10-8 14v32z"/><path class="w" d="M64 18h8M62 26h7"/>', toy: () => head(34, 44, { r: 22, dx: 7 }) + rattle(80, 38, 14), limbs: () => `<path class="s" d="M40 40L20 26l5-7 21 12zM64 40l20-14-5-7-21 12zM42 60L28 74h12l9-10zM62 60l14 14H64l-9-10z"/><path class="k" d="M38 34h28q4 18-2 30H40q-6-12-2-30z"/>${head(52, 22, { r: 14 })}`, openhand: () => `<g transform="translate(52 44) scale(2)">${hand(0, 0, 0, 1)}</g>` };
+const pic = (k) => `<svg class="pic" viewBox="0 0 104 78" aria-hidden="true">${P[k]()}</svg>`;
+/* ---- the lists ---- */
+const LISTS = {
+  2: [['With people', ['calm', 'Calms down when you talk to him or pick him up'], ['faces', 'Looks at your face'], ['smile', 'Smiles when you smile at him'], ['known', 'Seems happy when you come to him']], ['Sounds', ['noisy', 'Makes sounds other than crying'], ['loud', 'Reacts to loud sounds']], ['Learning', ['watch', 'Follows you with his eyes as you move'], ['toy', 'Looks at a toy for several seconds']], ['Moving', ['headup', 'Holds his head up on his tummy'], ['limbs', 'Moves both arms and both legs'], ['openhand', 'Opens his hands for a moment']]],
+  4: [['With people', ['smile', 'Smiles by himself to get your attention'], ['laugh', 'Chuckles when you try to make him laugh'], ['attention', 'Looks, moves or makes sounds to keep your attention']], ['Sounds', ['coo', 'Makes sounds like “oooo” and “aahh”'], ['reply', 'Makes sounds back when you talk to him'], ['turn', 'Turns his head towards your voice']], ['Learning', ['bottle', 'Opens his mouth for breast or bottle when hungry'], ['hands', 'Looks at his hands with interest']], ['Moving', ['steady', 'Holds his head steady when you hold him'], ['hold', 'Holds a toy that you put in his hand'], ['swing', 'Swings his arm at toys'], ['tomouth', 'Brings his hands to his mouth'], ['elbows', 'Pushes up onto his elbows on his tummy']]],
+  6: [['With people', ['known', 'Knows the people he sees often'], ['mirror', 'Likes to look at himself in a mirror'], ['laugh', 'Laughs']], ['Sounds', ['reply', 'Takes turns making sounds with you'], ['raspberry', 'Sticks his tongue out and blows'], ['squeal', 'Squeals']], ['Learning', ['toymouth', 'Puts things in his mouth to explore them'], ['reach', 'Reaches for a toy he wants'], ['nofood', 'Closes his lips when he has had enough']], ['Moving', ['roll', 'Rolls from his tummy to his back'], ['straight', 'Pushes up with straight arms on his tummy'], ['sit', 'Leans on his hands when he sits']]] };
+const items = (a) => LISTS[a].flatMap((g) => g.slice(1)), WORD = { yes: 'Yes', sure: 'Not sure', not: 'Not yet' };
+let age = 4, ans = { 2: {}, 4: {}, 6: {} }, shown = '';
+const seg = (k) => `<div class="ui-segment" role="group" aria-label="${items(age).find((i) => i[0] === k)[1]}" data-k="${k}">${Object.entries(WORD).map(([v, w]) => `<button type="button" data-value="${v}" aria-pressed="${ans[age][k] === v}">${w}</button>`).join('')}</div>`;
+const tally = (a = age) => { const v = Object.values(ans[a]); return { yes: v.filter((x) => x === 'yes').length, sure: v.filter((x) => x === 'sure').length, not: v.filter((x) => x === 'not').length, n: v.length, all: items(a).length }; };
+function side() {
+  const t = tally(), early = age === 6, ask = !early && (t.not || t.sure), parts = [t.yes && `${t.yes} yes`, t.sure && `${t.sure} not sure`, t.not && `${t.not} not yet`].filter(Boolean).join(', ');
+  $('#side').innerHTML = `<div class="ui-stack ui-stack--sm"><p class="n">${t.n === t.all ? 'All answered' : `${t.n} of ${t.all}`}</p><progress class="ui-progress" max="${t.all}" value="${t.n}" aria-label="Answered"></progress><p class="ui-muted">${parts || 'Answer what you have seen. The rest can wait.'}</p></div>
+    <section class="doc ${ask ? 'is-now' : ''}"><h2>${ask ? 'Talk to Theo’s doctor' : 'When to talk to a doctor'}</h2><p>${ask ? `${[t.not && 'Something he does not do yet', t.sure && 'something you are not sure about'].filter(Boolean).join(', or ').replace(/^s/, 'S')}, is worth a call. Do not wait for the next visit, and ask about a developmental check.` : 'When something worries you, or when Theo no longer does something he could do. You need no reason from this list.'}</p>${t.n ? `<button class="ui-btn ${ask ? 'ui-btn--primary' : ''}" type="button" id="make">Summary for the doctor</button>` : ''}</section>`;
+}
+function draw() {
+  $('#ages').innerHTML = [2, 4, 6].map((a) => `<button type="button" data-value="${a}" aria-pressed="${a === age}">${a} months</button>`).join(''); $('#early').hidden = age !== 6;
+  $('#list').innerHTML = LISTS[age].map(([g, ...l]) => `<section class="grp"><h2>${g}</h2>${l.map(([k, t]) => `<div class="sk"><button type="button" data-big="${k}" aria-label="Larger picture: ${t}">${pic(k)}</button><p>${t}</p>${seg(k)}</div>`).join('')}</section>`).join(''); side();
+}
+$('#ages').addEventListener('ui:change', (e) => { age = +e.detail.value; draw(); $(`#ages [data-value="${age}"]`).focus(); });
+function answer(e) { const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return; ans[age][k] = e.detail.value; side(); $$(`[data-k="${k}"] button`).forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === e.detail.value)); const t = tally(); ui.say(`${WORD[e.detail.value]}. ${t.n} of ${t.all}${e.detail.value === 'not' && age !== 6 ? '. Talk to Theo’s doctor about it' : ''}`); }
+$('#list').addEventListener('ui:change', answer); $('#big').addEventListener('ui:change', answer);
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-big]'); if (b) big(b.dataset.big); });
+function big(k) { $('#big-t').textContent = `By ${age} months`; $('#bigb').innerHTML = `${pic(k)}<p>${items(age).find((i) => i[0] === k)[1]}</p>${seg(k)}`; ui.open('big'); }
+const by = (v) => items(age).filter(([k]) => ans[age][k] === v).map((i) => i[1]);
+function sum() { const t = tally(), sec = (v, h) => by(v).length ? `<div><h3>${h}</h3><ul class="rows">${by(v).map((x) => `<li>${x}</li>`).join('')}</ul></div>` : '';
+  $('#sumb').innerHTML = `<p class="ui-muted" style="margin:0">Theo, born 20 July 2026. List for ${age} months, answered 28 December 2026.</p>${sec('not', 'Not yet')}${sec('sure', 'Not sure')}<p style="margin:0"><b>Yes:</b> ${t.yes} of ${t.all}${t.all - t.n ? `. Not answered: ${t.all - t.n}` : ''}</p><div class="ui-field"><label class="ui-label" for="ask">What I want to ask</label><textarea class="ui-textarea" id="ask"></textarea></div>`; ui.open('sum'); }
+$('#side').addEventListener('click', (e) => { if (e.target.closest('#make')) sum(); });
+$('#copy').onclick = () => { navigator.clipboard?.writeText(`Theo, list for ${age} months. Not yet: ${by('not').join('; ') || 'none'}. Not sure: ${by('sure').join('; ') || 'none'}. Yes: ${tally().yes} of ${tally().all}. ${$('#ask').value}`).catch(() => {}); ui.toast('Copied'); }; $('#print').onclick = () => ui.toast('The printer window opens here');
+const fill = (a, not = [], sure = [], open = []) => { ans[a] = Object.fromEntries(items(a).filter(([k]) => !open.includes(k)).map(([k]) => [k, not.includes(k) ? 'not' : sure.includes(k) ? 'sure' : 'yes'])); };
+document.addEventListener('ui:state', () => { const s = ui.state; $$('dialog[open]').forEach((d) => d.close()); age = 4; ans = { 2: {}, 4: {}, 6: {} }; if (s !== 'nothing-answered') { fill(2); if (s === 'all-yes') fill(4); else fill(4, ['turn'], ['swing'], ['tomouth', 'elbows']); } if (s === 'next-age') { age = 6; ans[6] = { laugh: 'yes', known: 'yes', roll: 'not' }; } draw(); if (s === 'summary') setTimeout(sum); if (s === 'larger-picture') setTimeout(() => big('elbows')); });
+</script>
+</body>
+</html>

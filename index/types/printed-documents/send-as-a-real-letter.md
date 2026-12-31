@@ -3,7 +3,7 @@
 
 Drop in a PDF, see it in the envelope, choose postage, and it is printed and posted for you.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reminders, contracts, notices and statements for people who do not read email, or where paper is asked for.
@@ -82,3 +82,4 @@ The first page, then the choices below it. Send with its price stays at the bott
 
 - [Invoice PDF](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/invoice-pdf.md): Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
 - [Batch print](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/batch-print.md): Tick orders and documents, see every page in the order it leaves the printer, then print all at once.
+- Alternative to [Letterhead](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/letterhead.md): A frame for any letter: sender, address in the window of the envelope, a lighter second page.

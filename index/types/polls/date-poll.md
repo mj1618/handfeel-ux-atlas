@@ -3,7 +3,7 @@
 
 Each time is a row: say yes, if needed or no. The time that suits most is marked.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Finding a time for 3 to 20 people from different companies, with three to ten times to offer.

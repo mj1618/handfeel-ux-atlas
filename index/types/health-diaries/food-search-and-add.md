@@ -3,7 +3,7 @@
 
 Search, scan or pick recent foods; plus takes the usual amount, and several go in at once.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any food diary, recipe tool, canteen or hospital meal order with a large list of foods.

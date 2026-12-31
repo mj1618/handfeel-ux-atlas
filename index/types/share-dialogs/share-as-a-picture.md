@@ -3,7 +3,7 @@
 
 Mark words or press a figure. It becomes a picture in the right shape for a post.
 
-One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
+One of 21 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Articles, reviews, results and yearly reports that people want to post or put into a chat.

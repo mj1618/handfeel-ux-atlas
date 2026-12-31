@@ -3,7 +3,7 @@
 
 Paste a password or note and get a link that shows it once. Then the text is gone.
 
-One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
+One of 21 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sending a password, a door code or a private note to somebody without a shared password manager.
@@ -89,3 +89,4 @@ The same in one column. Copy link also offers the share sheet of the phone.
 - [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/link-with-limits.md): One link with an end date and a password. See how often it was opened, or turn it off.
 - [Password on the file itself](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/lock-the-file-itself.md): Lock a copy of the document. It asks for the password wherever it is opened.
 - [Password managers and vaults](https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults.md): Keep passwords and keys safe, and get the right one to a person or a program in seconds.
+- Alternative to [Gift link to a paid article](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/give-a-paid-article.md): A subscriber opens one paid article for a friend, and sees how many gifts are left this month.

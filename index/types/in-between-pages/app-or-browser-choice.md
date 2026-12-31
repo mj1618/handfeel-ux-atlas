@@ -3,7 +3,7 @@
 
 Two large cards ask where to open it. A tick remembers the answer.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products whose app and browser version are both good, on computers shared by people with different habits
@@ -67,3 +67,4 @@ The cards stand below each other, picture on the left. On a phone “this comput
 
 - [Open in app page](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages/open-in-app-page.md): The app opens by itself, and a button lets you go on in the browser.
 - [Open with menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages/open-with-menu.md): A button opens the app used last. Its arrow lists the other apps.
+- Alternative to [Default app for each kind of link or file](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages/default-app-by-kind.md): A list of kinds, such as email address, map and PDF, each with the app that opens it.

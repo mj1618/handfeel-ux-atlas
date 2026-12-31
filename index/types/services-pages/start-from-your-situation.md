@@ -3,7 +3,7 @@
 
 Press a sentence such as “I am hiring my first person” and see only what you need, in order.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accountants, lawyers, clinics, funeral homes and councils: clients who do not know the terms

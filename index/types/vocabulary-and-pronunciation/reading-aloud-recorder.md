@@ -77,4 +77,4 @@ Start and I am done stick to the bottom. Marks open a sheet.
 
 - [Speak and get scored, with coloured words](https://mj1618.github.io/handfeel-ux-atlas/index/types/vocabulary-and-pronunciation/speak-and-get-scored.md): Say a sentence; each word turns green, amber or red, with one tip for the worst.
 - [Results chart by subject and over time](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports/results-over-time.md) in School and class reports: A bar per subject against the class. Press one for the line of all its tests.
-- [Transcription](https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md): Turn a recording into text with the right words and the right names.
+- [Transcription](https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md): Turn a recording or a picture of a page into text with the right words and names.

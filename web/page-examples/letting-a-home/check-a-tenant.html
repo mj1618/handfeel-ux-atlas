@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tenant check report</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul { padding: 0; list-style: none; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); }
+.top { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; justify-content: space-between; } .top h1 { font-size: 34px; font-weight: 600; letter-spacing: -.025em; line-height: 1.15; margin-top: 4px; text-wrap: balance; } .top > div:first-child { flex: 1 1 420px; min-width: 0; font-size: 16px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.hd { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line-press); } .hd h2 { font-size: 16px; font-weight: 600; }
+.c { border-bottom: 1px solid var(--line); } .c .row { display: grid; grid-template-columns: 20px minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1.1fr) 128px; gap: 4px 16px; align-items: center; width: 100%; min-height: 64px; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 15px; line-height: 1.4; text-align: left; cursor: pointer; } .c .row:hover { background: var(--wash-1); } .c .row > .ui-icon { color: var(--text-muted); transition: transform var(--dur-1); } .c .row[aria-expanded=true] > .ui-icon { transform: rotate(90deg); } .c .nm { font-weight: 600; } .c .ru { color: var(--text-muted); font-size: 14px; }
+.v { display: inline-flex; gap: 6px; align-items: center; } .v--look { font-weight: 600; color: var(--warn); } .v--ok { color: var(--text-muted); }
+.in { padding: 2px 0 20px 36px; max-width: 640px; display: grid; gap: 12px; font-size: 15px; line-height: 1.5; } .in .ui-dl { max-width: 460px; }
+.done { display: grid; gap: var(--sp-5); max-width: 600px; } .done h1 { font-size: 30px; letter-spacing: -.02em; font-weight: 600; line-height: 1.2; }
+.rules { display: grid; gap: 14px; } .rules .ui-field { display: grid; grid-template-columns: minmax(0, 1fr) 140px; align-items: center; gap: 12px; } .rules .ui-label { margin: 0; }
+.let { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px 22px; font-size: 14px; line-height: 1.55; display: grid; gap: 10px; background: var(--surface); }
+@media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } .top h1 { font-size: 26px; } .acts { width: 100%; } .acts .ui-btn { flex: 1 1 auto; } .c .row { grid-template-columns: 20px minmax(0, 1fr) auto; } .c .fo, .c .ru { grid-column: 2 / -1; } .c .ve { grid-row: 1; grid-column: 3; } .in { padding-left: 36px; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<dialog class="ui-dialog" id="rules"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Your rules for 401 Kestrel Court</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form method="dialog" id="rf"><div class="ui-dialog__body rules"><p>They hold for everybody who applies for this home, so change them before you compare people.</p>
+    <div class="ui-field"><label class="ui-label" for="r-share">Rent takes at most</label><div class="ui-control"><input class="ui-input ui-input--num" id="r-share" inputmode="numeric"><span class="ui-control__affix">% of income</span></div></div>
+    <div class="ui-field"><label class="ui-label" for="r-score">Credit score of at least</label><div class="ui-control"><input class="ui-input ui-input--num" id="r-score" inputmode="numeric"></div></div>
+    <div class="ui-field"><label class="ui-label" for="r-debt">Open debts of at most</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="r-debt" inputmode="numeric"></div></div>
+    <div class="ui-field"><label class="ui-label" for="r-years">Look for evictions in the last</label><div class="ui-control"><input class="ui-input ui-input--num" id="r-years" inputmode="numeric"><span class="ui-control__affix">years</span></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" value="save">Use these rules</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--lg" id="no"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="nt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><fieldset class="ui-choices" id="why"><legend>Because of</legend></fieldset><p class="ui-error" id="we" hidden></p><div class="let" id="letter" tabindex="0" role="region" aria-label="The letter"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not yet</button><button class="ui-btn ui-btn--primary" id="sendno">Send the letter</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), E = ui.escape, money = (n) => ui.money(n).replace('.00', '');
+const RENT = 540, BY = 'Clearview Tenant Reports, 1800 555 014, 8 Quay Street';
+const CASE = {
+  one: { name: 'Aroha Pennington', income: 1590, from: 'Three pay slips, Tide & Timber, since March 2023', score: 668, debt: 0, old: 'One phone bill of $380, paid in March 2025', ev: [], months: 36, late: 0 },
+  clear: { name: 'Samuel Whitcombe', income: 2140, from: 'Three pay slips, City Library, since June 2019', score: 742, debt: 0, old: 'None', ev: [], months: 48, late: 1 },
+  many: { name: 'Konstantin Papadimitriou-Hargreaves', income: 1280, from: 'Bank statements, three months', score: 571, debt: 2140, old: 'Car loan, $2,140 behind since August', ev: [['14 May 2024', 'Unpaid rent, $3,120', 'Paid in full in July 2024']], months: 19, late: 5 },
+};
+let P, R, open, st;
+const share = () => Math.round(RENT / P.income * 100);
+function checks() {
+  const near = P.ev.filter((e) => 2026 - +e[0].slice(-4) <= R.years);
+  return [
+    { id: 'share', name: 'Rent against income', ok: share() <= R.share, found: `${share()}% of ${money(P.income)} a week`, rule: `At most ${R.share}%`, why: `the rent would take ${share()}% of your income, and our limit is ${R.share}%`, more: `<dl class="ui-dl ui-dl--rows"><div><dt>Income a week, before tax</dt><dd>${money(P.income)}</dd></div><div><dt>Rent a week</dt><dd>${money(RENT)}</dd></div><div><dt>Left after rent</dt><dd>${money(P.income - RENT)}</dd></div><div><dt>Shown by</dt><dd>${P.from}</dd></div></dl>` },
+    { id: 'ev', name: 'Earlier evictions', ok: !near.length, found: near.length ? `${near.length} in ${near[0][0].slice(-4)}: ${near[0][1].toLowerCase()}` : 'None found', rule: `None in ${R.years} years`, why: `a court record of ${near.length ? near[0][0] : ''} for unpaid rent`, more: near.length ? `<p><b style="font-weight:600">${near[0][0]}.</b> ${near[0][1]}. ${near[0][2]}.</p><p class="ui-muted">Records can belong to somebody of the same name. Ask before you decide.</p>` : `<p>Court records of the last ${R.years} years, searched by name and date of birth.</p>` },
+    { id: 'debt', name: 'Debts', ok: P.debt <= R.debt, found: P.debt ? P.old : `None open${P.old === 'None' ? '' : '. One paid in 2025'}`, rule: R.debt ? `At most ${money(R.debt)} open` : 'None open', why: `an open debt of ${money(P.debt)}`, more: `<p>${P.debt ? `${P.old}.` : P.old === 'None' ? 'No unpaid bills or loans on record.' : `${P.old}. A paid bill does not count.`}</p>` },
+    { id: 'late', name: 'Rent paid until now', ok: P.late <= 2, found: `${P.months - P.late} of ${P.months} months on time`, rule: 'At most 2 late', why: `the rent was late in ${P.late} of ${P.months} months`, more: `<p>Told by the landlord of the last home, on 22 December, by phone.</p>` },
+    { id: 'score', name: 'Credit score', ok: P.score >= R.score, found: `${P.score} of 850`, rule: `${R.score} or more`, why: `a credit score of ${P.score}; the scale runs from 300 to 850, and we ask for ${R.score}`, more: `<p>The scale runs from 300 to 850. A young person with few loans has a low score without having done anything wrong, so read the rows above first.</p>` },
+    { id: 'id', name: 'Identity', ok: true, found: 'Passport and face match', rule: 'Same person', why: '', more: '<p>Checked on 27 December. We keep the result, not the picture of the passport.</p>' }];
+}
+const say = (ok) => ok ? `<span class="v v--ok">${ui.icon('check', 'sm')}Pass</span>` : `<span class="v v--look">${ui.icon('alert', 'sm')}Look closer</span>`;
+function draw(keep) {
+  const A = $('app');
+  if (st === 'waiting') { A.innerHTML = `<div class="done"><div><p class="ui-muted">401 Kestrel Court, $540 a week</p><h1>Waiting for ${P.name} to agree</h1></div><p style="font-size:16px">No check starts before that. The link went out yesterday at 4:10 pm and ends on 3 January.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="again">Send the link again</button></div></div>`; $('again').onclick = () => ui.toast(`Link sent to ${P.name}`); return; }
+  if (st.done) { const no = st.done === 'no'; A.innerHTML = `<div class="done"><div><p class="ui-muted">401 Kestrel Court, $540 a week</p><h1 id="dh" tabindex="-1" style="outline:0">${no ? `${E(P.name)} has your letter` : st.done === 'co' ? `Waiting for a guarantor` : `${E(P.name)} can have the home`}</h1></div><p style="font-size:16px;line-height:1.5">${no ? 'Sent by email just now. The report is deleted in 90 days, or when a dispute is settled.' : st.done === 'co' ? `${E(P.name)} was asked for somebody who pays if they cannot, and told why.` : 'Told by email just now. The terms are filled in, so the lease takes a few minutes.'}</p>${st.done === 'yes' ? '' : `<div class="let">${letter()}</div>`}<div class="acts">${st.done === 'yes' ? '<button class="ui-btn ui-btn--primary ui-btn--lg" id="lease">Write the lease</button>' : ''}<button class="ui-btn ui-btn--lg" id="back">Back to the report</button></div></div>`; $('back').onclick = () => { st = ''; draw(); $('app').querySelector('h1').focus(); }; if ($('lease')) $('lease').onclick = () => ui.toast('The lease opens with name, rent and start filled in'); return; }
+  const L = checks().sort((a, b) => a.ok - b.ok), bad = L.filter((c) => !c.ok);
+  A.innerHTML = `<div class="top"><div><p class="ui-muted">${E(P.name)} for 401 Kestrel Court, $540 a week</p><h1 tabindex="-1" style="outline:0">${bad.length ? `${bad.length === 1 ? 'One thing' : `${['', '', 'Two', 'Three', 'Four', 'Five'][bad.length]} things`} to look at` : 'Passes all your rules'}</h1></div><div class="acts"><button class="ui-btn ui-btn--lg" id="bno">Decline</button><button class="ui-btn ui-btn--lg" id="bco">Ask for a guarantor</button><button class="ui-btn ui-btn--primary ui-btn--lg" id="yes">Accept</button></div></div>
+  <section><div class="hd"><h2>${L.length} checks, ${L.length - bad.length} passed</h2><button class="ui-btn ui-btn--sm" data-ui-dialog="rules">Change your rules</button></div><ul>${L.map((c) => `<li class="c"><button class="row" data-id="${c.id}" aria-expanded="${open === c.id}">${ui.icon('chevron-right', 'sm')}<span class="nm">${c.name}</span><span class="fo">${E(c.found)}</span><span class="ru">Your rule: ${c.rule.charAt(0).toLowerCase() + c.rule.slice(1)}</span><span class="ve">${say(c.ok)}</span></button>${open === c.id ? `<div class="in">${c.more}</div>` : ''}</li>`).join('')}</ul></section>
+  <p class="ui-small ui-muted">Checked on 27 December by Clearview Tenant Reports, with the consent of ${E(P.name)}. Example data. The letter holds what the US Federal Trade Commission asks for. Other countries have their own rules.</p>`;
+  $('yes').onclick = () => { st = { done: 'yes' }; draw(); $('dh').focus(); ui.settle(A); }; $('bno').onclick = () => ask('no'); $('bco').onclick = () => ask('co');
+  if (keep) A.querySelector(`[data-id="${keep}"]`)?.focus({ preventScroll: true });
+}
+$('app').addEventListener('click', (e) => { const b = e.target.closest('.row'); if (!b) return; open = open === b.dataset.id ? null : b.dataset.id; draw(b.dataset.id); });
+/* Both a no and asking for more than others need the letter, because the report was used against the person. */
+let kind = 'no', chosen = [];
+function letter() {
+  const why = checks().filter((c) => chosen.includes(c.id)), sc = chosen.includes('score');
+  return `<p>Dear ${E(P.name)},</p><p>${kind === 'no' ? 'We cannot offer you 401 Kestrel Court.' : 'We can offer you 401 Kestrel Court if somebody signs as your guarantor.'} ${why.length ? `The reason: ${why.map((c) => c.why).join('; and ')}.` : ''}</p><p>We used a report by ${BY}. They did not make this decision and cannot explain it.</p><p>You can get a free copy of the report from them within 60 days, and dispute anything in it that is wrong or incomplete.${sc ? ' Your score was made on 27 December.' : ''}</p><p>Priya Nair, Harrow Homes</p>`;
+}
+function ask(k) {
+  kind = k; const bad = checks().filter((c) => !c.ok); chosen = bad.map((c) => c.id); $('nt').textContent = k === 'no' ? `Decline ${P.name}` : `Ask ${P.name} for a guarantor`; $('we').hidden = true;
+  $('why').hidden = !bad.length; $('why').querySelectorAll('label').forEach((l) => l.remove()); $('why').insertAdjacentHTML('beforeend', bad.map((c) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${c.id}" checked><span class="ui-choice__text"><span>${c.name}</span><span class="ui-small ui-muted">${E(c.found)}. Your rule: ${c.rule.charAt(0).toLowerCase() + c.rule.slice(1)}</span></span></label>`).join(''));
+  if (!bad.length) warn('Every rule is passed, so the report gives no reason. Accept, or say no for a reason outside it.'); $('letter').innerHTML = letter(); $('letter').hidden = !bad.length; $('sendno').hidden = !bad.length; ui.open('no');
+}
+const warn = (t) => { $('we').hidden = false; $('we').innerHTML = `${ui.icon('alert', 'sm')}<span>${t}</span>`; };
+$('why').onchange = () => { chosen = [...$('why').querySelectorAll(':checked')].map((i) => i.value); $('we').hidden = true; $('letter').innerHTML = letter(); };
+$('sendno').onclick = () => { if (!chosen.length) { warn('Tick at least one reason. The letter has to name it.'); $('why').querySelector('input').focus(); return; } ui.close('no'); st = { done: kind }; draw(); $('dh').focus(); };
+$('rules').addEventListener('ui:open', () => { for (const k in R) $(`r-${k}`).value = R[k]; });
+$('rules').addEventListener('close', () => { if ($('rules').returnValue !== 'save') return; $('rules').returnValue = ''; const was = { ...R }; for (const k in R) { const n = parseInt($(`r-${k}`).value.replace(/\D/g, ''), 10); if (!Number.isNaN(n)) R[k] = n; } if (Object.keys(R).every((k) => R[k] === was[k])) return; draw(); $('app').querySelector('[data-ui-dialog]').focus(); ui.toast('New rules. They hold for all 3 people who applied.', { action: 'Undo', onAction() { R = was; draw(); } }); });
+function start() {
+  const s = ui.state; ['no', 'rules'].forEach((d) => $(d).open && ui.close(d)); P = CASE[s === 'all-passed' ? 'clear' : s === 'several-things' ? 'many' : 'one']; R = { share: 33, score: 600, debt: 500, years: 5 }; open = s === 'default' ? 'share' : null; st = ''; chosen = [];
+  if (s === 'waiting-for-consent') st = 'waiting'; if (s === 'declined') { kind = 'no'; chosen = ['share']; st = { done: 'no' }; }
+  draw(); if (s === 'letter') queueMicrotask(() => ask('no'));
+}
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

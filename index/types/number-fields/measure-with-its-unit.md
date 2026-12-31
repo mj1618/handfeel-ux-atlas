@@ -3,7 +3,7 @@
 
 A number with a unit menu that converts. Or type 5 ft 3 and get 160 cm.
 
-One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Parcel sizes, product weights, body height, room sizes: anything people measure in more than one unit

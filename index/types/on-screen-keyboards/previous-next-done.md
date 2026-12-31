@@ -3,7 +3,7 @@
 
 Two arrows and Done on top of the phone keyboard, to go through a form without closing it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phone forms with three fields or more, above all when some have number keys without a Next key

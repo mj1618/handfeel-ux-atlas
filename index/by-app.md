@@ -25,7 +25,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Projects: tasks, boards, plans
 
-- Screens: app-home-pages, task-lists, project-home-pages, approvals, quotes, client-portal-pages, projects-screen, template-gallery-pages
+- Screens: task-lists, project-home-pages, approvals, quotes, client-portal-pages, projects-screen, template-gallery-pages, transcription
 - Parts: project-settings, job-sheets, inspections, sales-targets, prioritise-ideas, job-costing, release-planning, project-responsibilities
 
 ## Booking: appointments, reservations, calendars
@@ -56,7 +56,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Health: patients, records, appointments
 
 - Screens: patient-forms, health-topic-pages, prescriptions, habit-and-fitness-trackers, medicines-and-interactions, health-record-pages, home-health-readings, workout-tracking
-- Parts: patient-records, health-diaries, vaccinations-allergies, patient-lists, vital-signs, diagnosis-lists, medical-calculators, urgent-results-and-consults
+- Parts: patient-records, health-diaries, vaccinations-allergies, patient-lists, vital-signs, medical-calculators, admission-and-discharge, urgent-results-and-consults
 
 ## Education: courses, lessons, students
 
@@ -71,4 +71,4 @@ For somebody starting a product. These types have options made for that kind of 
 ## Logistics: shipments, routes, warehouse
 
 - Screens: order-handling, availability-results-pages, stock-dashboards, logistics-screen, working-with-suppliers, phone-keys, expiring-and-blocked-stock, equipment-status
-- Parts: stock-control, purchase-requests, inspections, parcel-tracking, sending-parcels, freight-shipping, production-orders, hire-shop-admin
+- Parts: address-fields, stock-control, purchase-requests, inspections, parcel-tracking, sending-parcels, freight-shipping, production-orders

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch the keyboard language</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .kb { --k: 48px; --gap: 6px; display: grid; gap: var(--gap); padding: 10px 8px; background: var(--surface-2); box-sizing: border-box; min-width: 0; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .kb__row { display: flex; gap: var(--gap); min-width: 0; }
+  .k { flex: 1 1 0; min-width: 0; height: var(--k); margin: 0; padding: 0; display: grid; place-items: center; border: 1px solid var(--line-press); border-radius: 8px; background: var(--surface-raised); color: var(--text); font: inherit; font-size: 20px; line-height: 1; cursor: pointer; touch-action: none; position: relative; }
+  .k:hover { background: var(--wash-1); } .k.is-down { background: var(--wash-3); } .k:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; z-index: 1; }
+  .k--fn { background: var(--wash-2); font-size: var(--fs-14); font-weight: var(--fw-medium); } .k--go { background: var(--primary); border-color: transparent; color: var(--on-primary); } .k--go:hover { background: color-mix(in oklab, var(--primary) 88%, var(--text)); } .k[aria-pressed="true"] { background: var(--text); color: var(--surface); }
+  .k[aria-disabled="true"] { color: var(--text-muted); background: none; border-color: var(--line); cursor: default; }
+  .k[data-k=".com"] { font-size: var(--fs-14); }
+  .kb__pad { flex: .5 1 0; min-width: 0; }
+  .more { position: fixed; z-index: 30; display: flex; gap: 4px; padding: 6px; border-radius: 12px; background: var(--surface-float); box-shadow: var(--shadow); } .more .k { flex: none; width: 44px; height: 48px; }
+  .bub { position: fixed; z-index: 30; display: grid; place-items: center; width: 52px; height: 56px; border-radius: 12px; background: var(--surface-float); box-shadow: var(--shadow); font-size: 28px; pointer-events: none; }
+  @media (max-width: 640px) { .kb { --gap: 5px; padding: 8px 4px; } .k { border-radius: 6px; } }
+  /* ---- this option ---- */
+  body { background: var(--bg); } .stage { display: grid; justify-content: center; padding: 24px; grid-template-columns: minmax(0, 420px); }
+  .phone { position: relative; display: flex; flex-direction: column; height: min(720px, calc(100dvh - 48px)); min-height: 560px; border: 1px solid var(--line-press); border-radius: 28px; overflow: hidden; background: var(--surface); min-width: 0; }
+  .phone__page { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 16px; } .phone__keys { flex: none; } .phone__keys[hidden] { display: none; }
+  .strip { display: flex; align-items: center; gap: 4px; min-height: 52px; padding: 4px 8px; box-sizing: border-box; border-top: 1px solid var(--line-press); background: var(--surface); min-width: 0; }
+  @media (max-width: 640px) { .stage { padding: 0; grid-template-columns: minmax(0, 1fr); } .phone { height: 100dvh; min-height: 0; border: 0; border-radius: 0; } }
+
+  .stage { grid-template-columns: minmax(0, 420px) minmax(0, 520px); gap: 56px; align-items: start; } .phone__page { display: grid; gap: 16px; align-content: start; } .phone__page .ui-input, .desk .ui-input { font-size: 18px; height: 52px; }
+  .k__lang { font-size: var(--fs-14); color: color-mix(in oklab, var(--text) 78%, var(--surface-raised)); white-space: nowrap; transition: color .2s; } .k.is-new .k__lang { color: var(--text); font-weight: var(--fw-strong); } .k--fn[data-k="GLOBE"] .ui-icon { width: 22px; height: 22px; }
+  .langs { position: fixed; z-index: 30; display: grid; min-width: 240px; padding: 6px; border-radius: 14px; background: var(--surface-float); box-shadow: var(--shadow); } .langs[hidden] { display: none; }
+  .langs button { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; font-size: 16px; text-align: start; cursor: pointer; } .langs button:hover { background: var(--wash-1); } .langs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .langs button[aria-checked="true"] { background: var(--wash-accent); font-weight: var(--fw-strong); } .langs .ui-divider { margin: 6px 0; } .langs small { margin-inline-start: auto; font-size: var(--fs-13); font-weight: 400; color: var(--text-muted); }
+  .cap { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); } .desk { display: grid; gap: 16px; min-width: 0; padding-top: 4px; }
+  .sysbar { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 12px; min-height: 40px; padding: 0 12px 0 16px; border-radius: 10px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); } .sysbar > span:first-child { margin-inline-end: auto; font-weight: var(--fw-strong); }
+  .sysbar button { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 10px; border: 0; border-radius: 6px; background: color-mix(in oklab, var(--on-strong) 18%, var(--strong)); color: inherit; font: inherit; cursor: pointer; } .sysbar button:hover { background: color-mix(in oklab, var(--on-strong) 28%, var(--strong)); } .sysbar button:focus-visible { outline: 2px solid var(--on-strong); outline-offset: -3px; }
+  .code { display: inline-grid; place-items: center; min-width: 26px; height: 20px; padding: 0 4px; box-sizing: border-box; border-radius: 4px; background: var(--on-strong); color: var(--strong); font-size: 12px; font-weight: 700; } .ui-menu .code { background: var(--wash-2); color: var(--text); }
+  .hud { position: absolute; inset: calc(100% + 6px) auto auto 0; z-index: 5; display: flex; gap: 4px; padding: 6px; border-radius: 10px; background: var(--strong); color: var(--on-strong); box-shadow: var(--shadow); font-size: var(--fs-13); } .hud[hidden] { display: none; } .hud span { padding: 4px 10px; border-radius: 6px; } .hud .is-on { background: var(--on-strong); color: var(--strong); font-weight: var(--fw-strong); } .desk .ui-field { position: relative; }
+  .draw { --d: 40px; display: grid; gap: 4px; padding: 10px; border-radius: 12px; background: var(--surface-2); direction: ltr; min-width: 0; } .draw__row { display: flex; gap: 4px; min-width: 0; } .draw__k { position: relative; flex: 0 1 calc((100% - 44px) / 12.6); min-width: 0; height: var(--d); display: grid; place-items: center; box-sizing: border-box; border: 1px solid var(--line-press); border-radius: 6px; background: var(--surface-raised); font-size: 17px; line-height: 1; } .draw__k.is-new { background: var(--wash-accent); border-color: var(--accent); font-weight: var(--fw-strong); } .draw__k.is-down { background: var(--text); color: var(--surface); } .draw__k small { position: absolute; top: 3px; left: 4px; font-size: 10px; color: var(--text-muted); } .draw__k.is-down small { color: inherit; } .draw__k:has(small) { padding-top: 8px; }
+  .draw__row:nth-child(2) { padding-inline-start: 2%; } .draw__row:nth-child(3) { padding-inline-start: 5%; }
+  .add { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; } .add__list { display: grid; align-content: start; gap: 2px; max-height: 340px; overflow-y: auto; margin: 8px 0 0; padding: 2px; } .add__list .ui-choice { min-height: 44px; padding: 0 8px; border-radius: 8px; align-items: center; } .add__list .ui-choice:has(:checked) { background: var(--wash-accent); } .add__list small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .add__see { display: grid; gap: 16px; align-content: start; min-width: 0; } .add__see h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+  .add__on { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding-inline: 8px; } .add__none { margin: 8px; }
+  @media (max-width: 1000px) { .stage { grid-template-columns: minmax(0, 420px); } .desk { display: none; } } @media (max-width: 640px) { .stage { grid-template-columns: minmax(0, 1fr); } .add { grid-template-columns: minmax(0, 1fr); gap: 16px; } .add__list { max-height: 188px; } .draw { --d: 34px; padding: 6px; } .draw__row, .draw { gap: 3px; } .draw__k { font-size: 15px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage">
+  <div class="phone">
+    <div class="phone__page"><div class="ui-field"><label class="ui-label" for="a">Contact name</label><input class="ui-input" id="a" dir="auto" autocapitalize="words"></div><div class="ui-field"><label class="ui-label" for="b">Town</label><input class="ui-input" id="b" dir="auto" autocapitalize="words"></div></div>
+    <div class="phone__keys"><div id="kb"></div></div>
+  </div>
+  <section class="desk" aria-labelledby="dt"><h2 class="cap" id="dt">On a computer: the menu in the top bar</h2>
+    <div class="sysbar"><span>Contacts</span><button type="button" id="src" data-ui-menu="srcs" data-ui-align="end"><span class="code" id="src-c"></span><span id="src-n"></span></button><span class="ui-num">2:41 pm</span></div>
+    <div class="ui-field"><label class="ui-label" for="c">Contact name</label><input class="ui-input" id="c" dir="auto" autocomplete="off" spellcheck="false" aria-describedby="c-h"><div class="hud" id="hud" hidden aria-hidden="true"></div><p class="ui-help" id="c-h">Type here: your keyboard writes in the chosen language. <kbd class="ui-kbd">Ctrl</kbd> <kbd class="ui-kbd">Space</kbd> goes to the next one.</p></div>
+    <div class="draw" id="view" role="img"></div>
+  </section>
+</main>
+<div class="ui-menu" id="srcs" popover aria-label="Keyboard language"></div>
+<div class="langs" id="langs" role="menu" aria-label="Keyboard language" hidden></div>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="add" aria-labelledby="add-t">
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="add-t">Keyboard languages</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="add"><div><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" placeholder="Find a language" aria-label="Find a language" autofocus></div><div class="add__list" id="list" role="radiogroup" aria-label="Languages"></div></div>
+    <div class="add__see"><div class="ui-spread"><h3 id="see-t" aria-live="polite"></h3><span class="ui-segment" role="group" aria-label="Layout" id="lay"></span></div><div class="draw" id="see" role="img"></div><p class="ui-help" id="see-h" style="margin:0"></p></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="go"></button></div>
+</dialog>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+/* ---- a drawn keyboard, the same in every option of this type ----
+   Names: SHIFT BACK SPACE ENTER, and @name goes to another set of keys. The field keeps the focus and the cursor while keys are pressed, so undo and the computer's own keyboard go on working. */
+const SETS = {
+  letters: [],
+  email: ['q w e r t y u i o p', '. a s d f g h j k l .', 'SHIFT z x c v b n m BACK', '@numbers @ SPACE . .com ENTER'],
+  numbers: ['1 2 3 4 5 6 7 8 9 0', '- / : ; ( ) $ & @ "', '@symbols . , ? ! \' BACK', '@letters SPACE ENTER'],
+  symbols: ['[ ] { } # % ^ * + =', '_ \\ | ~ < > € £ ¥ ·', '@numbers . , ? ! \' BACK', '@letters SPACE ENTER'],
+  phone: ['1 2 3', '4 5 6', '7 8 9', '+ 0 BACK'] };
+const GO = { numbers: '123', symbols: '#+=', letters: 'ABC' }, WIDTH = { SHIFT: 1.5, BACK: 1.5, SPACE: 5, GLOBE: 1.1, ENTER: 2.2, '@': 1.6, '.com': 1.5 };
+const MORE = { a: 'àáâäãå', c: 'ç', e: 'èéêë', i: 'ìíîï', n: 'ñ', o: 'òóôöõø', s: 'ß', u: 'ùúûü', y: 'ýÿ', '.': '…', '-': '–', $: '€£¥', '"': '“”' };
+const UP = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10 3.5 3.5 10.5H7V16h6v-5.5h3.5z"/></svg>', DEL = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5h10v11H7L2.5 10zM10 8l4 4M14 8l-4 4"/></svg>';
+/* Types into a field through the browser, so that undo keeps working. */
+function put(el, text) {
+  const was = document.activeElement; if (was !== el) el.focus({ preventScroll: true });
+  if (!document.execCommand(text === null ? 'delete' : 'insertText', false, text ?? undefined) && text !== null && el.setRangeText) { el.setRangeText(text, el.selectionStart, el.selectionEnd, 'end'); el.dispatchEvent(new Event('input', { bubbles: true })); }
+  if (was !== el && was?.closest?.('.kb')) was.focus({ preventScroll: true });
+}
+/* o: field() → where to type, set, enter: words on the last key, onEnter, split, press(name) → true when it is dealt with */
+function keyboard(host, o) {
+  let set = o.set ?? 'letters', base = set, shift = 0, lastShift = 0, keys = [];
+  host.classList.add('kb'); host.setAttribute('role', 'group'); host.setAttribute('aria-label', 'On-screen keyboard');
+  const face = (k) => k === 'SHIFT' ? [UP, 'Shift'] : k === 'BACK' ? [DEL, 'Delete'] : k === 'SPACE' ? [`<span class="k__lang">${esc(o.space())}</span>`, `Space, ${o.space()}`] : k === 'GLOBE' ? [icon('globe'), 'Next language. Hold for all languages'] : k === 'ENTER' ? [esc(o.enter ?? 'Return'), o.enter ?? 'Return'] : /^@./.test(k) ? [GO[k.slice(1)], { numbers: 'Numbers', symbols: 'More signs', letters: 'Letters' }[k.slice(1)]].map((x) => x === 'ABC' ? esc(o.abc()) : x) : [esc(shift && k.length === 1 && k !== 'ß' ? k.toUpperCase() : k), ''];
+  const key = (k, w = ((k === '@' && set === 'numbers') || set === 'phone' ? 1 : WIDTH[k]) ?? (/^@./.test(k) ? WIDTH['@'] : 1)) => { const [h, name] = face(k), fn = /^(SHIFT|BACK|ENTER|GLOBE)$|^@./.test(k); return `<button type="button" tabindex="-1" class="k${fn ? ' k--fn' : ''}${k === 'ENTER' && o.enter ? ' k--go' : ''}" data-k="${esc(k)}" style="flex-grow:${w}"${name ? ` aria-label="${esc(name)}"` : ''}${k === 'SHIFT' ? ` aria-pressed="${shift > 0}"` : ''}>${h}</button>`; };
+  function draw() {
+    host.innerHTML = SETS[set].map((row, r) => { let list = row.split(' '); if (r === 1 && list[0] === '.' && list.at(-1) === '.' && set !== 'numbers') list = ['PAD', ...list.slice(1, -1), 'PAD'];
+      if (o.split && list.length > 3) { const at = list.indexOf('SPACE') >= 0 ? list.indexOf('SPACE') : Math.ceil(list.length / 2); list = list[at] === 'SPACE' ? [...list.slice(0, at), 'SP', 'GAP', 'SP', ...list.slice(at + 1)] : [...list.slice(0, at), 'GAP', ...list.slice(at)]; }
+      return `<div class="kb__row">${list.map((k) => k === 'PAD' ? '<span class="kb__pad"></span>' : k === 'GAP' ? '<span class="kb__gap"></span>' : k === 'SP' ? key('SPACE', 2.4) : key(k)).join('')}</div>`; }).join('');
+    keys = $$('.k', host); (keys[0] ?? {}).tabIndex = 0;
+  }
+  const faces = () => keys.forEach((b) => { const k = b.dataset.k; if (k.length === 1) b.textContent = shift && k !== 'ß' ? k.toUpperCase() : k; if (k === 'SHIFT') { b.setAttribute('aria-pressed', shift > 0); b.setAttribute('aria-label', shift === 2 ? 'Capitals locked' : 'Shift'); } });
+  const setShift = (n) => { if (n !== shift) { shift = n; faces(); } };
+  /* A capital at the start of a name or a sentence */
+  const auto = () => { const f = o.field?.(), c = f?.getAttribute('autocapitalize'); if (shift === 2 || !f) return; const t = f.value !== undefined ? f.value.slice(0, f.selectionStart ?? undefined) : before(f); setShift(c === 'words' ? +/(^|\s)$/.test(t) : c === 'sentences' ? +/(^|[.?!]\s|\n)$/.test(t) : 0); };
+  const before = (f) => { const s = getSelection(); if (!s.rangeCount || !f.contains(s.anchorNode)) return ''; const n = s.anchorNode.nodeType === 1 ? s.anchorNode : s.anchorNode.parentElement, block = n.closest('li, p, h1, h2, h3, div'), r = document.createRange(); r.selectNodeContents(f.contains(block) ? block : f); r.setEnd(s.anchorNode, s.anchorOffset); return r.toString(); };
+  function press(k) {
+    if (o.press?.(k)) return; const f = o.field?.();
+    if (k === 'SHIFT') { const now = Date.now(); setShift(shift === 2 ? 0 : now - lastShift < 350 ? 2 : shift ? 0 : 1); lastShift = now; return; }
+    if (/^@./.test(k)) { const had = host.contains(document.activeElement); set = k === '@letters' ? base : k.slice(1); draw(); if (had) keys[0].focus(); return; }
+    if (k === 'ENTER') return o.onEnter ? o.onEnter() : f && put(f, '\n'); if (!f) return;
+    put(f, k === 'BACK' ? null : k === 'SPACE' ? ' ' : shift && k.length === 1 && k !== 'ß' ? k.toUpperCase() : k); if (shift === 1) shift = 0, faces(); auto();
+  }
+  /* A key counts when the finger leaves it. A second finger finishes the first key, so quick typing loses nothing. */
+  const down = new Map(); let repeat, long, pop, bub, handled = 0;
+  const gone = () => { bub?.remove(); bub = null; }; const shut = () => { pop?.remove(); pop = null; };
+  const lift = (p, commit = true) => { const d = down.get(p); if (!d) return; down.delete(p); clearTimeout(long); clearInterval(repeat); clearTimeout(repeat); gone(); d.el.classList.remove('is-down'); if (commit && !d.done) press(d.el.dataset.k); };
+  const start = (el, e) => { el.classList.add('is-down'); const k = el.dataset.k, r = el.getBoundingClientRect();
+    if (e.pointerType === 'touch' && k.length === 1) { gone(); bub = document.createElement('div'); bub.className = 'bub'; bub.textContent = el.textContent; bub.style.cssText = `left:${Math.max(4, Math.min(innerWidth - 56, r.left + r.width / 2 - 26))}px;top:${Math.max(4, r.top - 62)}px`; document.body.append(bub); } };
+  host.addEventListener('pointerdown', (e) => { e.preventDefault(); shut(); const el = e.target.closest('.k'); if (!el || e.button) return; for (const p of [...down.keys()]) lift(p); const d = { el }; down.set(e.pointerId, d); start(el, e); const k = el.dataset.k;
+    if (k === 'BACK') repeat = setTimeout(() => { d.done = true; press(k); repeat = setInterval(() => press(k), 70); }, 420);
+    else if (k === 'GLOBE') long = setTimeout(() => { d.done = true; el.classList.remove('is-down'); o.hold(el); }, 450);
+    else if (MORE[k]) long = setTimeout(() => { d.done = true; gone(); el.classList.remove('is-down'); choices(el, k); }, 450); });
+  host.addEventListener('pointermove', (e) => { const d = down.get(e.pointerId); if (!d || d.done) return; const el = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.k'); if (el && el !== d.el && host.contains(el)) { clearTimeout(long); clearTimeout(repeat); gone(); d.el.classList.remove('is-down'); d.el = el; start(el, e); } });
+  addEventListener('pointerup', (e) => { if (down.has(e.pointerId)) { handled = Date.now(); lift(e.pointerId); } }); addEventListener('pointercancel', (e) => lift(e.pointerId, false));
+  host.addEventListener('click', (e) => { const el = e.target.closest('.k'); if (el && Date.now() - handled > 60) press(el.dataset.k); });
+  host.addEventListener('contextmenu', (e) => e.preventDefault());
+  /* Held letters offer their accents */
+  function choices(el, k) { const r = el.getBoundingClientRect(), list = [...MORE[k]].map((c) => shift && c !== 'ß' ? c.toUpperCase() : c); pop = document.createElement('div'); pop.className = 'more'; pop.setAttribute('role', 'group'); pop.setAttribute('aria-label', `More of ${k}`); pop.innerHTML = list.map((c) => `<button type="button" class="k" tabindex="-1">${c}</button>`).join(''); document.body.append(pop); const w = pop.offsetWidth; pop.style.left = `${Math.max(4, Math.min(innerWidth - w - 4, r.left + r.width / 2 - 28))}px`; pop.style.top = `${Math.max(4, r.top - 66)}px`;
+    pop.onpointerdown = (e) => e.preventDefault(); pop.onclick = (e) => { const b = e.target.closest('.k'); if (b) { put(o.field(), b.textContent); if (shift === 1) shift = 0, faces(); auto(); shut(); } }; ui.say(`More of ${k}: ${list.join(' ')}`); }
+  addEventListener('pointerdown', (e) => { if (pop && !pop.contains(e.target)) shut(); }, true);
+  /* Arrow keys walk over the drawn keys when one of them has the focus */
+  host.addEventListener('keydown', (e) => { const el = e.target.closest('.k'), d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (e.key === 'Escape' && pop) return shut(); if (!el || !d) return; e.preventDefault(); const to = near(el, d, keys); if (to) { keys.forEach((k) => { k.tabIndex = -1; }); to.tabIndex = 0; to.focus(); } });
+  /* Typing on a real keyboard lights the drawn key */
+  addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; const k = { ' ': 'SPACE', Backspace: 'BACK', Enter: 'ENTER', Shift: 'SHIFT' }[e.key] ?? e.key.toLowerCase(), b = keys.find((x) => x.dataset.k === k); if (b && !host.contains(e.target)) { b.classList.add('is-down'); setTimeout(() => b.classList.remove('is-down'), 120); } });
+  draw(); return { host, draw, auto, press, use(s) { base = s; set = s; shift = 0; draw(); auto(); }, get keys() { return keys; }, set split(v) { o.split = v; draw(); auto(); }, set enter(t) { if (t !== o.enter) { o.enter = t; draw(); auto(); } } };
+}
+/* The nearest key in a direction, by where it stands */
+function near(el, [dx, dy], keys) { const a = el.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2; let best = null, score = Infinity; for (const k of keys) { if (k === el) continue; const b = k.getBoundingClientRect(), x = b.left + b.width / 2 - ax, y = b.top + b.height / 2 - ay, far = dx ? x * dx : y * dy, side = dx ? Math.abs(y) : Math.abs(x); if (far < 4 || (dx && side > a.height / 2)) continue; const s = dx ? far : far * 10 + side; if (s < score) { score = s; best = k; } } return best; }
+/* ---- this option ---- */
+/* phone: rows of the drawn keyboard. desk: the same keys in the places they have on a computer, read by position and not by letter */
+const Z = 'SHIFT z x c v b n m BACK', CODES = ['KeyQ KeyW KeyE KeyR KeyT KeyY KeyU KeyI KeyO KeyP BracketLeft BracketRight', 'KeyA KeyS KeyD KeyF KeyG KeyH KeyJ KeyK KeyL Semicolon Quote', 'KeyZ KeyX KeyC KeyV KeyB KeyN KeyM Comma Period Slash'].map((r) => r.split(' ')), PRINT = ['q w e r t y u i o p [ ]', "a s d f g h j k l ; '", 'z x c v b n m , . /'].map((r) => r.split(' '));
+const L = {
+  en: { name: 'English', own: 'English', code: 'EN', next: 'Next', abc: 'ABC', lay: { QWERTY: [['q w e r t y u i o p', '. a s d f g h j k l .', Z], ['q w e r t y u i o p', 'a s d f g h j k l', 'z x c v b n m']] } },
+  de: { name: 'German', own: 'Deutsch', code: 'DE', next: 'Weiter', abc: 'ABC', lay: { Germany: [['q w e r t z u i o p ü', 'a s d f g h j k l ö ä', 'SHIFT y x c v b n m ß BACK'], ['q w e r t z u i o p ü', 'a s d f g h j k l ö ä', 'y x c v b n m']], Switzerland: [['q w e r t z u i o p ü', 'a s d f g h j k l ö ä', 'SHIFT y x c v b n m BACK'], ['q w e r t z u i o p ü', 'a s d f g h j k l ö ä', 'y x c v b n m']] } },
+  uk: { name: 'Ukrainian', own: 'Українська', code: 'УК', next: 'Далі', abc: 'АБВ', lay: { Standard: [['й ц у к е н г ш щ з х ї', 'ф і в а п р о л д ж є', 'SHIFT я ч с м и т ь б ю BACK'], ['й ц у к е н г ш щ з х ї', 'ф і в а п р о л д ж є', 'я ч с м и т ь б ю']] } },
+  ar: { name: 'Arabic', own: 'العربية', code: 'ع', next: 'التالي', abc: 'أبج', lay: { Standard: [['ض ص ث ق ف غ ع ه خ ح ج', 'ش س ي ب ل ا ت ن م ك ط', 'ذ ء ؤ ر ى ة و ز ظ د BACK'], ['ض ص ث ق ف غ ع ه خ ح ج د', 'ش س ي ب ل ا ت ن م ك ط', 'ئ ء ؤ ر لا ى ة و ز ظ']] } },
+  fr: { name: 'French', own: 'Français', code: 'FR', next: 'Suivant', abc: 'ABC', lay: { France: [['a z e r t y u i o p', 'q s d f g h j k l m', "SHIFT w x c v b n ' BACK"], ['a z e r t y u i o p', 'q s d f g h j k l m ù', 'w x c v b n']], Canada: [['q w e r t y u i o p', 'a s d f g h j k l é', Z], ['q w e r t y u i o p', 'a s d f g h j k l', 'z x c v b n m , . é']] } },
+  el: { name: 'Greek', own: 'Ελληνικά', code: 'ΕΛ', next: 'Επόμενο', abc: 'ΑΒΓ', lay: { Standard: [['ς ε ρ τ υ θ ι ο π', '. α σ δ φ γ η ξ κ λ .', 'SHIFT ζ χ ψ ω β ν μ BACK'], ['; ς ε ρ τ υ θ ι ο π', 'α σ δ φ γ η ξ κ λ', 'ζ χ ψ ω β ν μ']] } },
+  es: { name: 'Spanish', own: 'Español', code: 'ES', next: 'Siguiente', abc: 'ABC', lay: { Spain: [['q w e r t y u i o p', 'a s d f g h j k l ñ', Z], ['q w e r t y u i o p', 'a s d f g h j k l ñ', 'z x c v b n m']] } } };
+const LATIN = 'abcdefghijklmnopqrstuvwxyz';
+let on = ['en', 'de', 'uk'], lay = { en: 'QWERTY', de: 'Germany', uk: 'Standard' }, now = 'de', field, kb, back;
+const a = $('#a'), b = $('#b'), c = $('#c'), langs = $('#langs'), add = $('#add'), rows = (id = now, l = lay[id]) => L[id].lay[l];
+const both = (id) => L[id].own === L[id].name ? L[id].name : `${L[id].own}, ${L[id].name}`;
+/* The drawing for a computer: small, what is printed on the key. Marked, what differs from the English one */
+const drawing = (host, id, l) => { host.setAttribute('aria-label', `${L[id].name} keyboard${Object.keys(L[id].lay).length > 1 ? `, ${l}` : ''}. First row: ${rows(id, l)[1][0]}`); host.innerHTML = rows(id, l)[1].map((r, y) => `<div class="draw__row">${r.split(' ').map((k, x) => { const p = PRINT[y][x], other = k !== p; return `<span class="draw__k${other ? ' is-new' : ''}" data-c="${CODES[y][x]}">${esc(k.toUpperCase().length === 1 ? k.toUpperCase() : k)}${other ? `<small>${esc(p.toUpperCase())}</small>` : ''}</span>`; }).join('')}</div>`).join(''); };
+let flash;
+function set(id, tell = true) {
+  now = id; SETS.letters = [...rows()[0], '@numbers GLOBE SPACE . ENTER']; kb.enter = L[id].next; kb.use('letters');
+  $('#src-c').textContent = L[id].code; $('#src-n').textContent = L[id].own; $('#src').setAttribute('aria-label', `Keyboard language: ${L[id].name}`); drawing($('#view'), id, lay[id]);
+  $('#srcs').innerHTML = on.map((x) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${x === id}" data-l="${x}"><span class="code">${L[x].code}</span><span>${L[x].own}</span>${L[x].own === L[x].name ? '' : `<span class="ui-menu__end">${L[x].name}</span>`}</button>`).join('') + '<div class="ui-menu__sep"></div><button class="ui-menu__item" data-l="+"><i data-ui-icon="plus"></i><span>Add or remove a language</span></button>';
+  if (tell) { const s = $('[data-k="SPACE"]', kb.host); s?.classList.add('is-new'); clearTimeout(flash); flash = setTimeout(() => $('[data-k="SPACE"]', kb.host)?.classList.remove('is-new'), 1500); ui.say(L[id].name); }
+}
+const next = () => on[(on.indexOf(now) + 1) % on.length];
+/* All languages, beside the key that was held. Mouse and finger choose, arrows and Escape work too */
+function list(by) { langs.innerHTML = on.map((x) => `<button type="button" role="menuitemradio" aria-checked="${x === now}" data-l="${x}"><span lang="${x}">${L[x].own}</span>${L[x].own === L[x].name ? '' : `<small>${L[x].name}</small>`}</button>`).join('') + `<hr class="ui-divider"><button type="button" role="menuitem" data-l="+">${icon('plus')}Add or remove a language</button>`;
+  langs.hidden = false; const r = by.getBoundingClientRect(); langs.style.left = `${Math.max(8, Math.min(innerWidth - langs.offsetWidth - 8, r.left))}px`; langs.style.top = `${Math.max(8, r.top - langs.offsetHeight - 8)}px`; $('[aria-checked="true"]', langs).focus({ preventScroll: true, focusVisible: false }); }
+const shut = (focus) => { if (langs.hidden) return; langs.hidden = true; if (focus) field.focus({ preventScroll: true }); };
+langs.onclick = (e) => { const l = e.target.closest('[data-l]')?.dataset.l; if (!l) return; shut(true); l === '+' ? open(field) : set(l); };
+langs.onkeydown = (e) => { const all = $$('button', langs), i = all.indexOf(document.activeElement), d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); all[(i + d + all.length) % all.length].focus(); } if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); shut(true); } };
+addEventListener('pointerdown', (e) => { if (!langs.contains(e.target)) shut(); }, true);
+$('#srcs').onclick = (e) => { const l = e.target.closest('[data-l]')?.dataset.l; if (!l) return; ui.hide($('#srcs')); if (l === '+') open(c); else { set(l); c.focus({ preventScroll: true }); } };
+
+for (const f of [a, b]) { f.inputMode = 'none'; f.autocomplete = 'off'; f.spellcheck = false; f.onfocus = () => { field = f; kb.auto(); }; f.addEventListener('pointerup', () => kb.auto()); }
+field = a;
+kb = keyboard($('#kb'), { field: () => field, set: 'letters', enter: 'Next', space: () => L[now].own, abc: () => L[now].abc, hold: list, press: (k) => { if (k !== 'GLOBE') return false; const had = kb.host.contains(document.activeElement); set(next()); if (had) $('[data-k="GLOBE"]', kb.host).focus(); return true; }, onEnter: () => (field === a ? b : a).focus({ preventScroll: true }) });
+/* The computer's own keys write in the chosen language, by the place of the key */
+let hud;
+function keys(e) {
+  const f = e.currentTarget;
+  if (e.ctrlKey && e.code === 'Space') { e.preventDefault(); set(next()); if (f === c) { const h = $('#hud'); h.innerHTML = on.map((x) => `<span${x === now ? ' class="is-on"' : ''}>${L[x].own}</span>`).join(''); h.hidden = false; clearTimeout(hud); hud = setTimeout(() => { h.hidden = true; }, 1200); } return; }
+  if (e.key === 'Enter' && f !== c) { e.preventDefault(); return kb.press('ENTER'); }
+  if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return; const y = CODES.findIndex((r) => r.includes(e.code)); if (y < 0) return; const k = rows()[1][y].split(' ')[CODES[y].indexOf(e.code)];
+  const el = $(`[data-c="${e.code}"]`, $('#view')); el?.classList.add('is-down'); setTimeout(() => el?.classList.remove('is-down'), 140);
+  if (!k || (now === 'en')) return; e.preventDefault(); put(f, e.shiftKey || e.getModifierState('CapsLock') ? k.toUpperCase() : k); if (f !== c) kb.auto();
+}
+for (const f of [a, b, c]) f.addEventListener('keydown', keys);
+
+/* Add a language: it is drawn before it is added */
+let pick, pickLay;
+const see = () => { const l = L[pick], names = Object.keys(l.lay), has = on.includes(pick); $('#see-t').textContent = both(pick); $('#lay').hidden = names.length < 2; $('#lay').innerHTML = names.length < 2 ? '' : names.map((n) => `<button type="button" aria-pressed="${n === pickLay}" data-value="${n}">${n}</button>`).join(''); drawing($('#see'), pick, pickLay);
+  const n = $$('.draw__k.is-new', $('#see')).length; $('#see-h').textContent = n ? `${n} keys differ from English. They are marked, and the small sign is what your keyboard has printed there.` : 'All letters are where they are in English.'; $('#go').textContent = has ? pickLay === lay[pick] ? 'Done' : `Use the ${pickLay} layout` : `Add ${l.name}`; };
+function fill() { const q = $('#find').value, all = Object.keys(L).filter((x) => ui.matches(`${L[x].name} ${L[x].own}`, q)), row = (x) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="l" value="${x}"${x === pick ? ' checked' : ''}><span class="ui-choice__text"><span lang="${x}">${L[x].own}</span>${L[x].own === L[x].name ? '' : `<small>${L[x].name}</small>`}</span></label>`;
+  $('#list').innerHTML = all.length ? all.filter((x) => !on.includes(x)).map(row).join('') + (all.some((x) => on.includes(x)) ? '<div class="ui-menu__label">Added</div>' : '') + on.filter((x) => all.includes(x)).map((x) => `<div class="add__on">${row(x)}${on.length > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-off="${x}" aria-label="Remove ${L[x].name}">Remove</button>` : ''}</div>`).join('') : `<p class="ui-muted add__none">No language is called “${esc(q)}”.</p>`; }
+function open(from) { back = from; $('#find').value = ''; pick = Object.keys(L).filter((x) => !on.includes(x)).sort((x, y) => (y === 'fr') - (x === 'fr'))[0] ?? now; pickLay = lay[pick] ?? Object.keys(L[pick].lay)[0]; fill(); see(); ui.open('add'); }
+$('#find').oninput = fill; $('#find').onkeydown = (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); $('input', $('#list'))?.focus(); } };
+$('#list').onchange = (e) => { pick = e.target.value; pickLay = lay[pick] ?? Object.keys(L[pick].lay)[0]; see(); };
+$('#list').onclick = (e) => { const x = e.target.closest('[data-off]')?.dataset.off; if (!x) return; const at = on.indexOf(x); on.splice(at, 1); if (now === x) set(on[0], false); else set(now, false); fill(); see(); $('#find').focus(); ui.toast(`${L[x].name} is removed`, { action: 'Undo', onAction() { on.splice(at, 0, x); set(now, false); fill(); see(); } }); };
+$('#lay').addEventListener('ui:change', (e) => { pickLay = e.detail.value; see(); $('#lay [aria-pressed="true"]').focus(); });
+$('#go').onclick = () => { lay[pick] = pickLay; if (!on.includes(pick)) on.push(pick); set(pick); ui.close('add', 'ok'); };
+add.addEventListener('close', () => setTimeout(() => back?.focus({ preventScroll: true })));
+
+document.addEventListener('ui:state', () => { const s = ui.state, l = { english: 'en', ukrainian: 'uk', 'right-to-left': 'ar' }[s] ?? 'de'; if (l === 'ar') { on = ['en', 'de', 'ar']; lay.ar = 'Standard'; }
+  const n = { en: 'Dana W', uk: 'Оксана ', ar: 'ليلى ', de: 'Jürgen M' }[l]; a.value = c.value = n; set(l, false); a.focus({ preventScroll: true }); a.setSelectionRange(n.length, n.length); c.setSelectionRange(n.length, n.length); kb.auto();
+  if (s === 'all-languages') setTimeout(() => list($('[data-k="GLOBE"]')), 60); if (s === 'add-language') setTimeout(() => open(a), 60); });
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Six questions, such as “Is it expensive?”, each with a number and a scale; a switch shows all numbers.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Investing apps for beginners, bank sites and research tools: judging a company, not a price.
@@ -75,3 +75,4 @@ Question and value on one line, scale and sentence below. In the tables the name
 
 - [Stock page with chart first](https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages/stock-page-chart-first.md): A big price and a wide chart. Drag across it to see the change between any two days.
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- Alternative to [Fund fact sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages/fund-fact-sheet.md): One page on one fund: yearly cost, risk from 1 to 7, results against its index, holdings and countries.

@@ -3,7 +3,7 @@
 
 Send a patient to another service with the reason, how soon, and the papers they need.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Doctors, nurses, therapists, social workers and advisers who refer to a service that must accept
@@ -81,3 +81,4 @@ One column in the same order, Send referral over the whole width.
 - [Referral link for the patient](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting/referral-link.md): Send the patient a link; they book the visit themselves and you see when it is done.
 - [Clinical visit workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/clinical-visit-workspace.md) in Health app screens: Patient facts on the left, today’s note in the middle, tests and next visits on the right.
 - [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- Alternative to [Employee referrals](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting/staff-suggest-somebody.md): A colleague shares an open job or names a friend, then sees how far they got and when the reward is paid.

@@ -84,3 +84,4 @@ The same, full width. The code column gets narrower, long names wrap, rows are a
 - [Watchlist with live prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers/watchlist.md): Your own list of prices. Press a change to see percent, money or what you have gained.
 - [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
+- Alternative to [Fund fact sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages/fund-fact-sheet.md) in Investor and annual report pages: One page on one fund: yearly cost, risk from 1 to 7, results against its index, holdings and countries.

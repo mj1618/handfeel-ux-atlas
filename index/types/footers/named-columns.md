@@ -3,7 +3,7 @@
 
 Contact details first, then three to five groups of links under plain headings.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md
 Rebuild it with the product's own components. 
 
 - Best for: Public websites and shops with 10 to 40 pages worth linking from everywhere.

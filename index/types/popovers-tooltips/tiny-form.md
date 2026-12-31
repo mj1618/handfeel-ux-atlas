@@ -3,7 +3,7 @@
 
 Press a button and one or two fields open right beside it. Save, and you carry on.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md
 Rebuild it with the product's own components. 
 
 - Best for: Recording a payment, changing a due date, adding a note or renaming, straight from a list.

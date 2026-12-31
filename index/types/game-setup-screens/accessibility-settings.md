@@ -3,7 +3,7 @@
 
 Seeing, Hearing, Moving, Reacting, Comfort: choose one and watch the game change beside it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every game with more than about six such settings
@@ -74,3 +74,4 @@ The five needs stay in one row. The scene is 200 px high and stays at the top wh
 - [First run setup for games](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/first-run-setup.md): One question per screen before the first scene: language, text, brightness, sound, controls.
 - [Difficulty sliders per part](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/difficulty-sliders.md): One slider each for speed, hearts, late jumps, restarts and hints, with a stone to try it on.
 - [Settings with side menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
+- Alternative to [Graphics settings with the effect shown](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/graphics-settings.md): Choose Low to Highest or set each part; a live picture and the frame rate change with it.

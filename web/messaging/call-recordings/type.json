@@ -3,7 +3,7 @@
   "name": "Calls and recordings",
   "section": "messaging",
   "job": "Find a call or a message, hear the part that matters, call people back, and record only with their consent.",
-  "summary": "Call history, voicemail as text, missed calls, recordings, guest tracks, and four ways to say you record.",
+  "summary": "Call history, voicemail, missed calls, recordings, guest tracks, a prompt to record, and four ways to say so.",
   "usefulness": 38,
   "aka": [
     "call history",
@@ -35,7 +35,13 @@
     "multitrack recording",
     "remote interview room",
     "separate audio tracks",
-    "remote recording studio"
+    "remote recording studio",
+    "call detected prompt",
+    "meeting detected",
+    "meeting detection",
+    "auto-record prompt",
+    "call detection",
+    "start recording reminder"
   ],
   "tags": [
     "calls",
@@ -47,7 +53,9 @@
     "transcript",
     "voicemail",
     "podcast",
-    "tracks"
+    "tracks",
+    "detection",
+    "note taker"
   ],
   "decide": [
     {
@@ -104,6 +112,11 @@
       "if": "You record an interview or podcast with guests who are far away",
       "use": "each-guest-on-their-own-track",
       "because": "Each voice is recorded where it is spoken, so a bad line does no harm and each track can be cut alone."
+    },
+    {
+      "if": "Your product records calls that happen in other apps",
+      "use": "call-noticed-record-it",
+      "because": "It asks at the moment the call begins, so nobody has to think of it."
     }
   ],
   "compare": {
@@ -191,6 +204,13 @@
         "Two: Record, then Stop",
         "They join to be recorded",
         "High: recording on guests’ devices"
+      ],
+      "call-noticed-record-it": [
+        "Shall I record this one?",
+        "“Call noticed”, with two answers",
+        "One: Record",
+        "No: only you are asked",
+        "High: noticing calls"
       ]
     }
   },
@@ -215,7 +235,9 @@
     "Two colleagues calling back the same person. Show who is on it.",
     "Five missed calls from one person as five rows. Put them together with a number.",
     "Titles such as \"Recording 2026-12-28 09:12\". Use the person or the name of the meeting, and one line of summary.",
-    "A search hit that opens the recording at the start. Play from the sentence."
+    "A search hit that opens the recording at the start. Play from the sentence.",
+    "Recording without asking by default. Start with asking, and let people turn the other on.",
+    "A prompt for every app that uses the microphone. Let people leave out apps from the prompt itself."
   ],
   "usedIn": [
     "call-screens",
@@ -348,6 +370,38 @@
       "url": "https://help.descript.com/hc/en-us/articles/23103600742029-Best-practices-for-recording-in-SquadCast",
       "publisher": "Descript",
       "howUsed": "Each person is recorded on their own device, sound is sent in small pieces while talking, and everybody keeps the page open until their files are there. Basis for each-guest-on-their-own-track.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Settings",
+      "url": "https://openparrot.app/help/settings.html",
+      "publisher": "Parrot",
+      "howUsed": "When a call starts: ask, record by itself, or do nothing, with apps and websites to ignore. Basis for call-noticed-record-it.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Automatic meeting detection",
+      "url": "https://docs.heizen.work/meets/automatic-meeting-detection/",
+      "publisher": "Heizen",
+      "howUsed": "Microphone with app, window or address as the sign; never records by itself; Take notes, never for this app, dismiss; gone after 20 seconds.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Auto-start recording",
+      "url": "https://docs.meetjamie.ai/getting-started/auto-start-recording",
+      "publisher": "Jamie",
+      "howUsed": "Off by default, a countdown to cancel, and a list of excluded apps.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Ignore specific apps when detecting meetings",
+      "url": "https://circleback.ai/ja/releases/ignore-specific-apps-when-detecting-meetings",
+      "publisher": "Circleback",
+      "howUsed": "A list of apps that use the microphone and are left out.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1518,6 +1572,119 @@
         "education",
         "support",
         "crm"
+      ]
+    },
+    {
+      "id": "call-noticed-record-it",
+      "name": "Call noticed, record it?",
+      "usefulness": 32,
+      "idea": "When a call begins in any app, a card asks once: Record, or Not this time. Leave out the apps you choose.",
+      "bestFor": "Note takers and recorders on a computer that work beside every call app.",
+      "avoidWhen": "Calls happen inside your own product: put Record in the call.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody forgets to press Record",
+          "Works with every call app, without a guest that joins",
+          "No answer means no recording"
+        ],
+        "costs": [
+          "One more card at the busiest moment",
+          "Can take a voice memo for a call",
+          "The others still have to be told"
+        ]
+      },
+      "seenIn": [
+        "Parrot",
+        "Heizen",
+        "Jamie",
+        "Circleback"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Card in the upper right corner, over any app: sign of the call app, “Call noticed in Meetwell”, the name of the meeting, Record, Not this time, More",
+          "A thin line that runs out: the time left",
+          "More: never ask for this app, always record in this app, When a call begins",
+          "In the menu bar: Record while a call runs, or the red mark with the time and Stop",
+          "Settings, When a call begins: ask me each time, record without asking, do nothing. Under it each app seen so far with its own rule"
+        ],
+        "flow": [
+          "A call begins. The card comes without a sound and does not take the focus",
+          "Record: the red mark and the time stand in the menu bar, and the others are told",
+          "Not this time, Escape, or no answer: the card goes, and a small Record stays in the menu bar while the call lasts",
+          "Never ask for this app: nothing comes from now on, with Undo",
+          "Leave the call: recording stops by itself, and a card says how long it is and that notes follow"
+        ],
+        "behaviour": [
+          "A call is: an app uses the microphone, and it is a call app or a browser at the address of one. A voice memo is not",
+          "Asks once for each call, also when somebody drops out and comes back",
+          "The card goes after 20 seconds. The time stands still while the pointer or the focus is on it",
+          "Without asking: “Recording starts in 5”, with Do not record as the main button. Hovering does not stop this one",
+          "The rule of an app beats the general one",
+          "Apps turn up in the list after their first call",
+          "The name comes from the calendar when a meeting is on now, else from the window",
+          "Everybody in the call is told when recording starts. Where the law needs a yes from all, ask them first"
+        ],
+        "states": [
+          "Asking",
+          "Recording: red mark, time, Stop",
+          "Record without asking: counts down from 5",
+          "Which apps: settings with a rule for each",
+          "App left out: only a small Record",
+          "Saved, with length",
+          "Microphone without a call: nothing is asked"
+        ],
+        "keyboard": [
+          "A shortcut for the whole computer moves into the card",
+          "Enter on Record, Tab to Not this time and More",
+          "Escape: not this time"
+        ],
+        "phone": "On a phone an app cannot see the calls of others: ask when your own call begins, as a card at the top. In a narrow window the card fills the width.",
+        "a11y": [
+          "The card is a status: read out, but it does not take the focus",
+          "The time stands still for whoever reads slowly",
+          "Recording is a word and a dot, never only the dot"
+        ],
+        "copy": [
+          "“Call noticed in Meetwell”, so that people know why it asks now",
+          "“Not this time” for once, “Never ask for Meetwell” for good",
+          "“No answer means no recording”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Only for calls in your own app: a card at the top with the same two answers"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "A tap on the wrist with Record and No"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "A notification of the system with the same two buttons"
+        }
+      ],
+      "alternatives": [
+        "recording-notice",
+        "ask-before-recording",
+        "meeting-notes"
+      ],
+      "states": [
+        "default",
+        "recording",
+        "record-without-asking",
+        "which-apps",
+        "app-left-out",
+        "saved"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     }
   ],

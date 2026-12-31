@@ -3,7 +3,7 @@
 
 One button on a profile that shows where you stand: add, requested, confirm or friends.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/add-friends.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/add-friends.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every place a person appears: profile, comment, group, game

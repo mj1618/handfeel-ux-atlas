@@ -79,3 +79,4 @@ The strip becomes three rows of four months, the two dates stand under each othe
 - [Period lock grid by month and area](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books/period-lock-grid.md): Months down, areas across: press a cell to lock it, or open it again until a day.
 - [Period close checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/period-close-checklist.md) in Financial reports and ledgers: A list of checks with proof under each, and a lock on the month when all are done.
 - [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
+- Alternative to [Working year switcher](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/working-year.md) in Account and workspace switchers: Pick a year in the top bar and every page shows that year; closed years are locked.

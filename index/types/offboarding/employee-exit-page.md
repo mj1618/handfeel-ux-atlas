@@ -3,7 +3,7 @@
 
 The leaver sees the last day, four things to do and what they get, on their own page.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies where people work from home or in shifts, and HR answers the same questions each time.
@@ -80,3 +80,4 @@ Made for the phone: one column, buttons at full width.
 
 - [Offboarding checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding/offboarding-checklist.md): One list for one leaver: handover, return kit, access off and final pay, each with name and day.
 - [Assets by person](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/assets-by-person.md) in Asset registers: Pick a person and see all they have. For somebody leaving it becomes a list to tick off.
+- Alternative to [Exit interview](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding/exit-interview.md): The leaver says why, and sees who will read it. Reasons over all leavers show from five answers on.

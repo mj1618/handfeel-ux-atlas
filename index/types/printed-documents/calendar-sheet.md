@@ -3,7 +3,7 @@
 
 A month, week or day on one sheet with room to write, or a week that folds into a pocket.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Break rooms, vans, reception desks and people who plan with a pen.

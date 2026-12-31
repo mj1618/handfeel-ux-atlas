@@ -3,7 +3,7 @@
 
 Shows delivery cost, return time and phone as answers. Press one for the details.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Everywhere else the footer lists names of pages: somebody who wants to know how long they can return a chair leaves the chair to read a policy. Here the link is the answer, and pressing it adds what it means for the product on the page. Closest things: checkouts that open whole policies in a window from the footer, and accordions with the value in the row. It could fail when the facts and the policy disagree, or when people take the row for advertising and skip it.

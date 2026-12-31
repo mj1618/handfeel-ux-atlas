@@ -3,7 +3,7 @@
 
 A paid item in the same row as the others, with Sponsored before its title.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Story lists, social feeds, video lists and newsletters
@@ -78,6 +78,6 @@ The picture is 88 px square, and the line of text runs across the full width bel
 - [Sponsored card in a product grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots/sponsored-card-in-a-grid.md): Some product cards are paid for: the same card, with Sponsored on its picture.
 - [Advert between paragraphs](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots/advert-between-paragraphs.md): An advert between two paragraphs, in a place whose height is kept from the start.
 - [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
+- Alternative to [Why this ad, hide it or report it](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots/why-this-ad.md): A small button on the advert says who paid and why you see it, and lets you hide or report it.
 - Alternative to [Pay to promote a listing](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/pay-to-be-seen-more.md) in Selling something: Choose days and budget, see how many more people to expect, and later what it really brought.
 - Alternative to [Sponsored results on top](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots/sponsored-results-on-top.md): Paid results stand in one marked block above the real ones, and one press hides them.
-- Alternative to [Skippable video advert (pre-roll, mid-roll)](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots/skippable-video-advert.md): A short film plays before or inside your video, with the time left and a Skip button after 5 seconds.

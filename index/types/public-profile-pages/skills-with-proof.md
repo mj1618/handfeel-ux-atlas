@@ -3,7 +3,7 @@
 
 Press a skill to see the projects, years, reviews and people that back it up.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Freelancers, candidates, consultants and staff who are picked for what they can do.

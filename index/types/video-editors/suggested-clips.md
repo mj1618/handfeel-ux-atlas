@@ -3,7 +3,7 @@
 
 Get the best short parts of a recording with a reason for each. Play, trim, then keep or drop.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that record talks every week and post short parts of them.
@@ -86,3 +86,4 @@ The clip on top, Drop and Keep at the bottom under the thumb, the list further d
 - [Type the start and end time](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/start-and-end-times.md): Type when the clip starts and ends, or press "Set to here" while you watch.
 - Alternative to [Split into parts](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing/split-into-parts.md) in Sound editing: The recording is split at its pauses. Name each part, untick what you do not need, save files.
 - Alternative to [Video template with your photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/photos-into-a-ready-film.md): The film with its music and cuts is finished. Fill the numbered places with your photos.
+- Alternative to [Footage browser with film strips](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/footage-list-by-film-strip.md): All recordings as strips. Move over one to look through it, mark the good part, add it to the film.

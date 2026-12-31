@@ -3,7 +3,7 @@
 
 Start from a font you know or miss. See the closest ones and how much wider the text gets.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Opening files from others, replacing a paid font, finding something nearly the same
@@ -74,3 +74,4 @@ Each row has the words over the full width, name and difference below. The butto
 - [Font browser with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers/font-browser.md): Your own words in every font. Narrow the list by kind or show only your favourites.
 - [Font menu with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers/font-menu.md): A menu where each name is written in its own font. Point at one to try it on your text.
 - Alternative to [Type tester for one font](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers/test-one-font.md): Type your own words in one font and see them in every size, every weight and on a page.
+- Alternative to [Font library with sets to switch on and off](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers/font-library-with-sets.md): Fonts are kept in sets by client or project. One switch turns a whole set on or off.

@@ -3,7 +3,7 @@
 
 Small pictures of everybody, one large figure of the chosen one, and a button with its name.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any game with 5 to 40 characters, alone or with two players on one screen

@@ -4,7 +4,7 @@
 Play a short game or puzzle right inside a page.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: crossword player, crossword and sudoku board, puzzle embed, mini game in a page, embedded game, memory or puzzle game block, classic mini games, play embedded game, game embed, daily puzzle, casual games.
+9 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: crossword player, crossword and sudoku board, puzzle embed, mini game in a page, embedded game, memory or puzzle game block, classic mini games, play embedded game, game embed, daily puzzle, casual games, word guessing game, five letter game, guess the word, daily word game, word grid with keyboard, colour by number, color by number, colouring page, coloring book, paint by number, dice roller, roll dice, coin flip, heads or tails, decision maker, dice notation, virtual dice.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,49 +15,70 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If children or everybody should understand it at once: **Memory card game** (`memory-cards`). Turn two cards. No rules to read, and your own pictures fit.
 - If readers should take a short break in the middle of a page: **Snake game in a page** (`snake-game-in-a-page`). A round lasts a minute, and nothing starts before Play.
 - If people come back to beat their score, without time pressure: **Block puzzle** (`block-puzzle`). It waits for every move and can be left at any time.
+- If you want one small puzzle a day that people share: **Guess the word in six tries** (`word-guess-grid`). Two minutes, one rule, and a result that shows the way without the word.
+- If people should calm down, not compete: **Colouring page by number** (`colour-by-number`). There is no clock and no mistake, only a picture that fills up.
+- If the game is on the table and only the dice are missing: **Dice roller and coin toss** (`dice-and-coin-toss`). It throws any dice or a coin, adds up, and keeps the last throws.
 
 ## Compare
 
 | Option | Lasts | Input | Time pressure | New content needed | On a phone |
 |---|---|---|---|---|---|
+| Guess the word in six tries | 2 to 5 minutes | Letters | None | One word a day | Very good |
 | Crossword with a clue bar | 5 to 20 minutes | Letters | None | A new puzzle each day | Very good |
 | Crossword with clue lists | 5 to 20 minutes | Letters | None | A new puzzle each day | Good, grid and clues apart |
 | Sudoku grid | 10 to 30 minutes | Digits and notes | None | Can be generated | Very good |
 | Memory card game | 1 to 3 minutes | Press | None | Only pictures | Very good |
 | Snake game in a page | Under 2 minutes | Arrows or swipe | High | None | Fair, thumbs steer |
+| Colouring page by number | 5 to 15 minutes | Press, paint or drag | None | A drawing per picture | Good, if areas are large |
 | Block puzzle | 5 to 15 minutes | Drag, or two presses | None | None | Very good |
+| Dice roller and coin toss | A few seconds | Press or type | None | None | Very good |
 
 ## Options
 
-### 1. Crossword with a clue bar (`crossword-with-clue-bar`)
+### 1. Guess the word in six tries (`word-guess-grid`)
+
+Type a word with five letters. Signs and colours show which letters are right. Six tries. Best for: One short puzzle a day that people talk about, on news sites, apps and learning pages. Avoid when: Several languages at once, or people who learn to read.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/word-guess-grid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/previews/word-guess-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/previews/word-guess-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/word-guess-grid.html)
+
+### 2. Crossword with a clue bar (`crossword-with-clue-bar`)
 
 The grid is the page. One bar shows the clue of the word you are in, with arrows to the next. Best for: Phones, small daily crosswords, and people who solve clue after clue. Avoid when: People want to skim all clues first.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/crossword-with-clue-bar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/previews/crossword-with-clue-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/previews/crossword-with-clue-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/crossword-with-clue-bar.html)
 
-### 2. Crossword with clue lists (`crossword-with-clue-lists`)
+### 3. Crossword with clue lists (`crossword-with-clue-lists`)
 
 All clues stand beside the grid as Across and Down. Press one to jump to its squares. Best for: Computers and tablets, larger crosswords, people used to paper. Avoid when: Most people come with a phone.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/crossword-with-clue-lists.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/previews/crossword-with-clue-lists.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/previews/crossword-with-clue-lists-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/crossword-with-clue-lists.html)
 
-### 3. Sudoku grid (`sudoku-grid`)
+### 4. Sudoku grid (`sudoku-grid`)
 
 Press a square, then a number. Notes keep small guesses, and equal numbers light up. Best for: A daily puzzle in any language, for ten quiet minutes. Avoid when: A quick break of a minute.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/sudoku-grid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/previews/sudoku-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/previews/sudoku-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/sudoku-grid.html)
 
-### 4. Memory card game (`memory-cards`)
+### 5. Memory card game (`memory-cards`)
 
 Cards lie face down. Turn two at a time and find the pairs in as few turns as you can. Best for: Children, campaigns, teaching words or products, a break anybody understands. Avoid when: People should come back every day: it wears off.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/memory-cards.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/previews/memory-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/previews/memory-cards-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/memory-cards.html)
 
-### 5. Snake game in a page (`snake-game-in-a-page`)
+### 6. Snake game in a page (`snake-game-in-a-page`)
 
 A small arcade game sits in the text. It moves only after you press Play and pauses by itself. Best for: A break in an article, a waiting or error page, a playful campaign. Avoid when: The page has a serious job, or people cannot react fast.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/snake-game-in-a-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/previews/snake-game-in-a-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/previews/snake-game-in-a-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/snake-game-in-a-page.html)
 
-### 6. Block puzzle (`block-puzzle`)
+### 7. Colouring page by number (`colour-by-number`)
+
+Choose a number and its areas light up. Press or paint them until the picture is done. Best for: Calm minutes for children and adults, waiting rooms, brand and museum pages. Avoid when: A puzzle that should be hard, or a goal and a score.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/colour-by-number.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/previews/colour-by-number.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/previews/colour-by-number-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/colour-by-number.html)
+
+### 8. Block puzzle (`block-puzzle`)
 
 Drag three pieces onto the board. Full rows and columns vanish. No clock. Best for: A relaxed game to come back to, and waiting times of any length. Avoid when: You want a clear end after a few minutes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/block-puzzle.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/previews/block-puzzle.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/previews/block-puzzle-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/block-puzzle.html)
+
+### 9. Dice roller and coin toss (`dice-and-coin-toss`)
+
+Pick dice or type 2d6+3 and throw. Each die, the sum and the last throws stay in sight. Best for: Board and role-playing games, classrooms, and deciding who starts. Avoid when: Money is at stake. Then the throw must be made and logged on a server.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/dice-and-coin-toss.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/previews/dice-and-coin-toss.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/previews/dice-and-coin-toss-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/dice-and-coin-toss.html)
 
 ## Pitfalls
 
@@ -69,6 +90,7 @@ Drag three pieces onto the board. Full rows and columns vanish. No clock. Best f
 - Losing everything on reload. Keep the state on the device after every move.
 - Colour as the only sign of a mistake or of a pair. Add a slash, a dot or a tick.
 - No word when the puzzle is full but wrong. Say how many letters are wrong and offer to show them.
+- Marking a repeated letter twice when the word has it once.
 
 ## Often used with it
 

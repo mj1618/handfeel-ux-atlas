@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One word from everyone (live word cloud)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1240px; margin-inline: auto; padding: var(--sp-6); font-size: var(--fs-14); } .stage h2, .stage h3, .stage p { margin: 0; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-8); align-items: start; }
+  .cap { margin-bottom: var(--sp-2) !important; color: var(--text-muted); font-size: var(--fs-13); }
+  .screen { display: flex; flex-direction: column; min-height: 540px; padding: clamp(20px, 3vw, 40px); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .screen__join { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); font-size: var(--fs-20); line-height: 32px; } .screen__join b { font-variant-numeric: tabular-nums; letter-spacing: .04em; } .screen__join > span:last-child { margin-left: auto; color: var(--text-muted); font-size: var(--fs-16); }
+  .screen h2 { margin: var(--sp-5) 0 var(--sp-3); font-size: clamp(24px, 3vw, 36px); line-height: 1.2; font-weight: var(--fw-strong); text-wrap: balance; }
+  .cloud { position: relative; flex: 1; min-height: 290px; margin: 0; padding: 0; list-style: none; overflow: hidden; } .cloud li { position: absolute; left: 0; top: 0; transition: transform var(--dur-3) var(--ease-out); } .cloud.is-still li { transition: none; }
+  .cloud button { display: block; border: 0; background: none; padding: 0 .16em; color: var(--text-muted); font: inherit; font-weight: var(--fw-strong); line-height: 1.12; letter-spacing: -.01em; white-space: nowrap; cursor: pointer; border-radius: var(--r-sm); min-height: 26px; } @media (max-width: 640px) { .cloud button { min-height: 32px; } } .cloud .is-top button { color: var(--accent); } .cloud .is-some button { color: var(--text); } .cloud button:hover { background: var(--wash-1); } .cloud button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .cloud .is-mine button { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .16em; }
+  .none { flex: 1; display: grid; place-content: center; text-align: center; color: var(--text-muted); font-size: var(--fs-20); line-height: 28px; min-height: 290px; }
+  .rank { flex: 1; margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 40px; } .rank li { break-inside: avoid; } .rank button { display: flex; width: 100%; gap: 12px; min-height: 40px; align-items: center; padding: 4px 8px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; font-size: var(--fs-16); text-align: left; cursor: pointer; } .rank button:hover { background: var(--wash-1); } .rank span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .rank b { font-variant-numeric: tabular-nums; }
+  .screen__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding-top: var(--sp-4); } .screen__foot > p { flex: 1 1 160px; color: var(--text-muted); font-size: var(--fs-16); }
+  .phone { min-height: 540px; padding: var(--sp-6) var(--sp-4) var(--sp-4); border: 1px solid var(--line-press); border-radius: 28px; } .phone h3 { font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); text-wrap: balance; } .phone .muted { color: var(--text-muted); } .phone h3 + .muted { margin-top: 4px; } .phone form, .sent { display: grid; gap: var(--sp-3); margin-top: var(--sp-5); } .phone .ui-input { height: 56px; font-size: 24px; }
+  .pick { display: flex; flex-wrap: wrap; gap: 8px; } .pick .ui-btn { min-height: 44px; } .sent { justify-items: start; } .sent strong { font-size: var(--fs-32); line-height: 40px; overflow-wrap: anywhere; }
+  #hid { width: 300px; } #hid ul { margin: 8px 0 0; padding: 0; list-style: none; } #hid li { display: flex; align-items: center; gap: 8px; min-height: 44px; border-top: 1px solid var(--line); } #hid li span { flex: 1; min-width: 0; overflow-wrap: anywhere; } #hid p { margin: 0; }
+  .sw { display: none; margin-bottom: var(--sp-4); }
+  @media (max-width: 860px) { .sw { display: flex; } .sw > button { flex: 1; } .two { grid-template-columns: minmax(0, 1fr); } .two:not([data-show=screen]) > .is-screen, .two[data-show=screen] > .is-phone { display: none; } .phone { border: 0; padding: 0; min-height: 0; } .screen { min-height: 0; } .cloud, .none { min-height: 320px; } }
+  @media (max-width: 640px) { .stage { padding: var(--sp-6) var(--sp-4) var(--sp-10); } .rank { columns: 1; } .rank button { min-height: 44px; } .screen { padding: 16px; } }
+</style>
+</head>
+<body>
+<main class="stage"><h1 class="ui-sr">One word from everyone</h1>
+  <div class="ui-segment sw" role="group" aria-label="Look at"><button type="button" aria-pressed="true" data-value="phone">Your phone</button><button type="button" aria-pressed="false" data-value="screen">The big screen</button></div>
+  <div class="two" id="two">
+    <section class="is-screen" aria-label="The big screen"><p class="cap">The big screen: the more people write a word, the larger it gets</p>
+      <div class="screen"><p class="screen__join"><span>Go to <b>vote.harlow.example</b></span><span>Code <b>417 209</b></span><span id="in"></span></p><h2>What slows you down most at work?</h2>
+        <ul class="cloud is-still" id="cloud" aria-label="Words, most written first"></ul><ol class="rank" id="rank" hidden></ol><p class="none" id="none" hidden>Waiting for the first word</p>
+        <div class="screen__foot"><p id="count"></p><button class="ui-btn" type="button" id="hb" data-ui-popover="hid" data-ui-align="end" hidden></button><span class="ui-segment" role="group" aria-label="Show as" id="as"><button type="button" aria-pressed="true" data-value="cloud">Cloud</button><button type="button" aria-pressed="false" data-value="list">List</button></span><button class="ui-btn" type="button" id="stop">Stop</button></div></div></section>
+    <section class="is-phone" aria-label="Your phone"><p class="cap">Your phone: write one word</p><div class="phone" id="phone"></div></section>
+  </div>
+</main>
+<div class="ui-menu" id="wm" popover aria-label="This word"></div>
+<div class="ui-popover" id="hid" popover aria-label="Hidden words"><p class="ui-small ui-muted">Not on the screen. The writers are not told.</p><ul id="hl"></ul></div>
+<script>
+const $ = (id) => document.getElementById(id), { icon, escape: esc } = ui, ROOM = 48;
+const NEXT = ['approvals', 'waiting', 'email', 'meetings', 'approval', 'passwords', 'approvals', 'spreadsheets', 'Gary', 'waiting', 'typing', 'meetings', 'approvals', 'searching', 'printing', 'waiting', 'noise', 'approvals', 'email'];
+/* w: what is shown. The same word in other capitals, with spaces or accents, is one word. */
+const same = (t) => t.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+let words = {}, hidden = {}, joined = {}, at, mine, over, as = 'cloud', timer, spots = {}, bad = '', hold = false;
+const total = () => Object.values(words).reduce((a, b) => a + b, 0) + Object.values(hidden).reduce((a, b) => a + b, 0), order = () => Object.entries(words).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+function add(t, by = 1) { const k = joined[same(t)] ?? same(t), box = k in hidden ? hidden : words; box[k] = (box[k] || 0) + by; if (box[k] <= 0) delete box[k]; }
+/* Biggest first. A word looks for room near its last place, so the cloud grows and does not shuffle. */
+function cloud() {
+  const c = $('cloud'), W = c.clientWidth, H = c.clientHeight; if (!W || !H) return; const list = order().slice(0, 40), top = list[0]?.[1] || 1, old = new Map([...c.children].map((li) => [li.dataset.w, li]));
+  list.forEach(([w, n]) => { let li = old.get(w); if (!li) { li = document.createElement('li'); li.dataset.w = w; li.innerHTML = `<button type="button" aria-haspopup="menu">${esc(w)}</button>`; } old.delete(w); li.className = `${n === top && n > 1 ? 'is-top' : n >= top / 3 ? 'is-some' : ''} ${mine && (joined[same(mine)] ?? same(mine)) === w ? 'is-mine' : ''}`; li.firstChild.setAttribute('aria-label', `${w}, ${n} ${n === 1 ? 'person' : 'people'}`); if (c.children[list.findIndex((x) => x[0] === w)] !== li) { const f = document.activeElement === li.firstChild; c.insertBefore(li, c.children[list.findIndex((x) => x[0] === w)] || null); if (f) li.firstChild.focus(); } });
+  old.forEach((li) => li.remove());
+  const big = Math.min(W / 7, 92), low = W < 480 ? 16 : 18;
+  for (let k = 1; k > .3; k *= .9) { const put = [], next = {}; let ok = true;
+    for (const [w, n] of list) { const li = [...c.children].find((x) => x.dataset.w === w), b = li.firstChild; b.style.fontSize = `${Math.max(low * Math.max(k, .75), (low + (big - low) * ((n - 1) / Math.max(top - 1, 3)) ** .7) * k).toFixed(1)}px`;
+      const bw = b.offsetWidth, bh = b.offsetHeight, s = spots[w] || [W / 2, H / 2]; let hit = null;
+      for (let i = 0; i < 1400 && !hit; i++) { const r = i * .32, a = i * .37, x = s[0] + r * 1.5 * Math.cos(a) - bw / 2, y = s[1] + r * .8 * Math.sin(a) - bh / 2; if (x < 0 || y < 0 || x + bw > W || y + bh > H) continue; if (put.every((p) => x + bw + 4 < p[0] || p[2] + 4 < x || y + bh < p[1] || p[3] < y)) hit = [x, y, x + bw, y + bh]; }
+      if (!hit) { ok = false; break; } put.push(hit); next[w] = hit; }
+    if (ok) { for (const li of c.children) { const p = next[li.dataset.w]; li.style.transform = `translate(${p[0].toFixed(1)}px, ${p[1].toFixed(1)}px)`; spots[li.dataset.w] = [(p[0] + p[2]) / 2, (p[1] + p[3]) / 2]; } break; } if (k < .6) spots = {}; }
+}
+function screen() {
+  const n = total(), list = order(), h = Object.keys(hidden).length, empty = !list.length; $('in').textContent = `${ROOM} people here`; $('none').hidden = !empty; $('cloud').hidden = empty || as !== 'cloud'; $('rank').hidden = empty || as !== 'list';
+  if (as === 'cloud') { if (!hold) cloud(); } else if (!document.querySelector('#wm:popover-open')) { const f = document.activeElement?.dataset?.w; $('rank').innerHTML = list.map(([w, c]) => `<li><button type="button" data-w="${esc(w)}" aria-haspopup="menu"><span>${esc(w)}</span><b>${c}</b></button></li>`).join(''); if (f) [...$('rank').querySelectorAll('button')].find((b) => b.dataset.w === f)?.focus(); }
+  const lead = list.filter((x) => x[1] === list[0][1]).map((x) => x[0]); $('count').textContent = over ? `Closed. Most written: ${lead.join(' and ')}, by ${list[0][1]} of ${n}` : empty && !h ? '' : `${n} of ${ROOM} have written`;
+  $('hb').hidden = !h; $('hb').textContent = `${h} hidden`; $('stop').textContent = over ? 'Start again' : 'Stop'; $('stop').disabled = empty && !over;
+}
+function phone(focus) {
+  const p = $('phone'), q = '<h3 tabindex="-1">What slows you down most at work?</h3>';
+  if (over) p.innerHTML = `${q}<div class="sent" role="status">${mine ? `<p class="muted">Your word</p><strong>${esc(mine)}</strong>` : ''}<p>It is closed. Look at the big screen.</p></div>`;
+  else if (mine && !bad) p.innerHTML = `${q}<div class="sent" role="status"><p class="muted">Your word is sent</p><strong>${esc(mine)}</strong><p>Look at the big screen.</p><button class="ui-btn" type="button" id="ch">Change it</button></div>`;
+  else { p.innerHTML = `${q}<p class="muted">Write the first word you think of.</p><form novalidate><div class="ui-field"><label class="ui-label" for="wd">Your word</label><input class="ui-input" id="wd" maxlength="40" autocomplete="off" autocapitalize="none" enterkeyhint="send" aria-describedby="we"><p class="ui-error" id="we" role="alert" hidden>${icon('alert', 'sm')}<span></span></p></div><div class="pick" id="pk" role="group" aria-label="Send only this word" hidden></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block">Send</button><p class="muted">Your name is not shown.</p></form>`;
+    $('wd').value = bad || p.dataset.was || ''; $('wd').addEventListener('input', () => say('')); p.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); send($('wd').value); }); if (bad) two(bad); }
+  if (focus) (p.querySelector('input') || p.querySelector('h3')).focus();
+}
+const say = (t) => { $('we').hidden = !t; $('we').querySelector('span').textContent = t; t ? $('wd').setAttribute('aria-invalid', 'true') : $('wd').removeAttribute('aria-invalid'); if (!t) { $('pk').hidden = true; $('pk').innerHTML = ''; } };
+const two = (t) => { say('One word only. Which one says it best?'); $('pk').hidden = false; $('pk').innerHTML = [...new Set(t.split(/\s+/).filter((x) => x.length > 3 && x.length <= 20))].slice(0, 5).map((x) => `<button class="ui-btn" type="button" data-only="${esc(x)}">${esc(x)}</button>`).join(''); };
+function send(t) { t = t.trim().replace(/[.,!?;:]+$/, ''); bad = ''; if (!t) { say('Write a word first.'); $('wd').focus(); return; } if (/\s/.test(t)) { two(t); $('wd').focus(); return; } if (t.length > 20) { say('Up to 20 letters.'); $('wd').focus(); return; }
+  if ($('phone').dataset.was) add($('phone').dataset.was, -1); mine = same(t) === t.toLowerCase() ? t.toLowerCase() : t; add(mine); $('phone').dataset.was = ''; phone(true); ui.settle($('phone')); screen(); }
+$('phone').addEventListener('click', (e) => { const o = e.target.closest('[data-only]'); if (o) send(o.dataset.only); if (e.target.id === 'ch') { $('phone').dataset.was = mine; mine = null; phone(true); $('wd').select(); } });
+/* A word must not slide away from under the pointer: the cloud waits until it has left. */
+$('cloud').addEventListener('pointermove', (e) => { hold = e.pointerType === 'mouse'; }); $('cloud').addEventListener('pointerleave', () => { if (hold) { hold = false; screen(); } });
+let word = ''; const menu = (e) => { const b = e.target.closest('button'); if (!b) return; word = b.dataset.w || b.parentNode.dataset.w; const n = words[word], like = Object.keys(words).filter((w) => w !== word && w.slice(0, 5) === word.slice(0, 5) && word.length > 4)[0];
+  $('wm').innerHTML = `<div class="ui-menu__label">${esc(word)}, ${n} ${n === 1 ? 'person' : 'people'}</div><button class="ui-menu__item" type="button" data-do="hide">${icon('eye-off')}<span>Hide this word</span></button>${like ? `<button class="ui-menu__item" type="button" data-do="join" data-to="${esc(like)}">${icon('layers')}<span>Count it as “${esc(like)}”</span></button>` : ''}`; ui.show($('wm'), b); $('wm').querySelector('button').focus({ preventScroll: true }); };
+$('cloud').addEventListener('click', menu); $('rank').addEventListener('click', menu);
+$('wm').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const w = word, n = words[w]; ui.hide($('wm')); hold = false; if (b.dataset.do === 'hide') { hidden[w] = n; delete words[w]; screen(); $('hb').focus(); ui.toast(`“${w}” is hidden, now and when somebody writes it again`, { action: 'Undo', onAction() { show(w); } }); } else { const to = b.dataset.to; words[to] += n; delete words[w]; joined[w] = to; screen(); [...document.querySelectorAll('#cloud li button, #rank button')].find((x) => (x.dataset.w || x.parentNode.dataset.w) === to && x.offsetWidth)?.focus(); ui.toast(`“${w}” counts as “${to}”`, { action: 'Undo', onAction() { delete joined[w]; words[to] -= n; words[w] = n; screen(); } }); } });
+const show = (w) => { if (!(w in hidden)) return; words[w] = hidden[w]; delete hidden[w]; screen(); };
+const hl = () => { $('hl').innerHTML = Object.entries(hidden).map(([w, n]) => `<li><span>${esc(w)} <span class="ui-muted">${n}</span></span><button class="ui-btn ui-btn--sm" type="button" data-s="${esc(w)}">Show</button></li>`).join(''); };
+$('hid').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') hl(); }); $('hl').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (!b) return; show(b.dataset.s); hl(); if (!Object.keys(hidden).length) { ui.hide($('hid')); $('stop').focus(); } });
+$('as').addEventListener('ui:change', (e) => { as = e.detail.value; screen(); });
+$('stop').addEventListener('click', () => { if (over) { words = {}; hidden = {}; joined = {}; spots = {}; at = 0; mine = null; over = false; $('phone').dataset.was = ''; run(); } else { over = true; clearInterval(timer); } phone(); screen(); });
+document.querySelector('.sw').addEventListener('ui:change', (e) => { $('two').dataset.show = e.detail.value; screen(); });
+function run() { clearInterval(timer); timer = setInterval(() => { if (hf.paused || over || at >= NEXT.length || document.querySelector('#wm:popover-open')) return; add(NEXT[at++]); screen(); }, 1800); }
+let wide = 0; new ResizeObserver(() => { const w = $('cloud').clientWidth; if (w && w !== wide) { wide = w; spots = {}; $('cloud').classList.add('is-still'); if (Object.keys(words).length) cloud(); requestAnimationFrame(() => $('cloud').classList.remove('is-still')); } }).observe($('cloud'));
+document.addEventListener('ui:state', () => { const s = ui.state; clearInterval(timer); words = { approvals: 6, waiting: 5, spreadsheets: 4, meetings: 3, passwords: 2, email: 2, approval: 1, chasing: 1, searching: 1, paperwork: 1, interruptions: 1 }; hidden = {}; joined = {}; spots = {}; at = 0; mine = null; over = false; bad = ''; as = 'cloud';
+  if (s === 'first-word') words = {}; if (s === 'sent') { mine = 'waiting'; words.waiting++; } if (s === 'two-words') bad = 'too many meetings'; if (s === 'hidden') { hidden = { gary: 2, lunch: 1 }; } if (s === 'list') as = 'list'; if (s === 'closed') { words = { approvals: 11, waiting: 8, meetings: 6, spreadsheets: 5, email: 4, passwords: 3, searching: 2, chasing: 1, paperwork: 1, interruptions: 1, noise: 1 }; mine = 'waiting'; over = true; }
+  if (s === 'hidden' || s === 'list' || s === 'closed') { $('two').dataset.show = 'screen'; document.querySelectorAll('.sw button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'screen')); }
+  document.querySelectorAll('#as button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === as)); phone(); screen(); if (!over && s !== 'first-word' && s !== 'list') run(); });
+</script>
+</body>
+</html>

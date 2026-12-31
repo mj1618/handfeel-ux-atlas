@@ -3,7 +3,7 @@
 
 One person’s facts and present state, with the button that makes sense right now.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Wherever a name or picture can be pressed: chat, comments, tasks, directories.

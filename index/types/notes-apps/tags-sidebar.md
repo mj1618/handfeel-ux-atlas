@@ -3,7 +3,7 @@
 
 All tags with their number of notes on the left. Press one to see its notes, then narrow down.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Notes that belong to a customer, a subject and a kind at once. Also for articles, contacts and files with tags.

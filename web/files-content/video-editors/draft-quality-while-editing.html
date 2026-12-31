@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draft picture while editing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .film { --night: oklch(0.19 0.012 265); --day: oklch(0.98 0.003 265); position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-lg); background: var(--night); color: var(--day); container: film / inline-size; }
+  .film__pic { display: block; width: 100%; height: 100%; }
+  .film__pic text { font-family: var(--font-ui); }
+  .film__play { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: 64px; height: 64px; padding: 0; border: 0; border-radius: 50%; background: var(--night); color: var(--day); cursor: pointer; }
+  .film__play svg { fill: currentColor; }
+  .film__play:focus-visible { outline: 3px solid var(--day); outline-offset: 3px; }
+  .film.is-on .film__play { opacity: 0; }
+  .film.is-on:hover .film__play, .film.is-on .film__play:focus-visible { opacity: 1; }
+  .film__cap { position: absolute; left: 0; right: 0; bottom: 5%; margin: 0; padding: 0 6%; text-align: center; font-weight: 600; font-size: clamp(13px, 3.1cqi, 24px); line-height: 1.4; pointer-events: none; }
+  .film__cap span { padding: 2px 8px; background: oklch(0.12 0 0 / .85); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  body { padding: 24px; } main { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 16px 32px; align-items: start; } main > * { min-width: 0; } h2, p { margin: 0; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .left { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; } .film__pic { transition: filter var(--dur-1); } .film.q2 .film__pic { filter: blur(2px); scale: 1.012; } .film.q4 .film__pic { filter: blur(4.5px); scale: 1.025; } .film__play { background: color-mix(in oklab, var(--night) 88%, transparent); }
+  .tagq { position: absolute; left: 12px; top: 12px; display: flex; align-items: center; gap: 8px; padding: 5px 11px; border-radius: var(--r-sm); background: oklch(0.12 0 0 / .85); font-size: var(--fs-13); line-height: 20px; font-weight: 600; } .fullb { position: absolute; right: 12px; top: 12px; min-height: 30px; padding: 5px 11px; border: 0; border-radius: var(--r-sm); background: var(--day); color: var(--night); font: 500 13px/20px var(--font-ui); cursor: pointer; } .fullb:focus-visible { outline: 3px solid var(--day); outline-offset: 2px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; } .rate { margin-left: auto; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .rate.is-warn { color: var(--warn); font-weight: 500; }
+  .tl { position: relative; padding-top: 14px; touch-action: pan-y; cursor: pointer; } .heavy { position: absolute; top: 4px; height: 4px; border-radius: 2px; background: var(--warn); } .heavy.is-ok { background: var(--line-press); }
+  .clips { display: flex; gap: 2px; } .cl { min-width: 0; overflow: hidden; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); } .cl .im { display: flex; height: 44px; overflow: hidden; } .cl .im svg { flex: 1 0 60px; min-width: 0; height: 44px; } .cl p { padding: 3px 8px; font-size: 12px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cl p + p { color: var(--text-muted); padding-top: 0; padding-bottom: 5px; }
+  .nowl { position: absolute; top: 0; bottom: -4px; width: 2px; translate: -1px 0; background: var(--text); box-shadow: 0 0 0 1px var(--surface); } .nowl:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .key { display: flex; gap: 8px; align-items: center; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .key i { flex: none; width: 18px; height: 4px; border-radius: 2px; background: var(--warn); }
+  .side { display: grid; gap: 20px; } .q { display: grid; margin-top: 8px; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; } .q label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 10px 14px; border-top: 1px solid var(--line); cursor: pointer; } .q label:first-child { border-top: 0; } .q label:has(:checked) { background: var(--wash-accent); } .q small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .q b { font-weight: 500; }
+  .copies { display: grid; gap: 6px; font-size: var(--fs-13); line-height: 20px; } .exp { display: grid; gap: 10px; padding-top: 18px; border-top: 1px solid var(--line); } .exp p { font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 860px) { body { padding: 16px; } main { grid-template-columns: minmax(0, 1fr); gap: 20px; } .film.q2 .film__pic { filter: blur(1.1px); } .film.q4 .film__pic { filter: blur(2.4px); } .cl p + p { display: none; } .rate { margin-left: 0; } .fullb { min-height: 40px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Edit with a draft picture</h1>
+  <div class="left">
+<div class="film" id="film"><svg class="film__pic" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Priya explains how to send an invoice"></svg><p class="film__cap" hidden></p><button class="film__play" type="button" aria-label="Play"><i data-ui-icon="play"></i></button></div>
+    <div class="bar"><button class="ui-btn ui-btn--icon" data-play="" aria-label="Play"></button><span class="ui-num" id="tm"></span><span class="rate" id="rate" role="status"></span></div>
+    <div class="tl" id="tl"><div id="heavy"></div><div class="clips" id="clips"></div><div class="nowl" id="now" role="slider" tabindex="0" aria-label="Place in the film" aria-valuemin="0" aria-valuemax="84"></div></div>
+    <p class="key"><i></i>Too much for this computer to play in full: colour, titles or 4K on 4K</p>
+  </div>
+  <div class="side">
+    <section><h2 id="qh">Picture while you edit</h2><div class="q" id="q" role="radiogroup" aria-labelledby="qh"></div></section>
+    <div class="copies" id="copies"></div>
+    <div class="exp"><h2>Export</h2><p>Always in full: 3840 × 2160, from your original files. The setting above changes nothing in it.</p><div class="ui-alert ui-alert--bad" id="gone" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">One original is missing</p><p>“Fill in the lines” is on a disk that is not connected. You can go on editing with its light copy, but not export.</p></div></div><div><button class="ui-btn ui-btn--primary" id="exp">Export film</button></div></div>
+  </div>
+</main>
+<script>
+/* ---- the recording: what is said when, and a drawn picture for every moment ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const LEN = 84;
+const SAID = [[1.2, 3.4, 'Is it recording? Okay, yes.'], [6, 9.2, 'Hi everyone, this is how to send an invoice.'], [9.8, 13.4, 'It takes about a minute, and you can do it on your phone.'],
+  [14.2, 18.6, 'First, open Invoices and press New invoice at the top.'], [19.4, 23, 'Um, sorry, that is the wrong button.'], [27.2, 31.6, 'So, press New invoice, and pick the customer.'],
+  [32.2, 36.8, 'The address and the payment terms fill in by themselves.'], [37.6, 42, 'Then add what you sold, one line for each thing.'], [42.8, 46.4, 'Tax is added for you, so type the price without it.'],
+  [47.2, 51, 'Check the total at the bottom before you go on.'], [55.4, 58, 'If it looks right, press Review.'], [58.8, 63.2, 'You see the invoice exactly as the customer will see it.'],
+  [64, 67.6, 'Press Send, and it goes out by email.'], [68.4, 72.4, 'You get a note here when the customer opens it.'], [73.2, 76, 'That is all. Thank you for watching.'], [78, 81.6, 'Right, how do I stop this thing?']];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), r1 = v => Math.round(v * 10) / 10;
+const clock = (s, d = 1) => { s = d ? r1(s) : Math.floor(s + .001); const m = Math.floor(s / 60), r = s - m * 60; return m + ':' + (d ? r.toFixed(1).padStart(4, '0') : String(Math.floor(r)).padStart(2, '0')); };
+const talking = t => SAID.find(s => t >= s[0] && t < s[1]);
+let clipNo = 0;
+function person(t, x, y, k) {
+  const open = talking(t) ? 5 + 9 * Math.abs(Math.sin(t * 9)) : 2, nod = Math.sin(t * 1.7) * 4;
+  return `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-170 300c0-120 60-170 170-170s170 50 170 170z" fill="oklch(0.45 0.09 255)"/><path d="M-34 90h68v62q-34 32-68 0z" fill="oklch(0.62 0.07 50)"/><g transform="translate(0 ${nod})"><path d="M-92-6c-6-90 30-128 92-128s98 38 92 128c0 60 6 96 14 120H-106c8-24 14-60 14-120z" fill="oklch(0.27 0.03 40)"/><ellipse cy="10" rx="70" ry="88" fill="oklch(0.69 0.075 55)"/><path d="M-72 0c4-56 30-78 72-78s68 22 72 78c-20-34-50-46-84-46-26 0-48 16-60 46z" fill="oklch(0.27 0.03 40)"/><circle cx="-26" cy="8" r="6" fill="oklch(0.22 0.02 40)"/><circle cx="26" cy="8" r="6" fill="oklch(0.22 0.02 40)"/><ellipse cy="54" rx="19" ry="${open}" fill="oklch(0.42 0.1 25)"/></g></g>`;
+}
+function frame(t, big) {
+  const ink = 'oklch(0.3 0.02 265)', soft = 'oklch(0.86 0.008 265)', pale = 'oklch(0.94 0.005 265)', sheet = 'oklch(0.995 0 0)', lit = 'oklch(0.52 0.15 258)', fine = 'oklch(0.55 0.13 150)';
+  const bar = (x, y, w, h = 14, f = soft) => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${h}" rx="${Math.min(7, h / 2)}" fill="${f}"/>`;
+  const say = (x, y, s, w, f = ink) => big ? `<text x="${x}" y="${y}" font-size="${s}" font-weight="700" fill="${f}">${w}</text>` : bar(x, y - s * .7, w.length * s * .5, s * .7, f);
+  if (t < 14 || t >= 72.8) {
+    const title = t >= 6 && t < 14 ? say(110, 330, 62, 'How to send') + say(110, 408, 62, 'an invoice') : '';
+    return `<rect width="1280" height="720" fill="oklch(0.9 0.025 85)"/><rect y="560" width="1280" height="160" fill="oklch(0.82 0.035 75)"/><rect x="90" y="120" width="340" height="12" fill="oklch(0.6 0.05 60)"/>${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${110 + i * 40}" y="${46 + i % 3 * 10}" width="30" height="${74 - i % 3 * 10}" fill="oklch(${.5 + i * .05} .07 ${40 + i * 60})"/>`).join('')}${title}${person(t, title ? 890 : 640, 330, 1.45)}`;
+  }
+  let main;
+  const win = `<rect width="1280" height="720" fill="oklch(0.8 0.035 250)"/><rect x="70" y="50" width="1140" height="620" rx="16" fill="${sheet}"/><rect x="70" y="50" width="200" height="620" rx="16" fill="${pale}"/>${[0, 1, 2, 3, 4].map(i => bar(100, 120 + i * 44, 110 - i % 2 * 24, 14, i === 1 ? lit : soft)).join('')}`;
+  if (t < 27.2) main = say(310, 128, 38, 'Invoices') + `<rect x="960" y="92" width="210" height="50" rx="10" fill="${lit}"/>` + say(988, 125, 24, 'New invoice', sheet) + [0, 1, 2, 3, 4, 5].map(i => bar(310, 200 + i * 66, 240 - i % 3 * 40) + bar(640, 200 + i * 66, 120) + bar(1060 + i % 2 * 24, 200 + i * 66, 110 - i % 2 * 24, 14, ink)).join('');
+  else if (t < 55.4) { const n = clamp(Math.floor((t - 36) / 3), 0, 4), p = clamp((t - 29) / 2, 0, 1); main = say(310, 128, 38, 'New invoice') + `<rect x="310" y="160" width="400" height="54" rx="8" fill="${sheet}" stroke="${ink}" stroke-width="2"/>` + bar(330, 180, 220 * p, 14, ink) + (t > 32 ? bar(310, 236, 200) + bar(310, 260, 150) : '') + [...Array(n)].map((_, i) => bar(310, 330 + i * 52, 340 - i * 40) + bar(960, 330 + i * 52, 90, 14, ink)).join('') + (n ? say(700, 610, 34, 'Total $1,254.00') : ''); }
+  else main = `<rect x="430" y="80" width="520" height="560" fill="${sheet}" stroke="${soft}" stroke-width="3"/>` + say(470, 150, 34, 'Tax invoice') + bar(470, 180, 180) + bar(470, 204, 140) + [0, 1, 2, 3].map(i => bar(470, 290 + i * 50, 250 - i * 30) + bar(830, 290 + i * 50, 80, 14, ink)).join('') + say(700, 560, 30, '$1,254.00') + (t >= 65 ? `<circle cx="690" cy="360" r="86" fill="${fine}"/><path d="M652 362l28 28 50-56" fill="none" stroke="${sheet}" stroke-width="14"/>` : '');
+  const id = 'fc' + (++clipNo);
+  return win + main + `<clipPath id="${id}"><circle cx="1110" cy="570" r="96"/></clipPath><circle cx="1110" cy="570" r="102" fill="${sheet}"/><g clip-path="url(#${id})"><rect x="1010" y="470" width="200" height="200" fill="oklch(0.88 0.03 85)"/>${person(t, 1110, 570, .62)}</g>`;
+}
+const still = t => `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${frame(t)}</svg>`;
+/* a small player: film.to(time), film.toggle(). next(t) may jump over what is cut, or return null at the end */
+function player(root, o = {}) {
+  const pic = $('.film__pic', root), btn = $('.film__play', root), cap = $('.film__cap', root); let last = 0, drawn = 0;
+  const f = { t: 0, on: false,
+    draw() { pic.innerHTML = frame(f.t, true); const w = o.words && o.words(f.t); cap.hidden = !w; if (w) cap.innerHTML = `<span>${ui.escape(w)}</span>`; },
+    to(t, quiet) { f.t = clamp(t, 0, LEN); f.draw(); if (!quiet && o.time) o.time(f.t); },
+    face() { root.classList.toggle('is-on', f.on); btn.innerHTML = ui.icon(f.on ? 'pause' : 'play'); btn.setAttribute('aria-label', f.on ? 'Pause' : 'Play'); $$('[data-play]').forEach(b => { b.innerHTML = ui.icon(f.on ? 'pause' : 'play') + (b.dataset.play || ''); b.setAttribute('aria-label', f.on ? 'Pause' : 'Play'); }); },
+    stop() { f.on = false; f.face(); },
+    play() { if (o.start) f.t = o.start(f.t); else if (f.t >= LEN - .1) f.t = 0; f.on = true; last = performance.now(); f.face(); requestAnimationFrame(run); },
+    toggle() { f.on ? f.stop() : f.play(); } };
+  function run(now) { if (!f.on) return; let t = f.t + (now - last) / 1000; last = now; t = o.next ? o.next(t) : t >= LEN ? null : t; if (t === null) { f.stop(); return; } f.t = t; if (now - drawn > (o.gap ? o.gap(t) : 45)) { drawn = now; f.to(t); } requestAnimationFrame(run); }
+  btn.onclick = () => f.toggle();
+  root.addEventListener('click', e => { if (!e.target.closest('button')) f.toggle(); });
+  $$('[data-play]').forEach(b => b.onclick = () => f.toggle());
+  document.addEventListener('keydown', e => { if (e.key === ' ' && !e.target.closest('input, textarea, button, select, dialog, [contenteditable]')) { e.preventDefault(); f.toggle(); } });
+  f.face(); return f;
+}
+
+/* four clips on the line; two carry colour and titles */
+const CLIPS = [['Welcome', 0, 14, ''], ['Open a new invoice', 14, 27.2, 'Title'], ['Fill in the lines', 27.2, 55.4, 'Colour, 2 titles'], ['Send, goodbye', 55.4, 84, '']], FULL = 25;
+const Q = [['auto', 'Auto', 'Full where it plays smoothly, half where not'], ['1', 'Full', 'Every detail. May stutter'], ['2', 'Half', 'Good for cutting and timing'], ['4', 'Quarter', 'For old computers and many layers']];
+let q = 'auto', full = false, copies = 4, missing = false;
+const clipAt = (t) => Math.max(0, CLIPS.findIndex((c) => t >= c[1] && t < c[2])), hard = (i) => i === 1 || i === 2, ready = (i) => i < copies;
+/* what is shown at a moment: 1 full, 2 half, 4 quarter. And how many pictures a second this computer manages */
+const shownQ = (t) => (full ? 1 : q === 'auto' ? (hard(clipAt(t)) ? 2 : 1) : +q);
+const speed = (t) => { const i = clipAt(t), s = shownQ(t); return !hard(i) || s === 4 ? FULL : s === 1 ? 7 : ready(i) ? FULL : 14; };
+const NAME = { 1: 'Full picture', 2: 'Draft picture, half', 4: 'Draft picture, quarter' };
+const film = player($('#film'), { time: show, gap: (t) => { const s = speed(t); return s === FULL ? 38 : 1000 / s; } });
+const tag = document.createElement('span'), fb = document.createElement('button'); tag.className = 'tagq'; fb.className = 'fullb'; fb.type = 'button'; $('#film').append(tag, fb);
+function show() {
+  if (!film) return; const s = shownQ(film.t), n = speed(film.t), r = $('#rate'), f = $('#film'); f.classList.toggle('q2', s === 2); f.classList.toggle('q4', s === 4);
+  const w = full ? 'Full picture, for a look' : NAME[s]; if (tag.textContent !== w) tag.textContent = w; const canLook = shownQ(film.t) > 1 || full; fb.hidden = !canLook || film.on; const b = full ? 'Back to draft' : 'Look in full'; if (fb.textContent !== b) fb.textContent = b;
+  const x = n === FULL ? 'Plays smoothly, 25 pictures a second' : `Stutters: ${n} of 25 pictures a second`; if (r.textContent !== x) { r.textContent = x; r.className = `rate${n < FULL ? ' is-warn' : ''}`; }
+  $('#tm').textContent = `${clock(film.t, 0)} / ${clock(LEN, 0)}`; const l = $('#now'); l.style.left = film.t / LEN * 100 + '%'; l.setAttribute('aria-valuenow', Math.round(film.t)); l.setAttribute('aria-valuetext', `${clock(film.t, 0)}, ${CLIPS[clipAt(film.t)][0]}`);
+}
+/* A look in full belongs to one picture that stands still. As soon as it plays or moves, the draft is back. */
+const play0 = film.play; film.play = () => { full = false; play0(); show(); }; const stop0 = film.stop; film.stop = () => { stop0(); show(); };
+const go = (t) => { full = false; film.to(clamp(t, 0, LEN - .1)); };
+fb.onclick = (e) => { e.stopPropagation(); full = !full; show(); ui.say(tag.textContent); };
+function lines() { $('#heavy').innerHTML = CLIPS.map((c, i) => hard(i) ? `<i class="heavy" style="left:${c[1] / LEN * 100}%;width:${(c[2] - c[1]) / LEN * 100}%"></i>` : '').join(''); $('#clips').innerHTML = CLIPS.map((c, i) => `<div class="cl" style="flex:${c[2] - c[1]} 1 0"><div class="im">${[...Array(Math.ceil((c[2] - c[1]) / 7))].map((_, k) => still(c[1] + 2 + k * 7)).join('')}</div><p>${c[0]}</p><p>${missing && i === 2 ? 'Original missing' : ready(i) ? 'Light copy ready' : 'Light copy waits'}</p></div>`).join(''); }
+function light() { $('#copies').innerHTML = copies < 4 ? `<span>Making light copies, ${copies} of 4 ready. You can go on working.</span><progress class="ui-progress" max="4" value="${copies}" aria-label="Light copies"></progress>` : '<span class="ui-muted">Half and Quarter play from light copies. They are made by themselves and can be deleted at any time.</span>'; }
+$('#q').innerHTML = Q.map(([k, n, w]) => `<label><input class="ui-radio" type="radio" name="q" value="${k}"><span><b>${n}</b><small>${w}</small></span></label>`).join('');
+const pick = (v) => { q = v; full = false; $$('#q input').forEach((x) => { x.checked = x.value === v; }); show(); };
+$('#q').onchange = (e) => pick(e.target.value);
+const tl = $('#tl'), at = (e) => { const r = $('#clips').getBoundingClientRect(); return (e.clientX - r.left) / r.width * LEN; }; let drag = false;
+tl.onpointerdown = (e) => { drag = true; tl.setPointerCapture(e.pointerId); film.stop(); go(at(e)); }; tl.onpointermove = (e) => { if (drag) go(at(e)); }; tl.onpointerup = tl.onpointercancel = () => { drag = false; };
+$('#now').onkeydown = (e) => { const d = { ArrowLeft: -1, ArrowRight: 1, PageUp: 10, PageDown: -10 }[e.key], t = e.key === 'Home' ? 0 : e.key === 'End' ? LEN : d ? film.t + d : null; if (t === null) return; e.preventDefault(); film.stop(); go(t); };
+document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input[type="text"]')) return; if (e.key.toLowerCase() === 'f' && !fb.hidden) fb.click(); });
+$('#exp').onclick = (e) => { const b = e.currentTarget; if (missing) { $('#gone').hidden = false; ui.say('One original is missing. Connect the disk or find the file.'); return; } film.stop(); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.toast('Export has started in full quality, 3840 × 2160. We send you an email.', { kind: 'good' }); }, 700); };
+let timer; document.addEventListener('ui:state', () => { const s = ui.state; clearInterval(timer); film.stop(); copies = s === 'making-copies' ? 2 : 4; missing = s === 'original-missing'; $('#gone').hidden = !missing; lines(); light(); pick(s === 'full-stutters' ? '1' : s === 'quarter' ? '4' : 'auto'); film.to(41); if (s === 'look-in-full') { full = true; show(); }
+  if (copies < 4) timer = setInterval(() => { if (window.hf?.paused) return; copies++; lines(); light(); show(); if (copies >= 4) { clearInterval(timer); ui.say('Light copies are ready'); } }, 7000); });
+</script>
+</body>
+</html>

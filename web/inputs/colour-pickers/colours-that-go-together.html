@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour wheel for matching colours</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1060px; margin: 0 auto; padding: 32px 24px; display: grid; grid-template-columns: 172px minmax(0, 340px) minmax(0, 1fr); gap: 36px; align-items: start; } .stage > * { min-width: 0; }
+  .h { display: block; margin: 0 0 8px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+  .rules { display: grid; gap: 2px; margin: 0; padding: 0; border: 0; min-width: 0; } .rule { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: center; gap: 10px; min-height: 44px; padding: 4px 8px; margin-inline: -8px; border-radius: var(--r-md); cursor: pointer; } .rule:hover { background: var(--wash-1); } .rule:has(:checked) { background: var(--wash-accent); } .rule:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .rule input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; } .rule svg { width: 32px; height: 32px; } .rule circle { fill: none; stroke: var(--line-field); } .rule line { stroke: var(--text-muted); } .rule .dot { fill: var(--text); stroke: none; } .rule small { display: block; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+  .wheel { position: relative; width: 100%; aspect-ratio: 1; touch-action: none; user-select: none; -webkit-user-select: none; } .wheel canvas { display: block; width: 100%; height: 100%; border-radius: 50%; } .wheel svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; } .wheel line { stroke: rgb(0 0 0 / .55); stroke-width: 1.5; }
+  .pt { position: absolute; left: var(--x); top: var(--y); width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; } .pt::before { content: ""; position: absolute; inset: 10px; border-radius: 50%; background: var(--c); border: 3px solid rgb(255 255 255); box-shadow: 0 0 0 1.5px rgb(0 0 0 / .65); } .pt.is-main::before { inset: 4px; } .pt.is-on { z-index: 2; } .pt:focus-visible { outline: 0; } .pt:focus-visible::before { box-shadow: 0 0 0 1.5px rgb(0 0 0 / .65), 0 0 0 5px var(--accent); } .pt:active { cursor: grabbing; }
+  .mid > .ui-help { margin-top: 12px; } .own { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: end; gap: 8px; margin-bottom: 20px; max-width: 220px; } .own i { height: 36px; border-radius: var(--r-md); background: var(--c); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 20%, transparent); } .own .ui-input { font-family: var(--font-mono); } .own .ui-error { grid-column: 1 / -1; margin: 0; }
+  .set { list-style: none; margin: 0 0 14px; padding: 0; border-top: 1px solid var(--line); } .set li { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 7px 8px; margin-inline: -8px; border-bottom: 1px solid var(--line); } .set li.is-on { background: var(--wash-accent); } .set .sw { height: 36px; border-radius: var(--r-md); background: var(--c); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 20%, transparent); } .set .nm { display: block; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .set .nm::after { content: ""; position: absolute; inset: 0 76px 0 0; } .set .nm:focus-visible { outline: 0; } .set .nm:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); } .set small { display: block; font: 13px/18px var(--font-mono); color: var(--text-muted); }
+  .dark { margin-bottom: 22px; } .dark .ui-range { width: 100%; }
+  .doc { overflow: hidden; padding: 0; max-width: none; border-radius: var(--r-md); } .band { display: flex; justify-content: space-between; gap: 12px; padding: 9px 18px; background: var(--c1x); color: var(--i1); font-weight: var(--fw-medium); } .in { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px 12px; padding: 14px 18px 16px; border-top: 4px solid var(--c4x, transparent); } .in p { margin: 0; } .in b { font-size: var(--fs-20); line-height: 28px; } .pay { justify-self: start; padding: 7px 14px; border-radius: var(--r-md); background: var(--c2x); color: var(--i2); font-weight: var(--fw-medium); } .tag { justify-self: end; padding: 2px 8px; border-radius: 4px; background: var(--c3x, var(--c1x)); color: var(--i3, var(--i1)); font-size: var(--fs-13); }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  @media (max-width: 980px) { .stage { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 24px 32px; } .rules { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 16px; } .rules .h { grid-column: 1 / -1; } }
+  @media (max-width: 680px) { .stage { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 16px 16px 24px; } .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rule { margin: 0; } .wheel { width: min(100%, 300px); margin-inline: auto; } .acts .ui-btn { flex: 1; } .set .sw { height: 40px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage" id="all">
+  <fieldset class="rules" id="rules"><legend class="h">Rule</legend></fieldset>
+  <section class="mid" aria-label="Colour wheel">
+    <div class="own"><i id="chip"></i><div class="ui-field"><label class="ui-label" for="code">Your colour</label><input class="ui-input" id="code" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="code-e"></div><p class="ui-error" id="code-e" hidden>Use 6 letters or numbers, such as #0B7A82.</p></div>
+    <div class="wheel" id="wheel"><canvas id="disc" aria-hidden="true"></canvas><svg id="lines" viewBox="0 0 100 100" aria-hidden="true"></svg></div>
+    <p class="ui-help" id="hint"></p>
+  </section>
+  <section aria-label="Your colours"><h2 class="h">Your colours</h2><ul class="set" id="set"></ul>
+    <div class="dark ui-field"><label class="ui-label" for="v" id="vl"></label><input class="ui-range" type="range" id="v" min="15" max="100"></div>
+    <div class="ui-paper doc" role="img" aria-label="Your invoice in these colours"><div class="band"><span>Tax invoice</span><span class="ui-num">INV-2046</span></div><div class="in"><p>Okafor and Daughters</p><span class="tag">Due 11 January</span><b class="ui-num">$2,310.00</b><span></span><span class="pay">Pay now</span></div></div>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="save">Use these colours</button><button class="ui-btn ui-btn--lg" type="button" id="copy">Copy codes</button></div></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), clamp = (x, a, b) => Math.min(b, Math.max(a, x)), turn = (a) => ((a % 360) + 360) % 360, paint = (h) => '#' + h;
+  /* A painter's wheel: red, yellow and blue stand a third apart, so opposite blue is orange. A screen wheel would give yellow */
+  const RING = [[0, 0], [60, 32], [120, 58], [180, 128], [240, 212], [300, 280], [360, 360]], bend = (v, i, o) => { const k = RING.findIndex((r) => r[i] >= v) || 1, a = RING[k - 1], b = RING[k]; return a[o] + (v - a[i]) / (b[i] - a[i]) * (b[o] - a[o]); }, hue = (a) => bend(turn(a), 0, 1), angle = (h) => bend(turn(h), 1, 0);
+  const rgb = (h, s, v) => [5, 3, 1].map((n) => { const k = (n + h / 60) % 6; return v - v * s * Math.max(0, Math.min(k, 4 - k, 1)); }), hex = (c) => c.map((x) => Math.round(x * 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+  const from = (t) => { const [r, g, b] = [0, 2, 4].map((i) => parseInt(t.slice(i, i + 2), 16) / 255), M = Math.max(r, g, b), d = M - Math.min(r, g, b), h = !d ? 0 : 60 * (M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4); return { a: angle(h), s: M ? d / M : 0, v: M }; };
+  const lum = (t) => { const [r, g, b] = [0, 2, 4].map((i) => { const x = parseInt(t.slice(i, i + 2), 16) / 255; return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; }, ink = (t) => 1.05 / (lum(t) + .05) >= 4.5 ? 'rgb(255 255 255)' : 'rgb(0 0 0)';
+  function nameOf(p) { const h = hue(p.a), n = h < 14 || h >= 345 ? 'Red' : h < 40 ? 'Orange' : h < 66 ? 'Yellow' : h < 162 ? 'Green' : h < 197 ? 'Teal' : h < 250 ? 'Blue' : h < 295 ? 'Purple' : 'Pink'; if (p.s < .1) return p.v > .9 ? 'White' : p.v < .2 ? 'Black' : 'Grey'; return p.v < .62 && /Orange|Yellow/.test(n) ? (n === 'Orange' ? 'Brown' : 'Olive') : p.s < .4 && p.v > .7 ? 'Pale ' + n.toLowerCase() : p.v < .4 ? 'Dark ' + n.toLowerCase() : n; }
+  const RULES = { opposite: ['Opposite', 'Complementary', [0, 180]], neighbours: ['Neighbours', 'Analogous', [0, -32, 32]], split: ['Opposite, split', 'Split complementary', [0, 150, 210]], triangle: ['Triangle', 'Triad', [0, 120, 240]], square: ['Square', 'Tetrad', [0, 90, 180, 270]], free: ['No rule', 'Each moves alone', null] };
+  let rule = 'opposite', on = 0, P = [], last = '';
+  const code = (p) => hex(rgb(hue(p.a), p.s, p.v)), spot = (p) => { const r = p.s * 46, t = (p.a - 90) * Math.PI / 180; return { x: 50 + r * Math.cos(t), y: 50 + r * Math.sin(t) }; };
+  $('rules').insertAdjacentHTML('beforeend', Object.entries(RULES).map(([k, [n, sub, at]]) => { const q = (at ?? [20, 95, 230]).map((a) => { const t = (a - 90) * Math.PI / 180; return [16 + 12 * Math.cos(t), 16 + 12 * Math.sin(t)]; }); return `<label class="rule"><input type="radio" name="rule" value="${k}"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/>${at ? q.map(([x, y]) => `<line x1="16" y1="16" x2="${x}" y2="${y}"/>`).join('') : ''}${q.map(([x, y], i) => `<circle class="dot" cx="${x}" cy="${y}" r="${i ? 2.6 : 4}"/>`).join('')}</svg><span>${n}<small>${sub}</small></span></label>`; }).join(''));
+
+  /* the disc is drawn once: angle is the colour, distance from the middle its strength */
+  function disc() { const c = $('disc'), n = 360 * Math.min(2, devicePixelRatio || 1); c.width = c.height = n; const x = c.getContext('2d'), im = x.createImageData(n, n), m = n / 2; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const dx = i - m, dy = j - m, s = Math.min(1, Math.hypot(dx, dy) / m / .92), q = rgb(hue(Math.atan2(dy, dx) * 180 / Math.PI + 90), s, 1 - .06 * s), k = (j * n + i) * 4; im.data[k] = q[0] * 255; im.data[k + 1] = q[1] * 255; im.data[k + 2] = q[2] * 255; im.data[k + 3] = 255; } x.putImageData(im, 0, 0); }
+  const role = (i) => i ? RULES[rule][2] ? 'Matching colour' : 'Another colour' : 'Your colour';
+  function build() {
+    $('wheel').querySelectorAll('.pt').forEach((b) => b.remove());
+    P.forEach((p, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pt' + (i ? '' : ' is-main'); b.dataset.i = i; $('wheel').append(b); });
+    $('set').innerHTML = P.map((p, i) => `<li data-i="${i}"><span class="sw"></span><button class="nm" type="button"><span></span><small></small></button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-copy>Copy</button></li>`).join(''); on = Math.min(on, P.length - 1);
+    $('hint').textContent = RULES[rule][2] ? 'Drag any point. The others keep their place in the rule. Further out is stronger.' : 'Drag each point where you like. Further out is stronger.'; draw();
+  }
+  function draw(typing) {
+    const doc = $('all').style, codes = P.map(code); for (const k of [1, 2, 3, 4]) { const t = codes[k - 1]; t ? (doc.setProperty(`--c${k}x`, paint(t)), doc.setProperty(`--i${k}`, ink(t))) : (doc.removeProperty(`--c${k}x`), doc.removeProperty(`--i${k}`)); }
+    $('lines').innerHTML = RULES[rule][2] ? P.map((p) => { const q = spot(p); return `<line vector-effect="non-scaling-stroke" x1="50" y1="50" x2="${q.x}" y2="${q.y}"/>`; }).join('') : '';
+    P.forEach((p, i) => { const q = spot(p), b = $('wheel').querySelector(`.pt[data-i="${i}"]`), li = $('set').children[i], n = nameOf(p); b.style.setProperty('--x', q.x + '%'); b.style.setProperty('--y', q.y + '%'); b.style.setProperty('--c', paint(codes[i])); b.classList.toggle('is-on', i === on); b.setAttribute('aria-label', `${role(i)}, ${n}, ${paint(codes[i])}. Left and right turn, up and down change the strength`); li.style.setProperty('--c', paint(codes[i])); li.classList.toggle('is-on', i === on); li.querySelector('.nm span').textContent = i ? n : `${n}, your colour`; li.querySelector('small').textContent = paint(codes[i]); li.querySelector('.nm').setAttribute('aria-pressed', i === on); li.querySelector('[data-copy]').setAttribute('aria-label', `Copy ${paint(codes[i])}`); });
+    $('chip').style.setProperty('--c', paint(codes[0])); if (!typing && (codes[0] !== last || !$('code').hasAttribute('aria-invalid'))) { $('code').value = paint(codes[0]); $('code').removeAttribute('aria-invalid'); $('code-e').hidden = true; } last = codes[0];
+    $('v').value = P[on].v * 100; $('vl').textContent = `Lighter or darker: ${nameOf(P[on]).toLowerCase()}`; $('v').setAttribute('aria-valuetext', `${Math.round(P[on].v * 100)}%`);
+  }
+  function go(k) { const was = rule, m = P[0], at = RULES[k][2]; rule = k; if (at) P = at.map((d, i) => { const o = P[i]; return i ? { a: turn(m.a + d), s: o?.s ?? .7, v: o?.v ?? .86 } : m; }); $('rules').querySelector(`[value="${k}"]`).checked = true; build(); return was; }
+  /** Moves one point. With a rule, the turn goes to all of them; the strength only follows your own colour. */
+  function move(i, a, s) { const d = a - P[i].a, before = P[i].s; s = clamp(s, 0, 1); if (RULES[rule][2]) P.forEach((p) => { p.a = turn(p.a + d); }); else P[i].a = turn(a); if (!i && RULES[rule][2] && before > .05) P.forEach((p, j) => { if (j) p.s = clamp(p.s * s / before, .05, 1); }); P[i].s = s; draw(); }
+  const wheel = $('wheel'); let drag = null, keep = null;
+  const place = (e) => { const b = wheel.getBoundingClientRect(), x = (e.clientX - drag.dx - b.left) / b.width * 100 - 50, y = (e.clientY - drag.dy - b.top) / b.height * 100 - 50; return [Math.atan2(y, x) * 180 / Math.PI + 90, Math.hypot(x, y) / 46]; };
+  wheel.addEventListener('pointerdown', (e) => {
+    const b = wheel.getBoundingClientRect(), t = e.target.closest('.pt'); let i = t ? +t.dataset.i : -1; if (i < 0) { const x = (e.clientX - b.left) / b.width * 100, y = (e.clientY - b.top) / b.height * 100; if (Math.hypot(x - 50, y - 50) > 50) return; i = on; } // a press on the disc brings the chosen point there
+    on = i; const q = spot(P[i]); drag = { i, dx: t ? e.clientX - b.left - q.x / 100 * b.width : 0, dy: t ? e.clientY - b.top - q.y / 100 * b.height : 0 }; keep = JSON.stringify(P); wheel.setPointerCapture(e.pointerId); wheel.querySelector(`.pt[data-i="${i}"]`).focus({ preventScroll: true }); e.preventDefault(); if (!t) move(i, ...place(e)); else draw(); });
+  wheel.addEventListener('pointermove', (e) => { if (drag) move(drag.i, ...place(e)); }); for (const n of ['pointerup', 'pointercancel']) wheel.addEventListener(n, () => { drag = null; });
+  wheel.addEventListener('focusin', (e) => { const t = e.target.closest('.pt'); if (t && on !== +t.dataset.i) { on = +t.dataset.i; draw(); } });
+  wheel.addEventListener('keydown', (e) => { const t = e.target.closest('.pt'); if (!t || e.altKey || e.metaKey || e.ctrlKey) return; if (e.key === 'Escape' && drag) { P = JSON.parse(keep); drag = null; draw(); return; } const i = +t.dataset.i, k = e.shiftKey ? 10 : 1, d = { ArrowLeft: [-k, 0], ArrowRight: [k, 0], ArrowUp: [0, k / 100], ArrowDown: [0, -k / 100] }[e.key]; if (!d) return; e.preventDefault(); move(i, P[i].a + d[0], P[i].s + d[1]); });
+  $('set').addEventListener('click', (e) => { const li = e.target.closest('li'); if (!li) return; const i = +li.dataset.i; if (e.target.closest('[data-copy]')) { const c = paint(code(P[i])); navigator.clipboard?.writeText(c).catch(() => {}); ui.toast(`${c} copied`); return; } on = i; draw(); });
+  $('v').addEventListener('input', () => { P[on].v = $('v').value / 100; draw(); });
+  $('rules').addEventListener('change', (e) => go(e.target.value));
+  const clean = () => { const m = $('code').value.trim().replace(/^#/, ''); return /^[\da-f]{3}$/i.test(m) ? [...m].map((c) => c + c).join('') : /^[\da-f]{6}$/i.test(m) ? m : ''; };
+  const take = (t, typing) => { $('code').removeAttribute('aria-invalid'); $('code-e').hidden = true; const n = from(t), m = P[0], d = n.a - m.a; if (RULES[rule][2]) P.forEach((p) => { p.a = turn(p.a + d); }); P[0] = { ...n, s: Math.max(n.s, 0) }; draw(typing); };
+  $('code').addEventListener('input', () => { const t = clean(); if (t.length === 6 && $('code').value.trim().replace('#', '').length === 6) take(t, true); }); $('code').addEventListener('change', () => { const t = clean(); if (t) take(t); else { $('code').setAttribute('aria-invalid', 'true'); $('code-e').hidden = false; } }); let fresh = true; $('code').addEventListener('click', () => { if (fresh) $('code').select(); fresh = false; }); $('code').addEventListener('blur', () => { fresh = true; });
+  $('copy').onclick = () => { navigator.clipboard?.writeText(P.map((p) => paint(code(p))).join(', ')).catch(() => {}); ui.toast(`${P.length} codes copied`); }; $('save').onclick = () => ui.toast(`${P.length} colours saved to your branding`);
+  disc(); P = [from('0B7A82')]; go({ neighbours: 'neighbours', triangle: 'triangle', square: 'square', 'no-rule': 'free' }[ui.state] ?? 'opposite');
+  if (ui.state === 'no-rule') { go('triangle'); go('free'); move(1, 60, .7); move(2, 330, .5); on = 0; draw(); } if (ui.state === 'wrong-code') { $('code').value = '#0B7A8'; $('code').dispatchEvent(new Event('change')); }
+});
+</script>
+</body>
+</html>

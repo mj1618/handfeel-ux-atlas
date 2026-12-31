@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Away by itself</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); } [hidden] { display: none !important; } h1, h2, p { margin: 0; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: var(--sp-10) 64px; align-items: start; } .note { font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  h1 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; } h2 { font-size: var(--fs-16); line-height: 24px; }
+  .dot { flex: none; width: 14px; height: 14px; display: block; } .dot--ok { color: var(--good); } .dot--busy { color: var(--bad); } .dot--away { color: var(--warn); } .av { position: relative; display: inline-flex; flex: none; } .av > .dot { position: absolute; right: -4px; bottom: -4px; box-sizing: content-box; padding: 3px; border-radius: 50%; background: var(--surface); width: 30px; height: 30px; } .av .ui-avatar { width: 112px; height: 112px; font-size: 40px; }
+  .see { display: grid; gap: 20px; } .big { display: flex; align-items: center; gap: 24px; } .big > div { min-width: 0; } .big .nm { font-size: var(--fs-16); line-height: 24px; } .big b { display: block; font-size: 32px; line-height: 40px; letter-spacing: -.025em; } .big .note { min-height: 19px; }
+  .meter { padding-top: 18px; border-top: 1px solid var(--line); } .meter p:first-child { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; font-variant-numeric: tabular-nums; } .track { height: 12px; margin: 10px 0; border-radius: 3px; background: var(--surface-2); overflow: hidden; } .track i { display: block; height: 100%; width: 0; background: var(--text-muted); } .track.is-full i { background: var(--warn); }
+  .try { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .rows { margin-top: 12px; border-top: 1px solid var(--line); } .rowx { display: flex; align-items: center; justify-content: space-between; gap: 6px 20px; padding: 14px 0; border-bottom: 1px solid var(--line); } .rowx > span:first-child, .rowx > label:first-child { min-width: 0; } .rowx label, .rowx .t { font-weight: var(--fw-medium); } .rowx small { display: block; font-weight: var(--fw-regular); font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .rowx .ui-select { flex: none; width: 140px; } .rowx .ui-switch { flex: none; }
+  .now { margin-top: 28px; display: grid; gap: 8px; justify-items: start; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: var(--sp-5) var(--sp-4) var(--sp-10); gap: 32px; } .see { order: -1; } .big { gap: 20px; } .av .ui-avatar { width: 88px; height: 88px; font-size: 32px; } .big b { font-size: 28px; line-height: 34px; } .av > .dot { width: 24px; height: 24px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section aria-labelledby="h1"><h1 id="h1">Away by itself</h1>
+    <div class="rows"><div class="rowx"><label for="on">Show me as away when I am not here<small>Off: others never see that you left</small></label><input class="ui-switch" type="checkbox" role="switch" id="on" checked></div>
+      <div id="rest"><div class="rowx"><label for="after">After nothing was pressed for</label><span class="ui-select"><select id="after"><option value="5">5 minutes</option><option value="10" selected>10 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option></select></span></div>
+      <div class="rowx"><label for="lock">At once when I lock the screen</label><input class="ui-switch" type="checkbox" role="switch" id="lock" checked></div>
+      <div class="rowx"><label for="calls">Not while I am in a call<small>Or while a video plays: you are there, only still</small></label><input class="ui-switch" type="checkbox" role="switch" id="calls" checked></div></div></div>
+    <div class="now"><h2>Your status now</h2><span class="ui-segment" role="group" aria-label="Your status now" id="mine"><button aria-pressed="true" data-value="ok">Available</button><button aria-pressed="false" data-value="busy">Busy</button></span><p class="note">What you set yourself stays. Only Available turns into Away.</p></div></section>
+  <section class="see" aria-labelledby="h2"><h2 id="h2">What others see</h2><div class="big"><span id="av"></span><div><p class="nm">Nora Whitfield</p><b id="st" role="status"></b><p class="note" id="why"></p></div></div>
+    <div class="meter"><p><span id="idle"></span><span class="note" id="of"></span></p><div class="track" id="track"><i id="fill"></i></div><p class="note">Try it: keep your hands off. Here one second counts as a minute.</p><div class="try"><button class="ui-btn ui-btn--sm" id="skip"></button><button class="ui-btn ui-btn--sm" id="lk"><i data-ui-icon="lock sm"></i>Lock the screen</button><button class="ui-btn ui-btn--sm ui-btn--toggle" id="call" data-ui-press aria-pressed="false"><i data-ui-icon="phone sm"></i>In a call</button></div></div></section>
+</main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById(i), DOT = { ok: '<circle cx="7" cy="7" r="6" fill="currentColor"/>', busy: '<rect x="1.5" y="1.5" width="11" height="11" rx="2.5" fill="currentColor"/>', away: '<circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 4.2V7l1.8 1.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' };
+  const NAME = { ok: 'Available', busy: 'Busy', away: 'Away' }, mins = (n) => n === 1 ? '1 minute' : `${n} minutes`;
+  let idle = 0, away = false, locked = false, mine = 'ok', back = '', quiet = 0, shown = '', from = null;
+  const after = () => +$('after').value, held = () => $('call').getAttribute('aria-pressed') === 'true' && $('calls').checked, seen = () => mine === 'busy' ? 'busy' : away ? 'away' : 'ok';
+  function draw() {
+    const s = seen(), n = after(); if (s !== shown) { shown = s; $('av').innerHTML = `<span class="av"><span class="ui-avatar ui-avatar--3">NW</span><svg class="dot dot--${s}" viewBox="0 0 14 14" aria-hidden="true">${DOT[s]}</svg></span>`; $('st').textContent = NAME[s]; }
+    $('why').textContent = s === 'busy' ? 'You set this yourself, so it stays' : s === 'away' ? 'Until you press or move something' : back;
+    $('idle').textContent = locked ? 'The screen is locked' : held() ? 'In a call, so nothing is counted' : idle ? `Nothing pressed for ${mins(idle)}` : 'You are here'; $('of').textContent = !$('on').checked ? 'Others never see it' : `Away after ${n}`;
+    $('fill').style.width = `${Math.min(100, idle / n * 100)}%`; $('track').classList.toggle('is-full', away && s === 'away'); $('rest').hidden = !$('on').checked; $('skip').textContent = `Skip ${n} minutes`;
+  }
+  const check = () => { const w = away; away = $('on').checked && !held() && (idle >= after() || (locked && $('lock').checked)); if (away && !w) back = ''; };
+  const tick = (n = 1) => { if (held() && !locked) idle = 0; else idle += n; check(); draw(); };
+  /* anything pressed or moved: back at once */
+  function here() { if (!idle && !away && !locked) return; if (seen() === 'away') back = `Back at the first move, after ${mins(Math.max(1, idle))}`; idle = 0; away = locked = false; draw(); }
+  addEventListener('pointermove', (e) => { if (!from) { from = [e.clientX, e.clientY]; return; } if (Math.hypot(e.clientX - from[0], e.clientY - from[1]) < 6) return; from = [e.clientX, e.clientY]; if (performance.now() > quiet) here(); });
+  for (const t of ['pointerdown', 'keydown', 'wheel', 'touchstart']) addEventListener(t, () => here(), { capture: true, passive: true });
+  /* the two buttons that pretend: they leave the hand time to go still */
+  const leave = (f) => { f(); quiet = performance.now() + 1500; from = null; check(); draw(); };
+  $('skip').onclick = () => leave(() => { idle = held() ? 0 : after(); }); $('lk').onclick = () => leave(() => { locked = true; });
+  for (const i of ['on', 'after', 'lock', 'calls']) $(i).addEventListener('change', () => { check(); draw(); }); $('call').addEventListener('click', () => queueMicrotask(() => { back = ''; check(); draw(); }));
+  $('mine').addEventListener('ui:change', (e) => { mine = e.detail.value; back = ''; draw(); });
+  setInterval(() => { if (!hf.paused) tick(); }, 1000);
+  document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state; idle = s === 'default' ? 4 : s === 'away' ? 14 : s === 'busy-stays' ? 14 : s === 'never-shown' ? 23 : 0; locked = false; back = ''; mine = s === 'busy-stays' ? 'busy' : 'ok'; $('on').checked = s !== 'never-shown'; $('call').setAttribute('aria-pressed', s === 'in-a-call'); document.querySelectorAll('#mine button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === mine)); check(); draw(); }));
+})();
+</script>
+</body>
+</html>

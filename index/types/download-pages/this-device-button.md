@@ -3,7 +3,7 @@
 
 One big button already names your system; other devices stand below.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Desktop apps for everybody
@@ -81,6 +81,6 @@ Store buttons for the phone first, then a field to email the computer version to
 - [Table of all files](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/all-files-table.md): Every installer in one table with system, kind, size and checksum; pick a version above it.
 - [App store badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/app-store-badges.md) in Call bars, app badges and open-now marks: Two known buttons lead to the stores; on a computer a QR code brings you to your phone.
 - [Phone on a colour field](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-download-designs/phone-in-colour-field.md) in App download page designs: One big phone on one flat, loud colour, and the colour changes with what is on the screen.
+- Alternative to [Driver finder by model or serial number](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/driver-for-my-model.md): Type the model or serial number of your device and get the one driver that fits it, first in line.
 - Alternative to [Install button and browser prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings/browser-install-prompt.md) in App pages and install prompts: Your own Install button, or the sign in the address bar, opens the browser's small dialog.
 - Alternative to [Install box with pictures (PWA)](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/install-box-with-pictures.md): The browser asks “Install?” with the app’s icon, a line of text and pictures to swipe.
-- Alternative to [Release page](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages/release-page.md) in Code package and project pages: One version: what it brings in plain words, and the right file for your computer.

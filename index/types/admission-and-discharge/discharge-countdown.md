@@ -3,7 +3,7 @@
 
 Set when the patient leaves. Every task gets a latest time, and the next one stands on top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. Checklists say what is left, and boards say who leaves when. None we found counts back from the leaving time through the hours of the pharmacy and transport, or offers the earliest time that still works. Closest: milestones with a due time before an expected discharge (Connect Care). It fails when the hours it counts with are not true, or when leaving times are only a wish.

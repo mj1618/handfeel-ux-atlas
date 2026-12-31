@@ -3,7 +3,7 @@
 
 Every flag with who gets it, its owner and a switch, and old ones to clean up on top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams with more than about ten flags and tests, and anybody asking "what is on right now?".

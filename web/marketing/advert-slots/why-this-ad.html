@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why this ad, hide it or report it</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, figure { margin: 0; } ul { padding: 0; list-style: none; }
+  [hidden] { display: none !important; }
+
+  /* the advertiser's artwork, in the size it was made in */
+  .cr { --ad: var(--c2); display: grid; box-sizing: border-box; overflow: hidden; max-width: 100%; color: var(--text); background: color-mix(in oklab, var(--ad) 20%, var(--surface)); text-decoration: none; text-align: left; }
+  .cr:hover .cr__go { text-decoration: underline; text-underline-offset: 3px; } .cr:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .cr b { font-family: var(--font-display); font-weight: 700; letter-spacing: -.02em; } .cr small { font-size: 13px; line-height: 18px; } .cr__go { padding: 7px 12px; border-radius: 4px; background: var(--text); color: var(--surface); font-size: 13px; line-height: 18px; font-weight: 600; white-space: nowrap; }
+  .cr svg .k { fill: var(--ad); } .cr svg .k2 { fill: color-mix(in oklab, var(--ad) 70%, var(--text)); } .cr svg .ln { fill: none; stroke: var(--text); stroke-width: 4; stroke-linecap: round; }
+  .cr--strip { grid-template-columns: auto 1fr auto; align-items: center; gap: 20px; width: 728px; height: 90px; padding: 0 20px 0 24px; } .cr--strip svg { height: 78px; } .cr--strip b { display: block; font-size: 22px; line-height: 26px; }
+  .cr--box { grid-template: 1fr auto / 1fr 104px; width: 300px; height: 250px; padding: 20px; } .cr--box svg { grid-area: 1 / 2 / 3 / 3; align-self: end; width: 104px; } .cr--box b { display: block; font-size: 28px; line-height: 30px; margin-bottom: 8px; } .cr--box .cr__go { align-self: end; justify-self: start; }
+
+  .art { width: min(640px, 100% - 32px); margin-inline: auto; padding-block: 48px 72px; font-size: 17px; line-height: 28px; } .art h1 { margin-bottom: 20px; font-family: var(--font-display); font-size: 34px; line-height: 40px; letter-spacing: -.025em; text-wrap: balance; } .art h2 { margin: 32px 0 6px; font-size: 20px; line-height: 28px; } .art p + p { margin-top: 16px; }
+  @media (max-width: 640px) { .art { padding-block: 24px 48px; font-size: 16px; line-height: 26px; } .art h1 { font-size: 27px; line-height: 33px; margin-bottom: 14px; } }
+
+  /* the slot: its height is there before the advert is */
+  .slot { display: grid; justify-content: center; gap: 4px; margin-block: 28px; } .slot__label { font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); } .slot__place { display: grid; place-items: center; box-sizing: border-box; background: var(--surface-2); }
+  .own { display: grid; gap: 4px; align-content: center; box-sizing: border-box; width: 100%; height: 100%; padding: 16px 20px; font-size: var(--fs-14); line-height: 20px; } .own a { display: inline-flex; align-items: center; width: fit-content; min-height: 44px; }
+
+  .slot__place { width: 728px; height: 90px; } @media (min-width: 800px) { .art .slot { margin-inline: calc((100% - 728px) / 2); } } @media (max-width: 799px) { .slot__place { width: 300px; height: 250px; } .phone-not { display: none !important; } }
+  .slot__place .own { padding-block: 8px; } @media (min-width: 800px) { .slot__place .own { grid-template-columns: 1fr auto; gap: 2px 24px; } .own a { grid-column: 2; grid-row: 1 / 3; } }
+  /* the mark, the panel and what the place says afterwards */
+  .slot { width: fit-content; } @media (max-width: 799px) { .art .slot { margin-inline: auto; } } .slot__head { display: flex; align-items: center; justify-content: space-between; min-height: 28px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+  .why { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 0 8px; margin-inline-end: -8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-size: var(--fs-13); cursor: pointer; } .why:hover, .why[aria-expanded="true"] { background: var(--wash-2); } .why:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+  .slot__place:has(.after) { border: 1px solid var(--line); }
+  .after { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; box-sizing: border-box; width: 100%; padding: 8px 20px; font-size: var(--fs-14); line-height: 20px; } .after p { margin: 0; } .after p + p { margin: 0; color: var(--text-muted); } .after > div { min-width: 0; }
+  .panel { width: min(420px, calc(100vw - 24px)); font-size: var(--fs-14); line-height: 20px; } .panel h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; outline: 0; } .panel h3 { margin: 16px 0 4px; font-size: var(--fs-14); line-height: 20px; }
+  .panel__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; } .panel__who { color: var(--text-muted); }
+  .reasons li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 48px; } .reasons li + li { border-top: 1px solid var(--line); } .reasons small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .reasons .ui-icon { color: var(--text-muted); } .reasons s { color: var(--text-muted); }
+  .acts { display: grid; margin: 12px -8px 0; padding-top: 8px; border-top: 1px solid var(--line-press); } .acts button { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; } .acts button:hover { background: var(--wash-1); } .acts button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .report { display: grid; gap: 16px; } .report .ui-choices { margin: 0; } .report__end { display: flex; gap: 8px; }
+  @media (max-width: 799px) { .slot__place { width: 300px; } .after { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 12px; padding: 20px; } }
+  @media (max-width: 640px) { .slot__head, .why { min-height: 44px; } .panel { width: auto; } .acts button { min-height: 48px; } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<article class="art">
+<h1>How to get your invoices paid on time</h1>
+<p>Most late payers are not short of money. The invoice went to the wrong person, waited for somebody to approve it, or was awkward to pay. All three can be fixed before you send it.</p>
+<p>Ask one question when you agree the job: who pays the invoice, and what do they need on it? Larger customers often want an order number. Without it the invoice sits in a tray, and nobody tells you.</p>
+<aside class="slot" aria-label="Advertisement"><div class="slot__head"></div><div class="slot__place"></div></aside>
+<h2>Send it the same day</h2>
+<p>Send it the day the work is done. An invoice that arrives a month later is paid a month later, and by then your customer has to look up what it was for.</p>
+<p>Write the date, not the terms. “Pay by Friday 15 January” is clear to everybody. “30 days net” makes people count, and some start counting at the end of the month.</p>
+<p>Then make paying take less than a minute. Put the bank details and a card link where the total is, and give the invoice number as the reference to use.</p>
+<h2>Remind people early</h2>
+<p>Remind people before it is late. A short, friendly message three days ahead gets more answers than a stern one a week after. Say the amount, the date and how to pay.</p>
+<p>If the date has passed, ring. Ask whether the invoice arrived and whether anything is missing on it. In most cases something is, and you both save another round of emails.</p>
+<aside class="slot" aria-label="Advertisement"><div class="slot__head"></div><div class="slot__place"></div></aside>
+<h2>Ask for part of it first</h2>
+<p>For new customers and large jobs, ask for part of the money first. A third at the start is common in building and design work, and hardly anybody is surprised by it.</p>
+<p>Look at your list of unpaid invoices on the same morning every week. Ten minutes on a Monday is enough for most firms with fewer than 50 invoices a month.</p>
+</article>
+<div class="ui-popover ui-popover--sheet panel" id="panel" popover aria-labelledby="panel-t"></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), esc = ui.escape, icon = ui.icon;
+const chair = '<svg viewBox="0 0 100 110" aria-hidden="true"><path class="k" d="M30 10h40l6 44H24z"/><path class="k2" d="M22 58h56v12H22z"/><path class="ln" d="M50 70v20M50 90L24 100M50 90l26 10M50 90v14M20 44v14M80 44v14"/></svg>', van = '<svg viewBox="0 0 100 80" aria-hidden="true"><path class="k" d="M6 18h56v42H6z"/><path class="k2" d="M62 30h16l14 16v14H62z"/><circle cx="26" cy="62" r="7" class="ln"/><circle cx="74" cy="62" r="7" class="ln"/></svg>', cup = '<svg viewBox="0 0 100 100" aria-hidden="true"><path class="k" d="M20 34h50v34a16 16 0 0 1-16 16H36a16 16 0 0 1-16-16z"/><path class="ln" d="M70 42h8a10 10 0 0 1 0 20h-8M36 12v10M52 12v10"/></svg>';
+/* why: [icon, what is used, where it comes from, id of the kind of information that can be switched off] */
+const ADS = {
+  chairs: { who: 'Northgate Office', firm: 'Northgate Office Furniture Pty Ltd', kind: 'office furniture', c: 2, pic: chair, title: 'Chairs for long days', text: 'Northgate Office. Try one for 30 days.', go: 'See the chairs', why: [['bookmark', 'You are reading about running a small firm', 'From this page'], ['pin', 'You are in or near Westbridge', 'From your internet connection', 'place'], ['history', 'You looked at desks and lamps on 21 December', 'From what you read on this site', 'reading']] },
+  van: { who: 'Harrow Vans', firm: 'Harrow Vans Leasing Pty Ltd', kind: 'cars and vans', c: 4, pic: van, title: 'A van from $129 a week', text: 'Harrow Vans. Servicing and tyres included.', go: 'See the vans', why: [['bookmark', 'You are reading about running a small firm', 'From this page'], ['pin', 'You are in or near Westbridge', 'From your internet connection', 'place']] },
+  coffee: { who: 'Pell and Rowe', firm: 'Pell and Rowe Coffee Pty Ltd', kind: 'food and drink', c: 5, pic: cup, title: 'Coffee for the whole office', text: 'Pell and Rowe. First kilo free.', go: 'See the prices', why: [['bookmark', 'You are reading about running a small firm', 'From this page']] } };
+const PROBLEMS = ['It is misleading or a scam', 'It is offensive or not for children', 'It looks like a part of the article', 'It makes noise or covers the page', 'Something else'];
+const box = matchMedia('(max-width: 799px)'), panel = $('#panel'), slots = [...document.querySelectorAll('.slot')]; let place, off, asked;
+const advert = (a) => `<a class="cr cr--${box.matches ? 'box' : 'strip'}" style="--ad:var(--c${a.c})" href="#x" rel="sponsored nofollow noopener" target="_blank" data-go="the page of ${a.who}, in a new tab">${box.matches ? '' : a.pic}<span><b>${a.title}</b><small>${a.text}</small></span>${box.matches ? a.pic : ''}<span class="cr__go">${a.go}</span></a>`;
+const AFTER = { hide: (a) => ['Advert hidden', `You will not see this one again. ${a.who} may still show you others.`], fewer: (a) => [`Fewer adverts for ${a.kind}`, 'From now on, on every page of this site.'], report: () => ['Thank you. The advert is reported and hidden', 'We check it within 2 working days. The advertiser does not learn who you are.'] };
+function draw(i) { const s = slots[i], { ad, said } = place[i], a = ADS[ad]; $('.slot__head', s).innerHTML = `<span>Advertisement</span>${said ? '' : `<button class="why" type="button" data-ui-popover="panel" data-ui-align="end" data-i="${i}" aria-label="Why this advert from ${a.who}">${icon('info', 'sm')}Why this advert</button>`}`;
+  $('.slot__place', s).innerHTML = said ? `<div class="after"><div><p><b>${AFTER[said](a)[0]}</b></p><p>${AFTER[said](a)[1]}</p></div><button class="ui-btn ui-btn--sm" type="button" data-undo="${i}">${said === 'report' ? 'Show it again' : 'Undo'}</button></div>` : advert(a); }
+/* the place answers at once and keeps its height, so the text does not move */
+function say(what) { const i = asked; place[i].said = what; draw(i); ui.hide(panel); const b = $('[data-undo]', slots[i]); ui.settle($('.after', slots[i])); setTimeout(() => b.focus({ preventScroll: true })); ui.say(AFTER[what](ADS[place[i].ad])[0]); }
+const close = '<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button>';
+function reasons() { const a = ADS[place[asked].ad]; panel.innerHTML = `<div class="panel__head"><h2 id="panel-t" tabindex="-1">Why you see this advert</h2>${close}</div><p class="panel__who">${a.firm} paid for it.</p><ul class="reasons">${a.why.map(([ic, t, from, id]) => { const no = off.has(id); return `<li>${icon(ic)}<span>${no ? `<s>${t}</s><small>No longer used for adverts</small>` : `${t}<small>${from}</small>`}</span>${id ? `<button class="ui-btn ui-btn--sm" type="button" data-off="${id}" aria-label="${no ? 'Use again' : 'Do not use'}: ${t}">${no ? 'Undo' : 'Do not use'}</button>` : ''}</li>`; }).join('')}</ul>
+  <div class="acts"><button type="button" data-do="hide">${icon('eye-off')}Hide this advert</button><button type="button" data-do="fewer">${icon('thumb-down')}See fewer adverts for ${a.kind}</button><button type="button" data-do="ask">${icon('flag')}Report this advert</button></div>`; }
+function report() { panel.innerHTML = `<form class="report"><div class="panel__head"><h2 id="panel-t" tabindex="-1">What is wrong with it?</h2>${close}</div><fieldset class="ui-choices" aria-labelledby="panel-t">${PROBLEMS.map((p, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="p" value="${i}"><span>${p}</span></label>`).join('')}</fieldset><p class="ui-error" id="none" hidden><i data-ui-icon="alert sm"></i><span>Choose what is wrong</span></p><div class="ui-field"><label class="ui-label" for="more">Tell us more <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="more"></div><div class="report__end"><button class="ui-btn ui-btn--primary">Send report</button><button class="ui-btn" type="button" data-do="back">Back</button></div></form>`; }
+const title = () => $('#panel-t').focus({ preventScroll: true, focusVisible: false });
+panel.addEventListener('click', (e) => { const o = e.target.closest('[data-off]')?.dataset.off, d = e.target.closest('[data-do]')?.dataset.do;
+  if (o) { off.has(o) ? off.delete(o) : off.add(o); reasons(); $(`[data-off="${o}"]`).focus(); ui.say(off.has(o) ? 'No longer used for adverts' : 'Used again'); }
+  if (d === 'ask') { report(); title(); } else if (d === 'back') { reasons(); $('[data-do="ask"]').focus(); } else if (d) say(d); });
+panel.addEventListener('submit', (e) => { e.preventDefault(); if (!$(':checked', panel)) { $('#none').hidden = false; $('input', panel).focus(); return; } say('report'); });
+panel.addEventListener('change', () => { const n = $('#none'); if (n) n.hidden = true; });
+document.addEventListener('click', (e) => { const w = e.target.closest('.why'), u = e.target.closest('[data-undo]'), a = e.target.closest('a[data-go]');
+  if (w) { asked = +w.dataset.i; reasons(); } if (a) { e.preventDefault(); ui.toast('This would open ' + a.dataset.go); }
+  if (u) { const i = +u.dataset.undo; place[i].said = ''; draw(i); $('.why', slots[i]).focus({ preventScroll: true }); } }, true);
+box.addEventListener('change', () => place.forEach((_, i) => draw(i)));
+document.addEventListener('ui:state', () => { const s = ui.state; if (panel.matches(':popover-open')) ui.hide(panel); place = [{ ad: 'chairs', said: { hidden: 'hide', fewer: 'fewer', reported: 'report' }[s] ?? '' }, { ad: 'van', said: '' }]; off = new Set(); draw(0); draw(1);
+  if (s === 'default' || s === 'report') setTimeout(() => { $('.why').click(); if (s === 'report') { report(); title(); } else $('#panel-t')?.focus({ preventScroll: true, focusVisible: false }); }, 80); });
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 The child's weight, length or head as a line between the usual curves, with one plain sentence.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Parents and doctors who follow a child from birth to 2 years, and later to 18 with other tables
@@ -78,3 +78,4 @@ The chart is 330 px high under the sentence, the list follows. Adding is a sheet
 - [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
 - [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md): See the right patient, what is dangerous for them, and write down the visit.
 - [Weight log with a trend line](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/weight-log.md) in Habit and fitness trackers: Drag the ruler or type today’s weight; a smoothed line shows where it is going.
+- Alternative to [Milestones by age](https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers/skills-by-age.md): Skills for one age with a picture each: answer yes, not sure or not yet.

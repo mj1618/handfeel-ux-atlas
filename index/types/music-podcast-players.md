@@ -4,7 +4,7 @@
 Play music, talk, radio or single sounds, and decide what you hear next.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: now playing, full player, audio player, podcast player, now playing card, turntable player, up next queue, lyrics view, playback speed control, podcast inbox triage, skip silence, skip back and ahead, live radio, radio player, radio station tuner, ambient sound mixer, sleep sounds, white noise, background sounds, soundboard, sound pads, cart wall.
+11 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: now playing, full player, audio player, podcast player, now playing card, turntable player, up next queue, lyrics view, playback speed control, podcast inbox triage, skip silence, skip back and ahead, live radio, radio player, radio station tuner, ambient sound mixer, sleep sounds, white noise, background sounds, soundboard, sound pads, cart wall, audio tour, audio guide, museum guide, audio walking tour, self-guided tour, exhibit guide.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people listen to live stations that never end: **Live radio with saved stations** (`live-radio-stations`). Nothing to skip to: they need their stations, what is on now, and a way back to live.
 - If people want a sound around them to sleep, rest or work: **Calm sound mixer with sleep timer** (`mix-calm-sounds`). Several sounds run at once without an end, so each needs its own loudness, and a timer ends it.
 - If somebody plays short sounds during a show, a game or a lesson: **Soundboard** (`soundboard`). Every sound is one press away and starts at once. A list and a play button are too slow.
+- If people walk through a museum, a town or a garden and hear about what is in front of them: **Audio tour by stop number or place** (`audio-tour-by-stop`). The place decides what plays: a number on a sign, or being near it.
 
 ## Compare
 
@@ -34,6 +35,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Calm sound mixer with sleep timer | Sleep, rest and quiet work | The sounds that are on | Nothing to find | Nothing: it goes on | Medium: loops without a gap |
 | Soundboard | Shows, games and lessons | The pads | One pad per sound | Whatever you press | Medium: must start at once |
 | Slow down and repeat a part | Practice and transcripts | The sound shape | Exact to 0.1 seconds | The same part again | High: sound shape, true pitch |
+| Audio tour by stop number or place | Visitors on foot | Map, number, then the story | By number or by place | The nearest stop, with the way | High: map, place, recordings |
 
 ## Options
 
@@ -87,6 +89,11 @@ A grid of large pads. Each plays its own short sound at once, by click, finger o
 Hold a button to hear a hard passage at half speed. Let go and that part is kept to repeat. Best for: Practising an instrument, a dance or a language; writing down what was said. Avoid when: People only listen: they never need it, and it takes the room of the cover.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players/slow-down-and-loop.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/music-podcast-players/previews/slow-down-and-loop.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/music-podcast-players/previews/slow-down-and-loop-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/music-podcast-players/slow-down-and-loop.html)
 
+### 11. Audio tour by stop number or place (`audio-tour-by-stop`)
+
+Type the number on the sign, or walk near a stop on the map, and its story plays. Best for: Museums, old towns, gardens, zoos, science centres, campus and factory tours. Avoid when: People listen at home or in one place. A podcast player does that better.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players/audio-tour-by-stop.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/music-podcast-players/previews/audio-tour-by-stop.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/music-podcast-players/previews/audio-tour-by-stop-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/music-podcast-players/audio-tour-by-stop.html)
+
 ## Pitfalls
 
 - Podcast players that jump to the next episode where people wanted 30 seconds on
@@ -100,9 +107,10 @@ Hold a button to hear a hard passage at half speed. Let go and that part is kept
 - Radio with a pause button that quietly leaves people minutes behind live. Say how far behind, and offer the way back
 - A sleep timer that cuts the sound off at once and wakes people up
 - Pads that answer when the finger is lifted: the sound comes too late
+- An audio tour that cuts off a story because somebody walked on. Offer the new one, and let the old one finish.
 
 ## Often used with it
 
-[Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Film and music start pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes.md), [Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Embedded content and consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Music libraries and playlists](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries.md), [Band and video game websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md), [Play queue: what plays next](https://mj1618.github.io/handfeel-ux-atlas/index/types/play-queue.md), [Sound editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing.md), [Sheet music and practice](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice.md)
+[Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Film and music start pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes.md), [Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Embedded content and consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Indoor and illustrated maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps.md), [Hiking and cycling trails](https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps.md), [Plan your visit pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md), [Music libraries and playlists](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries.md), [Band and video game websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md), [Play queue: what plays next](https://mj1618.github.io/handfeel-ux-atlas/index/types/play-queue.md), [Sound editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing.md), [Sheet music and practice](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=music-podcast-players. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.json

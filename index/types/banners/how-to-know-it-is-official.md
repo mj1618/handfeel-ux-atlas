@@ -82,3 +82,4 @@ The sentence, and the button under it. Open, the two parts stand below each othe
 - [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md): Let someone get back into their account.
 - [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md): Read what applies to me, find one point, and see what changed.
 - [Alert box](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
+- Alternative to [Footer that names the parent body](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers/who-is-behind-this-site.md) in Footers: A dark strip at the very end says which body the site belongs to and holds the links the law asks for.

@@ -3,7 +3,7 @@
 
 An advert between two paragraphs, in a place whose height is kept from the start.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Articles, guides and recipes on any screen, with one to three adverts
@@ -79,6 +79,6 @@ The place is 300 by 250 px, in the middle, with the same label. The wide sizes a
 - [Advert in the side column](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots/advert-in-side-column.md): A tall advert beside the text that stays in view while people read.
 - [Advert slot that closes when empty](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots/advert-slot-that-closes-when-empty.md): No advert, no gap: the place closes, but only while nobody can see it.
 - [Sponsored item in a feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots/sponsored-item-in-a-feed.md): A paid item in the same row as the others, with Sponsored before its title.
+- Alternative to [Why this ad, hide it or report it](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots/why-this-ad.md): A small button on the advert says who paid and why you see it, and lets you hide or report it.
 - Alternative to [Advertise with us page (media kit)](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/advertise-with-us.md) in Partner, sponsor and referral pages: Who reads it and how many, each kind of advert at real size with its price, then an enquiry.
 - Alternative to [Sticky advert at the edge](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots/sticky-advert-at-the-edge.md): A slim advert stays at the bottom of the window until you close it.
-- Alternative to [Skippable video advert (pre-roll, mid-roll)](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots/skippable-video-advert.md): A short film plays before or inside your video, with the time left and a Skip button after 5 seconds.

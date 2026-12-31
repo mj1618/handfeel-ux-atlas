@@ -3,7 +3,7 @@
 
 All calls by day, newest first, missed ones in red, with a Call button on each row.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product with a phone in it: help desks, CRM, bookings, medical practices.

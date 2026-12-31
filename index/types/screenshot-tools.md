@@ -4,7 +4,7 @@
 Show somebody what is on your screen, as a picture, a film, a demo to click, or marks drawn while they watch.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: screenshot tool, snipping tool, screen capture, screen grab, capture bar, screenshot thumbnail, capture preview chip, screenshot markup editor, annotate screenshot, blur screenshot, redact screenshot, screen recorder, screen recording controls, recorder bar, screen share drawing, annotation on a live screen, telestrator, vanishing pen, step recorder, how-to guide recorder, interactive demo, interactive demo builder, click-through demo, product demo, hotspots, product tour from screenshots, demo drop-off.
+9 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: screenshot tool, snipping tool, screen capture, screen grab, capture bar, screenshot thumbnail, capture preview chip, screenshot markup editor, annotate screenshot, blur screenshot, redact screenshot, screen recorder, screen recording controls, recorder bar, screen share drawing, annotation on a live screen, telestrator, vanishing pen, step recorder, how-to guide recorder, interactive demo, interactive demo builder, click-through demo, product demo, hotspots, product tour from screenshots, demo drop-off, long screenshot, scrolling capture, full page screenshot, scroll capture, stitched screenshot, capture more, auto zoom, zoom on click, screen demo editor, product demo recorder, smooth cursor, cursor smoothing, zoom and pan.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people look at the same screen in a call: **Draw on a shared screen** (`draw-on-shared-screen`). Everyone can point without saying "further left", and marks can fade by themselves.
 - If others have to repeat the same steps later: **Step-by-step guide recorder** (`step-guide-recorder`). Each press writes its own step with a picture, so nobody assembles a manual.
 - If people should try the product before they have an account: **Clickable demo from screens** (`clickable-demo-from-screens`). They press through real screens themselves, and you see at which one they give up.
+- If what people want to show is longer than the screen: **Scrolling screenshot (whole page)** (`scrolling-screenshot`). It scrolls and joins by itself, and the ends can be trimmed before it is sent.
+- If a film of the screen should look finished and stay readable when it is small: **Screen recording with zooms on clicks** (`recording-with-zooms`). Zooms are put on each click by themselves, and every one can be changed as a block.
 
 ## Compare
 
@@ -28,6 +30,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Draw on a shared screen | Marks everybody sees now | One per mark | Undo and clear | No | Yes, at the same time | High: live, in step |
 | Step-by-step guide recorder | Numbered steps with pictures | None beyond the work itself | Yes, words and order | Not by itself | Read later | High: browser extension or in-app |
 | Clickable demo from screens | Screens people click through | One box per screen | Yes, box, words and target | Not by itself | Try it later, alone | High: capture, player, counting |
+| Scrolling screenshot (whole page) | One long picture | Three: start, stop, copy | Yes, trim both ends | By trimming the ends only | No | High: joining without seams |
+| Screen recording with zooms on clicks | Film with close-ups | None, then change what is off | Yes, each zoom is a block | No | Watch later | High: recording, camera, export |
 
 ## Options
 
@@ -66,6 +70,16 @@ Do the task once. Each press becomes a numbered step with a picture and a senten
 Join captured screens with places to press. Viewers click through alone, and you see where they stop. Best for: Showing a product on a website, in a sales email or in help, where people should try it without an account. Avoid when: People must do the real task beside it: a step guide can be read while working. Or the screens change every week.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools/clickable-demo-from-screens.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/screenshot-tools/previews/clickable-demo-from-screens.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/screenshot-tools/previews/clickable-demo-from-screens-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/screenshot-tools/clickable-demo-from-screens.html)
 
+### 8. Scrolling screenshot (whole page) (`scrolling-screenshot`)
+
+Scroll the page and it is joined into one long picture. Stop when you have enough, then trim the ends. Best for: Lists, chats, receipts and long pages that somebody should see as one picture. Avoid when: The page can be printed as a PDF or shared as a link, or only one screen of it matters.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools/scrolling-screenshot.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/screenshot-tools/previews/scrolling-screenshot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/screenshot-tools/previews/scrolling-screenshot-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/screenshot-tools/scrolling-screenshot.html)
+
+### 9. Screen recording with zooms on clicks (`recording-with-zooms`)
+
+Every click gets a zoom, laid out as blocks to move, change or remove. The pointer runs smoothly. Best for: Product films, help pages and release notes that people watch small, on a phone or in a feed. Avoid when: A quick film for one colleague: the plain recording is enough. Or people should try it themselves: use the clickable demo.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools/recording-with-zooms.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/screenshot-tools/previews/recording-with-zooms.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/screenshot-tools/previews/recording-with-zooms-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/screenshot-tools/recording-with-zooms.html)
+
 ## Pitfalls
 
 - The capture bar appears in the picture. Hide your own controls first, then take the shot.
@@ -78,6 +92,8 @@ Join captured screens with places to press. Viewers click through alone, and you
 - A guide with a step for every stray press. Make deleting one step quick.
 - Asking for permission to record the screen before saying why.
 - A clickable demo where a press beside the right place does nothing. Point to the place again.
+- A long picture with the head of the page in it six times. Take what stays in place only once.
+- A zoom that starts with the click. Begin a moment before, or the press itself is missed.
 
 ## Often used with it
 

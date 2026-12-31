@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaped section divider</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-6); }
+  .demo > * { min-width: 0; } h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; }
+  .cap { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); margin-bottom: var(--sp-2); }
+  /* A band sets --here. The edge at its foot is filled with the colour of the band below: --next. */
+  .site { overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .a { background: var(--primary); color: var(--on-primary); } .b { background: var(--surface); }
+  .same .a { background: var(--surface); color: var(--text); }
+  .edge { display: block; position: relative; height: calc(var(--h, 64) * 1px); margin-bottom: -1px; color: var(--next, var(--surface)); } .edge svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+  .edge[data-shape="plain"] { height: 0; }
+  .big .a > div { padding: var(--sp-10) var(--sp-10) var(--sp-4); display: grid; gap: var(--sp-2); } .big .a h2 { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } .big .a p { font-size: var(--fs-16); line-height: 24px; max-width: 46ch; }
+  .big.is-plain .a > div { padding-bottom: var(--sp-10); }
+  .big .b { padding: var(--sp-6) var(--sp-10) var(--sp-8); } .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); } .three b { display: block; } .three span { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .kinds { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--sp-3); }
+  .kind { display: grid; gap: 6px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); min-width: 0; align-content: start; } .kind .pic { display: block; height: 72px; border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: hidden; background: var(--surface); } .kind .pic > .a { display: flex; flex-direction: column; justify-content: end; height: 46px; } .kind[aria-pressed="true"] .pic { outline: 2px solid var(--accent); outline-offset: 2px; } .kind[aria-pressed="true"] b { color: var(--accent); }
+  .kind b { font-weight: var(--fw-medium); } .kind small { color: var(--text-muted); font-size: 12px; line-height: 16px; }
+  .set { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-4) var(--sp-6); } .set .ui-field { width: 260px; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); } .mini > div { padding: 14px 16px; font-size: var(--fs-13); line-height: 20px; } .mini > .has { padding: 0; } .mini .has > p { padding: 14px 16px 2px; }
+  .t { background: color-mix(in oklab, var(--accent) 14%, var(--surface)); } .why { margin-top: var(--sp-2); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .big .a > div { padding: var(--sp-6) var(--sp-4) var(--sp-2); } .big .a h2 { font-size: var(--fs-24); line-height: 32px; } .big .b { padding: var(--sp-4) var(--sp-4) var(--sp-6); } .big.is-plain .a > div { padding-bottom: var(--sp-6); } .three { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .kinds { grid-template-columns: repeat(3, minmax(0, 1fr)); } .kind small { display: none; } .pair { grid-template-columns: minmax(0, 1fr); } .set .ui-field { width: 100%; } }
+  #edge { scroll-margin-top: 24px; }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Shaped section divider</h1>
+  <section><h2 class="cap">The edge between two parts of a website. Choose a shape below</h2>
+    <div class="site big" id="big"><div class="a"><div><h2>Bookkeeping for small shops</h2><p>Send invoices, match payments and hand your accountant a tidy year.</p></div><span class="edge" id="edge" data-shape="wave"></span></div>
+      <div class="b"><ul class="three"><li><b>Invoices</b><span>Sent in a minute, from a phone</span></li><li><b>Payments</b><span>Matched with your bank each night</span></li><li><b>Tax time</b><span>One file for your accountant</span></li></ul></div></div></section>
+  <div class="kinds" id="kinds" role="group" aria-label="Shape of the edge"></div>
+  <div class="set"><div class="ui-field"><label class="ui-label" for="high">Height <output class="ui-label__hint" id="hout"></output></label><input class="ui-range" type="range" id="high" min="16" max="120" step="4" value="64"></div>
+    <button class="ui-btn ui-btn--toggle" id="turn" aria-pressed="false"><i data-ui-icon="up-down"></i>Turn over</button><button class="ui-btn ui-btn--toggle" id="move" aria-pressed="false"><i data-ui-icon="play"></i>Let it drift</button></div>
+  <section><h2 class="cap">When a plain change of colour does it better</h2><div class="pair">
+    <div><div class="site mini"><div class="a has"><p>Bookkeeping for small shops</p><span class="edge" data-shape="wave" data-h="22"></span></div><div class="has"><p>What you get</p><span class="edge" data-shape="wave" data-h="22" style="--next:color-mix(in oklab, var(--accent) 14%, var(--surface))"></span></div><div class="t has"><p>Prices</p><span class="edge" data-shape="wave" data-h="22"></span></div><div>Questions</div></div><p class="why"><b>A wave everywhere.</b> No part stands out, and each costs 22 px of nothing.</p></div>
+    <div><div class="site mini"><div class="a has"><p>Bookkeeping for small shops</p><span class="edge" data-shape="wave" data-h="22"></span></div><div>What you get</div><div class="t">Prices</div><div>Questions</div></div><p class="why"><b>One wave, then plain colour.</b> The first part stands out, the rest is quick to scan. In an app use no shape at all.</p></div>
+  </div></section>
+</main>
+<script>
+const by = (id) => document.getElementById(id);
+/* Each shape is one line of points, y from 0 (high) to 1 (low). What lies under the line is the next band. Lengths are in pixels, so a phone gets fewer waves and not squeezed ones. */
+const SHAPES = {
+  wave: ['Wave', 'Soft, friendly', (W, t) => walk(W, 8, (x) => .5 - .5 * Math.sin(x / W * 2 * Math.PI * Math.max(1, Math.round(W / 440)) + t))],
+  slant: ['Slant', 'Brisk, sporty', (W) => [[0, 1], [W, 0]]],
+  curve: ['Curve', 'Calm, one gesture', (W) => walk(W, 12, (x) => 1 - (2 * x / W - 1) ** 2)],
+  scallops: ['Scallops', 'Bakery, fabric', (W) => { const n = Math.max(3, Math.round(W / 44)), w = W / n; return walk(W, 2, (x) => Math.sqrt(Math.max(0, 1 - ((x % w) / w * 2 - 1) ** 2))); }],
+  torn: ['Torn paper', 'Handmade, notes', (W) => { let s = 7, y = .5; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, p = []; for (let x = 0; x < W + 9; x += 3 + r() * 7) { y = Math.min(.98, Math.max(.14, y + (.55 - y) * .3 + (r() - .5) * .55)); p.push([Math.min(x, W), y]); } return p; }],
+  line: ['Drawn line', 'Same colour on both sides', (W, t) => walk(W, 4, (x) => .5 - .22 * Math.sin(x / 26 + t))],
+  plain: ['Plain colour', 'The safe choice', () => []],
+};
+const walk = (W, step, f) => { const p = []; for (let x = 0; x < W; x += step) p.push([x, f(x)]); p.push([W, f(W)]); return p; };
+let shape = 'wave', turned = false, moving = false, phase = 0;
+function edge(el, o = {}) {
+  const k = o.shape || el.dataset.shape, W = el.clientWidth || 100, H = +(o.h || el.dataset.h || 64); el.dataset.shape = k; el.style.setProperty('--h', H);
+  if (k === 'plain') { el.innerHTML = ''; return; }
+  const pts = SHAPES[k][2](W, o.t || 0).map(([x, y]) => [x.toFixed(1), ((o.turned ? 1 - y : y) * H).toFixed(1)]), d = 'M' + pts.map((p) => p.join(' ')).join('L');
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${k === 'line' ? `<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>` : (k === 'torn' ? `<path d="${d}V${H + 1}H0z" fill="currentColor" opacity=".45" transform="translate(5 ${-Math.max(3, H * .09)})"/>` : '') + `<path d="${d}V${H + 1}H0z" fill="currentColor"/>`}</svg>`;
+}
+const high = () => Math.round(+by('high').value * (innerWidth < 640 ? .6 : 1));
+function big() { edge(by('edge'), { shape, h: shape === 'line' ? Math.min(40, high()) : high(), turned, t: phase }); }
+function show() {
+  big(); by('big').classList.toggle('same', shape === 'line'); by('big').classList.toggle('is-plain', shape === 'plain'); by('hout').textContent = `${high()} px`;
+  document.querySelectorAll('.kind').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === shape));
+  const drifts = shape === 'wave' || shape === 'line'; by('move').hidden = !drifts; by('turn').hidden = by('high').closest('.ui-field').hidden = shape === 'plain'; if (shape === 'line') by('turn').hidden = true;
+  by('turn').setAttribute('aria-pressed', turned); by('move').setAttribute('aria-pressed', moving && drifts);
+}
+by('kinds').innerHTML = Object.entries(SHAPES).map(([k, s]) => `<button class="kind" type="button" data-k="${k}" aria-pressed="false"><span class="pic${k === 'line' ? ' same' : ''}"><span class="a"><span class="edge" data-shape="${k}" data-h="${k === 'line' ? 24 : k === 'torn' ? 14 : k === 'scallops' ? 12 : 20}"></span></span></span><b>${s[0]}</b><small>${s[1]}</small></button>`).join('');
+by('kinds').onclick = (e) => { const b = e.target.closest('.kind'); if (!b) return; shape = b.dataset.k; show(); ui.say(`${SHAPES[shape][0]}. ${SHAPES[shape][1]}`); };
+by('high').oninput = show; by('turn').onclick = () => { turned = !turned; show(); };
+/* It drifts one wave in about 12 seconds, only while it is in sight, and never for people who asked for less motion. */
+const still = matchMedia('(prefers-reduced-motion: reduce)'); let seen = true, last = 0; new IntersectionObserver((e) => { seen = e[0].isIntersecting; }).observe(by('edge'));
+/* on a phone the controls stand below the sample: bring the edge back, so that a press shows something */
+const inSight = () => { if (by('edge').getBoundingClientRect().top < 0) by('edge').scrollIntoView({ block: 'nearest' }); };
+for (const id of ['move', 'turn']) by(id).addEventListener('click', inSight);
+by('move').onclick = () => { moving = !moving; show(); if (moving && still.matches) ui.toast('Your device asks for less motion, so the edge stays still.'); };
+(function run(now) { const d = Math.min(60, now - last || 0); last = now; if (moving && seen && !still.matches && !window.hf?.paused && (shape === 'wave' || shape === 'line')) { phase += d / 1000 * (shape === 'line' ? 1.2 : .52); big(); } requestAnimationFrame(run); })(0);
+const all = () => { document.querySelectorAll('.edge:not(#edge)').forEach((e) => edge(e)); show(); };
+let w = 0; new ResizeObserver(() => { if (innerWidth !== w) { w = innerWidth; all(); } }).observe(document.body);
+document.addEventListener('ui:state', () => { shape = { slant: 'slant', 'torn-paper': 'torn', plain: 'plain' }[ui.state] || 'wave'; moving = ui.state === 'moving'; turned = false; all(); });
+</script>
+</body>
+</html>

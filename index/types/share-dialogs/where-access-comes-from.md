@@ -3,7 +3,7 @@
 
 Shows how each person gets in: added, through the project, or by working here.
 
-One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
+One of 21 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Files and records in folders, projects or teams, where people get access without being invited to the item.

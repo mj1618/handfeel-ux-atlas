@@ -3,7 +3,7 @@
 
 Upload your logo and choose from the colours found in it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: First set-up of branding, by somebody who has a logo file and no codes
@@ -84,6 +84,7 @@ The result is a low strip that sticks to the top: band, amount, button. The drop
 - [Set up from your website](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/from-your-website.md) in First-run questions and templates: Enter your web address; name, logo, hours and services are found for you to check.
 - [Brand colour with contrast check](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/contrast-checked.md): Says where text in or on your colour is hard to read, and fixes it in one press.
 - Alternative to [Colour field with hex input and picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/full-picker.md): Type or paste a colour code, or press the square and drag to a colour.
+- Alternative to [Colour wheel with harmony rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/colours-that-go-together.md): Pick a rule such as opposite. The points on the wheel are linked: drag one and all follow.
 - Alternative to [Tint and shade scale maker](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-tokens-and-styles/tint-and-shade-scale-maker.md) in Design tokens, shared styles and components: Give one colour and get eleven even steps from light to dark, with readable text marked.
 
 ## Tested by agents, not by people

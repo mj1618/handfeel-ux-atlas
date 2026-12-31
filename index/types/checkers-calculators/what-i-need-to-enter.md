@@ -3,7 +3,7 @@
 
 Give passport, route and dates. Each traveller gets a list of visa, papers and vaccines by last day.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Airlines, travel agents, tour companies and staff travel, where people hold different papers.

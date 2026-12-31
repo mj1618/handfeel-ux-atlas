@@ -3,7 +3,7 @@
 
 Join captured screens with places to press. Viewers click through alone, and you see where they stop.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Showing a product on a website, in a sales email or in help, where people should try it without an account.
@@ -79,3 +79,4 @@ Small screens in a strip on top, the chosen one below in full width, its setting
 
 - [Step-by-step guide recorder](https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools/step-guide-recorder.md): Do the task once. Each press becomes a numbered step with a picture and a sentence.
 - [Screen recording controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools/screen-recording-controls.md): A small floating bar with the time, pause, microphone, camera and Stop while you record.
+- Alternative to [Screen recording with zooms on clicks](https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools/recording-with-zooms.md): Every click gets a zoom, laid out as blocks to move, change or remove. The pointer runs smoothly.

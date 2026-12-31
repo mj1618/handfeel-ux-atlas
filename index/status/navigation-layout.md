@@ -238,13 +238,13 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Window switcher `window-switcher` | component | 24 | built | `web-desktops` | 3 of 3 | Moves between open windows and apps |
 | App dock `app-dock` | component | 22 | built | `web-desktops` | 2 of 4 | A row of app or tool icons at the bottom or side |
 | Window title bar with own content `app-title-bar` | section | 22 | mapped |  | 0 of 4 | Puts tabs, search or tools in the top strip of a desktop window |
-| Jump menu `jump-menu` | component | 22 | mapped |  | 0 of 3 | A small list that goes straight to a page when you choose |
+| Jump menu `jump-menu` | component | 22 | built | `wayfinding` | 1 of 3 | A small list that goes straight to a page when you choose |
 | Mini apps inside an app `mini-apps` | screen | 22 | built | `app-shells` | 1 of 3 | Small apps from others that open inside a larger one |
 | Open another program? `outside-app-prompt` | component | 22 | built | `in-between-pages` | 1 of 3 | The browser asks before a link starts a program |
 | Phone on the computer `phone-on-computer` | screen | 22 | mapped |  | 0 of 2 | Your phone's screen, notices and pages on a computer |
 | Shared home screen for a household `shared-hub` | screen | 22 | reviewed | `dashboards-on-home` | 0 of 0 | Widgets for everybody on a tablet or wall screen |
 | Page that moves one screen at a time `snap-page` | layout | 22 | mapped |  | 0 of 3 | Each scroll goes to the next full screen |
-| Working year switcher `working-year` | component | 22 | mapped |  | 0 of 2 | Shows everything for one school, tax or booking year |
+| Working year switcher `working-year` | component | 22 | built | `switchers` | 1 of 2 | Shows everything for one school, tax or booking year |
 | Section that moves sideways `sideways-section` (for show) | layout | 21 | mapped |  | 0 of 4 | Scrolling down moves a row to the side for a while |
 | App folder `app-folder` | component | 20 | mapped |  | 0 of 0 | Several apps in one tile that opens |
 | Web browser window `browser-screen` | screen | 20 | mapped |  | 0 of 3 | Pages, tabs, address and menu of a browser |

@@ -4,7 +4,7 @@
 Note what your monitor at home shows, and let you and the clinic see when it is too high.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: blood pressure log, blood pressure tracker, blood pressure diary, home blood pressure monitoring, HBPM, sugar log, glucose diary, chronic condition diary, remote patient monitoring, RPM dashboard, virtual ward, vital signs entry.
+8 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: blood pressure log, blood pressure tracker, blood pressure diary, home blood pressure monitoring, HBPM, sugar log, glucose diary, chronic condition diary, remote patient monitoring, RPM dashboard, virtual ward, vital signs entry, doctor report PDF, health report, report for the doctor, printable readings, share with my doctor.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people own a monitor that can send readings: **Reading from a connected monitor** (`connected-monitor`). Nothing is typed, so nothing is typed wrong. Only whose reading it was is left to ask.
 - If readings change little from day to day and typing is hard for the person: **Blood pressure picker with three wheels** (`three-wheels`). The wheels start at the last reading, so a small turn is enough.
 - If the monitor cannot connect, but people have a phone in their hand: **Photo of the monitor display** (`photo-of-display`). One photo fills three boxes, and only a doubtful digit is asked about.
+- If somebody has weeks of readings and an appointment: **Report for the doctor (print or PDF)** (`report-for-the-doctor`). One or two sheets with average, highest values and questions are read in a minute.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Reading from a connected monitor | By itself | None | Somebody else used the monitor | The new reading, large | A monitor that connects |
 | Blood pressure picker with three wheels | Turn three wheels | 5 to 15 seconds | Leaving a wheel untouched | The last reading | Nothing |
 | Photo of the monitor display | One photo, one look | About 5 seconds | Glare and blur | The last reading | A camera and good light |
+| Report for the doctor (print or PDF) | Taken from the diary | None | Dates chosen too short | Average, highest, your questions | Readings on 4 days or more |
 
 ## Options
 
@@ -66,6 +68,11 @@ Three wheels start at your last reading; turn each one a little and save. Best f
 Photograph the display; the three numbers fill in and a doubtful digit is asked about. Best for: Monitors that cannot connect, and people who find typing hard. Avoid when: There is no camera, or the reading decides something at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings/photo-of-display.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-health-readings/previews/photo-of-display.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-health-readings/previews/photo-of-display-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-health-readings/photo-of-display.html)
 
+### 8. Report for the doctor (print or PDF) (`report-for-the-doctor`)
+
+Choose dates and parts; average, highest values and your questions stand on one or two sheets. Best for: The step after any of the other ways: somebody has weeks of readings and a visit coming up. Avoid when: The clinic already sees every reading by itself: then only the questions are missing.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings/report-for-the-doctor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-health-readings/previews/report-for-the-doctor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-health-readings/previews/report-for-the-doctor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-health-readings/report-for-the-doctor.html)
+
 ## Pitfalls
 
 - Three empty boxes in the wrong order. Use the order of the monitor: upper, lower, pulse, with SYS and DIA beside the words.
@@ -78,6 +85,7 @@ Photograph the display; the three numbers fill in and a doubtful digit is asked 
 - Showing a clinic every value of every patient. They need who, why and since when.
 - Treating silence as good news. Somebody who stopped sending is a group of its own.
 - Taking patients off the list without noting what was done.
+- A report of twelve pages. The doctor has a minute: average first, list last.
 
 ## Often used with it
 

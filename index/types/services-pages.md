@@ -4,7 +4,7 @@
 See whether a firm does what you need, what it involves and how to start.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: services section, services page, our services, what we do, service cards, service list, service detail page, practice areas, capabilities page, service catalogue, price list for services, solutions page, service packages, packages section, service bundles, amenities section, facilities, hotel amenities.
+9 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: services section, services page, our services, what we do, service cards, service list, service detail page, practice areas, capabilities page, service catalogue, price list for services, solutions page, service packages, packages section, service bundles, amenities section, facilities, hotel amenities, commission page, commissions open, custom orders page, made to order page, work queue, waiting list for orders.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If your services sound alike and people must trust the result: **Services with proof** (`services-with-proof`). A figure from a similar client says more than another description.
 - If clients know their problem but not the name of the service: **Start from your situation** (`start-from-your-situation`). They recognise a sentence, and you say what comes first and what they can leave.
 - If you run a place, and people ask what is there: parking, Wi-Fi, a pool: **Amenities section** (`amenities-section`). It answers yes, no and how much in one look, and saves a phone call.
+- If one person makes each piece to order and can take only a few: **Commission page with the queue in view** (`commissions-with-a-queue`). Examples with a price sell it, and the queue answers “when?” before anybody asks.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Services with proof | By the result of others | Three to six | “From” price only | One approved job per service | A page per service | Service, then its job |
 | Start from your situation | Recognise a sentence | Any, two to five shown | Per service | Six situations with an order | A call with the context | One screen, then the result |
 | Amenities section | Look for one thing | 6 to 60 things | Beside what costs extra | Fact for each, what is missing | Booking, or a call saved | Rows, full list as sheet |
+| Commission page with the queue in view | Look at finished examples | Three to six kinds | Yes, with extras added up | Examples, limits, the queue | A request for a place | Two by two, then the queue |
 
 ## Options
 
@@ -73,6 +75,11 @@ Press a sentence such as “I am hiring my first person” and see only what you
 What a place has, as signs with words and one fact each, and what it does not have. Best for: Hotels, holiday homes, gyms, co-working offices, venues, clinics and camping sites. Avoid when: You offer work, not a place. For three facts a line of text is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages/amenities-section.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/services-pages/previews/amenities-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/services-pages/previews/amenities-section-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/services-pages/amenities-section.html)
 
+### 9. Commission page with the queue in view (`commissions-with-a-queue`)
+
+Four kinds of work with an example and a price, how many places are open, and the queue with each order in it. Best for: Illustrators, tattooists, dressmakers, furniture makers, instrument builders: one person, few orders at a time. Avoid when: You can take any number of orders, or each job needs a quote first.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages/commissions-with-a-queue.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/services-pages/previews/commissions-with-a-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/services-pages/previews/commissions-with-a-queue-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/services-pages/commissions-with-a-queue.html)
+
 ## Pitfalls
 
 - Names only people inside the firm use. Write “Payroll”, and let the search find it under wages and salaries.
@@ -88,6 +95,7 @@ What a place has, as signs with words and one fact each, and what it does not ha
 - A promise such as “we will be in touch”. Say who, how and by when.
 - Four packages that differ in twelve small points. Each should do one more whole job than the one before.
 - Silence about what a place does not have. People ring, or find out when they arrive.
+- “Commissions open” with no number and no date. Say how many places there are and when a new order would be ready.
 
 ## Often used with it
 

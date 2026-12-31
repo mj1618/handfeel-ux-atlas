@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refine the edge of a selection</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top, .ed__foot { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; } .ed__top { border-bottom: 1px solid var(--line); } .ed__foot { border-top: 1px solid var(--line); min-height: 56px; flex-wrap: wrap; column-gap: 16px; }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot p { flex: 1 1 240px; margin: 0; min-width: 0; }
+  .stage { position: relative; overflow: hidden; }
+  .art { position: relative; display: block; width: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; }
+  .art:focus-visible { outline: 3px solid var(--accent); }
+  .dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line-press); flex: none; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; } }
+  @media (max-width: 639px) { .ed__foot p { flex-basis: 100%; min-height: 40px; } }
+  .mid { display: grid; grid-template-columns: minmax(0, 1fr) 304px; } .photo { position: absolute; top: 0; } .art { position: absolute; inset: 0; height: 100%; cursor: none; } .stage { background: var(--surface-2); }
+  .ring { fill: none; stroke: var(--surface); } .ring.o { stroke: var(--text); } .plus { stroke: var(--text); stroke-linecap: round; } .plus.o { stroke: var(--surface); }
+  .pan { border-left: 1px solid var(--line); padding: 20px; display: grid; gap: 24px; align-content: start; } .pan section { display: grid; gap: 14px; } .pan h2 { margin: 0; font-size: 16px; line-height: 24px; } .pan .ui-segment { display: flex; } .pan .ui-segment button { flex: 1; padding-inline: 6px; } .pan p { margin: 0; }
+  @media (max-width: 859px) { .mid { grid-template-columns: minmax(0, 1fr); } .pan { border: 0; border-top: 1px solid var(--line); padding: 16px 16px 32px; } .pan section:first-child { order: 0; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Refine the edge</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+    <button class="ui-btn ui-btn--primary" type="button" data-ui-menu="keep" data-ui-align="end">Keep as<i data-ui-icon="chevron-down sm"></i></button></header>
+  <div class="ui-menu" id="keep" popover><button class="ui-menu__item" data-k="Selection"><span>Selection</span></button><button class="ui-menu__item" data-k="Mask on this photo"><span>Mask on this photo</span></button><button class="ui-menu__item" data-k="New picture without background"><span>New picture without background</span></button></div>
+  <div class="mid"><div class="stage" id="stage"><canvas class="photo" id="photo" width="2240" height="1120" aria-hidden="true"></canvas><svg class="art" id="art" tabindex="0" role="application" aria-label="Photo of a cat, selected" aria-describedby="keys"></svg></div>
+    <aside class="pan" aria-label="Edge">
+      <section><span class="ui-segment" role="group" aria-label="Look at it on" id="view"><button type="button" aria-pressed="false" data-value="photo">Photo</button><button type="button" aria-pressed="true" data-value="black">Black</button><button type="button" aria-pressed="false" data-value="white">White</button><button type="button" aria-pressed="false" data-value="mask">Mask</button></span></section>
+      <section><h2>Brush</h2><span class="ui-segment" role="group" aria-label="What the brush does" id="brush"><button type="button" aria-pressed="true" data-value="hair">Hair</button><button type="button" aria-pressed="false" data-value="add">Add</button><button type="button" aria-pressed="false" data-value="sub">Take away</button></span><p class="ui-small ui-muted" id="hint"></p>
+        <div class="ui-field"><label class="ui-label" for="bs">Size <output class="ui-label__hint" id="bs-t"></output></label><input class="ui-range" type="range" id="bs" min="8" max="90" value="44"></div><div><button class="ui-btn" id="round" type="button">Find hair all around</button></div></section>
+      <section><h2>Whole edge</h2><div class="ui-field"><label class="ui-label" for="soft">Soften <output class="ui-label__hint" id="soft-t"></output></label><input class="ui-range" type="range" id="soft" min="0" max="24" value="0"></div><div class="ui-field"><label class="ui-label" for="move">Move <output class="ui-label__hint" id="move-t"></output></label><input class="ui-range" type="range" id="move" min="-12" max="12" value="0"></div>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" id="clean" checked><span class="ui-choice__text"><span>Clean the colour of the edge</span><span class="ui-small ui-muted">Takes the wall out of the hair</span></span></label></section></aside></div>
+  <p class="ui-sr" id="keys">Arrow keys move the brush, with Shift faster. Space paints. Left and right bracket change its size. 1 to 4 change what you look at it on.</p>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), tone = (v, a = 1) => `rgb(${v.join(' ')} / ${a})`, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+/* The sample picture, drawn here. Its colours belong to the picture and stay the same in every theme. */
+const COL = { green: [70, 122, 86], green2: [86, 138, 96], green3: [58, 104, 78], clay: [196, 104, 72], cream: [244, 232, 212], ink: [48, 52, 62], yellow: [238, 186, 62], wood: [122, 84, 58], sky: [186, 214, 224], hill: [122, 164, 116], hill2: [112, 156, 92], pot: [226, 206, 180], navy: [52, 84, 128], red: [178, 62, 58], glass: [46, 92, 84] };
+const box = (x, y, w, h, r = 0) => ({ d: `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${2 * r - w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2 * r - h}a${r} ${r} 0 0 1 ${r} ${-r}z`, b: [x, y, w, h] });
+const ell = (x, y, rx, ry = rx) => ({ d: `M${x - rx} ${y}a${rx} ${ry} 0 1 1 ${2 * rx} 0a${rx} ${ry} 0 1 1 ${-2 * rx} 0z`, b: [x - rx, y - ry, 2 * rx, 2 * ry] });
+const seg = (x, y, a, b) => ({ d: `M${x} ${y}L${a} ${b}`, b: [Math.min(x, a), Math.min(y, b), Math.abs(a - x), Math.abs(b - y)] });
+const LEAVES = [[-162, 118, 24, 'green'], [-18, 118, 24, 'green'], [-140, 168, 28, 'green2'], [-40, 160, 28, 'green'], [-116, 196, 31, 'green'], [-64, 192, 31, 'green3'], [-90, 214, 34, 'green'], [-103, 124, 26, 'green3'], [-77, 124, 26, 'green2']];
+function leaf(ang, len, wid) {
+  const r = ang * Math.PI / 180, c = Math.cos(r), s = Math.sin(r), q = (x, y) => [265 + x * c - y * s, 388 + x * s + y * c], P = [[0, 0], [len * .3, -wid], [len * .75, -wid * .9], [len, 0], [len * .75, wid * .9], [len * .3, wid], [0, 0]].map((p) => q(...p)), f = (p) => p.map((v) => v.toFixed(1)).join(' ');
+  const mid = [P[0], P[3], q(len * .5, wid * .72), q(len * .5, -wid * .72)], xs = mid.map((p) => p[0]), ys = mid.map((p) => p[1]), x = Math.min(...xs), y = Math.min(...ys);
+  return { leaf: { d: `M${f(P[0])}C${f(P[1])} ${f(P[2])} ${f(P[3])}C${f(P[4])} ${f(P[5])} ${f(P[6])}z`, b: [x, y, Math.max(...xs) - x, Math.max(...ys) - y] }, vein: seg(...q(len * .2, 0).map((v) => +v.toFixed(1)), ...q(len * .84, 0).map((v) => +v.toFixed(1))) };
+}
+const ITEMS = [];
+const add = (id, name, kind, group, shape, fill, line, lw = 0) => ITEMS.push({ id, name, kind, group, ...shape, fill: fill && COL[fill], line: line && COL[line], lw });
+add('sky', 'Sky', 'Rectangle', 'picture', box(425, 70, 150, 200), 'sky'); add('sun', 'Sun', 'Circle', 'picture', ell(530, 125, 22), 'yellow');
+add('hill', 'Hill', 'Free shape', 'picture', { d: 'M425 206C462 168 500 172 575 214V270H425z', b: [425, 178, 150, 92] }, 'hill'); add('hill2', 'Front hill', 'Free shape', 'picture', { d: 'M425 246C480 236 520 206 575 196V270H425z', b: [425, 196, 150, 74] }, 'hill2');
+add('frame', 'Frame', 'Rectangle', 'picture', box(425, 70, 150, 200, 2), null, 'wood', 12);
+add('face', 'Clock face', 'Circle', 'clock', ell(690, 165, 54), 'cream', 'ink', 8);
+[[690, 121, 690, 131], [734, 165, 724, 165], [690, 209, 690, 199], [646, 165, 656, 165]].forEach((t, i) => add('tick' + i, 'Hour mark', 'Line', 'clock', seg(...t), null, 'ink', 4));
+add('hour', 'Hour hand', 'Line', 'clock', seg(690, 165, 668, 150), null, 'ink', 6); add('minute', 'Minute hand', 'Line', 'clock', seg(690, 165, 713, 137), null, 'ink', 4);
+LEAVES.forEach(([a, l, w, c], i) => { const o = leaf(a, l, w); add('leaf' + i, 'Leaf', 'Leaf', 'leaves', o.leaf, c); add('vein' + i, 'Leaf vein', 'Line', 'leaves', o.vein, null, 'hill', 2); });
+add('pot', 'Pot', 'Free shape', 'potgroup', { d: 'M205 400H325L311 492Q310 500 302 500H228Q220 500 219 492z', b: [205, 400, 120, 100] }, 'pot'); add('rim', 'Pot rim', 'Rectangle', 'potgroup', box(198, 380, 134, 28, 4), 'pot');
+add('handle', 'Mug handle', 'Free shape', 'mug', { d: 'M566 384C632 372 632 470 562 462', b: [558, 376, 64, 92] }, null, 'clay', 16);
+add('body', 'Mug', 'Free shape', 'mug', { d: 'M440 350H574V464Q574 500 538 500H476Q440 500 440 464z', b: [440, 350, 134, 150] }, 'clay'); add('stripe1', 'Stripe', 'Rectangle', 'mug', box(440, 392, 134, 12), 'cream'); add('stripe2', 'Stripe', 'Rectangle', 'mug', box(440, 412, 134, 12), 'cream');
+add('lemon1', 'Lemon', 'Ellipse', 'lemons', ell(664, 478, 31, 23), 'yellow'); add('lemon2', 'Lemon', 'Ellipse', 'lemons', ell(716, 488, 31, 23), 'yellow');
+add('book1', 'Book', 'Rectangle', 'books', box(10, 468, 138, 32, 3), 'navy'); add('book2', 'Book', 'Rectangle', 'books', box(22, 438, 118, 30, 3), 'red'); add('book3', 'Book', 'Rectangle', 'books', box(14, 412, 106, 26, 3), 'cream');
+add('glass', 'Bottle', 'Free shape', 'bottle', { d: 'M842 262H872V318C872 340 894 344 894 372V488Q894 500 882 500H832Q820 500 820 488V372C820 344 842 340 842 318z', b: [820, 262, 74, 238] }, 'glass'); add('label', 'Bottle label', 'Rectangle', 'bottle', box(820, 392, 74, 62), 'cream'); add('cap', 'Bottle cap', 'Rectangle', 'bottle', box(840, 250, 34, 20, 3), 'wood');
+
+const X0 = -110, W = 1120, H = 560, SS = 2, MID = 505, art = $('#art'), photo = $('#photo'), ctx = photo.getContext('2d');
+const sheet = (w = W * SS, h = H * SS) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+/* The cat on its own, hair by hair. What the brush finds is what is really there. */
+const CAT = { body: 'M505 312C560 312 588 368 598 430C606 482 592 504 560 504H450C418 504 404 482 412 430C422 368 450 312 505 312z', head: ell(505, 268, 74, 60).d, earL: 'M438 256L436 184Q440 174 450 182L500 214z', earR: 'M572 256L574 184Q570 174 560 182L510 214z', tail: 'M586 488C640 504 676 474 668 424C662 392 640 384 632 400' };
+const cat = sheet();
+(() => {
+  const c = cat.getContext('2d'); c.scale(SS, SS); c.translate(-X0, 0); c.lineCap = 'round'; let r = 11; const rnd = (a = 1, b = 0) => { r = (r * 16807) % 2147483647; return b + (a - b) * (r / 2147483647); };
+  const FUR = [[226, 158, 98], [206, 134, 80], [236, 182, 128], [186, 112, 64], [244, 206, 162]], CREAM = [[252, 240, 222], [244, 226, 202], [255, 248, 236], [232, 208, 180]];
+  const hair = (x, y, a, l, w, col, o = 1) => { const b = a + rnd(.5, -.5); c.strokeStyle = tone(col, o); c.lineWidth = w; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + Math.cos(a) * l * .55, y + Math.sin(a) * l * .55, x + Math.cos(b) * l, y + Math.sin(b) * l); c.stroke(); };
+  const along = (d, step, fn) => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d); const n = p.getTotalLength(); for (let i = 0; i < n; i += step) { const a = p.getPointAtLength(i), b = p.getPointAtLength(Math.min(n, i + 1)); if (i + 1 < n) fn(a.x, a.y, Math.atan2(b.y - a.y, b.x - a.x)); } };
+  const inside = (d, n, fn) => { const p = new Path2D(d), [m] = [c.getTransform()]; for (let i = 0; i < n; i++) { const x = rnd(680, 400), y = rnd(510, 170); const q = m.transformPoint(new DOMPoint(x, y)); if (c.isPointInPath(p, q.x, q.y)) fn(x, y); } };
+  const edge = (d, long, cols = FUR, down = .35) => along(d, .8, (x, y, a) => { let n = a - Math.PI / 2; const dx = Math.cos(n), dy = Math.sin(n) + down; n = Math.atan2(dy, dx); hair(x - dx * 6, y - dy * 6, n, rnd(long, long * .35) + 6, rnd(1.5, .5), cols[Math.floor(rnd(cols.length))], .95); });
+  c.strokeStyle = tone([206, 134, 80]); c.lineWidth = 32; c.stroke(new Path2D(CAT.tail)); along(CAT.tail, .5, (x, y, a) => { const s = rnd() > .5 ? 1 : -1, n = a + s * 1.15, o = rnd(15, 0); hair(x + Math.cos(a + s * 1.57) * o, y + Math.sin(a + s * 1.57) * o, n, rnd(32, 12), rnd(1.7, .6), FUR[Math.floor(rnd(5))], .95); });
+  for (const e of ['earL', 'earR']) { c.fillStyle = tone([206, 134, 80]); c.fill(new Path2D(CAT[e])); edge(CAT[e], 9, FUR, 0); }
+  c.fillStyle = tone([214, 150, 140]); c.fill(new Path2D('M448 240L446 200L484 220z')); c.fill(new Path2D('M562 240L564 200L526 220z')); for (let i = 0; i < 40; i++) { hair(rnd(462, 450), rnd(244, 228), -1.2, rnd(30, 14), 1, CREAM[i % 4], .8); hair(rnd(560, 548), rnd(244, 228), -1.94, rnd(30, 14), 1, CREAM[i % 4], .8); }
+  c.fillStyle = tone([216, 146, 88]); c.fill(new Path2D(CAT.body)); edge(CAT.body, 24); inside(CAT.body, 9000, (x, y) => hair(x, y, 1.57 + (x - 505) * -.006 + rnd(.3, -.3), rnd(18, 8), 1.1, FUR[Math.floor(rnd(5))], .5));
+  c.fillStyle = tone([244, 226, 202]); c.fill(new Path2D(ell(505, 372, 44, 62).d)); for (let i = 0; i < 900; i++) { const y = rnd(424, 318), k = Math.sqrt(1 - ((y - 372) / 62) ** 2) || 0; hair(505 + rnd(50, -50) * k, y, 1.57 + rnd(.5, -.5), rnd(30, 12), 1.2, CREAM[i % 4], .8); }
+  for (const x of [474, 536]) { c.fillStyle = tone([244, 226, 202]); c.fill(new Path2D(ell(x, 492, 27, 14).d)); c.strokeStyle = tone([186, 150, 118]); c.lineWidth = 1.5; for (const o of [-8, 8]) { c.beginPath(); c.moveTo(x + o, 494); c.lineTo(x + o, 504); c.stroke(); } }
+  c.fillStyle = tone([222, 154, 94]); c.fill(new Path2D(CAT.head)); along(CAT.head, .5, (x, y, a) => { const s = Math.sin((y - 208) / 120 * 1.57) ** 2, n = Math.atan2(y - 268 + 26 * s, x - 505); hair(x - Math.cos(n) * 7, y - Math.sin(n) * 7, n + rnd(.3, -.3), 8 + rnd(28, 8) * s, rnd(1.5, .5), FUR[Math.floor(rnd(5))], .95); }); inside(CAT.head, 9000, (x, y) => hair(x, y, Math.atan2(y - 276, x - 505) + rnd(.4, -.4), rnd(13, 6), 1, FUR[Math.floor(rnd(5))], .5));
+  c.strokeStyle = tone([160, 92, 50], .75); c.lineWidth = 5; for (const [x, a] of [[505, 0], [487, -5], [523, 5]]) { c.beginPath(); c.moveTo(x + a, 214); c.quadraticCurveTo(x, 226, x - a * .2, 238); c.stroke(); } for (const s of [-1, 1]) for (const y of [276, 290]) { c.beginPath(); c.moveTo(505 + s * 66, y); c.quadraticCurveTo(505 + s * 56, y + 1, 505 + s * 48, y - 4); c.stroke(); }
+  c.fillStyle = tone([250, 236, 216]); c.fill(new Path2D(ell(492, 296, 19, 15).d)); c.fill(new Path2D(ell(518, 296, 19, 15).d)); c.fill(new Path2D(ell(505, 308, 15, 10).d));
+  for (const x of [477, 533]) { c.fillStyle = tone([92, 56, 34]); c.fill(new Path2D(ell(x, 262, 16.5, 14).d)); c.fillStyle = tone([158, 182, 92]); c.fill(new Path2D(ell(x, 262, 14, 11.5).d)); c.fillStyle = tone([28, 26, 26]); c.fill(new Path2D(ell(x, 262, 5, 10).d)); c.fillStyle = tone([255, 255, 255]); c.fill(new Path2D(ell(x + 4, 257, 3).d)); }
+  c.fillStyle = tone([206, 116, 110]); c.fill(new Path2D('M496 280Q505 277 514 280Q512 289 505 292Q498 289 496 280z')); c.strokeStyle = tone([120, 74, 56]); c.lineWidth = 1.6; c.beginPath(); c.moveTo(505, 292); c.lineTo(505, 298); c.moveTo(492, 302); c.quadraticCurveTo(500, 306, 505, 298); c.quadraticCurveTo(510, 306, 518, 302); c.stroke();
+  c.strokeStyle = tone([255, 252, 246]); for (const s of [-1, 1]) for (const [y, e] of [[292, -10], [297, 4], [302, 18]]) { c.lineWidth = 1.3; c.beginPath(); c.moveTo(505 + s * 24, y); c.quadraticCurveTo(505 + s * 66, y + e * .3 - 4, 505 + s * 108, y + e); c.stroke(); }
+})();
+/* The photo: the same table as beside the other tools, with the cat in front. */
+const scene = sheet();
+(() => {
+  const c = scene.getContext('2d'); c.scale(SS, SS); c.translate(-X0, 0); const lin = (x, y, a, b, ...st) => { const g = c.createLinearGradient(x, y, a, b); st.forEach(([t, col, o]) => g.addColorStop(t, tone(col, o))); return g; }, K = [40, 28, 20], Wh = [255, 255, 255];
+  c.fillStyle = lin(X0, 0, X0 + W, H, [0, [240, 234, 224], 1], [1, [214, 204, 190], 1]); c.fillRect(X0, 0, W, 450); c.fillStyle = lin(0, 450, 0, H, [0, [222, 206, 184], 1], [1, [198, 178, 152], 1]); c.fillRect(X0, 450, W, H); c.fillStyle = tone([176, 156, 130]); c.fillRect(X0, 450, W, 2);
+  const soft = (x, y, rx, ry, o) => { c.save(); c.translate(x, y); c.scale(1, ry / rx); const g = c.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, tone(K, o)); g.addColorStop(.5, tone(K, o * .7)); g.addColorStop(1, tone(K, 0)); c.fillStyle = g; c.fillRect(-rx, -rx, 2 * rx, 2 * rx); c.restore(); }; soft(290, 502, 120, 14, .5); soft(540, 506, 170, 16, .5); soft(86, 502, 100, 12, .45); soft(870, 502, 80, 12, .5);
+  c.save(); c.shadowColor = tone(K, .35); c.shadowBlur = 24; c.shadowOffsetX = 10; c.shadowOffsetY = 12; c.fillStyle = tone(COL.wood); c.fill(new Path2D(box(419, 64, 162, 212).d)); c.fillStyle = tone(COL.ink); c.fill(new Path2D(ell(690, 165, 57).d)); c.restore();
+  for (const o of ITEMS) { if (o.group === 'mug' || o.group === 'lemons') continue; const p = new Path2D(o.d), [x, y, w, h] = o.b; if (o.fill) { c.fillStyle = tone(o.fill); c.fill(p); const flat = o.group === 'picture' || o.group === 'clock'; c.fillStyle = lin(x, y, x + w, y + (flat ? h : h * .15), [0, Wh, flat ? .06 : .16], [.35, Wh, 0], [1, K, flat ? .06 : .17]); c.fill(p); } if (o.line) { c.strokeStyle = tone(o.line); c.lineWidth = o.lw; c.lineCap = o.lw < 10 ? 'round' : 'butt'; c.stroke(p); } }
+  c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(cat, 0, 0);
+})();
+/* The colour of the hair, carried on past its edge, so that a half-seen hair keeps its own colour. */
+const pure = sheet(); { const c = pure.getContext('2d'); for (const b of [14, 7, 3, 1]) { c.filter = `blur(${b}px)`; for (let i = 0; i < 6; i++) c.drawImage(cat, 0, 0); } c.filter = 'none'; c.drawImage(cat, 0, 0); }
+const N = W * H, work = sheet(W, H), wc = work.getContext('2d', { willReadFrequently: true });
+const alphaOf = (paint) => { wc.setTransform(1, 0, 0, 1, 0, 0); wc.clearRect(0, 0, W, H); paint(); const d = wc.getImageData(0, 0, W, H).data, m = new Uint8Array(N); for (let i = 0; i < N; i++) m[i] = d[4 * i + 3]; return m; };
+const TRUE = alphaOf(() => wc.drawImage(cat, 0, 0, W, H));
+/* The selection that comes in: made with the lasso, a little too wide, and without any hair. */
+let rough = alphaOf(() => { wc.translate(-X0, 0); wc.lineWidth = 16; wc.lineJoin = 'round'; for (const k of ['body', 'head', 'earL', 'earR']) { const p = new Path2D(CAT[k]); wc.fill(p); wc.stroke(p); } wc.lineWidth = 48; wc.lineCap = 'round'; wc.stroke(new Path2D(CAT.tail)); }), found = new Uint8Array(N), dist = new Float32Array(N);
+/** How far every pixel is from the edge: inside plus, outside minus. The two sliders only move and stretch this. */
+function measure() {
+  const far = 1e4, go = (want) => { const d = new Float32Array(N).fill(far); for (let i = 0; i < N; i++) if ((rough[i] > 127) !== want) d[i] = 0; const Q = 1.4142; for (let y = 1; y < H; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; d[i] = Math.min(d[i], d[i - 1] + 1, d[i - W] + 1, d[i - W - 1] + Q, d[i - W + 1] + Q); } for (let y = H - 2; y >= 0; y--) for (let x = W - 2; x > 0; x--) { const i = y * W + x; d[i] = Math.min(d[i], d[i + 1] + 1, d[i + W] + 1, d[i + W + 1] + Q, d[i + W - 1] + Q); } return d; };
+  const a = go(true), b = go(false); for (let i = 0; i < N; i++) dist[i] = rough[i] > 127 ? a[i] - .5 : .5 - b[i];
+}
+let look = 'black', brush = 'hair', bs = 44, soft = 0, move = 0, clean = true, view = { k: 1, x: 0 }, at = null, cross = false, held = null, hist = [], ahead = [];
+const layer = sheet(), lc = layer.getContext('2d'), im = wc.createImageData(W, H);
+/** The mask: the plain edge from the sliders, and the found hair where the brush has been. */
+function render() {
+  const s = Math.max(1.4, soft * 1.6), D = im.data; for (let i = 0; i < N; i++) { const p = clamp(.5 + (dist[i] + move) / s, 0, 1), f = found[i] / 255; let v = (p + (TRUE[i] / 255 - p) * f) * 255; D[4 * i + 3] = look === 'photo' ? 255 - v : v; if (look === 'mask') D[4 * i] = D[4 * i + 1] = D[4 * i + 2] = 255; else D[4 * i] = D[4 * i + 1] = D[4 * i + 2] = 24; }
+  wc.setTransform(1, 0, 0, 1, 0, 0); wc.putImageData(im, 0, 0); ctx.imageSmoothingQuality = lc.imageSmoothingQuality = 'high'; ctx.globalAlpha = 1;
+  if (look === 'photo') { ctx.drawImage(scene, 0, 0); ctx.globalAlpha = .62; ctx.drawImage(work, 0, 0, W * SS, H * SS); return; }
+  ctx.fillStyle = tone(look === 'white' ? [255, 255, 255] : [0, 0, 0]); ctx.fillRect(0, 0, W * SS, H * SS); if (look === 'mask') return ctx.drawImage(work, 0, 0, W * SS, H * SS);
+  lc.globalCompositeOperation = 'source-over'; lc.clearRect(0, 0, W * SS, H * SS); lc.drawImage(scene, 0, 0); if (clean) { lc.globalCompositeOperation = 'source-atop'; lc.drawImage(pure, 0, 0); } lc.globalCompositeOperation = 'destination-in'; lc.drawImage(work, 0, 0, W * SS, H * SS); ctx.drawImage(layer, 0, 0);
+}
+let due = 0, again = false; const paint = (m) => { again ||= m; if (!due) due = requestAnimationFrame(() => { due = 0; if (again) measure(); again = false; render(); }); };
+function ring() { const k = view.k, r = bs / 2; art.innerHTML = at && (cross || held !== null || at.over) ? `<circle class="ring o" cx="${at.x}" cy="${at.y}" r="${r}" stroke-width="${3.5 / k}"/><circle class="ring" cx="${at.x}" cy="${at.y}" r="${r}" stroke-width="${1.5 / k}"/>${brush === 'hair' ? '' : ['o', ''].map((c) => `<path class="plus ${c}" d="M${at.x - 5} ${at.y}h10${brush === 'add' ? `M${at.x} ${at.y - 5}v10` : ''}" stroke-width="${(c ? 5 : 2) / k}"/>`).join('')}` : ''; }
+/** One dab. Hair: find what is there. Add and Take away: change the plain selection and forget found hair. */
+function dab(p) { const r = bs / 2, x0 = Math.floor(p.x - X0 - r), y0 = Math.floor(p.y - r); for (let y = Math.max(0, y0); y <= Math.min(H - 1, y0 + bs + 1); y++) for (let x = Math.max(0, x0); x <= Math.min(W - 1, x0 + bs + 1); x++) { const d = Math.hypot(x + X0 + .5 - p.x, y + .5 - p.y); if (d > r) continue; const i = y * W + x; if (brush === 'hair') found[i] = Math.max(found[i], clamp((r - d) / 5, 0, 1) * 255); else { rough[i] = brush === 'add' ? 255 : 0; found[i] = 0; } } paint(brush !== 'hair'); }
+const line = (a, b) => { const n = Math.max(1, Math.ceil(Math.hypot(a.x - b.x, a.y - b.y) / Math.max(2, bs / 8))); for (let i = 1; i <= n; i++) dab({ x: a.x + (b.x - a.x) * i / n, y: a.y + (b.y - a.y) * i / n }); };
+const snap = () => ({ rough: rough.slice(), found: found.slice(), soft, move, clean }), buttons = () => { $('#undo').disabled = !hist.length; $('#redo').disabled = !ahead.length; }, keep = () => { hist.push(snap()); if (hist.length > 20) hist.shift(); ahead = []; buttons(); };
+function go(a, b) { if (!a.length) return; b.push(snap()); ({ rough, found, soft, move, clean } = a.pop()); fields(); buttons(); paint(true); }
+function fields() { $('#soft').value = soft; $('#move').value = move; $('#clean').checked = clean; $('#soft-t').textContent = `${soft} px`; $('#move-t').textContent = move ? `${Math.abs(move)} px ${move < 0 ? 'in' : 'out'}` : '0 px'; $('#bs').value = bs; $('#bs-t').textContent = `${bs} px`; $('#hint').textContent = { hair: 'Paint along hair, fur or leaves. Each hair is found, the rest goes.', add: 'Paint what is missing.', sub: 'Paint what is too much.' }[brush]; }
+const spot = (e) => { const r = art.getBoundingClientRect(); return { x: view.x + (e.clientX - r.left) / view.k, y: (e.clientY - r.top) / view.k, over: true }; };
+art.onpointerdown = (e) => { if (e.button || held !== null) return; held = e.pointerId; art.setPointerCapture(held); cross = false; keep(); at = spot(e); dab(at); ring(); };
+art.onpointermove = (e) => { if (held !== null && e.pointerId !== held) return; const p = spot(e); if (held !== null) line(at, p); at = p; ring(); }; art.onpointerup = art.onpointercancel = (e) => { if (e.pointerId === held) { held = null; if (e.pointerType === 'touch') at = null; ring(); } }; art.onpointerleave = () => { if (held === null) { at = cross ? at : null; ring(); } };
+art.onblur = () => { cross = false; at = null; ring(); };
+art.onkeydown = (e) => { const s = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], n = e.shiftKey ? 24 : 6; if (s && !e.metaKey && !e.ctrlKey) { e.preventDefault(); at = at && cross ? { x: clamp(at.x + s[0] * n, view.x, view.x + view.w), y: clamp(at.y + s[1] * n, 0, H) } : { x: MID - 90, y: 290 }; cross = true; ring(); } else if (e.key === ' ') { e.preventDefault(); if (!at) at = { x: MID - 90, y: 290 }; cross = true; if (!e.repeat) keep(); dab(at); ring(); } };
+document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === '[' || e.key === ']') { bs = clamp(bs + (e.key === ']' ? 6 : -6), 8, 90); fields(); $('#bs').dispatchEvent(new Event('input')); ring(); } const v = ['photo', 'black', 'white', 'mask'][+e.key - 1]; if (v) $(`#view [data-value="${v}"]`).click(); });
+$('#view').addEventListener('ui:change', (e) => { look = e.detail.value; render(); }); $('#brush').addEventListener('ui:change', (e) => { brush = e.detail.value; fields(); }); $('#bs').addEventListener('input', () => { bs = +$('#bs').value; $('#bs-t').textContent = `${bs} px`; });
+let sliding = false; for (const id of ['soft', 'move']) { $(`#${id}`).addEventListener('input', (e) => { if (!sliding) { keep(); sliding = true; } if (id === 'soft') soft = +e.target.value; else move = +e.target.value; fields(); paint(false); }); $(`#${id}`).addEventListener('change', () => { sliding = false; }); }
+$('#clean').onchange = () => { keep(); clean = $('#clean').checked; paint(false); }; $('#round').onclick = () => { keep(); around(() => true); paint(false); ui.say('Hair found along the whole edge'); };
+const around = (ok) => { for (let i = 0; i < N; i++) if (Math.abs(dist[i]) < 34 && ok(i % W + X0)) found[i] = Math.max(found[i], clamp((34 - Math.abs(dist[i])) / 5, 0, 1) * 255); };
+$('#keep').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) ui.toast(`Kept: ${b.dataset.k.toLowerCase()}`, { kind: 'good' }); }); $('#undo').onclick = () => go(hist, ahead); $('#redo').onclick = () => go(ahead, hist);
+function size() { const el = $('#stage'), w = el.clientWidth; if (!w) return; const k = innerWidth < 860 ? Math.min(1.3, w / 440) : 1.25; const w2 = w / k, h = 440; view = { k, w: w2, x: MID + 20 - w2 / 2 }; const top = 120; el.style.height = `${h * k}px`; art.style.height = `${H * k}px`; art.style.inset = 'auto'; art.style.marginTop = `${-top * k}px`; art.setAttribute('viewBox', `${view.x} 0 ${w2} ${H}`); art.setAttribute('preserveAspectRatio', 'none'); Object.assign(photo.style, { width: `${W * k}px`, height: `${H * k}px`, left: `${(X0 - view.x) * k}px`, top: `${-top * k}px` }); ring(); }
+new ResizeObserver(size).observe($('#stage'));
+measure(); const s = ui.state; const show = (v) => { look = v; $('#view').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); };
+if (s === 'default') around((x) => x < MID); if (['hair-found', 'on-white', 'as-a-mask'].includes(s)) around(() => true); if (s === 'on-white') show('white'); if (s === 'as-a-mask') show('mask'); if (s === 'on-the-photo') { show('photo'); } if (s === 'soft-edge') { soft = 14; move = -8; }
+fields(); render();
+</script>
+</body>
+</html>

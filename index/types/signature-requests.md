@@ -4,7 +4,7 @@
 Get a document signed by the right people, in the right order, and see where it is stuck.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 53 of 100, which is how likely a normal product needs this. Also called: send for signature, signature request, e-signature, esign, electronic signature sending, envelope, signing order, signature fields editor, contract sending, bulk send, signature tracking, signing workflow.
+7 options, most useful first. Usefulness 53 of 100, which is how likely a normal product needs this. Also called: send for signature, signature request, e-signature, esign, electronic signature sending, envelope, signing order, signature fields editor, contract sending, bulk send, signature tracking, signing workflow, signing certificate, certificate of completion, proof of signing, signature audit trail, envelope history, audit report, verify a signed document.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you send the same agreement again and again: **Signature template with roles** (`signature-template-with-roles`). The fields are already there. Each time you fill in names and amounts only.
 - If one paper goes to a whole group, such as all staff or all customers: **Bulk send for signature** (`bulk-send-for-signature`). One list, one check, and one page that shows who has not signed.
 - If documents arrive from outside with lines already printed on them: **Auto-detected signature fields** (`auto-detected-fields`). Saying yes to eight found places is quicker than placing eight.
+- If somebody asks later who signed, when, and if this is the real file: **Proof of signing (signing certificate)** (`proof-of-signing`). One page answers it, and anybody can check their own copy.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Signature status tracker | Nothing, it follows up | None | Reminding the wrong person | Any number | Very good | Medium |
 | Signers and signing order | People and order | Medium: people, then fields | Wrong order or address | Two to ten | Good, order by menu | Medium |
 | Signature template with roles | A template, then names | Low: names and amounts | Old values left in | The roles in the template | Good: a short form | High: template editor too |
+| Proof of signing (signing certificate) | Nothing, it writes itself | None | Kept apart from the file | Any number | Good for reading | Medium: log and fingerprint |
 | Bulk send for signature | A list of people | Lowest for each person | Bad rows in the list | Ten to hundreds | Fair: correcting rows is slow | Medium |
 | Auto-detected signature fields | Nothing: places are found | Low: yes or no | Saying yes without looking | One to four | Very good: one question | High: detection |
 
@@ -49,12 +51,17 @@ List who approves, signs or gets a copy, in steps. Fields come afterwards. Best 
 Fields belong to roles such as Customer. Each time you only fill in names and amounts. Best for: Leases, service agreements, employment papers and anything sent every week. Avoid when: Each document is written from the start.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/signature-template-with-roles.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/signature-template-with-roles.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/signature-template-with-roles-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/signature-template-with-roles.html)
 
-### 5. Bulk send for signature (`bulk-send-for-signature`)
+### 5. Proof of signing (signing certificate) (`proof-of-signing`)
+
+One page says who signed, when and how they proved it, and checks that a file was not changed. Best for: Contracts that may be questioned years later, audits, and anybody who receives a signed file. Avoid when: It is not signed yet and somebody holds it up. That is signature-status-tracker.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/proof-of-signing.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/proof-of-signing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/proof-of-signing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/proof-of-signing.html)
+
+### 6. Bulk send for signature (`bulk-send-for-signature`)
 
 Upload a list. Each person gets their own copy, and one page shows who has signed. Best for: New terms for all customers, a policy for all staff, permission slips. Avoid when: The text differs from person to person.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/bulk-send-for-signature.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/bulk-send-for-signature.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/bulk-send-for-signature-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/bulk-send-for-signature.html)
 
-### 6. Auto-detected signature fields (`auto-detected-fields`)
+### 7. Auto-detected signature fields (`auto-detected-fields`)
 
 The places to sign are found for you. Go through them and say yes or no. Best for: Contracts from others that already have lines for signature, name and date. Avoid when: Scans of poor quality, or documents without printed lines.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/auto-detected-fields.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/auto-detected-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/auto-detected-fields-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/auto-detected-fields.html)
@@ -71,9 +78,11 @@ The places to sign are found for you. Go through them and say yes or no. Best fo
 - Two people with the same address. Signatures then prove nothing, so stop at that point.
 - Sending a list to hundreds of people without showing one finished example first.
 - Fields that move when the page is shown larger or smaller.
+- A certificate that only repeats the names. Say how each person proved who they are and when they agreed to sign online.
+- Giving out a certificate before everybody has signed. It looks finished.
 
 ## Often used with it
 
-[Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Candidates and job offers](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md), [Documents made from answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md), [Insurance quotes and loan applications](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md), [Data rooms and document bundles](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-rooms.md), [Letting a home: free units, viewings and lease](https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home.md), [Parent portals and school reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.md)
+[Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Candidates and job offers](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md), [Documents made from answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md), [Insurance quotes and loan applications](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md), [Admission, transfer and discharge](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge.md), [Data rooms and document bundles](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-rooms.md), [Letting a home: free units, viewings, lease and deposit](https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=signature-requests. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.json

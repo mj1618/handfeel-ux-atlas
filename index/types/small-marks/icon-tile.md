@@ -3,7 +3,7 @@
 
 An icon on a small coloured shape tells the kind of thing at a glance.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Activity lists, search results, settings, feature lists, file types
@@ -75,3 +75,4 @@ Same size, 40 px in lists. The time stays at the right and the text wraps.
 - [Media list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/media-rows.md) in Lists and feeds: Rows led by a picture. Press the picture to play or add, the words to open.
 - [Feature sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md): Show visitors what a product does for them, so they can find the part they care about.
 - Alternative to [Category colour mark](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks/category-mark.md) in Marks on text and rows: A small dot, a bar at the side or a named label in one colour ties things of one kind together.
+- Alternative to [Care symbols with their meaning](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/care-symbols.md): Laundry signs with a short word each. Press one for the whole meaning, or find yours by its outline.

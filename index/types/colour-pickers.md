@@ -3,8 +3,8 @@
 
 Let someone choose a colour that fits, or enter an exact one.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: colour-pickers/full-set-from-one-colour.
-7 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: color picker, colour picker, color field, colour field, swatches, swatch picker, hex input, colour palette, brand colour, brand color, contrast checker, text colour, font color, highlight colour, label colour, eyedropper, colour scheme, color theme, theme picker, colours from logo, palette extraction, branding settings, theme generator, palette generator, palette maker, theme editor, colour scale, tints and shades, dark mode palette, design token editor, skin editor.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: colour-pickers/full-set-from-one-colour, colour-pickers/colours-that-go-together, colour-pickers/colours-for-low-to-high, colour-pickers/colour-from-the-camera.
+10 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: color picker, colour picker, color field, colour field, swatches, swatch picker, hex input, colour palette, brand colour, brand color, contrast checker, text colour, font color, highlight colour, label colour, eyedropper, colour scheme, color theme, theme picker, colours from logo, palette extraction, branding settings, theme generator, palette generator, palette maker, theme editor, colour scale, tints and shades, dark mode palette, design token editor, skin editor, colour wheel, color wheel, colour harmony, color harmony, complementary colours, analogous, triad, split complementary, matching colours, colour map picker, colormap picker, colormap editor, lookup table, LUT, false colour, pseudocolour, colour ramp, colour scale for data, heat map colours, sequential and diverging palette, colour-blind safe palette, paint matcher, paint colour match, match a wall, colour from camera, nearest paint.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If several colours must go together and people have no brand yet: **Ready-made colour themes** (`ready-made-themes`). Choosing one finished set is easier than matching four colours.
 - If people set up their branding for the first time and have a logo: **Colours from your logo** (`from-logo`). Everybody has the logo file, few know its codes. One upload fills in both colours.
 - If one brand colour has to become a whole interface, light and dark: **Theme generator: full set from one colour** (`full-set-from-one-colour`). It makes all steps, shows them on real parts and names the pairs nobody could read.
+- If you have one colour and need one to four others that go with it: **Colour wheel with harmony rules** (`colours-that-go-together`). A rule keeps them matching while you drag. Nobody has to know colour theory.
+- If colours stand for numbers, as in a heat map or a map of regions: **Colour scale for low to high values** (`colours-for-low-to-high`). It shows the colours on your own values, and warns when low and high look alike.
+- If the colour is on a real thing, and a real product must match it: **Paint match from the camera** (`colour-from-the-camera`). It ends with a name you can buy, says how far off it is, and warns about yellow light.
 
 ## Compare
 
@@ -28,6 +31,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Ready-made colour themes | A set of four | Yes, one at a time | Tested, warned after changes | 1 | Medium |
 | Colours from your logo | Colours found in a picture | Yes, from file or code | White or dark text, automatic | Upload, then 0 to 2 | High: counting colours |
 | Theme generator: full set from one colour | One colour, get 22 steps | Yes, it stays untouched | Every pair checked, one press fixes | Paste, then Copy | High: colour sums for both themes |
+| Colour wheel with harmony rules | One colour, get 1 to 3 more | Yes, your own; others follow | White or black text, automatic | Paste, then 1 | Medium: wheel and rules |
+| Colour scale for low to high values | A range for your numbers | No, ready ranges only | Checked for colour blindness and print | 2, then drag the ends | High: spread, limits, checks |
+| Paint match from the camera | The nearest real paint | No, only what is sold | Not checked | Point, then 1 | High: camera, light, colour distance |
 
 ## Options
 
@@ -66,6 +72,21 @@ Upload your logo and choose from the colours found in it. Best for: First set-up
 One colour gives every step for light and dark, with a mark on each pair that is hard to read. Best for: Design systems, white-label products and site builders that need more than one or two colours. Avoid when: Only a button or a header takes the brand colour.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/full-set-from-one-colour.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/previews/full-set-from-one-colour.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/previews/full-set-from-one-colour-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/full-set-from-one-colour.html)
 
+### 8. Colour wheel with harmony rules (`colours-that-go-together`)
+
+Pick a rule such as opposite. The points on the wheel are linked: drag one and all follow. Best for: Finding a button, accent or chart colour that goes with a brand colour, in branding, design and content tools. Avoid when: People want it settled in one press: offer finished themes. Or one colour has to become a whole interface.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/colours-that-go-together.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/previews/colours-that-go-together.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/previews/colours-that-go-together-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/colours-that-go-together.html)
+
+### 9. Colour scale for low to high values (`colours-for-low-to-high`)
+
+Choose a named range of colours, drag its ends over your values, and see if everyone can read it. Best for: Heat maps, maps of regions, coloured table cells, scientific and medical pictures. Avoid when: The colours tell kinds apart, not amounts: use swatches. Or every report should look the same: set one scale for all.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/colours-for-low-to-high.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/previews/colours-for-low-to-high.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/previews/colours-for-low-to-high-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/colours-for-low-to-high.html)
+
+### 10. Paint match from the camera (`colour-from-the-camera`)
+
+Point the camera at a wall or cloth and get the nearest real paints, and how close they are. Best for: Paint, thread, fabric, make-up and repair shops, where a colour in the room must be bought again. Avoid when: The match must be exact, as for car paint: use a measuring device or a sample. Or the colour is on the screen: use a pipette.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/colour-from-the-camera.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/previews/colour-from-the-camera.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/previews/colour-from-the-camera-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/colour-pickers/colour-from-the-camera.html)
+
 ## Pitfalls
 
 - Opening a full picker where eight swatches would do
@@ -83,6 +104,10 @@ One colour gives every step for light and dark, with a mark on each pair that is
 - Enter in the code field saves the form before anybody has seen the colour
 - Making steps by mixing in white and black: the middle ones turn grey and yellow turns green
 - A dark theme that is only the light one turned round
+- A rainbow for numbers: light and dark jump about, and yellow looks like the top. Use one that only gets darker
+- One extreme value that pushes all the others into the same pale colour. Show the spread, and let people move the ends
+- A camera match shown as certain. Lamplight turns white walls yellow, so ask for something white first
+- A wheel whose opposites are screen opposites: blue then gets yellow, while people expect orange
 
 ## Test results
 
@@ -113,6 +138,6 @@ Goals:
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Website settings and menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [Design tokens, shared styles and components](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-tokens-and-styles.md), [Properties and side panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md), [Search, pins and files of a conversation](https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools.md), [Emoji, icon and special character pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Draft previews and checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md), [Font pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Website settings and menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md), [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [Design tokens, shared styles and components](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-tokens-and-styles.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Radar, Sankey, Venn, diverging and state charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md), [Chart legends, tooltips and goal lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md), [Room planners and paint previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners.md), [Properties and side panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md), [Search, pins and files of a conversation](https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools.md), [Emoji, icon and special character pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers.md), [Draft previews and checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md), [Font pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md), [Brand kits](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=colour-pickers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.json

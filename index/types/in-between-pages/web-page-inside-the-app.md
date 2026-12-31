@@ -3,7 +3,7 @@
 
 A link opens over the app, with address, close and Open in browser. Close brings you back.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps with messages, feeds or orders, where people follow a link for a minute and come back.

@@ -3,7 +3,7 @@
 
 One narrow column: picture, one line and a short list of large links.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: One address to give to a phone audience: in a social profile, on a poster or behind a code to scan.

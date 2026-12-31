@@ -3,7 +3,7 @@
 
 Look around a filled example company first, then start your own account.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
 Rebuild it with the product's own components. 
 
 - Best for: Products that look empty and hard to judge without data: accounting, CRM, bookings, analytics

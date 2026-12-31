@@ -3,7 +3,7 @@
 
 The next date is the headline, with what happens that day and one press to put it in your calendar.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Listed companies, funds and cooperatives; also members’ meetings and grant rounds.

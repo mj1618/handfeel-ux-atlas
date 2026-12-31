@@ -3,7 +3,7 @@
 
 A row with é, ü, ß and ñ above the phone keyboard, or under the field on a computer.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Language courses, names and places from other countries, code on a phone
@@ -74,3 +74,4 @@ The bar stands above the keyboard. Holding a letter offers its accents as well.
 - [On-screen keyboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards/full-keyboard.md): Letters, numbers and signs drawn in the page. Touch the keys to fill the field above.
 - [Formatting bar above the keyboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards/formatting-bar.md): Bold, italic and lists stand on top of the phone keyboard. Aa opens more styles in its place.
 - [Emoji, icon and special character pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers.md): Find the right emoji, icon or sign among hundreds, by look or by word.
+- Alternative to [Switch the keyboard language](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards/switch-keyboard-language.md): A globe key changes all the letters to the next language, and the space bar says which one is on.

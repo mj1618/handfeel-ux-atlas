@@ -3,7 +3,7 @@
 
 All parts stand open beside the page. Drag one over, and a line shows where it will land.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who build pages and forms all day and know what they want: agencies, designers, makers of forms.

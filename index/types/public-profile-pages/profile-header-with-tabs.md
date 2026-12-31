@@ -3,7 +3,7 @@
 
 Name and picture on top; projects, services, reviews and more in tabs below.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Communities and social products where people share three or more kinds of things.
@@ -98,8 +98,8 @@ Picture of 72 px beside the name, then line, counts, people in common and two eq
 - [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md): See whether a seller can be trusted, and what else they sell.
 - [Seller page with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/seller-page-with-tabs.md) in Seller pages in a marketplace: Cover and name on top; shop, services, reviews and about in tabs below.
 - Alternative to [Link in bio page](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/link-in-bio-page.md): One narrow column: picture, one line and a short list of large links.
+- Alternative to [Sports player page](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/player-by-season.md): A player in numbers: last five games, a row per season with the career below, and another player beside.
 - Alternative to [Author page, newest first](https://mj1618.github.io/handfeel-ux-atlas/index/types/author-pages/author-page-newest-first.md) in Author pages: Who they are in one sentence, a Follow button, then everything they wrote, newest first.
-- Alternative to [Channel page of one maker](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries/channel-of-one-maker.md) in Video galleries and playlists: All videos of one maker: a short film for newcomers, the newest for followers, then rows by series.
 
 ## Tested by agents, not by people
 

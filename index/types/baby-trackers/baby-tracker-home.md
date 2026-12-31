@@ -3,7 +3,7 @@
 
 Feed, sleep and nappy, each with the time since the last one and buttons that add in one press.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first screen of a baby app, a carer's log, or any log of three repeating things
